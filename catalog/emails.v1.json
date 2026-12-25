@@ -111,6 +111,7 @@
   "data_export_ready": "/privacy",
   "account_created": "/",
   "consent_ending": "/privacy",
+  "app_unused": "/security",
   "renewal_reminder": "/billing",
   "staff_role_changed": "/work",
   "confirm_your_number": "/profile",

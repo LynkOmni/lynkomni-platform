@@ -3,7 +3,7 @@ hand beside its check. Names, companies and figures are invented; the companies 
 import json
 from urllib.parse import parse_qs, urlsplit
 
-from core import elsewhere as E
+from core import elsewhere as E, hub as U
 from identity.elsewhere import Refused
 from tests.test_sign_in_elsewhere import Base, CB, DAY, OUT, T, V
 
@@ -102,21 +102,24 @@ class Tasks(Base):
     def test_cwl_15_nine_apps_are_shown_before_an_account_closes(self):
         own = {}
         for i in range(9): app, _ = self.company(i); own[app] = f"dev{i}"; self.yes(app=app, now=T + i * 400)
-        l = self.m.before_closing(self.jo, T + 4000); self.assertEqual((len(l), {x["hidden_email"] for x in l}), (9, {False}))
+        self.assertEqual(len(self.e.apps(self.jo, T + 4000)), 9)
         for app, dev in own.items(): self.m.set_signals(app, dev, SIG, "fresh", T)
         self.e.end_all(self.jo, T + 5000, stop=True); self.assertEqual(self.e.apps(self.jo, T + 5001), []); self.assertEqual({k for (k,) in self.a.db.execute("select kind from el_told")}, {"account-purged"})
     def test_cwl_16_six_months_unused_then_a_year(self):
-        """182 days without use: reminded once. 365 days: it ends. The one the person kept on day 183 stays until day 183 + 365 = 548."""
-        kept, _ = self.company(1); self.yes(); self.yes(app=kept, now=T + 1); told = lambda: len(self.p.c.store.of(self.jo, "ElsewhereUnused"))
-        self.e.tell(T + 182 * DAY - 1); self.assertEqual(told(), 0); self.e.tell(T + 182 * DAY + 1); self.assertEqual(told(), 2); self.e.tell(T + 182 * DAY + 90); self.assertEqual(told(), 2); self.m.keep(self.jo, kept, T + 183 * DAY)
-        self.e.tell(T + 365 * DAY + 2); self.assertEqual([x["app"] for x in self.e.apps(self.jo, T + 365 * DAY + 2)], [kept]); self.assertEqual(self.e.apps(self.jo, T + 548 * DAY + 2), [])
+        """183 days without use: reminded once. 365 days: it ends. The one the person kept on day 184 stays until its new year ends, day 184 + 365 = 549."""
+        kept, _ = self.company(1); self.yes(); self.yes(app=kept, now=T + 1); told = lambda: len(self.p.c.store.of(self.jo, "ElsewhereUnused")); day = lambda n: self.p.flow.tick("daily", [self.jo], T + n * DAY + 2)
+        day(182); self.assertEqual(told(), 0); day(183); self.assertEqual(told(), 2); day(184); self.assertEqual(told(), 2); self.e.keep(self.jo, kept, T + 184 * DAY)
+        day(365); self.assertEqual([x["app"] for x in self.e.apps(self.jo, T + 365 * DAY + 2)], [kept]); self.assertTrue(self.e.apps(self.jo, T + 548 * DAY)); self.assertEqual(self.e.apps(self.jo, T + 549 * DAY + 2), [])
     def test_cwl_17_a_leaver_loses_fourteen_work_apps_the_same_minute(self):
         idp = self.a.idp; org = idp.register_org("boss", "Kigali Foods")["internal"]; idp.add_member("boss", org, self.jo, "manager"); apps = []
         for i in range(14):
-            app, sec = self.company(i, needs=("name", "work"), wants=()); q = self.ask(app, scope="openid name work", now=T + i * 400); self.assertEqual(self.e.shown(self.jo, q, T + i * 400)["work"], [])
+            app, _ = self.company(i); sec = self.e.register(app, f"dev{i}", [CB], "So your books are there on every device", ("name",), (), "server", OUT, "fresh", T, work="work")["client_secret"]
+            for x in ("staff1", "staff2"): self.e.look(app, x, True, now=T)
+            q = self.ask(app, scope="openid name", now=T + i * 400); self.assertEqual(self.e.shown(self.jo, q, T + i * 400)["workspaces"], [])
             with self.assertRaises(PermissionError): self.m.allow(org, self.jo, app)
-            self.m.allow(org, "boss", app, roles=i == 0, now=T); self.assertEqual([w["name"] for w in self.m.places(app, self.jo)], ["Kigali Foods"])
-            r = self.swap(parse_qs(urlsplit(self.e.answer(self.jo, self.tok, q, True, (), T + i * 400, work=org)).query)["code"][0], T + i * 400 + 1, app, sec); c = E.read(r["id_token"], self.keys()); self.assertEqual((c["org_name"], c.get("org_role")), ("Kigali Foods", "manager" if i == 0 else None)); self.assertNotIn(org, json.dumps(c)); apps.append(r["access_token"])
+            with self.assertRaises(PermissionError): self.e.answer(self.jo, self.tok, q, True, (), T + i * 400, org=org)
+            self.m.allow(org, "boss", app, roles=i == 0, now=T); self.assertEqual([w["name"] for w in self.e.shown(self.jo, q, T + i * 400)["workspaces"]], ["Kigali Foods"])
+            r = self.swap(parse_qs(urlsplit(self.e.answer(self.jo, self.tok, q, True, (), T + i * 400, org=org)).query)["code"][0], T + i * 400 + 1, app, sec); c = E.read(r["id_token"], self.keys()); self.assertEqual((c["org_name"], c.get("org_role")), ("Kigali Foods", "manager" if i == 0 else None)); self.assertNotIn(org, json.dumps(c)); apps.append(r["access_token"])
         self.assertEqual([len(x["people"]) for x in self.m.report_for(org, "boss")["apps"]], [1] * 14); five = T + 14 * 400; idp.remove_member("boss", org, self.jo); self.e.tell(five + 59); self.assertEqual(self.e.apps(self.jo, five + 60), [])
         for a in apps: self.refused("invalid_token", self.e.userinfo, a, five + 60)
     def test_cwl_18_an_emergency_key_change_during_five_thousand_sign_ins(self):
@@ -145,10 +148,11 @@ class More(Tasks):
         code = parse_qs(urlsplit(self.e.answer(self.jo, self.tok, q, True, (), T + 101, token="fresh")).query)["code"][0]; self.assertEqual(E.read(self.swap(code, T + 102)["id_token"], self.keys())["auth_time"], T + 101)
     def test_a_password_change_is_told_and_nothing_about_it(self):
         self.m.set_signals(self.app, "dev", SIG, "fresh", T); self.yes(); self.a.emit(self.jo, "PasswordChanged", {}, T + 5); self.m.tick(T + 6); ev = E.read(self.web.got[-1][2], self.keys())["events"]; self.assertEqual(list(ev), [E.REG["signals"]["credential-change"]])
-    def test_a_stopped_app_is_asked_to_delete_and_its_answer_is_shown(self):
-        self.m.set_signals(self.app, "dev", SIG, "fresh", T); s = self.sub(self.yes()["code"][0]); self.e.stop(self.jo, self.app, now=T + 5); self.m.tick(T + 6); self.assertEqual([(x["name"], x["told"], x["deleted"]) for x in self.m.stopped(self.jo)], [("Book Club", "confirmed", False)]); self.assertTrue(self.m.deleted(self.app, s, self.secret, T + 9)); self.assertTrue(self.m.stopped(self.jo)[0]["deleted"])
+    def test_a_stopped_app_that_hears_signals_is_asked_to_delete_there_too(self):
+        self.m.set_signals(self.app, "dev", SIG, "fresh", T); self.yes(); self.e.stop(self.jo, self.app, now=T + 5); self.m.tick(T + 6); ev = E.read(next(b for u, _, b in self.web.got if u == SIG), self.keys())["events"][E.REG["signals"]["sharing-stopped"]]
+        self.e.deleted(self.app, ev["delete_request"], self.secret, T + 9); self.assertEqual([x["state"] for x in self.e.stopped(self.jo, T + 10)], ["deleted"])
     def test_the_stop_button_and_reports(self):
-        r = self.swap(self.yes()["code"][0]); q = self.ask(now=T + 5); i = self.m.report(self.jo, self.app, "asks_too_much", T + 5); self.assertTrue(i.startswith("LORPT-")); self.assertEqual(self.m.report(self.jo, self.app, "other", T + 6), i); self.assertEqual([(x["people"], x["urgent"]) for x in self.m.reported("staff1")], [(1, False)])
+        r = self.swap(self.yes()["code"][0]); q = self.ask(now=T + 5); why = list(U.H["reports"])[0]; self.e.report(self.jo, self.app, why, now=T + 5); self.assertEqual([(x["reports"], x["urgent"]) for x in self.m.reported("staff1")], [(1, False)]); self.e.report(self.jo, self.app, why, now=T + 5); self.e.report(self.jo, self.app, why, now=T + 5); self.assertTrue(self.m.reported("staff1")[0]["urgent"])
         with self.assertRaises(PermissionError): self.m.pause(self.app, self.jo, True, "I do not like it")
         self.m.pause(self.app, "staff1", True, "Reported three times", T + 7); self.refused("temporarily_unavailable", self.e.shown, self.jo, q, T + 8); self.refused("invalid_token", self.e.userinfo, r["access_token"], T + 8)
         with self.assertRaises(PermissionError): self.m.pause(self.app, "staff1", False, "All right again")
@@ -161,8 +165,6 @@ class More(Tasks):
         day = "2027-01-15"; self.assertEqual(self.m.figures(self.app, "dev", day, day), {"started": 9, "yes": 6, "no": None})
     def test_an_address_that_is_no_longer_theirs_closes_the_app(self):
         self.web.records.clear(); self.e.tell(T + 30 * DAY); self.assertTrue(self.e.looked(self.app)); self.e.tell(T + 38 * DAY); self.assertFalse(self.e.looked(self.app))
-    def test_the_first_yes_is_told_once(self):
-        self.yes(); self.yes(now=T + 5); self.assertEqual(len(self.p.c.store.of(self.jo, "ElsewhereFirstYes")), 1)
 
 
 for _n in [n for n in vars(Tasks) if n.startswith("test_")]: setattr(More, _n, None)      # the tasks run once

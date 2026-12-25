@@ -556,7 +556,7 @@ class Account:
         n = _now(now)
         return [{"request_id": r[0], "person": r[1], "due_at": r[2]} for r in s.db.execute("select id,person,due from acct_requests where ready is null").fetchall() if r[2] - n <= within_days * DAY]
     def request_close(s, person, stepup_token, now=None):
-        if not s.auth.stepup_valid(stepup_token, now=now): raise PermissionError("closing an account needs a fresh step-up")
+        if not s.auth.stepup_valid(stepup_token, now=now): raise PermissionError("closing an account needs a fresh step-up")          # the page first shows elsewhere.apps: the sign-ins that end with it
         closes = _now(now) + CLOSE_GRACE_DAYS * DAY
         s.db.execute("update acct_people set status='closing', closes_at=? where person=?", (closes, person)); s.db.commit()
         s.emit(person, "AccountCloseRequested", {"lynkid": s._lynkid(person), "closes_at": closes}, now); return closes

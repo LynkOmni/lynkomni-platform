@@ -21,9 +21,7 @@
 .wy-rows li > .wy-el { flex: 1 1 100%; }   /* Continue with LynkOmni: the tick, then the fact and what would be given */
 .ebx + .wy-el-head { margin-block-start: 12px; }
 .ebx + .wy-auth-wrap { margin-block-start: 16px; }   /* a message above the box never touches it */
-.wy-el-num { flex-wrap: nowrap; }                    /* the numbers to choose from: one even row, large enough to compare with the other screen */
-.wy-el-num > button { flex: 1 1 0; min-inline-size: 0; font-size: 22px; }
-.wy-rows li > .wy-el-acts { flex: 1 1 100%; }        /* what the person can do with an app, under it */
+.wy-el-num > button { font-size: 22px; }             /* the numbers to choose from: large enough to compare with the other screen */
 .wy-el-more { margin-block-start: 12px; }
 .wy-check input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; }
 .wy-ways, .wy-btns, .wy-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -64,6 +62,7 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-outside { display: flex; flex-direction: column; gap: 12px; }
 .wy-out-btn { inline-size: 100%; justify-content: center; }
 .wy-rows li.wy-ask { flex-direction: column; align-items: stretch; gap: 8px; }
+.wy-ask > .wy-main { flex: 0 0 auto; }   /* a column: the text takes only its own height */
 /* Sign-up, sign-in and getting back in: one balanced column in the middle (owner, 2 December 2026). Full width on a phone; a
    centred card with its own surface wherever the host gives it more room (container query, not the window). */
 .wy-auth-wrap { container-type: inline-size; inline-size: 100%; display: flex; flex-direction: column; align-items: center; }

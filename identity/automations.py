@@ -26,6 +26,16 @@ def register(flow, account, platform):
         f.emit(person, "SecurityAlertSent", {"lynkid": payload["lynkid"], "kind": "new_sign_in", "channels": ["push", "email"]}, "sign-in-alert", now)
         return {"alert": "new_sign_in", "links": False, "why": "a sign-in from a new device or place; the message carries no link and points to the Security Center"}
 
+    def new_app_sign_in(f, person, payload, now):
+        """Build section 11: the first time an app is signed in to, the person is told, so a yes that was not theirs is seen at once."""
+        if not payload.get("first"): return None
+        f.emit(person, "SecurityAlertSent", {"lynkid": payload["lynkid"], "kind": "new_app_sign_in", "channels": ["push", "email"]}, "new-app-sign-in", now)
+        return {"alert": "new_app_sign_in", "links": False, "why": "the first sign-in to another company's app with this account"}
+
+    def unused_apps(f, person, payload, now):
+        did = acct.elsewhere.unused(person, now)
+        return {"reminded": sum(w == "reminded" for _, w in did), "ended": sum(w == "ended" for _, w in did), "why": "an app was not signed in to for six months, or for a year"} if did else None
+
     def recovery_guide(f, person, payload, now):
         steps = RECOVERY_STEPS.get(payload.get("path"), [])
         f.emit(person, "GuideOffered", {"lynkid": payload["lynkid"], "topic": f"recovery_{payload.get('path')}", "steps": steps}, "recovery-guide", now)
@@ -108,7 +118,7 @@ def register(flow, account, platform):
         f.emit(person, "CheckupDue", {"lynkid": acct._lynkid(person), "reason": reason}, "security-checkup-yearly", now)
         return {"reminder": "security_checkup", "why": "a year since the last checkup, or few backup codes left"}
 
-    for aid, fn in (("recovery-wait-reminder", recovery_wait_reminder), ("recovery-review", recovery_review), ("security-checkup-yearly", checkup_yearly), ("number-confirm-yearly", number_confirm), ("storefront-first-paid-listing", first_paid_listing), ("sign-in-alert", sign_in_alert), ("recovery-guide", recovery_guide), ("consent-expiry", consent_expiry), ("data-request-timer", data_request_timer),
+    for aid, fn in (("recovery-wait-reminder", recovery_wait_reminder), ("recovery-review", recovery_review), ("security-checkup-yearly", checkup_yearly), ("number-confirm-yearly", number_confirm), ("storefront-first-paid-listing", first_paid_listing), ("sign-in-alert", sign_in_alert), ("new-app-sign-in", new_app_sign_in), ("unused-apps", unused_apps), ("recovery-guide", recovery_guide), ("consent-expiry", consent_expiry), ("data-request-timer", data_request_timer),
                     ("start-business-tracker", start_business_tracker), ("churn-watch", churn_watch), ("renewal-reminder", renewal_reminder)):
         flow.handle(aid, fn)
 

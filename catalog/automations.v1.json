@@ -157,6 +157,44 @@
    "implemented_by": "identity/automations.py sign_in_alert on LynkFlow (services/flow.py): SecurityAlertSent with no link when SessionStarted says new_device or new_place; account-site emulator sign-in"
   },
   {
+   "id": "new-app-sign-in",
+   "area": "Account and sign-in",
+   "build_section": 11,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "event:SignedInElsewhere",
+   "action": "Tell the person the first time an app is signed in to with their LynkOmni account",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "credentials"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py new_app_sign_in"
+  },
+  {
+   "id": "unused-apps",
+   "area": "Account and sign-in",
+   "build_section": 11,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "An app not used for six months: remind once; after a year its access ends, unless the person keeps it",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "consent"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py unused_apps on identity/elsewhere.py"
+  },
+  {
    "id": "recovery-guide",
    "area": "Account and sign-in",
    "build_section": 2,

@@ -1,8 +1,8 @@
 """Continue with LynkOmni, the second half (build section 11; rules core/elsewhere.py and catalog/sign-in-elsewhere.v1.json; the first half is
 identity/elsewhere.py, which owns the yes, the codes and the tokens and calls this one as `plus`).
 
-Here: signing in on a TV, kiosk or car with the phone in hand; danger told to the apps at once; Hide my email; an app nobody uses any more; reports and
-the stop button; work accounts an organisation allows; an app's proved addresses, its look-alikes, a second secret for a day and its own key.
+Here: signing in on a TV, kiosk or car with the phone in hand; danger told to the apps at once; Hide my email; what reports say and
+the stop button; the apps an organisation allows its people; an app's proved addresses, its look-alikes, a second secret for a day and its own key.
 Kept as in the first half: codes only as digests, no event with a fact, an address or an app's number for a person."""
 import hmac, json, os, secrets, time
 
@@ -21,12 +21,10 @@ class More:
         s.db.executescript("""create table if not exists el_devices(digest text primary key, code text, app text, facts text, stay int, screen text, number text, choices text, at real, polled real, state text, person text, given text, signed_in real, jkt text);
         create table if not exists el_guess(person text, at real);
         create table if not exists el_signals(app text primary key, address text);
-        create table if not exists el_told(id text primary key, app text, person text, address text, sub text, kind text, at real, tries int, next_at real, state text, deleted real);
+        create table if not exists el_told(id text primary key, app text, address text, sub text, kind text, at real, del text, tries int, next_at real, state text);
         create table if not exists el_hide(own text, person text, digest text unique, sealed blob, live int, primary key(own, person));
-        create table if not exists el_reports(id text primary key, app text, person text, reason text, at real, closed int);
         create table if not exists el_paused(app text primary key, by text, why text, at real);
         create table if not exists el_day(app text, day text, kind text, n int, primary key(app, day, kind));
-        create table if not exists el_work(app text, person text, org text, primary key(app, person));
         create table if not exists el_org(org text, app text, by text, at real, roles int, people text, primary key(org, app));
         create table if not exists el_orglog(org text, app text, by text, what text, at real);
         create table if not exists el_sites(app text, host text, token text, good real, primary key(app, host));
@@ -49,7 +47,7 @@ class More:
         except ValueError as x: raise s._refuse("invalid_scope", f"LynkOmni never gives this here: {x}")
         stay = E.STAY in scope.split()
         if set(facts) - set(r["needs"] + r["wants"]) or (stay and not r["stay"]): raise s._refuse("invalid_scope", "the app did not register this")
-        if "work" in facts: raise s._refuse("invalid_scope", "a work account signs in on the person's own device")
+        if r["work"] == "work": raise s._refuse("unauthorized_client", "an app for businesses signs people in on their own device")
         long = secrets.token_urlsafe(32); code = "".join(secrets.choice(Q.ALPHABET) for _ in range(E.REG["device"]["length"])); picks = set()
         while len(picks) < E.REG["device"]["choices"]: picks.add(str(10 + secrets.randbelow(90)))
         picks = sorted(picks); number = secrets.choice(picks)
@@ -79,7 +77,7 @@ class More:
         s.db.commit(); s.count(q["app"], "yes" if good else "no", t)
         if not yes: return {"signed_in": False}
         if not good: raise s._refuse("access_denied", "that is not the number on the screen, so nothing was signed in")
-        given = s.e._agree(person, q["app"], q["facts"], facts, t, now, hide)
+        _, given = s.e._agree(person, q["app"], q["facts"], facts, t, now, None, hide)
         s.db.execute("update el_devices set state='yes', given=?, signed_in=? where digest=?", (json.dumps(given), row[0], q["digest"])); s.db.commit(); return {"signed_in": True, "screen": q["screen"]}
     def device_poll(s, client_id, device_code, client_secret=None, now=None, dpop=None):
         """The screen asks every few seconds. The answer is given once."""
@@ -102,32 +100,26 @@ class More:
         s.e.dev._need(app, by, "team"); s.e.dev._fresh(by, token, _now(now))
         if address and (why := D.endpoint_problem(address)): raise ValueError(why)
         s.db.execute("insert or replace into el_signals values(?,?)", (app, address or None)); s.db.commit()
-    def signal(s, app, person, kind, now=None):
+    def signal(s, app, who, kind, now=None, delete=None):
         r = s.db.execute("select address from el_signals where app=?", (app,)).fetchone()
-        if r and r[0]: s.db.execute("insert into el_told values(?,?,?,?,?,?,?,0,?,'queued',null)", (secrets.token_hex(12), app, person if kind == "sharing-stopped" else None, r[0], s.e._sub(app, person), kind, _now(now), _now(now)))
+        if r and r[0]: s.db.execute("insert into el_told values(?,?,?,?,?,?,?,0,?,'queued')", (secrets.token_hex(12), app, r[0], s.e._sub(app, who), kind, _now(now), delete, _now(now)))
     def changed(s, person, now=None):
         """A password was changed: every app the person uses is told, and nothing about it."""
-        for (app,) in s.db.execute("select app from el_yes where person=?", (person,)).fetchall(): s.signal(app, person, "credential-change", now)
+        w, x = s.e._mine(person)
+        for app, who in s.db.execute(f"select app,person from el_yes where {w}", x).fetchall(): s.signal(app, who, "credential-change", now)
         s.db.commit()
-    def _event(s, t, i, app, sub, kind, at):
-        more = {"credential_type": "password", "change_type": "update"} if kind == "credential-change" else {}
+    def _event(s, t, i, app, sub, kind, at, delete=None):
+        more = {"credential_type": "password", "change_type": "update"} if kind == "credential-change" else {"delete_request": delete} if delete else {}
         return E.sign(s.e._key(t), {"iss": E.ISSUER, "aud": app, "iat": int(t), "jti": i, "sub_id": {"format": "iss_sub", "iss": E.ISSUER, "sub": sub}, "events": {E.REG["signals"][kind]: {"event_timestamp": int(at), **more}}}, "secevent+jwt")
     def _send(s, t):
         done = 0; waits = E.REG["sign_out_waits_s"]; web = s.e.dev.web
-        for i, app, url, sub, kind, at, tries in s.db.execute("select id,app,address,sub,kind,at,tries from el_told where state='queued' and next_at<=?", (t,)).fetchall():
-            try: ok = not D.endpoint_problem(url, web.addresses(E.urlsplit(url).hostname)) and web.post(url, {"Content-Type": "application/secevent+jwt", "Accept": "application/json"}, s._event(t, i, app, sub, kind, at), 10) in (200, 202, 204)
+        for i, app, url, sub, kind, at, tries, gone in s.db.execute("select id,app,address,sub,kind,at,tries,del from el_told where state='queued' and next_at<=?", (t,)).fetchall():
+            try: ok = not D.endpoint_problem(url, web.addresses(E.urlsplit(url).hostname)) and web.post(url, {"Content-Type": "application/secevent+jwt", "Accept": "application/json"}, s._event(t, i, app, sub, kind, at, gone), 10) in (200, 202, 204)
             except Exception: ok = False
             more = tries + 1 < len(waits); s.db.execute("update el_told set state=?, tries=tries+1, next_at=? where id=?", ("confirmed" if ok else "queued" if more else "failed", t + (waits[tries + 1] if more else 0), i)); done += ok
         s.db.commit(); return done
-    def deleted(s, client_id, sub, client_secret=None, now=None):
-        """The app says it deleted what it held about a person who stopped it. The person sees the answer."""
-        s.e._client(client_id, client_secret, _now(now)); n = s.db.execute("update el_told set deleted=? where app=? and sub=? and kind='sharing-stopped' and deleted is null", (_now(now), client_id, sub)).rowcount; s.db.commit(); return n > 0
-    def stopped(s, person):
-        """The person's stopped apps: was the app told, and did it say it deleted what it held."""
-        return [{"name": s.e.dev._app(a)["name"], "at": at, "told": st, "deleted": bool(d)} for a, at, st, d in s.db.execute("select app,at,state,deleted from el_told where person=? order by at desc", (person,)).fetchall()]
-
     # ---- Hide my email: one private address for each company
-    def hide(s, person, app, on, now=None):
+    def hide(s, person, app, on):
         own = s._company(app); r = s.db.execute("select live from el_hide where own=? and person=?", (own, person)).fetchone()
         if not on: s.db.execute("delete from el_hide where own=? and person=?", (own, person)); s.db.commit(); return None
         if not r: a = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(16)) + RELAY; s.db.execute("insert into el_hide values(?,?,?,?,1)", (own, person, lookup_digest(a), secretbox.seal(a))); s.db.commit()
@@ -135,9 +127,9 @@ class More:
     def _hidden(s, app, person): return s.db.execute("select sealed,live from el_hide where own=? and person=?", (s._company(app), person)).fetchone()
     def hides(s, app, person): return s._hidden(app, person) is not None
     def shown_email(s, app, person): r = s._hidden(app, person); return secretbox.unseal(r[0]) if r else None
-    def mail(s, person, app, on):
+    def mail(s, person, app, on, org=None):
         """The person's own switch: off means nothing more arrives from this company, and it is not told who switched it."""
-        n = s.db.execute("update el_hide set live=? where own=? and person=?", (int(on), s._company(app), person)).rowcount; s.db.commit()
+        n = s.db.execute("update el_hide set live=? where own=? and person=?", (int(on), s._company(app), s.e._who(person, org))).rowcount; s.db.commit()
         if not n: raise KeyError("no private address for this app")
     def relay(s, to, sender):
         """Where a message to a private address goes: the vault reference of the person's own address, or None (it stops here). Only from the company's own proved domains."""
@@ -146,7 +138,7 @@ class More:
         apps = [a for (a,) in s.db.execute("select app from el_apps").fetchall() if s._company(a) == r[0]]
         sites = {h for a in apps for (h,) in s.db.execute("select host from el_sites where app=? and good is not null", (a,)).fetchall()}
         if not any(host == h or host.endswith("." + h) for h in sites): return None
-        return s.a.auth.db.execute("select email from identities where person=?", (r[1],)).fetchone()[0]
+        return s.a.auth.db.execute("select email from identities where person=?", (s.e._split(r[1])[0],)).fetchone()[0]
 
     # ---- work accounts: only what the organisation's owner allows
     def allow(s, org, by, app, on=True, roles=False, people=None, now=None):
@@ -154,69 +146,36 @@ class More:
         if s.a.idp.role_of(by, org) != "owner": raise PermissionError("only the organisation's owner allows a work app")
         if on: s.db.execute("insert or replace into el_org values(?,?,?,?,?,?)", (org, app, by, _now(now), int(bool(roles)), json.dumps(sorted(people)) if people else None))
         else: s.db.execute("delete from el_org where org=? and app=?", (org, app))
-        s.db.execute("insert into el_orglog values(?,?,?,?,?)", (org, app, by, "allowed" if on else "stopped", _now(now))); s.db.commit(); s._leavers(_now(now), org)
-    def _may_work(s, app, person, org):
-        r = s.db.execute("select people from el_org where org=? and app=?", (org, app)).fetchone(); role = s.a.idp.role_of(person, org)
-        return bool(r and role and (r[0] is None or role in json.loads(r[0])))
-    def places(s, app, person):
-        """The person's own workspaces that allow this app. The app never sees this list."""
-        return [{"org": m["internal"], "name": m["name"]} for m in s.a.memberships(person) if s._may_work(app, person, m["internal"])]
-    def works_as(s, app, person, before=""):
-        r = s.db.execute("select org from el_work where app=? and person=?", (app, person)).fetchone(); return before + r[0] if r else ""
-    def work_as(s, app, person, org, now=None):
-        if not org or not s._may_work(app, person, org): raise PermissionError("this organisation has not allowed this app for you")
-        if s.works_as(app, person) != org:
-            if s.db.execute("select 1 from el_yes where app=? and person=?", (app, person)).fetchone(): s.e._end(person, app, now)
-            s.db.execute("insert or replace into el_work values(?,?,?)", (app, person, org)); s.db.commit()
-    def work_off(s, app, person): s.db.execute("delete from el_work where app=? and person=?", (app, person)); s.db.commit()
-    def work_claims(s, app, person):
-        org = s.works_as(app, person)
-        if not org or not s._may_work(app, person, org): return {}
-        m = next(m for m in s.a.memberships(person) if m["internal"] == org); roles = s.db.execute("select roles from el_org where org=? and app=?", (org, app)).fetchone()[0]
-        return {"org": s.e._sub(app, "org:" + org), "org_name": m["name"], **({"org_role": m["role"]} if roles else {})}
-    def _leavers(s, t, only=None):
-        """Someone left, or the app is no longer allowed: their work sign-in ends the same minute."""
-        n = 0
-        for app, person, org in s.db.execute("select app,person,org from el_work").fetchall():
-            if (only is None or org == only) and not s._may_work(app, person, org):
-                if s.db.execute("select 1 from el_yes where app=? and person=?", (app, person)).fetchone(): s.e.stop(person, app, "work_ended", t)
-                s.work_off(app, person); n += 1
-        return n
+        s.db.execute("insert into el_orglog values(?,?,?,?,?)", (org, app, by, "allowed" if on else "stopped", _now(now))); s.db.commit()
+    def may_work(s, app, person, org):
+        """The owner decides for themselves; everyone else signs in for the organisation only with the apps its owner allowed them."""
+        role = s.a.idp.role_of(person, org)
+        if role in (None, "owner"): return role == "owner"
+        r = s.db.execute("select people from el_org where org=? and app=?", (org, app)).fetchone(); return bool(r) and (r[0] is None or role in json.loads(r[0]))
+    def role(s, app, person, org):
+        """The person's role there, only when the owner lets this app know it."""
+        r = s.db.execute("select roles from el_org where org=? and app=?", (org, app)).fetchone(); return {"org_role": s.a.idp.role_of(person, org)} if r and r[0] else {}
     def report_for(s, org, by):
         """For the owner and the auditor: each app, who allowed it, and which roles and how many people use it now."""
         if s.a.idp.role_of(by, org) != "owner": raise PermissionError("only the organisation's owner sees this")
         out = []
         for app, who, at, people in s.db.execute("select app,by,at,people from el_org where org=? order by at", (org,)).fetchall():
-            users = [p for (p,) in s.db.execute("select person from el_work where org=? and app=?", (org, app)).fetchall() if s.e._yes(app, p)]
+            users = [s.e._split(w)[0] for (w,) in s.db.execute("select person from el_yes where app=?", (app,)).fetchall() if s.e._split(w)[1] == org and s.e._yes(app, w)]
             out.append({"app": s.e.dev._app(app)["name"], "allowed_by": s.a._lynkid(who), "at": at, "roles": json.loads(people) if people else None, "people": sorted(s.a._lynkid(p) for p in users)})
         return {"apps": out, "changes": [{"app": s.e.dev._app(a)["name"], "by": s.a._lynkid(b), "what": w, "at": at} for a, b, w, at in s.db.execute("select app,by,what,at from el_orglog where org=? order by at", (org,)).fetchall()]}
 
-    # ---- apps nobody uses, reports, the stop button
-    def keep(s, person, app, now=None):
-        """The person keeps an app they have not used for long: their yes starts again for a year."""
-        r = s.db.execute("select locns,facts from el_yes where app=? and person=?", (app, person)).fetchone()
-        if not r or not s.e._yes(app, person, now): raise KeyError("there is no such app")
-        s.a.withdraw_consent(person, r[0], "replaced", now); locns = s.a.grant_consent(person, "developer-app", f"app:{app}", "sign_in", E.LIM["consent_days"], now)
-        s.db.execute("update el_yes set locns=?, last=? where app=? and person=?", (locns, _now(now), app, person)); s.db.execute("delete from el_idle where app=? and person=?", (app, person)); s.db.commit()
-    def gone(s, app, person):
-        s.db.execute("delete from el_idle where app=? and person=?", (app, person)); s.db.execute("delete from el_work where app=? and person=?", (app, person)); s.db.commit()
-    def report(s, person, app, reason, now=None):
-        """This app is not right. A person at LynkOmni looks; nothing stops by itself, and the app never learns who said it."""
-        if reason not in E.REG["report_reasons"]: raise ValueError("reason")
-        s.e.dev._app(app); old = s.db.execute("select id from el_reports where app=? and person=? and closed=0", (app, person)).fetchone()
-        if old: return old[0]
-        i = s.p.safety.report(s.a._lynkid(person), "developer_app", {"app": app, "reason": reason}); s.db.execute("insert into el_reports values(?,?,?,?,?,0)", (i, app, person, reason, _now(now))); s.db.commit(); return i
+    # ---- what reports say, and the stop button
     def reported(s, staff):
-        """For the desk: the most people first; urgent from three people or one unsafe."""
-        s._staff(staff); rows = s.db.execute("select app,count(distinct person),sum(reason='unsafe') from el_reports where closed=0 group by app order by 2 desc", ()).fetchall()
-        return [{"app": a, "name": s.e.dev._app(a)["name"], "people": n, "urgent": n >= E.LIM["report_people"] or bool(u)} for a, n, u in rows]
+        """For the desk: the most reports first; urgent from three. Nothing stops by itself, and nobody sees who reported."""
+        s._staff(staff); rows = s.db.execute("select app,count(*) from el_reports where state='open' group by app order by 2 desc").fetchall()
+        return [{"app": a, "name": s.e.dev._app(a)["name"], "reports": n, "urgent": n >= E.LIM["report_people"]} for a, n in rows]
     def pause(s, app, staff, on, why, now=None):
         """The stop button: nobody can sign in with this app anywhere until it is lifted. Always with a reason; lifting needs someone else."""
         s._staff(staff); s.e.dev._app(app); r = s.db.execute("select by from el_paused where app=?", (app,)).fetchone()
         if not (why or "").strip(): raise ValueError("say why")
         if on: s.db.execute("insert or replace into el_paused values(?,?,?,?)", (app, staff, why.strip()[:300], _now(now)))
         elif r and r[0] == staff: raise PermissionError("someone else lifts it")
-        else: s.db.execute("delete from el_paused where app=?", (app,)); s.db.execute("update el_reports set closed=1 where app=?", (app,))
+        else: s.db.execute("delete from el_paused where app=?", (app,)); s.db.execute("update el_reports set state='closed' where app=?", (app,))
         s.db.commit(); s.e.dev._fact("dev.sign_in.paused", now, app_id=app, on=bool(on))
     def paused(s, app): return s.db.execute("select 1 from el_paused where app=?", (app,)).fetchone() is not None
     def new_signing_key(s, first, second, why, now=None):
@@ -224,9 +183,6 @@ class More:
         s._staff(first, second)
         if not (why or "").strip(): raise ValueError("say why")
         k = E.new_key(); s.db.execute("delete from el_keys"); s.db.execute("insert into el_keys values(?,?,?)", (E.public(k)["kid"], secretbox.seal(k), _now(now))); s.db.commit(); s.e.dev._fact("dev.sign_in.key_changed", now)
-    def before_closing(s, person, now=None):
-        """What the person sees before their account closes: the apps they get in to with it, so they can add another way in there first."""
-        return [{**x, "hidden_email": s.hides(x["app"], person)} for x in s.e.apps(person, now)]
 
     # ---- the app's own proof
     def prove(s, app, by, mail_from=()):
@@ -283,10 +239,7 @@ class More:
 
     # ---- once a minute, after the first half's own round
     def tick(s, t):
-        s._leavers(t); n = s._send(t)
-        for app, person in s.db.execute("select y.app,y.person from el_yes y left join el_idle i on i.app=y.app and i.person=y.person where y.last<=? and i.app is null", (t - E.LIM["idle_remind_days"] * DAY,)).fetchall():
-            s.db.execute("insert into el_idle values(?,?,?)", (app, person, t)); s.db.commit()
-            if s.e._yes(app, person, t): s.a.emit(person, "ElsewhereUnused", {"lynkid": s.a._lynkid(person), "app": app}, t)
+        n = s._send(t)
         for (app,) in s.db.execute("select distinct app from el_sites where good is not null and good<=?", (t - E.LIM["prove_days"] * DAY,)).fetchall():
             if not s.proved(app, t): s.db.execute("update el_sites set good=null where app=? and good<=?", (app, t - (E.LIM["prove_days"] + E.LIM["prove_grace_days"]) * DAY))
         s.db.execute("delete from el_devices where at<?", (t - DAY,)); s.db.execute("delete from el_guess where at<?", (t - DAY,)); s.db.execute("delete from el_old where until<?", (t,)); s.db.execute("delete from el_fresh where ask not in (select ask from el_asks)"); s.db.commit(); return n

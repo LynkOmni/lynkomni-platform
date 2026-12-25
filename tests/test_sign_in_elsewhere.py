@@ -131,6 +131,52 @@ class Looked(Base):
         app, sec = self.make("dev", "Phone app", kind="device"); self.assertIsNone(sec)
 
 
+class Mine(Base):
+    """The person's side: a picture and a country, a workspace, apps nobody uses, and what stopped apps say (points 1 to 15 and 21)."""
+    WHY = "So your books are there on every device"
+    def app2(self, needs=("name",), wants=(), **k):
+        app = self.e.make_app("dev", "Second", T); sec = self.e.register(app, "dev", [CB], self.WHY, needs, wants, "server", OUT, "fresh", T, **k)["client_secret"]; self.prove(app)
+        for x in ("staff1", "staff2"): self.e.look(app, x, True, now=T)
+        return app, sec
+    def claims(self, r): return E.read(r["id_token"], self.e.keys(T)["keys"])
+    def test_the_picture_shows_only_while_the_yes_stands_and_never_carries_the_number(self):
+        app, sec = self.app2(wants=("picture", "country")); show = ["pic1"]; self.p.images.shown = lambda owner, kind, for_id=None, viewer="anyone": list(show) if (owner, kind) == (self.jo, "avatar") else []
+        c = self.claims(self.swap(self.yes(("picture",), app=app, scope="openid name picture country")["code"][0], T + 1, app, sec)); ref = c["picture"].rsplit("/", 1)[1]; self.assertNotIn("country", c); self.assertNotIn(c["sub"], c["picture"])
+        self.assertEqual(self.e.picture(ref, T + 2), "pic1"); self.assertIsNone(self.e.picture("x", T)); show.clear(); self.assertIsNone(self.e.picture(ref, T + 3)); show.append("pic2"); self.assertEqual(self.e.picture(ref, T + 4), "pic2")
+        self.e.stop(self.jo, app, now=T + 5); self.assertIsNone(self.e.picture(ref, T + 6))
+        again = self.claims(self.swap(self.yes(("picture",), app=app, scope="openid name picture", now=T + 7)["code"][0], T + 8, app, sec))["picture"]; self.assertNotEqual(again, c["picture"])
+    def test_a_workspace_has_a_number_of_its_own_and_ends_when_the_person_leaves(self):
+        app, sec = self.app2(company="Second Ltd", work="either"); org = self.p.idp.register_org(self.jo, "Mama Shop", country="XX")["internal"]; page = self.e.shown(self.jo, self.ask(app, "openid name"), T); self.assertEqual((page["company"], [w["name"] for w in page["workspaces"]]), ("Second Ltd", ["Mama Shop"]))
+        def go(o, t): c = parse_qs(urlsplit(self.e.answer(self.jo, self.tok, self.ask(app, "openid name", t), True, (), t, org=o)).query)["code"][0]; return self.swap(c, t + 1, app, sec)
+        me, shop = self.claims(go(None, T)), go(org, T + 9); c = self.claims(shop); self.assertNotEqual(me["sub"], c["sub"]); self.assertEqual(c["org_name"], "Mama Shop"); self.assertNotIn("org_name", me); self.assertNotIn(org, json.dumps(c)); self.assertEqual(len(self.e.apps(self.jo, T + 10)), 2)
+        with self.assertRaises(PermissionError): go("someone-elses", T + 20)
+        self.p.idp.role_of = lambda person, o: None; self.refused("invalid_token", self.e.userinfo, shop["access_token"], T + 30); self.assertEqual([a["org"] for a in self.e.apps(self.jo, T + 30)], [None])
+        only, _ = self.app2(work="work")
+        with self.assertRaisesRegex(PermissionError, "businesses"): self.e.answer(self.jo, self.tok, self.ask(only, "openid name", T + 40), True, (), T + 40)
+        with self.assertRaises(PermissionError): self.e.answer(self.jo, self.tok, self.ask(now=T + 41), True, (), T + 41, org=org)                                              # this app is only for people
+    def test_an_unused_app_is_told_once_at_six_months_and_ends_after_a_year(self):
+        # 183 days: told once. 365 days: over. Kept: neither. One the person used again counts from that day.
+        self.yes(); kept, _ = self.app2(); self.yes((), app=kept, scope="openid name"); self.e.keep(self.jo, kept); tick = lambda d: self.p.flow.tick("daily", [self.jo], T + d * DAY)
+        said = lambda: len(self.p.c.store.of(self.jo, "ElsewhereUnused")); tick(182); self.assertEqual(said(), 0); tick(183); self.assertEqual(said(), 1); tick(184); self.assertEqual(said(), 1); a = {x["app"]: x for x in self.e.apps(self.jo, T + 184 * DAY)}; self.assertEqual((a[self.app]["unused"], a[self.app]["ends"], a[kept]["ends"]), (True, T + 365 * DAY, None))
+        self.assertEqual(self.p.c.store.of(self.jo, "ElsewhereUnused")[0]["payload"]["ends_at"], T + 365 * DAY); tick(365); self.assertNotIn(self.app, [x["app"] for x in self.e.apps(self.jo, T + 364 * DAY)])
+    def test_the_first_sign_in_to_an_app_is_told_and_the_next_ones_are_not(self):
+        alerts = lambda: [e for e in self.p.c.store.of(self.jo, "SecurityAlertSent") if e["payload"]["kind"] == "new_app_sign_in"]; self.yes(); self.assertEqual(len(alerts()), 1); self.yes(now=T + 60); self.assertEqual(len(alerts()), 1); self.assertNotIn("Book", json.dumps(alerts()))
+    def test_a_stopped_app_is_asked_to_delete_and_its_answer_is_shown(self):
+        self.yes(); sent = []; self.p.developers.web.post = lambda url, h, body, s: (sent.append(body), 200)[1]; self.e.stop(self.jo, self.app, now=T + 5); self.e.tell(T + 6); d = E.read(sent[0].split("=", 1)[1], self.e.keys(T)["keys"])["delete_request"]
+        self.assertEqual([x["state"] for x in self.e.stopped(self.jo, T + 6)], ["asked"]); self.assertEqual([x["state"] for x in self.e.stopped(self.jo, T + 5 + 30 * DAY)], ["no_answer"]); other, sec = self.app2()
+        with self.assertRaises(KeyError): self.e.deleted(other, d, sec, T + 7)
+        self.e.deleted(self.app, d, self.secret, T + 8); self.assertEqual([x["state"] for x in self.e.stopped(self.jo, T + 40 * DAY)], ["deleted"])
+    def test_signed_out_there_keeps_the_yes_and_a_report_never_says_who(self):
+        r = self.swap(self.yes()["code"][0]); self.e.sign_out_there(self.jo, self.app, T + 5); self.refused("invalid_token", self.e.userinfo, r["access_token"], T + 6); self.assertTrue(self.e.shown(self.jo, self.ask(now=T + 7), T + 7)["agreed_before"]); self.assertEqual(self.e.stopped(self.jo, T + 7), [])
+        from core import hub as U
+        with self.assertRaises(ValueError): self.e.report(self.jo, self.app, "because", now=T)
+        self.e.report(self.jo, self.app, list(U.H["reports"])[0], "It wrote to me", T); self.assertNotIn(self.jo, json.dumps([list(map(str, x)) for x in self.a.db.execute("select * from el_reports").fetchall()]))
+    def test_the_page_opens_only_in_the_persons_own_browser(self):
+        own = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1", "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36", "")
+        inside = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148", "Mozilla/5.0 (Linux; Android 15; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0 Mobile Safari/537.36")
+        self.assertEqual([E.inside_app(x) for x in own + inside], [False] * 3 + [True] * 2); self.assertTrue(E.inside_app(own[0], "iframe")); q = self.ask(); self.refused("access_denied", self.e.shown, self.jo, q, T, agent=inside[0]); self.assertTrue(self.e.shown(self.jo, q, T, agent=own[0]))
+
+
 class Stopping(Base):
     def test_stop_ends_it_at_once_and_the_app_is_told_until_it_answers(self):
         r = self.swap(self.yes()["code"][0]); sent = []; answers = [500, 200]; web = self.p.developers.web; web.post = lambda url, h, body, s: (sent.append((url, body)), answers.pop(0))[1]
