@@ -15,6 +15,9 @@ import * as AA from "../src/adareas.js";
 import { AdLent } from "../src/adlent.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
+import { adCredit } from "../src/adcredit.js";
+import type { AdCredit } from "../src/adcredit.js";
+import { adMix } from "../src/admix.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
 const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
 
@@ -116,4 +119,9 @@ test("the one button agrees with the Python reference", () => {
 
 test("a screen without internet holds only what is paid, as the Python reference does", () => {
   for (const [budget, price, steps] of load("ad-lent")) { const q = new AdLent(budget, price); for (const [what, a, res, paid, free, held] of steps) { const got = (q as any)[what](...a); if (what !== "untick") assert.equal(got, res, what); assert.deepEqual([q.paid, q.free, q.held()], [paid, free, held], what); } }
+});
+
+test("the credit rule and all channels together are the same in both languages", () => {
+  for (const [t, c, d, by] of load("ad-credit")) for (const [k, x] of Object.entries(by)) assert.deepEqual(adCredit(t, k as AdCredit, c, d), x);
+  for (const [s, y, m] of load("ad-mix")) assert.deepEqual(adMix(s, y), m);
 });

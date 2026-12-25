@@ -14,6 +14,9 @@ import type { AdKnown, AdPair } from "./adlearn.js";
 import { AdControlPage } from "./adcontrolview.js";
 import { AdInboxPage } from "./adinboxview.js";
 import type { AdTalk } from "./adinboxview.js";
+import { adCreditHtml, adFixHtml, adFixWords, adKindsHtml, adMixHtml } from "./adfixview.js";
+import type { AfxNo, AfxSale } from "./adfixview.js";
+import type { AdCredit } from "./adcredit.js";
 import type { AdMoneyOrder, AdPathRow } from "./adinsight.js";
 import { adRows, adStateNow, adTooDear } from "./admanage.js";
 import type { AdRow, AdStateNow } from "./admanage.js";
@@ -43,7 +46,7 @@ import type { Notice } from "./errorbox.js";
 
 export interface AdoLook extends StudioLook { lang: string; money: (cents: number) => string; language: string; day: (day: number) => string; country: (code: string) => string }
 export interface AdoHost { products?: () => readonly AdGood[]; today: () => number; countries: () => string[]; home: () => string; paid?: () => number; index?: (country: string) => number; online: () => boolean; plan: string; practice: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
-interface AdoCamp { id: string; areas?: AdoAreas; brief?: AdBrief; ticks?: { side: AdSide; off: string[] }[]; name: string; text: string; reach: AdReach; by: Record<string, string[]>; results: Record<string, number>; truth: AdTruth | null; why: string[]; c?: AdCampaign; loss?: number; days?: AdDays; known?: AdKnown; label?: string; most?: number; path?: Record<string, AdPathRow>; whole?: number; pace?: boolean; busy?: [number, number, number][]; more?: Record<string, string[]> }
+interface AdoCamp { id: string; /** what each platform began with, so a corrected ad gets its own part back */ first?: Record<string, number>; areas?: AdoAreas; brief?: AdBrief; ticks?: { side: AdSide; off: string[] }[]; name: string; text: string; reach: AdReach; by: Record<string, string[]>; results: Record<string, number>; truth: AdTruth | null; why: string[]; c?: AdCampaign; loss?: number; days?: AdDays; known?: AdKnown; label?: string; most?: number; path?: Record<string, AdPathRow>; whole?: number; pace?: boolean; busy?: [number, number, number][]; more?: Record<string, string[]> }
 /** Which areas a running advert may use: what its business unticked, the lists before (Undo), what each platform was sent and who still waits. */
 interface AdoAreas { side: AdSide; off: string[]; past: string[][]; sent: Record<string, AdSent>; later: string[]; had: Record<string, number>; gone?: Record<string, number> }
 /** Two campaigns that differ in their words only (services/ad_outside.py test): its last day is fixed, and a person chooses. */
@@ -82,6 +85,7 @@ export class AdOut {
   quick = false; goal = "visits"; where = ""; near = ""; km = ""; adults = false; timed = false; days: number[] = [0, 1, 2, 3, 4]; from = "08:00"; to = "18:00"; first = ""; last = ""; long = "7"; loss = "";
   share = "1"; at = 0; groups: AdoGroup[] = []; show: (typeof ADO_SHOW)[number] = "all"; find = ""; picked: string[] = []; heads = ""; texts = ""; pace = false; busy: [number, number, number][] = []; b1 = ""; b2 = ""; bx = "3"; cal = 0; wave = false; waves: { where: string; after: number }[] = []; wc = ""; wa = "7"; launches: AdoLaunch[] = []; page: "share" | "lift" | "calendar" | "list" | "results" | "inbox" | "control" | "bring" = "list"; span = 7; private doc: OutDoc | null = null; private from_ = 0; private look: AdoLook | null = null;
   money: AdMoneyOrder[] = []; clients: AdoClients | null = null; id = ""; label = ""; most = ""; bring = ""; report: AdRow[] | null = null;
+  fixText = ""; fixHead = ""; credit: AdCredit = "last"; sales: AfxSale[] = []; came = { sale: 0, booking: 0, call: 0 }; weeks: { spent: Record<string, number[]>; sold: number[] } = { spent: {}, sold: [] };
   lists: AdoList[] = []; list = ""; tests: AdoTest[] = []; test = false; other = ""; tdays = "14";
   inbox: AdInboxPage; control: AdControlPage; together: AdTogether; button: AdButtonPage; private seenAt = 0; private runs1: AdButtonPage;
   constructor(private h: AdoHost, private cents: (v: string) => number) {
@@ -197,7 +201,7 @@ export class AdOut {
   }
   private results(L: AdoLook): string {
     const orders: Record<string, [number, number]> = {}; for (const c of this.camps) for (const [k, r] of Object.entries(c.truth?.platforms ?? {})) { const o = (orders[adPlatformOf(k)] ??= [0, 0]); o[0] += r.counted; o[1] += r.claimed; }
-    const r = adResultsHtml(L, { runs: this.camps.map((c) => ({ id: c.id, days: c.days ?? {} })), names: Object.fromEntries(this.camps.map((c) => [c.id, c.name])), today: this.h.today(), span: this.span, orders, platform: (k) => this.name_(k), money: this.money, spent: Object.fromEntries(this.camps.map((c) => [c.id, this.spent(c)])), path: Object.assign({}, ...this.camps.map((c) => c.path ?? {})) as Record<string, AdPathRow> }); this.doc = r.doc;
+    const r = adResultsHtml(L, { runs: this.camps.map((c) => ({ id: c.id, days: c.days ?? {} })), names: Object.fromEntries(this.camps.map((c) => [c.id, c.name])), today: this.h.today(), span: this.span, orders, platform: (k) => this.name_(k), money: this.money, spent: Object.fromEntries(this.camps.map((c) => [c.id, this.spent(c)])), path: Object.assign({}, ...this.camps.map((c) => c.path ?? {})) as Record<string, AdPathRow>, extra: `${adKindsHtml(L, this.came)}${adCreditHtml(L, this.credit, this.sales, (k) => this.camps.find((c) => c.id === k)?.name ?? k)}${adMixHtml(L, this.weeks.spent, this.weeks.sold, (k) => this.name_(k))}` }); this.doc = r.doc;
     return `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p><h2>${L.esc(L.t("adp_o_results"))}</h2>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${r.html}`;
   }
   /** The ad as this place would draw it: a line on a receipt, a wide picture on a screen, a card elsewhere; an outside platform in the shape of its format. */
@@ -321,7 +325,19 @@ export class AdOut {
       ${over ? "" : c.why.map((w) => `${noticeHtml(t, { level: "info", text: t(ADO_REST[w]!) })}${w === "security" || w === "link" ? "" : `<p class="sv-btns"><button type="button" class="${L.btn.secondary}" data-act="adp:o_anyway:${w}">${esc(t(w === "paused" ? "adp_resume" : "adp_anyway"))}</button></p>`}`).join("")}${c.c ? `<ul class="sv-rows">${this.facts(L, c.c)}${(c.busy ?? []).map(([a, b, x]) => `<li><span class="sv-main"><span class="sv-nm">${esc(t("adp_pl_busy"))}</span></span><span>${esc(`${L.day(a)} – ${L.day(b)} · × ${num(x)}`)}</span></li>`).join("")}${c.loss ? `<li><span class="sv-main"><span class="sv-nm">${esc(t("adp_loss"))}</span></span><span>${esc(L.money(c.loss))}</span></li>` : ""}</ul>` : ""}
       ${late.length ? noticeHtml(t, { level: "warning", text: t("adp_o_wait", { name: late.join(", ") }) }) : ""}
       <ul class="sv-rows">${rows.map(([k, x]) => `<li><span class="sv-main"><span class="sv-nm" data-names="off">${esc(this.name_(k))}${(c.c?.groups.length ?? 1) > 1 ? ` · ${esc(t("adp_group", { n: num(Number(k.split(".")[1] ?? 1)) }))}` : ""}</span><span class="sv-sub">${esc(t(c.why.length && x.state === "confirmed" ? "adp_o_rests" : ADO_STATE[x.state]!))} · ${esc(L.money(x.spent))}${x.state === "stopped" ? "" : ` / ${esc(L.money(Math.max(x.has, x.asked ?? 0)))}`}</span><span class="sv-sub">${esc([...new Set((c.by[k] ?? []).map((f) => t(ADO_FAM[adFormatRow(f).family]!)))].join(", "))}</span></span><span class="ad-num"><strong>${num(c.results[k] ?? 0)}</strong> ${esc(t("adp_o_results"))}</span></li>`).join("")}</ul>
-      ${this.areasHtml(L, c)}${tr ? `<p><strong>${esc(t("adp_o_truth", { n: num(tr.orders), m: num(tr.claimed) }))}</strong></p>` : ""}${this.control.campaignHtml(L, c.id, !c.reach.stopping)}${over ? "" : `<p class="sv-btns">${c.reach.stopping ? "" : `${c.why.includes("paused") ? "" : this.btn(L, "o_pause", "adp_pause")}${c.c ? this.btn(L, "o_copy", "adp_copy") : ""}<button type="button" class="${L.btn.secondary}" data-act="adp:o_stop">${esc(t("adp_o_stop"))}</button>`}</p>`}`;
+      ${over || c.reach.stopping ? "" : adFixHtml(L, this.no(c), this.fixText, this.fixHead)}${this.areasHtml(L, c)}${tr ? `<p><strong>${esc(t("adp_o_truth", { n: num(tr.orders), m: num(tr.claimed) }))}</strong></p>` : ""}${this.control.campaignHtml(L, c.id, !c.reach.stopping)}${over ? "" : `<p class="sv-btns">${c.reach.stopping ? "" : `${c.why.includes("paused") ? "" : this.btn(L, "o_pause", "adp_pause")}${c.c ? this.btn(L, "o_copy", "adp_copy") : ""}<button type="button" class="${L.btn.secondary}" data-act="adp:o_stop">${esc(t("adp_o_stop"))}</button>`}</p>`}`;
+  }
+  /** The platforms that refused this ad; LynkOmni's own places go through the staff look instead. */
+  private no(c: AdoCamp): AfxNo[] { return Object.entries(c.reach.p).filter(([k, x]) => x.state === "failed" && !c.reach.off.has(k) && adPlatformOf(k) !== "lynkomni").map(([k, x]) => ({ key: k, name: this.name_(k), why: x.why, closed: x.why === "blocked" })); }
+  /** The corrected ad to every platform that refused it, each with the part it began with; the budget never grows (services/ad_outside.py fix). */
+  private fix(c: AdoCamp, t: AdoLook["t"]): void {
+    const text = this.fixText.trim(), head = this.fixHead.trim() || text, no = this.no(c).filter((x) => !x.closed); if (!no.length) return;
+    if (!text) { this.wrong = [{ field: "adoFixText", text: t("adp_e_words") }]; return; }
+    if (text === c.text && head === (c.brief?.words["headline"]?.[0] ?? c.text) && no.some((x) => adFixWords(x.why))) { this.wrong = [{ field: "adoFixText", text: t("adp_fx_same") }]; return; }
+    for (const [code, what] of adBrandWrong(this.control.brand, [text, head], "", [], 0, {})) this.wrong.push({ field: "adoFixText", text: t(code === "must" ? "adp_e_must" : "adp_e_never", { n: what }) }); if (this.wrong.length) return;
+    const b: AdBrief = { ...(c.brief ?? { files: [], products: [] }), words: { ...c.brief?.words, text: [text], headline: [head], description: [text], long_headline: [head] } }, parts: Record<string, number> = {}, even = adSplit(this.whole(c), Object.fromEntries(Object.keys(c.by).map((k) => [k, 1])));
+    for (const { key: k } of no) { c.reach.back(k); if (c.reach.p[k]!.has) continue; c.reach.off.add(k); parts[k] = c.first?.[k] ?? even[k]!; }
+    if (Object.keys(parts).length) c.reach.join(parts); c.text = text; c.brief = b; this.h.log("adreach.fixed", { campaign: c.id, platforms: no.map((x) => x.key).sort() }); this.msg = { level: "success", text: t("adp_o_sent") }; this.turn(c);
   }
   private dayName(L: AdoLook, d: number): string { return new Intl.DateTimeFormat(L.locale, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + d))); }
   private facts(L: AdoLook, c: AdCampaign): string {
@@ -370,6 +386,8 @@ export class AdOut {
     if (w.startsWith("o_s_")) { this.together.input(w, v); return "typed"; }
     if (w === "o_list") { this.list = v; const l = this.lists.find((x) => x.id === v); if (l) this.chosen = [l.platform]; return "redraw"; }
     if (w === "o_join") { this.join(v); return "redraw"; }
+    if (w === "o_credit") { this.credit = v as AdCredit; this.h.log("adcredit.rule", { rule: v }); return "redraw"; }
+    if (w === "o_fx_text") { this.fixText = v; return "typed"; } if (w === "o_fx_head") { this.fixHead = v; return "typed"; }
     if (w === "o_name") this.name = v; else if (w === "o_text") this.text = v; else if (w === "o_head") this.head = v; else if (w === "o_total") this.total = v; else if (w === "o_other") this.other = v; else if (w === "o_tdays") this.tdays = v; else if (w === "o_goal") this.goal = v; else if (w === "o_share") this.share = v; else if (w === "o_find") { this.find = v; return "redraw"; } else if (w === "o_near") this.near = v; else if (w === "o_km") this.km = v;
     else if (w === "o_from") this.from = v; else if (w === "o_to") this.to = v; else if (w === "o_first") this.first = v; else if (w === "o_last") this.last = v; else if (w === "o_long") this.long = v; else if (w === "o_loss") this.loss = v; else if (w === "o_most") this.most = v; else if (w === "o_label") this.label = v; else if (w === "o_heads") this.heads = v; else if (w === "o_texts") this.texts = v; else if (w === "o_b1") this.b1 = v; else if (w === "o_b2") this.b2 = v; else if (w === "o_bx") this.bx = v; else if (w === "o_wc") this.wc = v; else if (w === "o_wa") this.wa = v; else if (w === "o_bring") this.bring = v; else if (w === "o_where") this.where = v;
     if (typeof document !== "undefined" && this.form && this.look) {                                 // the three estimates and the ticks follow the typing
@@ -428,7 +446,7 @@ export class AdOut {
     if (w === "o_group") { if (v === "new") { this.groups[this.at] = this.held(); this.groups.push(this.held()); this.turnTo(this.groups.length - 1); } else if (v === "drop") { this.groups.splice(this.at, 1); this.turnTo(Math.max(0, this.at - 1), false); } else this.turnTo(Number(v)); return true; }
     if (w === "o_copy" && c?.c) { this.copy(c); return true; }
     if (w === "o_back") { if (this.form) this.form = false; else this.open = ""; return true; }
-    if (w === "o_open") { this.open = v; return true; }
+    if (w === "o_open") { this.open = v; const o = this.camps.find((x) => x.id === v); this.fixText = o?.text ?? ""; this.fixHead = o?.brief?.words["headline"]?.[0] ?? this.fixText; return true; }
     if (w === "o_b_join") { this.join(v); return true; }
     if (w === "o_b_open" || w === "o_b_how" || w === "o_b_look" || (this.form && w.startsWith("o_b_"))) return (this.form ? this.button : this.runs1).act(w, v, t);
     if (w === "o_check") {
@@ -472,7 +490,7 @@ export class AdOut {
       const short = room_.findIndex((x, n) => x < Math.min(cut[n as 0 | 1]!, least_(n))); if (short >= 0) { this.keep(); this.msg = { level: "error", text: t("adp_e_ceiling", { n: money(room_.reduce((a, b) => a + b, 0)) }), how: t("adp_o_kept") }; return true; }
       const make = (n: number): AdoCamp => {
         const sum = cut[n as 0 | 1]!, whole_ = plan?.cents ?? this.within(adShares(sum, m.groups)), out = room_[n]!, first = out < sum ? adSplit(out, whole_) : whole_, by: Record<string, string[]> = Object.fromEntries(Object.keys(first).map((k) => [k, (plan && k !== "lynkomni" ? plan.sent[k]!.formats : m.groups[Number(k.split(".")[1] ?? 1) - 1]!.formats.filter((f) => adFormatRow(f).platform === adPlatformOf(k)))])), name = `${m.name.trim()}${two ? ` ${"AB"[n]!}` : ""}`;
-        return { id: `out${++this.n + 1}`, name, text: (n ? this.other : this.text).trim(), by, reach: new AdReach(out, first), results: {}, truth: null, why: [], c: { ...m, name, total: sum }, known, whole: sum, brief: this.brief(), ticks: this.quick ? [this.button.held()] : this.groups.map((g) => ({ side: g.side ?? "all", off: [...(g.off ?? [])] })), ...(plan ? { areas: { ...this.button.held(), past: [], sent: plan.sent, later: plan.later, had: {} } } : {}), ...(this.quick ? {} : { more: this.more(), ...(this.pace ? { pace: true, busy: this.busy } : {}) }), ...(this.loss.trim() && !this.quick ? { loss: this.cents(this.loss) } : {}), ...(this.most.trim() && !this.quick ? { most: this.cents(this.most) } : {}), ...(this.label.trim() && !this.quick ? { label: this.label.trim() } : {}) };
+        return { id: `out${++this.n + 1}`, name, text: (n ? this.other : this.text).trim(), by, first, reach: new AdReach(out, first), results: {}, truth: null, why: [], c: { ...m, name, total: sum }, known, whole: sum, brief: this.brief(), ticks: this.quick ? [this.button.held()] : this.groups.map((g) => ({ side: g.side ?? "all", off: [...(g.off ?? [])] })), ...(plan ? { areas: { ...this.button.held(), past: [], sent: plan.sent, later: plan.later, had: {} } } : {}), ...(this.quick ? {} : { more: this.more(), ...(this.pace ? { pace: true, busy: this.busy } : {}) }), ...(this.loss.trim() && !this.quick ? { loss: this.cents(this.loss) } : {}), ...(this.most.trim() && !this.quick ? { most: this.cents(this.most) } : {}), ...(this.label.trim() && !this.quick ? { label: this.label.trim() } : {}) };
       };
       const made = two ? [make(0), make(1)] : [make(0)], one = made[0]!; if (plan) for (const [k, n] of Object.entries(this.button.most())) one.reach.most(k, n);
       const busy_ = this.pace ? this.busy : null;
@@ -494,6 +512,7 @@ export class AdOut {
       const [id, n] = v.split("."), x = this.tests.find((y) => y.id === id); if (!x || x.chosen || this.says(x).verdict === "running") return true;
       const lose = this.camps.find((y) => y.id === x.arms[n === "0" ? 1 : 0])!; x.chosen = true; if (!lose.reach.stopping) { lose.reach.stop(); this.h.log("adreach.stopping", { campaign: lose.id }); this.turn(lose); } this.h.log("adtest.chosen", { test: x.id, side: n === "0" ? "a" : "b" }); this.msg = { level: "success", text: t("adp_ok_kept") }; return true;
     }
+    if (w === "o_fx_go" && c) { this.fix(c, t); return true; }
     if (w === "o_pause" && c) { this.rest(c, true); this.control.keep("me", "pause", c.id, 0, 1); return true; }
     if (w === "o_many") { for (const x of this.shown().filter((y) => this.picked.includes(y.id))) { if (v === "stop") { if (!x.reach.stopping) { x.reach.stop(); this.h.log("adreach.stopping", { campaign: x.id }); this.turn(x); } } else this.rest(x, v === "pause"); } this.picked = []; this.msg = { level: "success", text: t("adp_ok_kept") }; return true; }
     if (w === "o_anyway" && c && v !== "security") { if (v === "paused") this.control.keep("me", "pause", c.id, 1, 0); c.why = c.why.filter((x) => x !== v); if (!c.why.length) c.reach.rest(false); this.h.log("adreach.awake", { campaign: c.id, why: v }); this.turn(c); return true; }
@@ -539,6 +558,11 @@ export class AdOut {
     o.clients = { at: "", own: o, list: [other("luna", "Cafe Luna", "manager"), other("mira", "Hotel Mira", "")] }; for (const c of o.clients.list) c.out.clients = o.clients;
     o.camps[0]!.path = { meta: { seen: 41_200, clicks: 610 }, google: { seen: 9_800, clicks: 402 }, tiktok: { seen: null, clicks: null } };
     o.money = orders.filter((x) => x.by).map((x, i): AdMoneyOrder => ({ by: "out0", state: x.state, value: 2_500, goods: i === 5 || i === 20 ? null : 1_150, delivery: 200, fees: 75, tax: 0, first: i % 3 !== 0 }));
+    const no = new AdReach(9_000, { meta: 3_000, google: 3_000, tiktok: 3_000 }), again = second || words; no.ask(); no.answer("meta", true); no.answer("google", false, "landing_page"); no.answer("tiktok", false, "price_words"); no.ask(); no.answer("meta", true); no.spent("meta", 640);      // one that two platforms refused, each for its own reason
+    o.camps.push({ id: "no0", name: `${again} 2`, text: again, first: { meta: 3_000, google: 3_000, tiktok: 3_000 }, reach: no, by: { meta: ["meta_feed"], google: ["google_search"], tiktok: ["tiktok_feed"] }, results: { meta: 5 }, truth: null, why: [], days: run({ meta: [640, 5] }, 3), brief: { files: [{ w: 1080, h: 1080 }], words: { text: [again], headline: [[...again].slice(0, 14).join("").trim()], description: [again] }, products: [] }, c: { name: `${again} 2`, goal: "visits", total: 9_000, start: h.today() - 2, end: h.today() + 12, groups: [{ formats: ["meta_feed", "google_search", "tiktok_feed"], weight: 1, hours: [], who: { countries: [h.home()] } }] } });
+    o.came = { sale: 40, booking: 12, call: 30 }; o.sales = [{ touches: [["out1", h.today() - 160], ["out0", h.today() - 70], ["no0", h.today() - 4]], cents: 240_000, day: h.today() }, { touches: [["out0", h.today() - 40], ["out1", h.today() - 9]], cents: 65_000, day: h.today() - 1 }];
+    let z = 7; const rnd = (n: number): number => (z = (z * 48_271) % 2_147_483_647) % n, wk = (n: number): number[] => Array.from({ length: 104 }, () => rnd(n)), sp = { meta: wk(30_000), google: wk(24_000), tiktok: wk(9_000) };
+    o.weeks = { spent: sp, sold: sp.meta.map((v, i) => 400_000 + Math.round(1.6 * v + 3.1 * sp.google[i]! + 0.1 * sp.tiktok[i]! + 60_000 * Math.sin((2 * Math.PI * i) / 52)) + rnd(48_000)) };
     o.tests = [{ id: "s", arms: ["test0", "test1"], first: h.today() - 14, last: h.today() - 1, chosen: false }]; return o;
   }
 }

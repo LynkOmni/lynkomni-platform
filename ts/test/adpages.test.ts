@@ -14,7 +14,7 @@ const L: AdpLook = { t: T, esc: E, icon: () => "", lang: "en", locale: "en", btn
 const make = (tests = false): { p: ReturnType<typeof sampleAdverts>; log: string[]; act: (a: string) => boolean; net: { on: boolean } } => {
   const log: string[] = [], net = { on: true }, c = { index: 100, blocked: [], allowed: [], on: true };
   const h: AdpHost = { me: "una", org: "acme", at: () => AT, online: () => net.on, home: () => "RW", sample: true, countries: () => ({ RW: c, KE: { ...c, index: 50 }, FR: { ...c, on: false } }), later: (fn: () => void) => fn(), log: (t) => { log.push(t); } };
-  const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); if (!tests && p.outside) { p.outside.tests = []; p.outside.camps = p.outside.camps.filter((c) => !c.id.startsWith("test")); } return { p, log, net, act: (a) => p.act(a, T, money, "en") };
+  const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); if (!tests && p.outside) { p.outside.tests = []; p.outside.camps = p.outside.camps.filter((c) => !/^(test|no)/.test(c.id)); } return { p, log, net, act: (a) => p.act(a, T, money, "en") };
 };
 /** Presses the tick of every area of these platforms. */
 const press = (o: any, act: (a: string) => unknown, ...ks: string[]): void => { for (const a of o.button.areas) if (ks.includes(a.platform)) act(`adp:o_b_tick:${a.id}`); };
@@ -232,4 +232,15 @@ test("the one button: a reason, the smallest useful budget, the most for each pl
   act(`adp:o_open:${c.id}`); act("adp:o_b_tick:receipt_footer"); act("adp:o_b_open:receipts"); assert.match(p.html(L), /adp_b_until\(/); act("adp:o_b_undo"); assert.doesNotMatch(p.html(L), /adp_b_until\(/);
   act("adp:o_back"); act("adp:o_new"); p.input("adp:o_text", "Fresh bread"); p.input("adp:o_goal", "place"); act("adp:o_b_open:search"); assert.match(p.html(L), /adp_b_why_own/);      // by hand: $48.21 for 31 results at Google, $87.62 for 52 at Meta, $44.94 for 21 at TikTok
   (o.button as unknown as { h: { known: () => object } }).h.known = () => ({}); assert.match(p.html(L), /adp_b_why_kind\(adp_fam_search\)/); p.input("adp:o_goal", "apps"); assert.doesNotMatch(p.html(L), /adp_b_why_kind/);      // words suit a visit to a place, not an app
+});
+
+test("a refused ad is corrected once and goes only to those that refused it, inside the same budget", () => {
+  const { p, act, log } = make(true); act("adp:tab:out"); const o = p.outside!, c = o.camps.find((x) => x.id === "no0")!; act("adp:o_open:no0"); const page = p.html(L); assert.match(page, /adp_fx_page/); assert.match(page, /adp_fx_words/); assert.equal(c.reach.p["meta"]!.has, 9_000);
+  act("adp:o_fx_go"); assert.deepEqual(o.wrong.map((x) => x.text), ["adp_fx_same"]); p.input("adp:o_fx_text", " "); act("adp:o_fx_go"); assert.deepEqual(o.wrong.map((x) => x.text), ["adp_e_words"]); assert.equal(c.reach.p["google"]!.state, "failed");
+  p.input("adp:o_fx_text", "New beds"); p.input("adp:o_fx_head", "Beds"); act("adp:o_fx_go"); assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, [x.has, x.state]])), { meta: [3_000, "confirmed"], google: [3_000, "confirmed"], tiktok: [3_000, "confirmed"] });      // $30 each again, $90 together
+  assert.deepEqual([c.text, c.brief!.words["headline"], log.at(-1)], ["New beds", ["Beds"], log.at(-1)]); assert.doesNotMatch(p.html(L), /adp_fx_title/);
+});
+test("the credit follows the rule chosen, calls stand beside the orders, and all channels together never name an unsure one", () => {
+  const { p, act } = make(true); act("adp:tab:out"); act("adp:o_page:results"); const o = p.outside!, page = (): string => p.html(L); assert.match(page(), /adp_kd_calls/); assert.match(page(), /adp_mx_back\(\$/); assert.match(page(), /adp_lf_unsure/);
+  const got = (): string[] => [...page().split("adoCredit")[2]!.split("adp_mx_title")[0]!.matchAll(/<strong>\$([\d.]+)/g)].map((m) => m[1]!); assert.deepEqual(got(), ["2400.00", "650.00"]); p.input("adp:o_credit", "first"); assert.deepEqual(got(), ["2400.00", "650.00"]); p.input("adp:o_credit", "even"); assert.deepEqual(got(), ["1125.00", "1125.00", "800.00"]);
 });
