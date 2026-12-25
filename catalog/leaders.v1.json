@@ -2413,12 +2413,215 @@
    "name": "LynkCCTV",
    "kind": "product",
    "home_section": "9",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Genetec Security Center (Omnicast), first in the world for video management software in Omdia's and Novaira's 2026 rankings (Novaira without China), as Genetec reports them, with Milestone XProtect compared",
+   "sources": [
+    "https://www.genetec.com/products/unified-security/omnicast/editions",
+    "https://www.genetec.com/press-center/press-releases/2026/08/independent-analyst-firms-rank-genetec-as-global-leader-in-video-management-software",
+    "https://www.milestonesys.com/products/software/xprotect-corporate/",
+    "https://doc.milestonesys.com"
+   ],
+   "gaps": [
+    {
+     "id": "failover",
+     "leader": "Recording moves to a spare server when one fails",
+     "lynkomni": "A silent recorder's cameras move to the spare after 30 seconds as far as it has room, and go home only after five steady minutes",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-04)"
+    },
+    {
+     "id": "edge_storage",
+     "leader": "Gaps filled from the camera's own card",
+     "lynkomni": "What the camera kept joins once and in its place; what is still missing is shown, never hidden",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-03)"
+    },
+    {
+     "id": "evidence_lock",
+     "leader": "Evidence lock and protection against deletion",
+     "lynkomni": "A case keeps its own minutes past every keeping time, with a reason and an end; taking the lock off needs a second person",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-05)"
+    },
+    {
+     "id": "sealed_video",
+     "leader": "Digital signatures on video",
+     "lynkomni": "Every piece is sealed onto the one before it, so a changed or missing piece is found, also after older video was deleted in time",
+     "built": true,
+     "where": "ts/src/camlive.ts, core/cctv.py (CTV-05, CTV-06)"
+    },
+    {
+     "id": "custody",
+     "leader": "Export with chain of custody",
+     "lynkomni": "A pack says what is missing inside it, blurs other people by default, and every hand-over is written down",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-06)"
+    },
+    {
+     "id": "rights",
+     "leader": "Rights by time, two-step viewing and full audit",
+     "lynkomni": "Each person sees only their cameras, live or recorded, in their hours, until a day; two people for sensitive places; refused tries are written down too",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-07, CTV-08)"
+    },
+    {
+     "id": "retention",
+     "leader": "Archiving and keeping times",
+     "lynkomni": "The shorter of the owner's choice and the country's limit; a full disk warns first, then takes the oldest that no case holds",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-05)"
+    },
+    {
+     "id": "storage_plan",
+     "leader": "Storage calculator",
+     "lynkomni": "How many days fit is worked from the real cameras, in whole bytes",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-02)"
+    },
+    {
+     "id": "bulk",
+     "leader": "Bulk camera settings",
+     "lynkomni": "Many cameras change together or none does",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-02)"
+    },
+    {
+     "id": "privacy_masks",
+     "leader": "Privacy masking",
+     "lynkomni": "What is under a mask is never detected or searchable, and taking a mask away needs a manager and a reason; never a camera in a toilet or a changing room",
+     "built": true,
+     "where": "ts/src/camlive.ts, ts/src/camalarmlive.ts (CTV-01, CTV-15)"
+    },
+    {
+     "id": "health",
+     "leader": "Health monitoring",
+     "lynkomni": "Covered, moved, blurred and lost cameras, weak passwords and old software are listed worst first, with one figure for the site",
+     "built": true,
+     "where": "ts/src/camlive.ts, ts/src/camalarmlive.ts (CTV-12)"
+    },
+    {
+     "id": "perimeter",
+     "leader": "Video analytics: areas, lines, loitering, left objects, crowds",
+     "lynkomni": "One thing going on is one alarm; animals, unsure sights and masked areas raise none; each area says how often it was wrong",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-09, CTV-14)"
+    },
+    {
+     "id": "counting",
+     "leader": "People counting",
+     "lynkomni": "In and out over a line as totals only",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-13)"
+    },
+    {
+     "id": "alarm_manager",
+     "leader": "Alarm manager with escalation",
+     "lynkomni": "Seen is not done; unanswered alarms go from person to person; closing needs what it was and a note",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-10)"
+    },
+    {
+     "id": "threat",
+     "leader": "Threat levels, panic and duress",
+     "lynkomni": "A silent alarm that never shows where it was typed, a panic button that is never refused, and an evacuation only a manager ends",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-11, CTV-20)"
+    },
+    {
+     "id": "plates",
+     "leader": "Plate recognition with watch lists",
+     "lynkomni": "Plates are kept only as one-way codes; a match is Please check until a person looked and stops nobody",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-17)"
+    },
+    {
+     "id": "search",
+     "leader": "Forensic search and following across cameras",
+     "lynkomni": "By kind, colour, place, time or plate, only over cameras the person may see; the next cameras are possibilities, never a claim",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-16)"
+    },
+    {
+     "id": "sales",
+     "leader": "Till sales beside the video",
+     "lynkomni": "Voids, refunds and opened drawers with nobody there are shown; a camera that was not working is said, not blamed",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-18)"
+    },
+    {
+     "id": "ptz",
+     "leader": "Camera movement priorities",
+     "lynkomni": "An alarm, then a manager, then an operator, then a tour; the one refused is told who has it",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-20)"
+    },
+    {
+     "id": "wall",
+     "leader": "Smart Wall",
+     "lynkomni": "The worst open alarm comes to the front by itself for a minute, then the wall's own cameras return",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-20)"
+    },
+    {
+     "id": "federation",
+     "leader": "Federation of sites and outside monitoring",
+     "lynkomni": "Many sites in one list; an outside company sees only what was opened, until a day, and the owner reads every look",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-20)"
+    },
+    {
+     "id": "screens",
+     "leader": "One operator desk, web and mobile apps, dynamic maps",
+     "lynkomni": "The eight LynkCCTV screens, with maps of the site and alarms through LIVE ALERTS",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "cloud",
+     "leader": "Cloud archives and encryption",
+     "lynkomni": "Video encrypted before it leaves the site, with cloud copies by plan, in the cloud part",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "camera_care",
+     "leader": "Camera password and firmware management",
+     "lynkomni": "Passwords and software of cameras changed from LynkCCTV through the on-site box; the problem is listed today",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "camera_drivers",
+     "leader": "Thousands of supported camera models",
+     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site box",
+     "built": false,
+     "build_in": "9"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "CTV-01",
+    "CTV-02",
+    "CTV-03",
+    "CTV-04",
+    "CTV-05",
+    "CTV-06",
+    "CTV-07",
+    "CTV-08",
+    "CTV-09",
+    "CTV-10",
+    "CTV-11",
+    "CTV-12",
+    "CTV-13",
+    "CTV-14",
+    "CTV-15",
+    "CTV-16",
+    "CTV-17",
+    "CTV-18",
+    "CTV-19",
+    "CTV-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkgate",
