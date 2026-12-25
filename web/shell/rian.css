@@ -84,6 +84,8 @@
 .rn-figs { list-style: none; padding: 0; }
 .rn-figs li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding-block: 8px; border-block-start: 1px solid var(--border-subtle); }
 .rn-figs .rn-row, .rn-figs .rn-draft-text { grid-column: 1 / -1; }
+.rn-figs .rn-draft-text { margin-block: 8px; }
+.rn-card { scroll-margin-block: 12px; }
 .rn-draft-text { padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }
 .rn-figs li > span { color: var(--text-secondary); font-size: 14px; grid-column: 1 / -1; }
 .rn-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }

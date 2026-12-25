@@ -17,7 +17,7 @@ export interface RoCtx {
   ready: () => readonly { id: string; q: string; also?: string[]; a: string; source: string }[];
   /** The business's own currency and, where the page has them, its real records; the rest of the one-tap tasks then show sample records. */
   currency?: () => string; locale?: () => string; records?: () => RkRecords;
-  me?: string; role?: string; plan?: RcPlan; trade?: string; canRead?: readonly string[];
+  me?: string; role?: string; plan?: RcPlan; trade?: () => string; canRead?: readonly string[];
 }
 const RO_WAIT = 350, RO_LINES: readonly [string, number, number][] = [["A-1", 6500, 120], ["B-2", 4200, 40]];
 const roWait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
@@ -47,7 +47,7 @@ export class RianDemo {
     const host: RnHost = {
       t: c.t, icon: c.icon, picture: c.picture, number: (p) => { const [w = "0", d = ""] = p.replace("-", "").split("."); return (p.startsWith("-") ? "−" : "") + c.number(Number(w)) + (/[1-9]/.test(d) ? `.${d}` : ""); },
       day: () => c.day, dayText: c.dayText, change: () => { const near = roNear(), top = roLog()?.scrollTop ?? 0; c.redraw(); if (view.screen !== "chat") return; if (near) roToNewest(); else roBack(top); }, me: { id: c.me ?? "me", adult: true, role: c.role ?? "owner", branch: "main", today: 0 }, plan: c.plan ?? "max", lang, langName: c.langName(), country: c.country(),
-      trade: c.trade ?? "shop", canRead: c.canRead ?? ["invoices", "stock", "sales", "message", "bookings", "prices"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
+      get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
       records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
@@ -65,10 +65,10 @@ export class RianDemo {
     return JSON.stringify({ why: "", sum: RO_LINES.map(([name]) => `${at(`${name}: ${price}`)} * ${at(`${name}: ${count}`)}`).join(" + "), unit: "", missing: "" });
   }
   /** alone: a phone gives the chat the whole screen; its sample line then leaves the room to the talk once there is one. */
-  html(alone = false): string { return `${alone && this.view.screen === "chat" && this.view.chat.turns.length ? "" : `<p class="of-sample">${this.c.icon("ui-info")}<span>${esc(this.c.t("rn_sample"))}</span></p>`}<div class="rn-room">${this.view.html()}</div>`; }
+  html(alone = false): string { return `${alone && this.view.screen === "chat" && (this.view.chat.turns.length || this.view.task) ? "" : `<p class="of-sample">${this.c.icon("ui-info")}<span>${esc(this.c.t("rn_sample"))}</span></p>`}<div class="rn-room">${this.view.html()}</div>`; }
   act(a: string): boolean {
     const top = roLog()?.scrollTop ?? 0, was = this.view.screen; if (!a.startsWith("rn:") || !this.view.act(a)) return false;
-    requestAnimationFrame(() => { if (/^rn:(send|say|again|bigger|ai|open|pick|into|ask:wrong)\b/.test(a)) roToNewest(); else if (this.view.screen === was) roBack(top); }); return true;
+    requestAnimationFrame(() => { if (/^rn:(send|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong)\b/.test(a)) roToNewest(); else if (this.view.screen === was) roBack(top); }); return true;
   }
   /** True when the page should draw again. */
   input(name: string, value: string): boolean { return name.startsWith("rn:") && this.view.input(name, value); }
