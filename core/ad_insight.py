@@ -3,6 +3,8 @@ and the way from seen to ordered. Python reference; ts/src/adinsight.ts must agr
 nothing is guessed: an order without costs is counted and said, never taken as profit."""
 from fractions import Fraction as Fr
 
+from core.ad_results import FEW
+
 COSTS = ("goods", "delivery", "fees", "tax")
 
 
@@ -52,6 +54,15 @@ def path(rows):
     and the platforms that say nothing."""
     seen = sum(r["seen"] for r in rows.values() if r.get("seen") is not None); clicks = sum(r["clicks"] for r in rows.values() if r.get("clicks") is not None)
     return seen, clicks, sorted(p for p, r in rows.items() if r.get("seen") is None or r.get("clicks") is None)
+
+
+def customers(orders):
+    """Orders from ads by new customers and by those who bought here before: [new, before, not known], or None while one of the two groups has 1
+    to 4 people, because so few could be guessed. orders: [{by, state, first}], first: True, False or None where the shop's records do not say."""
+    n = [0, 0, 0]
+    for o in orders:
+        if o["by"] and o["state"] == "confirmed": n[2 if o.get("first") is None else 0 if o["first"] else 1] += 1
+    return None if any(0 < x < FEW for x in n[:2]) else n
 
 
 def of_ten_thousand(part, whole):

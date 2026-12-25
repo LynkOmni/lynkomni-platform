@@ -481,5 +481,8 @@
  "adp_b_why_own": "Good for your goal: a result cost you least here",
  "adp_b_until": "Screens without internet may show it until {n}.",
  "adp_b_unspent": "{n} stays unspent, because every place is at its most.",
- "adp_w_link": "Resting: the link now opens another page. LynkOmni looks at it first."
+ "adp_w_link": "Resting: the link now opens another page. LynkOmni looks at it first.",
+ "adp_n_title": "Who ordered",
+ "adp_n_new": "New customers",
+ "adp_n_old": "Bought here before"
 }

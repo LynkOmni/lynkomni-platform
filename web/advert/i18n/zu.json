@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "Kulungele inhloso yakho: umphumela owodwa ubize kancane kakhulu lapha",
   "adp_b_until": "Izikrini ezingenayo i-inthanethi zingasibonisa kuze kube ngu-{n}.",
   "adp_b_unspent": "U-{n} ngeke asetshenziswe, ngoba indawo ngayinye isifike emkhawulweni wayo.",
-  "adp_w_link": "Kuphumule: isixhumanisi manje sivula elinye ikhasi. I-LynkOmni iyalibuka kuqala."
+  "adp_w_link": "Kuphumule: isixhumanisi manje sivula elinye ikhasi. I-LynkOmni iyalibuka kuqala.",
+  "adp_n_title": "Ubani o-odile",
+  "adp_n_new": "Amakhasimende amasha",
+  "adp_n_old": "Bake bathenga ngaphambili"
  }
 }

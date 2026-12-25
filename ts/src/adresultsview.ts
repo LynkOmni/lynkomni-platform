@@ -1,7 +1,7 @@
 /** The result page of LynkAds (build section 12): every campaign by platform, by campaign and by day, for a period beside the one before it,
  *  and the orders that really came beside what each platform says. Drawn only here, on ts/src/adresults.ts; print, PDF, Word, Excel and CSV
  *  come from the same figures. Words adp_. */
-import { adBestLeft, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "./adinsight.js";
+import { AD_FEW, adBestLeft, adCustomers, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "./adinsight.js";
 import type { AdMoneyOrder, AdPathRow } from "./adinsight.js";
 import { adResultTable, adResultTotal } from "./adresults.js";
 import type { AdResultRow, AdRun } from "./adresults.js";
@@ -22,6 +22,9 @@ export function adResultsHtml(L: AdrLook, d: AdrData): { html: string; doc: OutD
   const parts: [string, ReturnType<typeof table>][] = [["adp_r_by_platform", table("adp_where", adResultTable(d.runs, "platform", a, b), (k) => d.platform(String(k)))], ["adp_r_orders", { head: [t("adp_where"), t("adp_r_orders"), t("adp_r_says")], rows: Object.entries(d.orders).map(([k, [n, m]]) => [d.platform(k), num(n), num(m)]), num: [1, 2] }], ["adp_r_by_campaign", table("adp_name", adResultTable(d.runs, "campaign", a, b), (k) => d.names[k] ?? String(k))], ["adp_r_by_day", table("adp_r_day", days, (k) => L.day(Number(k)))]];
   const kept = adLeft(d.money, d.spent), sold = adBestLeft(kept).filter((k) => kept[k]![0] || kept[k]![2]), unknown = sold.reduce((s, k) => s + kept[k]![4], 0);
   if (sold.length) parts.splice(1, 0, ["adp_p_title", { head: [t("adp_name"), t("adp_sales"), t("adp_p_costs"), t("adp_p_title")], rows: sold.map((k) => [d.names[k] ?? k, cell(kept[k]![1]), cell(kept[k]![2]), cell(kept[k]![3])]), num: [1, 2, 3] }]);
+  const who = adCustomers(d.money), some = d.money.some((o) => o.by && o.state === "confirmed" && (o.first ?? null) !== null);
+  if (who && some) parts.push(["adp_n_title", { head: [t("adp_n_title"), t("adp_r_orders")], rows: [[t("adp_n_new"), num(who[0])], [t("adp_n_old"), num(who[1])]], num: [1] }]);
+  const fewHtml = some && !who ? `<h3>${esc(t("adp_n_title"))}</h3><p class="sv-note">${esc(t("adp_few", { n: num(AD_FEW) }))}</p>` : "";
   const plat = (x: number, y: number): Record<string, [number, number]> => Object.fromEntries(adResultTable(d.runs, "platform", x, y).map((r) => [r[0], [r[1], r[2]]])), w = adWhy(plat(2 * a - b - 1, a - 1), plat(a, b)), says = adWhySays(w, was[1]);
   const whyHtml = was[1] || now[1] ? `<h3>${esc(t("adp_y_title"))}</h3>${says.length ? `<ul class="ad-why">${says.map(([k, n]) => `<li>${esc(t(k === "money" ? (n > 0 ? "adp_y_mu" : "adp_y_md") : n > 0 ? "adp_y_pu" : "adp_y_pd", { n: num(Math.abs(n)) }))}</li>`).join("")}</ul>${w.top ? `<p class="sv-note">${esc(t("adp_y_top", { name: d.platform(w.top) }))}</p>` : ""}` : `<p class="sv-note">${esc(t("adp_y_same"))}</p>`}` : "";
   const [seen, clicks, silent] = adPath(d.path), ordered = Object.values(d.orders).reduce((s, x) => s + x[0], 0), share = (x: number, y: number): string => { const v = adOfTenThousand(x, y); return v === null ? "" : new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(v / 10_000); };
@@ -33,6 +36,6 @@ export function adResultsHtml(L: AdrLook, d: AdrData): { html: string; doc: OutD
   const about = `${L.day(a)} – ${L.day(b)}`;
   const doc: OutDoc = { title: t("adp_o_results"), about: [about], lang: L.lang, dir: new Intl.Locale(L.lang === "sr-Latn" ? "sr" : L.lang).maximize().script?.match(/^(Arab|Hebr|Thaa|Syrc)$/) ? "rtl" : "ltr", file: `${t("adp_o_results")}-${about}`, sections: parts.map(([w, x]) => ({ heading: t(w), table: x })) };
   const html = `<div class="sv-chips" role="group" aria-label="${esc(t("adp_dates"))}">${AD_SPANS.map((n) => `<button type="button" class="${L.btn.secondary}" aria-pressed="${n === d.span}" data-act="adp:o_span:${n}">${esc(t("adp_r_last", { n: num(n) }))}</button>`).join("")}</div>
-    <ul class="sv-rows">${line("adp_r_last", now, { n: num(d.span) })}${line("adp_r_before", was, { n: num(d.span) })}</ul>${whyHtml}${pathHtml}${parts.map(draw).join("")}<p class="sv-note">${esc(t("adp_few", { n: 5 }))}</p><h3>${esc(t("adp_f_title"))}</h3><p class="sv-note">${esc(t("adp_f_spent"))}</p><p class="sv-note">${esc(t("adp_f_results"))}</p>${outputsHtml((k) => t(k), esc, "adp:o_out", L.btn.secondary)}`;
+    <ul class="sv-rows">${line("adp_r_last", now, { n: num(d.span) })}${line("adp_r_before", was, { n: num(d.span) })}</ul>${whyHtml}${pathHtml}${fewHtml}${parts.map(draw).join("")}<p class="sv-note">${esc(t("adp_few", { n: 5 }))}</p><h3>${esc(t("adp_f_title"))}</h3><p class="sv-note">${esc(t("adp_f_spent"))}</p><p class="sv-note">${esc(t("adp_f_results"))}</p>${outputsHtml((k) => t(k), esc, "adp:o_out", L.btn.secondary)}`;
   return { html, doc };
 }

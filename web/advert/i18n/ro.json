@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Anunțurile dvs.",
   "adp_new": "Anunț nou",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "Potrivit pentru scopul dvs.: un rezultat a costat cel mai puțin aici",
   "adp_b_until": "Ecranele fără internet o pot arăta până la {n}.",
   "adp_b_unspent": "{n} rămân necheltuiți, pentru că fiecare loc a ajuns la maximul său.",
-  "adp_w_link": "În repaus: linkul deschide acum altă pagină. LynkOmni o verifică mai întâi."
+  "adp_w_link": "În repaus: linkul deschide acum altă pagină. LynkOmni o verifică mai întâi.",
+  "adp_n_title": "Cine a comandat",
+  "adp_n_new": "Clienți noi",
+  "adp_n_old": "Au mai cumpărat înainte"
  }
 }

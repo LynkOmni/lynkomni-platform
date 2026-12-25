@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Iklan Anda",
   "adp_new": "Iklan baru",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "Cocok untuk tujuan Anda: satu hasil paling murah di sini",
   "adp_b_until": "Layar tanpa internet mungkin menampilkannya sampai {n}.",
   "adp_b_unspent": "{n} tidak dipakai, karena setiap tempat sudah mencapai batasnya.",
-  "adp_w_link": "Istirahat: tautan sekarang membuka halaman lain. LynkOmni memeriksanya dulu."
+  "adp_w_link": "Istirahat: tautan sekarang membuka halaman lain. LynkOmni memeriksanya dulu.",
+  "adp_n_title": "Siapa yang memesan",
+  "adp_n_new": "Pelanggan baru",
+  "adp_n_old": "Pernah membeli sebelumnya"
  }
 }

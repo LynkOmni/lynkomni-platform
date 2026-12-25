@@ -396,12 +396,13 @@ class AdOutside:
         return out
 
     # ---- orders and one honest count
-    def order(self, org, order_id, code, state="confirmed", money=None):
+    def order(self, org, order_id, code, state="confirmed", money=None, first=None):
         """A confirmed sale, or its return. code: the ad code of the link the order began from ("" for none). The same order counts once.
-        money: {value, goods, delivery, fees, tax} in US cents, what is not known yet left out; a later call adds to it."""
+        money: {value, goods, delivery, fees, tax} in US cents, what is not known yet left out; a later call adds to it.
+        first: whether the shop's own records say this is this customer's first order here; only that yes or no is kept, never who."""
         if set(money or ()) - {"value", *N.COSTS} or any(not isinstance(v, int) or v < 0 for v in (money or {}).values()): raise ValueError("money")
         was = self.orders.setdefault(org, {}).get(order_id, {})
-        self.orders[org][order_id] = {**was, **(money or {}), "id": order_id, "code": code, "state": state}
+        self.orders[org][order_id] = {**was, **(money or {}), **({} if first is None else {"first": bool(first)}), "id": order_id, "code": code, "state": state}
 
     def truth(self, who, i):
         self._mine(who, i); return self.truth_of(i)
@@ -411,6 +412,8 @@ class AdOutside:
         rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values()]
         return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
 
+    def customers(self, who): return N.customers([{"by": o["code"], "state": o["state"], "first": o.get("first")} for o in self.orders.get(self._org(who), {}).values()])
+
     def results(self, who, a, b):
         """Every campaign of this business from day a to day b, by platform, campaign and day, beside the same length of time before it, and what
         LynkOmni's own books say about orders beside what each platform says."""
@@ -419,6 +422,18 @@ class AdOutside:
         for i in mine:
             for k, r in self.truth_of(i)["platforms"].items(): t = truth.setdefault(K.platform_of(k), [0, 0]); t[0] += r["counted"]; t[1] += r["claimed"]
         return {**{by: T.table(runs, by, a, b) for by in ("platform", "campaign", "day")}, "total": T.total(runs, a, b), "before": T.total(runs, 2 * a - b - 1, a - 1), "orders": truth}
+
+    def report_link(self, who, a, b, days=7, password=None, names=None):
+        """A report for a client or a partner behind a link of LynkFiles that ends by itself: totals by platform from day a to day b, never a
+        campaign's name, a customer or an order. names: the words of its table in the reader's language. Returns (link id, its secret, file id)."""
+        org = self._org(who); shop = self._row(org)["shop"]; self.control._may(who, "budget"); w = {"platform": "Platform", "spent": "Spent (USD)", "results": "Results", "all": "All together", **(names or {})}
+        if not shop: raise ValueError("shop")
+        if b < a: raise ValueError("days")
+        r = self.results(who, a, b); usd = lambda c: f"{c // 100}.{c % 100:02d}"; when = lambda d: time.strftime("%Y-%m-%d", time.gmtime(d * 86400))                       # noqa: E731
+        cell = lambda x: '"' + str(x).lstrip("=+-@\t\r").replace('"', '""') + '"'                                                                                       # noqa: E731 nothing in it can run as a formula
+        rows = [[f"{when(a)} / {when(b)}"], [w["platform"], w["spent"], w["results"]], *([p, usd(c), n] for p, c, n, _ in r["platform"]), [w["all"], usd(r["total"][0]), r["total"][1]]]
+        did = self.p.files.store(shop, who, "other", f"adreport:{uuid7()}", "statement", "\n".join(",".join(map(cell, x)) for x in rows).encode())
+        lid, secret = self.p.files.share(shop, did, who, "view", days, password); self._log("adreach.report_shared", days=days, password=password is not None); return lid, secret, did
 
     def left(self, who):
         """What is left after goods, delivery, fees, tax and the adverts themselves, by campaign, the best first."""

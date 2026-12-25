@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "Inafaa kwa lengo lako: tokeo moja liligharimu kidogo zaidi hapa",
   "adp_b_until": "Skrini zisizo na intaneti zinaweza kulionyesha hadi {n}.",
   "adp_b_unspent": "{n} hazitatumika, kwa sababu kila mahali pamefikia kiwango chake cha juu.",
-  "adp_w_link": "Linapumzika: kiungo sasa kinafungua ukurasa mwingine. LynkOmni huuangalia kwanza."
+  "adp_w_link": "Linapumzika: kiungo sasa kinafungua ukurasa mwingine. LynkOmni huuangalia kwanza.",
+  "adp_n_title": "Nani aliagiza",
+  "adp_n_new": "Wateja wapya",
+  "adp_n_old": "Waliwahi kununua"
  }
 }

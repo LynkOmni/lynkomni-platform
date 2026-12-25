@@ -161,7 +161,8 @@ def manage():
 
 
 def insight():
-    r, out = random.Random(31), {"left": [], "why": [], "path": [], "share": []}; ks = ["meta", "google", "x"]
+    r, out = random.Random(31), {"left": [], "why": [], "path": [], "share": [], "customers": []}; ks = ["meta", "google", "x"]; rc = random.Random(105)
+    for _ in range(40): o = [{"by": rc.choice([*ks, ""]), "state": rc.choice(["confirmed", "confirmed", "returned"]), "first": rc.choice([True, False, None])} for _ in range(rc.randrange(45))]; out["customers"].append([o, N.customers(o)])
     for _ in range(40):
         some = lambda n: None if r.random() < 0.1 else r.randrange(n)  # noqa: E731
         o = [{"by": r.choice([*ks, ""]), "state": r.choice(["confirmed"] * 4 + ["returned"]), "value": some(9000), "goods": some(5000), "delivery": some(500), "fees": some(300), "tax": some(900)} for _ in range(r.randrange(15))]

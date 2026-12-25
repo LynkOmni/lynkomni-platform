@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "E lelei mo lau sini: e pito taugofie se taunuuga iinei",
   "adp_b_until": "O lau e leai se initaneti e mafai ona faʻaalia seia oo i le {n}.",
   "adp_b_unspent": "O le {n} o le a lē faʻaaluina, ona ua oo nofoaga uma i lo latou tapulaʻa.",
-  "adp_w_link": "O loʻo malolo: ua tatala nei e le soʻotaga se isi itulau. E muamua vaʻai iai LynkOmni."
+  "adp_w_link": "O loʻo malolo: ua tatala nei e le soʻotaga se isi itulau. E muamua vaʻai iai LynkOmni.",
+  "adp_n_title": "O ai na okaina",
+  "adp_n_new": "Tagata faʻatau fou",
+  "adp_n_old": "Ua faʻatau muamua"
  }
 }

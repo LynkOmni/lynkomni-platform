@@ -538,7 +538,7 @@ export class AdOut {
     const other = (id: string, name: string, role: "" | "manager"): AdoClients["list"][number] => { const x = new AdOut(h, cents); x.id = id; x.accounts = ["meta"]; if (role) { const r_ = new AdReach(9_000, { meta: 9_000 }); r_.ask(); r_.answer("meta", true); r_.spent("meta", 3_120); x.camps = [{ id: `${id}0`, name: words, text: words, reach: r_, by: { meta: ["meta_feed"] }, results: { meta: 26 }, truth: null, why: [], days: run({ meta: [3_120, 26] }, 6), c: { name: words, goal: "visits", total: 9_000, start: h.today() - 5, end: h.today() + 9, groups: [{ formats: ["meta_feed"], weight: 1, hours: [], who: { countries: [h.home()] } }] } }]; } x.control.team = [{ id: "me", name: "Una", role: role || "reader" }]; return { id, name, role, out: x }; };
     o.clients = { at: "", own: o, list: [other("luna", "Cafe Luna", "manager"), other("mira", "Hotel Mira", "")] }; for (const c of o.clients.list) c.out.clients = o.clients;
     o.camps[0]!.path = { meta: { seen: 41_200, clicks: 610 }, google: { seen: 9_800, clicks: 402 }, tiktok: { seen: null, clicks: null } };
-    o.money = orders.filter((x) => x.by).map((x, i): AdMoneyOrder => ({ by: "out0", state: x.state, value: 2_500, goods: i === 5 || i === 20 ? null : 1_150, delivery: 200, fees: 75, tax: 0 }));
+    o.money = orders.filter((x) => x.by).map((x, i): AdMoneyOrder => ({ by: "out0", state: x.state, value: 2_500, goods: i === 5 || i === 20 ? null : 1_150, delivery: 200, fees: 75, tax: 0, first: i % 3 !== 0 }));
     o.tests = [{ id: "s", arms: ["test0", "test1"], first: h.today() - 14, last: h.today() - 1, chosen: false }]; return o;
   }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "Hợp với mục tiêu của bạn: một kết quả ở đây tốn ít nhất",
   "adp_b_until": "Màn hình không có internet có thể còn hiển thị đến {n}.",
   "adp_b_unspent": "{n} sẽ không được chi, vì mỗi nơi đã đạt mức tối đa của nó.",
-  "adp_w_link": "Đang nghỉ: liên kết nay mở một trang khác. LynkOmni sẽ xem trước."
+  "adp_w_link": "Đang nghỉ: liên kết nay mở một trang khác. LynkOmni sẽ xem trước.",
+  "adp_n_title": "Ai đã đặt hàng",
+  "adp_n_new": "Khách mới",
+  "adp_n_old": "Đã từng mua trước đây"
  }
 }

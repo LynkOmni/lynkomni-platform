@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "Bra för ditt mål: ett resultat kostade minst här",
   "adp_b_until": "Skärmar utan internet kan visa den till {n}.",
   "adp_b_unspent": "{n} används inte, eftersom varje plats har nått sitt högsta belopp.",
-  "adp_w_link": "Vilar: länken öppnar nu en annan sida. LynkOmni tittar på den först."
+  "adp_w_link": "Vilar: länken öppnar nu en annan sida. LynkOmni tittar på den först.",
+  "adp_n_title": "Vem som beställde",
+  "adp_n_new": "Nya kunder",
+  "adp_n_old": "Har köpt förut"
  }
 }

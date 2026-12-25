@@ -1,7 +1,7 @@
 /** Understanding the results of adverts (LynkAds; build section 12): the TypeScript twin of core/ad_insight.py, checked against
  *  contract/vectors/ad-insight.v1.json: what is left after every cost, why one period differs from the one before, and the way from seen to
  *  ordered. Whole US cents; an order without costs is counted and said, never taken as profit. */
-export interface AdMoneyOrder { by: string; state: string; value: number | null; goods: number | null; delivery: number | null; fees: number | null; tax: number | null }
+export interface AdMoneyOrder { by: string; state: string; value: number | null; goods: number | null; delivery: number | null; fees: number | null; tax: number | null; /** the first order of this customer here; not known when left out */ first?: boolean | null }
 /** orders, sales, costs, left, orders with an unknown cost */
 export type AdLeft = [number, number, number, number, number];
 export function adLeft(orders: readonly AdMoneyOrder[], spent: Readonly<Record<string, number>>): Record<string, AdLeft> {
@@ -34,5 +34,12 @@ export function adWhySays(w: AdWhy, before: number): ["money" | "price", number]
 export type AdPathRow = { seen: number | null; clicks: number | null };
 export function adPath(rows: Readonly<Record<string, AdPathRow>>): [number, number, string[]] {
   const all = Object.entries(rows); return [all.reduce((s, [, r]) => s + (r.seen ?? 0), 0), all.reduce((s, [, r]) => s + (r.clicks ?? 0), 0), all.filter(([, r]) => r.seen === null || r.clicks === null).map(([p]) => p).sort()];
+}
+/** Groups of fewer people than this are never shown. */
+export const AD_FEW = 5;
+/** Orders from ads: [new customers, bought here before, not known]; null while one of the two groups is too small to show. */
+export function adCustomers(orders: readonly Pick<AdMoneyOrder, "by" | "state" | "first">[]): [number, number, number] | null {
+  const n: [number, number, number] = [0, 0, 0]; for (const o of orders) if (o.by && o.state === "confirmed") n[(o.first ?? null) === null ? 2 : o.first ? 0 : 1]++;
+  return n.slice(0, 2).some((x) => x > 0 && x < AD_FEW) ? null : n;
 }
 export const adOfTenThousand = (part: number, whole: number): number | null => (whole <= 0 ? null : Math.floor((20_000 * part + whole) / (2 * whole)));

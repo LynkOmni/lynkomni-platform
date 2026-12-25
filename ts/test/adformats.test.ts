@@ -9,7 +9,7 @@ import { adAhead, adBase, adBusyWrong, adClashes, adDayShares, adFirstOf, adGran
 import { adBrandWords, adBrandWrong, adHost, adStep, adWaveMoney, adWavesWrong, adWent } from "../src/adworld.js";
 import { adLifted, adLuck, adSpread4 } from "../src/adlift.js";
 import { adOwed, adShareBills, adShareWrong } from "../src/adshare.js";
-import { adBestLeft, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "../src/adinsight.js";
+import { adBestLeft, adCustomers, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "../src/adinsight.js";
 import { adInboxOrder } from "../src/adinboxview.js";
 import * as AA from "../src/adareas.js";
 import { AdLent } from "../src/adlent.js";
@@ -73,7 +73,7 @@ test("why it does not show, the price of a result and pasted rows agree with the
 });
 
 test("what is left, why it changed and the way to an order agree with the Python reference", () => {
-  const v = load("ad-insight"); for (const [o, s, x, b] of v.left) { assert.deepEqual(adLeft(o, s), x); assert.deepEqual(adBestLeft(x), b); }
+  const v = load("ad-insight"); for (const [o, n] of v.customers) assert.deepEqual(adCustomers(o), n); for (const [o, s, x, b] of v.left) { assert.deepEqual(adLeft(o, s), x); assert.deepEqual(adBestLeft(x), b); }
   for (const [a, b, w, n, says] of v.why) { assert.deepEqual(adWhy(a, b), w); assert.deepEqual(adWhySays(w, n), says); } for (const [p, out] of v.path) assert.deepEqual(adPath(p), out); for (const [[a, b], out] of v.share) assert.equal(adOfTenThousand(a, b), out);
 });
 

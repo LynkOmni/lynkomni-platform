@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
+ "source_sha256": "e642a81748eb6793c6718bd13c21da6836f62473d287ae5b49761eb69101bba9",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -488,6 +488,9 @@
   "adp_b_why_own": "Bon pour votre objectif : un résultat y a coûté le moins",
   "adp_b_until": "Les écrans sans internet peuvent la montrer jusqu’au {n}.",
   "adp_b_unspent": "{n} ne seront pas dépensés, car chaque endroit a atteint son maximum.",
-  "adp_w_link": "En pause : le lien ouvre maintenant une autre page. LynkOmni la regarde d’abord."
+  "adp_w_link": "En pause : le lien ouvre maintenant une autre page. LynkOmni la regarde d’abord.",
+  "adp_n_title": "Qui a commandé",
+  "adp_n_new": "Nouveaux clients",
+  "adp_n_old": "Avaient déjà acheté"
  }
 }

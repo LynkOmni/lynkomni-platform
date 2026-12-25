@@ -18,6 +18,12 @@ OFF = ("cancelled", "refused", "lapsed", "payment_failed", "returned", "failed")
 def _day(now): return int(now) // DAY
 
 
+def _first(orders, o):
+    """Is this the buyer's first order in this shop? None where the order does not say who and where."""
+    if not o.get("buyer") or not o.get("merchant") or o.get("at") is None: return None
+    return not any(z["buyer"] == o["buyer"] and z["merchant"] == o["merchant"] and z["at"] < o["at"] and z.get("placed_at") and z["step"] not in OFF for z in orders.values() if z is not o and "buyer" in z)
+
+
 def _site(address):
     """The site and the page of an address: what follows "?" or "#" may change with every visit."""
     if not address: return ""
@@ -247,8 +253,8 @@ class AdAutomations:
             elif to == "received" or (to == "placed" and o.get("pay") == "online"): state = "confirmed"
             else: return None
             if x.orders.get(w[0], {}).get(k, {}).get("state") == state: return None
-            x.order(w[0], k, w[1], state)
-            return {"order": k, "state": state, "why": "LynkOmni's own books say this order is " + ("paid" if state == "confirmed" else "off") + ", so the advert's count follows"}
+            x.order(w[0], k, w[1], state, first=_first(p.market.orders, o))
+            return {"order": k, "state": state, "why": "LynkOmni's own books say this order is " + ("paid" if state == "confirmed" else "off") + ", so the ad's count follows"}
 
         def settings(f, shop, pl, now):
             out = [{"campaign": i, "platform": k, **d} for i, c in self.running(shop) for k, d in c["diff"].items() if self._once("diff", i, k, d["there"], _day(now))]

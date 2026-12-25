@@ -48,6 +48,17 @@ class World(unittest.TestCase):
         there = ["https://bakery.example/a"]; self.a.lands = lambda link: there[0]; self.tick(); there[0] = "https://bakery.example/b"; self.tick(at=T0 + 3600); self.assertEqual(self.why(), ["link"])
         self.assertEqual(self.x.link_look("nia", self.i, True), ""); self.tick(at=T0 + 7200); self.assertEqual(self.why(), []); self.assertEqual(self.x.link_look("nia", self.i, True), "nothing")
 
+    def test_new_customers_apart_from_old_ones_and_never_a_small_group(self):
+        m = self.p.market.orders
+        def buys(n, who, at): m[n] = {"pay": "cash", "buyer": who, "merchant": "m1", "at": at, "placed_at": at, "step": "received"}; return m[n]
+        from services.ad_automations import _first
+        for k in range(6): buys(f"old{k}", f"b{k}", 10)
+        for k in range(11): self.x.from_advert("m1", f"o{k}", f"{self.i}.google"); self.assertEqual(_first(m, buys(f"o{k}", f"b{k}", 20)), k >= 6)
+        m["old0"]["step"] = "cancelled"; self.assertTrue(_first(m, m["o0"])); m["old0"]["step"] = "received"; self.assertIsNone(_first(m, {"pay": "cash"}))
+        for k in range(10): self.x.order("m1", f"o{k}", f"{self.i}.google", first=k >= 6)
+        self.assertIsNone(self.x.customers("una")); self.x.order("m1", "o10", f"{self.i}.google", first=True); self.assertEqual(self.x.customers("una"), [5, 6, 0])      # 4 new customers were too few to show
+        self.x.order("m1", "o10", f"{self.i}.google", "returned"); self.assertIsNone(self.x.customers("una"))
+
     def test_sold_out_and_back(self):
         l = self.item(); self.tick(); self.assertEqual(self.why(), [])
         l["on_hand_milli"] = 0; r = ran(self.tick(at=T0 + 3600), "ads-sold-out"); self.assertEqual((r["rested"], self.why()), ([self.i], ["sold_out"]))
