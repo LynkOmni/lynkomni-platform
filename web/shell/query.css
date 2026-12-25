@@ -17,7 +17,7 @@
 .qv-main { flex: 1; display: grid; min-inline-size: 0; }
 .qv-main span { color: var(--text-secondary); font-size: 14px; }
 .qv-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qv code { font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.qv code { direction: ltr; unicode-bidi: isolate; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
 .qv-lvl { flex: none; padding: 2px 8px; border-radius: var(--radius-pill); font: 600 12px/1.6 var(--font-body); background: var(--bg-subtle); color: var(--text-primary); }
 .qv-lvl.high { background: var(--status-danger-bg); color: var(--status-danger-text); }
 .qv-lvl.medium { background: var(--status-warning-bg); color: var(--status-warning-text); }
@@ -47,6 +47,6 @@
 .qv-who button[aria-pressed="true"] { border-color: var(--brand-ink); color: var(--brand-ink); }
 .qv-fix { display: grid; gap: 8px; padding-block: 16px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
 .qv-fix s { color: var(--text-secondary); }
-.qv-code { margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.qv-code { direction: ltr; text-align: left; margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .qv-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 @container qv (min-width: 760px) { .qv-cols { display: block; columns: 2; column-gap: 16px; } .qv-cols > * { break-inside: avoid; margin-block-end: 16px; } .qv-two { grid-template-columns: 1fr 1fr; } }

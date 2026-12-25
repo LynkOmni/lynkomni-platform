@@ -19,3 +19,8 @@ test("a fix: staff may not, a reason is needed, offline waits, live and undone",
   const v = make(), said = (act: string): string => { v.act(act); return v.note!.text; }, id = /yes:(f\d+)/.exec((v.act("go:approve"), v.draw()))![1]!;
   v.act("who:Keza"); assert.equal(said(`yes:${id}`), W["qy_why_not_allowed"]); v.act("who:Joel"); assert.equal(said(`no:${id}`), W["qy_why_needs_reason"]); assert.equal(said(`yes:${id}`), W["qy_said_yes"]); v.draw(); v.act("line"); assert.equal(said(`live:${id}`), W["qy_why_offline"]); v.act("line"); assert.equal(said(`live:${id}`), W["qy_said_live"]); v.draw(); assert.equal(said(`undo:${id}`), W["qy_said_undone"]); assert.ok(v.draw().includes(W["qy_st_undone"]!));
 });
+
+test("money and page addresses keep their own direction in a right-to-left sentence", () => {
+  const v = make(), h = v.draw(); v.act("go:answers"); assert.ok(v.draw().includes("\u2066/rye\u2069")); v.act("go:links"); assert.match(v.draw(), /\u2066\/old\/rye → /);
+  assert.match(h, /\u2066\$\d+\u2069/); assert.doesNotMatch(h, /[^\u2066]\$\d/);
+});
