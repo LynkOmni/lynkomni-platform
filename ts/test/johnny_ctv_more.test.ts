@@ -99,3 +99,19 @@ test("people are blurred first, and one manager lifts it for ten minutes with a 
   assert.equal(C.clearUntil("m", id), T0 + 600); assert.equal(C.clearUntil("o", id), 0); go(600); assert.equal(C.clearUntil("m", id), 0);        // for the manager only, and over after ten minutes
   assert.equal(C.setBlur(id, false, "", "m").why, "reason_missing"); assert.ok(C.setBlur(id, false, "The yard is empty now", "m").ok); assert.equal(C.log.filter((l) => l.what === "blur_lifted").length, 1);
 });
+
+test("CTV-39: a hundred cameras and their users come over from another system with a check report", async () => {
+  const { LiveMovingIn, mvHome } = await import("../src/cammove.js"), t = T0, C = new LiveCameras([{ id: "o", role: "owner" }, { id: "g", role: "guard" }, { id: "h", role: "guard" }], "k", () => t, "Max"), site = C.addSite({ name: "Depot" }, "o").id!, rec = C.addRecorder({ site, disk: 10 ** 13, room: 98 }, "o").id!;
+  const names: Record<string, string> = {}, M = new LiveMovingIn(C, () => [{ id: "g", name: "Paul Okoro" }, { id: "h", name: "Noa Levi" }], (c) => names[c] ?? "");
+  // 100 rows: number 7 has no address, 13 is in a toilet, 20 names an address outside, 21 repeats the address of 22 before it is read, 50 has a password inside its address
+  const row = (n: number): string => `Camera ${n};${n === 7 ? "" : n === 20 ? "rtsp://8.8.8.8/live" : n === 50 ? "rtsp://admin:hunter2@10.0.1.50:554/s1" : `10.0.1.${n === 22 ? 21 : n}`};${n === 13 ? "Toilet" : n % 2 ? "Public" : "Staff"};secret${n}`;
+  const text = ["Camera Name;IP-Address;Location Type;Password", ...Array.from({ length: 100 }, (_, i) => row(i + 1))].join("\r\n"), r = M.read(text, "cameras", site, rec);
+  assert.deepEqual([r.rows.length, r.good, r.passwords], [100, 96, true]); assert.deepEqual(r.rows.filter((x) => x.problem).map((x) => [x.name, x.problem]), [["Camera 7", "address_missing"], ["Camera 13", "never_here"], ["Camera 20", "not_home"], ["Camera 22", "twice"]]);   // 100 - 4 = 96, and the recorder has room for 98
+  assert.ok(!JSON.stringify(M).includes("hunter2") && !JSON.stringify(M.report).includes("secret")); assert.equal(r.rows[49]!.address, "10.0.1.50");
+  assert.equal(M.join(site, rec, "g", () => undefined).why, "not_allowed"); assert.equal(M.join(site, rec, "o", (c, n) => { names[c] = n; }).added, 96); assert.equal(M.join(site, rec, "o", () => undefined).why, "nothing"); assert.ok(C.cameras.every((c) => c.at.state === "not_recording"));      // none is said to record before its picture came
+  assert.ok(C.arrived(C.cameras[0]!.id, "o").ok); assert.equal(C.cameras[0]!.at.state, "ok"); const again = M.read(text, "cameras", site, rec); assert.equal(again.good, 0); assert.equal(again.rows[0]!.problem, "there_already");
+  const p = M.read("User Name,Cameras,Live View,Playback,Valid Until\nPaul Okoro,Camera 1;Camera 2,yes,no,2024-12-31\nNoa Levi,All,yes,yes,\nSam,All,yes,yes,\nPaul Okoro,All,yes,yes,", "people", site, rec);
+  assert.deepEqual(p.rows.map((x) => [x.who, x.cameras?.length ?? 0, x.problem]), [["g", 2, null], ["h", 96, null], ["", 0, "unknown_person"], ["g", 0, "twice"]]); assert.equal(M.join(site, rec, "o", () => undefined).added, 2);
+  assert.ok(C.can("g", C.cameras[1]!.id, "live")); assert.ok(!C.can("g", C.cameras[5]!.id, "live")); assert.ok(!C.can("g", C.cameras[1]!.id, "recorded")); assert.equal(M.read("Name,Colour\nA,red", "cameras", site, rec).missing, "address");
+  assert.deepEqual(["192.168.1.4", "http://172.16.0.9:80/x", "172.32.0.1", "127.0.0.1", "169.254.169.254", "camera.example.com", "10.0.0.256"].map(mvHome), ["192.168.1.4", "172.16.0.9", null, null, null, null, null]);
+});

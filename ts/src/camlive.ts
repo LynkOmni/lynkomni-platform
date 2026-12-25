@@ -75,6 +75,9 @@ export class LiveCameras {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); const L = ids.map((i) => this.camera(i)); if (!L.length || L.some((c) => !c)) return cmNo("no_camera"); if ((x.kbps !== undefined && !cmOk(x.kbps)) || (x.share_bp !== undefined && (!cmOk(x.share_bp) || x.share_bp > 10_000))) return cmNo("not_whole");
     for (const c of L) { Object.assign(c!, x); this.note("camera_changed", by, c!.id); } return { ok: true };
   }
+  /** Brought in from another system: it records only once its picture came (ts/src/cammove.ts). */
+  waits(camera: string): void { const c = this.camera(camera); if (c) c.at = { state: "not_recording", t: this.now() }; }
+  arrived(camera: string, by: string): CmRes { const c = this.camera(camera); if (!c || c.at.state !== "not_recording") return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.at = { state: "ok", t: this.now() }; this.note("camera_changed", by, camera); return { ok: true }; }
   /** The recorder gave this camera a new password (ts/src/camconnect.ts). */
   strong(camera: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.weak_password = false; this.note("camera_changed", by, camera); return { ok: true }; }
   /** Areas nobody ever sees, live or recorded: a neighbour's window, a screen with PINs. Taking one away needs a manager and a reason. */

@@ -285,6 +285,91 @@
    "same_as_before"
   ]
  },
+ "moving_in": {
+  "rule": "A business that comes from another camera system brings its list of cameras and of who may see them, as it leaves the old system or a spreadsheet. The columns are found by their names. Every row is checked and the report shown before anything is added; good rows can be added while the others wait with their reason. A password in the file is never read, kept or shown: each camera is connected afterwards with its own, and only then records.",
+  "rows_max": 2000,
+  "cameras": {
+   "name": [
+    "name",
+    "camera",
+    "camera name",
+    "display name",
+    "device name",
+    "title"
+   ],
+   "address": [
+    "address",
+    "ip",
+    "ip address",
+    "host",
+    "hostname",
+    "url"
+   ],
+   "place": [
+    "place",
+    "location type",
+    "area type"
+   ]
+  },
+  "people": {
+   "name": [
+    "name",
+    "user",
+    "user name",
+    "username",
+    "full name"
+   ],
+   "cameras": [
+    "cameras",
+    "camera group",
+    "camera",
+    "access to"
+   ],
+   "live": [
+    "live",
+    "live view",
+    "view live"
+   ],
+   "recorded": [
+    "recorded",
+    "playback",
+    "recordings",
+    "view recorded"
+   ],
+   "until": [
+    "until",
+    "valid until",
+    "expires",
+    "end date"
+   ]
+  },
+  "never": [
+   "password",
+   "pass",
+   "pwd",
+   "secret"
+  ],
+  "yes": [
+   "yes",
+   "y",
+   "true",
+   "1",
+   "x"
+  ],
+  "problems": [
+   "name_missing",
+   "address_missing",
+   "not_home",
+   "twice",
+   "there_already",
+   "never_here",
+   "unknown_place",
+   "no_room",
+   "unknown_person",
+   "unknown_camera",
+   "unknown_date"
+  ]
+ },
  "blur": {
   "rule": "The owner may let people be blurred first, on any camera, live and earlier. A manager or the owner lifts it for themself only, with a reason, for a few minutes, and that is written down; nobody else sees more because of it. What LynkCCTV looks for is not weakened by the blur.",
   "clear_s": 600

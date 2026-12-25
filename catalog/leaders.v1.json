@@ -2704,8 +2704,8 @@
      "id": "moving_in",
      "leader": "Migration tools from other systems",
      "lynkomni": "Camera lists, places, users and rights come over with a check report",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/cammove.ts (CTV-39)"
     },
     {
      "id": "site_keys",
@@ -2763,7 +2763,8 @@
     "CTV-26",
     "CTV-27",
     "CTV-28",
-    "CTV-29"
+    "CTV-29",
+    "CTV-39"
    ],
    "status": "building",
    "compared": "2026-12-25"
