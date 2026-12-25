@@ -16,6 +16,9 @@ ALL_LANGS = list(translation.languages()) + ["xx", "xx-rtl"]
 # Every language is still checked once in every run. Without the variable, everything runs here, as before.
 _K, _N = (int(x) for x in os.environ.get("LAYOUT_SHARD", "1/1").split("/"))
 LANGS = [l for i, l in enumerate(ALL_LANGS) if i % _N == _K - 1 or l == "en"]
+# The device screens are compared with no English reference, so each language, English too, is walked by one part only, and each device's
+# dark theme by one part (v0.404.1): before, all 20 parts repeated both, which was about half of their time.
+DEVICE_LANGS = [l for i, l in enumerate(ALL_LANGS) if i % _N == _K - 1]
 FIRST_PART = _K == 1
 FILE = os.path.join(ROOT, "web", "emulators", "dist", "lynkomni-pos-terminal.html")
 PAGE = "file://" + FILE
@@ -536,16 +539,17 @@ class DeviceLayout(unittest.TestCase):
     def test_devices_break_nowhere_in_any_language_or_size(self):
         with sync_playwright() as p:
             b = p.chromium.launch()
-            for emulator, (roots, lang_sel, dark_sel) in DEVICES.items():
+            for at, (emulator, (roots, lang_sel, dark_sel)) in enumerate(DEVICES.items()):
                 for width in (1280, 390):
                     pg = b.new_page(viewport={"width": width, "height": 1000}, reduced_motion="reduce")
                     errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
                     pg.goto("file://" + DEVICE_FILE(emulator)); pg.wait_for_selector("html[data-ready]", state="attached")
-                    for lang in LANGS:
+                    for lang in DEVICE_LANGS:
                         pg.select_option(lang_sel, lang)
                         self.assertEqual(self.walk(pg, emulator, lang, width), {}, f"{emulator}, {lang} at {width}px")
                     self.assertEqual(errors, [], f"{emulator} at {width}px")
                     pg.close()
+                if at % _N != _K - 1: continue                      # the dark theme: once in every run, not in every part
                 pg = b.new_page(viewport={"width": 1500, "height": 1100}, reduced_motion="reduce")
                 pg.goto("file://" + DEVICE_FILE(emulator)); pg.wait_for_selector("html[data-ready]", state="attached")
                 pg.check(dark_sel); pg.evaluate("document.activeElement.blur()")
