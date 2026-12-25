@@ -243,7 +243,7 @@ export class LiveBooking {
     const w = this.when(s, a);
     if (typeof w === "string") return w;
     const [from, to] = w;
-    if (from <= this.now() && !joined) return "past";                             // one made without a network may have begun before it is sent
+    if ((s.way === "nights" ? bkAt(bkDay(a.date!, 1), R.nights.until_min, this.zone(s)) : from) <= this.now() && !joined) return "past";                             // one made without a network may have begun before it is sent
     for (const g of this.guards) { const no = g(s, a, from, to, but); if (no) return no; }
     if (s.per_person !== null) { const had = this.bookings.filter((b) => b.service === s.id && b.session === (a.session ?? null) && b.customer === customer && b.id !== but && this.live(b)).reduce((n, b) => n + b.guests, 0); if (had + a.guests > s.per_person) return "per_person"; }
     if (a.session) {

@@ -1560,6 +1560,48 @@
      "lynkomni": "Thousands of coming bookings join after a check, at their own price, none twice; two houses become one",
      "built": true,
      "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "homes_equal",
+     "leader": "Rebooking help when a host cancels",
+     "lynkomni": "An equal place the same night by a rule anyone can read; the guest pays no more than booked and the extra cost is named",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "hostel_beds",
+     "leader": "Hostel sites sell beds; groups split by hand",
+     "lynkomni": "A bed for everyone or no one, women-only rooms kept, a group in as few rooms as possible",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "long_stays",
+     "leader": "Weekly and monthly discounts; power and water settled outside",
+     "lynkomni": "Weekly and monthly prices, meter readings with pictures on the bill, a sponsor's terms, and an exact refund for leaving early",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "host_shares",
+     "leader": "Co-host payouts and separate host tools for owners' statements",
+     "lynkomni": "Every part of a stay worked out exactly, corrected after a refund, with owners' statements and a manager's hand-over on a day",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "host_safety",
+     "leader": "Safety line and removal after review",
+     "lynkomni": "A camera report hides the listing at once with sealed proof, linked false listings found as one group, unfair refusals heard and judged by a person",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "town_rules",
+     "leader": "Night limits in some cities",
+     "lynkomni": "Night limits by year or any 365 days, and a ban sorted home by home with every coming guest moved or named",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
     }
    ],
    "tasks_target": 20,
@@ -1635,7 +1677,34 @@
     "HTL-26",
     "HTL-27",
     "HTL-28",
-    "HTL-29"
+    "HTL-29",
+    "HOM-01",
+    "HOM-02",
+    "HOM-03",
+    "HOM-04",
+    "HOM-05",
+    "HOM-06",
+    "HOM-07",
+    "HOM-08",
+    "HOM-09",
+    "HOM-10",
+    "HOM-12",
+    "HOM-13",
+    "HOM-14",
+    "HOM-15",
+    "HOM-16",
+    "HOM-17",
+    "HOM-18",
+    "HOM-20",
+    "HOM-21",
+    "HOM-22",
+    "HOM-23",
+    "HOM-24",
+    "HOM-25",
+    "HOM-26",
+    "HOM-27",
+    "HOM-29",
+    "HOM-30"
    ],
    "status": "building",
    "compared": "2026-12-24"
