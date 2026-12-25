@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "f6d8120f1c28b1c97cd78d00d636adb305bc6fe588c1b98d9a71414f9f514a03",
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže voditi posao, novac i život, sve iz jedne aplikacije, na mreži ili izvan nje. Izrađuje ga CruxOmni Group.",
   "seo_desc_www-about-facts": "Svaka brojka na ovoj stranici dolazi iz naših vlastitih evidencija. Ovu stranicu smijete citirati.",
@@ -338,7 +338,7 @@
   "ws_ck_kind_your_choice_about": "Oni pamte izbore koje ste napravili, da ih ne morate ponovo raditi na ovom uređaju. Očisti moje postavke ih uklanja.",
   "ws_ck_lead": "LynkOmni nikoga ne prati, pa nema trake s kolačićima. Ovdje je sve što LynkOmni čuva na vašem uređaju, i zašto.",
   "ws_ck_map": "Vaše boje karte, udaljenosti i odabir glasa",
-  "ws_ck_map_areas": "Područja karte spremljena za rad bez interneta",
+  "ws_ck_map_areas": "Područja na karti koja ste nacrtali ili spremili za rad bez interneta",
   "ws_ck_map_mine": "Vaša mjesta i popisi na karti",
   "ws_ck_menu_pins": "Koje ste stavke prikvačili u dugim izbornicima",
   "ws_ck_menu_recent": "Prikazuju li izbornici što ste nedavno otvarali",

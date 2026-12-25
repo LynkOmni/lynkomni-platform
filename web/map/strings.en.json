@@ -417,7 +417,7 @@
  "mp_b_h": "Shared taxis",
  "mp_b_s": "Sample lines. A usual fare is shown only after five people reported it, and it is never a promise.",
  "mp_b_fare": "Usually {price}, with a wait of {time}",
- "mp_d_h": "Road news from phones nearby",
+ "mp_d_h": "My areas",
  "mp_d_s": "Works with no internet. It carries the road and the problem, never who or where you are.",
  "mp_d_try": "Receive a sample",
  "mp_d_got": "{what}: {road}. {time} old. Phones that passed it on: {n}.",
@@ -486,5 +486,11 @@
  "mp_r_mud": "Mud",
  "mp_r_checkpoint": "Checkpoint",
  "mp_r_lights_out": "Traffic lights out",
- "mp_r_jam": "Traffic jam"
+ "mp_r_jam": "Traffic jam",
+ "mp_d_x": "North round",
+ "mp_d_n": "In this area: {n}",
+ "mp_d_all": "Choose all here",
+ "mp_d_name": "Give the area a name first.",
+ "mp_d_many": "You can keep {n} areas on this device. Remove one first.",
+ "mp_d_cross": "The sides of this area cross. Undo the last point."
 }

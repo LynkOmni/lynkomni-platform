@@ -439,6 +439,61 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_areas_a_person_draws_and_bookings_near_them(self):
+        """LynkCRM: an area drawn by hand is kept and chooses everyone in it. LynkBooking: places close together are one mark that parts, and Near me sorts them."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            ctx = b.new_context(viewport={"width": 1500, "height": 1050}, geolocation={"latitude": -1.2843, "longitude": 36.8215}, permissions=["geolocation"])
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")
+            pg.wait_for_timeout(500)
+            pg.evaluate("()=>document.querySelector('#stateButtons [data-state=\"fcm:map\"]').click()")
+            pg.wait_for_timeout(1500)
+            pg.locator("#fcmMap").scroll_into_view_if_needed()
+
+            def press(act, wait=500):
+                pg.evaluate("a=>document.querySelector(`.mp-full [data-act='${a}']`).click()", act)
+                pg.wait_for_timeout(wait)
+            pg.evaluate("()=>document.querySelector('#fcmMap [data-act=\"map:full\"]').click()")
+            pg.wait_for_timeout(1200)
+            press("map:more")
+            press("map:x-draw")
+            box = pg.locator(".mp-full canvas").bounding_box()
+            for fx, fy in ((.3, .19), (.8, .19), (.8, .46), (.3, .46)):
+                pg.mouse.click(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy)
+                pg.wait_for_timeout(350)
+            press("map:x-dsave")
+            self.assertIn("Give the area a name first.", pg.inner_text(".mp-full .mp-body"))
+            pg.fill("#mp-x-name", "North round")
+            press("map:x-dsave")
+            said = pg.inner_text(".mp-full .mp-body")
+            self.assertRegex(said, r"North round\s+In this area: [1-9]")
+            pg.click(".mp-full .mp-line [data-act^='of:fc:cust']")
+            pg.wait_for_timeout(700)
+            self.assertEqual(pg.get_attribute(".mp-full .mp-line [data-act^='of:fc:cust']", "aria-pressed"), "true")
+            self.assertGreater(pg.locator(".mp-full .fm-mark[aria-pressed=true], .mp-full .fm-mark[aria-pressed=mixed]").count(), 0)
+            pg.close()
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "booking-page"))
+            pg.wait_for_timeout(2500)
+            pg.evaluate("()=>document.querySelector('#stateButtons [data-state=map]').click()")
+            pg.wait_for_timeout(1500)
+            many = pg.locator(".fm-mark.many").count()
+            self.assertGreater(many, 0)
+            pg.evaluate("()=>document.querySelector('.fm-mark.many').click()")
+            pg.wait_for_timeout(1200)
+            self.assertLess(pg.locator(".fm-mark.many").count(), many)
+            pg.evaluate("()=>document.querySelector('.mp-pane [data-act=\"map:more\"]').click()")
+            pg.evaluate("()=>document.querySelector('.mp-pane [data-act=\"map:x-near\"]').click()")
+            pg.wait_for_timeout(1500)
+            self.assertRegex(pg.inner_text(".mp-pane .mp-body"), r"Star Cinema\s+350 m[\s\S]*Old Town Walk\s+420 m")
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

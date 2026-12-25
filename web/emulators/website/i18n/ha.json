@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "f6d8120f1c28b1c97cd78d00d636adb305bc6fe588c1b98d9a71414f9f514a03",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-about-facts": "Kowace lamba a wannan shafi ta fito ne daga bayananmu. Za ku iya kawo maganar wannan shafi.",
@@ -338,7 +338,7 @@
   "ws_ck_kind_your_choice_about": "Suna tuna zaɓuɓɓukan da ka yi, don kada ka sake yi a wannan na'urar. Share saitunana yana cire su.",
   "ws_ck_lead": "LynkOmni ba ta bin kowa, don haka babu sanarwar kukis. Ga duk abin da LynkOmni ke ajiyewa a na'urarka, da dalili.",
   "ws_ck_map": "Launukan taswirarku, nisa da zaɓin murya",
-  "ws_ck_map_areas": "Yankunan taswira da ka ajiye don lokacin da babu intanet",
+  "ws_ck_map_areas": "Yankunan taswira da kuka zana, ko kuka ajiye don amfani ba tare da intanet ba",
   "ws_ck_map_mine": "Wurarenka da jerinka a taswira",
   "ws_ck_menu_pins": "Abubuwan da kuka maƙala a cikin dogayen menu",
   "ws_ck_menu_recent": "Ko menu suna nuna abin da ka buɗe kwanan nan",

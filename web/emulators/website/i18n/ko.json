@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "f6d8120f1c28b1c97cd78d00d636adb305bc6fe588c1b98d9a71414f9f514a03",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",
@@ -338,7 +338,7 @@
   "ws_ck_kind_your_choice_about": "내가 고른 선택을 기억해 이 기기에서 다시 고르지 않아도 됩니다. 내 설정 지우기로 삭제됩니다.",
   "ws_ck_lead": "LynkOmni는 아무도 추적하지 않으므로 쿠키 배너가 없습니다. LynkOmni가 기기에 저장하는 모든 것과 그 이유를 알려 드립니다.",
   "ws_ck_map": "지도 색상, 거리 단위, 음성 선택",
-  "ws_ck_map_areas": "인터넷이 없을 때 쓰려고 저장한 지도 지역",
+  "ws_ck_map_areas": "직접 그렸거나 인터넷 없이 쓰려고 저장한 지도 구역",
   "ws_ck_map_mine": "지도에 있는 나의 장소와 목록",
   "ws_ck_menu_pins": "긴 메뉴에서 고정한 항목",
   "ws_ck_menu_recent": "최근에 연 항목을 메뉴에 표시할지 여부",

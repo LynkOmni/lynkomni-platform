@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "f6d8120f1c28b1c97cd78d00d636adb305bc6fe588c1b98d9a71414f9f514a03",
  "texts": {
   "seo_desc_www-about": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao. Imetengenezwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Kila takwimu kwenye ukurasa huu inatoka katika kumbukumbu zetu wenyewe. Unaweza kunukuu ukurasa huu.",
@@ -338,7 +338,7 @@
   "ws_ck_kind_your_choice_about": "Vinakumbuka chaguo ulizofanya, ili usizirudie kwenye kifaa hiki. Futa mipangilio yangu huviondoa.",
   "ws_ck_lead": "LynkOmni haimfuatilii mtu yeyote, kwa hiyo hakuna tangazo la vidakuzi. Hapa kuna kila kitu LynkOmni inachohifadhi kwenye kifaa chako, na sababu.",
   "ws_ck_map": "Rangi za ramani, umbali na chaguo lako la sauti",
-  "ws_ck_map_areas": "Maeneo ya ramani uliyohifadhi kwa wakati usipo na intaneti",
+  "ws_ck_map_areas": "Maeneo ya ramani uliyochora, au uliyohifadhi kwa matumizi bila intaneti",
   "ws_ck_map_mine": "Maeneo na orodha zako mwenyewe kwenye ramani",
   "ws_ck_menu_pins": "Vipengee ulivyobandika katika menyu ndefu",
   "ws_ck_menu_recent": "Kama menyu zinaonyesha ulichofungua hivi karibuni",

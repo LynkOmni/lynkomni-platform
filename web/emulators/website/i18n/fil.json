@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "f6d8120f1c28b1c97cd78d00d636adb305bc6fe588c1b98d9a71414f9f514a03",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -338,7 +338,7 @@
   "ws_ck_kind_your_choice_about": "Inaalala nito ang mga pinili mo, para hindi mo na ulitin sa device na ito. Inaalis ito ng Burahin ang aking mga setting.",
   "ws_ck_lead": "Walang sinusubaybayan ang LynkOmni, kaya walang paalala tungkol sa cookies. Narito ang lahat ng itinatago ng LynkOmni sa device mo, at kung bakit.",
   "ws_ck_map": "Ang mga kulay ng mapa, distansiya at pinili mong boses",
-  "ws_ck_map_areas": "Ang mga bahagi ng mapa na itinabi mo para kapag walang internet",
+  "ws_ck_map_areas": "Ang mga lugar sa mapa na iginuhit ninyo, o itinabi para sa walang internet",
   "ws_ck_map_mine": "Ang sarili mong mga lugar at listahan sa mapa",
   "ws_ck_menu_pins": "Ang mga item na ini-pin mo sa mahahabang menu",
   "ws_ck_menu_recent": "Kung ipinapakita ng mga menu ang mga kabubukas mo lang",
