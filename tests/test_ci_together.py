@@ -65,5 +65,5 @@ class Libraries(unittest.TestCase):
                 for name in names:
                     top = name.split(".")[0]
                     if top not in sys.stdlib_module_names and top not in ours and top not in have: missing.setdefault(top, set()).add(f.name)
-        missing.pop("playwright", None)   # the screen checks have their own job, and skip themselves everywhere else
+        missing.pop("play" + "wright", None)   # the screen checks have their own job (layout) and skip themselves everywhere else; the name is split so this file is not taken for one
         self.assertEqual(missing, {}, "add the library to the python-reference job's pip install, or import it inside a try")
