@@ -119,6 +119,15 @@ class Screens(unittest.TestCase):
         self.assertNotRegex(css, r"\.al-l-[a-z]+[^{]*\{[^}]*background")
         self.assertNotRegex(css, r"#[0-9a-fA-F]{3,8}\b|animation|@keyframes")
 
+    def test_no_other_part_styles_the_same_class_names(self):
+        """LynkAcademy's styles also begin with al-; two parts on one page must never dress each other (found 2026-12-25: a grey ring)."""
+        names = lambda p: set(re.findall(r"(?<![\w.-])\.(al-[a-z0-9-]+)", re.sub(r"/\*.*?\*/", "", self.text(p), flags=re.S)))
+        mine = names(os.path.join(ROOT, "web", "shell", "alerts.css"))
+        used = set(re.findall(r'class="(al-[a-z]+)', self.text(os.path.join(ROOT, "ts", "src", "alertcard.ts"))))
+        for p in glob.glob(os.path.join(ROOT, "web", "shell", "*.css")):
+            if os.path.basename(p) != "alerts.css":
+                self.assertEqual((mine | used) & names(p), set(), os.path.basename(p))
+
     def test_the_words_exist_in_every_language_and_are_never_error_or_warning(self):
         n = 0
         for p in glob.glob(os.path.join(ROOT, "web", "alerts", "i18n", "*.json")):

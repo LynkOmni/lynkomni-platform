@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3VARZ0YIedmXGhwJ0Yq9wHb0AIxQvFGF3eckbmaWQl8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YtgOumhYASznllzXzONMKOU8vrwJ243SraIawlnhpOA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Hangar on LynkTab</title>
 <meta name="description" content="Interactive emulator of the hangar tablet with LynkMotion Air: sign in with your own PIN, see which aircraft must stay on the ground, report a fault, write the repair, let a second person check it or send it back, sign inspections and see the hours of every aircraft. It works with no connection. It is advisory: the maintenance manual and the law decide.">
@@ -1325,6 +1325,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 /* LIVE ALERTS (ts/src/alertcard.ts; owner 24 December 2026). A normal card with a coloured edge and label; red only for "now".
    Tokens only; logical properties so right-to-left mirrors; nothing flashes. */
 .al { display: block; margin: 0; padding: 12px 14px; border: 1px solid var(--border-strong); border-inline-start-width: 5px; border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); overflow-wrap: anywhere; font-size: 15px; line-height: 1.4; }
+.al.al-card { margin: 0; break-inside: auto; }   /* LynkAcademy has a card of the same name */
 .al p { margin: 0; }
 .al-l-urgent { border-inline-start-color: var(--status-danger-text); }
 .al-l-due { border-inline-start-color: var(--status-warning-text); }
@@ -1336,8 +1337,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .al .al-need { color: var(--text-primary); font-weight: 600; }
 .al-tag.al-tag.al-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid transparent; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; line-height: 1.3; max-inline-size: 100%; inline-size: fit-content; align-self: flex-start; justify-self: start; margin: 0; }
 .al-tag.al-tag.al-tag > span { min-inline-size: 0; display: inline; color: inherit; font: inherit; }
-.al-tag.al-tag.al-tag > .al-mark { inline-size: 14px; block-size: 14px; }
-.al-mark { inline-size: 14px; block-size: 14px; flex: none; }
+.al-tag.al-tag.al-tag > .al-sign { inline-size: 14px; block-size: 14px; }
+.al-sign { inline-size: 14px; block-size: 14px; flex: none; }
 .al-tag.al-tag.al-tag.al-urgent { background: var(--status-danger-text); color: var(--status-danger-bg); border-color: var(--status-danger-text); }
 .al-tag.al-tag.al-tag.al-due { background: var(--status-warning-text); color: var(--status-warning-bg); border-color: var(--status-warning-text); }
 .al-tag.al-tag.al-tag.al-care { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
@@ -1348,8 +1349,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 :where(.al-act) { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
 :where(.al-act.primary) { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
 .al-field { margin-block-start: 10px; }
-.al-list { display: flex; flex-direction: column; gap: 10px; }
-.al-list .al-count { margin: 0; font-weight: 700; }
+.al-stack { display: flex; flex-direction: column; gap: 10px; }
+.al-stack .al-count { margin: 0; font-weight: 700; }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }
@@ -2430,10 +2431,10 @@ function alertOften(past) {
 
 const alEsc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const AL_MARK = {
-    urgent: '<svg class="al-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.1 1h5.8L15 5.1v5.8L10.9 15H5.1L1 10.9V5.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 4.4v4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1.1" fill="currentColor"/></svg>',
-    due: '<svg class="al-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    care: '<svg class="al-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l7 7-7 7-7-7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 4.8v3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10.9" r="0.9" fill="currentColor"/></svg>',
-    note: '<svg class="al-mark" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.4" y="1.4" width="13.2" height="13.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.9" fill="currentColor"/></svg>',
+    urgent: '<svg class="al-sign" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.1 1h5.8L15 5.1v5.8L10.9 15H5.1L1 10.9V5.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 4.4v4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1.1" fill="currentColor"/></svg>',
+    due: '<svg class="al-sign" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    care: '<svg class="al-sign" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l7 7-7 7-7-7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 4.8v3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10.9" r="0.9" fill="currentColor"/></svg>',
+    note: '<svg class="al-sign" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.4" y="1.4" width="13.2" height="13.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.9" fill="currentColor"/></svg>',
 };
 const alertWord = (t, w) => t(w === "sos" ? "al_sos" : w === "urgent" ? "al_urgent" : w === "overdue" ? "al_overdue" : w === "check_due" ? "al_check_due" : w === "please_check" ? "al_please_check" : w === "allergy" ? "al_allergy" : w === "take_care" ? "al_take_care" : "al_note");
 const alertTagHtml = (t, w, own) => `<span class="al-tag al-${alertLevel(w)}">${AL_MARK[alertLevel(w)]}<span>${alEsc(own ?? alertWord(t, w))}</span></span>`;
@@ -2476,7 +2477,7 @@ function alertCardHtml(t, c) {
         + `<p class="al-line">${alertTagHtml(t, c.word)}${c.practice ? ` <span class="al-tag al-note">${alEsc(t("al_practice"))}</span>` : ""} <strong>${alEsc(c.text)}</strong></p>`
         + `<p class="al-sub">${alEsc(alertStateText(t, c))}</p>${(c.more ?? []).map((x) => `<p class="al-sub">${alEsc(x)}</p>`).join("")}${seen}${acts}</section>`;
 }
-const alertListHtml = (t, cards, num = String) => { const n = cards.filter((c) => alertLevel(c.word) === "urgent" && c.st.state !== "done").length; return cards.length ? `<div class="al-list">${n > 1 ? `<p class="al-count">${alEsc(t("al_count", { n: num(n) }))}</p>` : ""}${cards.map((c) => alertCardHtml(t, c)).join("")}</div>` : ""; };
+const alertListHtml = (t, cards, num = String) => { const n = cards.filter((c) => alertLevel(c.word) === "urgent" && c.st.state !== "done").length; return cards.length ? `<div class="al-stack">${n > 1 ? `<p class="al-count">${alEsc(t("al_count", { n: num(n) }))}</p>` : ""}${cards.map((c) => alertCardHtml(t, c)).join("")}</div>` : ""; };
 function alertRead(a) { const m = /^al:([a-z]+):(.+?)(?::([^:]+))?$/.exec(a); if (!m)
     return null; return m[1] === "to" ? { what: "to", id: m[2], to: m[3] ?? "" } : { what: m[1], id: a.slice(4 + m[1].length), to: "" }; }
 class AlertBell {

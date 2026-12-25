@@ -2,6 +2,7 @@
 /* LIVE ALERTS (ts/src/alertcard.ts; owner 24 December 2026). A normal card with a coloured edge and label; red only for "now".
    Tokens only; logical properties so right-to-left mirrors; nothing flashes. */
 .al { display: block; margin: 0; padding: 12px 14px; border: 1px solid var(--border-strong); border-inline-start-width: 5px; border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); overflow-wrap: anywhere; font-size: 15px; line-height: 1.4; }
+.al.al-card { margin: 0; break-inside: auto; }   /* LynkAcademy has a card of the same name */
 .al p { margin: 0; }
 .al-l-urgent { border-inline-start-color: var(--status-danger-text); }
 .al-l-due { border-inline-start-color: var(--status-warning-text); }
@@ -13,8 +14,8 @@
 .al .al-need { color: var(--text-primary); font-weight: 600; }
 .al-tag.al-tag.al-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid transparent; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; line-height: 1.3; max-inline-size: 100%; inline-size: fit-content; align-self: flex-start; justify-self: start; margin: 0; }
 .al-tag.al-tag.al-tag > span { min-inline-size: 0; display: inline; color: inherit; font: inherit; }
-.al-tag.al-tag.al-tag > .al-mark { inline-size: 14px; block-size: 14px; }
-.al-mark { inline-size: 14px; block-size: 14px; flex: none; }
+.al-tag.al-tag.al-tag > .al-sign { inline-size: 14px; block-size: 14px; }
+.al-sign { inline-size: 14px; block-size: 14px; flex: none; }
 .al-tag.al-tag.al-tag.al-urgent { background: var(--status-danger-text); color: var(--status-danger-bg); border-color: var(--status-danger-text); }
 .al-tag.al-tag.al-tag.al-due { background: var(--status-warning-text); color: var(--status-warning-bg); border-color: var(--status-warning-text); }
 .al-tag.al-tag.al-tag.al-care { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
@@ -25,5 +26,5 @@
 :where(.al-act) { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
 :where(.al-act.primary) { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
 .al-field { margin-block-start: 10px; }
-.al-list { display: flex; flex-direction: column; gap: 10px; }
-.al-list .al-count { margin: 0; font-weight: 700; }
+.al-stack { display: flex; flex-direction: column; gap: 10px; }
+.al-stack .al-count { margin: 0; font-weight: 700; }
