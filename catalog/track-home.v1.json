@@ -23,6 +23,7 @@
   "data_request": { "ready_to_download": { "act": "download", "page": "/privacy" } },
   "market_order": { "ready": { "act": "collect", "page": "/collect" } },
   "market_problem": { "offered": { "act": "answer", "page": "/orders" } },
+  "home_repair": { "repair_done": { "act": "answer", "page": "/home" } },
   "support_case": {"case_waiting_for_you": {"act": "message", "page": "/support"}}
  },
  "acts": { "collect": "th_collect", "pay": "th_pay", "sign": "th_sign", "send": "th_send", "ticket": "th_ticket", "download": "th_download", "answer": "th_answer", "message": "th_message" }
