@@ -10,14 +10,14 @@ for the business's own phones, tablets and tills over its own Wi-Fi, also with n
 - When it is off, removed or too busy the device simply uses its other ways (core/rian_choice.py): never a dead end.
 
 Needs a security review before real use (ledger: the attack testers also test this link)."""
-import http.server, ipaddress, json, secrets, sqlite3, threading, urllib.request
+import base64, http.server, ipaddress, json, secrets, sqlite3, threading, urllib.request, zlib
 
 from core import rian_choice
 from core.emulators import new_code
 from identity.offline import DeviceKey, signature_ok
-from services import sealing
+from services import rian_reader, sealing
 
-CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE = 600, 5, 2_000_000, 4
+CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH = 600, 5, 2_000_000, 4, 1600
 NEEDS = {"flex": {"memory_gb": 8, "disk_gb": 6}, "volt": {"memory_gb": 16, "disk_gb": 12}, "crux": {"memory_gb": 24, "disk_gb": 36}}       # placeholders until each model is tested on real computers
 
 
@@ -138,6 +138,8 @@ class Host:
                 r = {"crux_add": lambda: line.add(who, a["question"], a["docs"], self.clock(), a.get("urgent") is True), "crux_mine": lambda: {"ok": True, "mine": line.mine(who)},
                      "crux_stop": lambda: {"ok": line.stop(who, a["id"])}, "crux_forget": lambda: {"ok": line.forget(who, a["id"])}}.get(do, lambda: {"ok": False, "why": "unknown"})()
             return reply(last=True, **r)
+        if do == "photo":
+            return self._photo(a, reply)
         if do != "chat" or a.get("model") not in self.models:
             return reply(last=True, ok=False, why="unknown")
         if not self.room.acquire(blocking=False):
@@ -152,6 +154,27 @@ class Host:
                 reply(last=False, piece=piece)
             reply(last=True, ok=True)
         except (OSError, ValueError):
+            reply(last=True, ok=False, why="machine")
+        finally:
+            self.room.release()
+
+
+    def _photo(self, a, reply):
+        w, h, lang = a.get("w"), a.get("h"), a.get("lang")
+        if not all(type(x) is int and 0 < x <= 20_000 for x in (w, h)) or w * h > rian_reader.MOST_POINTS or not isinstance(a.get("grey"), str):
+            return reply(last=True, ok=False, why="too_big")
+        if not self.room.acquire(blocking=False):
+            return reply(last=True, ok=False, why="busy")
+        try:
+            d = zlib.decompressobj()
+            grey = d.decompress(base64.b64decode(a["grey"], validate=True), w * h + 1)   # never more than the picture says it holds
+            if len(grey) != w * h or not d.eof:
+                return reply(last=True, ok=False, why="broken")
+            r = rian_reader.read_photo(w, h, list(grey), lang)
+            reply(last=True, **r)
+        except (OSError, ValueError, zlib.error):
+            reply(last=True, ok=False, why="machine")
+        except Exception:                                                     # a reader that stops never stops the computer
             reply(last=True, ok=False, why="machine")
         finally:
             self.room.release()
@@ -183,6 +206,20 @@ class Device:
 
     def call(self, person, do, **args):
         return next(self._ask(do, person=person, args=args))
+
+    def photo(self, person, w, h, grey, lang):
+        """A photo read by the business's own computer; the phone needs no reader of its own. The rows come back for the person to check
+        (core/rian_photo.py to_check): the computer keeps neither the picture nor the words."""
+        if w > PHOTO_WIDTH:
+            h, grey = rian_reader._size(w, h, grey, PHOTO_WIDTH, w > 2 * PHOTO_WIDTH)
+            w = PHOTO_WIDTH
+        for step in (1, 8, 16):                                               # a noisy picture keeps fewer shades; the letters stay
+            data = base64.b64encode(zlib.compress(bytes(g // step * step for g in grey), 9)).decode()
+            if len(data) <= MAX_BYTES * 9 // 10:
+                break
+        else:
+            return {"ok": False, "why": "too_big"}
+        return self.call(person, "photo", w=w, h=h, grey=data, lang=lang)
 
     def chat(self, person, model, question):
         """A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""

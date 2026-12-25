@@ -51,6 +51,33 @@ class Own(unittest.TestCase):
         finally:
             s.shutdown(); s.server_close()
 
+    def test_a_phone_has_its_photo_read_by_the_shops_computer(self):
+        from unittest import mock
+        from services import rian_reader
+        from tools import rian_photo_vectors as V
+        seen = []
+
+        def one(w, h, grey, width, soft, lang):
+            seen.append((w, h, len(grey), lang))
+            return V.words(V.swap(V.BILL, {(2, 3): "62,900"}))                # both readings see the same wrong figure
+        s = H.serve(self.h, "127.0.0.1")
+        try:
+            d = self.device("ama", send=H.over_wifi("127.0.0.1", s.server_port))
+            with mock.patch.object(rian_reader, "installed", return_value={"en"}), mock.patch.object(rian_reader, "_one", one):
+                r = d.photo("ama", 60, 40, [240 if (y // 5) % 2 else 40 for y in range(40) for _ in range(60)], "en")
+                self.assertTrue(r["ok"])
+                self.assertEqual(["5", "12,400", "62,900"], [w["text"] for row in r["rows"] for w in row if w["why"] == "check" and w["text"] in ("5", "12,400", "62,900")])
+                self.assertEqual([(60, 40, 2400, "en")] * 2, seen)
+                self.assertEqual("language", d.photo("ama", 60, 40, [200] * 2400, "rw")["why"])
+                self.assertEqual("too_big", d.call("ama", "photo", w=60, h=0, grey="", lang="en")["why"])
+                self.assertEqual("broken", d.call("ama", "photo", w=9, h=9, grey=H.base64.b64encode(H.zlib.compress(b"x" * 5_000)).decode(), lang="en")["why"])   # holds more than it says
+                self.assertEqual("machine", d.call("ama", "photo", w=9, h=9, grey="%%%", lang="en")["why"])
+            import random
+            big = random.Random(2).randbytes(1600 * 1200)
+            self.assertEqual("too_big", d.photo("ama", 1600, 1200, big, "en")["why"], "a picture that cannot be made small is refused before it is sent")
+        finally:
+            s.shutdown(); s.server_close()
+
     def test_a_role_never_sees_more_than_it_may(self):
         d = self.device("ama"); list(d.chat("ama", "volt", "What does Ama earn?").ask({"system": "", "messages": [{"role": "user", "content": "What does Ama earn?"}]}))
         self.assertNotIn("180,000", json.dumps(self.model.seen))
