@@ -52,7 +52,10 @@
 .rn-write textarea { flex: 1; min-block-size: 48px; max-block-size: 140px; }
 .rn-write button { min-block-size: 48px; }
 .rn-write .rn-send { inline-size: 48px; padding: 0; }
-.rn-write .rn-send .ic { transform: rotate(90deg); }
+.rn-write .rn-send > .ic { transform: scaleX(-1); }
+/* Every arrow follows the reading direction: back points to where the line starts, send to where it ends. */
+[dir="rtl"] .rn-head .rn-icon[data-act="rn:go:chat"] > .ic, [dir="rtl"] .rn-acts .rn-icon[data-act^="rn:version"] > .ic { transform: scaleX(-1); }
+[dir="rtl"] .rn-write .rn-send > .ic { transform: none; }
 .rn-files { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
 .rn-files span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow-wrap: anywhere; }
 .rn-files .ic { inline-size: 16px; block-size: 16px; }
@@ -90,7 +93,12 @@
 .rn-figs li > span { color: var(--text-secondary); font-size: 14px; grid-column: 1 / -1; }
 .rn-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .rn-steps li { display: flex; gap: 12px; align-items: center; color: var(--text-secondary); }
-.rn-steps li.now, .rn-steps li.done { color: var(--text-primary); }
+.rn-steps li.now, .rn-diff { list-style: none; padding: 0; display: flex; flex-direction: column; }
+.rn-diff li { padding-block: 12px; border-block-start: 1px solid var(--border-subtle); }
+.rn-diff strong { font-size: 14px; }
+.rn-diff del { text-decoration: line-through; color: var(--status-danger-text); background: var(--status-danger-bg); }
+.rn-diff ins { text-decoration: underline; text-underline-offset: 3px; color: var(--status-success-text); background: var(--status-success-bg); }
+.rn-steps li.done { color: var(--text-primary); }
 .rn-steps i { inline-size: 24px; block-size: 24px; border-radius: 50%; border: 2px solid var(--border-strong); display: grid; place-items: center; flex: none; }
 .rn-steps i .ic { inline-size: 14px; block-size: 14px; }
 .rn-steps li.now i { border-color: var(--brand-ink); border-inline-end-color: transparent; animation: rn-turn 1s linear infinite; }
