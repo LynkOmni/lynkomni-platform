@@ -15,6 +15,17 @@ class Rian(unittest.TestCase):
         it = iter(replies)
         return R.run(R.start("What is the margin?", DOCS, place, **k), lambda p: next(it))
 
+    def test_a_text_shows_its_own_decimal_sign(self):
+        self.assertEqual([R.own_decimal([t]) for t in ("90.000 RWF", "90,000 RWF", "12,5", "12.5", "31.12.2026", "90.000 and 4.5")], [",", ".", ",", ".", ".", "."])
+        self.assertIsNone(R.number("90.000"))                                 # 90 or 90 thousand: never guessed
+        self.assertEqual(R.number("90.000", ","), 90000)
+
+    def test_only_the_price_that_counts_is_shown_for_the_sum(self):
+        job = next(j for j in json.load(open(os.path.join(ROOT, "contract", "vectors", "rian.v1.json"), encoding="utf-8"))["jobs"] if j["question"].startswith("How many RWF does the customer pay"))
+        shown = [s["prompt"]["user"] for s in job["steps"] if s["prompt"]["kind"] == "sum"]
+        self.assertTrue(all("F2 = 106" in p and "F1 = 98" not in p for p in shown))
+        self.assertEqual(job["answer"]["asks"][0]["value"], "214120")         # 2,000 x 106 = 212,000 and 1 percent of it, 2,120
+
     def test_files_are_current(self):
         self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "rian_vectors.py"), "--check"]).returncode, 0)
 

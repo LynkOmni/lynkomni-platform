@@ -113,9 +113,19 @@ def orders_in(text):
     return any(s in t for s in D["hidden_order_signs"])
 
 
+def own_decimal(texts, default="."):
+    """The decimal sign a text uses itself: 1.250.000, 90.000 and 12,5 show a comma; 1,250,000 and 12.5 a full stop. The default when it shows neither or both."""
+    t = "\n".join(digits(x) for x in texts)
+    comma = re.search(r"(?<![0-9.,])(?:[0-9]{1,3}(?:\.[0-9]{3}){2,}|[1-9][0-9]{0,2}\.000|[0-9]+(?:\.[0-9]{3})*,[0-9]{1,2})(?![.,]?[0-9])", t)
+    stop = re.search(r"(?<![0-9.,])(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:,[0-9]{3})*\.[0-9]{1,2})(?![.,]?[0-9])", t)
+    return default if bool(comma) == bool(stop) else "," if comma else "."
+
+
 def number(text, decimal="."):
     """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign."""
     t = digits(text).strip()
+    if re.fullmatch(r"[-−]?\s*[1-9][0-9]{0,2}" + re.escape(decimal) + "000", t):
+        return None                                                          # 90.000 is 90 thousand to some and 90 to others: never guessed
     neg = t[:1] in "-−"
     t = t[1:].strip() if neg else t
     if not re.fullmatch(_NUM, t):
@@ -222,8 +232,8 @@ def shown(value, places=None):
 
 
 # ---- the job ----
-def start(question, docs, place, member="crux", decimal=".", testing=False, pack=None, kept=None):
-    """A new job as plain data (kept: what keep() gave for the same documents, so they are not read again), or {"ok": False, "why"}."""
+def start(question, docs, place, member="crux", decimal=None, testing=False, pack=None, kept=None):
+    """decimal: the documents' decimal sign, or None to see it from the text itself. A new job as plain data (kept: what keep() gave for the same documents, so they are not read again), or {"ok": False, "why"}."""
     ok, why = may_run(member, place, testing, pack)
     if not ok:
         return {"ok": False, "why": why}
@@ -234,6 +244,7 @@ def start(question, docs, place, member="crux", decimal=".", testing=False, pack
         return {"ok": False, "why": "documents_needed"}
     if len(ps) > D["passages_max"]:
         return {"ok": False, "why": "too_long"}
+    decimal = decimal or own_decimal([question] + [p["text"] for p in ps])
     if place == "lynkomni_server" and member == "crux":
         pack["running"] += 1
     left_out = [p["n"] for p in ps if orders_in(p["text"])]
@@ -331,7 +342,7 @@ def ask_model(job):
         n = len(a.get("sides", []))
         return dict(_say("side", n, job, ask=a["ask"], passages=_show(_near(job, a))), careful=n > 0)
     if a["kind"] == "number":
-        facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"])) or "(none)"
+        facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"]) if not _other_price(job, a, f)) or "(none)"
         p = _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
         if two:
             known = _agreed_prices(a)
@@ -406,6 +417,23 @@ def _one_number(text, decimal):
     return v
 
 
+def _percents(text, decimal):
+    """What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95."""
+    t, out = digits(text).lower(), []
+    for m in _NUM.finditer(t):
+        v = number(m.group(), decimal)
+        if v is not None and v <= 100 and t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
+            out += [v / 100, 1 + v / 100, 1 - v / 100]
+    return out
+
+
+def _tidy(s):
+    """A sum as models often write it: thousands marked with commas, a percent sign, printed signs, and its own result after an equals sign."""
+    s = digits(s).translate({0xD7: "*", 0xF7: "/", 0x2212: "-", 0x2013: "-"}).split("=")[0].strip()
+    s = re.sub(r"(?<![0-9.,A-Z])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])", lambda m: m.group().replace(",", ""), s)
+    return re.sub(r"(F[0-9]+|(?<![0-9.A-Z])[0-9]+(?:\.[0-9]+)?)\s*%", r"(\1/100)", s)
+
+
 def _own_reading(job):
     """When the model read no figure at all: every number of the passages, named by the line it stands in."""
     out = []
@@ -431,7 +459,7 @@ def _plain(v):
 def _standing(job):
     """The numbers a sum may write out: those of the question and of the passages shown with it."""
     a = next(a for a in job["asks"] if a["outcome"] is None)
-    return numbers_in(job["question"], job["decimal"]) + [v for p in _near(job, a) for v in numbers_in(p["text"], job["decimal"])]
+    return [v for t in [job["question"]] + [p["text"] for p in _near(job, a)] for v in numbers_in(t, job["decimal"]) + _percents(t, job["decimal"])]
 
 
 def _unit(job, r):
@@ -466,8 +494,8 @@ def _bare_percent(job, s):
 
 def _try_sum(job, r):
     known = {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}
-    s = r.get("sum") if isinstance(r.get("sum"), str) else ""
-    if not s.strip():
+    s = _tidy(r["sum"]) if isinstance(r.get("sum"), str) else ""
+    if not s:
         return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
     v = None if _bare_percent(job, s) else work_out(s, known, _standing(job))
     return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip(), "unit": _unit(job, r)} if v is not None and v >= 0 else {"key": "bad"}
@@ -566,6 +594,14 @@ def _agreed_prices(a):
     """The prices every reply leads to, or [] while they differ or none does."""
     s = a.get("sides", [])
     return s[0] if len(s) >= D["sides"] and s[0] and all(x == s[0] for x in s) else []
+
+
+def _other_price(job, a, fact):
+    """A price that does not count in this case, once every reply on what changes hands leads to the other one of its line: not shown for the sum."""
+    known = _agreed_prices(a)
+    if not known or fact["value"] in known or not any(p["n"] == fact["passage"] for p in _two_prices(job, a)):
+        return False
+    return any((_plain(b) in known) != (_plain(s) in known) and fact["value"] in (_plain(b), _plain(s)) for _, b, s in _price_lines(job, a))
 
 
 def _used(job, tries):

@@ -62,7 +62,14 @@ def main(port, name, path, only=None, second=None):
         model = first = LocalModel(int(port))
         if second:
             model = Pair(first, LocalModel(int(second)))
-        job = R.start(t["question"], t["docs"], "free_test_machine", decimal=t.get("decimal", "."), testing=True)
+        job = R.start(t["question"], t["docs"], "free_test_machine", decimal=t.get("decimal"), testing=True)
+        said, bare = [], model
+        def model(p):  # the sums and what changes hands, for whoever reads the log
+            r = bare(p)
+            if p["kind"] in ("sum", "side"):
+                j = R._json(r)
+                said.append(f"{p['kind']}: " + (str(j.get("sum") or j.get("missing") or r[-120:]) if p["kind"] == "sum" else f"{j.get('gives')} > {j.get('gets')}"))
+            return r
         t0 = time.time()
         R.run(job, model)
         ans = R.answer(job)
@@ -73,13 +80,14 @@ def main(port, name, path, only=None, second=None):
         verdict = judge(t, ans)
         for a in ans["asks"]:
             a.pop("exact", None)
-        secs, tok = round(time.time() - t0), dict(model.tokens)
+        secs, tok = round(time.time() - t0), dict(bare.tokens)
         p = plain(first, t)
         rows.append({"id": t["id"], "verdict": verdict, "seconds": secs, "tokens": tok, "answer": ans, "facts": job["facts"], "plain": p, "plain_right": plain_right(t, p), "tries": [[x["key"] for x in a["tries"]] for a in job["asks"]]})
         print(t["id"], verdict, secs, "s", tok, "| plain:", plain_right(t, p), p[:100].replace("\n", " "), flush=True)
         for a in ans["asks"]:
             print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "unit", "sum", "quote", "agreed", "tries")}, flush=True)
         print("    figures:", [(f["value"], f["name"], f["passage"]) for f in job["facts"]], "tries:", rows[-1]["tries"], flush=True)
+        print("    said:", said, flush=True)
     for part in sorted({t["set"] for t in tasks}):
         ids = {t["id"] for t in tasks if t["set"] == part}
         print("SET", part, {v: sum(r["verdict"] == v for r in rows if r["id"] in ids) for v in ("right", "unsure", "wrong")}, "plain right", sum(bool(r["plain_right"]) for r in rows if r["id"] in ids))

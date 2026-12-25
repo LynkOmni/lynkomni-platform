@@ -1383,6 +1383,176 @@
    ],
    "working": "buying: 120 x 1,610 - 1,000",
    "set": "seventh"
+  },
+  {
+   "id": "yen",
+   "question": "How many RWF does the customer pay in all?",
+   "docs": [
+    {
+     "name": "Rates today",
+     "text": "Japanese yen: buying 8 RWF, selling 9.5 RWF.\nUS dollar: buying 1,395 RWF, selling 1,450 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The customer collects 30,000 yen and pays in RWF. The service fee is 3,000 RWF."
+    }
+   ],
+   "expect": [
+    "288000"
+   ],
+   "working": "selling: 30,000 x 9.5 = 285,000, plus 3,000",
+   "set": "eighth"
+  },
+  {
+   "id": "cuivre",
+   "question": "Combien de FCFA le vendeur reçoit-il pour son cuivre ?",
+   "docs": [
+    {
+     "name": "Tarif",
+     "text": "Cuivre : achat 3 200 FCFA le kilo, vente 3 900 FCFA le kilo.\nLaiton : achat 1 800 FCFA le kilo, vente 2 300 FCFA le kilo."
+    },
+    {
+     "name": "Pesée",
+     "text": "Le vendeur apporte 25 kilos de cuivre. La pesée coûte 500 FCFA, retenue sur son paiement."
+    }
+   ],
+   "expect": [
+    "79500"
+   ],
+   "working": "25 x 3,200 - 500",
+   "set": "eighth"
+  },
+  {
+   "id": "stall",
+   "question": "How much did the stall gain on the umbrellas in all?",
+   "docs": [
+    {
+     "name": "Note",
+     "text": "The stall bought 50 umbrellas at 2,600 RWF each. 6 were broken and thrown away. The other 44 were sold at 4,000 RWF each."
+    }
+   ],
+   "expect": [
+    "46000"
+   ],
+   "working": "44 x 4,000 - 50 x 2,600",
+   "set": "eighth"
+  },
+  {
+   "id": "fertilizer",
+   "question": "How many full plots can the farmer treat with what is in the store?",
+   "docs": [
+    {
+     "name": "Store",
+     "text": "The store holds 310 kg of fertilizer."
+    },
+    {
+     "name": "Use",
+     "text": "Each plot needs 45 kg."
+    }
+   ],
+   "expect": [
+    "6"
+   ],
+   "working": "310 / 45 = 6.9, full plots only",
+   "set": "eighth"
+  },
+  {
+   "id": "miete",
+   "question": "Wie viel Miete wird von März bis August insgesamt gezahlt, beide Monate eingeschlossen?",
+   "docs": [
+    {
+     "name": "Vertrag",
+     "text": "Die Miete beträgt 120.000 RWF im Monat. Ab Juli steigt sie um 5 Prozent."
+    }
+   ],
+   "expect": [
+    "732000"
+   ],
+   "working": "4 x 120,000 + 2 x 126,000",
+   "set": "eighth"
+  },
+  {
+   "id": "wedding",
+   "question": "What does the hall cost in all for the wedding?",
+   "docs": [
+    {
+     "name": "Price list",
+     "text": "The hall costs 400,000 RWF for the first 5 hours. Every further hour, also one only started, costs 60,000 RWF."
+    },
+    {
+     "name": "Booking",
+     "text": "The wedding lasts 7 hours and 20 minutes."
+    }
+   ],
+   "expect": [
+    "580000"
+   ],
+   "working": "400,000 + 3 x 60,000",
+   "set": "eighth"
+  },
+  {
+   "id": "visa_fee",
+   "question": "How much is the visa fee?",
+   "docs": [
+    {
+     "name": "Trip",
+     "text": "The bus to Kampala costs 15,000 RWF. The hotel costs 40,000 RWF a night for 3 nights. A visa is needed for some travellers."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "no visa fee is named",
+   "set": "eighth"
+  },
+  {
+   "id": "discounted_tax",
+   "question": "What does the customer pay in all?",
+   "docs": [
+    {
+     "name": "Bill",
+     "text": "Goods before discount: 200,000 RWF. The discount is 10 percent. Tax of 18 percent is added to the price after the discount."
+    }
+   ],
+   "expect": [
+    "212400"
+   ],
+   "working": "200,000 x 0.9 = 180,000, x 1.18",
+   "set": "eighth"
+  },
+  {
+   "id": "milk",
+   "question": "¿Cuántos litros de leche vende la lechería en una semana de siete días?",
+   "docs": [
+    {
+     "name": "Lechería",
+     "text": "La lechería tiene 12 vacas. Cada vaca da 9 litros al día. La familia guarda 8 litros al día y vende el resto."
+    }
+   ],
+   "expect": [
+    "700"
+   ],
+   "working": "(12 x 9 - 8) x 7",
+   "set": "eighth"
+  },
+  {
+   "id": "salary_days",
+   "question": "How much is Grace paid for June?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "Grace earns 390,000 RWF a month. A month counts as 26 working days."
+    },
+    {
+     "name": "June",
+     "text": "In June she worked 22 days. 2 of the missing days were paid leave; the others are not paid."
+    }
+   ],
+   "expect": [
+    "360000"
+   ],
+   "working": "390,000 / 26 = 15,000 a day, x (22 + 2)",
+   "set": "eighth"
   }
  ]
 }

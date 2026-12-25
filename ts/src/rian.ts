@@ -66,7 +66,13 @@ export function riPassages(docs: readonly { name: string; text: string }[]): RiP
   return out.map(([doc, text], i) => ({ n: i + 1, doc, text }));
 }
 export const riOrdersIn = (text: string): boolean => { const t = text.toLowerCase().replace(/\s+/g, " "); return RIR.hidden_order_signs.some((s) => t.includes(s)); };
+/** The decimal sign a text uses itself: 1.250.000, 90.000 and 12,5 show a comma; 1,250,000 and 12.5 a full stop. The default when it shows neither or both. */
+export function riOwnDecimal(texts: readonly string[], base = "."): string {
+  const t = texts.map(riDigits).join("\n"), comma = /(?<![0-9.,])(?:[0-9]{1,3}(?:\.[0-9]{3}){2,}|[1-9][0-9]{0,2}\.000|[0-9]+(?:\.[0-9]{3})*,[0-9]{1,2})(?![.,]?[0-9])/.test(t), stop = /(?<![0-9.,])(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:,[0-9]{3})*\.[0-9]{1,2})(?![.,]?[0-9])/.test(t);
+  return comma === stop ? base : comma ? "," : ".";
+}
 export function riNumber(text: string, decimal = "."): RiFrac | null {
+  if ((decimal === "," ? /^[-\u2212]?\s*[1-9][0-9]{0,2},000$/ : /^[-\u2212]?\s*[1-9][0-9]{0,2}\.000$/).test(riDigits(text).trim())) return null;   // 90 thousand to some and 90 to others: never guessed
   let t = riDigits(text).trim(); const neg = t[0] === "-" || t[0] === "−"; if (neg) t = t.slice(1).trim();
   if (!/^[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?$/.test(t)) return null;
   const at = t.indexOf(decimal), part = at < 0 ? "" : t.slice(at + 1); let whole = at < 0 ? t : t.slice(0, at);
@@ -124,7 +130,7 @@ export function riStart(question: string, docs: readonly { name: string; text: s
   if (!question.trim()) return { ok: false, why: "question_needed" };
   const ps = riPassages(docs); if (!ps.length) return { ok: false, why: "documents_needed" }; if (ps.length > RIR.passages_max) return { ok: false, why: "too_long" };
   if (place === "lynkomni_server" && member === "crux") o.pack!.running++;
-  const decimal = o.decimal ?? ".", kept = !!o.kept?.facts.length && o.kept.print === riPrint(ps, decimal);
+  const decimal = o.decimal ?? riOwnDecimal([question, ...ps.map((p) => p.text)]), kept = !!o.kept?.facts.length && o.kept.print === riPrint(ps, decimal);
   return { ok: true, state: "reading", question: question.trim(), decimal, passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, kept, read_to: 0, calls: 0, ms: 0, facts: kept ? o.kept!.facts.map((f) => ({ ...f })) : [], asks: null };
 }
 function riJson(text: string): Record<string, unknown> {                       // the last whole object; notes may stand before it
@@ -165,7 +171,7 @@ export function riAskModel(job: RiJob): RiPrompt | null {
   const a = job.asks.find((x) => x.outcome === null)!;
   const two = a.kind === "number" && riTwoPrices(job, a).length > 0, sided = a.sides?.length ?? 0;
   if (two && sided < RIR.sides) return { ...say("side", sided, { ask: a.ask, passages: riShow(riNear(job, a)) }), careful: sided > 0 };
-  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`).join("\n") || "(none)" }); const known = riAgreedPrices(a); return two ? { ...p, user: p.user + (known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) } : p; }
+  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return two ? { ...p, user: p.user + (known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) } : p; }
   return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
 }
 export const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
@@ -199,9 +205,19 @@ function riBarePercent(job: RiJob, s: string): boolean {
   const names = [...s.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]?.name.toLowerCase() ?? "");
   return s.includes("*") && !/(?<![A-Z0-9.])100(?![0-9.])/.test(s) && names.some((n) => RIR.percent_words.some((w) => n.includes(w)));
 }
+/** What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95. */
+function riPercents(text: string, decimal: string): RiFrac[] {
+  const t = riDigits(text).toLowerCase();
+  return [...t.matchAll(RN)].flatMap((m) => { const v = riNumber(m[0], decimal); if (!v || v.n > 100n * v.d) return []; const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""), d = v.d * 100n; return RIR.percent_words.some((w) => after.startsWith(w)) ? [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)] : []; });
+}
+/** A sum as models often write it: thousands marked with commas, a percent sign, printed signs, and its own result after an equals sign. */
+function riTidy(sum: string): string {
+  const signs: Readonly<Record<string, string>> = { "\u00d7": "*", "\u00f7": "/", "\u2212": "-", "\u2013": "-" }, s = riDigits(sum).replace(/[\u00d7\u00f7\u2212\u2013]/g, (c) => signs[c]!).split("=")[0]!.trim();
+  return s.replace(/(?<![0-9.,A-Z])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])/g, (m) => m.replace(/,/g, "")).replace(/(F[0-9]+|(?<![0-9.A-Z])[0-9]+(?:\.[0-9]+)?)\s*%/g, "($1/100)");
+}
 function riTrySum(job: RiJob, r: Record<string, unknown>): RiTry {
-  const s = typeof r.sum === "string" ? r.sum.trim() : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
-  const v = riBarePercent(job, s) ? null : riWorkOut(s, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => riNumbersIn(t, job.decimal)));
+  const s = typeof r.sum === "string" ? riTidy(r.sum) : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
+  const v = riBarePercent(job, s) ? null : riWorkOut(s, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => [...riNumbersIn(t, job.decimal), ...riPercents(t, job.decimal)]));
   return v && v.n >= 0n ? { key: `${v.n}/${v.d}`, sum: s, unit: riUnit(job, r) } : { key: "bad" };
 }
 function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
@@ -248,6 +264,11 @@ function riSide(job: RiJob, a: RiAsk, r: Record<string, unknown>): void {
 }
 function riAgreedPrices(a: RiAsk): string[] { const s = a.sides ?? [], first = s[0]; return s.length >= RIR.sides && first?.length && s.every((x) => x !== null && x.join() === first.join()) ? first : []; }
 /** The figures the sums of these tries use. */
+/** A price that does not count in this case, once every reply on what changes hands leads to the other one of its line: not shown for the sum. */
+function riOtherPrice(job: RiJob, a: RiAsk, fact: RiFact): boolean {
+  const known = riAgreedPrices(a); if (!known.length || known.includes(fact.value) || !riTwoPrices(job, a).some((p) => p.n === fact.passage)) return false;
+  return riPriceLines(job, a).some(({ buy, sell }) => { const b = riPlain(buy), s = riPlain(sell); return known.includes(b) !== known.includes(s) && (fact.value === b || fact.value === s); });
+}
 const riUsed = (job: RiJob, tries: readonly RiTry[]): Set<string> => new Set(tries.flatMap((x) => [...[...x.sum!.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]!.value), ...[...x.sum!.matchAll(/(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?/g)].map((m) => riPlain(riParse(m[0])))]));
 /** Whether every sum takes a buying price from the selling price of the same line: a question about the gain needs both. */
 function riGain(job: RiJob, a: RiAsk, tries: readonly RiTry[]): boolean {
