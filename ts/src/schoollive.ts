@@ -260,3 +260,11 @@ export class LiveSchool {
     return { name: l.name, here: t ? this.here(learner, t.from, t.to) : null, cards: this.cards.filter((c) => c.learner === learner && c.state === "published").map((c) => structuredClone(c)) };
   }
 }
+/** What LynkAssist may say in a draft report comment (record.report_card.comment; the same cases as core/school.py comment_parts):
+ *  the strongest subjects, those to grow in, how often the learner came and work without a mark. It decides nothing. */
+export interface ScCommentParts { strong: string[]; grow: string[]; here_bp: number | null; missing: number }
+export function scCommentParts(subjects: readonly { subject: string; bp: number | null; missing: readonly string[] }[], sessions: number, here_bp: number | null): ScCommentParts {
+  const r = SCR.report_card.comment, marked = subjects.flatMap((s) => (s.bp === null ? [] : [{ subject: s.subject, bp: s.bp }]));
+  return { strong: marked.filter((s) => s.bp >= r.strong_bp).sort((a, b) => b.bp - a.bp).slice(0, r.most).map((s) => s.subject), grow: marked.filter((s) => s.bp < r.grow_bp).sort((a, b) => a.bp - b.bp).slice(0, r.most).map((s) => s.subject),
+    here_bp: sessions ? here_bp : null, missing: subjects.reduce((n, s) => n + s.missing.length, 0) };
+}

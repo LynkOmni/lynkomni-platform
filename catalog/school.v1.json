@@ -177,7 +177,21 @@
    "streak": 3,
    "low_bp": 9000,
    "low_from": 10,
-   "rule": "The class's own teacher or the office marks a session, with or without internet. A mark is changed only with a reason and keeps the old one. A day the school is closed has no register. A learner who is absent without a reason is told to that learner's guardians once for that session, never to a guardian a court or the school has limited. Being away often is a flag for a named person, never a punishment, and never says why."
+   "rule": "The class's own teacher or the office marks a session, with or without internet. A mark is changed only with a reason and keeps the old one. A day the school is closed has no register. A learner who is absent without a reason is told to that learner's guardians once for that session, never to a guardian a court or the school has limited. Being away often is a flag for a named person, never a punishment, and never says why.",
+   "tell": {
+    "channels": [
+     "push",
+     "email",
+     "sms",
+     "chat"
+    ],
+    "what": [
+     "absent",
+     "put_right"
+    ],
+    "rule": "One word for each class and session: every learner marked absent without a reason. Each guardian the school and a court allow is told once for that learner and session, by the way they chose and in their language, held in quiet hours. A mark put right later takes back a word still held, and tells those already told that it was put right. A register that arrives late, after days without internet, is told with its own day, and never once it is more than the days kept here.",
+    "late_days": 3
+   }
   },
   "marks": {
    "max_points": [
@@ -201,7 +215,13 @@
     "head"
    ],
    "languages_max": 2,
-   "rule": "A report card is drafted from the marks and the register, commented by the class teacher and approved by a head who did not write it. A published card never changes: a correction is a new version with its reason and the old one stays. It is never held back because of money."
+   "rule": "A report card is drafted from the marks and the register, commented by the class teacher and approved by a head who did not write it. A published card never changes: a correction is a new version with its reason and the old one stays. It is never held back because of money.",
+   "comment": {
+    "strong_bp": 7500,
+    "grow_bp": 5000,
+    "most": 3,
+    "rule": "LynkAssist drafts a comment only when the class teacher asks, from the marks that count and the register: where the learner does well, where they can still grow, how often they came and what has no mark. It never grades, never guesses a reason, never names a health note, an incident or money, and is only text in the teacher's box: the teacher changes it and keeps it, or not."
+   }
   },
   "guardians": {
    "limits": [

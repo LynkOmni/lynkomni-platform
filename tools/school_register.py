@@ -28,6 +28,11 @@ def problems(r):
     for part, words in (("admissions", ("LynkAssist never does", "with a reason", "never more places than there are", "by someone else")),
                         ("fees", ("because of money", "only when the provider confirms", "did not ask for it", "adds up exactly"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    out += [f"telling guardians: {w}" for w in ("told once", "put right", "held in quiet hours") if w not in a["tell"]["rule"]]
+    g = c["report_card"]["comment"]
+    out += [f"the comment rule says: {w}" for w in ("never grades", "never names a health note", "only when the class teacher asks") if w not in g["rule"]]
+    if not 0 < g["grow_bp"] < g["strong_bp"] <= 10000 or g["most"] < 1:
+        out.append("a subject to grow in is below one done well")
     k = r["care"]
     for part, words in (("health", ("only what to do, never why", "guardian's agreement")), ("incidents", ("never by LynkAssist", "none is ever looked for")),
                         ("gate", ("only yes or no", "never followed")), ("roll_call", ("never as safe", "without internet")),

@@ -176,6 +176,8 @@ class Platform(_Base):
         register_watch_7b(s.flow, s)                          # late flights and voyages, and the state LynkMotion reports (section 7B)
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
+        from services.school import register as register_school_9b
+        register_school_9b(s.flow, s)                         # LynkSchool: telling guardians of an absence, and draft comments (section 9B)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)

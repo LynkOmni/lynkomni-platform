@@ -21,6 +21,7 @@ import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
 import { GD_PAGES } from "../src/guardview.js";
 import { SCH_PAGES } from "../src/schoolview.js";
+import { scCommentParts } from "../src/schoollive.js";
 import { TC_PAGES } from "../src/traceview.js";
 import { DV_PAGES } from "../src/coachview.js";
 import { AIR_PAGES, SEA_PAGES } from "../src/seaairview.js";
@@ -1131,12 +1132,25 @@ test("LynkSchool: the register, marks and report cards on the page, each by the 
   act("allhere"); assert.ok(clean("sch_register").includes(t("sch_open", { n: 0 })));
   // Zoe: 24 of 30 by 40 % and 41 of 50 by 60 %: 32 + 49.2 = 81.2
   assert.ok(clean("sch_marks").includes("81.2%")); act(`confirm:${id("Max")}`); assert.ok(clean("sch_marks").includes("70%"));          // 35 of 50 alone, the quiz is excused
-  put(`p_${id("Kai")}`, "51"); act("marks"); assert.equal(note(), EN["sch_why_points"]); put(`p_${id("Zoe")}`, "44"); put(`p_${id("Kai")}`, ""); act("marks"); assert.equal(note(), EN["ct_why_reason"]);
+  put(`pts-${id("Kai")}`, "51"); act("marks"); assert.equal(note(), EN["sch_why_points"]); put(`pts-${id("Zoe")}`, "44"); put(`pts-${id("Kai")}`, ""); act("marks"); assert.equal(note(), EN["ct_why_reason"]);
   clean("sch_cards"); act(`card:${id("Lea")}`); const h = clean("sch_cards"), card = S.card(id("Lea"), S.terms[0]!.id)!; assert.ok(h.includes(EN["sd_publish"]!)); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); clean("sch_register"); put("why", "Went home at once"); act(`tick:${id("Lea")}:absent`); act(`card:${id("Kai")}`); act(`card:${id("Lea")}`);
   who("ama"); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_changed"], "the register moved since it was written"); who("tia"); put("comment", "Well done"); act(`draft:${id("Lea")}`); who("ama"); act(`publish:${S.card(id("Lea"), S.terms[0]!.id)!.id}`); assert.equal(note(), EN["sch_sent"]);
   clean("sch_learners"); act(`open:${id("Zoe")}`); clean("sch_learners"); put("lwho", "Marc"); put("lim", "no_contact"); put("paper", ""); act("limit"); assert.equal(note(), EN["sch_why_paper"]);
 });
 
+test("LynkSchool: a draft comment fills the class teacher's own box and nothing else", () => {
+  const v = view(), act = (a: string) => v.act(`of:sch:${a}`), box = (): string => v.sch.f["comment"] ?? ""; v.draw("lynkschool", "sch_cards"); act("sample"); const S = v.sch.S, zoe = S.learners.find((l) => l.name === "Zoe")!.id, cards = S.cards.length;
+  v.input("of:sch:who", "ama"); act(`card:${zoe}`); act(`suggest:${zoe}`); assert.equal(v.sch.note!.text, EN["sch_why_not_allowed"]); assert.equal(box(), "");
+  v.input("of:sch:who", "tia"); v.input("of:sch:f:comment", "Kind to others"); act(`suggest:${zoe}`);
+  // Zoe's maths is 81.2 % (24 of 30 by 40 %, 41 of 50 by 60 %), over the 75 % of "does well"
+  assert.ok(box().startsWith("Kind to others\nZoe does well in ") && box().includes(EN["sch_maths"]!)); const once = box(); act(`suggest:${zoe}`); assert.equal(box(), once, "asked twice, written once");
+  assert.equal(S.cards.length, cards, "nothing is kept until the teacher keeps it"); assert.ok(v.draw("lynkschool", "sch_cards").includes(EN["sch_suggest_note"]!));
+  act(`card:${zoe}`); assert.equal(box(), ""); assert.ok(!v.draw("lynkschool", "sch_cards").includes(EN["sch_suggest_note"]!));
+});
+test("LynkSchool: the parts of a draft comment agree with the reference", () => {
+  const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/school-comment.v1.json", import.meta.url), "utf8")) as { cases: { in: [{ subject: string; bp: number | null; missing: string[] }[], number, number | null]; out: unknown }[] };
+  assert.equal(V.cases.length, 5); for (const c of V.cases) assert.deepEqual(scCommentParts(...c.in), c.out);
+});
 test("LynkSchool: admissions, fees, the timetable with cover and exams on the page", () => {
   const v = view(), clean = (p: string): string => { const h = v.draw("lynkschool", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{60}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), note = () => v.sch.note!.text;
   act("sample"); const S = v.sch.S, M = v.sch.more, kid = (n: string) => M.A.children.find((c) => c.name === n)!.id;

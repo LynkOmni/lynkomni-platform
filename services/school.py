@@ -1,0 +1,110 @@
+"""LynkSchool in the cloud (build section 9B): who is told when a learner is away, and draft report comments. The rules are in
+catalog/school.v1.json (record.attendance.tell, record.report_card.comment); the school's records stay in LynkSchool's own engine
+(ts/src/schoollive.ts) and only references come here: a learner and a guardian are ids, never a name.
+
+- school-absence-to-guardian (automatic): each class's register says once, for a session, who is away without a reason. Every
+  guardian the school and a court allow is told by the way they chose. A guardian held back by a limit is never told, and nobody
+  learns that a limit exists.
+- school-report-comment-drafts (a draft): the class teacher asks; the parts of a comment come back for the teacher to change.
+
+No event carries a name, a contact, a reason, a health note or money."""
+import time
+
+from core import school as R
+from merchant.cloud import SIGNALS
+from services.improvements import Table
+
+TELL = R.SCHOOL["record"]["attendance"]["tell"]
+LIMITS = R.SCHOOL["record"]["guardians"]["limits"]
+DAY = 86400
+
+
+class SchoolCloud:
+    def __init__(s, platform):
+        s.p, db = platform, platform.c.store.db
+        s.guardians, s.told, s.registers = (Table(db, f"sch_{n}") for n in ("guardians", "told", "registers"))
+
+    # ---- what LynkSchool tells the cloud
+    def guardian(s, m, learner, person, limit="none", way=None, lang="en"):
+        """A guardian of a learner, the limit a head set (it holds at once) and the way they chose. No way chosen: the bell only."""
+        if limit not in LIMITS or (way is not None and way not in TELL["channels"]):
+            raise ValueError("a limit of this school's register, and a way the guardian chose")
+        s.guardians.put(f"{m}|{learner}|{person}", {"m": m, "learner": learner, "person": person, "limit": limit, "way": way, "lang": lang})
+
+    def reach(s, m, learner):
+        return sorted((dict(g) for _, g in s.guardians.items() if g["m"] == m and g["learner"] == learner and g["limit"] != "no_contact"), key=lambda g: g["person"])
+
+    def register(s, m, cls, day, part, away, now=None):
+        """A class's register for one session reached the cloud: `away` holds the learners marked absent without a reason. Sending the
+        same register again tells nobody twice; one that changed tells only what changed."""
+        now = int(time.time() if now is None else now)
+        key = f"{m}|{cls}|{day}|{part}"
+        away, had = sorted(set(away)), (s.registers.get(key) or {"away": []})["away"]
+        new, back = [x for x in away if x not in had], [x for x in had if x not in away]
+        s.registers.put(key, {"away": away})
+        out = []
+        if new and not s._too_late(day, now):
+            out.append(s.p.cloud.signal(m, "LearnerAbsent", {"class": cls, "day": day, "part": part, "learners": new}, now=now))
+        for learner in back:
+            s._put_right(m, cls, day, part, learner, now)
+        return out
+
+    # ---- telling
+    def _tz(s, m):
+        from merchant.automations import _tz
+        return _tz(s.p.business, m)
+
+    def _too_late(s, day, now):
+        from services.tracking import epoch
+        return now - epoch(f"{day}T00:00:00Z") > (TELL["late_days"] + 1) * DAY
+
+    def _say(s, f, m, what, t, now):
+        payload = {"what": what, "learner": t["learner"], "day": t["day"], "part": t["part"], "channel": t["way"] or "bell", "lang": t["lang"],
+                   "held_until": s.p.tracking.quiet_until(now, s._tz(m))}
+        if set(payload) - set(SIGNALS["GuardianTold"]["payload"]):
+            raise ValueError("GuardianTold is not as written in merchant/events.v1.json")
+        f.emit(m, "GuardianTold", payload, "school-absence-to-guardian", now)
+        return payload["held_until"]
+
+    def absence(s, f, m, p, now):
+        told, nobody = 0, []
+        for learner in p["learners"]:
+            people = s.reach(m, learner)
+            if not people:
+                nobody.append(learner)                          # the office is told, so a child away is never passed over in silence
+            for g in people:
+                k = f"{m}|{learner}|{p['day']}|{p['part']}|{g['person']}"
+                if k in s.told and not s.told[k]["taken_back"]:
+                    continue
+                t = {"m": m, "cls": p["class"], "learner": learner, "day": p["day"], "part": p["part"], "person": g["person"], "way": g["way"], "lang": g["lang"], "taken_back": False}
+                t["held_until"] = s._say(f, m, "absent", t, now)
+                s.told.put(k, t); told += 1
+        if not told and not nobody:
+            return None
+        if nobody:
+            f.emit(m, "AlertSent", {"kind": "learner_absent_nobody_told", "ref": p["class"], "detail": {"day": p["day"], "part": p["part"], "learners": nobody}}, "school-absence-to-guardian", now)
+        return {"told": told, "nobody_to_tell": len(nobody), "why": "a learner was marked absent without a reason: each guardian the school allows is told once for that session, by the way they chose"}
+
+    def _put_right(s, m, cls, day, part, learner, now):
+        """The mark was wrong. A word still held is taken back; whoever was already told hears that it was put right."""
+        for k, t in s.told.items():
+            if (t["m"], t["cls"], t["day"], t["part"], t["learner"]) != (m, cls, day, part, learner) or t["taken_back"]:
+                continue
+            if not (t["held_until"] and t["held_until"] > now):
+                s._say(s.p.flow, m, "put_right", t, now)
+            s.told.put(k, {**dict(t), "taken_back": True})
+
+    # ---- draft comments
+    def comments(s, f, m, p, now):
+        rows = [{"learner": x["learner"], **R.comment_parts(x["subjects"], x["sessions"], x["here_bp"])} for x in p["cards"]]
+        rows = [x for x in rows if x["strong"] or x["grow"] or x["here_bp"] is not None or x["missing"]]
+        if not rows:
+            return None
+        return {"class": p["class"], "term": p["term"], "drafts": rows, "why": "the class teacher asked for draft comments; each one waits for the teacher to change it and keep it"}
+
+
+def register(flow, platform):
+    sc = platform.school = SchoolCloud(platform)
+    flow.handle("school-absence-to-guardian", sc.absence)
+    flow.handle("school-report-comment-drafts", sc.comments)
+    return sc

@@ -3,7 +3,7 @@
  *  (ts/src/schoollive.ts), which works on its own with no other LynkOmni product. A flag is something to look at, never a verdict, and a
  *  card is never held back because of money. Words live in web/office (prefix sch_). The host binds data-act and data-in (of:sch:...). */
 import { SCHOOL } from "./school.generated.js";
-import { LiveSchool } from "./schoollive.js";
+import { LiveSchool, scCommentParts } from "./schoollive.js";
 import type { ScHere, ScLimit, ScRes, ScStaff } from "./schoollive.js";
 import { SM_PAGES, SchoolMore } from "./schoolmore.js";
 import { SQ_PAGES, SchoolCareView } from "./schoolcareview.js";
@@ -133,7 +133,7 @@ export class SchoolView {
     const w = works.find((x) => x.id === this.f["work"]) ?? works.at(-1); if (w) this.f["work"] = w.id;
     const rows = E.roll(cls).map((l) => { const m = w ? E.markOf(w.id, l.id) : undefined, s = E.subject(l.id, cls, subject, term.id);
       const mine = !w ? "–" : m?.state === "proposed" ? `${m.points} / ${w.max}<br><span class="note">${shEsc(this.t("sch_proposed"))}</span>` : m ? (m.points === null ? shEsc(`${this.t("sch_excused")}: ${m.excused}`) : `${m.points} / ${w.max}`) : shEsc(this.t("acl_acq_missing"));
-      const box = w ? `<input id="schP${l.id}" aria-label="${shEsc(`${this.t("pl_col_points")} · ${l.name}`)}" data-in="of:sch:f:p_${l.id}" inputmode="numeric" autocomplete="off" value="${shEsc(this.f[`p_${l.id}`] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: String(Math.round(w.max * 0.7)) }))}">${m?.state === "proposed" ? `<div class="acl-acts">${this.btn(`confirm:${l.id}`, "sch_confirm")}</div>` : ""}` : "";
+      const box = w ? `<input id="schP${l.id}" aria-label="${shEsc(`${this.t("pl_col_points")} · ${l.name}`)}" data-in="of:sch:f:pts-${l.id}" inputmode="numeric" autocomplete="off" value="${shEsc(this.f[`pts-${l.id}`] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: String(Math.round(w.max * 0.7)) }))}">${m?.state === "proposed" ? `<div class="acl-acts">${this.btn(`confirm:${l.id}`, "sch_confirm")}</div>` : ""}` : "";
       return [`<strong>${shEsc(l.name)}</strong>`, mine, `${shEsc(this.share(s.bp))}${s.band ? ` · ${shEsc(s.band)}` : ""}`, box]; });
     return `${this.top("sch_marks")}<div class="acl-form">${this.select("schMCls", "cls", "sch_class", this.classes())}${pick}${works.length ? this.select("schMWork", "work", "sch_work", works.map((x) => [x.id, `${x.title} · ${this.share(x.weight)}`])) : ""}${this.field("schMWhy", "why", "sch_change_why", this.t("sch_why_eg"))}</div>
       <p class="note">${shEsc(`${term.name} · ${term.from} – ${term.to}`)}</p>${works.length ? `${this.table(["sch_learner", "sch_mark", "sch_term_mark", "pl_col_points"], rows, [2])}<div class="acl-acts">${this.btn("marks", "acl_save", "primary")}</div>` : `<p class="note">${shEsc(this.t("so_none"))}</p>`}
@@ -144,10 +144,10 @@ export class SchoolView {
     const E = this.E, cls = this.cls(), term = this.termNow(); if (!term) return `${this.top("sch_cards")}<p class="note">${shEsc(this.t("sch_first"))}</p>`;
     const rows = E.roll(cls).map((l) => { const c = E.card(l.id, term.id); return [`<strong>${shEsc(l.name)}</strong>`, shEsc(c ? `${this.t(c.state === "draft" ? "of_state_draft" : "fw_state_published")} · ${this.t("gl_col_version")} ${c.version}` : this.t("fb_todo_missing")), this.btn(`card:${l.id}`, "sc_show")]; });
     const l = E.learner(this.open), c = l ? E.card(l.id, term.id) : undefined, live = l?.cls ? E.cls(l.cls)!.subjects.map((s) => E.subject(l.id, l.cls!, s.subject, term.id)) : [], h = l ? E.here(l.id, term.from, term.to) : null;
-    const show = c?.state === "published" ? c.subjects : live, missing = show.filter((s) => s.missing.length);
+    const show = c?.state === "published" ? c.subjects : live, f0 = !!l && this.f["suggested"] === l.id;
     const one = l ? this.section(l.name, `${this.table(["sch_subject", "sch_term_mark"], show.map((s) => [shEsc(s.subject), `${shEsc(this.share(s.bp))}${s.band ? ` · ${shEsc(s.band)}` : ""}${s.missing.length ? `<br><span class="note">${shEsc(this.t("sch_missing", { list: s.missing.join(", ") }))}</span>` : ""}`]), [1])}
       <p>${shEsc(this.t("sch_here", { share: this.share(c?.state === "published" ? c.here_bp : h?.bp ?? null) }))}</p>${c ? `<p><strong>${shEsc(this.t("sch_comment"))}:</strong> <span dir="auto">${shEsc(c.comment)}</span> · ${shEsc(this.name(c.by))}</p>` : ""}${c?.state === "published" ? `<p class="note">${shEsc(this.t("sch_approved_by", { name: this.name(c.approved_by ?? "") }))}</p>` : ""}
-      ${c?.state === "draft" ? `<div class="acl-acts">${this.btn(`publish:${c.id}`, "sd_publish", "primary")}</div>` : ""}<label class="of-field" for="schCom"><span>${shEsc(this.t("sch_comment"))}</span><textarea class="of-note" id="schCom" rows="2" data-draft data-in="of:sch:f:comment" placeholder="${shEsc(this.t("of_grid_eg", { x: this.t("sch_comment_eg") }))}">${shEsc(this.f["comment"] ?? "")}</textarea></label><div class="acl-form">${c?.state === "published" ? this.field("schCWhy", "why", "sch_change_why", this.t("sch_why_eg")) : ""}</div><div class="acl-acts">${this.btn(`draft:${l.id}`, "sch_draft")}</div>${missing.length ? "" : ""}`) : "";
+      ${c?.state === "draft" ? `<div class="acl-acts">${this.btn(`publish:${c.id}`, "sd_publish", "primary")}</div>` : ""}<label class="of-field" for="schCom"><span>${shEsc(this.t("sch_comment"))}</span><textarea class="of-note" id="schCom" rows="4" data-draft data-in="of:sch:f:comment" placeholder="${shEsc(this.t("of_grid_eg", { x: this.t("sch_comment_eg") }))}">${shEsc(this.f["comment"] ?? "")}</textarea></label><div class="acl-form">${c?.state === "published" ? this.field("schCWhy", "why", "sch_change_why", this.t("sch_why_eg")) : ""}</div><div class="acl-acts">${this.btn(`draft:${l.id}`, "sch_draft")}${this.btn(`suggest:${l.id}`, "sch_suggest")}</div>${f0 ? `<p class="note">${shEsc(this.t("sch_suggest_note"))}</p>` : ""}`) : "";
     return `${this.top("sch_cards")}<div class="acl-form">${this.select("schKCls", "cls", "sch_class", this.classes())}</div><p class="note">${shEsc(`${term.name} · ${term.from} – ${term.to}`)}</p>${this.table(["sch_learner", "of_col_state", "of_col_action"], rows)}${one}`;
   }
 
@@ -173,7 +173,7 @@ export class SchoolView {
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null;
     if (k === "sample") this.sample();
-    else if (k === "open" || k === "card") { this.open = this.open === v ? "" : v; f["comment"] = ""; }
+    else if (k === "open" || k === "card") { this.open = this.open === v ? "" : v; f["comment"] = ""; f["suggested"] = ""; }
     else if (k === "goto") f["cls"] = v;
     else if (k === "learners") this.saveLearners();
     else if (k === "class") { const s = (f["csubjects"] ?? "").split(/[,;،、，]/).map((y) => y.trim()).filter(Boolean); if (this.said(E.addClass(this.who, f["cname"] ?? "", f["cteacher"] ?? "", s.map((subject) => ({ subject, teacher: f["cteacher"] ?? "" }))))) { f["cname"] = ""; f["csubjects"] = ""; } }
@@ -184,14 +184,29 @@ export class SchoolView {
     else if (k === "allhere") { let last: ScRes = { ok: true }; for (const l of E.open(this.cls(), f["day"] ?? "")) { last = E.tick(this.who, this.cls(), f["day"] ?? "", l, "present"); if (!last.ok) break; } this.said(last); }
     else if (k === "work") { const m = shInt(f["wmax"] ?? ""), w = shInt(f["wweight"] ?? ""), r = E.addWork(this.who, { cls: this.cls(), subject: f["subject"] ?? "", term: this.termNow()?.id ?? "", title: f["wtitle"] ?? "", max: m, weight: w * 100 }); if (this.said(r)) { f["work"] = r.id!; f["wtitle"] = ""; f["wmax"] = ""; f["wweight"] = ""; } }
     else if (k === "marks") {
-      const typed = E.roll(this.cls()).filter((l) => (f[`p_${l.id}`] ?? "").trim()); let bad: ScRes | null = null, good = 0;
-      for (const l of typed) { const r = E.mark(this.who, f["work"] ?? "", l.id, shInt(f[`p_${l.id}`]!), "", why); if (r.ok) { good++; f[`p_${l.id}`] = ""; } else bad = r; }
+      const typed = E.roll(this.cls()).filter((l) => (f[`pts-${l.id}`] ?? "").trim()); let bad: ScRes | null = null, good = 0;
+      for (const l of typed) { const r = E.mark(this.who, f["work"] ?? "", l.id, shInt(f[`pts-${l.id}`]!), "", why); if (r.ok) { good++; f[`pts-${l.id}`] = ""; } else bad = r; }
       if (bad) this.said(bad); else this.note = typed.length ? { ok: true, text: this.t("acl_rows_saved", { n: good }) } : { ok: false, text: this.t("sch_why_points") }; if (!bad) f["why"] = "";
     }
     else if (k === "confirm") this.said(E.confirm(this.who, f["work"] ?? "", v));
-    else if (k === "draft") { if (this.said(E.draft(this.who, v, this.termNow()?.id ?? "", f["comment"] ?? "", why))) { f["comment"] = ""; f["why"] = ""; } }
+    else if (k === "draft") { if (this.said(E.draft(this.who, v, this.termNow()?.id ?? "", f["comment"] ?? "", why))) { f["comment"] = ""; f["why"] = ""; f["suggested"] = ""; } }
+    else if (k === "suggest") this.suggest(v);
     else if (k === "publish") this.said(E.publish(v, this.who), "sch_sent");
     return true;
+  }
+  /** LynkAssist's draft goes into the teacher's own box and nowhere else: from the marks and the register, for the class teacher alone,
+   *  and never over words the teacher already typed. */
+  private suggest(learner: string): void {
+    const E = this.E, l = E.learner(learner), t = this.termNow(), c = l?.cls ? E.cls(l.cls) : undefined; if (!l || !t || !c) return;
+    if (c.teacher !== this.who) { this.said({ ok: false, why: "not_allowed" }); return; }
+    const h = E.here(l.id, t.from, t.to), p = scCommentParts(c.subjects.map((s) => E.subject(l.id, c.id, s.subject, t.id)), h.sessions, h.bp), out: string[] = [];
+    if (p.strong.length) out.push(this.t("sch_say_strong", { name: l.name, list: p.strong.join(", ") }));
+    if (p.grow.length) out.push(this.t("sch_say_grow", { name: l.name, list: p.grow.join(", ") }));
+    if (p.here_bp !== null) out.push(this.t("sch_here", { share: this.share(p.here_bp) }));
+    if (p.missing) out.push(this.t("sch_say_missing", { n: p.missing }));
+    if (!out.length) { this.note = { ok: false, text: this.t("sch_say_nothing") }; return; }
+    const had = (this.f["comment"] ?? "").trim(), text = out.join("\n");
+    this.f["comment"] = had.includes(text) ? had : had ? `${had}\n${text}` : text; this.f["suggested"] = l.id;
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:sch:")) return false;
