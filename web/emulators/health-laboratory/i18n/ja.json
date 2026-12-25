@@ -14,7 +14,7 @@
   "lb_came_back": "返事が来ました",
   "lb_cannot": "この検体は使えません",
   "lb_changed": "内容が変わりました。",
-  "lb_check": "確認",
+  "lb_check": "確認する",
   "lb_control_again": "機械を掃除して、もう一度測ってください。",
   "lb_control_first": "先に品質確認をしてください。",
   "lb_control_note": "先に値の分かっている検体を測ります。正しくなるまで、結果は出しません。",
