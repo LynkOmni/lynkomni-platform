@@ -2563,6 +2563,126 @@
    "note": "LynkEssential: data or prepaid power is running low (67.13)"
   },
   {
+   "id": "bill_due",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "daily",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a bill the person asked to be reminded of is due soon (85.4)"
+  },
+  {
+   "id": "top_up_done",
+   "area": "home",
+   "trigger": "BalanceLow",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: topped up under the person's own instruction (85.4)"
+  },
+  {
+   "id": "top_up_held",
+   "area": "home",
+   "trigger": "BalanceLow",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a top-up that needs the person's yes, and why (85.4)"
+  },
+  {
+   "id": "regular_purchase_soon",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: the next regular purchase, its day and full amount, three days before (85.4)"
+  },
+  {
+   "id": "regular_purchase_placed",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a regular purchase was made (85.4)"
+  },
+  {
+   "id": "regular_purchase_held",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a regular purchase was not made, and why (85.4)"
+  },
+  {
    "id": "split_bill_share",
    "area": "home",
    "trigger": "SplitBillRequested",

@@ -645,6 +645,7 @@
   "/invoices",
   "/memberships",
   "/notifications",
+  "/essential",
   "/orders",
   "/orders/{LOORD}",
   "/payments",

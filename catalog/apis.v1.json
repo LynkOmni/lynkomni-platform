@@ -282,9 +282,14 @@
    "scopes": [
     "cards.freeze_request",
     "limits.write",
-    "statements.read"
+    "statements.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "card_request"
+   ]
   },
   {
    "id": "developer",
@@ -322,9 +327,14 @@
    "build_section": 9,
    "scopes": [
     "purchases.request",
-    "purchases.read"
+    "purchases.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": false
+   "own_account": false,
+   "tracks": [
+    "essential_purchase"
+   ]
   },
   {
    "id": "motion-land",
@@ -919,7 +929,8 @@
     "market_order",
     "refund",
     "market_return",
-    "market_problem"
+    "market_problem",
+    "pre_order"
    ]
   },
   {

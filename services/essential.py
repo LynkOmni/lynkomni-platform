@@ -29,6 +29,7 @@ class Essential:
         s.quotes = {}                                         # quote id -> what the person was shown, kept until it ends
         s.buys, s.keys, s.pays = {}, {}, {}                  # purchase id -> purchase; (person, key) -> id; payment id -> {purchase, kind, state}
         s.saved, s.regular, s.homes, s.bulks, s.reports = {}, {}, {}, {}, {}
+        s.watches, s.shares = {}, {}                          # watch id -> balance to look at and its instruction; purchase -> each person's share
         s.staff = []                                          # purchases a person at LynkOmni looks at
 
     @staticmethod
@@ -131,7 +132,8 @@ class Essential:
         b["state"] = state; s._tell(i, t)
 
     def _tell(s, i, t):
-        b = s.buys[i]; body = {"state": b["state"], "purchase_id": i, "service": b["service"]}
+        """What was delivered stays delivered: money given back later is its own news, never a second ending."""
+        b = s.buys[i]; back = b["delivered_at"] and b["state"] != "delivered"; body = {"state": "given_back" if back else b["state"], "purchase_id": i, "service": b["service"]}
         s.p.cloud.signal(b["merchant"], "ProviderPurchaseMoved", body, now=t) if b["merchant"] else s.p.account.emit(b["person"], "ProviderPurchaseMoved", body, now=t)
 
     def payment_answer(s, payment_id, confirmed, now=None):
@@ -213,14 +215,14 @@ class Essential:
     @staticmethod
     def _short(d): return "" if not d else "•••• " + d[-4:] if len(d) > 4 else d
 
-    def save(s, person, name, service, provider, country, detail):
+    def save(s, person, name, service, provider, country, detail, remind=False):
         """A favourite: its own name and its number, to repeat in one tap. Only its person sees it."""
         rows = s.saved.setdefault(person, [])
         if not str(name).strip(): raise ValueError("name")
         old = next((x for x in rows if (x["service"], x["detail"]) == (service, detail)), None)
-        if old: old.update(name=name.strip()[:40], provider=provider, country=country); return old["id"]
+        if old: old.update(name=name.strip()[:40], provider=provider, country=country, remind=bool(remind)); return old["id"]
         if len(rows) >= E.RULES["saved"]["most"]: raise ValueError("full")
-        rows.append({"id": uuid7(), "name": name.strip()[:40], "service": service, "provider": provider, "country": country, "detail": detail}); return rows[-1]["id"]
+        rows.append({"id": uuid7(), "name": name.strip()[:40], "service": service, "provider": provider, "country": country, "detail": detail, "remind": bool(remind)}); return rows[-1]["id"]
 
     def forget(s, person, fid): s.saved[person] = [x for x in s.saved.get(person, []) if x["id"] != fid]
 
@@ -239,11 +241,60 @@ class Essential:
         if give_back: s._owe(i, r["reason"], _now(now))
         return r["answer"]
 
+    def bills_due(s, person, now=None):
+        """The bills the person asked to be reminded of that are due soon and not paid, from the provider's own answer."""
+        today, out = int(_now(now) // E.DAY), []
+        for x in s.saved.get(person, []):
+            if not x["remind"] or not s.ready(E.SERVICES[x["service"]]["slot"], x["country"]): continue
+            c = s.check(x["provider"], x["service"], x["detail"])
+            if c["ok"] and c.get("due") and c.get("due_day") is not None and 0 <= c["due_day"] - today <= E.RULES["regular"]["tell_before_days"]: out.append({"saved": x["id"], "day": c["due_day"], "total": c["due"], "currency": s.providers[x["provider"]]["currency"]})
+        return out
+
+    def split(s, person, i, others, now=None):
+        """Asks each person for their share of a purchase: equal whole amounts, and what does not divide stays with the one who paid."""
+        b = s._mine(person, i); others = sorted(set(others) - {person})
+        if b["state"] != "delivered" or not others or i in s.shares: raise ValueError("not_now")
+        part = b["total"] // (len(others) + 1)
+        if not part: raise ValueError("too_small")
+        s.shares[i] = {person: b["total"] - part * len(others), **{o: part for o in others}}; s.p.flow.user_action(person, "split", {"purchase_id": i}, _now(now)); return dict(s.shares[i])
+
+    # ---- a balance that runs low
+    def watch(s, person, fid, line, offer=None, amount=None, month_most=None):
+        """The supplier says what is left (where it shares it). Under `line` the person is told; with an offer or an amount and their own
+        monthly limit it is bought by itself under their instruction, which the licensed partner holds."""
+        x = next(x for x in s.saved.get(person, []) if x["id"] == fid); buys = offer is not None or amount is not None
+        if not E.whole(line) or line <= 0 or buys and (not E.whole(month_most) or month_most <= 0): raise ValueError("terms")
+        if buys: s._plan(person, "scheduled_payments")
+        i = uuid7(); s.watches[i] = {"id": i, "person": person, "at": dict(x), "line": line, "offer": offer, "amount": amount, "most": month_most, "buys": buys, "on": True, "low": False}; return i
+
+    def balance(s, wid, left, now=None):
+        """The supplier's own news. One crossing is told or topped up once; it counts again only after the balance was above the line."""
+        w = s.watches[wid]; low = left < w["line"]; crossed = low and not w["low"]; w["low"] = low; t = _now(now)
+        if not crossed or not w["on"]: return
+        if w["buys"]: s.p.account.emit(w["person"], "BalanceLow", {"watch_id": wid, "service": w["at"]["service"]}, now=t)
+        else: s.p.flow.metric("usage_low", w["person"], {"watch_id": wid, "service": w["at"]["service"]}, f"{wid}:{int(t)}", t)
+
+    def top_up(s, person, wid, now=None):
+        """Run by the automation. {"what": "bought" | "ask", ...}; never above the person's own limit for the month."""
+        w, t = s.watches.get(wid), _now(now)
+        if not w or w["person"] != person or not w["on"] or not w["buys"]: return None
+        a = w["at"]; q = s.quote(person, a["provider"], a["service"], a["country"], a["detail"], w["offer"], w["amount"], now=t)
+        if "refused" in q: return {"what": "ask", "why": q["refused"]}
+        month = time.gmtime(t)[:2]; spent = sum(b["total"] for b in s.buys.values() if b.get("watch") == wid and b["state"] not in ("payment_failed", "stopped", "refunded") and time.gmtime(b["at"])[:2] == month)
+        if spent + q["total"] > w["most"]: return {"what": "ask", "why": "limit", "total": q["total"], "currency": q["currency"]}
+        r = s.buy(person, q["id"], f"watch:{wid}:{int(t)}", confirmed=q["must_confirm"], stepped_up=True, now=t)
+        if "purchase" not in r: return {"what": "ask", "why": r.get("refused", "changed")}
+        s.buys[r["purchase"]]["watch"] = wid; return {"what": "bought", "total": q["total"], "currency": q["currency"]}
+
+    def _plan(s, account, feature):
+        if not s.p.billing.entitlement(account, "lynkessential").get(feature): raise PermissionError("plan")
+
     # ---- regular purchases
     def start_regular(s, person, quote_id, every, first_day, most, now=None):
         """The person's own standing request: what, how often and the most it may ever cost. The licensed partner holds the instruction."""
         q = s.quotes[quote_id]
         if q["person"] != person: raise ValueError("unknown quote")
+        s._plan(person, "scheduled_payments")
         if every not in E.RULES["regular"]["every"] or not E.whole(most) or most < q["total"]: raise ValueError("terms")
         i = uuid7(); s.regular[i] = {"id": i, "person": person, "q": {k: q[k] for k in ("provider", "service", "country", "offer", "amount", "mine")}, "detail": q["detail"], "every": every, "first": first_day, "n": 0, "most": most, "told": None, "on": True}; return i
 
@@ -298,6 +349,7 @@ class Essential:
     def bulk(s, m, by, role, pid, service, country, rows, now=None):
         """A business's list of numbers and amounts. Every row is checked first; nothing is paid before someone else approves."""
         if role not in E.RULES["bulk"]["may_prepare"]: raise PermissionError("role")
+        s._plan(m, "bulk_topups")
         t = _now(now); looked = [dict(r, why=None if (c := s.check(pid, service, r.get("detail") or ""))["ok"] else c.get("why", "not_known")) if r.get("detail") else dict(r) for r in rows]; rep = E.bulk_check(looked)
         i = uuid7(); s.bulks[i] = {"id": i, "merchant": m, "by": by, "provider": pid, "service": service, "country": country, "rows": [dict(r) for r in rows], "report": rep, "state": "ready" if rep["ok"] else "to_fix", "purchases": []}
         return {"bulk": i, **rep}

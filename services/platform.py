@@ -198,6 +198,8 @@ class Platform(_Base):
         from services.essential import Essential
         s.essential = Essential(s)                            # Pay a provider: everything a person buys from a provider (LynkEssential, blueprint 85)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.essential.tick(now), [])[1] if kind == "minutely" else [])
+        from services.essential_automations import register as register_essential_9
+        register_essential_9(s.flow, s)                       # LynkEssential's automations (build section 9)
         from services.found import Found
         s.found = Found(s)                                    # how people find a shop: totals only, for LynkGrow's report (97.6)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.found.tick(now), [])[1] if kind == "daily" else [])

@@ -110,7 +110,8 @@ class Cloud(unittest.TestCase):
         self.assertEqual(self.k.report_answer(i, True, "staff-1", T0 + D), "given_back"); self.assertEqual(self.state(i), "refund_asked"); self.k.report_answer(i, True, "staff-1", T0 + D); self.assertEqual(sum(p["kind"] == "refund" for p in self.k.pays.values()), 1)
 
     def test_a_regular_purchase_never_more_than_was_told(self):
-        day = T0 // D; q = self.q(); r = self.k.start_regular("g", q["id"], "week", day + 7, 5025)
+        with self.assertRaises(PermissionError): self.k.start_regular("g", self.q()["id"], "week", 0, 9999)        # regular purchases are on Pro
+        self.p.billing.set_plan("g", "lynkessential", "pro"); day = T0 // D; q = self.q(); r = self.k.start_regular("g", q["id"], "week", day + 7, 5025)
         with self.assertRaises(ValueError): self.k.start_regular("g", self.q()["id"], "week", day, 5024)
         self.assertEqual(self.k.regular_tick(T0 + 3 * D), []); self.assertEqual([(x["what"], x["total"]) for x in self.k.regular_tick(T0 + 4 * D)], [("tell", 5025)]); self.assertEqual(self.k.regular_tick(T0 + 5 * D), [])
         self.assertEqual([x["what"] for x in self.k.regular_tick(T0 + 7 * D)], ["go"]); self.assertEqual(len(self.k.buys), 1); self.assertEqual(self.k.regular_tick(T0 + 7 * D + H), [])
@@ -128,7 +129,7 @@ class Cloud(unittest.TestCase):
     def lines(self): return [l for e in self.p.c.store.since(self.m) if e["type"] == "journal.posted" for l in e["payload"]["lines"]]
 
     def test_many_at_once_for_a_business(self):
-        rows = [{"detail": "111111", "amount": 5000, "currency": "USD"}, {"detail": "999999", "amount": 100, "currency": "USD"}]
+        self.p.billing.set_plan(self.m, "lynkessential", "max"); rows = [{"detail": "111111", "amount": 5000, "currency": "USD"}, {"detail": "999999", "amount": 100, "currency": "USD"}]
         self.assertEqual(self.k.bulk(self.m, "ann", "accountant", "p1", "power_token", "RW", rows, T0)["rows"], [[2, "not_known"]]); rows[1]["detail"] = "222222"
         b = self.k.bulk(self.m, "ann", "accountant", "p1", "power_token", "RW", rows, T0); self.assertEqual((b["ok"], b["total"]), (True, 5100))
         for who, role in (("ann", "owner"), ("bob", "accountant")):
@@ -141,6 +142,21 @@ class Cloud(unittest.TestCase):
     def test_cash_in_person_is_owed_to_the_partner(self):
         i = self.got(taken_by=(self.m, "ann")); self.assertEqual((self.state(i), [list(l) for l in self.lines()]), ("delivered", [["1000", 5025, 0], ["2000", 0, 5025]]))
         self.k.report("g", i, "does_not_work", T0); self.k.report_answer(i, True, "staff", T0); self.k.payment_answer(self.k.buys[i]["payment"], True, T0); self.assertEqual([list(l) for l in self.lines()[2:]], [["1000", 0, 5025], ["2000", 5025, 0]])
+
+    def test_a_low_balance_is_told_or_topped_up_inside_the_persons_limit(self):
+        f = self.k.save("g", "Home", "power_token", "p1", "RW", "111111"); w = self.k.watch("g", f, 500); ran = lambda: [e["payload"]["automation"] for e in self.p.c.store.since("g") if e["type"] == "AutomationRan"]
+        self.k.balance(w, 501, T0); self.assertEqual(ran(), []); self.k.balance(w, 499, T0); self.k.balance(w, 400, T0 + 60); self.assertEqual(ran(), ["usage-low-alert"])
+        with self.assertRaises(PermissionError): self.k.watch("g", f, 500, amount=5000, month_most=11000)
+        self.p.billing.set_plan("g", "lynkessential", "pro"); k = self.k; w = k.watch("g", f, 500, amount=5000, month_most=11000)
+        self.assertEqual([k.top_up("g", w, T0 + n * H)["what"] for n in range(3)], ["bought", "bought", "ask"])      # 50.25 + 50.25 = 100.50; a third would be 150.75, above 110.00
+        self.assertIsNone(k.top_up("somebody", w, T0)); self.assertEqual({b["state"] for b in k.buys.values()}, {"waiting_payment"})
+
+    def test_bills_due_and_splitting_one(self):
+        self.power._due["111111"] = (7000, T0 // D + 3); self.k.save("g", "Home", "power_token", "p1", "RW", "111111", remind=True); self.assertEqual([(x["day"], x["total"]) for x in self.k.bills_due("g", T0)], [(T0 // D + 3, 7000)]); self.assertEqual(self.k.bills_due("g", T0 - D), [])
+        i = self.got(); self.p.essential.shares, self.p.essential.buys = self.k.shares, self.k.buys
+        self.assertEqual(self.k.split("g", i, ["b", "a", "g", "a"], T0), {"g": 1675, "a": 1675, "b": 1675})          # 50.25 for three
+        with self.assertRaises(ValueError): self.k.split("g", i, ["c"], T0)
+        self.assertNotIn("5025", json.dumps(self.p.c.store.since("g")))
 
 
 if __name__ == "__main__": unittest.main()

@@ -16,7 +16,7 @@ class EssentialProvider:
         raise NotImplementedError
 
     def check(self, service, detail):
-        """{"ok", "holder"?, "due"?, "why"?}: the provider's own answer about this number, meter or account."""
+        """{"ok", "holder"?, "due"?, "due_day"?, "why"?}: the provider's own answer about this number, meter or account."""
         raise NotImplementedError
 
     def buy(self, purchase_id, service, offer, detail, amount, currency):
@@ -38,7 +38,7 @@ class SandboxEssential(EssentialProvider):
     def rule(self, service): return dict(self._rules.get(service, {}))
 
     def check(self, service, detail):
-        if detail in self._due: return {"ok": True, "holder": self._holders.get(detail), "due": self._due[detail]}
+        if detail in self._due: return {"ok": True, "holder": self._holders.get(detail), "due": self._due[detail][0], "due_day": self._due[detail][1]}
         return {"ok": True, "holder": self._holders[detail]} if detail in self._holders else {"ok": not self._holders, "holder": None, **({} if not self._holders else {"why": "not_known"})}
 
     def buy(self, purchase_id, service, offer, detail, amount, currency):
