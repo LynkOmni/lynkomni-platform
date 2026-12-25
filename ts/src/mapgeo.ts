@@ -199,3 +199,9 @@ export function mpMoney(minor: number, currency: string, mine: string | null, ra
   const ok = mine && mine !== currency && rate && rate.den > 0 && now - rate.t <= fresh_s && now >= rate.t;
   return { minor, currency, mine: ok ? { minor: Number((BigInt(minor) * BigInt(rate.num) * 2n + BigInt(rate.den)) / (2n * BigInt(rate.den))), currency: mine, source: rate.source, t: rate.t } : null };
 }
+/** How many digits a currency writes behind the comma. */
+const mpDigits = (c: string): number => new Intl.NumberFormat("en", { style: "currency", currency: c }).resolvedOptions().maximumFractionDigits ?? 2;
+/** A rate as people read it (1,000 there is so many here) as a rate between the smallest units of both currencies. */
+export function mpMinorRate(rate: { num: number; den: number; t: number; source: string }, from: string, to: string): { num: number; den: number; t: number; source: string } {
+  const a = mpDigits(from), b = mpDigits(to); return { ...rate, num: rate.num * 10 ** Math.max(0, b - a), den: rate.den * 10 ** Math.max(0, a - b) };
+}
