@@ -30,6 +30,8 @@ export class LiveFleet {
   printers: FltPrinter[] = []; jobs: FltJob[] = []; log: FltLine[] = []; limits: { team: string; pages: number }[] = []; private data = new Map<number, Uint8Array>(); private sources = new Set<string>(["lynkomni"]); private wrong = new Map<string, { n: number; until: number }>(); private n = 0;
   constructor(private now: () => number) {}
   private note(what: string, by: string, about: string): void { this.log.push({ at: this.now(), what, by, about }); }
+  time(): number { return this.now(); }
+  clock(now: () => number): void { this.now = now; }
   get(id: string): FltPrinter | undefined { return this.printers.find((p) => p.id === id); }
   job(n: number): FltJob | undefined { return this.jobs.find((j) => j.n === n); }
   /** Whether what is to be printed is still held here: only until it is on paper, or until its time ends. */

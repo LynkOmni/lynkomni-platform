@@ -74,3 +74,10 @@ test("a checked model shows on Works with LynkOmni beside its kind, and nowhere 
   const none = worksWithHtml(d as unknown as P[0], L); assert.ok(!none.includes("ws_wo_model<"));
   const one = worksWithHtml({ ...d, models: [{ kind: "scale", name: "Acme S-2" }] } as unknown as P[0], L); assert.equal(one.split("ws_wo_model<").length, 2); assert.equal(one.split("Acme S-2").length, 2);
 });
+test("Printing under the Hardware page: my own private papers only, a yes from somebody else, and practice that adds up", async () => {
+  const { dqSeen, practicePrinting, printingAct, printingHtml } = await import("../src/printview.js"), now = Math.floor(Date.now() / 1000), A = practicePrinting(() => now, "me");
+  const L = { t: (k: string, v: Record<string, string | number> = {}) => `${k}${Object.values(v).join("/")}`, icon: () => "", when: () => "", role: "owner", primary: "", secondary: "", n: String, me: "me", money: String, team: (x: string) => x };
+  const s = printingHtml(A, L); for (const w of ["dq_w_owner", "dq_w_yes", "dq_w_look", "dq_u_going10/40"]) assert.ok(s.includes(w), w);                                                      // 25 % of 40
+  assert.equal(A.F.report(new Date(now * 1000).toISOString().slice(0, 7)).teams.length > 0, true); assert.equal(dqSeen(A.F, "other", "staff").filter((j) => j.waits === "owner").length, 0); assert.ok(!printingHtml(A, { ...L, me: "other", role: "staff" }).includes("dq_month"));
+  const pay = A.F.jobs.find((j) => j.doc === "payslip")!, over = A.F.jobs.find((j) => j.waits === "yes")!; printingAct(A, `dq:here:${pay.n}`, "other", "staff"); assert.equal(pay.waits, "owner"); printingAct(A, `dq:here:${pay.n}`, "me", "staff"); assert.equal(pay.state, "confirmed"); printingAct(A, `dq:yes:${over.n}`, "me", "staff"); assert.equal(over.waits, "yes"); printingAct(A, `dq:yes:${over.n}`, "me", "owner"); assert.equal(over.state, "confirmed");
+});
