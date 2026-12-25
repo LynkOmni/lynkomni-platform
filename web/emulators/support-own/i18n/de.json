@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "Webadresse",
   "ohl_read": "Ich habe es gelesen",
@@ -248,6 +248,7 @@
   "olv_p_colours": "Weitere Farben",
   "olv_p_footer": "Fuß der Seite",
   "olv_p_greets": "Begrüßung für jede Seite",
+  "olv_p_layout": "Layout",
   "olv_p_letters": "Stil der Schrift",
   "olv_p_main": "Name und Farben",
   "olv_p_questions": "Fragen vor dem Chat",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "Adresa web",
   "ohl_read": "L-am citit",
@@ -248,6 +248,7 @@
   "olv_p_colours": "Mai multe culori",
   "olv_p_footer": "Subsolul paginii",
   "olv_p_greets": "Bun venit pentru fiecare pagină",
+  "olv_p_layout": "Aspect",
   "olv_p_letters": "Stilul literelor",
   "olv_p_main": "Nume și culori",
   "olv_p_questions": "Întrebări înainte de chat",

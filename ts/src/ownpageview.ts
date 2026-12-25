@@ -8,7 +8,7 @@ import { ohSeen } from "./ownhelp.js";
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
 import { olAnswers, olAsk, olColours, olFooter, olGreet, olSay, olWelcome, olWord } from "./ownlook.js";
 import type { OlNow, OlWhole, OwnLooks } from "./ownlook.js";
-import { olvButtonHtml, olvFont, olvLogo, olvRates } from "./ownlookview.js";
+import { olvButtonHtml, olvFont, olvLay, olvLogo, olvRates } from "./ownlookview.js";
 import type { OlvLook } from "./ownlookview.js";
 import { bizMinutes } from "./bizcal.js";
 import { uploadHtml } from "./placeholder.js";
@@ -35,7 +35,7 @@ export function owpMoment(st: OwpState): OlNow {
 }
 function owpFrame(L: OwpLook, st: OwpState, body: string): string {
   const { look, more } = owpWhole(st), c = olColours(look, more, st.mode)!, business = st.looks.now.get("main")?.look.name ?? look.name, name = look.name || business;
-  return `<div class="olv-pv owp ${st.mode}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.second.fill};--olv-msg:${c.message.fill};--olv-on-msg:${c.message.on};--olv-main:${c.button.fill};--olv-on-main:${c.button.on};--olv-line:${c.button.ink};${olvFont(more.letters)}">
+  return `<div class="olv-pv owp ${st.mode} olv-head-${olvLay(more).head}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.second.fill};--olv-msg:${c.message.fill};--olv-on-msg:${c.message.on};--olv-main:${c.button.fill};--olv-on-main:${c.button.on};--olv-line:${c.button.ink};${olvFont(more.letters)}">
     <div class="sow-bar" style="${olvFont(more.letters, true)}">${olvLogo(name, st.logos.get(st.brand) ?? "")}<strong dir="auto">${L.esc(name)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, more, L.lang, owpMoment(st)) || L.t("olv_btn_hint"))}</p><div class="owp-body">${body}</div>
     <div class="olv-feet">${olFooter(name, more, st.hours).map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}<p class="sow-foot">${L.esc(L.t("sow_behind", { name: business }))}</p>${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div></div>`;
 }
@@ -73,7 +73,7 @@ function owpTicket(L: OwpLook, st: OwpState, T: OhTicket): string {
 }
 export function ownPageHtml(L: OwpLook, st: OwpState): string {
   const T = st.open ? owpMine(st).find((x) => x.id === st.open) : undefined, said = st.msg ? noticeHtml(L.t, st.msg) : "", off = st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sow_offline") });
-  return owpFrame(L, st, `${off}${said}${T ? owpTicket(L, st, T) : `${owpArticles(L, st)}${st.me ? `${owpAsk(L, st)}${owpList(L, st)}` : `${visitorHtml(L, st.ask)}<div class="sup-btns">${owpBtn(L, "owp:signin", "owp_sign_in")}</div>`}`}<p class="sup-ref">${L.esc(L.t("owp_never"))}</p>`);
+  return owpFrame(L, st, `${off}${said}${T ? owpTicket(L, st, T) : olvLay(owpWhole(st).more).order.map((x) => (x === "search" ? owpArticles(L, st) : x === "ask" ? (st.me ? owpAsk(L, st) : `${visitorHtml(L, st.ask)}<div class="sup-btns">${owpBtn(L, "owp:signin", "owp_sign_in")}</div>`) : st.me ? owpList(L, st) : "")).join("")}<p class="sup-ref">${L.esc(L.t("owp_never"))}</p>`);
 }
 /** One press. True: draw again. Signing in belongs to the host: it leads to the one account sign-in. */
 export function ownPageAct(L: OwpLook, st: OwpState, act: string): boolean {

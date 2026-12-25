@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "இணைய முகவரி",
   "ohl_read": "படித்துவிட்டேன்",
@@ -248,6 +248,7 @@
   "olv_p_colours": "மேலும் நிறங்கள்",
   "olv_p_footer": "பக்கத்தின் அடிப்பகுதி",
   "olv_p_greets": "ஒவ்வொரு பக்கத்துக்கும் வரவேற்பு",
+  "olv_p_layout": "அமைப்பு",
   "olv_p_letters": "எழுத்துகளின் பாணி",
   "olv_p_main": "பெயரும் நிறங்களும்",
   "olv_p_questions": "உரையாடலுக்கு முன் கேள்விகள்",

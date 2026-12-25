@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "ناونیشانی وێب",
   "ohl_read": "خوێندمەوە",
@@ -248,6 +248,7 @@
   "olv_p_colours": "ڕەنگی زیاتر",
   "olv_p_footer": "خوارەوەی پەڕەکە",
   "olv_p_greets": "بەخێرهاتن بۆ هەر پەڕەیەک",
+  "olv_p_layout": "ڕێکخستن",
   "olv_p_letters": "شێوازی پیتەکان",
   "olv_p_main": "ناو و ڕەنگەکان",
   "olv_p_questions": "پرسیارەکانی پێش گفتوگۆ",

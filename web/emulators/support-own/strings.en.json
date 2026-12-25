@@ -442,5 +442,6 @@
  "sow_history": "Names and words of solved tickets are deleted after {n} months.",
  "sow_trial": "Try Pro for {n} days",
  "sow_trial_rule": "Free, once for each business. After that you are back on your own plan and nothing is deleted.",
- "ohw_lead": "What your team lead wrote"
+ "ohw_lead": "What your team lead wrote",
+ "olv_p_layout": "Layout"
 }

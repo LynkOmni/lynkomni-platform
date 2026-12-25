@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "Endereço web",
   "ohl_read": "Já li",
@@ -248,6 +248,7 @@
   "olv_p_colours": "Mais cores",
   "olv_p_footer": "Rodapé da página",
   "olv_p_greets": "Boas-vindas para cada página",
+  "olv_p_layout": "Layout",
   "olv_p_letters": "Estilo das letras",
   "olv_p_main": "Nome e cores",
   "olv_p_questions": "Perguntas antes da conversa",

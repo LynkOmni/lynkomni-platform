@@ -45,6 +45,7 @@ def random_whole(r, loud):
     if some(): m["chat"] = {"shape": r.randrange(11), "side": pick(["start", "end"]), "words": words(), "size": pick(["small", "medium", "large"])}
     if some(): m["letters"] = r.randrange(8)
     if some(): m["sounds"] = r.randrange(22)
+    if some(): m["layout"] = r.randrange(19)
     if some(): m["rating"] = {"style": pick(list(O.P["ratings"])), "ask": words()}
     if some(): m["code"] = pick(list(O.P["codes"]))
     if some():

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "ويب پتو",
   "ohl_read": "مون پڙهي ورتو",
@@ -248,6 +248,7 @@
   "olv_p_colours": "وڌيڪ رنگ",
   "olv_p_footer": "صفحي جو هيٺيون حصو",
   "olv_p_greets": "هر صفحي لاءِ ڀليڪار",
+  "olv_p_layout": "ترتيب",
   "olv_p_letters": "اکرن جو انداز",
   "olv_p_main": "نالو ۽ رنگ",
   "olv_p_questions": "چيٽ کان اڳ جا سوال",

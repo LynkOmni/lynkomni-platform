@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "Nettadresse",
   "ohl_read": "Jeg har lest den",
@@ -248,6 +248,7 @@
   "olv_p_colours": "Flere farger",
   "olv_p_footer": "Bunnen av siden",
   "olv_p_greets": "Velkomst for hver side",
+  "olv_p_layout": "Oppsett",
   "olv_p_letters": "Stil på bokstavene",
   "olv_p_main": "Navn og farger",
   "olv_p_questions": "Spørsmål før chatten",

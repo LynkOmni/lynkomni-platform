@@ -22,7 +22,7 @@ PAGE = re.compile(r"/(?!/)[^\s*?#]*\*?")
 
 def new_more():
     return {"ready": 0, "second": "", "message": "", "button": "", "words": {}, "welcomes": {}, "greets": [], "footer": {"preset": 0, "contact": "", "links": [], "social": [], "legal": ""},
-            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium"}, "letters": 0, "sounds": 0, "questions": [], "rating": {"style": "stars", "ask": {}}, "code": "standard"}
+            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium"}, "letters": 0, "sounds": 0, "layout": 0, "questions": [], "rating": {"style": "stars", "ask": {}}, "code": "standard"}
 
 
 def new_look(name, colour=None):
@@ -57,7 +57,7 @@ def whole(x):
         more = {"ready": number(m["ready"]), **{k: text(m[k], 12) for k in ("second", "message", "button")}, "words": {one(k, P["words"]): words(v) for k, v in m["words"].items()}, "welcomes": {one(k, WHEN): words(v) for k, v in m["welcomes"].items()},
                 "greets": rows(m["greets"], P["greets"]["max"], lambda g: {"id": text(g["id"], 12), "page": text(g["page"], 300), "who": one(g["who"], ("", "new", "back")), "lang": text(g["lang"], 3), "open": one(g["open"], ("", "open", "closed")), "days": sorted(set(rows(g["days"], 7, lambda d: one(d, (1, 2, 3, 4, 5, 6, 7))))), "words": words(g["words"]), "second": words(g["second"])}),
                 "footer": {"preset": number(f["preset"]), "contact": text(f["contact"]), "links": rows(f["links"], 60, lambda v: text(v, 2000)), "social": rows(f["social"], 60, lambda v: text(v, 2000)), "legal": text(f["legal"])},
-                "chat": {"shape": number(c["shape"]), "side": one(c["side"], ("start", "end")), "words": words(c["words"]), "size": one(c["size"], P["button_sizes"])}, "letters": number(m["letters"]), "sounds": number(m["sounds"]),
+                "chat": {"shape": number(c["shape"]), "side": one(c["side"], ("start", "end")), "words": words(c["words"]), "size": one(c["size"], P["button_sizes"])}, "letters": number(m["letters"]), "sounds": number(m["sounds"]), "layout": number(m.get("layout", 0)),
                 "questions": rows(m["questions"], 100, lambda q: {"id": text(q["id"], 12), "ask": words(q["ask"]), "kind": one(q["kind"], ("text", "choice", "number")), "choices": rows(q["choices"], 100, text), "must": yes(q["must"]), **({"after": {"id": text(q["after"]["id"], 12), "is": text(q["after"]["is"])}} if q.get("after") else {})}),
                 "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"])}, "code": one(m["code"], tuple(P["codes"]))}
     except (KeyError, TypeError, AttributeError):
@@ -107,8 +107,8 @@ def say(w, lang):
 
 def many(tier, what):
     """How many of a numbered choice this plan may pick from."""
-    every = {"ready": P["ready"], "footer": P["footers"], "chat": P["button_shapes"], "letters": P["letters"], "sounds": P["sounds"]}[what]
-    most = P["button_limit"][tier] if what == "chat" else limit(tier, {"ready": "ready_looks", "footer": "footer_presets", "letters": "fonts", "sounds": "sound_sets"}[what])
+    every = {"ready": P["ready"], "footer": P["footers"], "chat": P["button_shapes"], "letters": P["letters"], "sounds": P["sounds"], "layout": P["layouts"]}[what]
+    most = P["button_limit"][tier] if what == "chat" else limit(tier, {"ready": "ready_looks", "footer": "footer_presets", "letters": "fonts", "sounds": "sound_sets", "layout": "page_layouts"}[what])
     return len(every) if most is None else min(most, len(every))
 
 
@@ -153,8 +153,8 @@ def check(tier, m):
     if m["chat"]["shape"] >= many(tier, "chat"): no("chat", "plan", "shape")
     if said(m["chat"]["words"]) and not may(P["button_words_from"]): no("chat", "plan", "words")
     if m["chat"]["size"] != "medium" and not may(P["button_size_from"]): no("chat", "plan", "size")
-    for k in ("letters", "sounds"):
-        if m[k] >= many(tier, k): no(k, "plan", k)
+    for k in ("letters", "sounds", "layout"):
+        if m.get(k, 0) >= many(tier, k): no(k, "plan", k)
     most, qs = limit(tier, "questions_before"), m["questions"]
     if most is not None and len(qs) > most: no("questions", "limit", "questions")
     for i, q in enumerate(qs):
@@ -256,7 +256,8 @@ def colours(look, m, mode):
 def down(tier, m):
     """The nearest look this plan holds; the old one is kept by whoever calls."""
     x = copy.deepcopy(m); may = lambda first: at_least(tier, first); near = lambda i, what: i if i < many(tier, what) else 0
-    for k in ("ready", "letters", "sounds"): x[k] = near(x[k], k)
+    x.setdefault("layout", 0)
+    for k in ("ready", "letters", "sounds", "layout"): x[k] = near(x[k], k)
     x["chat"]["shape"], x["footer"]["preset"] = near(x["chat"]["shape"], "chat"), near(x["footer"]["preset"], "footer")
     for k in ("second", "message", "button"):
         if not may(P["colours_from"][k]): x[k] = ""

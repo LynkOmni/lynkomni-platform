@@ -28,18 +28,18 @@ export interface OlMore {
   words: Partial<Record<OlMoment, OlWords>>; welcomes: Partial<Record<OlWhen, OlWords>>; greets: OlGreet[];
   footer: { preset: number; contact: string; links: string[]; social: string[]; legal: string };
   chat: { shape: number; side: "start" | "end"; words: OlWords; size: "small" | "medium" | "large" };
-  letters: number; sounds: number; questions: OlQuestion[]; rating: { style: OlRating; ask: OlWords }; code: OlCode;
+  letters: number; sounds: number; /** The order of the page's parts and how its head looks. */ layout: number; questions: OlQuestion[]; rating: { style: OlRating; ask: OlWords }; code: OlCode;
 }
-export const newOlMore = (): OlMore => ({ ready: 0, second: "", message: "", button: "", words: {}, welcomes: {}, greets: [], footer: { preset: 0, contact: "", links: [], social: [], legal: "" }, chat: { shape: 0, side: "end", words: {}, size: "medium" }, letters: 0, sounds: 0, questions: [], rating: { style: "stars", ask: {} }, code: "standard" });
-export type OlPart = "ready" | "colours" | "words" | "footer" | "chat" | "letters" | "sounds" | "questions" | "rating" | "code" | "greets";
+export const newOlMore = (): OlMore => ({ ready: 0, second: "", message: "", button: "", words: {}, welcomes: {}, greets: [], footer: { preset: 0, contact: "", links: [], social: [], legal: "" }, chat: { shape: 0, side: "end", words: {}, size: "medium" }, letters: 0, sounds: 0, layout: 0, questions: [], rating: { style: "stars", ask: {} }, code: "standard" });
+export type OlPart = "ready" | "colours" | "words" | "footer" | "chat" | "letters" | "sounds" | "layout" | "questions" | "rating" | "code" | "greets";
 export interface OlBad { part: OlPart; why: "plan" | "colour" | "empty" | "link" | "choices" | "after" | "limit" | "page" | "when"; box: string }
 
 const olAny = (w: OlWords | undefined): boolean => !!w && Object.values(w).some((x) => x.trim() !== "");
 const olWithin = (max: number | null, all: number, i: number): boolean => i >= 0 && i < (max === null ? all : Math.min(max, all));
 /** How many of a numbered choice this plan may pick from. */
-export function olMany(tier: SpTier, what: "ready" | "footer" | "chat" | "letters" | "sounds"): number {
-  const all = { ready: OP.ready.length, footer: OP.footers.length, chat: OP.button_shapes.length, letters: OP.letters.length, sounds: OP.sounds.length }[what];
-  const max = what === "ready" ? spLimit(tier, "ready_looks") : what === "footer" ? spLimit(tier, "footer_presets") : what === "chat" ? (OP.button_limit as Readonly<Record<SpTier, number | null>>)[tier] : what === "letters" ? spLimit(tier, "fonts") : spLimit(tier, "sound_sets");
+export function olMany(tier: SpTier, what: "ready" | "footer" | "chat" | "letters" | "sounds" | "layout"): number {
+  const all = { ready: OP.ready.length, footer: OP.footers.length, chat: OP.button_shapes.length, letters: OP.letters.length, sounds: OP.sounds.length, layout: OP.layouts.length }[what];
+  const max = what === "ready" ? spLimit(tier, "ready_looks") : what === "footer" ? spLimit(tier, "footer_presets") : what === "chat" ? (OP.button_limit as Readonly<Record<SpTier, number | null>>)[tier] : what === "letters" ? spLimit(tier, "fonts") : spLimit(tier, what === "sounds" ? "sound_sets" : "page_layouts");
   return max === null ? all : Math.min(max, all);
 }
 /** A web address a customer may be sent to: https only, a real host, nothing hidden in it. */
@@ -63,7 +63,7 @@ export function olCheck(tier: SpTier, m: OlMore): OlBad[] {
     if (links !== null && (parts.includes("links") ? m.footer.links.length : 0) + (parts.includes("social") ? m.footer.social.length : 0) > links) no("footer", "limit", "links");
   }
   if (!olWithin(olMany(tier, "chat"), OP.button_shapes.length, m.chat.shape)) no("chat", "plan", "shape"); if (olAny(m.chat.words) && !olFrom(tier, OP.button_words_from)) no("chat", "plan", "words"); if (m.chat.size !== "medium" && !olFrom(tier, OP.button_size_from)) no("chat", "plan", "size");
-  if (!olWithin(olMany(tier, "letters"), OP.letters.length, m.letters)) no("letters", "plan", "letters"); if (!olWithin(olMany(tier, "sounds"), OP.sounds.length, m.sounds)) no("sounds", "plan", "sounds");
+  if (!olWithin(olMany(tier, "letters"), OP.letters.length, m.letters)) no("letters", "plan", "letters"); if (!olWithin(olMany(tier, "sounds"), OP.sounds.length, m.sounds)) no("sounds", "plan", "sounds"); if (!olWithin(olMany(tier, "layout"), OP.layouts.length, m.layout ?? 0)) no("layout", "plan", "layout");
   const max = spLimit(tier, "questions_before"); if (max !== null && m.questions.length > max) no("questions", "limit", "questions");
   m.questions.forEach((q, i) => {
     if (!olAny(q.ask)) no("questions", "empty", `ask${i}`); if (q.kind === "choice" && new Set(q.choices.map((c) => c.trim()).filter(Boolean)).size < 2) no("questions", "choices", `choices${i}`);
@@ -125,7 +125,7 @@ export interface OlPair { fill: string; on: string; /** The same colour as text 
 /** Moving to a lower plan: the nearest look it holds. Nothing of the business's own words is deleted; the old look is kept by whoever calls. */
 export function olDown(tier: SpTier, m: OlMore): OlMore {
   const x = structuredClone(m), near = (i: number, what: Parameters<typeof olMany>[1]): number => (i < olMany(tier, what) ? i : 0);
-  x.ready = near(x.ready, "ready"); x.letters = near(x.letters, "letters"); x.sounds = near(x.sounds, "sounds"); x.chat.shape = near(x.chat.shape, "chat"); x.footer.preset = near(x.footer.preset, "footer");
+  x.ready = near(x.ready, "ready"); x.letters = near(x.letters, "letters"); x.sounds = near(x.sounds, "sounds"); x.layout = near(x.layout ?? 0, "layout"); x.chat.shape = near(x.chat.shape, "chat"); x.footer.preset = near(x.footer.preset, "footer");
   for (const k of ["second", "message", "button"] as const) if (!olFrom(tier, OP.colours_from[k])) x[k] = "";
   for (const k of OP.words as readonly OlMoment[]) if (!olFrom(tier, OP.words_from[k])) delete x.words[k]; for (const k of Object.keys(OP.welcome_when) as OlWhen[]) if (!olFrom(tier, OP.welcome_when[k])) delete x.welcomes[k];
   x.greets = !olFrom(tier, OP.greets.from) ? [] : olFrom(tier, OP.greets.more_from) ? x.greets : x.greets.filter((g) => !g.lang && !g.open && !g.days.length).map((g) => ({ ...g, second: {} }));

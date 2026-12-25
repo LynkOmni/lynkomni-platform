@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "تور ئادرېسى",
   "ohl_read": "ئوقۇدۇم",
@@ -248,6 +248,7 @@
   "olv_p_colours": "تېخىمۇ كۆپ رەڭ",
   "olv_p_footer": "بەتنىڭ ئاستى",
   "olv_p_greets": "ھەر بىر بەت ئۈچۈن قارشى ئېلىش سۆزى",
+  "olv_p_layout": "ئورۇنلاشتۇرۇش",
   "olv_p_letters": "ھەرپلەرنىڭ ئۇسلۇبى",
   "olv_p_main": "ئىسىم ۋە رەڭلەر",
   "olv_p_questions": "پاراڭدىن بۇرۇنقى سوئاللار",

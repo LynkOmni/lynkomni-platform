@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "網址",
   "ohl_read": "我已閱讀",
@@ -248,6 +248,7 @@
   "olv_p_colours": "更多顏色",
   "olv_p_footer": "頁面底部",
   "olv_p_greets": "每個頁面的歡迎語",
+  "olv_p_layout": "版面",
   "olv_p_letters": "文字樣式",
   "olv_p_main": "名稱和顏色",
   "olv_p_questions": "聊天前的問題",

@@ -687,10 +687,14 @@ class OwnHelp:
         t["stars"], t["said"] = stars, s.clean(said.strip()); return yes(id_)
 
     def to_review(s, by):
-        """Solved tickets for a lead to read: every low rating and one in twenty of the rest, never the lead's own."""
+        """Solved tickets for a lead to read: every low rating and one in twenty of the rest, never the lead's own. On Max also every one that went wrong
+        on the way: answered late, passed on or opened again; the ones with most against them come first."""
         if not s.may(by, "review") or not has(s.tier, "reviews"): return []
         some = [t for t in s.tickets if t["solved"] is not None and not t["byAssistant"] and t["review"] is None and t["helper"] != by and s.sees(by, t["id"])]
-        return [t for i, t in enumerate(some) if (t["stars"] is not None and t["stars"] <= 2) or i % R["review_one_in"] == 0]
+        low = lambda t: t["stars"] is not None and t["stars"] <= 2
+        if not has(s.tier, "reviews_by_risk"): return [t for i, t in enumerate(some) if low(t) or i % R["review_one_in"] == 0]
+        risk = lambda t: 2 * low(t) + (t["answered"] is not None and t["answered"] > t["promise"]) + (t["passed"] > 0) + any(x["what"] == "opened_again" for x in t["steps"])
+        return sorted((t for i, t in enumerate(some) if risk(t) or i % R["review_one_in"] == 0), key=lambda t: -risk(t))
 
     def review(s, by, id_, good, text):
         t = s.find(id_)

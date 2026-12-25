@@ -169,6 +169,14 @@ class PlanLines(unittest.TestCase):
         if other == "ben": self.do("ama", "remove_person", "ben"); self.assertEqual(self.k.of("kivu").find(t)["asks"][0]["team"], "t1")
         x = self.k.of("kivu").find(t)["asks"][0]["id"]; self.do("lea" if h != "lea" else "ama", "answer_ask", t, x, "Yes"); self.do(h, "solve", t)
 
+    def test_on_max_a_lead_reads_first_what_went_wrong(self):
+        """Forty solved tickets, all answered in time but number 7 (late) and number 9 (late and rated 1). Pro picks 1 in 20 (the 1st and the 21st) and the low rating; Max adds number 7 and puts 9 first."""
+        self.k.tier = lambda b: "max"; self.person("lea", "lead"); self.k.on_shift("kivu", "lea", False, MON); ids = []
+        for i in range(40):
+            t = self.ask(f"c{i}", f"Question {i}", MON + i)["id"]; when = MON + (5 * 3600 if i in (6, 8) else 60 + i); ids.append(t); self.k.say("kivu", "ama", t, "Here it is", 1, f"s{i}", when); self.do("ama", "solve", t, at=when + 60)
+            if i == 8: self.k.rate("kivu", "c8", t, 1, "", when + 120)
+        read = lambda: self.k.mine("kivu", "lea", MON + 6 * 3600)["to_read"]; self.assertEqual(read(), [ids[8], ids[6], ids[0], ids[20]]); self.k.tier = lambda b: "pro"; self.assertEqual(read(), [ids[0], ids[8], ids[20]])
+
     def test_words_stay_as_long_as_the_plan_they_were_written_on(self):
         day = 86400; t = self.ask()["id"]; self.k.say("kivu", "ama", t, "On its way", 1, "s", MON); self.do("ama", "solve", t); self.k.tick("kivu", MON + 15 * day); self.k.tick("kivu", MON + 186 * day); self.assertEqual(self.k.of("kivu").tickets[0]["name"], "Jean")
         self.k.tick("kivu", MON + 187 * day); self.assertEqual((self.k.of("kivu").tickets[0]["name"], self.k.of("kivu").tickets[0]["solved"]), ("", MON // 60))                    # six months, each counted as 31 days

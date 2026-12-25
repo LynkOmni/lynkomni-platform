@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "웹 주소",
   "ohl_read": "읽었습니다",
@@ -248,6 +248,7 @@
   "olv_p_colours": "색상 더 보기",
   "olv_p_footer": "페이지 아래쪽",
   "olv_p_greets": "페이지별 환영 인사",
+  "olv_p_layout": "레이아웃",
   "olv_p_letters": "글자 스타일",
   "olv_p_main": "이름과 색상",
   "olv_p_questions": "채팅 전 질문",

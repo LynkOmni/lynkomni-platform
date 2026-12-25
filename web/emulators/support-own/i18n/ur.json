@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "ویب پتا",
   "ohl_read": "میں نے پڑھ لیا",
@@ -248,6 +248,7 @@
   "olv_p_colours": "مزید رنگ",
   "olv_p_footer": "صفحے کا نچلا حصہ",
   "olv_p_greets": "ہر صفحے کے لیے خوش آمدید",
+  "olv_p_layout": "ترتیب",
   "olv_p_letters": "حروف کا انداز",
   "olv_p_main": "نام اور رنگ",
   "olv_p_questions": "چیٹ سے پہلے کے سوال",

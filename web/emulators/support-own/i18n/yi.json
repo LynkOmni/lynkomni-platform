@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "וועב־אַדרעס",
   "ohl_read": "איך האב עס געלייענט",
@@ -248,6 +248,7 @@
   "olv_p_colours": "מער קאָלירן",
   "olv_p_footer": "אונטן אויפֿן בלאַט",
   "olv_p_greets": "באַגריסונג פֿאַר יעדן בלאַט",
+  "olv_p_layout": "אויסשטעל",
   "olv_p_letters": "סטיל פֿון די אותיות",
   "olv_p_main": "נאָמען און קאָלירן",
   "olv_p_questions": "פֿראַגעס פֿאַרן שמועס",

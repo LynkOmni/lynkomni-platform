@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0767a987cf70fe12af4f6cb739aa15c30f9b86c9deef2b6cf9c3e3e89cd5b0d5",
+ "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
  "texts": {
   "gw_slug": "ওয়েব ঠিকানা",
   "ohl_read": "আমি পড়েছি",
@@ -248,6 +248,7 @@
   "olv_p_colours": "আরও রং",
   "olv_p_footer": "পেজের নিচের অংশ",
   "olv_p_greets": "প্রতিটি পৃষ্ঠার জন্য স্বাগত বার্তা",
+  "olv_p_layout": "লেআউট",
   "olv_p_letters": "অক্ষরের ধরন",
   "olv_p_main": "নাম ও রং",
   "olv_p_questions": "চ্যাটের আগের প্রশ্ন",

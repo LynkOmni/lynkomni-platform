@@ -151,6 +151,11 @@
 .owp .owp-body { display: flex; flex-direction: column; gap: 12px; padding: 12px; } .owp .sup-card { margin: 0; } .owp .sup-btns .sup-primary { background: var(--olv-main); border-color: var(--olv-main); color: var(--olv-on-main); }
 .owp-find { display: flex; flex-direction: column; gap: 10px; align-items: stretch; } .owp-find button { align-self: flex-start; min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .owp-art { border-block-start: 1px solid var(--border-subtle); padding-block-start: 12px; display: flex; flex-direction: column; gap: 8px; } .owp-art h3 { margin: 0; font-size: 16px; }
+/* the arrangements of the page: a small drawing to choose from, and the head as it will be */
+.olv-lay { display: flex; flex-direction: column; gap: 4px; inline-size: 56px; block-size: 64px; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); }
+.olv-lay b { block-size: 10px; background: var(--brand-ink); border-radius: var(--radius-small); } .olv-lay-centre b { inline-size: 60%; align-self: center; } .olv-lay-tall b { block-size: 20px; }
+.olv-lay i { flex: 1; border: 1px solid var(--border-strong); border-radius: var(--radius-small); } .olv-lay .olv-lay-ask { flex: 2; background: var(--brand-subtle); } .olv-lay .olv-lay-search { flex: .7; }
+.olv-head-centre .sow-bar { flex-direction: column; text-align: center; } .olv-head-tall .sow-bar { min-block-size: 112px; align-items: flex-end; font-size: 20px; }
 .owp-send { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; }
 .owp .sup-card h2, .owp .sup-card h3 { color: var(--text-primary); } .owp .sup-ref bdi { white-space: nowrap; }
 .owp-rate { display: flex; flex-wrap: wrap; gap: 6px; } .owp-rate button { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--olv-line); cursor: pointer; } .owp-rate svg { inline-size: 30px; block-size: 30px; }
