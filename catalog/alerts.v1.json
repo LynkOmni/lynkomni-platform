@@ -853,7 +853,7 @@
    "what": "Goods are past their date",
    "word": "please_check",
    "private": false,
-   "shown_in": [],
+   "shown_in": ["merchant-phone", "owner-web"],
    "section": "14",
    "session": "M5"
   },
@@ -915,7 +915,7 @@
    "what": "A task is past its day",
    "word": "overdue",
    "private": false,
-   "shown_in": [],
+   "shown_in": ["merchant-phone", "owner-web"],
    "section": "4B",
    "session": "M2"
   },

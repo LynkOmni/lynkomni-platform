@@ -116,7 +116,7 @@ for (const e of EMULATORS) if (!e.modules.includes("ts/src/hints.js") && (HINTED
 for (const e of EMULATORS) { e.modules = e.modules.filter((m) => m !== "ts/src/placeholder.js"); e.modules.unshift("ts/src/placeholder.js"); }
 // everything a page keeps on the device goes through the one storage part (COOKIE UPDATE 99; catalog/storage.v1.json)
 for (const e of EMULATORS) { e.modules = e.modules.filter((m) => m !== "ts/src/storage.js" && m !== "ts/src/storage.generated.js"); e.modules.unshift("ts/src/storage.generated.js", "ts/src/storage.js"); }
-const ALERT_VIEWS = ["ts/src/supportleadview.js", "ts/src/seaairview.js", "ts/src/medask.js"];   // views that draw alerts themselves
+const ALERT_VIEWS = ["ts/src/supportleadview.js", "ts/src/seaairview.js", "ts/src/medask.js", "ts/src/safetyview.js", "ts/src/workview.js", "ts/src/stockview.js"];   // views that draw alerts themselves
 for (const e of EMULATORS) {
   const at = e.modules.findIndex((m) => m === "ts/src/footer.js" || m.startsWith("SH="));
   // Section 4C point 1: every phone and email field is drawn by ts/src/fields.ts; a page whose screens have such a field carries
