@@ -355,7 +355,7 @@ const VISIT = new LiveVisits({ now: Date.now, tz: () => pack().tz, id: newId, di
   signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { emit(type, payload, "server"); } });
 const visitWho = (): { id: string; boss: boolean } => ({ id: PH.att.me, boss: S.role === "owner" || S.role === "manager" });
 function visitCards(): string {
-  if (!VISIT.visits.length && !VISIT.paper) { VISIT.setPaper(t("vp_paper"), t("ss_h_text")); const p = PH.att.people, d = VISIT.today(); if (p[1] && p[2]) { VISIT.invite({ names: ["Ama Mensah"], host: p[1].id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: p[2].id, boss: false }); VISIT.shown = []; } VISIT.pform = { title: t("vp_paper"), text: t("ss_h_text") }; }
+  if (!VISIT.visits.length && !VISIT.paper) { VISIT.setPaper(t("vp_paper"), t("ppl_at_fire_note")); const p = PH.att.people, d = VISIT.today(); if (p[1] && p[2]) { VISIT.invite({ names: ["Ama Mensah"], host: p[1].id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: p[2].id, boss: false }); VISIT.shown = []; } VISIT.pform = { title: t("vp_paper"), text: t("ppl_at_fire_note") }; }
   for (const x of PH.att.visitors) if (x.state === "left" || x.state === "refused") VISIT.left(x.id);
   return vpManageHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: visitWho().boss, day: (x) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
 }
