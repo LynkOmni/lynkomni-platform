@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "সাইন ইন করার নতুন উপায় যোগ হয়েছে",
   "em_outside_sign_in_unlinked": "সাইন ইন করার একটি উপায় সরানো হয়েছে",
   "em_own_help_answered": "{name} আপনার অনুরোধের উত্তর দিয়েছেন",
+  "em_own_help_asked": "{name} আপনার পরামর্শ চায়",
   "em_own_help_received": "আমরা আপনার অনুরোধ পেয়েছি",
   "em_own_help_report": "আপনার পরিকল্পিত সহায়তা ডেস্কের রিপোর্ট তৈরি",
   "em_own_help_solved": "আপনার অনুরোধের সমাধান হয়েছে",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "Ο λογαριασμός σας θα κλείσει",
   "em_account_created": "Ο λογαριασμός σας στο LynkOmni είναι έτοιμος",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "Προστέθηκε νέος τρόπος σύνδεσης",
   "em_outside_sign_in_unlinked": "Αφαιρέθηκε ένας τρόπος σύνδεσης",
   "em_own_help_answered": "Απάντηση στο αίτημά σας από: {name}",
+  "em_own_help_asked": "{name}: ζητά τη συμβουλή σας",
   "em_own_help_received": "Λάβαμε το αίτημά σας",
   "em_own_help_report": "Η προγραμματισμένη αναφορά βοήθειας είναι έτοιμη",
   "em_own_help_solved": "Το αίτημά σας λύθηκε",

@@ -3505,6 +3505,26 @@
    "note": "LynkSupport as a business's own help desk: the ticket is solved, with the way to rate it or open it again"
   },
   {
+   "id": "own_help_asked",
+   "area": "support",
+   "trigger": "OwnTicketMoved",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: a partner outside the business is asked for advice; never the question or whose it is"
+  },
+  {
    "id": "board_pack_waiting",
    "area": "office",
    "trigger": "BoardPackScheduled",

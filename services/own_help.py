@@ -18,7 +18,7 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert")
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner")
 MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back")         # after these a waiting ticket may have somebody new
 
 
@@ -82,16 +82,19 @@ class OwnHelpDesks:
     def _number(s, d, id_): t = d.find(id_) if isinstance(id_, str) else None; return t["ref"] if t else ""
 
     # ---- the people of the desk
-    def do(s, business, by, step, *args, now=None):
-        """One step by a person of the desk. The desk itself says who may do what; a refusal changes and logs nothing."""
+    def do(s, business, by, step, *args, now=None, show=False):
+        """One step by a person of the desk. The desk itself says who may do what; a refusal changes and logs nothing. show: a partner who is asked may read the conversation."""
         if step not in STAFF: raise ValueError("there is no such step")
         s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now)
-        r = getattr(d, step)(by, *args, at)
+        r = getattr(d, step)(by, *args, at, *([show is True] if step == "ask_expert" else []))
         if r["ok"]:
             if step in MOVES: d.assign(at)
             for t in ([d.find(args[0])] if step == "solve" else [d.find(args[0]), *(t for t in d.tickets if t["main"] == args[0])] if step == "answer_all" else []):
                 if t["step"] == "solved" and t["solved"] == at: s._tell(business, t, "solved", now)
+            if step == "ask_expert" and d._in(d.partners, args[1]):
+                t = d.find(args[0]); s.about[(args[1], "own_help_asked")] = (business, t["id"])
+                s.p.notifier.notify("own_help_asked", args[1], f"own_help_asked:{t['ref']}:{r['id']}", time.time() if now is None else now, record=t["ref"], business=business)
             s._keep(business, step, s._number(d, args[0]) if args else s._number(d, r.get("id")), now, step in ("remove_kind", "go_live", "take_back"))
         return r
 
@@ -130,6 +133,16 @@ class OwnHelpDesks:
         if not p: raise PermissionError("this person does not work at this desk")
         teams = [t["id"] for t in d.teams if t["id"] in p["teams"] or d.may(by, "review")]
         return {"yours": [t["id"] for t in d.tickets if t["helper"] == by and d._is_open(t)], "waiting": [t["id"] for m in teams for t in d.line(m, at) if d.sees(by, t["id"])], "asked": [(t["id"], a["id"]) for t, a in d.asked_of(by)], "to_read": [t["id"] for t in d.to_review(by)], "to_learn": d.to_learn(by)}
+    # ---- partners outside the business (Max): nothing of the desk opens for them but what they are asked
+    def for_partner(s, business, who):
+        """What this partner is asked now; an empty list for anybody else, so nobody learns whether a desk is there."""
+        d = s.of(business); return d.for_partner(who) if d else []
+    def answer_outside(s, business, who, ask, text, now=None):
+        d = s.of(business)
+        if not d: return no("not_found")
+        r = d.answer_outside(who, ask, text, minute(time.time() if now is None else now))
+        if r["ok"]: s._keep(business, "partner_answered", "", now)
+        return r
     # ---- the company's own sign-in (provider ledger staff_directory): only its answer makes it live, lets a person in or stops one
     def came_in(s, business, person, now=None):
         """The company's sign-in said who this person is. It counts for one working day, then they come in again."""
@@ -176,6 +189,8 @@ class OwnHelpDesks:
     def letter(s, person, kind, lang):
         """What the email about a ticket adds to the one template: the business's look, its own words for the moment, the number and the way to its page. Read for the one email and never kept."""
         at = s.about.get((person, kind)); d = s.of(at[0]) if at else None; t = d.find(at[1]) if d else None
+        if t and kind == "own_help_asked" and any(a.get("outside") and a.get("person") == person for a in t["asks"]):
+            look = s.p.own_look.letter(at[0], "main"); return {"record": t["ref"], **({"business": look["name"], "look": look} if look else {})}
         if not t or t["customer"] != person: return {}
         look, L = s.p.own_look.letter(at[0], t["brand"]), s.p.own_look.of(at[0]); words = L.now[t["brand"]]["more"]["words"] if look else {}
         says = OL.say(words.get({"own_help_received": "waiting", "own_help_solved": "solved"}.get(kind)), lang); link = s.p.own_look._ours(at[0], t["brand"]) if look else None

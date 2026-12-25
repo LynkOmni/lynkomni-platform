@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "Добавен е нов начин за вход",
   "em_outside_sign_in_unlinked": "Премахнат е начин за вход",
   "em_own_help_answered": "{name} отговори на заявката ви",
+  "em_own_help_asked": "{name} иска вашия съвет",
   "em_own_help_received": "Получихме заявката ви",
   "em_own_help_report": "Планираният отчет за помощта е готов",
   "em_own_help_solved": "Заявката ви е решена",

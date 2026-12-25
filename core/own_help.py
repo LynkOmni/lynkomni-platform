@@ -80,7 +80,7 @@ every_word = lambda r: all(v.strip() for v in r.values())
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
@@ -599,16 +599,48 @@ class OwnHelp:
         """Who may be asked for advice: first those who know this kind of question, then those of the team it belongs to, then the rest."""
         t = s.sees(by, id_); home = (s._in(s.kinds, t["kind"]) or {"team": t["team"]})["team"] if t else ""
         rows = [p for p in s.people if p["id"] not in (by, t["customer"]) and s.rights_of(p["id"]) and ("brands" not in p or t["brand"] in p["brands"])] if t else []
-        return [p["id"] for p in sorted(rows, key=lambda p: (not (t["kind"] and t["kind"] in p.get("knows", [])), home not in p["teams"], not p["online"]))]
-    def ask_expert(s, by, id_, person, text, at):
-        """One thing asked of one colleague who knows it; the helper keeps the ticket and the customer."""
+        return [p["id"] for p in sorted(rows, key=lambda p: (not (t["kind"] and t["kind"] in p.get("knows", [])), home not in p["teams"], not p["online"]))] + ([p["id"] for p in s.partners if p["id"] != t["customer"]] if t and has(s.tier, "outside_experts") else [])
+    def ask_expert(s, by, id_, person, text, at, show=False):
+        """One thing asked of one colleague who knows it, or of a partner outside the business; the helper keeps the ticket and the customer. show: the partner may read the conversation."""
         if not s.sees(by, id_): return no("not_found")
         if not has(s.tier, "ask_an_expert"): return no("plan")
         t, bad = s._mine(by, id_)
         if bad: return bad
         if not text.strip(): return no("empty")
         if person not in s.experts(by, id_): return no("not_found")
-        a = s._id("s"); t["asks"].append({"id": a, "team": "", "person": person, "by": by, "text": s.clean(text.strip()), "answer": ""}); t["steps"].append({"at": at, "by": by, "what": "asked_person", "to": person}); return yes(a)
+        a = s._id("s"); t["asks"].append({"id": a, "team": "", "person": person, "by": by, "text": s.clean(text.strip()), "answer": "", **({"outside": True, "show": bool(show)} if s._in(s.partners, person) else {})}); t["steps"].append({"at": at, "by": by, "what": "asked_person", "to": person}); return yes(a)
+
+    # partners outside the business (Max): no person of the desk, so nothing of it opens for them but what they are asked
+    def add_partner(s, by, x, at):
+        if not s.may(by, "people"): return no("rights")
+        if not has(s.tier, "outside_experts"): return no("plan")
+        if not x["name"].strip() or not x["firm"].strip(): return no("empty")
+        if s.person(x["id"]) or s._in(s.partners, x["id"]): return no("same")
+        if len(s.partners) >= R["outside"]["max"]: return no("limit", limit=R["outside"]["max"])
+        s.partners.append({"id": x["id"], "name": x["name"].strip(), "firm": x["firm"].strip()}); s._did(by, "partner_added", x["id"], at); return yes(x["id"])
+    def remove_partner(s, by, id_, at):
+        """What they were asked and did not answer goes to the ticket's own team."""
+        p = s._in(s.partners, id_)
+        if not s.may(by, "people"): return no("rights")
+        if not p: return no("not_found")
+        for t in s.tickets:
+            for a in t["asks"]:
+                if a.get("person") == id_ and a.get("outside") and not a["answer"]: a["team"] = t["team"]; del a["person"], a["outside"], a["show"]
+        s.left[id_] = f"{p['name']} · {p['firm']}"; return s._drop(s.partners, p, by, "partner_removed", at)
+    def _outside(s, who): return [(t, a) for t in s.tickets if s._is_open(t) for a in t["asks"] if a.get("outside") and a.get("person") == who and not a["answer"]] if has(s.tier, "outside_experts") and s._in(s.partners, who) else []
+    def for_partner(s, who):
+        """All a partner ever sees: what they are asked now, never whose question it is."""
+        def cover(t, x):
+            for n in sorted({t["name"], *t["name"].split()}, key=lambda n: (-len(n), n)):
+                if len(n) > 1: x = x.replace(n, "•••")
+            return hide(x)
+        return [{"ask": a["id"], "number": t["ref"], "kind": (s._in(s.kinds, t["kind"]) or {"name": ""})["name"], "lang": t["lang"], "text": cover(t, a["text"]),
+                 "words": [{"from": "customer" if m["from"] == "customer" else "business", "text": cover(t, m["text"])} for m in t["messages"] if m["from"] in ("customer", "helper", "assistant") and "file" not in m] if a["show"] else []} for t, a in s._outside(who)]
+    def answer_outside(s, who, ask, text, at):
+        got = next(((t, a) for t, a in s._outside(who) if a["id"] == ask), None)
+        if not got: return no("not_found")
+        if not text.strip(): return no("empty")
+        got[1]["answer"] = s.clean(text.strip()); got[0]["steps"].append({"at": at, "by": who, "what": "team_answered", "to": who}); return yes(ask)
 
     def answer_ask(s, by, ticket, ask, text, at):
         t, p = s.find(ticket), s.person(by); a = s._in(t["asks"], ask) if t else None
@@ -1129,7 +1161,7 @@ class OwnHelp:
             w = next((w for w in s.waits if w["what"] == "take_data" and w["by"] == by and w["yes"] and w["till"] >= at), None)
             if not w: return None
             s.waits.remove(w)
-        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports", "times", "views")}})
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports", "times", "views", "partners")}})
 
     def for_customer(s, customer, id_):
         """What a customer sees of their own ticket: no notes, no reasons between staff, no other customer."""

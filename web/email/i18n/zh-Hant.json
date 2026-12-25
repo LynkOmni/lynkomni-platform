@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "新增了一種登入方式",
   "em_outside_sign_in_unlinked": "移除了一種登入方式",
   "em_own_help_answered": "{name} 回覆了您的請求",
+  "em_own_help_asked": "{name} 想聽取您的建議",
   "em_own_help_received": "我們已收到您的請求",
   "em_own_help_report": "您計劃的服務台報告已準備好",
   "em_own_help_solved": "您的請求已解決",

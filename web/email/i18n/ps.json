@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "د ننوتلو نوې لار زیاته شوه",
   "em_outside_sign_in_unlinked": "د ننوتلو یوه لار لرې شوه",
   "em_own_help_answered": "{name} ستاسو غوښتنې ته ځواب ورکړ",
+  "em_own_help_asked": "{name} ستاسو مشوره غواړي",
   "em_own_help_received": "ستاسو غوښتنه مو ترلاسه کړه",
   "em_own_help_report": "د مرستې د مېز پلان شوی راپور چمتو دی",
   "em_own_help_solved": "ستاسو غوښتنه حل شوه",

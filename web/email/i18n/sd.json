@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "سائن ان جو نئون طريقو شامل ٿيو",
   "em_outside_sign_in_unlinked": "سائن ان جو هڪ طريقو هٽايو ويو",
   "em_own_help_answered": "{name} توهان جي درخواست جو جواب ڏنو",
+  "em_own_help_asked": "{name} توهان جي صلاح گهري ٿو",
   "em_own_help_received": "توهان جي درخواست اسان کي ملي",
   "em_own_help_report": "توهان جي مدد ڊيسڪ جي رٿيل رپورٽ تيار آهي",
   "em_own_help_solved": "توهان جي درخواست حل ٿي وئي",

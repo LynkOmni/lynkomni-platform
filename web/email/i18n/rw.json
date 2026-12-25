@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "Konti yawe izafungwa",
   "em_account_created": "Konti yawe ya LynkOmni iriteguye",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "Uburyo bushya bwo kwinjira bwongewemo",
   "em_outside_sign_in_unlinked": "Uburyo bumwe bwo kwinjira bwakuwemo",
   "em_own_help_answered": "{name} yasubije ubusabe bwawe",
+  "em_own_help_asked": "{name} irasaba inama yawe",
   "em_own_help_received": "Twakiriye ubusabe bwawe",
   "em_own_help_report": "Raporo wateganyije y'ibiro by'ubufasha iriteguye",
   "em_own_help_solved": "Ubusabe bwawe bwakemutse",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "உள்நுழையப் புதிய வழி சேர்க்கப்பட்டது",
   "em_outside_sign_in_unlinked": "உள்நுழையும் ஒரு வழி நீக்கப்பட்டது",
   "em_own_help_answered": "உங்கள் கோரிக்கைக்கு {name} பதிலளித்தார்",
+  "em_own_help_asked": "{name} உங்கள் ஆலோசனையைக் கேட்கிறது",
   "em_own_help_received": "உங்கள் கோரிக்கை எங்களுக்குக் கிடைத்தது",
   "em_own_help_report": "நீங்கள் திட்டமிட்ட உதவி மைய அறிக்கை தயார்",
   "em_own_help_solved": "உங்கள் கோரிக்கை தீர்க்கப்பட்டது",

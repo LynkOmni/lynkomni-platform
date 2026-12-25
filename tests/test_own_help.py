@@ -118,7 +118,7 @@ class OwnHelpTest(unittest.TestCase):
         x = json.dumps(self.k.of("kivu").find(t)); [self.assertNotIn(y, x) for y in ("Jean", "jean", "Ring", "Yes")]; self.assertEqual(self.k.report("kivu", "ama", MON - 60, MON + 60)["solved"], 1)
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports", "times", "views", "look"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports", "times", "views", "partners", "look"])); json.dumps(x)
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9
@@ -142,6 +142,19 @@ class PlanLines(unittest.TestCase):
     setUp, do, ask, log = OwnHelpTest.setUp, OwnHelpTest.do, OwnHelpTest.ask, OwnHelpTest.log
     def person(self, id_, role="helper"): self.do("ama", "add_person", {"id": id_, "name": id_.title(), "role": role, "teams": ["t1"], "langs": ["en"]}); self.k.on_shift("kivu", id_, True, MON)
 
+    def test_a_partner_outside_sees_only_what_they_are_asked_and_it_ends_by_itself(self):
+        self.k.tier = lambda b: "max"; t = self.k.ask("kivu", "jean", "Jean Bosco", "The fridge I bought is warm. Call Jean on 0788 123 456 01", "en", now=MON)["id"]; do = lambda step, *a, **x: self.k.do("kivu", "ama", step, *a, now=MON, **x)
+        self.assertTrue(do("add_partner", {"id": "lea", "name": "Lea", "firm": "Fix It Ltd"})["ok"]); self.assertEqual(do("add_partner", {"id": "zoe", "name": "Zoe", "firm": " "})["why"], "empty")
+        self.k._desk("kivu").assign(int(MON // 60)); self.assertTrue(do("note", t, "He is a difficult one")["ok"]); r = do("ask_expert", t, "lea", "Can it be repaired?", show=True); self.assertTrue(r["ok"], r)
+        seen = self.k.for_partner("kivu", "lea"); self.assertEqual(len(seen), 1); self.assertEqual(len(seen[0]["words"]), 1)
+        for secret in ("Jean", "Bosco", "0788", "difficult"): self.assertNotIn(secret, json.dumps(seen))
+        self.assertNotIn("repaired", json.dumps([x for x in self.p.notifier.lines.values()], default=str)); self.assertEqual([x["person"] for x in self.p.notifier.lines.values() if x["kind"] == "own_help_asked"], ["lea"])
+        self.assertEqual(self.k.for_partner("kivu", "zoe"), []); self.assertEqual(self.k.answer_outside("kivu", "zoe", r["id"], "Yes")["why"], "not_found")
+        with self.assertRaises(PermissionError): self.k.mine("kivu", "lea", MON)
+        self.assertEqual(self.k.do("kivu", "lea", "solve", t, now=MON)["why"], "not_yours" if self.k._desk("kivu").person("lea") else "not_found")
+        self.assertTrue(self.k.answer_outside("kivu", "lea", r["id"], "Yes, on Monday", MON)["ok"]); self.assertEqual(self.k.for_partner("kivu", "lea"), []); self.assertEqual(self.k._desk("kivu").find(t)["asks"][0]["answer"], "Yes, on Monday")
+        q = do("ask_expert", t, "lea", "And the cost?")["id"]; self.assertEqual(self.k.for_partner("kivu", "lea")[0]["words"], []); self.assertTrue(do("remove_partner", "lea")["ok"]); self.assertEqual(self.k.for_partner("kivu", "lea"), []); self.assertEqual(next(a for a in self.k._desk("kivu").find(t)["asks"] if a["id"] == q)["team"], self.k._desk("kivu").find(t)["team"])
+        self.k.tier = lambda b: "pro"; self.assertEqual(do("add_partner", {"id": "zoe", "name": "Zoe", "firm": "Fix"})["why"], "plan")
     def test_a_country_and_a_contract_have_their_own_times_and_a_plan_that_ends_takes_back_no_promise(self):
         x = {"what": "country", "who": "RW", "name": "Rwanda", "answer": 60, "solve": 600}; self.assertEqual(self.do("ama", "set_time", "", x, ok=False)["why"], "plan")
         self.k.tier = lambda b: "pro"; self.do("ama", "set_time", "", x); self.assertEqual(self.ask("jean", country="RW")["promise"], MON + 3600); self.assertEqual(self.ask("grace")["promise"], MON + 4 * 3600)

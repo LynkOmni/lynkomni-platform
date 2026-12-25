@@ -460,5 +460,11 @@
  "olm_on": "Your emails go out from your own address.",
  "olm_bad": "Type an address of your own web address, not of a free email service.",
  "olm_how": "Add these records where you bought your web address, then check them here.",
- "olm_not": "Not all records are there yet. It can take a day."
+ "olm_not": "Not all records are there yet. It can take a day.",
+ "oho_firm": "Company",
+ "oho_title": "Outside partners",
+ "oho_rule": "They see only what you ask them, never the customer's name, your notes or other tickets.",
+ "oho_show": "Let them read the conversation, without names and long numbers",
+ "oho_yours": "You see only what you are asked. It closes when you have answered.",
+ "oho_none": "Nothing is asked of you now."
 }

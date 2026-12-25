@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "מען האָט צוגעגעבן אַ נײַעם אופֿן אַרײַנצוגיין",
   "em_outside_sign_in_unlinked": "מען האָט אַוועקגענומען אַן אופֿן אַרײַנצוגיין",
   "em_own_help_answered": "{name} האָט געענטפֿערט אויף אײַער בקשה",
+  "em_own_help_asked": "{name} בעט אײַער עצה",
   "em_own_help_received": "מיר האָבן באַקומען אײַער בקשה",
   "em_own_help_report": "דער געפּלאַנטער באַריכט פֿון אײַער הילף־טיש איז גרייט",
   "em_own_help_solved": "אײַער בקשה איז געלייזט",

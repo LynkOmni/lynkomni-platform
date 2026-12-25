@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "Akun Anda akan ditutup",
   "em_account_created": "Akun LynkOmni Anda siap",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "Cara masuk baru ditambahkan",
   "em_outside_sign_in_unlinked": "Satu cara masuk dihapus",
   "em_own_help_answered": "{name} menjawab permintaan Anda",
+  "em_own_help_asked": "{name} meminta saran Anda",
   "em_own_help_received": "Permintaan Anda kami terima",
   "em_own_help_report": "Laporan terencana dari meja bantuan Anda sudah siap",
   "em_own_help_solved": "Permintaan Anda sudah selesai",

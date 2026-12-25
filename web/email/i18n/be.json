@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "c3037b6cd5dde6f0c328caecae68ca3c879bf106f80bcd62cee8fe200c0edfc3",
+ "source_sha256": "4c86744c8e4f365d04db9d5b31b666f6de106112105dbb814c929f293e5ee1fb",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -61,6 +61,7 @@
   "em_outside_sign_in_linked": "Дададзены новы спосаб уваходу",
   "em_outside_sign_in_unlinked": "Выдалены спосаб уваходу",
   "em_own_help_answered": "{name}: ёсць адказ на ваш запыт",
+  "em_own_help_asked": "{name} просіць вашай парады",
   "em_own_help_received": "Мы атрымалі ваш запыт",
   "em_own_help_report": "Запланаваная справаздача службы дапамогі гатовая",
   "em_own_help_solved": "Ваш запыт вырашаны",
