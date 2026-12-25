@@ -325,6 +325,66 @@
      ]
     ]
    }
+  },
+  {
+   "seq": 31,
+   "at": 1798156800,
+   "kind": "history",
+   "data": {
+    "site": "ama-cafe.example",
+    "tool": "Rank Book",
+    "kind": "place",
+    "rows": [
+     [
+      "mandazi",
+      "",
+      "2025-03-31",
+      124
+     ],
+     [
+      "mandazi",
+      "RW",
+      "2025-04-30",
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 32,
+   "at": 1798156800,
+   "kind": "history",
+   "data": {
+    "site": "ama-cafe.example",
+    "tool": "Old List",
+    "kind": "searches",
+    "rows": [
+     [
+      "mandazi",
+      "",
+      "2025-03-31",
+      1300
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 33,
+   "at": 1798156800,
+   "kind": "history_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "tool": "Old List",
+    "kind": "searches"
+   }
+  },
+  {
+   "seq": 34,
+   "at": 1798156800,
+   "kind": "no_letter",
+   "data": {
+    "host": "news.example"
+   }
   }
  ]
 }

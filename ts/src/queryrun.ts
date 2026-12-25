@@ -4,6 +4,7 @@
 import { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole } from "./querycheck.js";
 import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./querycheck.js";
 import { qyChanges } from "./queryrivals.js";
+import { qyNorm } from "./querywords.js";
 import type { QyChange, QySeenPage } from "./queryrivals.js";
 import { qyPageList, qyParts, qyRobots } from "./queryweb.js";
 
@@ -15,6 +16,11 @@ export function qyKeep(r: QyRead, robots_text: string | null = null): QyPage {
   const moved = r.hops > 0, p = qyFacts(moved ? { ...r, html: "" } : r, robots_text === null ? null : qyRobots(robots_text));
   if (moved) { const facts: QyFacts = {}; for (const [k, v] of Object.entries(p.facts)) if (QN_MOVED.test(k)) facts[k] = v; return { ...p, facts, title: "", desc: "", h1: "", words: [], mark: "", main: null, own: [], hl: [], data: [], hidden: false }; }
   return { ...p, words: p.words.length ? [qnMark(p.words)] : [] };
+}
+/** Other own pages this page names without linking to them. Their names are the first part of their titles, of two words or more. */
+export function qyInsidePage(r: QyRead, names: { to: string; words: string }[]): { to: string; words: string }[] {
+  if (r.status !== 200 || r.hops) return []; const p = qyFacts(r), own = new Set(p.own), text = ` ${qyNorm(p.words.join(" ")).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, said = new Set<string>(); if (p.hidden) return [];
+  return names.map((n) => ({ to: n.to, words: qyNorm(n.words).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim() })).filter((n) => { const ok = n.words.includes(" ") && n.to !== r.address && !own.has(n.to) && !said.has(n.words) && text.includes(` ${n.words} `); if (ok) said.add(n.words); return ok; }).slice(0, 5);
 }
 export interface QyResult { health: number | null; asked: number; pages: number; findings: QyFinding[] }
 /** The whole website once every page has been read. `visits` says how many people came to each path lately. */
@@ -31,10 +37,10 @@ export function qySeenNow(j: { address: string; status: number; hops: number; ht
   const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [] };
   return { page, changes: qyChanges(j.old, page) };
 }
-export type QyJob = ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
+export type QyJob = ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
 export function qyJob(j: QyJob): unknown {
-  if (j.do === "pages") return j.reads.map((r) => { try { return qyKeep(r, j.robots_text); } catch { return null; } });
+  if (j.do === "pages") return j.reads.map((r) => { try { return j.names ? { ...qyKeep(r, j.robots_text), inside: qyInsidePage(r, j.names) } : qyKeep(r, j.robots_text); } catch { return null; } });
   if (j.do === "seen") return qySeenNow(j);
   if (j.do === "outline") return qyOutline(j.html);
   if (j.do === "list") return qyPageList(j.xml);

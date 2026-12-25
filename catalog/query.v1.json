@@ -195,7 +195,9 @@
   "attack_days": 7,
   "attack_min": 500,
   "gap_rivals": 3,
-  "bad_signs": 2, "list_max": 20000, "rivals_max": 10
+  "bad_signs": 2,
+  "list_max": 20000,
+  "rivals_max": 10
  },
  "proof": {
   "min_pages": 10,
@@ -207,13 +209,56 @@
   "weak": 10
  },
  "rivals": {
-  "most": 10, "pages": 10, "words": 20000, "club_min": 10
+  "most": 10,
+  "pages": 10,
+  "words": 20000,
+  "club_min": 10
+ },
+ "history": {
+  "rows_max": 100000,
+  "tools_max": 10,
+  "send_rows": 5000,
+  "place_max": 200
+ },
+ "open": {
+  "record_max_bytes": 8000000,
+  "pages_a_website": 50,
+  "titles_a_word": 200,
+  "tries": 3,
+  "claim_s": 21600,
+  "shown": 100,
+  "rise_words": 1000
  },
  "answers": {
-  "repeat_min": 3, "again_days": 14, "facts_max": 200, "noted_max": 2000, "outline_max": 10, "every_days": 7, "questions_max": 500, "names_max": 30, "asks_max": 100000, "text_max": 2000, "text_days": 90
+  "repeat_min": 3,
+  "again_days": 14,
+  "facts_max": 200,
+  "noted_max": 2000,
+  "outline_max": 10,
+  "every_days": 7,
+  "questions_max": 500,
+  "names_max": 30,
+  "asks_max": 100000,
+  "text_max": 2000,
+  "text_days": 90
  },
  "logs": {
-  "names": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "CCBot"], "waste_status": [
+  "names": [
+   "Googlebot",
+   "bingbot",
+   "YandexBot",
+   "Baiduspider",
+   "DuckDuckBot",
+   "Applebot",
+   "GPTBot",
+   "OAI-SearchBot",
+   "ChatGPT-User",
+   "ClaudeBot",
+   "Claude-SearchBot",
+   "PerplexityBot",
+   "CCBot"
+  ],
+  "waste_status": [
    301,
    302,
    307,
@@ -2545,9 +2590,57 @@
    "standing_instruction": false,
    "implemented_by": "ts/src/queryauto.ts fix_proof"
   },
-  {"id": "query-ask-answers", "area": "Growth", "build_section": "12", "family": "lynkquery", "min_tier": "pro", "trigger": "schedule:minute", "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number", "level": "auto", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/query.py ask_answers"},
-  {"id": "query-rivals", "area": "Growth", "build_section": "12", "family": "lynkquery", "min_tier": "plus", "trigger": "schedule:weekly", "action": "Read the rivals' pages a person asked to watch, by their own robots files, and list what changed", "level": "auto", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/query.py rivals_week"},
-  {"id": "query-popularity", "area": "Growth", "build_section": "12", "family": "lynkquery", "min_tier": "free", "trigger": "schedule:monthly", "action": "Take the new month's popularity steps from the free public list", "level": "auto", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/query.py popularity"},
+  {
+   "id": "query-ask-answers",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "pro",
+   "trigger": "schedule:minute",
+   "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py ask_answers"
+  },
+  {
+   "id": "query-rivals",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:weekly",
+   "action": "Read the rivals' pages a person asked to watch, by their own robots files, and list what changed",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py rivals_week"
+  },
+  {
+   "id": "query-popularity",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:monthly",
+   "action": "Take the new month's popularity steps from the free public list",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py popularity"
+  },
   {
    "id": "query-wrong-answer",
    "area": "Growth",
@@ -2650,6 +2743,40 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py goals"
+  },
+  {
+   "id": "query-open-copy",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:minute",
+   "action": "Read the newest free public copy of the web, file by file, for links to websites followed here",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py open_copy"
+  },
+  {
+   "id": "query-rising",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Say which followed words rise in two sources at once, marked as early",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py rising"
   }
  ],
  "connections": [

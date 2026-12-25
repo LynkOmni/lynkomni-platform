@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research"}
+KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft"}
 
 
 def norm(raw):
@@ -102,7 +102,7 @@ class QueryKeep:
             try:
                 if c["kind"] not in KINDS: raise Refused("not_known")
                 if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
-                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
+                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
                 s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, c["kind"], about))
             except (Refused, KeyError, TypeError, AttributeError) as e:
                 s.db.execute("rollback to one")
@@ -237,6 +237,10 @@ class QueryKeep:
             for src in OWN:
                 x = season({d[:7]: v for d, v in s.db.execute("select day, value from qy_fig where owner=? and word=? and source=? order by day", (owner, w, src))})
                 if x and month in x["prepare"]: out.append({"word": w, "peak": x["peaks"][x["prepare"].index(month)]}); break
+            else:                                                       # figures brought from an earlier tool, each tool and country by itself
+                for l in s.q.begin.months(owner, w):
+                    x = season(l)
+                    if x and month in x["prepare"]: out.append({"word": w, "peak": x["peaks"][x["prepare"].index(month)]}); break
         return out
 
     def client_reports(s, owner, now=None):

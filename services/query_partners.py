@@ -44,3 +44,54 @@ class SandboxPopularityBands(PopularityBands):
     def month(self): return "2026-11"
 
     def bands(self, hosts): return {h: b for h in hosts if (b := self.STEPS[hashlib.sha256(h.encode()).digest()[0] % 8])}
+
+
+class PublicCopy:
+    """A free public copy of the web, made new every month or so, in many packed files that list each page's title and links."""
+
+    def latest(self):
+        """{id, day}: the newest whole copy."""
+        raise NotImplementedError
+
+    def files(self, copy):
+        """The names of its files."""
+        raise NotImplementedError
+
+    def open(self, copy, name):
+        """The packed file as a stream that is read once; nothing of it is kept on disk."""
+        raise NotImplementedError
+
+
+class SandboxPublicCopy(PublicCopy):
+    """SANDBOX: a few made-up pages in the very file format of the real copy."""
+    PAGES = {"https://city-news.example/bread": ("Where to find fresh bread", ["https://bakery.example/", "https://oven.example/"]), "https://food-map.example/": ("Bakeries on the map", ["https://oven.example/rye"])}
+
+    def latest(self): return {"id": "SAMPLE-2026-50", "day": "2026-12-10"}
+    def files(self, copy): return ["part-0"]
+
+    def open(self, copy, name):
+        import io
+        return io.BytesIO(b"".join(pack(a, t, l) for a, (t, l) in self.PAGES.items()))
+
+
+def pack(address, title, links, status="200", robots=None):
+    """One page as the public copy packs it: a record of its own, squeezed by itself."""
+    import gzip
+    import json
+    head = {"Title": title, "Metas": [{"name": "robots", "content": robots}] if robots else []}
+    body = json.dumps({"Container": {"Compressed": True}, "Envelope": {"WARC-Header-Metadata": {"WARC-Target-URI": address}, "Payload-Metadata": {"HTTP-Response-Metadata": {"Response-Message": {"Status": status}, "HTML-Metadata": {"Head": head, "Links": [l if isinstance(l, dict) else {"path": "A@/href", "url": l, "text": "x"} for l in links]}}}}}).encode()
+    return gzip.compress(f"WARC/1.0\r\nWARC-Type: metadata\r\nWARC-Target-URI: {address}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n".encode() + body + b"\r\n\r\n", 6, mtime=0)
+
+
+class TopicInterest:
+    """How often people read about a topic in a free public encyclopedia, week by week: totals of its public page counts, no person in them."""
+
+    def weeks(self, word, n):
+        """The last n whole weeks, oldest first, or None when no article is about it."""
+        raise NotImplementedError
+
+
+class SandboxTopicInterest(TopicInterest):
+    """SANDBOX: a calm topic, and one that rises when its name holds "sourdough"."""
+
+    def weeks(self, word, n): return [100] * (n - 2) + ([260, 300] if "sourdough" in word else [100, 100])

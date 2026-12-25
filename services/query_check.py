@@ -41,7 +41,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_found")
+    TABLES = ("qy_run", "qy_part", "qy_found", "qy_title", "qy_inside")
 
     def __init__(s, cloud, reader=node):
         s.q, s.db, s.reader = cloud, cloud.db, reader
@@ -49,6 +49,8 @@ class QueryCheck:
         create table if not exists qy_run(id integer primary key, owner text, site text, began integer, ended integer, most integer, facts text, health integer, asked integer, pages integer, new integer, fixed integer, back integer);
         create table if not exists qy_part(run integer, owner text, address text, page text, primary key(run, address));
         create table if not exists qy_found(owner text, site text, page text, id text, about text, level text, first_seen integer, last_seen integer, state text, times_back integer default 0, place integer, primary key(owner, site, page, id));
+        create table if not exists qy_title(owner text, site text, address text, title text, primary key(owner, site, address));
+        create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
         create index if not exists qy_run_now on qy_run(owner, site, ended);""")
         cloud.check = s
 
@@ -127,10 +129,22 @@ class QueryCheck:
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
         if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
-        got = s.reader({"do": "pages", "robots_text": facts.get("robots_text"), "reads": [{"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}]})
+        got = s.reader({"do": "pages", "robots_text": facts.get("robots_text"), "reads": [{"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]})
         page = got[0] if got else None
+        s._names(x, page.pop("inside", []) if page else [], page)
         s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
         s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []), t)
+
+    def _names(s, x, inside, page):
+        """Which own pages this one names without a link; and its own name, so that later pages can be read for it."""
+        o, w, a = x["owner"], x["site"], x["address"]
+        s.db.execute("delete from qy_inside where owner=? and site=? and address=?", (o, w, a))
+        s.db.executemany("insert or ignore into qy_inside values(?,?,?,?,?)", [(o, w, a, i["to"], i["words"]) for i in inside])
+        name = re.split(r"\s[|–—-]\s", page["title"])[0].strip()[:120] if page and page["title"] and not page["hidden"] and page["status"] == 200 else ""
+        if name and " " in name: s.db.execute("insert or replace into qy_title values(?,?,?,?)", (o, w, a, name))
+        else: s.db.execute("delete from qy_title where owner=? and site=? and address=?", (o, w, a)); s.db.execute("delete from qy_inside where owner=? and site=? and target=?", (o, w, a))
+
+    def inside(s, owner, site): return [{"from": a, "to": t, "words": w} for a, t, w in s.db.execute("select address, target, words from qy_inside where owner=? and site=? order by address, target limit 200", (owner, site))]
 
     def _end(s, run, owner, site, t):
         facts, front = json.loads(s.db.execute("select facts from qy_run where id=?", (run,)).fetchone()[0]), s.q._site(owner, site)["front"]
