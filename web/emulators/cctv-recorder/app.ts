@@ -18,9 +18,10 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camGridHtml, cvBad, type CvLook, type CvPicture } from "../../../ts/src/camview.js";
+import { shaHex } from "../../../ts/src/sha256.js";
 import { cdLast, cdMake } from "../../../ts/src/camcode.js";
 import { LiveMovingIn, type MvKind } from "../../../ts/src/cammove.js";
-import { CC_WORDS, LiveConnect, SandboxCameraDoor } from "../../../ts/src/camconnect.js";
+import { CC_SOFT_WORDS, CC_WORDS, LiveConnect, SandboxCameraDoor } from "../../../ts/src/camconnect.js";
 import { cvBytesADay, cvDaysOnDisk, cvKeepDays, cvKeeperHealth, type CvKeeper } from "../../../ts/src/cctv.js";
 import { CCTV_RULES } from "../../../ts/src/cctv.generated.js";
 import { camSample } from "../../../ts/src/camsample.js";
@@ -54,11 +55,11 @@ const DOOR = new SandboxCameraDoor(), LINK = new LiveConnect(DOOR), WELL: CvKeep
 let KEEPER = WELL;
 const moving = (): LiveMovingIn => new LiveMovingIn(CAMS, () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), (id) => camName(id), () => ({ name: t("cv_j_pname"), address: t("cv_v_col"), place: t("cv_r_where"), cameras: t("cv_cameras") }));
 let MOVE = moving();
-const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", battery: 0, list: "cameras" as MvKind, paste: "", waiting: "", names: {} as Record<string, string> };
+const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", battery: 0, list: "cameras" as MvKind, paste: "", waiting: "", code: "", names: {} as Record<string, string> };
 function clear(): void { CLOUD.code = ""; CLOUD.last = ""; LINK.clear(); MOVE.report = null; F.paste = ""; F.waiting = ""; F.user = ""; F.secret = ""; F.name = ""; F.place = "public"; F.quality = "mid"; F.msg = ""; F.how = ""; F.field = ""; }
 /** One recorder at the shop and its spare. */
 function seed(): void {
-  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; MOVE = moving(); F.list = "cameras"; clear(); DOOR.why = null; DOOR.care = null; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.battery = 0; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
+  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; MOVE = moving(); F.list = "cameras"; clear(); DOOR.why = null; DOOR.care = null; DOOR.soft = null; F.code = ""; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.battery = 0; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
   CAMS.addRecorder({ site: SITE, disk: 2_000_000_000_000, room: 8, spare: true }, "o1");
 }
 const mine = () => CAMS.recorders.filter((x) => x.site === SITE), cams = () => CAMS.cameras.filter((x) => x.site === SITE), camName = (id: string): string => F.names[id] ?? t(CAMS.camera(id)!.name);
@@ -75,7 +76,7 @@ function recordingView(): string {
       <p>${esc(F.battery ? t("cv_r_battery", { n: num(F.battery) }) : t("cv_r_power"))}</p><p>${esc(t(S.online ? "cv_r_net" : "cv_r_nonet"))}</p><p>${esc(t(all.some((c) => CAMS.broken(c.id)) ? "cv_changed" : "cv_r_sealed"))}</p></section>
     ${moved ? noticeHtml(t, { level: "info", text: t("cv_r_moved", { n: num(moved) }) }) : ""}
     ${careHtml()}${camGridHtml(L, all.map((c) => picture(c.id)), null)}
-    <section class="card" aria-labelledby="r_c"><h3 id="r_c">${esc(t("cv_cameras"))}</h3>${all.map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${facts(c.off ? t("cv_r_off_now") : c.at.state !== "ok" ? cvBad(L, c.at.state, c.at.t) : !CAMS.records(c.id) ? t("cv_r_staff") : t("cv_live"), t(quality(c.kbps)))}</span></div>${!boss() ? "" : MOVE.waiting[c.id] ? btn(`join:${c.id}`, "cv_n_go", true) : btn(`off:${c.id}`, c.off ? "cv_r_on" : "cv_r_off")}</div>${passwordHtml(c.id)}`).join("")}</section>`;
+    <section class="card" aria-labelledby="r_c"><h3 id="r_c">${esc(t("cv_cameras"))}</h3>${all.map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${facts(c.off ? t("cv_r_off_now") : c.at.state !== "ok" ? cvBad(L, c.at.state, c.at.t) : !CAMS.records(c.id) ? t("cv_r_staff") : t("cv_live"), t(quality(c.kbps)))}</span></div>${!boss() ? "" : MOVE.waiting[c.id] ? btn(`join:${c.id}`, "cv_n_go", true) : btn(`off:${c.id}`, c.off ? "cv_r_on" : "cv_r_off")}</div>${passwordHtml(c.id)}${softwareHtml(c.id)}`).join("")}</section>`;
 }
 /** A password that is easy to guess, and a new one made here: shown once, then only the recorder has it. */
 function passwordHtml(id: string): string {
@@ -84,6 +85,13 @@ function passwordHtml(id: string): string {
   if (said && said.why === "not_private") return `${noticeHtml(t, { level: "warning", text: t("cv_e_open"), field: "" })}<div class="acts">${btn(`pass_yes:${id}`, "cv_e_yes", true)}${btn("pass_no", "cancel")}</div>`;
   const bad = !said ? "" : said.why === "unsure" ? noticeHtml(t, { level: "error", text: t("cv_e_unsure"), how: t("cv_e_unsure_how") }) + word : said.why === "not_taken" ? noticeHtml(t, { level: "error", text: t("cv_e_not"), how: t("cv_e_not_how") }) : noticeHtml(t, { level: "error", text: t("cv_n_answer"), how: t("cv_n_none_how") });
   return CAMS.camera(id)!.weak_password ? `${bad || noticeHtml(t, { level: "warning", text: t("cv_e_weak") })}<div class="acts">${btn(`pass:${id}`, "cv_e_new", true)}</div>` : "";
+}
+/** New software for one camera: the maker's own file and the code beside it, then the camera shows its picture again or the one thing to do is said. */
+function softwareHtml(id: string): string {
+  const x = LINK.soft?.camera === id ? LINK.soft : null; if (x?.said?.ok) return noticeHtml(t, { level: "success", text: t("cv_f_ok", { version: x.said.after }) }); if (!boss()) return "";
+  if (!x) return CAMS.camera(id)!.old_software ? `${noticeHtml(t, { level: "warning", text: t("cv_e_old") })}<div class="acts">${btn(`soft:${id}`, "cv_f_new", true)}</div>` : "";
+  const w = x.said && !x.said.ok ? CC_SOFT_WORDS[x.said.why] : null;
+  return `<div class="card" role="group" aria-labelledby="r_sw"><h3 id="r_sw">${esc(t("cv_f_new"))}</h3><p>${esc(t("cv_f_how"))}</p>${w ? noticeHtml(t, { level: "error", text: t(w[0]), how: t(w[1]), field: "rCode" }) : ""}<div class="cv-pick"><input id="rFile" type="file" data-file="soft"><label class="secondary" for="rFile">${esc(t("cv_f_file"))}</label></div>${x.file ? `<p class="sub"><bdi>${esc(x.file.name)}</bdi></p>` : ""}<label class="field" for="rCode"><span>${esc(t("cv_f_code"))}</span><input id="rCode" data-field="code" value="${esc(F.code)}" placeholder="${esc(t("cv_f_hint"))}" dir="ltr" autocomplete="off" spellcheck="false"></label><p class="sub">${esc(t("cv_f_quiet"))}</p><div class="acts">${btn("soft_go", "cv_f_go", true)}${btn("soft_no", "cancel")}</div></div>`;
 }
 /** What the recorder needs from a person, the most pressing first; nothing when all is well. */
 const CARE = { disk_full: "cv_n_h_disk_full", disk_failing: "cv_n_h_disk_failing", too_hot: "cv_n_h_too_hot", too_busy: "cv_n_h_too_busy", pictures_late: "cv_n_h_late", pictures_lost: "cv_n_h_late", spare_quiet: "cv_n_h_spare", clock_off: "cv_n_h_clock", no_spare: "cv_n_h_none" } as const;
@@ -134,6 +142,8 @@ function work(k: string, v: string): void {
   if (k === "place") F.place = v as Place; else if (k === "quality") F.quality = v as Quality;
   else if (k === "off") { const c = CAMS.camera(v); if (c) CAMS.change([v], { off: !c.off }, me()); }
   else if (k === "pass" || k === "pass_yes") { if (boss() && LINK.password(v, k === "pass_yes").ok) CAMS.strong(v, me()); } else if (k === "pass_no") LINK.care = null;
+  else if (k === "soft") { if (boss()) { LINK.begin(v); F.code = ""; } } else if (k === "soft_no") LINK.soft = null;
+  else if (k === "soft_go") { const x = LINK.soft; if (x && boss() && LINK.software(F.code)?.ok) { CAMS.renewed(x.camera, me()); F.code = ""; } }
   else if (k === "list") { F.list = v as MvKind; MOVE.report = null; }
   else if (k === "move_check") MOVE.read(F.paste, F.list, SITE, mine()[0]!.id);
   else if (k === "move_add") { const x = MOVE.join(SITE, mine()[0]!.id, me(), (id, name) => { F.names[id] = name; }); if (x.ok) { const people = F.list === "people"; clear(); if (!people) S.view = "recording"; F.done = t(people ? "saved" : "cv_v_added", { n: num(x.added ?? 0) }); } }
@@ -209,7 +219,7 @@ let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on", "weak_password", "password_line", "password_new", "password_refused", "password_unsure", "list_checked", "list_wrong", "list_people", "list_added", "list_sign_in"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on", "weak_password", "password_line", "password_new", "password_refused", "password_unsure", "software_old", "software_file", "software_wrong", "software_refused", "software_quiet", "software_new", "list_checked", "list_wrong", "list_people", "list_added", "list_sign_in"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); CLOUD.on = false; CLOUD.region = "africa"; QUIET = ""; S.view = "recording"; const main_ = mine()[0]!;
       if ((REC_VIEWS as readonly string[]).includes(k)) act(`view:${k}`);
@@ -222,6 +232,7 @@ function panel(): void {
       if (k.startsWith("cloud_")) { act("view:keeping"); if (["cloud_code", "cloud_wrong", "cloud_on"].includes(k)) act("cloud_code"); if (k === "cloud_wrong") CLOUD.last = "00000"; if (k === "cloud_on") CLOUD.last = CLOUD.code.slice(-5); if (k === "cloud_wrong" || k === "cloud_on") act("cloud_on"); }
       if (k.startsWith("list_")) { act("view:add"); if (k === "list_people") { act("list:people"); F.paste = `Name;Cameras;Live;Recorded\nEric;All;Yes;Yes\nSam;All;Yes;No`; } else F.paste = k === "list_wrong" ? "Colour;Size\nRed;4" : `Name;Address;Place;Password\nCamera 31;192.168.1.31;Public;-\nCamera 32;192.168.1.32;Staff;-\nCamera 33;203.0.113.9;Public;-\nCamera 34;;Public;-\nCamera 35;192.168.1.35;Toilet;-`; act("move_check"); if (k === "list_added" || k === "list_sign_in") act("move_add"); if (k === "list_sign_in") act(`join:${Object.keys(MOVE.waiting)[0]!}`); }
       if (k === "weak_password" || k.startsWith("password_")) { CAMS.camera(CAM["door"]!)!.weak_password = true; DOOR.care = k === "password_refused" ? "not_taken" : k === "password_unsure" ? "unsure" : null; if (k !== "weak_password") act(`pass:${CAM["door"]!}`); if (k !== "weak_password" && k !== "password_line") act(`pass_yes:${CAM["door"]!}`); }
+      if (k.startsWith("software_")) { const id = CAM["door"]!; CAMS.camera(id)!.old_software = true; if (k !== "software_old") { act(`soft:${id}`); LINK.soft!.file = { name: "dome4-2.4.bin", bytes: 1000, print: "0f".repeat(32) }; F.code = k === "software_wrong" ? "0f0f" : k === "software_file" ? "" : "0f".repeat(32); DOOR.soft = k === "software_refused" ? "not_taken" : k === "software_quiet" ? "not_back" : null; if (k !== "software_file") act("soft_go"); } }
       if (k === "days_wrong" || k === "days_saved") { act("view:keeping"); F.days = k === "days_wrong" ? "999" : "14"; act("keep"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
@@ -231,7 +242,9 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"] ?? "", v = plain(el.value).slice(0, 300);
-if (f === "name" || f === "days" || f === "user") F[f] = v; else if (f === "paste") F.paste = el.value.slice(0, 200_000); else if (f === "last") CLOUD.last = v; else if (f === "secret") F.secret = el.value.slice(0, 128); });
+if (f === "code") F.code = v; else if (f === "name" || f === "days" || f === "user") F[f] = v; else if (f === "paste") F.paste = el.value.slice(0, 200_000); else if (f === "last") CLOUD.last = v; else if (f === "secret") F.secret = el.value.slice(0, 128); });
+  $("#screen").addEventListener("change", (e) => { const file = (e.target as HTMLInputElement).dataset["file"] === "soft" ? (e.target as HTMLInputElement).files?.[0] : undefined, x = LINK.soft; if (!file || !x) return;
+    void (async () => { x.said = file.size > CCTV_RULES.camera_care.most_bytes ? { ok: false, why: "too_big" } : null; if (!x.said) x.file = { name: file.name, bytes: file.size, print: shaHex(new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer()))) }; if (LINK.soft === x) draw(); })(); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["pick"] === "region" && el.value in REGION) { CLOUD.region = el.value as Region; draw(); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });

@@ -2634,8 +2634,7 @@
      "id": "camera_care",
      "leader": "Camera password and firmware management",
      "lynkomni": "Passwords and software of cameras changed from LynkCCTV through the on-site box; the problem is listed today",
-     "built": false,
-     "build_in": "9"
+     "built": true
     },
     {
      "id": "camera_drivers",

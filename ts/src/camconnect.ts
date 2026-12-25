@@ -6,10 +6,17 @@ import { CCTV_RULES } from "./cctv.generated.js";
 export type CcFix = (typeof CCTV_RULES.connect.fixes)[number];
 export interface CcFound { id: string; address: string; name: string; hardware: string }
 export type CcTry = { ok: true; maker: string; model: string; first_picture_ms: number; clock_off_s: number } | { ok: false; why: CcFix };
-export interface CameraDoor { find(): CcFound[]; connect(address: string, user: string, password: string): CcTry; newPassword(camera: string, openLine: boolean): CcCare }
+export interface CameraDoor { find(): CcFound[]; connect(address: string, user: string, password: string): CcTry; newPassword(camera: string, openLine: boolean): CcCare; newSoftware(camera: string, file: CcFile, code: string): CcSoft }
 /** services/camera_care.py on the recorder: the new password comes back once, to be written down. */
 export type CcCareFix = "not_private" | "not_taken" | "unsure" | "no_answer";
 export type CcCare = { ok: true; password: string } | { ok: false; why: CcCareFix; password?: string };
+/** The maker's own file with new software for one camera: its name, its size and the fingerprint worked out on this device. */
+export interface CcFile { name: string; bytes: number; print: string }
+export type CcSoftFix = "wrong_file" | "too_big" | "no_way" | "not_taken" | "not_back" | "same_as_before" | "no_answer";
+export type CcSoft = { ok: true; after: string } | { ok: false; why: CcSoftFix };
+export const CC_SOFT_WORDS = {
+  wrong_file: ["cv_f_wrong", "cv_f_wrong_how"], too_big: ["cv_f_big", "cv_f_wrong_how"], no_way: ["cv_f_own", "cv_f_own_how"], not_taken: ["cv_f_not", "cv_f_model"], same_as_before: ["cv_f_same", "cv_f_model"], not_back: ["cv_f_back", "cv_f_back_how"], no_answer: ["cv_n_answer", "cv_n_none_how"],
+} as const satisfies Record<CcSoftFix, readonly [string, string]>;
 /** Each trouble in plain words, and what to do about it. */
 export const CC_WORDS = {
   not_home: ["cv_n_answer", "cv_n_none_how"], no_answer: ["cv_n_answer", "cv_n_none_how"], wrong_password: ["cv_n_wrong", "cv_n_wrong_how"], locked: ["cv_n_locked", "cv_n_locked_how"], no_password: ["cv_n_need", "ga_need_how"],
@@ -31,13 +38,22 @@ export class LiveConnect {
   /** A new password for one camera: the first press may only bring back the warning about the line. */
   care: { camera: string; said: CcCare } | null = null;
   password(camera: string, openLine: boolean): CcCare { this.care = { camera, said: this.door.newPassword(camera, openLine) }; return this.care.said; }
-  clear(): void { this.care = null; this.found = null; this.chosen = null; this.said = null; }
+  /** New software for one camera: the file must match the code its maker shows beside it before a byte leaves this device. */
+  soft: { camera: string; file: CcFile | null; said: CcSoft | null } | null = null;
+  begin(camera: string): void { this.soft = { camera, file: null, said: null }; }
+  software(code: string): CcSoft | null {
+    const x = this.soft; if (!x) return null; const c = code.toLowerCase().replace(/[^0-9a-f]/g, "");
+    return (x.said = !x.file || c.length !== 64 || c !== x.file.print ? { ok: false, why: "wrong_file" } : x.file.bytes > CCTV_RULES.camera_care.most_bytes ? { ok: false, why: "too_big" } : this.door.newSoftware(x.camera, x.file, c));
+  }
+  clear(): void { this.soft = null; this.care = null; this.found = null; this.chosen = null; this.said = null; }
 }
 /** Sample cameras for the emulator and the tests: any password connects, unless the review panel asks for a trouble. */
 export class SandboxCameraDoor implements CameraDoor {
   care: "not_taken" | "unsure" | "no_answer" | null = null;
   /** The sample cameras cannot hide what is sent to them, like most real ones on a site's own network. */
   newPassword(_camera: string, openLine: boolean): CcCare { const password = "sampLe4camerAonLy7xx"; return !openLine ? { ok: false, why: "not_private" } : this.care === "unsure" ? { ok: false, why: "unsure", password } : this.care ? { ok: false, why: this.care } : { ok: true, password }; }
+  soft: CcSoftFix | null = null;
+  newSoftware(): CcSoft { return this.soft ? { ok: false, why: this.soft } : { ok: true, after: "2.4" }; }
   why: CcFix | null = null; empty = false; clock = 0;
   find(): CcFound[] { return this.empty ? [] : [{ id: "f1", address: "192.168.1.21", name: "Camera 21", hardware: "Dome 4" }, { id: "f2", address: "192.168.1.22", name: "Camera 22", hardware: "Bullet 2" }]; }
   connect(): CcTry { return this.why ? { ok: false, why: this.why } : { ok: true, maker: "Sample Maker", model: "Dome 4", first_picture_ms: 812, clock_off_s: this.clock }; }
