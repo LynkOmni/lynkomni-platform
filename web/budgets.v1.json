@@ -353,6 +353,12 @@
    "file_kb": 1950,
    "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the ward's staff tablet with the clinic and ward engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "help-page": {
+   "first_tap": "[data-act=\"owp:search\"]",
+   "root": "#screen",
+   "file_kb": 1850,
+   "file_kb_reason": "New page of 25 December 2026 (SUPPORT): the help page of a business as its customers use it, with its words in every language; a real app downloads one language at a time."
+  },
   "support-own": {
    "first_tap": "[data-act=\"sow:tab:plan\"]",
    "root": "#screen",

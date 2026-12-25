@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3stPWxlujS4yMELHix9wYipQDEDtMkznpRKESaGJeKg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JLTFGCygKXiDIF8IWFkNbdd6mWp+YKJy4UDszuL7Wbs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business Help Desk</title>
 <meta name="description" content="Interactive emulator of a business's own help desk: its name and colours, its plan, and the page its customers see.">
@@ -15847,6 +15847,8 @@ function main() {
     stage("desk");
     document.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.hasAttribute("disabled"))
         act(b.dataset["act"] ?? ""); });
+    document.addEventListener("submit", (e) => { e.preventDefault(); if (V.tab === "page")
+        act("owp:search"); });
     document.addEventListener("input", (e) => { const i = e.target; if (i.dataset["in"] === "sv:text")
         V.ask.text = i.value;
     else if (i.dataset["in"] === "chat") {

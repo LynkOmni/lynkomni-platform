@@ -1,0 +1,133 @@
+/** The help page of a business as its customers use it (SUPPORT, 2026-12-25): shop.lynkomni.com/{username}/help on a customer's own phone,
+ *  tablet or computer. Drawn only by ts/src/ownpageview.ts on the working desk of ts/src/ownhelp.ts and the look of ts/src/ownlook.ts;
+ *  a sample helper of the business answers a moment after the customer wrote. */
+import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { OwnHelpDesk } from "../../../ts/src/ownhelp.js";
+import { OwnLooks, newOlMore } from "../../../ts/src/ownlook.js";
+import { newOwpState, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
+import type { OwpLook, OwpState } from "../../../ts/src/ownpageview.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import { mask } from "../../../ts/src/chat.js";
+import { chatToEnd, prepareSend, setChatPictures } from "../../../ts/src/chatview.js";
+import { ATTACHMENTS } from "../../../ts/src/attachments.generated.js";
+import { attachLimitMb, judgeFile } from "../../../ts/src/attachments.js";
+import type { AttachmentRegister } from "../../../ts/src/attachments.js";
+import { visitorAct } from "../../../ts/src/supportvisit.js";
+import { wireEmails } from "../../../ts/src/emailfield.js";
+import { wireNotices } from "../../../ts/src/errorbox.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+
+declare const DATA: Build;
+const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_closed", "help_page_brand", "visitor", "visitor_answered"] as const;
+type Stage = (typeof STAGES)[number];
+const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
+let SIZE: keyof typeof SIZES = "phone";
+const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "pro", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "help_page", ticks: 0 };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const WAIT = new PageWait();
+setChatPictures(DATA.brand.identity);
+
+/** Monday 4 January 2027 at the business, as a sample. */
+const DAY = Math.floor(Date.UTC(2027, 0, 4) / 60_000), at = (h: number, m = 0): number => DAY + h * 60 + m;
+const fmt = (x: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), { ...o, timeZone: "UTC" }).format(x * 60_000);
+const look = (): OwpLook => ({ t, esc, lang: W.htmlLang(), rtl: W.dir() === "rtl", num: (n) => new Intl.NumberFormat(C.locale()).format(n), reg: CHAT, when: (x) => fmt(x, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
+  chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (x) => fmt(x, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
+function sample(): OwpState {
+  const lang = W.htmlLang(), D = new OwnHelpDesk("pro", { id: "ama", name: "Ama", langs: [lang] }, { team: t("sud_d_general"), hours: t("ohv_hours"), offset: 0 }, (s) => mask(CHAT, s).text), T0 = at(8);
+  D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohv_article_hint") }, live: true }, T0); D.setOnline("ama", true, T0);
+  const ask = (customer: string, name: string, key: string, h: number, m: number): string => { const id = D.open({ customer, name, way: "help_page", text: t(key), lang, at: at(h, m), brand: "main" }).id!; D.assign(at(h, m)); return id; };
+  const old = ask("jean", "Jean", "sup_is_order_wrong", 9, 0); D.say("ama", old, t("ohv_article_hint"), at(9, 5), 1); D.solve("ama", old, at(9, 20)); ask("jean", "Jean", "sup_is_delivery_late", 9, 30);
+  const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.me = { id: "jean", name: "Jean" }; return p;
+}
+let P: OwpState;
+const pageAddress = (): string => `shop.lynkomni.com/kivufreshmarket/help${P.brand === "main" ? "" : `/${P.brand}`}`;
+/** The place, ticket and message shown last: another one starts at its top. */
+let SHOWN = "";
+function draw(): void {
+  const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0, cal = P.D.hours[0]!.cal, phone = document.querySelector<HTMLElement>(".phone")!, z = SIZES[SIZE];
+  P.online = S.online; P.mode = S.dark ? "dark" : "light"; P.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`;
+  el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  el.innerHTML = `<div class="urlbar">${icon("ui-lock")}<span class="u">${pageAddress()}</span></div><div class="tbody"><div class="twait" data-wait-area data-shape="form">${ownPageHtml(look(), P)}</div></div>`;
+  const turned = S.turn ?? "upright"; phone.setAttribute("data-turn", SIZE === "phone" ? turned : "upright"); if (SIZE === "phone") phone.removeAttribute("data-size"); else phone.setAttribute("data-size", SIZE);
+  applyLayout(el, SIZE === "phone" ? layoutFor(DEVICES, turnedShape(turned, z)) : layoutFor(DEVICES, z));
+  const a = document.getElementById("address"); if (a) a.textContent = pageAddress();
+  const now = `${P.brand}:${P.open}:${P.me ? 1 : 0}`, again = el.querySelector(".tbody"); if (again) again.scrollTop = now === SHOWN ? top : 0; SHOWN = now; chatToEnd(el);
+  wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { P.ask.email = v; } });
+  pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
+}
+/** The sample helper: a moment after the customer wrote, never while there is no internet. */
+function helper(id: string): void {
+  const p = P, go = (): void => { if (p !== P) return; if (!S.online) { window.setTimeout(go, 1000); return; } const T = p.D.find(id); if (!T || T.helper !== "ama") return; p.D.say("ama", id, t("ohv_ready_hint", { name: "Jean", number: T.ref }), p.now + 1, T.messages.length); if (!isTyping()) draw(); }; window.setTimeout(go, 2500);
+}
+const isTyping = (): boolean => !!document.activeElement?.closest("#screen")?.contains(document.activeElement) && document.activeElement!.matches("input, textarea") && (document.activeElement as HTMLInputElement).value !== "";
+/** A state of the page, reached by what a customer does. */
+function stage(k: Stage): void {
+  S.stage = k; P = sample(); const L = look(), lang = W.htmlLang(), jean = P.D.tickets[1]!.id, w = P.looks.now.get("main")!;
+  if (k === "help_page_search") { P.find = t("sup_is_order_wrong").split(" ").sort((x, y) => y.length - x.length)[0]!.slice(0, 16); ownPageAct(L, P, "owp:search"); }
+  else if (k === "help_page_questions") { w.more.questions = [{ id: "q1", ask: { [lang]: t("sud_t_orders") }, kind: "choice", choices: [t("sup_is_delivery_late"), t("sup_is_order_wrong")], must: true }, { id: "q2", ask: { [lang]: t("olv_q_hint") }, kind: "number", choices: [], must: false, after: { id: "q1", is: t("sup_is_delivery_late") } }]; P.text = t("sup_is_delivery_late"); ownPageAct(L, P, "owp:send"); }
+  else if (k === "help_page_ticket") { P.D.say("ama", jean, t("ohv_ready_hint", { name: "Jean", number: "2101" }), at(9, 40), 1); ownPageAct(L, P, `owp:open:${jean}`); }
+  else if (k === "help_page_rating") ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`);
+  else if (k === "help_page_closed") { P.now = at(22); w.more.welcomes = { closed: { [lang]: t("olv_eg_closed") } }; w.more.footer = { ...w.more.footer, preset: 5, contact: "help@example.com" }; }
+  else if (k === "help_page_brand") { const id = P.looks.addBrand("main", "Kivu Bakery").id; if (id) { const b = P.looks.now.get(id)!; b.look.colour = "#6D28D9"; b.look.welcome = { [lang]: t("sow_welcome_hint") }; P.brand = id; } }
+  else if (k.startsWith("visitor")) { P.me = null; if (k === "visitor_answered") { P.ask.text = t("sup_is_delivery_late"); P.ask.email = { text: "name@example.com", valid: true }; visitorAct(P.ask, "sv:send"); } }
+  draw();
+}
+function send(sure: boolean): void {
+  const r = prepareSend(CHAT, t, P.draft); if (r.text === "") return; if (r.found.length && !sure) P.warn = r.found; else if (ownPageSay(P, r.text).ok) { LOG.emit("CustomerWrote", { conversation: P.open }, "server"); helper(P.open); } draw();
+}
+/** A customer's own file: judged here by its bytes first, so what can never go says why at once, and seen by the helper only after the cloud's check. */
+async function sendFile(f: File): Promise<void> {
+  const p = P; if (!p.me || !p.open) return; const head = new Uint8Array(await f.slice(0, 64).arrayBuffer()), id = crypto.randomUUID(), ticket = p.open, R = ATTACHMENTS as unknown as AttachmentRegister, max = attachLimitMb(R, "person", p.D.tier), seen = judgeFile(R, f.name, head, f.size, max);
+  if (seen.result === "refused") p.msg = { level: "error", text: seen.why === "too_big" ? t("ohv_f_big", { n: look().num(max) }) : t(seen.why === "empty" ? "ohv_f_empty" : "ohv_f_program"), fix: { label: t("ohv_f_add"), act: "ch:attach" } };
+  else if (p.D.attach(p.me.id, ticket, { id, name: f.name, size: f.size }, p.now).ok) { const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } p.D.checked(ticket, id, seen.result, p.now); if (p === P && !isTyping()) draw(); }; window.setTimeout(go, 1200); }
+  draw();
+}
+/** A choice is drawn once the press that left it is over, and the place stays. */
+function drawSoon(): void { window.setTimeout(() => { const id = document.activeElement?.id ?? ""; draw(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); }, 0); }
+function act(a: string): void {
+  if (a === "ch:attach") { document.getElementById("owpFile")?.click(); return; }
+  if (a === "ch:send" || a === "ch:sendmasked") { send(a === "ch:sendmasked"); return; }
+  if (a === "ch:edit") { P.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
+  if (a.startsWith("ch:details:")) { const id = a.slice(11); P.details = P.details === id ? "" : id; draw(); return; }
+  if (a === "ch:closedetails") { P.details = ""; draw(); return; }
+  if (a === "owp:signin") { P.me = { id: "jean", name: "Jean" }; draw(); return; }                                                     // the one account sign-in, already done in this sample
+  const had = P.D.tickets.length; if (visitorAct(P.ask, a) || ownPageAct(look(), P, a)) { if (P.D.tickets.length > had) { LOG.emit("CustomerAsked", { conversation: P.open }, "server"); helper(P.open); } draw(); }
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + `<div class="ctl-extra"><label for="cView">${esc(t("hlp_size"))}</label><select id="cView">${(["phone", "tablet", "web"] as const).map((z) => `<option value="${z}"${z === SIZE ? " selected" : ""}>${esc(t(z === "phone" ? "bd_crop_phone" : z === "web" ? "bd_crop_computer" : "hlp_tablet"))}</option>`).join("")}</select></div>` + anyDeviceHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), STAGES, (k) => stage((STAGES as readonly string[]).includes(k) ? (k as Stage) : "help_page"));
+}
+const fit = (): void => { fitToWidth($("#rig"), SIZE === "phone" ? (S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400) : SIZES[SIZE].rig); };
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; panel(); stage("help_page");
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("submit", (e) => { e.preventDefault(); act("owp:search"); });
+  // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset["in"] ?? ""; if (k === "sv:text") P.ask.text = i.value; else if (k === "chat") P.draft = i.value; else if (k.startsWith("owp:") && i.matches("input:not([type=file]), textarea")) ownPageInput(P, k, i.value); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "owp:file") { const f = i.files?.[0]; if (f) void sendFile(f); } else if (k.startsWith("owp:q:") && i.matches("select") && ownPageInput(P, k, i.value) === "chosen") drawSoon(); });
+  $("#panel").addEventListener("change", (e) => {
+    const el = e.target as HTMLSelectElement; if (el.id === "cView") { SIZE = el.value as keyof typeof SIZES; draw(); fit(); return; }
+    const lang = S.lang; if (panelChange(el, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); else draw(); fit();
+  });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400); fit();
+}
+main();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
+
+/** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */
+new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));
