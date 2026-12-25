@@ -1,6 +1,6 @@
 /* Outside links (EXTERNAL LINKS, owner 2026-12-08): the notice drawn by ts/src/outlink.ts before a new tab opens. It sits inside
    the screen, slides up from the bottom on a phone and is centred on anything wider, like every pop-up (fit guard). */
-.ol-ask { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--text-primary) 40%, transparent); }
+.ol-ask { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--device-glass) 50%, transparent); }
 .ol-box { inline-size: 100%; max-inline-size: 440px; max-block-size: 100%; overflow: auto; padding: 20px; background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: 0 -12px 32px -16px color-mix(in srgb, var(--text-primary) 45%, transparent); }
 .ol-box h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1.1em; }
 .ol-mark { display: inline-flex; inline-size: 1.25em; block-size: 1.25em; flex: none; color: var(--brand-ink); }

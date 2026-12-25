@@ -13,7 +13,7 @@ export type BfNeed = (typeof BF.needs)[number];
 export type BfSort = (typeof BF.find.sorts)[number];
 export type BfSign = (typeof BF.message.signs)[number];
 /** One thing a business or a signed partner offers. `needs` holds only what the business confirmed; `checked` that the business is verified. */
-export interface BfListing { id: string; svc: BfSvc; service: string; name: string; handle: string; metres: number | null; stars: { n: number; tenths: number | null }; source: "direct" | "partner"; checked: boolean; needs: readonly BfNeed[]; paid_place?: boolean }
+export interface BfListing { id: string; svc: BfSvc; service: string; name: string; handle: string; metres: number | null; stars: { n: number; tenths: number | null }; source: "direct" | "partner"; checked: boolean; needs: readonly BfNeed[]; paid_place?: boolean; /** Where it is, in millionths of a degree, and what the business wrote about its entrance. */ at?: readonly [number, number]; door?: string }
 export interface BfAsk { svc: BfSvc | ""; date: string; nights: number; guests: number; max: number | null; needs: readonly BfNeed[]; sort: BfSort }
 export interface BfRow { listing: BfListing; ask: BkAsk; from: number; to: number; date: string; quote: BkQuote; /** Free only on another day than the one asked for. */ other_day: boolean; left: number | null }
 export interface BfAlert { id: string; who: string; listing: string; ask: BfAsk; under: number; currency: string; made: number; state: "on" | "told" | "over" | "ended"; told: { t: number; total: number } | null }

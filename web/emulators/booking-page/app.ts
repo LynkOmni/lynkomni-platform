@@ -16,7 +16,7 @@ import type { BkAsk, BkService } from "../../../ts/src/booklive.js";
 import { LiveFind, bfAmount, bfDigits, bfService } from "../../../ts/src/bookfind.js";
 import type { BfListing, BfNeed, BfSvc } from "../../../ts/src/bookfind.js";
 import { BOOKFIND } from "../../../ts/src/bookfind.generated.js";
-import { bcAct, bcAddress, bcChat, bcHtml, bcInput, bcListing, bcStart } from "../../../ts/src/bookcust.js";
+import { bcAct, bcAddress, bcChat, bcDue, bcHtml, bcInput, bcListing, bcNumbers, bcPartPaid, bcPlaced, bcStart } from "../../../ts/src/bookcust.js";
 import type { BcAsked, BcLook, BcState, BcWorld } from "../../../ts/src/bookcust.js";
 import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
@@ -30,15 +30,24 @@ import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
 import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
+import type { BookWay } from "../../../ts/src/bookway.js";
+import type { bwOpen } from "../../../ts/src/bookwaypage.js";
+import type { FmHost } from "../../../ts/src/fleetmap.js";
+import { late, lateReady, whenLate } from "../../../ts/src/later.js";
+import { locDistanceM } from "../../../ts/src/location.js";
+import type { LocPlace } from "../../../ts/src/location.js";
+import { AccessGate } from "../../../ts/src/permissions.js";
+import type { AccessState } from "../../../ts/src/permissions.js";
+import { checkResult } from "../../../ts/src/checks.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "message", "message_bad", "message_good"] as const;
+const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "map", "way", "way_booking", "way_none", "share_ask", "share", "share_part", "share_paid", "other_pays", "message", "message_bad", "message_good"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 let B: BcState = bcStart();
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, booking: "", notified: false };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, booking: "", notified: false, due: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -47,7 +56,7 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const TIERS = { tiers: ["free", "plus", "pro", "max"] } as const;                         // LynkBooking Pass
 const WAIT = new PageWait();
-const ME = "me", BY = "o1";
+const WHO = "me", BY = "o1";
 const cur = (): string => C.pack().currency;
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur() }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 /** Sample amounts in the currency's own smallest unit. */
@@ -56,7 +65,33 @@ const SIGNS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";                               
 const ticketCode = (): string => Array.from({ length: 8 }, () => SIGNS[randomBelow(SIGNS.length)]).join("");
 const now = (): number => Math.floor(Date.now() / 1000);
 
+// ---- LynkMap (ts/src/bookway.ts): it arrives after the first screen and is opened when a map is first shown
+let WAY: BookWay | null = null, HERE: LocPlace | null = null, SITE: AccessState = "ask";
+const mapHost: FmHost = { t: { in: () => t("bc_map_in"), out: () => t("bc_map_out"), all: () => t("bc_map_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches };
+const mapOpen = (): BookWay | null => (WAY ??= lateReady() ? late<typeof bwOpen>("bwOpen")(mapHost) : null);
+const needsMap = (): boolean => !P.step && (B.place.at === "map" || B.place.at === "way");
+/** The start the person chose, or null. Their position is only in HERE, on this page, and goes with it. */
+function start(): { name: string; at: LocPlace } | null {
+  const [k, v = ""] = [B.from.slice(0, 1), B.from.slice(2)];
+  if (B.from === "me") return HERE ? { name: t("bc_from_me"), at: HERE } : null;
+  if (k === "b") { const b = F.book.get(v), l = b && F.listings.find((x) => x.service === b.service); return l?.at ? { name: l.name, at: l.at } : null; }
+  const s = k === "s" ? mapOpen()?.streets().find((x) => x.name === v) : undefined; return s ?? null;
+}
+/** Where I am now: LynkOmni's own card first, then the phone's question. The sample phone answers yes and stands at a sample corner. */
+const GATE = new AccessGate({ root: () => $("#screen"), t: () => t, device: "own", icon: (id) => icon(id), state: async () => SITE, ask: async () => { SITE = "allowed"; return true; } });
+async function findMe(): Promise<void> { const r = await GATE.need("location"); if (r === "use") HERE = CORNER; else B.from = ""; draw(); }
+/** The map in its place on the page, with the same numbers as the list. */
+function drawMap(): void {
+  if (!needsMap()) return; const M = mapOpen(), el = document.querySelector<HTMLElement>("#screen [data-bookmap]"); if (!M || !el) return;
+  const from = start()?.at ?? null, num = look().num;
+  if (B.place.at === "way") { const p = B.place, l = F.listing(p.id)!, way = from ? M.way(from, l.at!, B.mode, now()) : null; M.show(el, { key: `${p.id}/${B.from}/${B.mode}`, label: `${t("bc_way")}: ${l.name}`, from, places: [{ id: "to", at: l.at!, text: num(1) }], route: way?.line ?? null }); return; }
+  const all = bcPlaced(B, view()), no = bcNumbers(all), rows = all.map((r, i) => ({ listing: r.listing, no: no[i]! })).filter((r, i) => no.indexOf(r.no) === i); M.show(el, { key: rows.map((r) => r.listing.id).join() + B.from, label: `${t("bc_map")}. ${rows.map((r) => `${num(r.no)}: ${r.listing.name}`).join(". ")}`, from, places: rows.map((r) => ({ id: r.listing.id, at: r.listing.at!, text: num(r.no) })) });
+}
+
 // ---- the sample town: names are as each business typed them, so they are never translated
+const CORNER: LocPlace = [-1_284_300, 36_821_500];
+/** Where each sample place is, and what its business wrote about the entrance. */
+const AT: Record<string, readonly [number, number, string?]> = { lakeview: [-1_279_200, 36_816_400, "Blue gate beside the bakery"], hilltop: [-1_297_500, 36_808_900], central: [-1_283_100, 36_826_300, "Second floor, above the bookshop"], garden: [-1_272_800, 36_812_700], coach: [-1_290_100, 36_829_000, "Bay 4"], rail: [-1_290_900, 36_828_000], wheels: [-1_287_400, 36_832_600], concert: [-1_276_300, 36_822_300, "North door"], cinema: [-1_281_800, 36_819_600], walk: [-1_286_900, 36_818_800], grill: [-1_278_100, 36_824_900, "Garden side"], clinic: [-1_299_200, 36_815_100, "Ramp on the left"], yoga: [-1_274_600, 36_819_100], meeting: [-1_288_200, 36_812_400] };
 let CODES = new Map<string, string>(), F: LiveFind, KEYS: Record<string, string> = {};
 function town(): void {
   const zone = C.pack().tz, day = bkDate(now(), zone), E = new LiveBooking([{ id: BY, role: "owner" }], now, { code: ticketCode, digest: (x) => shaHex(sha256(shaUtf8(x))) });
@@ -64,7 +99,7 @@ function town(): void {
   const units = (kind: "person" | "room" | "table" | "vehicle" | "space" | "thing", fits: readonly number[], hours: readonly [number, number] | null = null): string[] => fits.map((n, i) => E.addUnit({ place, name: `${kind} ${i + 1}`, kind, fits: n, hours: hours ? Array.from({ length: 7 }, () => [[...hours] as [number, number]]) : null, by: BY }).id!);
   const add = (key: string, svc: BfSvc, name: string, kind: BkService["kind"], price: number, x: Partial<BkService>, more: Partial<BfListing> = {}): string => {
     const way = bfService(svc)!.way, id = E.addService({ place, name, way, kind, price: unit(price), currency: cur(), by: BY, ...x } as Parameters<LiveBooking["addService"]>[0]).id!;
-    F.listings.push({ id: key, svc, service: id, name, handle: key, metres: 900, stars: { n: 40, tenths: 45 }, source: "direct", checked: true, needs: ["pay_there"], ...more }); KEYS[key] = id; return id;
+    F.listings.push({ id: key, svc, service: id, name, handle: key, metres: 900, stars: { n: 40, tenths: 45 }, source: "direct", checked: checkResult("booking.business", "verified") === "passed", needs: ["pay_there"], ...more }); KEYS[key] = id; return id;
   };
   const show = (service: string, times: readonly number[], x: { room?: number; seats?: readonly string[] }, days = 21): void => { for (let d = 0; d < days; d++) for (const m of times) { const from = bkAt(bkDay(day, d), m, zone); if (from > now()) E.addSession({ service, from, by: BY, ...x }); } };
   const plan = (rows: number, letters: string): string[] => Array.from({ length: rows }, (_, r) => [...letters].map((l) => `${r + 1}${l}`)).flat();
@@ -88,9 +123,13 @@ function town(): void {
   add("clinic", "appointment", "Family Clinic", "appointment", 20, { needs: [units("person", [1, 1], [480, 1080]), units("space", [1, 1])], minutes: 30, step: 30, rule: "flexible" }, { metres: 1400, stars: { n: 119, tenths: 48 }, ...needs("pay_there", "step_free", "women") });
   show(add("yoga", "class", "Morning Yoga", "class", 6, { minutes: 60, rule: "flexible" }, { metres: 1000, stars: { n: 74, tenths: 49 }, ...needs("pay_there", "women", "quiet") }), [7 * 60, 17 * 60 + 30], { room: 12 });
   add("meeting", "space", "Work Loft Meeting Room", "space", 15, { needs: [units("space", [8, 12], [420, 1320])], minutes: 60, step: 60, per: "hour", rule: "flexible" }, { metres: 1300, stars: { n: 36, tenths: 45 }, ...needs("pay_there", "power", "wifi", "step_free") });
+  for (const l of F.listings) { const p = AT[l.handle]; if (p) { l.at = [p[0], p[1]]; if (p[2]) l.door = p[2]; } }
+  F.book.service(KEYS["lakeview"]!)!.long_hold_s = 86400;                              // this hotel keeps a room for a day while friends pay
   for (const [k, i, n] of [["coach", 0, 5], ["cinema", 1, 9], ["rail", 0, 3]] as const) { const x = E.sessions.filter((y) => y.service === KEYS[k] && y.from >= bkAt(bkDay(day, 1), 0, zone))[i]; if (x?.seats) E.book(E.hold(x.service, { session: x.id, seats: x.seats.slice(2, 2 + n), guests: n }, { customer: "other", source: "front_desk" }).id ?? ""); }
 }
-const world = (): BcWorld => ({ F, me: ME, online: S.online, decimals: decimals(), currency: cur(), codes: CODES, alerts: S.tier !== "free", open: (svc) => { const p = bfService(svc)!; return !S.realUser || !p.partner || (C.pack().ready[p.partner]?.ok ?? false); } });
+/** How far each place is, from where the person starts; until then from the middle of the sample town. */
+function far(): void { const from = start()?.at ?? CORNER; for (const l of F.listings) if (l.at) l.metres = locDistanceM(from, l.at); }
+const view = (): BcWorld => ({ F, linkCode: () => shaHex(sha256(shaUtf8(newId()))).slice(0, 32), map: needsMap() && mapOpen() ? { from: start(), streets: () => mapOpen()!.streets().map((x) => x.name).filter(Boolean), way: (to, mode, at) => { const f = start(); return f ? mapOpen()!.way(f.at, to, mode, at) : null; } } : null, me: WHO, online: S.online, decimals: decimals(), currency: cur(), codes: CODES, alerts: S.tier !== "free", open: (svc) => { const p = bfService(svc)!; return !S.realUser || !p.partner || (C.pack().ready[p.partner]?.ok ?? false); } });
 const look = (): BcLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), locale: C.locale(), money: (n, c) => C.money(n, c), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), amountHint: hintFor("amount", t, W.htmlLang()), reg: CHAT, logo: (name) => avatarHtml({ name, shape: "square", size: "s" }),
   chat: { t, icon, chip, clock: (at: number) => C.clock(at), ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? { reducedMotion: true } : {}) } });
 const amount = (s: string): number | null => bfAmount(bfDigits(s).replace(/٫/g, ".").replace(/٬/g, ","), decimals());
@@ -100,7 +139,7 @@ const address = (): string => (P.step ? "/booking?step=pay" : bcAddress(B));
 const site = (): string => (B.place.at === "shop" && !P.step ? "shop.lynkomni.com" : "lynkomni.com");
 
 /** The event of a step, without a name, a contact or a code. */
-function wrote(a: NonNullable<BcAsked>): void {
+function wrote(a: Exclude<NonNullable<BcAsked>, { do: "copy" }>): void {
   const b = F.book.get(a.booking)!, kind = F.book.service(b.service)!.kind;
   if (a.do === "booked") LOG.emit("BookingConfirmed", { booking_id: b.id, kind, starts_at: new Date(b.from * 1000).toISOString(), guests: b.guests, source: b.source, total: b.quote.total, currency: b.quote.currency }, "server");
   if (a.do === "came") LOG.emit("BookingCheckedIn", { booking_id: b.id }, "server");
@@ -110,13 +149,21 @@ function wrote(a: NonNullable<BcAsked>): void {
   }
   if (a.do === "changed") LOG.emit("BookingRescheduled", { booking_id: b.id, starts_at: new Date(b.from * 1000).toISOString() }, "server");
 }
+/** The others pay on their own phones: here the sandbox provider confirms one part after another. */
+function others(id: string): void {
+  window.setTimeout(() => {
+    const x = B.shares[id], p = x?.parts.find((y, i) => !y.ref && (i > 0 || x.kind === "pay_link")); if (!x || !p) return;
+    if (S.online && !S.fail) { const r = bcPartPaid(B, view(), id, p.who, `other-${p.who}`); if (r.code) CODES.set(id, r.code); if (F.book.get(id)?.state === "confirmed") wrote({ do: "booked", booking: id }); if (!(document.activeElement instanceof HTMLInputElement)) draw(); }
+    others(id);
+  }, 9000);
+}
 /** Asks the provider (the sandbox here): only its answer makes the booking paid. The place is held meanwhile. */
 function send(): void {
   const b = F.book.get(P.booking); if (P.step !== "review" || !S.online || !b) return;
-  P.step = payMove("review", "waiting"); P.id = newId(); const id = P.id, due = b.quote.total - F.book.paidIn(b);
+  P.step = payMove("review", "waiting"); P.id = newId(); const id = P.id, due = bcDue(B, view(), b.id), part = B.shares[b.id]?.parts[0]?.who;
   LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: due, currency: b.quote.currency }, "server");
   window.setTimeout(() => {
-    if (!S.fail) { const r = F.book.paid(b.id, due, id); if (r.code) CODES.set(b.id, r.code); if (r.ok) wrote({ do: "booked", booking: b.id }); }
+    if (!S.fail) { const r = part && B.shares[b.id]!.kind === "collect" ? bcPartPaid(B, view(), b.id, part, id) : F.book.paid(b.id, due, id); if (r.code) CODES.set(b.id, r.code); if (r.ok && b.state === "confirmed") wrote({ do: "booked", booking: b.id }); }
     LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server");
     if (P.id === id && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); }
     draw();
@@ -124,12 +171,12 @@ function send(): void {
 }
 function body(): string {
   if (P.step) {
-    const b = F.book.get(P.booking), l = b && bcListing(world(), b), pl = { t, icon, lang: W.htmlLang() }, list = ways();
-    if (!b || !l) { P.step = null; return bcHtml(B, world(), look()); }
+    const b = F.book.get(P.booking), l = b && bcListing(view(), b), pl = { t, icon, lang: W.htmlLang() }, list = ways();
+    if (!b || !l) { P.step = null; return bcHtml(B, view(), look()); }
     if (!ready()) return P.notified ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
-    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: l.name, handle: l.handle, what: `${t(`bc_s_${l.svc}`)}, ${C.date(b.from * 1000)}`, amount: C.money(b.quote.total - (P.step === "done" ? 0 : F.book.paidIn(b)), b.quote.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: l.name, handle: l.handle, what: `${t(`bc_s_${l.svc}`)}, ${C.date(b.from * 1000)}`, amount: C.money(P.step === "done" ? P.due : (P.due = bcDue(B, view(), b.id)), b.quote.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
   }
-  return bcHtml(B, world(), look());
+  return bcHtml(B, view(), look());
 }
 const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
 function page(): string {
@@ -140,21 +187,21 @@ type Copy = { B: BcState; P: typeof P };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
 function draw(): void {
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  F.tick(); F.book.tick(); el.innerHTML = page();
+  F.tick(); F.book.tick(); far(); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = address() + JSON.stringify(B.place), out = document.getElementById("address"); if (out) out.textContent = `${site()}${address()}`;
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
   shown = a; wireNotices(el); if (B.place.at === "chat") chatToEnd(el);
-  pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
+  drawMap(); pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
   TRAIL?.seen(); BAR?.();
 }
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
-  if (k === "bc") { const r = bcAct(B, world(), v, look(), CODES, amount); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r) wrote(r); }
+  if (k === "bc") { const r = bcAct(B, view(), v, look(), CODES, amount); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r?.do === "copy") void navigator.clipboard?.writeText(r.text).catch(() => undefined); else if (r) wrote(r); if (v.startsWith("share:")) others(v.slice(6)); }
   if (k === "ch") {
-    bcChat(B, world(), look(), rest[0] ?? "", rest.slice(1).join(":")); const id = B.place.at === "chat" ? B.place.id : "";
+    bcChat(B, view(), look(), rest[0] ?? "", rest.slice(1).join(":")); const id = B.place.at === "chat" ? B.place.id : "";
     window.setTimeout(() => { if (S.online && (B.chats[id] ?? []).some((m) => m.waits)) { for (const m of B.chats[id]!) m.waits = false; if (B.place.at === "chat" && !(document.activeElement instanceof HTMLInputElement)) draw(); } }, 1200);   // the cloud alone accepts
   }
   if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; B.place = { at: "ticket", id: P.booking }; } }
@@ -163,11 +210,11 @@ function act(a: string): void {
 /** One booking of the person's own, made the way the page makes it. */
 function mine(key: string, d: number, paid: boolean, at?: number, guests = 2): string {
   const zone = C.pack().tz, date = bkDay(bkDate(now(), zone), d), l = F.listing(key)!, x = F.times(l, date, { guests, nights: 2 }), hit = at === undefined ? x[0]! : x.find((y) => y.from >= bkAt(date, at, zone)) ?? x[0]!;
-  const h = F.book.hold(l.service, hit.ask as BkAsk, { customer: ME, source: "lynkbooking" }), q = h.quote!, r = paid && q.total ? F.book.paid(h.id!, q.total, `prov-${h.id}`) : F.book.book(h.id!); if (r.code) CODES.set(h.id!, r.code); return h.id!;
+  const h = F.book.hold(l.service, hit.ask as BkAsk, { customer: WHO, source: "lynkbooking" }), q = h.quote!, r = paid && q.total ? F.book.paid(h.id!, q.total, `prov-${h.id}`) : F.book.book(h.id!); if (r.code) CODES.set(h.id!, r.code); return h.id!;
 }
 function load(k: Sample): void {
-  town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
-  const L = look(), w = world(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
+  HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  const L = look(), w = view(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
   B.ask.guests = 2;
   if (k === "home_next") mine("lakeview", 1, true);
   if (k === "results" || k === "none" || k === "choices") { B.ask.date = tomorrow; if (k === "results") B.ask.svc = "hotel"; if (k === "none") { B.ask.svc = "hotel"; B.most = "1"; } if (k === "choices") { B.more = true; B.ask.needs = ["step_free"]; } step("say"); }
@@ -175,7 +222,7 @@ function load(k: Sample): void {
   if (k === "soon") { B.ask.svc = "flight"; step("say"); }
   const open: Partial<Record<Sample, string>> = { nights: "lakeview", seats: "coach", table: "grill", class: "yoga", full: "garden" };
   if (open[k]) { if (k === "full") F.book.block({ unit: F.book.service(KEYS["garden"]!)!.needs[0]![0]!, from: now(), to: now() + 9 * 86400, why: "full", by: BY }); step(`item:${open[k]}~${tomorrow}`); }
-  if (k.startsWith("pay_") || k === "held") { step(`item:lakeview~${tomorrow}`); const r = bcAct(B, w, "pay", L, CODES, amount); if (r && k !== "held") { P.booking = r.booking; P.step = k.slice(4) as PayStep; if (k === "pay_done") { const b = F.book.get(r.booking)!, x = F.book.paid(b.id, b.quote.total, "prov"); if (x.code) CODES.set(b.id, x.code); P.at = Date.now(); } } }
+  if (k.startsWith("pay_") || k === "held") { step(`item:lakeview~${tomorrow}`); const r = bcAct(B, w, "pay", L, CODES, amount); if (r?.do === "pay" && k !== "held") { P.booking = r.booking; P.step = k.slice(4) as PayStep; if (k === "pay_done") { const b = F.book.get(r.booking)!, x = F.book.paid(b.id, b.quote.total, "prov"); if (x.code) CODES.set(b.id, x.code); P.at = Date.now(); } } }
   if (["ticket", "changing", "cancelling", "cancelled", "refunded", "cheaper"].includes(k)) {
     const id = mine("lakeview", 4, true); step(`ticket:${id}`);
     if (k === "changing") step("moving"); if (k === "cancelling") step("cancelling"); if (k === "cancelled" || k === "refunded") step(`cancel:${id}`);
@@ -188,7 +235,14 @@ function load(k: Sample): void {
   if (k === "mine") { mine("lakeview", 1, true); mine("walk", 2, false); mine("coach", 5, true); step(`cancel:${mine("concert", 6, true)}`); step("go:mine"); }
   if (k === "mine_empty") step("go:mine");
   if (k === "late" || k === "late_breaks" || k === "part_gone") { const id = mine("coach", 1, true, 10 * 60); mine("walk", 1, false, 14 * 60); mine("grill", 1, false, 19 * 60); if (k === "part_gone") F.book.cancel(id, "business", BY); step(`late:${id}`); if (k === "late_breaks") step("latemin:120"); }
-  if (k === "alerts" || k === "alert_told") { B.ask.date = bkDay(tomorrow, 8); F.follow(ME, "lakeview", { ...B.ask }, unit(60)); if (k === "alert_told") { F.book.service(KEYS["lakeview"]!)!.price = unit(58); F.tick(); } step("go:alerts"); }
+  if (k === "map") { B.ask.date = tomorrow; step("say"); step("map"); }
+  if (k.startsWith("way")) { const id = mine("grill", 1, false, 19 * 60); if (k !== "way") { HERE = CORNER; SITE = "allowed"; B.from = "me"; } if (k === "way_none") F.listing("grill")!.at = [-1_100_000, 36_900_000]; step(k === "way" ? "way:grill~" : `way:grill~${id}`); }
+  if (k.startsWith("share") || k === "other_pays") {
+    step(`item:lakeview~${tomorrow}`); const r = bcAct(B, w, "pay", L, CODES, amount) as { booking: string }, id = r.booking; step("sharing"); B.shareN = k === "other_pays" ? 1 : 3;
+    if (k !== "share_ask") step(`share:${id}`);
+    if (k === "share_part" || k === "share_paid") for (const n of k === "share_part" ? ["1", "2"] : ["1", "2", "3"]) { const x = bcPartPaid(B, w, id, n, `prov-${n}`); if (x.code) CODES.set(id, x.code); }
+  }
+  if (k === "alerts" || k === "alert_told") { B.ask.date = bkDay(tomorrow, 8); F.follow(WHO, "lakeview", { ...B.ask }, unit(60)); if (k === "alert_told") { F.book.service(KEYS["lakeview"]!)!.price = unit(58); F.tick(); } step("go:alerts"); }
   if (k === "alerts_empty") step("go:alerts");
   if (k.startsWith("plan")) { B.ask.date = tomorrow; if (k === "plan_over") B.most = "10"; step("go:plan"); if (k !== "plan") step("suggest"); if (k === "plan_kept") step("keepall"); }
   if (k.startsWith("message")) { step("go:message"); if (k !== "message") { B.msg = k === "message_bad" ? "lynkomni-pay.example/pay 4242 4242 4242 4242" : t("bc_msg_eg"); step("check"); } }
@@ -203,20 +257,21 @@ function main(): void {
   setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
   S.country = DATA.packOrder[0] ?? ""; load("home_next"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P }), restore: (c) => { const { chats, notified } = B; B = { ...c.B, chats, notified, told: null }; Object.assign(P, c.P); draw(); },   // Back changes the place, never a booking
+    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); draw(); },   // Back changes the place, never a booking
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: true });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  whenLate(() => { if (needsMap()) draw(); });
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
-    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, world(), f.slice(3), el.value)) draw();
+    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, view(), f.slice(3), el.value)) { if (f === "bc:from" && el.value === "me" && !HERE) void findMe(); draw(); }
   });
   $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, world(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, view(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } else if (k.key === "Enter" && f === "chat") { e.preventDefault(); act("ch:send"); } });
   $("#panel").addEventListener("change", (e) => { const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);

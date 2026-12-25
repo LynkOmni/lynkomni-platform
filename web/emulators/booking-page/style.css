@@ -85,3 +85,8 @@
 .bc-more summary::after, .bc-again::after { content: ""; direction: ltr; inline-size: 8px; block-size: 8px; margin-inline: 4px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); flex: none; } .bc-more[open] > summary::after, .bc-again[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-2px); } .bc-more summary { gap: 12px; justify-content: space-between; }
 .bc-free { font: 700 14px var(--font-heading); color: var(--brand-ink); }
 .bc-shop { display: flex; align-items: center; gap: 12px; } .bc-shop > div:last-child { display: grid; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; } .bc-chat { min-inline-size: 0; }
+.bc-found { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-start: 12px; } .bc-found p { margin: 0; }
+.bc-map { min-block-size: 390px; } .bc-map .fm-map { block-size: 320px; } .bc-no { font: 700 16px/1 var(--font-body); }
+.bc-to { margin-block: 4px; } .bc-door, .bc-leave { display: flex; gap: 8px; align-items: flex-start; margin-block: 8px; } .bc-door svg, .bc-leave svg { inline-size: 20px; block-size: 20px; flex: none; } .bc-leave { font-weight: 600; }
+.bc-steps { list-style: none; margin: 0; padding: 0; } .bc-steps li { display: flex; gap: 10px; align-items: center; padding-block: 8px; border-block-start: 1px solid var(--border-subtle); } .bc-steps li > span:nth-child(2) { flex: 1; min-inline-size: 0; } .bc-steps li strong { display: block; } .bc-steps svg { inline-size: 20px; block-size: 20px; }
+.bc-ask > .bc-qr { justify-self: center; } .bc-link { overflow-wrap: anywhere; text-align: start; font-weight: 600; }

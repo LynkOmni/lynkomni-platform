@@ -365,7 +365,7 @@
    "id": "booking-checkout",
    "from": "lynkbooking",
    "to": "lynkcheckout",
-   "what": "Deposits and prepaid bookings through the provider; cash bookings confirm or release",
+   "what": "Deposits and prepaid bookings through the provider; cash bookings confirm or release; one booking paid by several people or by someone else",
    "events": [
     "BookingPaid"
    ],
@@ -1827,7 +1827,7 @@
    "id": "booking-map",
    "from": "lynkbooking",
    "to": "lynkmap",
-   "what": "Bookings nearby, the way there and the right entrance",
+   "what": "Bookings nearby, the way there and the right entrance, and when to leave to be on time",
    "events": [],
    "planned_events": [
     "PlaceNameChanged"

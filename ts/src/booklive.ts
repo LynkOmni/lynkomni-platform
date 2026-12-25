@@ -267,6 +267,15 @@ export class LiveBooking {
     this.bookings.push({ id, service, units: f.units, session: a.session ?? null, seats: f.seats, from: f.from, to: f.to, guests: a.guests, customer: x.customer, source: x.source, quote: q, state: "held", until: t + secs, made: t, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: x.first ?? false, log: [{ t, what: "held", by: x.customer }], dispute: null, clash: null, ask: { ...a }, pass: null }); this.index(this.bookings.at(-1)!);
     return { ok: true, id, quote: q };
   }
+  /** A held place kept longer, counted from when it was first held: only where the business allows it, never past the start, and only by
+   *  the person who holds it. Used while several people pay their own part. */
+  keep(id: string, who: string): BkRes & { until?: number } {
+    const b = this.get(id), s = b && this.service(b.service);
+    if (!b || !s || b.customer !== who) return bkRefuse("not_allowed");
+    if (!this.isHeld(b)) return bkRefuse("hold_over");
+    b.until = Math.max(b.until!, Math.min(b.from, b.made + Math.max(R.hold.pay_s, s.long_hold_s))); b.log.push({ t: this.now(), what: "kept", by: who });
+    return { ok: true, id, until: b.until };
+  }
   private set(b: Bk, state: BkState, by: string): boolean { if (state === "released") this.owe(b, this.paidIn(b) - this.givenBack(b));
     if (!(R.moves[b.state] as readonly string[]).includes(state)) return false;
     b.state = state; if (state !== "held") b.until = null;
