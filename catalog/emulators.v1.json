@@ -1527,7 +1527,7 @@
     "LynkPC"
    ],
    "built_in": "gate-lane-booth",
-   "build_section": "9",
+   "build_section": 9,
    "planned": false,
    "counted": true,
    "customer_facing": false,
@@ -1560,7 +1560,7 @@
     "LynkMobile"
    ],
    "built_in": "gate-guard",
-   "build_section": "9",
+   "build_section": 9,
    "planned": false,
    "counted": true,
    "customer_facing": false,
