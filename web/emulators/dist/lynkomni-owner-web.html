@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-L13B3bguf4xiN8pKzV4V7BuYmwmB4YYNDYXtaOYi+nc=' 'sha256-lmxfKyH1CYhlKcQdDJcRFEXWN9s0jcTy9yn2BmQ9U0U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-L13B3bguf4xiN8pKzV4V7BuYmwmB4YYNDYXtaOYi+nc=' 'sha256-PhoVlzBu/IVgTY5vwVv8gsw2wCJAPqA+d05MVCj40UE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -20276,19 +20276,22 @@ function outputFile(d, kind) {
 function outputsHtml(t, esc, act = "out", cls = "secondary") {
     return `<div class="acl-acts out-row" role="group" aria-label="${esc(t("of_out_label"))}"><span class="out-label">${esc(t("of_out_label"))}</span>${OUTPUT_KINDS.map((k) => `<button class="${cls}" data-act="${act}:${k}">${esc(t(`of_out_${k}`))}</button>`).join("")}</div>`;
 }
+function printPage(html) {
+    const f = document.createElement("iframe");
+    f.setAttribute("aria-hidden", "true");
+    f.style.position = "fixed";
+    f.style.inlineSize = "0";
+    f.style.blockSize = "0";
+    f.style.border = "0";
+    f.srcdoc = html;
+    document.body.appendChild(f);
+    f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
+}
 function deliverOutput(d, kind) {
     if (typeof document === "undefined")
         return;
     if (kind === "print" || kind === "pdf") {
-        const f = document.createElement("iframe");
-        f.setAttribute("aria-hidden", "true");
-        f.style.position = "fixed";
-        f.style.inlineSize = "0";
-        f.style.blockSize = "0";
-        f.style.border = "0";
-        f.srcdoc = toPrintHtml(d);
-        document.body.appendChild(f);
-        f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
+        printPage(toPrintHtml(d));
         return;
     }
     const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });

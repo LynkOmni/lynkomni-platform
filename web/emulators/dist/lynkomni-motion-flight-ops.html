@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mXxVAF02+Yal54vUSDxG5pZyr6HU3aDOVGZwUp/nlSE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SE/+caQS9bfJXsOhtDvPkB1mlTofO5D1Mtu2R2KIlLY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Flight Operations on LynkPC</title>
 <meta name="description" content="Interactive emulator of the flight operations computer with LynkMotion Air: sign in with your own PIN and see every flight, the ones that need you first. A flight that is late, silent or may not leave comes to the top with what to do next. Keep who you called, set a new time with a reason, plan flights, check pilots and read or print the flight logs. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -10404,19 +10404,22 @@ function outputFile(d, kind) {
 function outputsHtml(t, esc, act = "out", cls = "secondary") {
     return `<div class="acl-acts out-row" role="group" aria-label="${esc(t("of_out_label"))}"><span class="out-label">${esc(t("of_out_label"))}</span>${OUTPUT_KINDS.map((k) => `<button class="${cls}" data-act="${act}:${k}">${esc(t(`of_out_${k}`))}</button>`).join("")}</div>`;
 }
+function printPage(html) {
+    const f = document.createElement("iframe");
+    f.setAttribute("aria-hidden", "true");
+    f.style.position = "fixed";
+    f.style.inlineSize = "0";
+    f.style.blockSize = "0";
+    f.style.border = "0";
+    f.srcdoc = html;
+    document.body.appendChild(f);
+    f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
+}
 function deliverOutput(d, kind) {
     if (typeof document === "undefined")
         return;
     if (kind === "print" || kind === "pdf") {
-        const f = document.createElement("iframe");
-        f.setAttribute("aria-hidden", "true");
-        f.style.position = "fixed";
-        f.style.inlineSize = "0";
-        f.style.blockSize = "0";
-        f.style.border = "0";
-        f.srcdoc = toPrintHtml(d);
-        document.body.appendChild(f);
-        f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
+        printPage(toPrintHtml(d));
         return;
     }
     const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });
