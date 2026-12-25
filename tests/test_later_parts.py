@@ -8,6 +8,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 APPS = ("merchant-phone", "owner-web")
+ACCOUNT = "account-site"        # its later part: learning, the businesses you buy from and the businesses you supply
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
@@ -44,9 +45,15 @@ class LaterParts(unittest.TestCase):
             scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", *page), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
             for name in ("class DocsView", "const DEVDOCS"): self.assertNotIn(name, first); self.assertIn(name, later)
 
+    def test_the_account_carries_a_persons_own_pages_as_its_later_part(self):
+        src = read("web", "emulators", ACCOUNT, "app.ts"); parts = ("academylearn", "portalbuyer", "supplierpage", "supacctpage")
+        for m in parts: self.assertEqual(re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M), [], m)
+        scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", "lynkomni-account-site.html"), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
+        for name in ("class LearnView", "function ptBuyerHtml", "function suSupplierHtml"): self.assertNotIn(name, first); self.assertIn(name, later)
+
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
-            if f.endswith(".html") and not any(a in f for a in (*APPS, WEBSITE)):
+            if f.endswith(".html") and not any(a in f for a in (*APPS, WEBSITE, ACCOUNT)):
                 self.assertNotIn("__lynkLateRun", read("web", "emulators", "dist", f), f)
 
 

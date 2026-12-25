@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.433.2 (2026-12-25)
+A faster account page, and screen checks that always finish.
+- The account page opens faster on slow phones: My learning, From your suppliers and Businesses you supply load right after the first screen, and the long footer is drawn just after it, in its own place.
+- LynkVote's two answers fit on a small phone in every language (Kinyarwanda was too wide).
+- A page always carries every word of the parts it loads later. This also brought back nine words the owner's view was missing.
+- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck.
+
 ## v0.433.1 (2026-12-25)
 The checks have everything the tests need.
 - GitHub's machine now installs the small library that two tests of outside orders use. A new check names any library a test needs and the machine lacks, before anything is merged.

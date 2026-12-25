@@ -92,10 +92,14 @@ PART_WORDS = {"explain.ts": ("ex_",), "learn.ts": ("ln_",), "checkreport.ts": ("
 
 
 def with_late(src, path):
-    """A page's code with its later part's documentation read as an import: the page reaches it through ts/src/later.ts, so app.ts
-    names only its types, yet every word it shows travels with the page (web/build.mjs LATER_ROOTS)."""
+    """A page's code with the parts it takes from its later half read as imports: the page reaches them through ts/src/later.ts, so
+    app.ts names only their types (late<typeof X>("X")), yet every word they show travels with the page (web/build.mjs LATER_ROOTS)."""
     import re
-    return re.sub(r'^import type (?=[^;]*/docs(?:live|view)\.js";)', "import ", src, flags=re.M) if path.endswith("app.ts") else src
+    if not path.endswith("app.ts"):
+        return src
+    later = set(re.findall(r'\blate<[^()"]*>\("(\w+)"\)', src))
+    return re.sub(r'^import type (?=\{([^}]*)\}|[^;]*/docs(?:live|view)\.js";)',
+                  lambda m: "import " if m[1] is None or later & set(re.findall(r"\w+", m[1])) or re.match(r'[^;]*/docs(?:live|view)\.js";', src[m.end():]) else m[0], src, flags=re.M)
 
 
 def part_words_left_out(emulator):

@@ -1,6 +1,8 @@
 /* LynkOmni Account (account.lynkomni.com) in a browser window and on a phone (build section 2). Every part of the frame comes
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
+import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
@@ -47,12 +49,12 @@ import { ticketCard } from "../../../ts/src/peopleparts.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
 import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
-import { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
-import { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
-import { suSupplierHtml } from "../../../ts/src/supplierpage.js";
-import { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
+import type { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
+import type { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
+import type { suSupplierHtml } from "../../../ts/src/supplierpage.js";
+import type { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
 import type { AcSupplierView } from "../../../ts/src/supacclive.js";
-import { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
+import type { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
 import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
 import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../../../ts/src/protection.js";
@@ -74,7 +76,7 @@ import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
-import { acSample, LearnView } from "../../../ts/src/academylearn.js";
+import type { acSample, LearnView } from "../../../ts/src/academylearn.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
@@ -147,7 +149,7 @@ const S = {
   shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
-  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: skTyped(),
+  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: madeLater(() => late<typeof skTyped>("skTyped")()),
   // MASTER UPDATE section 2: protections (identity/protection.py decides; the page shows), the bell and Messages, LynkAssist
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
@@ -187,6 +189,8 @@ const FOOT: { key: string; el: HTMLElement | null } = { key: "", el: null };
 const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}|${S.screen === "pay"}`;
 function placeFooter(root: HTMLElement): void {
   const slot = root.querySelector<HTMLElement>("#footSlot"); if (!slot) return;
+  // Building the whole main footer costs a slow phone about a seventh of its first screen, and it stands below it: it comes two frames later.
+  if (document.documentElement.dataset["shown"] === undefined) { requestAnimationFrame(() => requestAnimationFrame(() => placeFooter(root))); return; }
   if (!FOOT.el || FOOT.key !== footKey()) {
     const box = document.createElement("div"); box.innerHTML = appFooter();
     FOOT.el = box.firstElementChild as HTMLElement | null; FOOT.key = footKey();
@@ -434,7 +438,7 @@ const mvLook = (): MvLook => ({ t, esc, icon, prefix: "mv:", when: (at) => dateO
 const mvPage = (): string => myVotesHtml(Object.assign(Object.create(MV) as MyVotes, { list: MV.list.map(mvIn) }), mvLook());
 // My learning (LynkAcademy, ACADEMY UPDATE 78.4): a sample business's courses for this person; in use the cloud sends them
 const lvDay = (): string => new Date(T_NOW() * 1000).toISOString().slice(0, 10);
-const LV = new LearnView({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now() }, acSample(lvDay()), "amina");
+const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("LearnView"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now() }, late<typeof acSample>("acSample")(lvDay()), "amina"));
 // LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
 let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
 const mdSafe = (m: { id: string }): boolean => { const l = S.lines.find((x) => m.id.startsWith(`${x.nid}-`)); return !!l && !l.read && ["security", "safety"].includes(MESSAGES.kinds[l.kind]?.area ?? ""); };   // a safety message not read yet stays
@@ -681,7 +685,10 @@ function paySend(): void {
 }
 
 // ---------------------------------------------------------------- pages
+/** Pages whose parts load right after the first screen (LITE UPDATE 96): until then they wait in their own shape. */
+const LATE_PAGES = new Set<string>(["learning", "invoices", "buyers"]);
 function page(): string {
+  if (!lateReady() && LATE_PAGES.has(S.screen)) { whenLate(() => draw()); return `${pageTitle(S.screen as Page)}<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
   const now = T_NOW();
   if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   // nobody asks any more: back to the passes
   switch (S.screen) {
@@ -822,15 +829,15 @@ function page(): string {
         : `<p class="muted">${esc(t("panel_intro"))}</p><div class="actions"><button class="primary" data-act="panel:join">${esc(t("panel_join"))}</button></div>`;
       return `${pageTitle("panel")}<div class="cards"><div class="card">${body}</div><div class="card"><h2>${esc(t("panel_rewards"))}</h2>${pay}</div></div>`;
     }
-    case "invoices": {   // LynkInv's customer portal: the businesses you buy from on account (catalog/portal.v1.json; ts/src/portalbuyer.ts)
+    case "invoices": { const PT_S = late<typeof PT_SAMPLE>("PT_SAMPLE");   // LynkInv's customer portal: the businesses you buy from on account (catalog/portal.v1.json; ts/src/portalbuyer.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.ptNote ? noticeHtml(t, { level: "info", text: t(S.ptNote) }) : "";
-      return `${pageTitle("invoices")}<div class="card"><p class="muted">${esc(t("pt_sample_on"))}</p>${note}${ptBuyerHtml(PT_SAMPLE.views as unknown as PtView[], S.ptCompany, { t, money: cash, icon, prefix: "pt:", role: PT_SAMPLE.role }, { ...S.ptF, today: PT_SAMPLE.today })}</div>`;
+      return `${pageTitle("invoices")}<div class="card"><p class="muted">${esc(t("pt_sample_on"))}</p>${note}${late<typeof ptBuyerHtml>("ptBuyerHtml")(PT_S.views as unknown as PtView[], S.ptCompany, { t, money: cash, icon, prefix: "pt:", role: PT_S.role }, { ...S.ptF, today: PT_S.today })}</div>`;
     }
-    case "buyers": {   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
+    case "buyers": { const SU_S = late<typeof SU_SAMPLE>("SU_SAMPLE");   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
-      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}${skSupplierHtml(SU_SAMPLE.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, SU_SAMPLE.view.currency, S.suAcct)}</div></div>`;
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${late<typeof suSupplierHtml>("suSupplierHtml")(SU_S.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof skSupplierHtml>("skSupplierHtml")(SU_S.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, SU_S.view.currency, S.suAcct)}</div></div>`;
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
@@ -1319,9 +1326,9 @@ const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign
 const GUARD = new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k));
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : S.screen === "learning" && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
+    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
-    restore: (c) => { Object.assign(S, c); if (S.screen === "learning") LV.goto(S.learn); S.overlay = null; draw(); },
+    restore: (c) => { Object.assign(S, c); if (S.screen === "learning") whenLate(() => { LV.goto(S.learn); draw(); }); S.overlay = null; draw(); },
     view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
     putView: (v) => { requestAnimationFrame(() => { const m = document.getElementById("main"); if (m) m.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
