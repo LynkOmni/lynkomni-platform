@@ -17799,6 +17799,17 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/cctv/control",
+   "trail": [
+    "/",
+    "/cctv",
+    "/cctv/control"
+   ],
+   "up": "/cctv",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/gate/guard",
    "trail": [
     "/",

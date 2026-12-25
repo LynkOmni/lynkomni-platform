@@ -10,7 +10,7 @@ export const CV_SCENES = ["shop", "yard", "gate", "till", "hall", "parking"] as 
 export type CvScene = (typeof CV_SCENES)[number];
 export interface CvBox { kind: CaSeen; at: CvPoint; colour?: string | null }
 export interface CvLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; clock: (s: number) => string }
-export interface CvPicture { id: string; name: string; scene: CvScene; state: CmHealth; since: number; at: number; live: boolean; masks: readonly (readonly CvPoint[])[]; seen: readonly CvBox[]; stamp?: string }
+export interface CvPicture { id: string; name: string; scene: CvScene; state: CmHealth; since: number; novideo?: boolean; at: number; live: boolean; masks: readonly (readonly CvPoint[])[]; seen: readonly CvBox[]; stamp?: string }
 
 /** A picture is 1600 by 900; places in it are 0 to 10 000 from the top left corner, as the rules count them. */
 const cvX = (n: number): number => Math.round(n * 0.16), cvY = (n: number): number => Math.round(n * 0.09);
@@ -38,9 +38,9 @@ export const cvWhat = (L: CvLook, k: CaSeen): string => L.t(CV_WHAT[k]);
 export const cvBad = (L: CvLook, s: CmHealth, since: number): string => (s === "ok" ? "" : L.t(CV_BAD[s], { time: L.clock(since) }));
 /** The picture itself with its text for people who cannot see it. A camera with no picture shows none: an old one is never shown as now. */
 export function camPictureHtml(L: CvLook, p: CvPicture): string {
-  const dark = p.state === "offline" || p.state === "covered", say = dark ? cvBad(L, p.state, p.since) : p.seen.length ? p.seen.map((s) => cvWhat(L, s.kind)).join(", ") : L.t("cv_nobody");
+  const dark = !!p.novideo || p.state === "offline" || p.state === "covered", bad = p.novideo ? L.t("cv_no_video") : cvBad(L, p.state, p.since), say = dark ? bad : p.seen.length ? p.seen.map((s) => cvWhat(L, s.kind)).join(", ") : L.t("cv_nobody");
   return `<span class="cv-pic${dark ? " cv-none" : ""}"><svg viewBox="0 0 1600 900" role="img" aria-label="${L.esc(`${p.name}: ${say}`)}">${dark ? "" : `${CV_BACK[p.scene]}${p.seen.map(cvShape).join("")}${p.masks.map((m) => `<polygon class="cv-mask" points="${m.map((q) => `${cvX(q[0])},${cvY(q[1])}`).join(" ")}"/>`).join("")}`}</svg>`
-    + `${p.state === "ok" ? "" : `<span class="cv-over">${L.icon("ui-warning")}<span>${L.esc(cvBad(L, p.state, p.since))}</span></span>`}<span class="cv-foot"><bdi>${L.esc(p.name)}</bdi><span>${p.live && !dark ? `<span class="cv-dot" aria-hidden="true"></span>${L.esc(L.t("cv_live"))}` : L.esc(L.clock(p.at))}</span></span>${p.stamp ? `<span class="cv-stamp">${L.esc(p.stamp)}</span>` : ""}</span>`;
+    + `${bad ? `<span class="cv-over">${L.icon("ui-warning")}<span>${L.esc(bad)}</span></span>` : ""}<span class="cv-foot"><bdi>${L.esc(p.name)}</bdi><span>${p.live && !dark ? `<span class="cv-dot" aria-hidden="true"></span>${L.esc(L.t("cv_live"))}` : L.esc(L.clock(p.at))}</span></span>${p.stamp ? `<span class="cv-stamp">${L.esc(p.stamp)}</span>` : ""}</span>`;
 }
 /** Many cameras: each a button that opens it. */
 export const camGridHtml = (L: CvLook, all: readonly CvPicture[], act: (id: string) => string): string => `<div class="cv-grid">${all.map((p) => `<button type="button" class="cv-tile" data-act="${L.esc(act(p.id))}">${camPictureHtml(L, p)}</button>`).join("")}</div>`;

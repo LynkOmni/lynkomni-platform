@@ -365,6 +365,18 @@
    "file_kb": 2045,
    "file_kb_reason": "Raised from 2030 to 2045 KB on 25 December 2026 (LynkGate's toll roads by phone): the new page part and its words in every language; first-screen and tap budgets are unchanged. Raised from 2010 to 2030 KB on 25 December 2026 (sections 9 and 10, lane M5): LynkGate's kiosk, sign and desk, LynkExchange's phone page and their names in the lists every page carries; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate operator desk carries the shared device parts and words in all 51 language packs with four LynkGate engines and the QR writer; a real device downloads one language at a time. Raised from 1990 to 2010 KB the same day for sorting vehicles by camera and sensor in the shared LynkGate engine. First-screen and tap budgets are the shared ones."
   },
+  "cctv-wall": {
+   "first_tap": "#till [data-act=\"person\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV video wall carries the shared device parts, LIVE ALERTS, the LynkCCTV engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "cctv-room": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2100,
+   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV control room carries the shared device parts, LIVE ALERTS, the LynkCCTV engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "gate-control": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
