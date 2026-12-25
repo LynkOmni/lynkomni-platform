@@ -317,7 +317,7 @@
   "ws_ck_clear_keeps": "Il suo accesso, il testo non inviato e le registrazioni in attesa di invio restano.",
   "ws_ck_cleared": "Impostazioni cancellate su questo dispositivo: {n}.",
   "ws_ck_data_meter": "I Suoi dati mobili di questo mese e il Suo limite",
-  "ws_ck_device_key": "Una chiave che blocca le tue risposte in attesa, così nessun altro può leggerle",
+  "ws_ck_device_key": "Una chiave che blocca le sue risposte in attesa, così nessun altro può leggerle",
   "ws_ck_device_only": "Solo su questo dispositivo",
   "ws_ck_draft": "Conserva ciò che ha scritto e non ancora inviato",
   "ws_ck_easy_reading": "Se l'aiuto mostra una frase alla volta",

@@ -74,5 +74,5 @@ test("a chooser takes only what it offers: nothing else a page says goes back in
   bcInput(S, w, "date", "2026-12-11"); assert.equal(S.ask.date, "2026-12-11"); bcInput(S, w, "date", bad); assert.equal(S.ask.date, "");
   bcInput(S, w, "svc", "hotel"); assert.equal(S.ask.svc, "hotel"); bcInput(S, w, "svc", bad); assert.equal(S.ask.svc, "");
   const was = S.ask.sort; bcInput(S, w, "sort", bad); assert.equal(S.ask.sort, was);
-  bcAct(S, w, `item:h~${bad}`, L, new Map(), Number); assert.equal(S.ask.date.includes("<"), false);
+  bcAct(S, w, `item:h~${bad}`, L, new Map(), Number); assert.equal(String(S.ask.date).includes("<"), false);
 });

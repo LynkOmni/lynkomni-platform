@@ -13,10 +13,12 @@
   "pn_found": "Kóòdù LynkOmni nìyí.",
   "pn_k_collect": "Gba ẹrù",
   "pn_k_connect_emulator": "So ẹ̀rọ yìí pọ̀ mọ́ iṣẹ́ òwò kan",
+  "pn_k_gift": "Ṣí káàdì ẹ̀bùn",
   "pn_k_join_queue": "Wọ orí ìlà",
   "pn_k_open": "Ṣí ojú ìwé LynkOmni",
   "pn_k_open_ballot": "Ṣí ìwé ìbò",
   "pn_k_pay": "Sanwó",
+  "pn_k_shop_trip": "Ẹ ṣàyẹ̀wò kí ẹ sì sanwó fúnra yín",
   "pn_needs_net": "Ẹ so pọ̀ mọ́ íńtánẹ́ẹ̀tì láti tẹ̀síwájú. Kóòdù náà á wà níbí.",
   "pn_no_camera": "Kámẹ́rà kò lè ka kóòdù níbí. Ẹ tẹ àdírẹ́sì tí a kọ sábẹ́ kóòdù náà.",
   "pn_open_camera": "Ṣí kámẹ́rà",
@@ -35,8 +37,6 @@
   "pn_scan_help": "Ẹ gbé fóònù sókè kóòdù náà, tàbí kí ẹ tẹ àdírẹ́sì tó wà lábẹ́ rẹ̀.",
   "pn_stop_camera": "Pa kámẹ́rà",
   "pn_unknown": "Èyí kì í ṣe kóòdù LynkOmni, tàbí ó ti bàjẹ́.",
-  "pn_unknown_fix": "Ẹ tún un ṣàyẹ̀wò níbi tí ìmọ́lẹ̀ wà dáadáa, tàbí kí ẹ béèrè kóòdù tuntun.",
-  "pn_k_gift": "Ṣí káàdì ẹ̀bùn",
-  "pn_k_shop_trip": "Ṣàyẹ̀wò kí o sì sanwó fúnra rẹ"
+  "pn_unknown_fix": "Ẹ tún un ṣàyẹ̀wò níbi tí ìmọ́lẹ̀ wà dáadáa, tàbí kí ẹ béèrè kóòdù tuntun."
  }
 }

@@ -13,6 +13,7 @@
   "mtp_agree_4": "U kunt op elk moment stoppen.",
   "mtp_agree_title": "Uw positie delen op het werk",
   "mtp_batt": "Batterij: {n}%",
+  "mtp_dev_off": "Locatie staat uit op deze telefoon. De eigenaar of een manager kan die aanzetten.",
   "mtp_end": "Mijn dienst beëindigen",
   "mtp_kept": "Posities bewaard op deze telefoon: {n}. Ze worden verstuurd zodra er verbinding is.",
   "mtp_last": "Batterij vrijwel leeg: er is een laatste bericht verstuurd.",
@@ -22,7 +23,9 @@
   "mtp_moving": "In beweging",
   "mtp_off": "Uw positie wordt niet gedeeld",
   "mtp_on": "Uw positie wordt gedeeld met {shop}",
+  "mtp_open_only": "Uw telefoon deelt uw positie alleen zolang deze pagina open is. Wilt u die de hele dienst delen, sta locatie dan altijd toe in de instellingen van de telefoon.",
   "mtp_pace": "Meldtempo: elke {n} s",
+  "mtp_refused": "Uw telefoon staat locatie niet toe voor deze pagina. Sta die toe in de instellingen van de telefoon.",
   "mtp_sc_change": "U kunt uw antwoord wijzigen.",
   "mtp_sc_help": "Ik heb hulp nodig",
   "mtp_sc_safe": "Ik ben veilig",
@@ -45,11 +48,6 @@
   "mtp_start": "Mijn dienst starten",
   "mtp_still": "Staat stil",
   "mtp_stop": "Stoppen met delen",
-  "mtp_why_shift": "U bent niet in dienst. Er wordt niets bewaard.",
-  "title": "LynkMotion-trackertelefoon",
-  "mtp_dev_off": "Locatie staat uit op deze telefoon. De eigenaar of een manager kan die aanzetten.",
-  "mtp_open_only": "Uw telefoon deelt uw positie alleen zolang deze pagina open is. Wilt u die de hele dienst delen, sta locatie dan altijd toe in de instellingen van de telefoon.",
-  "mtp_refused": "Uw telefoon staat locatie niet toe voor deze pagina. Sta die toe in de instellingen van de telefoon.",
   "mtp_te_ask": "{shop} vraagt u om met {name} hierheen te gaan: {place}.",
   "mtp_te_back": "Ik ben terug",
   "mtp_te_by": "Meld vóór {time} dat het goed gaat",
@@ -63,6 +61,8 @@
   "mtp_te_rule": "U meldt op vaste tijden dat het goed gaat. Alleen de tijd wordt bewaard, nooit waar u bent.",
   "mtp_te_said": "U meldde om {time} dat het goed gaat.",
   "mtp_te_wait": "Geen internet: uw melding gaat weg zodra er verbinding is, met de tijd waarop u drukte.",
-  "mtp_te_yes": "Ja, ik ga"
+  "mtp_te_yes": "Ja, ik ga",
+  "mtp_why_shift": "U bent niet in dienst. Er wordt niets bewaard.",
+  "title": "LynkMotion-trackertelefoon"
  }
 }
