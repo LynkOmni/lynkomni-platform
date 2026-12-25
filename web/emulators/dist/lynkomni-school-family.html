@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K0Q2FXN8pprBYsPDtf57aGBGhsTBS6gc6UHI4FUvdJ8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NLwU4PHCIT9LCuKwkAwjGPTx31lMD0H3yHXdKN3UJLY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSchool for Families on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkSchool on a guardian's own phone: the day at school, the bus, the report card in plain words, a study plan before exams, and school fees.">
@@ -14238,8 +14238,7 @@ function act(a) {
         HELD.push({ paper: v, learner: l, answers: Object.fromEntries(BANK.sheet(v, l).flatMap((q) => { const x = sheetAnswer(q, TYPED[q.id]); return x === null ? [] : [[q.id, { a: x, at: AT[q.id] ?? nowS() }]]; })) });
         TYPED = {};
         AT = {};
-        if (sendHeld())
-            NOTE = { ok: true, text: t("sch_q_in") };
+        sendHeld();
     }
     else if (k === "pay" && S.online) {
         FEES.pay(ME, E.guardians.find((g) => g.person === ME).household, Number(v), "link");
@@ -14285,8 +14284,7 @@ function main() {
     } if (panelChange(c, S, DATA))
         panel(); if (c.dataset["ctl"] === "lang" || c.dataset["ctl"] === "country")
         seed(); if (c.dataset["ctl"] === "turn")
-        turnNow(); if (sendHeld())
-        NOTE = { ok: true, text: t("sch_q_in") }; draw(); });
+        turnNow(); sendHeld(); draw(); });
     window.setInterval(() => { S.ticks += 1; const p = FEES.pays.find((x) => x.state === "sent"); if (p && S.online && S.ticks > 4) {
         FEES.providerAnswer(p.id, true);
         draw();

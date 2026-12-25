@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4IdHTZRxhXjovS/8XVRNQ4GnSM2vUMktLrk58b03FdY=' 'sha256-OhWlvacjZXdWZSltn7wT+c2Hp4nXeG2kTgT620Q37YQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4IdHTZRxhXjovS/8XVRNQ4GnSM2vUMktLrk58b03FdY=' 'sha256-iZ8nGa5GWQ1dvsUuzVQa0ms35JRcI7rF/+LOp70VYNE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -2144,7 +2144,7 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 /* A quiz on screen (ts/src/schoolsheet.ts): the learner's choices as full buttons, the pressed one marked by its edge and a tick, never by colour alone. */
 .sch-sheet { display: grid; gap: 20px; padding-inline-start: 1.4em; margin-block: 12px; }
 .sch-sheet li > p { margin-block: 0 10px; }
-.sch-sheet textarea, .sch-sheet input { inline-size: 100%; max-inline-size: 40em; }
+.sch-sheet textarea, .sch-sheet input { inline-size: 100%; max-inline-size: 40em; padding: 8px 12px; font: inherit; }
 .sch-wait { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); }
 .sch-wait p { margin-block: 0 4px; }
 .sch-choices { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -81352,6 +81352,7 @@ class SchoolBankView {
     }
     none() { return `<p class="note">${shEsc(this.t("so_none"))}</p>`; }
     note(k, x) { return `<p class="note">${shEsc(this.t(k, x))}</p>`; }
+    score(n, of) { return `<bdi dir="ltr">${n} / ${of}</bdi>`; }
     subjects() { return [...new Set(this.v.E.classes.flatMap((c) => c.subjects.map((s) => s.subject)))]; }
     grid() {
         const kinds = Object.entries(SB_KIND).map(([k, w]) => [k, this.t(w)]);
@@ -81411,14 +81412,14 @@ class SchoolBankView {
         const v = this.v, B = this.B;
         if (!B.papers.length)
             return "";
-        return v.section(this.t("sch_quiz"), v.table(["sch_quiz", "dr_f_time", "sch_q_in", "bi_st_to_check", "of_col_action"], [...B.papers].reverse().map((p) => {
+        return v.section(this.t("sch_quiz"), v.table(["sch_quiz", "sch_q_in", "bi_st_to_check", "of_col_action"], [...B.papers].reverse().map((p) => {
             const s = B.sits.filter((x) => x.paper === p.id && x.sent !== null).length;
-            return [`<strong dir="auto">${shEsc(this.title(p.work))}</strong>${p.closed ? `<br><span class="note">${shEsc(this.t("sd_state_closed"))}</span>` : ""}`, shEsc(`${this.clock(p.from)} · ${this.t("sk_minutes", { n: p.minutes })}`), shEsc(`${s} / ${v.E.roll(p.cls).length}`), String(B.waiting(p.id).length), v.btn(`bank:open:${p.id}`, "sc_show")];
-        }), [3]));
+            return [`<strong dir="auto">${shEsc(this.title(p.work))}</strong><br><span class="note">${shEsc(`${this.clock(p.from)} · ${this.t("sk_minutes", { n: p.minutes })}${p.closed ? ` · ${this.t("sd_state_closed")}` : ""}`)}</span>`, this.score(s, v.E.roll(p.cls).length), String(B.waiting(p.id).length), v.btn(`bank:open:${p.id}`, "sc_show")];
+        }), [2]));
     }
     paperHtml(id) {
         const v = this.v, B = this.B, p = B.paper(id), wait = B.waiting(id), odd = B.odd(id), E = v.E, left = E.roll(p.cls).filter((l) => (B.sitting(id, l.id)?.sent ?? null) === null), s = this.taker ? B.sitting(id, this.taker) : undefined;
-        const rows = E.roll(p.cls).map((l) => { const x = B.sitting(id, l.id), m = E.markOf(p.work, l.id); return [`<strong dir="auto">${shEsc(l.name)}</strong>`, shEsc(!x ? this.t("cc_not_started") : x.sent === null ? this.t("sch_q_started") : x.points === null ? this.t("sd_col_waiting") : `${x.points} / ${E.works.find((w) => w.id === p.work).max}`), shEsc(m?.state === "final" ? this.t("ag_log_confirmed") : m ? this.t("sch_proposed") : "–"), x?.late.length ? String(x.late.length) : "–"]; });
+        const rows = E.roll(p.cls).map((l) => { const x = B.sitting(id, l.id), m = E.markOf(p.work, l.id); return [`<strong dir="auto">${shEsc(l.name)}</strong>`, x && x.points !== null ? this.score(x.points, E.works.find((w) => w.id === p.work).max) : shEsc(this.t(!x ? "cc_not_started" : x.sent === null ? "sch_q_started" : "sd_col_waiting")), shEsc(m?.state === "final" ? this.t("ag_log_confirmed") : m ? this.t("sch_proposed") : "–"), x?.late.length ? String(x.late.length) : "–"]; });
         const open = wait.length ? `<h3>${shEsc(this.t("bi_st_to_check"))}</h3>${wait.map((w, i) => `<div class="sch-wait"><p><strong dir="auto">${shEsc(v.name(w.learner))}</strong></p><p class="note" dir="auto">${shEsc(w.text)}</p><p dir="auto">${shEsc(w.answer)}</p><div class="acl-form"><label class="of-field" for="sbG${i}"><span>${shEsc(`${this.t("pl_col_points")} / ${w.of}`)}</span><input id="sbG${i}" data-in="of:sch:f:bg-${shEsc(`${w.learner}-${w.question}`)}" inputmode="numeric" autocomplete="off" value="${shEsc(v.f[`bg-${w.learner}-${w.question}`] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: String(w.of) }))}"></label></div><div class="acl-acts">${v.btn(`bank:give:${w.learner}/${w.question}`, "acl_save")}</div></div>`).join("")}` : "";
         const look = odd.length ? `<h3>${shEsc(this.t("sch_q_look"))}</h3>${this.note("sch_q_look_how")}<ul class="rows">${odd.map((o) => `<li><span dir="auto">${shEsc(o.text)}<br><span class="note">${shEsc(`${this.t("ca_f_expect")}: ${v.c.share(o.right_bp)}`)}</span></span>${v.btn(`bank:drop:${o.question}`, "sch_q_all_points")}</li>`).join("")}</ul><div class="acl-form">${v.field("sbWhy", "bwhy", "of_credit_reason", this.t("sch_q_why_eg"))}</div>` : "";
         const sit = p.closed || !left.length ? "" : `<h3>${shEsc(this.t("sch_q_take"))}</h3>${s && s.sent === null ? `<p><strong dir="auto">${shEsc(v.name(this.taker))}</strong> · ${shEsc(this.t("tc_until", { time: this.clock(s.ends).slice(11) }))}</p>${sheetHtml({ t: v.c.t, esc: shEsc, act: "of:sch:bank:press:", input: "of:sch:bankq:" }, B.sheet(id, this.taker), this.typed)}<div class="acl-acts">${v.btn("bank:hand:", "sch_q_hand_in", "primary")}</div>` : `<div class="acl-form">${v.select("sbTaker", "btaker", "sch_learner", left.map((l) => [l.id, l.name]))}</div><div class="acl-acts">${v.btn("bank:start:", "sch_q_start")}</div>`}`;
@@ -81431,7 +81432,7 @@ class SchoolBankView {
         const sel = v.select("sbWork", "bwork", "sch_work", works.map((w) => [w.id, `${this.title(w.id)} · ${`${this.t("pl_col_points")}: ${w.max}`}`])), w = works.find((x) => x.id === v.f["bwork"]) ?? works[0], topics = this.B.topics(w.subject).filter((x) => x.ready);
         const now = topics.reduce((n, x) => { const q = this.B.questions.find((y) => y.subject === w.subject && y.bank === x.topic && y.ok && !y.retired); return n + q.points * Math.max(0, shInt(v.f[`bn-${x.topic}`] ?? "") || 0); }, 0);
         return v.section(this.t("sch_q_make"), `<div class="acl-form">${sel}${topics.map((x, i) => `<label class="of-field" for="sbN${i}"><span dir="auto">${shEsc(`${x.topic} (${x.ready})`)}</span><input id="sbN${i}" data-in="of:sch:f:bn-${shEsc(x.topic)}" inputmode="numeric" autocomplete="off" value="${shEsc(v.f[`bn-${x.topic}`] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: "2" }))}"></label>`).join("")}${v.field("sbM", "bmin", "sn_f_minutes", "30", "numeric")}${v.field("sbD", "bday", "of_col_date", shAdd(v.c.today, 1), "numeric")}${v.field("sbF", "bfrom", "ag_start", "09:00", "numeric")}${v.field("sbT", "bto", "sch_q_to", "12:00", "numeric")}</div>
-      <p class="note">${shEsc(`${this.t("pl_col_points")}: ${now} / ${w.max}`)}</p>${topics.length ? `<div class="acl-acts">${v.btn("bank:make:", "sch_q_make", "primary")}</div>` : this.note("sch_why_bank_small")}`);
+      <p class="note">${shEsc(this.t("pl_col_points"))}: ${this.score(now, w.max)}</p>${topics.length ? `<div class="acl-acts">${v.btn("bank:make:", "sch_q_make", "primary")}</div>` : this.note("sch_why_bank_small")}`);
     }
     act(rest) {
         if (!rest.startsWith("bank:"))
