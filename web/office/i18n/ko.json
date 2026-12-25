@@ -764,7 +764,7 @@
   "acl_urp": "재고 속 미실현이익",
   "acl_urp_how": "그룹 회사 간에 판매되어 아직 구매자 재고에 있는 상품의 이익.",
   "acl_use_credit": "미수금에 충당",
-  "acl_void": "무효",
+  "acl_void": "무효로 처리",
   "acl_w_assign": "배정",
   "acl_w_send_back": "반려",
   "acl_w_start": "시작",

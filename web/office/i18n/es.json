@@ -764,7 +764,7 @@
   "acl_urp": "Beneficio no realizado en existencias",
   "acl_urp_how": "Margen de bienes vendidos entre empresas del grupo que siguen en las existencias del comprador.",
   "acl_use_credit": "Aplicar a lo que deben",
-  "acl_void": "Anulada",
+  "acl_void": "Anular",
   "acl_w_assign": "Asignar",
   "acl_w_send_back": "Devolver",
   "acl_w_start": "Iniciar",

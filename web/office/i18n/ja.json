@@ -764,7 +764,7 @@
   "acl_urp": "在庫に含まれる未実現利益",
   "acl_urp_how": "グループ会社間で販売され、買い手の在庫に残っている商品の利益。",
   "acl_use_credit": "未払い額に充当",
-  "acl_void": "無効",
+  "acl_void": "無効にする",
   "acl_w_assign": "割り当てる",
   "acl_w_send_back": "差し戻す",
   "acl_w_start": "開始",

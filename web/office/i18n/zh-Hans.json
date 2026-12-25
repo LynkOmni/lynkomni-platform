@@ -764,7 +764,7 @@
   "acl_urp": "存货中的未实现利润",
   "acl_urp_how": "集团公司之间销售且仍在买方存货中的商品利润。",
   "acl_use_credit": "抵扣其欠款",
-  "acl_void": "已作废",
+  "acl_void": "作废",
   "acl_w_assign": "分配",
   "acl_w_send_back": "退回",
   "acl_w_start": "开始",
