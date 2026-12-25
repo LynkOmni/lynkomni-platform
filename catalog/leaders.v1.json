@@ -3596,7 +3596,7 @@
     {
      "id": "one_price",
      "leader": "All apps for one price",
-     "lynkomni": "One price for nine services and LynkOps, about 36% below buying them one by one",
+     "lynkomni": "One price for nine services and LynkOps: Pro is $81 a month, against $159 for the nine one by one",
      "built": true,
      "where": "services/billing.py SUITE_MEMBERS"
     },
@@ -3638,21 +3638,42 @@
     {
      "id": "ecommerce",
      "leader": "eCommerce and website builder",
-     "lynkomni": "Storefront pages and LynkMarket in section 7",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Storefront pages with their own web address, LynkCart and LynkMarket",
+     "built": true,
+     "where": "services/market_pages.py, services/domains.py, services/cart.py, core/market.py"
     },
     {
      "id": "manufacturing",
      "leader": "Manufacturing",
-     "lynkomni": "Enterprise step 10 (ERP-06)",
-     "built": false,
-     "build_in": "10"
+     "lynkomni": "Bills of materials, standard cost, production orders, quality and variances in LynkStock",
+     "built": true,
+     "where": "ts/src/makinglive.ts, catalog/making.v1.json"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "SUI-01",
+    "SUI-02",
+    "SUI-03",
+    "SUI-04",
+    "SUI-05",
+    "SUI-06",
+    "SUI-07",
+    "SUI-08",
+    "SUI-09",
+    "SUI-10",
+    "SUI-11",
+    "SUI-12",
+    "SUI-13",
+    "SUI-14",
+    "SUI-15",
+    "SUI-16",
+    "SUI-17",
+    "SUI-18",
+    "SUI-19",
+    "SUI-20"
+   ],
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {

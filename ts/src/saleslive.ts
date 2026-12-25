@@ -385,19 +385,21 @@ export class LiveSales {
     }
     const rma = this.next("RMA"), cn = this.next("CN"), day = this.today();
     let net = 0; const taxes = new Map<string, number>(); let cost = 0;
-    for (const [i, x] of lines.entries()) {
-      const il = iv.lines.find((l) => l.line === x.line)!, part = mulDiv(il.net, x.qty, il.qty);
-      net += part;
+    for (const x of lines) {
+      const il = iv.lines.find((l) => l.line === x.line)!; net += mulDiv(il.net, x.qty, il.qty);
       for (const p of il.parts) if (p.tax) taxes.set(p.account, (taxes.get(p.account) ?? 0) + mulDiv(p.tax, x.qty, il.qty));
-      const ol = o.lines[x.line]!, pr = this.price(ol.sku)!;
+    }
+    const tax = [...taxes.values()].reduce((s, n) => s + n, 0);
+    // the books say yes before anything goes back on the shelf, so a refused return changes nothing at all
+    const r = this.books.creditNoteFromSales({ date: day, customer: this.profile(iv.customer)!.payer, invoice: invNo, income: [["4000", net]], taxes: [...taxes.entries()], reason: lines[0]!.reason, ref: cn, by, paid: true });
+    if (!r.ok) { this.series["RMA"]!--; if (this.numbers) this.numbers.giveBack("CN", cn); else this.series["CN"]!--; return { ok: false, why: r.why ?? "so_why_state" }; }
+    for (const [i, x] of lines.entries()) {
+      const il = iv.lines.find((l) => l.line === x.line)!, ol = o.lines[x.line]!, pr = this.price(ol.sku)!;
       if (!ol.holdId) continue;   // a service gives nothing back to stock: the credit note alone
       const unit = this.stock.deliveredUnitCost(il.delivery, ol.sku) ?? this.stock.avgCost(ol.sku, pr.wh), own = this.stock.costBack(ol.holdId, x.qty, came[i] ?? {});
       const back = this.stock.returnIn({ sku: ol.sku, wh: pr.wh, qty: x.qty, unitCost: unit, ...(own === null ? {} : { cost: own }), condition: x.condition, ref: `${rma}:${i}`, day, ...came[i] });
       cost += (back.cost ?? 0) - (back.costDiff ?? 0);
     }
-    const tax = [...taxes.values()].reduce((s, n) => s + n, 0);
-    const r = this.books.creditNoteFromSales({ date: day, customer: this.profile(iv.customer)!.payer, invoice: invNo, income: [["4000", net]], taxes: [...taxes.entries()], reason: lines[0]!.reason, ref: cn, by });
-    if (!r.ok) return { ok: false, why: r.why ?? "so_why_state" };
     if (cost) this.books.stockCost({ date: day, ref: rma, amount: -cost, by });
     this.returns.push({ no: rma, invoice: invNo, day, lines, credit: cn, net, tax });
     this.ledger?.adoptCredit({ no: cn, invoice: invNo, day, net, tax, reason: lines[0]!.reason }, by);

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vRiiKWKT8b36UjCfE945WsZ5O5lUG2LuoDb/XKjbPB8=' 'sha256-+aH13XMhPsx5JkH1z3pVqQpjX7J0oqgGxYVjeVtOTKs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vRiiKWKT8b36UjCfE945WsZ5O5lUG2LuoDb/XKjbPB8=' 'sha256-xrydpRJu7+GfEclW3OhEyFYYLHKOdXc6g0NNzOdvgcM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -27709,14 +27709,15 @@ class LiveBooks {
         return this.post("stock_in", o.date, o.ref.trim(), [["1200", o.amount, 0], credit], o.by, null, null, o.way === "credit" ? (o.supplier ?? "").trim() : "");
     }
     creditNoteFromSales(o) {
-        const customer = o.customer.trim(), it = customer ? this.findItem("1100", customer, o.invoice) : null;
-        const net = o.income.reduce((s, [, n]) => s + n, 0), total = net + o.taxes.reduce((s, [, n]) => s + n, 0);
-        const bad = this.amountProblem(total) ?? (it ? null : "acl_why_no_invoice") ?? (o.reason.trim() ? null : "acl_why_reason") ?? (it && total > it.open ? "acl_why_more_than_open" : null);
+        const customer = o.customer.trim(), it = customer ? this.findItem("1100", customer, o.invoice) : null, sold = o.paid && customer ? this.entries.find((e) => e.kind === "sales_invoice" && e.party === customer && e.ref.toLowerCase() === o.invoice.trim().toLowerCase()) : undefined;
+        const net = o.income.reduce((s, [, n]) => s + n, 0), total = net + o.taxes.reduce((s, [, n]) => s + n, 0), item = it?.item ?? (sold ? `${sold.id}#${sold.lines.findIndex(([a]) => this.base(a) === "1100")}` : ""), now = Math.min(total, it?.open ?? 0), back = total - now;
+        const room = () => this.entries.reduce((n, e) => { const x = e.alloc?.find((y) => y.item === item); return !x ? n : e.kind === "receipt" || e.kind === "credit_used" ? n + x.amount : e.kind === "credit_note" ? n - e.lines.reduce((m, [a, , c]) => m + (a === "2510" ? c : 0), 0) : n; }, 0);
+        const bad = this.amountProblem(total) ?? (item ? null : "acl_why_no_invoice") ?? (o.reason.trim() ? null : "acl_why_reason") ?? (back > 0 && (!sold || back > room()) ? "acl_why_more_than_open" : null);
         if (bad)
             return this.fail("acl_t_credit_note", bad);
-        const lines = [...o.income.filter(([, n]) => n).map(([, n]) => ["4050", n, 0]), ...o.taxes.filter(([, n]) => n).map(([a, n]) => [a, n, 0]), ["1100", 0, total]];
-        const r = this.post("credit_note", o.date, o.ref.trim() || it.no, lines, o.by, null, null, customer, "", [], { alloc: [{ item: it.item, amount: total }] });
-        this.step(r.ok ? "acl_t_credit_note" : "acl_t_refused", { amount: total, no: it.no, why: r.why ?? o.reason }, r.ok, r.id);
+        const lines = [...o.income.filter(([, n]) => n).map(([, n]) => ["4050", n, 0]), ...o.taxes.filter(([, n]) => n).map(([a, n]) => [a, n, 0]), ...(now ? [["1100", 0, now]] : []), ...(back ? [["2510", 0, back]] : [])], no = it?.no ?? o.invoice.trim();
+        const r = this.post("credit_note", o.date, o.ref.trim() || no, lines, o.by, null, null, customer, "", [], { alloc: [{ item, amount: now }] });
+        this.step(r.ok ? "acl_t_credit_note" : "acl_t_refused", { amount: total, no, why: r.why ?? o.reason }, r.ok, r.id);
         return r;
     }
     dso(from, to) {
@@ -33405,23 +33406,31 @@ class LiveSales {
         let net = 0;
         const taxes = new Map();
         let cost = 0;
-        for (const [i, x] of lines.entries()) {
-            const il = iv.lines.find((l) => l.line === x.line), part = mulDiv(il.net, x.qty, il.qty);
-            net += part;
+        for (const x of lines) {
+            const il = iv.lines.find((l) => l.line === x.line);
+            net += mulDiv(il.net, x.qty, il.qty);
             for (const p of il.parts)
                 if (p.tax)
                     taxes.set(p.account, (taxes.get(p.account) ?? 0) + mulDiv(p.tax, x.qty, il.qty));
-            const ol = o.lines[x.line], pr = this.price(ol.sku);
+        }
+        const tax = [...taxes.values()].reduce((s, n) => s + n, 0);
+        const r = this.books.creditNoteFromSales({ date: day, customer: this.profile(iv.customer).payer, invoice: invNo, income: [["4000", net]], taxes: [...taxes.entries()], reason: lines[0].reason, ref: cn, by, paid: true });
+        if (!r.ok) {
+            this.series["RMA"]--;
+            if (this.numbers)
+                this.numbers.giveBack("CN", cn);
+            else
+                this.series["CN"]--;
+            return { ok: false, why: r.why ?? "so_why_state" };
+        }
+        for (const [i, x] of lines.entries()) {
+            const il = iv.lines.find((l) => l.line === x.line), ol = o.lines[x.line], pr = this.price(ol.sku);
             if (!ol.holdId)
                 continue; // a service gives nothing back to stock: the credit note alone
             const unit = this.stock.deliveredUnitCost(il.delivery, ol.sku) ?? this.stock.avgCost(ol.sku, pr.wh), own = this.stock.costBack(ol.holdId, x.qty, came[i] ?? {});
             const back = this.stock.returnIn({ sku: ol.sku, wh: pr.wh, qty: x.qty, unitCost: unit, ...(own === null ? {} : { cost: own }), condition: x.condition, ref: `${rma}:${i}`, day, ...came[i] });
             cost += (back.cost ?? 0) - (back.costDiff ?? 0);
         }
-        const tax = [...taxes.values()].reduce((s, n) => s + n, 0);
-        const r = this.books.creditNoteFromSales({ date: day, customer: this.profile(iv.customer).payer, invoice: invNo, income: [["4000", net]], taxes: [...taxes.entries()], reason: lines[0].reason, ref: cn, by });
-        if (!r.ok)
-            return { ok: false, why: r.why ?? "so_why_state" };
         if (cost)
             this.books.stockCost({ date: day, ref: rma, amount: -cost, by });
         this.returns.push({ no: rma, invoice: invNo, day, lines, credit: cn, net, tax });
@@ -51949,16 +51958,22 @@ class LiveInvoices {
         const i = this.inv(o.invoice), amount = o.net + o.tax;
         if (!i || !i.no || this.byNo.has(o.no))
             return { ok: false, why: "iv_why_state" };
-        if (!ivWhole(amount) || amount <= 0 || amount > this.open(i))
+        if (!ivWhole(amount) || amount <= 0 || amount > i.total)
             return { ok: false, why: "of_credit_too_much" };
-        this.baseSettle(i, amount);
+        const now = Math.min(amount, this.open(i)), back = amount - now; // what was already paid becomes the customer's credit balance
+        if (now)
+            this.baseSettle(i, now);
         const note = { ...i, id: this.pid("INV"), no: o.no, kind: "credit_note", lines: [{ text: o.reason, qty: -1000, unit: o.net, tax_bp: 0 }], net: -o.net, tax: -o.tax, total: -amount,
             base: { net: -o.net, tax: -o.tax, total: -amount }, state: "issued", issued: o.day, due: o.day, paid: 0, credited: 0, writtenOff: 0, baseDone: 0, of: i.no, reason: o.reason, reminders: [], plan: null, created: o.day, preparedBy: by, approvedBy: null, promise: null, disputed: false };
         this.invoices.push(note);
         this.byId.set(note.id, note);
         this.byNo.set(o.no, note);
-        i.credited += amount;
-        this.settle(i, "credit");
+        if (now) {
+            i.credited += now;
+            this.settle(i, "credit");
+        }
+        if (back)
+            this.credit.set(this.key(i.customer, i.currency), this.creditOf(i.customer, i.currency) + back);
         this.say(this.customer(i.customer), o.no, "credit_note");
         return { ok: true, id: o.no };
     }
