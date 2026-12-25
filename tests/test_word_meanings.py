@@ -16,6 +16,12 @@ PAIRS = [
     ("office:acl_mv_charge", "pos:charge", ()),
     ("office:wh_u_box", "office:vr_f_box", ("ha", "zu", "yo", "id", "ms", "sw", "fil", "sm", "tr", "bn", "yi", "qu")),  # carton / box on a form
     ("office:fc_ms_active", "office:dp_env_live", ()),                   # in use / not a test
+    ("shell:change", "pos:change", ()),                                  # change it / cash change
+    ("shell:ppl_at_vstate_left", "pos:key_left", ()),                    # has gone / the left arrow
+    ("work:wk_col_left", "pos:key_left", ()),                            # what remains / the left arrow
+    ("office:ex_f_rate", "work:wf_rate", ()),                            # exchange rate / give a rating
+    ("shared:sv_ch_post", "permissions:pm_right_post", ()),              # by mail / post to the books
+    ("shell:ppl_sec_clt", "plans:pf_collections", ()),                   # picking up / getting paid what is owed
     ("office:mk_record_made", "office:pt_report_post", ()),              # record production / report a post
 ]
 
