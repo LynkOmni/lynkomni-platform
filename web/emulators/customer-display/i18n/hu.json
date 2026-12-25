@@ -14,10 +14,10 @@
   "ppl_rate_3": "Elfogadható",
   "ppl_rate_4": "Jó",
   "ppl_rate_5": "Nagyon jó",
-  "ppl_rate_title": "Milyen volt ma a látogatásod?",
-  "ppl_rate_us": "Értékelj minket",
-  "ppl_scan_to_answer": "Olvasd be, és válaszolj a telefonodon.",
-  "ppl_thanks": "Köszönjük a válaszod.",
+  "ppl_rate_title": "Milyen volt ma a látogatása?",
+  "ppl_rate_us": "Értékeljen minket",
+  "ppl_scan_to_answer": "Olvassa be, és válaszoljon a telefonján.",
+  "ppl_thanks": "Köszönjük a válaszát.",
   "title": "LynkPOS vásárlói kijelző"
  }
 }

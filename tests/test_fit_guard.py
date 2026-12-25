@@ -15,7 +15,7 @@ import glob, os, unittest
 
 from tests.staff_pin import sign_in
 from core import names as _names
-from tests.phone_sample import fill_phone, sign_in_business, seller_desk, cart_desk
+from tests.phone_sample import fill_phone, sign_in_business, seller_desk, cart_desk, public_page
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
@@ -629,6 +629,7 @@ class FitGuard(unittest.TestCase):
             for size in sizes:
                 pg.select_option("#cSize", size); seller_desk(pg, lambda name: self.check(pg, f"{name} at {size}", found))
                 cart_desk(pg, lambda name: self.check(pg, f"{name} at {size}", found))
+                public_page(pg, lambda name: self.check(pg, f"{name} at {size}", found))
                 pg.reload(); pg.wait_for_selector("html[data-ready]"); sign_in_business(pg); pg.click('[data-act="business:0"]'); pg.click('[data-act="start"]'); pg.click('[data-act="localeok"]')
             for kind in ("shop", "no_till", "agent_point", "restaurant"):
                 pg.select_option("#cType", kind)

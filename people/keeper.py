@@ -17,6 +17,7 @@ from people.common import added_device_may
 class QueueKeeper:
     def __init__(s, box, pack=None):
         s.box, s.pack = box, None
+        s.booked = {}                                   # booked times that have their ticket (LynkBooking)
         s.tickets, s.seq, s.next_code, s.counters, s.served_since_priority, s.avg, s.learn = {}, 0, {}, {}, 0, {}, {}
         if pack: s.setup(pack)
     def setup(s, pack):
@@ -75,6 +76,12 @@ class QueueKeeper:
         s.box._emit("TicketIssued", {"ticket_id": tid, "place_id": s.pack["place_id"], "section": section, "code": code, "via": via, "priority": bool(priority), "device_id": s.box.d})
         if priority and by: s.box._emit("TicketPriorityMarked", {"ticket_id": tid, "by": by})
         return {"ticket_id": tid, "number": R.ticket_number(section, code), "place": s.place(tid), "wait_minutes": s.wait(tid)}
+    def issue_booked(s, booking):
+        """A guest with a booked time from LynkBooking: the ticket keeps that time, so it is called then. Once for each booking."""
+        a = next((x for x in s.pack.get("appointments", []) if x["booking"] == booking), None)
+        if a is None: raise LocalRejection("not_booked_today")
+        if booking in s.booked: raise LocalRejection("already_has_a_ticket")
+        out = s.issue(a["section"], via="appointment", appointment=a["minute"]); s.booked[booking] = out["ticket_id"]; return out
     def mark_priority(s, ticket, by):
         t = s._waiting(ticket); t["priority"] = True; s.box._emit("TicketPriorityMarked", {"ticket_id": ticket, "by": by})
     def _waiting(s, ticket):
@@ -198,6 +205,7 @@ class QueueKeeper:
     # ---- another device takes over as queue keeper, with the same queue and its own codes
     def take_over_from(s, old):
         s._ready(); added_device_may(s.box, "TakeOverQueueKeeper")
+        s.booked = dict(old.booked)
         s.tickets, s.seq, s.served_since_priority, s.avg = copy.deepcopy(old.tickets), old.seq, old.served_since_priority, dict(old.avg); s.learn = dict(old.learn)
         for cid, c in old.counters.items(): s.counters[cid] = dict(c)
         s.box._emit("QueueKeeperChanged", {"place_id": s.pack["place_id"], "device_id": s.box.d})

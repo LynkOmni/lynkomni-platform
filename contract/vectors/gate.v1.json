@@ -103,7 +103,8 @@
     "unknown": 13000
    },
    "max": 5000,
-   "offset_s": 3600
+   "offset_s": 3600,
+   "trailer_bp": 15000
   },
   "T2": {
    "classes": {
@@ -644,7 +645,8 @@
     "used_bp": 9603,
     "emission": "standard",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 4978,
@@ -676,82 +678,15 @@
     "used_bp": 6058,
     "emission": "zero",
     "discount_bp": 10000,
-    "exempt": false
+    "exempt": false,
+    "trailer": true
    },
    "out": {
     "price": 0,
     "base": 9237,
     "factors": [
      [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794982118,
-    "metres": 195379,
-    "grams": 30852660,
-    "used_bp": 1735,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 2368,
-    "factors": [
-     [
-      "time",
-      15000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      8000
-     ],
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794296302,
-    "metres": 356179,
-    "grams": 5166341,
-    "used_bp": 404,
-    "emission": "zero",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 2843,
-    "factors": [
-     [
-      "time",
+      "trailer",
       15000
      ],
      [
@@ -765,70 +700,6 @@
      [
       "discount",
       0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794442009,
-    "metres": 53906,
-    "grams": 28461050,
-    "used_bp": 1224,
-    "emission": "zero",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 1377,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794240930,
-    "metres": 287684,
-    "grams": 29201947,
-    "used_bp": 8260,
-    "emission": "zero",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 3014,
-    "factors": [
-     [
-      "space",
-      12500
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      6667
      ]
     ],
     "exempt": false
@@ -838,17 +709,18 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1795382073,
-    "metres": 144216,
-    "grams": 11809291,
-    "used_bp": 9883,
-    "emission": "standard",
-    "discount_bp": 1000,
-    "exempt": false
+    "t": 1794963917,
+    "metres": 241036,
+    "grams": 7110561,
+    "used_bp": 2153,
+    "emission": "unknown",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 4609,
-    "base": 5121,
+    "price": 0,
+    "base": 8122,
     "factors": [
      [
       "time",
@@ -856,15 +728,118 @@
      ],
      [
       "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794436418,
+    "metres": 264665,
+    "grams": 19368262,
+    "used_bp": 3486,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 0,
+    "base": 2853,
+    "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794356601,
+    "metres": 127762,
+    "grams": 43700586,
+    "used_bp": 2629,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1894,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795183942,
+    "metres": 168509,
+    "grams": 22652483,
+    "used_bp": 9372,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 4359,
+    "base": 2180,
+    "factors": [
+     [
+      "space",
       20000
      ],
      [
       "emission",
       10000
-     ],
-     [
-      "discount",
-      9000
      ]
     ],
     "exempt": false
@@ -880,7 +855,8 @@
     "used_bp": 8185,
     "emission": "unknown",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 5000,
@@ -912,7 +888,8 @@
     "used_bp": 4266,
     "emission": "low",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 5000,
@@ -937,18 +914,19 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "truck_5",
-    "t": 1795184545,
-    "metres": 84505,
-    "grams": 7752913,
-    "used_bp": 9134,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": false
+    "cls": "car",
+    "t": 1794424678,
+    "metres": 292288,
+    "grams": 10402988,
+    "used_bp": 9196,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 0,
-    "base": 3270,
+    "price": 5000,
+    "base": 2396,
     "factors": [
      [
       "space",
@@ -956,11 +934,7 @@
      ],
      [
       "emission",
-      8000
-     ],
-     [
-      "discount",
-      0
+      13000
      ]
     ],
     "exempt": false
@@ -969,26 +943,31 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "car",
-    "t": 1794655414,
-    "metres": 292816,
-    "grams": 20209692,
-    "used_bp": 3357,
-    "emission": "low",
+    "cls": "truck_5",
+    "t": 1794612178,
+    "metres": 358506,
+    "grams": 11963806,
+    "used_bp": 5726,
+    "emission": "standard",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 2196,
-    "base": 3050,
+    "price": 5000,
+    "base": 11764,
     "factors": [
+     [
+      "time",
+      5000
+     ],
      [
       "space",
       10000
      ],
      [
       "emission",
-      8000
+      10000
      ],
      [
       "discount",
@@ -1002,44 +981,34 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1794434262,
-    "metres": 186490,
-    "grams": 3525103,
-    "used_bp": 4942,
-    "emission": "high",
-    "discount_bp": 10000,
-    "exempt": true
-   },
-   "out": {
-    "price": 0,
-    "base": 0,
-    "factors": [],
-    "exempt": true
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1795365897,
-    "metres": 257156,
-    "grams": 26609166,
-    "used_bp": 2136,
+    "t": 1795229364,
+    "metres": 329268,
+    "grams": 42752205,
+    "used_bp": 9913,
     "emission": "zero",
-    "discount_bp": 0,
-    "exempt": false
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 0,
-    "base": 2800,
+    "base": 11507,
     "factors": [
      [
+      "time",
+      5000
+     ],
+     [
       "space",
-      10000
+      20000
      ],
      [
       "emission",
       0
+     ],
+     [
+      "discount",
+      6667
      ]
     ],
     "exempt": false
@@ -1049,18 +1018,23 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1795387445,
-    "metres": 322756,
-    "grams": 33987413,
-    "used_bp": 1344,
-    "emission": "high",
-    "discount_bp": 1000,
-    "exempt": false
+    "t": 1794455893,
+    "metres": 12088,
+    "grams": 10400807,
+    "used_bp": 6665,
+    "emission": "unknown",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": true
    },
    "out": {
-    "price": 5000,
-    "base": 11305,
+    "price": 0,
+    "base": 1025,
     "factors": [
+     [
+      "trailer",
+      15000
+     ],
      [
       "time",
       5000
@@ -1075,7 +1049,7 @@
      ],
      [
       "discount",
-      9000
+      0
      ]
     ],
     "exempt": false
@@ -1084,37 +1058,19 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "car",
-    "t": 1794351159,
-    "metres": 159242,
-    "grams": 36727160,
-    "used_bp": 7024,
-    "emission": "zero",
-    "discount_bp": 0,
-    "exempt": true
-   },
-   "out": {
-    "price": 0,
-    "base": 0,
-    "factors": [],
-    "exempt": true
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794363591,
-    "metres": 191533,
-    "grams": 32285525,
-    "used_bp": 2755,
-    "emission": "high",
+    "cls": "truck_5",
+    "t": 1794974270,
+    "metres": 6685,
+    "grams": 5400311,
+    "used_bp": 4976,
+    "emission": "unknown",
     "discount_bp": 3333,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 1014,
-    "base": 2341,
+    "price": 371,
+    "base": 857,
     "factors": [
      [
       "time",
@@ -1139,22 +1095,23 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "truck_5",
-    "t": 1794527182,
-    "metres": 244261,
-    "grams": 29527536,
-    "used_bp": 999,
-    "emission": "high",
-    "discount_bp": 10000,
-    "exempt": false
+    "cls": "car",
+    "t": 1794509295,
+    "metres": 286408,
+    "grams": 5184249,
+    "used_bp": 1415,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": true
    },
    "out": {
-    "price": 0,
-    "base": 8872,
+    "price": 2355,
+    "base": 2355,
     "factors": [
      [
-      "time",
-      5000
+      "trailer",
+      15000
      ],
      [
       "space",
@@ -1162,43 +1119,11 @@
      ],
      [
       "emission",
-      13000
+      10000
      ],
      [
       "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794359796,
-    "metres": 133916,
-    "grams": 28018866,
-    "used_bp": 7709,
-    "emission": "zero",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 1937,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      12500
-     ],
-     [
-      "emission",
-      0
+      6667
      ]
     ],
     "exempt": false
@@ -1208,29 +1133,92 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1795036734,
-    "metres": 164357,
-    "grams": 40046437,
-    "used_bp": 9532,
+    "t": 1795020524,
+    "metres": 109037,
+    "grams": 3301375,
+    "used_bp": 6590,
     "emission": "low",
-    "discount_bp": 0,
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 2016,
+    "base": 3780,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
     "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794990325,
+    "metres": 120173,
+    "grams": 43260563,
+    "used_bp": 1385,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 3350,
+    "base": 5025,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795204352,
+    "metres": 213583,
+    "grams": 21037813,
+    "used_bp": 9776,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 5000,
-    "base": 6395,
+    "base": 7921,
     "factors": [
-     [
-      "time",
-      5000
-     ],
      [
       "space",
       20000
      ],
      [
       "emission",
-      8000
+      13000
      ]
     ],
     "exempt": false
@@ -1246,12 +1234,17 @@
     "used_bp": 5571,
     "emission": "low",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": true
    },
    "out": {
-    "price": 2444,
+    "price": 3665,
     "base": 3394,
     "factors": [
+     [
+      "trailer",
+      15000
+     ],
      [
       "space",
       10000
@@ -1271,14 +1264,320 @@
   {
    "plan": "T1",
    "x": {
+    "cls": "truck_5",
+    "t": 1795266186,
+    "metres": 29327,
+    "grams": 15643120,
+    "used_bp": 2653,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 2209,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
     "cls": "car",
-    "t": 1794729659,
-    "metres": 390952,
-    "grams": 34681177,
-    "used_bp": 916,
-    "emission": "low",
+    "t": 1794544108,
+    "metres": 360452,
+    "grams": 34192686,
+    "used_bp": 2159,
+    "emission": "high",
     "discount_bp": 0,
-    "exempt": true
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 4580,
+    "base": 3523,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795089920,
+    "metres": 202381,
+    "grams": 24832261,
+    "used_bp": 2739,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 0,
+    "base": 2417,
+    "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795231218,
+    "metres": 184086,
+    "grams": 43194686,
+    "used_bp": 5191,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 4554,
+    "base": 7007,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794742004,
+    "metres": 99499,
+    "grams": 33525646,
+    "used_bp": 9602,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 4384,
+    "factors": [
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794837994,
+    "metres": 369463,
+    "grams": 39578996,
+    "used_bp": 2111,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 0,
+    "base": 12753,
+    "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795204038,
+    "metres": 296927,
+    "grams": 27038143,
+    "used_bp": 9054,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 10505,
+    "factors": [
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794944132,
+    "metres": 398978,
+    "grams": 34075535,
+    "used_bp": 9159,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 5000,
+    "base": 3793,
+    "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794623744,
+    "metres": 255290,
+    "grams": 26029120,
+    "used_bp": 5877,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 9214,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794570366,
+    "metres": 74167,
+    "grams": 14845677,
+    "used_bp": 8831,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": true,
+    "trailer": false
    },
    "out": {
     "price": 0,
@@ -1290,334 +1589,19 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "truck_5",
-    "t": 1794618390,
-    "metres": 378944,
-    "grams": 4337319,
-    "used_bp": 2825,
-    "emission": "unknown",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 5000,
-    "base": 12397,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      13000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1794890711,
-    "metres": 155936,
-    "grams": 33353952,
-    "used_bp": 3552,
-    "emission": "high",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 5000,
-    "base": 6134,
-    "factors": [
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      13000
-     ],
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
     "cls": "car",
-    "t": 1794468943,
-    "metres": 325272,
-    "grams": 40307306,
-    "used_bp": 228,
+    "t": 1795054537,
+    "metres": 299494,
+    "grams": 3254955,
+    "used_bp": 5108,
     "emission": "zero",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 3277,
-    "factors": [
-     [
-      "time",
-      15000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1794846922,
-    "metres": 293103,
-    "grams": 16532199,
-    "used_bp": 8615,
-    "emission": "zero",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 10386,
-    "factors": [
-     [
-      "space",
-      12500
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1794580399,
-    "metres": 261919,
-    "grams": 39331363,
-    "used_bp": 7855,
-    "emission": "zero",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 9419,
-    "factors": [
-     [
-      "space",
-      12500
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1795183622,
-    "metres": 163898,
-    "grams": 39578996,
-    "used_bp": 2111,
-    "emission": "zero",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 6381,
-    "factors": [
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1795042231,
-    "metres": 255409,
-    "grams": 38006684,
-    "used_bp": 6601,
-    "emission": "unknown",
     "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 1812,
-    "base": 2788,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      13000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1794328693,
-    "metres": 322961,
-    "grams": 131575,
-    "used_bp": 5951,
-    "emission": "unknown",
-    "discount_bp": 10000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 0,
-    "base": 10412,
-    "factors": [
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      13000
-     ],
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794719405,
-    "metres": 327921,
-    "grams": 14047825,
-    "used_bp": 2522,
-    "emission": "standard",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 3295,
-    "base": 3295,
-    "factors": [
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      10000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1794934734,
-    "metres": 105508,
-    "grams": 40628631,
-    "used_bp": 3769,
-    "emission": "standard",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 4571,
-    "base": 4571,
-    "factors": [
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      10000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1795312832,
-    "metres": 55269,
-    "grams": 18325077,
-    "used_bp": 559,
-    "emission": "zero",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 1387,
+    "base": 2196,
     "factors": [
      [
       "time",
@@ -1630,10 +1614,6 @@
      [
       "emission",
       0
-     ],
-     [
-      "discount",
-      9000
      ]
     ],
     "exempt": false
@@ -1643,17 +1623,18 @@
    "plan": "T1",
    "x": {
     "cls": "car",
-    "t": 1794836322,
-    "metres": 393371,
-    "grams": 5735571,
-    "used_bp": 828,
+    "t": 1795201505,
+    "metres": 123760,
+    "grams": 22980116,
+    "used_bp": 6243,
     "emission": "standard",
-    "discount_bp": 1000,
-    "exempt": false
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 2793,
-    "base": 3104,
+    "price": 1866,
+    "base": 1866,
     "factors": [
      [
       "space",
@@ -1662,46 +1643,6 @@
      [
       "emission",
       10000
-     ],
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794900528,
-    "metres": 199776,
-    "grams": 24496829,
-    "used_bp": 406,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 2398,
-    "factors": [
-     [
-      "time",
-      15000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      8000
-     ],
-     [
-      "discount",
-      0
      ]
     ],
     "exempt": false
@@ -1717,7 +1658,8 @@
     "used_bp": 126,
     "emission": "high",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 5000,
@@ -1739,18 +1681,23 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1795222624,
-    "metres": 249139,
-    "grams": 8422836,
-    "used_bp": 6224,
-    "emission": "unknown",
-    "discount_bp": 0,
-    "exempt": false
+    "t": 1794445613,
+    "metres": 199180,
+    "grams": 38262359,
+    "used_bp": 267,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
    },
    "out": {
-    "price": 5000,
-    "base": 8373,
+    "price": 0,
+    "base": 7475,
     "factors": [
+     [
+      "trailer",
+      15000
+     ],
      [
       "time",
       5000
@@ -1761,7 +1708,11 @@
      ],
      [
       "emission",
-      13000
+      0
+     ],
+     [
+      "discount",
+      9000
      ]
     ],
     "exempt": false
@@ -1770,54 +1721,68 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "car",
-    "t": 1794221466,
-    "metres": 342984,
-    "grams": 29583041,
-    "used_bp": 9078,
-    "emission": "high",
-    "discount_bp": 0,
-    "exempt": false
+    "cls": "truck_5",
+    "t": 1795344390,
+    "metres": 250377,
+    "grams": 11397275,
+    "used_bp": 4318,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 5000,
-    "base": 3401,
+    "base": 8412,
     "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794810240,
+    "metres": 229839,
+    "grams": 4610347,
+    "used_bp": 9945,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 7775,
+    "factors": [
+     [
+      "time",
+      15000
+     ],
      [
       "space",
       20000
      ],
      [
       "emission",
-      13000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1794734578,
-    "metres": 128652,
-    "grams": 22384891,
-    "used_bp": 4905,
-    "emission": "high",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 5000,
-    "base": 5288,
-    "factors": [
-     [
-      "space",
       10000
      ],
      [
-      "emission",
-      13000
+      "discount",
+      9000
      ]
     ],
     "exempt": false
@@ -1827,61 +1792,26 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1795309420,
-    "metres": 296204,
-    "grams": 2597576,
-    "used_bp": 7758,
-    "emission": "unknown",
-    "discount_bp": 3333,
-    "exempt": false
+    "t": 1795324105,
+    "metres": 209166,
+    "grams": 8442547,
+    "used_bp": 8974,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 5000,
-    "base": 9582,
+    "base": 7134,
     "factors": [
-     [
-      "time",
-      5000
-     ],
      [
       "space",
       12500
      ],
      [
       "emission",
-      13000
-     ],
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1795331115,
-    "metres": 390450,
-    "grams": 16630804,
-    "used_bp": 1050,
-    "emission": "high",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 4853,
-    "base": 3733,
-    "factors": [
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      13000
+      8000
      ]
     ],
     "exempt": false
@@ -1891,17 +1821,18 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1794931531,
-    "metres": 16853,
-    "grams": 14770903,
-    "used_bp": 2849,
-    "emission": "unknown",
-    "discount_bp": 3333,
-    "exempt": false
+    "t": 1795374367,
+    "metres": 292398,
+    "grams": 41383900,
+    "used_bp": 5870,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 1580,
-    "base": 1822,
+    "price": 5000,
+    "base": 10364,
     "factors": [
      [
       "space",
@@ -1909,11 +1840,7 @@
      ],
      [
       "emission",
-      13000
-     ],
-     [
-      "discount",
-      6667
+      10000
      ]
     ],
     "exempt": false
@@ -1922,18 +1849,19 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "car",
-    "t": 1794519324,
-    "metres": 165045,
-    "grams": 30158892,
-    "used_bp": 4467,
-    "emission": "standard",
-    "discount_bp": 0,
-    "exempt": false
+    "cls": "truck_5",
+    "t": 1794188443,
+    "metres": 17604,
+    "grams": 10781571,
+    "used_bp": 5157,
+    "emission": "high",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 1078,
-    "base": 2155,
+    "price": 699,
+    "base": 1196,
     "factors": [
      [
       "time",
@@ -1945,7 +1873,11 @@
      ],
      [
       "emission",
-      10000
+      13000
+     ],
+     [
+      "discount",
+      9000
      ]
     ],
     "exempt": false
@@ -1961,7 +1893,8 @@
     "used_bp": 6849,
     "emission": "unknown",
     "discount_bp": 3333,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 2641,
@@ -1987,29 +1920,26 @@
    "plan": "T1",
    "x": {
     "cls": "car",
-    "t": 1794560440,
-    "metres": 102216,
-    "grams": 1770570,
-    "used_bp": 6545,
-    "emission": "high",
-    "discount_bp": 1000,
-    "exempt": false
+    "t": 1794591265,
+    "metres": 13832,
+    "grams": 26809676,
+    "used_bp": 8083,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 954,
-    "base": 816,
+    "price": 1371,
+    "base": 1097,
     "factors": [
      [
       "space",
-      10000
+      12500
      ],
      [
       "emission",
-      13000
-     ],
-     [
-      "discount",
-      9000
+      10000
      ]
     ],
     "exempt": false
@@ -2018,19 +1948,28 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "truck_5",
-    "t": 1794661366,
-    "metres": 129614,
-    "grams": 6578529,
+    "cls": "car",
+    "t": 1794700857,
+    "metres": 51394,
+    "grams": 41589293,
     "used_bp": 2191,
     "emission": "standard",
     "discount_bp": 10000,
-    "exempt": false
+    "exempt": false,
+    "trailer": true
    },
    "out": {
     "price": 0,
-    "base": 4668,
+    "base": 1360,
     "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "time",
+      5000
+     ],
      [
       "space",
       10000
@@ -2050,18 +1989,52 @@
   {
    "plan": "T1",
    "x": {
-    "cls": "car",
-    "t": 1794605631,
-    "metres": 166016,
-    "grams": 40971272,
-    "used_bp": 5638,
-    "emission": "standard",
-    "discount_bp": 1000,
-    "exempt": false
+    "cls": "truck_5",
+    "t": 1794904184,
+    "metres": 137853,
+    "grams": 22971437,
+    "used_bp": 8565,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 973,
-    "base": 2162,
+    "price": 0,
+    "base": 5573,
+    "factors": [
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795316736,
+    "metres": 364508,
+    "grams": 43956028,
+    "used_bp": 3436,
+    "emission": "high",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 1539,
+    "base": 3552,
     "factors": [
      [
       "time",
@@ -2073,39 +2046,7 @@
      ],
      [
       "emission",
-      10000
-     ],
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794507676,
-    "metres": 384231,
-    "grams": 12587157,
-    "used_bp": 8862,
-    "emission": "low",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 2460,
-    "base": 3690,
-    "factors": [
-     [
-      "space",
-      12500
-     ],
-     [
-      "emission",
-      8000
+      13000
      ],
      [
       "discount",
@@ -2119,89 +2060,22 @@
    "plan": "T1",
    "x": {
     "cls": "car",
-    "t": 1795300412,
-    "metres": 116197,
-    "grams": 22996327,
-    "used_bp": 4490,
-    "emission": "zero",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 1813,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1795326416,
-    "metres": 347563,
-    "grams": 1947587,
-    "used_bp": 9097,
-    "emission": "zero",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 2533,
-    "factors": [
-     [
-      "space",
-      20000
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794352780,
-    "metres": 250144,
-    "grams": 14795957,
-    "used_bp": 2007,
+    "t": 1794901035,
+    "metres": 143708,
+    "grams": 4179616,
+    "used_bp": 5934,
     "emission": "standard",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 1376,
-    "base": 2751,
+    "price": 2034,
+    "base": 1356,
     "factors": [
      [
       "time",
-      5000
+      15000
      ],
      [
       "space",
@@ -2219,18 +2093,89 @@
    "plan": "T1",
    "x": {
     "cls": "car",
-    "t": 1795008449,
-    "metres": 25172,
+    "t": 1795346862,
+    "metres": 24713,
+    "grams": 24351589,
+    "used_bp": 4323,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1173,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794644773,
+    "metres": 64254,
+    "grams": 22424197,
+    "used_bp": 4046,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 2195,
+    "base": 3292,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794283089,
+    "metres": 387567,
     "grams": 24925181,
     "used_bp": 3276,
     "emission": "high",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 1529,
-    "base": 1176,
+    "price": 5000,
+    "base": 13315,
     "factors": [
+     [
+      "time",
+      5000
+     ],
      [
       "space",
       10000
@@ -2253,7 +2198,8 @@
     "used_bp": 4746,
     "emission": "zero",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 0,
@@ -2275,22 +2221,19 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1794950352,
-    "metres": 201974,
+    "t": 1794990299,
+    "metres": 387195,
     "grams": 34529698,
     "used_bp": 8715,
     "emission": "unknown",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 5000,
-    "base": 7561,
+    "base": 13303,
     "factors": [
-     [
-      "time",
-      5000
-     ],
      [
       "space",
       12500
@@ -2311,25 +2254,34 @@
    "plan": "T1",
    "x": {
     "cls": "truck_5",
-    "t": 1794284055,
-    "metres": 265371,
-    "grams": 20058053,
-    "used_bp": 2873,
-    "emission": "low",
+    "t": 1794550175,
+    "metres": 109684,
+    "grams": 877235,
+    "used_bp": 436,
+    "emission": "zero",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": true
    },
    "out": {
-    "price": 5000,
-    "base": 9527,
+    "price": 0,
+    "base": 3800,
     "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "time",
+      15000
+     ],
      [
       "space",
       10000
      ],
      [
       "emission",
-      8000
+      0
      ]
     ],
     "exempt": false
@@ -2339,18 +2291,93 @@
    "plan": "T1",
    "x": {
     "cls": "car",
-    "t": 1794347163,
-    "metres": 44763,
-    "grams": 6149169,
-    "used_bp": 9308,
-    "emission": "zero",
+    "t": 1794991181,
+    "metres": 380548,
+    "grams": 8940756,
+    "used_bp": 1094,
+    "emission": "standard",
     "discount_bp": 3333,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 0,
-    "base": 663,
+    "price": 2009,
+    "base": 3014,
     "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794543971,
+    "metres": 335390,
+    "grams": 19395509,
+    "used_bp": 9751,
+    "emission": "high",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 5000,
+    "base": 11697,
+    "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795134485,
+    "metres": 167514,
+    "grams": 21961412,
+    "used_bp": 9691,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 2607,
+    "base": 2173,
+    "factors": [
+     [
+      "trailer",
+      15000
+     ],
      [
       "time",
       5000
@@ -2361,119 +2388,7 @@
      ],
      [
       "emission",
-      0
-     ],
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "car",
-    "t": 1794780350,
-    "metres": 206303,
-    "grams": 30552252,
-    "used_bp": 7081,
-    "emission": "unknown",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 1787,
-    "base": 2444,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      12500
-     ],
-     [
-      "emission",
-      13000
-     ],
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1795046059,
-    "metres": 178730,
-    "grams": 20226276,
-    "used_bp": 1631,
-    "emission": "zero",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 6841,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
-      0
-     ],
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T1",
-   "x": {
-    "cls": "truck_5",
-    "t": 1794540715,
-    "metres": 59569,
-    "grams": 20938520,
-    "used_bp": 1536,
-    "emission": "low",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 839,
-    "base": 3147,
-    "factors": [
-     [
-      "time",
-      5000
-     ],
-     [
-      "space",
-      10000
-     ],
-     [
-      "emission",
       8000
-     ],
-     [
-      "discount",
-      6667
      ]
     ],
     "exempt": false
@@ -2489,7 +2404,8 @@
     "used_bp": 8275,
     "emission": "low",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 1800,
@@ -2521,7 +2437,201 @@
     "used_bp": 5759,
     "emission": "standard",
     "discount_bp": 10000,
+    "exempt": true,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
     "exempt": true
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795295111,
+    "metres": 104496,
+    "grams": 11196501,
+    "used_bp": 2151,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1081,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794433205,
+    "metres": 40801,
+    "grams": 10107519,
+    "used_bp": 7810,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 1616,
+    "base": 1915,
+    "factors": [
+     [
+      "trailer",
+      15000
+     ],
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794869570,
+    "metres": 314769,
+    "grams": 31800519,
+    "used_bp": 9421,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 11058,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795178643,
+    "metres": 114648,
+    "grams": 17289758,
+    "used_bp": 6818,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 1803,
+    "base": 1803,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795208735,
+    "metres": 202368,
+    "grams": 4116018,
+    "used_bp": 5316,
+    "emission": "high",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 1033,
+    "base": 1767,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794701819,
+    "metres": 212636,
+    "grams": 14454110,
+    "used_bp": 9810,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": true,
+    "trailer": false
    },
    "out": {
     "price": 0,
@@ -2533,81 +2643,15 @@
   {
    "plan": "T2",
    "x": {
-    "cls": "car",
-    "t": 1794225879,
-    "metres": 278177,
-    "grams": 13375569,
-    "used_bp": 2733,
-    "emission": "low",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1795116770,
-    "metres": 139116,
-    "grams": 8025775,
-    "used_bp": 1275,
-    "emission": "low",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 100,
-    "base": 150,
-    "factors": [
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
     "cls": "motorbike",
-    "t": 1794528063,
-    "metres": 238530,
-    "grams": 21989452,
-    "used_bp": 9836,
-    "emission": "high",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794276129,
-    "metres": 249060,
-    "grams": 14675012,
-    "used_bp": 4221,
-    "emission": "high",
+    "t": 1794671086,
+    "metres": 259624,
+    "grams": 24289305,
+    "used_bp": 2029,
+    "emission": "standard",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 45,
@@ -2625,103 +2669,18 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1794876348,
-    "metres": 294969,
-    "grams": 12609683,
-    "used_bp": 8018,
-    "emission": "high",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1795278751,
-    "metres": 237223,
-    "grams": 25311857,
-    "used_bp": 2651,
-    "emission": "low",
+    "t": 1794639394,
+    "metres": 116650,
+    "grams": 3042193,
+    "used_bp": 3668,
+    "emission": "unknown",
     "discount_bp": 3333,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 100,
     "base": 150,
-    "factors": [
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794273556,
-    "metres": 185367,
-    "grams": 124381,
-    "used_bp": 6016,
-    "emission": "high",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 50,
-    "base": 50,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794442115,
-    "metres": 166869,
-    "grams": 19435624,
-    "used_bp": 1499,
-    "emission": "low",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 135,
-    "base": 150,
-    "factors": [
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794651994,
-    "metres": 323422,
-    "grams": 27960614,
-    "used_bp": 2950,
-    "emission": "zero",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 33,
-    "base": 50,
     "factors": [
      [
       "discount",
@@ -2741,7 +2700,8 @@
     "used_bp": 3958,
     "emission": "standard",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 150,
@@ -2753,18 +2713,39 @@
   {
    "plan": "T2",
    "x": {
-    "cls": "motorbike",
-    "t": 1794841509,
-    "metres": 146360,
-    "grams": 16017681,
-    "used_bp": 3230,
+    "cls": "car",
+    "t": 1794767842,
+    "metres": 125138,
+    "grams": 13233163,
+    "used_bp": 7233,
     "emission": "high",
-    "discount_bp": 3333,
-    "exempt": false
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 33,
-    "base": 50,
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794707023,
+    "metres": 282928,
+    "grams": 5077342,
+    "used_bp": 9183,
+    "emission": "unknown",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 100,
+    "base": 150,
     "factors": [
      [
       "discount",
@@ -2778,180 +2759,14 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1795215087,
-    "metres": 132396,
-    "grams": 16787959,
-    "used_bp": 8841,
-    "emission": "zero",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 150,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794945303,
-    "metres": 336496,
-    "grams": 26721525,
-    "used_bp": 6016,
-    "emission": "unknown",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794722840,
-    "metres": 243574,
-    "grams": 43451789,
-    "used_bp": 7911,
-    "emission": "unknown",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794956279,
-    "metres": 215130,
-    "grams": 26762202,
-    "used_bp": 1683,
-    "emission": "low",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 45,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794676574,
-    "metres": 99977,
-    "grams": 33015558,
-    "used_bp": 2907,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": true
-   },
-   "out": {
-    "price": 0,
-    "base": 0,
-    "factors": [],
-    "exempt": true
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794667201,
-    "metres": 226845,
-    "grams": 19041634,
-    "used_bp": 4564,
-    "emission": "unknown",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794950248,
-    "metres": 389947,
-    "grams": 26754048,
-    "used_bp": 1654,
-    "emission": "unknown",
+    "t": 1795299605,
+    "metres": 19091,
+    "grams": 22826829,
+    "used_bp": 4222,
+    "emission": "high",
     "discount_bp": 3333,
-    "exempt": true
-   },
-   "out": {
-    "price": 0,
-    "base": 0,
-    "factors": [],
-    "exempt": true
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794731948,
-    "metres": 143795,
-    "grams": 37240874,
-    "used_bp": 2400,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1795096188,
-    "metres": 15874,
-    "grams": 37386360,
-    "used_bp": 1491,
-    "emission": "low",
-    "discount_bp": 3333,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 100,
@@ -2969,85 +2784,74 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1794691017,
-    "metres": 218182,
-    "grams": 3666530,
-    "used_bp": 1976,
+    "t": 1794647157,
+    "metres": 345949,
+    "grams": 24764145,
+    "used_bp": 6722,
     "emission": "high",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794865322,
-    "metres": 301384,
-    "grams": 12811117,
-    "used_bp": 197,
-    "emission": "low",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 33,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794856917,
-    "metres": 139254,
-    "grams": 5804962,
-    "used_bp": 8359,
-    "emission": "standard",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 150,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1795190671,
-    "metres": 17970,
-    "grams": 34464209,
-    "used_bp": 7251,
-    "emission": "standard",
     "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
     "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795116180,
+    "metres": 373465,
+    "grams": 15813596,
+    "used_bp": 3124,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794667201,
+    "metres": 226845,
+    "grams": 19041634,
+    "used_bp": 4564,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794394195,
+    "metres": 305033,
+    "grams": 28226352,
+    "used_bp": 36,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 150,
@@ -3060,17 +2864,128 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1794417048,
-    "metres": 33568,
-    "grams": 43569236,
-    "used_bp": 6229,
-    "emission": "standard",
-    "discount_bp": 3333,
-    "exempt": false
+    "t": 1795340139,
+    "metres": 336972,
+    "grams": 37420586,
+    "used_bp": 6728,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 33,
+    "price": 50,
     "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794489068,
+    "metres": 206581,
+    "grams": 5816108,
+    "used_bp": 8775,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795223427,
+    "metres": 316556,
+    "grams": 29333378,
+    "used_bp": 9873,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795142786,
+    "metres": 198273,
+    "grams": 24817588,
+    "used_bp": 6862,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795289728,
+    "metres": 34797,
+    "grams": 19814363,
+    "used_bp": 7586,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794578726,
+    "metres": 270812,
+    "grams": 3579391,
+    "used_bp": 1833,
+    "emission": "zero",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 100,
+    "base": 150,
     "factors": [
      [
       "discount",
@@ -3090,7 +3005,8 @@
     "used_bp": 4781,
     "emission": "unknown",
     "discount_bp": 3333,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 33,
@@ -3114,7 +3030,8 @@
     "used_bp": 9613,
     "emission": "standard",
     "discount_bp": 10000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 0,
@@ -3132,56 +3049,14 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1794269036,
-    "metres": 205602,
-    "grams": 15159623,
-    "used_bp": 7555,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 150,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794842905,
-    "metres": 59472,
-    "grams": 10512141,
-    "used_bp": 7686,
-    "emission": "standard",
+    "t": 1794656138,
+    "metres": 241767,
+    "grams": 11280879,
+    "used_bp": 8310,
+    "emission": "zero",
     "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 50,
-    "base": 50,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794977170,
-    "metres": 388807,
-    "grams": 15956146,
-    "used_bp": 7384,
-    "emission": "standard",
-    "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 150,
@@ -3194,61 +3069,14 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1794344529,
-    "metres": 283133,
-    "grams": 34634683,
-    "used_bp": 6438,
-    "emission": "unknown",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 33,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794616382,
-    "metres": 11333,
-    "grams": 21244687,
-    "used_bp": 4754,
+    "t": 1795166239,
+    "metres": 398932,
+    "grams": 17390190,
+    "used_bp": 3608,
     "emission": "standard",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 33,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1795326753,
-    "metres": 36694,
-    "grams": 39544237,
-    "used_bp": 1287,
-    "emission": "high",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 50,
@@ -3261,13 +3089,34 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1794464952,
-    "metres": 214046,
-    "grams": 15935509,
-    "used_bp": 8575,
+    "t": 1795127560,
+    "metres": 193679,
+    "grams": 43330934,
+    "used_bp": 1717,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795314935,
+    "metres": 270583,
+    "grams": 26370147,
+    "used_bp": 9071,
     "emission": "high",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 45,
@@ -3285,61 +3134,14 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1794687635,
-    "metres": 48117,
-    "grams": 37672927,
-    "used_bp": 5130,
-    "emission": "standard",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 45,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1795044737,
-    "metres": 17519,
-    "grams": 35773988,
-    "used_bp": 5849,
-    "emission": "unknown",
-    "discount_bp": 1000,
-    "exempt": false
-   },
-   "out": {
-    "price": 45,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      9000
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794726811,
-    "metres": 168157,
-    "grams": 7062705,
-    "used_bp": 9456,
-    "emission": "standard",
+    "t": 1794846296,
+    "metres": 152146,
+    "grams": 19441168,
+    "used_bp": 7021,
+    "emission": "high",
     "discount_bp": 10000,
-    "exempt": false
+    "exempt": false,
+    "trailer": true
    },
    "out": {
     "price": 0,
@@ -3348,6 +3150,101 @@
      [
       "discount",
       0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794347234,
+    "metres": 196903,
+    "grams": 12931943,
+    "used_bp": 3234,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794824852,
+    "metres": 65677,
+    "grams": 9687556,
+    "used_bp": 2908,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794831466,
+    "metres": 87920,
+    "grams": 14167043,
+    "used_bp": 6737,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794399795,
+    "metres": 136102,
+    "grams": 21524140,
+    "used_bp": 1724,
+    "emission": "unknown",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 135,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      9000
      ]
     ],
     "exempt": false
@@ -3363,7 +3260,8 @@
     "used_bp": 5990,
     "emission": "low",
     "discount_bp": 10000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 0,
@@ -3381,98 +3279,18 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1794885926,
-    "metres": 389652,
-    "grams": 22270376,
-    "used_bp": 9123,
-    "emission": "high",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794834607,
-    "metres": 340698,
-    "grams": 12071712,
-    "used_bp": 300,
-    "emission": "low",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1795091702,
-    "metres": 92223,
-    "grams": 25040500,
-    "used_bp": 7400,
-    "emission": "high",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1795145326,
-    "metres": 212458,
-    "grams": 25239287,
-    "used_bp": 6829,
-    "emission": "unknown",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794758379,
-    "metres": 216090,
-    "grams": 10437829,
-    "used_bp": 1264,
-    "emission": "zero",
+    "t": 1795350238,
+    "metres": 204188,
+    "grams": 12964896,
+    "used_bp": 9965,
+    "emission": "standard",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
-    "price": 45,
-    "base": 50,
+    "price": 135,
+    "base": 150,
     "factors": [
      [
       "discount",
@@ -3485,14 +3303,40 @@
   {
    "plan": "T2",
    "x": {
-    "cls": "car",
-    "t": 1794939178,
-    "metres": 54637,
-    "grams": 3754095,
-    "used_bp": 6609,
+    "cls": "motorbike",
+    "t": 1794220809,
+    "metres": 85287,
+    "grams": 4012547,
+    "used_bp": 6489,
     "emission": "high",
     "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
     "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795129626,
+    "metres": 357434,
+    "grams": 30645032,
+    "used_bp": 9055,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 0,
@@ -3510,18 +3354,69 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1794958102,
-    "metres": 138487,
-    "grams": 40453604,
-    "used_bp": 4283,
-    "emission": "zero",
-    "discount_bp": 0,
-    "exempt": false
+    "t": 1795056525,
+    "metres": 313342,
+    "grams": 7503151,
+    "used_bp": 2231,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
    },
    "out": {
-    "price": 150,
+    "price": 135,
     "base": 150,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794885787,
+    "metres": 309415,
+    "grams": 24527042,
+    "used_bp": 4626,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
     "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795325529,
+    "metres": 184876,
+    "grams": 24822487,
+    "used_bp": 4327,
+    "emission": "unknown",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
     "exempt": false
    }
   },
@@ -3535,7 +3430,8 @@
     "used_bp": 9665,
     "emission": "standard",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 50,
@@ -3554,7 +3450,8 @@
     "used_bp": 8326,
     "emission": "high",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 50,
@@ -3567,13 +3464,124 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1795108810,
-    "metres": 380483,
-    "grams": 39033929,
-    "used_bp": 5927,
+    "t": 1794941144,
+    "metres": 1545,
+    "grams": 10451402,
+    "used_bp": 4637,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794975384,
+    "metres": 45647,
+    "grams": 23658002,
+    "used_bp": 9526,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": true,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
+    "exempt": true
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794611802,
+    "metres": 293475,
+    "grams": 11833492,
+    "used_bp": 2837,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795118416,
+    "metres": 357648,
+    "grams": 2050585,
+    "used_bp": 5960,
     "emission": "zero",
     "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
     "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795188337,
+    "metres": 120151,
+    "grams": 40119848,
+    "used_bp": 5626,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795142296,
+    "metres": 371153,
+    "grams": 5770861,
+    "used_bp": 8038,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": true
    },
    "out": {
     "price": 150,
@@ -3586,13 +3594,94 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1794253556,
-    "metres": 320732,
-    "grams": 22355928,
-    "used_bp": 4403,
-    "emission": "low",
-    "discount_bp": 3333,
+    "t": 1794944663,
+    "metres": 392098,
+    "grams": 19078927,
+    "used_bp": 329,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
     "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794792926,
+    "metres": 89093,
+    "grams": 40611864,
+    "used_bp": 7469,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795367034,
+    "metres": 60573,
+    "grams": 25312215,
+    "used_bp": 559,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795232339,
+    "metres": 95989,
+    "grams": 39963012,
+    "used_bp": 8501,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794711117,
+    "metres": 38024,
+    "grams": 15347859,
+    "used_bp": 9547,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 100,
@@ -3610,51 +3699,14 @@
    "plan": "T2",
    "x": {
     "cls": "car",
-    "t": 1795145207,
-    "metres": 282734,
-    "grams": 2631713,
-    "used_bp": 9651,
-    "emission": "standard",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 150,
-    "base": 150,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1795356300,
-    "metres": 92449,
-    "grams": 11624355,
-    "used_bp": 5898,
-    "emission": "unknown",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 50,
-    "base": 50,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794246480,
-    "metres": 190749,
-    "grams": 5962986,
-    "used_bp": 1944,
-    "emission": "unknown",
+    "t": 1795191484,
+    "metres": 28185,
+    "grams": 2537008,
+    "used_bp": 5329,
+    "emission": "low",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 135,
@@ -3672,128 +3724,39 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1795188337,
-    "metres": 120151,
-    "grams": 40119848,
-    "used_bp": 5626,
-    "emission": "standard",
-    "discount_bp": 3333,
-    "exempt": false
-   },
-   "out": {
-    "price": 33,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      6667
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1794851443,
-    "metres": 239974,
-    "grams": 5770861,
-    "used_bp": 8038,
-    "emission": "zero",
-    "discount_bp": 0,
-    "exempt": false
-   },
-   "out": {
-    "price": 50,
-    "base": 50,
-    "factors": [],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "motorbike",
-    "t": 1795211339,
-    "metres": 388399,
-    "grams": 24392444,
-    "used_bp": 4657,
-    "emission": "zero",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 50,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1795147342,
-    "metres": 291843,
-    "grams": 2730604,
-    "used_bp": 4769,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 150,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794857848,
-    "metres": 766,
-    "grams": 26683641,
-    "used_bp": 4349,
-    "emission": "low",
-    "discount_bp": 10000,
-    "exempt": false
-   },
-   "out": {
-    "price": 0,
-    "base": 150,
-    "factors": [
-     [
-      "discount",
-      0
-     ]
-    ],
-    "exempt": false
-   }
-  },
-  {
-   "plan": "T2",
-   "x": {
-    "cls": "car",
-    "t": 1794254048,
-    "metres": 303290,
-    "grams": 10849505,
-    "used_bp": 7699,
+    "t": 1794350870,
+    "metres": 260551,
+    "grams": 13750879,
+    "used_bp": 4283,
     "emission": "unknown",
-    "discount_bp": 0,
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
     "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795301873,
+    "metres": 348853,
+    "grams": 40516881,
+    "used_bp": 2878,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 150,
@@ -3806,13 +3769,14 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1795270603,
-    "metres": 170339,
-    "grams": 13514768,
-    "used_bp": 9699,
-    "emission": "standard",
+    "t": 1794346721,
+    "metres": 392372,
+    "grams": 4369125,
+    "used_bp": 3487,
+    "emission": "low",
     "discount_bp": 1000,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 45,
@@ -3830,19 +3794,1332 @@
    "plan": "T2",
    "x": {
     "cls": "motorbike",
-    "t": 1794662020,
-    "metres": 305524,
-    "grams": 18567194,
-    "used_bp": 7214,
-    "emission": "standard",
+    "t": 1795231850,
+    "metres": 164750,
+    "grams": 37637842,
+    "used_bp": 4320,
+    "emission": "unknown",
     "discount_bp": 0,
-    "exempt": false
+    "exempt": false,
+    "trailer": false
    },
    "out": {
     "price": 50,
     "base": 50,
     "factors": [],
     "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794410514,
+    "metres": 325838,
+    "grams": 10958656,
+    "used_bp": 9330,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795374789,
+    "metres": 252892,
+    "grams": 42342518,
+    "used_bp": 507,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794302875,
+    "metres": 301313,
+    "grams": 29439994,
+    "used_bp": 1702,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794183716,
+    "metres": 170588,
+    "grams": 11538482,
+    "used_bp": 2612,
+    "emission": "unknown",
+    "discount_bp": 10000,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794960811,
+    "metres": 52458,
+    "grams": 38488928,
+    "used_bp": 9772,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795081386,
+    "metres": 224752,
+    "grams": 6116660,
+    "used_bp": 1926,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 100,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794827349,
+    "metres": 393691,
+    "grams": 14004514,
+    "used_bp": 6922,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false,
+    "trailer": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794645546,
+    "metres": 49578,
+    "grams": 8125355,
+    "used_bp": 1178,
+    "emission": "unknown",
+    "discount_bp": 1000,
+    "exempt": false,
+    "trailer": true
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  }
+ ],
+ "sorts": [
+  {
+   "camera": null,
+   "sensor": null,
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_unsure"
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 2,
+    "height_mm": 700,
+    "length_mm": 2100,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "motorbike",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 2,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "car",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 3,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "car",
+    "trailer": true,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1299,
+    "length_mm": 5301,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "van",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1300,
+    "length_mm": 9000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "truck_2",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 3,
+    "height_mm": 1500,
+    "length_mm": 12000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "truck_3",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 5,
+    "height_mm": 1600,
+    "length_mm": 16500,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": "truck_5",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 7,
+    "height_mm": 1600,
+    "length_mm": 22000,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": "truck_5",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": null,
+   "sensor": {
+    "axles": 1,
+    "height_mm": 800,
+    "length_mm": 4000,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_unsure"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": null,
+   "out": {
+    "cls": "car",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 700,
+    "length_mm": 2100,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "car",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "car",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "car",
+    "trailer": true,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1299,
+    "length_mm": 5301,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "car",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1300,
+    "length_mm": 9000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 1500,
+    "length_mm": 12000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 5,
+    "height_mm": 1600,
+    "length_mm": 16500,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 7,
+    "height_mm": 1600,
+    "length_mm": 22000,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 95
+   },
+   "sensor": {
+    "axles": 1,
+    "height_mm": 800,
+    "length_mm": 4000,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "car",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": null,
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_unsure"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 700,
+    "length_mm": 2100,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "motorbike",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "car",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "car",
+    "trailer": true,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1299,
+    "length_mm": 5301,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "van",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1300,
+    "length_mm": 9000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_unsure"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 1500,
+    "length_mm": 12000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_unsure"
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 5,
+    "height_mm": 1600,
+    "length_mm": 16500,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": "truck_5",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 7,
+    "height_mm": 1600,
+    "length_mm": 22000,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": "truck_5",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "car",
+    "sure": 89
+   },
+   "sensor": {
+    "axles": 1,
+    "height_mm": 800,
+    "length_mm": 4000,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_unsure"
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": null,
+   "out": {
+    "cls": "van",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 700,
+    "length_mm": 2100,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "van",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "van",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "van",
+    "trailer": true,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1299,
+    "length_mm": 5301,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "van",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1300,
+    "length_mm": 9000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 1500,
+    "length_mm": 12000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 5,
+    "height_mm": 1600,
+    "length_mm": 16500,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 7,
+    "height_mm": 1600,
+    "length_mm": 22000,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "van",
+    "sure": 90
+   },
+   "sensor": {
+    "axles": 1,
+    "height_mm": 800,
+    "length_mm": 4000,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "van",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": null,
+   "out": {
+    "cls": "bus",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 700,
+    "length_mm": 2100,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1299,
+    "length_mm": 5301,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1300,
+    "length_mm": 9000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "bus",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 1500,
+    "length_mm": 12000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "bus",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 5,
+    "height_mm": 1600,
+    "length_mm": 16500,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 7,
+    "height_mm": 1600,
+    "length_mm": 22000,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bus",
+    "sure": 99
+   },
+   "sensor": {
+    "axles": 1,
+    "height_mm": 800,
+    "length_mm": 4000,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "bus",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": null,
+   "out": {
+    "cls": "truck_3",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 700,
+    "length_mm": 2100,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1299,
+    "length_mm": 5301,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1300,
+    "length_mm": 9000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "truck_2",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 1500,
+    "length_mm": 12000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "truck_3",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 5,
+    "height_mm": 1600,
+    "length_mm": 16500,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": "truck_5",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 7,
+    "height_mm": 1600,
+    "length_mm": 22000,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": "truck_5",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "truck_3",
+    "sure": 97
+   },
+   "sensor": {
+    "axles": 1,
+    "height_mm": 800,
+    "length_mm": 4000,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "truck_3",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": null,
+   "out": {
+    "cls": "bicycle",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 700,
+    "length_mm": 2100,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "bicycle",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "bicycle",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 800,
+    "length_mm": 4400,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "bicycle",
+    "trailer": true,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1299,
+    "length_mm": 5301,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": "bicycle",
+    "trailer": false,
+    "why": null
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 2,
+    "height_mm": 1300,
+    "length_mm": 9000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 3,
+    "height_mm": 1500,
+    "length_mm": 12000,
+    "trailer_axles": 0
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 5,
+    "height_mm": 1600,
+    "length_mm": 16500,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 7,
+    "height_mm": 1600,
+    "length_mm": 22000,
+    "trailer_axles": 3
+   },
+   "out": {
+    "cls": null,
+    "trailer": false,
+    "why": "class_differs"
+   }
+  },
+  {
+   "camera": {
+    "cls": "bicycle",
+    "sure": 93
+   },
+   "sensor": {
+    "axles": 1,
+    "height_mm": 800,
+    "length_mm": 4000,
+    "trailer_axles": 1
+   },
+   "out": {
+    "cls": "bicycle",
+    "trailer": false,
+    "why": null
    }
   }
  ],
@@ -7690,7 +8967,8 @@
   "id": "gp7",
   "start": 1794182400,
   "end": 1794268800,
-  "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e677"
+  "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e677",
+  "short": "52808878"
  },
  "reads": [
   {

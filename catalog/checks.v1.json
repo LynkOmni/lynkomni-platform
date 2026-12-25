@@ -20,7 +20,8 @@
  },
  "record": {
   "id": "LOVER",
-  "note": "A check that needs a record keeps it as a verification record (LOVER-, core/ids.py VER); a check inside another service keeps that service's own record"
+  "note": "A check that needs a record keeps it as a verification record (LOVER-, core/ids.py VER); a check inside another service keeps that service's own record",
+  "kept": "records_months of the plan, or longer where a country's reviewed rule says so"
  },
  "groups": [
   "people",
@@ -599,21 +600,255 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "services/partner_watch.py PartnerWatch.check"
-  }
- ],
- "planned": [
+  },
   {
    "id": "document.code",
+   "service": "lynkcheck",
    "group": "documents",
-   "what": "A check code and QR on every document LynkOmni issues, checked online and offline",
-   "build_section": "7"
+   "what": "A check code on a document LynkOmni issues or on any file a business seals: real or not, who issued it, when, and whether it was changed, replaced or cancelled",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "real": "passed",
+    "altered": "not_passed",
+    "replaced": "not_passed",
+    "cancelled": "not_passed",
+    "expired": "not_passed",
+    "not_real": "not_passed",
+    "not_found": "not_passed",
+    "needs_internet": "waiting"
+   },
+   "billed": "codes_per_month",
+   "status": "built",
+   "code": "services/check_codes.py CheckCodes, core/checkcodes.py"
   },
   {
    "id": "ticket.used_once",
+   "service": "lynkcheck",
    "group": "tickets",
-   "what": "Tickets and passes used once across LynkBooking, LynkBet, LynkGate and LynkMarket hand-over codes",
-   "build_section": "7"
+   "what": "A ticket or pass is used once: a second use says where and when it was first used",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "first_use": "passed",
+    "used": "not_passed",
+    "wrong_place": "not_passed",
+    "wrong_day": "not_passed",
+    "cancelled": "not_passed",
+    "not_real": "not_passed",
+    "not_found": "not_passed",
+    "needs_internet": "waiting"
+   },
+   "billed": "codes_per_month",
+   "status": "built",
+   "code": "services/check_codes.py CheckCodes, core/checkcodes.py"
   },
+  {
+   "id": "thing.label",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "A label on one item of a product: genuine, the maker, the batch, the last day and any recall; an item scanned far too often is looked at by a person",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "genuine": "passed",
+    "scanned_too_often": "please_check",
+    "recalled": "not_passed",
+    "expired": "not_passed",
+    "not_real": "not_passed",
+    "not_found": "not_passed",
+    "needs_internet": "waiting"
+   },
+   "billed": "codes_per_month",
+   "status": "built",
+   "code": "services/check_codes.py CheckCodes, core/checkcodes.py"
+  },
+  {
+   "id": "child.pick_up",
+   "service": "lynkcheck",
+   "group": "people",
+   "what": "A child leaves with someone the parent named and who was checked; anyone else waits while staff ask a parent",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "named": "passed",
+    "ask_parent": "please_check"
+   },
+   "billed": "cases_per_month",
+   "status": "built",
+   "code": "services/check_papers.py CheckPapers.may_take"
+  },
+  {
+   "id": "thing.inspection",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "An inspection of equipment, a vehicle, premises, food safety, a pump or a scale",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "passed": "passed",
+    "not_passed": "not_passed",
+    "overdue": "not_passed",
+    "waiting": "waiting"
+   },
+   "billed": "cases_per_month",
+   "status": "built",
+   "code": "services/check_papers.py CheckPapers.item_state"
+  },
+  {
+   "id": "helper.permission",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "Before a software helper acts: whose it is, what it may do, until when and how many times a day",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "allowed": "passed",
+    "unknown": "not_passed",
+    "stopped": "not_passed",
+    "ended": "not_passed",
+    "not_allowed": "not_passed",
+    "over_limit": "not_passed"
+   },
+   "billed": "helper_proofs",
+   "status": "built",
+   "code": "services/check_watch.py CheckWatch.helper_may"
+  },
+  {
+   "id": "school.fetch",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "Whether a person may take a learner home: named by a guardian and not kept away, answered with yes or no only",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "named": "passed",
+    "not_named": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skFetchCheck"
+  },
+  {
+   "id": "school.roll_call",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "An emergency roll call at a school: everyone seen, still looking, or ended with someone nobody saw",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "all_found": "passed",
+    "looking": "waiting",
+    "ended_missing": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skRollCheck"
+  },
+  {
+   "id": "school.meal",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "A school meal against what a learner must not eat",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "fine": "passed",
+    "must_not_eat": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skMealCheck"
+  },
+  {
+   "id": "booking.business",
+   "service": "lynkbooking",
+   "group": "businesses",
+   "what": "A business shown to people who book is verified; one that is not, or whose check has not ended, never shows in the search",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "refused": "not_passed",
+    "look": "please_check",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts LiveFind.find"
+  },
+  {
+   "id": "booking.ticket",
+   "service": "lynkbooking",
+   "group": "tickets",
+   "what": "A booking's ticket at the door: real, for this place, this time and not used yet, or Not valid here",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "ok": "passed",
+    "used": "not_passed",
+    "early": "not_passed",
+    "over": "not_passed",
+    "elsewhere": "not_passed",
+    "not_valid": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/booklive.ts LiveBooking door answers"
+  },
+  {
+   "id": "booking.message",
+   "service": "lynkbooking",
+   "group": "things",
+   "what": "A message about a booking checked on the person's own device: no warning sign found, or a person should look because it asks for money, a card or a code, or leads outside LynkOmni",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "no_sign": "passed",
+    "signs": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts bfMessage"
+  }
+ ],
+ "planned": [
   {
    "id": "business.registry",
    "group": "businesses",
@@ -627,16 +862,16 @@
    "build_section": "8B"
   },
   {
-   "id": "thing.label",
-   "group": "things",
-   "what": "Genuine-product labels, vehicles, property and inspections",
-   "build_section": "7"
-  },
-  {
    "id": "helper.proof",
    "group": "things",
    "what": "A software helper's proof of who it acts for, what it may do, its limits and its end date",
    "build_section": "11"
+  },
+  {
+   "id": "thing.register",
+   "group": "things",
+   "what": "Vehicles, property and professional licences through official registers and partners",
+   "build_section": "7B"
   }
  ],
  "emulators": {
@@ -730,5 +965,644 @@
    "topic": "fraud",
    "unfreeze_needs": "fresh_check"
   }
+ },
+ "codes": {
+  "rule": "A code is signed when it is issued, so any device can check it with no internet. It says who issued it, when and the figures on the paper; a cancelled or replaced one is caught as soon as the device has heard of it, and a check made offline says how old its news is. A person's name is never in a code or on the page: whoever holds the paper types the name on it and is told whether it matches. Opening a check page is always free. A code signed with a key the device has not heard of yet is never called false: it needs the internet.",
+  "shape": {
+   "groups": 3,
+   "length": 4
+  },
+  "page": "https://lynkomni.com/verify",
+  "news_days": 7,
+  "documents": [
+   "receipt",
+   "invoice",
+   "quote",
+   "credit_note",
+   "statement",
+   "payslip",
+   "certificate",
+   "result",
+   "lease",
+   "contract",
+   "proof_of_exchange",
+   "proof_of_attendance",
+   "file"
+  ],
+  "own_documents": "Codes on documents LynkOmni itself issues are inside the issuing service's own plan; sealed files, badges and product labels count against codes_per_month",
+  "facts": [
+   "number",
+   "total",
+   "currency",
+   "day",
+   "until",
+   "title",
+   "batch",
+   "serial",
+   "seat",
+   "zone"
+  ],
+  "most_facts": 8,
+  "ticket": {
+   "rule": "First use wins. When two sites were offline, the earlier use stands and the later one is told as a clash; nobody is accused."
+  },
+  "label": {
+   "most_scans": 30,
+   "places_least": 5,
+   "rule": "One item is looked at by a person when it was scanned more than most_scans times from at least places_least different devices; it is never a verdict and buyers keep being told what the label says"
+  },
+  "reasons": [
+   "corrected",
+   "lost",
+   "wrong",
+   "withdrawn",
+   "recalled",
+   "other"
+  ]
+ },
+ "cases": {
+  "rule": "A business asks and says why; the person sees who asks, what is checked, who sees it and for how long, and agrees; nothing starts before. Each step answers passed, not passed or please check. A doubtful one goes to a person who did not ask for it, a sensitive one to two different people, never to LynkAssist or an automation. A check already passed is used again only with the person's yes each time and costs nothing. The person can stop, withdraw and dispute.",
+  "steps": [
+   {
+    "id": "email_code",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "phone_code",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "identity",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 24,
+    "partner": "check_identity",
+    "sensitive": false,
+    "service": "check_identity"
+   },
+   {
+    "id": "over_age",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 24,
+    "partner": "check_identity",
+    "says": "yes_or_no",
+    "service": "check_identity"
+   },
+   {
+    "id": "address",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_identity",
+    "service": "check_identity"
+   },
+   {
+    "id": "right_to_work",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "six_background_checks",
+    "sensitive": true,
+    "service": "hr_checks"
+   },
+   {
+    "id": "qualification",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 60,
+    "partner": "six_background_checks",
+    "service": "hr_checks"
+   },
+   {
+    "id": "reference",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "background",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "six_background_checks",
+    "sensitive": true,
+    "law": true,
+    "service": "hr_checks"
+   },
+   {
+    "id": "child_clearance",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "six_background_checks",
+    "sensitive": true,
+    "law": true,
+    "service": "hr_checks"
+   },
+   {
+    "id": "vouched",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null,
+    "law": true
+   },
+   {
+    "id": "registry",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_registry",
+    "service": "check_registry"
+   },
+   {
+    "id": "owners",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_registry",
+    "sensitive": true,
+    "service": "check_registry"
+   },
+   {
+    "id": "licence",
+    "subject": "business",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "insurance",
+    "subject": "business",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "tax_number",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_registry",
+    "service": "check_registry"
+   },
+   {
+    "id": "bank_account",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_bank_account",
+    "service": "check_bank_account"
+   },
+   {
+    "id": "screening",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 3,
+    "partner": "supplier_screening",
+    "sensitive": true,
+    "service": "supplier_screening"
+   }
+  ],
+  "templates": {
+   "new_staff": [
+    "identity",
+    "right_to_work",
+    "reference"
+   ],
+   "new_rider": [
+    "identity",
+    "licence",
+    "insurance"
+   ],
+   "new_tenant": [
+    "identity",
+    "address",
+    "reference"
+   ],
+   "new_supplier": [
+    "registry",
+    "owners",
+    "tax_number",
+    "bank_account",
+    "screening"
+   ],
+   "new_seller": [
+    "identity",
+    "registry"
+   ],
+   "school_staff": [
+    "identity",
+    "qualification",
+    "child_clearance"
+   ],
+   "event_entry": [
+    "identity"
+   ],
+   "customer": [
+    "identity",
+    "address"
+   ]
+  },
+  "states": {
+   "asked": [
+    "running",
+    "refused",
+    "stopped",
+    "closed"
+   ],
+   "running": [
+    "review",
+    "passed",
+    "not_passed",
+    "withdrawn",
+    "stopped",
+    "closed"
+   ],
+   "review": [
+    "passed",
+    "not_passed",
+    "withdrawn",
+    "stopped"
+   ],
+   "passed": [
+    "withdrawn",
+    "review"
+   ],
+   "not_passed": [
+    "withdrawn",
+    "review"
+   ],
+   "refused": [],
+   "stopped": [],
+   "withdrawn": [],
+   "closed": []
+  },
+  "roles": {
+   "ask": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "decide": [
+    "owner",
+    "manager",
+    "reviewer"
+   ],
+   "see": [
+    "owner",
+    "manager",
+    "reviewer",
+    "auditor"
+   ],
+   "set": [
+    "owner",
+    "manager"
+   ]
+  },
+  "review": {
+   "answer_hours": 24,
+   "reasons": [
+    "matches",
+    "paper_clear",
+    "explained",
+    "does_not_match",
+    "paper_unclear",
+    "paper_expired",
+    "not_this_person",
+    "law_forbids",
+    "other"
+   ],
+   "sensitive_people": 2,
+   "dispute_hours": 72,
+   "up": [
+    "reviewer",
+    "manager",
+    "owner"
+   ]
+  },
+  "picture_days": 30,
+  "inactive_days": 30,
+  "notice_days": 7,
+  "levels": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "signs": [
+   "recent_sim_change",
+   "shared_device",
+   "shared_number",
+   "shared_face",
+   "many_tries"
+  ],
+  "level_rule": "No sign is low, one is medium, two or more are high. A flow may ask more steps at a higher level; a level never passes or fails anyone.",
+  "control": {
+   "least_bp": 2500,
+   "rule": "Everyone who holds at least 25% through all the layers together, or more than half at every step, is found; shares are exact fractions."
+  },
+  "pattern": {
+   "least": 3,
+   "rule": "Cases of one business that share a device, number or face are shown together from this many; never between businesses, never an automatic refusal."
+  },
+  "fee": {
+   "share": "check_partner_share_bps",
+   "rule": "The partner's price and LynkOmni's share are shown and agreed before the step, paid by whoever the business set, and taken only when the partner did the check. LynkOmni pays nothing. Above the business's cap a paid step waits for an owner or manager who did not ask."
+  },
+  "fix": {
+   "rule": "A person whose check did not pass is told which step, why in plain words and what to do next. A sensitive step never says what a partner found: the person asks the partner for the record and may dispute it.",
+   "steps": {
+    "email_code": "new_code",
+    "phone_code": "new_code",
+    "identity": "clear_paper",
+    "over_age": "clear_paper",
+    "address": "recent_paper",
+    "right_to_work": "ask_record",
+    "qualification": "ask_school",
+    "reference": "other_reference",
+    "background": "ask_record",
+    "child_clearance": "ask_record",
+    "vouched": "other_voucher",
+    "registry": "registry_name",
+    "owners": "ask_record",
+    "licence": "recent_paper",
+    "insurance": "recent_paper",
+    "tax_number": "registry_name",
+    "bank_account": "own_account",
+    "screening": "ask_record"
+   }
+  },
+  "quiet_days": {
+   "least": 7,
+   "most": 180,
+   "rule": "A business may set after how many quiet days a check is closed; without it the usual time counts. The person and the asker are told first."
+  }
+ },
+ "papers": {
+  "rule": "A paper counts from the day a person who is not its holder accepted it until the day it ends. The mark goes on that very day, for that holder only, and comes back when a new paper is accepted. Only the paper's digest, its kind and its days are kept here; the file stays in LynkFiles.",
+  "kinds": [
+   "driving_licence",
+   "insurance",
+   "vehicle_papers",
+   "permit",
+   "work_permit",
+   "child_clearance",
+   "professional_licence",
+   "food_hygiene",
+   "tax_paper",
+   "other"
+  ],
+  "remind_days": [
+   30,
+   14,
+   7,
+   1
+  ],
+  "refuse": [
+   "unclear",
+   "expired",
+   "wrong_paper",
+   "not_theirs",
+   "other"
+  ]
+ },
+ "badges": {
+  "rule": "A badge shows a code that changes, so a picture of it is worth nothing after a minute. Anyone can ask whether this person works here today and gets yes or no, never more. It stops at once when the person leaves, their role changes or a paper they need ends.",
+  "change_seconds": 30,
+  "late_steps": 1,
+  "length": 6,
+  "kinds": [
+   "staff",
+   "rider",
+   "agent",
+   "guard",
+   "inspector",
+   "press"
+  ]
+ },
+ "access": {
+  "rule": "Every quarter each manager says who still needs each access. No answer pauses it with a notice, never deletes it, and a person restores it. Nobody confirms their own access.",
+  "answer_days": 14
+ },
+ "inspections": {
+  "rule": "An inspector who does not run the item answers every line, adds a picture where the line asks for it and signs. One line that is not right means not passed until it is looked at again. On the day it is due and not done, the item says Inspection overdue.",
+  "kinds": [
+   "equipment",
+   "vehicle",
+   "premises",
+   "food_safety",
+   "pump",
+   "scale",
+   "fire_safety",
+   "other"
+  ],
+  "remind_days": [
+   14,
+   3
+  ]
+ },
+ "pick_up": {
+  "rule": "A child leaves only with someone the parent named and who was checked. Anyone else waits while staff ask a parent; it is never an accusation, and nothing about the child is in an event."
+ },
+ "sealed": {
+  "rule": "A bid is locked on the bidder's own device and the key is in three parts: two of the named openers and LynkOmni, which gives its part only after closing time. Every bidder gets a signed receipt when the bid arrives. At the opening the whole list and the key are shown, so every bidder can check that no bid was added, changed, lost or opened early.",
+  "openers_least": 2
+ },
+ "draws": {
+  "rule": "Before entries close, the draw's secret is fixed by its digest. After they close, the secret, the entries and the witnesses' own words decide the order together, and anyone can work it out again. Nobody, LynkOmni included, can choose who wins.",
+  "witness_least": 1
+ },
+ "watch": {
+  "rule": "A re-check is prepared on the business's schedule, when owners or a registry entry change, after a serious report and once a year for everyone watched. A person of the business starts it and each person gives their own yes again. A registry change is only the registry partner's word and decides nothing.",
+  "every_months": [
+   3,
+   6,
+   12,
+   24
+  ],
+  "month_days": 30,
+  "reasons": [
+   "schedule",
+   "registry_change",
+   "serious_report",
+   "yearly"
+  ],
+  "chase_days": [
+   7,
+   14
+  ],
+  "registry": [
+   "struck_off",
+   "new_director",
+   "owners_changed",
+   "licence_ended",
+   "name_changed"
+  ],
+  "details": {
+   "identity_paper": [
+    "identity",
+    "over_age"
+   ],
+   "address": [
+    "address"
+   ],
+   "name": [
+    "identity"
+   ]
+  },
+  "next": {
+   "badge": [
+    "kind"
+   ],
+   "group": [
+    "group"
+   ],
+   "access": [
+    "what",
+    "manager"
+   ],
+   "door": [
+    "door",
+    "with"
+   ]
+  },
+  "helper": {
+   "may": [
+    "ask_check",
+    "read_result",
+    "issue_code",
+    "read_figures"
+   ],
+   "most_days": 365,
+   "rule": "A helper acts only for the business that named it, does only what was written down, until its day and up to its number a day. It never decides a check, never sees a paper or a picture and never changes a rule."
+  }
+ },
+ "plan_told_percent": [
+  80,
+  100
+ ],
+ "trust": {
+  "rule": "A business's trust page shows only checks that passed, are still good and that the business itself chose to show: what was checked and until when, never a number, a paper or a person. A check that ends leaves the page the same day by itself. The list of checked issuers names organisations that issue papers and results: each has passed the registered business check, and two people at LynkOmni looked at its proof that it issues what it says. Nothing here is a score or a promise of how a business will act, and not being on it says nothing bad.",
+  "may_show": [
+   "registry",
+   "licence",
+   "insurance",
+   "tax_number",
+   "bank_account"
+  ],
+  "never_show": {
+   "owners": "it names people",
+   "screening": "a watch list check is never shown to others"
+  },
+  "issuers": {
+   "kinds": [
+    "university",
+    "school",
+    "training_centre",
+    "exam_board",
+    "licensing_body",
+    "public_body",
+    "other"
+   ],
+   "needs": "registry",
+   "staff_yes": 2,
+   "refuse_reasons": [
+    "proof_unclear",
+    "not_an_issuer",
+    "asked_again_too_soon"
+   ]
+  },
+  "page": "shop.lynkomni.com/(username)/check",
+  "directory": "shop.lynkomni.com/explore/issuers"
+ },
+ "yes_no": {
+  "rule": "A business asks one question and gets a code; the person types it on My checks, sees who asks and what, and says yes or does not answer. The business learns only a yes, never a no, a name, a paper, a number or a date of birth, and nothing about who did not answer. The yes comes only from a check the person passed and that is still good. A code works once and for a few minutes, so a copy is useless.",
+  "minutes": 10,
+  "questions": {
+   "adult": "over_age",
+   "lives": "address",
+   "work": "right_to_work",
+   "qualified": "qualification",
+   "person": "identity"
+  },
+  "by_country": [
+   "lives",
+   "work"
+  ]
+ },
+ "helper": {
+  "rule": "LynkAssist explains a check to the person who decides it and drafts a flow, and never decides about a person: no advice to say yes or no, no score, no likeliness. It says what is clear, what is open and why, where to look for that kind of paper, that a sign often has an ordinary reason, and how many people must agree. It reads only results and signs, never a name, a paper or a picture. A drafted flow comes only from the fixed templates and what the person ticked, says why each step is there and is kept only when an owner or manager saves it.",
+  "why": [
+   "waiting",
+   "said_no",
+   "sensitive",
+   "unclear"
+  ],
+  "look": {
+   "email_code": "code",
+   "phone_code": "code",
+   "identity": "paper",
+   "over_age": "paper",
+   "address": "paper",
+   "right_to_work": "law",
+   "qualification": "paper",
+   "reference": "ask",
+   "background": "law",
+   "child_clearance": "law",
+   "vouched": "ask",
+   "registry": "list",
+   "owners": "list",
+   "licence": "paper",
+   "insurance": "paper",
+   "tax_number": "list",
+   "bank_account": "list",
+   "screening": "list"
+  },
+  "needs": {
+   "money": {
+    "steps": [
+     "reference"
+    ],
+    "high": [
+     "background"
+    ]
+   },
+   "children": {
+    "steps": [
+     "qualification",
+     "child_clearance"
+    ],
+    "high": []
+   },
+   "drives": {
+    "steps": [
+     "licence",
+     "insurance"
+    ],
+    "high": []
+   },
+   "homes": {
+    "steps": [
+     "address",
+     "reference"
+    ],
+    "high": [
+     "background"
+    ]
+   }
+  },
+  "needs_for": [
+   "new_staff",
+   "new_rider",
+   "school_staff"
+  ]
  }
 }

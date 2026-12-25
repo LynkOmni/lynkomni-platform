@@ -16,6 +16,8 @@
   "sfr_appeal_why": "変更すべき理由は何ですか？",
   "sfr_ask_online": "オンラインに戻ると送れます。",
   "sfr_attached": "報告するもの：{what}",
+  "sfr_call": "{number} に電話する",
+  "sfr_call_in": "{country}の緊急通報番号:",
   "sfr_check": "報告を確認する",
   "sfr_check_go": "表示",
   "sfr_check_hint": "お渡しした番号",
@@ -88,6 +90,7 @@
   "sfr_send": "報告を送る",
   "sfr_sent": "ありがとうございます。報告番号は {id} です。",
   "sfr_sent_next": "報告について問い合わせるために、この番号を保管してください。",
+  "sfr_stay": "安全に過ごすために",
   "sfr_text": "よろしければ詳しく教えてください",
   "sfr_text_hint": "ギフトカードで払うように言われました",
   "sfr_thing": "何を報告しますか？",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "メーカーから、このバッグは偽物だと連絡がありました。",
   "sfr_x_item": "革のバッグ",
   "sfr_x_restored": "レシートにより、バッグが本物だと分かりました。",
-  "title": "安全ページ",
-  "sfr_call": "{number} に電話する",
-  "sfr_call_in": "{country}の緊急通報番号:",
-  "sfr_stay": "安全に過ごすために"
+  "title": "安全ページ"
  }
 }

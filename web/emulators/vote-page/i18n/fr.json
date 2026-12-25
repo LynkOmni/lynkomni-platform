@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Page de vote",
+  "vp_chair": "Choisir la nouvelle présidence",
+  "vp_con": "Meilleur stand du marché",
+  "vp_motion": "Ouvrir le dimanche",
+  "vp_no": "Non",
+  "vp_order": "Quel projet en premier ?",
+  "vp_pet": "Un passage sûr près de l’école",
+  "vp_pet_text": "Chaque matin, des enfants traversent une route très fréquentée.",
+  "vp_r_against": "Le personnel a besoin d’un jour de repos.",
+  "vp_r_for": "Les familles sont libres ce jour-là.",
+  "vp_s1": "Plus de cours du soir",
+  "vp_s2": "Cotisation annuelle plus basse",
+  "vp_s3": "Une nouvelle aire de jeux",
+  "vp_yes": "Oui"
+ }
+}

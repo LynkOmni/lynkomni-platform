@@ -483,6 +483,30 @@
   },
   "flying": {
    "template": "list"
+  },
+  "storefront_public_page": {
+   "template": "settings"
+  },
+  "checks": {
+   "template": "list"
+  },
+  "own_apps": {
+   "template": "list"
+  },
+  "work_apps": {
+   "template": "settings"
+  },
+  "passes": {
+   "template": "settings"
+  },
+  "exchange": {
+   "template": "list"
+  },
+  "school": {
+   "template": "list"
+  },
+  "bookings": {
+   "template": "list"
   }
  },
  "places": {
@@ -534,7 +558,28 @@
   "health-clinic": "device",
   "health-pharmacy": "device",
   "health-laboratory": "device",
-  "health-my": "page"
+  "health-my": "page",
+  "vote-page": "page",
+  "gate-lane-booth": "device",
+  "gate-guard": "device",
+  "health-ward": "device",
+  "support-own": "page",
+  "health-cover": "device",
+  "health-community": "device",
+  "health-checkin": "device",
+  "health-board": "device",
+  "gate-pass": "page",
+  "exchange-phone": "page",
+  "gate-kiosk": "device",
+  "gate-desk": "device",
+  "gate-sign": "device",
+  "school-staff-phone": "device",
+  "school-family": "page",
+  "booking-front-desk": "device",
+  "booking-ticket-checker": "device",
+  "booking-check-in-kiosk": "device",
+  "booking-arrivals-board": "device",
+  "booking-page": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

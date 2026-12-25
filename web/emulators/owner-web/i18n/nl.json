@@ -12,7 +12,7 @@
   "au_escalate": "Niet goedgekeurd binnen {hours} uur? Het gaat naar de volgende persoon.",
   "au_limit": "Hoogstens {n} per dag",
   "au_owner": "Verantwoordelijk: {name}",
-  "au_paused": "Gepauzeerd: {name} liep vandaag veel vaker dan normaal. Hij blijft uit tot je hem weer aanzet.",
+  "au_paused": "Gepauzeerd: {name} liep vandaag veel vaker dan normaal. Hij blijft uit tot u hem weer aanzet.",
   "au_resume": "Weer aanzetten",
   "au_role_manager": "Manager",
   "au_role_owner": "Eigenaar",

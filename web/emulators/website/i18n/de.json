@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "874f5895c6e59dbb2fcce319585d1350cb343f06d6ac0c43e47763bff9de8ea8",
+ "source_sha256": "2ba7a913fcecbbfa45c3728b7b7e9117ec0a3de731b50f586202e29e55680037",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -340,6 +340,7 @@
   "ws_ck_map_areas": "Die Kartenbereiche, die Sie für die Zeit ohne Internet gespeichert haben",
   "ws_ck_map_mine": "Ihre eigenen Orte und Listen auf der Karte",
   "ws_ck_menu_pins": "Welche Einträge Sie in langen Menüs angeheftet haben",
+  "ws_ck_menu_recent": "Ob Menüs zeigen, was Sie zuletzt geöffnet haben",
   "ws_ck_menu_seen": "Ob Sie den Hinweis zu den Menüs von A bis Z und seine Punkte geschlossen haben",
   "ws_ck_names_brackets": "Ob einfache Wörter neben Produktnamen bleiben",
   "ws_ck_names_device": "Dieselbe Wahl, vom Inhaber für ein Gerät des Betriebs festgelegt",

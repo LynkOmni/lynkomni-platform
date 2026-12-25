@@ -105,6 +105,23 @@ class Skills(unittest.TestCase):
         s = self.a.do("d1", "u0", "owner", "crm_customer_summary", record=cust, team="t")["result"]
         self.assertEqual(s["invoices"], 1); self.assertGreater(s["owed_minor"], 0)
 
+    def test_a_product_card_shows_today_s_price_and_opens_its_own_page(self):
+        import os, uuid
+        from unittest import mock
+        from services.platform import Platform
+        with mock.patch.dict(os.environ, {"LYNK_MODE": "sandbox"}):
+            p = Platform(); m, other = str(uuid.uuid4()), str(uuid.uuid4())
+            for x, n in ((m, "Kivu Fresh"), (other, "Other")): p.business.create(x, n, "shop", "XX", "USD")
+            p.business.db.execute("update biz set username='kivu.fresh' where lynkoid=?", (m,))
+            item = p.market.put(m, "Basket", "pantry", 1500, ways=["pickup"]); conv = p.office_chat.open(m)
+            card = p.office_chat.card(m, conv, "product", item)
+            self.assertEqual((card["body"], card["actions"]), ({"name": "Basket", "price_minor": 1500, "currency": "USD", "can_order": True}, ["open_product"]))
+            self.assertEqual(p.office_chat.act(m, conv, "product", item, "open_product")["address"], "https://shop.lynkomni.com" + p.market.address(item))
+            p.market.put(m, "Basket", "pantry", 1200, ways=["pickup"], listing=item); self.assertEqual(p.office_chat.card(m, conv, "product", item)["body"]["price_minor"], 1200)
+            with self.assertRaises(ValueError): p.office_chat.card(other, p.office_chat.open(other), "product", item)
+            p.market.take_down(m, item)
+            with self.assertRaises(ValueError): p.office_chat.card(m, conv, "product", item)
+
 
 if __name__ == "__main__":
     unittest.main()

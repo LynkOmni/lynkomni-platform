@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Stemmeside",
+  "vp_chair": "Velg ny leder",
+  "vp_con": "Beste markedsbod",
+  "vp_motion": "Åpent på søndager",
+  "vp_no": "Nei",
+  "vp_order": "Hvilket prosjekt først?",
+  "vp_pet": "En trygg overgang ved skolen",
+  "vp_pet_text": "Barn krysser en trafikkert vei hver morgen.",
+  "vp_r_against": "De ansatte trenger en hviledag.",
+  "vp_r_for": "Familier har fri den dagen.",
+  "vp_s1": "Flere kveldskurs",
+  "vp_s2": "Lavere årsavgift",
+  "vp_s3": "En ny lekeplass",
+  "vp_yes": "Ja"
+ }
+}

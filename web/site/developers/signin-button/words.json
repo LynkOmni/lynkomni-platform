@@ -1,0 +1,206 @@
+{
+ "am": {
+  "words": "በLynkOmni ይቀጥሉ",
+  "dir": "ltr"
+ },
+ "ar": {
+  "words": "المتابعة باستخدام LynkOmni",
+  "dir": "rtl"
+ },
+ "be": {
+  "words": "Працягнуць з LynkOmni",
+  "dir": "ltr"
+ },
+ "bg": {
+  "words": "Продължете с LynkOmni",
+  "dir": "ltr"
+ },
+ "bn": {
+  "words": "LynkOmni দিয়ে চালিয়ে যান",
+  "dir": "ltr"
+ },
+ "bs": {
+  "words": "Nastavi s LynkOmni",
+  "dir": "ltr"
+ },
+ "ckb": {
+  "words": "بەردەوام بە لەگەڵ LynkOmni",
+  "dir": "rtl"
+ },
+ "de": {
+  "words": "Weiter mit LynkOmni",
+  "dir": "ltr"
+ },
+ "el": {
+  "words": "Συνέχεια με LynkOmni",
+  "dir": "ltr"
+ },
+ "en": {
+  "words": "Continue with LynkOmni",
+  "dir": "ltr"
+ },
+ "es": {
+  "words": "Continuar con LynkOmni",
+  "dir": "ltr"
+ },
+ "fa": {
+  "words": "ادامه با LynkOmni",
+  "dir": "rtl"
+ },
+ "fil": {
+  "words": "Magpatuloy gamit ang LynkOmni",
+  "dir": "ltr"
+ },
+ "fr": {
+  "words": "Continuer avec LynkOmni",
+  "dir": "ltr"
+ },
+ "ha": {
+  "words": "Ci gaba da LynkOmni",
+  "dir": "ltr"
+ },
+ "he": {
+  "words": "המשך עם LynkOmni",
+  "dir": "rtl"
+ },
+ "hi": {
+  "words": "LynkOmni के साथ जारी रखें",
+  "dir": "ltr"
+ },
+ "hr": {
+  "words": "Nastavi s LynkOmni",
+  "dir": "ltr"
+ },
+ "hu": {
+  "words": "Folytatás ezzel: LynkOmni",
+  "dir": "ltr"
+ },
+ "id": {
+  "words": "Lanjutkan dengan LynkOmni",
+  "dir": "ltr"
+ },
+ "it": {
+  "words": "Continua con LynkOmni",
+  "dir": "ltr"
+ },
+ "ja": {
+  "words": "LynkOmniで続ける",
+  "dir": "ltr"
+ },
+ "ko": {
+  "words": "LynkOmni(으)로 계속하기",
+  "dir": "ltr"
+ },
+ "ms": {
+  "words": "Teruskan dengan LynkOmni",
+  "dir": "ltr"
+ },
+ "nb": {
+  "words": "Fortsett med LynkOmni",
+  "dir": "ltr"
+ },
+ "nl": {
+  "words": "Doorgaan met LynkOmni",
+  "dir": "ltr"
+ },
+ "pl": {
+  "words": "Kontynuuj z LynkOmni",
+  "dir": "ltr"
+ },
+ "ps": {
+  "words": "د LynkOmni سره دوام ورکړئ",
+  "dir": "rtl"
+ },
+ "pt": {
+  "words": "Continuar com LynkOmni",
+  "dir": "ltr"
+ },
+ "qu": {
+  "words": "LynkOmni nisqawan qatiy",
+  "dir": "ltr"
+ },
+ "ro": {
+  "words": "Continuă cu LynkOmni",
+  "dir": "ltr"
+ },
+ "ru": {
+  "words": "Продолжить с LynkOmni",
+  "dir": "ltr"
+ },
+ "rw": {
+  "words": "Komeza ukoresheje LynkOmni",
+  "dir": "ltr"
+ },
+ "sd": {
+  "words": "LynkOmni سان جاري رکو",
+  "dir": "rtl"
+ },
+ "sm": {
+  "words": "Faʻaauau ma LynkOmni",
+  "dir": "ltr"
+ },
+ "sr": {
+  "words": "Настави са LynkOmni",
+  "dir": "ltr"
+ },
+ "sr-Latn": {
+  "words": "Nastavi sa LynkOmni",
+  "dir": "ltr"
+ },
+ "sv": {
+  "words": "Fortsätt med LynkOmni",
+  "dir": "ltr"
+ },
+ "sw": {
+  "words": "Endelea na LynkOmni",
+  "dir": "ltr"
+ },
+ "ta": {
+  "words": "LynkOmni மூலம் தொடரவும்",
+  "dir": "ltr"
+ },
+ "th": {
+  "words": "ดำเนินการต่อด้วย LynkOmni",
+  "dir": "ltr"
+ },
+ "tr": {
+  "words": "LynkOmni ile devam et",
+  "dir": "ltr"
+ },
+ "ug": {
+  "words": "LynkOmni بىلەن داۋاملاشتۇرۇش",
+  "dir": "rtl"
+ },
+ "uk": {
+  "words": "Продовжити з LynkOmni",
+  "dir": "ltr"
+ },
+ "ur": {
+  "words": "LynkOmni کے ساتھ جاری رکھیں",
+  "dir": "rtl"
+ },
+ "vi": {
+  "words": "Tiếp tục với LynkOmni",
+  "dir": "ltr"
+ },
+ "yi": {
+  "words": "פֿאָרזעצן מיט LynkOmni",
+  "dir": "rtl"
+ },
+ "yo": {
+  "words": "Tẹ̀síwájú pẹ̀lú LynkOmni",
+  "dir": "ltr"
+ },
+ "zh-Hans": {
+  "words": "使用LynkOmni继续",
+  "dir": "ltr"
+ },
+ "zh-Hant": {
+  "words": "使用LynkOmni繼續",
+  "dir": "ltr"
+ },
+ "zu": {
+  "words": "Qhubeka nge-LynkOmni",
+  "dir": "ltr"
+ }
+}

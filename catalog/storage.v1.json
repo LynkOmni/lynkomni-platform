@@ -363,6 +363,21 @@
    "status": "in_use"
   },
   {
+   "id": "menu_recent",
+   "place": "local_storage",
+   "key": "lynkomni.menu.recent.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/menuorder.ts",
+   "keep": "until_cleared",
+   "max_bytes": 8,
+   "cleared": "clear_my_settings",
+   "synced": true,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "saved_posts",
    "place": "local_storage",
    "key": "lynkomni.blog.saved.v1",

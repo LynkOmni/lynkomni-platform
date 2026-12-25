@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} is vandaag als afwezig genoteerd.",
+  "fam_absent_how": "Bel de school als dit niet klopt.",
+  "fam_agree": "Waar u mee instemde",
+  "fam_best": "Beste vak: {subject}",
+  "fam_down": "{subject} ging {share} omlaag",
+  "fam_eve": "De dag voor het examen",
+  "fam_fetch": "Wie {name} mag ophalen",
+  "fam_grow": "Meeste ruimte om te groeien: {subject}",
+  "fam_no_card": "Er is nog geen rapport om te bekijken.",
+  "fam_no_exams": "Er zijn geen examens gepland.",
+  "fam_no_place": "De school laat nooit zien waar een kind is.",
+  "fam_nothing": "Hier is niets te zien.",
+  "fam_pay_wait": "Wachten op de betaalprovider. Het telt zodra die bevestigt.",
+  "fam_plan": "Leerplan",
+  "fam_plan_note": "Een voorstel op basis van de examendagen en de cijfers tot nu toe. Verschuif de dagen zoals u wilt.",
+  "fam_rest": "Dagen zonder leren",
+  "fam_sample": "Voorbeeldgezin. Niets hier is echt.",
+  "fam_stop": "Intrekken",
+  "fam_title": "Mijn kinderen op school",
+  "fam_up": "{subject} ging {share} omhoog",
+  "fam_yes": "Ik ga akkoord"
+ }
+}

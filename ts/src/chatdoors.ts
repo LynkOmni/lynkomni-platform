@@ -138,7 +138,7 @@ export function cdSale(V: Devices, B: SharedBaskets, inv: LiveInvoices): (device
 /** An outside tool writes through LynkDev's own front door: its key, the business's consent, the pace and the repeat number are LynkDev's
  *  to judge, and only a new, accepted request puts one message into the chat. */
 export function cdTool(dev: LiveDev, deliver: (business: string, to: string, text: string) => string | null): (key: string, business: string, m: { id: string; to: string; text: string }) => CwRes & { again?: boolean } {
-  return (key, business, m) => { const r = dev.call(key, "chat:messages.write", business, "POST", { to: m.to, text: m.text }, m.id); if (r.status >= 400) return { ok: false, why: (r.body as { error: { code: string } }).error.code }; if (r.again) return { ok: true, again: true }; const id = deliver(business, m.to, m.text); return id ? { ok: true, id } : { ok: false, why: "person" }; };
+  return (key, business, m) => { const r = dev.call(key, "chat:messages.write", business, "POST", { conversation: m.to, text: m.text }, m.id); if (r.status >= 400) return { ok: false, why: (r.body as { error: { code: string } }).error.code }; if (r.again) return { ok: true, again: true }; const id = deliver(business, m.to, m.text); return id ? { ok: true, id } : { ok: false, why: "person" }; };
 }
 /** Answers written without internet that promised a piece: only an answer that was really sent takes it from LynkStock; a held one takes nothing. */
 export function cdPromises(desks: readonly { waiting: readonly { ref: string }[]; held: readonly { ref: string }[] }[], stock: DeStock, promised: readonly { answer: string; sku: string; quantity: number }[]): { kept: string[]; none: string[]; short: string[] } {

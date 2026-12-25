@@ -592,6 +592,26 @@ def mapping(stage):
     return {"plans": _r(plans), "api": _r(api), "month": _r(plans + api), "assumption": True}
 
 
+# ---- SUPPORT: LynkSupport as a business's own help desk (owner locked 2026-12-25) ----------------------------------------------
+# LynkSupport's plans per organisation ($0/$15/$49/$149) with extra helpers. Shown as its OWN stream, kept OUTSIDE the agreed totals
+# until real data exists, so no agreed figure moves. EVERY number below is an ASSUMPTION, labelled as such.
+SUPPORT_ASSUMPTIONS = {
+    "tiers": (Decimal("2"), Decimal("0.6"), Decimal("0.1")),            # Plus / Pro / Max LynkSupport plans, percent of all merchants
+    "extra_helpers": (1, 3, 20),                                        # helpers above the included ones per Plus / Pro / Max plan
+}
+
+
+def supporting(stage):
+    """Monthly USD for one stage (whole dollars): LynkSupport plans and extra helpers (price index and conversion applied). An
+    ASSUMPTION, outside the ecosystem totals."""
+    a, idx = SUPPORT_ASSUMPTIONS, INDEX[stage]
+    subs = [Decimal(MERCHANTS[stage]) * s * Decimal("0.01") * CONVERSION[stage] for s in a["tiers"]]
+    plans = sum(n * Decimal(str(p)) for n, p in zip(subs, billing.FAMILIES["lynksupport"][3][1:])) * idx
+    each = [d["extra_helper_cents"] for d in billing.FEATURES["lynksupport"][1:]]
+    helpers = sum(n * h * Decimal(c) / 100 for n, h, c in zip(subs, a["extra_helpers"], each)) * idx
+    return {"plans": _r(plans), "extra_helpers": _r(helpers), "month": _r(plans + helpers), "assumption": True}
+
+
 # ---- MARKETPLACE UPDATE: LynkOmni's share of delivery fees (owner 2026-12-01, master blueprint 104.7) ------------
 # 10% of the delivery fee, only on deliveries by companies or riders signed up on LynkOmni (0% on a seller's own riders or outside
 # company), taken by the payment partner. Shown as its OWN stream, kept OUTSIDE the agreed totals until pilot data exists, so no

@@ -1,0 +1,325 @@
+/** LynkBooking in the browser and the Business app (section 8; catalog/bookings.v1.json): the front desk with the ticket check, the
+ *  calendar, what waits for an answer, prices and rules, passes and gifts, reviews and questions, and the setup. Pages are drawn only
+ *  here, from LynkBooking's engines (ts/src/booklive.ts and ts/src/bookplus.ts), which work on their own with no other LynkOmni
+ *  product. Words live in web/office (prefix bo_). The host binds data-act (of:bo:...) and data-in (of:bo:...). */
+import { BOOKINGS } from "./bookings.generated.js";
+import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkWeekday } from "./booklive.js";
+import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
+import { LiveBookingPlus } from "./bookplus.js";
+import { noticeHtml } from "./errorbox.js";
+import { DataGrid } from "./datagrid.js";
+import type { GridCol } from "./datagrid.js";
+import { HO_PAGES, HotelPages } from "./hotelview.js";
+import { LiveHotel } from "./hotellive.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
+
+type Bf = (k: string, v?: Record<string, string | number>) => string;
+export interface BoCtx { t: Bf; icon: (id: string) => string; today: string; /** The time zone of the business's own country. */ zone: () => string; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
+export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, "bk_prices", "bk_passes", "bk_reviews", "bk_setup"] as const;
+const boEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const BO_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
+const BO_WHY: Record<string, string> = { too_much: "bo_why_number", parts: "bo_why_number", changed: "sd_why_state", full: "bo_why_full", past: "bo_why_past", guests: "bo_why_guests", not_whole: "bo_why_number", rules: "bo_why_number", share: "bo_why_number", times: "bo_why_number", limit: "bo_why_number", fits: "bo_why_number", name: "bo_why_name", customer: "bo_why_name", units: "bo_why_units", no_service: "bo_why_service", time: "bo_why_time", nights: "bo_why_time", hours: "bo_why_hours", season: "bo_why_time",
+  someone_else: "bo_why_someone_else", too_early: "bo_why_too_early", pay_first: "bo_why_pay_first", hold_over: "bo_why_hold_over", stay_too_short: "bo_why_nights", stay_too_long: "bo_why_nights", no_arrival: "bo_why_arrival", too_soon: "bo_why_notice", too_far: "bo_why_ahead", too_many_at_once: "bo_why_at_once", no_session: "bo_why_time", per_person: "bo_why_per_person", file: "bo_why_file", no_uses: "bo_why_uses", over: "bo_why_over", no_gift: "bo_why_gift", no_pass: "bo_why_uses", used: "bo_why_gift", currency: "bo_why_currency", form: "bo_why_name", already: "bo_why_already", free_now: "bo_why_free_now", seats: "bo_why_number", seat_taken: "bo_why_full", choose_seats: "bo_why_seats", nothing_owed: "bo_why_nothing" };
+const boInt = (s: string | undefined): number => (/^\d{1,9}$/.test((s ?? "").trim()) ? Number((s ?? "").trim()) : NaN);
+const boDate = (s: string | undefined): string | null => { const d = (s ?? "").trim(), t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? d : null; };
+const boClock = (s: string | undefined): number | null => { const m = /^(\d{1,2}):(\d\d)$/.exec((s ?? "").trim()); return !m || Number(m[1]) > 24 || Number(m[2]) > 59 || Number(m[1]) * 60 + Number(m[2]) > 1440 ? null : Number(m[1]) * 60 + Number(m[2]); };
+const boHm = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const BO_KINDS: readonly [BkKind, BkWay, BkUnit["kind"]][] = [["appointment", "time", "person"], ["stay", "nights", "room"], ["table", "table", "table"], ["class", "class", "room"], ["tour", "tickets", "person"], ["event", "tickets", "space"], ["rental", "thing", "thing"], ["space", "thing", "space"], ["transfer", "thing", "vehicle"]];
+
+export class BookView {
+  who = "grace"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = "";
+  f: Record<string, string> = {}; day: string; now: number;
+  private people: { id: string; role: string }[] = BO_STAFF.map((p) => ({ id: p.id, role: p.role }));
+  private B!: LiveBooking; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
+  constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.make(); }
+  private make(): void {
+    const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
+    this.B = new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
+    this.X = new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
+  }
+  t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  get booking(): LiveBooking { return this.B; }
+  get more(): LiveBookingPlus { return this.X; }
+  get hotel(): LiveHotel { return this.H; }
+  money(n: number, currency: string): string { return this.c.money(n, currency); }
+  minor(typed: string): number | null { return this.c.minor(typed, this.cur()); }
+  manages(): boolean { return this.people.some((p) => p.id === this.who && ["owner", "manager"].includes(p.role)); }
+  reset(): void { this.note = null; this.open = ""; this.fresh = ""; }
+
+  // ---- parts -------------------------------------------------------------------------------------------------------------------
+  zone(): string { return this.B.places[0]?.zone ?? this.c.zone(); }
+  hm(t: number): string { return boHm(bkMinute(t, this.zone())); }
+  when(t: number): string { return `${bkDate(t, this.zone())} ${this.hm(t)}`; }
+  span(b: { from: number; to: number }): string { return bkDate(b.from, this.zone()) === bkDate(b.to, this.zone()) ? `${this.hm(b.from)} – ${this.hm(b.to)}` : `${this.when(b.from)} – ${this.when(b.to)}`; }
+  cur(): string { return this.c.currency(); }
+  btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:bo:${boEsc(act)}">${boEsc(this.t(word))}</button>`; }
+  acts(...b: string[]): string { return `<div class="acl-acts">${b.join("")}</div>`; }
+  field(key: string, label: string, eg: string, more = ""): string {
+    return `<label class="of-field" for="bo_${key}"><span>${boEsc(this.t(label))}</span><input id="bo_${key}" data-in="of:bo:f:${key}" autocomplete="off" value="${boEsc(this.f[key] ?? "")}" placeholder="${boEsc(this.t("of_grid_eg", { x: eg }))}"${more}></label>`;
+  }
+  num(key: string, label: string, eg: string): string { return this.field(key, label, eg, ' inputmode="numeric"'); }
+  select(key: string, label: string, opts: readonly [string, string][]): string {
+    const v = this.sel(key, opts.map((o) => o[0]));
+    return `<label class="of-field" for="bo_${key}"><span>${boEsc(this.t(label))}</span><select id="bo_${key}" data-in="of:bo:f:${key}">${opts.map(([a, b]) => `<option value="${boEsc(a)}"${a === v ? " selected" : ""}>${boEsc(b)}</option>`).join("")}</select></label>`;
+  }
+  sel(key: string, opts: readonly string[]): string { return opts.includes(this.f[key] ?? "") ? this.f[key]! : opts[0] ?? ""; }
+  table(head: string[], rows: string[][], num: number[] = []): string {
+    const h = head.map((x) => (x.startsWith("=") ? x.slice(1) : this.t(x)));
+    return `<div class="dg-wrap${h.length >= 3 ? " acl-wrap acl-wide" : ""}"><table class="of-table${h.length >= 3 ? " of-stack" : ""}"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${boEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${boEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  none(): string { return `<p class="note">${boEsc(this.t("sd_none"))}</p>`; }
+  section(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${boEsc(title)}</h2>${rule ? `<p class="note">${boEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
+  top(page: string): string {
+    const n = !this.note ? "" : this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.note.how ?? this.t("wf_fix") });
+    const who = `<label class="of-field acl-who" for="boWho"><span>${boEsc(this.t("acl_working_as"))}</span><select id="boWho" data-in="of:bo:who">${BO_STAFF.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${boEsc(`${this.t(p.word)} · ${this.t(p.role_word)}`)}</option>`).join("")}</select></label>`;
+    const clock = this.sampleOn ? `<p class="note">${boEsc(this.when(this.now))}</p>${this.acts(this.btn("tick:3600", "sd_hour_later"), this.btn("tick:86400", "sd_day_later"))}` : "";
+    return `<h1>${boEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${boEsc(this.t("bo_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${clock}${n}<p class="note">${boEsc(this.t(`bo_rule_${page.slice(3)}`))}</p>`;
+  }
+  said(r: BkRes, word = "acl_ok_kept"): boolean {
+    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(BO_WHY[r.why ?? ""] ?? "sd_why_state") };
+    return r.ok;
+  }
+  private sName(id: string): string { return this.B.service(id)?.name ?? ""; }
+  uName(ids: readonly string[]): string { return ids.map((u) => this.B.unit(u)?.name ?? "").join(", "); }
+  private due(b: Bk): number { return Math.max(0, b.quote.total - this.B.paidIn(b)); }
+  st(b: Bk): string { return this.t(`bo_s_${b.state}`); }
+  svcs(ways?: readonly BkWay[]): [string, string][] { return this.B.services.filter((s) => !ways || ways.includes(s.way)).map((s) => [s.id, s.name]); }
+
+  // ---- pages -------------------------------------------------------------------------------------------------------------------
+  draw(page: string): string {
+    if (!this.B.services.length && page !== "bk_setup") return `${this.top(page)}<div class="of-empty"><p>${boEsc(this.t("sd_none"))}</p><p class="note">${boEsc(this.t("bo_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
+    return page === "bk_day" ? this.dayPage() : page === "bk_calendar" ? this.calendarPage() : page === "bk_waiting" ? this.waitingPage() : page === "bk_prices" ? this.pricesPage() : page === "bk_passes" ? this.passesPage() : page === "bk_reviews" ? this.reviewsPage() : page === "bk_setup" ? this.setupPage() : (HO_PAGES as readonly string[]).includes(page) ? this.hp.draw(page) : "";
+  }
+  private dayBar(step: number): string {
+    return `<div class="acl-form">${this.field("day", "of_col_date", this.day)}</div>${this.acts(this.btn("go", "bo_show", "primary"), this.btn(`move:${-step}`, "bo_before"), this.btn("move:0", "bo_today"), this.btn(`move:${step}`, "bo_after"))}`;
+  }
+  price(b: Bk): string {
+    const q = b.quote, m = (n: number): string => boEsc(this.c.money(n, q.currency));
+    const line = q.lines.map((l) => `<li><span>${boEsc(l.what === "night" ? l.tag : l.what === "offer" ? this.t("bo_last_minute") : l.what === "code" || l.what === "tax" ? l.tag : l.n > 1 && l.what === "guest" ? `${this.t("bo_guests")} × ${l.n}` : this.sName(b.service))}</span><span>${m(l.amount)}</span></li>`).join("");
+    const more: [string, number][] = [["bo_total", q.total], ["bo_paid", this.B.paidIn(b)], ["bo_to_pay", this.due(b)], ...(b.owed_back ? [["ex_cl_owed_back", b.owed_back] as [string, number]] : [])];
+    return `<ul class="rows">${line}${more.map(([w, n]) => `<li><span><strong>${boEsc(this.t(w))}</strong></span><span><strong>${m(n)}</strong></span></li>`).join("")}</ul>`;
+  }
+  private one(id: string): string {
+    const b = this.B.get(id);
+    if (!b) return "";
+    const live = b.state === "confirmed", due = this.due(b), miss = this.X.missing(id), form = this.X.forms.get(b.service) ?? [];
+    const free = b.state !== "confirmed" ? "" : `<p class="note">${boEsc(b.quote.free_until === null ? this.t("bo_never_free") : this.t("bo_free_until", { time: this.when(b.quote.free_until) }))} ${boEsc(this.t("bo_fees", { late: this.c.money(b.quote.late_fee, b.quote.currency), absent: this.c.money(b.quote.no_show_fee, b.quote.currency) }))}</p>`;
+    const asks = miss.length ? `<p class="note">${boEsc(this.t("bo_form_missing", { list: miss.map((i) => form[i]!.q).join(", ") }))}</p>` : "";
+    const cash = b.paid.length > 0 && b.paid.every((p) => p.ref.startsWith("cash:"));
+    const back = !b.owed_back ? "" : cash ? this.btn(`back:${id}`, "bo_give_back") : "";
+    const wait = b.owed_back && !cash ? `<p class="note">${boEsc(this.t("bo_back_provider"))}</p>` : "";
+    const move = live && b.session === null && this.B.service(b.service)!.way !== "nights" ? `<div class="acl-form">${this.field("mv", "bo_new_time", this.when(b.from + 3600))}</div>` : "";
+    return this.section(`${b.customer} · ${this.sName(b.service)}`, `<p>${boEsc(this.span(b))} · ${boEsc(this.st(b))}${b.units.length ? ` · ${boEsc(this.uName(b.units))}` : ""}</p>${this.price(b)}${free}${asks}${wait}${move}${this.acts(live && due ? this.btn(`cash:${id}`, "bo_got_cash", "primary") : "", back, move ? this.btn(`change:${id}`, "bo_change_time") : "", live && this.now >= b.from ? this.btn(`absent:${id}`, "bo_did_not_come") : "", live ? this.btn(`cancel:${id}`, "bo_cancel_booking") : "", this.btn("close", "gr_close", "link"))}`);
+  }
+  private dayPage(): string {
+    const list = this.B.places.flatMap((p) => this.B.day(p.id, this.day, this.who) ?? []).filter((x) => x.state !== "cancelled");
+    const rows = list.map((x) => { const b = this.B.get(x.booking)!; return [boEsc(this.span(x)), `<strong>${boEsc(b.customer)}</strong><br><span class="note">${boEsc(`${this.sName(x.service)}${x.units.length ? ` · ${this.uName(x.units)}` : ""} · ${this.t("bo_guests_n", { n: x.guests })}`)}</span>`, `${boEsc(this.st(b))}${x.clash ? `<br><strong>${boEsc(this.t("bo_clash"))}</strong>` : ""}`, boEsc(x.to_pay ? this.c.money(x.to_pay, b.quote.currency) : "–"), this.btn(`open:${x.booking}`, "bo_open", "link")]; });
+    const eg = this.sampleOn ? [...this.codes].find(([id]) => this.B.get(id)?.state === "confirmed" && bkDate(this.B.get(id)!.from, this.zone()) === bkDate(this.now, this.zone()))?.[1] : "";
+    const check = this.section(this.t("bo_check_ticket"), `<div class="acl-form">${this.field("code", "bo_ticket_code", eg || "K7M4P2XQ")}</div>${eg ? `<p class="note">${boEsc(this.t("tc_sample_code", { code: eg }))}</p>` : ""}${this.acts(this.btn("door", "bo_check_ticket", "primary"))}`);
+    const code = this.fresh ? this.section(this.t("bo_ticket_code"), `<p><code data-names="off" style="overflow-wrap:anywhere">${boEsc(this.fresh)}</code></p>`, "bo_code_once") : "";
+    return `${this.top("bk_day")}${code}${this.open ? this.one(this.open) : ""}${check}${this.dayBar(1)}<h2>${boEsc(this.day)}</h2>${rows.length ? this.table(["dr_f_time", "of_customer", "of_col_state", "bo_to_pay", "of_col_action"], rows, [3]) : this.none()}${this.newPart()}`;
+  }
+  /** What a new booking needs: only the times that are really free are offered. */
+  private newPart(): string {
+    const id = this.sel("ns", this.svcs().map((x) => x[0])), s = this.B.service(id)!, g = boInt(this.f["ng"]) || 1;
+    let pick = "";
+    if (s.way === "nights") pick = this.num("nn", "bo_nights", "2");
+    else if (["class", "tickets", "seats"].includes(s.way)) { const on = this.B.sessions.filter((x) => x.service === id && x.from > this.now && bkDate(x.from, this.zone()) >= this.day); pick = on.length ? this.select("nx", "dr_f_time", on.slice(0, 30).map((x) => [x.id, `${this.when(x.from)} · ${this.t("bo_left_n", { n: this.B.left(x.id).room })}`])) : ""; }
+    else { const l = this.B.free(id, this.day, g); pick = l.length ? this.select("nt", "bo_free_times", l.map((x) => [String(x), this.hm(x)])) : ""; }
+    return this.section(`${this.t("bo_new")} · ${this.day}`, `<div class="acl-form">${this.select("ns", "bo_what", this.svcs())}${this.field("nc", "of_customer", this.t("of_sample_customer_1"))}${this.num("ng", "bo_guests", "2")}${pick}</div>${pick ? this.acts(this.btn("new", "bo_book", "primary"), this.btn("wait", "bo_put_waiting")) : `<p class="note">${boEsc(this.t("bo_nothing_free"))}</p>`}`, "bo_new_rule");
+  }
+  private ask(): { service: string; ask: BkAsk } {
+    const id = this.sel("ns", this.svcs().map((x) => x[0])), s = this.B.service(id)!, guests = this.f["ng"]?.trim() ? boInt(this.f["ng"]) : 1;
+    if (s.way === "nights") return { service: id, ask: { date: this.day, nights: this.f["nn"]?.trim() ? boInt(this.f["nn"]) : 1, guests } };
+    if (["class", "tickets", "seats"].includes(s.way)) { const on = this.B.sessions.filter((x) => x.service === id && x.from > this.now && bkDate(x.from, this.zone()) >= this.day).map((x) => x.id), ss = this.sel("nx", on); return { service: id, ask: { session: ss, guests, ...(this.B.session(ss)?.seats ? { seats: this.B.left(ss).seats.slice(0, guests || 0) } : {}) } }; }
+    return { service: id, ask: { start: Number(this.sel("nt", this.B.free(id, this.day, guests || 1).map(String))) || 0, guests } };
+  }
+
+  private calendarPage(): string {
+    const start = bkDay(this.day, -bkWeekday(this.day)), days = [0, 1, 2, 3, 4, 5, 6].map((i) => bkDay(start, i)), zone = this.zone();
+    const taken = (d: string): string => {
+      const a = bkAt(d, 0, zone), z = bkAt(bkDay(d, 1), 0, zone), hit = (x: { from: number; to: number }): boolean => x.from < z && x.to > a;
+      const l = [...this.B.bookings.filter((b) => hit(b) && ["confirmed", "checked_in", "asked"].includes(b.state) && !b.clash).map((b) => [b.from, b.to, this.uName(b.units) || this.sName(b.service), b.customer] as const), ...this.B.busy.filter(hit).map((b) => [b.from, b.to, this.uName([b.unit]), this.t(b.outside ? "bo_other_site" : "bo_not_free")] as const)].sort((x, y) => x[0] - y[0]);
+      return l.map(([f, t, u, w]) => `<span>${boEsc(f <= a && t >= z ? this.t("bo_all_day") : `${f < a ? "00:00" : this.hm(f)}–${t >= z ? "24:00" : this.hm(t)}`)} · <strong>${boEsc(u)}</strong> · ${boEsc(w)}</span>`).join("<br>") || "–";
+    };
+    const byDay = this.table(["of_col_date", "bo_taken"], days.map((d) => [`<strong>${boEsc(d)}</strong>`, taken(d)]));
+    const units = this.B.units.map((u) => [u.id, u.name] as [string, string]);
+    const block = this.section(this.t("bo_block"), `<div class="acl-form">${this.select("bu", "bo_unit", units)}${this.field("bd", "sc_f_day", this.day)}${this.field("ba", "wh_f_from", "12:00")}${this.field("bz", "wh_f_to", "13:00")}</div>${this.acts(this.btn("block", "bo_block", "primary"))}`, "bo_block_rule");
+    const other = this.section(this.t("bo_calendars"), `<div class="acl-form">${this.select("cu", "bo_unit", units)}${this.field("cs", "bo_other_site_name", "Roomsite")}</div><label class="of-field" for="bo_ct"><span>${boEsc(this.t("bo_calendar_text"))}</span><textarea id="bo_ct" class="of-note" rows="4" data-in="of:bo:f:ct" data-draft="bo_ct" placeholder="${boEsc(this.t("of_grid_eg", { x: "BEGIN:VCALENDAR" }))}">${boEsc(this.f["ct"] ?? "")}</textarea></label>${this.acts(this.btn("read", "bo_read_calendar", "primary"), this.btn("write", "bo_make_calendar"))}${this.outText ? `<div class="of-field"><span id="bo_out_l">${boEsc(this.t("bo_calendar_out"))}</span><pre class="of-note" tabindex="0" aria-labelledby="bo_out_l" dir="ltr" style="white-space:pre-wrap">${boEsc(this.outText)}</pre></div>` : ""}`, "bo_calendars_rule");
+    return `${this.top("bk_calendar")}${this.dayBar(7)}${byDay}${block}${other}`;
+  }
+
+  private waitingPage(): string {
+    const B = this.B, li = (b: Bk, text: string, ...btns: string[]): string => `<li><span><strong>${boEsc(b.customer)}</strong> · ${boEsc(`${this.sName(b.service)} · ${this.when(b.from)}`)}<br><span class="note">${boEsc(text)}</span></span><span class="acl-acts">${btns.join("")}</span></li>`;
+    const asked = B.bookings.filter((b) => b.state === "asked"), clash = B.bookings.filter((b) => b.clash && !["cancelled", "released"].includes(b.state)), disp = B.bookings.filter((b) => b.dispute && !b.dispute.settled), owed = B.bookings.filter((b) => b.owed_back > 0);
+    const part = (title: string, l: string[], rule = ""): string => this.section(this.t(title), l.length ? `<ul class="rows">${l.join("")}</ul>` : this.none(), rule);
+    const wait = B.waits.filter((w) => !w.ended).map((w) => { const q = B.quote(w.service, w.ask); return `<li><span><strong>${boEsc(w.customer)}</strong> · ${boEsc(`${this.sName(w.service)} · ${typeof q === "string" ? "–" : this.when(q.start)}`)}<br><span class="note">${boEsc(w.offer ? this.t("bo_offered_until", { time: this.when(w.offer.until) }) : this.t("bo_waits"))}</span></span><span class="acl-acts">${w.offer ? this.btn(`take:${w.offer.booking}`, "bo_book") : ""}${this.btn(`unwait:${w.id}`, "bo_remove", "link")}</span></li>`; });
+    return `${this.top("bk_waiting")}${part("bo_requests", asked.map((b) => li(b, this.t("bo_guests_n", { n: b.guests }), this.btn(`yes:${b.id}`, "cm_accept", "primary"), this.btn(`no:${b.id}`, "wh_n_refuse"))))}${part("bo_waiting_list", wait, "bo_waiting_rule")}
+      ${clash.length ? part("bo_clashes", clash.map((b) => li(b, this.t("bo_clash_rule"), this.btn(`unclash:${b.id}`, "bo_cancel_booking")))) : ""}${disp.length ? part("bo_disputes", disp.map((b) => li(b, this.t("bo_fee_kept", { fee: this.c.money(b.fee, b.quote.currency) }), this.btn(`keep:${b.id}`, "bo_keep_fee"), this.btn(`give:${b.id}`, "bo_drop_fee"))), "bo_disputes_rule") : ""}
+      ${owed.length ? part("ex_cl_owed_back", owed.map((b) => li(b, `${this.c.money(b.owed_back, b.quote.currency)}${b.paid.every((p) => p.ref.startsWith("cash:")) ? "" : ` · ${this.t("bo_back_provider")}`}`, b.paid.every((p) => p.ref.startsWith("cash:")) ? this.btn(`back:${b.id}`, "bo_give_back") : ""))) : ""}`;
+  }
+
+  private pricesPage(): string {
+    const id = this.sel("ps", this.svcs().map((x) => x[0])), s = this.B.service(id)!, r = this.X.rules.get(id), o = this.X.last.get(id), nights = s.way === "nights", m = (n: number): string => this.c.money(n, s.currency), share = (bp: number): string => `${bp / 100}%`;
+    const now: [string, string][] = [["of_price", `${m(s.price)} · ${this.t(`bo_per_${s.per}`)}`], ["bo_cancelling", this.t(`bo_c_${s.rule}`)], ["bo_deposit", share(s.deposit_bp)], ["bo_late_fee", s.rule === "fixed" ? "100%" : share(s.late_bp)], ["bo_absent_fee", s.rule === "fixed" ? "100%" : share(s.no_show_bp)],
+      ...(r?.min_nights ? [["bo_min_nights", String(r.min_nights)] as [string, string]] : []), ...(r?.max_nights ? [["bo_max_nights", String(r.max_nights)] as [string, string]] : []), ...(r?.notice_s ? [["bo_notice", String(r.notice_s / 3600)] as [string, string]] : []), ...(r?.ahead_days ? [["bo_ahead", String(r.ahead_days)] as [string, string]] : []), ...(r?.arrive_max ? [["bo_arrive_max", String(r.arrive_max)] as [string, string]] : []), ...(o ? [["bo_last_minute", `${share(o.bp)} · ${o.within_s / 3600} h`] as [string, string]] : [])];
+    const cal = nights ? this.X.prices(id, this.day, 14, r?.min_nights ?? 1, 1) : null;
+    const calHtml = cal ? this.section(this.t("bo_price_calendar"), this.table(["bo_first_night", "bo_total", "of_col_state"], cal.days.map((d) => [boEsc(d.date), boEsc(d.total === null ? "–" : m(d.total)), boEsc(d.total === null ? this.t("bo_cannot_book") : d.total === cal.cheapest ? this.t("bo_cheapest") : "")]), [1]), "bo_price_calendar_rule") : "";
+    const set = this.section(this.t("bo_limits"), `<div class="acl-form">${nights ? this.num("rmin", "bo_min_nights", "2") + this.num("rmax", "bo_max_nights", "14") : ""}${this.num("rnot", "bo_notice", "2")}${this.num("rahe", "bo_ahead", "180")}${s.way === "table" ? this.num("rarr", "bo_arrive_max", "12") : ""}</div>${this.acts(this.btn("rules", "acl_save", "primary"))}`, "bo_limits_rule");
+    const last = this.section(this.t("bo_last_minute"), `<div class="acl-form">${this.num("lh", "bo_hours_before", "24")}${this.num("lp", "bo_percent_off", "20")}</div>${this.acts(this.btn("last", "acl_save", "primary"))}`, "bo_last_rule");
+    const again = ["time", "table", "thing"].includes(s.way) ? this.section(this.t("bo_repeat"), `<div class="acl-form">${this.field("ec", "of_customer", this.t("of_sample_customer_2"))}${this.field("ed", "bo_new_time", this.when(this.now + 86400))}${this.select("ee", "bo_every", BOOKINGS.plus.repeat.every_days.map((d) => [String(d), String(d)]))}${this.num("en", "bo_times", "6")}</div>${this.acts(this.btn("repeat", "bo_book", "primary"))}`, "bo_repeat_rule") : "";
+    return `${this.top("bk_prices")}<div class="acl-form">${this.select("ps", "bo_what", this.svcs())}</div><ul class="rows">${now.map(([a, b]) => `<li><span>${boEsc(this.t(a))}</span><span><strong>${boEsc(b)}</strong></span></li>`).join("")}</ul>${calHtml}${set}${last}${again}`;
+  }
+
+  private passesPage(): string {
+    const X = this.X, z = this.zone();
+    const rows = X.passes.map((p) => [`<strong>${boEsc(p.name)}</strong><br><span class="note">${boEsc(p.customer)}</span>`, boEsc(`${X.usesLeft(p.id)}/${p.uses}`), boEsc(p.paid ? bkDate(p.paid.t + p.days * 86400, z) : "–"), p.paid ? boEsc(this.t("bo_paid")) : this.btn(`passcash:${p.id}`, "bo_got_cash")]);
+    const gifts = X.gifts.map((g) => [boEsc(this.c.money(g.amount, g.currency)), boEsc(bkDate(g.until, z)), g.used ? boEsc(this.t("bo_used")) : g.paid ? boEsc(this.t("bo_ready")) : this.btn(`giftcash:${g.id}`, "bo_got_cash")]);
+    const sell = this.section(this.t("bo_sell_pass"), `<div class="acl-form">${this.field("pc", "of_customer", this.t("of_sample_customer_2"))}${this.select("pv", "bo_what", this.svcs())}${this.num("pu", "bo_uses", "10")}${this.num("pd", "bo_valid_days", "90")}${this.field("pp", "of_price", "90")}</div>${this.acts(this.btn("sellpass", "bo_sell_pass", "primary"))}`, "bo_pass_rule");
+    const held = this.B.bookings.filter((b) => b.state === "held" && b.until! > this.now), opts = [...X.passes.filter((p) => p.paid).map((p) => [p.id, `${p.name} · ${p.customer}`] as [string, string])];
+    const use = held.length ? this.section(this.t("bo_pay_with"), `<div class="acl-form">${this.select("ub", "bo_booking", held.map((b) => [b.id, `${b.customer} · ${this.sName(b.service)}`]))}${opts.length ? this.select("up", "bo_pass", opts) : ""}${this.field("uc", "bo_gift_code", "K7M4P2XQ")}</div>${this.acts(opts.length ? this.btn("usepass", "bo_use_pass", "primary") : "", this.btn("usegift", "bo_use_gift"))}`) : "";
+    const gift = this.section(this.t("bo_make_gift"), `<div class="acl-form">${this.field("ga", "of_col_amount", "50")}${this.num("gd", "bo_valid_days", "365")}</div>${this.acts(this.btn("gift", "bo_make_gift", "primary"))}`, "bo_gift_rule");
+    const code = this.fresh ? this.section(this.t("bo_gift_code"), `<p><code data-names="off" style="overflow-wrap:anywhere">${boEsc(this.fresh)}</code></p>`, "bo_code_once") : "";
+    return `${this.top("bk_passes")}${code}<h2>${boEsc(this.t("bo_passes"))}</h2>${rows.length ? this.table(["bo_pass", "bo_uses_left", "bo_valid_until", "of_col_state"], rows) : this.none()}<h2>${boEsc(this.t("bo_gifts"))}</h2>${gifts.length ? this.table(["of_col_amount", "bo_valid_until", "of_col_state"], gifts, [0]) : this.none()}${use}${sell}${gift}`;
+  }
+
+  private reviewsPage(): string {
+    const X = this.X, avg = this.B.services.flatMap((s) => { const a = X.stars(s.id); return a.n ? [[boEsc(s.name), boEsc(`${a.tenths! / 10} / ${BOOKINGS.plus.review.stars}`), boEsc(a.n)]] : []; });
+    const list = X.reviews.map((r) => { const b = this.B.get(r.booking)!; return `<li><span><strong>${boEsc(b.customer)}</strong> · ${boEsc(this.sName(b.service))} · ${boEsc(this.t("bo_stars_n", { n: r.stars }))}${r.words ? `<br>${boEsc(r.words)}` : ""}${r.reply ? `<br><span class="note">${boEsc(this.t("bo_your_answer", { text: r.reply }))}</span>` : ""}</span></li>${r.reply ? "" : `<li class="acl-form">${this.field(`rp_${r.booking}`, "pt_reply", this.t("bo_eg_reply"))}<span class="acl-acts">${this.btn(`reply:${r.booking}`, "acl_save")}</span></li>`}`; }).join("");
+    const id = this.sel("qs", this.svcs().map((x) => x[0])), form = X.forms.get(id) ?? [];
+    const qs = this.section(this.t("bo_questions"), `<div class="acl-form">${this.select("qs", "bo_what", this.svcs())}${this.field("qq", "pl_col_question", this.t("bo_eg_question"))}</div>${form.length ? `<ul class="rows">${form.map((f, i) => `<li><span>${boEsc(f.q)}</span>${this.btn(`unask:${i}`, "bo_remove", "link")}</li>`).join("")}</ul>` : ""}${this.acts(this.btn("askq", "bo_add_question", "primary"))}`, "bo_questions_rule");
+    return `${this.top("bk_reviews")}${avg.length ? this.table(["bo_what", "bo_stars", "bo_reviews"], avg, [1, 2]) : ""}${list ? `<ul class="rows">${list}</ul>` : this.none()}${qs}`;
+  }
+
+  private ug = new DataGrid("bo", [], 0); private ugWhy: (string | null)[] = [];
+  private grid(): DataGrid {
+    const cols: GridCol[] = [{ key: "name", label: "crl_f_name", kind: "text", example: this.t("bo_eg_unit") }, { key: "kind", label: "bo_kind", kind: "choice", options: BOOKINGS.unit_kinds.map((k) => [k, this.t(`bo_u_${k}`)] as [string, string]) }, { key: "fits", label: "bo_fits", kind: "text", example: "2" }];
+    const g = new DataGrid("bo", cols, 0), blank = Object.fromEntries(cols.map((x) => [x.key, ""]));
+    g.rows = this.ug.rows.length ? this.ug.rows : [{ ...blank }, { ...blank }];
+    (g as unknown as { pasted: string }).pasted = (this.ug as unknown as { pasted: string }).pasted ?? "";
+    this.ug = g; return g;
+  }
+  private saveUnits(): void {
+    const g = this.grid(), rows = g.filled(), keep: Record<string, string>[] = [], why: string[] = []; let good = 0;
+    const pl = this.B.places[0] ?? (this.B.addPlace(this.f["pn"]?.trim() || this.t("fcm_col_place"), this.c.zone(), this.who), this.B.places[0]);
+    for (const r of rows) {
+      const n = (r["fits"] ?? "").trim() ? boInt(r["fits"]) : 1, kind = (r["kind"] || "person") as BkUnit["kind"], shut = ["person", "table", "space"].includes(kind);
+      const res = !pl ? { ok: false, why: "not_allowed" } : this.B.addUnit({ place: pl.id, name: r["name"] ?? "", kind, fits: n, hours: shut ? this.hours() : null, by: this.who });
+      if (res.ok) good++; else { keep.push(r); why.push(res.why === "not_allowed" ? "sd_why_state" : BO_WHY[res.why ?? ""] ?? "sd_why_state"); }
+    }
+    g.rows = keep; if (!keep.length) g.reset(2); this.ugWhy = why;
+    this.note = !rows.length ? { ok: false, text: this.t("bo_why_name") } : why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
+  }
+  private hours(): BkUnit["hours"] {
+    const a = this.f["ha"]?.trim() ? boClock(this.f["ha"]) : 540, z = this.f["hz"]?.trim() ? boClock(this.f["hz"]) : 1080, off = this.sel("ho", ["none", "sun", "week"]);
+    return [0, 1, 2, 3, 4, 5, 6].map((d) => ((off === "sun" && d === 6) || (off === "week" && d > 4) ? [] : [[a ?? 1, z ?? 0] as const]));
+  }
+  private setupPage(): string {
+    const B = this.B, kind = this.sel("sk", BO_KINDS.map((k) => k[0])), way = BO_KINDS.find((k) => k[0] === kind)![1], timed = !["nights"].includes(way);
+    const place = `<div class="acl-form">${B.places.length ? "" : this.field("pn", "fcm_col_place", this.t("of_sample_business"))}${this.field("ha", "bo_opens", "09:00")}${this.field("hz", "bo_closes", "18:00")}${this.select("ho", "bo_closed_on", [["none", this.t("bo_open_all")], ["sun", this.t("bo_closed_sun")], ["week", this.t("bo_closed_weekend")]])}</div>`;
+    const units = this.section(this.t("bo_units"), `${B.units.length ? this.table(["crl_f_name", "bo_kind", "bo_fits"], B.units.map((u) => [`<strong>${boEsc(u.name)}</strong>`, boEsc(this.t(`bo_u_${u.kind}`)), String(u.fits)]), [2]) : ""}${place}${this.grid().html(this.c.t, boEsc, "of:bo:grid", this.ugWhy)}${this.acts(this.btn("units", "acl_save", "primary"), B.services.length ? "" : this.btn("sample", "so_load_sample"))}`, "bo_units_rule");
+    const svc = B.services.length ? this.table(["crl_f_name", "bo_kind", "of_price", "bo_cancelling"], B.services.map((s) => [`<strong>${boEsc(s.name)}</strong>`, boEsc(this.t(`bo_k_${s.kind}`)), boEsc(`${this.c.money(s.price, s.currency)} · ${this.t(`bo_per_${s.per}`)}`), boEsc(this.t(`bo_c_${s.rule}`))]), [2]) : "";
+    const add = this.section(this.t("bo_services"), `${svc}<div class="acl-form">${this.select("sk", "bo_kind", BO_KINDS.map((k) => [k[0], this.t(`bo_k_${k[0]}`)]))}${this.field("sn", "crl_f_name", this.t(`bo_k_${kind}`))}${this.field("sp", "of_price", "25")}${timed ? this.num("sm", "sn_f_minutes", "60") : ""}${this.select("sr", "bo_cancelling", (["flexible", "standard", "fixed"] as const).map((x) => [x, this.t(`bo_c_${x}`)]))}${this.num("sd", "bo_deposit_pct", "20")}${this.num("sl", "bo_late_pct", "50")}${this.select("sa", "bo_who_confirms", [["no", this.t("bo_at_once")], ["yes", this.t("bo_you_answer")]])}</div>${this.acts(this.btn("service", "acl_save", "primary"))}`, "bo_services_rule");
+    const run = this.svcs(["class", "tickets", "seats"]), ses = run.length ? this.section(this.t("bo_sessions"), `${B.sessions.filter((x) => x.from > this.now).length ? this.table(["bo_what", "dr_f_time", "bo_left"], B.sessions.filter((x) => x.from > this.now).slice(0, 20).map((x) => [boEsc(this.sName(x.service)), boEsc(this.when(x.from)), `${B.left(x.id).room}/${x.room}`]), [2]) : ""}<div class="acl-form">${this.select("xs", "bo_what", run)}${this.field("xt", "dr_f_time", this.when(this.now + 86400))}${this.num("xr", "cs_f_seats", "12")}</div>${this.acts(this.btn("session", "acl_save", "primary"))}`) : "";
+    return `${this.top("bk_setup")}${units}${B.units.length ? add : ""}${ses}`;
+  }
+
+  // ---- the sample --------------------------------------------------------------------------------------------------------------
+  private loadSample(): void {
+    this.make(); this.codes.clear(); this.sampleOn = true; this.open = ""; this.fresh = "";
+    const z = this.c.zone(), d = this.c.today, cur = this.cur(), u1 = this.c.unit(cur), B = this.B, X = this.X, by = "grace"; this.now = bkAt(bkDay(d, -2), 480, z); this.day = d;
+    const pl = B.addPlace(this.t("of_sample_business"), z, by).id!, open = [0, 1, 2, 3, 4, 5, 6].map(() => [[540, 1320] as const]);
+    const unit = (kind: BkUnit["kind"], n: number, fits: number, h: BkUnit["hours"] = null): string => B.addUnit({ place: pl, name: `${this.t(`bo_u_${kind}`)} ${n}`, kind, fits, hours: h, by }).id!;
+    const a = B.addUnit({ place: pl, name: this.t("of_sample_staff_1"), kind: "person", hours: open, by }).id!, r1 = unit("room", 1, 2), r2 = unit("room", 2, 4), t1 = unit("table", 1, 2, open), t2 = unit("table", 2, 4, open);
+    const svc = (kind: BkKind, way: BkWay, price: number, x: Partial<BkService>): string => B.addService({ place: pl, name: this.t(`bo_k_${kind}`), way, kind, price: price * u1, currency: cur, by, ...x }).id!;
+    const app = svc("appointment", "time", 30, { minutes: 60, step: 30, needs: [[a]], late_bp: 5000, no_show_bp: 5000 }), stay = svc("stay", "nights", 80, { needs: [[r1, r2]], rule: "standard", late_bp: 5000, no_show_bp: 10000, deposit_bp: 2000 }), dine = svc("table", "table", 0, { minutes: 90, step: 30, needs: [[t1, t2]] }), tour = svc("tour", "tickets", 15, { minutes: 120, rule: "flexible", approve: true });
+    X.setRules(stay, { max_nights: 14 }, by); X.setForm(app, [{ q: this.t("bo_eg_question"), must: true }], by);
+    const s1 = B.addSession({ service: tour, from: bkAt(d, 900, z), room: 2, by }).id!; B.addSession({ service: tour, from: bkAt(bkDay(d, 1), 900, z), room: 12, by });
+    const at = (day: number, m: number): number => bkAt(bkDay(d, day), m, z), c = (n: 1 | 2 | 3): string => this.t(`of_sample_customer_${n}`);
+    const make = (s: string, ask: BkAsk, who: string, pay: "cash" | "all" | "none"): string => { const id = B.hold(s, ask, { customer: who, source: "own_link" }).id; if (!id) return ""; const total = B.get(id)!.quote.total, r = pay === "all" && total ? B.paid(id, total, `sample:${id}`) : pay === "none" ? { ok: true } : B.book(id); if ("code" in r && r.code) this.codes.set(id, r.code); return id; };
+    // two days ago somebody came and wrote a review
+    const past = make(app, { start: at(-1, 600), guests: 1 }, c(3), "cash"); this.now = at(-1, 600); if (past) { B.door(this.codes.get(past)!, pl, by); X.review(past, 5, this.t("bo_eg_review"), c(3)); } this.now = bkAt(d, 480, z);
+    make(app, { start: at(0, 570), guests: 1 }, c(1), "cash"); make(app, { start: at(0, 660), guests: 1 }, c(2), "all"); make(dine, { start: at(0, 1140), guests: 2 }, c(3), "cash"); make(stay, { date: d, nights: 2, guests: 2 }, c(1), "all"); make(app, { start: at(1, 600), guests: 1 }, c(3), "cash");
+    make(tour, { session: s1, guests: 2 }, c(2), "cash"); B.wait(tour, { session: s1, guests: 1 }, c(3));
+    X.setLast(app, 86400, 2000, by); B.block({ unit: a, from: at(0, 780), to: at(0, 840), why: "break", by });
+    const p = X.sellPass({ name: `10 × ${this.t("bo_k_appointment")}`, services: [app], uses: 10, days: 90, price: 240 * u1, currency: cur, customer: c(2), by }).id!; X.passPaid(p, 240 * u1, "sample:pass"); const g = X.gift({ amount: 50 * u1, currency: cur, days: 365, code: this.code(10) }).id!; X.giftPaid(g, 50 * u1, "sample:gift");
+    make(app, { start: at(0, 540), guests: 1 }, c(3), "cash");
+    // the hotel side: six more rooms, a tax, a guest since yesterday, a small group and an agent's rooms
+    const H = this.H, more = [3, 4, 5, 6, 7, 8].map((n) => unit("room", n, 2)); H.setTaxes(pl, [{ name: this.t("ho_eg_tax"), how: "guest_night", amount: 2 * u1, from: bkDay(d, -30), to: null, free_under: 12, most_nights: 7, counts: "night" }], by); H.setEarly(pl, 5000, by); this.now = at(-1, 480);
+    const room = svc("stay", "nights", 60, { name: `${this.t("bo_k_stay")} 2`, needs: [more], rule: "flexible" }), guest = make(room, { date: bkDay(d, -1), nights: 3, guests: 2 }, c(2), "cash"); this.now = at(-1, 960); B.selfIn(guest, c(2)); H.open(guest, by); H.add({ key: "s1", booking: guest, kind: "food", name: this.t("ho_eg_item"), n: 2, each: 9 * u1, by }); this.now = bkAt(d, 480, z);
+    H.group({ name: c(3), company: "Acme Ltd", rooms: [{ service: room, ask: { date: bkDay(d, 7), nights: 2, guests: 1 }, count: 3 }], route: { room: "company", tax: "company", food: "company" }, source: "front_desk", by }); H.agent({ agent: "Sun Travel", service: room, rooms: 2, from: bkDay(d, 30), to: bkDay(d, 90), release_days: 14, by }); H.setLimits(room, 50 * u1, 90 * u1, by); for (const u of [more[0]!, more[1]!, r2]) H.room(u, "dirty", by); H.room(more[2]!, "clean", "eric");
+  }
+
+  // ---- actions -----------------------------------------------------------------------------------------------------------------
+  private stamp(s: string | undefined): number { const m = /^(\d{4}-\d\d-\d\d)[ T](\d{1,2}:\d\d)$/.exec((s ?? "").trim()), d = m && boDate(m[1]), h = m && boClock(m[2]); return d && h !== null ? bkAt(d, h as number, this.zone()) : NaN; }
+  act(x: string): boolean {
+    if (!x.startsWith("of:bo:")) return false;
+    const p = x.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, B = this.B, X = this.X, clear = (...ks: string[]): void => { for (const y of ks) f[y] = ""; };
+    this.note = null; if (!["open", "go", "move"].includes(k)) this.fresh = "";
+    const got = (id: string, code: string | undefined): void => { if (code) { this.fresh = code; this.codes.set(id, code); } };
+    if (k === "sample") this.loadSample();
+    else if (k === "tick") { this.now += Number(v); B.tick(); if (this.day < bkDate(this.now, this.zone())) this.day = bkDate(this.now, this.zone()); }
+    else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
+    else if (k === "go") { const d = boDate(f["day"]); if (d) { this.day = d; clear("day"); } else this.said({ ok: false, why: "time" }); }
+    else if (k === "move") { this.day = v === "0" ? bkDate(this.now, this.zone()) : bkDay(this.day, Number(v)); clear("day"); }
+    else if (k === "open") this.open = this.open === v ? "" : v;
+    else if (k === "close") this.open = "";
+    else if (k === "door") {
+      const r = B.places.map((q) => B.door(f["code"] ?? "", q.id, this.who)).sort((a, b) => Number(b.answer !== "elsewhere") - Number(a.answer !== "elsewhere"))[0]!, b = r.booking ? B.get(r.booking) : undefined;
+      this.note = r.answer === "ok" ? { ok: true, text: `${this.t("bo_d_ok", { name: b!.customer, n: r.guests ?? 1 })}${r.to_pay ? ` ${this.t("bo_d_to_pay", { amount: this.c.money(r.to_pay, b!.quote.currency) })}` : ""}` } : { ok: false, text: this.t(`bo_d_${r.answer}`), how: this.t("bo_d_how") };
+      if (r.answer === "ok") clear("code");
+    }
+    else if (k === "new") {
+      const a = this.ask(), h = B.hold(a.service, a.ask, { customer: (f["nc"] ?? "").trim(), source: "front_desk" });
+      if (!h.ok) this.said(h);
+      else { const r = B.book(h.id!); if (r.ok) { this.said(r, r.waits === "business" ? "bo_ok_asked" : "bo_ok_booked"); got(h.id!, r.code); clear("nc", "ng", "nn", "nt"); } else if (r.waits === "deposit" || r.why === "pay_first") { this.open = h.id!; this.note = { ok: false, text: this.t("bo_why_pay_first"), how: this.t("bo_pay_how", { amount: this.c.money(h.quote!.deposit || h.quote!.total, h.quote!.currency) }) }; } else this.said(r); }
+    }
+    else if (k === "wait") { const a = this.ask(); if (this.said(B.wait(a.service, a.ask, (f["nc"] ?? "").trim() || this.t("of_customer")), "bo_ok_waiting")) clear("nc"); }
+    else if (k === "cash") { const b = B.get(v); if (b) { const r = B.paid(v, this.due(b), `cash:${v}:${b.paid.length}`); if (this.said(r, "bo_ok_paid")) got(v, r.code); } }
+    else if (k === "back") { const b = B.get(v); if (b) this.said(B.refunded(v, b.owed_back, `cash:${v}:back${b.back.length}`), "bo_ok_back"); }
+    else if (k === "change") { const t = this.stamp(f["mv"]), r = Number.isNaN(t) ? { ok: false, why: "time" } : B.change(v, { start: t }, this.who); if (this.said(r, "bo_ok_moved")) { got(v, (r as { code?: string }).code); clear("mv"); } }
+    else if (k === "absent") this.said(B.noShow(v, this.who));
+    else if (k === "cancel") this.said(B.cancel(v, "business", this.who), "bo_ok_cancelled");
+    else if (k === "yes" || k === "no") { const r = B.answer(v, k === "yes", this.who); if (this.said(r, k === "yes" ? "bo_ok_booked" : "bo_ok_cancelled")) got(v, r.code); }
+    else if (k === "take") { const r = B.book(v); if (this.said(r, r.waits === "business" ? "bo_ok_asked" : "bo_ok_booked")) got(v, r.code); }
+    else if (k === "unwait") { const w = B.waits.find((y) => y.id === v); if (w) this.said(B.leaveWait(v, w.customer)); }
+    else if (k === "unclash") this.said(B.settleClash(v, "cancel", this.who), "bo_ok_cancelled");
+    else if (k === "keep" || k === "give") this.said(B.settle(v, k === "keep", this.who));
+    else if (k === "block") { const d = boDate(f["bd"]), a = boClock(f["ba"]), z = boClock(f["bz"]), u = this.sel("bu", B.units.map((y) => y.id)); if (d === null || a === null || z === null) this.said({ ok: false, why: "time" }); else { const r = B.block({ unit: u, from: bkAt(d, a, this.zone()), to: bkAt(d, z, this.zone()), why: "closed", by: this.who }); if (this.said(r)) { clear("bd", "ba", "bz"); if (r.clash?.length) this.note = { ok: true, text: this.t("bo_block_clash", { n: r.clash.length }) }; } } }
+    else if (k === "read") { const r = X.readCalendar(this.sel("cu", B.units.map((y) => y.id)), (f["cs"] ?? "").trim(), f["ct"] ?? "", this.who); if (this.said(r)) { clear("ct"); this.note = { ok: true, text: this.t("bo_calendar_read", { added: r.added ?? 0, gone: r.gone ?? 0, bad: r.bad ?? 0 }) }; } }
+    else if (k === "write") this.outText = X.writeCalendar(this.sel("cu", B.units.map((y) => y.id)));
+    else if (k === "rules") { const id = this.sel("ps", this.svcs().map((y) => y[0])), g = (key: string): number | undefined => (f[key]?.trim() ? boInt(f[key]) : undefined), h = g("rnot"), o: Record<string, number | undefined> = { min_nights: g("rmin"), max_nights: g("rmax"), notice_s: h === undefined ? undefined : h * 3600, ahead_days: g("rahe"), arrive_max: g("rarr") }; if (this.said(X.setRules(id, Object.fromEntries(Object.entries(o).filter(([, n]) => n !== undefined)), this.who))) clear("rmin", "rmax", "rnot", "rahe", "rarr"); }
+    else if (k === "last") { if (this.said(X.setLast(this.sel("ps", this.svcs().map((y) => y[0])), boInt(f["lh"]) * 3600, boInt(f["lp"]) * 100, this.who))) clear("lh", "lp"); }
+    else if (k === "repeat") { const r = X.repeat(this.sel("ps", this.svcs().map((y) => y[0])), { start: this.stamp(f["ed"]) || 0, guests: 1 }, { every: Number(this.sel("ee", BOOKINGS.plus.repeat.every_days.map(String))), times: boInt(f["en"]), customer: (f["ec"] ?? "").trim() || this.t("of_customer"), source: "front_desk" }); if (this.said(r)) { for (const id of r.made ?? []) { const q = B.book(id); if (q.code) this.codes.set(id, q.code); } this.note = { ok: true, text: `${this.t("bo_repeat_made", { n: r.made!.length })}${r.missed!.length ? ` ${this.t("bo_repeat_missed", { list: r.missed!.map((m) => this.when(m.start)).join(", ") })}` : ""}` }; clear("ed", "en"); } }
+    else if (k === "sellpass") { const sv = this.sel("pv", this.svcs().map((y) => y[0])), n = this.c.minor(f["pp"] ?? "", this.cur()), uses = boInt(f["pu"]); if (this.said(n === null ? { ok: false, why: "not_whole" } : X.sellPass({ name: `${uses} × ${this.sName(sv)}`, services: [sv], uses, days: boInt(f["pd"]), price: n, currency: this.cur(), customer: (f["pc"] ?? "").trim(), by: this.who }))) clear("pc", "pu", "pd", "pp"); }
+    else if (k === "passcash") { const q = X.passes.find((y) => y.id === v); if (q) this.said(X.passPaid(v, q.price, `cash:${v}`), "bo_ok_paid"); }
+    else if (k === "giftcash") { const q = X.gifts.find((y) => y.id === v); if (q) this.said(X.giftPaid(v, q.amount, `cash:${v}`), "bo_ok_paid"); }
+    else if (k === "gift") { const n = this.c.minor(f["ga"] ?? "", this.cur()), code = this.code(10); if (this.said(n === null ? { ok: false, why: "not_whole" } : X.gift({ amount: n, currency: this.cur(), days: boInt(f["gd"]), code }))) { this.fresh = code; clear("ga", "gd"); } }
+    else if (k === "usepass" || k === "usegift") {
+      const b = this.sel("ub", B.bookings.filter((y) => y.state === "held" && y.until! > this.now).map((y) => y.id)), rest = this.code(10);
+      const r = k === "usepass" ? X.usePass(b, this.sel("up", X.passes.filter((y) => y.paid).map((y) => y.id))) : X.useGift(b, f["uc"] ?? "", rest); if (this.said(r, "bo_ok_paid")) { got(b, r.code); if ((r as { rest?: number }).rest) this.fresh = rest; clear("uc"); }
+    }
+    else if (k === "reply") { if (this.said(X.reply(v, f[`rp_${v}`] ?? "", this.who))) clear(`rp_${v}`); }
+    else if (k === "askq" || k === "unask") { const id = this.sel("qs", this.svcs().map((y) => y[0])), was = X.forms.get(id) ?? []; if (this.said(X.setForm(id, k === "askq" ? [...was, { q: f["qq"] ?? "", must: true }] : was.filter((_, i) => i !== Number(v)), this.who))) clear("qq"); }
+    else if (k === "units") this.saveUnits();
+    else if (k === "service") {
+      const kind = this.sel("sk", BO_KINDS.map((y) => y[0])) as BkKind, [, way, uk] = BO_KINDS.find((y) => y[0] === kind)!, price = this.c.minor(f["sp"] ?? "", this.cur()), pct = (key: string): number => (f[key]?.trim() ? boInt(f[key]) * 100 : 0), us = B.units.filter((u) => u.kind === uk).map((u) => u.id), timed = way !== "nights", mins = f["sm"]?.trim() ? boInt(f["sm"]) : 60;
+      const r = price === null ? { ok: false, why: "not_whole" } : B.addService({ place: B.places[0]!.id, name: (f["sn"] ?? "").trim() || this.t(`bo_k_${kind}`), way, kind, price, currency: this.cur(), ...(timed ? { minutes: mins } : {}), needs: ["class", "tickets", "seats"].includes(way) || !us.length ? [] : [us], rule: this.sel("sr", ["flexible", "standard", "fixed"]) as BkRule, deposit_bp: pct("sd"), late_bp: pct("sl"), no_show_bp: pct("sl"), approve: this.sel("sa", ["no", "yes"]) === "yes", by: this.who });
+      if (this.said(r)) clear("sn", "sp", "sm", "sd", "sl");
+    }
+    else if (k === "session") { const t = this.stamp(f["xt"]); if (this.said(Number.isNaN(t) ? { ok: false, why: "time" } : B.addSession({ service: this.sel("xs", this.svcs(["class", "tickets", "seats"]).map((y) => y[0])), from: t, room: boInt(f["xr"]), by: this.who }))) clear("xt", "xr"); }
+    else return this.hp.act(k, p.slice(3));
+    return true;
+  }
+  /** A code of letters and digits that cannot be mixed up, each picked evenly at random. */
+  private code(n: number): string { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; while (s.length < n) { const b = crypto.getRandomValues(new Uint8Array(1))[0]!; if (b < 248) s += a[b % 31]; } return s; }
+  input(key: string, value: string): boolean {
+    if (!key.startsWith("of:bo:")) return false;
+    const k = key.slice(6);
+    if (k === "who") { this.who = value; this.note = null; return true; }
+    if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
+    if (this.hp.input(k, value)) return false;
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk"].includes(k.slice(2)); }
+    return false;
+  }
+}

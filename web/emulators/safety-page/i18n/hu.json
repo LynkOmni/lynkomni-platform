@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Miért változtassuk meg?",
   "sfr_ask_online": "Akkor küldheti el, amikor újra online lesz.",
   "sfr_attached": "Ezt jelenti be: {what}",
+  "sfr_call": "{number} hívása",
+  "sfr_call_in": "Segélyhívó szám ({country}):",
   "sfr_check": "Bejelentés követése",
   "sfr_check_go": "Mutatás",
   "sfr_check_hint": "A szám, amelyet Önnek adtunk",
@@ -88,6 +90,7 @@
   "sfr_send": "Bejelentés küldése",
   "sfr_sent": "Köszönjük. A bejelentés száma: {id}.",
   "sfr_sent_next": "Őrizze meg ezt a számot, ha érdeklődni szeretne.",
+  "sfr_stay": "Maradjon biztonságban",
   "sfr_text": "Írjon többet, ha szeretne",
   "sfr_text_hint": "Azt kérték, hogy ajándékkártyával fizessek",
   "sfr_thing": "Mit szeretne bejelenteni?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "A gyártó szerint ez a táska hamisítvány.",
   "sfr_x_item": "Bőrtáska",
   "sfr_x_restored": "A nyugta igazolja, hogy a táska eredeti.",
-  "title": "Biztonsági oldal",
-  "sfr_call": "{number} hívása",
-  "sfr_call_in": "Segélyhívó szám ({country}):",
-  "sfr_stay": "Maradjon biztonságban"
+  "title": "Biztonsági oldal"
  }
 }

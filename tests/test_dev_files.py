@@ -54,17 +54,17 @@ class Files(unittest.TestCase):
     def batch(self, *rows): return "\n".join(json.dumps(r) for r in rows)
     def test_a_batch_is_checked_whole_then_sent_once(self):
         self.d.ask_more(self.app, "ana", [CATW], T); pl = self.d.places.make(self.app, "ana", "Shop A", "empty", now=T); k = self.d.new_key(self.app, "ana", "test", now=T, place=pl)["key"]
-        bad = self.b.start(k, None, self.batch({"ref": "a", "do": "make", "in": "pos/catalog", "fields": {"name": "Rice"}}, {"ref": "a", "do": "make", "in": "pos/catalog", "fields": {"name": "Tea"}}, {"ref": "c", "do": "make", "in": "pos/moon", "fields": {"n": 1}}, {"ref": "d", "do": "change", "in": "pos/catalog", "fields": {"n": 1}}, {"ref": "e", "do": "read", "in": "invoicing/invoices", "record": "x"}, {"ref": "f", "do": "make", "in": "pos/catalog", "fields": {}}) + "\nnonsense", T)
+        bad = self.b.start(k, None, self.batch({"ref": "a", "do": "make", "in": "pos/catalog", "fields": {"name": "Rice", "price_minor": 900}}, {"ref": "a", "do": "make", "in": "pos/catalog", "fields": {"name": "Tea", "price_minor": 900}}, {"ref": "c", "do": "make", "in": "pos/moon", "fields": {"n": 1}}, {"ref": "d", "do": "change", "in": "pos/catalog", "fields": {"n": 1}}, {"ref": "e", "do": "read", "in": "invoicing/invoices", "record": "x"}, {"ref": "f", "do": "make", "in": "pos/catalog", "fields": {}}) + "\nnonsense", T)
         self.assertEqual((bad["job"], bad["problems"]), (None, [[2, "twice"], [3, "in"], [4, "record"], [5, "scope_missing"], [6, "no_fields"], [7, "not_json"]])); self.assertEqual(self.d.places.of(self.app, "ana")[0]["records"], 0)
         n = D.REG["rates"]["per_second"]["test"] + 5                                                     # five more than one second takes
-        r = self.b.start(k, None, self.batch(*[{"ref": f"r{i}", "do": "make", "in": "pos/catalog", "fields": {"name": f"Item {i}"}} for i in range(n - 1)], {"ref": "last", "do": "change", "in": "pos/catalog", "record": "none", "fields": {"name": "X"}}), T)
+        r = self.b.start(k, None, self.batch(*[{"ref": f"r{i}", "do": "make", "in": "pos/catalog", "fields": {"name": f"Item {i}", "price_minor": 900}} for i in range(n - 1)], {"ref": "last", "do": "change", "in": "pos/catalog", "record": "none", "fields": {"name": "X"}}), T)
         self.assertEqual(self.b.run(T), n - 5); self.assertEqual(self.b.of(r["job"], "ben")["waiting"], 5); self.assertEqual(self.b.run(T + 1), 5); self.assertEqual(self.b.run(T + 2), 0)
         self.assertEqual(self.b.of(r["job"], "ana"), {"state": "done", "lines": n, "done": n - 1, "refused": 1, "waiting": 0}); self.assertEqual(self.d.places.of(self.app, "ana")[0]["records"], n - 1)
         out = [json.loads(x) for x in self.b.results(r["job"], "ana").splitlines()]; self.assertEqual((out[0]["ref"], out[0]["status"], out[-1]["ref"], out[-1]["answer"]["error"]["code"]), ("r0", 200, "last", "not_found"))
         self.assertIsNone(self.d.db.execute("select max(fields) from dv_job_lines").fetchone()[0], "what was sent is forgotten"); self.d.tidy(T + 31 * 86400)
         with self.assertRaises(KeyError): self.b.of(r["job"], "ana")
     def test_a_batch_can_be_stopped_and_agents_have_none(self):
-        self.d.ask_more(self.app, "ana", [CATW], T); pl = self.d.places.make(self.app, "ana", "Shop A", "empty", now=T); k = self.d.new_key(self.app, "ana", "test", now=T, place=pl)["key"]; one = self.batch({"ref": "a", "do": "make", "in": "pos/catalog", "fields": {"name": "Rice"}})
+        self.d.ask_more(self.app, "ana", [CATW], T); pl = self.d.places.make(self.app, "ana", "Shop A", "empty", now=T); k = self.d.new_key(self.app, "ana", "test", now=T, place=pl)["key"]; one = self.batch({"ref": "a", "do": "make", "in": "pos/catalog", "fields": {"name": "Rice", "price_minor": 900}})
         j = self.b.start(k, None, one, T)["job"]; self.b.stop(j, "ben", T); self.assertEqual(self.b.run(T), 0); self.assertEqual(self.b.of(j, "ana")["state"], "stopped")
         g = self.d.agents.make(self.app, "ana", "Helper", [CAT, CATW], place=pl, now=T)
         with self.assertRaises(D.ApiError): self.b.start(g["key"], None, one, T)

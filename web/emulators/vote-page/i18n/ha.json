@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Shafin zaɓe",
+  "vp_chair": "Zaɓi sabon shugaba",
+  "vp_con": "Rumfar kasuwa mafi kyau",
+  "vp_motion": "Buɗewa ranar Lahadi",
+  "vp_no": "Aʼa",
+  "vp_order": "Wane aiki ne na farko?",
+  "vp_pet": "Mashigi mai aminci kusa da makaranta",
+  "vp_pet_text": "Yara suna tsallaka titi mai cunkoso kowace safiya.",
+  "vp_r_against": "Ma’aikata suna buƙatar ranar hutu.",
+  "vp_r_for": "Iyalai suna da lokaci a ranar.",
+  "vp_s1": "Ƙarin darussan yamma",
+  "vp_s2": "Rage kuɗin shekara",
+  "vp_s3": "Sabon filin wasa",
+  "vp_yes": "I"
+ }
+}

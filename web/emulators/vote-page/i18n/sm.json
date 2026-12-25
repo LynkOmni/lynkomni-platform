@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Itulau palota",
+  "vp_chair": "Filifili le taʻitaʻifono fou",
+  "vp_con": "Fale oloa maketi sili",
+  "vp_motion": "Tatala i Aso Sa",
+  "vp_no": "Leai",
+  "vp_order": "O le fea galuega e muamua?",
+  "vp_pet": "Auala saogalemu i tafatafa o le aʻoga",
+  "vp_pet_text": "E sopo tamaiti i se auala pisi i taeao uma.",
+  "vp_r_against": "E manaʻomia e le aufaigaluega se aso malolo.",
+  "vp_r_for": "E avanoa aiga i lena aso.",
+  "vp_s1": "Tele vasega o le afiafi",
+  "vp_s2": "Pili faʻaletausaga maualalo",
+  "vp_s3": "O se malae taʻalo fou",
+  "vp_yes": "Ioe"
+ }
+}

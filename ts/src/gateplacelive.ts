@@ -1,14 +1,14 @@
 /** LynkGate for places people come back to (GATE UPDATE, master blueprint section 90; catalog/gate.v1.json permits, tenants, valet,
  *  pickup and slots): season permits with a fair waiting list, buildings with many tenants, valet, school pick-up and booked truck
  *  times. It stands on LiveGate, which keeps the lanes, and needs no other service. */
-import { GATE } from "./gate.generated.js";
+import { GATE_RULES } from "./gate.generated.js";
 import { LiveGate } from "./gatelive.js";
 import type { GtRes } from "./gatelive.js";
 
 export interface GhArea { id: string; site: string; name: string; permits: number; days: number; price: number }
-export interface GhPermit { id: string; area: string; who: string; plate: string; asked: number; state: (typeof GATE.permits.states)[number]; offered: number | null; until: number | null; account: string | null }
+export interface GhPermit { id: string; area: string; who: string; plate: string; asked: number; state: (typeof GATE_RULES.permits.states)[number]; offered: number | null; until: number | null; account: string | null }
 export interface GhTenant { id: string; site: string; name: string; people: string[]; vehicles: number; visitors_day: number }
-export interface GhValet { id: string; site: string; code: string; spot: string; state: (typeof GATE.valet.states)[number]; came: number; asked: number | null; before: string[]; after: string[]; by: string; given_by: string | null }
+export interface GhValet { id: string; site: string; code: string; spot: string; state: (typeof GATE_RULES.valet.states)[number]; came: number; asked: number | null; before: string[]; after: string[]; by: string; given_by: string | null }
 export interface GhSlot { id: string; site: string; from: number; until: number; plate: string; firm: string; came: number | null; full_g: number | null; empty_g: number | null }
 
 const ghNo = (why: string): GtRes => ({ ok: false, why });
@@ -29,7 +29,7 @@ export class LiveGatePlace {
   private n = 0;
   constructor(public g: LiveGate) {}
   private id(p: string): string { return `${p}${++this.n}`; }
-  private may(who: string, what: keyof typeof GATE.roles): boolean { const r = this.g.people.find((p) => p.id === who)?.role; return !!r && (GATE.roles[what] as readonly string[]).includes(r); }
+  private may(who: string, what: keyof typeof GATE_RULES.roles): boolean { const r = this.g.people.find((p) => p.id === who)?.role; return !!r && (GATE_RULES.roles[what] as readonly string[]).includes(r); }
 
   // ---- season permits
   addArea(x: Omit<GhArea, "id">, by: string): GtRes { if (!this.may(by, "manage")) return ghNo("not_allowed"); if (!this.g.site(x.site)) return ghNo("no_site"); if (![x.permits, x.days, x.price].every(ghOk) || !x.days) return ghNo("not_whole"); const id = this.id("ha"); this.areas.push({ ...x, id }); return { ok: true, id }; }
@@ -54,7 +54,7 @@ export class LiveGatePlace {
   private finish(p: GhPermit, s: "ended" | "passed_on"): void { p.state = s; this.plates.delete(p.id); const a = p.account && this.g.account(p.account); if (a) a.closed = true; }
   /** Permits that ended and offers nobody answered go to the next in line. */
   tick(): void {
-    const t = this.g.now(); for (const p of this.permits) { if (p.state === "held" && t >= p.until!) this.finish(p, "ended"); if (p.state === "offered" && t >= p.offered! + GATE.permits.offer_s) this.finish(p, "passed_on"); }
+    const t = this.g.now(); for (const p of this.permits) { if (p.state === "held" && t >= p.until!) this.finish(p, "ended"); if (p.state === "offered" && t >= p.offered! + GATE_RULES.permits.offer_s) this.finish(p, "passed_on"); }
     for (const a of this.areas) for (;;) { const next = this.permits.find((p) => p.area === a.id && p.state === "waiting"); if (!next || this.taken(a.id) >= a.permits) break; next.state = "offered"; next.offered = t; }
   }
 
@@ -76,13 +76,13 @@ export class LiveGatePlace {
 
   // ---- valet
   park(x: { site: string; code: string; spot: string; before: readonly string[] }, by: string): GtRes {
-    if (!this.may(by, "booth")) return ghNo("not_allowed"); if (x.before.length < GATE.valet.photos_min) return ghNo("photos"); const code = this.g.codeOf(`VALET${x.code}`); if (!code) return ghNo("code");
+    if (!this.may(by, "booth")) return ghNo("not_allowed"); if (x.before.length < GATE_RULES.valet.photos_min) return ghNo("photos"); const code = this.g.codeOf(`VALET${x.code}`); if (!code) return ghNo("code");
     if (this.valet.some((v) => v.site === x.site && v.state !== "given" && (v.spot === x.spot || v.code === code))) return ghNo("already"); const id = this.id("hv"); this.valet.push({ id, site: x.site, code, spot: x.spot, state: "parked", came: this.g.now(), asked: null, before: [...x.before], after: [], by, given_by: null }); return { ok: true, id };
   }
   private byCode(code: string): GhValet | undefined { const c = this.g.codeOf(`VALET${code}`); return this.valet.find((v) => v.code === c && v.state !== "given"); }
   /** Bring my car, from the customer's own phone. */
   bring(code: string): GtRes & { ahead?: number } { const v = this.byCode(code); if (!v) return ghNo("ticket_unknown"); if (v.state === "parked") { v.state = "asked"; v.asked = this.g.now(); } return { ok: true, id: v.id, ahead: this.valet.filter((x) => x.site === v.site && x.state === "asked" && x.asked! < v.asked!).length }; }
-  brought(id: string, after: readonly string[], by: string): GtRes { const v = this.valet.find((x) => x.id === id); if (!v || v.state !== "asked") return ghNo("not_asked"); if (!this.may(by, "booth")) return ghNo("not_allowed"); if (after.length < GATE.valet.photos_min) return ghNo("photos"); v.after = [...after]; v.state = "brought"; return { ok: true, id }; }
+  brought(id: string, after: readonly string[], by: string): GtRes { const v = this.valet.find((x) => x.id === id); if (!v || v.state !== "asked") return ghNo("not_asked"); if (!this.may(by, "booth")) return ghNo("not_allowed"); if (after.length < GATE_RULES.valet.photos_min) return ghNo("photos"); v.after = [...after]; v.state = "brought"; return { ok: true, id }; }
   handBack(code: string, by: string): GtRes { const v = this.byCode(code); if (!v) return ghNo("ticket_unknown"); if (v.state !== "brought") return ghNo("not_brought"); if (!this.may(by, "booth")) return ghNo("not_allowed"); v.state = "given"; v.given_by = by; return { ok: true, id: v.id }; }
 
   // ---- school pick-up
@@ -106,7 +106,7 @@ export class LiveGatePlace {
   }
   truckIn(site: string, plate: string, grams: number): GtRes & { when?: "early" | "in_time" | "late" } {
     if (!ghOk(grams) || !grams) return ghNo("not_whole"); const c = this.g.codeOf(plate), t = this.g.now(), s = this.slots.filter((x) => x.site === site && x.plate === c && x.came === null).sort((a, b) => Math.abs(a.from - t) - Math.abs(b.from - t))[0]; if (!s) return ghNo("not_booked");
-    s.came = t; s.full_g = grams; return { ok: true, id: s.id, when: t < s.from - GATE.slots.early_s ? "early" : t > s.from + GATE.slots.late_s ? "late" : "in_time" };
+    s.came = t; s.full_g = grams; return { ok: true, id: s.id, when: t < s.from - GATE_RULES.slots.early_s ? "early" : t > s.from + GATE_RULES.slots.late_s ? "late" : "in_time" };
   }
   /** What was left behind or taken away, from the two certified weights. */
   truckOut(id: string, grams: number): GtRes & { moved_g?: number; way?: "delivered" | "collected" | "nothing" } { const s = this.slots.find((x) => x.id === id); if (!s || s.full_g === null || s.empty_g !== null) return ghNo("not_inside"); if (!ghOk(grams) || !grams) return ghNo("not_whole"); s.empty_g = grams; const d = s.full_g - grams; return { ok: true, id, moved_g: Math.abs(d), way: d > 0 ? "delivered" : d < 0 ? "collected" : "nothing" }; }

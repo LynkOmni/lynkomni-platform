@@ -591,6 +591,10 @@
     {
      "file": "services/emails.py",
      "token": "SandboxEmailDoor"
+    },
+    {
+     "file": "services/message_care.py",
+     "token": "SandboxMailReports"
     }
    ],
    "when_off": {
@@ -1379,7 +1383,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "Sealed location texts from a phone or tracker with no network (blueprint section 49; services/location_send.py) come in through the same gateway. BIZZ & DEVICE 48.17: basic phones with no apps (interface phone.text) use LynkPOS by USSD, text message or a voice menu through one engine (core/channels.py, ts/src/channels.ts). The channel stays off for real users until a gateway is signed in the country; LynkPOS itself is never gated.",
+   "notes": "BIZZ & DEVICE 48.17: basic phones with no apps (interface phone.text) use LynkPOS by USSD, text message or a voice menu through one engine (core/channels.py, ts/src/channels.ts). The channel stays off for real users until a gateway is signed in the country; LynkPOS itself is never gated. Continue with LynkOmni from a basic phone (identity/elsewhere_phone.py: the menu shows who asks, the person picks the number on the other screen and types the account PIN) opens in a country with this gateway.",
    "integrate": [
     "Sign the agreement and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -1797,7 +1801,8 @@
    "used_by": [
     "accountant",
     "invoicing",
-    "crm"
+    "crm",
+    "voting"
    ],
    "countries": "all",
    "status": "sandbox",
@@ -1811,6 +1816,10 @@
    "placeholders": [
     {
      "file": "services/enterprise.py",
+     "token": "SANDBOX"
+    },
+    {
+     "file": "services/vote_voter.py",
      "token": "SANDBOX"
     }
    ],
@@ -3766,6 +3775,152 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "check_identity",
+   "name": "Identity check partner",
+   "kind": "checks",
+   "used_by": [
+    "check_identity"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.check_partners:IdentityPartner",
+   "sandbox": "services.check_partners:SandboxIdentityPartner",
+   "needed_from_provider": [
+    "identity-check agreement per country",
+    "only passed, failed or unclear and the day it ends, never the document, its number or the date of birth",
+    "the fee per check, shown before it starts",
+    "sandbox and live API keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/check_partners.py",
+     "token": "SandboxIdentityPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkCheck (blueprint 117): ID document with a live face, an age yes or no, an address. Several can be signed for one country, tried in order.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "check_registry",
+   "name": "Business registry partner",
+   "kind": "checks",
+   "used_by": [
+    "check_registry"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.check_partners:RegistryPartner",
+   "sandbox": "services.check_partners:SandboxRegistryPartner",
+   "needed_from_provider": [
+    "access to the country's business registry, its owners and tax numbers",
+    "the owners of each layer with their shares",
+    "the fee per check, shown before it starts",
+    "sandbox and live API keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/check_partners.py",
+     "token": "SandboxRegistryPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkCheck (blueprint 117): everyone in control then gets a check of their own, with their own yes.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "check_bank_account",
+   "name": "Bank account ownership partner",
+   "kind": "checks",
+   "used_by": [
+    "check_bank_account"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.check_partners:BankAccountPartner",
+   "sandbox": "services.check_partners:SandboxBankAccountPartner",
+   "needed_from_provider": [
+    "bank account ownership checks per country",
+    "only match, no match or unclear, never a balance or a movement",
+    "the fee per check, shown before it starts",
+    "sandbox and live API keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/check_partners.py",
+     "token": "SandboxBankAccountPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkCheck (blueprint 117): the account is in the business's own name before money goes there.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "data_copy",
+   "name": "A person's own cloud storage (a copy of their own data)",
+   "kind": "productivity",
+   "used_by": [
+    "data_copy"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.data_copy_partners:DataCopy",
+   "sandbox": "services.data_copy_partners:SandboxDataCopy",
+   "needed_from_provider": [
+    "a registered application at each storage service, with consent to add one file only and never to read what is there",
+    "an answer from the storage when the file arrived whole, with its size and fingerprint"
+   ],
+   "placeholders": [
+    {
+     "file": "services/data_copy_partners.py",
+     "token": "SandboxDataCopy"
+    },
+    {
+     "file": "identity/take_data.py",
+     "token": "SandboxDataCopy"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkID (section 7): downloading everything as one file works everywhere meanwhile. The person connects only their own storage; LynkOmni never sees a password and keeps only the storage's consent reference.",
+   "integrate": [
+    "Register the application at each provider and pass its review",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "none"
   }
  ],
  "later": [
@@ -4483,6 +4638,36 @@
    "blocks_note": "storing real people's and vehicles' positions"
   },
   {
+   "id": "lynkads_name_clearance",
+   "name": "The lawyer clears the LynkAds names",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkAds and its parts Manager, Campaign, Spot, Studio, Earn, Social, Search, Video, Direct, Network and Insights.",
+   "placeholders": [],
+   "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
+   "blocks_note": "LynkAds' product mark, picture, billing family, product page, domain and adverts"
+  },
+  {
+   "id": "lynkquery_name_clearance",
+   "name": "The lawyer clears the name LynkQuery",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkQuery.",
+   "placeholders": [],
+   "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
+   "blocks_note": "LynkQuery's product mark, picture, billing family, product page, domain and adverts"
+  },
+  {
+   "id": "lynkrian_name_clearance",
+   "name": "The lawyer clears the LynkRian names",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkRian, LynkRian Zap, Flex, Volt and Crux, and every model licence.",
+   "placeholders": [],
+   "done_when": "The lawyer's written yes is kept; then the name joins catalog/names.v1.json, its page /assistant/lynkrian is built and LynkAssist may say Powered by LynkRian.",
+   "blocks_note": "LynkRian's name on any screen, its page and its mark"
+  },
+  {
    "id": "medix_name_clearance",
    "name": "The lawyer clears the LynkMedix names",
    "blocks": [],
@@ -4561,6 +4746,42 @@
    ],
    "done_when": "The key is held by a key service, changed on a schedule, and a restore drill opens old secrets with it.",
    "blocks_note": "sending signed notices to real apps"
+  },
+  {
+   "id": "elsewhere_browser_window",
+   "name": "The browser's own sign-in window for Continue with LynkOmni (FedCM)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Built and closed (identity/elsewhere_window.py; catalog/sign-in-elsewhere.v1.json window.open is false, so every address answers not found). The browser sends a cookie there only when it is marked SameSite=None. LynkOmni's one sign-in cookie is locked to SameSite=Lax (COOKIE UPDATE), so this needs a second cookie that opens nothing else, looked at in the outside security review. The ordinary page works in every browser meanwhile.",
+   "placeholders": [],
+   "done_when": "The security review has agreed the second cookie, it is listed in catalog/storage.v1.json, window.open is set, and the ordinary page still answers wherever the window does not exist."
+  },
+  {
+   "id": "elsewhere_certified",
+   "name": "The official OpenID certification of Continue with LynkOmni",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The engine answers as both official plans ask (tests/test_elsewhere_conformance.py: OpenID Connect Basic and Config, and FAPI 2.0 with a signed key and DPoP). The official run itself needs a public address, and the mark is a paid application by CruxOmni Group (owner action). Code flow with PKCE is always required here, so the official ordinary run must send PKCE.",
+   "placeholders": [],
+   "done_when": "The official OpenID Connect tests pass against the public address and the certificate is granted; until then no page says certified."
+  },
+  {
+   "id": "elsewhere_proofs",
+   "name": "Yes-only answers for Continue with LynkOmni (identity checked, adult checked, a real person)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Built and closed in every country (catalog/sign-in-elsewhere.v1.json proofs.open_in is empty). They are read from LynkCheck, whose identity and age partners are not signed, and a lawyer clears each country first.",
+   "placeholders": [],
+   "done_when": "LynkCheck reports the partner's identity and age checks of a person (services/checks.py of_person, account.identity and account.age_id), the partner is signed and the lawyer has cleared the country, and that country is named in open_in."
+  },
+  {
+   "id": "elsewhere_cards",
+   "name": "Memberships, tickets and certificates as signed cards in a person's own wallet",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Built and closed (core/credentials.py, identity/elsewhere_cards.py; cards.open is false): offering, keeping, showing only chosen facts, taking back. The pages are built too (ts/src/passview.ts): a person keeps, shows and takes off a pass; a business gives, cancels with a reason and checks one at the door. It waits for the outside security review and for the first service that gives such a card.",
+   "placeholders": [],
+   "done_when": "The security review has agreed it, a service joined with its own facts (Cards.source), LynkOmni's phone app keeps the card's key in the phone's own safe store, and cards.open is set."
   },
   {
    "id": "website_going_live",

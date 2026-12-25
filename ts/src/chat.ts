@@ -13,6 +13,7 @@ export interface ChatIdentity {
   header: Record<string, { title: string; under: string; under_supervisor?: string; vars?: string[]; verified?: boolean }>;
   lines: Record<string, { icon: string; words: string; vars: string[]; needs?: string; assistant_returns?: boolean }>;
   agent_help: { words: string; seen_by: string[] };
+  finding: { turn_ms: number; after_minutes: number; states: Record<string, { ring: IdFinding["ring"]; dot: IdFinding["dot"]; words: string; vars: string[] }> };
 }
 export interface ChatRegister {
   kinds: Record<string, { side: string; between: string[]; inbox: string; desk: string | null }>;
@@ -224,6 +225,14 @@ export function identityHeader(reg: ChatRegister, who: string, name = "", superv
   if (who === "assistant") return { title: h.title, under: h.under, vars: {}, verified: false };
   if (!String(name).trim()) return { title: h.title, under: null, vars: {}, verified: true };
   return { title: h.title, under: supervisor ? h.under_supervisor! : h.under, vars: { name }, verified: true };
+}
+export interface IdFinding { state: string; ring: "turning" | "closing" | "still" | "broken" | "none"; dot: "amber" | "green" | "grey" | "none"; words: string; vars: Record<string, string> }
+/** What stands under LynkSupport while a person is looked for or is on (SUPPORT, section 2). null when a value is missing, so nobody
+ *  is ever shown as online without being named. */
+export function identityFinding(reg: ChatRegister, state: string, values: Record<string, string> = {}): IdFinding | null {
+  const x = reg.identity.finding.states[state];
+  if (!x || x.vars.some((v) => String(values[v] ?? "").trim() === "")) return null;
+  return { state, ring: x.ring, dot: x.dot, words: x.words, vars: Object.fromEntries(x.vars.map((v) => [v, values[v]!])) };
 }
 export interface IdLine { kind: string; icon: string; words: string; vars: Record<string, string | number>; assistant_returns: boolean }
 /** A join, transfer, waiting, shift-end or exit line; null when a value it needs is missing. */

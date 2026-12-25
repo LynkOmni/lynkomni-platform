@@ -116,7 +116,7 @@ export function sgCardHtml(host: SuggestHost, place: string, look: SgLook, count
        btn("secondary", `sg:not_now:${place}`, t("cx_not_now")), btn("secondary", `sg:remind_later:${place}`, t("cx_remind")), btn("secondary", `sg:never:${place}`, t("cx_never"))].join("");
   const more = staff ? "" : `<div class="sg-more">${btn("link", `sg:why:${place}`, t("cx_why"))}${btn("link", `sg:ask:${place}`, t("cx_ask"))}</div>`;
   const gain = card.value > 0 ? `<p class="sg-gain">${sgEsc(t("cx_gain", { n: card.value, service: other }))}</p>` : "";
-  return `<section class="sg-card${lite ? " sg-lite" : ""}" aria-label="${sgEsc(t("cx_title"))}" data-sg="${sgEsc(card.to)}"><p class="sg-head">${!lite && look.icon ? `<span class="sg-ic" aria-hidden="true">${look.icon("ui-link")}</span>` : ""}<span>${sgEsc(t("cx_head", { service: other }))}</span></p>
+  return `<section class="sg-card${lite ? " sg-lite" : ""}" aria-label="${sgEsc(t("cx_title"))}" data-sg="${sgEsc(card.to)}"><p class="sg-head">${!lite && look.icon ? `<span class="sg-ic" aria-hidden="true">${look.icon("ui-grid")}</span>` : ""}<span>${sgEsc(t("cx_head", { service: other }))}</span></p>
     ${gain}${chips ? `<p class="sg-chips">${chips}</p>` : ""}${why}${ask}${said}<div class="sg-row">${actions}</div>${more}</section>`;
 }
 

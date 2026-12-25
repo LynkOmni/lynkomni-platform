@@ -12,7 +12,7 @@
   "au_escalate": "¿Sin aprobar en {hours} horas? Pasa a la siguiente persona.",
   "au_limit": "Como máximo {n} al día",
   "au_owner": "Responsable: {name}",
-  "au_paused": "En pausa: {name} se ejecutó mucho más de lo normal hoy. Seguirá apagada hasta que la vuelvas a activar.",
+  "au_paused": "En pausa: {name} se ejecutó mucho más de lo normal hoy. Seguirá apagada hasta que la vuelva a activar.",
   "au_resume": "Volver a activar",
   "au_role_manager": "Encargado",
   "au_role_owner": "Propietario",

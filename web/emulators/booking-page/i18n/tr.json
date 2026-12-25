@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "Biletiniz ödenmedi. Şurada yeniden ödeyin: {address}",
+  "bc_m_hello": "Hoş geldiniz! Kapılar 14:00 saatinde açılır.",
+  "bc_m_thanks": "Teşekkürler, görüşürüz.",
+  "title": "LynkBooking"
+ }
+}
