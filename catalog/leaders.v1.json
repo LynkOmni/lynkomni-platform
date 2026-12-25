@@ -1468,8 +1468,7 @@
      "id": "business_screens",
      "leader": "The partner extranet: calendar, rates, guests",
      "lynkomni": "Setup, calendar, front desk, ticket check and waiting list in every language, on every device, working offline",
-     "built": false,
-     "build_in": "8"
+     "built": true
     },
     {
      "id": "customer_search",

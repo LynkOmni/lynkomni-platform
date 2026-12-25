@@ -77,7 +77,7 @@ function lookHtml(r: BhLook): string {
   if (r.answer === "ok") return `${noticeHtml(t, { level: "success", text: t("bh_ok", { n: r.guests ?? 1 }), cls: "biglook" })}${due}`;
   if (r.answer === "wait") return noticeHtml(t, { level: "warning", text: t("bh_wait", { n: Math.max(1, H.waits()) }), how: t("bh_wait_how"), cls: "biglook" });
   const text = r.answer === "used" ? t("bo_d_used") : r.answer === "early" ? t("bo_d_early") : r.answer === "over" ? t("bo_d_over") : r.answer === "elsewhere" ? t("bo_d_elsewhere") : t("bo_d_not_valid");
-  return noticeHtml(t, { level: "warning", text, how: t("bo_d_how"), cls: "biglook" });
+  return noticeHtml(t, { level: "warning", text, how: t("bh_ask_desk"), cls: "biglook" });
 }
 const codeBox = (): string => `<label class="field" for="tkCode"><span>${esc(t("bo_ticket_code"))}</span><input id="tkCode" data-field="typed" data-sensitive value="${esc(S.typed)}" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr"></label>`;
 const alone = (): string => (S.online ? "" : noticeHtml(t, { level: "info", text: t("bh_alone") }));
