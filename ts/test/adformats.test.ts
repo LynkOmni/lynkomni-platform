@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
 import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
+import { adCells, adRows, adStateNow, adTooDear } from "../src/admanage.js";
 import { adInboxOrder } from "../src/adinboxview.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
@@ -56,4 +57,9 @@ test("the inbox puts first what needs a person, as the Python reference does", (
 test("roles, the second person and own rules agree with the Python reference", () => {
   const v = load("ad-control"); for (const [r, a, out] of v.may) assert.equal(adMay(r, a), out, `${r} ${a}`); for (const [r, m, l, out] of v.needs) assert.equal(adNeeds(r, m, l), out);
   for (const [r, d, a, t, out] of v.rules) assert.equal(adRuleHits(r, d, a, t), out); for (const [[a, b, c], out] of v.lowered) assert.equal(adLowered(a, b, c), out);
+});
+
+test("why it does not show, the price of a result and pasted rows agree with the Python reference", () => {
+  const v = load("ad-manage"); for (const [c, t, m, out] of v.state) assert.equal(adStateNow(c, t, m), out); for (const [[a, b, c], out] of v.dear) assert.equal(adTooDear(a, b, c), out);
+  for (const [x, out] of v.cells) assert.deepEqual(adCells(x), out, x); for (const [t, k, d, out] of v.rows) assert.deepEqual(adRows(t, k, d), out);
 });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Iklan Anda",
   "adp_new": "Iklan baru",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Ya",
   "adp_c_no": "Tidak",
   "adp_c_remove": "Hapus",
-  "adp_c_act": "Tindakan"
+  "adp_c_act": "Tindakan",
+  "adp_m_hint": "Satu kampanye di setiap baris: nama, kata, platform, anggaran, hari pertama, hari terakhir (seperti {n}).",
+  "adp_m_row": "Baris {n}",
+  "adp_m_ready": "Siap: {n}",
+  "adp_m_keep": "Simpan sebagai draf",
+  "adp_e_known": "Kami tidak mengenal platform ini, atau Anda belum menambahkannya.",
+  "adp_n_later": "Mulai pada {n}.",
+  "adp_n_used": "Anggaran sudah habis.",
+  "adp_n_hours": "Tidak pada jam ini. Akan tampil lagi nanti.",
+  "adp_g_most": "Satu hasil paling mahal",
+  "adp_g_over": "Satu hasil lebih mahal dari yang Anda mau: {n}.",
+  "adp_a_own": "Usaha saya sendiri",
+  "adp_a_wait": "Menunggu persetujuan klien",
+  "adp_e_date": "Tulis harinya seperti {n}.",
+  "adp_m_title": "Tempel baris dari spreadsheet",
+  "adp_m_check": "Periksa",
+  "adp_a_client": "Pemberi kerja",
+  "adp_label": "Label"
  }
 }

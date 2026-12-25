@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Anunțurile tale",
   "adp_new": "Anunț nou",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Da",
   "adp_c_no": "Nu",
   "adp_c_remove": "Eliminați",
-  "adp_c_act": "Acțiune"
+  "adp_c_act": "Acțiune",
+  "adp_m_hint": "O campanie pe rând: nume, text, platforme, buget, prima zi, ultima zi (ca {n}).",
+  "adp_m_row": "Rândul {n}",
+  "adp_m_ready": "Gata: {n}",
+  "adp_m_keep": "Păstrați-le ca schițe",
+  "adp_e_known": "Nu cunoaștem această platformă sau nu ați adăugat-o.",
+  "adp_n_later": "Începe pe {n}.",
+  "adp_n_used": "Bugetul s-a terminat.",
+  "adp_n_hours": "Nu la această oră. Apare din nou mai târziu.",
+  "adp_g_most": "Un rezultat poate costa cel mult",
+  "adp_g_over": "Un rezultat costă mai mult decât doriți: {n}.",
+  "adp_a_own": "Firma mea",
+  "adp_a_wait": "Așteaptă acordul clientului",
+  "adp_e_date": "Scrieți ziua ca {n}.",
+  "adp_m_title": "Lipiți rânduri dintr-o foaie de calcul",
+  "adp_m_check": "Verifică",
+  "adp_a_client": "Client",
+  "adp_label": "Etichetă"
  }
 }

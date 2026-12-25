@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Ja",
   "adp_c_no": "Nej",
   "adp_c_remove": "Ta bort",
-  "adp_c_act": "Åtgärd"
+  "adp_c_act": "Åtgärd",
+  "adp_m_hint": "En kampanj per rad: namn, text, plattformar, budget, första dag, sista dag (som {n}).",
+  "adp_m_row": "Rad {n}",
+  "adp_m_ready": "Klara: {n}",
+  "adp_m_keep": "Spara dem som utkast",
+  "adp_e_known": "Vi känner inte till den plattformen, eller så har du inte lagt till den.",
+  "adp_n_later": "Börjar {n}.",
+  "adp_n_used": "Budgeten är slut.",
+  "adp_n_hours": "Inte vid den här tiden. Den visas igen senare.",
+  "adp_g_most": "Ett resultat får kosta högst",
+  "adp_g_over": "Ett resultat kostar mer än du vill: {n}.",
+  "adp_a_own": "Mitt eget företag",
+  "adp_a_wait": "Väntar på kundens ja",
+  "adp_e_date": "Skriv dagen som {n}.",
+  "adp_m_title": "Klistra in rader från ett kalkylark",
+  "adp_m_check": "Kontrollera",
+  "adp_a_client": "Klient",
+  "adp_label": "Etikett"
  }
 }

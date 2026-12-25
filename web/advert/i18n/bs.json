@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Da",
   "adp_c_no": "Ne",
   "adp_c_remove": "Ukloni",
-  "adp_c_act": "Akcija"
+  "adp_c_act": "Akcija",
+  "adp_m_hint": "Jedna kampanja u redu: naziv, tekst, platforme, budžet, prvi dan, zadnji dan (kao {n}).",
+  "adp_m_row": "Red {n}",
+  "adp_m_ready": "Spremno: {n}",
+  "adp_m_keep": "Zadrži ih kao nacrte",
+  "adp_e_known": "Ne poznajemo ovu platformu ili je niste dodali.",
+  "adp_n_later": "Počinje {n}.",
+  "adp_n_used": "Budžet je potrošen.",
+  "adp_n_hours": "Ne u ovaj sat. Kasnije će se opet prikazati.",
+  "adp_g_most": "Jedan rezultat smije koštati najviše",
+  "adp_g_over": "Jedan rezultat košta više nego što želite: {n}.",
+  "adp_a_own": "Moja vlastita firma",
+  "adp_a_wait": "Čeka pristanak klijenta",
+  "adp_e_date": "Napišite dan ovako: {n}.",
+  "adp_m_title": "Zalijepi redove iz tabele",
+  "adp_m_check": "Provjeri",
+  "adp_a_client": "Klijent",
+  "adp_label": "Naljepnica"
  }
 }

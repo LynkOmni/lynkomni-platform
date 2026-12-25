@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Ja",
   "adp_c_no": "Nein",
   "adp_c_remove": "Entfernen",
-  "adp_c_act": "Maßnahme"
+  "adp_c_act": "Maßnahme",
+  "adp_m_hint": "Eine Kampagne pro Zeile: Name, Worte, Plattformen, Budget, erster Tag, letzter Tag (wie {n}).",
+  "adp_m_row": "Zeile {n}",
+  "adp_m_ready": "Bereit: {n}",
+  "adp_m_keep": "Als Entwürfe behalten",
+  "adp_e_known": "Diese Plattform kennen wir nicht, oder Sie haben sie nicht hinzugefügt.",
+  "adp_n_later": "Beginnt am {n}.",
+  "adp_n_used": "Das Budget ist aufgebraucht.",
+  "adp_n_hours": "Nicht zu dieser Stunde. Sie erscheint später wieder.",
+  "adp_g_most": "Ein Ergebnis darf höchstens kosten",
+  "adp_g_over": "Ein Ergebnis kostet mehr, als Sie wollen: {n}.",
+  "adp_a_own": "Mein eigenes Geschäft",
+  "adp_a_wait": "Wartet auf das Ja des Kunden",
+  "adp_e_date": "Schreiben Sie den Tag wie {n}.",
+  "adp_m_title": "Zeilen aus einer Tabellenkalkulation einfügen",
+  "adp_m_check": "Prüfen",
+  "adp_a_client": "Auftraggeber",
+  "adp_label": "Etikett"
  }
 }

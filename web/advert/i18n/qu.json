@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Arí",
   "adp_c_no": "Mana",
   "adp_c_remove": "Qichuy",
-  "adp_c_act": "Ruray"
+  "adp_c_act": "Ruray",
+  "adp_m_hint": "Sapa siq'ipi huk campaña: suti, simikuna, plataformakuna, qullqi, ñawpaq p'unchaw, qhipa p'unchaw ({n} hina).",
+  "adp_m_row": "Siq'i {n}",
+  "adp_m_ready": "Listo: {n}",
+  "adp_m_keep": "Borrador hina waqaychay",
+  "adp_e_known": "Manam kay plataformata riqsiykuchu, utaq manaraq yapankichu.",
+  "adp_n_later": "{n} p'unchawpi qallarin.",
+  "adp_n_used": "Qullqi tukukunña.",
+  "adp_n_hours": "Manam kay horapichu. Qhipaman hukmanta rikhurinqa.",
+  "adp_g_most": "Huk lluqsiqpa aswan hatun chanin",
+  "adp_g_over": "Huk lluqsiqpa chanin munasqaykimanta aswan: {n}.",
+  "adp_a_own": "Ñuqap negocioy",
+  "adp_a_wait": "Clientepa arí nisqanta suyachkan",
+  "adp_e_date": "P'unchawta kay hinata qillqay: {n}.",
+  "adp_m_title": "Yupana tablamanta siqikunata k'askachiy",
+  "adp_m_check": "Qhaway",
+  "adp_a_client": "Rantiq",
+  "adp_label": "Etiqueta"
  }
 }

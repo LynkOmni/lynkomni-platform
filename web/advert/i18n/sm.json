@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Ioe",
   "adp_c_no": "Leai",
   "adp_c_remove": "Aveese",
-  "adp_c_act": "Gaioiga"
+  "adp_c_act": "Gaioiga",
+  "adp_m_hint": "Tasi le faʻasalalauga i laina taʻitasi: igoa, upu, fausaga, paketi, aso muamua, aso mulimuli (pei o le {n}).",
+  "adp_m_row": "Laina {n}",
+  "adp_m_ready": "Ua saunia: {n}",
+  "adp_m_keep": "Teu e fai ma ata faataitai",
+  "adp_e_known": "Matou te lē iloa lenei fausaga, pe e te leʻi faʻaopoopoina.",
+  "adp_n_later": "E amata i le {n}.",
+  "adp_n_used": "Ua uma le paketi.",
+  "adp_n_hours": "E lē o lenei itula. O le a toe faʻaali mulimuli ane.",
+  "adp_g_most": "O le tau maualuga o le iʻuga e tasi",
+  "adp_g_over": "E sili atu le tau o le iʻuga e tasi nai lo lou manaʻo: {n}.",
+  "adp_a_own": "Laʻu lava pisinisi",
+  "adp_a_wait": "Faʻatali le ioe a le tagata faʻatau",
+  "adp_e_date": "Tusi le aso pei o le {n}.",
+  "adp_m_title": "Faapipii laina mai se laupepa fuainumera",
+  "adp_m_check": "Siaki",
+  "adp_a_client": "Tagata faatau",
+  "adp_label": "Faailoga"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Tak",
   "adp_c_no": "Nie",
   "adp_c_remove": "Usuń",
-  "adp_c_act": "Działanie"
+  "adp_c_act": "Działanie",
+  "adp_m_hint": "Jedna kampania w wierszu: nazwa, tekst, platformy, budżet, pierwszy dzień, ostatni dzień (jak {n}).",
+  "adp_m_row": "Wiersz {n}",
+  "adp_m_ready": "Gotowe: {n}",
+  "adp_m_keep": "Zachowaj je jako szkice",
+  "adp_e_known": "Nie znamy tej platformy albo jej nie dodano.",
+  "adp_n_later": "Zaczyna się {n}.",
+  "adp_n_used": "Budżet się skończył.",
+  "adp_n_hours": "Nie o tej godzinie. Pokaże się znowu później.",
+  "adp_g_most": "Jeden wynik może kosztować najwyżej",
+  "adp_g_over": "Jeden wynik kosztuje więcej, niż chcesz: {n}.",
+  "adp_a_own": "Moja własna firma",
+  "adp_a_wait": "Czeka na zgodę klienta",
+  "adp_e_date": "Wpisz dzień tak: {n}.",
+  "adp_m_title": "Wklej wiersze z arkusza kalkulacyjnego",
+  "adp_m_check": "Sprawdź",
+  "adp_a_client": "Zleceniodawca",
+  "adp_label": "Etykieta"
  }
 }

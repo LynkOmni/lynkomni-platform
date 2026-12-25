@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -313,6 +313,23 @@
   "adp_c_yes": "예",
   "adp_c_no": "아니요",
   "adp_c_remove": "제거",
-  "adp_c_act": "실행 항목"
+  "adp_c_act": "실행 항목",
+  "adp_m_hint": "한 줄에 캠페인 하나: 이름, 문구, 플랫폼, 예산, 첫날, 마지막 날({n} 형식).",
+  "adp_m_row": "{n}번째 줄",
+  "adp_m_ready": "준비됨: {n}",
+  "adp_m_keep": "초안으로 보관",
+  "adp_e_known": "모르는 플랫폼이거나 아직 추가하지 않은 플랫폼입니다.",
+  "adp_n_later": "{n}에 시작합니다.",
+  "adp_n_used": "예산을 다 썼습니다.",
+  "adp_n_hours": "이 시간에는 나오지 않습니다. 나중에 다시 표시됩니다.",
+  "adp_g_most": "결과 하나의 최대 비용",
+  "adp_g_over": "결과 하나의 비용이 원하는 것보다 높습니다: {n}.",
+  "adp_a_own": "내 사업",
+  "adp_a_wait": "고객 승인 대기",
+  "adp_e_date": "날짜를 {n} 형식으로 쓰세요.",
+  "adp_m_title": "스프레드시트에서 행 붙여넣기",
+  "adp_m_check": "확인",
+  "adp_a_client": "의뢰인",
+  "adp_label": "라벨"
  }
 }

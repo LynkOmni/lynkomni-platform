@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -313,6 +313,23 @@
   "adp_c_yes": "E",
   "adp_c_no": "Aʼa",
   "adp_c_remove": "Cire",
-  "adp_c_act": "Aiki"
+  "adp_c_act": "Aiki",
+  "adp_m_hint": "Kamfen ɗaya a kowane layi: suna, kalmomi, dandamali, kasafi, rana ta farko, rana ta ƙarshe (kamar {n}).",
+  "adp_m_row": "Layi na {n}",
+  "adp_m_ready": "A shirye: {n}",
+  "adp_m_keep": "Ajiye su a matsayin daftari",
+  "adp_e_known": "Ba mu san wannan dandali ba, ko ba ka ƙara shi ba.",
+  "adp_n_later": "Zai fara a {n}.",
+  "adp_n_used": "Kasafin ya ƙare.",
+  "adp_n_hours": "Ba a wannan lokaci ba. Za ta sake bayyana daga baya.",
+  "adp_g_most": "Mafi yawan kuɗin sakamako ɗaya",
+  "adp_g_over": "Sakamako ɗaya ya fi tsada fiye da yadda kake so: {n}.",
+  "adp_a_own": "Kasuwancina",
+  "adp_a_wait": "Yana jiran amincewar abokin ciniki",
+  "adp_e_date": "Rubuta ranar kamar {n}.",
+  "adp_m_title": "Liƙa layuka daga takardar lissafi",
+  "adp_m_check": "Duba",
+  "adp_a_client": "Mai ba da aiki",
+  "adp_label": "Alama"
  }
 }

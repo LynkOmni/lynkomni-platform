@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_formats as F, ad_learn as L, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_formats as F, ad_learn as L, ad_manage as M, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_control import AdControl
@@ -23,7 +23,7 @@ class AdOutside:
     def _org(self, who):
         o = self.p.ad_sales.desk.teams.get(who)
         if not o or o == "staff": raise PermissionError("not_yours")
-        return o
+        return self.control.acting(who) or o
     def _row(self, org): return self.orgs.setdefault(org, {"plan": "free", "country": "RW", "accounts": {}, "limit": None, "shop": org, "clients": {}, "frozen": False})
 
     def business(self, org, plan="free", country="RW", limit=None, shop=None):
@@ -59,6 +59,18 @@ class AdOutside:
         o = self._row(self._org(who)); live, mine = self.live(o["country"]), list(o["accounts"])
         return {"ready": F.spread(brief, o["plan"], live, mine, refused), "closed": {f: s for f in F.FORMAT if (s := F.status(f, o["plan"], live, mine, refused)) != "open"}}
 
+    def bring_in(self, who, text, today=None):
+        """Rows pasted from a spreadsheet, as a check report: nothing starts here; each good row can then be started with campaign()."""
+        o = self._row(self._org(who)); known = {}
+        for k in ("lynkomni", *o["accounts"]):
+            for n in (k, *F.PLATFORM[k]["name"].split(",")): known[n.strip().lower()] = k
+        return M.rows(text, known, int(time.time()) // 86400 if today is None else today)
+
+    def state(self, who, i, now=None):
+        """The one true reason why this campaign shows or does not; its hours are read in the clock of now (minutes since 1970 of the shop's own place)."""
+        c = self._mine(who, i); now = int(time.time()) // 60 if now is None else now; day = now // 1440; r = c["reach"]; days = c["of"][next(iter(c["of"]))]["days"] or [day, day]
+        return M.state({"start": days[0], "end": days[1], "total": r.total, "spent": sum(x["spent"] for x in r.p.values()), "stopping": r.stopping, "why": c["why"], "rows": [{"state": x["state"], "hours": c["of"][k]["hours"]} for k, x in r.p.items()]}, day, (now + 3 * 1440) % K.WEEK)
+
     # ---- a campaign
     def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None):
         """Send one campaign. Returns (its id, {format: what it misses}); a format that misses something is left out and named.
@@ -81,7 +93,7 @@ class AdOutside:
         if groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
         else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
         i = uuid7()
-        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": who, "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": []}
+        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": []}
         self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.turn(i); return i, left
 

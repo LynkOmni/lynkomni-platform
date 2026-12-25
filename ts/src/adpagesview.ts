@@ -78,7 +78,7 @@ export class AdPages {
 
   html(L: AdpLook): string {
     const a = this.D.ads.get(this.open);
-    const o = this.outside, tabs = o && !this.form && !a && !o.form && !o.open ? `<div class="sv-chips" role="group" aria-label="${L.esc(L.t("adp_where"))}">${(["in", "out"] as const).map((k) => `<button type="button" class="${L.btn.secondary}" data-act="adp:tab:${k}" aria-pressed="${this.tab === k}">${L.esc(L.t(k === "in" ? "adp_tab_in" : "adp_tab_out"))}</button>`).join("")}</div>` : "";
+    const o = this.out, tabs = o && !this.form && !a && !o.form && !o.open ? `<div class="sv-chips" role="group" aria-label="${L.esc(L.t("adp_where"))}">${(["in", "out"] as const).map((k) => `<button type="button" class="${L.btn.secondary}" data-act="adp:tab:${k}" aria-pressed="${this.tab === k}">${L.esc(L.t(k === "in" ? "adp_tab_in" : "adp_tab_out"))}</button>`).join("")}</div>` : "";
     if (o && this.tab === "out") return `<div class="sv adp">${tabs}${o.html(L)}</div>`;
     return `<div class="sv adp">${tabs}${this.note(L)}${this.form ? this.formHtml(L, this.form) : a ? this.one(L, a) : this.list(L)}</div>`;
   }
@@ -130,8 +130,8 @@ export class AdPages {
   /** "redraw" when the page changes with the choice, "typed" when only the value was kept, "" when it is not ours. */
   input(k: string, v: string): "redraw" | "typed" | "" {
     const [a, w = ""] = k.split(":"); if (a !== "adp") return "";
-    if (w.startsWith("stu_")) return (this.tab === "out" && this.outside ? this.outside.studio : this.studio).input(w, v);
-    if (w.startsWith("o_") && this.outside) return this.outside.input(w, v);
+    if (w.startsWith("stu_")) return (this.tab === "out" && this.out ? this.out.studio : this.studio).input(w, v);
+    if (w.startsWith("o_") && this.out) return this.out.input(w, v);
     if (w === "pay") this.pay = v; else if (w === "b_day") this.budget.day = v; else if (w === "b_total") this.budget.total = v; else if (w === "new_words") this.words = v;
     else { const f = this.form; if (!f) return "typed";
       if (w === "stream" && ADP_STREAMS[v]) { f.stream = v; f.how = ADP_STREAMS[v]!.how[0]!; f.price = adpText(this.low(f)); this.studio.place(v); return "redraw"; }
@@ -143,7 +143,9 @@ export class AdPages {
     return "typed";
   }
   /** The studio the person is working in now (its file fields and sliders). */
-  get desk(): AdStudio { return this.tab === "out" && this.outside ? this.outside.studio : this.studio; }
+  /** The adverts on the screen: the business's own, or those of the client an agency works for now. */
+  get out(): AdOut | null { return this.outside?.now() ?? null; }
+  get desk(): AdStudio { return this.tab === "out" && this.out ? this.out.studio : this.studio; }
   private shapeOf(stream: string): AdShape { return ((AD_SALES.media.streams as unknown as Record<string, { shapes: AdShape[] }>)[stream]?.shapes ?? [])[0] ?? "square"; }
   /** After typing the words: how many letters are left, without drawing the page again. */
   left(root: ParentNode, L: Pick<AdpLook, "t">): void {
@@ -152,7 +154,7 @@ export class AdPages {
   act(act: string, t: AdpLook["t"], money: AdpLook["money"], lang: string): boolean {
     const [k, w = "", ...rest] = act.split(":"), v = rest.join(":"); if (k !== "adp" || w === "support") return false;
     if (w === "tab") { this.tab = v === "out" ? "out" : "in"; return true; }
-    if (this.outside && this.tab === "out") return this.outside.act(w, v, t, money);
+    if (this.out && this.tab === "out") return this.out.act(w, v, t, money);
     const a = this.D.ads.get(this.open), me = this.h.me, at = this.h.at(); this.msg = null; this.wrong = [];
     if (w.startsWith("stu")) return this.studio.act(w, v);
     const ok = (word: string, type: string, id: string): true => { this.msg = { level: "success", text: t(word) }; this.edit = ""; this.h.log(type, { ad: id }); return true; };

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -313,6 +313,23 @@
   "adp_c_yes": "はい",
   "adp_c_no": "いいえ",
   "adp_c_remove": "削除",
-  "adp_c_act": "アクション"
+  "adp_c_act": "アクション",
+  "adp_m_hint": "1行に1つのキャンペーン: 名前、言葉、プラットフォーム、予算、最初の日、最後の日({n}の形)。",
+  "adp_m_row": "{n}行目",
+  "adp_m_ready": "準備完了: {n}",
+  "adp_m_keep": "下書きとして残す",
+  "adp_e_known": "このプラットフォームは不明か、まだ追加されていません。",
+  "adp_n_later": "{n}に始まります。",
+  "adp_n_used": "予算を使い切りました。",
+  "adp_n_hours": "この時間は出ません。後でまた表示されます。",
+  "adp_g_most": "結果1件の上限費用",
+  "adp_g_over": "結果1件の費用が希望より高いです: {n}。",
+  "adp_a_own": "自分のビジネス",
+  "adp_a_wait": "お客様の承認待ち",
+  "adp_e_date": "日付は{n}の形で書いてください。",
+  "adp_m_title": "表計算ソフトから行を貼り付け",
+  "adp_m_check": "確認",
+  "adp_a_client": "依頼主",
+  "adp_label": "ラベル"
  }
 }

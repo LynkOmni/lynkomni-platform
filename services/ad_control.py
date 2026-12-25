@@ -8,10 +8,15 @@ from core.ad_campaign import C as CAMP
 
 
 class AdControl:
-    def __init__(self, outside): self.x, self.roles, self.lines, self.asks, self.past, self.rules, self.n = outside, {}, {}, {}, [], {}, 0
+    def __init__(self, outside): self.x, self.roles, self.lines, self.asks, self.past, self.rules, self.n = outside, {}, {}, {}, [], {}, 0; self.clients, self.at = {}, {}
 
     def role(self, who):
-        """The first person of a business is its owner; anybody added later only looks until the owner gives them a role."""
+        """The first person of a business is its owner; anybody added later only looks until the owner gives them a role. Working for a client,
+        a person has the lower of their role at the agency and what the client allowed."""
+        if (c := self.acting(who)): rank = C.C["roles"].index; return max(self._own(who), self.clients[(self.x.p.ad_sales.desk.teams[who], c)]["role"], key=rank)
+        return self._own(who)
+
+    def _own(self, who):
         t = self.x.p.ad_sales.desk.teams
         return self.roles.get(who) or ("owner" if who == next((p for p, o in t.items() if o == t.get(who)), None) else "reader")
     def _may(self, who, act):
@@ -28,6 +33,49 @@ class AdControl:
         n = F.limit(self.x._row(org)["plan"], "team")
         if 0 <= n < len(team): return "plan"
         self._keep(org, who, "role", "", self.role(person), role, person=person); self.roles[person] = role; return ""
+
+    # ---- an agency and its clients
+    def client(self, who, org):
+        """An agency asks to work for a client; nothing opens before the client's own owner says yes."""
+        me = self.x.p.ad_sales.desk.teams.get(who); n = F.limit(self.x._row(me)["plan"], "clients")
+        if self._own(who) not in ("owner", "manager"): raise PermissionError("role")
+        if org == me or org not in self.x.p.ad_sales.desk.teams.values(): return "gone"
+        if 0 <= n <= sum(a == me for a, _ in self.clients): return "plan"
+        self.clients.setdefault((me, org), {"role": "", "asked": time.time()}); self.x._log("adclient.asked", agency=me, client=org); return ""
+
+    def client_says(self, who, agency, role):
+        """The client's owner says what the agency may do (manager, maker or reader), or takes it back with ""."""
+        org = self.x.p.ad_sales.desk.teams.get(who); k = (agency, org)
+        if self._own(who) != "owner" or k not in self.clients: raise PermissionError("not_yours")
+        if role not in ("", "manager", "maker", "reader"): raise ValueError("role")
+        if role: self.clients[k]["role"] = role; self.x._row(agency)["clients"].setdefault(org, 0)
+        else: del self.clients[k]; self.x._row(agency)["clients"].pop(org, None)
+        self.x._log("adclient.said", agency=agency, client=org, role=role)
+
+    def work_for(self, who, org):
+        """From now on this person works in the client's adverts ("" : back in their own business)."""
+        me = self.x.p.ad_sales.desk.teams.get(who)
+        if org and not (self.clients.get((me, org)) or {}).get("role"): raise PermissionError("not_yours")
+        self.at[who] = org
+
+    def acting(self, who):
+        org = self.at.get(who); me = self.x.p.ad_sales.desk.teams.get(who)
+        return org if org and (self.clients.get((me, org)) or {}).get("role") else ""
+
+    def hand(self, who):
+        """Who LynkOmni's own places see: the person, or for a client a stand-in of the agency inside the client's business, so the client's own money and rules count."""
+        org = self.acting(who)
+        if not org: return who
+        k = f"agency:{self.x.p.ad_sales.desk.teams[who]}:{org}"; self.x.p.ad_sales.desk.teams[k] = org; self.roles[k] = "reader"; return k
+
+    def overview(self, who):
+        """All clients of an agency in one table: {client, role, campaigns, spent, results}; one that has not said yes shows nothing of its own."""
+        me = self.x.p.ad_sales.desk.teams.get(who); out = []
+        for (a, org), v in self.clients.items():
+            if a != me: continue
+            mine = [c for c in self.x.camps.values() if c["org"] == org] if v["role"] else []
+            out.append({"client": org, "role": v["role"], "campaigns": len(mine), "spent": sum(x["spent"] for c in mine for x in c["reach"].p.values()), "results": sum(s.get("results", 0) for c in mine for s in c["seen"].values())})
+        return out
 
     def _keep(self, org, who, what, camp, was, now, at=None, **more):
         self.n += 1; self.past.append({"n": self.n, "org": org, "who": who, "at": time.time() if at is None else at, "what": what, "campaign": camp, "was": was, "now": now, "undone": False, **more})

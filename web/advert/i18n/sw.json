@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Ndiyo",
   "adp_c_no": "Hapana",
   "adp_c_remove": "Ondoa",
-  "adp_c_act": "Hatua"
+  "adp_c_act": "Hatua",
+  "adp_m_hint": "Kampeni moja kwa kila safu: jina, maneno, majukwaa, bajeti, siku ya kwanza, siku ya mwisho (kama {n}).",
+  "adp_m_row": "Safu ya {n}",
+  "adp_m_ready": "Tayari: {n}",
+  "adp_m_keep": "Zihifadhi kama rasimu",
+  "adp_e_known": "Hatulijui jukwaa hili, au hujaliongeza.",
+  "adp_n_later": "Inaanza {n}.",
+  "adp_n_used": "Bajeti imeisha.",
+  "adp_n_hours": "Si saa hii. Itaonekana tena baadaye.",
+  "adp_g_most": "Tokeo moja ligharimu si zaidi ya",
+  "adp_g_over": "Tokeo moja linagharimu kuliko unavyotaka: {n}.",
+  "adp_a_own": "Biashara yangu mwenyewe",
+  "adp_a_wait": "Inasubiri ndiyo ya mteja",
+  "adp_e_date": "Andika siku kama {n}.",
+  "adp_m_title": "Bandika safu kutoka lahajedwali",
+  "adp_m_check": "Kagua",
+  "adp_a_client": "Mwajiri wa kazi",
+  "adp_label": "Lebo"
  }
 }

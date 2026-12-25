@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "ማስታወቂያዎችዎ",
   "adp_new": "አዲስ ማስታወቂያ",
@@ -313,6 +313,23 @@
   "adp_c_yes": "አዎ",
   "adp_c_no": "አይ",
   "adp_c_remove": "አስወግድ",
-  "adp_c_act": "እርምጃ"
+  "adp_c_act": "እርምጃ",
+  "adp_m_hint": "በእያንዳንዱ ረድፍ አንድ ዘመቻ፦ ስም፣ ቃላት፣ መድረኮች፣ በጀት፣ የመጀመሪያ ቀን፣ የመጨረሻ ቀን (እንደ {n})።",
+  "adp_m_row": "ረድፍ {n}",
+  "adp_m_ready": "ዝግጁ፦ {n}",
+  "adp_m_keep": "እንደ ረቂቅ አቆያቸው",
+  "adp_e_known": "ይህን መድረክ አናውቀውም፣ ወይም አላከሉትም።",
+  "adp_n_later": "በ{n} ይጀምራል።",
+  "adp_n_used": "በጀቱ አልቋል።",
+  "adp_n_hours": "በዚህ ሰዓት አይደለም። በኋላ እንደገና ይታያል።",
+  "adp_g_most": "አንድ ውጤት ቢበዛ የሚያስወጣው",
+  "adp_g_over": "አንድ ውጤት ከሚፈልጉት በላይ ያስወጣል፦ {n}።",
+  "adp_a_own": "የራሴ ንግድ",
+  "adp_a_wait": "የደንበኛውን ፈቃድ በመጠበቅ ላይ",
+  "adp_e_date": "ቀኑን እንደ {n} ይጻፉ።",
+  "adp_m_title": "ከተመን ሉህ ረድፎችን ለጥፍ",
+  "adp_m_check": "አረጋግጥ",
+  "adp_a_client": "ሥራ ሰጪ",
+  "adp_label": "መለያ"
  }
 }

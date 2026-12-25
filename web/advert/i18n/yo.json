@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Àwọn ìpolówó rẹ",
   "adp_new": "Ìpolówó tuntun",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Bẹ́ẹ̀ni",
   "adp_c_no": "Rárá",
   "adp_c_remove": "Yọ kúrò",
-  "adp_c_act": "Ìgbésẹ̀"
+  "adp_c_act": "Ìgbésẹ̀",
+  "adp_m_hint": "Ìpolongo kan lórí ìlà kọ̀ọ̀kan: orúkọ, ọ̀rọ̀, pèpéle, ìsúná, ọjọ́ àkọ́kọ́, ọjọ́ ìkẹyìn (bíi {n}).",
+  "adp_m_row": "Ìlà {n}",
+  "adp_m_ready": "Ó ti ṣetán: {n}",
+  "adp_m_keep": "Tọ́jú wọn bí àkọsílẹ̀ àkọ́kọ́",
+  "adp_e_known": "A kò mọ pèpéle yìí, tàbí o kò tíì fi kún un.",
+  "adp_n_later": "Ó bẹ̀rẹ̀ ní {n}.",
+  "adp_n_used": "Ìsúná ti tán.",
+  "adp_n_hours": "Kì í ṣe ní wákàtí yìí. Yóò tún hàn nígbà tó bá yá.",
+  "adp_g_most": "Iye tó pọ̀ jù fún àbájáde kan",
+  "adp_g_over": "Àbájáde kan ná ju bí o ṣe fẹ́ lọ: {n}.",
+  "adp_a_own": "Iṣẹ́ òwò tèmi",
+  "adp_a_wait": "Ó ń dúró de bẹ́ẹ̀ ni oníbàárà",
+  "adp_e_date": "Kọ ọjọ́ náà bíi {n}.",
+  "adp_m_title": "Lẹ̀ àwọn ìlà láti inú ìwé ìṣírò",
+  "adp_m_check": "Ṣàyẹ̀wò",
+  "adp_a_client": "Olùgbanisíṣẹ́",
+  "adp_label": "Àmì"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Ya",
   "adp_c_no": "Tidak",
   "adp_c_remove": "Buang",
-  "adp_c_act": "Tindakan"
+  "adp_c_act": "Tindakan",
+  "adp_m_hint": "Satu kempen pada setiap baris: nama, perkataan, platform, bajet, hari pertama, hari terakhir (seperti {n}).",
+  "adp_m_row": "Baris {n}",
+  "adp_m_ready": "Sedia: {n}",
+  "adp_m_keep": "Simpan sebagai draf",
+  "adp_e_known": "Kami tidak mengenali platform ini, atau anda belum menambahnya.",
+  "adp_n_later": "Bermula pada {n}.",
+  "adp_n_used": "Bajet sudah habis.",
+  "adp_n_hours": "Bukan pada jam ini. Ia dipaparkan lagi nanti.",
+  "adp_g_most": "Satu hasil paling mahal",
+  "adp_g_over": "Satu hasil lebih mahal daripada yang anda mahu: {n}.",
+  "adp_a_own": "Perniagaan saya sendiri",
+  "adp_a_wait": "Menunggu persetujuan pelanggan",
+  "adp_e_date": "Tulis hari seperti {n}.",
+  "adp_m_title": "Tampal baris dari hamparan",
+  "adp_m_check": "Semak",
+  "adp_a_client": "Pemberi kerja",
+  "adp_label": "Label"
  }
 }

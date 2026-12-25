@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Có",
   "adp_c_no": "Không",
   "adp_c_remove": "Xóa",
-  "adp_c_act": "Hành động"
+  "adp_c_act": "Hành động",
+  "adp_m_hint": "Mỗi hàng một chiến dịch: tên, lời, nền tảng, ngân sách, ngày đầu, ngày cuối (như {n}).",
+  "adp_m_row": "Hàng {n}",
+  "adp_m_ready": "Sẵn sàng: {n}",
+  "adp_m_keep": "Giữ lại làm bản nháp",
+  "adp_e_known": "Chúng tôi không biết nền tảng này, hoặc bạn chưa thêm nó.",
+  "adp_n_later": "Bắt đầu ngày {n}.",
+  "adp_n_used": "Ngân sách đã hết.",
+  "adp_n_hours": "Không phải vào giờ này. Sẽ hiện lại sau.",
+  "adp_g_most": "Một kết quả được tốn nhiều nhất",
+  "adp_g_over": "Một kết quả tốn hơn mức bạn muốn: {n}.",
+  "adp_a_own": "Doanh nghiệp của tôi",
+  "adp_a_wait": "Chờ khách hàng đồng ý",
+  "adp_e_date": "Hãy viết ngày như {n}.",
+  "adp_m_title": "Dán các dòng từ bảng tính",
+  "adp_m_check": "Kiểm tra",
+  "adp_a_client": "Bên thuê",
+  "adp_label": "Nhãn"
  }
 }

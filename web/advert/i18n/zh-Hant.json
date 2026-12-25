@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "你的廣告",
   "adp_new": "新廣告",
@@ -313,6 +313,23 @@
   "adp_c_yes": "是",
   "adp_c_no": "否",
   "adp_c_remove": "移除",
-  "adp_c_act": "行動"
+  "adp_c_act": "行動",
+  "adp_m_hint": "每列一個活動:名稱、文字、平台、預算、第一天、最後一天(如 {n})。",
+  "adp_m_row": "第 {n} 列",
+  "adp_m_ready": "就緒:{n}",
+  "adp_m_keep": "保存為草稿",
+  "adp_e_known": "我們不認識這個平台,或者您還沒有加入它。",
+  "adp_n_later": "{n} 開始。",
+  "adp_n_used": "預算已用完。",
+  "adp_n_hours": "現在這個時段不展示。稍後會再展示。",
+  "adp_g_most": "一個結果最多花費",
+  "adp_g_over": "一個結果的費用超過您想要的:{n}。",
+  "adp_a_own": "我自己的生意",
+  "adp_a_wait": "等待客戶同意",
+  "adp_e_date": "日期請寫成 {n}。",
+  "adp_m_title": "從試算表貼上多列",
+  "adp_m_check": "核對",
+  "adp_a_client": "委託人",
+  "adp_label": "標籤"
  }
 }

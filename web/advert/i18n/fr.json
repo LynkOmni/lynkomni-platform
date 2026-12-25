@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Oui",
   "adp_c_no": "Non",
   "adp_c_remove": "Retirer",
-  "adp_c_act": "Action"
+  "adp_c_act": "Action",
+  "adp_m_hint": "Une campagne par ligne : nom, texte, plateformes, budget, premier jour, dernier jour (comme {n}).",
+  "adp_m_row": "Ligne {n}",
+  "adp_m_ready": "Prêtes : {n}",
+  "adp_m_keep": "Les garder comme brouillons",
+  "adp_e_known": "Nous ne connaissons pas cette plateforme, ou vous ne l'avez pas ajoutée.",
+  "adp_n_later": "Commence le {n}.",
+  "adp_n_used": "Le budget est épuisé.",
+  "adp_n_hours": "Pas à cette heure. Elle s'affichera de nouveau plus tard.",
+  "adp_g_most": "Un résultat peut coûter au plus",
+  "adp_g_over": "Un résultat coûte plus que vous ne voulez : {n}.",
+  "adp_a_own": "Ma propre entreprise",
+  "adp_a_wait": "Attend l'accord du client",
+  "adp_e_date": "Écrivez le jour comme {n}.",
+  "adp_m_title": "Coller des lignes d'un tableur",
+  "adp_m_check": "Contrôle",
+  "adp_a_client": "Client indépendant",
+  "adp_label": "Étiquette"
  }
 }

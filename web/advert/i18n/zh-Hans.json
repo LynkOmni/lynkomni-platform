@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -313,6 +313,23 @@
   "adp_c_yes": "是",
   "adp_c_no": "否",
   "adp_c_remove": "移除",
-  "adp_c_act": "行动"
+  "adp_c_act": "行动",
+  "adp_m_hint": "每行一个活动:名称、文字、平台、预算、第一天、最后一天(如 {n})。",
+  "adp_m_row": "第 {n} 行",
+  "adp_m_ready": "就绪:{n}",
+  "adp_m_keep": "保存为草稿",
+  "adp_e_known": "我们不认识这个平台,或者您还没有添加它。",
+  "adp_n_later": "{n} 开始。",
+  "adp_n_used": "预算已用完。",
+  "adp_n_hours": "现在这个时段不展示。稍后会再展示。",
+  "adp_g_most": "一个结果最多花费",
+  "adp_g_over": "一个结果的费用超过您想要的:{n}。",
+  "adp_a_own": "我自己的生意",
+  "adp_a_wait": "等待客户同意",
+  "adp_e_date": "日期请写成 {n}。",
+  "adp_m_title": "从电子表格粘贴多行",
+  "adp_m_check": "核对",
+  "adp_a_client": "委托方",
+  "adp_label": "标签"
  }
 }

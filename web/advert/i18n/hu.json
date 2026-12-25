@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Igen",
   "adp_c_no": "Nem",
   "adp_c_remove": "Eltávolítás",
-  "adp_c_act": "Intézkedés"
+  "adp_c_act": "Intézkedés",
+  "adp_m_hint": "Soronként egy kampány: név, szöveg, platformok, keret, első nap, utolsó nap (így: {n}).",
+  "adp_m_row": "Sor: {n}",
+  "adp_m_ready": "Kész: {n}",
+  "adp_m_keep": "Megtartás piszkozatként",
+  "adp_e_known": "Ezt a platformot nem ismerjük, vagy még nem adta hozzá.",
+  "adp_n_later": "Kezdés: {n}.",
+  "adp_n_used": "A keret elfogyott.",
+  "adp_n_hours": "Ebben az órában nem. Később újra megjelenik.",
+  "adp_g_most": "Egy eredmény legfeljebb ennyibe kerülhet",
+  "adp_g_over": "Egy eredmény többe kerül, mint szeretné: {n}.",
+  "adp_a_own": "Saját vállalkozásom",
+  "adp_a_wait": "Az ügyfél igenjére vár",
+  "adp_e_date": "A napot így írja: {n}.",
+  "adp_m_title": "Sorok beillesztése táblázatkezelőből",
+  "adp_m_check": "Ellenőrzés",
+  "adp_a_client": "Ügyfél",
+  "adp_label": "Címke"
  }
 }

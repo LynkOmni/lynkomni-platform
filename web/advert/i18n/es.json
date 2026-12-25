@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Tus anuncios",
   "adp_new": "Nuevo anuncio",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Sí",
   "adp_c_no": "No",
   "adp_c_remove": "Quitar",
-  "adp_c_act": "Acción"
+  "adp_c_act": "Acción",
+  "adp_m_hint": "Una campaña por fila: nombre, texto, plataformas, presupuesto, primer día, último día (como {n}).",
+  "adp_m_row": "Fila {n}",
+  "adp_m_ready": "Listas: {n}",
+  "adp_m_keep": "Guardarlas como borradores",
+  "adp_e_known": "No conocemos esta plataforma, o usted no la ha añadido.",
+  "adp_n_later": "Empieza el {n}.",
+  "adp_n_used": "El presupuesto se ha agotado.",
+  "adp_n_hours": "No a esta hora. Se mostrará de nuevo más tarde.",
+  "adp_g_most": "Un resultado puede costar como máximo",
+  "adp_g_over": "Un resultado cuesta más de lo que quiere: {n}.",
+  "adp_a_own": "Mi propio negocio",
+  "adp_a_wait": "Espera el sí del cliente",
+  "adp_e_date": "Escriba el día como {n}.",
+  "adp_m_title": "Pegar filas de una hoja de cálculo",
+  "adp_m_check": "Comprobar",
+  "adp_a_client": "Cliente profesional",
+  "adp_label": "Etiqueta"
  }
 }

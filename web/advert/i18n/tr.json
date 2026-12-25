@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Evet",
   "adp_c_no": "Hayır",
   "adp_c_remove": "Kaldır",
-  "adp_c_act": "Eylem"
+  "adp_c_act": "Eylem",
+  "adp_m_hint": "Her satırda bir kampanya: ad, sözler, platformlar, bütçe, ilk gün, son gün ({n} gibi).",
+  "adp_m_row": "Satır {n}",
+  "adp_m_ready": "Hazır: {n}",
+  "adp_m_keep": "Bunları taslak olarak tut",
+  "adp_e_known": "Bu platformu tanımıyoruz ya da siz eklemediniz.",
+  "adp_n_later": "Başlangıç: {n}.",
+  "adp_n_used": "Bütçe bitti.",
+  "adp_n_hours": "Bu saatte değil. Daha sonra yine görünür.",
+  "adp_g_most": "Bir sonuç en fazla şu kadar tutabilir",
+  "adp_g_over": "Bir sonuç istediğinizden pahalı: {n}.",
+  "adp_a_own": "Kendi işletmem",
+  "adp_a_wait": "Müşterinin onayını bekliyor",
+  "adp_e_date": "Günü şöyle yazın: {n}.",
+  "adp_m_title": "Elektronik tablodan satır yapıştır",
+  "adp_m_check": "Denetle",
+  "adp_a_client": "İş veren",
+  "adp_label": "Etiket"
  }
 }

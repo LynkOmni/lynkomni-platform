@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Oo",
   "adp_c_no": "Hindi",
   "adp_c_remove": "Alisin",
-  "adp_c_act": "Aksyon"
+  "adp_c_act": "Aksyon",
+  "adp_m_hint": "Isang kampanya sa bawat hanay: pangalan, mga salita, mga platform, badyet, unang araw, huling araw (gaya ng {n}).",
+  "adp_m_row": "Hanay {n}",
+  "adp_m_ready": "Handa na: {n}",
+  "adp_m_keep": "Itago ang mga ito bilang draft",
+  "adp_e_known": "Hindi namin kilala ang platform na ito, o hindi mo pa ito naidagdag.",
+  "adp_n_later": "Magsisimula sa {n}.",
+  "adp_n_used": "Ubos na ang badyet.",
+  "adp_n_hours": "Hindi sa oras na ito. Lalabas itong muli mamaya.",
+  "adp_g_most": "Pinakamataas na halaga ng isang resulta",
+  "adp_g_over": "Mas mahal ang isang resulta kaysa sa gusto mo: {n}.",
+  "adp_a_own": "Sarili kong negosyo",
+  "adp_a_wait": "Naghihintay ng oo ng kliyente",
+  "adp_e_date": "Isulat ang araw nang ganito: {n}.",
+  "adp_m_title": "Mag-paste ng mga hanay mula sa spreadsheet",
+  "adp_m_check": "Suriin",
+  "adp_a_client": "Kliyenteng nagpapagawa",
+  "adp_label": "Etiketa"
  }
 }

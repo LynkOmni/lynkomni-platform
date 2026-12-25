@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Your adverts",
   "adp_new": "New advert",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Yes",
   "adp_c_no": "No",
   "adp_c_remove": "Remove",
-  "adp_c_act": "Action"
+  "adp_c_act": "Action",
+  "adp_m_hint": "One campaign on each row: name, words, platforms, budget, first day, last day (like {n}).",
+  "adp_m_row": "Row {n}",
+  "adp_m_ready": "Ready: {n}",
+  "adp_m_keep": "Keep these as drafts",
+  "adp_e_known": "We do not know this platform, or you have not added it.",
+  "adp_n_later": "Starts on {n}.",
+  "adp_n_used": "The budget is used up.",
+  "adp_n_hours": "Not at this hour. It shows again later.",
+  "adp_g_most": "One result may cost at most",
+  "adp_g_over": "One result costs more than you want: {n}.",
+  "adp_a_own": "My own business",
+  "adp_a_wait": "Waits for the client's yes",
+  "adp_e_date": "Write the day like {n}.",
+  "adp_m_title": "Paste rows from a spreadsheet",
+  "adp_m_check": "Check",
+  "adp_a_client": "Client",
+  "adp_label": "Label"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "I tuoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Sì",
   "adp_c_no": "No",
   "adp_c_remove": "Rimuovi",
-  "adp_c_act": "Azione"
+  "adp_c_act": "Azione",
+  "adp_m_hint": "Una campagna per riga: nome, testo, piattaforme, budget, primo giorno, ultimo giorno (come {n}).",
+  "adp_m_row": "Riga {n}",
+  "adp_m_ready": "Pronte: {n}",
+  "adp_m_keep": "Tenerle come bozze",
+  "adp_e_known": "Non conosciamo questa piattaforma, o lei non l'ha aggiunta.",
+  "adp_n_later": "Inizia il {n}.",
+  "adp_n_used": "Il budget è finito.",
+  "adp_n_hours": "Non a quest'ora. Apparirà di nuovo più tardi.",
+  "adp_g_most": "Un risultato può costare al massimo",
+  "adp_g_over": "Un risultato costa più di quanto vuole: {n}.",
+  "adp_a_own": "La mia attività",
+  "adp_a_wait": "Attende il sì del cliente",
+  "adp_e_date": "Scriva il giorno come {n}.",
+  "adp_m_title": "Incolla righe da un foglio di calcolo",
+  "adp_m_check": "Verifica",
+  "adp_a_client": "Committente",
+  "adp_label": "Etichetta"
  }
 }

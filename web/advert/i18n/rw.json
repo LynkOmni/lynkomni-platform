@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Yego",
   "adp_c_no": "Oya",
   "adp_c_remove": "Kuraho",
-  "adp_c_act": "Igikorwa"
+  "adp_c_act": "Igikorwa",
+  "adp_m_hint": "Ubukangurambaga bumwe ku murongo: izina, amagambo, imbuga, ingengo y'imari, umunsi wa mbere, umunsi wa nyuma (nka {n}).",
+  "adp_m_row": "Umurongo wa {n}",
+  "adp_m_ready": "Byiteguye: {n}",
+  "adp_m_keep": "Bibike nk'imbanzirizamushinga",
+  "adp_e_known": "Uru rubuga ntituruzi, cyangwa nturarwongeramo.",
+  "adp_n_later": "Bitangira ku wa {n}.",
+  "adp_n_used": "Ingengo y'imari yarangiye.",
+  "adp_n_hours": "Si muri iyi saha. Rizongera kugaragara nyuma.",
+  "adp_g_most": "Icyavuyemo kimwe ntikirenze",
+  "adp_g_over": "Icyavuyemo kimwe kirahenze kurusha uko ubishaka: {n}.",
+  "adp_a_own": "Ubucuruzi bwanjye",
+  "adp_a_wait": "Bitegereje yego y'umukiriya",
+  "adp_e_date": "Andika umunsi nka {n}.",
+  "adp_m_title": "Shyiramo imirongo ivuye mu mbonerahamwe y'ibarura",
+  "adp_m_check": "Genzura",
+  "adp_a_client": "Utanga akazi",
+  "adp_label": "Akarango"
  }
 }

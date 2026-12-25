@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Dine annonser",
   "adp_new": "Ny annonse",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Ja",
   "adp_c_no": "Nei",
   "adp_c_remove": "Fjern",
-  "adp_c_act": "Tiltak"
+  "adp_c_act": "Tiltak",
+  "adp_m_hint": "Én kampanje per rad: navn, tekst, plattformer, budsjett, første dag, siste dag (som {n}).",
+  "adp_m_row": "Rad {n}",
+  "adp_m_ready": "Klare: {n}",
+  "adp_m_keep": "Behold dem som utkast",
+  "adp_e_known": "Vi kjenner ikke denne plattformen, eller du har ikke lagt den til.",
+  "adp_n_later": "Starter {n}.",
+  "adp_n_used": "Budsjettet er brukt opp.",
+  "adp_n_hours": "Ikke på denne tiden. Den vises igjen senere.",
+  "adp_g_most": "Ett resultat kan koste høyst",
+  "adp_g_over": "Ett resultat koster mer enn du vil: {n}.",
+  "adp_a_own": "Min egen bedrift",
+  "adp_a_wait": "Venter på ja fra kunden",
+  "adp_e_date": "Skriv dagen som {n}.",
+  "adp_m_title": "Lim inn rader fra et regneark",
+  "adp_m_check": "Kontroller",
+  "adp_a_client": "Klient",
+  "adp_label": "Etikett"
  }
 }

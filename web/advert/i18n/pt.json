@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Os seus anúncios",
   "adp_new": "Novo anúncio",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Sim",
   "adp_c_no": "Não",
   "adp_c_remove": "Remover",
-  "adp_c_act": "Ação"
+  "adp_c_act": "Ação",
+  "adp_m_hint": "Uma campanha por linha: nome, texto, plataformas, orçamento, primeiro dia, último dia (como {n}).",
+  "adp_m_row": "Linha {n}",
+  "adp_m_ready": "Prontas: {n}",
+  "adp_m_keep": "Guardá-las como rascunhos",
+  "adp_e_known": "Não conhecemos esta plataforma, ou não a adicionou.",
+  "adp_n_later": "Começa a {n}.",
+  "adp_n_used": "O orçamento acabou.",
+  "adp_n_hours": "Não a esta hora. Volta a aparecer mais tarde.",
+  "adp_g_most": "Um resultado pode custar no máximo",
+  "adp_g_over": "Um resultado custa mais do que quer: {n}.",
+  "adp_a_own": "O meu próprio negócio",
+  "adp_a_wait": "À espera do sim do cliente",
+  "adp_e_date": "Escreva o dia como {n}.",
+  "adp_m_title": "Colar linhas de uma folha de cálculo",
+  "adp_m_check": "Verificar",
+  "adp_a_client": "Cliente profissional",
+  "adp_label": "Etiqueta"
  }
 }

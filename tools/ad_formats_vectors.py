@@ -5,7 +5,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -143,12 +143,25 @@ def control():
     return out
 
 
+def manage():
+    r, out = random.Random(21), {"state": [], "dear": [], "cells": [], "rows": []}
+    for _ in range(200):
+        t = r.choice([500, 5000]); c = {"start": r.choice([98, 100, 101]), "end": r.choice([99, 100, 120]), "total": t, "spent": r.choice([0, 100, 500]), "stopping": r.random() < 0.1, "why": r.choice([[], [], ["busy"]]), "rows": [{"state": r.choice(["confirmed", "confirmed", "sent", "failed", "stopped"]), "hours": r.choice([[], [[[0, 1], 480, 1020]]])} for _ in range(r.randrange(1, 4))]}
+        m = r.randrange(K.WEEK); out["state"].append([c, 100, m, M.state(c, 100, m)])
+    for a in ([0, 0, 100], [100, 0, 100], [101, 0, 100], [500, 5, 100], [501, 5, 100], [9, 0, None]): out["dear"].append([a, M.too_dear(*a)])
+    for x in ("a,b", 'a,"b, c",d', '"say ""hi""";x,y', "a\tb,c\t", "", "a;;b"): out["cells"].append([x, M.cells(x)])
+    known = {"tiktok": "tiktok", "facebook": "meta", "instagram": "meta", "lynkomni": "lynkomni"}
+    for t in ("Name,Words,Platforms,Budget,First,Last\nBread,Fresh bread,Facebook/TikTok,50,2026-12-26,2026-12-31\n\nMilk,,Mars + TikTok,1.5,2026-12-01,2026-12-31",
+              "Bread\tFresh, warm\tfacebook, INSTAGRAM\t1,200.50\t2026-12-26\t2026-12-26\r\n\tx\t\tabc\t2026-13-01\t2027-01-01\r\n", "A,B,TikTok,2,2026-12-30,2026-12-29\nA,B,TikTok,0.99,2026-12-30,2028-12-29\nonly", ""): out["rows"].append([t, known, 20_812, M.rows(t, known, 20_812)])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
     keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0ed71dceec2e5dacc056fa0c72fc6e0bdff5af5aa3e2e082a82a305696483c18",
+ "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -313,6 +313,23 @@
   "adp_c_yes": "Yebo",
   "adp_c_no": "Cha",
   "adp_c_remove": "Susa",
-  "adp_c_act": "Isinyathelo"
+  "adp_c_act": "Isinyathelo",
+  "adp_m_hint": "Umkhankaso owodwa emugqeni ngamunye: igama, amazwi, izinkundla, ibhajethi, usuku lokuqala, usuku lokugcina (njengo-{n}).",
+  "adp_m_row": "Umugqa {n}",
+  "adp_m_ready": "Kulungile: {n}",
+  "adp_m_keep": "Kugcine njengokusalungiswa",
+  "adp_e_known": "Asiyazi le nkundla, noma awukayengezi.",
+  "adp_n_later": "Kuqala ngo-{n}.",
+  "adp_n_used": "Ibhajethi iphelile.",
+  "adp_n_hours": "Hhayi ngaleli hora. Sizovela futhi kamuva.",
+  "adp_g_most": "Umphumela owodwa ungabiza okungaphezulu kuka",
+  "adp_g_over": "Umphumela owodwa ubiza ngaphezu kokufunayo: {n}.",
+  "adp_a_own": "Ibhizinisi lami",
+  "adp_a_wait": "Kulinde uyebo wekhasimende",
+  "adp_e_date": "Bhala usuku njengo-{n}.",
+  "adp_m_title": "Namathisela imigqa evela kuspredishithi",
+  "adp_m_check": "Hlola",
+  "adp_a_client": "Onikeza umsebenzi",
+  "adp_label": "Ilebula"
  }
 }
