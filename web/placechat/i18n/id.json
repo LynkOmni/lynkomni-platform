@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Akhiri obrolan ini",
+  "pl_intro": "Tulis yang Anda perlukan. Petugas di konter membacanya.",
+  "pl_left": "Orang itu sudah meninggalkan kios.",
+  "pl_list": "Obrolan dari kios",
+  "pl_new": "Obrolan baru di kios",
+  "pl_none": "Belum ada obrolan dari kios.",
+  "pl_phone": "Lanjutkan di ponsel saya",
+  "pl_private": "Jangan ketik nomor kartu atau data pribadi di sini.",
+  "pl_r1": "Saya datang ke Anda.",
+  "pl_r2": "Silakan datang ke konter.",
+  "pl_r3": "Mohon tunggu sebentar.",
+  "pl_ring": "Bunyi konter",
+  "pl_sample": "Bisakah saya mengembalikan barang?",
+  "pl_scan": "Pindai ini dengan ponsel Anda. Obrolan berlanjut di sana dan hilang dari layar ini.",
+  "pl_sub": "Petugas di konter menjawab Anda",
+  "pl_title": "Tulis ke petugas"
+ }
+}

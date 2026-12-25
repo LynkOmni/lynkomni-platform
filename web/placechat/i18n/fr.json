@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Terminer cette discussion",
+  "pl_intro": "Écrivez ce dont vous avez besoin. Quelqu'un au comptoir le lit.",
+  "pl_left": "La personne a quitté la borne.",
+  "pl_list": "Discussions depuis la borne",
+  "pl_new": "Nouvelle discussion à la borne",
+  "pl_none": "Aucune discussion depuis la borne pour l'instant.",
+  "pl_phone": "Continuer sur mon téléphone",
+  "pl_private": "N'écrivez pas ici de numéro de carte ni d'informations privées.",
+  "pl_r1": "J'arrive vers vous.",
+  "pl_r2": "Veuillez venir au comptoir.",
+  "pl_r3": "Un instant, s'il vous plaît.",
+  "pl_ring": "Son du comptoir",
+  "pl_sample": "Puis-je rapporter un article ?",
+  "pl_scan": "Scannez ce code avec votre téléphone. La discussion continue là-bas et quitte cet écran.",
+  "pl_sub": "Quelqu'un au comptoir vous répond",
+  "pl_title": "Écrire au personnel"
+ }
+}

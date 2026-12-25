@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Tamatkan sembang ini",
+  "pl_intro": "Tulis apa yang anda perlukan. Seseorang di kaunter membacanya.",
+  "pl_left": "Orang itu telah meninggalkan kiosk.",
+  "pl_list": "Sembang daripada kiosk",
+  "pl_new": "Sembang baharu di kiosk",
+  "pl_none": "Tiada sembang daripada kiosk sekarang.",
+  "pl_phone": "Teruskan pada telefon saya",
+  "pl_private": "Jangan taip nombor kad atau maklumat peribadi di sini.",
+  "pl_r1": "Saya datang kepada anda.",
+  "pl_r2": "Sila datang ke kaunter.",
+  "pl_r3": "Sebentar, ya.",
+  "pl_ring": "Bunyi kaunter",
+  "pl_sample": "Bolehkah saya memulangkan barang?",
+  "pl_scan": "Imbas ini dengan telefon anda. Sembang diteruskan di sana dan hilang daripada skrin ini.",
+  "pl_sub": "Seseorang di kaunter menjawab anda",
+  "pl_title": "Tulis kepada kakitangan"
+ }
+}

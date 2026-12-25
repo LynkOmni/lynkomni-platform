@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Terminar esta conversa",
+  "pl_intro": "Escreva o que precisa. Alguém no balcão lê.",
+  "pl_left": "A pessoa saiu do quiosque.",
+  "pl_list": "Conversas do quiosque",
+  "pl_new": "Nova conversa no quiosque",
+  "pl_none": "Não há conversas do quiosque agora.",
+  "pl_phone": "Continuar no meu telemóvel",
+  "pl_private": "Não escreva aqui números de cartão nem dados privados.",
+  "pl_r1": "Vou ter consigo.",
+  "pl_r2": "Venha ao balcão, por favor.",
+  "pl_r3": "Um momento, por favor.",
+  "pl_ring": "Som do balcão",
+  "pl_sample": "Posso devolver um artigo?",
+  "pl_scan": "Leia isto com o seu telemóvel. A conversa continua lá e sai deste ecrã.",
+  "pl_sub": "Alguém no balcão responde",
+  "pl_title": "Escrever à equipa"
+ }
+}

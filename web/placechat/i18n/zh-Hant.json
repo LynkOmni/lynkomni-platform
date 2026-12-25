@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "結束此對話",
+  "pl_intro": "寫下您的需要，櫃檯的工作人員會看到。",
+  "pl_left": "此人已離開自助機。",
+  "pl_list": "來自自助機的對話",
+  "pl_new": "自助機有新對話",
+  "pl_none": "目前沒有來自自助機的對話。",
+  "pl_phone": "在我的手機上繼續",
+  "pl_private": "請勿在此輸入卡號或私人資訊。",
+  "pl_r1": "我馬上過來。",
+  "pl_r2": "請到櫃檯來。",
+  "pl_r3": "請稍等。",
+  "pl_ring": "櫃檯提示音",
+  "pl_sample": "可以退貨嗎？",
+  "pl_scan": "請用手機掃描。對話將在手機上繼續，並離開此螢幕。",
+  "pl_sub": "櫃檯的工作人員會回覆您",
+  "pl_title": "給工作人員留言"
+ }
+}

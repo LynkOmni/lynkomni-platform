@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Bu sohbeti bitir",
+  "pl_intro": "İhtiyacınızı yazın. Tezgâhtan biri okur.",
+  "pl_left": "Kişi kiosktan ayrıldı.",
+  "pl_list": "Kiosktan gelen sohbetler",
+  "pl_new": "Kioskta yeni sohbet",
+  "pl_none": "Şu anda kiosktan sohbet yok.",
+  "pl_phone": "Telefonumda sürdür",
+  "pl_private": "Buraya kart numarası veya özel bilgi yazmayın.",
+  "pl_r1": "Yanınıza geliyorum.",
+  "pl_r2": "Lütfen tezgâha gelin.",
+  "pl_r3": "Bir dakika lütfen.",
+  "pl_ring": "Tezgâh sesi",
+  "pl_sample": "Bir şeyi iade edebilir miyim?",
+  "pl_scan": "Bunu telefonunuzla tarayın. Sohbet orada sürer ve bu ekrandan çıkar.",
+  "pl_sub": "Tezgâhtan biri size yanıt verir",
+  "pl_title": "Personele yaz"
+ }
+}

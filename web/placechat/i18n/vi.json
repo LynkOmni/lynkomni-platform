@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Kết thúc trò chuyện này",
+  "pl_intro": "Viết điều bạn cần. Người ở quầy sẽ đọc.",
+  "pl_left": "Người đó đã rời ki-ốt.",
+  "pl_list": "Trò chuyện từ ki-ốt",
+  "pl_new": "Trò chuyện mới tại ki-ốt",
+  "pl_none": "Hiện không có trò chuyện từ ki-ốt.",
+  "pl_phone": "Tiếp tục trên điện thoại của tôi",
+  "pl_private": "Đừng nhập số thẻ hay thông tin riêng tư ở đây.",
+  "pl_r1": "Tôi đến chỗ bạn ngay.",
+  "pl_r2": "Mời bạn đến quầy.",
+  "pl_r3": "Vui lòng chờ một chút.",
+  "pl_ring": "Âm báo ở quầy",
+  "pl_sample": "Tôi trả lại hàng được không?",
+  "pl_scan": "Quét mã này bằng điện thoại của bạn. Cuộc trò chuyện tiếp tục ở đó và rời khỏi màn hình này.",
+  "pl_sub": "Người ở quầy trả lời bạn",
+  "pl_title": "Viết cho nhân viên"
+ }
+}

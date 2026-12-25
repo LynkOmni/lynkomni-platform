@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Kay rimayta tukuy",
+  "pl_intro": "Munasqaykita qillqay. Mostradorpi kaqmi ñawinchanqa.",
+  "pl_left": "Chay runaqa kioscomanta ripunñam.",
+  "pl_list": "Kioscomanta rimaykuna",
+  "pl_new": "Kioscopi musuq rimay",
+  "pl_none": "Kunanqa manam kioscomanta rimaykuna kanchu.",
+  "pl_phone": "Telefonoypi qatiy",
+  "pl_private": "Ama kaypi tarjeta yupayta nitaq pakasqa willakuykunata qillqaychu.",
+  "pl_r1": "Qamman hamuchkani.",
+  "pl_r2": "Mostradorman hamuy.",
+  "pl_r3": "Asllata suyay.",
+  "pl_ring": "Mostradorpa uyarinan",
+  "pl_sample": "Kutichiyta atiymanchu imatapas?",
+  "pl_scan": "Kayta telefonoykiwan escaneay. Rimayqa chaypi qatinqa, kay pantallamantataq lluqsinqa.",
+  "pl_sub": "Mostradorpi kaqmi kutichisunki",
+  "pl_title": "Llamkaqkunaman qillqay"
+ }
+}

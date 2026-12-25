@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Tapusin ang chat na ito",
+  "pl_intro": "Isulat ang kailangan ninyo. Babasahin ito ng nasa counter.",
+  "pl_left": "Umalis na ang tao sa kiosk.",
+  "pl_list": "Mga chat mula sa kiosk",
+  "pl_new": "Bagong chat sa kiosk",
+  "pl_none": "Walang chat mula sa kiosk ngayon.",
+  "pl_phone": "Ituloy sa aking telepono",
+  "pl_private": "Huwag mag-type dito ng numero ng card o pribadong detalye.",
+  "pl_r1": "Papunta na po ako sa inyo.",
+  "pl_r2": "Pumunta po kayo sa counter.",
+  "pl_r3": "Sandali lang po.",
+  "pl_ring": "Tunog sa counter",
+  "pl_sample": "Puwede ba akong magsauli ng binili?",
+  "pl_scan": "I-scan ito gamit ang inyong telepono. Doon magpapatuloy ang chat at aalis ito sa screen na ito.",
+  "pl_sub": "May sasagot sa inyo sa counter",
+  "pl_title": "Sumulat sa mga empleyado"
+ }
+}

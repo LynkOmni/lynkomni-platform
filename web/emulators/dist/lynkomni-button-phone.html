@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-52FUeuO+ICssu6G/H6W1r2RVXCWOrpFv483CYX3VUIs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1jXCQy2C5E26oTX8dcY+mNBwQeypu9I5veQVMxNIzwo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkMobile (Button Phone)</title>
 <meta name="description" content="Interactive emulator of LynkPOS on a basic button phone: a short menu by number keys to record a sale, check today's total and stock, and queue them by SMS when there is no data. For phones without a touch screen.">
@@ -8911,7 +8911,7 @@ const KEY = "lynkomni.sounds.v1";
 let memory = null; // where the browser keeps nothing, the choice still holds for this visit
 function cleanPrefs(p) {
     const v = p?.volume;
-    return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false };
+    return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false, ...(p?.counter === false ? { counter: false } : {}) };
 }
 function loadPrefs() {
     try {

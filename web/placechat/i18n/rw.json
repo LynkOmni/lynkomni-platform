@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Soza iki kiganiro",
+  "pl_intro": "Andika icyo ukeneye. Umuntu uri kuri kontwari aragisoma.",
+  "pl_left": "Uwo muntu yavuye kuri kiosike.",
+  "pl_list": "Ibiganiro bivuye kuri kiosike",
+  "pl_new": "Ikiganiro gishya kuri kiosike",
+  "pl_none": "Nta biganiro bivuye kuri kiosike ubu.",
+  "pl_phone": "Komereza kuri telefone yanjye",
+  "pl_private": "Ntiwandike hano nimero y'ikarita cyangwa andi makuru y'ibanga.",
+  "pl_r1": "Ndaje aho uri.",
+  "pl_r2": "Ngwino kuri kontwari.",
+  "pl_r3": "Tegereza gato.",
+  "pl_ring": "Ijwi ryo kuri kontwari",
+  "pl_sample": "Nshobora kugarura ikintu?",
+  "pl_scan": "Sikana iyi kode na telefone yawe. Ikiganiro gikomereza aho kikava kuri iyi ekara.",
+  "pl_sub": "Umuntu uri kuri kontwari aragusubiza",
+  "pl_title": "Andikira abakozi"
+ }
+}

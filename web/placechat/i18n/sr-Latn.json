@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Završi ovo ćaskanje",
+  "pl_intro": "Napišite šta vam treba. Pročitaće neko za pultom.",
+  "pl_left": "Osoba je otišla od kioska.",
+  "pl_list": "Ćaskanja sa kioska",
+  "pl_new": "Novo ćaskanje na kiosku",
+  "pl_none": "Trenutno nema ćaskanja sa kioska.",
+  "pl_phone": "Nastavi na mom telefonu",
+  "pl_private": "Ne upisujte ovde broj kartice ni privatne podatke.",
+  "pl_r1": "Dolazim do vas.",
+  "pl_r2": "Dođite do pulta, molim vas.",
+  "pl_r3": "Samo trenutak, molim vas.",
+  "pl_ring": "Zvuk na pultu",
+  "pl_sample": "Mogu li nešto da vratim?",
+  "pl_scan": "Skenirajte ovo telefonom. Ćaskanje se tamo nastavlja i nestaje sa ovog ekrana.",
+  "pl_sub": "Odgovara vam neko za pultom",
+  "pl_title": "Piši osoblju"
+ }
+}

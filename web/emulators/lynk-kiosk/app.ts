@@ -29,6 +29,10 @@ import { TrackHere } from "../../../ts/src/trackhere.js";
 import { Tracking } from "../../../ts/src/tracking.js";
 import type { View } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
+import { PlaceChat } from "../../../ts/src/placechat.js";
+import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import type { ChatRegister } from "../../../ts/src/chat.js";
 import { AskHere, ahSample } from "../../../ts/src/askhere.js";
 import { menuOrder } from "../../../ts/src/navigation.js";
 import { ReadAloud, readAloudHtml, readAloudNote } from "../../../ts/src/readaloud.js";
@@ -38,7 +42,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask" | "track";
+type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask" | "track" | "chat";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -87,6 +91,18 @@ function sampleOrder(): View | null {
 const TH = new TrackHere({ online: () => S.online, cloud: (id) => (id === SAMPLE.order ? sampleOrder() : null), note: (outcome) => { LOG.emit("PlaceTrackerLooked", { device_id: PH.att.deviceId, outcome }); },
   here: (what) => { const tk = PH.q.tickets.find((x) => PH.q.number(x).toUpperCase() === what); return tk ? HERE.view("queue_ticket", tk.id, "customer") : null; } });
 const trackHtml = (): string => TH.html({ t, esc, icon: (id) => icon(id), chip, scanner: true, time: (iso) => clock(Date.parse(iso)) });
+/** Write to the staff (ts/src/placechat.ts): no account, no files; the counter answers here, or on the person's own phone. */
+setChatPictures(DATA.brand.identity);
+const PL = new PlaceChat({ now: Date.now, id: newId, online: () => S.online, reg: CHAT as unknown as ChatRegister, emit: (type, payload, origin) => { LOG.emit(type, payload, origin, origin === "server" ? "accepted" : undefined); },
+  phone: () => (S.online ? `https://shop.lynkomni.com/sample.shop/chat#${Array.from({ length: 10 }, () => "23456789ABCDEFGHJKMNPQRSTVWXYZ"[randomBelow(30)]).join("")}` : null) });
+let ANSWERS = 0;
+/** The demo's cloud and counter: the message arrives, someone writes, and the answer comes back. */
+function staffDemo(): void {
+  const id = PL.id, sent = PL.msgs.filter((m) => m.out && m.state === "sent"); if (!sent.length) return; const from = { name: PH.att.people[1]?.name ?? "", business: t("k_place") };
+  window.setTimeout(() => { if (PL.id !== id) return; for (const m of sent) { PL.told(m.id, "accepted"); LOG.emit("MessageStateChanged", { message_id: m.id, state: "accepted" }, "server"); } PL.writing = true; draw(); }, 600);
+  window.setTimeout(() => { if (PL.id !== id) return; for (const m of sent) { PL.told(m.id, "confirmed"); LOG.emit("MessageStateChanged", { message_id: m.id, state: "confirmed" }, "server"); } PL.answer(id, t(ANSWERS++ ? "pl_r2" : "pl_r1"), from); draw(); }, 2600);
+}
+const chatHtml = (): string => PL.html({ t, icon, chip, clock, reducedMotion: reducedMotion(), place: t("k_place") });
 /** The helper (ts/src/askhere.ts): only approved answers, always an assistant. The demo's answers are samples. */
 const HELP_PACK = ahSample(Object.fromEntries(Object.keys(DATA.i18n).map((l) => [l, (k: string): string => DATA.i18n[l]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k])));
 const ASK = new AskHere({ pack: () => HELP_PACK, lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
@@ -97,7 +113,7 @@ let ownLang = "en";
 const finished = (): boolean => (S.mode === "tickets" && PH.q.kioskDone !== null) || (S.mode === "answer" && PH.s.kiosk.done) || (S.mode === "visitor" && VISIT.kiosk.step === "done") || (S.mode === "door" && PH.att.door.step === "done");
 const VE = new VisitEnd({ now: Date.now, place: () => (S.mode === "home" ? "start" : finished() ? "finished" : "visit"), busy: () => false, draw: () => draw(), end: () => { S.lang = ownLang; act("go:home"); panel(); } });
 const veLook = (): VeLook => ({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: reducedMotion(),
-  cards: [["product-attend", "k_attend", "k_attend_sub"], ["ui-user", "vp_k_visitor", "vp_k_type"], ["product-queue", "k_ticket", "k_ticket_sub"], ["product-survey", "k_answer", "k_answer_sub"], ["ui-qr", "kt_title", "kt_sub"], ["product-assist", "ah_title", "ah_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
+  cards: [["product-attend", "k_attend", "k_attend_sub"], ["ui-user", "vp_k_visitor", "vp_k_type"], ["product-queue", "k_ticket", "k_ticket_sub"], ["product-survey", "k_answer", "k_answer_sub"], ["ui-qr", "kt_title", "kt_sub"], ["product-assist", "ah_title", "ah_sub"], ["product-chat", "pl_title", "pl_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
 /** The person's own language, for this visit only. */
 const langPick = (): string => `<label class="klang"><span>${esc(t("language"))}</span><select data-klang data-own="${esc(ownLang)}">${Object.keys(DATA.i18n).map((l) => `<option value="${esc(l)}" ${S.lang === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>`;
 function home(): string {
@@ -108,6 +124,7 @@ function home(): string {
     <button type="button" class="kchoice" data-act="go:answer">${icon("product-survey")}<span><strong>${esc(t("k_answer"))}</strong><span>${esc(t("k_answer_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:track">${icon("ui-qr")}<span><strong>${esc(t("kt_title"))}</strong><span>${esc(t("kt_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:ask">${icon("product-assist")}<span><strong>${esc(t("ah_title"))}</strong><span>${esc(t("ah_sub"))}</span></span></button>
+    <button type="button" class="kchoice" data-act="go:chat">${icon("product-chat")}<span><strong>${esc(t("pl_title"))}</strong><span>${esc(t("pl_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:near">${icon("product-map")}<span><strong>${esc(t("mp_h_near"))}</strong><span>${esc(MF_NEEDS.map((k) => needWord(k)).join(" · "))}</span></span></button>${ideasQrHtml(t)}</div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
@@ -122,6 +139,7 @@ function screen(): string {
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
   if (S.mode === "track") return bar(t("kt_title")) + trackHtml();
   if (S.mode === "ask") return bar(t("ah_title")) + askHtml();
+  if (S.mode === "chat") return bar(t("pl_title")) + chatHtml();
   if (S.mode === "near") return bar(t("mp_h_near")) + nearHtml();
   return home();
 }
@@ -144,7 +162,7 @@ function startTrail(): void {
 }
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true });
+  const el = $("#screen"), typing = document.activeElement?.id === "chIn"; DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true }); if (S.mode === "chat") { chatToEnd(el); if (typing) { const box = el.querySelector<HTMLInputElement>("#chIn"); box?.focus({ preventScroll: true }); box?.setSelectionRange(box.value.length, box.value.length); } }
   $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "visitor" ? VISIT.visits.map((v) => esc(`${v.name}: ${v.code}`)).join("<br>")  : S.mode === "track" ? `${esc(t("ah_sample"))}: <bdi dir="ltr">${esc(SAMPLE.order)}</bdi>` : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
@@ -153,6 +171,7 @@ function drawScreen(): void {
 function act(a: string): void {
   if (VE.act(a)) return;
   if (a.startsWith("ra:")) { ALOUD.press(a.slice(3), ASK.spoken(), W.htmlLang()); return; } ALOUD.stop(); if (ASK.act(a) || TH.act(a)) { draw(); return; }
+  if (PL.act(a, t)) { staffDemo(); draw(); return; }
   if (vpAct(a, VISIT, { id: "", boss: false })) { draw(); return; }
   if (a.startsWith("at:")) PH.att.act(a, { online: S.online, partner: !S.realUser });
   else if (a.startsWith("qu:")) PH.q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw });
@@ -163,8 +182,9 @@ function act(a: string): void {
   else if (a === "go:door") { S.mode = "door"; PH.att.doorReset(); }
   else if (a === "go:track") { S.mode = "track"; TH.clear(); }
   else if (a === "go:ask") { S.mode = "ask"; ASK.clear(); }
+  else if (a === "go:chat") S.mode = "chat";
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
-  else if (a === "go:home") { S.mode = "home"; S.lang = ownLang; ASK.clear(); TH.clear(); PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); }
+  else if (a === "go:home") { S.mode = "home"; S.lang = ownLang; ASK.clear(); TH.clear(); PL.clear(); ANSWERS = 0; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); }
   draw();
 }
 function panel(): void {
@@ -173,7 +193,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "track", "track-found", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
@@ -185,6 +205,10 @@ function panel(): void {
     else if (k === "near") S.mode = "near";
     else if (k.startsWith("track")) { S.mode = "track"; TH.clear(); if (k === "track-found") TH.look(SAMPLE.order); else if (k === "track-none") TH.look(publicId("ORD")); else if (k === "track-phone") TH.look(SAMPLE.pay); }
     else if (k.startsWith("ask")) { S.mode = "ask"; ASK.clear(); if (k === "ask-answer") ASK.act("ah:card:s2"); else if (k === "ask-person") ASK.act("ah:no"); else if (k === "ask-which") ASK.state = { on: "which", cards: ["s1", "s4"] }; }
+    else if (k.startsWith("chat")) {
+      S.mode = "chat"; PL.clear(); if (k === "chat") { draw(); return; } PL.draft = t("pl_sample"); PL.send(t); const m = PL.msgs[0]; if (m && PL.tick() || m?.state === "sent") PL.told(m!.id, "confirmed");
+      PL.answer(PL.id, t("pl_r1"), { name: PH.att.people[1]?.name ?? "", business: t("k_place") }); if (k === "chat-phone") PL.act("pl:phone", t);
+    }
     else if (k === "tickets") S.mode = "tickets";
     else if (k === "ticket-taken") { S.mode = "tickets"; act("qu:kiosk:SRV"); return; }
     else if (k === "answer") { S.mode = "answer"; PH.s.restartKiosk(); }
@@ -202,7 +226,7 @@ function main(): void {
   for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
   document.addEventListener("click", (e) => { if (e.isTrusted && Date.now() - WOKE < 700 && (e.target as HTMLElement).closest("#screen")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if (!ASK.input(el.dataset["in"] ?? "", el.value) && !TH.input(el.dataset["in"] ?? "", el.value)) vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if (S.mode === "chat") PL.input(el.dataset["in"] ?? "", el.value); else if (!ASK.input(el.dataset["in"] ?? "", el.value) && !TH.input(el.dataset["in"] ?? "", el.value)) vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["klang"] !== undefined) { S.lang = el.value; draw(); return; } if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (S.mode === "track") { TH.look("https://shop.lynkomni.com/track/" + SAMPLE.order); draw(); return; } if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });
@@ -214,7 +238,7 @@ function main(): void {
   });
   document.addEventListener("keydown", (e) => {
     if (DEV.key(e)) return;
-    if (e.key === "Enter" && ["ah-q", "th-n"].includes((e.target as HTMLElement).id)) { act((e.target as HTMLElement).id === "ah-q" ? "ah:ask" : "th:go"); e.preventDefault(); return; }
+    if (e.key === "Enter" && ["ah-q", "th-n", "chIn"].includes((e.target as HTMLElement).id)) { const id = (e.target as HTMLElement).id; act(id === "ah-q" ? "ah:ask" : id === "chIn" ? "pl:send" : "th:go"); e.preventDefault(); return; }
     if ((e.target as HTMLElement).closest("input,select,textarea")) return;
     if (S.mode === "visitor" && VISIT.kiosk.step === "code" && (/^\d$/.test(e.key) || e.key === "Backspace")) { act(e.key === "Backspace" ? "vp:back" : `vp:d:${e.key}`); e.preventDefault(); return; }
     if (S.mode !== "door") return;
@@ -222,7 +246,7 @@ function main(): void {
     else if (e.key === "Backspace") { act("at:doorback"); e.preventDefault(); }
     else if (e.key === "Enter" && !(e.target as HTMLElement).closest("button")) { act(PH.door.step === "done" ? "at:doornext" : "at:idcn"); e.preventDefault(); }
   });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (S.online && PL.tick()) { staffDemo(); if (S.mode === "chat" && document.activeElement?.id !== "chIn") draw(); } VE.tick(); }, 400);
   REFIT = fitRig($("#rig"), 420); turnNow();
 }
 main(); startTrail();

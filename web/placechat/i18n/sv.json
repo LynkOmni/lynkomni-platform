@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Avsluta chatten",
+  "pl_intro": "Skriv vad du behöver. Någon vid disken läser det.",
+  "pl_left": "Personen har lämnat kiosken.",
+  "pl_list": "Chattar från kiosken",
+  "pl_new": "Ny chatt vid kiosken",
+  "pl_none": "Inga chattar från kiosken just nu.",
+  "pl_phone": "Fortsätt i min telefon",
+  "pl_private": "Skriv inte kortnummer eller privata uppgifter här.",
+  "pl_r1": "Jag kommer till dig.",
+  "pl_r2": "Kom gärna fram till disken.",
+  "pl_r3": "Ett ögonblick, tack.",
+  "pl_ring": "Ljud vid disken",
+  "pl_sample": "Kan jag lämna tillbaka något?",
+  "pl_scan": "Skanna det här med telefonen. Chatten fortsätter där och försvinner från den här skärmen.",
+  "pl_sub": "Någon vid disken svarar dig",
+  "pl_title": "Skriv till personalen"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Csevegés befejezése",
+  "pl_intro": "Írja le, mire van szüksége. A pultnál valaki elolvassa.",
+  "pl_left": "A látogató elment a kioszktól.",
+  "pl_list": "Csevegések a kioszkról",
+  "pl_new": "Új csevegés a kioszknál",
+  "pl_none": "Most nincs csevegés a kioszkról.",
+  "pl_phone": "Folytatás a telefonomon",
+  "pl_private": "Ne írjon ide kártyaszámot vagy személyes adatot.",
+  "pl_r1": "Megyek Önhöz.",
+  "pl_r2": "Kérem, fáradjon a pulthoz.",
+  "pl_r3": "Egy pillanat, kérem.",
+  "pl_ring": "Hang a pultnál",
+  "pl_sample": "Visszahozhatok valamit?",
+  "pl_scan": "Olvassa be ezt a telefonjával. A csevegés ott folytatódik, és eltűnik erről a képernyőről.",
+  "pl_sub": "A pultnál valaki válaszol Önnek",
+  "pl_title": "Írás a munkatársaknak"
+ }
+}

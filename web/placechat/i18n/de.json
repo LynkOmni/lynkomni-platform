@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Diesen Chat beenden",
+  "pl_intro": "Schreiben Sie, was Sie brauchen. Jemand an der Theke liest es.",
+  "pl_left": "Die Person hat den Kiosk verlassen.",
+  "pl_list": "Chats vom Kiosk",
+  "pl_new": "Neuer Chat am Kiosk",
+  "pl_none": "Gerade gibt es keine Chats vom Kiosk.",
+  "pl_phone": "Auf meinem Telefon weiter",
+  "pl_private": "Geben Sie hier keine Kartennummer und keine privaten Daten ein.",
+  "pl_r1": "Ich komme zu Ihnen.",
+  "pl_r2": "Bitte kommen Sie zur Theke.",
+  "pl_r3": "Einen Moment, bitte.",
+  "pl_ring": "Ton an der Theke",
+  "pl_sample": "Kann ich etwas zurückgeben?",
+  "pl_scan": "Scannen Sie das mit Ihrem Telefon. Der Chat geht dort weiter und verlässt diesen Bildschirm.",
+  "pl_sub": "Jemand an der Theke antwortet Ihnen",
+  "pl_title": "Dem Personal schreiben"
+ }
+}

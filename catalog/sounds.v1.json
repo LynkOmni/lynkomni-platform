@@ -141,12 +141,14 @@
     },
     {
       "id": "counter_mode_sounds",
-      "what": "Counter mode sounds on LynkKiosk and counter screens",
-      "emulators": [],
-      "switch": "Device settings",
+      "what": "Counter mode: a chat from the place's own LynkKiosk rings at the counter at once and again until somebody opens it; the line with the number of chats shows too; silent while paying, counting cash or typing a PIN",
+      "emulators": [
+        "counter-tablet"
+      ],
+      "switch": "Counter sound under Chats (the owner or a manager), and the device's key tones and vibration (Device settings)",
       "controls": "manager",
       "can_turn_off": true,
-      "status": "planned",
+      "status": "built",
       "build_section": "13"
     },
     {

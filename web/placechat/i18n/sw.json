@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Maliza mazungumzo haya",
+  "pl_intro": "Andika unachohitaji. Mtu aliye kaunta anakisoma.",
+  "pl_left": "Mtu huyo ameondoka kwenye kioski.",
+  "pl_list": "Mazungumzo kutoka kwenye kioski",
+  "pl_new": "Mazungumzo mapya kwenye kioski",
+  "pl_none": "Hakuna mazungumzo kutoka kwenye kioski sasa.",
+  "pl_phone": "Endelea kwenye simu yangu",
+  "pl_private": "Usiandike hapa namba ya kadi wala taarifa za siri.",
+  "pl_r1": "Ninakuja kwako.",
+  "pl_r2": "Tafadhali njoo kaunta.",
+  "pl_r3": "Subiri kidogo, tafadhali.",
+  "pl_ring": "Sauti ya kaunta",
+  "pl_sample": "Naweza kurudisha bidhaa?",
+  "pl_scan": "Skani hii kwa simu yako. Mazungumzo yanaendelea huko na kuondoka kwenye skrini hii.",
+  "pl_sub": "Mtu aliye kaunta anakujibu",
+  "pl_title": "Andikia wafanyakazi"
+ }
+}

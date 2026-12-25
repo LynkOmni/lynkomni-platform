@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Încheie discuția",
+  "pl_intro": "Scrieți de ce aveți nevoie. Citește cineva de la ghișeu.",
+  "pl_left": "Persoana a plecat de la chioșc.",
+  "pl_list": "Discuții de la chioșc",
+  "pl_new": "Discuție nouă la chioșc",
+  "pl_none": "Acum nu sunt discuții de la chioșc.",
+  "pl_phone": "Continuă pe telefonul meu",
+  "pl_private": "Nu scrieți aici numărul cardului sau date private.",
+  "pl_r1": "Vin la dumneavoastră.",
+  "pl_r2": "Veniți la ghișeu, vă rog.",
+  "pl_r3": "O clipă, vă rog.",
+  "pl_ring": "Sunet la ghișeu",
+  "pl_sample": "Pot returna ceva?",
+  "pl_scan": "Scanați acest cod cu telefonul. Discuția continuă acolo și dispare de pe acest ecran.",
+  "pl_sub": "Vă răspunde cineva de la ghișeu",
+  "pl_title": "Scrieți personalului"
+ }
+}

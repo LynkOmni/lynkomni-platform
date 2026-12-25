@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Terminar esta conversación",
+  "pl_intro": "Escriba lo que necesita. Alguien del mostrador lo lee.",
+  "pl_left": "La persona se ha ido del quiosco.",
+  "pl_list": "Conversaciones desde el quiosco",
+  "pl_new": "Conversación nueva en el quiosco",
+  "pl_none": "Ahora no hay conversaciones desde el quiosco.",
+  "pl_phone": "Seguir en mi teléfono",
+  "pl_private": "No escriba aquí números de tarjeta ni datos privados.",
+  "pl_r1": "Voy hacia usted.",
+  "pl_r2": "Venga al mostrador, por favor.",
+  "pl_r3": "Un momento, por favor.",
+  "pl_ring": "Sonido del mostrador",
+  "pl_sample": "¿Puedo devolver algo?",
+  "pl_scan": "Escanee esto con su teléfono. La conversación sigue allí y sale de esta pantalla.",
+  "pl_sub": "Le responde alguien del mostrador",
+  "pl_title": "Escribir al personal"
+ }
+}

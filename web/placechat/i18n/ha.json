@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Kammala wannan hirar",
+  "pl_intro": "Rubuta abin da kake buƙata. Wani a kanta zai karanta.",
+  "pl_left": "Mutumin ya bar kiosk ɗin.",
+  "pl_list": "Hirarraki daga kiosk",
+  "pl_new": "Sabuwar hira a kiosk",
+  "pl_none": "Babu hira daga kiosk a yanzu.",
+  "pl_phone": "Ci gaba a wayata",
+  "pl_private": "Kada ka rubuta lambar kati ko bayanan sirri a nan.",
+  "pl_r1": "Ina zuwa wurinka.",
+  "pl_r2": "Da fatan a zo kanta.",
+  "pl_r3": "A ɗan jira kaɗan.",
+  "pl_ring": "Sautin kanta",
+  "pl_sample": "Zan iya mayar da kaya?",
+  "pl_scan": "Yi sikanin wannan da wayarka. Hirar za ta ci gaba a can ta bar wannan allon.",
+  "pl_sub": "Wani a kanta zai amsa maka",
+  "pl_title": "Rubuta wa ma'aikata"
+ }
+}

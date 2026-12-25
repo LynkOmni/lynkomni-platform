@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Termina questa chat",
+  "pl_intro": "Scriva di che cosa ha bisogno. Qualcuno al banco legge.",
+  "pl_left": "La persona ha lasciato il totem.",
+  "pl_list": "Chat dal totem",
+  "pl_new": "Nuova chat al totem",
+  "pl_none": "Ora non ci sono chat dal totem.",
+  "pl_phone": "Continua sul mio telefono",
+  "pl_private": "Non scriva qui numeri di carta o dati privati.",
+  "pl_r1": "Arrivo da Lei.",
+  "pl_r2": "Venga al banco, per favore.",
+  "pl_r3": "Un momento, per favore.",
+  "pl_ring": "Suono del banco",
+  "pl_sample": "Posso restituire un articolo?",
+  "pl_scan": "Scansioni questo con il Suo telefono. La chat continua lì e lascia questo schermo.",
+  "pl_sub": "Le risponde qualcuno al banco",
+  "pl_title": "Scrivi al personale"
+ }
+}

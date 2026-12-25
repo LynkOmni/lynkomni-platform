@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "结束此对话",
+  "pl_intro": "写下您的需要，柜台的工作人员会看到。",
+  "pl_left": "此人已离开自助机。",
+  "pl_list": "来自自助机的对话",
+  "pl_new": "自助机有新对话",
+  "pl_none": "目前没有来自自助机的对话。",
+  "pl_phone": "在我的手机上继续",
+  "pl_private": "请勿在此输入卡号或私人信息。",
+  "pl_r1": "我马上过来。",
+  "pl_r2": "请到柜台来。",
+  "pl_r3": "请稍等。",
+  "pl_ring": "柜台提示音",
+  "pl_sample": "可以退货吗？",
+  "pl_scan": "请用手机扫描。对话将在手机上继续，并离开此屏幕。",
+  "pl_sub": "柜台的工作人员会回复您",
+  "pl_title": "给工作人员留言"
+ }
+}

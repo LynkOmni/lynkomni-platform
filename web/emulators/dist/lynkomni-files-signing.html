@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oLzbiX/5HsdiauGFSYcz3/m7iIv+Y5L3Tk6r8xahRas='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bnZcySQGXluQGYX6D+ktdcqh0eYXno9QrZIDzDy4FBY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkFiles Signing Tablet</title>
 <meta name="description" content="Interactive emulator of the LynkFiles Signing Tablet: the person reads every page, signs exactly the version they saw with a finger, a stylus or their typed name, and gets the verification code, which never shows who signed.">
@@ -8369,7 +8369,7 @@ const KEY = "lynkomni.sounds.v1";
 let memory = null; // where the browser keeps nothing, the choice still holds for this visit
 function cleanPrefs(p) {
     const v = p?.volume;
-    return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false };
+    return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false, ...(p?.counter === false ? { counter: false } : {}) };
 }
 function loadPrefs() {
     try {

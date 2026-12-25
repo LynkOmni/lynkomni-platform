@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Zakończ ten czat",
+  "pl_intro": "Napisz, czego potrzebujesz. Przeczyta to ktoś przy ladzie.",
+  "pl_left": "Osoba odeszła od kiosku.",
+  "pl_list": "Czaty z kiosku",
+  "pl_new": "Nowy czat przy kiosku",
+  "pl_none": "Teraz nie ma czatów z kiosku.",
+  "pl_phone": "Kontynuuj na moim telefonie",
+  "pl_private": "Nie wpisuj tu numeru karty ani prywatnych danych.",
+  "pl_r1": "Już do Ciebie idę.",
+  "pl_r2": "Zapraszamy do lady.",
+  "pl_r3": "Chwileczkę, proszę.",
+  "pl_ring": "Dźwięk przy ladzie",
+  "pl_sample": "Czy mogę coś zwrócić?",
+  "pl_scan": "Zeskanuj to telefonem. Czat będzie trwał tam i zniknie z tego ekranu.",
+  "pl_sub": "Odpowie Ci ktoś przy ladzie",
+  "pl_title": "Napisz do personelu"
+ }
+}

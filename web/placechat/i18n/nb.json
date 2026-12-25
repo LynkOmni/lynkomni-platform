@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Avslutt chatten",
+  "pl_intro": "Skriv hva du trenger. Noen i disken leser det.",
+  "pl_left": "Personen har forlatt kiosken.",
+  "pl_list": "Chatter fra kiosken",
+  "pl_new": "Ny chat ved kiosken",
+  "pl_none": "Ingen chatter fra kiosken akkurat nå.",
+  "pl_phone": "Fortsett på telefonen min",
+  "pl_private": "Ikke skriv kortnummer eller private opplysninger her.",
+  "pl_r1": "Jeg kommer til deg.",
+  "pl_r2": "Kom gjerne til disken.",
+  "pl_r3": "Et øyeblikk.",
+  "pl_ring": "Lyd ved disken",
+  "pl_sample": "Kan jeg levere noe tilbake?",
+  "pl_scan": "Skann dette med telefonen. Chatten fortsetter der og forsvinner fra denne skjermen.",
+  "pl_sub": "Noen i disken svarer deg",
+  "pl_title": "Skriv til de ansatte"
+ }
+}

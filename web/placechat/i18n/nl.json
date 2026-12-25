@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Deze chat beëindigen",
+  "pl_intro": "Schrijf wat u nodig hebt. Iemand aan de balie leest het.",
+  "pl_left": "De persoon is weg bij de kiosk.",
+  "pl_list": "Chats van de kiosk",
+  "pl_new": "Nieuwe chat bij de kiosk",
+  "pl_none": "Er zijn nu geen chats van de kiosk.",
+  "pl_phone": "Verder op mijn telefoon",
+  "pl_private": "Typ hier geen kaartnummer of privégegevens.",
+  "pl_r1": "Ik kom naar u toe.",
+  "pl_r2": "Komt u naar de balie, alstublieft.",
+  "pl_r3": "Een ogenblik, alstublieft.",
+  "pl_ring": "Geluid aan de balie",
+  "pl_sample": "Kan ik iets terugbrengen?",
+  "pl_scan": "Scan dit met uw telefoon. De chat gaat daar verder en verdwijnt van dit scherm.",
+  "pl_sub": "Iemand aan de balie antwoordt u",
+  "pl_title": "Personeel schrijven"
+ }
+}

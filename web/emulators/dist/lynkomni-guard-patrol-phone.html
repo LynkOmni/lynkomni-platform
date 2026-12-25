@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rWHXvuS37x0pOvMFloRXqYFUfprBsUnVQE5+FBRgy2U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QZjfK9RvCxhdcyJ+x+xvgTfe7YBO9xu7F/8gzzOzqKk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGuard Patrol App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a guard carries with LynkGuard: sign in with your own PIN, walk the round and scan each point, mark a point by hand with a reason when its code cannot be read, report a problem, take an alarm and call for help. The round works with no connection, and no position is kept.">
@@ -8296,7 +8296,7 @@ const KEY = "lynkomni.sounds.v1";
 let memory = null; // where the browser keeps nothing, the choice still holds for this visit
 function cleanPrefs(p) {
     const v = p?.volume;
-    return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false };
+    return { tones: p?.tones !== false, vibration: p?.vibration !== false, volume: v === "low" || v === "high" ? v : "medium", notification_sounds: p?.notification_sounds !== false, ...(p?.counter === false ? { counter: false } : {}) };
 }
 function loadPrefs() {
     try {

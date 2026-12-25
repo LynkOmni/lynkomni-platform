@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Faʻauma lenei talanoaga",
+  "pl_intro": "Tusi le mea e te manaʻomia. E faitau i ai se tasi i le kesi.",
+  "pl_left": "Ua alu ese le tagata mai le kiosk.",
+  "pl_list": "Talanoaga mai le kiosk",
+  "pl_new": "Talanoaga fou i le kiosk",
+  "pl_none": "E leai ni talanoaga mai le kiosk i le taimi nei.",
+  "pl_phone": "Faʻaauau i laʻu telefoni",
+  "pl_private": "Aua le tusia iinei se numera o le kata poʻo ni faʻamatalaga lilo.",
+  "pl_r1": "O loʻo ou sau iā te oe.",
+  "pl_r2": "Faʻamolemole sau i le kesi.",
+  "pl_r3": "Faʻatali teisi, faʻamolemole.",
+  "pl_ring": "Leo o le kesi",
+  "pl_sample": "E mafai ona ou toe faʻafoʻi se mea?",
+  "pl_scan": "Sikeni lenei mea i lau telefoni. E faʻaauau ai le talanoaga i iina ma alu ese mai lenei lau.",
+  "pl_sub": "O loʻo tali atu se tasi i le kesi",
+  "pl_title": "Tusi i le aufaigaluega"
+ }
+}

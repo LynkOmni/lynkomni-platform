@@ -1,0 +1,26 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "8d032e09bc4a31adac58688b0cba86ffb861be28e1411a4342fc63994e4be6b5",
+ "texts": {
+  "pl_end": "Parí ìjíròrò yìí",
+  "pl_intro": "Ẹ kọ ohun tí ẹ nílò. Ẹnìkan ní káńtà yóò kà á.",
+  "pl_left": "Ẹni náà ti kúrò níbi kíósìkì.",
+  "pl_list": "Àwọn ìjíròrò láti kíósìkì",
+  "pl_new": "Ìjíròrò tuntun ní kíósìkì",
+  "pl_none": "Kò sí ìjíròrò láti kíósìkì báyìí.",
+  "pl_phone": "Tẹ̀síwájú lórí fóònù mi",
+  "pl_private": "Ẹ má ṣe kọ nọ́ńbà káàdì tàbí ọ̀rọ̀ àṣírí síbí.",
+  "pl_r1": "Mo ń bọ̀ wá bá yín.",
+  "pl_r2": "Ẹ jọ̀wọ́ wá sí káńtà.",
+  "pl_r3": "Ẹ dúró díẹ̀, ẹ jọ̀wọ́.",
+  "pl_ring": "Ohùn káńtà",
+  "pl_sample": "Ṣé mo lè dá nǹkan padà?",
+  "pl_scan": "Ẹ fi fóònù yín ya èyí. Ìjíròrò náà yóò tẹ̀síwájú níbẹ̀, yóò sì kúrò lójú ẹ̀rọ yìí.",
+  "pl_sub": "Ẹnìkan ní káńtà yóò dá yín lóhùn",
+  "pl_title": "Kọ̀wé sí òṣìṣẹ́"
+ }
+}
