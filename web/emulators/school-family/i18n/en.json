@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "{name} was marked absent today.",
   "fam_absent_how": "Call the school if this is not right.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Waiting for the payment provider. It counts once they confirm.",
   "fam_plan": "Study plan",
   "fam_plan_note": "A suggestion from the exam days and the marks so far. Move the days as you like.",
+  "fam_quiz_kept": "Your answers are kept on this phone. They are sent when the internet is back.",
+  "fam_quiz_time": "Once you start, you have {n} minutes.",
   "fam_rest": "Days without study",
   "fam_sample": "Sample family. Nothing here is real.",
   "fam_stop": "Take it back",

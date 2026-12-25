@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "Hôm nay {name} được ghi là vắng mặt.",
   "fam_absent_how": "Hãy gọi cho trường nếu điều này không đúng.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Đang chờ nhà cung cấp thanh toán. Khoản này được tính khi họ xác nhận.",
   "fam_plan": "Kế hoạch học",
   "fam_plan_note": "Một gợi ý từ lịch thi và điểm số đến nay. Hãy đổi ngày theo ý bạn.",
+  "fam_quiz_kept": "Câu trả lời của bạn được giữ trên điện thoại này. Chúng sẽ được gửi khi có internet trở lại.",
+  "fam_quiz_time": "Sau khi bắt đầu, bạn có {n} phút.",
   "fam_rest": "Ngày không học",
   "fam_sample": "Gia đình mẫu. Không có gì ở đây là thật.",
   "fam_stop": "Rút lại",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "{name} wurde heute als abwesend eingetragen.",
   "fam_absent_how": "Rufen Sie die Schule an, wenn das nicht stimmt.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Wir warten auf den Zahlungsanbieter. Es zählt, sobald er bestätigt.",
   "fam_plan": "Lernplan",
   "fam_plan_note": "Ein Vorschlag aus den Prüfungstagen und den bisherigen Noten. Verschieben Sie die Tage, wie Sie möchten.",
+  "fam_quiz_kept": "Ihre Antworten bleiben auf diesem Telefon. Sie werden gesendet, sobald das Internet wieder da ist.",
+  "fam_quiz_time": "Nach dem Start haben Sie {n} Minuten.",
   "fam_rest": "Tage ohne Lernen",
   "fam_sample": "Beispielfamilie. Nichts hier ist echt.",
   "fam_stop": "Zurücknehmen",

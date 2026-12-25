@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "Ma hiányzást írtak be: {name}.",
   "fam_absent_how": "Hívja fel az iskolát, ha ez nem helyes.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Várunk a fizetési szolgáltatóra. Akkor számít, ha ők megerősítik.",
   "fam_plan": "Tanulási terv",
   "fam_plan_note": "Javaslat a vizsganapok és az eddigi jegyek alapján. Helyezze át a napokat, ahogy szeretné.",
+  "fam_quiz_kept": "A válaszai ezen a telefonon maradnak. Elküldjük őket, amikor visszajön az internet.",
+  "fam_quiz_time": "Az indítás után {n} perce van.",
   "fam_rest": "Napok tanulás nélkül",
   "fam_sample": "Mintacsalád. Itt semmi sem valódi.",
   "fam_stop": "Visszavonás",

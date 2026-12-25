@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "Dziś wpisano nieobecność: {name}.",
   "fam_absent_how": "Zadzwoń do szkoły, jeśli to pomyłka.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Czekamy na dostawcę płatności. Wpłata liczy się po jego potwierdzeniu.",
   "fam_plan": "Plan nauki",
   "fam_plan_note": "Propozycja na podstawie dni egzaminów i dotychczasowych ocen. Przesuwaj dni, jak chcesz.",
+  "fam_quiz_kept": "Odpowiedzi są zapisane w tym telefonie. Zostaną wysłane, gdy wróci internet.",
+  "fam_quiz_time": "Po rozpoczęciu masz tyle minut: {n}.",
   "fam_rest": "Dni bez nauki",
   "fam_sample": "Przykładowa rodzina. Nic tu nie jest prawdziwe.",
   "fam_stop": "Wycofaj",

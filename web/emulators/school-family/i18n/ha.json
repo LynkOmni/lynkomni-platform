@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "An rubuta cewa {name} ya yi fashi yau.",
   "fam_absent_how": "Kira makaranta idan wannan ba daidai ba ne.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Ana jiran mai ba da sabis na biya. Zai shiga lissafi idan sun tabbatar.",
   "fam_plan": "Tsarin karatu",
   "fam_plan_note": "Shawara ce daga ranakun jarrabawa da makin zuwa yanzu. Matsar da ranaku yadda kake so.",
+  "fam_quiz_kept": "An ajiye amsoshinka a wannan wayar. Za a aika su idan intanet ya dawo.",
+  "fam_quiz_time": "Da zarar ka fara, kana da minti {n}.",
   "fam_rest": "Ranaku marasa karatu",
   "fam_sample": "Iyalin misali. Babu abin gaske a nan.",
   "fam_stop": "Janye",

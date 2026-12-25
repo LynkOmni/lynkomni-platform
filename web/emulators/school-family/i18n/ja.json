@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "{name}は今日、欠席と記録されました。",
   "fam_absent_how": "違う場合は学校に電話してください。",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "支払い会社の確認を待っています。確認されると支払い済みになります。",
   "fam_plan": "勉強の計画",
   "fam_plan_note": "試験日と今までの点数から作った案です。日は自由に動かしてください。",
+  "fam_quiz_kept": "答えはこの電話に保存されています。インターネットが戻ると送信されます。",
+  "fam_quiz_time": "始めると、時間は{n}分です。",
   "fam_rest": "勉強しない日",
   "fam_sample": "見本の家族です。ここに本物はありません。",
   "fam_stop": "取り消す",

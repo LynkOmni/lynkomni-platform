@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "{name} : absence notée aujourd’hui.",
   "fam_absent_how": "Appelez l’école si ce n’est pas exact.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "En attente du prestataire de paiement. Le paiement compte dès sa confirmation.",
   "fam_plan": "Plan de révision",
   "fam_plan_note": "Une proposition d’après les jours d’examen et les notes actuelles. Déplacez les jours comme vous voulez.",
+  "fam_quiz_kept": "Vos réponses sont gardées sur ce téléphone. Elles seront envoyées au retour d’Internet.",
+  "fam_quiz_time": "Une fois commencé, vous avez {n} minutes.",
   "fam_rest": "Jours sans révision",
   "fam_sample": "Famille d’exemple. Rien ici n’est réel.",
   "fam_stop": "Retirer",

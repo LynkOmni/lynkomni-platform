@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "{name} amewekwa kuwa hayupo leo.",
   "fam_absent_how": "Piga simu shuleni ikiwa si sahihi.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Tunamsubiri mtoa huduma wa malipo. Yanahesabiwa akithibitisha.",
   "fam_plan": "Mpango wa kusoma",
   "fam_plan_note": "Pendekezo kutokana na siku za mitihani na alama hadi sasa. Hamisha siku upendavyo.",
+  "fam_quiz_kept": "Majibu yako yamehifadhiwa kwenye simu hii. Yatatumwa intaneti ikirudi.",
+  "fam_quiz_time": "Ukianza, una dakika {n}.",
   "fam_rest": "Siku bila kusoma",
   "fam_sample": "Familia ya mfano. Hakuna kitu halisi hapa.",
   "fam_stop": "Ondoa kibali",

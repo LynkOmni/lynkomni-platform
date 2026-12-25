@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "Danas je upisan izostanak: {name}.",
   "fam_absent_how": "Pozovite školu ako to nije tačno.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Čekamo pružaoca plaćanja. Računa se kada on potvrdi.",
   "fam_plan": "Plan učenja",
   "fam_plan_note": "Prijedlog prema danima ispita i dosadašnjim ocjenama. Pomjerajte dane kako želite.",
+  "fam_quiz_kept": "Vaši odgovori su sačuvani na ovom telefonu. Šalju se kad se internet vrati.",
+  "fam_quiz_time": "Kad počnete, imate ovoliko minuta: {n}.",
   "fam_rest": "Dani bez učenja",
   "fam_sample": "Primjer porodice. Ništa ovdje nije stvarno.",
   "fam_stop": "Povuci",

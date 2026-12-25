@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "Oggi è stata segnata un’assenza: {name}.",
   "fam_absent_how": "Chiami la scuola se non è corretto.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "In attesa del fornitore di pagamento. Conta quando lui conferma.",
   "fam_plan": "Piano di studio",
   "fam_plan_note": "Una proposta in base ai giorni d’esame e ai voti finora. Sposti i giorni come vuole.",
+  "fam_quiz_kept": "Le Sue risposte restano su questo telefono. Vengono inviate quando torna internet.",
+  "fam_quiz_time": "Dopo l’inizio ha {n} minuti.",
   "fam_rest": "Giorni senza studio",
   "fam_sample": "Famiglia di esempio. Qui niente è reale.",
   "fam_stop": "Ritira",

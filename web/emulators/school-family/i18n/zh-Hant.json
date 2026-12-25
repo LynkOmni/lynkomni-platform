@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "{name} 今天被記為缺席。",
   "fam_absent_how": "如果不對，請致電學校。",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "正在等待支付服務商。對方確認後才算已付。",
   "fam_plan": "讀書計畫",
   "fam_plan_note": "依考試日期和目前分數提出的建議。日子可以隨意調整。",
+  "fam_quiz_kept": "您的答案儲存在這支手機上。網路恢復後會傳送。",
+  "fam_quiz_time": "開始後，您有 {n} 分鐘。",
   "fam_rest": "不讀書的日子",
   "fam_sample": "範例家庭。這裡沒有真實資料。",
   "fam_stop": "撤回",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
  "texts": {
   "fam_absent": "{name} bugün yok yazıldı.",
   "fam_absent_how": "Bu doğru değilse okulu arayın.",
@@ -21,6 +21,8 @@
   "fam_pay_wait": "Ödeme sağlayıcısı bekleniyor. Onayladıklarında sayılır.",
   "fam_plan": "Çalışma planı",
   "fam_plan_note": "Sınav günlerine ve bugüne kadarki notlara göre bir öneri. Günleri dilediğiniz gibi değiştirin.",
+  "fam_quiz_kept": "Yanıtlarınız bu telefonda saklanır. İnternet geri geldiğinde gönderilir.",
+  "fam_quiz_time": "Başladıktan sonra {n} dakikanız olur.",
   "fam_rest": "Çalışılmayan günler",
   "fam_sample": "Örnek aile. Buradaki hiçbir şey gerçek değil.",
   "fam_stop": "Geri al",
