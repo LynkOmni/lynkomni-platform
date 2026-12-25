@@ -5,7 +5,7 @@ import { letAdd, letDayOk, letDays, letMonths, letRound } from "./propertylive.j
 import type { LetLease, LetRes, LetUnit, LiveProperty } from "./propertylive.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
-const LA = PROPERTY.ahead;
+const LA_REG = PROPERTY.ahead;
 export interface LaBudget { place: string; year: string; lines: { kind: string; amount: number }[]; by: string; ok: string | null }
 export interface LaOffer { id: string; place: string; unit: string | null; person: string; amount: number; words: string; ends: string; state: "open" | "taken" | "not_taken" | "back"; reason: string }
 export interface LaView { id: string; unit: string; from: number; to: number; person: string | null; came: boolean | null }
@@ -25,8 +25,8 @@ export class LiveAhead {
   /** The first period of an agreement that begins on or after a day. */
   private start(l: LetLease, day: string): string { if (day <= l.from) return l.from; const p = this.h.period(l, day); return p.from >= day ? p.from : letAdd(p.to, 1); }
 
-  setBudget(by: string, place: string, year: string, lines: { kind: string; amount: number }[]): LetRes { if (!this.h.can(by, LA.set)) return laNo("not_allowed"); if (!this.h.place(place) || !/^\d{4}$/.test(year)) return laNo("place"); if (!lines.length || lines.some((l) => !(LA.kinds as readonly string[]).includes(l.kind) || !laWhole(l.amount)) || new Set(lines.map((l) => l.kind)).size !== lines.length) return laNo("amount"); if (this.budgets.some((b) => b.place === place && b.year === year && b.ok)) return laNo("already"); this.budgets = [...this.budgets.filter((b) => b.place !== place || b.year !== year), { place, year, lines: structuredClone(lines), by, ok: null }]; return { ok: true }; }
-  okBudget(place: string, year: string, by: string): LetRes { const b = this.budgets.find((x) => x.place === place && x.year === year); if (!this.h.can(by, LA.decide)) return laNo("not_allowed"); if (!b || b.ok) return laNo("nothing_waiting"); if (b.by === by) return laNo("own_work"); b.ok = by; return { ok: true }; }
+  setBudget(by: string, place: string, year: string, lines: { kind: string; amount: number }[]): LetRes { if (!this.h.can(by, LA_REG.set)) return laNo("not_allowed"); if (!this.h.place(place) || !/^\d{4}$/.test(year)) return laNo("place"); if (!lines.length || lines.some((l) => !(LA_REG.kinds as readonly string[]).includes(l.kind) || !laWhole(l.amount)) || new Set(lines.map((l) => l.kind)).size !== lines.length) return laNo("amount"); if (this.budgets.some((b) => b.place === place && b.year === year && b.ok)) return laNo("already"); this.budgets = [...this.budgets.filter((b) => b.place !== place || b.year !== year), { place, year, lines: structuredClone(lines), by, ok: null }]; return { ok: true }; }
+  okBudget(place: string, year: string, by: string): LetRes { const b = this.budgets.find((x) => x.place === place && x.year === year); if (!this.h.can(by, LA_REG.decide)) return laNo("not_allowed"); if (!b || b.ok) return laNo("nothing_waiting"); if (b.by === by) return laNo("own_work"); b.ok = by; return { ok: true }; }
   /** A budget beside what was billed and spent up to a day. Better is money more than planned coming in, or less going out. */
   against(place: string, year: string, to = this.h.today()): { kind: string; plan: number; real: number; better: number }[] {
     const b = this.budgets.find((x) => x.place === place && x.year === year && x.ok); if (!b) return []; const from = `${year}-01-01`, end = to < `${year}-12-31` ? to : `${year}-12-31`, days = letDays(from, end) + 1, all = letDays(from, `${year}-12-31`) + 1;
@@ -36,7 +36,7 @@ export class LiveAhead {
   /** A rent suggested for a unit: from the business's own agreements for the same kind of unit in the same currency, by size where sizes are kept. Too few, and none is given. */
   suggest(unit: string, day = this.h.today()): { low: number; middle: number; high: number; from: number } | null {
     const u = this.h.unit(unit)!, cur = this.h.place(u.place)!.currency, same = this.h.leases.filter((l) => { const x = this.h.unit(l.unit)!; return x.id !== unit && x.kind === u.kind && this.h.place(x.place)!.currency === cur && l.every === "month" && this.h.signedAll(l) && l.from <= day && (this.h.ends(l) === null || this.h.ends(l)! >= letMonths(day, -12)); });
-    const sized = u.area > 0 && same.every((l) => this.h.unit(l.unit)!.area > 0); if (same.length < LA.least) return null; const v = same.map((l) => { const x: LetUnit = this.h.unit(l.unit)!, r = this.h.rentOn(l, day); return sized ? letRound(BigInt(r) * BigInt(u.area), BigInt(x.area)) : r; }).sort((a, b) => a - b), at = (q: number): number => v[Math.floor(((v.length - 1) * q) / 4)]!;
+    const sized = u.area > 0 && same.every((l) => this.h.unit(l.unit)!.area > 0); if (same.length < LA_REG.least) return null; const v = same.map((l) => { const x: LetUnit = this.h.unit(l.unit)!, r = this.h.rentOn(l, day); return sized ? letRound(BigInt(r) * BigInt(u.area), BigInt(x.area)) : r; }).sort((a, b) => a - b), at = (q: number): number => v[Math.floor(((v.length - 1) * q) / 4)]!;
     return { low: at(1), middle: at(2), high: v[Math.ceil(((v.length - 1) * 3) / 4)]!, from: v.length };
   }
 
@@ -54,9 +54,9 @@ export class LiveAhead {
 
   // ---- offers to buy ----
   offer(person: string, d: { place: string; unit?: string; amount: number; words: string; ends: string }): LetRes { if (!this.h.place(d.place) || (d.unit && this.h.unit(d.unit)?.place !== d.place)) return laNo("place"); if (!laWhole(d.amount, 1)) return laNo("amount"); if (!letDayOk(d.ends) || d.ends < this.h.today()) return laNo("days"); const unit = d.unit ?? null; if (this.offers.some((o) => o.place === d.place && o.unit === unit && o.state === "taken")) return laNo("taken"); for (const o of this.offers) if (o.person === person && o.place === d.place && o.unit === unit && o.state === "open") o.state = "back"; const id = `f${++this.n}`; this.offers.push({ id, place: d.place, unit, person, amount: d.amount, words: d.words.trim(), ends: d.ends, state: "open", reason: "" }); return { ok: true, id }; }
-  offersFor(who: string): LaOffer[] { const own = this.h.ownerSees(who); return this.offers.filter((o) => o.person === who || own.includes(o.place) || this.h.can(who, LA.decide)); }
+  offersFor(who: string): LaOffer[] { const own = this.h.ownerSees(who); return this.offers.filter((o) => o.person === who || own.includes(o.place) || this.h.can(who, LA_REG.decide)); }
   /** The owner takes one; the others open for the same thing are answered with a reason. */
-  take(id: string, by: string, others: string): LetRes { const o = this.offers.find((x) => x.id === id); if (!o || o.state !== "open" || o.ends < this.h.today()) return laNo("nothing_waiting"); if (!this.h.can(by, LA.decide) && !this.h.sharesOn(this.h.place(o.place)!, this.h.today()).some((s) => s.owner === by)) return laNo("not_allowed"); const rest = this.offers.filter((x) => x !== o && x.place === o.place && x.unit === o.unit && x.state === "open"); if (rest.length && !others.trim()) return laNo("reason"); o.state = "taken"; for (const x of rest) { x.state = "not_taken"; x.reason = others.trim(); } return { ok: true }; }
+  take(id: string, by: string, others: string): LetRes { const o = this.offers.find((x) => x.id === id); if (!o || o.state !== "open" || o.ends < this.h.today()) return laNo("nothing_waiting"); if (!this.h.can(by, LA_REG.decide) && !this.h.sharesOn(this.h.place(o.place)!, this.h.today()).some((s) => s.owner === by)) return laNo("not_allowed"); const rest = this.offers.filter((x) => x !== o && x.place === o.place && x.unit === o.unit && x.state === "open"); if (rest.length && !others.trim()) return laNo("reason"); o.state = "taken"; for (const x of rest) { x.state = "not_taken"; x.reason = others.trim(); } return { ok: true }; }
 }
 /** The print of a rent record: anyone who is given one works it out again. */
 export function laPrint(r: Omit<LaRecord, "print">): string { return shaHex(sha256(shaUtf8(JSON.stringify([r.person, r.made, r.currency, r.from, r.to, r.bills, r.on_time, r.late_days, r.owed])))); }

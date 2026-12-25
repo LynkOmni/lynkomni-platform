@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5533edcc3a6cfcf55d12eb57b50e725774a69afe75aa204334e3ae2a894ee56a",
+ "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -321,6 +321,7 @@
   "it_profit": "Fortjeneste",
   "it_profit_loss": "Resultatregnskap",
   "it_projects": "Prosjekter",
+  "it_property": "Eiendom",
   "it_protect": "Beskytt tingene mine",
   "it_protection": "Beskyttelse",
   "it_qr": "Butikkens QR-kode",

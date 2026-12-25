@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "5533edcc3a6cfcf55d12eb57b50e725774a69afe75aa204334e3ae2a894ee56a",
+ "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
  "texts": {
   "account": "Λογαριασμός",
   "active": "Ενεργό",
@@ -321,6 +321,7 @@
   "it_profit": "Κέρδος",
   "it_profit_loss": "Αποτελέσματα χρήσης",
   "it_projects": "Έργα",
+  "it_property": "Ακίνητα",
   "it_protect": "Προστασία των πραγμάτων μου",
   "it_protection": "Προστασία",
   "it_qr": "Κωδικός QR καταστήματος",

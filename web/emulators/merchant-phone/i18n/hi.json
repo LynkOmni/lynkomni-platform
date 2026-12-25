@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "5533edcc3a6cfcf55d12eb57b50e725774a69afe75aa204334e3ae2a894ee56a",
+ "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -321,6 +321,7 @@
   "it_profit": "मुनाफ़ा",
   "it_profit_loss": "लाभ और हानि",
   "it_projects": "परियोजनाएँ",
+  "it_property": "संपत्ति",
   "it_protect": "मेरी चीज़ें सुरक्षित रखें",
   "it_protection": "सुरक्षा",
   "it_qr": "दुकान का QR",
