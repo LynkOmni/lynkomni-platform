@@ -1,0 +1,45 @@
+"""Speech to text on LynkOmni's own parts: how a language is measured, when it opens, and what of a heard text a person must look at
+(catalog/rian-speech.v1.json). Whole numbers only."""
+import json, os, re, unicodedata
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(_ROOT, "catalog", "rian-speech.v1.json"), encoding="utf-8") as _f:
+    SPEECH = json.load(_f)
+_CLOSE = re.compile("[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]")
+
+
+def units(text):
+    """What is counted: the words without marks and capitals, or the letters where a language writes without spaces."""
+    t = unicodedata.normalize("NFKC", text).lower()
+    t = "".join(c if unicodedata.category(c)[0] in "LMN" else "" if c in "'\u2019\u02bc\u02bb" or unicodedata.category(c) == "Cf" else " " for c in t)
+    return [c for c in t if not c.isspace()] if _CLOSE.search(t) else t.split()
+
+
+def wrong(said, heard):
+    """(how many units were put in, left out or changed, how many were said): the fewest changes that turn one into the other."""
+    a, b = units(said), units(heard)
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (x != y))
+    return row[-1], len(a)
+
+
+def score(pairs):
+    """[(said, heard)] of different recordings: {"clips", "errors_bp", "opens"}."""
+    w = [wrong(a, b) for a, b in pairs]
+    said = sum(n for _, n in w)
+    bp = sum(e for e, _ in w) * 10_000 // said if said else 10_000
+    o = SPEECH["opens"]
+    return {"clips": len(w), "errors_bp": bp, "opens": len(w) >= o["clips_least"] and bp <= o["errors_most_bp"]}
+
+
+def may_hear(lang):
+    """Whether the microphone may be offered in a language; otherwise "coming soon", and typing."""
+    return lang in SPEECH["open"]
+
+
+def look_at(heard):
+    """The places of a heard text a person looks at before using it: every figure, as (start, end). Never sent by itself."""
+    return [m.span() for m in re.finditer(r"\d(?:[\d.,'\u2019\u00a0\u202f:/-]*\d)?", heard)]

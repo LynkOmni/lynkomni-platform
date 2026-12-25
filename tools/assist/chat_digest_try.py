@@ -25,7 +25,7 @@ MUST = {1: "36", 2: "4", 4: "30", 6: "50,000", 7: "90"}   # what a reader must f
 def main(port):
     model = ChatModel(int(port), timeout=900)
     ask = lambda system, user: "".join(model.ask({"system": system, "messages": [{"role": "user", "content": user}]}))  # noqa: E731
-    for lang in ("English", "French", "Swahili"):
+    for lang in ("English", "French", "Swahili", "Spanish", "Portuguese", "German", "Italian", "Dutch"):
         t, job = time.time(), G.start(PAGES, lang)
         while (p := G.ask_model(job)) is not None:
             G.take(job, ask(p["system"], p["user"]))
@@ -33,7 +33,7 @@ def main(port):
         found = [page for page, x in MUST.items() if any(p["page"] == page and x in p["point"] + p["quote"] for p in r["points"])]
         print(f"SUMMARY {lang}: {len(r['points'])} points, {r['dropped']} left out, must-have pages {found} of {list(MUST)}, {len(r['unsaid'])} other sentences with figures listed, {time.time() - t:.0f} s", flush=True)
         for p in r["points"]:
-            print(f"   page {p['page']}: {p['point']}  <<{p['quote']}>>", flush=True)
+            print(f"   page {p['page']}: {p['point'] or '(the document itself)'}  <<{p['quote']}>>", flush=True)
     for lang, name, q in (("fr", "French", "Écris un court message à un client : il a rendu une lampe, nous lui devons 45000 RWF."), ("es", "Spanish", "Escribe un mensaje corto a un cliente: su factura vence mañana."), ("sw", "Swahili", "Andika ujumbe mfupi kwa mteja: ankara yake inaisha muda kesho.")):
         w = words(lang)
         for told in ("", W.tell("shop", lang, lambda x: w["rn_w_" + x])):   # noqa: B023  used at once
