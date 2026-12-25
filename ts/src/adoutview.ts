@@ -26,6 +26,7 @@ import { adMediaHtml } from "./admediaview.js";
 import type { AdGood } from "./admediaview.js";
 import { AdStudio } from "./adstudio.js";
 import type { StudioLook } from "./adstudio.js";
+import { AdTogether } from "./adtogetherview.js";
 import { adEach } from "./adresults.js";
 import type { AdDays } from "./adresults.js";
 import { adResultsHtml } from "./adresultsview.js";
@@ -73,11 +74,12 @@ export class AdOut {
   accounts: string[] = []; camps: AdoCamp[] = []; open = ""; form = false; msg: Notice | null = null; wrong: { field: string; text: string }[] = [];
   name = ""; text = ""; head = ""; total = "50.00"; chosen: string[] = []; studio = new AdStudio("places", () => this.h.products?.() ?? []); private n = 0;
   quick = false; goal = "visits"; where = ""; near = ""; km = ""; adults = false; timed = false; days: number[] = [0, 1, 2, 3, 4]; from = "08:00"; to = "18:00"; first = ""; last = ""; long = "7"; loss = "";
-  share = "1"; at = 0; groups: AdoGroup[] = []; show: (typeof ADO_SHOW)[number] = "all"; find = ""; picked: string[] = []; heads = ""; texts = ""; pace = false; busy: [number, number, number][] = []; b1 = ""; b2 = ""; bx = "3"; cal = 0; wave = false; waves: { where: string; after: number }[] = []; wc = ""; wa = "7"; launches: AdoLaunch[] = []; page: "calendar" | "list" | "results" | "inbox" | "control" | "bring" = "list"; span = 7; private doc: OutDoc | null = null; private from_ = 0; private look: AdoLook | null = null;
+  share = "1"; at = 0; groups: AdoGroup[] = []; show: (typeof ADO_SHOW)[number] = "all"; find = ""; picked: string[] = []; heads = ""; texts = ""; pace = false; busy: [number, number, number][] = []; b1 = ""; b2 = ""; bx = "3"; cal = 0; wave = false; waves: { where: string; after: number }[] = []; wc = ""; wa = "7"; launches: AdoLaunch[] = []; page: "share" | "lift" | "calendar" | "list" | "results" | "inbox" | "control" | "bring" = "list"; span = 7; private doc: OutDoc | null = null; private from_ = 0; private look: AdoLook | null = null;
   money: AdMoneyOrder[] = []; clients: AdoClients | null = null; id = ""; label = ""; most = ""; bring = ""; report: AdRow[] | null = null;
   lists: AdoList[] = []; list = ""; tests: AdoTest[] = []; test = false; other = ""; tdays = "14";
-  inbox: AdInboxPage; control: AdControlPage;
+  inbox: AdInboxPage; control: AdControlPage; together: AdTogether;
   constructor(private h: AdoHost, private cents: (v: string) => number) { this.inbox = new AdInboxPage({ now: () => Date.now() / 1000, platform: (k) => this.name_(k), campaign: (id) => this.camps.find((c) => c.id === id)?.name ?? "", ask: (fn) => { if (h.practice) h.later(fn); }, log: h.log });
+    this.together = new AdTogether({ today: h.today, spent: (id) => { const c = this.camps.find((x) => x.id === id); return c ? this.spent(c) : 0; }, name: (id) => this.camps.find((x) => x.id === id)?.name ?? "", cents, ask: (fn) => { if (h.practice) h.later(fn); }, log: h.log }, "me");
     const of = (id: string): AdoCamp => this.camps.find((c) => c.id === id)!, goal = (id: string): number => this.whole(of(id));
     this.control = new AdControlPage({ me: "me", now: () => Date.now() / 60_000, campaign: (id) => of(id).name, goal, resize: (id, n) => this.rebudget(of(id), n), caps: () => { this.fill(); }, paused: (id) => of(id).why.includes("paused"), pause: (id, on) => { this.rest(of(id), on); }, cents, least: AD_LEAST, log: h.log });
   }
@@ -170,7 +172,7 @@ export class AdOut {
   private btn(L: AdoLook, act: string, word: string, main = false): string { return `<button type="button" class="${main ? L.btn.primary : L.btn.secondary}" data-act="adp:${L.esc(act)}">${L.esc(L.t(word))}</button>`; }
   html(L: AdoLook): string {
     const c = this.camps.find((x) => x.id === this.open); this.look = L;
-    return `${this.wrong.length ? summaryHtml(L.t, this.wrong) : this.msg ? noticeHtml(L.t, this.msg) : ""}${this.form ? this.formHtml(L) : c ? this.one(L, c) : this.page === "results" ? this.results(L) : this.page === "bring" ? this.bringHtml(L) : this.page === "calendar" ? `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p>${adCalendarHtml(L, this.runs_(), Object.fromEntries(this.camps.map((x) => [x.id, x.name])), (k) => this.name_(k), this.h.today() + this.cal * 7 * AD_WEEKS, this.h.today())}` : this.page === "control" ? `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p>${this.control.html(L)}` : this.page === "inbox" ? `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${this.inbox.html(L)}` : this.listHtml(L)}`;
+    return `${this.wrong.length ? summaryHtml(L.t, this.wrong) : this.msg ? noticeHtml(L.t, this.msg) : ""}${this.form ? this.formHtml(L) : c ? this.one(L, c) : this.page === "results" ? this.results(L) : this.page === "bring" ? this.bringHtml(L) : this.page === "share" || this.page === "lift" ? `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${this.page === "share" ? this.together.shareHtml(L, this.camps.filter((x) => this.is(x) !== "off")) : this.together.liftHtml(L)}` : this.page === "calendar" ? `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p>${adCalendarHtml(L, this.runs_(), Object.fromEntries(this.camps.map((x) => [x.id, x.name])), (k) => this.name_(k), this.h.today() + this.cal * 7 * AD_WEEKS, this.h.today())}` : this.page === "control" ? `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p>${this.control.html(L)}` : this.page === "inbox" ? `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${this.inbox.html(L)}` : this.listHtml(L)}`;
   }
   private results(L: AdoLook): string {
     const orders: Record<string, [number, number]> = {}; for (const c of this.camps) for (const [k, r] of Object.entries(c.truth?.platforms ?? {})) { const o = (orders[adPlatformOf(k)] ??= [0, 0]); o[0] += r.counted; o[1] += r.claimed; }
@@ -234,7 +236,7 @@ export class AdOut {
   }
   private listHtml(L: AdoLook): string {
     const { t, esc } = L;
-    return `${this.clientsHtml(L)}${this.h.practice ? `<p class="sv-note sv-sample">${esc(t("adp_o_practice"))}</p>` : ""}<p class="sv-note">${esc(t("adp_o_intro"))}</p><p class="sv-btns">${this.btn(L, "o_quick", "adp_q_new", true)}${this.btn(L, "o_new", "adp_new")}${this.camps.length ? `${this.btn(L, "o_page:results", "adp_o_results")}${this.btn(L, "o_page:calendar", "adp_pl_calendar")}` : ""}${this.camps.length || this.inbox.items.length ? `<button type="button" class="${L.btn.secondary}" data-act="adp:o_page:inbox">${esc(t("adp_i_title"))}${this.inbox.need() ? ` (${new Intl.NumberFormat(L.locale).format(this.inbox.need())})` : ""}</button>` : ""}<button type="button" class="${L.btn.secondary}" data-act="adp:o_page:control">${esc(`${t("adp_c_rules")} · ${t("adp_c_team")}`)}</button>${this.btn(L, "o_page:bring", "adp_m_title")}</p><p class="sv-note">${esc(t("adp_q_hint"))}</p>${this.control.asksHtml(L)}
+    return `${this.clientsHtml(L)}${this.h.practice ? `<p class="sv-note sv-sample">${esc(t("adp_o_practice"))}</p>` : ""}<p class="sv-note">${esc(t("adp_o_intro"))}</p><p class="sv-btns">${this.btn(L, "o_quick", "adp_q_new", true)}${this.btn(L, "o_new", "adp_new")}${this.camps.length ? `${this.btn(L, "o_page:results", "adp_o_results")}${this.btn(L, "o_page:calendar", "adp_pl_calendar")}${this.btn(L, "o_page:lift", "adp_lf_title")}${this.btn(L, "o_page:share", "adp_sc_title")}` : ""}${this.camps.length || this.inbox.items.length ? `<button type="button" class="${L.btn.secondary}" data-act="adp:o_page:inbox">${esc(t("adp_i_title"))}${this.inbox.need() ? ` (${new Intl.NumberFormat(L.locale).format(this.inbox.need())})` : ""}</button>` : ""}<button type="button" class="${L.btn.secondary}" data-act="adp:o_page:control">${esc(`${t("adp_c_rules")} · ${t("adp_c_team")}`)}</button>${this.btn(L, "o_page:bring", "adp_m_title")}</p><p class="sv-note">${esc(t("adp_q_hint"))}</p>${this.control.asksHtml(L)}
       ${this.camps.length ? this.manage(L) : `<p class="sv-note">${esc(t("adp_none"))}</p>`}${adLaunchesHtml(L, this.launches.filter((l) => !l.off && l.camps.length < l.waves.length && l.end >= this.h.today()).map((l) => ({ id: l.id, name: l.name, open: true, why: l.why, waves: l.waves.map((w, n) => ({ where: w.countries[0]!, day: l.start + w.after, cents: l.cents[n]!, started: n < l.camps.length })) })))}${this.testsHtml(L)}${this.draftsHtml(L)}${this.listsHtml(L)}${this.accountsHtml(L)}`;
   }
   /** The one true reason why it shows or does not, in the clock of this device. */
@@ -308,6 +310,7 @@ export class AdOut {
     if (w === "o_client" && this.clients) { this.clients.at = v; return "redraw"; }
     if (w.startsWith("o_i_")) { this.inbox.input(w, v); return "typed"; }
     if (w.startsWith("o_c_")) return this.control.input(w, v);
+    if (w.startsWith("o_s_")) { this.together.input(w, v); return "typed"; }
     if (w === "o_list") { this.list = v; const l = this.lists.find((x) => x.id === v); if (l) this.chosen = [l.platform]; return "redraw"; }
     if (w === "o_join") { this.join(v); return "redraw"; }
     if (w === "o_name") this.name = v; else if (w === "o_text") this.text = v; else if (w === "o_head") this.head = v; else if (w === "o_total") this.total = v; else if (w === "o_other") this.other = v; else if (w === "o_tdays") this.tdays = v; else if (w === "o_goal") this.goal = v; else if (w === "o_share") this.share = v; else if (w === "o_find") { this.find = v; return "redraw"; } else if (w === "o_near") this.near = v; else if (w === "o_km") this.km = v;
@@ -324,7 +327,7 @@ export class AdOut {
     if (w === "o_test") { this.test = !this.test; return true; }
     if (w === "o_timed") { this.timed = v === "1"; return true; }
     if (w === "o_day") { const d = Number(v); this.days = this.days.includes(d) ? this.days.filter((x) => x !== d) : [...this.days, d]; return true; }
-    if (w === "o_page") { this.page = v === "results" || v === "inbox" || v === "control" || v === "bring" || v === "calendar" ? v : "list"; this.cal = 0; return true; }
+    if (w === "o_page") { this.page = v === "results" || v === "inbox" || v === "control" || v === "bring" || v === "calendar" || v === "share" || v === "lift" ? v : "list"; this.cal = 0; return true; }
     if (w === "o_cal") { this.cal = Math.max(0, this.cal + (v === "on" ? 1 : -1)); return true; }
     if (w === "o_pace") { this.pace = !this.pace; return true; }
     if (w === "o_waves") { this.wave = !this.wave; return true; }
@@ -342,6 +345,10 @@ export class AdOut {
     if (w.startsWith("o_c_")) {
       if (!this.h.online()) { this.msg = { level: "error", text: t("offline"), how: t("fd_go_online") }; return true; }
       const r = this.control.act(w, v, money); if (r === null) return false; if (Array.isArray(r)) this.wrong = [{ field: r[0], text: t(r[1], r[2]) }]; else if (r) this.msg = { level: r === "adp_ok_kept" ? "success" : r === "adp_c_asked" ? "info" : "warning", text: t(r), ...(r === "adp_c_spent" ? { how: t("adp_edit") } : {}) }; return true;
+    }
+    if (w.startsWith("o_s_")) {
+      if (!this.h.online()) { this.msg = { level: "error", text: t("offline"), how: t("fd_go_online") }; return true; }
+      const r = this.together.act(w, this.camps.filter((x) => this.is(x) !== "off"), money); if (r === null) return false; if (typeof r === "string") this.msg = { level: "success", text: t(r) }; else this.wrong = r.map(([field, word, more]) => ({ field, text: t(word, more) })); return true;
     }
     if (w.startsWith("o_i_")) {
       if (!this.h.online() && !["o_i_open", "o_i_on"].includes(w)) { this.msg = { level: "error", text: t("offline"), how: t("fd_go_online") }; return true; }          // what was typed stays
@@ -438,6 +445,8 @@ export class AdOut {
     const run = (all: Record<string, [number, number]>, back: number): AdDays => Object.fromEntries(Array.from({ length: back }, (_, i) => [String(h.today() - back + 1 + i), Object.fromEntries(Object.entries(all).map(([k, [s, n]], j) => { const p = (i + 1) * 10 + ((i * 7 + j * 3) % 5), all_ = back * 10 + (((back - 1) * 7 + j * 3) % 5); return [k, [Math.floor((s * p) / all_), Math.floor((n * p) / all_)] as const]; }))]));
     o.camps[0]!.days = run({ meta: [8_450, 47], google: [5_120, 33], tiktok: [4_980, 24] }, 12);
     if (second) o.camps.push({ id: "out1", name: second, text: second, reach: q, by: { meta: ["meta_feed"] }, results: { meta: 11 }, truth: null, why: ["sold_out"], days: run({ meta: [1_240, 11] }, 9) });
+    o.together.deal = { campaign: "out0", parts: { me: 60, "sunny.bakery": 20, "corner.bread": 20 }, said: ["sunny.bakery"], most: { "corner.bread": 5_000 }, billed: { "sunny.bakery": 1_800 } };
+    o.together.tests = [{ on: Array.from({ length: 10 }, (_, n) => String.fromCharCode(65 + 2 * n)), off: Array.from({ length: 10 }, (_, n) => String.fromCharCode(66 + 2 * n)), last: h.today() - 1, rows: [[41, 27, 40, 20], [38, 22, 39, 19], [36, 24, 35, 18], [33, 21, 34, 16], [31, 19, 30, 16], [29, 13, 28, 15], [26, 18, 26, 12], [22, 15, 23, 11], [20, 9, 19, 10], [17, 13, 18, 8]], before: 28, days: 14, spent: 18_550 }];
     const land = h.countries().filter((c) => c !== h.home()).slice(0, 2), first = o.camps[0]!;                          // a start country by country: the first one costs more than the owner wants, so the next waits
     if (land.length) o.launches = [{ id: "l0", name: words, start: h.today() - 6, end: h.today() + 24, waves: [{ countries: [h.home()], after: 0, weight: 1 }, ...land.map((c, n) => ({ countries: [c], after: 6 + 7 * n, weight: 1 }))], cents: [30_000, 10_000, 10_000].slice(0, land.length + 1), camps: ["out0"], most: 150, why: "", off: false,
       make: (n, start) => { const c = { ...first.c!, name: `${words} ${n + 1}`, total: 10_000, start, end: h.today() + 24, groups: first.c!.groups.map((g) => ({ ...g, who: { countries: [land[n - 1]!] } })) }, all = adShares(c.total, c.groups); return { ...first, id: `l0w${n}`, name: c.name, reach: new AdReach(c.total, all), results: {}, truth: null, days: {}, path: {}, why: [], c, whole: c.total }; } }];

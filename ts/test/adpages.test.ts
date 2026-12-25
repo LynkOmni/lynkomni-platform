@@ -189,3 +189,11 @@ test("country by country: the next waits after one that went wrong, and the fixe
   act("adp:o_send"); assert.deepEqual(at(), []); const l = o.launches[0]!; assert.deepEqual([l.cents, l.camps.length, o.camps[0]!.name, o.camps[0]!.whole], [[4_500, 4_500], 1, "Launch 1", 4_500]); assert.match(p.html(L), new RegExp(`adp_n_later\\(d${d + 3}\\)`));
   o.camps[0]!.results = { meta: 9 }; l.start -= 3; act("adp:o_page:list"); assert.equal(l.camps.length, 2); assert.deepEqual([o.camps[0]!.name, o.camps[0]!.reach.p["meta"]!.has, o.camps[0]!.c!.groups[0]!.who.countries], ["Launch 2", 4_500, ["KE"]]);
 });
+test("sharing the costs, each after its own yes, and an honest word on whether adverts helped", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, at = (): string[] => o.wrong.map((x) => x.field); act("adp:o_page:share"); let h = p.html(L);
+  // $185.50 spent: corner.bread has not said yes, so it is 60 to 20 of 80: 46.375 for the other, $18.00 sent already
+  assert.match(h, /adp_sc_owes\(\$28\.3[78]\)/); assert.match(h, /adp_c_waits/); act("adp:o_s_bill"); assert.doesNotMatch(p.html(L), /o_s_bill/); act("adp:o_s_ask"); assert.deepEqual(at(), ["adtWho"]);
+  p.input("adp:o_s_who", "@Third.Shop"); p.input("adp:o_s_part", "60"); act("adp:o_s_ask"); assert.deepEqual(at(), ["adtPart"]); p.input("adp:o_s_part", "10"); p.input("adp:o_s_most", "5"); act("adp:o_s_ask"); assert.deepEqual(at(), []); h = p.html(L); assert.match(h, /@third\.shop/); assert.equal(o.together.deal!.parts["me"], 50); assert.ok(o.together.deal!.said.includes("third.shop"));
+  act("adp:o_page:lift"); h = p.html(L); assert.match(h, /adp_lf_helped\(/); assert.match(h, /adp_lf_each/); p.input("adp:o_s_places", "A\nB"); act("adp:o_s_lift"); assert.deepEqual(at(), ["adtPlaces"]); p.input("adp:o_s_places", Array.from({ length: 17 }, (_, n) => `Town ${n}`).join("\n")); act("adp:o_s_lift");
+  assert.deepEqual([o.together.tests[0]!.on.length, new Set([...o.together.tests[0]!.on, ...o.together.tests[0]!.off]).size], [8, 16]); assert.match(p.html(L), /adp_lf_wait/);
+});
