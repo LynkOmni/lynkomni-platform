@@ -753,5 +753,22 @@
  "bc_z_finished": "Course finished at {name} on {date}.",
  "bc_z_lessons": "Lessons: {n} of {m}",
  "bc_z_missed": "Lessons you missed: {n}. Make some of them up to get the certificate.",
- "bc_z_lift": "The lift is broken that day. {room} has no steps and is free."
+ "bc_z_lift": "The lift is broken that day. {room} has no steps and is free.",
+ "bc_y_share": "Share the car and pay less",
+ "bc_y_share_how": "Someone else may ride with you. You arrive by {time} at the latest.",
+ "bc_y_share_with": "Someone else rides with you. You arrive at {time}.",
+ "bc_y_company": "My company pays",
+ "bc_y_company_rule": "Your company pays for rides home from {place} between {a} and {b}.",
+ "bc_y_company_paid": "Your company pays {amount}.",
+ "bc_y_stop": "Stop on the way",
+ "bc_y_stop_at": "Stop at",
+ "bc_y_stop_price": "With a stop at {place} it costs {b}, not {a}.",
+ "bc_y_shuttle": "Hotel shuttle",
+ "bc_y_shuttle_full": "The hotel shuttle is full at that time.",
+ "bc_y_border": "Bring your passport for the border. The driver and the car have their papers.",
+ "bc_y_w_border": "No car has its papers for the border on that day.",
+ "bc_y_empty": "This car would go back empty",
+ "bc_y_empty_when": "Leave between {a} and {b}",
+ "bc_y_broke": "Your car broke down. {car} is coming. You are at the airport at {time}.",
+ "bc_y_broke_none": "Your car broke down. A person at LynkSupport calls you now."
 }
