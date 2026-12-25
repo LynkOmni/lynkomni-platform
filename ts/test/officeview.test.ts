@@ -1346,6 +1346,12 @@ test("LynkProperty's pages: a place of one's own, then a labelled sample worked 
   who("mia"); act("open:nothing"); for (const p of PRP_PAGES) clean(p);
 });
 
+test("LynkSchool's fees go to LynkInv from the page, once, by the bursar only", () => {
+  const v = view(), act = (a: string) => v.act(`of:sch:${a}`); act("sample"); const M = v.sch.more; v.input("of:sch:who", "omar"); act("fee:inv"); assert.equal(v.sch.note!.ok, false); assert.equal(M.I!.invoices.length, 0);
+  v.input("of:sch:who", "bea"); act("fee:inv"); assert.ok(v.sch.note!.ok, v.sch.note!.text); const n = M.F.bills.filter((b) => b.total > 0).length; assert.equal(M.I!.invoices.length, n); act("fee:inv"); assert.equal(M.I!.invoices.length, n);
+  assert.equal(M.I!.invoices.reduce((x, i) => x + M.I!.open(i), 0), M.F.bills.reduce((x, b) => x + M.F.owed(b.id), 0), "both say the same is owed"); const h = v.draw("lynkschool", "sch_fees"); assert.ok(!/MISSING:|undefined|NaN/.test(h) && h.includes(EN["prp_send_inv"]!));
+});
+
 test("LynkSchool's question bank: typed in a table, checked by somebody else, a quiz made, taken on screen, marked and confirmed", () => {
   const v = view(), clean = (): string => { const h = v.draw("lynkschool", "sch_bank"); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{40}(MISSING:\w+|undefined|NaN).{20}/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), ok = (x: string) => assert.ok(v.sch.note?.ok, `${x}: ${v.sch.note?.text}`), cell = (i: number, k: string, x: string) => v.input(`of:sch:bank:g:sb:${i}:${k}`, x);
   act("sample"); const S = v.sch, B = S.bank.B, M = EN["sch_maths"]!; assert.ok(clean().includes(EN["sch_q_draft"]!));

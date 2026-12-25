@@ -43,7 +43,7 @@ export class SchoolBankView {
   /** A typed row as a question. The right answer is the number of the choice, counted from 1; in an order the choices are typed in their right order, and pairs as "left = right". */
   private read(r: Record<string, string>, subject: string): Omit<SbQuestion, "id" | "by" | "ok" | "from" | "retired"> {
     const kind = (r["kind"] || "one") as AcQKind, o = sbParts(r["options"]), right = (r["right"] ?? "").trim(), base = { subject, bank: r["bank"] ?? "", kind, level: "middle" as const, points: shInt(r["points"] ?? ""), text: r["text"] ?? "" }, nums = right.split(/[,;،؛、，\s]+/).filter(Boolean).map((x) => shInt(x) - 1);
-    if (kind === "yes_no") { const s = right.toLowerCase(), y = this.t("acl_yes").toLowerCase(), n = this.t("acl_no").toLowerCase(); return { ...base, right: s === y || s === "1" ? [0] : s === n || s === "2" ? [1] : [] }; }
+    if (kind === "yes_no") { const is = (x: string): boolean => right.localeCompare(x, undefined, { sensitivity: "accent" }) === 0; return { ...base, right: is(this.t("acl_yes")) || right === "1" ? [0] : is(this.t("acl_no")) || right === "2" ? [1] : [] }; }
     if (kind === "short") return { ...base, words: sbParts(right) };
     if (kind === "number") return { ...base, number: { is: right.replace(/\s/g, "").replace(",", "."), within: "0" } };
     if (kind === "order") return { ...base, options: o, right: o.map((_, i) => i) };

@@ -490,5 +490,31 @@
   "look_bp": 2000,
   "engine": "lynkacademy",
   "rule": "A teacher of the subject writes a question and somebody else checks it; only a checked question is ever drawn, and a checked question never changes. LynkAssist's drafts are marked as drafts and wait for a person. Every learner gets a fair paper of their own from the same rule, worth exactly the points of the piece of work, with the extra time the school agreed. An answer given in time counts even when the device had no internet and sent it later. Closed questions are marked at once, open ones by the subject's teacher, and the result is only a proposed mark until that teacher confirms it. When a question was wrong, everyone who had it gets its points and nobody loses a mark. Right answers are shown only after the teacher closed the paper."
+ },
+ "links": {
+  "inv": {
+   "set": [
+    "owner",
+    "bursar"
+   ],
+   "ways": {
+    "cash": "cash",
+    "link": "card"
+   }
+  },
+  "academy": {
+   "set": [
+    "owner",
+    "head",
+    "office"
+   ]
+  },
+  "register": {
+   "sources": [
+    "lynkacademy",
+    "lynkattend"
+   ]
+  },
+  "rule": "Every other service is a door handed in, and LynkSchool works in full without any of them. Fees become invoices once each, made out to the family, and who helped is never on them. A payment goes across once, and only after it counts. LynkAcademy gets the same learners and classes, never a reason, a guardian or a health note. A quiz result comes back as a proposed mark and only when it has exactly the points of the piece of work. Somebody who was in a live class or checked in is marked present; somebody who was not is left for the teacher and never marked absent by itself."
  }
 }

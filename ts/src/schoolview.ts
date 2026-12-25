@@ -7,13 +7,14 @@ import { LiveSchool, scCommentParts } from "./schoollive.js";
 import type { ScHere, ScLimit, ScRes, ScStaff } from "./schoollive.js";
 import { SM_PAGES, SchoolMore } from "./schoolmore.js";
 import { SQ_PAGES, SchoolCareView } from "./schoolcareview.js";
+import type { LkInvoicer } from "./propertylinks.js";
 import { SB_PAGES, SchoolBankView } from "./schoolbankview.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface ShCtx { t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string; /** Money in the books' own currency: written, and read back from what a person typed (null when it is not an amount). */ money: (minor: number) => string; minor: (text: string) => number | null; currency: () => string; /** Seconds the school's clock is ahead of UTC. */ offset: () => number }
+export interface ShCtx { t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string; /** Money in the books' own currency: written, and read back from what a person typed (null when it is not an amount). */ money: (minor: number) => string; minor: (text: string) => number | null; currency: () => string; /** Seconds the school's clock is ahead of UTC. */ offset: () => number; /** LynkInv, when the business uses it. */ invoicer?: () => LkInvoicer | null }
 export const SCH_PAGES = ["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards", ...SM_PAGES, ...SB_PAGES, ...SQ_PAGES] as const;
 export const shEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The sample's staff; a real school's own staff come from LynkHR or its own list. */

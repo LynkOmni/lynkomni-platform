@@ -41,7 +41,8 @@ def problems(r):
     if "teacher" in k["health"]["read"] or "driver" in k["health"]["read"] or not set(k["incidents"]["private"]) <= set(k["incidents"]["kinds"]):
         out.append("health notes in full are for the nurse and the head, and private kinds are kinds of incident")
     for part, words in (("timetable", ("says which lesson did not fit", "a head confirms each one", "A head approves it")), ("exams", ("never says why", "two exams at once")),
-                        ("bank", ("somebody else checks it", "never changes", "only a proposed mark until", "nobody loses a mark", "only after the teacher closed"))):
+                        ("bank", ("somebody else checks it", "never changes", "only a proposed mark until", "nobody loses a mark", "only after the teacher closed")),
+                        ("links", ("works in full without any of them", "who helped is never on them", "never marked absent by itself", "comes back as a proposed mark"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
     for part, words in (("year_end", ("a head decides", "proposes nothing")), ("transcript", ("never a mark or a name", "only as a fingerprint")), ("transfer", ("never fees owed", "agrees")),
                         ("returns", ("to none outside", "never changes")), ("early", ("decides nothing", "never among the reasons")), ("keeper", ("joins once", "never overwritten"))):
