@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Had anda untuk sehari atau sebulan hanya meninggalkan {n}.",
   "adp_pl_calendar": "Kalendar",
   "adp_pl_earlier": "Lebih awal",
-  "adp_pl_later": "Lebih lewat"
+  "adp_pl_later": "Lebih lewat",
+  "adp_wd_waves": "Mula negara demi negara",
+  "adp_wd_waves_h": "Negara seterusnya bermula pada harinya hanya jika yang sebelumnya berjalan baik.",
+  "adp_wd_after": "Hari selepas mula",
+  "adp_wd_add": "Tambah negara ini",
+  "adp_wd_held": "Menunggu anda",
+  "adp_wd_dear": "Di negara sebelumnya, satu hasil lebih mahal daripada yang anda mahu.",
+  "adp_wd_silent": "Belum ada yang dipaparkan di negara sebelumnya.",
+  "adp_wd_refused": "Semua platform menolak negara sebelumnya.",
+  "adp_wd_stopped": "Negara sebelumnya dihentikan.",
+  "adp_wd_now": "Mula sekarang",
+  "adp_wd_none": "Jangan mulakan negara lain",
+  "adp_wd_twice": "Negara ini ada dua kali.",
+  "adp_wd_room": "Had anda sendiri tidak meninggalkan ruang untuknya.",
+  "adp_bl_title": "Kata tetap",
+  "adp_bl_h": "Satu pada setiap baris. Ia terpakai untuk setiap iklan baharu, dan hanya pemilik mengubahnya.",
+  "adp_bl_must": "Kata yang mesti ada dalam setiap iklan",
+  "adp_bl_never": "Kata yang dilarang dalam semua iklan",
+  "adp_e_must": "Setiap iklan mesti menyebut “{n}”.",
+  "adp_e_never": "Tiada iklan boleh menyebut “{n}”."
  }
 }

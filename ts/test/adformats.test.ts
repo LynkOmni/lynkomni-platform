@@ -6,6 +6,7 @@ import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign
 import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
 import { adCells, adRows, adStateNow, adTooDear } from "../src/admanage.js";
 import { adAhead, adBase, adBusyWrong, adClashes, adDayShares, adFirstOf, adGrant, adReleased, adTogether } from "../src/adplan.js";
+import { adBrandWords, adBrandWrong, adHost, adStep, adWaveMoney, adWavesWrong, adWent } from "../src/adworld.js";
 import { adBestLeft, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "../src/adinsight.js";
 import { adInboxOrder } from "../src/adinboxview.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
@@ -78,4 +79,11 @@ test("days, busy days, ceilings and the calendar agree with Python", () => {
   for (const [busy, a, b, out] of v.wrong) assert.deepEqual(adBusyWrong(busy, a, b), out); for (const [d, one, month] of v.first) { assert.equal(adFirstOf("day", d), one); assert.equal(adFirstOf("month", d), month); } for (const [days, d, out] of v.base) assert.equal(adBase(days, d), out);
   for (const [rows, caps, out] of v.grant) assert.deepEqual(adGrant(rows, caps), out); for (const [a, b, out] of v.together) assert.equal(adTogether(a, b), out);
   for (const [camps, out] of v.clashes) assert.deepEqual(adClashes(camps), out); for (const [camps, first, n, out] of v.ahead) assert.deepEqual(adAhead(camps, first, n), out);
+});
+
+test("waves of countries and the head office's locks agree with Python", () => {
+  const v = load("ad-world");
+  for (const [w, t, d, bad, cents] of v.waves) { assert.deepEqual(adWavesWrong(w, t, d), bad); assert.deepEqual(adWaveMoney(t, w), cents); } for (const [x, m, out] of v.went) assert.equal(adWent(x, m), out);
+  for (const [w, n, s, d, last, go, out] of v.step) assert.deepEqual(adStep(w, n, s, d, last, go), out); for (const [u, out] of v.host) assert.equal(adHost(u), out); for (const [u, out] of v.words) assert.deepEqual(adBrandWords(u), out);
+  for (const [b, t, l, c, n, r, out] of v.brand) assert.deepEqual(adBrandWrong(b, t, l, c, n, r), out);
 });

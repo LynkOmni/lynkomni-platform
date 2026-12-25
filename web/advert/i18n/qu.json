@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Punchaw utaq killa saywaykiqa {n}llatam saqin.",
   "adp_pl_calendar": "Calendario",
   "adp_pl_earlier": "Ñawpaqta",
-  "adp_pl_later": "Qhipaman"
+  "adp_pl_later": "Qhipaman",
+  "adp_wd_waves": "Suyumanta suyuman qallariy",
+  "adp_wd_waves_h": "Qatiq suyuqa punchawninpi qallarin ñawpaqnin allin kaptillanmi.",
+  "adp_wd_after": "Qallariymanta qhipa punchawkuna",
+  "adp_wd_add": "Kay suyuta yapay",
+  "adp_wd_held": "Qamta suyachkan",
+  "adp_wd_dear": "Ñawpaq suyupi huk ruruy munasqaykimanta aswan chaniyuq karqan.",
+  "adp_wd_silent": "Ñawpaq suyupi manaraq imapas rikurinchu.",
+  "adp_wd_refused": "Llapan plataformakuna ñawpaq suyuta mana munarqankuchu.",
+  "adp_wd_stopped": "Ñawpaq suyuqa sayachisqa.",
+  "adp_wd_now": "Kunan qallariy",
+  "adp_wd_none": "Ama huk suyukunata qallariychu",
+  "adp_wd_twice": "Kay suyuqa iskay kuti kachkan.",
+  "adp_wd_room": "Kikiykipa saywaykiqa mana kitita saqinchu paypaq.",
+  "adp_bl_title": "Mana tikraq simikuna",
+  "adp_bl_h": "Sapa siq'ipi huklla. Sapa musuq willakuypaqmi, dueñollataq tikran.",
+  "adp_bl_must": "Sapa willakuypi kanan simikuna",
+  "adp_bl_never": "Mana mayqin willakuypipas kananchu simikuna",
+  "adp_e_must": "Sapa willakuymi “{n}” ninan.",
+  "adp_e_never": "Mana mayqin willakuypas “{n}” ninmanchu."
  }
 }

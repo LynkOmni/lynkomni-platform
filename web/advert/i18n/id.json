@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Iklan Anda",
   "adp_new": "Iklan baru",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Batas Anda untuk sehari atau sebulan hanya menyisakan {n}.",
   "adp_pl_calendar": "Kalender",
   "adp_pl_earlier": "Lebih awal",
-  "adp_pl_later": "Lebih akhir"
+  "adp_pl_later": "Lebih akhir",
+  "adp_wd_waves": "Mulai negara demi negara",
+  "adp_wd_waves_h": "Negara berikutnya mulai pada harinya hanya jika yang sebelumnya berjalan baik.",
+  "adp_wd_after": "Hari setelah mulai",
+  "adp_wd_add": "Tambahkan negara ini",
+  "adp_wd_held": "Menunggu Anda",
+  "adp_wd_dear": "Di negara sebelumnya, satu hasil lebih mahal daripada yang Anda inginkan.",
+  "adp_wd_silent": "Belum ada yang tampil di negara sebelumnya.",
+  "adp_wd_refused": "Semua platform menolak negara sebelumnya.",
+  "adp_wd_stopped": "Negara sebelumnya dihentikan.",
+  "adp_wd_now": "Mulai sekarang",
+  "adp_wd_none": "Jangan mulai negara lain",
+  "adp_wd_twice": "Negara ini ada dua kali.",
+  "adp_wd_room": "Batas Anda sendiri tidak menyisakan ruang untuknya.",
+  "adp_bl_title": "Kata tetap",
+  "adp_bl_h": "Satu di setiap baris. Berlaku untuk setiap iklan baru, dan hanya pemilik yang mengubahnya.",
+  "adp_bl_must": "Kata yang harus ada di setiap iklan",
+  "adp_bl_never": "Kata yang tidak boleh ada di iklan mana pun",
+  "adp_e_must": "Setiap iklan harus memuat “{n}”.",
+  "adp_e_never": "Tidak boleh ada iklan yang memuat “{n}”."
  }
 }

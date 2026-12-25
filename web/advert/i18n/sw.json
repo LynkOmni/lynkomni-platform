@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Kikomo chako cha siku au mwezi kinaacha {n} tu.",
   "adp_pl_calendar": "Kalenda",
   "adp_pl_earlier": "Mapema zaidi",
-  "adp_pl_later": "Baadaye"
+  "adp_pl_later": "Baadaye",
+  "adp_wd_waves": "Anza nchi baada ya nchi",
+  "adp_wd_waves_h": "Nchi inayofuata huanza siku yake tu ikiwa iliyotangulia ilienda vizuri.",
+  "adp_wd_after": "Siku baada ya kuanza",
+  "adp_wd_add": "Ongeza nchi hii",
+  "adp_wd_held": "Inakusubiri",
+  "adp_wd_dear": "Katika nchi iliyotangulia, tokeo moja liligharimu zaidi ya unavyotaka.",
+  "adp_wd_silent": "Hakuna kilichoonyeshwa bado katika nchi iliyotangulia.",
+  "adp_wd_refused": "Majukwaa yote yalikataa nchi iliyotangulia.",
+  "adp_wd_stopped": "Nchi iliyotangulia ilisimamishwa.",
+  "adp_wd_now": "Anza sasa",
+  "adp_wd_none": "Usianzishe nchi zaidi",
+  "adp_wd_twice": "Nchi hii ipo mara mbili.",
+  "adp_wd_room": "Kikomo chako mwenyewe hakiachi nafasi kwa ajili yake.",
+  "adp_bl_title": "Maneno ya kudumu",
+  "adp_bl_h": "Moja kila mstari. Yanatumika kwa kila tangazo jipya, na mmiliki pekee huyabadilisha.",
+  "adp_bl_must": "Maneno ambayo kila tangazo lazima liwe nayo",
+  "adp_bl_never": "Maneno ambayo hakuna tangazo linaloruhusiwa kuwa nayo",
+  "adp_e_must": "Kila tangazo lazima liseme “{n}”.",
+  "adp_e_never": "Hakuna tangazo linaloruhusiwa kusema “{n}”."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "I tuoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Il Suo limite per un giorno o un mese lascia solo {n}.",
   "adp_pl_calendar": "Calendario",
   "adp_pl_earlier": "Prima",
-  "adp_pl_later": "Dopo"
+  "adp_pl_later": "Dopo",
+  "adp_wd_waves": "Iniziare Paese per Paese",
+  "adp_wd_waves_h": "Il Paese successivo inizia nel suo giorno solo se quello prima è andato bene.",
+  "adp_wd_after": "Giorni dopo l'inizio",
+  "adp_wd_add": "Aggiungere questo Paese",
+  "adp_wd_held": "Attende la Sua decisione",
+  "adp_wd_dear": "Nel Paese prima un risultato è costato più di quanto Lei voglia.",
+  "adp_wd_silent": "Nel Paese prima non è ancora comparso nulla.",
+  "adp_wd_refused": "Tutte le piattaforme hanno rifiutato il Paese prima.",
+  "adp_wd_stopped": "Il Paese prima è stato fermato.",
+  "adp_wd_now": "Iniziare adesso",
+  "adp_wd_none": "Non iniziare altri Paesi",
+  "adp_wd_twice": "Questo Paese compare due volte.",
+  "adp_wd_room": "Il Suo limite non lascia posto per questo Paese.",
+  "adp_bl_title": "Parole fisse",
+  "adp_bl_h": "Una per riga. Valgono per ogni nuovo annuncio, e solo un proprietario le cambia.",
+  "adp_bl_must": "Parole che ogni annuncio deve avere",
+  "adp_bl_never": "Parole che nessun annuncio può avere",
+  "adp_e_must": "Ogni annuncio deve dire «{n}».",
+  "adp_e_never": "Nessun annuncio può dire «{n}»."
  }
 }

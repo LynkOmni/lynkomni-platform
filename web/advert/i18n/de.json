@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Ihre Grenze für einen Tag oder Monat lässt nur {n} übrig.",
   "adp_pl_calendar": "Kalender",
   "adp_pl_earlier": "Früher",
-  "adp_pl_later": "Später"
+  "adp_pl_later": "Später",
+  "adp_wd_waves": "Land für Land starten",
+  "adp_wd_waves_h": "Das nächste Land startet an seinem Tag nur, wenn es im Land davor gut lief.",
+  "adp_wd_after": "Tage nach dem Start",
+  "adp_wd_add": "Dieses Land hinzufügen",
+  "adp_wd_held": "Wartet auf Sie",
+  "adp_wd_dear": "Ein Ergebnis hat im Land davor mehr gekostet, als Sie wollen.",
+  "adp_wd_silent": "Im Land davor wurde noch nichts gezeigt.",
+  "adp_wd_refused": "Alle Plattformen haben das Land davor abgelehnt.",
+  "adp_wd_stopped": "Das Land davor wurde gestoppt.",
+  "adp_wd_now": "Jetzt starten",
+  "adp_wd_none": "Keine weiteren Länder starten",
+  "adp_wd_twice": "Dieses Land kommt zweimal vor.",
+  "adp_wd_room": "Ihre eigene Grenze lässt dafür keinen Platz.",
+  "adp_bl_title": "Feste Wörter",
+  "adp_bl_h": "Eines pro Zeile. Sie gelten für jede neue Anzeige, und nur ein Eigentümer ändert sie.",
+  "adp_bl_must": "Wörter, die jede Anzeige haben muss",
+  "adp_bl_never": "Wörter, die keine Anzeige haben darf",
+  "adp_e_must": "Jede Anzeige muss „{n}“ enthalten.",
+  "adp_e_never": "Keine Anzeige darf „{n}“ enthalten."
  }
 }

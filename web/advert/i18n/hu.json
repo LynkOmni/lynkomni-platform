@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "A napi vagy havi korlátja csak ennyit hagy: {n}.",
   "adp_pl_calendar": "Naptár",
   "adp_pl_earlier": "Korábban",
-  "adp_pl_later": "Később"
+  "adp_pl_later": "Később",
+  "adp_wd_waves": "Indítás országonként",
+  "adp_wd_waves_h": "A következő ország csak akkor indul a maga napján, ha az előző jól ment.",
+  "adp_wd_after": "Nap a kezdés után",
+  "adp_wd_add": "Ország hozzáadása",
+  "adp_wd_held": "Az Ön döntésére vár",
+  "adp_wd_dear": "Az előző országban egy eredmény többe került, mint amennyit Ön szeretne.",
+  "adp_wd_silent": "Az előző országban még semmi sem jelent meg.",
+  "adp_wd_refused": "Minden platform elutasította az előző országot.",
+  "adp_wd_stopped": "Az előző ország leállt.",
+  "adp_wd_now": "Indítás most",
+  "adp_wd_none": "Több ország indításának leállítása",
+  "adp_wd_twice": "Ez az ország kétszer szerepel.",
+  "adp_wd_room": "Az Ön saját korlátja nem hagy neki helyet.",
+  "adp_bl_title": "Rögzített szavak",
+  "adp_bl_h": "Soronként egy. Minden új hirdetésre érvényesek, és csak tulajdonos módosítja őket.",
+  "adp_bl_must": "Szavak, amelyeknek minden hirdetésben szerepelniük kell",
+  "adp_bl_never": "Szavak, amelyek egyetlen hirdetésben sem szerepelhetnek",
+  "adp_e_must": "Minden hirdetésben szerepelnie kell ennek: „{n}”.",
+  "adp_e_never": "Egyetlen hirdetésben sem szerepelhet ez: „{n}”."
  }
 }

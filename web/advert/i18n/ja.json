@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "1日または1か月の上限で残るのは{n}だけです。",
   "adp_pl_calendar": "カレンダー",
   "adp_pl_earlier": "前へ",
-  "adp_pl_later": "次へ"
+  "adp_pl_later": "次へ",
+  "adp_wd_waves": "国ごとに始める",
+  "adp_wd_waves_h": "前の国がうまくいった場合だけ、次の国がその日に始まります。",
+  "adp_wd_after": "開始からの日数",
+  "adp_wd_add": "この国を追加する",
+  "adp_wd_held": "確認をお待ちしています",
+  "adp_wd_dear": "前の国では、1件の結果がご希望より高くつきました。",
+  "adp_wd_silent": "前の国ではまだ何も表示されていません。",
+  "adp_wd_refused": "すべてのプラットフォームが前の国を断りました。",
+  "adp_wd_stopped": "前の国は停止されました。",
+  "adp_wd_now": "今すぐ始める",
+  "adp_wd_none": "これ以上の国を始めない",
+  "adp_wd_twice": "この国は2回入っています。",
+  "adp_wd_room": "ご自身の上限では、この国の分が残りません。",
+  "adp_bl_title": "決まった言葉",
+  "adp_bl_h": "1行に1つ。新しい広告すべてに適用され、変更できるのはオーナーだけです。",
+  "adp_bl_must": "すべての広告に必要な言葉",
+  "adp_bl_never": "どの広告にも使えない言葉",
+  "adp_e_must": "すべての広告に「{n}」が必要です。",
+  "adp_e_never": "どの広告でも「{n}」は使えません。"
  }
 }

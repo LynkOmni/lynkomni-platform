@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Os seus anúncios",
   "adp_new": "Novo anúncio",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "O seu limite para um dia ou um mês deixa só {n}.",
   "adp_pl_calendar": "Calendário",
   "adp_pl_earlier": "Antes",
-  "adp_pl_later": "Depois"
+  "adp_pl_later": "Depois",
+  "adp_wd_waves": "Começar país a país",
+  "adp_wd_waves_h": "O país seguinte só começa no seu dia se o anterior correu bem.",
+  "adp_wd_after": "Dias depois do início",
+  "adp_wd_add": "Adicionar este país",
+  "adp_wd_held": "Aguarda a sua decisão",
+  "adp_wd_dear": "No país anterior, um resultado custou mais do que quer.",
+  "adp_wd_silent": "Ainda nada apareceu no país anterior.",
+  "adp_wd_refused": "Todas as plataformas recusaram o país anterior.",
+  "adp_wd_stopped": "O país anterior foi parado.",
+  "adp_wd_now": "Começar agora",
+  "adp_wd_none": "Não começar mais países",
+  "adp_wd_twice": "Este país está duas vezes.",
+  "adp_wd_room": "O seu próprio limite não deixa espaço para ele.",
+  "adp_bl_title": "Palavras fixas",
+  "adp_bl_h": "Uma em cada linha. Valem para cada anúncio novo, e só um proprietário as muda.",
+  "adp_bl_must": "Palavras que cada anúncio tem de ter",
+  "adp_bl_never": "Palavras que nenhum anúncio pode ter",
+  "adp_e_must": "Cada anúncio tem de dizer “{n}”.",
+  "adp_e_never": "Nenhum anúncio pode dizer “{n}”."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "하루 또는 한 달 한도로 남는 것은 {n}뿐입니다.",
   "adp_pl_calendar": "캘린더",
   "adp_pl_earlier": "이전",
-  "adp_pl_later": "이후"
+  "adp_pl_later": "이후",
+  "adp_wd_waves": "나라별로 차례로 시작하기",
+  "adp_wd_waves_h": "앞 나라가 잘됐을 때만 다음 나라가 정한 날에 시작합니다.",
+  "adp_wd_after": "시작 후 일수",
+  "adp_wd_add": "이 나라 추가하기",
+  "adp_wd_held": "확인을 기다림",
+  "adp_wd_dear": "앞 나라에서 결과 하나의 비용이 원하는 것보다 높았습니다.",
+  "adp_wd_silent": "앞 나라에서 아직 아무것도 표시되지 않았습니다.",
+  "adp_wd_refused": "모든 플랫폼이 앞 나라를 거절했습니다.",
+  "adp_wd_stopped": "앞 나라가 중지되었습니다.",
+  "adp_wd_now": "지금 시작하기",
+  "adp_wd_none": "다른 나라 시작하지 않기",
+  "adp_wd_twice": "이 나라가 두 번 있습니다.",
+  "adp_wd_room": "직접 정한 한도에 이 나라의 몫이 남지 않습니다.",
+  "adp_bl_title": "고정된 말",
+  "adp_bl_h": "한 줄에 하나씩. 모든 새 광고에 적용되며 소유자만 바꿀 수 있습니다.",
+  "adp_bl_must": "모든 광고에 있어야 하는 말",
+  "adp_bl_never": "어떤 광고에도 쓸 수 없는 말",
+  "adp_e_must": "모든 광고에 “{n}”이(가) 있어야 합니다.",
+  "adp_e_never": "어떤 광고에도 “{n}”을(를) 쓸 수 없습니다."
  }
 }

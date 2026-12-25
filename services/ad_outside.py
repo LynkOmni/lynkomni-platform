@@ -10,6 +10,7 @@ from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatf
 from services.ad_control import AdControl
 from services.ad_inbox import AdInbox
 from services.ad_lists import AdLists
+from services.ad_world import AdWorld
 from services.control import COMPANY
 
 
@@ -17,7 +18,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.waves = AdWorld(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -108,6 +109,7 @@ class AdOutside:
         it misses}); nothing starts while anything is wrong."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
         bad += self.lists.wrong(who, c) + [[-1, "busy", x] for x in P.busy_wrong(c.get("busy", []), c["start"], c["end"])]
+        lands = list(dict.fromkeys(k for g in c["groups"] for k in g["who"].get("countries", []))); bad += self.waves.wrong(self._org(who), brief, link, lands, c["total"]) + ([] if self.waves.covers(who, self._org(who), lands) else [[-1, "who", "country"]])
         if bad: return None, bad, {}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
         i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), today=today)

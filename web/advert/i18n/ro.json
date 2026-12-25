@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Anunțurile tale",
   "adp_new": "Anunț nou",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Limita dumneavoastră pentru o zi sau o lună lasă doar {n}.",
   "adp_pl_calendar": "Calendar",
   "adp_pl_earlier": "Mai devreme",
-  "adp_pl_later": "Mai târziu"
+  "adp_pl_later": "Mai târziu",
+  "adp_wd_waves": "Porniți țară cu țară",
+  "adp_wd_waves_h": "Țara următoare pornește în ziua ei numai dacă la cea dinainte a mers bine.",
+  "adp_wd_after": "Zile după început",
+  "adp_wd_add": "Adăugați această țară",
+  "adp_wd_held": "Vă așteaptă",
+  "adp_wd_dear": "În țara dinainte un rezultat a costat mai mult decât doriți.",
+  "adp_wd_silent": "În țara dinainte nu s-a afișat încă nimic.",
+  "adp_wd_refused": "Toate platformele au refuzat țara dinainte.",
+  "adp_wd_stopped": "Țara dinainte a fost oprită.",
+  "adp_wd_now": "Porniți acum",
+  "adp_wd_none": "Nu mai porniți alte țări",
+  "adp_wd_twice": "Această țară apare de două ori.",
+  "adp_wd_room": "Limita dumneavoastră nu lasă loc pentru ea.",
+  "adp_bl_title": "Cuvinte fixe",
+  "adp_bl_h": "Câte unul pe rând. Sunt valabile pentru fiecare reclamă nouă și numai un proprietar le schimbă.",
+  "adp_bl_must": "Cuvinte pe care trebuie să le aibă fiecare reclamă",
+  "adp_bl_never": "Cuvinte pe care nu le poate avea nicio reclamă",
+  "adp_e_must": "Fiecare reclamă trebuie să spună „{n}”.",
+  "adp_e_never": "Nicio reclamă nu poate spune „{n}”."
  }
 }

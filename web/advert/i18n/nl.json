@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Jouw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Uw limiet voor een dag of maand laat maar {n} over.",
   "adp_pl_calendar": "Agenda",
   "adp_pl_earlier": "Eerder",
-  "adp_pl_later": "Later"
+  "adp_pl_later": "Later",
+  "adp_wd_waves": "Land voor land starten",
+  "adp_wd_waves_h": "Het volgende land start op zijn dag alleen als het in het land ervoor goed ging.",
+  "adp_wd_after": "Dagen na de start",
+  "adp_wd_add": "Dit land toevoegen",
+  "adp_wd_held": "Wacht op u",
+  "adp_wd_dear": "In het land ervoor kostte één resultaat meer dan u wilt.",
+  "adp_wd_silent": "In het land ervoor is nog niets getoond.",
+  "adp_wd_refused": "Alle platforms hebben het land ervoor geweigerd.",
+  "adp_wd_stopped": "Het land ervoor is gestopt.",
+  "adp_wd_now": "Nu starten",
+  "adp_wd_none": "Geen landen meer starten",
+  "adp_wd_twice": "Dit land staat er twee keer.",
+  "adp_wd_room": "Uw eigen limiet laat er geen ruimte voor.",
+  "adp_bl_title": "Vaste woorden",
+  "adp_bl_h": "Eén per regel. Ze gelden voor elke nieuwe advertentie, en alleen een eigenaar wijzigt ze.",
+  "adp_bl_must": "Woorden die elke advertentie moet hebben",
+  "adp_bl_never": "Woorden die geen enkele advertentie mag hebben",
+  "adp_e_must": "Elke advertentie moet “{n}” zeggen.",
+  "adp_e_never": "Geen enkele advertentie mag “{n}” zeggen."
  }
 }

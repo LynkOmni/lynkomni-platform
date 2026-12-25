@@ -24,6 +24,12 @@ class AdControl:
         if r == "no": raise PermissionError("role")
         return r
 
+    def _here(self, who, i):
+        """The campaign, when it is this business's and in the countries this person works in."""
+        c = self.x._mine(who, i)
+        if not self.x.waves.covers(who, c["org"], {k for g in c["of"].values() for k in g["who"].get("countries", [])}): raise PermissionError("country")
+        return c
+
     def give(self, who, person, role):
         """The owner gives a role; the last owner stays one."""
         org = self.x._org(who); self._may(who, "settings")
@@ -133,7 +139,7 @@ class AdControl:
         self._keep(c["org"], who, "budget", i, was, total, **({"second": second} if second else {})); return ""
 
     def budget(self, who, i, total):
-        c = self.x._mine(who, i); self._may(who, "budget"); was = self._goal(i)
+        c = self._here(who, i); self._may(who, "budget"); was = self._goal(i)
         if total < CAMP["least"] or total == was: return "least" if total < CAMP["least"] else "same"
         if C.needs(self.role(who), total - was, self.lines.get(c["org"])): return self._ask(c["org"], who, "budget", i, was, total)
         return self._budget(who, i, total)
@@ -146,12 +152,12 @@ class AdControl:
         return out
 
     def pause(self, who, i, on=True):
-        self.x._mine(who, i); self._may(who, "pause" if on else "resume")
+        self._here(who, i); self._may(who, "pause" if on else "resume")
         if not self.x.pause(who, i, on): return "same"
         self._keep(self.x.camps[i]["org"], who, "pause", i, not on, on); return ""
 
     def stop(self, who, i):
-        self.x._mine(who, i); self._may(who, "stop"); self._keep(self.x.camps[i]["org"], who, "stop", i, False, True); return self.x.stop(who, i)
+        self._here(who, i); self._may(who, "stop"); self._keep(self.x.camps[i]["org"], who, "stop", i, False, True); return self.x.stop(who, i)
 
     def undo(self, who, n):
         """Back to what it was, as a change of its own; a stop cannot be undone, and neither can something changed again since."""

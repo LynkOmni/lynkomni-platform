@@ -5577,6 +5577,23 @@
    "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
+   "id": "ads-next-countries",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "Start the next countries of a launch on their day; after one that went wrong the next waits for a person",
+   "level": "auto_undo",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
    "id": "ads-season-plan",
    "area": "Ads",
    "build_section": 14,

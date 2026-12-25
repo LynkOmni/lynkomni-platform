@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Umkhawulo wakho wosuku noma wenyanga ushiya u-{n} kuphela.",
   "adp_pl_calendar": "Ikhalenda",
   "adp_pl_earlier": "Ngaphambili",
-  "adp_pl_later": "Kamuva"
+  "adp_pl_later": "Kamuva",
+  "adp_wd_waves": "Qala izwe nezwe",
+  "adp_wd_waves_h": "Izwe elilandelayo liqala ngosuku lwalo kuphela uma elangaphambili lihambe kahle.",
+  "adp_wd_after": "Izinsuku ngemva kokuqala",
+  "adp_wd_add": "Engeza leli zwe",
+  "adp_wd_held": "Lilinde wena",
+  "adp_wd_dear": "Ezweni elangaphambili, umphumela owodwa ubize ngaphezu kwalokho okufunayo.",
+  "adp_wd_silent": "Akukaboniswa lutho ezweni elangaphambili.",
+  "adp_wd_refused": "Zonke izinkundla zenqabe izwe elangaphambili.",
+  "adp_wd_stopped": "Izwe elangaphambili limisiwe.",
+  "adp_wd_now": "Qala manje",
+  "adp_wd_none": "Ungaqali amanye amazwe",
+  "adp_wd_twice": "Leli zwe likhona kabili.",
+  "adp_wd_room": "Umkhawulo wakho awulishiyeli ndawo.",
+  "adp_bl_title": "Amagama angaguquki",
+  "adp_bl_h": "Elilodwa emugqeni ngamunye. Asebenza kuzo zonke izikhangiso ezintsha, futhi umnikazi kuphela owashintshayo.",
+  "adp_bl_must": "Amagama okumelwe abe kuzo zonke izikhangiso",
+  "adp_bl_never": "Amagama okungafanele abe kunoma yisiphi isikhangiso",
+  "adp_e_must": "Sonke isikhangiso kumelwe sithi “{n}”.",
+  "adp_e_never": "Asikho isikhangiso esingathi “{n}”."
  }
 }

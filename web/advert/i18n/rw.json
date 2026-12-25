@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Umupaka wawe w'umunsi cyangwa ukwezi usize {n} gusa.",
   "adp_pl_calendar": "Kalendari",
   "adp_pl_earlier": "Mbere",
-  "adp_pl_later": "Nyuma"
+  "adp_pl_later": "Nyuma",
+  "adp_wd_waves": "Tangira igihugu ku kindi",
+  "adp_wd_waves_h": "Igihugu gikurikira gitangira ku munsi wacyo ari uko icyabanje cyagenze neza.",
+  "adp_wd_after": "Iminsi nyuma yo gutangira",
+  "adp_wd_add": "Ongeraho iki gihugu",
+  "adp_wd_held": "Kiragutegereje",
+  "adp_wd_dear": "Mu gihugu cyabanje, igisubizo kimwe cyatwaye amafaranga arenze ayo ushaka.",
+  "adp_wd_silent": "Nta kintu kiragaragara mu gihugu cyabanje.",
+  "adp_wd_refused": "Imbuga zose zanze igihugu cyabanje.",
+  "adp_wd_stopped": "Igihugu cyabanje cyahagaritswe.",
+  "adp_wd_now": "Gitangire ubu",
+  "adp_wd_none": "Ntutangire ibindi bihugu",
+  "adp_wd_twice": "Iki gihugu kirimo kabiri.",
+  "adp_wd_room": "Umupaka wawe ntugisigira umwanya.",
+  "adp_bl_title": "Amagambo adahinduka",
+  "adp_bl_h": "Rimwe kuri buri murongo. Akoreshwa kuri buri tangazo rishya, kandi nyir'ubucuruzi ni we wenyine uyahindura.",
+  "adp_bl_must": "Amagambo buri tangazo rigomba kugira",
+  "adp_bl_never": "Amagambo nta tangazo ryemerewe kugira",
+  "adp_e_must": "Buri tangazo rigomba kuvuga “{n}”.",
+  "adp_e_never": "Nta tangazo ryemerewe kuvuga “{n}”."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "{n} na lang ang natitira sa limitasyon ninyo sa isang araw o buwan.",
   "adp_pl_calendar": "Kalendaryo",
   "adp_pl_earlier": "Mas maaga",
-  "adp_pl_later": "Mas huli"
+  "adp_pl_later": "Mas huli",
+  "adp_wd_waves": "Magsimula sa bawat bansa",
+  "adp_wd_waves_h": "Magsisimula lang ang susunod na bansa sa araw nito kung maayos ang nauna.",
+  "adp_wd_after": "Mga araw pagkatapos magsimula",
+  "adp_wd_add": "Idagdag ang bansang ito",
+  "adp_wd_held": "Naghihintay sa inyo",
+  "adp_wd_dear": "Mas mahal kaysa gusto ninyo ang isang resulta sa naunang bansa.",
+  "adp_wd_silent": "Wala pang naipakita sa naunang bansa.",
+  "adp_wd_refused": "Tinanggihan ng lahat ng platform ang naunang bansa.",
+  "adp_wd_stopped": "Inihinto ang naunang bansa.",
+  "adp_wd_now": "Simulan ngayon",
+  "adp_wd_none": "Huwag nang magsimula ng ibang bansa",
+  "adp_wd_twice": "Dalawang beses nakalagay ang bansang ito.",
+  "adp_wd_room": "Walang natitirang puwang para dito ang sarili ninyong limitasyon.",
+  "adp_bl_title": "Mga nakapirming salita",
+  "adp_bl_h": "Isa sa bawat linya. Para ito sa lahat ng bagong patalastas, at may-ari lang ang makapagbabago.",
+  "adp_bl_must": "Mga salitang dapat nasa bawat patalastas",
+  "adp_bl_never": "Mga salitang bawal sa anumang patalastas",
+  "adp_e_must": "Dapat nakasulat ang “{n}” sa bawat patalastas.",
+  "adp_e_never": "Bawal ang “{n}” sa anumang patalastas."
  }
 }

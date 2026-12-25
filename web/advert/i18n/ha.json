@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Iyakarku ta rana ko wata ta bar {n} kawai.",
   "adp_pl_calendar": "Kalanda",
   "adp_pl_earlier": "Kafin nan",
-  "adp_pl_later": "Bayan nan"
+  "adp_pl_later": "Bayan nan",
+  "adp_wd_waves": "A fara ƙasa bayan ƙasa",
+  "adp_wd_waves_h": "Ƙasa ta gaba tana farawa a ranarta ne kawai idan wadda ta gabata ta yi kyau.",
+  "adp_wd_after": "Kwanaki bayan farawa",
+  "adp_wd_add": "Ƙara wannan ƙasa",
+  "adp_wd_held": "Tana jiran ku",
+  "adp_wd_dear": "A ƙasar da ta gabata sakamako ɗaya ya fi tsadar da kuke so.",
+  "adp_wd_silent": "Babu abin da ya bayyana tukuna a ƙasar da ta gabata.",
+  "adp_wd_refused": "Duk dandamali sun ƙi ƙasar da ta gabata.",
+  "adp_wd_stopped": "An dakatar da ƙasar da ta gabata.",
+  "adp_wd_now": "A fara yanzu",
+  "adp_wd_none": "Kada a ƙara fara wasu ƙasashe",
+  "adp_wd_twice": "Wannan ƙasa ta fito sau biyu.",
+  "adp_wd_room": "Iyakarku ba ta bar mata wuri ba.",
+  "adp_bl_title": "Tabbatattun kalmomi",
+  "adp_bl_h": "Ɗaya a kowane layi. Suna aiki ga kowace sabuwar talla, kuma mai shi kaɗai yake canja su.",
+  "adp_bl_must": "Kalmomin da dole kowace talla ta ƙunsa",
+  "adp_bl_never": "Kalmomin da babu tallar da za ta ƙunsa",
+  "adp_e_must": "Dole kowace talla ta ce “{n}”.",
+  "adp_e_never": "Babu tallar da za ta ce “{n}”."
  }
 }

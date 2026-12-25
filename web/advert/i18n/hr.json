@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Vaše ograničenje za dan ili mjesec ostavlja samo {n}.",
   "adp_pl_calendar": "Kalendar",
   "adp_pl_earlier": "Ranije",
-  "adp_pl_later": "Kasnije"
+  "adp_pl_later": "Kasnije",
+  "adp_wd_waves": "Počnite zemlju po zemlju",
+  "adp_wd_waves_h": "Sljedeća zemlja počinje na svoj dan samo ako je prethodna prošla dobro.",
+  "adp_wd_after": "Dana nakon početka",
+  "adp_wd_add": "Dodajte ovu zemlju",
+  "adp_wd_held": "Čeka vas",
+  "adp_wd_dear": "Jedan rezultat u prethodnoj zemlji stajao je više nego što želite.",
+  "adp_wd_silent": "U prethodnoj zemlji još ništa nije prikazano.",
+  "adp_wd_refused": "Sve su platforme odbile prethodnu zemlju.",
+  "adp_wd_stopped": "Prethodna je zemlja zaustavljena.",
+  "adp_wd_now": "Pokrenite sada",
+  "adp_wd_none": "Ne pokrećite više zemalja",
+  "adp_wd_twice": "Ova je zemlja navedena dvaput.",
+  "adp_wd_room": "Vaše ograničenje ne ostavlja mjesta za nju.",
+  "adp_bl_title": "Stalne riječi",
+  "adp_bl_h": "Po jedna u retku. Vrijede za svaki novi oglas, a mijenja ih samo vlasnik.",
+  "adp_bl_must": "Riječi koje svaki oglas mora imati",
+  "adp_bl_never": "Riječi koje nijedan oglas ne smije imati",
+  "adp_e_must": "Svaki oglas mora sadržavati „{n}“.",
+  "adp_e_never": "Nijedan oglas ne smije sadržavati „{n}“."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Din gräns för en dag eller månad lämnar bara {n}.",
   "adp_pl_calendar": "Kalender",
   "adp_pl_earlier": "Tidigare",
-  "adp_pl_later": "Senare"
+  "adp_pl_later": "Senare",
+  "adp_wd_waves": "Starta land för land",
+  "adp_wd_waves_h": "Nästa land startar på sin dag bara om det gick bra i landet före.",
+  "adp_wd_after": "Dagar efter starten",
+  "adp_wd_add": "Lägg till det här landet",
+  "adp_wd_held": "Väntar på dig",
+  "adp_wd_dear": "I landet före kostade ett resultat mer än du vill.",
+  "adp_wd_silent": "Inget har visats än i landet före.",
+  "adp_wd_refused": "Alla plattformar nekade landet före.",
+  "adp_wd_stopped": "Landet före stoppades.",
+  "adp_wd_now": "Starta nu",
+  "adp_wd_none": "Starta inga fler länder",
+  "adp_wd_twice": "Det här landet finns två gånger.",
+  "adp_wd_room": "Din egen gräns lämnar inget utrymme för det.",
+  "adp_bl_title": "Fasta ord",
+  "adp_bl_h": "Ett på varje rad. De gäller för varje ny annons, och bara en ägare ändrar dem.",
+  "adp_bl_must": "Ord som varje annons måste ha",
+  "adp_bl_never": "Ord som ingen annons får ha",
+  "adp_e_must": "Varje annons måste säga ”{n}”.",
+  "adp_e_never": "Ingen annons får säga ”{n}”."
  }
 }

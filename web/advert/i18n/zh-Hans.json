@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "您的每日或每月上限只剩 {n}。",
   "adp_pl_calendar": "日历",
   "adp_pl_earlier": "更早",
-  "adp_pl_later": "更晚"
+  "adp_pl_later": "更晚",
+  "adp_wd_waves": "逐个国家开始",
+  "adp_wd_waves_h": "只有前一个国家进展顺利，下一个国家才会在当天开始。",
+  "adp_wd_after": "开始后的天数",
+  "adp_wd_add": "添加这个国家",
+  "adp_wd_held": "等待您决定",
+  "adp_wd_dear": "在前一个国家，一个结果的费用超出了您的期望。",
+  "adp_wd_silent": "前一个国家还没有任何展示。",
+  "adp_wd_refused": "所有平台都拒绝了前一个国家。",
+  "adp_wd_stopped": "前一个国家已停止。",
+  "adp_wd_now": "立即开始",
+  "adp_wd_none": "不再开始其他国家",
+  "adp_wd_twice": "这个国家出现了两次。",
+  "adp_wd_room": "您自己的上限没有为它留出余额。",
+  "adp_bl_title": "固定用词",
+  "adp_bl_h": "每行一个。适用于每个新广告，只有所有者可以更改。",
+  "adp_bl_must": "每个广告必须包含的词",
+  "adp_bl_never": "任何广告都不能包含的词",
+  "adp_e_must": "每个广告都必须写有“{n}”。",
+  "adp_e_never": "任何广告都不能写“{n}”。"
  }
 }

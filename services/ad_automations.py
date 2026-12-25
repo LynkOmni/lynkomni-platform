@@ -182,6 +182,10 @@ class AdAutomations:
                     if new > 0: done[client] = n; out.append({"client": client, "spent": new, "fee": new * bps // 10_000})
             return {"drafts": out, "why": "each client's advert costs and your fee for the month, ready to send as an invoice"} if out else None
 
+        def waves(f, shop, pl, now):
+            out = x.waves.run(shop, _day(now))
+            return {"waves": out, "undo": "call_off", "why": "the next countries start on their day when the ones before went well, and wait for you when they did not"} if out else None
+
         def own_rules(f, shop, pl, now):
             did = x.control.run(shop, _day(now), now)
             return {"did": did, "undo": "undo in the history", "why": "one of your own rules for adverts spoke"} if did else None
@@ -281,7 +285,7 @@ class AdAutomations:
         return {"ads-new-product": new_product, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
-                "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
+                "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-next-countries": waves, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
                 "ads-morning-summary": morning, "ads-client-report": report}
 
 

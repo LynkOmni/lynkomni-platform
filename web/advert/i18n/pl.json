@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Limit na dzień lub miesiąc zostawia tylko {n}.",
   "adp_pl_calendar": "Kalendarz",
   "adp_pl_earlier": "Wcześniej",
-  "adp_pl_later": "Później"
+  "adp_pl_later": "Później",
+  "adp_wd_waves": "Zaczynać kraj po kraju",
+  "adp_wd_waves_h": "Następny kraj zaczyna się w swoim dniu tylko wtedy, gdy w poprzednim poszło dobrze.",
+  "adp_wd_after": "Dni po rozpoczęciu",
+  "adp_wd_add": "Dodać ten kraj",
+  "adp_wd_held": "Czeka na decyzję",
+  "adp_wd_dear": "W poprzednim kraju jeden wynik kosztował więcej, niż dopuszcza ustawiona cena.",
+  "adp_wd_silent": "W poprzednim kraju nic się jeszcze nie pokazało.",
+  "adp_wd_refused": "Wszystkie platformy odrzuciły poprzedni kraj.",
+  "adp_wd_stopped": "Poprzedni kraj został zatrzymany.",
+  "adp_wd_now": "Zacząć teraz",
+  "adp_wd_none": "Nie zaczynać kolejnych krajów",
+  "adp_wd_twice": "Ten kraj jest podany dwa razy.",
+  "adp_wd_room": "Własny limit nie zostawia dla niego miejsca.",
+  "adp_bl_title": "Stałe słowa",
+  "adp_bl_h": "Po jednym w wierszu. Dotyczą każdej nowej reklamy, a zmienia je tylko właściciel.",
+  "adp_bl_must": "Słowa, które musi mieć każda reklama",
+  "adp_bl_never": "Słowa, których nie może mieć żadna reklama",
+  "adp_e_must": "Każda reklama musi zawierać „{n}”.",
+  "adp_e_never": "Żadna reklama nie może zawierać „{n}”."
  }
 }

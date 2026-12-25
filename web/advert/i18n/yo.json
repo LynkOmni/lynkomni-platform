@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Àwọn ìpolówó rẹ",
   "adp_new": "Ìpolówó tuntun",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "Ààlà yín fún ọjọ́ tàbí oṣù fi {n} nìkan sílẹ̀.",
   "adp_pl_calendar": "Kàlẹ́ńdà",
   "adp_pl_earlier": "Ṣáájú",
-  "adp_pl_later": "Lẹ́yìn"
+  "adp_pl_later": "Lẹ́yìn",
+  "adp_wd_waves": "Bẹ̀rẹ̀ ní orílẹ̀-èdè kọ̀ọ̀kan",
+  "adp_wd_waves_h": "Orílẹ̀-èdè tó kàn máa bẹ̀rẹ̀ ní ọjọ́ rẹ̀ nìkan bí èyí tó ṣáájú bá lọ dáadáa.",
+  "adp_wd_after": "Iye ọjọ́ lẹ́yìn ìbẹ̀rẹ̀",
+  "adp_wd_add": "Fi orílẹ̀-èdè yìí kún un",
+  "adp_wd_held": "Ó ń dúró dè yín",
+  "adp_wd_dear": "Ní orílẹ̀-èdè tó ṣáájú, àbájáde kan ná yín ju bí ẹ ṣe fẹ́ lọ.",
+  "adp_wd_silent": "Kò tíì sí ohun tó hàn ní orílẹ̀-èdè tó ṣáájú.",
+  "adp_wd_refused": "Gbogbo pèpéle kọ orílẹ̀-èdè tó ṣáájú.",
+  "adp_wd_stopped": "A ti dá orílẹ̀-èdè tó ṣáájú dúró.",
+  "adp_wd_now": "Bẹ̀rẹ̀ báyìí",
+  "adp_wd_none": "Má bẹ̀rẹ̀ orílẹ̀-èdè mìíràn mọ́",
+  "adp_wd_twice": "Orílẹ̀-èdè yìí wà lẹ́ẹ̀mejì.",
+  "adp_wd_room": "Ààlà tiyín kò fi àyè sílẹ̀ fún un.",
+  "adp_bl_title": "Àwọn ọ̀rọ̀ tí kò yí padà",
+  "adp_bl_h": "Ọ̀kan lórí ìlà kọ̀ọ̀kan. Wọ́n kan gbogbo ìpolówó tuntun, olówó nìkan ló sì lè yí wọn padà.",
+  "adp_bl_must": "Àwọn ọ̀rọ̀ tí gbogbo ìpolówó gbọ́dọ̀ ní",
+  "adp_bl_never": "Àwọn ọ̀rọ̀ tí ìpolówó kankan kò gbọ́dọ̀ ní",
+  "adp_e_must": "Gbogbo ìpolówó gbọ́dọ̀ sọ “{n}”.",
+  "adp_e_never": "Ìpolówó kankan kò gbọ́dọ̀ sọ “{n}”."
  }
 }

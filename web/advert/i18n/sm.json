@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
+ "source_sha256": "a15198a51b236da36bc5a4219f558b887fc07d1dfb69cda4be15a2eb39ac9c0d",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -366,6 +366,25 @@
   "adp_e_ceiling": "O lou tapulaʻa mo le aso poʻo le masina e na o le {n} e totoe.",
   "adp_pl_calendar": "Kalena",
   "adp_pl_earlier": "Muamua atu",
-  "adp_pl_later": "Mulimuli ane"
+  "adp_pl_later": "Mulimuli ane",
+  "adp_wd_waves": "Amata i lea atunuʻu ma lea atunuʻu",
+  "adp_wd_waves_h": "E amata le isi atunuʻu i lona aso pe a lelei le atunuʻu na muamua.",
+  "adp_wd_after": "Aso talu ona amata",
+  "adp_wd_add": "Faʻaopoopo lenei atunuʻu",
+  "adp_wd_held": "O loʻo faʻatali mo oe",
+  "adp_wd_dear": "I le atunuʻu na muamua, e sili atu le tau o se taunuʻuga e tasi nai lo le mea e te manaʻo ai.",
+  "adp_wd_silent": "E leʻi faʻaalia lava se mea i le atunuʻu na muamua.",
+  "adp_wd_refused": "Na teena e faʻavae uma le atunuʻu na muamua.",
+  "adp_wd_stopped": "Ua taofi le atunuʻu na muamua.",
+  "adp_wd_now": "Amata nei",
+  "adp_wd_none": "Aua le toe amataina isi atunuʻu",
+  "adp_wd_twice": "Ua faʻalua ona i ai lenei atunuʻu.",
+  "adp_wd_room": "E leai se avanoa e tuʻua e lou lava tapulaʻa.",
+  "adp_bl_title": "Upu tumau",
+  "adp_bl_h": "Tasi i le laina. E faʻaaoga mo faʻasalalauga fou uma, ma e na o le pule e suia.",
+  "adp_bl_must": "Upu e tatau ona i ai i faʻasalalauga uma",
+  "adp_bl_never": "Upu e le tatau ona i ai i se faʻasalalauga",
+  "adp_e_must": "E tatau ona fai mai faʻasalalauga uma “{n}”.",
+  "adp_e_never": "E leai se faʻasalalauga e mafai ona fai mai “{n}”."
  }
 }
