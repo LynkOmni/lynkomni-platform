@@ -7,6 +7,7 @@ import os
 import time
 
 from core import eyes as E
+from core import looks as K
 
 
 class Eyes:
@@ -70,6 +71,22 @@ class Eyes:
         s = np.add.reduceat(np.add.reduceat(grey, ys[:-1], 0), xs[:-1], 1) / (np.diff(ys)[:, None] * np.diff(xs)[None, :])
         return s.astype(int).tolist()
 
+    def looks(self, picture, found):
+        """Each thing with its colours (core/looks.py): its look, and the one colour a person would say. Nothing when the camera sees no colours."""
+        h, w = picture.shape[:2]
+        rgb = lambda x, y: tuple(int(v) for v in picture[min(h - 1, y), min(w - 1, x)][::-1])
+        if not K.has_colour([[rgb(x, y) for x in range(w // 64, w, max(1, w // 32))] for y in range(h // 36, h, max(1, h // 18))]):
+            return found
+        for f in found:
+            f["look"] = K.look([[rgb(x, y) for x, y in row] for row in K.points(f["box"], f["kind"] == "person")])
+            f["colour"] = K.name_of(f["look"], f["kind"] == "person")
+        return found
+
+    def of_picture(self, picture):
+        """Search by a picture somebody has: the biggest thing in it, with its kind and look; None when nothing known is there."""
+        got = self.looks(picture, self.look(picture))
+        return max(got, key=lambda f: (f["box"][2] - f["box"][0]) * (f["box"][3] - f["box"][1]), default=None)
+
     def test(self, picture, times=20):
         """How long nine out of ten looks take on this computer, in whole milliseconds rounded up."""
         t = []
@@ -101,4 +118,4 @@ class Watch:
             self.whole = t
         self.looks += 1
         m = self.eyes.m
-        return E.sights(self.camera, self.tracks.join(self.eyes.look(picture, part), t), t, w, h, f"{m['id']} {m['version']}")
+        return E.sights(self.camera, self.tracks.join(self.eyes.looks(picture, self.eyes.look(picture, part)), t), t, w, h, f"{m['id']} {m['version']}")

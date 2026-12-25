@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Kameranın önü kapalı.",
   "cv_a_crowd": "Çok fazla kişi var.",
@@ -151,6 +151,7 @@
   "cv_kept": "Bu an saklandı.",
   "cv_kept_until": "Şu tarihe kadar saklanır: {date}",
   "cv_kind": "Ne",
+  "cv_l_alike": "Benzerlerini göster",
   "cv_left": "Sol",
   "cv_link": "Bağlantı hazır. Yalnızca bir kez gösterilir: {link}",
   "cv_link_until": "Şu zamana kadar görebilir: {time}",

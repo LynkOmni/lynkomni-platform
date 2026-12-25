@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "کیمرہ ڈھکا ہوا ہے۔",
   "cv_a_crowd": "بہت زیادہ لوگ ہیں۔",
@@ -151,6 +151,7 @@
   "cv_kept": "یہ لمحہ رکھ لیا گیا ہے۔",
   "cv_kept_until": "{date} تک رکھا جائے گا",
   "cv_kind": "کیا",
+  "cv_l_alike": "ملتے جلتے دکھائیں",
   "cv_left": "بائیں",
   "cv_link": "لنک تیار ہے۔ یہ صرف ایک بار دکھایا جاتا ہے: {link}",
   "cv_link_until": "{time} تک دیکھ سکتے ہیں",

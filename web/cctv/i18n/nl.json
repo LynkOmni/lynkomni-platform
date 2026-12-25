@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "De camera is bedekt.",
   "cv_a_crowd": "Er zijn te veel mensen.",
@@ -151,6 +151,7 @@
   "cv_kept": "Dit moment is bewaard.",
   "cv_kept_until": "Bewaard tot {date}",
   "cv_kind": "Wat",
+  "cv_l_alike": "Toon wat erop lijkt",
   "cv_left": "Links",
   "cv_link": "De link is klaar. Hij wordt maar één keer getoond: {link}",
   "cv_link_until": "Kan het zien tot {time}",

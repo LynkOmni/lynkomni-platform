@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "摄像头被遮挡。",
   "cv_a_crowd": "人太多了。",
@@ -151,6 +151,7 @@
   "cv_kept": "此时刻已保存。",
   "cv_kept_until": "保存至 {date}",
   "cv_kind": "内容",
+  "cv_l_alike": "显示相似的",
   "cv_left": "左",
   "cv_link": "链接已准备好，只显示一次：{link}",
   "cv_link_until": "可查看至 {time}",

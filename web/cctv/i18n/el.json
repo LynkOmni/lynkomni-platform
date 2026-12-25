@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Η κάμερα είναι καλυμμένη.",
   "cv_a_crowd": "Υπάρχουν πάρα πολλοί άνθρωποι.",
@@ -151,6 +151,7 @@
   "cv_kept": "Αυτή η στιγμή διατηρήθηκε.",
   "cv_kept_until": "Διατηρείται έως {date}",
   "cv_kind": "Τι",
+  "cv_l_alike": "Εμφάνιση παρόμοιων",
   "cv_left": "Αριστερά",
   "cv_link": "Ο σύνδεσμος είναι έτοιμος. Εμφανίζεται μόνο μία φορά: {link}",
   "cv_link_until": "Μπορεί να το βλέπει έως {time}",

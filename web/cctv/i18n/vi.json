@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Camera bị che.",
   "cv_a_crowd": "Có quá nhiều người.",
@@ -151,6 +151,7 @@
   "cv_kept": "Đã giữ thời điểm này.",
   "cv_kept_until": "Giữ đến {date}",
   "cv_kind": "Việc gì",
+  "cv_l_alike": "Hiện những gì trông giống",
   "cv_left": "Trái",
   "cv_link": "Liên kết đã sẵn sàng. Chỉ hiện một lần: {link}",
   "cv_link_until": "Được xem đến {time}",

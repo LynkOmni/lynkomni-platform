@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Kamera tertutup.",
   "cv_a_crowd": "Terlalu banyak orang.",
@@ -151,6 +151,7 @@
   "cv_kept": "Momen ini sudah disimpan.",
   "cv_kept_until": "Disimpan sampai {date}",
   "cv_kind": "Apa",
+  "cv_l_alike": "Tampilkan yang mirip",
   "cv_left": "Kiri",
   "cv_link": "Tautan sudah siap. Hanya ditampilkan sekali: {link}",
   "cv_link_until": "Dapat melihat sampai {time}",

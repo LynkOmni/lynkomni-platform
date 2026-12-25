@@ -77,6 +77,66 @@
   "same_height_bp": 5500,
   "reserve_bp": 3000
  },
+ "looks": {
+  "rule": "What something looks like, so a person can ask for others that look the same: how much of each colour is in its upper, middle and lower part, in thousandths. For a person the head is left out, so this is about clothes and never about a face or a body. A picture without colours, such as at night, gives no look at all. Two that look the same are only two that look the same.",
+  "colours": [
+   "black",
+   "white",
+   "grey",
+   "red",
+   "orange",
+   "yellow",
+   "green",
+   "blue",
+   "purple"
+  ],
+  "head_bp": 2000,
+  "points": [
+   16,
+   30
+  ],
+  "side_bp": 2000,
+  "grey_s": 45,
+  "dark_v": 60,
+  "light_v": 175,
+  "hues": {
+   "red": [
+    345,
+    15
+   ],
+   "orange": [
+    15,
+    45
+   ],
+   "yellow": [
+    45,
+    70
+   ],
+   "green": [
+    70,
+    170
+   ],
+   "blue": [
+    170,
+    260
+   ],
+   "purple": [
+    260,
+    345
+   ]
+  },
+  "no_colour_bp": 300,
+  "named_bp": 4000,
+  "nameable": [
+   "black",
+   "blue",
+   "green",
+   "grey",
+   "red",
+   "white",
+   "yellow"
+  ]
+ },
  "bar": {
   "match_bp": 5000,
   "least_shown": 100,

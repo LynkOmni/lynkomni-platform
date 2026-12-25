@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Kamera irapfutse.",
   "cv_a_crowd": "Hari abantu benshi cyane.",
@@ -151,6 +151,7 @@
   "cv_kept": "Aka kanya karabitswe.",
   "cv_kept_until": "Bibitswe kugeza ku wa {date}",
   "cv_kind": "Iki",
+  "cv_l_alike": "Erekana ibisa na byo",
   "cv_left": "Ibumoso",
   "cv_link": "Ihuza riteguye. Ryerekanwa inshuro imwe gusa: {link}",
   "cv_link_until": "Ashobora kubireba kugeza {time}",

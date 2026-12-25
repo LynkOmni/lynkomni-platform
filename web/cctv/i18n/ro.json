@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Camera este acoperită.",
   "cv_a_crowd": "Sunt prea mulți oameni.",
@@ -151,6 +151,7 @@
   "cv_kept": "Acest moment este păstrat.",
   "cv_kept_until": "Păstrat până la {date}",
   "cv_kind": "Ce",
+  "cv_l_alike": "Arată ce seamănă",
   "cv_left": "Stânga",
   "cv_link": "Linkul este gata. Se arată o singură dată: {link}",
   "cv_link_until": "Îl poate vedea până la {time}",

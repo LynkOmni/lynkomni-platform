@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Kameraet er tildekket.",
   "cv_a_crowd": "Det er for mange mennesker.",
@@ -151,6 +151,7 @@
   "cv_kept": "Øyeblikket er tatt vare på.",
   "cv_kept_until": "Beholdes til {date}",
   "cv_kind": "Hva",
+  "cv_l_alike": "Vis det som ligner",
   "cv_left": "Venstre",
   "cv_link": "Lenken er klar. Den vises bare én gang: {link}",
   "cv_link_until": "Kan se det til {time}",

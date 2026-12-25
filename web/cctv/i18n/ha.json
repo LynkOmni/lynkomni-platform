@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "An rufe kyamarar.",
   "cv_a_crowd": "Mutane sun yi yawa.",
@@ -151,6 +151,7 @@
   "cv_kept": "An ajiye wannan lokaci.",
   "cv_kept_until": "An ajiye har {date}",
   "cv_kind": "Me",
+  "cv_l_alike": "Nuna masu kama da shi",
   "cv_left": "Hagu",
   "cv_link": "Hanyar ta shirya. Sau ɗaya kawai ake nunawa: {link}",
   "cv_link_until": "Zai iya gani har {time}",

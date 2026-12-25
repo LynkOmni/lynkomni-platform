@@ -2676,8 +2676,8 @@
      "id": "search_words",
      "leader": "Search with and, or, not, and by picture",
      "lynkomni": "The same in every interface language, always 'looks like', never 'is'",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/camask.ts, ts/src/camlooks.ts, core/looks.py (CTV-26)"
     },
     {
      "id": "live_journey",

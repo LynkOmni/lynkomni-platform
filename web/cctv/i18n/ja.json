@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "カメラが覆われています。",
   "cv_a_crowd": "人が多すぎます。",
@@ -151,6 +151,7 @@
   "cv_kept": "この場面を保存しました。",
   "cv_kept_until": "{date}まで保存",
   "cv_kind": "内容",
+  "cv_l_alike": "似ているものを表示",
   "cv_left": "左",
   "cv_link": "リンクの準備ができました。表示は一度だけです：{link}",
   "cv_link_until": "{time}まで見られます",

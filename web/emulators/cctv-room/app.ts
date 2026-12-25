@@ -114,7 +114,7 @@ let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", ...CAM_CASE_STATES, "blurred", "clear_ask", "clear_empty", "clear_now", "blur_off"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "alike", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", ...CAM_CASE_STATES, "blurred", "clear_ask", "clear_empty", "clear_now", "blur_off"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); D.clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); S.view = "cameras"; draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
     GATE.goAfterPin(() => { seed(); QUIET = ""; S.view = "now"; S.camera = ""; const al = A.alarms.find((q) => q.kind === "intrusion")!.id, base = now(), yard = CAM["yard"]!;
@@ -126,7 +126,7 @@ function panel(): void {
       if (k === "moving") act("move:left"); if (k === "in_use") Q.moving[yard] = { who: me() === "o1" ? "m1" : "o1", rank: "alarm", t: base }; if (k === "earlier") F.at = base - 7 * H + 190; if (k === "gap") F.at = base - 4 * H - 1800;
       if (k === "keep_reason" || k === "kept") { act("ask:keep"); if (k === "kept") F.reason = t("cv_keep_hint"); act("keep"); }
       if (k === "in_words" || k === "no_word") { act("view:find"); F.ask_words = k === "no_word" ? "…" : `${t("ga_c_car")}, ${t("cv_c_red")}`; act("ask_words"); }
-      if (["found", "nothing", "next"].includes(k)) { act("view:find"); F.colour = k === "nothing" ? "yellow" : "red"; act("find"); if (k === "next") act("next:s1"); }
+      if (["found", "nothing", "next", "alike"].includes(k)) { act("view:find"); F.colour = k === "nothing" ? "yellow" : "red"; act("find"); if (k === "next") act("next:s1"); if (k === "alike") act("alike:s1"); }
       if (k === "plate_empty") { act("view:find"); act("plate"); }
       if (["packed", "share_name", "shared"].includes(k)) { CAMS.lock({ cameras: [yard], start: base - 5 * H - 600, end: base - 4 * H - 1800, days: 90, reason: t("cv_keep_hint") }, "o1"); act("view:proof"); act(`pack:${CAMS.locks[0]!.id}`); const p = CAMS.packs[0]; if (p && k !== "packed") { act(`ask:${p.id}`); if (k === "shared") F.viewer = "Kofi Mensah"; act(`share:${p.id}`); } }
       if (["answer_empty", "answered", "out_ask", "out", "quiet_recorder"].includes(k)) act("view:site"); if (k === "answer_empty" || k === "answered") { act(`ask:${CAMS.requests[0]!.id}`); if (k === "answered") F.words = t("cv_answer_hint"); act("answer:yes"); }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Камерата е закрита.",
   "cv_a_crowd": "Има твърде много хора.",
@@ -151,6 +151,7 @@
   "cv_kept": "Този момент е запазен.",
   "cv_kept_until": "Пази се до {date}",
   "cv_kind": "Какво",
+  "cv_l_alike": "Показване на подобни",
   "cv_left": "Наляво",
   "cv_link": "Връзката е готова. Показва се само веднъж: {link}",
   "cv_link_until": "Може да го вижда до {time}",

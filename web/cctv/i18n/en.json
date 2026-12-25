@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "The camera is covered.",
   "cv_a_crowd": "There are too many people.",
@@ -151,6 +151,7 @@
   "cv_kept": "This moment is kept.",
   "cv_kept_until": "Kept until {date}",
   "cv_kind": "What",
+  "cv_l_alike": "Show what looks the same",
   "cv_left": "Left",
   "cv_link": "The link is ready. It is shown only once: {link}",
   "cv_link_until": "Can see it until {time}",

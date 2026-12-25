@@ -133,7 +133,7 @@ class Tracks:
 
 def sights(camera, found, t, width, height, by):
     """What goes to the alarm engine (ts/src/camalarmlive.ts sight), and why: what was seen, how sure, and which model said so."""
-    return [{"id": f"{camera}:{t}:{f['track']}", "camera": camera, "t": t, "track": str(f["track"]), "kind": f["kind"], "at": stands_at(f["box"], width, height), "sure": f["sure"], "by": by, **({"sub": f["sub"]} if f.get("sub") else {})} for f in found]
+    return [{"id": f"{camera}:{t}:{f['track']}", "camera": camera, "t": t, "track": str(f["track"]), "kind": f["kind"], "at": stands_at(f["box"], width, height), "sure": f["sure"], "by": by, **({"sub": f["sub"]} if f.get("sub") else {}), **({"look": f["look"], "colour": f["colour"]} if f.get("look") else {})} for f in found]
 
 
 # ---- how many cameras a computer can watch

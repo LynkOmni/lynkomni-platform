@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "La telecamera è coperta.",
   "cv_a_crowd": "Ci sono troppe persone.",
@@ -151,6 +151,7 @@
   "cv_kept": "Questo momento è conservato.",
   "cv_kept_until": "Conservato fino al {date}",
   "cv_kind": "Cosa",
+  "cv_l_alike": "Mostra ciò che è simile",
   "cv_left": "Sinistra",
   "cv_link": "Il link è pronto. Viene mostrato una sola volta: {link}",
   "cv_link_until": "Può vederlo fino al {time}",

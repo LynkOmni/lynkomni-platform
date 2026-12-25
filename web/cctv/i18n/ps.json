@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "کامره پوښل شوې ده.",
   "cv_a_crowd": "ډېر زیات خلک دي.",
@@ -151,6 +151,7 @@
   "cv_kept": "دا شېبه وساتل شوه.",
   "cv_kept_until": "تر {date} ساتل کېږي",
   "cv_kind": "څه",
+  "cv_l_alike": "ورته یې وښایاست",
   "cv_left": "کیڼ",
   "cv_link": "لېنک چمتو دی. یوازې یو ځل ښودل کېږي: {link}",
   "cv_link_until": "تر {time} یې لیدلی شي",

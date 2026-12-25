@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "카메라가 가려져 있습니다.",
   "cv_a_crowd": "사람이 너무 많습니다.",
@@ -151,6 +151,7 @@
   "cv_kept": "이 장면을 보관했습니다.",
   "cv_kept_until": "{date}까지 보관",
   "cv_kind": "내용",
+  "cv_l_alike": "비슷한 것 보기",
   "cv_left": "왼쪽",
   "cv_link": "링크가 준비되었습니다. 한 번만 표시됩니다: {link}",
   "cv_link_until": "{time}까지 볼 수 있음",

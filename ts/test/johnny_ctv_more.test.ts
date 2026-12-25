@@ -115,3 +115,12 @@ test("CTV-39: a hundred cameras and their users come over from another system wi
   assert.ok(C.can("g", C.cameras[1]!.id, "live")); assert.ok(!C.can("g", C.cameras[5]!.id, "live")); assert.ok(!C.can("g", C.cameras[1]!.id, "recorded")); assert.equal(M.read("Name,Colour\nA,red", "cameras", site, rec).missing, "address");
   assert.deepEqual(["192.168.1.4", "http://172.16.0.9:80/x", "172.32.0.1", "127.0.0.1", "169.254.169.254", "camera.example.com", "10.0.0.256"].map(mvHome), ["192.168.1.4", "172.16.0.9", null, null, null, null, null]);
 });
+
+test("search by a picture: what looks the same comes nearest first, and never on a camera one may not see", () => {
+  const { C, W, cam, saw } = world(["a", "b", "c"]), L = (x: number, y: number) => [x, 1000 - x, 0, y, 1000 - y, 0, 0, 0, 1000];           // three colours in three parts: enough to work by hand
+  saw("s1", "a", T0 - 500, "person", null, { look: L(1000, 1000) }); saw("s2", "b", T0 - 400, "person", null, { look: L(900, 500) }); saw("s3", "c", T0 - 300, "person", null, { look: L(1000, 900) }); saw("s4", "b", T0 - 200, "person", null, { look: L(0, 0) }); saw("s5", "b", T0 - 100, "person", null); saw("s6", "b", T0 - 90, "vehicle", null, { look: L(1000, 1000) }); saw("s7", "b", T0 - 80, "person", null, { look: [1, 2, 3] });
+  // s2: 900 + 500 + 1000 = 2400 of 3000; s3: 1000 + 900 + 1000 = 2900; s4: 0 + 0 + 1000 = a third, too little; s5 and s7 have no look; s6 is a car
+  assert.deepEqual(W.alike("s1", "m"), [{ id: "s3", same_bp: 9666 }, { id: "s2", same_bp: 8000 }]); assert.deepEqual(W.alike({ kind: "person", look: L(1000, 1000) }, "m")!.map((x) => x.id), ["s1", "s3", "s2"]);      // a picture somebody brought
+  C.end(C.grants[0]!.id, "o"); C.give({ who: "g", cameras: [cam["b"]!], recorded: true }, "o"); assert.equal(W.alike("s1", "g"), null); assert.deepEqual(W.alike("s2", "g")!.map((x) => x.id), []);
+  assert.equal(W.alike("s5", "m"), null);
+});

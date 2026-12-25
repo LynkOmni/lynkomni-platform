@@ -285,6 +285,13 @@
    "same_as_before"
   ]
  },
+ "alike": {
+  "rule": "A person asks for what looks the same as something they found. LynkCCTV compares the kind and the colours of the upper, middle and lower part, never a face, and shows the nearest first as 'looks the same', never as the same one. Following from camera to camera leaves out only what clearly looks different.",
+  "parts": 3,
+  "same_bp": 7000,
+  "other_bp": 2500,
+  "most": 24
+ },
  "moving_in": {
   "rule": "A business that comes from another camera system brings its list of cameras and of who may see them, as it leaves the old system or a spreadsheet. The columns are found by their names. Every row is checked and the report shown before anything is added; good rows can be added while the others wait with their reason. A password in the file is never read, kept or shown: each camera is connected afterwards with its own, and only then records.",
   "rows_max": 2000,

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "कैमरा ढका हुआ है।",
   "cv_a_crowd": "बहुत ज़्यादा लोग हैं।",
@@ -151,6 +151,7 @@
   "cv_kept": "यह पल रख लिया गया है।",
   "cv_kept_until": "{date} तक रखा जाएगा",
   "cv_kind": "क्या",
+  "cv_l_alike": "मिलते-जुलते दिखाएँ",
   "cv_left": "बाएँ",
   "cv_link": "लिंक तैयार है। यह केवल एक बार दिखता है: {link}",
   "cv_link_until": "{time} तक देख सकते हैं",

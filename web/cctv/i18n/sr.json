@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "5594d62c7aeeb025f38b3c6feed499bdd1c9901bfdd192983fa97e09a9669ed7",
+ "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
  "texts": {
   "cv_a_covered": "Камера је прекривена.",
   "cv_a_crowd": "Има превише људи.",
@@ -151,6 +151,7 @@
   "cv_kept": "Овај тренутак је сачуван.",
   "cv_kept_until": "Чува се до {date}",
   "cv_kind": "Шта",
+  "cv_l_alike": "Прикажи слично",
   "cv_left": "Лево",
   "cv_link": "Веза је спремна. Приказује се само једном: {link}",
   "cv_link_until": "Може да види до {time}",
