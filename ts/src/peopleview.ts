@@ -19,6 +19,7 @@ export interface PvLook extends ChatLook { prefix: string; me: () => string; onl
 const PVR = PEOPLE_CHATS, PV_KEEP: Readonly<Record<number, string>> = { 0: "pp_keep_always", 1: "pp_keep_1", 7: "pp_keep_7", 90: "pp_keep_90" };
 const PV_WHY: Readonly<Record<string, string>> = { person: "pp_w_person", wait_for_yes: "pp_w_wait", answer_first: "pp_w_wait", too_many_new: "pp_w_many", contact: "pp_w_contact", empty: "pp_w_empty", what: "pp_w_empty", amount: "pp_w_amount", item: "pp_w_amount", offline: "pp_w_offline", ref: "pp_w_code", day: "pp_w_day", closed: "pp_w_card", not_yours: "pp_w_card", nothing: "pp_w_card", paid: "pp_w_card", shares: "pp_w_card", long: "pp_w_long", ended: "pp_w_ended" };
 const PV_REASON: Readonly<Record<PhReason, string>> = { spam: "pc_r_spam", scam: "pc_r_scam", abuse: "pc_r_abuse", child_safety: "pp_child", other: "pc_r_other" };
+const PV_STEP: Readonly<Record<string, string>> = { prepared: "trk_prepared", picked_up: "trk_picked_up", at_hub: "trk_at_hub", on_the_way: "trk_on_the_way", out_for_delivery: "trk_out_for_delivery", at_pickup_point: "trk_at_pickup_point", delivered: "trk_delivered" };
 const PV_LINE: Readonly<Record<string, string>> = { joined: "pp_l_joined", left: "pp_l_left", removed: "pp_l_removed", new_device: "pp_l_device", invited: "pp_l_invited" };
 const pvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -67,7 +68,7 @@ export class PeopleView {
   }
   private door(): PkDoor { return (this.doorNow ??= pkPractice(this.c.unit())); }
   private seen = (c: PhChat, id: string): TgrView | null => { const l = c.lines.find((x) => x.id === id); return l?.card ? tgrView(l.card, l.deeds!, this.me!.everyone(c), this.door()) : null; };
-  private look(): PkLook { const c = this.c; return { t: this.t, esc: pvEsc, act: (a) => c.prefix + a, input: c.prefix, name: c.name, money: c.money, names: c.names, f: this.f, chip: c.chip, step: (x) => x, day: c.day, practice: true }; }
+  private look(): PkLook { const c = this.c; return { t: this.t, esc: pvEsc, act: (a) => c.prefix + a, input: c.prefix, name: c.name, money: c.money, names: c.names, f: this.f, chip: c.chip, step: (x) => this.t(PV_STEP[x] ?? "trk_on_the_way"), day: c.day, practice: true }; }
   private card(c: PhChat, l: PhLine): string { return pkCardHtml(this.seen(c, l.id)!, this.me!.user, c.state === "open" && !c.blocked, this.asking, this.look()); }
   /** The form behind Do something together: which kind first, then only what that kind needs. */
   private doing(c: PhChat): string {

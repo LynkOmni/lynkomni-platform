@@ -162,7 +162,9 @@ class PeopleChats:
         if not s._one("select 1 from pp_group where grp=? and person=?", group, person): return {"ok": False, "why": "group"}
         if not sealed_group(seal): return {"ok": False, "why": "seal"}
         rows = s.db.execute("select d.person, d.device, p.child from pp_group g join pp_device d on d.person=g.person join pp_person p on p.person=d.person where g.grp=? order by d.person, d.device", (group,)).fetchall()
-        rows = [(w, d) for w, d, child in rows if (w, d) != (person, device) and (not child or w == person or s._one("select 1 from pp_yes where child=? and who=?", w, person))]
+        young = s._one("select child from pp_person where person=?", person)[0]
+        rows = [(w, d) for w, d, child in rows if (w, d) != (person, device) and (not child or w == person or s._one("select 1 from pp_yes where child=? and who=?", w, person))
+                and (not young or w == person or s._one("select 1 from pp_yes where child=? and who=?", person, w))]
         with s.db: s.db.executemany("insert into pp_box(person, device, sender, sender_device, what, grp, seal, at) values(?,?,?,?,'group',?,?,?)", [(w, d, person, device, group, json.dumps(seal), at) for w, d in rows])
         return {"ok": True}
 
@@ -204,6 +206,8 @@ class PeopleChats:
         if not KEY.fullmatch(str(group)): return {"ok": False, "why": "group"}
         inside = [x for (x,) in s.db.execute("select person from pp_group where grp=?", (group,)) if x != person]
         if s._one("select child from pp_person where person=?", person)[0] and any(not s._one("select 1 from pp_yes where child=? and who=?", person, x) for x in inside): return {"ok": False, "why": "guardian"}
+        kids = [x for x in inside if s._one("select child from pp_person where person=?", x)[0]]   # with a child inside, only somebody its parent approved comes in; nobody is told why
+        if any(not s._one("select 1 from pp_yes where child=? and who=?", kid, person) for kid in kids): return {"ok": False, "why": "ended"}
         if len(inside) >= P.RULES["groups"]["people"]: return {"ok": False, "why": "full"}
         with s.db: s.db.execute("insert or ignore into pp_group values(?,?)", (group, person))
         return {"ok": True}

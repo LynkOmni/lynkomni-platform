@@ -4981,7 +4981,7 @@
    "name": "Opening LynkChat for people",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "Built and closed (catalog/people-chats.v1.json opens.open is false, so services/people_chats.py answers closed). It carries people's private messages, so it opens only after an outside cryptography review, with a safety team in place, the lawyer's check for each country (sealed messages, children, police requests) and the server cost known.",
+   "why_not_now": "Built and closed (catalog/people-chats.v1.json opens.open is false, so services/people_chats.py answers closed). It carries people's private messages, so it opens only after an outside cryptography review, with a safety team in place, the lawyer's check for each country (sealed messages, children, police requests) and the server cost known. Chatting nearby (ts/src/peoplenear.ts) also waits for the radios of the phone apps (section 14, with LynkMesh), and calls for the call partner.",
    "placeholders": [],
    "done_when": "The outside reviewer agreed the seal in writing, the safety team works around the clock, the lawyer checked the country, the server cost is known, and opens.open is set. Only then may a screen say end-to-end encrypted.",
    "blocks_note": "personal chats between real people"

@@ -1190,7 +1190,7 @@
      "where": "ts/src/chatreach.ts OfflineDesk, ts/src/storageseal.ts keepSealed"
     }
    ],
-   "tasks_target": 50,
+   "tasks_target": 70,
    "johnny_tasks": [
     "CHT-01",
     "CHT-02",
@@ -1241,7 +1241,27 @@
     "CHT-47",
     "CHT-48",
     "CHT-49",
-    "CRM-08"
+    "CRM-08",
+    "PPL-01",
+    "PPL-02",
+    "PPL-03",
+    "PPL-04",
+    "PPL-05",
+    "PPL-06",
+    "PPL-07",
+    "PPL-08",
+    "PPL-09",
+    "PPL-10",
+    "PPL-11",
+    "PPL-12",
+    "PPL-13",
+    "PPL-14",
+    "PPL-15",
+    "PPL-16",
+    "PPL-17",
+    "PPL-18",
+    "PPL-19",
+    "PPL-20"
    ],
    "status": "building",
    "compared": "2026-12-16",
