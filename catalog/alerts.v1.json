@@ -950,7 +950,7 @@
   },
   {
    "id": "ticket_late",
-   "service": "support",
+   "service": "lynksupport",
    "what": "An answer or a solution on an open ticket is late",
    "word": "overdue",
    "private": true,
@@ -962,7 +962,7 @@
   },
   {
    "id": "ticket_near_time",
-   "service": "support",
+   "service": "lynksupport",
    "what": "An open ticket is close to its promised time",
    "word": "check_due",
    "private": true,
@@ -974,7 +974,7 @@
   },
   {
    "id": "ticket_to_a_person",
-   "service": "support",
+   "service": "lynksupport",
    "what": "A ticket on a topic that goes straight to a person",
    "word": "urgent",
    "private": true,
@@ -986,7 +986,7 @@
   },
   {
    "id": "danger_first",
-   "service": "support",
+   "service": "lynksupport",
    "what": "Before someone writes: call the emergency services first when a person is in danger",
    "word": "take_care",
    "private": false,
