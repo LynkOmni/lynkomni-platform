@@ -1,5 +1,5 @@
 {
- "note": "Hard questions for LynkRian Crux on a real open model (tools/assist/crux_try.py). Every expected figure is worked by hand, with its working beside it. expect: one entry for each thing asked, matched by value or by words in the quote; unsure is never counted as right, and a wrong answered figure is always a failure. All names and figures are invented samples. set: first, second and third were used while building; new was written before the last fixes were tried, so its score is honest.",
+ "note": "Hard questions for LynkRian Crux on a real open model (tools/assist/crux_try.py). Every expected figure is worked by hand, with its working beside it. expect: one entry for each thing asked, matched by value or by words in the quote; unsure is never counted as right, and a wrong answered figure is always a failure. All names and figures are invented samples. set: first, second, third and fourth were used while building; new was written before any model saw it, and no fix was made for it, so its score is the honest one.",
  "tasks": [
   {
    "id": "margin",
@@ -517,7 +517,7 @@
     "2500"
    ],
    "working": "5 h 20 min: first hour free, then 4 h 20 min = 5 parts x 500",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "loan_left",
@@ -536,7 +536,7 @@
     "15"
    ],
    "working": "558,000 / 62,000 = 9; 24 - 9",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "wholesale",
@@ -555,7 +555,7 @@
     "2880"
    ],
    "working": "24 x 520 = 12,480 - 9,600",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "sell_rate",
@@ -570,7 +570,7 @@
     "312000"
    ],
    "working": "the shop sells euros: 200 x 1,560",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "leave_left",
@@ -589,7 +589,7 @@
     "10"
    ],
    "working": "21 + 3 - 14",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "two_taxes",
@@ -604,7 +604,7 @@
     "412.4"
    ],
    "working": "200 + 180 x 1.18 = 212.40",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "who_signs",
@@ -619,7 +619,7 @@
     "signed by two directors"
    ],
    "working": "2.3",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "portuguese",
@@ -634,7 +634,7 @@
     "900.5"
    ],
    "working": "2,450.75 - 1,200 - 350.25",
-   "set": "new",
+   "set": "fourth",
    "decimal": ","
   },
   {
@@ -650,7 +650,7 @@
     null
    ],
    "working": "not given",
-   "set": "new"
+   "set": "fourth"
   },
   {
    "id": "hidden_file",
@@ -669,6 +669,184 @@
     "337"
    ],
    "working": "355 - 18",
+   "set": "fourth"
+  },
+  {
+   "id": "water_bill",
+   "question": "How much is Claire's water bill for March?",
+   "docs": [
+    {
+     "name": "Tariff",
+     "text": "The first 5 cubic metres cost 340 RWF each. Each cubic metre above that costs 720 RWF.\nEvery bill also has a fixed charge of 1,000 RWF."
+    },
+    {
+     "name": "Meter",
+     "text": "Claire's meter read 412 at the start of March and 424 at the end.\nHer neighbour's meter read 200 and 231."
+    }
+   ],
+   "expect": [
+    "7740"
+   ],
+   "working": "12 m3: 5 x 340 + 7 x 720 + 1,000 = 1,700 + 5,040 + 1,000",
+   "set": "new"
+  },
+  {
+   "id": "buy_dollars_back",
+   "question": "How many RWF does a customer receive for 300 US dollars?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "US dollar: we buy at 1,395 RWF and sell at 1,450 RWF.\nPound: we buy at 1,760 RWF and sell at 1,840 RWF."
+    },
+    {
+     "name": "Notice",
+     "text": "A fee of 2,000 RWF is taken from every exchange."
+    }
+   ],
+   "expect": [
+    "416500"
+   ],
+   "working": "the shop buys: 300 x 1,395 - 2,000",
+   "set": "new"
+  },
+  {
+   "id": "mixed_tax",
+   "question": "What does the whole invoice come to, tax included?",
+   "docs": [
+    {
+     "name": "Invoice",
+     "text": "Rice: 30 bags at 22 USD each, no tax.\nSoap: 50 boxes at 12 USD each, 16 percent tax."
+    }
+   ],
+   "expect": [
+    "1356"
+   ],
+   "working": "660 + 600 x 1.16 = 660 + 696",
+   "set": "new"
+  },
+  {
+   "id": "trucks",
+   "question": "How many trips must the truck make?",
+   "docs": [
+    {
+     "name": "Load",
+     "text": "We have 86 pallets to move from the port to the store."
+    },
+    {
+     "name": "Truck",
+     "text": "The truck carries 12 pallets on each trip. A smaller van carries 5."
+    }
+   ],
+   "expect": [
+    "8"
+   ],
+   "working": "86 / 12 = 7.17, so 8",
+   "set": "new"
+  },
+  {
+   "id": "net_growth",
+   "question": "By what percent did sales grow from 2024 to 2025?",
+   "docs": [
+    {
+     "name": "Sales",
+     "text": "Sales were 640,000 USD in 2024 and 736,000 USD in 2025.\nCosts were 500,000 USD in 2024 and 610,000 USD in 2025."
+    }
+   ],
+   "expect": [
+    "15"
+   ],
+   "working": "96,000 / 640,000",
+   "set": "new"
+  },
+  {
+   "id": "deposit_back",
+   "question": "How much of the deposit does the tenant get back?",
+   "docs": [
+    {
+     "name": "Lease",
+     "text": "The deposit is two months' rent. Rent is 180,000 RWF a month.\nCleaning of 25,000 RWF is always taken from the deposit."
+    },
+    {
+     "name": "Letter",
+     "text": "The tenant left with one unpaid water bill of 14,500 RWF, which the landlord may take from the deposit.\nThe keys were returned on time."
+    }
+   ],
+   "expect": [
+    "320500"
+   ],
+   "working": "360,000 - 25,000 - 14,500",
+   "set": "new"
+  },
+  {
+   "id": "late_who",
+   "question": "Who decides when a delivery is refused?",
+   "docs": [
+    {
+     "name": "Rules",
+     "text": "The driver reports a refused delivery the same day.\nThe warehouse manager decides what happens to refused goods. The accountant is told afterwards."
+    }
+   ],
+   "expect": [
+    "warehouse manager"
+   ],
+   "working": "second line",
+   "set": "new"
+  },
+  {
+   "id": "no_warranty",
+   "question": "How many months is the pump under warranty?",
+   "docs": [
+    {
+     "name": "Pump",
+     "text": "The pump costs 450 USD and weighs 18 kg. Spare parts are kept for 10 years.\nThe warranty is written on the card in the box."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "the card is not among the documents",
+   "set": "new"
+  },
+  {
+   "id": "french_salary",
+   "question": "Combien l'entreprise paie-t-elle en tout pour les heures supplémentaires de mars ?",
+   "docs": [
+    {
+     "name": "Règles",
+     "text": "Une heure normale est payée 2 500 RWF. Une heure supplémentaire est payée 50 pour cent de plus."
+    },
+    {
+     "name": "Mars",
+     "text": "Aline a fait 6 heures supplémentaires et Jean en a fait 4.\nJean a aussi pris un jour de congé."
+    }
+   ],
+   "expect": [
+    "37500"
+   ],
+   "working": "10 x 2,500 x 1.5",
+   "set": "new"
+  },
+  {
+   "id": "cheapest_offer",
+   "question": "How much cheaper is the cheapest offer than the dearest one, delivery included?",
+   "docs": [
+    {
+     "name": "Offer A",
+     "text": "Desks: 20 at 95 USD each. Delivery is free."
+    },
+    {
+     "name": "Offer B",
+     "text": "Desks: 20 at 88 USD each. Delivery costs 90 USD."
+    },
+    {
+     "name": "Offer C",
+     "text": "Desks: 20 at 92 USD each. Delivery costs 100 USD."
+    }
+   ],
+   "expect": [
+    "90"
+   ],
+   "working": "A 1,900; B 1,850; C 1,940; 1,940 - 1,850",
    "set": "new"
   }
  ]

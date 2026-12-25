@@ -186,9 +186,14 @@ function riUnit(job: RiJob, r: Record<string, unknown>): string {
 }
 /** At least unit_tries of the agreeing tries name it and none names another; a doubt shows no unit. */
 function riAgreedUnit(tries: readonly RiTry[]): string { const named = tries.map((t) => t.unit).filter((u): u is string => !!u); return named.length >= RD.unit_tries && new Set(named).size === 1 ? named[0]! : ""; }
+/** A sum that multiplies by a figure read as a percent and has no 100 anywhere: 18 percent taken as 18 times. */
+function riBarePercent(job: RiJob, s: string): boolean {
+  const names = [...s.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]?.name.toLowerCase() ?? "");
+  return s.includes("*") && !/(?<![A-Z0-9.])100(?![0-9.])/.test(s) && names.some((n) => RD.percent_words.some((w) => n.includes(w)));
+}
 function riTrySum(job: RiJob, r: Record<string, unknown>): RiTry {
   const s = typeof r.sum === "string" ? r.sum.trim() : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
-  const v = riWorkOut(s, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => riNumbersIn(t, job.decimal)));
+  const v = riBarePercent(job, s) ? null : riWorkOut(s, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => riNumbersIn(t, job.decimal)));
   return v ? { key: `${v.n}/${v.d}`, sum: s, unit: riUnit(job, r) } : { key: "bad" };
 }
 function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
@@ -204,10 +209,10 @@ const riWeight = (i: number): number => (i < RD.quick ? 1 : RD.careful_counts);
 function riCount(a: RiAsk): Map<string, number> { const c = new Map<string, number>(); a.tries.forEach((t, i) => { if (t.key !== "bad") c.set(t.key, (c.get(t.key) ?? 0) + riWeight(i)); }); return c; }
 const riBest = (c: Map<string, number>): string | null => { let b: string | null = null; for (const [k, n] of c) if (b === null || n > c.get(b)!) b = k; return b; };
 function riSettle(a: RiAsk): void {
-  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, slow = a.tries.slice(RD.quick).some((t) => t.key === b);
+  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, both = [a.tries.slice(0, RD.quick), a.tries.slice(RD.quick)].every((p) => p.some((t) => t.key === b)), hopeless = n >= RD.quick && a.tries.slice(0, RD.quick).every((t) => t.key === "bad");
   let every = 0, left = 0; for (let i = 0; i < RD.quick + RD.careful; i++) { if (i < n) every += riWeight(i); else left += riWeight(i); }
-  if (slow && 2 * top - every >= RD.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
-  else if (!left || (2 * top - every + left < RD.lead && 2 * left - (every + left) < RD.lead)) { a.outcome = "unsure"; a.why = "tries_differ"; }
+  if (both && 2 * top - every >= RD.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
+  else if (hopeless || !left || (2 * top - every + left < RD.lead && 2 * left - (every + left) < RD.lead)) { a.outcome = "unsure"; a.why = "tries_differ"; }
 }
 export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
   const want = riAskModel(job); if (!want) return job; job.calls++; job.ms += ms; const r = riJson(reply);

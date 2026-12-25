@@ -432,12 +432,19 @@ def _agreed_unit(tries):
     return named[0] if len(named) >= D["unit_tries"] and len(set(named)) == 1 else ""
 
 
+def _bare_percent(job, s):
+    """A sum that multiplies by a figure read as a percent and has no 100 anywhere: 18 percent taken as 18 times."""
+    used = {int(x) for x in re.findall(r"F([0-9]+)", s)}
+    names = [job["facts"][i - 1]["name"].lower() for i in used if 0 < i <= len(job["facts"])]
+    return "*" in s and not re.search(r"(?<![A-Z0-9.])100(?![0-9.])", s) and any(w in n for n in names for w in D["percent_words"])
+
+
 def _try_sum(job, r):
     known = {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}
     s = r.get("sum") if isinstance(r.get("sum"), str) else ""
     if not s.strip():
         return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
-    v = work_out(s, known, _standing(job))
+    v = None if _bare_percent(job, s) else work_out(s, known, _standing(job))
     return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip(), "unit": _unit(job, r)} if v is not None else {"key": "bad"}
 
 
@@ -470,20 +477,21 @@ def _score(a):
 
 
 def _settle(a):
-    """Answered once one result outweighs all the others by lead and a careful try is behind it; unsure once that can no longer happen. Quick
-    tries alone never decide: on a real model they misread a question in the same way and then agree on the mistake."""
+    """Answered once one result outweighs all the others by lead and both a quick and a careful try are behind it; unsure once that can no longer happen. Quick
+    tries alone never decide: on a real model they misread a question in the same way and then agree on the mistake; nor does the second model alone."""
     count, every = _score(a)
     n = len(a["tries"])
     best = max(count, key=lambda k: count[k]) if count else None
     top = count[best] if best is not None else 0
-    slow = any(t["key"] == best for t in a["tries"][D["quick"]:])
+    both = all(any(t["key"] == best for t in part) for part in (a["tries"][:D["quick"]], a["tries"][D["quick"]:]))
+    hopeless = n >= D["quick"] and all(t["key"] == "bad" for t in a["tries"][:D["quick"]])
     left_weight = sum(1 if i < D["quick"] else D["careful_counts"] for i in range(n, D["quick"] + D["careful"]))
-    if slow and 2 * top - every >= D["lead"]:
+    if both and 2 * top - every >= D["lead"]:
         if best == "missing":
             a.update(outcome="not_in_documents", why="missing")
         else:
             a.update(outcome="answered", why=None)
-    elif not left_weight or 2 * top - every + left_weight < D["lead"] and left_weight * 2 - (every + left_weight) < D["lead"]:
+    elif hopeless or not left_weight or 2 * top - every + left_weight < D["lead"] and left_weight * 2 - (every + left_weight) < D["lead"]:
         a.update(outcome="unsure", why="tries_differ")
 
 

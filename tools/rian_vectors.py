@@ -33,6 +33,9 @@ JOBS = [
     ("What is the margin?", DOCS, "business_computer", None, [PLAN1, READ, M, M, 'Notes {not json}: {"a":1}\n1. Sales count.\n{"why":"{x}","sum":"(F1 - F2) / F1 * 100"} done']),
     *(("What is the margin in % and days?", DOCS, "business_computer", None, [PLAN1, READ] + [json.dumps({"sum": "F1 - F2", "unit": u}) for u in us])
       for us in (("RWF", "RWF", "RWF"), ("RWF", "", "%"), ("RWF", "", "FRw"), ("RW", "WF", "ay"), ("%", "%", "%"), ("RWF", 7, " RWF "), ("60 days", "day", "days"), ("written  notice", "written notice", None))),
+    *(("What do 40 books and 10 lamps cost with tax?", [{"name": "Order", "text": "Lamps cost 180 USD in all and carry 18 percent tax."}], "business_computer", None,
+       [PLAN1, '{"facts":[{"name":"lamps","value":"180","passage":1},{"name":"Tax, 18 PERCENT","value":"18","passage":1}]}'] + [json.dumps({"sum": s, "unit": "USD"}) for s in ss])
+      for ss in (("F1 + F1 * F2",) * 5, ("F1 + F1 * F2", "F1 * (100 + F2) / 100", "F1 * (1 + F2 / 100)", "F1 + F1 * F2 / 100"), ("F2", "F2", "F2"), ("F1", "F1 * 2", "F1 / 2", "F1 / 2", "F1 / 2"))),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
 

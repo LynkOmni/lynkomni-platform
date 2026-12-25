@@ -3,6 +3,19 @@ address). It only ever calls this computer itself, so no document leaves it; no 
 import json, urllib.request
 
 
+class Pair:
+    """Two models of different makers on this computer: the first plans, reads and makes the quick tries, the second the careful ones."""
+    def __init__(self, first, second):
+        self.first, self.second = first, second
+
+    @property
+    def tokens(self):
+        return {k: self.first.tokens[k] + self.second.tokens[k] for k in self.first.tokens}
+
+    def __call__(self, prompt):
+        return (self.second if prompt.get("careful") else self.first)(prompt)
+
+
 class LocalModel:
     retention = "zero"
 

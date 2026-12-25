@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Tries LynkRian Crux on a real open model running on this computer, with the hard questions of tools/assist/crux_tasks.v1.json, and
 writes a report. A plain ask of the same model (no checks) runs beside it, to show what Crux adds.
-  python3 tools/assist/crux_try.py PORT MODEL REPORT.json [SET]"""
+  python3 tools/assist/crux_try.py PORT MODEL REPORT.json [SET] [SECOND_PORT]   (SECOND_PORT: another maker's model, for the careful tries)"""
 import json, os, sys, time
 from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 from core import rian as R  # noqa: E402
-from services.rian_runner import LocalModel  # noqa: E402
+from services.rian_runner import LocalModel, Pair  # noqa: E402
 
 
 def same(want, got):
@@ -51,12 +51,14 @@ def plain_right(task, text):
     return ("not in" in text.lower()) if task["expect"] == [None] else v is not None and same(figures[0], v)
 
 
-def main(port, name, path, only=None):
+def main(port, name, path, only=None, second=None):
     with open(os.path.join(ROOT, "tools", "assist", "crux_tasks.v1.json"), encoding="utf-8") as f:
         tasks = [t for t in json.load(f)["tasks"] if only in (None, t["set"])]
     rows = []
     for t in tasks:
-        model = LocalModel(int(port))
+        model = first = LocalModel(int(port))
+        if second:
+            model = Pair(first, LocalModel(int(second)))
         job = R.start(t["question"], t["docs"], "free_test_machine", decimal=t.get("decimal", "."), testing=True)
         t0 = time.time()
         R.run(job, model)
@@ -69,7 +71,7 @@ def main(port, name, path, only=None):
         for a in ans["asks"]:
             a.pop("exact", None)
         secs, tok = round(time.time() - t0), dict(model.tokens)
-        p = plain(model, t)
+        p = plain(first, t)
         rows.append({"id": t["id"], "verdict": verdict, "seconds": secs, "tokens": tok, "answer": ans, "facts": job["facts"], "plain": p, "plain_right": plain_right(t, p), "tries": [[x["key"] for x in a["tries"]] for a in job["asks"]]})
         print(t["id"], verdict, secs, "s", tok, "| plain:", plain_right(t, p), p[:100].replace("\n", " "), flush=True)
         for a in ans["asks"]:
@@ -85,6 +87,6 @@ def main(port, name, path, only=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (4, 5):
+    if len(sys.argv) not in (4, 5, 6):
         sys.exit(__doc__)
     main(*sys.argv[1:])

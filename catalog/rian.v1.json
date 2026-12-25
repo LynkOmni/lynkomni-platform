@@ -1,7 +1,7 @@
 {
  "version": 1,
  "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Crux: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or advert.",
- "rule": "The model never gives a figure or a quote on its own word. It points at figures and writes the sum; LynkOmni checks that each figure stands in the document and works the sum out exactly. Two quick tries and at least one careful try, in which the model first goes through the passages sentence by sentence, must agree; quick tries alone never decide. What does not agree, or is not in the documents, is said to be unsure. A unit beside a number (RWF, days) is shown only when it stands word for word in the documents or the question and at least unit_tries of the agreeing tries name it and none names another. Crux never acts, sends, pays or approves anything.",
+ "rule": "The model never gives a figure or a quote on its own word. It points at figures and writes the sum; LynkOmni checks that each figure stands in the document and works the sum out exactly. Two quick tries and at least one careful try, in which the model first goes through the passages sentence by sentence, must agree; neither kind decides alone. Where the computer has room, the careful tries are made by a second open model from another maker, because one model misreads a question the same way each time. A percent figure multiplied without a 100 in the sum is refused. What does not agree, or is not in the documents, is said to be unsure. A unit beside a number (RWF, days) is shown only when it stands word for word in the documents or the question and at least unit_tries of the agreeing tries name it and none names another. Crux never acts, sends, pays or approves anything.",
  "members": {
   "zap": {"runs_on": ["device", "business_computer", "organisation_server"]},
   "flex": {"runs_on": ["device"]},
@@ -30,6 +30,7 @@
   "sum_chars": 300,
   "unit_chars": 20,
   "unit_tries": 2,
+  "percent_words": ["%", "percent", "per cent", "pour cent", "por ciento", "por cento", "per cento", "prozent"],
   "constants": [0, 1, 2, 3, 4, 7, 12, 30, 52, 60, 100, 360, 365, 1000],
   "places_shown": 2,
   "states": ["reading", "working", "done", "stopped"],
@@ -67,6 +68,16 @@
    "disk_gb": 6,
    "state": "to_test",
    "note": "For an ordinary computer, and the one tried on the free test machine."
+  },
+  {
+   "id": "ministral-3-8b",
+   "for": "crux_careful",
+   "licence": "apache-2.0",
+   "repo": "mistralai/Ministral-3-8B-Instruct-2512",
+   "memory_gb": 8,
+   "disk_gb": 6,
+   "state": "to_test",
+   "note": "Makes the careful tries beside qwen3.5-9b: another maker, so it does not share its misreadings."
   }
  ],
  "prompts": {
