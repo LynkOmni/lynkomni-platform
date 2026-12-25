@@ -19,12 +19,12 @@ import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface CwCtx { t: Tf; icon: (id: string) => string; money: (minor: number) => string; today: string; lang: () => string; inbox: () => LiveInbox; now: () => number; business: () => string; /** the business's own currency */ currency: () => string }
-export const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look", "cht_side", "cht_paths", "cht_news", "cht_day"] as const;
+export const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look", "cht_side", "cht_paths", "cht_news", "cht_day", "cht_ask", "cht_basket", "cht_offline", "cht_branches"] as const;
 export const cwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CW_PLACE: Record<RePlace, string> = { window: "cw_at_window", receipt: "of_doc_receipt", parcel: "cw_at_parcel", menu: "cw_at_menu", vehicle: "ex_f_vehicle", website: "cw_at_website", stand: "cw_at_stand" };
 const CW_ABOUT: Record<ShAbout, string> = { order: "bu_k_order", booking: "cw_ab_booking", trip: "cw_ab_trip", repair: "fa_mk_repair", school_trip: "cw_ab_school_trip", bill: "bu_f_bill" };
 /** Why something was not done, in its own words; everything else cannot be done now. */
-const CW_WHY: Record<string, string> = { plan: "cw_why_plan", empty: "sd_why_empty", money: "cw_why_money", full: "cw_why_full", reserved: "cw_why_reserved", copies: "cw_why_copies", colour: "cw_why_colour", ended: "cw_why_ended", your_turn_done: "cw_why_turn", number: "cw_why_number", terms: "cw_why_number", own: "so_why_own", unreached: "cw_why_next", missing: "cw_why_next", no_person: "cw_why_person", try_first: "cw_why_try", choice: "cw_why_choice", person: "cw_first_rule", };
+const CW_WHY: Record<string, string> = { plan: "cw_why_plan", empty: "sd_why_empty", money: "cw_why_money", full: "cw_why_full", reserved: "cw_why_reserved", copies: "cw_why_copies", colour: "cw_why_colour", ended: "cw_why_ended", your_turn_done: "cw_why_turn", number: "cw_why_number", terms: "cw_why_number", own: "so_why_own", unreached: "cw_why_next", missing: "cw_why_next", no_person: "cw_why_person", try_first: "cw_why_try", choice: "cw_why_choice", person: "cw_first_rule", short: "cw_why_short", exists: "cw_why_care", hours: "cw_why_hours" };
 /** The sample customer beside the business in the deals and shared chats (sample names, never translated). */
 const CW_CUSTOMER = "Aline";
 
@@ -47,7 +47,7 @@ export class CwView {
   protected none(): string { return `<p class="note">${cwEsc(this.t("sd_none"))}</p>`; }
   protected top(page: string): string { const n = this.note; return `<h1>${cwEsc(this.t(`of_page_${page}`))}</h1>${n ? noticeHtml(this.t, n.ok ? { level: "success", text: n.text } : { level: "error", text: n.text, how: this.t("dp_fix") }) : ""}<p class="note">${cwEsc(this.t(`cw_rule_${page.slice(4)}`))}</p>`; }
   protected said(r: { ok: boolean; why?: string; like?: string }, word: string): boolean { this.note = r.ok ? { ok: true, text: this.t(word) } : { ok: false, text: this.t(CW_WHY[r.why ?? ""] ?? "sd_why_state", { name: r.like ?? "" }) }; return r.ok; }
-  private amount(key: string): number { const v = (this.f[key] ?? "").trim().replace(",", "."); return /^\d{1,9}(\.\d{1,2})?$/.test(v) ? Number(v.replace(/^(\d+)(?:\.(\d*))?$/, (_m, w: string, d = "") => `${w}${String(d).padEnd(2, "0")}`)) : -1; }
+  protected amount(key: string): number { const v = (this.f[key] ?? "").trim().replace(",", "."); return /^\d{1,9}(\.\d{1,2})?$/.test(v) ? Number(v.replace(/^(\d+)(?:\.(\d*))?$/, (_m, w: string, d = "") => `${w}${String(d).padEnd(2, "0")}`)) : -1; }
 
   // ---- pages ---------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {

@@ -917,6 +917,10 @@
     "cht_paths",
     "cht_news",
     "cht_day",
+    "cht_ask",
+    "cht_basket",
+    "cht_offline",
+    "cht_branches",
     "cht_safe",
     "cht_levels"
    ],

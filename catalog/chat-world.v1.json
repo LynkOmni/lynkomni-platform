@@ -701,7 +701,7 @@
    "n": 11,
    "name": "One basket, two hands",
    "group": "deal",
-   "state": "engine",
+   "state": "screen",
    "where": "chatdeal.ts basket"
   },
   {
@@ -729,7 +729,7 @@
    "n": 15,
    "name": "Ask several shops at once",
    "group": "deal",
-   "state": "engine",
+   "state": "screen",
    "where": "chatdeal.ts ask, offer, choose"
   },
   {
@@ -743,21 +743,21 @@
    "n": 17,
    "name": "Order again",
    "group": "deal",
-   "state": "engine",
+   "state": "screen",
    "where": "chatdeal.ts again"
   },
   {
    "n": 18,
    "name": "Returns, repairs and guarantees",
    "group": "deal",
-   "state": "engine",
+   "state": "screen",
    "where": "chatdeal.ts aftercare"
   },
   {
    "n": 19,
    "name": "Remind me",
    "group": "deal",
-   "state": "engine",
+   "state": "screen",
    "where": "chatdeal.ts remind"
   },
   {
@@ -890,7 +890,7 @@
    "n": 38,
    "name": "Answer offline",
    "group": "reach",
-   "state": "engine",
+   "state": "screen",
    "where": "chatreach.ts OfflineDesk"
   },
   {
@@ -953,7 +953,7 @@
    "n": 47,
    "name": "Branches and brands",
    "group": "team",
-   "state": "engine",
+   "state": "screen",
    "where": "chatteam.ts branchFor, totals"
   },
   {
