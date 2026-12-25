@@ -116,7 +116,7 @@
 .dg th { overflow-wrap: normal; word-break: normal; hyphens: manual; vertical-align: bottom; }   /* a column name never splits inside a word */
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
-.dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 9em; }
+.dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 10em; }
 /* A grid with five or more columns needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
 @container (max-width: 760px) {
   .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
@@ -245,3 +245,4 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .dp-tick { display: flex; gap: 10px; align-items: center; min-height: 44px; min-inline-size: 0; } .dp-tick input { inline-size: 20px; block-size: 20px; min-height: 0; flex: none; margin: 0; } .dp-tick code { overflow-wrap: anywhere; }
 .dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
+.hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */

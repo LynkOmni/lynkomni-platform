@@ -1181,10 +1181,8 @@
    "from": "lynkgate",
    "to": "lynkcctv",
    "what": "A lane reads plates with LynkCCTV's reader at no extra charge; no plate in any event",
-   "events": [],
-   "planned_events": [
-    "GatePassageRecorded"
-   ],
+   "events": ["GatePassageRecorded"],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9"
   },

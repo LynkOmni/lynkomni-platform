@@ -185,9 +185,11 @@ class HealthScreens(unittest.TestCase):
         w, pg = words("health-ward"), self.page("health-ward")
         screen = lambda: pg.inner_text("#screen")
         self.sign(pg, "nia", "1357")
-        self.assertIn(w["wd_calling"], screen())                                   # danger calls on every page
-        pg.locator('#screen [data-act^="looked:"]').first.click()
-        self.assertNotIn(w["wd_calling"], screen())
+        self.assertIn("1B Jean needs someone now", screen()); self.assertNotIn(app["fd_error"], screen())   # a patient is never an app error (owner, 24 December 2026)
+        card = pg.locator("#screen .al-card"); self.assertEqual(card.count(), 1)     # it calls on every page
+        card.locator('[data-act^="al:going:"]').click(); self.assertIn(al["al_going"].replace("{name}", "Nia"), screen())
+        card.locator('[data-act^="al:done:"]').click(); pg.fill('#screen [data-field="al_text"]', "Oxygen given, doctor told"); card.locator('[data-act^="al:save:"]').click()
+        self.assertEqual(card.count(), 0)
         self.tap(pg, "view:round")
         self.assertIn("Omar", pg.locator("#screen .jb").first.inner_text())        # late ones first
         pg.locator("#screen .jb", has_text="Alma").click()

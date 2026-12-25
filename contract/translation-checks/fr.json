@@ -416,9 +416,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "8ddb8e3b70fc17e45d3f5f2bdd01ef83acde27e5fdfba97079071dcf725f5320",
-   "retranslated": 2,
-   "texts": 235
+   "fingerprint": "decf6492391a24aa1b560b622edfacea82f9568c8e42e3457aed980fc665cd81",
+   "retranslated": 63,
+   "texts": 298
   },
   "permissions": {
    "checks": [
@@ -556,9 +556,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "63acaf3dd647ffc65b159737f75a71956b1fb3834e7a1edd2ed9e6de0974dec0",
-   "retranslated": 8,
-   "texts": 1543
+   "fingerprint": "be274087c87ea173f3bc7020abf3dfadaeeabb3226b84b4fd19386f26fc91cef",
+   "retranslated": 28,
+   "texts": 1571
   },
   "status-page": {
    "checks": [

@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; master blueprint 117.16 and points 51, 68 and 99 of LynkCheck)",
+ "rule": "Three ways to show that LynkCheck is fair. A fairness file each quarter compares groups by country, language and way of doing a check, never by anything a person did not say, and only a reviewer from outside answers for what stands out. A regulator's view is read only, for one country, approved by two people, and ends by itself; it holds codes, never a name, a number or a document. The yearly report is approved by two people, public, and never changed afterwards: a correction is a new edition with its reason. A number from 1 to 4 is never shown. All numbers are working values.",
+ "roles": {
+  "see": ["check_lead", "fairness_reviewer", "legal_reviewer", "owner"],
+  "answer": ["fairness_reviewer"],
+  "mend": ["check_lead", "owner"],
+  "grant": ["legal_reviewer", "owner"],
+  "report": ["check_lead", "legal_reviewer", "owner"]
+ },
+ "by": ["country", "language", "way"],
+ "ways": ["basic", "desk", "phone"],
+ "fairness": {"min": 100, "min_asked": 20, "ratio_bp": 8000, "changed_times": 2},
+ "answers": ["explained", "mend"],
+ "regulator": {"max_days": 30, "topics": ["result", "result_sensitive", "connected", "fake", "not_me", "issuer"]},
+ "report": {"hide_below": 5, "approvals": 2, "groups": ["people", "businesses", "documents", "tickets", "results", "devices", "things"]}
+}

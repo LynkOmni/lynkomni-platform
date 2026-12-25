@@ -3681,6 +3681,120 @@
    ],
    "build_section": "7B",
    "note": "an aircraft or a vessel has not arrived by the deadline of its plan; never says where it is, and never that LynkOmni has called anybody"
+  },
+  {
+   "id": "picture_may_show",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni looked: the picture shows. Sent only when its owner was waiting (asked for a check, a scan held it, or another look)."
+  },
+  {
+   "id": "picture_hidden",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the picture may not show, with the reason in words and how to ask once for another look (catalog/look-review.v1.json again_days)."
+  },
+  {
+   "id": "name_not_used",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the display name may not stay, with the reason, what shows meanwhile, and how to choose another or ask once for another look."
+  },
+  {
+   "id": "name_may_stay",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "Another person looked again and the display name may stay after all."
+  },
+  {
+   "id": "legal_request_told",
+   "area": "account",
+   "trigger": "legal.told",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A court, the police or another authority asked for data about this person: who asked, what, and what was given or refused. Sent at once, or on the day a ban on telling ends (catalog/legal-desk.v1.json)."
+  },
+  {
+   "id": "legal_name_asked",
+   "area": "account",
+   "trigger": "legal.name_asked",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "Staff ask to see the legal name for one case. Nothing is seen unless the person says yes in their account; a yes lasts one day and can be taken back."
   }
  ],
  "system": {

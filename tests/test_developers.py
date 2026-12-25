@@ -49,7 +49,7 @@ class Rules(unittest.TestCase):
 
 class FrontDoor(unittest.TestCase):
     def setUp(self):
-        self.p = Platform(); self.d = self.p.developers; self.dev, self.shop = "dev-1", "shop-1"
+        self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.dev, self.shop = "dev-1", "shop-1"
         self.p.account.ways.step_up_valid = lambda token, action, now=None, person=None: (token, action, person) == ("fresh", "developer_key_new", "dev-1")
         self.p.billing.set_plan(self.dev, "lynkdev", "starter"); self.made = []
         self.d.route(SALES, lambda b, m, path, body: {"business": b, "sales": 3})
@@ -88,8 +88,8 @@ class FrontDoor(unittest.TestCase):
         self.assertEqual(self.code(go(100, None)), "repeat_key_needed")
         a, b = go(100, "one"), go(100, "one"); self.assertEqual((a["body"], b["body"], self.made), ({"made": 1}, {"made": 1}, [100])); self.assertEqual(b["headers"]["Idempotent-Replayed"], "true")
         self.assertEqual(self.code(go(200, "one")), "repeat_key_changed"); self.assertEqual(self.d.usage(self.dev, "2027-01")["days"], {"2027-01-15": 1})
-        def broken(b, m, path, body): raise RuntimeError("inside detail 4711")
-        self.d.route(INVW, broken); r = go(300, "two"); self.assertEqual(self.code(r), "our_side"); self.assertNotIn("4711", json.dumps(r))
+        def broken(b, m, path, body): raise RuntimeError("inside detail zebra-secret")
+        self.d.route(INVW, broken); r = go(300, "two"); self.assertEqual(self.code(r), "our_side"); self.assertNotIn("zebra-secret", json.dumps(r))
         self.d.route(INVW, lambda b, m, path, body: self.made.append(body["total"]) or {"made": len(self.made)})
         self.assertEqual(go(300, "two")["body"], {"made": 2}); self.assertEqual(self.made, [100, 300])     # after our fault the same key may try again
 
@@ -132,7 +132,7 @@ class FrontDoor(unittest.TestCase):
         k = self.live(); self.call(k); self.call(k); h = self.d.health(self.app, self.dev, now=T + 1)
         self.assertEqual((h["calls"], h["errors"], h["why"][0]["code"], h["why"][0]["times"]), (2, 2, "no_consent", 2)); self.assertIn("approve", h["why"][0]["fix"])
         for code in D.REG["errors"]: self.assertTrue(D.ApiError(code).fix, code)
-        self.d.allow(self.shop, self.app, [INV], "owner", now=T); self.assertEqual(self.code(self.call(k, INV)), "coming_soon"); self.assertEqual(self.d.usage(self.dev, "2027-01")["days"], {})
+        self.d.routes.pop(INV); self.d.allow(self.shop, self.app, [INV], "owner", now=T); self.assertEqual(self.code(self.call(k, INV)), "coming_soon"); self.assertEqual(self.d.usage(self.dev, "2027-01")["days"], {})
 
 
 class Webhooks(unittest.TestCase):

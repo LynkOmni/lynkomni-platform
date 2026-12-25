@@ -7502,6 +7502,30 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/developers/api/{api}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/api",
+    "/developers/api/{api}"
+   ],
+   "up": "/developers/api",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/developers/docs/{page}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/docs",
+    "/developers/docs/{page}"
+   ],
+   "up": "/developers/docs",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/industries",
    "trail": [
     "/",
@@ -7991,6 +8015,17 @@
     "/check/coverage"
    ],
    "up": "/check",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/map/coverage",
+   "trail": [
+    "/",
+    "/map",
+    "/map/coverage"
+   ],
+   "up": "/map",
    "siblings": []
   },
   {
@@ -16981,6 +17016,33 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/external/business/orders",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/orders"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/motion/sea/bridge",
    "trail": [
     "/",
@@ -17700,33 +17762,6 @@
     "/health/ward/patient",
     "/health/ward/round",
     "/health/ward/dose"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/external/business/orders",
-   "trail": [
-    "/external",
-    "/external/business",
-    "/external/business/orders"
-   ],
-   "up": "/external/business",
-   "siblings": [
-    "/external/business/money",
-    "/external/business/pay-links",
-    "/external/business/recovery",
-    "/external/business/automations",
-    "/external/business/plans",
-    "/external/business/team",
-    "/external/business/settings",
-    "/external/business/emulators",
-    "/external/business/calendar",
-    "/external/business/contacts",
-    "/external/business/recycle-bin",
-    "/external/business/audit",
-    "/external/business/team-inbox",
-    "/external/business/urgent-messages",
-    "/external/business/message-results"
    ]
   },
   {

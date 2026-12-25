@@ -1231,6 +1231,10 @@
    "side": "internal"
   },
   {
+   "address": "/external/business/orders",
+   "side": "external"
+  },
+  {
    "address": "/motion/sea/bridge",
    "side": "internal"
   },
@@ -1345,10 +1349,6 @@
   {
    "address": "/health/ward/shift",
    "side": "internal"
-  },
-  {
-   "address": "/external/business/orders",
-   "side": "external"
   },
   {
    "address": "/",
@@ -2661,6 +2661,10 @@
    "kind": "workspace_only"
   },
   {
+   "path": "/external/business/orders",
+   "kind": "storefront_only"
+  },
+  {
    "path": "/motion/sea/bridge",
    "kind": "workspace_only"
   },
@@ -2775,10 +2779,6 @@
   {
    "path": "/health/ward/shift",
    "kind": "workspace_only"
-  },
-  {
-   "path": "/external/business/orders",
-   "kind": "storefront_only"
   }
  ],
  "twins": [

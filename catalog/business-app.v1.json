@@ -1406,10 +1406,17 @@
     "dev_keys",
     "dev_requests",
     "dev_try",
+    "dev_agents",
+    "dev_rules",
+    "dev_file",
     "dev_places",
     "dev_record",
     "dev_notices",
     "dev_usage",
+    "hub_show",
+    "hub_find",
+    "dev_docs",
+    "hub_mine",
     "dev_connected"
    ],
    "path": "/developers"

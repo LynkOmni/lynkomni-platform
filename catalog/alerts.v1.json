@@ -278,7 +278,8 @@
    "private": true,
    "shown_in": [
     "sentry-control-room",
-    "guard-patrol-phone"
+    "guard-patrol-phone",
+    "motion-tracker-phone"
    ],
    "section": "7B",
    "session": "M4"
@@ -690,6 +691,18 @@
    "private": true,
    "shown_in": [
     "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "parcel_held",
+   "service": "lynktrace",
+   "what": "A parcel is held and must not leave",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "trace-rider-phone"
    ],
    "section": "7B",
    "session": "M4"

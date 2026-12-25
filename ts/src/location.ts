@@ -164,7 +164,7 @@ export function locZoneProblems(z: LocZone): string[] {
 }
 
 function inPolygon(p: LocPlace, pts: readonly LocPlace[]): boolean {
-  const rel = pts.map((q) => [q[0] - p[0], locLonDiff(p[1], q[1])] as const);
+  const first = pts[0]![1], here = locLonDiff(first, p[1]), rel = pts.map((q) => [q[0] - p[0], locLonDiff(first, q[1]) - here] as const);     // from the first corner: the other side of the world is never inside
   let inside = false, edge = false;
   rel.forEach(([y1, x1], i) => {
     const [y2, x2] = rel[(i + 1) % rel.length]!;

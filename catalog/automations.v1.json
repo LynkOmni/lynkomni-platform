@@ -1426,7 +1426,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/dev_rules.py"
   },
   {
    "id": "key-rotation-reminder",
@@ -1494,7 +1495,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/partner_watch.py PartnerWatch.daily"
   },
   {
    "id": "scorecard-compute",
@@ -1510,7 +1512,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/partner_watch.py PartnerWatch.hourly"
   },
   {
    "id": "partner-failover",
@@ -1528,7 +1531,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/partner_watch.py PartnerWatch.answer"
   },
   {
    "id": "dunning",
