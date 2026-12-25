@@ -84,9 +84,9 @@ class World(unittest.TestCase):
         self.click(ad, 4); self.w["google"].spend(1_000, 5); self.x.look(i)
         spent = self.x.report("una", i)["platforms"]["lynkomni"]["spent"]; self.assertGreater(spent, 0)
         self.assertTrue(self.x.rest(i, "sold_out")); self.assertFalse(self.x.rest(i, "sold_out")); self.assertFalse(self.s.serves(cid, T0))
-        self.assertEqual([c["limit"] for c in self.w["google"].camps.values()], [1_000]); self.assertEqual(self.x.camps[i]["why_rest"], "sold_out")
+        self.assertEqual([c["limit"] for c in self.w["google"].camps.values()], [1_000]); self.assertEqual(self.x.camps[i]["why"], ["sold_out"])
         self.assertIsNone(self.x.day(i))                                              # nothing moves while it rests
-        self.assertTrue(self.x.rest(i, "", False)); self.assertTrue(self.s.serves(cid, T0)); self.assertEqual([c["limit"] for c in self.w["google"].camps.values()], [15_000])
+        self.assertTrue(self.x.rest(i, "sold_out", False)); self.assertTrue(self.s.serves(cid, T0)); self.assertEqual([c["limit"] for c in self.w["google"].camps.values()], [15_000])
         self.assertEqual(self.s.desk.ads[ad]["total"], 15_000); self.assertLessEqual(self.most(i), 30_000)
 
     def test_stopping_ends_it_everywhere(self):

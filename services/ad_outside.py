@@ -14,18 +14,19 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders = {}, {}, {}
+        self.orgs, self.camps, self.orders, self.leads, self.waits = {}, {}, {}, {}, {}
 
     def _log(self, what, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
         o = self.p.ad_sales.desk.teams.get(who)
         if not o or o == "staff": raise PermissionError("not_yours")
         return o
-    def _row(self, org): return self.orgs.setdefault(org, {"plan": "free", "country": "RW", "accounts": {}, "limit": None})
+    def _row(self, org): return self.orgs.setdefault(org, {"plan": "free", "country": "RW", "accounts": {}, "limit": None, "shop": org, "clients": {}, "frozen": False})
 
-    def business(self, org, plan="free", country="RW", limit=None):
-        """The business's plan, country and its own ceiling for all campaigns together (US cents; only its owner raises it)."""
-        self._row(org).update(plan=plan, country=country, limit=limit)
+    def business(self, org, plan="free", country="RW", limit=None, shop=None):
+        """The business's plan, country and its own ceiling for all campaigns together (US cents; only its owner raises it).
+        shop: its merchant account in LynkOmni, whose stock, queue, books and orders the links read; a business without one uses LynkAds alone."""
+        self._row(org).update(plan=plan, country=country, limit=limit, shop=shop or org)
 
     def live(self, country):
         """The platforms open in this country now."""
@@ -39,7 +40,7 @@ class AdOutside:
         try: r = self.world[k].join(who, account_ref)
         except AdPlatformDown: return "down"
         if not r["ok"]: return "refused"
-        o["accounts"][k] = {"ref": account_ref, "currency": r["currency"], "rate": r["per_cent"]}
+        o["accounts"][k] = {"ref": account_ref, "currency": r["currency"], "rate": r["per_cent"], "until": r.get("until")}
         self._log("adplatform.connected", platform=k); return ""
 
     def leave(self, who, k):
@@ -64,6 +65,7 @@ class AdOutside:
             self.world.setdefault("lynkomni", LynkOmniPlaces(self.p.ad_sales)); inside = {"name": name, **inside}
         good = [f for f in formats if f not in left and (F.FORMAT[f]["platform"] != "lynkomni" or (inside and f in LynkOmniPlaces.STREAM))]
         if not good: return None, left
+        if o["frozen"]: raise PermissionError("frozen")
         if total <= 0: raise ValueError("budget")
         if o["limit"] is not None and sum(self._most(c) for c in self.camps.values() if c["org"] == org) + total > o["limit"]: raise ValueError("ceiling")
         n = F.limit(o["plan"], "running")
@@ -75,7 +77,7 @@ class AdOutside:
         if groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
         else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
         i = uuid7()
-        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": who, "why_rest": ""}
+        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": who, "why": [], "anyway": [], "watch": {}, "days": {}, "notes": []}
         self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.turn(i); return i, left
 
@@ -139,19 +141,62 @@ class AdOutside:
         for k, ref in c["refs"].items():
             try: a = self.world[K.platform_of(k)].look(ref)
             except AdPlatformDown: c["seen"].setdefault(k, {})["late"] = True; continue
+            was = c["seen"].get(k, {})
+            if a["results"] < was.get("results", 0) or a["claimed"] < was.get("claimed", 0): c["notes"].append({"what": "corrected", "platform": k, "from": [was["results"], was["claimed"]], "to": [a["results"], a["claimed"]]})
             c["seen"][k] = {**a, "late": False}; r.spent(k, self._cents(c, k, a["spent"]))
             if a["state"] in ("blocked", "refused") and r.p[k]["state"] not in ("failed", "stopped"): c["keys"].pop(k, None); r.lose(k, a["why"]); self._log("adreach.lost", campaign=i, platform=k, why=a["why"])
             elif r.p[k]["asked"] is None and a["limit"] != self._units(c, k, r.p[k]["has"]) and a["state"] != "blocked": c["diff"][k] = {"agreed": self._units(c, k, r.p[k]["has"]), "there": a["limit"]}
 
     def rest(self, i, why, on=True):
-        """Rest while sold out or too busy, and wake after; the owner sees why."""
+        """Rest for a reason (sold out, too busy, a wrong price), and wake once no reason is left; the owner sees each one."""
         c = self.camps[i]
-        if c["over"] or c["reach"].stopping or (c["reach"].kept is not None) == on: return False
-        c["reach"].rest(on); c["why_rest"] = why if on else ""; self._log("adreach.resting" if on else "adreach.awake", campaign=i, why=why); self.turn(i); return True
+        if c["over"] or c["reach"].stopping or (why in c["why"]) == on or (on and why in c["anyway"]): return False
+        c["why"] = c["why"] + [why] if on else [w for w in c["why"] if w != why]
+        c["reach"].rest(bool(c["why"])); self._log("adreach.resting" if on else "adreach.awake", campaign=i, why=why); self.turn(i); return True
 
-    def day(self, i):
+    def run_anyway(self, who, i, why):
+        """The person's undo: this reason no longer rests this campaign. A freeze for safety is lifted only by thaw()."""
+        c = self._mine(who, i)
+        if why == "security": return "security"
+        if why not in c["why"]: return "nothing"
+        c["anyway"].append(why); self.rest(i, why, False); return ""
+
+    def watch(self, who, i, **what):
+        """What this campaign follows in the business: listing (LynkMarket and LynkStock), price (the one its words name), page (checked by its
+        address), queue {place, section, most} in minutes, rights (the last day its photo, song or creator may be used), loss (cents without an order)."""
+        c = self._mine(who, i)
+        if set(what) - {"listing", "price", "page", "queue", "rights", "loss"}: raise ValueError("watch")
+        c["watch"].update(what)
+
+    def freeze(self, org, why="security"):
+        """A strange sign-in with a new card and a big budget: everything of this business rests until its owner has proved who they are."""
+        self._row(org)["frozen"] = True; self._log("adreach.frozen", why=why)
+        return [i for i, c in self.camps.items() if c["org"] == org and self.rest(i, why)]
+
+    def thaw(self, who, step_up, now=None):
+        """step_up: the pass of the step-up card (unlock everything), checked by identity for this very person; without it nothing is lifted."""
+        org = self._org(who)
+        if not self.p.account.ways.step_up_valid(step_up, "unlock_everything", now=now, person=who): return "step_up"
+        self._row(org)["frozen"] = False
+        for i, c in self.camps.items():
+            if c["org"] == org: self.rest(i, "security", False)
+        return ""
+
+    def lead(self, org, lead_id, code, name=None, phone=None, email=None, agreed=False):
+        """A contact form of a platform. It is kept only with the person's own yes, in LynkCRM and its vault; the log holds its number and the advert."""
+        if not agreed or lead_id in self.leads: return False
+        self.leads[lead_id] = {"org": org, "code": code, "name": name, "phone": phone, "email": email, "record": None}
+        self.p.flow.on_event(self._row(org)["shop"], {"id": f"lead:{lead_id}", "type": "AdLeadReceived", "payload": {"lead": lead_id}}); return True
+
+    def from_advert(self, org, order_id, code):
+        """The page hands over the advert's code with the order; it counts only when LynkOmni's own books say the order is paid."""
+        self.waits[order_id] = (org, code)
+
+    def day(self, i, day=None):
         """Once a day: look, move a little from the dearest to the cheapest result, and ask."""
         self.look(i); c = self.camps[i]
+        x = [sum(r["spent"] for r in c["reach"].p.values()), sum(v.get("results", 0) for v in c["seen"].values())]
+        if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
         m = c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m
@@ -190,7 +235,10 @@ class AdOutside:
         self.orders.setdefault(org, {})[order_id] = {"id": order_id, "code": code, "state": state}
 
     def truth(self, who, i):
-        c, org = self._mine(who, i), self._org(who)
+        self._mine(who, i); return self.truth_of(i)
+
+    def truth_of(self, i):
+        c = self.camps[i]; org = c["org"]
         rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values()]
         return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
 
