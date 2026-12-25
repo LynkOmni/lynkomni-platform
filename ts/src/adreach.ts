@@ -23,8 +23,8 @@ export const adAbroad = (cents: number, rate: readonly [number, number]): number
 
 /** Limits asked of and confirmed by each platform; an unanswered question counts at its highest. */
 export class AdReach {
-  readonly p: Record<string, AdReachRow> = {}; stopping = false; kept: Record<string, number> | null = null;
-  constructor(readonly total: number, wanted: Record<string, number>) {
+  readonly p: Record<string, AdReachRow> = {}; stopping = false; kept: Record<string, number> | null = null; goal: number | null = null;
+  constructor(public total: number, wanted: Record<string, number>) {
     let sum = 0; for (const [k, n] of Object.entries(wanted)) { this.p[k] = { want: n, has: 0, asked: null, spent: 0, state: "queued", why: "" }; sum += n; }
     if (sum > total) throw new Error("over the budget");
   }
@@ -51,8 +51,18 @@ export class AdReach {
     const n = x.asked; x.asked = null;
     if (ok) { x.has = n; x.state = this.stopping && !n ? "stopped" : "confirmed"; x.why = ""; }
     else if (x.has === 0 && x.state === "sent") { x.state = "failed"; x.why = why; this.share(k); } else x.why = why;
-    return "";
+    this.settle(); return "";
   }
+  /** A new budget for the whole campaign: more counts at once, less only as the platforms confirm lower limits (goal is where total goes). */
+  resize(total: number): string {
+    if (this.stopping) return "stopping";
+    const rows = Object.entries(this.p), live = rows.filter(([, x]) => x.state !== "failed" && x.state !== "stopped"), rest = total - rows.reduce((s, [k, x]) => s + (x.state !== "failed" && x.state !== "stopped" ? x.spent : this.held(k)), 0);
+    if (rest < 0 || total <= 0 || !live.length) return "spent";
+    const now = this.kept ?? Object.fromEntries(rows.map(([k, x]) => [k, x.want]));
+    for (const [k, n] of Object.entries(adSplit(rest, Object.fromEntries(live.map(([q, x]) => [q, Math.max(1, now[q]! - x.spent)]))))) { if (this.kept) this.kept[k] = this.p[k]!.spent + n; else this.p[k]!.want = this.p[k]!.spent + n; }
+    this.goal = total; this.settle(); return "";
+  }
+  private settle(): void { if (this.goal === null) return; this.total = Math.max(this.goal, Object.keys(this.p).reduce((s, k) => s + this.held(k), 0)); if (this.total === this.goal) this.goal = null; }
   spent(k: string, cents: number): void { const x = this.p[k]!; x.spent = Math.max(x.spent, cents); }
   lose(k: string, why: string): void { const x = this.p[k]!; x.has = Math.max(x.has, x.asked ?? 0); x.state = "failed"; x.why = why; x.asked = null; this.share(k); }
   back(k: string): void { const x = this.p[k]!; if (x.state === "failed") { x.state = x.has ? "confirmed" : "queued"; x.why = ""; x.want = x.has; } }

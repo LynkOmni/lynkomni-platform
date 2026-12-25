@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
+import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
 import { adInboxOrder } from "../src/adinboxview.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
@@ -23,7 +24,7 @@ test("one budget over many platforms agrees with the Python reference", () => {
   const v = load("ad-reach");
   for (const r of v.runs) {
     const q = new AdReach(r.total, adSplit(r.total, r.weights));
-    for (const s of r.steps) { const res = (q as any)[s.do](...s.a); if (s.res !== null || s.do === "move") assert.deepEqual(res ?? null, s.res, s.do); assert.deepEqual(q.p, s.p, s.do); }
+    for (const s of r.steps) { const res = (q as any)[s.do](...s.a); if (s.res !== null || s.do === "move") assert.deepEqual(res ?? null, s.res, s.do); assert.deepEqual(q.p, s.p, s.do); assert.equal(q.total, s.total, s.do); }
   }
   for (const c of v.truth) assert.deepEqual(adTruth(c.o, c.c), c.out);
   for (const [c, x, out] of v.abroad) assert.equal(adAbroad(c, x), out);
@@ -50,4 +51,9 @@ test("tests of two adverts and guesses agree with the Python reference", () => {
 
 test("the inbox puts first what needs a person, as the Python reference does", () => {
   for (const [rows, ids] of load("ad-inbox")) assert.deepEqual(adInboxOrder(rows).map((m) => m.id), ids);
+});
+
+test("roles, the second person and own rules agree with the Python reference", () => {
+  const v = load("ad-control"); for (const [r, a, out] of v.may) assert.equal(adMay(r, a), out, `${r} ${a}`); for (const [r, m, l, out] of v.needs) assert.equal(adNeeds(r, m, l), out);
+  for (const [r, d, a, t, out] of v.rules) assert.equal(adRuleHits(r, d, a, t), out); for (const [[a, b, c], out] of v.lowered) assert.equal(adLowered(a, b, c), out);
 });

@@ -7,6 +7,7 @@ from contract.tools.validate_contract import uuid7
 from core import ad_campaign as K, ad_formats as F, ad_learn as L, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
+from services.ad_control import AdControl
 from services.ad_inbox import AdInbox
 from services.ad_lists import AdLists
 from services.control import COMPANY
@@ -16,9 +17,9 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists = AdInbox(self), AdLists(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self)
 
-    def _log(self, what, **more): self.p.c.store.append(COMPANY, "server", what, more)
+    def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
         o = self.p.ad_sales.desk.teams.get(who)
         if not o or o == "staff": raise PermissionError("not_yours")

@@ -50,3 +50,5 @@
 .ad-days { flex: none; display: flex; align-items: end; gap: 3px; block-size: 90px; padding-block: 6px; border-block-end: 1px solid var(--border-strong); } .ad-days span { flex: 1 1 0; background: var(--brand-primary); }
 .sv-rows.ad-manage + .sv-btns { margin-block-start: 8px; }
 .ad-table { container-type: inline-size; } @container (max-width: 480px) { .ad-table .of-table { font-size: 13px; } .ad-table .of-table th, .ad-table .of-table td { padding: 7px 4px; } .ad-table .of-table th { overflow-wrap: anywhere; hyphens: auto; min-inline-size: 0; } }
+.ad-rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 4px 14px; align-items: end; } .ad-role { flex: 0 1 220px; min-inline-size: 0; }
+.ad-budget .sv-btns { margin-block: 8px 12px; }

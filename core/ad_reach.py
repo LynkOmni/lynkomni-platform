@@ -24,7 +24,7 @@ def abroad(cents, rate):
 class Reach:
     """Limits asked of and confirmed by each platform. An unanswered question counts at its highest: that is what keeps the promise."""
     def __init__(s, total, wanted):
-        s.total, s.p, s.stopping, s.kept = total, {}, False, None
+        s.total, s.p, s.stopping, s.kept, s.goal = total, {}, False, None, None
         for k, n in wanted.items(): s.p[k] = {"want": n, "has": 0, "asked": None, "spent": 0, "state": "queued", "why": ""}
         if sum(wanted.values()) > total: raise ValueError("over the budget")
 
@@ -59,7 +59,24 @@ class Reach:
         if ok: x["has"], x["state"], x["why"] = n, "stopped" if s.stopping and not n else "confirmed", ""
         elif x["has"] == 0 and x["state"] == "sent": x["state"], x["why"] = "failed", why; s._share(k)
         else: x["why"] = why
-        return ""
+        s._settle(); return ""
+
+    def resize(s, total):
+        """A new budget for the whole campaign: "" or "spent" when more than that is gone already. More counts at once; less counts only as the
+        platforms confirm lower limits, so what the page calls the most it can cost is true at every moment (total; goal is where it goes)."""
+        if s.stopping: return "stopping"
+        live = [k for k, x in s.p.items() if x["state"] not in ("failed", "stopped")]; rest = total - sum(s.p[k]["spent"] if k in live else s.held(k) for k in s.p)
+        if rest < 0 or total <= 0 or not live: return "spent"
+        now = s.kept if s.kept is not None else {k: x["want"] for k, x in s.p.items()}
+        for k, n in split(rest, {k: max(1, now[k] - s.p[k]["spent"]) for k in live}).items():
+            if s.kept is None: s.p[k]["want"] = s.p[k]["spent"] + n
+            else: s.kept[k] = s.p[k]["spent"] + n
+        s.goal = total; s._settle(); return ""
+
+    def _settle(s):
+        if s.goal is not None:
+            s.total = max(s.goal, sum(s.held(k) for k in s.p))
+            if s.total == s.goal: s.goal = None
 
     def spent(s, k, cents):
         """A platform's own total so far; it only ever grows here."""

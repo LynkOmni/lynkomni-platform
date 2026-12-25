@@ -1,0 +1,140 @@
+"""Changes to running adverts in the cloud (LynkAds; build section 12), on core/ad_control.py: every change goes through here with the person's
+role, waits for a second person where the business wants that, is kept with who and when, and can be undone. The business's own rules run each
+day through LynkFlow (ads-own-rules) and only tell, lower or pause."""
+import time
+
+from core import ad_control as C, ad_formats as F
+from core.ad_campaign import C as CAMP
+
+
+class AdControl:
+    def __init__(self, outside): self.x, self.roles, self.lines, self.asks, self.past, self.rules, self.n = outside, {}, {}, {}, [], {}, 0
+
+    def role(self, who):
+        """The first person of a business is its owner; anybody added later only looks until the owner gives them a role."""
+        t = self.x.p.ad_sales.desk.teams
+        return self.roles.get(who) or ("owner" if who == next((p for p, o in t.items() if o == t.get(who)), None) else "reader")
+    def _may(self, who, act):
+        r = C.may(self.role(who), act)
+        if r == "no": raise PermissionError("role")
+        return r
+
+    def give(self, who, person, role):
+        """The owner gives a role; the last owner stays one."""
+        org = self.x._org(who); self._may(who, "settings")
+        if role not in C.C["roles"] or self.x._org(person) != org: raise ValueError("role")
+        team = [p for p, o in self.x.p.ad_sales.desk.teams.items() if o == org]
+        if role != "owner" and self.role(person) == "owner" and sum(self.role(p) == "owner" for p in team) == 1: return "last_owner"
+        n = F.limit(self.x._row(org)["plan"], "team")
+        if 0 <= n < len(team): return "plan"
+        self._keep(org, who, "role", "", self.role(person), role, person=person); self.roles[person] = role; return ""
+
+    def _keep(self, org, who, what, camp, was, now, at=None, **more):
+        self.n += 1; self.past.append({"n": self.n, "org": org, "who": who, "at": time.time() if at is None else at, "what": what, "campaign": camp, "was": was, "now": now, "undone": False, **more})
+        self.x._log("adcontrol.changed", n=self.n, who=who, what=what, campaign=camp, was=was if isinstance(was, (int, bool)) else None, now=now if isinstance(now, (int, bool)) else None); return self.n
+
+    def history(self, who, i=None):
+        """Newest first; every change of this business, or of one campaign."""
+        org = self.x._org(who); return [dict(h) for h in reversed(self.past) if h["org"] == org and i in (None, h["campaign"])]
+
+    # ---- a second person
+    def second(self, who, line):
+        """From how much more (cents) a second person must say yes; None for never. Making it looser needs a second person itself, when there is one."""
+        org = self.x._org(who); self._may(who, "settings"); was = self.lines.get(org)
+        if line is not None and line < 0: raise ValueError("line")
+        if was is not None and (line is None or line > was) and self._others(org, who): return self._ask(org, who, "line", "", was, line)
+        self._keep(org, who, "line", "", was, line); self.lines[org] = line; return ""
+
+    def _others(self, org, who): return [p for p, o in self.x.p.ad_sales.desk.teams.items() if o == org and C.may_decide(self.role(p), who, p)]
+    def _ask(self, org, who, what, camp, was, now, run=None):
+        self.n += 1; self.asks[self.n] = {"n": self.n, "org": org, "who": who, "what": what, "campaign": camp, "was": was, "now": now, "at": time.time(), "run": run}
+        self.x._log("adcontrol.asked", n=self.n, who=who, what=what, campaign=camp); return "asked"
+
+    def open(self, who, now=None):
+        org, now = self.x._org(who), time.time() if now is None else now
+        for k in [k for k, a in self.asks.items() if now - a["at"] > C.C["asks_days"] * 86400]: del self.asks[k]
+        return [{k: v for k, v in a.items() if k != "run"} for a in self.asks.values() if a["org"] == org]
+
+    def decide(self, who, n, yes, now=None):
+        """The second person's word. Returns "" when done, "own" for the asker, "gone" when it is over or something changed since."""
+        org = self.x._org(who); self.open(who, now); a = self.asks.get(n)
+        if not a or a["org"] != org: return "gone"
+        if not C.may_decide(self.role(who), a["who"], who): return "own" if who == a["who"] else "role"
+        del self.asks[n]; self.x._log("adcontrol.decided", n=n, who=who, yes=yes)
+        if not yes: return ""
+        if a["what"] == "line": self._keep(org, a["who"], "line", "", a["was"], a["now"], second=who); self.lines[org] = a["now"]; return ""
+        if a["what"] == "budget": return self._budget(a["who"], a["campaign"], a["now"], who) if self._goal(a["campaign"]) == a["was"] else "gone"
+        i, left = a["run"](); self._keep(org, a["who"], "start", i or "", 0, a["now"], second=who); return "" if i else "gone"
+
+    # ---- changes
+    def start(self, who, total, run):
+        """run(): starts the campaign and returns (id, ...). Runs now, or waits for the second person ("asked")."""
+        org = self.x._org(who); self._may(who, "start")
+        if C.needs(self.role(who), total, self.lines.get(org)): return self._ask(org, who, "start", "", 0, total, run), None
+        r = run()
+        if r[0]: self._keep(org, who, "start", r[0], 0, total)
+        return "", r
+
+    def _goal(self, i): r = self.x.camps[i]["reach"]; return r.goal if r.goal is not None else r.total
+    def _budget(self, who, i, total, second=None):
+        c, was = self.x.camps[i], self._goal(i); o = self.x._row(c["org"])
+        if c["over"]: return "over"
+        if o["limit"] is not None and total > was and sum(self.x._most(k) for k in self.x.camps.values() if k["org"] == c["org"]) + total - was > o["limit"]: return "ceiling"
+        r = c["reach"].resize(total)
+        if r: return r
+        self._keep(c["org"], who, "budget", i, was, total, **({"second": second} if second else {})); self.x.turn(i); return ""
+
+    def budget(self, who, i, total):
+        c = self.x._mine(who, i); self._may(who, "budget"); was = self._goal(i)
+        if total < CAMP["least"] or total == was: return "least" if total < CAMP["least"] else "same"
+        if C.needs(self.role(who), total - was, self.lines.get(c["org"])): return self._ask(c["org"], who, "budget", i, was, total)
+        return self._budget(who, i, total)
+
+    def pause(self, who, i, on=True):
+        self.x._mine(who, i); self._may(who, "pause" if on else "resume")
+        if not self.x.pause(who, i, on): return "same"
+        self._keep(self.x.camps[i]["org"], who, "pause", i, not on, on); return ""
+
+    def stop(self, who, i):
+        self.x._mine(who, i); self._may(who, "stop"); self._keep(self.x.camps[i]["org"], who, "stop", i, False, True); return self.x.stop(who, i)
+
+    def undo(self, who, n):
+        """Back to what it was, as a change of its own; a stop cannot be undone, and neither can something changed again since."""
+        org = self.x._org(who); h = next((h for h in self.past if h["n"] == n and h["org"] == org), None)
+        if not h or h["undone"]: return "gone"
+        if h["what"] not in ("budget", "pause"): return "never"
+        i = h["campaign"]; now = self._goal(i) if h["what"] == "budget" else "paused" in self.x.camps[i]["why"]
+        if now != h["now"]: return "changed"
+        r = self.budget(who, i, h["was"]) if h["what"] == "budget" else self.pause(who, i, h["was"])
+        if r in ("", "asked"): h["undone"] = True
+        return r
+
+    # ---- the business's own rules
+    def rule(self, who, r, campaign=None):
+        """A new rule for one campaign or all of them; returns (number, what is wrong)."""
+        org = self.x._org(who); self._may(who, "rule"); bad = C.rule_wrong(r)
+        if self.x._row(org)["plan"] == "free": bad = ["plan"]
+        elif sum(v["org"] == org for v in self.rules.values()) >= C.C["rules"]: bad.append("many")
+        if campaign: self.x._mine(who, campaign)
+        if bad: return None, bad
+        self.n += 1; n = self.n; self.rules[n] = {"n": n, "org": org, "campaign": campaign, "last": {}, **{k: r[k] for k in ("if", "over", "days", "then")}}; self._keep(org, who, "rule", campaign or "", 0, n); return n, []
+
+    def drop(self, who, n):
+        self._may(who, "rule")
+        if n not in self.rules or self.rules[n]["org"] != self.x._org(who): raise PermissionError("not_yours")
+        self._keep(self.rules[n]["org"], who, "rule", self.rules[n]["campaign"] or "", n, 0); del self.rules[n]
+
+    def run(self, shop, today, at=None):
+        """Once a day. A rule speaks at most once for the days it looked at."""
+        out = []
+        for r in self.rules.values():
+            if self.x._row(r["org"])["shop"] != shop: continue
+            for i, c in self.x.camps.items():
+                if c["org"] != r["org"] or c["over"] or c["reach"].stopping or r["campaign"] not in (None, i) or not c["by_day"]: continue
+                if today - r["last"].get(i, -99) < r["days"] or c["why"] or not C.hits(r, c["by_day"], min(c["by_day"]), today): continue
+                r["last"][i] = today; did, was = r["then"], self._goal(i); spent = sum(x["spent"] for x in c["reach"].p.values())
+                new = C.lowered(was, spent, CAMP["least"]) if did == "lower" else None
+                if new is not None and not c["reach"].resize(new): self._keep(c["org"], f"rule:{r['n']}", "budget", i, was, new, at); self.x.turn(i)
+                elif did != "tell": did = "pause"; self.x.rest(i, "paused"); self._keep(c["org"], f"rule:{r['n']}", "pause", i, False, True, at)
+                out.append({"rule": r["n"], "campaign": i, "did": did})
+        return out

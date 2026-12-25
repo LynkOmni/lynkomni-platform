@@ -5,7 +5,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -37,7 +37,7 @@ def reach(seed):
     r = random.Random(seed); ks = r.sample(["meta", "google", "tiktok", "lynkomni", "x"], r.randrange(2, 6)); total = r.choice([1, 999, 100_000, 10_000_000_01])
     w = {k: r.randrange(1, 9) for k in ks}; q, steps = Q.Reach(total, Q.split(total, w)), []
     for n in range(60):
-        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
+        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest", "resize", "resize"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
         if do == "ask": res = q.ask()
         elif do == "answer": a = [k, r.random() < 0.85, "" if r.random() < 0.5 else "words"]; res = q.answer(*a)
         elif do == "spent": a = [k, min(q.p[k]["has"], q.p[k]["spent"] + r.randrange(max(1, q.p[k]["has"] // 6 + 1)))]; q.spent(*a)
@@ -47,8 +47,9 @@ def reach(seed):
             a = [k, "down"]; q.lose(*a)
         elif do == "back": a = [k]; q.back(*a)
         elif do == "rest": a = [r.random() < 0.5]; q.rest(*a)
+        elif do == "resize": a = [r.choice([q.total // 2, q.total * 2, q.total * 3 // 4 + 1])]; res = q.resize(*a)
         else: q.stop()
-        steps.append({"do": do, "a": a, "res": res, "p": copy.deepcopy(q.p)})
+        steps.append({"do": do, "a": a, "res": res, "p": copy.deepcopy(q.p), "total": q.total})
     return {"total": total, "weights": w, "steps": steps}
 
 
@@ -126,12 +127,28 @@ def talks():
     return out
 
 
+def control():
+    r, out = random.Random(8), {"may": [], "needs": [], "rules": [], "lowered": []}
+    for role in (*O.C["roles"], "x"):
+        for act in ("pause", "stop", "draft", "start", "budget", "resume", "undo", "rule", "settings"): out["may"].append([role, act, O.may(role, act)])
+        for more in (-5, 0, 100, 101): out["needs"] += [[role, more, line, O.needs(role, more, line)] for line in (None, 0, 100)]
+    for _ in range(200):
+        days, now = {}, {}
+        for d in range(100, 112):
+            if r.random() < 0.8:
+                for k in ("meta", "x"): s, n = now.get(k, [0, 0]); now[k] = [s + r.randrange(500), n + (r.random() < 0.3)]
+                days[d] = copy.deepcopy(now)
+        rule = {"if": r.choice(O.C["if"]), "over": r.choice([1, 300, 700, 1500]), "days": r.randrange(1, 9), "then": "tell"}; t = r.randrange(100, 114); out["rules"].append([rule, days, 100, t, O.hits(rule, days, 100, t)])
+        a = [r.randrange(100, 9999), r.randrange(100, 9999), 100]; out["lowered"].append([a, O.lowered(*a)])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
-    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists"))
+    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":
