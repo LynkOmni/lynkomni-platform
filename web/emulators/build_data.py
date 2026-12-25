@@ -219,8 +219,9 @@ def betting_words(emulator, words):
     board = set(re.findall(r'"(bf_[a-z_]+)"', src[src.index("export function bfBoardHtml"):])) | {"bf_home", "bf_draw", "bf_away"}
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f: whole = "BetSelfView" in f.read()
     if not whole: return board
+    if emulator == "shop-page": return {k for k in words if k.startswith(("bf_shop_", "bf_a_", "bf_typed", "bf_help")) or k in ("bf_licence", "bf_ahead", "bf_age", "bf_check", "bf_prepare", "bf_needs_net", "bf_coming")}
     own = ("bf_keep", "bf_tell", "bf_paper", "bf_none", "bf_drop", "bf_until", "bf_limit", "bf_break", "bf_stop_betting", "bf_sure", "bf_operator_keeps", "bf_mine")
-    return {k for k in words if k.startswith("bf_") and k not in ("bf_starts", "bf_results", "bf_odds_move", "bf_board_offline") and not (emulator != "account-site" and k in own)}
+    return {k for k in words if k.startswith("bf_") and k not in ("bf_starts", "bf_results", "bf_odds_move", "bf_board_offline") and not (emulator != "account-site" and k in own) and not k.startswith("bf_shop_") and k not in ("bf_licence", "bf_ahead")}
 
 
 def checkout_words(emulator, texts):

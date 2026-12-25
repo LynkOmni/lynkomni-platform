@@ -3,6 +3,7 @@
  *  the licensed operator decides every bet, result and amount. No credit, no offers, nothing about betting before staff checked the age, and
  *  nothing is prepared without internet. Money is whole minor units. It brings in no other service. Every name starts with "bf". */
 import { esc } from "./emulator.js";
+import { noticeHtml } from "./errorbox.js";
 import { BETTING } from "./betting.generated.js";
 import { BET_SCALE, betLines, betOddsText, betPossibleWin, betTotalOdds } from "./betting.js";
 
@@ -73,7 +74,9 @@ export class BetSelfView {
     return `<button type="button" class="${o.main ? this.d.classes.primary : this.d.classes.secondary}" data-act="${this.d.prefix}${act}"${o.on === undefined ? "" : ` aria-pressed="${o.on}"`}${o.off ? ` disabled data-why="${esc(o.off)}"` : ""}>${o.sub ? `<span class="bf-two"><span>${esc(label)}</span><b dir="ltr">${esc(o.sub)}</b></span>` : `<span>${esc(label)}</span>`}</button>`;
   }
   private note(text: string, icon = "ui-info"): string { return `<p class="bf-note"><span class="ic" aria-hidden="true">${this.d.icon(icon)}</span><span>${esc(text)}</span></p>`; }
-  private oops(): string { return this.bad ? `<p class="bf-bad" role="alert"><span class="ic" aria-hidden="true">${this.d.icon("ui-warning")}</span><span>${esc(this.d.t(this.bad))}</span></p>` : ""; }
+  private oops(): string {
+    const b = this.bad; return !b ? "" : noticeHtml(this.d.t, b === "bf_slip_empty" || b === "bf_started" ? { level: "info", text: this.d.t(b) } : { level: "error", text: this.d.t(b), field: "bfCode", how: this.d.t(b === "bf_needs_net" ? "fd_go_online" : "fd_type_again") });
+  }
   html(): string {
     const { t } = this.d; if (!this.d.ready()) return `<div class="bf">${this.note(t("bf_coming"))}</div>`;
     if (!this.own && this.k.pause) return `<div class="bf bf-mid"><h3>${esc(t("bf_remind_head", { n: this.k.minutes }))}</h3><p>${esc(t("bf_remind"))}</p>${this.help()}<div class="bf-row">${this.btn("stop", t("bf_stop"), { main: true })}${this.btn("goon", t("bf_go_on"))}</div></div>`;
@@ -98,8 +101,16 @@ export class BetSelfView {
   /** What the slot prints on the kiosk: the code, the games and what to pay at the counter. */
   slip(): string[] | null { const c = this.k.code, { t } = this.d; return this.page === "code" && c && !this.own ? [`${c.code.slice(0, 4)} ${c.code.slice(4)}`, ...c.picks.map((p) => `${t("bf_game", { n: this.k.games.find((g) => g.id === p.game)!.n })}: ${t(`bf_${p.pick}`)}`), `${t("bf_due")}: ${this.d.money(c.due)}`, t("bf_not_yet"), t("bf_age", { age: this.k.adult }), `${t("bf_help")} ${t("bf_help_line")}`] : null; }
   private says(k: BfTicket): string { const { t } = this.d; return k.answer === "pay" ? `${t("bf_a_pay", { amount: this.d.money(k.amount) })} ${t("bf_a_where")}` : t(`bf_a_${k.answer}`); }
-  private typedHtml(act: string, word: string): string { const { t } = this.d; return `<label class="bf-field"><span>${esc(t("bf_typed"))}</span><input id="bfCode" data-in="${this.d.prefix}code" value="${esc(this.typed)}" placeholder="SAMPLEWIN1" autocomplete="off" autocapitalize="characters" dir="ltr" maxlength="24"></label>${this.oops()}${this.btn(act, word, { main: true, ...(this.d.online() ? {} : { off: t("bf_needs_net") }) })}`; }
+  private typedHtml(act: string, word: string): string { const { t } = this.d; return `<label class="bf-field" for="bfCode"><span>${esc(t("bf_typed"))}</span><input id="bfCode" data-in="${this.d.prefix}code" value="${esc(this.typed)}" placeholder="SAMPLEWIN1" autocomplete="off" autocapitalize="characters" dir="ltr" maxlength="24"></label>${this.oops()}${this.btn(act, word, { main: true, ...(this.d.online() ? {} : { off: t("bf_needs_net") }) })}`; }
   private checkHtml(): string { return `<h3>${esc(this.d.t("bf_check"))}</h3>${this.typedHtml("check", this.d.t("bf_check"))}${this.got ? `<div class="bf-game" role="status"><p dir="ltr">${esc(this.got.code)}</p><p><strong>${esc(this.says(this.got))}</strong></p></div>` : ""}`; }
+  /** The shop's public page (shop.lynkomni.com/(username)/betting): who it is, whom it serves, a ticket check and where to prepare a bet. It
+   *  shows no games, no odds and no offer. */
+  shopHtml(s: { name: string; handle: string; address: string; hours: string; phone: string; operators: { name: string; licence: string }[] }): string {
+    const { t } = this.d, line = (k: string, v: string): string => `<div><dt>${esc(t(k))}</dt><dd><bdi>${esc(v)}</bdi></dd></div>`;
+    return `<div class="bf"><header><h1><bdi>${esc(s.name)}</bdi></h1><p class="bf-small" dir="ltr">@${esc(s.handle)}</p></header>${this.d.ready() ? `<dl class="bf-sum">${line("bf_shop_where", s.address)}${line("bf_shop_hours", s.hours)}${line("bf_shop_desk", s.phone)}</dl>
+      <h3>${esc(t("bf_shop_operators"))}</h3><dl class="bf-sum">${s.operators.map((o) => `<div><dt>${esc(o.name)}</dt><dd>${esc(t("bf_licence", { number: o.licence }))}</dd></div>`).join("")}</dl>${this.checkHtml()}
+      <h3>${esc(t("bf_prepare"))}</h3><p>${esc(t("bf_ahead"))}</p><p dir="ltr"><strong>account.lynkomni.com/bets</strong></p>${this.note(t("bf_age", { age: this.k.adult }))}${this.help()}` : this.note(t("bf_coming"))}</div>`;
+  }
   private mineHtml(): string {
     const { t } = this.d, k = this.k; return `${k.kept.length ? k.kept.map((x) => `<div class="bf-game"><div class="bf-line"><strong dir="ltr">${esc(x.code)}</strong><span>${esc(t("bf_sample", { n: x.operator }))}</span></div><p><strong>${esc(this.says(x))}</strong></p><p class="bf-small">${esc(t("bf_until", { date: this.d.when(x.until) }))}</p><div class="bf-row">${this.btn(`drop:${x.code}`, t("bf_drop"))}</div></div>`).join("") : `<p>${esc(t("bf_none"))}</p>`}
       <h3>${esc(t("bf_keep"))}</h3>${this.typedHtml("keep", t("bf_keep"))}<label class="bf-tick"><input type="checkbox" data-in="${this.d.prefix}tell" ${k.tell ? "checked" : ""}> <span>${esc(t("bf_tell"))}</span></label>${this.note(t("bf_paper"))}`;

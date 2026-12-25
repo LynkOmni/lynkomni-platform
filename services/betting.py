@@ -28,6 +28,7 @@ class Betting:
         s.operators, s.shops, s.tills, s.bets, s.keys, s.tickets = {}, {}, {}, {}, {}, {}
         s.moves, s.referrals, s.disputes, s.statements, s.flags_said, s.scans = {}, {}, {}, [], set(), {}
         s.codes, s.kept, s.wants, s.heads, s.inspectors = {}, {}, set(), {}, {}
+        s.kiosks = {}
 
     @staticmethod
     def _signed(country):
@@ -293,6 +294,11 @@ class Betting:
         if not s.p.billing.entitlement(head, "lynkbet").get("head_office"): raise PermissionError("plan")
         s.heads[head] = tuple(shops)
 
+    def moved_in(s, head):
+        """The shops a network brought from its old system. Each still opens by itself, and only its operator approves it."""
+        from services.improvements import Table
+        return (Table(s.p.c.store.db, "movein_betting_shops").get(head) or {"items": []})["items"]
+
     def head_office(s, head, since, until, now=None):
         """A network's shops side by side: figures only, never a customer or a ticket."""
         return {m: s.report(m, since, until, now) for m in s.heads[head]}
@@ -318,6 +324,33 @@ class Betting:
         """Picks prepared at home. No account and no stake: it is only a list, and the odds of the moment apply at the counter."""
         if not 1 <= len(picks) <= 40: raise ValueError("picks")
         t = _now(now); code = "".join(secrets.choice("23456789ABCDEFGHJKMNPQRSTVWXYZ") for _ in range(8)); s.codes[_digest(code)] = {"picks": [{"game": p["game"], "pick": p["pick"]} for p in picks], "until": t + B.REG["booking_code"]["days"] * DAY}; return code
+
+    def kiosk_ask(s, m, now=None):
+        """A person starts at the shop's own betting kiosk: a number for ten minutes, never used by two people at once. Nothing about them is kept."""
+        t = _now(now); s.shops[m]; k = s.kiosks.setdefault(m, {})
+        for n in [n for n, x in k.items() if t >= x["until"]]: del k[n]
+        if len(k) >= 500: raise ValueError("busy")
+        while True:
+            n = str(100 + secrets.randbelow(900))
+            if n not in k: break
+        k[n] = {"until": t + 600, "open": False}; return n
+
+    def kiosk_open(s, m, number, staff, role, now=None):
+        """Staff checked the person's age at the counter. Only then the kiosk shows games; it asks again after the register's minutes."""
+        t = _now(now); x = s.kiosks.get(m, {}).get(str(number))
+        if role not in (*MANAGERS, "cashier"): raise PermissionError("role")
+        if not x or t >= x["until"]: raise ValueError("not_found")
+        x["open"], x["until"] = True, t + B.REG["kiosk_reminder_minutes"] * 60; return x["until"]
+
+    def kiosk_is_open(s, m, number, now=None):
+        x = s.kiosks.get(m, {}).get(str(number)); return bool(x and x["open"] and _now(now) < x["until"])
+
+    def shop_page(s, m):
+        """The shop's public page: only once an operator approved the shop where betting is allowed; who it serves, never a game, an odd or an offer."""
+        shop = s.shops[m]
+        if not s.ready(shop["country"]): return None
+        on = [s.operators[o] for o, v in shop["operators"].items() if v["status"] in ("approved", "paused")]
+        return {"operators": [{"name": o["name"], "licence": o["licence"]} for o in on]} if on else None
 
     def open_code(s, code, now=None):
         x = s.codes.get(_digest("".join(ch for ch in str(code).upper() if ch.isalnum())))

@@ -123,5 +123,11 @@
  "bf_starts": "Starts at",
  "bf_results": "Results",
  "bf_odds_move": "Odds can change. The odds on your ticket count.",
- "bf_board_offline": "No internet. The odds come back with the connection."
+ "bf_board_offline": "No internet. The odds come back with the connection.",
+ "bf_shop_where": "Address",
+ "bf_shop_hours": "Opening hours",
+ "bf_shop_desk": "Help desk",
+ "bf_shop_operators": "Licensed operators served",
+ "bf_licence": "Licence {number}",
+ "bf_ahead": "Choose your games in your own account. Then bring the code here and pay at the counter."
 }

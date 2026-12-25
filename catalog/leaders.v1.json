@@ -4138,16 +4138,16 @@
     {
      "id": "self_service",
      "leader": "Self-service terminals",
-     "lynkomni": "Not yet: the same flow on LynkKiosk with an age check by staff and a reminder every 30 minutes",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "The same slip on LynkKiosk, closed until staff checked the age, a printed code paid at the counter and a stop every 30 minutes",
+     "built": true,
+     "where": "ts/src/betself.ts, services/betting.py kiosk_ask, kiosk_open"
     },
     {
      "id": "boards",
      "leader": "Screens with odds and results",
-     "lynkomni": "Not yet: the operator's odds and results on LynkDScreen, inside the shop only",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "The operator's odds and results on LynkDScreen, inside the shop only, always with the age and help lines",
+     "built": true,
+     "where": "ts/src/betself.ts bfBoardHtml"
     },
     {
      "id": "operator_network",
