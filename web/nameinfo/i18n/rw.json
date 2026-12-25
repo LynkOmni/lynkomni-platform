@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "28d0de2da2a0f50fda00d712515dd50830ff646e132a9560ce7d46d0d0dea216",
  "texts": {
   "nma_academy": "Kora kandi wige amasomo, afite amasomo arambuye n'impamyabumenyi.",
   "nma_acc": "Gumana ibitabo, amafaranga wakoresheje na raporo bifite gahunda.",
@@ -40,6 +40,7 @@
   "nma_id": "Umwirondoro wawe muri LynkOmni, umwe kuri buri gikoresho.",
   "nma_inv": "Kora kandi wohereze inyemezabuguzi urebe igihe zishyuriwe.",
   "nma_jobs": "Tangaza akazi, shaka akazi kandi uhe abantu akazi.",
+  "nma_layout": "Tegura intebe, ameza, ibitanda, ibibanza na parikingi uko ubishaka.",
   "nma_letter": "Amakuru mashya ku bicuruzwa, inama n'amakuru ya LynkOmni kuri imeri, ari uko ubisabye gusa.",
   "nma_map": "Shaka ahantu, menya inzira kandi ushushanye uturere two kugezamo ibicuruzwa, no mu gihe nta interineti.",
   "nma_market": "Shaka kandi ugure kuri buri Storefront: amaduka, abacuruzi n'abatanga ibicuruzwa ahantu hamwe.",

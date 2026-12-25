@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "28d0de2da2a0f50fda00d712515dd50830ff646e132a9560ce7d46d0d0dea216",
  "texts": {
   "nma_academy": "Lag og ta kurs med leksjoner og kursbevis.",
   "nma_acc": "Hold regnskap, utgifter og rapporter i orden.",
@@ -40,6 +40,7 @@
   "nma_id": "Din egen identitet i LynkOmni, den samme på hver enhet.",
   "nma_inv": "Lag og send fakturaer og se når de blir betalt.",
   "nma_jobs": "Legg ut jobber, finn arbeid og ansett folk.",
+  "nma_layout": "Sett opp seter, bord, senger, boder og parkering slik du vil.",
   "nma_letter": "Produktnyheter, tips og nyheter fra LynkOmni på e-post, bare når du ber om det.",
   "nma_map": "Finn steder, få veibeskrivelse og tegn leveringsområder, også uten internett.",
   "nma_market": "Finn og kjøp fra hvert utstillingsvindu: butikker, selgere og leverandører på ett sted.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "28d0de2da2a0f50fda00d712515dd50830ff646e132a9560ce7d46d0d0dea216",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -40,6 +40,7 @@
   "nma_id": "Danh tính của bạn trong LynkOmni, giống nhau trên mọi thiết bị.",
   "nma_inv": "Tạo và gửi hóa đơn, xem khi nào được thanh toán.",
   "nma_jobs": "Đăng tin tuyển dụng, tìm việc và thuê người.",
+  "nma_layout": "Sắp xếp ghế, bàn, giường, quầy và bãi đỗ xe theo ý bạn.",
   "nma_letter": "Cập nhật sản phẩm, mẹo và tin tức LynkOmni qua email, chỉ khi bạn yêu cầu.",
   "nma_map": "Tìm địa điểm, xem đường đi và vẽ khu vực giao hàng, cả khi không có internet.",
   "nma_market": "Tìm và mua từ mọi Storefront: cửa hàng, người bán và nhà cung cấp ở cùng một nơi.",

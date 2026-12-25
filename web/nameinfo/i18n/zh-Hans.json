@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "28d0de2da2a0f50fda00d712515dd50830ff646e132a9560ce7d46d0d0dea216",
  "texts": {
   "nma_academy": "创建和学习课程，含课时和证书。",
   "nma_acc": "把账本、开支和报表整理得井井有条。",
@@ -40,6 +40,7 @@
   "nma_id": "你在 LynkOmni 中的身份，在每台设备上都一样。",
   "nma_inv": "创建并发送发票，查看何时已付款。",
   "nma_jobs": "发布职位、寻找工作、招聘人才。",
+  "nma_layout": "按您的想法布置座位、桌子、床位、摊位和停车位。",
   "nma_letter": "产品更新、实用技巧和 LynkOmni 新闻，通过邮件发送，仅在您订阅时。",
   "nma_map": "查找地点、获取路线并绘制配送区域，没有网络也能用。",
   "nma_market": "在每个 Storefront 查找和购买：商店、卖家和供应商汇聚一处。",

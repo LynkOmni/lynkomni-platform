@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "28d0de2da2a0f50fda00d712515dd50830ff646e132a9560ce7d46d0d0dea216",
  "texts": {
   "nma_academy": "建立和學習課程，含課堂和證書。",
   "nma_acc": "把帳本、開支和報表整理得井井有條。",
@@ -40,6 +40,7 @@
   "nma_id": "你在 LynkOmni 中的身分，在每台裝置上都一樣。",
   "nma_inv": "建立並寄送發票，查看何時已付款。",
   "nma_jobs": "刊登職缺、尋找工作、招募人才。",
+  "nma_layout": "依您的想法佈置座位、桌子、床位、攤位和停車位。",
   "nma_letter": "產品更新、實用技巧和 LynkOmni 新聞，透過電子郵件寄送，僅在您訂閱時。",
   "nma_map": "尋找地點、取得路線並繪製配送區域，沒有網路也能用。",
   "nma_market": "在每個 Storefront 查找和購買：商店、賣家和供應商匯聚一處。",

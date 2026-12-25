@@ -2326,6 +2326,19 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/booking",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-booking",
+   "description_key": "seo_desc_shop-username-booking",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/booking"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/betting",
    "kind": "site",
    "title_key": "seo_title_shop-username-betting",

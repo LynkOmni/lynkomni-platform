@@ -862,6 +862,15 @@
    "icon": null,
    "spoken": "Link C Display",
    "similar": []
+  },
+  {
+   "name": "LynkLayout",
+   "brand_first": "LynkLayout (Seat & table layouts)",
+   "plain_first": "Seat & table layouts (LynkLayout)",
+   "part_of": "LynkBooking",
+   "icon": null,
+   "spoken": "Link Layout",
+   "similar": []
   }
  ],
  "speakable": [

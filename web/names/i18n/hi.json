@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
  "texts": {
   "nm_academy": "पाठ्यक्रम और प्रशिक्षण",
   "nm_acc": "लेखा",
@@ -49,6 +49,7 @@
   "nm_inv": "बिलिंग",
   "nm_jobs": "नौकरियाँ और भर्ती",
   "nm_kiosk": "सेल्फ़ सर्विस कियोस्क",
+  "nm_layout": "सीटों और मेज़ों का नक्शा",
   "nm_letter": "न्यूज़लेटर",
   "nm_map": "नक्शे और दिशा-निर्देश",
   "nm_market": "मार्केटप्लेस",

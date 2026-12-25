@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "28d0de2da2a0f50fda00d712515dd50830ff646e132a9560ce7d46d0d0dea216",
  "texts": {
   "nma_academy": "Erstellen und belegen Sie Kurse mit Lektionen und Zertifikaten.",
   "nma_acc": "Halten Sie Bücher, Ausgaben und Berichte in Ordnung.",
@@ -40,6 +40,7 @@
   "nma_id": "Ihre Identität bei LynkOmni, auf jedem Gerät dieselbe.",
   "nma_inv": "Erstellen und senden Sie Rechnungen und sehen Sie, wann sie bezahlt sind.",
   "nma_jobs": "Schreiben Sie Stellen aus, finden Sie Arbeit und stellen Sie ein.",
+  "nma_layout": "Ordnen Sie Sitze, Tische, Betten, Stände und Stellplätze so an, wie Sie wollen.",
   "nma_letter": "Produktneuheiten, Tipps und LynkOmni-Neuigkeiten per E-Mail, nur wenn Sie es wünschen.",
   "nma_map": "Orte finden, Wege anzeigen und Liefergebiete zeichnen, auch ohne Internet.",
   "nma_market": "Finden und kaufen Sie bei jedem Storefront: Shops, Verkäufer und Lieferanten an einem Ort.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "28d0de2da2a0f50fda00d712515dd50830ff646e132a9560ce7d46d0d0dea216",
  "texts": {
   "nma_academy": "Hozz létre és végezz el tanfolyamokat leckékkel és tanúsítványokkal.",
   "nma_acc": "Tartsd rendben a könyvelést, a kiadásokat és a jelentéseket.",
@@ -40,6 +40,7 @@
   "nma_id": "A saját azonosságod a LynkOmniban, minden eszközön ugyanaz.",
   "nma_inv": "Készíts és küldj számlákat, és lásd, mikor fizetik ki őket.",
   "nma_jobs": "Hirdess állást, találj munkát, és vegyél fel embereket.",
+  "nma_layout": "Rendezze el az üléseket, asztalokat, ágyakat, standokat és parkolókat, ahogyan szeretné.",
   "nma_letter": "Termékhírek, tippek és LynkOmni hírek e-mailben, csak ha kéred.",
   "nma_map": "Találjon helyeket, kérjen útvonalat, és rajzoljon kiszállítási területeket, internet nélkül is.",
   "nma_market": "Találj és vásárolj minden kirakatból: üzletek, eladók és beszállítók egy helyen.",

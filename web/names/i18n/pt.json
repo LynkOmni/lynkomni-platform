@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
  "texts": {
   "nm_academy": "Cursos e formação",
   "nm_acc": "Contabilidade",
@@ -49,6 +49,7 @@
   "nm_inv": "Faturamento",
   "nm_jobs": "Empregos e recrutamento",
   "nm_kiosk": "Quiosque de autoatendimento",
+  "nm_layout": "Plantas de lugares e mesas",
   "nm_letter": "Boletim informativo",
   "nm_map": "Mapas e direções",
   "nm_market": "Mercado online",
