@@ -20,6 +20,7 @@ import { rzIndex, rzWords } from "./rianfind.js";
 import type { RzEntry, RzIndex } from "./rianfind.js";
 import { riAnswer, riAskModel, riNewPack, riNumbersIn, riPlain, riPreview, riStart, riStop, riTake } from "./rian.js";
 import type { RiJob, RiPack, RiPrompt } from "./rian.js";
+import type { RfResult } from "./riandocs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 
@@ -31,7 +32,7 @@ export interface RnHost {
   now: () => { online: boolean; off: readonly string[]; flex: readonly string[]; volt: readonly string[]; own: Readonly<Record<string, readonly string[]>>; server: readonly string[]; ceiling: { limit: number | null; used: number } };
   models: { flex?: RnModel; volt?: RnModel; crux?: (p: RiPrompt) => Promise<string> };
   records: (question: string) => readonly RhSource[]; offer: (kind: RzFormKind, said: string) => Readonly<Record<string, unknown>>; onDraft: (d: { kind: RzFormKind; fields: Record<string, string> }) => void;
-  flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, text: string) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
+  flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, file: RfResult) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
   /** The business's own records for the one-tap tasks; without them a task is asked like any question. */
   tasks?: RkHost["tasks"];
   /** The voice that reads aloud; the device's own when not given. */
@@ -126,7 +127,8 @@ export class RianView {
     else if (k === "rename") { if (rhRename(this.chat, h.me.id, this.typed)) this.ask = ""; }
     else if (k === "delete") { this.leave(); rhDelete(h.stores, this.chat.id, h.me.id); this.chat = this.fresh(true); this.screen = "chat"; }
     else if (k === "wrong") { const l = this.side(), r = rzOwnPropose(h.own, h.me.id, l.zap?.q ?? this.question(), this.typed, h.day(), l.zap?.id ?? null); if (r.ok) { if (h.me.role === "owner") rzOwnDecide(h.own, h.me.id, "owner", r.id!, true); this.ask = ""; this.note = t("rn_wrong_sent"); } else this.note = t("rn_why_empty"); }
-    else if (k === "file") h.pickFile((name, text) => { const r = rhFile(this.chat, name, text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }); h.change(); });
+    else if (k === "file") h.pickFile((name, f) => { if (!f.ok) { this.note = t(`rn_doc_${f.why}`); h.change(); return; } const r = rhFile(this.chat, name, f.text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }) ; if (r.ok && f.left_out) this.note += ` ${t("rn_doc_part", { n: f.pages })}`; h.change(); });
+    else if (k === "cruxfile") h.pickFile((name, f) => { if (f.ok) { const own = this.crux.docs.trim(); this.crux.docs = `${own ? `${own}\n\n` : ""}${name}\n${f.text}`; this.crux.why = null; this.note = f.left_out ? t("rn_doc_part", { n: f.pages }) : ""; } else this.note = t(`rn_doc_${f.why}`); h.change(); });
     else if (k === "into") { const kind = x as RzFormKind, said = this.chat.turns.filter((l) => l.who === "person").map((l) => l.text).join("\n"), d = rhTurnInto(this.chat, kind, h.offer(kind, said), {}); this.draft = { kind, saved: false, fields: Object.fromEntries(Object.keys(RIAN_ZAP.forms.kinds[kind]).map((f) => [f, d.fields[f]?.value ?? ""])) }; this.ask = ""; }
     else if (k === "task") this.startTask(x);
     else if (k === "read") { const [i, v] = x.split(".").map(Number), l = this.chat.turns[i!]; if (l?.who === "assistant") { this.aloud.press(x, [...l.before, l.text][v!] ?? "", h.lang); return true; } }
@@ -235,7 +237,7 @@ export class RianView {
   }
   private cruxHtml(): string {
     const t = this.h.t, n = this.h.number, x = this.crux, why = x.why ? this.say(t(x.why === "question_needed" || x.why === "documents_needed" ? "rn_why_empty" : `rn_why_${x.why}`), "warn", "ui-warning") : "";
-    if (x.step === "ask") return `<p class="rn-dim">${esc(t("rn_crux_lead"))}</p><section class="rn-card">${this.field("cruxq", t("rn_crux_q"), t("rn_crux_hint"), x.q, { area: 2 })}${this.field("cruxdocs", t("rn_crux_docs"), t("rn_crux_docs_hint"), x.docs, { area: 7 })}${why}<div class="rn-row">${this.b("see", "rn_crux_see", { cls: "rn-go" })}</div></section>`;
+    if (x.step === "ask") return `<p class="rn-dim">${esc(t("rn_crux_lead"))}</p><section class="rn-card">${this.field("cruxq", t("rn_crux_q"), t("rn_crux_hint"), x.q, { area: 2 })}${this.field("cruxdocs", t("rn_crux_docs"), t("rn_crux_docs_hint"), x.docs, { area: 7 })}<div class="rn-row">${this.b("cruxfile", "rn_add_file", { cls: "rn-plain", icon: "ui-plus" })}</div>${this.note ? this.say(this.note, "warn", "ui-warning") : ""}${why}<div class="rn-row">${this.b("see", "rn_crux_see", { cls: "rn-go" })}</div></section>`;
     if (x.step === "see") return `<section class="rn-card"><h3>${esc(x.q)}</h3><p>${esc(this.onServer() ? t("rn_crux_left", { n: n(String(this.cruxLeft() - 1)) }) : t("rn_crux_free"))}</p>${why}<div class="rn-row">${this.b("start", "rn_start", { cls: "rn-go" })}${this.b("cruxnew", "rn_back", { cls: "rn-plain" })}</div></section>`;
     if (x.step === "work") { const j = x.job!, at = !j.asks ? 0 : j.state === "reading" ? 1 : j.asks.some((a) => a.outcome === null && a.tries.length < 2) ? 2 : 3; return `<section class="rn-card"><h3>${esc(x.q)}</h3><ol class="rn-steps">${["plan", "read", "sum", "check"].map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><i>${i < at ? this.ic("ui-check") : ""}</i><span>${esc(t(`rn_step_${s}`))}</span></li>`).join("")}</ol><div class="rn-row">${this.b("stop", "rn_stop")}</div></section>`; }
     const a = riAnswer(x.job!), got = a.asks.some((r) => r.outcome === "answered" || r.outcome === "not_in_documents");

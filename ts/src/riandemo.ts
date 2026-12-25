@@ -6,6 +6,8 @@ import type { RnHost, RnModel } from "./rianview.js";
 import { rcNewMeter } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
 import { riDigits } from "./rian.js";
+import { rfRead } from "./riandocs.js";
+import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -81,10 +83,10 @@ function roMoney(n: number, cur: string, locale: string): string { const d = roP
 function roMinor(typed: string, cur: string): number | null {
   const d = roPlaces(cur), m = /^([0-9]{1,12})(?:[.,\u066b]([0-9]{1,4}))?$/.exec(riDigits(typed).replace(/[\s\u00a0\u202f]/g, "")), part = m?.[2] ?? ""; return !m || part.length > d ? null : Number(m[1]! + part.padEnd(d, "0"));
 }
-/** A plain text file from the person's own device; nothing leaves it here. */
-function roFile(got: (name: string, text: string) => void): void {
-  const i = document.createElement("input"); i.type = "file"; i.accept = ".txt,.md,.csv,text/plain";
-  i.onchange = () => { const f = i.files?.[0]; if (f) void f.text().then((x) => got(f.name, x)); }; i.click();
+/** A document from the person's own device, read here (ts/src/riandocs.ts); nothing leaves it. */
+function roFile(got: (name: string, file: RfResult) => void): void {
+  const i = document.createElement("input"); i.type = "file"; i.accept = ".pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
+  i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await rfRead(new Uint8Array(b)))); }; i.click();
 }
 /** The page itself scrolls (web/shell/rian.css .rn-room), or the talk itself on a phone: a new reply is brought into view, unless the person has scrolled up to read. */
 const roLog = (): HTMLElement | null => document.querySelector<HTMLElement>(".rn-room .rn-log, .rn-room .rn-page"), roBack = (top: number): void => { const l = roLog(); if (l) l.scrollTop = top; };

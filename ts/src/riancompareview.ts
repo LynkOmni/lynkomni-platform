@@ -2,11 +2,12 @@
  *  rn:cmp:..., boxes rn:cmpa and rn:cmpb). The rules are ts/src/riancompare.ts; both texts stay on the device. No DOM. Words: web/rian. */
 import { rqCompare } from "./riancompare.js";
 import type { RqResult, RqRow } from "./riancompare.js";
+import type { RfResult } from "./riandocs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 
-export interface RvHost { t: T; icon: Icon; number: (plain: string) => string; pickFile: (got: (name: string, text: string) => void) => void; change: () => void }
-const RV_STEP = 50;
+export interface RvHost { t: T; icon: Icon; number: (plain: string) => string; pickFile: (got: (name: string, file: RfResult) => void) => void; change: () => void }
+const RV_STEP = 50, RV_PAGES = 500;
 
 export class RvCompare {
   a = ""; b = ""; got: RqResult | null = null; private only = false; private shown = RV_STEP; private why = "";
@@ -15,7 +16,7 @@ export class RvCompare {
     this.why = "";
     if (k === "go") { if (!this.a.trim() || !this.b.trim()) this.why = "rn_why_empty"; else { this.got = rqCompare(this.a, this.b); this.only = false; this.shown = RV_STEP; if (!this.got.ok) { this.got = null; this.why = "rn_cmp_long"; } } }
     else if (k === "again") this.got = null; else if (k === "only") this.only = !this.only; else if (k === "more") this.shown += RV_STEP;
-    else if (k === "filea" || k === "fileb") this.h.pickFile((_name, text) => { if (k === "filea") this.a = text; else this.b = text; this.h.change(); });
+    else if (k === "filea" || k === "fileb") this.h.pickFile((_name, f) => { if (!f.ok) this.why = `rn_doc_${f.why}`; else { if (k === "filea") this.a = f.text; else this.b = f.text; if (f.left_out) this.why = "rn_doc_part"; } this.h.change(); });
   }
   input(name: string, value: string): void { if (name === "cmpa") this.a = value; else if (name === "cmpb") this.b = value; }
 
@@ -29,7 +30,7 @@ export class RvCompare {
   }
   html(): string {
     const t = this.h.t, n = (v: number): string => this.h.number(String(v)), g = this.got;
-    if (!g?.ok) return `<p class="rn-dim">${esc(t("rn_cmp_lead"))}</p><section class="rn-card">${this.box("a", "rn_cmp_a", this.a)}${this.box("b", "rn_cmp_b", this.b)}${this.why ? this.note(t(this.why), "warn", "ui-warning") : ""}<div class="rn-row">${this.btn("go", t("rn_cmp_go"), "rn-go")}</div></section>`;
+    if (!g?.ok) return `<p class="rn-dim">${esc(t("rn_cmp_lead"))}</p><section class="rn-card">${this.box("a", "rn_cmp_a", this.a)}${this.box("b", "rn_cmp_b", this.b)}${this.why ? this.note(t(this.why, { n: RV_PAGES }), "warn", "ui-warning") : ""}<div class="rn-row">${this.btn("go", t("rn_cmp_go"), "rn-go")}</div></section>`;
     const figures = g.rows.filter((r) => r.figure), rows = this.only ? figures : g.rows;
     return `<section class="rn-card"><h3>${esc(t("rn_cmp_count", { n: n(g.rows.length) }))}</h3>${g.same ? this.note(t("rn_cmp_same"), "good", "ui-check") : `${figures.length && figures.length < g.rows.length ? `<div class="rn-chips">${this.btn("only", t("rn_cmp_figures", { n: n(figures.length) }), "rn-chip", "", ` aria-pressed="${this.only}"`)}</div>` : ""}<ul class="rn-diff">${rows.slice(0, this.shown).map((r) => this.rowHtml(r)).join("")}</ul>${rows.length > this.shown ? this.btn("more", t("rn_cmp_more"), "rn-plain") : ""}`}<div class="rn-row">${this.btn("again", t("rn_back"), "rn-plain")}</div></section>`;
   }
