@@ -18,9 +18,15 @@ def redirect_problem(url, test=False):
     return D.endpoint_problem(url)
 
 
+def open_facts():
+    """The facts that can be asked now: LynkCheck's yes-only proofs join only while a country is open for them."""
+    return {**FACTS, **({k: v for k, v in REG["proofs"].items() if isinstance(v, dict)} if REG["proofs"]["open_in"] else {})}
+def widen(scope, registered):
+    """The standard word profile, read as those of its facts the app registered."""
+    return " ".join(x for w in (scope or "").split() for x in ([f for f in REG["profile"] if f in registered] if w == "profile" else [w]))
 def facts(scope):
     """The facts a request names, in the register's order; ValueError for one LynkOmni never gives."""
-    asked = set((scope or "").split()) - {STAY}
+    FACTS = open_facts(); asked = set((scope or "").split()) - {STAY}
     if "openid" not in asked: raise ValueError("openid")
     if asked - set(FACTS): raise ValueError(sorted(asked - set(FACTS))[0])
     return [f for f in FACTS if f in asked]
@@ -84,6 +90,32 @@ def assertion_of(token, jwk, app, now):
     return c["jti"] if isinstance(c.get("jti"), str) and 8 <= len(c["jti"]) <= 100 else None
 
 
+def new_rsa():
+    from cryptography.hazmat.primitives import serialization as S
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    return rsa.generate_private_key(65537, 2048).private_bytes(S.Encoding.PEM, S.PrivateFormat.PKCS8, S.NoEncryption()).decode()
+def _rsa(key):
+    from cryptography.hazmat.primitives.serialization import load_pem_private_key
+    return load_pem_private_key(key.encode(), None)
+def public_rsa(key):
+    n = _rsa(key).public_key().public_numbers(); j = {"e": b64(n.e.to_bytes(3, "big")), "kty": "RSA", "n": b64(n.n.to_bytes(256, "big"))}
+    return {**j, "use": "sig", "alg": "RS256", "kid": b64(hashlib.sha256(json.dumps(j, sort_keys=True, separators=(",", ":")).encode()).digest())}
+def sign_rsa(key, claims):
+    """The same answer for a library that only knows the older RS256."""
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+    text = ".".join(b64(json.dumps(x, separators=(",", ":"), ensure_ascii=False).encode()) for x in ({"alg": "RS256", "kid": public_rsa(key)["kid"], "typ": "JWT"}, claims)); return text + "." + b64(_rsa(key).sign(text.encode(), padding.PKCS1v15(), hashes.SHA256()))
+def _read_rsa(token, jwk):
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
+    try:
+        a, b, c = token.split(".")
+        if json.loads(unb64(a)).get("alg") != "RS256": return None
+        rsa.RSAPublicNumbers(int.from_bytes(unb64(jwk["e"]), "big"), int.from_bytes(unb64(jwk["n"]), "big")).public_key().verify(unb64(c), f"{a}.{b}".encode(), padding.PKCS1v15(), hashes.SHA256()); return json.loads(unb64(b))
+    except (InvalidSignature, AttributeError, KeyError, TypeError, ValueError): return None
+
+
 def _signed(key, head, claims):
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec, utils
@@ -105,7 +137,7 @@ def read(token, keys):
     """What another company's app does with an answer: the claims when one of LynkOmni's public keys signed them, else None."""
     try: kid = json.loads(unb64(token.split(".")[0]))["kid"]
     except (AttributeError, KeyError, TypeError, ValueError): return None
-    k = next((k for k in keys if k["kid"] == kid), None); return _checked(token, k) if k else None
+    k = next((k for k in keys if k["kid"] == kid), None); return (_read_rsa if k["kty"] == "RSA" else _checked)(token, k) if k else None
 
 
 def thumb(j):
@@ -135,8 +167,8 @@ def proof_of(token, method, url, now, access=None):
 def discovery():
     """The page every sign-in library reads first: /.well-known/openid-configuration."""
     return {"issuer": ISSUER, "authorization_endpoint": ISSUER + "/authorize", "token_endpoint": ISSUER + "/token", "userinfo_endpoint": ISSUER + "/userinfo", "jwks_uri": ISSUER + "/keys", "revocation_endpoint": ISSUER + "/revoke", "device_authorization_endpoint": ISSUER + "/device", "pushed_authorization_request_endpoint": ISSUER + "/par",
-            "scopes_supported": [*FACTS, STAY], "claims_supported": [c for f in FACTS.values() for c in f["claims"]], "response_types_supported": ["code"], "response_modes_supported": ["query"], "grant_types_supported": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"], "subject_types_supported": ["pairwise"],
-            "id_token_signing_alg_values_supported": ["ES256"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "private_key_jwt", "none"], "token_endpoint_auth_signing_alg_values_supported": ["ES256"], "prompt_values_supported": ["login", "consent"], "code_challenge_methods_supported": ["S256"], "dpop_signing_alg_values_supported": ["ES256"], "authorization_response_iss_parameter_supported": True, "backchannel_logout_supported": True, "backchannel_logout_session_supported": False}
+            "scopes_supported": [*open_facts(), "profile", STAY], "claims_supported": [c for f in open_facts().values() for c in f["claims"]], "response_types_supported": ["code"], "response_modes_supported": ["query"], "grant_types_supported": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"], "subject_types_supported": ["pairwise"],
+            "id_token_signing_alg_values_supported": ["ES256", "RS256"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "private_key_jwt", "none"], "token_endpoint_auth_signing_alg_values_supported": ["ES256"], "prompt_values_supported": ["none", "login", "consent"], "code_challenge_methods_supported": ["S256"], "dpop_signing_alg_values_supported": ["ES256"], "authorization_response_iss_parameter_supported": True, "backchannel_logout_supported": True, "backchannel_logout_session_supported": False}
 
 
 def inside_app(agent="", dest=""):

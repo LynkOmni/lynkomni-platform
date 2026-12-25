@@ -193,10 +193,10 @@ class Stopping(Base):
     def test_a_yes_ends_after_a_year(self):
         self.yes(); self.assertEqual(len(self.e.apps(self.jo, T + 365 * DAY - 1)), 1); self.assertEqual(self.e.apps(self.jo, T + 365 * DAY + 1), [])
     def test_the_next_key_is_known_a_week_before_it_signs(self):
-        first = self.e.keys(T)["keys"]; self.assertEqual(len(first), 1); two = self.e.keys(T + 83 * DAY)["keys"]; self.assertEqual((len(two), two[0]), (2, first[0]))                       # 90 - 7 = 83
-        kid = lambda t: E.public(self.e._key(t))["kid"]; self.assertEqual((kid(T + 89 * DAY), kid(T + 90 * DAY)), (first[0]["kid"], two[1]["kid"])); self.assertEqual(len(self.e.keys(T + 92 * DAY)["keys"]), 1)
+        new = lambda t: [k for k in self.e.keys(t)["keys"] if k["kty"] == "EC"]; first = new(T); self.assertEqual(len(first), 1); two = new(T + 83 * DAY); self.assertEqual((len(two), two[0]), (2, first[0]))                       # 90 - 7 = 83
+        kid = lambda t: E.public(self.e._key(t))["kid"]; self.assertEqual((kid(T + 89 * DAY), kid(T + 90 * DAY)), (first[0]["kid"], two[1]["kid"])); self.assertEqual(len(new(T + 92 * DAY)), 1)
     def test_discovery_names_only_what_exists(self):
-        d = E.discovery(); self.assertEqual(d["scopes_supported"], [*E.FACTS, "offline_access"]); self.assertNotIn("phone", json.dumps(d)); self.assertTrue(all(d[k].startswith(E.ISSUER) for k in d if k.endswith(("endpoint", "uri"))))
+        d = E.discovery(); self.assertEqual(d["scopes_supported"], [*E.FACTS, "profile", "offline_access"]); self.assertNotIn("phone", json.dumps(d)); self.assertTrue(all(d[k].startswith(E.ISSUER) for k in d if k.endswith(("endpoint", "uri"))))
 
 
 if __name__ == "__main__": unittest.main()

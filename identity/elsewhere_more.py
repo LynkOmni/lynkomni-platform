@@ -39,11 +39,11 @@ class More:
     def _company(s, app): a = s.e.dev._app(app); return a["own"] or a["owner"]
 
     # ---- another screen: a TV, a kiosk, a console, a car (OAuth device flow, RFC 8628)
-    def device_start(s, client_id, client_secret=None, scope="openid", screen="", now=None):
+    def device_start(s, client_id, client_secret=None, scope="openid", screen="", now=None, login_hint=None):
         """The screen asks. It gets a code and a QR for the person, a two-digit number to show, and its own long code to ask with."""
         t = _now(now); r = s.e._client(client_id, client_secret, t)
         if s.high(client_id): raise s._refuse("unauthorized_client", "an app at the high level signs people in on their own device only")
-        try: facts = E.facts(scope)
+        try: facts = E.facts(E.widen(scope, r["needs"] + r["wants"]))
         except ValueError as x: raise s._refuse("invalid_scope", f"LynkOmni never gives this here: {x}")
         stay = E.STAY in scope.split()
         if set(facts) - set(r["needs"] + r["wants"]) or (stay and not r["stay"]): raise s._refuse("invalid_scope", "the app did not register this")
@@ -52,6 +52,7 @@ class More:
         while len(picks) < E.REG["device"]["choices"]: picks.add(str(10 + secrets.randbelow(90)))
         picks = sorted(picks); number = secrets.choice(picks)
         s.db.execute("insert into el_devices values(?,?,?,?,?,?,?,?,?,0,'waiting',null,null,null,null)", (lookup_digest(long), lookup_digest(code), client_id, json.dumps(facts), int(stay), (screen or "").strip()[:60], number, json.dumps(picks), t)); s.db.commit(); s.count(client_id, "started", t)
+        if login_hint: s.e.phone.hint(login_hint, lookup_digest(long), client_id, t)      # the answer below is the same whether or not that person exists
         shown = f"{code[:4]}-{code[4:]}"; at = E.ISSUER + "/code"
         return {"device_code": long, "user_code": shown, "number": number, "verification_uri": at, "verification_uri_complete": f"{at}?code={shown}", "expires_in": E.LIM["device_s"], "interval": E.LIM["device_every_s"]}
     def _device(s, person, code, t):
@@ -67,7 +68,7 @@ class More:
         t = _now(now); q = s._device(person, code, t); r = s.e._reg(q["app"])
         if not s.e._open(q["app"], person): raise s._refuse("access_denied", "LynkOmni has not looked at this app yet, so only its own team can use it")
         v = s.e._values(person, q["facts"], now, q["app"]); had = s.e._yes(q["app"], person, now)
-        return {"app": s.e.dev._app(q["app"])["name"], "purpose": r["purpose"], "screen": q["screen"], "numbers": q["choices"], "hide_email": s.hides(q["app"], person), "facts": [{"fact": f, "needed": f in r["needs"], "value": v.get(E.FACTS[f]["claims"][0]), "agreed": f in had} for f in q["facts"] if f != "openid"]}
+        return {"app": s.e.dev._app(q["app"])["name"], "purpose": r["purpose"], "screen": q["screen"], "numbers": q["choices"], "hide_email": s.hides(q["app"], person), "facts": [{"fact": f, "needed": f in r["needs"], "value": v.get(E.open_facts()[f]["claims"][0]), "agreed": f in had} for f in q["facts"] if f != "openid"]}
     def device_answer(s, person, session, code, number, yes, facts=(), now=None, token=None, hide=None):
         """Yes only with the number that stands on the screen in front of the person. A wrong number ends the request: it may be a stranger's."""
         t = _now(now); q = s._device(person, code, t)
@@ -170,6 +171,15 @@ class More:
         """For the desk: the most reports first; urgent from three. Nothing stops by itself, and nobody sees who reported."""
         s._staff(staff); rows = s.db.execute("select app,count(*) from el_reports where state='open' group by app order by 2 desc").fetchall()
         return [{"app": a, "name": s.e.dev._app(a)["name"], "reports": n, "urgent": n >= E.LIM["report_people"]} for a, n in rows]
+    def desk(s, staff, now=None):
+        """For the review desk: every app that waits for a look or is stopped, with exactly what is registered and what still stands in the way. Never a person who signed in or reported."""
+        s._staff(staff); out = []
+        for (app,) in s.db.execute("select app from el_apps order by rowid").fetchall():
+            a, r = s.e.dev._app(app), s.e._reg(app); mark = s.e._mark(app); looks = s.db.execute("select person,yes,note from el_looks where app=? and mark=? order by at", (app, mark)).fetchall(); stop = s.db.execute("select by,why,at from el_paused where app=?", (app,)).fetchone()
+            if a["state"] != "on" or (s.e.looked(app) and not stop) or (looks and not looks[-1][1] and not stop): continue
+            out.append({"app": app, "name": a["name"], "company": r["company"], "addresses": r["redirects"], "purpose": r["purpose"], "needs": [f for f in r["needs"] if f != "openid"], "wants": r["wants"], "looks": sum(1 for x in looks if x[1]), "of": E.looks_needed(r["needs"] + r["wants"]), "mine": any(x[0] == staff for x in looks),
+                        "blocks": [w for w, bad in (("name", bool(s.alike(app))), ("address", not s.proved(app, _now(now))), ("owner", not s.e.dev.hub._known(a["owner"]))) if bad], "stopped": {"by": stop[0], "why": stop[1], "at": stop[2]} if stop else None})
+        return out
     def pause(s, app, staff, on, why, now=None):
         """The stop button: nobody can sign in with this app anywhere until it is lifted. Always with a reason; lifting needs someone else."""
         s._staff(staff); s.e.dev._app(app); r = s.db.execute("select by from el_paused where app=?", (app,)).fetchone()
@@ -183,7 +193,7 @@ class More:
         """An emergency: LynkOmni's own signing key is changed at once by two people, and the old one opens nothing from that moment."""
         s._staff(first, second)
         if not (why or "").strip(): raise ValueError("say why")
-        k = E.new_key(); s.db.execute("delete from el_keys"); s.db.execute("insert into el_keys values(?,?,?)", (E.public(k)["kid"], secretbox.seal(k), _now(now))); s.db.commit(); s.e.dev._fact("dev.sign_in.key_changed", now)
+        k = E.new_key(); s.db.execute("delete from el_keys"); s.db.execute("delete from el_rsa"); s.db.execute("insert into el_keys values(?,?,?)", (E.public(k)["kid"], secretbox.seal(k), _now(now))); s.db.commit(); s.e.dev._fact("dev.sign_in.key_changed", now)
 
     # ---- the app's own proof
     def prove(s, app, by, mail_from=()):
@@ -208,6 +218,7 @@ class More:
     def alike(s, app):
         """The checked app or LynkOmni name this one could be taken for, or None."""
         me = s.e.dev._app(app); mine = {"username": app, "name": me["name"]}
+        if any(PC._fold("LynkOmni") in PC._fold(x) for x in (me["name"], s.e._reg(app)["company"])): return "lynkomni"      # LynkOmni's own name inside any other name, in look-alike letters too
         others = [{"username": a, "name": s.e.dev._app(a)["name"]} for (a,) in s.db.execute("select app from el_apps where app<>?", (app,)).fetchall() if s._company(a) != s._company(app) and s.e.looked(a)]
         return PC.look_alike(mine, [{"username": "lynkomni", "name": "LynkOmni"}, *others])
     def new_secret(s, app, by, token=None, now=None):
@@ -240,7 +251,7 @@ class More:
 
     # ---- once a minute, after the first half's own round
     def tick(s, t):
-        n = s._send(t); s.e.build.tick(t); s.e.work.step(t)
+        n = s._send(t); s.e.phone.tick(t); s.e.cards.tick(t); s.e.build.tick(t); s.e.work.step(t)
         for (app,) in s.db.execute("select distinct app from el_sites where good is not null and good<=?", (t - E.LIM["prove_days"] * DAY,)).fetchall():
             if not s.proved(app, t): s.db.execute("update el_sites set good=null where app=? and good<=?", (app, t - (E.LIM["prove_days"] + E.LIM["prove_grace_days"]) * DAY))
         s.db.execute("delete from el_devices where at<?", (t - DAY,)); s.db.execute("delete from el_guess where at<?", (t - DAY,)); s.db.execute("delete from el_old where until<?", (t,)); s.db.execute("delete from el_fresh where ask not in (select ask from el_asks)"); s.db.commit(); return n
