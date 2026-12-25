@@ -1,0 +1,149 @@
+"""A business's own computer as its AI server: offline, sealed, accepted once, by role, for that business only."""
+import json, tempfile, unittest, urllib.error
+
+from core import rian_chat
+from services import rian_chat_runner as Run, rian_host as H, sealing
+from services.rian_line import Line
+
+PEOPLE = {"eve": {"role": "owner", "branch": "Huye"}, "ama": {"role": "cashier", "branch": "Huye"}, "joe": {"role": "cashier", "branch": "Musanze"}}
+
+
+class Says:
+    def __init__(self, text): self.text, self.seen = text, []
+
+    def ask(self, prompt, more=None):
+        self.seen.append(prompt)
+        for i in range(0, len(self.text), 11): yield self.text[i:i + 11]
+
+
+def records(role, branch, person, question):
+    out = [{"name": "Opening hours", "text": "Open 07:30 to 19:00"}]
+    return out + [{"name": "Pay", "text": "Ama earns 180,000 RWF"}] if role == "owner" else out
+
+
+class Own(unittest.TestCase):
+    def setUp(self):
+        self.now, self.model = 1000, Says("Ama earns 180,000 RWF. We open at 07:30.")
+        db = H.connect(":memory:")
+        self.h = H.Host(db, "shop-1", "plus", PEOPLE, {"volt": self.model}, records, lambda: self.now, Line(db))
+        self.assertTrue(self.h.switch("owner", True)["ok"])
+
+    def straight(self, host=None):
+        def send(blob):
+            out = []; (host or self.h).handle(blob, out.append); return iter(out)
+        return send
+
+    def device(self, *people, send=None):
+        inv = self.h.invite("owner", "Till", list(people))
+        d = H.Device(inv, send or self.straight()); d.join(inv["code"]); return d
+
+    def test_three_devices_offline_over_the_wifi(self):
+        s = H.serve(self.h, "127.0.0.1")
+        try:
+            for who in PEOPLE:
+                d = self.device(who, send=H.over_wifi("127.0.0.1", s.server_port))
+                c = rian_chat.new_chat("c", who, "2026-12-25"); rian_chat.say(c, "When do we open?", "2026-12-25", True)
+                far = d.chat(who, "volt", "When do we open?")
+                # what the computer read arrives before the first word, so the device can check every sentence against it
+                r = Run.answer(c, far, "records", "English", "volt", "business_computer", records=Live(far))
+                self.assertEqual(c["turns"][-1]["text"], "Ama earns 180,000 RWF. We open at 07:30." if who == "eve" else "", who)
+                self.assertEqual(r["answered"], who == "eve")
+        finally:
+            s.shutdown(); s.server_close()
+
+    def test_a_role_never_sees_more_than_it_may(self):
+        d = self.device("ama"); list(d.chat("ama", "volt", "What does Ama earn?").ask({"system": "", "messages": [{"role": "user", "content": "What does Ama earn?"}]}))
+        self.assertNotIn("180,000", json.dumps(self.model.seen))
+        self.assertRaises(ConnectionError, d.call, "eve", "ready")            # a till cannot speak for the owner
+
+    def test_a_device_that_was_not_accepted_gets_silence(self):
+        inv = self.h.invite("owner", "Till", ["ama"])
+        stranger = H.Device(inv, self.straight())
+        self.assertRaises(ConnectionError, stranger.call, "ama", "ready")
+        self.assertRaises(ConnectionError, stranger.join, "WRONG1")
+        out = []; self.assertFalse(self.h.handle(b"x" * 200, out.append)); self.assertEqual(out, [])
+        self.assertTrue(stranger.join(inv["code"])["ok"])
+        self.assertTrue(stranger.call("ama", "ready")["ok"])
+        self.assertRaises(ConnectionError, H.Device(inv, self.straight()).join, inv["code"])                            # the code worked once
+
+    def test_the_code_ends_and_wrong_tries_close_it(self):
+        inv = self.h.invite("owner", "Till", ["ama"]); self.now += H.CODE_S + 1
+        self.assertRaises(ConnectionError, H.Device(inv, self.straight()).join, inv["code"])
+        inv = self.h.invite("owner", "Till", ["ama"]); d = H.Device(inv, self.straight())
+        for _ in range(H.CODE_TRIES): self.assertRaises(ConnectionError, d.join, "WRONG1")
+        self.assertRaises(ConnectionError, d.join, inv["code"])
+
+    def test_removed_repeated_changed_or_switched_off(self):
+        sent = []
+        base = self.straight()
+        d = self.device("ama", send=lambda b: sent.append(b) or base(b))
+        self.assertTrue(d.call("ama", "ready")["ok"])
+        out = []; self.assertFalse(self.h.handle(sent[-1], out.append)); self.assertEqual(out, [])                      # the same message again
+        self.assertFalse(self.h.handle(sent[-1][:-1] + bytes([sent[-1][-1] ^ 1]), out.append))
+        self.h.switch("owner", False); self.assertRaises(ConnectionError, d.call, "ama", "ready"); self.h.switch("owner", True)
+        self.assertTrue(d.call("ama", "ready")["ok"])
+        self.assertFalse(self.h.remove("manager", self.h.devices()[0]["key"])["ok"])
+        self.assertTrue(self.h.remove("owner", self.h.devices()[0]["key"])["ok"])
+        self.assertRaises(ConnectionError, d.call, "ama", "ready"); self.assertEqual(self.h.devices(), [])
+
+    def test_another_business_is_never_served_and_a_false_computer_never_believed(self):
+        other = H.Host(H.connect(":memory:"), "shop-2", "plus", PEOPLE, {"volt": self.model}, records, lambda: self.now); other.switch("owner", True)
+        d = self.device("ama"); d.send = self.straight(other)
+        self.assertRaises(ConnectionError, d.call, "ama", "ready")
+        fake = H.DeviceKey()
+
+        def liar(blob):
+            b = {"re": d.n, "part": 0, "last": True, "ok": True}
+            return iter([sealing.seal(json.dumps({"body": b, "sig": fake.sign(b)}).encode(), d.pub)])
+        d.send = liar
+        self.assertRaises(ValueError, d.call, "ama", "ready")
+
+    def test_nothing_readable_on_the_wifi(self):
+        seen = []
+        base = self.straight()
+
+        def tap(b):
+            seen.append(b)
+            for x in base(b): seen.append(x); yield x
+        d = self.device("eve", send=tap); list(d.chat("eve", "volt", "pay of Ama").ask({"system": "", "messages": [{"role": "user", "content": "pay of Ama"}]}))
+        for word in (b"pay", b"Ama", b"180", b"shop-1", b"volt"): self.assertFalse([b for b in seen if word in b[80:]], word)
+
+    def test_only_the_owner_and_only_within_the_plan(self):
+        h = H.Host(H.connect(":memory:"), "s", "free", PEOPLE, {}, records, lambda: 0)
+        self.assertEqual((h.switch("manager", True)["why"], h.switch("owner", True)["why"]), ("role", "plan"))
+        self.assertEqual(self.h.switch("owner", True, computers_on=1)["why"], "plan")
+        self.assertEqual((self.h.invite("manager", "x", ["ama"])["why"], self.h.invite("owner", "x", ["zed"])["why"]), ("role", "people"))
+
+    def test_too_weak_is_said(self):
+        self.assertEqual(H.strong_enough({"memory_gb": 4, "free_disk_gb": 100})["models"], [])
+        self.assertEqual(H.strong_enough({"memory_gb": 16, "free_disk_gb": 100}), {"models": ["flex", "volt"], "short": {"crux": ["memory_gb"]}})
+
+    def test_crux_questions_stay_with_their_person(self):
+        ama, joe = self.device("ama"), self.device("joe")
+        r = ama.call("ama", "crux_add", question="What is the rent?", docs=[{"name": "Lease", "text": "The rent is 300 USD."}])
+        self.assertTrue(r["ok"])
+        self.assertEqual((len(ama.call("ama", "crux_mine")["mine"]), joe.call("joe", "crux_mine")["mine"]), (1, []))
+        self.assertFalse(joe.call("joe", "crux_forget", id=r["id"])["ok"]); self.assertTrue(ama.call("ama", "crux_forget", id=r["id"])["ok"])
+
+    def test_only_the_shops_own_network(self):
+        for a in ("0.0.0.0", "8.8.8.8", "::"): self.assertRaises(ValueError, H.serve, self.h, a)
+        self.assertRaises(ValueError, H.over_wifi, "8.8.8.8", 80)
+        s = H.serve(self.h, "127.0.0.1")
+        try: self.assertRaises(urllib.error.HTTPError, lambda: list(H.over_wifi("127.0.0.1", s.server_port)(b"hello" * 40)))
+        finally: s.shutdown(); s.server_close()
+
+    def test_busy_or_broken_says_so_and_the_other_ways_answer(self):
+        for _ in range(H.AT_ONCE): self.h.room.acquire()
+        d = self.device("ama"); c = rian_chat.new_chat("c", "ama", "2026-12-25"); rian_chat.say(c, "Hi", "2026-12-25", True)
+        self.assertEqual(Run.answer(c, d.chat("ama", "volt", "Hi"), "ideas", "English", "volt", "business_computer"), {"answered": False, "why": "machine"})
+
+
+class Live:
+    """The records of a far model, read as they arrive."""
+    def __init__(self, far): self.far = far
+
+    def __iter__(self): return iter(self.far.read)
+
+
+if __name__ == "__main__":
+    unittest.main()
