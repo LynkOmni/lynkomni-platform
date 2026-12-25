@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "689a21ba9e7ad44de44b5471c3684584479423b133d8beb72dc7d5756afbe008",
  "texts": {
   "active_sessions": "Aktivne sesije",
   "add_passkey": "Dodaj pristupni ključ",
@@ -184,7 +184,7 @@
   "overview_security_todo": "Dodaj drugi uređaj",
   "overview_welcome": "Zdravo, {name}",
   "page_answers": "Moji odgovori",
-  "page_assist": "Istorija LynkAssist-a",
+  "page_assist": "Ćaskanje sa LynkAssist",
   "page_attendance": "Moji podaci (prisustvo)",
   "page_billing": "Pretplate i naplata",
   "page_businesses": "Firme i organizacije",

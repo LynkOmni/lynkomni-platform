@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "Poreske oznake",
   "of_page_ag_agents": "VI agenti",
   "of_page_ag_audit": "Dnevnik agenata",
+  "of_page_ag_chat": "Ćaskanje sa LynkAssist",
   "of_page_ag_evals": "Procena agenata",
   "of_page_ag_outlook": "Izgledi i neobične brojke",
   "of_page_ag_runs": "Pokretanja agenata",

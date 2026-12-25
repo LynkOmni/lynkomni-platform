@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "ٹیکس کوڈ",
   "of_page_ag_agents": "اے آئی ایجنٹ",
   "of_page_ag_audit": "ایجنٹوں کا لاگ",
+  "of_page_ag_chat": "LynkAssist سے چیٹ",
   "of_page_ag_evals": "ایجنٹوں کی جانچ",
   "of_page_ag_outlook": "آنے والا اندازہ اور غیر معمولی اعداد",
   "of_page_ag_runs": "ایجنٹوں کی رنز",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "Vergi kodları",
   "of_page_ag_agents": "Yapay zekâ ajanları",
   "of_page_ag_audit": "Ajan günlüğü",
+  "of_page_ag_chat": "LynkAssist ile sohbet",
   "of_page_ag_evals": "Ajan değerlendirmesi",
   "of_page_ag_outlook": "Beklentiler ve olağan dışı rakamlar",
   "of_page_ag_runs": "Ajan çalıştırmaları",

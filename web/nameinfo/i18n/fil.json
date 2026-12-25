@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -55,6 +55,7 @@
   "nma_queue": "Mamigay ng numero at tawagin ang bawat isa sa kanyang turno, nang walang siksikan.",
   "nma_recover": "Sundan ang mga pumalyang bayad para makabayad muli ang mga customer.",
   "nma_rewards": "Gantimpalaan ang tapat na customer ng puntos, alok at gift card.",
+  "nma_rian": "Ang AI sa loob ng LynkAssist na sumasagot sa mga bukas na tanong at sumusuri ng mga numero.",
   "nma_safety": "Mag-ulat ng problema sa kaligtasan at makakuha agad ng tulong.",
   "nma_school": "Magpatakbo ng paaralan: klase, bayarin, marka at magulang.",
   "nma_sdk": "Handang code kit para gumawa ng app.",

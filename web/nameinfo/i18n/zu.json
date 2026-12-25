@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Dala futhi uthathe izifundo, ezinezifundo ezincane nezitifiketi.",
   "nma_acc": "Gcina amabhuku akho, izindleko nemibiko kuhlelekile.",
@@ -55,6 +55,7 @@
   "nma_queue": "Nikeza izinombolo zokulinda futhi ubize abantu ngokulandelana, ngaphandle kwesixuku.",
   "nma_recover": "Landelela izinkokhelo ezehlulekile ukuze amakhasimende aphinde akhokhe.",
   "nma_rewards": "Klomelisa amakhasimende athembekile ngamaphuzu, iminikelo namakhadi esipho.",
+  "nma_rian": "I-AI engaphakathi kwe-LynkAssist ephendula imibuzo evulekile futhi ihlole izinombolo.",
   "nma_safety": "Bika inkinga yokuphepha futhi uthole usizo ngokushesha.",
   "nma_school": "Phatha isikole: amakilasi, izimali zesikole, amamaki nabazali.",
   "nma_sdk": "Amaphakethe ekhodi alungele ukwakha izinhlelo zokusebenza.",

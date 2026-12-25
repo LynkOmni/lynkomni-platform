@@ -1,0 +1,49 @@
+name: lynkrian-chat
+# Tries LynkRian's open chat on real free open models, on GitHub's free machine for public repositories. Testing only: it never serves people.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["lynkomni-rian-**"]
+    paths: [core/rian_chat.py, core/rian_digest.py, core/rian_trades.py, catalog/rian-chat.v1.json, services/rian_chat_runner.py, "tools/assist/chat_*", .github/workflows/lynkrian-chat.yml]
+permissions: {contents: read}
+concurrency: {group: "lynkrian-chat-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  chat:
+    if: ${{ !github.event.repository.private }}
+    strategy: {fail-fast: false, matrix: {model: [gemma-4-e2b, qwen3.5-9b]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env: {MODEL_DIR: /tmp/lynkrian}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: fetch the model (licence checked, version written down)
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py ${{ matrix.model }} "$MODEL_DIR" && break; sleep $((RANDOM % 60 + i * 60)); done; test -f "$MODEL_DIR/model.gguf"
+      - name: the open source program that runs it (llama.cpp, MIT)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p /tmp/llama && cd /tmp/llama
+          for tag in $(gh api "repos/ggml-org/llama.cpp/releases?per_page=10" --jq '.[].tag_name'); do
+            gh release download "$tag" -R ggml-org/llama.cpp -p "*-bin-ubuntu-x64.tar.gz" -p "*-bin-ubuntu-x64.zip" && break || true
+          done
+          ls; for f in *.tar.gz; do [ -e "$f" ] && tar xzf "$f"; done; for f in *.zip; do [ -e "$f" ] && unzip -q "$f"; done
+          BIN=$(find . -name llama-server -type f | head -1); chmod +x "$BIN"
+          cat "$MODEL_DIR/model.json"
+          LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --jinja > /tmp/llama.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
+          curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
+      - name: the open chat questions
+        run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report.json
+      - name: twelve people at once through the server rules
+        if: ${{ always() && matrix.model == 'gemma-4-e2b' }}
+        run: python tools/assist/load_try.py 8080 12 2 250
+      - name: a long document summed up, and the words of a trade
+        if: always()
+        run: python tools/assist/chat_digest_try.py 8080
+      - if: always()
+        run: tail -n 5 /tmp/llama.log || true; free -g
+      - name: upload the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "chat-report-${{ matrix.model }}", path: chat-report.json, if-no-files-found: warn}

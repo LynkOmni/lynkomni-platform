@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "Btw-codes",
   "of_page_ag_agents": "AI-agenten",
   "of_page_ag_audit": "Agentlogboek",
+  "of_page_ag_chat": "Chatten met LynkAssist",
   "of_page_ag_evals": "Agentbeoordeling",
   "of_page_ag_outlook": "Vooruitblik en ongewone cijfers",
   "of_page_ag_runs": "Agentruns",

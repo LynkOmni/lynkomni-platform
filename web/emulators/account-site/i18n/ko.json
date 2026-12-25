@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "689a21ba9e7ad44de44b5471c3684584479423b133d8beb72dc7d5756afbe008",
  "texts": {
   "active_sessions": "활성 세션",
   "add_passkey": "패스키 추가",
@@ -184,7 +184,7 @@
   "overview_security_todo": "두 번째 기기 추가",
   "overview_welcome": "안녕하세요, {name} 님",
   "page_answers": "내 답변",
-  "page_assist": "LynkAssist 기록",
+  "page_assist": "LynkAssist와 채팅",
   "page_attendance": "내 정보(출석)",
   "page_billing": "구독 및 결제",
   "page_businesses": "비즈니스 및 조직",

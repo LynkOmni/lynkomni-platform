@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "पाठ्यक्रम और प्रशिक्षण",
   "nm_acc": "लेखा",
@@ -74,6 +74,7 @@
   "nm_recover": "असफल भुगतान वापसी",
   "nm_renamed": "{old} का नया नाम: {name}। बाकी कुछ नहीं बदलता।",
   "nm_rewards": "लॉयल्टी",
+  "nm_rian": "AI दिमाग",
   "nm_safety": "सुरक्षा और शिकायत",
   "nm_say": "ऐसे बोलें: {spoken}",
   "nm_school": "स्कूल प्रबंधन",

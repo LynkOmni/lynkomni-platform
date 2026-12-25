@@ -26,7 +26,8 @@ import type { CwPart, CwRow } from "../../../ts/src/controlwatch.js";
 import { LiveQuality } from "../../../ts/src/assistquality.js";
 import type { AqTotals } from "../../../ts/src/assistquality.js";
 import { newAqView, qualityAct, qualityDeskHtml, qualityInput } from "../../../ts/src/qualityview.js";
-import type { AqLook } from "../../../ts/src/qualityview.js";
+import type { AqLook, AqServer } from "../../../ts/src/qualityview.js";
+import { RyCeiling } from "../../../ts/src/riandesk.js";
 import { CheckDesk } from "../../../ts/src/checkdesk.js";
 import { checkDeskAct, checkDeskHtml, checkDeskInput, crReasonWord, crTopicWord, newCrView } from "../../../ts/src/checkdeskview.js";
 import type { CrLook, CrTraining } from "../../../ts/src/checkdeskview.js";
@@ -89,6 +90,8 @@ function totals(k: Stage): CpData {
       rate("review", "all", 118, 122, 109, 112), rate("partner", t("cp_x_partner", { n: 1 }), 968, 1_000, 971, 1_000), rate("partner", t("cp_x_partner", { n: 2 }), 11, 12, 0, 0)] };
 }
 /** LynkAssist's quality desk (samples; services/assist_quality.py in real use). TOLD: the wrong answers handed on to the people who correct them. */
+/** LynkRian's server (a sample: its cost and limit; services tell the real ones). */
+const RIAN: AqServer = { ceiling: new RyCeiling(), month: new Date(NOW).toISOString().slice(0, 7), currency: "USD" }; RIAN.ceiling.spend(RIAN.month, 41_250);
 let AQ = new LiveQuality(), AQV = newAqView(); const TOLD: { answer: string; reason: string }[] = [];
 const qlook = (): AqLook => ({ ...plook(), country: look().country, person: (id) => STAFF.staff.find((x) => x.person === id)?.name ?? id, day: look().day });
 function quality(k: Stage): LiveQuality {
@@ -198,7 +201,7 @@ function signedIn(): void { const p = GATE.me()?.person ?? "noor"; if (p !== V.m
 function act(a: string): void {
   if (GATE.act(a)) return;
   const p = cpAct(role(), a); if (p) { PART = p; V.msg = null; draw(); return; }
-  if (PART === "assist" && !GATE.limited && qualityAct(AQ, AQV, qlook(), GATE.me()?.person ?? "", role(), S.online, NOW, a, (answer, reason) => { TOLD.push({ answer, reason }); LOG.emit("assist.answer_read", { answer, verdict: reason }, "server"); })) { if (/^aq:o/.test(a) && AQV.msg?.level === "success") LOG.emit("assist.switched", { on: a.startsWith("aq:on") }, "server"); draw(); return; }
+  if (PART === "assist" && !GATE.limited && qualityAct(AQ, AQV, qlook(), GATE.me()?.person ?? "", role(), S.online, NOW, a, (answer, reason) => { TOLD.push({ answer, reason }); LOG.emit("assist.answer_read", { answer, verdict: reason }, "server"); }, RIAN)) { if (/^aq:o/.test(a) && AQV.msg?.level === "success") LOG.emit("assist.switched", { on: a.startsWith("aq:on") }, "server"); draw(); return; }
   if (PART === "checks" && !GATE.limited && checkDeskAct(CD, CDV, t, GATE.me()?.person ?? "", S.online, AT, LESSONS, a)) { if (a === "crv:decide" && CDV.msg?.level === "success") LOG.emit("check.desk_decided", {}, "server"); draw(); return; }
   if (PART === "legal" && !GATE.limited && legalDeskAct(LG, LGV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   if (PART === "looks" && !GATE.limited && lookReviewAct(LK, LKV, t, GATE.me()?.person ?? "", S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
@@ -214,7 +217,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role(), RIAN) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);

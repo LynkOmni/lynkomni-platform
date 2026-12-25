@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "建立和學習課程，含課堂和證書。",
   "nma_acc": "把帳本、開支和報表整理得井井有條。",
@@ -55,6 +55,7 @@
   "nma_queue": "發放號碼牌，依序叫號，不再擁擠。",
   "nma_recover": "追蹤失敗的付款，讓顧客可以再次付款。",
   "nma_rewards": "用點數、優惠和禮品卡回饋老顧客。",
+  "nma_rian": "LynkAssist 內部的 AI，回答開放問題並核對數字。",
   "nma_safety": "回報安全問題，快速獲得協助。",
   "nma_school": "管理學校：班級、學費、成績和家長。",
   "nma_sdk": "用於開發應用程式的現成程式碼套件。",

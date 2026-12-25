@@ -2,7 +2,7 @@
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
-import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
+import { PAGE_RETRY, PageWait, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
 import type { AddressMap, Entry, Icon, Link, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
@@ -62,7 +62,9 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { chatDigest, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
+import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import type { RianDemo } from "../../../ts/src/riandemo.js";
+import { chatDigest, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
@@ -360,6 +362,12 @@ function notificationSettings(): string {
     <div class="card"><h2>${esc(t("nset_remind"))}</h2>${reminders}<div class="actions"><button class="secondary" data-act="nset:remind">${icon("ui-plus")}<span>${esc(t("nset_remind_add"))}</span></button></div></div>
   </div>`;
 }
+/** LynkAssist's chat (ts/src/rianview.ts) for a person, from the page's later part; its models are a sample here, its ready answers are the real ones. */
+const RO: RianDemo = madeLater<RianDemo>((): RianDemo => new (late<typeof RianDemo>("RianDemo"))({ t, icon, picture: (place) => chatPictureHtml(CHAT, "assistant", place), day: new Date(T_NOW() * 1000).toISOString().slice(0, 10),
+  number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang,
+  country: () => S.country, online: () => S.link !== "offline", redraw: () => roDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledge(), role: "person", plan: "free", trade: () => "person", canRead: ["message"] }));
+function roDraw(): void { const f = document.activeElement as HTMLTextAreaElement | null, id = f?.id ?? "", at = f && "selectionStart" in f ? f.selectionStart : null; draw(); if (!id.startsWith("rn-")) return; const n = document.getElementById(id) as HTMLTextAreaElement | null; n?.focus({ preventScroll: true }); if (n && at !== null) n.setSelectionRange(at, at); }
+const roHtml = (): string => { if (lateReady()) return RO.html(); whenLate(() => { if (S.screen === "assist") draw(); }); return skeletonHtml("list", t("loading")); };
 const ASSIST_DEMO: Record<string, string> = { change_language: "ah_demo_lang", lock_everything: "lock_title" };
 function assistPage(): string {
   const now = Date.now();
@@ -368,7 +376,7 @@ function assistPage(): string {
   const last = S.history[0];
   const rec = last && last.ran && !pend ? receipt({ what: t(ASSIST_DEMO[last.action] ?? last.action), undoable: last.action === "change_language" && !last.undone, secondsLeft: Math.max(0, 30 - Math.round((now - last.at) / 1000)) }, t, icon) : "";
   const list = S.history.length ? rows(S.history.map((h) => kv(esc(t(ASSIST_DEMO[h.action] ?? h.action)), esc(whenOf(h.at / 1000)), h.undone ? off(t("undone")) : h.ran ? ok(t("done")) : off(t(h.why))))) : `<p class="muted">${esc(t("ah_empty"))}</p>`;
-  return `${pageTitle("assist")}<div class="cards"><div class="card wide">${card}${rec}</div><div class="card wide"><h2>${esc(t("ah_title"))}</h2>${list}<p class="suggested">${esc(t("suggested_by_assist"))}</p></div></div>`;
+  return `${pageTitle("assist")}${roHtml()}<div class="cards"><div class="card wide">${card}${rec}</div><div class="card wide"><h2>${esc(t("ah_title"))}</h2>${list}<p class="suggested">${esc(t("suggested_by_assist"))}</p></div></div>`;
 }
 function cardsByGroup(): string {
   if (S.realUser) return `<div class="card">${comingSoon("LynkVCard", t, statePic("coming_soon"), S.notified.has("LynkVCard"))}</div>`;
@@ -817,6 +825,7 @@ function act(a: string): void {
   if (namesAct(plain(a), "nmc", "person")) { draw(); return; }   // the person's own choice of how names show, on every device
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
   const nf = namesFocusOf(plain(a));                              // Names A to Z and "Which one do I need?" from search and help
+  if (a.startsWith("rn:")) { if (lateReady() && RO.act(a)) draw(); return; }   // LynkAssist's chat
   if (nf !== null) { S.namesFocus = nf; S.overlay = "names"; draw(); focusName(document, nf); return; }
   SME.from = WY_FIELDS["smeFrom"] ?? "";
   if (smeAct(SME, plain(a))) { if (a === "sme:again") delete WY_FIELDS["smeFrom"]; draw(); return; }
@@ -1123,6 +1132,7 @@ function init(): void {
     if (el.dataset["filter"] === "regions") { const list = $("#regionList"); if (list) filterRegions(list, el.value); return; }
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
+    if (el.dataset["in"]?.startsWith("rn:")) { if (lateReady() && RO.input(el.dataset["in"], el.value)) roDraw(); return; }
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
@@ -1135,6 +1145,7 @@ function init(): void {
   $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && (e.target as HTMLElement).id === "rn-text") { e.preventDefault(); act("rn:send"); return; }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
     const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".ash-bottom, .ash-rail, .pn-menu, .lgrid, .choices");

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "Налоговые коды",
   "of_page_ag_agents": "ИИ-агенты",
   "of_page_ag_audit": "Журнал агентов",
+  "of_page_ag_chat": "Чат с LynkAssist",
   "of_page_ag_evals": "Оценка агентов",
   "of_page_ag_outlook": "Прогноз и необычные цифры",
   "of_page_ag_runs": "Запуски агентов",

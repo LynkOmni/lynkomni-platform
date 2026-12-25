@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Izradite i pohađajte tečajeve s lekcijama i potvrdama.",
   "nma_acc": "Držite knjige, troškove i izvješća u redu.",
@@ -55,6 +55,7 @@
   "nma_queue": "Dijelite listiće i prozivajte ljude redom, bez gužve.",
   "nma_recover": "Pratite neuspjela plaćanja kako bi kupci mogli ponovno platiti.",
   "nma_rewards": "Nagradite vjerne kupce bodovima, ponudama i poklon karticama.",
+  "nma_rian": "AI unutar LynkAssist koji odgovara na otvorena pitanja i provjerava brojke.",
   "nma_safety": "Prijavite sigurnosni problem i brzo dobijte pomoć.",
   "nma_school": "Vodite školu: razrede, naknade, ocjene i roditelje.",
   "nma_sdk": "Gotovi kompleti koda za izradu aplikacija.",

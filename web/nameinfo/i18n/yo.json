@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Ṣẹ̀dá kí o sì kọ́ ẹ̀kọ́, pẹ̀lú àwọn ìdánilẹ́kọ̀ọ́ àti ìwé ẹ̀rí.",
   "nma_acc": "Jẹ́ kí ìwé owó, ìnáwó àti ìjábọ̀ rẹ wà létòlétò.",
@@ -55,6 +55,7 @@
   "nma_queue": "Fún àwọn ènìyàn ní nọ́mbà, kí o sì pè wọ́n lọ́kọ̀ọ̀kan, láìsí èrò púpọ̀.",
   "nma_recover": "Tẹ̀lé àwọn ìsanwó tó kùnà kí àwọn oníbàárà lè sanwó lẹ́ẹ̀kan sí i.",
   "nma_rewards": "San ẹ̀san fún àwọn oníbàárà olóòótọ́ pẹ̀lú àmì, ìpèsè àti káàdì ẹ̀bùn.",
+  "nma_rian": "AI inú LynkAssist tó ń dáhùn ìbéèrè ṣíṣí, tó sì ń ṣàyẹ̀wò iye.",
   "nma_safety": "Jábọ̀ ìṣòro ààbò kí o sì gba ìrànlọ́wọ́ kíákíá.",
   "nma_school": "Ṣàkóso ilé ìwé: kíláàsì, owó ilé ìwé, máàkì àti àwọn òbí.",
   "nma_sdk": "Àwọn ohun èlò kóòdù tó ti ṣetán fún kíkọ́ áàpù.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Lag og ta kurs med leksjoner og kursbevis.",
   "nma_acc": "Hold regnskap, utgifter og rapporter i orden.",
@@ -55,6 +55,7 @@
   "nma_queue": "Del ut kølapper og rop opp folk etter tur, uten trengsel.",
   "nma_recover": "Følg opp mislykkede betalinger så kundene kan betale igjen.",
   "nma_rewards": "Belønn lojale kunder med poeng, tilbud og gavekort.",
+  "nma_rian": "KI-en i LynkAssist som svarer på åpne spørsmål og kontrollerer tall.",
   "nma_safety": "Meld fra om et sikkerhetsproblem og få hjelp raskt.",
   "nma_school": "Driv en skole: klasser, avgifter, karakterer og foreldre.",
   "nma_sdk": "Ferdige kodepakker for å lage apper.",

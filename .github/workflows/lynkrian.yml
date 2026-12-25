@@ -1,0 +1,53 @@
+name: lynkrian
+# Tries LynkRian Crux on a real free open model, on GitHub's free machine for public repositories. Testing only: it never serves people.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["lynkomni-rian-**"]
+    paths: [core/rian.py, catalog/rian.v1.json, services/rian_runner.py, "tools/assist/crux_*", tools/assist/install_model.py, .github/workflows/lynkrian.yml]
+permissions: {contents: read}
+concurrency: {group: "lynkrian-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  crux:
+    if: ${{ !github.event.repository.private }}
+    strategy: {fail-fast: false, matrix: {set: [thirteenth-1of2, thirteenth-2of2, twelfth-1of2]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env: {MODEL_DIR: /home/runner/lynkrian}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: the model, from the cache after the first run
+        id: model
+        uses: actions/cache@v6
+        with: {path: /home/runner/lynkrian, key: "lynkrian-qwen3.5-9b-${{ hashFiles('tools/assist/install_model.py') }}"}
+      - name: fetch the model (licence checked, version written down)
+        if: steps.model.outputs.cache-hit != 'true'
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py qwen3.5-9b "$MODEL_DIR" && break; sleep $((RANDOM % 60 + i * 60)); done; test -f "$MODEL_DIR/model.gguf" && rm -rf "$MODEL_DIR/.cache"
+      - name: fetch the second model, for the careful tries (not kept in the cache, which is shared)
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py ministral-3-8b /tmp/second && break; sleep $((RANDOM % 60 + i * 60)); done; test -f /tmp/second/model.gguf && df -h / && free -g
+      - name: the open source program that runs it (llama.cpp, MIT)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p /tmp/llama && cd /tmp/llama
+          for tag in $(gh api "repos/ggml-org/llama.cpp/releases?per_page=10" --jq '.[].tag_name'); do
+            gh release download "$tag" -R ggml-org/llama.cpp -p "*-bin-ubuntu-x64.tar.gz" -p "*-bin-ubuntu-x64.zip" && break || true
+          done
+          ls; for f in *.tar.gz; do [ -e "$f" ] && tar xzf "$f"; done; for f in *.zip; do [ -e "$f" ] && unzip -q "$f"; done
+          BIN=$(find . -name llama-server -type f | head -1); chmod +x "$BIN"
+          cat "$MODEL_DIR/model.json"
+          LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --jinja > /tmp/llama.log 2>&1 &
+          LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m /tmp/second/model.gguf --host 127.0.0.1 --port 8081 -c 8192 -np 1 -t 4 --jinja > /tmp/second.log 2>&1 &
+          for port in 8080 8081; do
+            for i in $(seq 120); do curl -sf http://127.0.0.1:$port/health && break; sleep 2; done
+            curl -sf http://127.0.0.1:$port/health || (tail -50 /tmp/llama.log /tmp/second.log; exit 1)
+          done
+      - name: the hard questions
+        run: python tools/assist/crux_try.py 8080 qwen3.5-9b crux-report.json ${{ matrix.set }} 8081
+      - if: always()
+        run: tail -n 5 /tmp/llama.log /tmp/second.log || true; free -g
+      - name: upload the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "crux-report-${{ matrix.set }}", path: crux-report.json, if-no-files-found: warn}

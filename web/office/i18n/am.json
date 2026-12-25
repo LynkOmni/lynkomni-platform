@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "የግብር ኮዶች",
   "of_page_ag_agents": "የኤአይ ወኪሎች",
   "of_page_ag_audit": "የወኪሎች መዝገብ",
+  "of_page_ag_chat": "ከLynkAssist ጋር ይወያዩ",
   "of_page_ag_evals": "የወኪሎች ግምገማ",
   "of_page_ag_outlook": "የወደፊት ግምትና ያልተለመዱ ቁጥሮች",
   "of_page_ag_runs": "የወኪሎች ሩጫዎች",

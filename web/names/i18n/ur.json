@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "کورسز اور تربیت",
   "nm_acc": "اکاؤنٹنگ",
@@ -74,6 +74,7 @@
   "nm_recover": "ناکام ادائیگیوں کی بازیابی",
   "nm_renamed": "{old} کا نیا نام: {name}۔ باقی کچھ نہیں بدلتا۔",
   "nm_rewards": "وفاداری",
+  "nm_rian": "AI دماغ",
   "nm_safety": "حفاظت اور رپورٹ",
   "nm_say": "یوں بولیں: {spoken}",
   "nm_school": "اسکول کا انتظام",

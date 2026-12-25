@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "689a21ba9e7ad44de44b5471c3684584479423b133d8beb72dc7d5756afbe008",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "add_passkey": "পাসকি যোগ করুন",
@@ -184,7 +184,7 @@
   "overview_security_todo": "দ্বিতীয় ডিভাইস যোগ করুন",
   "overview_welcome": "নমস্কার {name}",
   "page_answers": "আমার উত্তর",
-  "page_assist": "LynkAssist-এর ইতিহাস",
+  "page_assist": "LynkAssist-এর সঙ্গে চ্যাট",
   "page_attendance": "আমার তথ্য (উপস্থিতি)",
   "page_billing": "সাবস্ক্রিপশন ও বিল",
   "page_businesses": "ব্যবসা ও প্রতিষ্ঠান",

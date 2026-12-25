@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Cursussen & training",
   "nm_acc": "Boekhouding",
@@ -74,6 +74,7 @@
   "nm_recover": "Mislukte betalingen terughalen",
   "nm_renamed": "{old} heeft een nieuwe naam: {name}. Verder verandert er niets.",
   "nm_rewards": "Loyaliteit",
+  "nm_rian": "AI-brein",
   "nm_safety": "Veiligheid en melden",
   "nm_say": "Uitspraak: {spoken}",
   "nm_school": "Schoolbeheer",

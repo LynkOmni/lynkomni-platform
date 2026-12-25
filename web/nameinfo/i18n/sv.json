@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Skapa och gå kurser med lektioner och intyg.",
   "nma_acc": "Håll ordning på bokföring, utgifter och rapporter.",
@@ -55,6 +55,7 @@
   "nma_queue": "Dela ut kölappar och kalla in personer i tur och ordning, utan trängsel.",
   "nma_recover": "Följ upp misslyckade betalningar så att kunder kan betala igen.",
   "nma_rewards": "Belöna trogna kunder med poäng, erbjudanden och presentkort.",
+  "nma_rian": "AI:n i LynkAssist som svarar på öppna frågor och kontrollerar siffror.",
   "nma_safety": "Anmäl ett säkerhetsproblem och få hjälp snabbt.",
   "nma_school": "Driv en skola: klasser, avgifter, betyg och föräldrar.",
   "nma_sdk": "Färdiga kodpaket för att bygga appar.",

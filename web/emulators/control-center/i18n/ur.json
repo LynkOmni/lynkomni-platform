@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "86a3e9efddff5d41f4700a3c683404d9fc00f3cb140bac1cb7e7b7c4956eda58",
  "texts": {
   "cc_alert_drop": "{service}، {group}: اس ہفتے {before} سے {now}۔",
   "cc_alert_many": "{service}: {minutes} منٹ میں {n} رپورٹیں۔",
@@ -339,6 +339,17 @@
   "ldv_st_waiting": "شخص کا انتظار ہے",
   "ldv_st_yes": "شخص نے ہاں کہا، {when} تک",
   "ldv_st_no": "شخص نے نہیں کہا",
-  "ldv_see": "نام دیکھیں"
+  "ldv_see": "نام دیکھیں",
+  "rd_done": "حد محفوظ ہو گئی۔",
+  "rd_model": "اے آئی ماڈل",
+  "rd_most": "مہینے کا زیادہ سے زیادہ خرچ ({currency})",
+  "rd_near": "تقریباً پوری حد استعمال ہو گئی ہے۔",
+  "rd_none": "کوئی حد مقرر نہیں۔ سرور پر مفت چیٹ بند رہتی ہیں۔",
+  "rd_owner": "حد صرف مالک مقرر کرتا ہے۔",
+  "rd_reached": "حد پوری ہو گئی۔ سرور پر مفت چیٹ اگلے مہینے کا انتظار کرتی ہیں؛ ادائیگی والے پلان چلتے رہتے ہیں۔",
+  "rd_set": "حد مقرر کریں",
+  "rd_title": "اس مہینے LynkRian کا سرور",
+  "rd_used": "{limit} میں سے {used} استعمال ہوئے",
+  "rd_whole": "پوری رقم لکھیں۔"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "689a21ba9e7ad44de44b5471c3684584479423b133d8beb72dc7d5756afbe008",
  "texts": {
   "active_sessions": "Sessões ativas",
   "add_passkey": "Adicionar uma chave de acesso",
@@ -184,7 +184,7 @@
   "overview_security_todo": "Adicionar um segundo dispositivo",
   "overview_welcome": "Olá {name}",
   "page_answers": "As minhas respostas",
-  "page_assist": "Histórico do LynkAssist",
+  "page_assist": "Conversar com o LynkAssist",
   "page_attendance": "Os meus dados (presença)",
   "page_billing": "Subscrições e faturação",
   "page_businesses": "Negócios e organizações",

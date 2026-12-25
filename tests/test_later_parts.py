@@ -9,7 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 APPS = ("merchant-phone", "owner-web")
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
-LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
+CHAT = ("account-site",)      # its later part is LynkAssist's chat (LynkRian), reached through ts/src/later.ts as well
+LATER = ("riandemo", "rianview", "officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
 
 def read(*p):
@@ -18,7 +19,7 @@ def read(*p):
 
 class LaterParts(unittest.TestCase):
     def test_apps_never_import_the_later_part_as_running_code(self):
-        for app in APPS:
+        for app in (*APPS, *CHAT):
             src = read("web", "emulators", app, "app.ts")
             for m in LATER:
                 running = re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M)
@@ -46,7 +47,7 @@ class LaterParts(unittest.TestCase):
 
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
-            if f.endswith(".html") and not any(a in f for a in (*APPS, WEBSITE)):
+            if f.endswith(".html") and not any(a in f for a in (*APPS, WEBSITE, *CHAT)):
                 self.assertNotIn("__lynkLateRun", read("web", "emulators", "dist", f), f)
 
 

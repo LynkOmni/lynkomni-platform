@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Erstellen und belegen Sie Kurse mit Lektionen und Zertifikaten.",
   "nma_acc": "Halten Sie Bücher, Ausgaben und Berichte in Ordnung.",
@@ -55,6 +55,7 @@
   "nma_queue": "Geben Sie Wartenummern aus und rufen Sie der Reihe nach auf, ohne Gedränge.",
   "nma_recover": "Fassen Sie bei fehlgeschlagenen Zahlungen nach, damit Kunden erneut zahlen können.",
   "nma_rewards": "Belohnen Sie treue Kunden mit Punkten, Angeboten und Gutscheinen.",
+  "nma_rian": "Die KI in LynkAssist, die offene Fragen beantwortet und Zahlen prüft.",
   "nma_safety": "Melden Sie ein Sicherheitsproblem und erhalten Sie schnell Hilfe.",
   "nma_school": "Führen Sie eine Schule: Klassen, Gebühren, Noten und Eltern.",
   "nma_sdk": "Fertige Code-Bausteine für die App-Entwicklung.",

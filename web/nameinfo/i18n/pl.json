@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Twórz kursy i ucz się z lekcjami i certyfikatami.",
   "nma_acc": "Utrzymuj porządek w księgach, wydatkach i raportach.",
@@ -55,6 +55,7 @@
   "nma_queue": "Wydawaj numerki i wzywaj ludzi po kolei, bez tłoku.",
   "nma_recover": "Ponawiaj nieudane płatności, aby klienci mogli zapłacić ponownie.",
   "nma_rewards": "Nagradzaj wiernych klientów punktami, ofertami i kartami podarunkowymi.",
+  "nma_rian": "AI wewnątrz LynkAssist, które odpowiada na otwarte pytania i sprawdza liczby.",
   "nma_safety": "Zgłoś problem z bezpieczeństwem i szybko uzyskaj pomoc.",
   "nma_school": "Prowadź szkołę: klasy, opłaty, oceny i rodzice.",
   "nma_sdk": "Gotowe zestawy kodu do tworzenia aplikacji.",
