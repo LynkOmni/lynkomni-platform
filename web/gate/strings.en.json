@@ -278,7 +278,7 @@
  "ga_r_opens": "Opened {n} times",
  "ga_r_faults": "Faults: {n}",
  "ga_r_service": "It is time for a service.",
- "ga_r_serviced": "The service is done",
+ "ga_r_serviced": "Mark the service as done",
  "ga_r_level": "Free on level {n}",
  "ga_r_bays": "Charging bays",
  "ga_r_bay": "Bay {n}",
