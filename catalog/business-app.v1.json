@@ -1422,6 +1422,18 @@
    "path": "/developers"
   },
   {
+   "id": "school",
+   "blueprint": "69.5, 78.18 and 80 (SCHOOL UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "sch_learners",
+    "sch_register",
+    "sch_marks",
+    "sch_cards"
+   ],
+   "path": "/school"
+  },
+  {
    "id": "protect",
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",

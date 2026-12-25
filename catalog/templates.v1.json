@@ -472,6 +472,9 @@
   "protect": {
    "template": "list"
   },
+  "school": {
+   "template": "list"
+  },
   "shipments": {
    "template": "list"
   },
