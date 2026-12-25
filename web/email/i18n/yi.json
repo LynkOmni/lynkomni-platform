@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
+  "em_app_leaving": "אַן אַפּ וואָס איר ניצט הערט אויף צו ניצן LynkOmni",
   "em_app_unused": "אַן אַפּ וואָס איר ניצט מער נישט ענדיקט זיך באַלד",
   "em_approval_waiting": "אַ דאָקומענט וואַרט אויף אײַער הסכּמה",
   "em_assist_morning_brief": "אײַער אינדערפֿרי־סיכום",

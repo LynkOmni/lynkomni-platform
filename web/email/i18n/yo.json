@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "A máa ti àkántì rẹ",
   "em_account_created": "Àkántì LynkOmni rẹ ti ṣetán",
+  "em_app_leaving": "Áàpù kan tí o máa ń wọlé sí yóò dáwọ́ lílo LynkOmni dúró",
   "em_app_unused": "Áàpù tí o kò lò mọ́ máa parí láìpẹ́",
   "em_approval_waiting": "Ìwé kan ń dúró de ìfọwọ́sí rẹ",
   "em_assist_morning_brief": "Àkópọ̀ òwúrọ̀ rẹ",

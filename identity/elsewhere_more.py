@@ -239,7 +239,7 @@ class More:
 
     # ---- once a minute, after the first half's own round
     def tick(s, t):
-        n = s._send(t)
+        n = s._send(t); s.e.build.tick(t)
         for (app,) in s.db.execute("select distinct app from el_sites where good is not null and good<=?", (t - E.LIM["prove_days"] * DAY,)).fetchall():
             if not s.proved(app, t): s.db.execute("update el_sites set good=null where app=? and good<=?", (app, t - (E.LIM["prove_days"] + E.LIM["prove_grace_days"]) * DAY))
         s.db.execute("delete from el_devices where at<?", (t - DAY,)); s.db.execute("delete from el_guess where at<?", (t - DAY,)); s.db.execute("delete from el_old where until<?", (t,)); s.db.execute("delete from el_fresh where ask not in (select ask from el_asks)"); s.db.commit(); return n

@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
+  "em_app_leaving": "நீங்கள் உள்நுழையும் ஒரு செயலி LynkOmni பயன்பாட்டை நிறுத்தும்",
   "em_app_unused": "நீங்கள் இனி பயன்படுத்தாத ஒரு செயலி விரைவில் முடியும்",
   "em_approval_waiting": "ஒரு ஆவணம் உங்கள் ஒப்புதலுக்குக் காத்திருக்கிறது",
   "em_assist_morning_brief": "உங்கள் காலைச் சுருக்கம்",

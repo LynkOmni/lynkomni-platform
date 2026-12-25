@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Ο λογαριασμός σας θα κλείσει",
   "em_account_created": "Ο λογαριασμός σας στο LynkOmni είναι έτοιμος",
+  "em_app_leaving": "Μια εφαρμογή στην οποία συνδέεστε θα σταματήσει να χρησιμοποιεί το LynkOmni",
   "em_app_unused": "Μια εφαρμογή που δεν χρησιμοποιείτε πια λήγει σύντομα",
   "em_approval_waiting": "Ένα έγγραφο περιμένει την έγκρισή σας",
   "em_assist_morning_brief": "Η πρωινή σας σύνοψη",

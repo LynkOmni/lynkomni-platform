@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
+  "em_app_leaving": "Oturum açtığınız bir uygulama LynkOmni kullanmayı bırakacak",
   "em_app_unused": "Artık kullanmadığınız bir uygulama yakında sona eriyor",
   "em_approval_waiting": "Bir belge onayınızı bekliyor",
   "em_assist_morning_brief": "Sabah özetiniz",

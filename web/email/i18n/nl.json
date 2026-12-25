@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Je account wordt gesloten",
   "em_account_created": "Je LynkOmni-account is klaar",
+  "em_app_leaving": "Een app waarbij u inlogt, stopt met LynkOmni",
   "em_app_unused": "Een app die je niet meer gebruikt, eindigt binnenkort",
   "em_approval_waiting": "Een document wacht op je goedkeuring",
   "em_assist_morning_brief": "Je ochtendoverzicht",

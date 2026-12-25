@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
+  "em_app_leaving": "Aplikasi yang anda log masuk akan berhenti menggunakan LynkOmni",
   "em_app_unused": "Aplikasi yang tidak lagi anda gunakan akan tamat",
   "em_approval_waiting": "Dokumen menunggu kelulusan anda",
   "em_assist_morning_brief": "Ringkasan pagi anda",

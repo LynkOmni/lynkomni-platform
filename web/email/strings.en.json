@@ -79,5 +79,6 @@
  "em_idea_shipped_thanks": "Thank you: your idea is live",
  "em_new_app_sign_in": "You signed in to another app with LynkOmni",
  "em_app_unused": "An app you no longer use ends soon",
- "em_elsewhere_asked_too_often": "Another app keeps asking you to sign in"
+ "em_elsewhere_asked_too_often": "Another app keeps asking you to sign in",
+ "em_app_leaving": "An app you sign in to will stop using LynkOmni"
 }

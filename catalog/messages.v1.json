@@ -507,6 +507,25 @@
    "build_section": 11
   },
   {
+   "id": "app_leaving",
+   "area": "account",
+   "trigger": "ElsewhereLeaving",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 11
+  },
+  {
    "id": "app_unused",
    "area": "account",
    "trigger": "ElsewhereUnused",

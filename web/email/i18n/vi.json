@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
+  "em_app_leaving": "Một ứng dụng bạn đăng nhập sẽ ngừng dùng LynkOmni",
   "em_app_unused": "Một ứng dụng bạn không còn dùng sắp kết thúc",
   "em_approval_waiting": "Một tài liệu đang chờ bạn duyệt",
   "em_assist_morning_brief": "Bản tóm tắt buổi sáng của bạn",

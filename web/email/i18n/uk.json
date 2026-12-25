@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Ваш обліковий запис буде закрито",
   "em_account_created": "Ваш обліковий запис LynkOmni готовий",
+  "em_app_leaving": "Застосунок, у який ви входите, перестане використовувати LynkOmni",
   "em_app_unused": "Застосунок, яким ви більше не користуєтеся, скоро припиниться",
   "em_approval_waiting": "Документ чекає на ваше схвалення",
   "em_assist_morning_brief": "Ваш ранковий підсумок",

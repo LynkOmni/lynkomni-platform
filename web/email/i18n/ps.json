@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
+  "em_app_leaving": "یو اپلیکېشن چې تاسو ورننوځئ د LynkOmni کارول بندوي",
   "em_app_unused": "یو اپلېکېشن چې نور یې نه کاروئ ډېر ژر پای ته رسېږي",
   "em_approval_waiting": "یو سند ستاسو منلو ته انتظار باسي",
   "em_assist_morning_brief": "ستاسو د سهار لنډیز",

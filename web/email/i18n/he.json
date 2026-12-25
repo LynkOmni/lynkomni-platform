@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
+  "em_app_leaving": "אפליקציה שאתם נכנסים אליה תפסיק להשתמש ב-LynkOmni",
   "em_app_unused": "אפליקציה שאינה בשימוש שלך מסתיימת בקרוב",
   "em_approval_waiting": "מסמך ממתין לאישורך",
   "em_assist_morning_brief": "סיכום הבוקר שלך",

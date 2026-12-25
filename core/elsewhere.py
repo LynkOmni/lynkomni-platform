@@ -43,9 +43,23 @@ def challenge(verifier): return b64(hashlib.sha256(verifier.encode()).digest())
 def verifier_ok(verifier, kept): return isinstance(verifier, str) and re.fullmatch(r"[A-Za-z0-9._~-]{43,128}", verifier) is not None and hmac.compare_digest(challenge(verifier), kept)
 
 
-def back(url, **answer):
+def looks_needed(asked): return 2 if "email" in asked else 1
+def check(x):
+    """What is still to do before everyone can sign in with an app: each point with whether it is done and whether it must be."""
+    return [{"id": i, "done": bool(x.get(i)), "must": m} for i, m in REG["checks"].items()]
+def sample(who, asked):
+    """What a made-up person of the practice place gives: always the same number, so an app can try a second visit."""
+    p = REG["practice"]["people"][who]; v = {**REG["practice"]["facts"], "email": p.get("email", REG["practice"]["facts"]["email"])}
+    out = {"sub": f"practice-{who}"}
+    for f in asked:
+        if f != "openid" and f in v: out[FACTS[f]["claims"][0]] = v[f]
+        if f == "email": out["email_verified"] = True
+    return out
+
+
+def back(url, iss=ISSUER, **answer):
     """The registered address with the answer behind it; who answers is always named (RFC 9207), so answers of two providers are never mixed up."""
-    return url + ("&" if urlsplit(url).query else "?") + urlencode({**{k: v for k, v in answer.items() if v is not None}, "iss": ISSUER})
+    return url + ("&" if urlsplit(url).query else "?") + urlencode({**{k: v for k, v in answer.items() if v is not None}, "iss": iss})
 
 
 def new_key():

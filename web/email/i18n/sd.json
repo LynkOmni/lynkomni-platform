@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
+  "em_app_leaving": "هڪ ايپ جنهن ۾ توهان سائن ان ڪريو ٿا LynkOmni جو استعمال بند ڪندي",
   "em_app_unused": "هڪ ايپ جيڪا توهان هاڻي استعمال نٿا ڪريو جلد ختم ٿيندي",
   "em_approval_waiting": "هڪ دستاويز توهان جي منظوري جي انتظار ۾ آهي",
   "em_assist_morning_brief": "توهان جو صبح جو خلاصو",

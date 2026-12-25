@@ -40,6 +40,8 @@ class SignInElsewhere:
         create table if not exists el_salt(k text primary key, sealed blob);
         create table if not exists el_fresh(ask text primary key, max_age int);""")
         from identity.elsewhere_more import More
+        from identity.elsewhere_build import Build
+        s.build = Build(s)    # practice, what is still to do, changes that wait, a second look and leaving
         s.plus = More(s)      # other screens, danger signals, Hide my email, the apps an organisation allows and the stop button
 
     # ---- the app's side
@@ -47,7 +49,13 @@ class SignInElsewhere:
     def dev(s): return s.p.developers
     def register(s, app, by, redirects, purpose, needs=("openid",), wants=(), kind="server", sign_out=None, token=None, now=None, stay=False, pushed_only=False, company=None, work="person"):
         """What the app's owner sets: the exact addresses, why it asks, the facts it cannot work without and those it would like. A server app gets a secret, shown once."""
-        s.dev._need(app, by, "team"); s.dev._fresh(by, token, _now(now)); redirects = list(dict.fromkeys(redirects))
+        s.dev._need(app, by, "team"); s.dev._fresh(by, token, _now(now)); d = s._settings(app, redirects, purpose, needs, wants, kind, sign_out, stay, pushed_only, company, work)
+        secret = "lks_" + secrets.token_urlsafe(32) if kind == "server" else None
+        s.db.execute("insert or replace into el_apps values(?,?,?,?,?,?,?,?,?,?,?,?)", (app, json.dumps(d["redirects"]), json.dumps(d["needs"]), json.dumps(d["wants"]), d["purpose"], kind, secret and lookup_digest(secret), sign_out, int(d["stay"]), int(d["pushed"]), d["company"], work)); s.db.execute("delete from el_next where app=?", (app,)); s.db.commit()
+        s.dev._fact("dev.sign_in.set", now, app_id=app, facts=d["needs"] + d["wants"]); return {"client_id": app, "client_secret": secret}
+    def _settings(s, app, redirects, purpose, needs, wants, kind, sign_out, stay, pushed_only, company, work):
+        """The settings as they are kept, or ValueError with what is wrong."""
+        redirects = list(dict.fromkeys(redirects))
         if not 1 <= len(redirects) <= E.LIM["redirects"]: raise ValueError("redirects")
         for u in redirects:
             why = E.redirect_problem(u, test=True)
@@ -59,9 +67,7 @@ class SignInElsewhere:
         company = (company or s.dev._app(app)["name"]).strip()
         if not 1 <= len(company) <= 80: raise ValueError("company")
         needs = E.facts(" ".join({"openid", *needs})); wants = [f for f in E.facts(" ".join({"openid", *wants})) if f not in needs]
-        secret = "lks_" + secrets.token_urlsafe(32) if kind == "server" else None
-        s.db.execute("insert or replace into el_apps values(?,?,?,?,?,?,?,?,?,?,?,?)", (app, json.dumps(redirects), json.dumps(needs), json.dumps(wants), purpose.strip(), kind, secret and lookup_digest(secret), sign_out, int(bool(stay)), int(bool(pushed_only)), company, work)); s.db.commit()
-        s.dev._fact("dev.sign_in.set", now, app_id=app, facts=needs + wants); return {"client_id": app, "client_secret": secret}
+        return dict(redirects=redirects, needs=needs, wants=wants, purpose=purpose.strip(), sign_out=sign_out, stay=bool(stay), pushed=bool(pushed_only), company=company, work=work)
     def _reg(s, app):
         r = s.db.execute("select redirects,needs,wants,purpose,kind,secret,sign_out,stay,pushed,company,work from el_apps where app=?", (app,)).fetchone()
         return dict(redirects=json.loads(r[0]), needs=json.loads(r[1]), wants=json.loads(r[2]), purpose=r[3], kind=r[4], secret=r[5], sign_out=r[6], stay=bool(r[7]), pushed=bool(r[8]), company=r[9], work=r[10]) if r else None
@@ -76,6 +82,7 @@ class SignInElsewhere:
         r = s._reg(app)
         if not r: raise KeyError("there is no such app")
         if not yes and not note.strip(): raise ValueError("say why")
+        if not s.build.may_look(app, person): raise PermissionError("someone else looks after a no")
         if yes and s.plus.alike(app): raise PermissionError("its name is too close to another app or to LynkOmni")
         if yes and not s.plus.proved(app, _now(now)): raise PermissionError("its web addresses are not proved yet")
         if yes and not s.dev.hub._known(s.dev._app(app)["owner"]): raise PermissionError("the owner's identity check comes first")
@@ -84,10 +91,10 @@ class SignInElsewhere:
     def looked(s, app):
         """Is what is registered now still what was looked at? A changed address, reason or fact is looked at again."""
         r = s._reg(app); rows = s.db.execute("select yes from el_looks where app=? and mark=?", (app, s._mark(app))).fetchall() if r else []
-        return bool(rows) and s.plus.still_proved(app) and all(y for (y,) in rows) and len(rows) >= (2 if "email" in r["needs"] + r["wants"] else 1)
+        return bool(rows) and s.plus.still_proved(app) and all(y for (y,) in rows) and len(rows) >= E.looks_needed(r["needs"] + r["wants"])
     def _open(s, app, person):
         """May this person sign in with this app: an app that runs and was looked at, or the person is on its team."""
-        return s.dev._app(app)["state"] == "on" and not s.plus.paused(app) and (bool(s.dev.role(app, person)) or s.looked(app))
+        return s.dev._app(app)["state"] == "on" and not s.plus.paused(app) and (bool(s.dev.role(app, person)) or s.looked(app)) and (not s.build.leaves(app) or s.db.execute("select 1 from el_yes where app=? and (person=? or person like ? escape '!')", (app, *s._mine(person)[1])).fetchone() is not None)
 
     # ---- the person's side
     def push(s, client_id, client_secret=None, now=None, **asked):
@@ -109,9 +116,9 @@ class SignInElsewhere:
         i = secrets.token_urlsafe(24); s.db.execute("insert into el_asks values(?,?,?,?,?,?,?,null,?,0,?)", (i, client_id, redirect_uri, json.dumps(facts), state, nonce, code_challenge, t, int(E.STAY in scope.split())))
         if fresh is not None: s.db.execute("insert into el_fresh values(?,?)", (i, fresh))
         s.db.commit(); s.plus.count(client_id, "started", t); return i
-    def _look(s, client_id, redirect_uri=None, scope=None, state=None, code_challenge=None, response_type="code", code_challenge_method="S256", nonce=None):
+    def _look(s, client_id, redirect_uri=None, scope=None, state=None, code_challenge=None, response_type="code", code_challenge_method="S256", nonce=None, reg=None):
         """Everything a request must be, looked at before anything is kept."""
-        r = s._reg(client_id)
+        r = reg or s._reg(client_id)
         if not r: raise Refused("invalid_client", "LynkOmni does not know this app")
         if redirect_uri not in r["redirects"]: raise Refused("invalid_request", "this address is not one the app registered")
         def no(code, why): return Refused(code, why, E.back(redirect_uri, error=code, state=state))
@@ -292,7 +299,7 @@ class SignInElsewhere:
     def apps(s, person, now=None):
         """The person's own list: each app, what it gets, for which workspace, since when and when it was last used; and what stopped apps said about deleting."""
         w, x = s._mine(person); t = _now(now); U = E.REG["unused"]
-        return [{"app": a, "name": s.dev._app(a)["name"], "company": (s._reg(a) or {}).get("company"), "org": s._split(who)[1], "facts": [f for f in json.loads(f_) if f != "openid"], "since": at, "last": last, "unused": t >= last + U["remind_days"] * DAY and not keep, "ends": None if keep else last + U["end_days"] * DAY}
+        return [{"app": a, "name": s.dev._app(a)["name"], "company": (s._reg(a) or {}).get("company"), "org": s._split(who)[1], "facts": [f for f in json.loads(f_) if f != "openid"], "since": at, "last": last, "unused": t >= last + U["remind_days"] * DAY and not keep, "ends": None if keep else last + U["end_days"] * DAY, "leaves": s.build.leaves(a)}
                 for a, who, f_, at, last, keep in s.db.execute(f"select app,person,facts,at,last,keep from el_yes where {w} order by last desc", x).fetchall() if s._yes(a, who, now)]
     def stop(s, person, app, by="self", now=None, org=None):
         """Taken back: access ends at once, and the app is asked to delete what it got."""

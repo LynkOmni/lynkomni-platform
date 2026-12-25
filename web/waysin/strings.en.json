@@ -374,5 +374,10 @@
  "wy_el_code_bad": "This code is over or was typed wrongly. Look at the screen again.",
  "wy_el_code_ok": "You are signed in on {screen}.",
  "wy_el_mail_off": "Stop its emails",
- "wy_el_mail_on": "Allow its emails"
+ "wy_el_mail_on": "Allow its emails",
+ "wy_el_leaves": "This app stops using LynkOmni on {when}. Add another way to sign in there first.",
+ "wy_el_r_unsafe": "It seems unsafe",
+ "wy_el_r_misleads": "It pretends to be something else",
+ "wy_el_r_broken": "It does not work",
+ "wy_el_r_data": "It asks for too much"
 }

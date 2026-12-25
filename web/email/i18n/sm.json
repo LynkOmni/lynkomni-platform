@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
+  "em_app_leaving": "O se polokalama e te saini i ai o le a lē toe faʻaaogāina le LynkOmni",
   "em_app_unused": "O se polokalama ua e lē toe faʻaaogaina o le a vave muta",
   "em_approval_waiting": "O loʻo faʻatali se pepa i lau faʻatagaga",
   "em_assist_morning_brief": "Lau aotelega o le taeao",

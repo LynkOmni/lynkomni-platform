@@ -25,3 +25,27 @@ export function elLink(app: string, s: ElSetup): string {
   const q = new URLSearchParams({ client_id: app, response_type: "code", redirect_uri: s.redirects[0] ?? "", scope: ["openid", ...EL_FACTS.filter((f) => s.facts[f] === "needs" || s.facts[f] === "wants"), ...(s.stay ? ["offline_access"] : [])].join(" "), code_challenge_method: "S256" });
   return `${ELSEWHERE.issuer}/authorize?${q.toString()}&state=NEW_EACH_TIME&code_challenge=NEW_EACH_TIME`;
 }
+/** What is still to do before everyone can sign in: each point, whether it is done and whether it must be (core/elsewhere.py check). */
+export type ElCheck = keyof typeof ELSEWHERE.checks;
+export const elCheck = (x: Partial<Record<ElCheck, boolean>>): { id: ElCheck; done: boolean; must: boolean }[] => (Object.keys(ELSEWHERE.checks) as ElCheck[]).map((id) => ({ id, done: !!x[id], must: ELSEWHERE.checks[id] }));
+/** The made-up people of the practice place, and what each gives (core/elsewhere.py sample). */
+export type ElSample = keyof typeof ELSEWHERE.practice.people;
+export const EL_SAMPLES = Object.keys(ELSEWHERE.practice.people) as ElSample[];
+export function elSample(who: ElSample, asked: readonly string[]): Record<string, unknown> {
+  const p = ELSEWHERE.practice.people[who] as { email?: string }, v: Record<string, unknown> = { ...ELSEWHERE.practice.facts, ...(p.email ? { email: p.email } : {}) }, out: Record<string, unknown> = { sub: `practice-${who}` };
+  for (const f of asked) { if (f !== "openid" && f in v) out[ELSEWHERE.facts[f as ElFact].claims[0]] = v[f]; if (f === "email") out["email_verified"] = true; }
+  return out;
+}
+export const elAsked = (s: ElSetup): string[] => ["openid", ...EL_FACTS.filter((f) => s.facts[f] === "needs" || s.facts[f] === "wants")];
+/** The hosts whose owner must be proved: every address but a developer's own computer. */
+export const elHosts = (s: ElSetup): string[] => [...new Set(s.redirects.filter((u) => u.startsWith("https:")).map((u) => new URL(u).hostname))].sort();
+/** One sign-in by a sample person, as the app reads it: the refusal, or what the signed answer says. */
+export function elPractise(app: string, s: ElSetup, who: ElSample, at: number): Record<string, unknown> {
+  if (ELSEWHERE.practice.people[who].does === "no") return { error: "access_denied", iss: ELSEWHERE.practice.issuer };
+  return { iss: ELSEWHERE.practice.issuer, aud: app, iat: at, exp: at + ELSEWHERE.limits.id_token_s, ...elSample(who, elAsked(s)) };
+}
+/** What the app hears later from a sample person who stops it or locks the account, or null. */
+export function elLater(app: string, who: ElSample, at: number): Record<string, unknown> | null {
+  const does = ELSEWHERE.practice.people[who].does, kind = does === "stops" ? "sharing-stopped" : does === "locks" ? "session-revoked" : null; if (!kind) return null;
+  return { iss: ELSEWHERE.practice.issuer, aud: app, iat: at, sub_id: { format: "iss_sub", iss: ELSEWHERE.practice.issuer, sub: `practice-${who}` }, events: { [ELSEWHERE.signals[kind]]: { event_timestamp: at, ...(kind === "sharing-stopped" ? { delete_request: "sample" } : {}) } } };
+}

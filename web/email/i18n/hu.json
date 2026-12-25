@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "A fiókja be fog zárulni",
   "em_account_created": "A LynkOmni fiókja elkészült",
+  "em_app_leaving": "Egy alkalmazás, amelybe bejelentkezik, többé nem használja majd a LynkOmnit",
   "em_app_unused": "Egy már nem használt alkalmazás hamarosan megszűnik",
   "em_approval_waiting": "Egy dokumentum a jóváhagyására vár",
   "em_assist_morning_brief": "A reggeli összefoglalója",

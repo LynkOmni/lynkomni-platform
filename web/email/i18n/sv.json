@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Ditt konto kommer att stängas",
   "em_account_created": "Ditt LynkOmni-konto är klart",
+  "em_app_leaving": "En app som du loggar in i slutar använda LynkOmni",
   "em_app_unused": "En app du inte längre använder upphör snart",
   "em_approval_waiting": "Ett dokument väntar på ditt godkännande",
   "em_assist_morning_brief": "Din morgonsammanfattning",

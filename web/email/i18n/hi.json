@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "आपका खाता बंद कर दिया जाएगा",
   "em_account_created": "आपका LynkOmni खाता तैयार है",
+  "em_app_leaving": "जिस ऐप में आप साइन इन करते हैं वह LynkOmni का उपयोग बंद कर देगा",
   "em_app_unused": "जिस ऐप का आप अब उपयोग नहीं करते, वह जल्द समाप्त होगा",
   "em_approval_waiting": "एक दस्तावेज़ आपकी मंज़ूरी के इंतज़ार में है",
   "em_assist_morning_brief": "आपका सुबह का सारांश",

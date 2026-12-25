@@ -2,11 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { EL_FACTS, elLink, elProblem, elRedirectOk } from "../src/elsewhere.js";
+import { EL_FACTS, EL_SAMPLES, elCheck, elHosts, elLater, elLink, elPractise, elProblem, elRedirectOk, elSample } from "../src/elsewhere.js";
 import { elAppsHtml, elClosingHtml, elCodeHtml, elYesHtml } from "../src/elsewhereview.js";
 
-const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/elsewhere.v1.json", import.meta.url), "utf8")) as { redirects: { url: string; test: boolean; ok: boolean }[] };
-const EN = JSON.parse(readFileSync(new URL("../../../web/waysin/strings.en.json", import.meta.url), "utf8")) as Record<string, string>;
+const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/elsewhere.v1.json", import.meta.url), "utf8")) as { redirects: { url: string; test: boolean; ok: boolean }[]; samples: { who: "yes"; facts: string[]; gives: object }[]; checks: { has: string[]; says: object[] }[] };
+const EN = Object.assign({}, ...["web/emulators/account-site", "web/waysin"].map((d) => JSON.parse(readFileSync(new URL(`../../../${d}/strings.en.json`, import.meta.url), "utf8")))) as Record<string, string>;
 const look = { t: (k: string, v: Record<string, string | number> = {}): string => { assert.ok(EN[k], k); return EN[k]!.replace(/\{(\w+)\}/g, (_, x: string) => String(v[x])); }, icon: () => "", btn: { primary: "primary", secondary: "secondary" } };
 const setup = { redirects: ["https://app.example.com/back"], purpose: "So your books are there", facts: { name: "needs", email: "wants", adult: "off" } as const, server: true, signOut: "", company: "X Books Ltd", work: "person" as const, stay: false };
 
@@ -40,4 +40,12 @@ test("another screen: the code first, then who asks and the numbers; the right n
 test("Hide my email is offered only when the app asks for the address, and its emails are stopped from the list", () => {
   assert.ok(!elYesHtml(look, page, new Set()).includes("el:hide")); assert.ok(elYesHtml(look, { ...page, hide: true }, new Set()).includes('data-act="el:hide" checked'));
   assert.ok(elAppsHtml(look, [{ ...an, mail: "on" }], [], "Stop").includes('data-act="el:mail:a"')); assert.ok(!elAppsHtml(look, [an], [], "Stop").includes("el:mail"));
+});
+test("the sample people give the same here as in the cloud, and the checker says the same", () => {
+  for (const c of V.samples) assert.deepEqual(elSample(c.who, c.facts), c.gives); for (const c of V.checks) assert.deepEqual(elCheck(Object.fromEntries(c.has.map((h) => [h, true]))), c.says); assert.equal(V.samples.length, EL_SAMPLES.length * 2);
+  assert.deepEqual(elPractise("a", setup, "no", 1), { error: "access_denied", iss: "https://account.lynkomni.com/practice" }); assert.equal(elPractise("a", setup, "hides", 1)["email"], "practice-7k2m@hidden.lynkomni.com"); assert.equal(elPractise("a", setup, "yes", 1)["adult"], undefined);
+  assert.equal(elLater("a", "yes", 1), null); assert.ok(JSON.stringify(elLater("a", "stops", 1)).includes("sharing-stopped")); assert.ok(JSON.stringify(elLater("a", "locks", 1)).includes("session-revoked")); assert.deepEqual(elHosts({ ...setup, redirects: ["http://localhost:3000/x", "https://b.example.com/1", "https://a.example.com/1", "https://b.example.com/2"] }), ["a.example.com", "b.example.com"]);
+});
+test("a report asks what is wrong first, and an app that leaves says when", () => {
+  const h = elAppsHtml(look, [{ ...an, leaves: "3 Mar" }], [], "Stop", "a"); assert.equal((h.match(/data-act="el:why:a\|/g) ?? []).length, 5); assert.ok(h.includes("3 Mar") && h.includes('aria-expanded="true"')); assert.ok(!elAppsHtml(look, [an], [], "Stop").includes("el:why"));
 });

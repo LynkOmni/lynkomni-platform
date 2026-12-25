@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
+  "em_app_leaving": "로그인하는 앱이 LynkOmni 사용을 중단합니다",
   "em_app_unused": "더 이상 쓰지 않는 앱이 곧 종료됩니다",
   "em_approval_waiting": "승인을 기다리는 문서가 있습니다",
   "em_assist_morning_brief": "아침 요약",

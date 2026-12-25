@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "32f89fc7a8e7aefc596987072fb99336c70825bedbe07c1866eb85132992affc",
+ "source_sha256": "52da35165425d340ae2b06022891de4efa33b64bd3f992760236720da358ce63",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
+  "em_app_leaving": "O aplicație la care te conectezi nu va mai folosi LynkOmni",
   "em_app_unused": "O aplicație pe care nu o mai folosești se încheie curând",
   "em_approval_waiting": "Un document așteaptă aprobarea dvs.",
   "em_assist_morning_brief": "Rezumatul dvs. de dimineață",

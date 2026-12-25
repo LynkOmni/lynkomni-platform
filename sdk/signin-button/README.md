@@ -1,0 +1,24 @@
+# The Continue with LynkOmni button
+
+Copy the link LynkDev shows you and give it the class `lynk-continue`. There is no script, no cookie, and nothing is sent to LynkOmni before the visitor taps.
+
+```html
+@TAG@
+
+<a class="lynk-continue" lang="en" href="THE LINK FROM LYNKDEV">Continue with LynkOmni</a>
+```
+
+- **Light and dark:** the button follows the visitor. `data-theme="light"` or `data-theme="dark"` fixes it.
+- **Full width:** `data-size="full"`.
+- **Languages:** `words.json` holds the words in every language of LynkOmni, each with its reading direction. Put `lang` and `dir` on the link.
+- **Always these words.** Never draw the emblem yourself, change its colours or put another logo inside the button.
+
+## On a phone
+
+Open the sign-in page in the phone's own secure browser window, never in a web view inside your app: the page refuses to open there, because another app's window could read what a person types. Any OpenID Connect library for Android or iPhone that uses the system browser does this for you. Register your app as one that cannot keep a secret; it then needs none.
+
+## With a library
+
+Every standard OpenID Connect library works. Give it this address and your app's id:
+
+`@DISCOVERY@`

@@ -514,7 +514,7 @@ function authSignUp(): string { wySync(); return authMark() + signUpHtml(wyLook(
  *  was not used for six months, so the list shows what happens then. */
 const EL_APP = { app: "book-club", name: "Book Club", company: "Book Club Ltd", site: "bookclub.example.com" };
 const EL_TV = { app: "film-night", name: "Film Night", company: "Film Night Ltd", screen: "Living Room TV", code: "K7M2-QX9D", number: "47", numbers: ["27", "47", "83"] };
-const EL = { hide: false, typed: "", found: false, bad: "", pick: new Set<string>(), as: "", told: "", stopped: [] as ElStopped[], old: true, apps: [] as (ElApp & { at: number })[] };
+const EL = { asking: "", hide: false, typed: "", found: false, bad: "", pick: new Set<string>(), as: "", told: "", stopped: [] as ElStopped[], old: true, apps: [] as (ElApp & { at: number })[] };
 const elApps = (): ElApp[] => [...EL.apps.map((a) => ({ ...a, since: dateOf(a.at), last: dateOf(a.at) })), ...(EL.old ? [{ app: "recipe-box", name: "Recipe Box", company: "Recipe Box Ltd", org: "", facts: ["name", "language"], since: dateOf(T_NOW() - 400 * DAY), last: dateOf(T_NOW() - 200 * DAY), ends: dateOf(T_NOW() + 165 * DAY) }] : [])];
 const elAsk = (): ElShown => {
   const had = EL.apps.find((a) => a.app === EL_APP.app && a.org === (EL.as ? t("shop_name") : ""));
@@ -537,7 +537,8 @@ function elAct(k: string, v: string): void {
   else if (k === "stop" && it) { drop(); EL.stopped = [{ name: it.name, state: "asked" }, ...EL.stopped]; EL.told = t("wy_el_stopped", { app: it.name }); record("ConsentWithdrawn", "server", { scope: "developer-app" }); }
   else if (k === "out" && it) { EL.told = `${it.name}: ${t("ev_session_revoked")}`; record("SessionRevoked", "server", { by: "self" }); }
   else if (k === "keep" && it) { EL.old = false; EL.apps.push({ ...it, ends: "", at: T_NOW() }); }
-  else if (k === "report") EL.told = t("wy_el_reported");
+  else if (k === "report") EL.asking = EL.asking === app ? "" : app;
+  else if (k === "why") { EL.asking = ""; EL.told = t("wy_el_reported"); }
   else if (k === "yes" || k === "no") {
     if (k === "yes") { const o = EL.as ? t("shop_name") : "", had = elAsk().again; if (!had) { EL.apps = [{ app: EL_APP.app, name: EL_APP.name, company: EL_APP.company, org: o, facts: ["name", ...EL.pick], since: "", last: "", ends: "", at: T_NOW(), ...(EL.hide && EL.pick.has("email") ? { mail: "on" as const } : {}) }, ...EL.apps]; record("ConsentGranted", "server", { scope: "developer-app" }); } EL.told = t("wy_el_signed", { app: EL_APP.name }); record("SignedInElsewhere", "server", { app: EL_APP.app, first: !had }); }
     S.screen = "security";
@@ -627,7 +628,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("active_sessions"))}</h2>${rows(S.sessions.map((s) => kv(esc(t("session_line", { site: t(`site_${s.site}`), device: t(s.device), place: t(s.place) })), esc(whenOf(s.at)), `<button class="secondary" data-act="session:revoke:${s.tail}">${esc(t("remove"))}</button>`)))}<div class="actions"><button class="secondary" data-act="session:all">${icon("ui-signout")}<span>${esc(t("sign_out_everywhere"))}</span></button></div></div>
       <div class="card"><h2>${esc(t("recent_events"))}</h2><ul class="evlist">${S.secEvents.slice(0, 8).map((e) => `<li><span class="t">${esc(whenOf(e.at))}</span><span class="w">${esc(t(SECURITY_EVENT_KEY[e.type] ?? e.type))}</span></li>`).join("")}</ul></div>
       <div class="card"><h2>${esc(t("recovery_settings"))}</h2>${rows([ok(t("recovery_code_set")) + `<button class="secondary" data-act="recovery:newcode">${esc(t("new_recovery_code"))}</button>`, kv(esc(t("backup_contact")), "•••• 2210"), kv(esc(t("second_device")), S.passkeys.length > 1 ? ok(t("verified")) : wait(t("not_yet")))])}</div>
-      <div class="card wide">${EL.told ? noticeHtml(t, { level: "success", text: EL.told }) : ""}${elAppsHtml(wyLook(), elApps(), EL.stopped, t("revoke"))}</div>
+      <div class="card wide">${EL.told ? noticeHtml(t, { level: "success", text: EL.told }) : ""}${elAppsHtml(wyLook(), elApps(), EL.stopped, t("revoke"), EL.asking)}</div>
       <div class="card wide"><h2>${esc(t("connected_apps"))}</h2>${S.consents.length ? rows(S.consents.map((c, i) => { const st = consentState(c, now); return kv(esc(`${c.scope}: ${c.purpose}`), st === "ending_soon" ? wait(t("consent_ending", { n: Math.ceil((c.expires - now) / DAY) })) : st === "active" ? ok(t("consent_active", { when: dateOf(c.expires) })) : off(t("ev_consent_withdrawn")), st === "active" || st === "ending_soon" ? `<button class="secondary" data-act="consent:withdraw:${i}">${esc(t("revoke"))}</button>` : ""); })) : `<p class="muted">${esc(t("no_connected_apps"))}</p>`}</div>
     </div>`;
     case "businesses": return `${pageTitle("businesses")}<div class="cards">

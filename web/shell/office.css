@@ -238,3 +238,9 @@
 .dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
 .hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */
+/* Continue with LynkOmni on the developer's page: what is still to do, one line each */
+.dp-todo { list-style: none; margin: 0; padding: 0; }
+.dp-todo > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); }
+.dp-todo > li > span { flex: 1 1 12em; min-inline-size: 0; }
+.dp-tick input { accent-color: var(--brand-ink); }
+.of-form > .of-field:has(> textarea) { max-inline-size: none; }
