@@ -3316,6 +3316,10 @@
   "kept_bytes": 4194304,
   "answers_kept": 100000
  },
+ "leave": {
+  "days": 7,
+  "ticket_minutes": 10
+ },
  "screen": {
   "days": 62,
   "pages": 500,

@@ -39,6 +39,7 @@
       "proven": true,
       "client": "c2qnga019jv3t",
       "google": true,
+      "goes": null,
       "proof": "proven",
       "counter": true,
       "key": "sampleKey0000001",
@@ -50,6 +51,7 @@
       "proven": false,
       "client": "c2qnga019jv3t",
       "google": false,
+      "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,
@@ -61,6 +63,7 @@
       "proven": false,
       "client": null,
       "google": false,
+      "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,
@@ -379,6 +382,18 @@
       "at": 1798156800,
       "who": "Ama",
       "what": "goal_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "site_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "site_kept",
       "about": "ama-cafe.example"
      },
      {
@@ -1777,6 +1792,7 @@
       "proven": true,
       "client": "c2qnga019jv3t",
       "google": true,
+      "goes": null,
       "proof": "proven",
       "counter": true,
       "key": null,
@@ -1788,6 +1804,7 @@
       "proven": false,
       "client": "c2qnga019jv3t",
       "google": false,
+      "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,
@@ -3043,6 +3060,7 @@
       "proven": false,
       "client": null,
       "google": false,
+      "goes": null,
       "proof": "not_asked",
       "counter": false,
       "key": null,

@@ -205,6 +205,8 @@ class QueryCloud:
         from services.query_site import QuerySite
         s.site = QuerySite(s)
         s.paid = None                                   # LynkAds: (owner, website) -> [{word, spend}], whole minor units of the last 28 days
+        from services.query_leave import QueryLeave
+        s.leave = QueryLeave(s)
         from services.query_harm import QueryHarm
         s.harm = QueryHarm(s)
         from services.query_door import QueryDoor
@@ -492,10 +494,10 @@ class QueryCloud:
         return [{"id": str(i), "kind": k, "state": st, "made_at": t, "page": None, "from": json.loads(a).get("from"), "to": json.loads(a).get("to")} for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? order by id", (owner,))] + s.site.fix_rows(owner)
 
     def forget(s, owner):
-        """Everything of a business that leaves."""
+        """Everything of a business that leaves, in every table that has an owner."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
-        for t in ("qy_site", "qy_prove", "qy_once", "qy_proof", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.write.forget(owner); s.logs.forget(owner); s.site.forget(owner); s.door.forget(owner); s.harm.forget(owner); s.db.commit()
+        for t in s.leave.tables(): s.db.execute(f"delete from {t} where owner=?", (owner,))
+        s.begin.unwanted(); s.db.commit()
 
 
 class QueryAutomations:
@@ -576,7 +578,7 @@ class QueryAutomations:
         l = s.q.write.month(subject, now); return {"drafts": l} if l else None
 
     def site_day(s, subject, payload, now=None):
-        n = s.q.site.day(subject, now); l = s.q.site.news(subject)
+        s.q.leave.day(subject, now); n = s.q.site.day(subject, now); l = s.q.site.news(subject)
         for x in l: s._tell(subject, "query_address_lost", x["address"], "query-moved-addresses")
         return {"waiting": n, "lost": l} if n or l else None
 

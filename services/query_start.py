@@ -250,4 +250,8 @@ class QueryStart:
 
     def forget(s, owner):
         for t in ("qy_history", "qy_rise", "qy_said_no"): s.db.execute(f"delete from {t} where owner=?", (owner,))
+        s.unwanted()
+
+    def unwanted(s):
+        """Links to websites that no business has or watches any more."""
         s._drop({h for h, in s.db.execute("select host from qy_open_want where host not in (select site from qy_site union select rival from qy_rival)")})
