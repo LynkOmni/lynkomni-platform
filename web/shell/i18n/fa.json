@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "پرداخت لمسی روی این دستگاه",
   "emk_hws_ticket_on_screen": "شماره نوبت روی صفحه یا با پیام",
   "emk_hws_typed_weight": "تایپ وزن",
+  "emk_keep_how": "مشتری این را با LynkOmni اسکن می‌کند. یک بار و تا یک ساعت کار می‌کند.",
+  "emk_keep_wait": "این دستگاه برون‌خط است. سند پس از برخط شدن به مشتری می‌رسد.",
   "emk_key_tones": "صدای کلیدها",
   "emk_link_connected": "وصل",
   "emk_link_disconnected": "قطع",

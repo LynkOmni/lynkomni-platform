@@ -1581,5 +1581,7 @@
  "ctr_g_devices": "Devices",
  "ctr_g_things": "Products",
  "emk_em_gate_lane_booth": "Lane booth app",
- "emk_em_gate_guard": "Gate guard app"
+ "emk_em_gate_guard": "Gate guard app",
+ "emk_keep_how": "The customer scans this with LynkOmni. It works once, for one hour.",
+ "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online."
 }

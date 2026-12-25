@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "kwishyura ukoze kuri iki gikoresho",
   "emk_hws_ticket_on_screen": "nimero y'itike kuri ecran cyangwa mu butumwa",
   "emk_hws_typed_weight": "kwandika uburemere",
+  "emk_keep_how": "Umukiriya asikana ibi akoresheje LynkOmni. Bikora rimwe gusa, mu gihe cy'isaha imwe.",
+  "emk_keep_wait": "Iki gikoresho nta interineti gifite. Inyandiko igera ku mukiriya igihe gisubiye kuri interineti.",
   "emk_key_tones": "Amajwi y'utubuto",
   "emk_link_connected": "Byahujwe",
   "emk_link_disconnected": "Byaciwe",

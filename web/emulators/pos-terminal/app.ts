@@ -1,6 +1,7 @@
 /** LynkPOS handheld terminal emulator. Draws an original LynkOmni handheld (printer, screen, keypad, tap area, card slot,
  *  scan key) and runs the real sale rules from ts/src/pos.ts against sandbox providers. Draft until a designer reviews it.
  *  Built into one offline HTML file by web/build.mjs. Colours come only from the design tokens (CSS variables). */
+import { qrSvg } from "../../../ts/src/qr.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { hintFor } from "../../../ts/src/hints.js";
@@ -580,7 +581,7 @@ function staffScreen(): string {
 }
 function receiptByMessage(): string {
   if (S.sent) return `<p class="note" role="status">${esc(S.sent)}</p>`;
-  if (!S.sendTo) return `<div class="dk-row"><button class="ghost" data-act="rcpt:text">${icon("product-chat")}${esc(t("by_text"))}</button><button class="ghost" data-act="rcpt:email">${icon("ui-doc")}${esc(t("by_email"))}</button></div>`;
+  if (!S.sendTo) return `<div class="dk-row rcpt-ways"><button class="ghost" data-act="rcpt:text">${icon("product-chat")}${esc(t("by_text"))}</button><button class="ghost" data-act="rcpt:email">${icon("ui-doc")}${esc(t("by_email"))}</button><button class="ghost" data-act="rcpt:account">${icon("ui-qr")}${esc(t("emk_send_account"))}</button></div>`;
   // Section 4C point 1: the customer's number or email is the shared field part; Send stays off until it is complete.
   const field = S.sendTo === "text" ? phoneFieldHtml(fieldCtx(), { id: "rcptTo", label: t("customer_contact"), country: S.rcptCc || pack().code, digits: S.rcptTo })
     : emailFieldHtml(fieldCtx(), { id: "rcptTo", label: t("customer_contact"), text: S.rcptTo });
@@ -600,6 +601,7 @@ const LIMITED_OK: Screen[] = ["lock", "sell", "cart", "pay", "cash", "done", "me
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.terminal", "Counter 1", { short_side: 480, touch: true, keys: true, camera: true, speaker: true, device_print: true, hardware: ["receipt_printer", "cash_drawer"] }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
+KIT.keepQr = (address, label) => qrSvg(address, label, esc);   // "To their LynkOmni account" (70.16): the customer scans it
 KIT.role = () => S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
 function draw(): void { drawScreen(); KW.after(document.querySelector("#display .app") as HTMLElement); wireFields($("#display"), fieldCtx()); wireNotices($("#display")); if (S.screen === "lock") TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }   // a Lock leaves nothing behind to go back to
@@ -702,6 +704,7 @@ function act(a: string): void {
         return;
       }
       case "rcpt": {                        // receipts by message: only when the customer asks; offline it waits, never lost
+        if (v === "account") { KIT.toAccount(); draw(); return; }
         if (v === "text" || v === "email") { S.sendTo = v; S.rcptTo = ""; draw(); return; }
         if (v === "send" && S.current && S.sendTo) {
           if (S.online) { emit("DocumentSent", { document_id: S.current.receiptId, kind: "receipt", channel: S.sendTo, by: S.who }, "server"); S.sent = t("receipt_sent"); }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "الدفع باللمس على هذا الجهاز",
   "emk_hws_ticket_on_screen": "رقم التذكرة على الشاشة أو برسالة",
   "emk_hws_typed_weight": "كتابة الوزن",
+  "emk_keep_how": "يمسح العميل هذا الرمز بتطبيق LynkOmni. يعمل مرة واحدة ولمدة ساعة.",
+  "emk_keep_wait": "هذا الجهاز غير متصل. يصل المستند إلى العميل عند عودة الاتصال.",
   "emk_key_tones": "نغمات المفاتيح",
   "emk_link_connected": "متصل",
   "emk_link_disconnected": "غير متصل",

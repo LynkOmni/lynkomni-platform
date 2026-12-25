@@ -611,5 +611,16 @@
  "fs_sign_now": "Sign this version",
  "fs_type": "Or type your full name",
  "fs_version": "Version {n}, fingerprint {fp}",
- "fs_waiting": "Sent. Waiting for the cloud to accept your signature."
+ "fs_waiting": "Sent. Waiting for the cloud to accept your signature.",
+ "rp_new": "A receipt or ticket for you",
+ "rp_private": "Keep it in your account? The shop never sees who kept it.",
+ "rp_find": "Find a receipt",
+ "rp_find_eg": "Shop, item or number",
+ "rp_nothing": "Nothing found.",
+ "rp_waiting": "Waiting for the shop to be back online. Then it arrives here.",
+ "rp_ended": "This code no longer works.",
+ "rp_ask_shop": "Ask the shop for a new one.",
+ "rp_expense": "Add to My expenses",
+ "rp_added": "Added to a claim in My expenses.",
+ "rp_owed": "Money owed to you"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "płatność zbliżeniowa na tym urządzeniu",
   "emk_hws_ticket_on_screen": "numer biletu na ekranie lub w wiadomości",
   "emk_hws_typed_weight": "wpisanie wagi",
+  "emk_keep_how": "Klient skanuje to w LynkOmni. Działa jeden raz, przez godzinę.",
+  "emk_keep_wait": "To urządzenie jest offline. Dokument dotrze do klienta po powrocie do sieci.",
   "emk_key_tones": "Dźwięki klawiszy",
   "emk_link_connected": "Połączone",
   "emk_link_disconnected": "Odłączone",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "pa e totogi i lenei masini",
   "emk_hws_ticket_on_screen": "le numera o le pepa i luga o le lau po o se savali",
   "emk_hws_typed_weight": "tusi le mamafa",
+  "emk_keep_how": "E siaki e le tagata faʻatau lenei mea i le LynkOmni. E aoga faʻatasi, mo le itula e tasi.",
+  "emk_keep_wait": "E lē o i luga o le initaneti lenei masini. E taunuu le pepa i le tagata faʻatau pe a toe foʻi mai.",
   "emk_key_tones": "Leo o faamau",
   "emk_link_connected": "Ua fesoʻotaʻi",
   "emk_link_disconnected": "Ua motusia",

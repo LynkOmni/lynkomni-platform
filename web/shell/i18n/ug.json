@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "ھېسابات",
   "action_add": "تۇنجىسىنى قوشۇڭ",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "بۇ ئۈسكۈنىدە تەگكۈزۈپ تۆلەش",
   "emk_hws_ticket_on_screen": "ئېكراندا ياكى ئۇچۇر ئارقىلىق بېلەت نومۇرى",
   "emk_hws_typed_weight": "ئېغىرلىقنى كىرگۈزۈش",
+  "emk_keep_how": "خېرىدار بۇنى LynkOmni بىلەن سىكانلايدۇ. ئۇ بىر قېتىم، بىر سائەت ئىشلەيدۇ.",
+  "emk_keep_wait": "بۇ ئۈسكۈنە تورسىز. قايتا تورغا ئۇلانغاندا ھۆججەت خېرىدارغا يېتىدۇ.",
   "emk_key_tones": "كۇنۇپكا ئاۋازى",
   "emk_link_connected": "ئۇلانغان",
   "emk_link_disconnected": "ئۈزۈلگەن",

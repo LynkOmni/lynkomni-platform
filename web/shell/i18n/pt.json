@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "pagamento por aproximação neste dispositivo",
   "emk_hws_ticket_on_screen": "o número da senha no ecrã ou por mensagem",
   "emk_hws_typed_weight": "escrever o peso",
+  "emk_keep_how": "O cliente lê isto com o LynkOmni. Funciona uma vez, durante uma hora.",
+  "emk_keep_wait": "Este dispositivo está offline. O documento chega ao cliente quando voltar a estar online.",
   "emk_key_tones": "Sons das teclas",
   "emk_link_connected": "Ligado",
   "emk_link_disconnected": "Desligado",

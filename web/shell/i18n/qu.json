@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "kay antachapi llamiykachispa pagay",
   "emk_hws_ticket_on_screen": "pantallapi utaq willakuywan ticketpa yupaynin",
   "emk_hws_typed_weight": "llasayta qillqay",
+  "emk_keep_how": "Rantiqqa LynkOmni nisqawan kayta escanean. Huk kutilla, huk hora llamk'an.",
+  "emk_keep_wait": "Kay aparatoqa mana internetniyuqchu. Internetman kutiptin qillqaqa rantiqman chayanqa.",
   "emk_key_tones": "Teclapa uyarikuynin",
   "emk_link_connected": "Tinkisqa",
   "emk_link_disconnected": "Mana tinkisqa",

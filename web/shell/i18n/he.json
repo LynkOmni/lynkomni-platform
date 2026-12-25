@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "תשלום בהצמדה במכשיר הזה",
   "emk_hws_ticket_on_screen": "מספר הכרטיס במסך או בהודעה",
   "emk_hws_typed_weight": "הקלדת המשקל",
+  "emk_keep_how": "הלקוח סורק את זה עם LynkOmni. זה פועל פעם אחת, במשך שעה.",
+  "emk_keep_wait": "המכשיר הזה לא מקוון. המסמך יגיע ללקוח כשיחזור לרשת.",
   "emk_key_tones": "צלילי מקשים",
   "emk_link_connected": "מחובר",
   "emk_link_disconnected": "מנותק",

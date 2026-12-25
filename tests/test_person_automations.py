@@ -91,6 +91,27 @@ class Automations(unittest.TestCase):
         for who in ("ann", "ben", "cat"): self.assertNotIn(f'"{who}"', everything)
         row = self.k.wallet("ann")[0]["id"]; self.assertFalse(self.k.drop("eve", row)); self.assertTrue(self.k.drop("ann", row)); self.k.gone("ann"); self.assertEqual(self.k.wallet("ann"), [])
 
+    def test_the_delivery_menu_puts_a_paper_in_the_account_of_whoever_scans_it_once(self):
+        from core.secrethash import lookup_digest
+        k, H = self.k, 3600; sid, _ = self.sale(); c = k.offer(self.m, "receipt", sid, now=T0)
+        self.assertEqual(k.keep("ann", "short", now=T0)["state"], "ended"); self.assertEqual(k.keep("ann", c, now=T0 + 60)["state"], "kept")
+        r = k.wallet("ann")[0]; self.assertEqual((r["kind"], r["total"], r["currency"], r["number"], r["lines"]), ("receipt", 900, "USD", "A-1", [{"name": "Lamp", "quantity_milli": 1000, "total": 900}]))
+        self.assertEqual([k.keep(w, c, now=T0 + 90)["state"] for w in ("ben", "ann")], ["taken", "taken"])         # one person, once
+        again = k.offer(self.m, "receipt", sid, now=T0 + 99); self.assertEqual(k.keep("ben", again, now=T0 + 100)["state"], "taken")     # a receipt somebody has stays theirs
+        t = k.offer(self.m, "ticket", "LOTKT-1", "Jazz night", "2027-03-09", now=T0); self.assertEqual(k.keep("ben", t, now=T0 + H)["state"], "ended"); self.assertEqual(k.wallet("ben"), [])
+        d = k.offer(self.m, "document", "LODOC-1", "House rules", now=T0); k.keep("ben", d, now=T0 + H - 1); self.assertEqual([(x["kind"], x["item"]) for x in k.wallet("ben")], [("document", "House rules")])
+        with self.assertRaises(ValueError): k.offer(self.m, "payslip", "x", now=T0)
+        self.assertNotIn(c, json.dumps([str(x) for x in (k.offered, k.early)]))                         # only the digest is kept
+
+    def test_a_till_without_internet_makes_the_code_itself(self):
+        from core.secrethash import lookup_digest
+        k, H, code = self.k, 3600, "till-made-code-0123456789ab"
+        self.assertEqual(k.keep("ann", code, now=T0 + 60)["state"], "waiting"); self.assertEqual(k.keep("eve", code, now=T0 + 61)["state"], "taken"); self.assertEqual(k.wallet("ann"), [])
+        sid, _ = self.sale(now=T0 + 30 * H); self.assertIsNone(k.offer(self.m, "receipt", sid, now=T0 + 30 * H, code=lookup_digest(code), made=T0))
+        self.assertEqual([x["total"] for x in k.wallet("ann")], [900])                                    # scanned in time: it joins when the till is back
+        late = "till-made-code-0123456789cd"; k.keep("ben", late, now=T0 + 2 * H); two, _ = self.sale(now=T0 + 30 * H); k.offer(self.m, "receipt", two, now=T0 + 30 * H, code=lookup_digest(late), made=T0)
+        self.assertEqual(k.wallet("ben"), [])                                                              # scanned after the hour: not
+
     def test_a_message_is_translated_or_left_as_it_is(self):
         from services.translation import SandboxTranslator
         self.assertFalse(self.k.sent(self.m, "c", "m0", "Hello", "en", "fr", now=T0)["translated"])     # no engine: the original

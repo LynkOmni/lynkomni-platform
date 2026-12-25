@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "이 기기에서 터치 결제",
   "emk_hws_ticket_on_screen": "화면 또는 메시지로 받는 번호표",
   "emk_hws_typed_weight": "무게 입력",
+  "emk_keep_how": "고객이 LynkOmni로 스캔합니다. 한 시간 동안 한 번만 쓸 수 있습니다.",
+  "emk_keep_wait": "이 기기는 오프라인입니다. 다시 온라인이 되면 문서가 고객에게 전달됩니다.",
   "emk_key_tones": "키 소리",
   "emk_link_connected": "연결됨",
   "emk_link_disconnected": "연결 해제됨",

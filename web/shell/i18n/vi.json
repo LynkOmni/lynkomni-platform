@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "chạm để trả trên thiết bị này",
   "emk_hws_ticket_on_screen": "số vé trên màn hình hoặc qua tin nhắn",
   "emk_hws_typed_weight": "nhập cân nặng",
+  "emk_keep_how": "Khách hàng quét mã này bằng LynkOmni. Mã dùng được một lần, trong một giờ.",
+  "emk_keep_wait": "Thiết bị này đang ngoại tuyến. Giấy tờ đến tay khách khi có mạng trở lại.",
   "emk_key_tones": "Âm phím",
   "emk_link_connected": "Đã kết nối",
   "emk_link_disconnected": "Đã ngắt kết nối",

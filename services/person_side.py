@@ -5,11 +5,12 @@ waiting for goods, payslips told to staff, what the provider paid a seller, and 
 What a person wrote, who keeps what and any figure of a payslip are never in an event. A receipt joins a wallet only when the
 person asked for it (their code at the till, or scanning the receipt). Money is moved only by the licensed provider; this service
 only tells. Its automations are in services/person_automations.py."""
-import json, time, uuid
+import json, secrets, time, uuid
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from core import market as M, person_side as P
+from core.secrethash import lookup_digest
 
 
 def _now(n): return time.time() if n is None else n
@@ -22,6 +23,7 @@ class PersonSide:
         s.hours, s.asked, s.away = {}, {}, set()             # business -> hours; chat -> the question being answered; (chat, opening) already answered
         s.buyers, s.reviewed = {}, {}                         # (business, sale) -> {person, lang, review}; (person, business) -> when a review was asked
         s.kept, s.warranty = {}, {}                           # person -> wallet rows; (business, product) -> months
+        s.offered, s.early = {}, {}                           # digest of a keep code -> the paper offered; digest -> who scanned it before the till was online
         s.waiting, s.payouts, s.follows = {}, {}, {}          # pre-orders; provider's payouts; (business, delivery) -> person
         s.words, s.shown = None, {}                           # the translation engine (services/translation.py); message -> what the reader sees
         s.told_to = None                                       # the staff member a payslip is being told to, never in the log
@@ -110,11 +112,45 @@ class PersonSide:
         s.to_review(m, receipt["sale_id"], now); b = s.buyers.get((m, receipt["sale_id"])); sale = next((e for e in s.p.c.store.of(m, "SaleRecorded") if e["payload"]["sale_id"] == receipt["sale_id"]), None)
         if b is None or sale is None: return None
         p, day = sale["payload"], _day(now); base = {"business": m, "ref": p["sale_id"], "day": day}
-        n = 1 if s._put(b["person"], {"kind": "receipt", "total": p["total"], "currency": p["currency"], **base}) else 0
+        n = 1 if s._put(b["person"], {"kind": "receipt", "total": p["total"], "currency": p["currency"], "number": p.get("receipt_number_local"), "lines": [{"name": l["product_name"], "quantity_milli": l["quantity_milli"], "total": l["line_total"]} for l in p["lines"]], **base}) else 0
         for l in p["lines"]:
             months = s.warranty.get((m, l["product_id"]))
             if months and s._put(b["person"], {"kind": "warranty", "item": l["product_name"], "until": P.add_months(day, months), **base}): n += 1
         return {"filed": n} if n else None
+
+    def offer(s, m, kind, ref, item=None, day=None, now=None, code=None, made=None):
+        """The device's delivery menu, "To their LynkOmni account": a one-time code for one paper. A till that was offline sends the
+        digest of the code it made itself with the moment it made it. The answer is the code, shown once; only its digest is kept."""
+        t = _now(now); K = P.R["wallet"]["keep"]
+        if kind not in ("receipt", "ticket", "document"): raise ValueError("a receipt, a ticket or a document")
+        digest = code
+        if digest is None:
+            plain = secrets.token_urlsafe(24); digest = lookup_digest(plain)
+        s.offered[digest] = {"m": m, "kind": kind, "ref": ref, "item": item, "day": day, "until": (t if made is None else min(made, t)) + K["minutes"] * 60, "used": False}
+        early = s.early.pop(digest, None)
+        if early and t < early["until"] and early["at"] < s.offered[digest]["until"]: s._keep(early["person"], digest, early["lang"], t)
+        return plain if code is None else None
+
+    def _keep(s, person, digest, lang, t):
+        o = s.offered[digest]; o["used"] = True
+        if o["kind"] == "receipt": s.knows_buyer(o["m"], o["ref"], person, lang, s.buyers.get((o["m"], o["ref"]), {}).get("review", False)); return s.claim(person, o["m"], o["ref"], lang, now=t)
+        return s._put(person, {"kind": o["kind"], "business": o["m"], "ref": o["ref"], "item": o["item"], "day": o["day"] or _day(t)})
+
+    def keep(s, person, code, lang="en", now=None):
+        """A person scanned the code. {"state": kept, waiting (the till is offline: it joins when the till is back), taken or ended}. The
+        shop is never told who, and one code keeps one paper once."""
+        t, code = _now(now), str(code or "")
+        if len(code) < P.R["wallet"]["keep"]["least_letters"]: return {"state": "ended"}
+        digest = lookup_digest(code); o = s.offered.get(digest)
+        if o is None:
+            s.early = {k: v for k, v in s.early.items() if t < v["until"]}
+            if s.early.get(digest, {}).get("person", person) != person: return {"state": "taken"}
+            s.early[digest] = {"person": person, "lang": lang, "at": t, "until": t + P.R["wallet"]["keep"]["waits_days"] * 86400}; return {"state": "waiting"}
+        if o["used"]: return {"state": "taken"}
+        if t >= o["until"]: return {"state": "ended"}
+        had = s.buyers.get((o["m"], o["ref"])) if o["kind"] == "receipt" else None
+        if had and had["person"] != person: return {"state": "taken"}
+        s._keep(person, digest, lang, t); return {"state": "kept"}
 
     def to_review(s, m, sale, now):
         if s.buyers.get((m, sale), {}).get("review"): s.to_ask.setdefault((m, sale), now)
@@ -124,7 +160,7 @@ class PersonSide:
     def drop(s, person, row): was = s.kept.get(person, []); s.kept[person] = [r for r in was if r["id"] != row]; return len(was) != len(s.kept[person])
     def gone(s, person):
         """The person closed their account: nothing about them stays here."""
-        s.kept.pop(person, None); s.buyers = {k: v for k, v in s.buyers.items() if v["person"] != person}; s.reviewed = {k: v for k, v in s.reviewed.items() if k[0] != person}
+        s.kept.pop(person, None); s.early = {k: v for k, v in s.early.items() if v["person"] != person}; s.buyers = {k: v for k, v in s.buyers.items() if v["person"] != person}; s.reviewed = {k: v for k, v in s.reviewed.items() if k[0] != person}
         s.waiting = {k: v for k, v in s.waiting.items() if v["person"] != person}; s.follows = {k: v for k, v in s.follows.items() if v != person}
 
     # ---- orders waiting for goods

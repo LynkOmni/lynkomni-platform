@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
+ "source_sha256": "06cf5a1038c6b5c14e759ef76ab25af096417bea7e2fab1ea53d290ef7d101b7",
  "texts": {
   "account_menu": "هەژمار",
   "action_add": "یەکەم زیاد بکە",
@@ -338,6 +338,8 @@
   "emk_hws_tap_to_pay": "پارەدان بە دەستلێدان لەم ئامێرەدا",
   "emk_hws_ticket_on_screen": "ژمارەی بلیت لەسەر شاشە یان بە نامە",
   "emk_hws_typed_weight": "نووسینی کێش",
+  "emk_keep_how": "کڕیار ئەمە بە LynkOmni سکان دەکات. یەک جار و بۆ ماوەی کاتژمێرێک کار دەکات.",
+  "emk_keep_wait": "ئەم ئامێرە دەرهێڵە. بەڵگەنامەکە کاتێک دەگاتە کڕیار کە بگەڕێتەوە سەر هێڵ.",
   "emk_key_tones": "دەنگی دوگمەکان",
   "emk_link_connected": "پەیوەستە",
   "emk_link_disconnected": "پچڕاوە",
