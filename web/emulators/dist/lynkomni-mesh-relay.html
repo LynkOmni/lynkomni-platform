@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9fXTgUBiBgEdaKsG4/z6tjbZqB7YTHrY/47EspFDtzw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-frJZRkbdFgzgtfZM5VYV/bz0AMifFoGGgPbKBWoG3d0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMesh Relay</title>
 <meta name="description" content="Interactive emulator of LynkMesh: a till with no connection hands a sealed batch of sales to a nearby LynkOmni device that has one. The sale shows sent, awaiting cloud until the cloud accepts it. LynkMesh carries data, never money, and takes no fee.">
@@ -1338,8 +1338,38 @@ function keepLinksInPage(doc) {
             e.preventDefault();
     }, true);
 }
-if (typeof document !== "undefined")
+function keepPresses(doc) {
+    let el = null, owed = null;
+    const act = (n) => n?.closest?.("[data-act]") ?? null;
+    doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target) : null; owed = null; }, true);
+    doc.addEventListener("pointercancel", () => { el = null; }, true);
+    doc.addEventListener("pointerup", (e) => {
+        const was = el;
+        el = null;
+        if (!was || was.isConnected)
+            return;
+        const now = act(doc.elementFromPoint(e.clientX, e.clientY));
+        if (!now || now.tagName !== was.tagName || now.dataset["act"] !== was.dataset["act"])
+            return; // something else stands there now: nothing is pressed for the person
+        owed = now;
+        setTimeout(() => { const b = owed; owed = null; if (b?.isConnected)
+            b.click(); });
+    }, true);
+    doc.addEventListener("click", (e) => {
+        if (!owed)
+            return;
+        if (owed.contains(e.target))
+            owed = null;
+        else {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+        }
+    }, true);
+}
+if (typeof document !== "undefined") {
+    keepPresses(document);
     keepLinksInPage(document);
+}
 
 // ---- ts/src/storage.generated.js
 const STORAGE = { "budgets": { "local_storage_bytes": 65536, "write_after_idle_ms": 400, "write_latest_ms": 2000 }, "items": [{ "id": "signin", "key": "__Host-lynk_s", "kind": "essential", "max_bytes": 200, "place": "cookie", "status": "planned" }, { "id": "draft", "key": "lynk.draft.*", "kind": "essential", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "device_key", "key": "lynkomni-key", "kind": "essential", "max_bytes": 1024, "place": "indexed_db", "status": "in_use" }, { "id": "queue", "key": "lynkomni-queue", "kind": "essential", "max_bytes": 52428800, "place": "indexed_db", "status": "planned" }, { "id": "app_files", "key": "lynkomni-app-*", "kind": "essential", "max_bytes": 31457280, "place": "cache", "status": "planned" }, { "id": "recent_searches", "key": "lynk.recent.*", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_first", "key": "lynkomni.names.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_device", "key": "lynkomni.names.device.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_brackets", "key": "lynkomni.names.keep.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "names_seen", "key": "lynkomni.names.seen.v1", "kind": "your_choice", "max_bytes": 4096, "place": "local_storage", "status": "in_use" }, { "id": "names_welcomed", "key": "lynkomni.names.welcomed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_renamed", "key": "lynkomni.names.renamed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "sounds", "key": "lynkomni.sounds.v1", "kind": "your_choice", "max_bytes": 512, "place": "local_storage", "status": "in_use" }, { "id": "map", "key": "lynkomni.map.v1", "kind": "your_choice", "max_bytes": 256, "place": "local_storage", "status": "in_use" }, { "id": "map_mine", "key": "lynkomni.map.mine.v1", "kind": "your_choice", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "map_areas", "key": "lynkomni.map.areas.v1", "kind": "your_choice", "max_bytes": 32768, "place": "local_storage", "status": "in_use" }, { "id": "books", "key": "lynkomni.books.v1*", "kind": "essential", "max_bytes": 2097152, "place": "local_storage", "status": "in_use" }, { "id": "menu_pins", "key": "lynkomni.menu.pins.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "menu_seen", "key": "lynkomni.menu.seen.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "menu_recent", "key": "lynkomni.menu.recent.v1", "kind": "your_choice", "max_bytes": 8, "place": "local_storage", "status": "in_use" }, { "id": "saved_posts", "key": "lynkomni.blog.saved.v1", "kind": "your_choice", "max_bytes": 40960, "place": "local_storage", "status": "in_use" }, { "id": "easy_reading", "key": "lynkomni.reading.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "site_choices", "key": "lynkomni.site.v1", "kind": "your_choice", "max_bytes": 160, "place": "local_storage", "status": "in_use" }, { "id": "data_meter", "key": "lynkomni.data.v1", "kind": "your_choice", "max_bytes": 256, "place": "local_storage", "status": "in_use" }], "kinds": ["essential", "your_choice", "optional"], "never": ["third_party_cookies", "tracking_pixels", "fingerprinting", "cross_site_tracking", "advertising_cookies", "selling_data"] };
