@@ -90,6 +90,7 @@ class PlanCalls:
     def to_call(s, place, by, now=None):
         """People somebody of the clinic must call now: who feels ill first, then the longest waiting."""
         s._staff(place, by, s.h._t(now), ("prescribe", "question", "signs"))
+        s._answered(place)
         rows = s.db.execute("select b.id, p.p, b.why, b.at from pc_back b join pc_plans p on p.id=b.plan where p.place=? and b.done is null", (place,)).fetchall()
         return [{"id": i, "p": p, "why": w, "at": a} for i, p, w, a in sorted(rows, key=lambda r: (r[2] != "ill", r[3], r[0]))]
 
@@ -103,8 +104,15 @@ class PlanCalls:
         if not str(note or "").strip():
             raise ValueError("note")
         s.db.execute("update pc_back set done=? where id=?", (by, back))
-        s.h._own(place, by, r[0], "called_back", {"back": back, "note": str(note).strip()}, t)
+        s.h._own(place, by, r[0], "call_back_answered", {"back": back, "what": "done", "text": str(note).strip()}, t)
         s.db.commit()
+
+    def _answered(s, place):
+        """What staff finished on their own tablets (ts/src/medcalls.ts), also with no internet, closes the request here."""
+        for back, p in s.db.execute("select b.id, p.p from pc_back b join pc_plans p on p.id=b.plan where p.place=? and b.done is null", (place,)).fetchall():
+            for op in s.h._record(place, p):
+                if op["kind"] == "call_back_answered" and op["d"].get("back") == back and op["d"].get("what") == "done":
+                    s.db.execute("update pc_back set done=? where id=?", (op["by"], back))
 
     # ---- the clock
     def tick(s, now=None):
@@ -199,6 +207,7 @@ class PlanCalls:
 
     def _back(s, pid, why, t):
         """Asks a person to call; one open request for each reason."""
+        s._answered(s.db.execute("select place from pc_plans where id=?", (pid,)).fetchone()[0])
         if s.db.execute("select 1 from pc_back where plan=? and why=? and done is null", (pid, why)).fetchone():
             return
         place, p = s.db.execute("select place, p from pc_plans where id=?", (pid,)).fetchone()

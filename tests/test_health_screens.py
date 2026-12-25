@@ -4,7 +4,7 @@ Reception never sees an allergy; an allergy stops a prescription until the docto
 clinicians until one of them says what was done; patients nobody has checked yet are counted in a warning; the duress PIN shows nobody;
 the emergency card's code carries plain words; a person stops a place in one tap, offline too; and no page shows the product's
 name before its clearance (ledger item medix_name_clearance). Needs Playwright with Chromium (CI's layout job)."""
-import json, os, unittest
+import json, os, re, unittest
 
 try:
     from playwright.sync_api import sync_playwright
@@ -142,12 +142,36 @@ class HealthScreens(unittest.TestCase):
         self.assertNotIn("Listening. The sound is not kept.", text())
         self.assertEqual(self.errors, [])
 
+    def test_people_to_call_and_the_alert_for_i_feel_ill(self):
+        """MED-31: the alert stays until a person says what was done; the others wait in the list."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="feels_ill"]')
+        self.sign(pg, "nia")
+        text = lambda: pg.inner_text("#screen")
+        self.assertIn("Lina feels ill", text())
+        self.assertIn("Missed two doses in a row", text())
+        self.assertGreaterEqual(len(re.findall(r"\+\d{1,3} \d", text())), 2, "both numbers stand beside the names")
+        pg.click('#screen [data-act^="al:going:"]')
+        pg.click('#screen [data-act^="al:done:"]')
+        pg.click('#screen [data-act^="al:save:"]')
+        self.assertIn("Write what was done first.", text())
+        pg.fill('#screen [data-field="al_text"]', "Sent to the clinic")
+        pg.click('#screen [data-act^="al:save:"]')
+        self.assertNotIn("Lina feels ill", text())
+        pg.click('#screen [data-act^="cb_done:"]')
+        self.assertIn("Write what was done first.", text())
+        pg.fill('#screen [data-field^="cb_"]', "Went through the plan together")
+        pg.click('#screen [data-act^="cb_done:"]')
+        self.assertIn("Nobody is waiting.", text())
+        self.assertEqual(self.errors, [])
+
     def test_a_plan_by_phone_is_written_on_the_tablet_and_heard_on_a_button_phone(self):
         """MED-31 on the screens: sample medicines, and no phone rings."""
         pg = self.page("health-clinic")
         pg.click('#stateButtons [data-state="waiting"]')
         self.sign(pg, "ama")
         pg.locator('#screen .row:has(strong:text-is("Lina")) button').first.click()
+        pg.fill('#screen [data-phone="pcTel"] input.lf-in', "720123456")
         self.tap(pg, "pc_start")
         self.assertIn("Fill this in first.", pg.inner_text("#screen"))
         pg.eval_on_selector('#screen select[data-field^="pc_"]', "(el) => { el.value = '3'; el.dispatchEvent(new Event('change', {bubbles: true})); }")

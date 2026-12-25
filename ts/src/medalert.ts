@@ -3,6 +3,7 @@
 import { alertListHtml, alertRead } from "./alertcard.js";
 import type { AlertCard } from "./alertcard.js";
 import type { LiveCheckIn, MedArrival } from "./medcheckin.js";
+import type { LiveCallBacks, MedBack } from "./medcalls.js";
 import type { LiveMed, MedOrder, MedR } from "./medcare.js";
 import type { AlertDo } from "./alerts.js";
 
@@ -16,6 +17,10 @@ export function medAlertCards(m: LiveMed, h: MedAlertHost): AlertCard[] {
 /** Somebody who asked for help or has a sign of danger at the check-in screen: a number, never a name, until a person has been there. */
 export function medArrivalCards(c: LiveCheckIn, h: Omit<MedAlertHost, "text">, may: (id: string) => boolean, text: (a: MedArrival) => string, more: (a: MedArrival) => string[]): AlertCard[] {
   return c.calls(h.line).map((a) => ({ id: a.number, word: a.ask === "help" ? "sos" : "urgent", text: text(a), st: a.st!, minutes: a.st!.waited, me: h.me, name: h.name, num: h.num, when: h.when, answer: may(h.me), people: h.people.filter((p) => may(p.id)), more: more(a), open: h.box?.id === a.number ? { what: h.box.what, text: h.typed, missing: h.box.missing } : null }));
+}
+/** Somebody on a medicine call said they feel ill (MED-31): the same card, for everybody who may call people. */
+export function medCallCards(c: LiveCallBacks, h: Omit<MedAlertHost, "text">, text: (b: MedBack) => string, more: (b: MedBack) => string[]): AlertCard[] {
+  return !c.may(h.me) ? [] : c.ill(h.line).map((b) => ({ id: b.id, word: "urgent", text: text(b), st: b.st, minutes: b.st.waited, me: h.me, name: h.name, num: h.num, when: h.when, answer: true, people: h.people.filter((p) => c.may(p.id)), more: more(b), open: h.box?.id === b.id ? { what: h.box.what, text: h.typed, missing: h.box.missing } : null }));
 }
 export const medAlertsHtml = (m: LiveMed, h: MedAlertHost): string => alertListHtml(h.t, medAlertCards(m, h), h.num);
 /** Handles a card's button. null: it was not an alert's. Otherwise the box to show next, and whether something was written down. */

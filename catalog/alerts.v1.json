@@ -320,6 +320,30 @@
    "session": "MED"
   },
   {
+   "id": "call_back_ill",
+   "service": "lynkmedix",
+   "what": "Somebody on a medicine call said they feel ill",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "call_back_waiting",
+   "service": "lynkmedix",
+   "what": "A medicine call could not settle something: a person must call",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
    "id": "visit_danger",
    "service": "lynkmedix",
    "what": "A person at home has a sign of danger",

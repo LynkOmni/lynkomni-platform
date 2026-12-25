@@ -178,5 +178,13 @@
  "hc_pc_start": "Start the calls",
  "hc_pc_stop": "Stop the calls",
  "hc_pc_wait": "Reminders start when the person shows that they understand the plan.",
- "hc_pc_often": "How often?"
+ "hc_pc_often": "How often?",
+ "hc_cb": "People to call",
+ "hc_cb_ill": "{name} feels ill",
+ "hc_cb_plan": "Does not understand the medicine plan yet",
+ "hc_cb_year": "Somebody else may have answered the phone",
+ "hc_cb_no": "Did not answer three calls",
+ "hc_cb_missed": "Missed two doses in a row",
+ "hc_cb_hint": "Went through the plan together",
+ "hc_tel": "Phone number"
 }

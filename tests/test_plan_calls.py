@@ -104,6 +104,18 @@ class Calls(unittest.TestCase):
         self.c.called(self.place, "nia", back, "Went through it with her daughter")
         self.assertEqual(self.c.to_call(self.place, "nia"), [])
 
+    def test_what_staff_finish_on_a_tablet_closes_the_request(self):
+        """The tablet may have been without internet; "I'm going" alone does not close it."""
+        self.understood()
+        self.say(at(1, 14))
+        self.keys(["1", "3"], at(1, 14, 1))
+        back = self.c.to_call(self.place, "nia")[0]["id"]
+        self.assertIn(back, [e["d"]["back"] for e in self.h.give("tab", now=at(1, 15))["entries"] if e["kind"] == "call_back"], "the tablet hears of it")
+        self.add("nia", "call_back_answered", {"back": back, "what": "going"}, at(1, 14, 3))
+        self.assertEqual(len(self.c.to_call(self.place, "nia")), 1)
+        self.add("nia", "call_back_answered", {"back": back, "what": "done", "text": "Sent to the clinic"}, at(1, 14, 9))
+        self.assertEqual(self.c.to_call(self.place, "nia"), [])
+
     def test_i_feel_ill_comes_first(self):
         self.understood()
         self.say(at(1, 14))
