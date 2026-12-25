@@ -1,6 +1,7 @@
 """MED-27 (LynkMedix, blueprint section 121): ten everyday tasks, each inside its most taps, keys and seconds, on the real pages
 (catalog/health-steps.v1.json). The seconds are worked out with the published keystroke-level model and the page's own time on a slowed
-processor; no person was timed here. Needs Playwright with Chromium (CI's layout job)."""
+processor; no person was timed here. tests/test_health_screens.py
+runs it in CI's layout job. Needs Playwright with Chromium."""
 import json
 import os
 import time

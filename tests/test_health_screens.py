@@ -11,6 +11,8 @@ try:
 except ImportError:  # pragma: no cover
     sync_playwright = None
 
+from tests.health_steps import Register, Steps  # noqa: F401  (MED-27: the ten everyday tasks run here, with their limits)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937"}
 
