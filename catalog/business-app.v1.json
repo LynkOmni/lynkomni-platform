@@ -1433,7 +1433,13 @@
     "sch_admit",
     "sch_fees",
     "sch_times",
-    "sch_exams"
+    "sch_exams",
+    "sch_health",
+    "sch_gate",
+    "sch_bus",
+    "sch_meals",
+    "sch_records",
+    "sch_returns"
    ],
    "path": "/school"
   },
