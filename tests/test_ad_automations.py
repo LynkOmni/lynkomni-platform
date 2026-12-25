@@ -101,6 +101,13 @@ class World(unittest.TestCase):
         c["days"] = {0: [500, 0], 1: [600, 10], 2: [700, 20], 3: [800, 32], 4: [900, 33], 5: [1_000, 34]}; w.update(spent=1_000, results=34)      # 10 cents each at first, then 200 cents for 2
         self.assertEqual(ran(self.tick("daily", T0 + DAY), "ads-tired")["drafts"][0]["now"], (200, 2))
 
+    def test_the_money_paid_ahead_is_told_and_offered_back(self):
+        from tests.test_ad_sales import plan
+        s = self.p.ad_sales; day = T0 // DAY; i = s.draft("una", plan(start=day, end=day + 2)); s.send("una", i, T0); s.look("nia", i, "approved", now=T0)
+        self.assertEqual(ran(self.tick("daily"), "ads-balance-nearly-used")["balances"], [{"left": 0}]); s.add_money("una", "k", 2_000); s.money_answer("m1", "k", True); self.assertIsNone(ran(self.tick("daily", T0 + DAY), "ads-balance-nearly-used"))
+        self.assertIsNone(ran(self.tick("month_end"), "ads-balance-back")); s.end("una", i); s.close_month("m1", "x", T0)
+        self.assertIsNone(ran(self.tick("month_end", T0 + 20 * DAY), "ads-balance-back")); self.assertEqual(ran(self.tick("month_end", T0 + 40 * DAY), "ads-balance-back")["drafts"], [{"cents": 2_000}]); self.assertEqual(s.balance("m1")["left"], 2_000)
+
     def test_the_watchers(self):
         w = self.x.world["google"]; ref = next(iter(w.camps)); w.camps[ref]["adverts"]["google_search"] = "capital letters"; w.camps[ref]["limit"] = 5; self.x.look(self.i)
         self.assertEqual(ran(self.tick(), "ads-refused-fix")["drafts"][0]["reason"], "capital letters"); self.assertEqual(ran(self.tick("daily"), "ads-settings-compared")["differences"][0]["there"], 5)

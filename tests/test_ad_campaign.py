@@ -43,7 +43,7 @@ class World(unittest.TestCase):
     def setUp(self):
         os.environ["LYNK_MODE"] = "sandbox"; self.p = Platform(); self.p.register("m1", "RW"); self.p.register("m2", "RW")
         self.w = {k: SandboxAdPlatform(k) for k in ("meta", "google")}; self.x = AdOutside(self.p, self.w); self.s = self.p.ad_sales
-        self.s.team("una", "acme"); self.s.team("nia", "staff"); self.x.business("acme", "max")
+        self.s.team("una", "acme"); self.s.team("nia", "staff"); self.x.business("acme", "max"); self.s.add_money("una", "k1", 100_000); self.s.money_answer("acme", "k1", True)
         for k in self.w: self.assertEqual(self.x.connect("una", k, f"acct-{k}"), "")
     def tearDown(self): os.environ.pop("LYNK_MODE", None)
 

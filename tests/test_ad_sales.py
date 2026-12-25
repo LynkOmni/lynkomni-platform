@@ -52,7 +52,7 @@ class Cloud(unittest.TestCase):
     def setUp(self):
         os.environ["LYNK_MODE"] = "sandbox"; self.p = Platform(); self.x = self.p.ad_sales
         for m in ("m1", "m2", "own"): self.p.register(m, "RW")
-        self.x.team("una", "acme", ["own"]); self.x.team("kai", "zeta"); self.x.team("nia", "staff"); self.x.team("ola", "staff")
+        self.x.team("una", "acme", ["own"]); self.x.team("kai", "zeta"); self.x.team("nia", "staff"); self.x.team("ola", "staff"); self.x.agreement("nia", "acme", 10_000_000); self.x.agreement("nia", "zeta", 10_000_000)       # invoices are for signed agreements; everyone else pays ahead (test_ad_prepaid.py)
     def tearDown(self): os.environ.pop("LYNK_MODE", None)
 
     def live(self, **kw):

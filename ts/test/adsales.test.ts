@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { AdPurse, adGross, adNet } from "../src/adprepaid.js";
 import { adSalesAct, adSalesHtml, adSalesInput, newAsvView } from "../src/adsalesview.js";
 import type { AsvLook } from "../src/adsalesview.js";
 import { AdSalesDesk, adAlert, adFloor, adMayShow, adOdd, adProblems, adSigns, adSpent } from "../src/adsales.js";
@@ -57,4 +58,9 @@ test("a video is approved only by someone who says they watched all of it, and e
   const h = adSalesHtml(X, L, v, "nia", "ads_reviewer", 20_000 * 1440); assert.match(h, /adp_sh_wide/); assert.match(h, /adp_sh_tall/); assert.match(h, /asv_g_listen/); assert.match(h, /download="video.mp4"/);
   v.outcome = "approved"; act("asv:look:v1"); assert.equal(D.ads.get("v1")!.state, "checking"); assert.equal(v.msg!.text, "asv_e_watch");
   act("asv:watched"); act("asv:look:v1"); assert.equal(D.ads.get("v1")!.state, "approved"); assert.equal(v.watched, false);
+});
+test("money paid ahead agrees with the Python reference on every step", () => {
+  const v = JSON.parse(readFileSync(new URL("../../../contract/vectors/ad-prepaid.v1.json", import.meta.url), "utf8"));
+  for (const run of v.runs) { const p = new AdPurse(); for (const s of run) { const out = (p as any)[s.do](...s.a); assert.deepEqual([out ?? null, p.held, p.free(), p.left(s.used), p.low(s.used)], [s.out, s.held, s.free, s.left, s.low], s.do); } }
+  for (const [c, g, n] of v.fee) assert.deepEqual([adGross(c, true), adNet(c, true)], [g, n]);
 });

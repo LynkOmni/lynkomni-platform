@@ -22,6 +22,7 @@
  "look": {"hours": 24, "outcomes": ["approved", "change", "refused"], "needs_rule": ["change", "refused"]},
  "pacing": {"ahead_minutes": 120, "low_pct": 80, "rule": "The day's budget opens evenly through the day, two hours ahead, so an advert does not spend it all in the morning."},
  "invalid": {"burst": 5, "burst_minutes": 10, "shop_clicks": 20, "shop_pct": 30, "outcomes": ["take_off", "keep"], "rule": "The signs only ask a person to look. A shop or a device is never called dishonest: the odd clicks are taken off, and nothing else happens."},
+ "prepaid": {"least": 500, "step": 500, "near_pct": 20, "low_pct": 20, "idle_days": 30, "rule": "Adverts in LynkOmni's own places are paid before they show (owner, 25 December 2026). The payment partner confirms the money first; each advert then holds it in small steps, and what nobody uses goes back when a person asks. Only an advertiser with a signed agreement, up to its limit, pays by the monthly invoice. Working values, in US cents and percent."},
  "invoice": {"due_days": 14, "hold_days": 7, "rule": "One invoice a month for each advertiser, in US dollars. New showings wait when an invoice is hold_days past its due day, and start again once it is paid."},
  "media": {
   "agreed": "2026-12-25 (owner: photos, videos and other display files in the correct format and dimensions, where they fit; LynkAds Studio)",

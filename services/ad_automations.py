@@ -4,7 +4,7 @@ their records. None raises a total budget, publishes an advert or pays a bill: m
 one press (AdOutside.run_anyway), and the rest only tells. A campaign follows only what its owner chose in AdOutside.watch."""
 import time
 
-from core import ad_campaign as K, ad_formats as F
+from core import ad_campaign as K, ad_formats as F, ad_prepaid as AP
 from services.billing import PRICE_CURRENCY
 
 DAY = 86400
@@ -157,6 +157,23 @@ class AdAutomations:
                 rows.append({"platform": k, "cents": n, "currency": PRICE_CURRENCY, "bill": bill})
             return {"drafts": rows, "why": "the month's advert costs by platform, ready to approve against each platform's own bill"} if rows else None
 
+        def balance_low(f, shop, pl, now):
+            out = []
+            for o in {shop, *self.orgs(shop)}:
+                if o in p.ad_sales.terms or not any(a["advertiser"] == o and a["state"] == "approved" for a in p.ad_sales.desk.ads.values()): continue
+                b = p.ad_sales.balance(o)
+                if (b["low"] or not b["left"]) and self._once("purse", o, p.ad_sales.purse(o).added): out.append({"left": b["left"]})
+            return {"balances": out, "why": "the money paid ahead is nearly used: adverts in LynkOmni's own places rest when it is"} if out else None
+
+        def balance_back(f, shop, pl, now):
+            out = []
+            for o in {shop, *self.orgs(shop)}:
+                mine = [a for a in p.ad_sales.desk.ads.values() if a["advertiser"] == o]
+                if o not in p.ad_sales.purses or any(a["state"] in ("approved", "paused", "checking") for a in mine) or any(_day(now) - a["end"] < AP.RULE["idle_days"] for a in mine): continue
+                n = p.ad_sales.balance(o)["free"]
+                if n > 0: out.append({"cents": n})
+            return {"drafts": out, "why": "no advert has used this money for 30 days: it can go back the way it came, once you say yes"} if out else None
+
         def agency(f, shop, pl, now):
             out = []
             for o in self.orgs(shop):
@@ -222,7 +239,7 @@ class AdAutomations:
 
         return {"ads-new-product": new_product, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
-                "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
+                "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
                 "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
                 "ads-morning-summary": morning, "ads-client-report": report}
 
