@@ -11,7 +11,7 @@ import { tmPlace } from "./terrmap.js";
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 /** place: the name people use for it; text: what stands on the mark; name: what the mark says to someone who cannot see it. */
 export interface PlMark { key: string; place: string; text: string; name: string }
-export interface PlShow { title: string; rule: string; marks: readonly PlMark[]; /** Lines between places, by their names; `gap` is still to come. */ lines?: readonly { from: string; to: string; gap?: boolean }[]; many?: PmShow["many"]; /** What is told under the map about the pressed mark: text already made safe. */ card: (key: string) => string }
+export interface PlShow { /** The marks as a list by distance from the person. */ near?: boolean; /** How many each place stands for, by its name, for a heat map. */ heat?: readonly { place: string; n: number }[]; title: string; rule: string; marks: readonly PlMark[]; /** Lines between places, by their names; `gap` is still to come. */ lines?: readonly { from: string; to: string; gap?: boolean }[]; many?: PmShow["many"]; /** What is told under the map about the pressed mark: text already made safe. */ card: (key: string) => string }
 
 const placeMapEsc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -22,7 +22,7 @@ export class PlaceMap {
   private show(): PmShow | null {
     const w = this.what(); if (!w) return null; const at = (n: string): LocPlace | null => this.book().get(n)?.at ?? null, seen = new Set<string>(), paths: { pts: LocPlace[]; gap?: boolean }[] = [];
     for (const l of w.lines ?? []) { const a = at(l.from), b = at(l.to), k = `${a}|${b}|${!!l.gap}`; if (a && b && a.join() !== b.join() && !seen.has(k)) { seen.add(k); paths.push({ pts: [a, b], ...(l.gap ? { gap: true } : {}) }); } }
-    return { label: this.t(w.title), act: `${this.ns}:mspot`, paths, ...(w.many ? { many: w.many } : {}), items: w.marks.flatMap((m, i) => { const p = at(m.place); return p ? [{ id: `m${i}`, at: p, text: m.text, name: m.name, on: m.key === this.chosen }] : []; }) };
+    return { label: this.t(w.title), act: `${this.ns}:mspot`, paths, ...(w.many ? { many: w.many } : {}), offer: { ...(w.near ? { near: true } : {}), ...(w.heat ? { heat: w.heat.flatMap((x) => { const p = at(x.place); return p ? [{ at: p, n: x.n }] : []; }) } : {}) }, items: w.marks.flatMap((m, i) => { const p = at(m.place); return p ? [{ id: `m${i}`, at: p, text: m.text, name: m.name, on: m.key === this.chosen }] : []; }) };
   }
   html(): string {
     const w = this.what(); if (!w || !w.marks.length) return ""; const names = w.marks.map((m) => m.place), missing = this.book().missing(names), placed = names.some((n) => this.book().get(n)), card = placed && w.marks.some((m) => m.key === this.chosen) ? `<div aria-live="polite">${w.card(this.chosen)}</div>` : "", s = this.slot;

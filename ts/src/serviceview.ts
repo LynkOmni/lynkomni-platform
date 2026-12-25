@@ -196,7 +196,7 @@ export class SdView {
   }
   private mapWhat(): PlShow | null {
     const list = this.round(); if (!list.length) return null;
-    return { title: "sdm_title", rule: "sdm_rule", lines: list.slice(1).flatMap((y, i) => { const x = list[i]!; return x.v.agent === y.v.agent ? [{ from: x.place, to: y.place, gap: y.v.state !== "done" }] : []; }),
+    return { near: true, title: "sdm_title", rule: "sdm_rule", lines: list.slice(1).flatMap((y, i) => { const x = list[i]!; return x.v.agent === y.v.agent ? [{ from: x.place, to: y.place, gap: y.v.state !== "done" }] : []; }),
       marks: list.map((x) => ({ key: x.v.id, place: x.place, text: String(x.n), name: `${x.place} · ${this.who2(x.v.agent)}` })),
       card: (key) => { const x = list.find((y) => y.v.id === key)!; return `<p><strong>${sdEsc(x.place)}</strong> · ${sdEsc(this.who2(x.v.agent))} · ${sdEsc(this.t(`sd_visit_${x.v.state}`))}${x.v.fields["arrival"] ? ` · <bdi>${sdEsc(x.v.fields["arrival"])}</bdi>` : ""}</p>`; } };
   }

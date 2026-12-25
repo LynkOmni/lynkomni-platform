@@ -56,8 +56,9 @@ LATE_MAPS = ("owner-web", "merchant-phone", "booking-page")
 def map_frame_words():
     """Every word the one map frame shows (ts/src/mapframe.ts, ts/src/fleetmap.ts): a page whose maps are in its later part carries them."""
     import re
-    out = set()
-    for name in ("mapframe", "fleetmap"):
+    with open(os.path.join(ROOT, "catalog", "map.v1.json"), encoding="utf-8") as f:
+        out = {f"mp_r_{k}" for k in json.load(f)["reports"]["kinds"]}          # road news, each kind by its name
+    for name in ("mapframe", "fleetmap", "maptools"):
         with open(os.path.join(ROOT, "ts", "src", f"{name}.ts"), encoding="utf-8") as f:
             out |= set(re.findall(r'"(mp_[a-z0-9_]+|pm_[a-z0-9_]+)"', f.read()))
     return out
@@ -263,7 +264,7 @@ def language_packs(emulator):
         if folder.endswith("tracking") and emulator in ONE_TRACKER:
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in tracker_words(ONE_TRACKER[emulator])}} for lang, v in shared.items()}
         if folder.endswith(os.path.join("web", "map")) and not imports_part(emulator, "mapview.ts"):   # a page with only LynkMap's help near you carries only those words
-            keep = imported_literals(emulator) | (map_frame_words() if emulator in LATE_MAPS else set())
+            keep = imported_literals(emulator) | (map_frame_words() if emulator in LATE_MAPS or imports_part(emulator, "maptools.ts") else set())
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if "bookcust" in imported_modules(emulator) and folder.endswith("office"):   # LynkBooking's customer page: only the booking words its own code names (size budget)
             keep = imported_literals(emulator) | {f"bo_s_{x}" for x in ("held", "asked", "confirmed", "checked_in", "cancelled", "no_show")}
