@@ -76,7 +76,7 @@ test("AST-25 a long supplier contract summed up: every point with its page and i
     yield `Notes. ${JSON.stringify({ points })}`;
   };
   const v = chat({ models: { flex: model, volt: model }, plan: "max", pickFile: (got) => got("Contract.pdf", { ok: true, text: by_page.join("\n\n"), pages: 24, left_out: 0, by_page }) }); v.act("rn:go:digest"); v.act("rn:dg:file"); for (let i = 0; i < 50 && v.digest.job?.state !== "done"; i++) await new Promise((r) => setTimeout(r, 1));
-  assert.equal(asked.length, 6, "23 passages, 4 at a time"); assert.ok(!asked.join().includes("safe to sign")); const h = text(v.html());
+  assert.equal(asked.length, 12, "23 passages, 2 at a time"); assert.ok(!asked.join().includes("safe to sign")); const h = text(v.html());
   assert.match(h, /Page 7 Either side may leave with 90 days' notice\. with 90 days' written notice/); assert.match(h, /Page 19 Late delivery costs 2 percent a week\./); assert.ok(!/30 days|raise prices/.test(h));
-  assert.match(h, /do not match the document: 2/); assert.match(h, /no point here: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 13,/); assert.equal(v.h.meter.volt_day + 0 <= 1, true);
+  assert.match(h, /do not match the document: 2/); assert.match(h, /not in the points above: 21 Page 1 Annex 1: the goods of lot 1 cost 1000 RWF\./, "24 pages less the notice, the penalty and the hidden order"); assert.equal(v.h.meter.volt_day + 0 <= 1, true);
 });

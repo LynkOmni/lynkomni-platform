@@ -45,7 +45,7 @@
  "rn_dg": "Sum up a document",
  "rn_dg_lead": "Each point comes from the document, with its own words underneath.",
  "rn_dg_left": "Points left out because they do not match the document: {n}",
- "rn_dg_more": "Pages with figures but no point here: {n}",
+ "rn_dg_more": "Also in the document, not in the points above: {n}",
  "rn_dg_none": "No point could be checked in the document.",
  "rn_dg_page": "Page {n}",
  "rn_dg_part": "Part {n}",

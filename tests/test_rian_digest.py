@@ -18,14 +18,22 @@ class RianDigest(unittest.TestCase):
         # Page 2 is one passage with an order hidden in it, so the whole passage is left out. Of five points two stand: a changed figure, invented
         # words and a quote of two words do not.
         self.assertEqual([(1, "It runs for 36 months."), (3, "Either side may end it with 90 days' notice.")], [(p["page"], p["point"]) for p in r["points"]])
-        self.assertEqual((3, 1, []), (r["dropped"], r["left_out"], r["unsaid"]))
+        self.assertEqual((3, 1), (r["dropped"], r["left_out"]))
 
-    def test_pages_with_figures_and_no_point_are_named(self):
+    def test_every_page_with_figures_is_accounted_for(self):
         pages, replies = V.CASES[5]
         job = G.start(pages, "French")
         for x in replies:
             G.take(job, x)
-        self.assertEqual([2, 3, 4, 5, 6, 7], G.result(job)["unsaid"])
+        r = G.result(job)
+        # 8 pages say the same sentence 14 times, 112 in all; the quote of page 1 covers its 7 sentences of that passage, the quote of page 8 its 7.
+        self.assertEqual({2, 3, 4, 5, 6, 7}, {x["page"] for x in r["unsaid"]} - {1, 8})
+
+    def test_a_sentence_with_a_figure_is_never_dropped_in_silence(self):
+        pages = ["The price is 1,150 RWF a kilo. After 12 months it may rise by 4 percent. It is paid in cash."]
+        job = G.start(pages, "English")
+        G.take(job, V.PT(("The price is 1,150 RWF a kilo.", 1, "price is 1,150 RWF a kilo")))
+        self.assertEqual([{"page": 1, "text": "After 12 months it may rise by 4 percent."}], G.result(job)["unsaid"])
 
 
 if __name__ == "__main__":

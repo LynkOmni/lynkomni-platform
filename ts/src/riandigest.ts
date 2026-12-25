@@ -1,6 +1,7 @@
 // A long document summed up, each point tied to its page (task AST-25): the port of core/rian_digest.py on catalog/rian-digest.v1.json. The model
 // names the passage and its exact words; LynkOmni looks both up, and a point that does not stand there is left out and counted.
 import { RIAN } from "./rian.generated.js";
+import { rhSentences } from "./rianchat.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces } from "./rian.js";
 
@@ -37,8 +38,12 @@ function rgChecked(job: RgJob, part: readonly RgPassage[], x: Record<string, unk
   const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)); return { point, page: p.page, quote: whole.slice(at, at + q.length), passage: p.n };
 }
 export function rgStop(job: RgJob): RgJob { if (job.state === "reading") job.state = "stopped"; return job; }
-/** The points in the document's order, and what a reader must know about the summary itself: unsaid are the pages read that hold figures and have no point. */
-export function rgResult(job: RgJob): { state: string; points: RgPoint[]; dropped: number; left_out: number; unsaid: number[]; read: number; of: number } {
-  const read = job.passages.filter((p) => p.n <= job.at), said = new Set(job.points.map((p) => p.page)), pages = [...new Set(read.filter((p) => riNumbersIn(p.text, job.decimal).length).map((p) => p.page))].filter((n) => !said.has(n)).sort((a, b) => a - b);
-  return { state: job.state, points: [...job.points].sort((a, b) => a.passage - b.passage), dropped: job.dropped, left_out: job.left_out, unsaid: pages, read: read.length, of: job.passages.length };
+/** The sentences of a passage that hold a figure and that no quote taken from it covers. */
+function rgUnsaid(job: RgJob, p: RgPassage, quotes: readonly string[]): { page: number; text: string }[] {
+  return p.text.split("\n").flatMap((line) => rhSentences(line, true)[0].map(riSpaces).filter((s) => riNumbersIn(s, job.decimal).length > 0 && (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(s) || s.split(" ").length >= RGD.unsaid_words_min) && !quotes.some((q) => s.includes(q) || q.includes(s.replace(/^[ .,;:!?\u3002\u061f\u0964]+|[ .,;:!?\u3002\u061f\u0964]+$/g, "")))).map((text) => ({ page: p.page, text })));
+}
+/** The points in the document's order, and what a reader must know about the summary itself: unsaid are the sentences read that hold a figure and that no point quotes. */
+export function rgResult(job: RgJob): { state: string; points: RgPoint[]; dropped: number; left_out: number; unsaid: { page: number; text: string }[]; read: number; of: number } {
+  const read = job.passages.filter((p) => p.n <= job.at);
+  return { state: job.state, points: [...job.points].sort((a, b) => a.passage - b.passage), dropped: job.dropped, left_out: job.left_out, unsaid: read.flatMap((p) => rgUnsaid(job, p, job.points.filter((q) => q.passage === p.n).map((q) => q.quote))), read: read.length, of: job.passages.length };
 }

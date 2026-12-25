@@ -2,7 +2,7 @@
 must agree on every case of contract/vectors/rian-digest.v1.json."""
 import json, os, re
 
-from core import rian
+from core import rian, rian_chat
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-digest.v1.json"), encoding="utf-8") as _f:
@@ -85,10 +85,21 @@ def stop(job):
     return job
 
 
+def _unsaid(job, p, quotes):
+    """The sentences of a passage that hold a figure and share no word with a quote taken from it."""
+    out = []
+    for line in p["text"].split("\n"):
+        for s in rian_chat.sentences(line, True)[0]:
+            s = rian._SPACES.sub(" ", s).strip()
+            close = re.search("[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]", s)
+            if rian.numbers_in(s, job["decimal"]) and (close or len(s.split(" ")) >= DIGEST["unsaid_words_min"]) and not any(q in s or s.strip(" .,;:!?\u3002\u061f\u0964") in q for q in quotes):
+                out.append({"page": p["page"], "text": s})
+    return out
+
+
 def result(job):
-    """The points in the document's order, and what a reader must know about the summary itself: "unsaid" are the pages read that hold figures and
-    have no point."""
+    """The points in the document's order, and what a reader must know about the summary itself: "unsaid" are the sentences read that hold a figure
+    and that no point quotes."""
     read = [p for p in job["passages"] if p["n"] <= job["at"]]
-    said = {p["page"] for p in job["points"]}
-    pages = sorted({p["page"] for p in read if rian.numbers_in(p["text"], job["decimal"])} - said)
-    return {"state": job["state"], "points": sorted(job["points"], key=lambda p: p["passage"]), "dropped": job["dropped"], "left_out": job["left_out"], "unsaid": pages, "read": len(read), "of": len(job["passages"])}
+    unsaid = [x for p in read for x in _unsaid(job, p, [q["quote"] for q in job["points"] if q["passage"] == p["n"]])]
+    return {"state": job["state"], "points": sorted(job["points"], key=lambda p: p["passage"]), "dropped": job["dropped"], "left_out": job["left_out"], "unsaid": unsaid, "read": len(read), "of": len(job["passages"])}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "336c93e581dc8feaed1feae85c78d279082cd2412e15e706009fd11b4b7baf53",
+ "source_sha256": "22d019418043f831e1691774406316d4a96d539845dd4eb6418d3ae3e8866883",
  "texts": {
   "rn_add_file": "Magdagdag ng file",
   "rn_agreed": "Nagkasundo ang {n} magkakahiwalay na pagsubok, isa rito ang masusi.",
@@ -52,7 +52,7 @@
   "rn_dg": "Ibuod ang dokumento",
   "rn_dg_lead": "Galing sa dokumento ang bawat punto, at nasa ilalim ang sarili nitong mga salita.",
   "rn_dg_left": "Mga puntong inalis dahil hindi tugma sa dokumento: {n}",
-  "rn_dg_more": "Mga pahinang may numero pero walang punto rito: {n}",
+  "rn_dg_more": "Nasa dokumento rin pero wala sa mga punto sa itaas: {n}",
   "rn_dg_none": "Walang puntong natiyak sa dokumento.",
   "rn_dg_page": "Pahina {n}",
   "rn_dg_part": "Bahagi {n}",

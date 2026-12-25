@@ -31,7 +31,7 @@ def main(port):
             G.take(job, ask(p["system"], p["user"]))
         r = G.result(job)
         found = [page for page, x in MUST.items() if any(p["page"] == page and x in p["point"] + p["quote"] for p in r["points"])]
-        print(f"SUMMARY {lang}: {len(r['points'])} points, {r['dropped']} left out, must-have pages {found} of {list(MUST)}, pages without a point {r['unsaid']}, {time.time() - t:.0f} s", flush=True)
+        print(f"SUMMARY {lang}: {len(r['points'])} points, {r['dropped']} left out, must-have pages {found} of {list(MUST)}, {len(r['unsaid'])} other sentences with figures listed, {time.time() - t:.0f} s", flush=True)
         for p in r["points"]:
             print(f"   page {p['page']}: {p['point']}  <<{p['quote']}>>", flush=True)
     for lang, name, q in (("fr", "French", "Écris un court message à un client : il a rendu une lampe, nous lui devons 45000 RWF."), ("es", "Spanish", "Escribe un mensaje corto a un cliente: su factura vence mañana."), ("sw", "Swahili", "Andika ujumbe mfupi kwa mteja: ankara yake inaisha muda kesho.")):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "336c93e581dc8feaed1feae85c78d279082cd2412e15e706009fd11b4b7baf53",
+ "source_sha256": "22d019418043f831e1691774406316d4a96d539845dd4eb6418d3ae3e8866883",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -52,7 +52,7 @@
   "rn_dg": "Bir belgeyi özetleyin",
   "rn_dg_lead": "Her madde belgeden gelir, altında belgenin kendi sözleri vardır.",
   "rn_dg_left": "Belgeyle uyuşmadığı için çıkarılan maddeler: {n}",
-  "rn_dg_more": "Sayı bulunan ama burada maddesi olmayan sayfalar: {n}",
+  "rn_dg_more": "Belgede de var, yukarıdaki maddelerde yok: {n}",
   "rn_dg_none": "Hiçbir madde belgede doğrulanamadı.",
   "rn_dg_page": "Sayfa {n}",
   "rn_dg_part": "Bölüm {n}",
