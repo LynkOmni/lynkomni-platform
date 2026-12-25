@@ -7,6 +7,7 @@ import type { LxPlace, LxTotal } from "./propertyacross.js";
 import { letDayOk, letMonths } from "./propertylive.js";
 import { LiveLeaseReading, LqSandboxReader } from "./propertyread.js";
 import type { LqDraft, LqField, LqRead, LqValues } from "./propertyread.js";
+import { uploadHtml } from "./placeholder.js";
 import { pqEsc, pqInt } from "./propertyview.js";
 import type { PropertyView } from "./propertyview.js";
 
@@ -15,12 +16,12 @@ const PW_LABEL: Record<LqField, string> = { tenants: "prp_tenants", from: "acl_f
 const PW_WHY: Record<string, string> = { not_said: "gv_not_in_file", unsure: "prp_check_agreement", not_in_text: "gv_not_in_file", words_differ: "prp_check_agreement" };
 
 export class PropertyWide {
-  private reader = new LqSandboxReader(); R: LiveLeaseReading;
+  private doc = ""; private reader = new LqSandboxReader(); R: LiveLeaseReading;
   constructor(private v: PropertyView) { this.R = this.fresh(); }
   private t(k: string, x?: Record<string, string | number>): string { return this.v.t(k, x); }
   private digits = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0;
   private fresh(): LiveLeaseReading { return new LiveLeaseReading(this.v.H, this.reader, () => this.v.sampleOn, this.digits); }
-  reset(): void { this.reader = new LqSandboxReader(); this.R = this.fresh(); }
+  reset(): void { this.doc = ""; this.reader = new LqSandboxReader(); this.R = this.fresh(); }
 
   allPage(): string {
     const v = this.v, H = v.H, rows = lxPlaces(v.S), tot = lxTotals(rows); if (!lxMaySee(H, v.who)) return `${v.top("prp_all", false)}<p class="note">${pqEsc(this.t("sch_why_not_allowed"))}</p>`;
@@ -37,7 +38,7 @@ export class PropertyWide {
   /** The file box, and every draft that waits: a term, the words it came from and what is still open. */
   readBox(units: [string, string][]): string {
     const v = this.v, on = this.R.on(), waits = this.R.drafts.filter((d) => d.state === "open");
-    const box = v.section(this.t("rd_contract_file"), `<label class="of-field" for="prpDoc"><span>${pqEsc(this.t("rd_contract_file"))}</span><input id="prpDoc" type="file" data-file="of:prp:lease" accept=".png,.jpg,.jpeg,.webp,.pdf"${on ? "" : ` disabled data-why="${pqEsc(this.t("rd_contract_soon"))}"`}></label>${on ? `<div class="acl-acts">${v.btn("qsample", "rd_sample_contract")}</div>` : `<p class="note">${pqEsc(this.t("rd_contract_soon"))}</p>`}`);
+    const box = v.section(this.t("rd_contract_file"), `<label class="of-field" for="prpDoc"><span>${pqEsc(this.t("rd_contract_file"))}</span><input id="prpDoc" type="file" data-file="of:prp:lease" accept=".png,.jpg,.jpeg,.webp,.pdf"${on ? "" : ` disabled data-why="${pqEsc(this.t("rd_contract_soon"))}"`}></label>${this.doc ? `<p>${uploadHtml(this.doc, 100, "queued", this.t.bind(this))}</p>` : ""}${on ? `<div class="acl-acts">${v.btn("qsample", "rd_sample_contract")}</div>` : `<p class="note">${pqEsc(this.t("rd_contract_soon"))}</p>`}`);
     return box + waits.map((d) => {
       const rows = PROPERTY.reading.fields.map((k) => { const key = this.key(d, k); v.f[key] ??= this.shown(d, k); return [`<label for="prp_${key}">${pqEsc(this.t(PW_LABEL[k]))}</label>`, `<input id="prp_${key}" data-in="of:prp:f:${key}" autocomplete="off" value="${pqEsc(v.f[key])}" placeholder="${pqEsc(this.t("of_grid_eg", { x: this.eg(k) }))}">`, `${d.quotes[k] ? `<q dir="auto">${pqEsc(d.quotes[k])}</q><br>` : ""}${d.open[k] ? `<span class="note">${pqEsc(this.t(PW_WHY[d.open[k]]!))}</span>` : ""}`]; });
       return v.section(this.t("of_state_draft"), `<p class="note">${pqEsc(this.t("rd_rule"))}</p>${d.signs.length ? `<p class="note"><strong>${pqEsc(this.t("rd_signs"))}</strong></p>` : ""}${v.table(["of_col_what", "of_state_draft", "gv_col_file"], rows).replace("of-table of-stack", "of-table of-stack dg")}${v.form(v.select("qunit", "prp_home_unit", this.freeFirst(units, d)), v.btn(`qkeep:${d.id}`, "prp_write_agreement", "primary") + v.btn(`qdrop:${d.id}`, "fw_discard"))}`);
@@ -54,7 +55,7 @@ export class PropertyWide {
     if (at("rise_bp")) { const s = at("rise_bp").replace(",", "."); if (!/^\d{1,2}(\.\d{1,2})?$/.test(s)) return null; out.rise_bp = Math.round(Number(s) * 100); } return out;
   }
   private take(bytes: Uint8Array): void { const r = this.R.read(this.v.who, this.v.P.id, bytes), why: Record<string, string> = { soon: "rd_contract_soon", currency: "prp_currency_other", not_read: "rd_why_unreadable" }; if (!r.ok && why[r.why ?? ""]) this.v.note = { ok: false, text: this.t(why[r.why!]!) }; else this.v.said(r); }
-  fileIn(key: string, bytes: Uint8Array): boolean { if (key !== "of:prp:lease") return false; this.take(bytes); return true; }
+  fileIn(key: string, bytes: Uint8Array, name = ""): boolean { if (key !== "of:prp:lease") return false; this.doc = name; this.take(bytes); return true; }
   act(rest: string): boolean {
     const [k = "", id = ""] = rest.split(":"), v = this.v;
     if (k === "xvalue") { const p = v.H.place(v.f["xplace"] ?? ""), n = p ? v.c.minor(v.f["xworth"] ?? "", p.currency) : null; if (v.said(v.S.value(v.who, p?.id ?? "", v.H.today(), n ?? 0, v.f["xsaid"] ?? ""))) v.clear("xworth", "xsaid"); return true; }

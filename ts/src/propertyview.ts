@@ -176,7 +176,7 @@ export class PropertyView {
     const ml = H.write("leo", terms({ unit: m1, tenants: ["Lena"], from: end, to: letAdd(end, 60), rent: 80_000, deposit: 0, rise: null })).id!; H.agree(ml, "mia"); H.sign(ml, "Lena", H.hash(H.lease(ml)!)); this.join.reset();
   }
 
-  fileIn(key: string, bytes: Uint8Array): boolean { return this.wide.fileIn(key, bytes); }
+  fileIn(key: string, bytes: Uint8Array, name = ""): boolean { return this.wide.fileIn(key, bytes, name); }
   act(a: string): boolean {
     if (!a.startsWith("of:prp:")) return false; const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), H = this.H, f = this.f, w = this.who;
     this.day ||= this.c.today; if (this.H.places.length) { if (this.wide.act(rest) || this.join.act(rest)) return true; if (this.more.act(rest)) return true; }
