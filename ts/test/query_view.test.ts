@@ -24,3 +24,10 @@ test("money and page addresses keep their own direction in a right-to-left sente
   const v = make(), h = v.draw(); v.act("go:answers"); assert.ok(v.draw().includes("\u2066/rye\u2069")); v.act("go:links"); assert.match(v.draw(), /\u2066\/old\/rye → /);
   assert.match(h, /\u2066\$\d+\u2069/); assert.doesNotMatch(h, /[^\u2066]\$\d/);
 });
+
+test("every number is in the reader's own digits, and those digits can be typed", () => {
+  const bn = (x: string): string => x.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]!), T = JSON.parse(readFileSync(new URL("web/query/i18n/bn.json", root), "utf8")).texts as Record<string, string>;
+  const v = new QueryView({ t: (k, x = {}) => (T[k] ?? "").replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])), num: (n) => bn(String(n)), money: (n) => bn(`$${n}`), day: bn }, qsWorld(Date.UTC(2026, 11, 25) / 1000)), left: string[] = [];
+  for (const p of QY_PAGES) { v.act(`go:${p}`); const text = v.draw().replace(/<code[\s\S]*?<\/code>|<textarea[\s\S]*?<\/textarea>|<[^>]*>|&\w+;/g, " "); left.push(...(text.match(/\S*[0-9]\S*/g) ?? []).map((x) => `${p}: ${x}`)); }
+  assert.deepEqual(left, []); v.act("go:words"); v.f["budget"] = "৪৫০"; v.f["sales"] = "৫"; assert.ok(v.draw().includes("qv-dl"));
+});
