@@ -7,6 +7,7 @@ GitHub's screen checks finish sooner.
 - Each language and each device's dark theme is now walked by one part. All 20 parts repeated English and the dark theme before.
 - Each part runs its two big checks side by side. One after the other they took about 22 of the part's 25 minutes, and two parts of pull request #471 were stopped by that limit. No screen had failed.
 - Learn this screen marks one part at a time. On the LynkMotion map the part before kept its outline.
+- LynkAcc's tax return on a phone: the names of its totals fit in every language (Kinyarwanda was cut).
 - LynkCRM and LynkProj are marked passed: every gap to the leader is built and their 20 tasks have passed.
 
 ## v0.404.0 (2026-12-24)
