@@ -30,7 +30,7 @@ export class CwCare extends CwShop {
     const V = this.devices, rows = [...this.names].map(([id, n]) => { const on = V.may(id); return [cwEsc(n), cwEsc(this.t(on ? "cc_status_online" : "cw_is_lost")), on ? this.btn(`gone:${id}`, "cw_lost", "link") : ""]; });
     const add = `<div class="acl-form">${this.field("devname", "cw_f_device", this.t("cw_hint_device"))}</div><div class="acl-acts">${this.btn("device", "cw_new_device", "primary")}</div>`;
     const staff = [...V.staff].map(([id, s]) => [cwEsc(s.name), s.ended === null ? this.btn(`leaves:${id}`, "cw_ends_work", "link") : cwEsc(this.t("cw_ends_work"))]), hire = `<div class="acl-form">${this.field("staffname", "crl_f_name", "Grace")}</div><div class="acl-acts">${this.btn("hire", "ex_add_line", "primary")}</div>`;
-    const ask = `<div class="acl-form">${this.field("isname", "crl_f_name", "Grace")}</div><div class="acl-acts">${this.btn("really", "of_col_check", "primary")}</div>${this.checked ? `<p role="status"><strong>${cwEsc(this.checked)}</strong></p>` : ""}`;
+    const ask = `<div class="acl-form">${this.field("isname", "crl_f_name", "Grace")}</div><div class="acl-acts">${this.btn("really", "fc_check", "primary")}</div>${this.checked ? `<p role="status"><strong>${cwEsc(this.checked)}</strong></p>` : ""}`;
     return `${this.top("cht_devices")}${this.section("cw_f_device", (rows.length ? this.table(["crl_f_name", "of_col_state", "of_col_action"], rows) : this.none()) + add)}${this.section("cw_is_staff", (staff.length ? this.table(["crl_f_name", "of_col_action"], staff) : this.none()) + hire)}${this.section("cw_really", ask)}`;
   }
 
