@@ -252,6 +252,10 @@ def language_packs(emulator):
             import re
             with open(os.path.join(ROOT, "ts", "src", "myrewards.ts"), encoding="utf-8") as f: named = set(re.findall(r'"(rw_[a-z0-9_]+)"', f.read())) | imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(("rw_why_", "rw_club_", "rw_s_"))}} for lang, v in shared.items()}
+        if emulator != "account-site" and folder.endswith("waysin"):   # Your names (ts/src/mynames.ts) is on the account site alone (size budget)
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith("wy_nm_")}} for lang, v in shared.items()}
+        if emulator != "account-site" and folder.endswith("ideas"):   # a person's own Ideas and ratings page (ts/src/myown.ts) is on the account site alone (size budget)
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith(("fk_my_", "fk_early", "fk_menus", "fk_leave"))}} for lang, v in shared.items()}
         if emulator == "account-site" and folder.endswith(("shell", "ideas")):   # a person's own picture and ideas: not the business's Brand look words, nor the public ideas board's (size budget)
             mine = ("bd_me", "bd_rule", "bd_why_", "bd_fix_", "bd_ask", "bd_how_ask", "bd_marked", "bd_add", "bd_change", "bd_remove", "bd_sample", "bd_use_sample", "bd_zoom", "bd_save")
             board = {"fk_board", "fk_lead", "fk_search", "fk_search_hint", "fk_status", "fk_sort", "fk_filter_all", "fk_coming", "fk_none", "fk_sort_most_voted", "fk_sort_newest", "fk_sort_recently_done"}

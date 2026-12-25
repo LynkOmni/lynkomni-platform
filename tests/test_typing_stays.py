@@ -46,7 +46,12 @@ class TypingStays(unittest.TestCase):
                         el.click(timeout=1000)
                     except Exception:
                         continue   # covered by a pop-up on this screen; the fit guard checks covering
-                    pg.keyboard.press("End"); pg.keyboard.type("12", delay=20); pg.wait_for_timeout(60)
+                    if el.get_attribute("type") == "date":   # a date box has no value until its month, day and year are all typed
+                        for _ in range(3): pg.keyboard.press("ArrowLeft")
+                        pg.keyboard.type("12122026", delay=20)
+                    else:
+                        pg.keyboard.press("End"); pg.keyboard.type("12", delay=20)
+                    pg.wait_for_timeout(60)
                     again = pg.locator(f'[id="{box}"]')
                     if again.count():
                         tried += 1
