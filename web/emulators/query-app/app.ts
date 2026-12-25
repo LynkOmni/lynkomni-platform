@@ -1,4 +1,4 @@
-/** LynkQuery on a person's own phone, tablet or computer: app.lynkomni.com/search-ranking. Every page is drawn by the shared view
+/** LynkQuery on a person's own phone, tablet or computer: app.lynkomni.com/search-research. Every page is drawn by the shared view
  *  (ts/src/queryview.ts) on the working engines; this page only gives it the words, the figures' language and who is signed in.
  *  Sample data only: a made-up bakery. */
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
@@ -44,7 +44,7 @@ const V = new QueryView({
 }, qsWorld(Math.floor(Date.now() / 1000)));
 
 const WAIT = new PageWait();
-const PATH = "/search-ranking";
+const PATH = "/search-research";
 /** Back and Forward (NAVIGATION UPDATE 102): each page of LynkQuery is a place of its own. */
 const N = { get at(): string { return V.page; }, set at(x: string) { V.page = x as QyPageId; V.note = null; } };
 let TRAIL: ScreenTrail<Partial<typeof N>> | null = null;

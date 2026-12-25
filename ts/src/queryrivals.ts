@@ -73,6 +73,6 @@ export function qyMerge(pages: QyMergePage[], host: string): { homes: Map<string
   const by = new Map<string, QyMergePage[]>(), homes = new Map<string, string>(), taken = new Set<string>(), dropped: string[] = []; let joined = 0;
   for (const p of pages) { if (!p.useful) { dropped.push(p.address); continue; } const l = by.get(p.mark); if (l) l.push(p); else by.set(p.mark, [p]); }
   const groups = [...by.values()].map((l) => l.sort((a, b) => b.value - a.value || (a.address < b.address ? -1 : 1))).sort((a, b) => b[0]!.value - a[0]!.value || (a[0]!.address < b[0]!.address ? -1 : 1));
-  for (const g of groups) { const path = new URL(g[0]!.address).pathname; let to = `https://${host}${path}`, n = 2; while (taken.has(to)) to = `https://${host}${path.replace(/\/$/, "")}-${n++}`; taken.add(to); for (const p of g) homes.set(p.address, to); joined += g.length - 1; }
+  for (const g of groups) { const path = new URL(g[0]!.address).pathname; let to = "https://" + host + path, n = 2; while (taken.has(to)) to = `${"https://" + host}${path.replace(/\/$/, "")}-${n++}`; taken.add(to); for (const p of g) homes.set(p.address, to); joined += g.length - 1; }
   return { homes, dropped, joined };
 }
