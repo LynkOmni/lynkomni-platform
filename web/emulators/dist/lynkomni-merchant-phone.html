@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3G7J7LBoE2HQYTDkgkY46PFuSNu1eVcADP78PGU/eW8=' 'sha256-kXiVYo/+UPaHfyviyLXEc3rtqATuc5V5TTxMDEIOzso='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kDnLOZmHlh0nfaW5C3lMteZ3wktLdPSQHA3lfUu8PQU=' 'sha256-kXiVYo/+UPaHfyviyLXEc3rtqATuc5V5TTxMDEIOzso='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -2257,6 +2257,8 @@ button.fm-mark[aria-pressed="mixed"]::after { content: "–"; }
 .ad-area > .sv-rows { margin-inline-start: 32px; } .ad-area > .sv-rows > li { padding-block: 4px; } .ad-area > .sv-rows > li:last-child { border: 0; }
 .ad-notick { padding-inline-start: 32px; align-items: center; }
 #adoAreas .sv-btns { margin-block: 8px 12px; }
+.ad-area > .sv-rows > li > .ad-tick { flex: 1 1 0; inline-size: auto; min-width: 130px; }
+.ad-area .ad-look { flex: 1 1 100%; min-width: 0; max-inline-size: 100%; box-sizing: border-box; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 8px 12px; } .ad-look .ad-slot { margin: 0; } .ad-look p { margin: 0; }
 
 /* Sign-up, sign-in, Can't sign in? and the security page (ts/src/waysview.ts, section 4C points 3 and 5). Design tokens only;
    logical properties so right-to-left mirrors; text wraps in every language; corners from the token shapes. */
@@ -23428,13 +23430,14 @@ class AdButtonPage {
     name = "";
     how = false;
     much = {};
+    looking = "";
     before = "";
     now = "";
     constructor(h, areas = adAreas()) {
         this.h = h;
         this.areas = areas;
     }
-    fresh() { this.side = "all"; this.off = []; this.open = this.find = this.say = this.saying = this.name = ""; this.locking = this.how = false; this.much = {}; this.before = this.now = ""; }
+    fresh() { this.side = "all"; this.off = []; this.open = this.find = this.say = this.saying = this.name = ""; this.locking = this.how = false; this.much = {}; this.before = this.now = this.looking = ""; }
     held() { return { side: this.side, off: [...this.off] }; }
     take(x) { this.side = AB_SIDES.includes(x.side ?? "all") ? x.side ?? "all" : "all"; this.off = (x.off ?? []).filter((a) => typeof a === "string"); }
     rows() { return adAreaRows(this.areas, this.h.brief(), { ...this.h.ctx(), locked: this.locked }, this.off); }
@@ -23463,6 +23466,10 @@ class AdButtonPage {
         }
         if (w === "o_b_open") {
             this.open = this.open === v ? "" : v;
+            return true;
+        }
+        if (w === "o_b_look") {
+            this.looking = this.looking === v ? "" : v;
             return true;
         }
         if (w === "o_b_how") {
@@ -23556,7 +23563,7 @@ class AdButtonPage {
         const area = (r) => {
             const id = `ab_${r.id.replace(":", "_")}`, no = this.locking ? r.why === "own" : Boolean(r.why), on = this.locking ? this.locked.includes(r.id) : r.on, sub = no || r.why ? this.why(L, r) : state?.(r.id) || (goal[this.areas.find((a) => a.id === r.id).platform] === 0 ? t("adp_b_good") : "");
             const box = no ? '<span class="ad-tick ad-notick">' : `<label class="ad-tick" for="${id}"><input type="checkbox" id="${id}" data-act="adp:o_b_tick:${esc(r.id)}"${on ? " checked" : ""}>`; // what cannot be used has its reason and no tick
-            return `<li>${box}<span class="sv-main"><span class="sv-nm"${this.areas.find((a) => a.id === r.id).name ? ' data-names="off"' : ""}>${esc(this.placeName(t, r.id))}</span>${sub ? `<span class="sv-sub">${esc(sub)}</span>` : ""}</span>${no ? "</span>" : "</label>"}${r.why === "join" && !this.locking ? `<button type="button" class="${L.btn.secondary}" data-act="adp:o_b_join:${esc(this.areas.find((a) => a.id === r.id).platform)}">${esc(t("adp_b_connect"))}</button>` : ""}</li>`;
+            return `<li>${box}<span class="sv-main"><span class="sv-nm"${this.areas.find((a) => a.id === r.id).name ? ' data-names="off"' : ""}>${esc(this.placeName(t, r.id))}</span>${sub ? `<span class="sv-sub">${esc(sub)}</span>` : ""}</span>${no ? "</span>" : "</label>"}${r.why === "join" && !this.locking ? `<button type="button" class="${L.btn.secondary}" data-act="adp:o_b_join:${esc(this.areas.find((a) => a.id === r.id).platform)}">${esc(t("adp_b_connect"))}</button>` : ""}${r.on && !this.locking && !state ? `<button type="button" class="${L.btn.secondary}" aria-expanded="${this.looking === r.id}" aria-label="${esc(`${t("adp_looks")}: ${this.placeName(t, r.id)}`)}" data-act="adp:o_b_look:${esc(r.id)}">${esc(t("adp_looks"))}</button>${this.looking === r.id ? `<div class="ad-look">${this.h.preview(L, this.areas.find((a) => a.id === r.id))}</div>` : ""}` : ""}</li>`;
         };
         return `<label class="sv-field" for="abFind"><span>${esc(t("adp_find"))}</span><input class="text" id="abFind" type="search" data-in="adp:o_b_find" data-recents="ad_areas" placeholder="${esc(t("adp_a_receipt"))}" value="${esc(this.find)}" autocomplete="off"></label>
       ${groups.length ? `<ul class="sv-rows ad-areas">${groups.map(({ g, rows: rs, no }) => {
@@ -24795,9 +24802,9 @@ class AdOut {
         this.h = h;
         this.cents = cents;
         const ctx = { ctx: () => ({ plan: h.plan, live: adPlatforms().map((p) => p.id), mine: this.accounts, refused: [], on: true, locked: [] }), own: () => [...AD_OWN], paid: () => this.paidFree(), known: () => adKnown(this.runs(), h.today()), owner: () => this.control.team.find((x) => x.id === "me")?.role !== "reader",
-            guess: (cents, days) => adGuess(adKnown(this.runs(), h.today()), cents, days), index: () => h.index?.(this.where) ?? 100, right: () => { const g = this.camps.filter((c) => c.known && this.is(c) === "off").map((c) => adGuessCheck(c.known, Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.spent])), c.results)).filter((x) => x !== null); return [g.filter((x) => x.low <= x.got && x.got <= x.high).length, g.length]; } };
+            guess: (cents, days) => adGuess(adKnown(this.runs(), h.today()), cents, days), index: () => h.index?.(this.where) ?? 100, preview: () => "", right: () => { const g = this.camps.filter((c) => c.known && this.is(c) === "off").map((c) => adGuessCheck(c.known, Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.spent])), c.results)).filter((x) => x !== null); return [g.filter((x) => x.low <= x.got && x.got <= x.high).length, g.length]; } };
         const said = () => { const b = this.brief(); return this.text.trim() ? b : { ...b, words: { ...b.words, text: ["…"], headline: ["…"], description: ["…"], long_headline: ["…"] } }; }; // before the words are written the list shows what words will open
-        this.button = new AdButtonPage({ ...ctx, brief: said, ready: () => { const b = said(); return this.places().flatMap((k) => this.fit(k, b).ready); }, goal: () => (this.quick ? "visits" : this.goal) });
+        this.button = new AdButtonPage({ ...ctx, brief: said, ready: () => { const b = said(); return this.places().flatMap((k) => this.fit(k, b).ready); }, goal: () => (this.quick ? "visits" : this.goal), preview: (_, a) => this.lookHtml(a) });
         this.runs1 = new AdButtonPage({ ...ctx, brief: () => this.camps.find((c) => c.id === this.open)?.brief ?? this.brief(), ready: () => { const c = this.camps.find((x) => x.id === this.open); return c ? this.places().flatMap((k) => this.fit(k, c.brief).ready) : []; }, goal: () => this.camps.find((c) => c.id === this.open)?.c?.goal ?? "visits" });
         this.inbox = new AdInboxPage({ now: () => Date.now() / 1000, platform: (k) => this.name_(k), campaign: (id) => this.camps.find((c) => c.id === id)?.name ?? "", ask: (fn) => { if (h.practice)
                 h.later(fn); }, log: h.log });
@@ -24976,6 +24983,14 @@ class AdOut {
         const r = adResultsHtml(L, { runs: this.camps.map((c) => ({ id: c.id, days: c.days ?? {} })), names: Object.fromEntries(this.camps.map((c) => [c.id, c.name])), today: this.h.today(), span: this.span, orders, platform: (k) => this.name_(k), money: this.money, spent: Object.fromEntries(this.camps.map((c) => [c.id, this.spent(c)])), path: Object.assign({}, ...this.camps.map((c) => c.path ?? {})) });
         this.doc = r.doc;
         return `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p><h2>${L.esc(L.t("adp_o_results"))}</h2>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${r.html}`;
+    }
+    lookHtml(a) {
+        const L = this.look;
+        if (!L)
+            return "";
+        const m = this.studio.media(), words = this.text.trim() || L.t("adp_x_bread"), sent = this.button.sent()[a.platform], f = sent?.formats[0], shapes = f ? adFormatRow(f).shapes : [], shape = a.stream === "receipts" ? "square" : a.stream === "screens" ? "wide" : a.side === "in" ? "square" : ["square", "card", "wide", "tall"].find((s) => shapes.includes(s)) ?? "square";
+        const pic = a.stream === "receipts" || (f && !shapes.length) ? "" : adMediaHtml(L, m, shape, this.h.products?.() ?? []), head = this.head.trim();
+        return a.stream === "receipts" ? `<p class="ad-text ad-on-paper"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}</span> <span dir="auto" data-names="off">${L.esc(words)}</span></p>` : `<aside class="ad-slot"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}</span>${a.side === "out" && head ? `<p dir="auto" data-names="off"><strong>${L.esc(head)}</strong></p>` : ""}${pic}<p class="ad-text" dir="auto" data-names="off">${L.esc(words)}</p></aside>`;
     }
     sidesHtml(L) {
         const n = this.quick ? (/^\d+$/.test(this.long.trim()) ? Number(this.long) : 1) : adoDay(this.last) - adoDay(this.first) + 1;
@@ -25450,7 +25465,7 @@ class AdOut {
             this.join(v);
             return true;
         }
-        if (w === "o_b_open" || w === "o_b_how" || (this.form && w.startsWith("o_b_")))
+        if (w === "o_b_open" || w === "o_b_how" || w === "o_b_look" || (this.form && w.startsWith("o_b_")))
             return (this.form ? this.button : this.runs1).act(w, v, t);
         if (w === "o_check") {
             const known = {};
