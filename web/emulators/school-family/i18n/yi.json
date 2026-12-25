@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "הײַנט איז פֿאַרשריבן אַ אָפּוועזנהייט: {name}.",
   "fam_absent_how": "קלינגט אָן די שול אויב דאָס איז נישט ריכטיק.",
   "fam_agree": "צו וואָס איר האָט מסכּים געווען",
+  "fam_asks": "די שול וואַרט אויף אײַער ענטפֿער",
   "fam_best": "בעסטער לימוד: {subject}",
   "fam_down": "{subject}: אַראָפּ מיט {share}",
   "fam_eve": "דער טאָג פֿאַרן עקזאַמען",

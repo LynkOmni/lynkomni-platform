@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "Hôm nay {name} được ghi là vắng mặt.",
   "fam_absent_how": "Hãy gọi cho trường nếu điều này không đúng.",
   "fam_agree": "Những điều bạn đã đồng ý",
+  "fam_asks": "Trường đang chờ câu trả lời của bạn",
   "fam_best": "Môn tốt nhất: {subject}",
   "fam_down": "{subject} giảm {share}",
   "fam_eve": "Ngày trước kỳ thi",

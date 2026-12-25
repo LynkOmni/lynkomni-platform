@@ -90,7 +90,7 @@ export class SchoolTeachView {
     const term = v.termNow(), r = term ? X.report(v.who, term.id) : null, of = (a: number, b: number): string => `<bdi dir="ltr">${a} / ${b}</bdi>`;
     const rep = r ? v.section(`${this.t("sch_r_title")} · ${term!.name}`, `${v.table(["of_col_what", "sch_r_n"], [[shEsc(this.t("sch_r_reg")), of(r.registers.open, r.registers.of)], [shEsc(this.t("sch_r_les")), of(r.lessons.taught, r.lessons.planned)], [shEsc(this.t("sch_r_eve")), String(r.homework.over)], [shEsc(this.t("sch_c_title")), String(r.catch_up)], [shEsc(this.t("sch_r_past")), of(r.plans.past, r.plans.running)]], [1])}
       <h3>${shEsc(this.t("sch_t_curr"))}</h3>${v.table(["sch_class", "sch_subject", "sch_t_was"], r.curriculum.filter((x) => x.of).map((x) => [shEsc(E.cls(x.cls)?.name ?? ""), `<span dir="auto">${shEsc(x.subject)}</span>`, `${shEsc(x.bp === null ? "–" : v.c.share(x.bp))} ${of(x.taught, x.of)}`]))}<p class="note">${shEsc(this.t("sc_col_fingerprint"))}: <bdi dir="ltr">${r.print.slice(0, 16)}</bdi></p>`) : "";
-    return `${v.top("sch_plans")}${cards || this.none()}${make}${rep}`;
+    return `${v.top("sch_plans")}${cards || this.none()}${make}${rep}${v.kin.group()}`;
   }
   draw(page: string): string { return page === "sch_teach" ? this.teach() : page === "sch_homework" ? this.work() : this.plans(); }
 

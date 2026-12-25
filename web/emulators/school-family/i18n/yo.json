@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "A kọ ọ́ lónìí pé {name} kò wá.",
   "fam_absent_how": "Pe ilé-ìwé tí èyí kò bá tọ́.",
   "fam_agree": "Ohun tí o gbà sí",
+  "fam_asks": "Ilé-ìwé ń dúró de ìdáhùn yín",
   "fam_best": "Ẹ̀kọ́ tó dára jù: {subject}",
   "fam_down": "{subject} lọ sílẹ̀ ní {share}",
   "fam_eve": "Ọjọ́ tó ṣáájú ìdánwò",

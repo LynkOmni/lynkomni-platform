@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "Astăzi a fost trecută o absență: {name}.",
   "fam_absent_how": "Sunați la școală dacă nu este corect.",
   "fam_agree": "La ce ați fost de acord",
+  "fam_asks": "Școala așteaptă răspunsul dumneavoastră",
   "fam_best": "Cea mai bună materie: {subject}",
   "fam_down": "{subject} a scăzut cu {share}",
   "fam_eve": "Ziua dinaintea examenului",

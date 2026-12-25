@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "Σήμερα σημειώθηκε απουσία: {name}.",
   "fam_absent_how": "Τηλεφωνήστε στο σχολείο αν δεν ισχύει.",
   "fam_agree": "Σε τι έχετε συμφωνήσει",
+  "fam_asks": "Το σχολείο περιμένει την απάντησή σας",
   "fam_best": "Καλύτερο μάθημα: {subject}",
   "fam_down": "{subject}: πτώση κατά {share}",
   "fam_eve": "Η ημέρα πριν από την εξέταση",

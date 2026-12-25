@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "오늘 {name} 학생이 결석으로 기록되었습니다.",
   "fam_absent_how": "맞지 않으면 학교에 전화하세요.",
   "fam_agree": "동의한 내용",
+  "fam_asks": "학교가 답변을 기다립니다",
   "fam_best": "가장 잘하는 과목: {subject}",
   "fam_down": "{subject} 점수가 {share} 내렸습니다",
   "fam_eve": "시험 전날",

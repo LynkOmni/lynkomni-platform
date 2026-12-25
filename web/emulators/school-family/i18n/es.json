@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "Hoy se marcó una ausencia: {name}.",
   "fam_absent_how": "Llame al colegio si no es correcto.",
   "fam_agree": "Lo que ha aceptado",
+  "fam_asks": "La escuela espera su respuesta",
   "fam_best": "Mejor asignatura: {subject}",
   "fam_down": "{subject} bajó un {share}",
   "fam_eve": "El día antes del examen",

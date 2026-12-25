@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "{name} আজ অনুপস্থিত হিসেবে লেখা হয়েছে।",
   "fam_absent_how": "এটি ঠিক না হলে স্কুলে ফোন করুন।",
   "fam_agree": "আপনি যাতে রাজি হয়েছেন",
+  "fam_asks": "স্কুল আপনার উত্তরের অপেক্ষায় আছে",
   "fam_best": "সেরা বিষয়: {subject}",
   "fam_down": "{subject} কমেছে {share}",
   "fam_eve": "পরীক্ষার আগের দিন",

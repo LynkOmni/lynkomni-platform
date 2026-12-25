@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "Данас је уписан изостанак: {name}.",
   "fam_absent_how": "Позовите школу ако то није тачно.",
   "fam_agree": "На шта сте пристали",
+  "fam_asks": "Школа чека ваш одговор",
   "fam_best": "Најбољи предмет: {subject}",
   "fam_down": "{subject}: ниже за {share}",
   "fam_eve": "Дан пре испита",

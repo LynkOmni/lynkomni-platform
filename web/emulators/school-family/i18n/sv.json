@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "{name} har markerats som frånvarande i dag.",
   "fam_absent_how": "Ring skolan om det inte stämmer.",
   "fam_agree": "Det du har godkänt",
+  "fam_asks": "Skolan väntar på ditt svar",
   "fam_best": "Bästa ämne: {subject}",
   "fam_down": "{subject}: ned {share}",
   "fam_eve": "Dagen före provet",

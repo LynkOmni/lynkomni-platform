@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "{name} bugün yok yazıldı.",
   "fam_absent_how": "Bu doğru değilse okulu arayın.",
   "fam_agree": "Onay verdikleriniz",
+  "fam_asks": "Okul yanıtınızı bekliyor",
   "fam_best": "En iyi ders: {subject}",
   "fam_down": "{subject}: {share} düştü",
   "fam_eve": "Sınavdan önceki gün",

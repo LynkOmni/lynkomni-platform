@@ -107,7 +107,7 @@ export class LiveFamilies {
   // ---- the portfolio ----
   /** `file`: the reference of a file kept in LynkFiles or on the device, never its content. `shows`: other learners on a picture. */
   add(by: string, d: { learner: string; kind: SfmItem["kind"]; title: string; file?: string; shows?: readonly string[] }): ScRes {
-    if (!this.teaches(by, d.learner) && !this.speaks(by, d.learner)) return sfmNo("not_allowed"); if (!d.title.trim()) return sfmNo("name"); const shows = (d.shows ?? []).filter((x) => x !== d.learner); if (shows.some((x) => !this.photos(x))) return sfmNo("no_photo_yes");
+    if (!this.teaches(by, d.learner) && !this.speaks(by, d.learner) && !this.can(by, SCHOOL.record.lead)) return sfmNo("not_allowed"); if (!d.title.trim()) return sfmNo("name"); const shows = (d.shows ?? []).filter((x) => x !== d.learner); if (shows.some((x) => !this.photos(x))) return sfmNo("no_photo_yes");
     const id = `o${++this.n}`; this.items.push({ id, learner: d.learner, kind: d.kind, title: d.title.trim(), day: this.school.today(), by, file: (d.file ?? "").trim(), shows: [...new Set(shows)] }); return { ok: true, id };
   }
   remove(by: string, id: string): ScRes { const x = this.items.find((y) => y.id === id); if (!x) return sfmNo("state"); if (x.by !== by && !this.can(by, SCHOOL.record.lead)) return sfmNo("not_allowed"); this.items = this.items.filter((y) => y !== x); return { ok: true }; }

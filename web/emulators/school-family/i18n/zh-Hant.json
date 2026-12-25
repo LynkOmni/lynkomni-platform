@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "{name} 今天被記為缺席。",
   "fam_absent_how": "如果不對，請致電學校。",
   "fam_agree": "您同意的事項",
+  "fam_asks": "學校在等您的答覆",
   "fam_best": "最好的科目：{subject}",
   "fam_down": "{subject}下降了 {share}",
   "fam_eve": "考試前一天",

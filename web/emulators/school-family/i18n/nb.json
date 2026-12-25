@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "{name} ble ført som fraværende i dag.",
   "fam_absent_how": "Ring skolen hvis dette ikke stemmer.",
   "fam_agree": "Det du har sagt ja til",
+  "fam_asks": "Skolen venter på svaret ditt",
   "fam_best": "Beste fag: {subject}",
   "fam_down": "{subject}: ned {share}",
   "fam_eve": "Dagen før eksamen",

@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "Сьогодні позначено відсутність: {name}.",
   "fam_absent_how": "Зателефонуйте до школи, якщо це не так.",
   "fam_agree": "На що ви дали згоду",
+  "fam_asks": "Школа чекає на вашу відповідь",
   "fam_best": "Найкращий предмет: {subject}",
   "fam_down": "{subject}: нижче на {share}",
   "fam_eve": "День перед іспитом",

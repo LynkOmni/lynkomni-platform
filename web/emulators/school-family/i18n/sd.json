@@ -4,11 +4,12 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ba932da68ed49def1b113a40296c1c28e858a2fa25d0f5de83e54afba0304b57",
+ "source_sha256": "c1a5a5f08951fd16f7c0928c431dc6daa43a809ab73d693ccf4c0389e241f7ba",
  "texts": {
   "fam_absent": "اڄ {name} غير حاضر لکيو ويو.",
   "fam_absent_how": "جيڪڏهن اهو صحيح ناهي ته اسڪول کي فون ڪريو.",
   "fam_agree": "جنهن تي توهان راضي ٿيا",
+  "fam_asks": "اسڪول توهان جي جواب جو منتظر آهي",
   "fam_best": "بهترين مضمون: {subject}",
   "fam_down": "{subject} ۾ {share} گهٽتائي",
   "fam_eve": "امتحان کان اڳ وارو ڏينهن",
