@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -348,6 +348,24 @@
   "adp_f_spent": "La dépense est ce que chaque plateforme dit avoir facturé. LynkOmni n'ajoute rien.",
   "adp_f_results": "Les résultats sont comptés par la plateforme. Les commandes réelles sont comptées par LynkOmni, une seule fois chacune.",
   "adp_i_answer": "Écrire une réponse",
-  "adp_m_rows": "Vérifier les lignes"
+  "adp_m_rows": "Vérifier les lignes",
+  "adp_pl_pace": "Dépenser l’argent jour après jour",
+  "adp_pl_pace_h": "Une plateforme ne reçoit que l’argent dû, et les jours forts en reçoivent plus.",
+  "adp_pl_busy": "Jours forts",
+  "adp_pl_times": "Combien de fois l’argent d’un jour habituel",
+  "adp_pl_add": "Ajouter ces jours",
+  "adp_pl_now": "Utilisable jusqu’à aujourd’hui : {n}.",
+  "adp_pl_max_day": "Le maximum en un jour, pour toutes les annonces ensemble",
+  "adp_pl_max_month": "Le maximum en un mois, pour toutes les annonces ensemble",
+  "adp_pl_max_h": "Laissez vide s’il n’y a pas de limite. L’argent qu’une plateforme détient encore compte comme dépensé.",
+  "adp_pl_clash": "« {a} » et « {b} » veulent les mêmes personnes au même endroit : {name}. Les deux coûtent alors plus cher.",
+  "adp_pl_heads": "Autres titres, un par ligne (jusqu’à {n})",
+  "adp_pl_texts": "Autres textes, un par ligne (jusqu’à {n})",
+  "adp_n_now": "Épuisé pour l’instant",
+  "adp_e_outside": "Ces jours sont en dehors du premier et du dernier jour.",
+  "adp_e_ceiling": "Votre limite pour un jour ou un mois ne laisse que {n}.",
+  "adp_pl_calendar": "Calendrier",
+  "adp_pl_earlier": "Plus tôt",
+  "adp_pl_later": "Plus tard"
  }
 }

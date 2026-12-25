@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Okusetshenzisiwe yilokho inkundla ngayinye ethi ikukhokhisile. I-LynkOmni ayengezi lutho.",
   "adp_f_results": "Imiphumela ibalwa yinkundla. Ama-oda angempela abalwa yi-LynkOmni, ngalinye kanye kuphela.",
   "adp_i_answer": "Bhala impendulo",
-  "adp_m_rows": "Hlola imigqa"
+  "adp_m_rows": "Hlola imigqa",
+  "adp_pl_pace": "Sebenzisa imali usuku ngosuku",
+  "adp_pl_pace_h": "Inkundla ithola kuphela imali esifikelwe yisikhathi, futhi izinsuku ezimatasa zithola okwengeziwe.",
+  "adp_pl_busy": "Izinsuku ezimatasa",
+  "adp_pl_times": "Kaningi kangakanani imali yosuku olujwayelekile",
+  "adp_pl_add": "Engeza lezi zinsuku",
+  "adp_pl_now": "Ingasetshenziswa kuze kube namuhla: {n}.",
+  "adp_pl_max_day": "Okuningi ngosuku olulodwa, kwezikhangiso zonke sezihlangene",
+  "adp_pl_max_month": "Okuningi ngenyanga eyodwa, kwezikhangiso zonke sezihlangene",
+  "adp_pl_max_h": "Shiya kungenalutho uma kungekho mkhawulo. Imali inkundla esayiphethe ibalwa njengesetshenzisiwe.",
+  "adp_pl_clash": "“{a}” no-“{b}” zifuna abantu abafanayo endaweni efanayo: {name}. Lokho kwenza kokubili kubize kakhulu.",
+  "adp_pl_heads": "Ezinye izihloko, esisodwa emugqeni ngamunye (kufika ku-{n})",
+  "adp_pl_texts": "Eminye imibhalo, owodwa emugqeni ngamunye (kufika ku-{n})",
+  "adp_n_now": "Iphelile okwamanje",
+  "adp_e_outside": "Lezi zinsuku zingaphandle kosuku lokuqala nolokugcina.",
+  "adp_e_ceiling": "Umkhawulo wakho wosuku noma wenyanga ushiya u-{n} kuphela.",
+  "adp_pl_calendar": "Ikhalenda",
+  "adp_pl_earlier": "Ngaphambili",
+  "adp_pl_later": "Kamuva"
  }
 }

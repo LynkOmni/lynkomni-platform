@@ -5,7 +5,7 @@ import { adMayDecide, adNeeds, adRuleWrong } from "./adcontrol.js";
 import type { AdRule } from "./adcontrol.js";
 
 export interface AdcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; locale: string; btn: { primary: string; secondary: string }; money: (cents: number) => string; day: (day: number) => string }
-export interface AdcHost { me: string; now: () => number; campaign: (id: string) => string; goal: (id: string) => number; resize: (id: string, total: number) => string; paused: (id: string) => boolean; pause: (id: string, on: boolean) => void; cents: (v: string) => number; least: number; log: (type: string, payload: Record<string, unknown>) => void }
+export interface AdcHost { me: string; now: () => number; campaign: (id: string) => string; goal: (id: string) => number; caps: (day: number | null, month: number | null) => void; resize: (id: string, total: number) => string; paused: (id: string) => boolean; pause: (id: string, on: boolean) => void; cents: (v: string) => number; least: number; log: (type: string, payload: Record<string, unknown>) => void }
 export interface AdcPerson { id: string; name: string; role: string }
 interface AdcPast { n: number; who: string; at: number; what: "budget" | "pause"; campaign: string; was: number; now: number; undone: boolean }
 interface AdcAsk { n: number; who: string; what: "budget" | "start" | "line"; campaign: string; name: string; was: number; now: number; run?: () => void }
@@ -15,7 +15,7 @@ const ADC_THEN: Readonly<Record<string, string>> = { tell: "adp_c_tell", lower: 
 
 export class AdControlPage {
   team: AdcPerson[] = []; line: number | null = null; past: AdcPast[] = []; asks: AdcAsk[] = []; rules: (AdRule & { n: number })[] = []; private n = 0;
-  budget = ""; second = ""; over = ""; days = "3"; if = "cost"; then = "tell";
+  budget = ""; second = ""; over = ""; days = "3"; if = "cost"; then = "tell"; most: Record<"day" | "month", number | null> = { day: null, month: null }; mday = ""; mmonth = "";
   constructor(private h: AdcHost) {}
   private who(id: string): string { return this.team.find((p) => p.id === id)?.name ?? id; }
   private role(id: string): string { return this.team.find((p) => p.id === id)?.role ?? "owner"; }
@@ -44,12 +44,12 @@ export class AdControlPage {
     return `<h2>${esc(t("adp_c_rules"))}</h2><p class="sv-note">${esc(t("adp_c_note"))}</p>${this.rules.length ? `<ul class="sv-rows">${this.rules.map((r) => `<li><span class="sv-main"><span class="sv-nm">${esc(t(ADC_IF[r.if]!))} ${esc(L.money(r.over))}</span><span class="sv-sub">${esc(t("adp_c_days"))}: ${num(r.days)} · ${esc(t(ADC_THEN[r.then]!))}</span></span>${this.btn(L, `o_c_drop:${r.n}`, "adp_c_remove")}</li>`).join("")}</ul>` : ""}
       <div class="ad-rule"><label class="sv-field" for="adcIf"><span>${esc(t("adp_c_add"))}</span>${pick("adcIf", "if", ADC_IF, this.if)}</label>${this.field(L, "adcOver", ADC_IF[this.if]!, "over", this.over, "5.00", true)}${this.field(L, "adcDays", "adp_c_days", "days", this.days, "3")}<label class="sv-field" for="adcThen"><span>${esc(t("adp_c_act"))}</span>${pick("adcThen", "then", ADC_THEN, this.then)}</label></div><p class="sv-btns">${this.btn(L, "o_c_add", "adp_c_add")}</p>
       <h2>${esc(t("adp_c_team"))}</h2><ul class="sv-rows">${this.team.map((p) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(p.name)}</span></span>${p.id === this.h.me ? `<span>${esc(t(ADC_ROLE[p.role]!))}</span>` : `<span class="ad-role">${pick(`adcR_${p.id}`, `role_${p.id}`, ADC_ROLE, p.role, p.name)}</span>`}</li>`).join("")}</ul>
-      ${this.field(L, "adcSecond", "adp_c_second", "second", this.second, "500.00", true)}<p class="sv-note">${esc(t("adp_c_second_h"))}</p><p class="sv-btns">${this.btn(L, "o_c_line", "adp_save")}</p>`;
+      ${this.field(L, "adcSecond", "adp_c_second", "second", this.second, "500.00", true)}<p class="sv-note">${esc(t("adp_c_second_h"))}</p><p class="sv-btns">${this.btn(L, "o_c_line", "adp_save")}</p>${this.field(L, "adcMday", "adp_pl_max_day", "mday", this.mday, "20.00", true)}${this.field(L, "adcMmonth", "adp_pl_max_month", "mmonth", this.mmonth, "300.00", true)}<p class="sv-note">${esc(t("adp_pl_max_h"))}</p><p class="sv-btns">${this.btn(L, "o_c_caps", "adp_save", t("adp_pl_max_day"))}</p>`;
   }
 
   // ---- pressing and typing
   input(w: string, v: string): "redraw" | "typed" {
-    const k = w.slice(4); if (k === "budget") this.budget = v; else if (k === "second") this.second = v; else if (k === "over") this.over = v; else if (k === "days") this.days = v; else if (k === "then") this.then = v;
+    const k = w.slice(4); if (k === "budget") this.budget = v; else if (k === "second") this.second = v; else if (k === "mday") this.mday = v; else if (k === "mmonth") this.mmonth = v; else if (k === "over") this.over = v; else if (k === "days") this.days = v; else if (k === "then") this.then = v;
     else if (k === "if") { this.if = v; return "redraw"; }
     else if (k.startsWith("role_")) { const p = this.team.find((x) => x.id === k.slice(5)); if (p && ADC_ROLE[v]) { p.role = v; this.h.log("adcontrol.changed", { what: "role" }); } return "redraw"; }
     return "typed";
@@ -75,6 +75,10 @@ export class AdControlPage {
       const r: AdRule = { if: this.if, over: this.h.cents(this.over), days: /^\d+$/.test(this.days.trim()) ? Number(this.days) : 0, then: this.then }, bad = adRuleWrong(r);
       if (bad.includes("over")) return ["adcOver", "adp_e_least", { n: money(1) }]; if (bad.includes("days")) return ["adcDays", "adp_e_number", {}];
       this.rules.push({ ...r, n: ++this.n }); this.over = ""; this.h.log("adcontrol.changed", { what: "rule" }); return "adp_ok_kept";
+    }
+    if (w === "o_c_caps") {
+      const read = (s: string): number | null => (s.trim() ? this.h.cents(s) : null), d = read(this.mday), m = read(this.mmonth); if (d !== null && d < this.h.least) return ["adcMday", "adp_e_least", { n: money(this.h.least) }]; if (m !== null && m < this.h.least) return ["adcMmonth", "adp_e_least", { n: money(this.h.least) }];
+      this.most = { day: d, month: m }; this.h.caps(d, m); this.h.log("adcontrol.changed", { what: "caps" }); return "adp_ok_kept";
     }
     if (w === "o_c_drop") { this.rules = this.rules.filter((r) => r.n !== n); return ""; }
     if (w === "o_c_line") { const c = this.second.trim() ? this.h.cents(this.second) : null; if (c !== null && c < 1) return ["adcSecond", "adp_e_least", { n: money(1) }]; if (this.line !== null && (c === null || c > this.line) && this.others()) { this.ask(this.h.me, "line", "", "", this.line, c ?? 0, () => { this.line = c; }); return "adp_c_asked"; }   // looser needs a second person too

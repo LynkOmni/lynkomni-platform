@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Your adverts",
   "adp_new": "New advert",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Spent is what each platform says it charged. LynkOmni adds nothing.",
   "adp_f_results": "Results are counted by the platform. Real orders are counted by LynkOmni, each only once.",
   "adp_i_answer": "Write a reply",
-  "adp_m_rows": "Check the rows"
+  "adp_m_rows": "Check the rows",
+  "adp_pl_pace": "Let the money go day by day",
+  "adp_pl_pace_h": "A platform gets only the money that is due, and busy days get more.",
+  "adp_pl_busy": "Busy days",
+  "adp_pl_times": "How many times a usual day’s money",
+  "adp_pl_add": "Add these days",
+  "adp_pl_now": "Usable until today: {n}.",
+  "adp_pl_max_day": "The most in one day, for all adverts together",
+  "adp_pl_max_month": "The most in one month, for all adverts together",
+  "adp_pl_max_h": "Leave it empty for no limit. Money a platform still holds counts as spent.",
+  "adp_pl_clash": "“{a}” and “{b}” want the same people in the same place: {name}. That makes both dearer.",
+  "adp_pl_heads": "Other headlines, one on each line (up to {n})",
+  "adp_pl_texts": "Other texts, one on each line (up to {n})",
+  "adp_n_now": "Used up for now",
+  "adp_e_outside": "These days are outside the first and last day.",
+  "adp_e_ceiling": "Your limit for a day or a month leaves only {n}.",
+  "adp_pl_calendar": "Calendar",
+  "adp_pl_earlier": "Earlier",
+  "adp_pl_later": "Later"
  }
 }

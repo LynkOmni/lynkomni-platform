@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Potrošeno je ono što svaka platforma kaže da je naplatila. LynkOmni ne dodaje ništa.",
   "adp_f_results": "Rezultate broji platforma. Prave narudžbe broji LynkOmni, svaku samo jednom.",
   "adp_i_answer": "Napišite odgovor",
-  "adp_m_rows": "Provjerite retke"
+  "adp_m_rows": "Provjerite retke",
+  "adp_pl_pace": "Trošite novac dan po dan",
+  "adp_pl_pace_h": "Platforma dobiva samo novac koji je na redu, a prometni dani dobivaju više.",
+  "adp_pl_busy": "Prometni dani",
+  "adp_pl_times": "Koliko puta novac običnog dana",
+  "adp_pl_add": "Dodajte ove dane",
+  "adp_pl_now": "Na raspolaganju do danas: {n}.",
+  "adp_pl_max_day": "Najviše u jednom danu za sve oglase zajedno",
+  "adp_pl_max_month": "Najviše u jednom mjesecu za sve oglase zajedno",
+  "adp_pl_max_h": "Ostavite prazno ako ne želite ograničenje. Novac koji platforma još drži računa se kao potrošen.",
+  "adp_pl_clash": "„{a}“ i „{b}“ žele iste ljude na istom mjestu: {name}. Zbog toga su oba skuplja.",
+  "adp_pl_heads": "Drugi naslovi, po jedan u retku (do {n})",
+  "adp_pl_texts": "Drugi tekstovi, po jedan u retku (do {n})",
+  "adp_n_now": "Zasad potrošeno",
+  "adp_e_outside": "Ovi su dani izvan prvog i zadnjeg dana.",
+  "adp_e_ceiling": "Vaše ograničenje za dan ili mjesec ostavlja samo {n}.",
+  "adp_pl_calendar": "Kalendar",
+  "adp_pl_earlier": "Ranije",
+  "adp_pl_later": "Kasnije"
  }
 }

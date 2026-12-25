@@ -18,10 +18,10 @@ def brief(r):
 
 
 def formats():
-    r, out = random.Random(11), {"misses": [], "status": [], "find": [], "spread": []}
+    r, out = random.Random(11), {"misses": [], "words": [], "status": [], "find": [], "spread": []}
     ids = list(F.FORMAT)
     for k in range(342):
-        f, b = ids[k % len(ids)], brief(r); out["misses"].append({"f": f, "b": b, "out": F.misses(f, b)})
+        f, b = ids[k % len(ids)], brief(r); out["misses"].append({"f": f, "b": b, "out": F.misses(f, b)}); m = {"words": b["words"], "more": {"headline": ["One", "One", "x" * r.choice([20, 31, 60, 130]), "Two", " ", "Three", "Four"], "text": ["Text", "y" * r.choice([80, 130])]}}; out["words"].append([f, m, F.words(f, m)])
     for k in range(300):
         live = r.sample(PL, r.randrange(12)); a = [ids[r.randrange(len(ids))], r.choice(F.R["tiers"]), live, r.sample(live, r.randrange(len(live) + 1)), r.choice([[], ["apps"], ["search", "photo"]])]
         out["status"].append({"a": a, "out": F.status(*a)})

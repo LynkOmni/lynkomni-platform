@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Az elköltött pénz az, amit az egyes platformok felszámítottak. A LynkOmni semmit sem ad hozzá.",
   "adp_f_results": "Az eredményeket a platform számolja. A valódi rendeléseket a LynkOmni számolja, mindegyiket csak egyszer.",
   "adp_i_answer": "Válasz írása",
-  "adp_m_rows": "Sorok ellenőrzése"
+  "adp_m_rows": "Sorok ellenőrzése",
+  "adp_pl_pace": "A pénz elköltése napról napra",
+  "adp_pl_pace_h": "A platform csak az esedékes pénzt kapja meg, az erős napok pedig többet kapnak.",
+  "adp_pl_busy": "Erős napok",
+  "adp_pl_times": "Egy szokásos nap pénzének hányszorosa",
+  "adp_pl_add": "Ezeknek a napoknak a hozzáadása",
+  "adp_pl_now": "Mai napig felhasználható: {n}.",
+  "adp_pl_max_day": "Legfeljebb egy nap alatt, az összes hirdetésre együtt",
+  "adp_pl_max_month": "Legfeljebb egy hónap alatt, az összes hirdetésre együtt",
+  "adp_pl_max_h": "Hagyja üresen, ha nincs korlát. A platformnál még ott lévő pénz elköltöttnek számít.",
+  "adp_pl_clash": "„{a}” és „{b}” ugyanazokat az embereket keresi ugyanott: {name}. Ettől mindkettő drágább.",
+  "adp_pl_heads": "További címek, soronként egy (legfeljebb {n})",
+  "adp_pl_texts": "További szövegek, soronként egy (legfeljebb {n})",
+  "adp_n_now": "Egyelőre elfogyott",
+  "adp_e_outside": "Ezek a napok az első és az utolsó napon kívül esnek.",
+  "adp_e_ceiling": "A napi vagy havi korlátja csak ennyit hagy: {n}.",
+  "adp_pl_calendar": "Naptár",
+  "adp_pl_earlier": "Korábban",
+  "adp_pl_later": "Később"
  }
 }

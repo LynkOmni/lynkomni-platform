@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Wydatek to kwota, którą według siebie pobrała każda platforma. LynkOmni nic nie dolicza.",
   "adp_f_results": "Wyniki liczy platforma. Prawdziwe zamówienia liczy LynkOmni, każde tylko raz.",
   "adp_i_answer": "Napisz odpowiedź",
-  "adp_m_rows": "Sprawdź wiersze"
+  "adp_m_rows": "Sprawdź wiersze",
+  "adp_pl_pace": "Wydawać pieniądze dzień po dniu",
+  "adp_pl_pace_h": "Platforma dostaje tylko należne pieniądze, a dni dużego ruchu dostają więcej.",
+  "adp_pl_busy": "Dni dużego ruchu",
+  "adp_pl_times": "Ile razy pieniądze zwykłego dnia",
+  "adp_pl_add": "Dodać te dni",
+  "adp_pl_now": "Do użycia do dziś: {n}.",
+  "adp_pl_max_day": "Najwięcej w jednym dniu, na wszystkie reklamy razem",
+  "adp_pl_max_month": "Najwięcej w jednym miesiącu, na wszystkie reklamy razem",
+  "adp_pl_max_h": "Puste pole oznacza brak limitu. Pieniądze, które platforma jeszcze trzyma, liczą się jako wydane.",
+  "adp_pl_clash": "„{a}” i „{b}” chcą tych samych ludzi w tym samym miejscu: {name}. Przez to obie są droższe.",
+  "adp_pl_heads": "Inne nagłówki, po jednym w wierszu (do {n})",
+  "adp_pl_texts": "Inne teksty, po jednym w wierszu (do {n})",
+  "adp_n_now": "Na razie wydane",
+  "adp_e_outside": "Te dni są poza pierwszym i ostatnim dniem.",
+  "adp_e_ceiling": "Limit na dzień lub miesiąc zostawia tylko {n}.",
+  "adp_pl_calendar": "Kalendarz",
+  "adp_pl_earlier": "Wcześniej",
+  "adp_pl_later": "Później"
  }
 }

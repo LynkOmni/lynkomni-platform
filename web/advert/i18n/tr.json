@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Harcama, her platformun aldığını söylediği tutardır. LynkOmni hiçbir şey eklemez.",
   "adp_f_results": "Sonuçları platform sayar. Gerçek siparişleri LynkOmni sayar, her birini yalnızca bir kez.",
   "adp_i_answer": "Yanıt yaz",
-  "adp_m_rows": "Satırları kontrol et"
+  "adp_m_rows": "Satırları kontrol et",
+  "adp_pl_pace": "Parayı günlere yay",
+  "adp_pl_pace_h": "Platform yalnızca zamanı gelen parayı alır, yoğun günler daha fazla alır.",
+  "adp_pl_busy": "Yoğun günler",
+  "adp_pl_times": "Olağan bir günün parasının kaç katı",
+  "adp_pl_add": "Bu günleri ekle",
+  "adp_pl_now": "Bugüne kadar kullanılabilir: {n}.",
+  "adp_pl_max_day": "Bir günde en fazla, tüm reklamlar için toplam",
+  "adp_pl_max_month": "Bir ayda en fazla, tüm reklamlar için toplam",
+  "adp_pl_max_h": "Sınır istemiyorsanız boş bırakın. Platformun hâlâ tuttuğu para harcanmış sayılır.",
+  "adp_pl_clash": "“{a}” ve “{b}” aynı yerde aynı kişileri istiyor: {name}. Bu ikisini de pahalılaştırır.",
+  "adp_pl_heads": "Diğer başlıklar, her satıra bir tane (en fazla {n})",
+  "adp_pl_texts": "Diğer metinler, her satıra bir tane (en fazla {n})",
+  "adp_n_now": "Şimdilik bitti",
+  "adp_e_outside": "Bu günler ilk ve son günün dışında.",
+  "adp_e_ceiling": "Günlük veya aylık sınırınız yalnızca {n} bırakıyor.",
+  "adp_pl_calendar": "Takvim",
+  "adp_pl_earlier": "Daha önce",
+  "adp_pl_later": "Daha sonra"
  }
 }

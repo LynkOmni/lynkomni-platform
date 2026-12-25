@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Ang nagastos ay ang siningil ayon sa bawat platform. Walang idinadagdag ang LynkOmni.",
   "adp_f_results": "Ang platform ang nagbibilang ng mga resulta. Ang LynkOmni ang nagbibilang ng tunay na order, isang beses lang bawat isa.",
   "adp_i_answer": "Sumulat ng sagot",
-  "adp_m_rows": "Suriin ang mga hanay"
+  "adp_m_rows": "Suriin ang mga hanay",
+  "adp_pl_pace": "Hatiin ang gastos sa bawat araw",
+  "adp_pl_pace_h": "Ang nakatakdang pera lang ang nakukuha ng platform, at mas marami ang sa mga abalang araw.",
+  "adp_pl_busy": "Mga abalang araw",
+  "adp_pl_times": "Ilang beses ng pera sa karaniwang araw",
+  "adp_pl_add": "Idagdag ang mga araw na ito",
+  "adp_pl_now": "Magagamit hanggang ngayong araw: {n}.",
+  "adp_pl_max_day": "Pinakamataas sa isang araw, para sa lahat ng patalastas",
+  "adp_pl_max_month": "Pinakamataas sa isang buwan, para sa lahat ng patalastas",
+  "adp_pl_max_h": "Iwanang walang laman kung walang limitasyon. Ang perang hawak pa ng platform ay itinuturing na nagastos na.",
+  "adp_pl_clash": "Iisang mga tao sa iisang lugar ang gusto ng “{a}” at “{b}”: {name}. Pareho silang nagmamahal dahil dito.",
+  "adp_pl_heads": "Iba pang pamagat, isa sa bawat linya (hanggang {n})",
+  "adp_pl_texts": "Iba pang teksto, isa sa bawat linya (hanggang {n})",
+  "adp_n_now": "Ubos na sa ngayon",
+  "adp_e_outside": "Nasa labas ng una at huling araw ang mga araw na ito.",
+  "adp_e_ceiling": "{n} na lang ang natitira sa limitasyon ninyo sa isang araw o buwan.",
+  "adp_pl_calendar": "Kalendaryo",
+  "adp_pl_earlier": "Mas maaga",
+  "adp_pl_later": "Mas huli"
  }
 }

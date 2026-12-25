@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "你的廣告",
   "adp_new": "新廣告",
@@ -348,6 +348,24 @@
   "adp_f_spent": "花費是各平台說它收取的金額。LynkOmni 不加任何費用。",
   "adp_f_results": "結果由平台計數。真實訂單由 LynkOmni 計數,每筆只算一次。",
   "adp_i_answer": "撰寫回覆",
-  "adp_m_rows": "檢查各列"
+  "adp_m_rows": "檢查各列",
+  "adp_pl_pace": "按天逐日花錢",
+  "adp_pl_pace_h": "平台只收到已到時間的錢，繁忙的日子分得更多。",
+  "adp_pl_busy": "繁忙的日子",
+  "adp_pl_times": "是平常一天的幾倍",
+  "adp_pl_add": "新增這些日子",
+  "adp_pl_now": "截至今天可用：{n}。",
+  "adp_pl_max_day": "一天最多，所有廣告合計",
+  "adp_pl_max_month": "一個月最多，所有廣告合計",
+  "adp_pl_max_h": "不設上限就留空。平台仍持有的錢算作已花費。",
+  "adp_pl_clash": "「{a}」和「{b}」在同一位置爭取同一批人：{name}。這會讓兩者都更貴。",
+  "adp_pl_heads": "其他標題，每行一個（最多 {n} 個）",
+  "adp_pl_texts": "其他文案，每行一則（最多 {n} 則）",
+  "adp_n_now": "目前已用完",
+  "adp_e_outside": "這些日子不在第一天和最後一天之內。",
+  "adp_e_ceiling": "您的每日或每月上限只剩 {n}。",
+  "adp_pl_calendar": "行事曆",
+  "adp_pl_earlier": "更早",
+  "adp_pl_later": "更晚"
  }
 }

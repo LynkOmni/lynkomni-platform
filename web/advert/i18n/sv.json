@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Utlagt är vad varje plattform säger att den tog betalt. LynkOmni lägger inte till något.",
   "adp_f_results": "Resultaten räknar plattformen. Riktiga beställningar räknar LynkOmni, var och en bara en gång.",
   "adp_i_answer": "Skriv ett svar",
-  "adp_m_rows": "Kontrollera raderna"
+  "adp_m_rows": "Kontrollera raderna",
+  "adp_pl_pace": "Använd pengarna dag för dag",
+  "adp_pl_pace_h": "En plattform får bara de pengar som är i tur, och intensiva dagar får mer.",
+  "adp_pl_busy": "Intensiva dagar",
+  "adp_pl_times": "Hur många gånger en vanlig dags pengar",
+  "adp_pl_add": "Lägg till de här dagarna",
+  "adp_pl_now": "Kan användas till och med i dag: {n}.",
+  "adp_pl_max_day": "Det mesta på en dag, för alla annonser tillsammans",
+  "adp_pl_max_month": "Det mesta på en månad, för alla annonser tillsammans",
+  "adp_pl_max_h": "Lämna tomt om ingen gräns behövs. Pengar som en plattform fortfarande har räknas som använda.",
+  "adp_pl_clash": "”{a}” och ”{b}” vill ha samma människor på samma plats: {name}. Det gör båda dyrare.",
+  "adp_pl_heads": "Andra rubriker, en på varje rad (upp till {n})",
+  "adp_pl_texts": "Andra texter, en på varje rad (upp till {n})",
+  "adp_n_now": "Slut för tillfället",
+  "adp_e_outside": "De här dagarna ligger utanför den första och sista dagen.",
+  "adp_e_ceiling": "Din gräns för en dag eller månad lämnar bara {n}.",
+  "adp_pl_calendar": "Kalender",
+  "adp_pl_earlier": "Tidigare",
+  "adp_pl_later": "Senare"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "I tuoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -348,6 +348,24 @@
   "adp_f_spent": "La spesa è ciò che ogni piattaforma dice di aver addebitato. LynkOmni non aggiunge nulla.",
   "adp_f_results": "I risultati li conta la piattaforma. Gli ordini reali li conta LynkOmni, ognuno una sola volta.",
   "adp_i_answer": "Scrivere una risposta",
-  "adp_m_rows": "Controllare le righe"
+  "adp_m_rows": "Controllare le righe",
+  "adp_pl_pace": "Spendere i soldi giorno per giorno",
+  "adp_pl_pace_h": "Una piattaforma riceve solo i soldi dovuti, e i giorni intensi ne ricevono di più.",
+  "adp_pl_busy": "Giorni intensi",
+  "adp_pl_times": "Quante volte i soldi di un giorno normale",
+  "adp_pl_add": "Aggiungere questi giorni",
+  "adp_pl_now": "Utilizzabile fino a oggi: {n}.",
+  "adp_pl_max_day": "Il massimo in un giorno, per tutti gli annunci insieme",
+  "adp_pl_max_month": "Il massimo in un mese, per tutti gli annunci insieme",
+  "adp_pl_max_h": "Lasci vuoto se non vuole limiti. I soldi che una piattaforma tiene ancora contano come spesi.",
+  "adp_pl_clash": "«{a}» e «{b}» cercano le stesse persone nello stesso posto: {name}. Così costano di più tutti e due.",
+  "adp_pl_heads": "Altri titoli, uno per riga (fino a {n})",
+  "adp_pl_texts": "Altri testi, uno per riga (fino a {n})",
+  "adp_n_now": "Finito per ora",
+  "adp_e_outside": "Questi giorni sono fuori dal primo e dall'ultimo giorno.",
+  "adp_e_ceiling": "Il Suo limite per un giorno o un mese lascia solo {n}.",
+  "adp_pl_calendar": "Calendario",
+  "adp_pl_earlier": "Prima",
+  "adp_pl_later": "Dopo"
  }
 }

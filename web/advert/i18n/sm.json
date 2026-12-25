@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -348,6 +348,24 @@
   "adp_f_spent": "O le tupe faʻaalu o le mea lea e fai mai fausaga taʻitasi na latou totogi ai. E leai se mea e faʻaopoopo e LynkOmni.",
   "adp_f_results": "O iʻuga e faitau e le fausaga. O oka moni e faitau e LynkOmni, taʻi faʻatasi lava.",
   "adp_i_answer": "Tusi se tali",
-  "adp_m_rows": "Siaki laina"
+  "adp_m_rows": "Siaki laina",
+  "adp_pl_pace": "Faʻaalu le tupe i lea aso ma lea aso",
+  "adp_pl_pace_h": "E maua e le faʻavae na o le tupe ua oʻo i ai le taimi, ma e sili atu le tupe o aso pisi.",
+  "adp_pl_busy": "Aso pisi",
+  "adp_pl_times": "E faʻafia ona faʻatele le tupe o se aso masani",
+  "adp_pl_add": "Faʻaopoopo aso nei",
+  "adp_pl_now": "E mafai ona faʻaaoga e oʻo i le aso: {n}.",
+  "adp_pl_max_day": "Le tele e sili i le aso e tasi, mo faʻasalalauga uma",
+  "adp_pl_max_month": "Le tele e sili i le masina e tasi, mo faʻasalalauga uma",
+  "adp_pl_max_h": "Tuʻu avanoa pe a leai se tapulaʻa. O le tupe o loʻo i ai pea i le faʻavae e faitauina ua faʻaaluina.",
+  "adp_pl_clash": "E manaʻo “{a}” ma “{b}” i tagata lava ia e tasi i le nofoaga e tasi: {name}. E taugata ai uma e lua.",
+  "adp_pl_heads": "Isi ulutala, tasi i le laina (e oʻo i le {n})",
+  "adp_pl_texts": "Isi tusitusiga, tasi i le laina (e oʻo i le {n})",
+  "adp_n_now": "Ua uma mo le taimi nei",
+  "adp_e_outside": "O aso nei e i fafo atu o le aso muamua ma le aso mulimuli.",
+  "adp_e_ceiling": "O lou tapulaʻa mo le aso poʻo le masina e na o le {n} e totoe.",
+  "adp_pl_calendar": "Kalena",
+  "adp_pl_earlier": "Muamua atu",
+  "adp_pl_later": "Mulimuli ane"
  }
 }

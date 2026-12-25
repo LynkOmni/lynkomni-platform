@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -348,6 +348,24 @@
   "adp_f_spent": "쓴 돈은 각 플랫폼이 청구했다고 알린 금액입니다. LynkOmni는 아무것도 더하지 않습니다.",
   "adp_f_results": "결과는 플랫폼이 셉니다. 실제 주문은 LynkOmni가 하나씩 한 번만 셉니다.",
   "adp_i_answer": "답장 쓰기",
-  "adp_m_rows": "줄 확인하기"
+  "adp_m_rows": "줄 확인하기",
+  "adp_pl_pace": "돈을 하루하루 나누어 쓰기",
+  "adp_pl_pace_h": "플랫폼은 때가 된 돈만 받고, 바쁜 날은 더 많이 받습니다.",
+  "adp_pl_busy": "바쁜 날",
+  "adp_pl_times": "보통 날 돈의 몇 배",
+  "adp_pl_add": "이 날들 추가하기",
+  "adp_pl_now": "오늘까지 쓸 수 있는 금액: {n}.",
+  "adp_pl_max_day": "하루 최대 금액, 모든 광고 합계",
+  "adp_pl_max_month": "한 달 최대 금액, 모든 광고 합계",
+  "adp_pl_max_h": "한도가 없으면 비워 두세요. 플랫폼이 아직 가지고 있는 돈은 쓴 것으로 셉니다.",
+  "adp_pl_clash": "“{a}”와 “{b}”는 같은 곳에서 같은 사람을 찾습니다: {name}. 그래서 둘 다 더 비싸집니다.",
+  "adp_pl_heads": "다른 제목, 한 줄에 하나씩 (최대 {n})",
+  "adp_pl_texts": "다른 글, 한 줄에 하나씩 (최대 {n})",
+  "adp_n_now": "지금 쓸 돈은 다 씀",
+  "adp_e_outside": "이 날들은 첫날과 마지막 날 밖에 있습니다.",
+  "adp_e_ceiling": "하루 또는 한 달 한도로 남는 것은 {n}뿐입니다.",
+  "adp_pl_calendar": "캘린더",
+  "adp_pl_earlier": "이전",
+  "adp_pl_later": "이후"
  }
 }

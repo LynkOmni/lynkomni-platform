@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Anunțurile tale",
   "adp_new": "Anunț nou",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Cheltuiala este ce spune fiecare platformă că a încasat. LynkOmni nu adaugă nimic.",
   "adp_f_results": "Rezultatele le numără platforma. Comenzile reale le numără LynkOmni, fiecare o singură dată.",
   "adp_i_answer": "Scrieți un răspuns",
-  "adp_m_rows": "Verificați rândurile"
+  "adp_m_rows": "Verificați rândurile",
+  "adp_pl_pace": "Cheltuiți banii zi de zi",
+  "adp_pl_pace_h": "O platformă primește doar banii cuveniți, iar zilele aglomerate primesc mai mult.",
+  "adp_pl_busy": "Zile aglomerate",
+  "adp_pl_times": "De câte ori banii unei zile obișnuite",
+  "adp_pl_add": "Adăugați aceste zile",
+  "adp_pl_now": "De folosit până azi: {n}.",
+  "adp_pl_max_day": "Cel mult într-o zi, pentru toate reclamele împreună",
+  "adp_pl_max_month": "Cel mult într-o lună, pentru toate reclamele împreună",
+  "adp_pl_max_h": "Lăsați gol dacă nu doriți limită. Banii pe care o platformă îi mai ține se socotesc cheltuiți.",
+  "adp_pl_clash": "„{a}” și „{b}” vor aceiași oameni în același loc: {name}. Astfel amândouă costă mai mult.",
+  "adp_pl_heads": "Alte titluri, câte unul pe rând (până la {n})",
+  "adp_pl_texts": "Alte texte, câte unul pe rând (până la {n})",
+  "adp_n_now": "Terminat deocamdată",
+  "adp_e_outside": "Aceste zile sunt în afara primei și ultimei zile.",
+  "adp_e_ceiling": "Limita dumneavoastră pentru o zi sau o lună lasă doar {n}.",
+  "adp_pl_calendar": "Calendar",
+  "adp_pl_earlier": "Mai devreme",
+  "adp_pl_later": "Mai târziu"
  }
 }

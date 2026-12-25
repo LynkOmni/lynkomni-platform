@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Ausgegeben ist, was jede Plattform berechnet hat. LynkOmni schlägt nichts auf.",
   "adp_f_results": "Ergebnisse zählt die Plattform. Echte Bestellungen zählt LynkOmni, jede nur einmal.",
   "adp_i_answer": "Antwort schreiben",
-  "adp_m_rows": "Zeilen prüfen"
+  "adp_m_rows": "Zeilen prüfen",
+  "adp_pl_pace": "Das Geld Tag für Tag ausgeben",
+  "adp_pl_pace_h": "Eine Plattform bekommt nur das fällige Geld, und starke Tage bekommen mehr.",
+  "adp_pl_busy": "Starke Tage",
+  "adp_pl_times": "Wie oft das Geld eines üblichen Tages",
+  "adp_pl_add": "Diese Tage hinzufügen",
+  "adp_pl_now": "Bis heute verfügbar: {n}.",
+  "adp_pl_max_day": "Höchstens an einem Tag, für alle Anzeigen zusammen",
+  "adp_pl_max_month": "Höchstens in einem Monat, für alle Anzeigen zusammen",
+  "adp_pl_max_h": "Leer lassen, wenn es keine Grenze gibt. Geld, das eine Plattform noch hält, zählt als ausgegeben.",
+  "adp_pl_clash": "„{a}“ und „{b}“ wollen dieselben Menschen am selben Ort: {name}. Das macht beide teurer.",
+  "adp_pl_heads": "Weitere Überschriften, eine pro Zeile (bis zu {n})",
+  "adp_pl_texts": "Weitere Texte, einer pro Zeile (bis zu {n})",
+  "adp_n_now": "Vorerst aufgebraucht",
+  "adp_e_outside": "Diese Tage liegen außerhalb des ersten und letzten Tages.",
+  "adp_e_ceiling": "Ihre Grenze für einen Tag oder Monat lässt nur {n} übrig.",
+  "adp_pl_calendar": "Kalender",
+  "adp_pl_earlier": "Früher",
+  "adp_pl_later": "Später"
  }
 }

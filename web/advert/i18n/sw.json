@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Matumizi ni kiasi ambacho kila jukwaa linasema limetoza. LynkOmni haiongezi chochote.",
   "adp_f_results": "Matokeo huhesabiwa na jukwaa. Oda halisi huhesabiwa na LynkOmni, kila moja mara moja tu.",
   "adp_i_answer": "Andika jibu",
-  "adp_m_rows": "Kagua safu"
+  "adp_m_rows": "Kagua safu",
+  "adp_pl_pace": "Tumia pesa siku kwa siku",
+  "adp_pl_pace_h": "Jukwaa hupata tu pesa zilizofika wakati wake, na siku zenye shughuli nyingi hupata zaidi.",
+  "adp_pl_busy": "Siku zenye shughuli nyingi",
+  "adp_pl_times": "Mara ngapi pesa za siku ya kawaida",
+  "adp_pl_add": "Ongeza siku hizi",
+  "adp_pl_now": "Zinazoweza kutumika hadi leo: {n}.",
+  "adp_pl_max_day": "Kiwango cha juu kwa siku moja, kwa matangazo yote pamoja",
+  "adp_pl_max_month": "Kiwango cha juu kwa mwezi mmoja, kwa matangazo yote pamoja",
+  "adp_pl_max_h": "Acha wazi ikiwa hakuna kikomo. Pesa ambazo jukwaa bado linashikilia huhesabiwa kuwa zimetumika.",
+  "adp_pl_clash": "“{a}” na “{b}” yanataka watu walewale mahali palepale: {name}. Hilo hufanya yote mawili kuwa ghali zaidi.",
+  "adp_pl_heads": "Vichwa vingine, kimoja kila mstari (hadi {n})",
+  "adp_pl_texts": "Maandishi mengine, moja kila mstari (hadi {n})",
+  "adp_n_now": "Zimeisha kwa sasa",
+  "adp_e_outside": "Siku hizi ziko nje ya siku ya kwanza na ya mwisho.",
+  "adp_e_ceiling": "Kikomo chako cha siku au mwezi kinaacha {n} tu.",
+  "adp_pl_calendar": "Kalenda",
+  "adp_pl_earlier": "Mapema zaidi",
+  "adp_pl_later": "Baadaye"
  }
 }

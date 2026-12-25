@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
+import { adFormatFind, adFormatMisses, adFormatStatus, adFormatWords, adSpread } from "../src/adformats.js";
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
 import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
 import { adCells, adRows, adStateNow, adTooDear } from "../src/admanage.js";
@@ -16,6 +16,7 @@ const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contr
 test("formats agree with the Python reference", () => {
   const v = load("ad-formats");
   for (const c of v.misses) assert.deepEqual(adFormatMisses(c.f, c.b), c.out, c.f);
+  for (const [f, b, out] of v.words) assert.deepEqual(adFormatWords(f, b), out);
   for (const c of v.status) assert.equal((adFormatStatus as any)(...c.a), c.out);
   for (const c of v.find) assert.deepEqual((adFormatFind as any)(...c.a), c.out);
   const all = [...new Set(v.status.flatMap((c: any) => c.a[2]))] as string[];

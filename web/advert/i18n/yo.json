@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Àwọn ìpolówó rẹ",
   "adp_new": "Ìpolówó tuntun",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Owó tí a ná ni iye tí pèpéle kọ̀ọ̀kan sọ pé òun gbà. LynkOmni kì í fi ohunkóhun kún un.",
   "adp_f_results": "Pèpéle ló ń ka àbájáde. LynkOmni ló ń ka ìbéèrè ọjà tòótọ́, ẹyọ kọ̀ọ̀kan lẹ́ẹ̀kan ṣoṣo.",
   "adp_i_answer": "Kọ èsì",
-  "adp_m_rows": "Yẹ àwọn ìlà wò"
+  "adp_m_rows": "Yẹ àwọn ìlà wò",
+  "adp_pl_pace": "Ná owó náà lójoojúmọ́",
+  "adp_pl_pace_h": "Owó tí àkókò rẹ̀ dé nìkan ni pèpéle ń gbà, àwọn ọjọ́ tí iṣẹ́ pọ̀ sì ń gba púpọ̀ sí i.",
+  "adp_pl_busy": "Àwọn ọjọ́ tí iṣẹ́ pọ̀",
+  "adp_pl_times": "Ìlọ́po mélòó owó ọjọ́ lásán",
+  "adp_pl_add": "Fi àwọn ọjọ́ wọ̀nyí kún un",
+  "adp_pl_now": "Ó ṣeé lò títí di òní: {n}.",
+  "adp_pl_max_day": "Èyí tó pọ̀ jù lọ́jọ́ kan, fún gbogbo ìpolówó lápapọ̀",
+  "adp_pl_max_month": "Èyí tó pọ̀ jù lóṣù kan, fún gbogbo ìpolówó lápapọ̀",
+  "adp_pl_max_h": "Ẹ fi í sílẹ̀ lófìfo bí kò bá sí ààlà. Owó tí pèpéle ṣì dì mú ni a kà sí èyí tí a ti ná.",
+  "adp_pl_clash": "“{a}” àti “{b}” ń fẹ́ àwọn ènìyàn kan náà ní ibi kan náà: {name}. Èyí ń mú kí méjèèjì wọ́n sí i.",
+  "adp_pl_heads": "Àwọn àkọlé mìíràn, ọ̀kan lórí ìlà kọ̀ọ̀kan (títí dé {n})",
+  "adp_pl_texts": "Àwọn ọ̀rọ̀ mìíràn, ọ̀kan lórí ìlà kọ̀ọ̀kan (títí dé {n})",
+  "adp_n_now": "Ó ti tán fún ìsinsìnyí",
+  "adp_e_outside": "Àwọn ọjọ́ wọ̀nyí wà lẹ́yìn òde ọjọ́ àkọ́kọ́ àti ìkẹyìn.",
+  "adp_e_ceiling": "Ààlà yín fún ọjọ́ tàbí oṣù fi {n} nìkan sílẹ̀.",
+  "adp_pl_calendar": "Kàlẹ́ńdà",
+  "adp_pl_earlier": "Ṣáájú",
+  "adp_pl_later": "Lẹ́yìn"
  }
 }

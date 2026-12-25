@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Tiền đã chi là số mỗi nền tảng nói đã thu. LynkOmni không cộng thêm gì.",
   "adp_f_results": "Kết quả do nền tảng đếm. Đơn hàng thật do LynkOmni đếm, mỗi đơn chỉ một lần.",
   "adp_i_answer": "Viết câu trả lời",
-  "adp_m_rows": "Kiểm tra các hàng"
+  "adp_m_rows": "Kiểm tra các hàng",
+  "adp_pl_pace": "Chi tiền theo từng ngày",
+  "adp_pl_pace_h": "Nền tảng chỉ nhận số tiền đến hạn, và ngày đông khách nhận nhiều hơn.",
+  "adp_pl_busy": "Ngày đông khách",
+  "adp_pl_times": "Gấp mấy lần tiền của một ngày thường",
+  "adp_pl_add": "Thêm những ngày này",
+  "adp_pl_now": "Dùng được đến hôm nay: {n}.",
+  "adp_pl_max_day": "Nhiều nhất trong một ngày, cho mọi quảng cáo cộng lại",
+  "adp_pl_max_month": "Nhiều nhất trong một tháng, cho mọi quảng cáo cộng lại",
+  "adp_pl_max_h": "Để trống nếu không cần giới hạn. Tiền nền tảng còn giữ được tính là đã chi.",
+  "adp_pl_clash": "“{a}” và “{b}” muốn cùng những người ở cùng một chỗ: {name}. Điều đó làm cả hai đắt hơn.",
+  "adp_pl_heads": "Tiêu đề khác, mỗi dòng một cái (tối đa {n})",
+  "adp_pl_texts": "Nội dung khác, mỗi dòng một đoạn (tối đa {n})",
+  "adp_n_now": "Tạm hết",
+  "adp_e_outside": "Những ngày này nằm ngoài ngày đầu và ngày cuối.",
+  "adp_e_ceiling": "Giới hạn ngày hoặc tháng của bạn chỉ còn lại {n}.",
+  "adp_pl_calendar": "Lịch",
+  "adp_pl_earlier": "Trước đó",
+  "adp_pl_later": "Sau đó"
  }
 }

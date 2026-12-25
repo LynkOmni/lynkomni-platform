@@ -73,6 +73,16 @@ def misses(f, brief):
     return out
 
 
+def words(f, brief):
+    """The words this format is given: its own first, then the other headlines and texts of the brief (more: {part: [text]}) that fit it, up to as
+    many as it takes. One that is too long for this format is left out here and never cut; it still goes where it fits."""
+    out = {}
+    for part, (most, size) in FORMAT[f]["words"].items():
+        t = [w for w in brief["words"].get(part, []) if w.strip()]
+        out[part] = [*t, *(w for w in dict.fromkeys(brief.get("more", {}).get(part, [])) if w.strip() and w not in t and len(w) <= size)][:max(most, len(t))]
+    return out
+
+
 def spread(brief, plan, live, chosen, refused=()):
     """One brief over every format it may use now: {format: what it misses}."""
     return {f: misses(f, brief) for f in FORMAT if status(f, plan, live, chosen, refused) == "open"}

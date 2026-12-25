@@ -225,7 +225,7 @@ class AdOutside:
         c = self.camps[i]
         g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
-        return [{"format": f, "words": {p: c["brief"]["words"].get(p, []) for p in F.FORMAT[f]["words"]}, "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when} for f in c["by"][k]]
+        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when} for f in c["by"][k]]
 
     def _rate(self, c, k): return [1, 1] if (p := K.platform_of(k)) == "lynkomni" else self._row(c["org"])["accounts"][p]["rate"]
     def _units(self, c, k, cents): return Q.abroad(cents, self._rate(c, k))
@@ -353,7 +353,7 @@ class AdOutside:
         """One word or product out of every campaign everywhere: {campaign: platforms that have not answered yet}."""
         org, out = self._org(who), {}
         for i, c in self.camps.items():
-            text = " ".join(x for t in c["brief"]["words"].values() for x in t).casefold()
+            text = " ".join(x for w in (c["brief"]["words"], c["brief"].get("more", {})) for t in w.values() for x in t).casefold()
             if c["org"] == org and not c["over"] and ((word and word.casefold() in text) or (product and product in c["brief"]["products"])): out[i] = self.stop(who, i)
         return out
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -348,6 +348,24 @@
   "adp_f_spent": "費用は各プラットフォームが請求したと伝えた額です。LynkOmniは何も上乗せしません。",
   "adp_f_results": "結果はプラットフォームが数えます。実際の注文はLynkOmniが1件につき1回だけ数えます。",
   "adp_i_answer": "返事を書く",
-  "adp_m_rows": "行を確認する"
+  "adp_m_rows": "行を確認する",
+  "adp_pl_pace": "お金を毎日少しずつ使う",
+  "adp_pl_pace_h": "プラットフォームに渡るのはその日までの分だけです。忙しい日は多めになります。",
+  "adp_pl_busy": "忙しい日",
+  "adp_pl_times": "普段の日のお金の何倍か",
+  "adp_pl_add": "これらの日を追加する",
+  "adp_pl_now": "今日まで使える額：{n}。",
+  "adp_pl_max_day": "1日の上限（すべての広告の合計）",
+  "adp_pl_max_month": "1か月の上限（すべての広告の合計）",
+  "adp_pl_max_h": "上限がなければ空のままにします。プラットフォームがまだ持っているお金は使ったものとして数えます。",
+  "adp_pl_clash": "「{a}」と「{b}」は同じ場所で同じ人に向けています：{name}。どちらも費用が高くなります。",
+  "adp_pl_heads": "ほかの見出し、1行に1つ（{n}まで）",
+  "adp_pl_texts": "ほかの文章、1行に1つ（{n}まで）",
+  "adp_n_now": "今の分は使い切り",
+  "adp_e_outside": "これらの日は最初の日と最後の日の外です。",
+  "adp_e_ceiling": "1日または1か月の上限で残るのは{n}だけです。",
+  "adp_pl_calendar": "カレンダー",
+  "adp_pl_earlier": "前へ",
+  "adp_pl_later": "次へ"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Abin da aka kashe shi ne abin da kowane dandali ya ce ya caja. LynkOmni ba ya ƙara komai.",
   "adp_f_results": "Dandali ne ke ƙidaya sakamako. LynkOmni ke ƙidaya oda na gaske, kowace sau ɗaya kawai.",
   "adp_i_answer": "Rubuta amsa",
-  "adp_m_rows": "Duba layuka"
+  "adp_m_rows": "Duba layuka",
+  "adp_pl_pace": "A kashe kuɗin rana bayan rana",
+  "adp_pl_pace_h": "Dandali yana samun kuɗin da ya kai lokacinsa kawai, ranakun cunkoso kuma suna samun ƙari.",
+  "adp_pl_busy": "Ranakun cunkoso",
+  "adp_pl_times": "Sau nawa na kuɗin rana ta al'ada",
+  "adp_pl_add": "Ƙara waɗannan ranaku",
+  "adp_pl_now": "Ana iya amfani da shi har yau: {n}.",
+  "adp_pl_max_day": "Mafi yawa a rana ɗaya, don duk talla tare",
+  "adp_pl_max_month": "Mafi yawa a wata ɗaya, don duk talla tare",
+  "adp_pl_max_h": "A bar shi babu komai idan ba a son iyaka. Kuɗin da dandali ke riƙe da shi ana ƙirga shi a matsayin wanda aka kashe.",
+  "adp_pl_clash": "“{a}” da “{b}” suna son mutane ɗaya a wuri ɗaya: {name}. Wannan yana sa duka biyu su yi tsada.",
+  "adp_pl_heads": "Wasu kanun labari, ɗaya a kowane layi (har {n})",
+  "adp_pl_texts": "Wasu rubutu, ɗaya a kowane layi (har {n})",
+  "adp_n_now": "Ya ƙare a yanzu",
+  "adp_e_outside": "Waɗannan ranaku suna wajen rana ta farko da ta ƙarshe.",
+  "adp_e_ceiling": "Iyakarku ta rana ko wata ta bar {n} kawai.",
+  "adp_pl_calendar": "Kalanda",
+  "adp_pl_earlier": "Kafin nan",
+  "adp_pl_later": "Bayan nan"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Ayakoreshejwe ni ayo buri rubuga ruvuga ko rwishyuje. LynkOmni nta cyo yongeraho.",
   "adp_f_results": "Ibisubizo bibarwa n'urubuga. Komande nyazo zibarwa na LynkOmni, buri yose inshuro imwe gusa.",
   "adp_i_answer": "Andika igisubizo",
-  "adp_m_rows": "Genzura imirongo"
+  "adp_m_rows": "Genzura imirongo",
+  "adp_pl_pace": "Koresha amafaranga umunsi ku wundi",
+  "adp_pl_pace_h": "Urubuga ruhabwa gusa amafaranga agezweho, kandi iminsi y'abakiriya benshi ihabwa menshi.",
+  "adp_pl_busy": "Iminsi y'abakiriya benshi",
+  "adp_pl_times": "Inshuro zingahe z'amafaranga y'umunsi usanzwe",
+  "adp_pl_add": "Ongeraho iyi minsi",
+  "adp_pl_now": "Ashobora gukoreshwa kugeza uyu munsi: {n}.",
+  "adp_pl_max_day": "Menshi ashoboka ku munsi umwe, ku matangazo yose hamwe",
+  "adp_pl_max_month": "Menshi ashoboka mu kwezi kumwe, ku matangazo yose hamwe",
+  "adp_pl_max_h": "Hareke ubusa niba nta mupaka ushaka. Amafaranga urubuga rugifite abarwa nk'ayakoreshejwe.",
+  "adp_pl_clash": "“{a}” na “{b}” birashaka abantu bamwe ahantu hamwe: {name}. Ibyo bituma byombi bihenda.",
+  "adp_pl_heads": "Indi mitwe, umwe kuri buri murongo (kugeza kuri {n})",
+  "adp_pl_texts": "Andi magambo, rimwe kuri buri murongo (kugeza kuri {n})",
+  "adp_n_now": "Yarangiye by'ubu",
+  "adp_e_outside": "Iyi minsi iri hanze y'umunsi wa mbere n'uwa nyuma.",
+  "adp_e_ceiling": "Umupaka wawe w'umunsi cyangwa ukwezi usize {n} gusa.",
+  "adp_pl_calendar": "Kalendari",
+  "adp_pl_earlier": "Mbere",
+  "adp_pl_later": "Nyuma"
  }
 }

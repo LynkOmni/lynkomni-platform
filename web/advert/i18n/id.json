@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Iklan Anda",
   "adp_new": "Iklan baru",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Pengeluaran adalah jumlah yang ditagih menurut setiap platform. LynkOmni tidak menambah apa pun.",
   "adp_f_results": "Hasil dihitung oleh platform. Pesanan nyata dihitung oleh LynkOmni, tiap pesanan satu kali saja.",
   "adp_i_answer": "Tulis jawaban",
-  "adp_m_rows": "Periksa baris"
+  "adp_m_rows": "Periksa baris",
+  "adp_pl_pace": "Belanjakan uang hari demi hari",
+  "adp_pl_pace_h": "Platform hanya menerima uang yang sudah waktunya, dan hari ramai menerima lebih banyak.",
+  "adp_pl_busy": "Hari ramai",
+  "adp_pl_times": "Berapa kali uang hari biasa",
+  "adp_pl_add": "Tambahkan tanggal ini",
+  "adp_pl_now": "Bisa dipakai sampai hari ini: {n}.",
+  "adp_pl_max_day": "Paling banyak dalam satu hari, untuk semua iklan bersama",
+  "adp_pl_max_month": "Paling banyak dalam satu bulan, untuk semua iklan bersama",
+  "adp_pl_max_h": "Kosongkan jika tanpa batas. Uang yang masih dipegang platform dihitung sebagai terpakai.",
+  "adp_pl_clash": "“{a}” dan “{b}” menginginkan orang yang sama di tempat yang sama: {name}. Itu membuat keduanya lebih mahal.",
+  "adp_pl_heads": "Judul lain, satu di setiap baris (sampai {n})",
+  "adp_pl_texts": "Teks lain, satu di setiap baris (sampai {n})",
+  "adp_n_now": "Habis untuk saat ini",
+  "adp_e_outside": "Tanggal ini di luar hari pertama dan terakhir.",
+  "adp_e_ceiling": "Batas Anda untuk sehari atau sebulan hanya menyisakan {n}.",
+  "adp_pl_calendar": "Kalender",
+  "adp_pl_earlier": "Lebih awal",
+  "adp_pl_later": "Lebih akhir"
  }
 }

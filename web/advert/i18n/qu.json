@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Gastuqa sapa plataformapa cobrani nisqanmi. LynkOmni manam imatapas yapanchu.",
   "adp_f_results": "Lluqsiqkunataqa plataformam yupan. Chiqap mañakuykunataqa LynkOmnim yupan, sapakamata huk kutilla.",
   "adp_i_answer": "Kutichiyta qillqay",
-  "adp_m_rows": "Siq'ikunata qhaway"
+  "adp_m_rows": "Siq'ikunata qhaway",
+  "adp_pl_pace": "Qullqita sapa punchaw gastay",
+  "adp_pl_pace_h": "Plataformaqa chayasqan qullqillatam chaskin, achka llamk'ay punchawkunataq aswan achkata chaskin.",
+  "adp_pl_busy": "Achka llamk'ay punchawkuna",
+  "adp_pl_times": "Hayk'a kuti sapa punchaw qullqimanta",
+  "adp_pl_add": "Kay punchawkunata yapay",
+  "adp_pl_now": "Kunan punchawkama gastanapaq: {n}.",
+  "adp_pl_max_day": "Huk punchawpi aswan achka, llapan willakuykunapaq",
+  "adp_pl_max_month": "Huk killapi aswan achka, llapan willakuykunapaq",
+  "adp_pl_max_h": "Mana saywa kaptinqa ch'usaqta saqiy. Plataformapi kaqraq qullqiqa gastasqa hinam yupasqa.",
+  "adp_pl_clash": "“{a}” hinaspa “{b}” kikin runakunata kikin kitipi munanku: {name}. Chaymi iskayninkuta aswan chaniyuqta ruwan.",
+  "adp_pl_heads": "Huk umakuna, sapa siq'ipi huklla ({n}kama)",
+  "adp_pl_texts": "Huk qillqakuna, sapa siq'ipi huklla ({n}kama)",
+  "adp_n_now": "Kunanpaq tukukunña",
+  "adp_e_outside": "Kay punchawkunaqa ñawpaq qhipa punchawmanta hawapim kachkan.",
+  "adp_e_ceiling": "Punchaw utaq killa saywaykiqa {n}llatam saqin.",
+  "adp_pl_calendar": "Calendario",
+  "adp_pl_earlier": "Ñawpaqta",
+  "adp_pl_later": "Qhipaman"
  }
 }

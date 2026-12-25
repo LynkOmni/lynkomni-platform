@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
+ "source_sha256": "3b4edee09e23341a9d94b804ab8fa1045673b5487d41774348aac4aafef9b50e",
  "texts": {
   "adp_title": "Dine annonser",
   "adp_new": "Ny annonse",
@@ -348,6 +348,24 @@
   "adp_f_spent": "Brukt er det hver plattform sier den har tatt betalt. LynkOmni legger ikke til noe.",
   "adp_f_results": "Resultater teller plattformen. Virkelige bestillinger teller LynkOmni, hver bare én gang.",
   "adp_i_answer": "Skriv et svar",
-  "adp_m_rows": "Kontroller radene"
+  "adp_m_rows": "Kontroller radene",
+  "adp_pl_pace": "Bruk pengene dag for dag",
+  "adp_pl_pace_h": "En plattform får bare pengene som er forfalt, og travle dager får mer.",
+  "adp_pl_busy": "Travle dager",
+  "adp_pl_times": "Hvor mange ganger pengene for en vanlig dag",
+  "adp_pl_add": "Legg til disse dagene",
+  "adp_pl_now": "Kan brukes til og med i dag: {n}.",
+  "adp_pl_max_day": "Det meste på én dag, for alle annonser samlet",
+  "adp_pl_max_month": "Det meste på én måned, for alle annonser samlet",
+  "adp_pl_max_h": "La feltet stå tomt for ingen grense. Penger en plattform fortsatt har, regnes som brukt.",
+  "adp_pl_clash": "«{a}» og «{b}» vil ha de samme menneskene på samme sted: {name}. Det gjør begge dyrere.",
+  "adp_pl_heads": "Andre overskrifter, én på hver linje (opptil {n})",
+  "adp_pl_texts": "Andre tekster, én på hver linje (opptil {n})",
+  "adp_n_now": "Brukt opp for nå",
+  "adp_e_outside": "Disse dagene ligger utenfor den første og siste dagen.",
+  "adp_e_ceiling": "Grensen din for en dag eller måned lar bare {n} stå igjen.",
+  "adp_pl_calendar": "Kalender",
+  "adp_pl_earlier": "Tidligere",
+  "adp_pl_later": "Senere"
  }
 }
