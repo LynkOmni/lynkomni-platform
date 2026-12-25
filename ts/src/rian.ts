@@ -166,7 +166,7 @@ export function riAskModel(job: RiJob): RiPrompt | null {
   if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`).join("\n") || "(none)" }); return riTwoPrices(job, a).length ? { ...p, user: p.user + T.two_prices } : p; }
   return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
 }
-const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
+export const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
 function riOneNumber(text: string, decimal: string): RiFrac | null { const v = riNumber(text, decimal), found = v ? [] : riNumbersIn(text, decimal); return v ?? (found.length === 1 ? found[0]! : null); }
 /** When the model read no figure at all: every number of the passages, named by the line it stands in. */
 function riOwnReading(job: RiJob): RiFact[] {

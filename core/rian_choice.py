@@ -140,6 +140,42 @@ _SUM = re.compile(r"\{\{([^{}]*)\}\}")
 _QUOTE = re.compile(r'"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»')
 
 
+_WORD = re.compile(r"[^\W\d_]+")
+
+
+def _sum_in(text, known, allowed, decimal):
+    """(value, unit) of what a model wrote between the braces: a clean sum, or one with its thousands marks, its currency or its own result
+    after "=" still in it ("186,500 RWF - 142,000 RWF = 44,500 RWF"), which is worked out again. (None, "") when it is no such sum."""
+    v = rian.work_out(text, known, allowed)
+    if v is not None:
+        return v, ""
+    t = re.sub(r"(?<=[0-9\s)])[xX×](?=[0-9\s(])", "*", text.split("=")[0]).replace("÷", "/").replace("−", "-").replace("–", "-")
+    names = [w for w in _WORD.findall(re.sub(r"F[0-9]+", " ", t)) if w not in ("up", "down")]
+    if len(set(names)) > 1:
+        return None, ""
+
+    def plain(m):
+        n = rian.number(m.group(), decimal)
+        return m.group() if n is None else rian._plain(n)
+    t = rian._NUM.sub(plain, _WORD.sub(lambda m: m.group() if m.group() in ("up", "down", "F") else " ", t))
+    v = rian.work_out(t.strip(), known, allowed)
+    return (v, names[0] if names else "") if v is not None else (None, "")
+
+
+_GROUPED = re.compile(r"(?<![0-9.,])[0-9]{1,3}([,.'\u2019\u00a0\u202f ])[0-9]{3}(?![0-9])")
+
+
+def written(value, sources, decimal="."):
+    """A worked-out figure written the way the sources write theirs: 1176000 as 1,176,000 beside 28,000. Plain when they show no such mark or
+    group in another way (12,34,567)."""
+    text = rian.shown(value)[0]
+    whole, dot, part = text.partition(".")
+    mark = next((m.group(1) for s in sources for m in _GROUPED.finditer(s["text"]) if m.group(1) != decimal), "")
+    if mark and len(whole.lstrip("-")) > 3 and not any(re.search(r"[0-9]" + re.escape(mark) + r"[0-9]{2}" + re.escape(mark) + r"[0-9]{3}", s["text"]) for s in sources):
+        whole = re.sub(r"(?<=[0-9])(?=(?:[0-9]{3})+$)", lambda m: mark, whole)
+    return whole + (decimal + part if dot else "")
+
+
 def check(text, sources, subject, known=None, decimal="."):
     """Works out the sums a model wrote between double braces and looks up every other figure and quote. sources: [{"name", "text"}] the answer
     stands on; known: {"F1": Fraction} checked figures its sums may name. {"show": the text or None, "state": "checked" | "not_checked" |
@@ -149,16 +185,16 @@ def check(text, sources, subject, known=None, decimal="."):
     bad, worked = [False], []
 
     def work(m):
-        v = rian.work_out(m.group(1), known or {}, allowed)
+        v, unit = _sum_in(m.group(1), known or {}, allowed + worked, decimal)   # a figure just worked out may be used again
         if v is None:
             bad[0] = True
             return ""
         worked.append(v)
-        return rian.shown(v)[0]
+        return written(v, sources, decimal) + (" " + unit if unit else "")
     left = _SUM.sub(" ", text)
     show = _SUM.sub(work, text)
     left = re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", left)                     # the numbers of a list are not figures
-    figures = [{"value": rian.shown(v)[0], "from": [n for n, vs in stands if v in vs]} for v in rian.numbers_in(left, decimal)]
+    figures = [{"value": rian.shown(v)[0], "from": [n for n, vs in stands if v in vs] + (["sum"] if v in worked else [])} for v in rian.numbers_in(left, decimal)]
     flat = [(s["name"], rian._plain_marks(rian._SPACES.sub(" ", s["text"]))) for s in sources]
     quotes = []
     for m in _QUOTE.finditer(left):

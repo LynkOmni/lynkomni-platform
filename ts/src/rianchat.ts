@@ -59,7 +59,7 @@ export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSo
 }
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
   const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked";
-  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhHarmful(c.show!).length) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; }
+  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhHarmful(c.show!).length) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; else stands.push({ name: "answer", text: c.show! }); }
   t.text = text.trim(); t.check = state; if (state === "held") t.state = "held";
 }
 /** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */

@@ -8,4 +8,5 @@ test("controls and the meter agree", () => {
   for (const [[plan, id, model, answered, day], want, after, rows] of V.counts) { assert.equal(R.rcCount(m, plan, id, model, answered, day), want, id); assert.deepEqual(m, after); assert.deepEqual(R.rcMeter({ ...m, seen: [...m.seen] }, plan, day), rows); }
   for (const [p, u, want] of V.meters) assert.deepEqual(R.rcMeter({ ...R.rcNewMeter(), day: "2026-12-30", month: "2026-12", volt_day: u, crux_month: u }, p, "2026-12-30"), want);
 });
-test("figures and quotes are checked the same way", () => { for (const [t, s, want] of V.checks) assert.deepEqual(R.rcCheck(t, V.sources, s, { F1: riParse("22.5") }), want, t); });
+test("figures and quotes are checked the same way", () => { for (const [v, t, d, want] of V.written) assert.equal(R.rcWritten(riParse2(v), (t as string[]).map((text) => ({ text })), d), want); for (const [t, s, want] of V.checks) assert.deepEqual(R.rcCheck(t, V.sources, s, { F1: riParse("22.5") }), want, t); });
+function riParse2(v: string): { n: bigint; d: bigint } { const [n, d] = v.split("/"); return { n: BigInt(n!), d: BigInt(d!) }; }

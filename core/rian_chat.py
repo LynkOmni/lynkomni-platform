@@ -104,6 +104,7 @@ def _show(chat, whole, subject, records, known):
             state = "held"
             break
         text += c["show"]
+        stands = stands + [{"name": "answer", "text": c["show"]}] if c["state"] == "checked" else stands   # a figure already worked out may be said again
         if c["state"] == "not_checked":
             state = "not_checked"
     t["text"], t["check"] = text.strip(), state

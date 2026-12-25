@@ -50,7 +50,7 @@ class Choice(unittest.TestCase):
 
     def test_a_planted_wrong_figure_is_held(self):
         self.assertEqual(C.check("Kivu Paper owes 235,000 RWF.", SOURCES, "money")["show"], None)
-        self.assertEqual(C.check("They owe 230,000 RWF: {{230000 / 2}} now.", SOURCES, "money")["show"], "They owe 230,000 RWF: 115000 now.")
+        self.assertEqual(C.check("They owe 230,000 RWF: {{230000 / 2}} now.", SOURCES, "money")["show"], "They owe 230,000 RWF: 115,000 now.")
         self.assertEqual(C.check("Try {{2 +}}", SOURCES, "ideas")["state"], "held")
 
     def test_the_approved_limits(self):

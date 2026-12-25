@@ -32,7 +32,7 @@ class Chat(unittest.TestCase):
     def test_a_wrong_figure_never_reaches_the_screen(self):
         c, seen = chat("Kivu owes 230,000 RWF. Half?"), []
         r = R.answer(c, Fake("Half is {{230000 / 2}} RWF. They owe 235,000 RWF. Bye."), "money", "English", "flex", "device", shown=lambda x: seen.append(x["turns"][-1]["text"]))
-        self.assertEqual((c["turns"][-1]["text"], c["turns"][-1]["state"], r["answered"]), ("Half is 115000 RWF.", "held", True))
+        self.assertEqual((c["turns"][-1]["text"], c["turns"][-1]["state"], r["answered"]), ("Half is 115,000 RWF.", "held", True))
         self.assertFalse([s for s in seen if "235" in s or "{{" in s])
 
     def test_an_answer_held_from_its_start_is_not_counted(self):

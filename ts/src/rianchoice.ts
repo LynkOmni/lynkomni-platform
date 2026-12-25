@@ -2,7 +2,7 @@
  *  counts, the meter, the owner's controls, the ceiling and the off switches; and the check of every figure before it is shown. Rules:
  *  catalog/rian-choice.v1.json; cases: contract/vectors/rian-choice.v1.json (python3 tools/rian_choice_vectors.py). */
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
-import { riMarks, riNumbersIn, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
+import { riMarks, riNumber, riNumbersIn, riPlain, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 
 export type RcPlan = keyof typeof RIAN_CHOICE.plans;
@@ -65,12 +65,27 @@ export function rcMeter(m: RcMeter, plan: RcPlan, day: string): RcRow[] {
   return [row("volt", m.volt_day, RCP[plan].volt_day, "day"), ...(RCP[plan].crux_month ? [row("crux", m.crux_month, RCP[plan].crux_month, "month")] : []), ...(m.pack ? [{ what: "crux_extra" as const, used: null, limit: null, left: m.pack, renews: null, notice: false }] : [])];
 }
 // ---- every figure, before it is shown ----
+/** What a model wrote between the braces: a clean sum, or one with its thousands marks, its currency or its own result after "=" still in it. */
+function rcSumIn(text: string, known: Readonly<Record<string, RiFrac>>, allowed: readonly RiFrac[], decimal: string): { v: RiFrac; unit: string } | null {
+  const clean = riWorkOut(text, known, allowed); if (clean) return { v: clean, unit: "" };
+  let t = text.split("=")[0]!.replace(/(?<=[0-9\s)])[xX×](?=[0-9\s(])/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-"); const W = /\p{L}+/gu;
+  const names = (t.replace(/F[0-9]+/g, " ").match(W) ?? []).filter((w) => w !== "up" && w !== "down"); if (new Set(names).size > 1) return null;
+  t = t.replace(W, (w) => (["up", "down", "F"].includes(w) ? w : " ")).replace(/[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g, (m) => { const n = riNumber(m, decimal); return n ? riPlain(n) : m; });
+  const v = riWorkOut(t.trim(), known, allowed); return v ? { v, unit: names[0] ?? "" } : null;
+}
+/** A worked-out figure written the way the sources write theirs: 1176000 as 1,176,000 beside 28,000. */
+export function rcWritten(v: RiFrac, sources: readonly { text: string }[], decimal = "."): string {
+  const [whole, part] = riShown(v).text.split(".") as [string, string?]; let mark = "";
+  for (const s of sources) for (const m of s.text.matchAll(/(?<![0-9.,])[0-9]{1,3}([,.'\u2019\u00a0\u202f ])[0-9]{3}(?![0-9])/g)) if (!mark && m[1] !== decimal) mark = m[1]!;
+  const other = mark ? new RegExp("[0-9]" + mark.replace(/[.]/g, "\\.") + "[0-9]{2}" + mark.replace(/[.]/g, "\\.") + "[0-9]{3}") : null, group = mark && whole.replace("-", "").length > 3 && !sources.some((s) => other!.test(s.text));
+  return (group ? whole.replace(/(?<=[0-9])(?=(?:[0-9]{3})+$)/g, mark) : whole) + (part ? decimal + part : "");
+}
 /** Works out the sums a model wrote between double braces and looks up every other figure and quote in the sources the answer stands on. */
 export function rcCheck(text: string, sources: readonly { name: string; text: string }[], subject: string, known: Readonly<Record<string, RiFrac>> = {}, decimal = "."): RcCheck {
-  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g; let bad = false;
-  const show = text.replace(SUM, (_, s: string) => { const v = riWorkOut(s, known, allowed); if (!v) { bad = true; return ""; } return riShown(v).text; });
+  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g; let bad = false; const worked: RiFrac[] = [];
+  const show = text.replace(SUM, (_, s: string) => { const r = rcSumIn(s, known, [...allowed, ...worked], decimal); if (!r) { bad = true; return ""; } worked.push(r.v); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : ""); });
   const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
-  const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name) }));
+  const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: [...stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name), ...(worked.some((x) => riSame(x, v)) ? ["sum"] : [])] }));
   const quotes = [...left.matchAll(/"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»/g)].map((m) => { const q = riMarks(riSpaces((m[1] ?? m[2] ?? m[3])!)).replace(/^[ .,;:]+|[ .,;:]+$/g, ""); return { value: q, from: stands.filter((s) => s.flat.includes(q)).map((s) => s.name) }; });
   const loose = [...figures, ...quotes].some((x) => !x.from.length);
   if (bad || loose && (RIAN_CHOICE.check.strict as readonly string[]).includes(subject)) return { show: null, state: "held", figures, quotes };
