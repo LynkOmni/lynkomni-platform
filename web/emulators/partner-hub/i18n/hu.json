@@ -309,6 +309,7 @@
   "role_security_reviewer": "Biztonsági ellenőr",
   "role_support": "Ügyfélszolgálat",
   "hub_slot_emission_register": "Járművek kibocsátási nyilvántartásai",
-  "hub_slot_toll_network": "Útdíjhálózatok"
+  "hub_slot_toll_network": "Útdíjhálózatok",
+  "hub_slot_ad_platforms": "Hirdetési platformok"
  }
 }

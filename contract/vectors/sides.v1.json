@@ -1589,6 +1589,14 @@
   {
    "address": "/property/care",
    "side": "internal"
+  },
+  {
+   "address": "/business/adverts",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/adverts",
+   "side": "external"
   }
  ],
  "kinds": [
@@ -3099,6 +3107,14 @@
   {
    "path": "/property/care",
    "kind": "workspace_only"
+  },
+  {
+   "path": "/business/adverts",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/adverts",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -3553,6 +3569,10 @@
   {
    "workspace": "/search-research",
    "storefront": "/external/search-research"
+  },
+  {
+   "workspace": "/business/adverts",
+   "storefront": "/external/business/adverts"
   }
  ]
 }

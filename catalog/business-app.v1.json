@@ -1676,6 +1676,17 @@
     "prp_all"
    ],
    "path": "/property"
+  },
+  {
+   "id": "adverts",
+   "blueprint": "79.10 and 93.6 (build section 12)",
+   "items": [
+    "write",
+    "budget",
+    "results",
+    "invoices"
+   ],
+   "path": "/business/adverts"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

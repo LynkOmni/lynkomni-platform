@@ -309,6 +309,7 @@
   "role_legal_reviewer": "ጠበቃ",
   "role_partner_manager": "የአጋር አስተዳዳሪ",
   "role_security_reviewer": "የደኅንነት ገምጋሚ",
-  "role_support": "ድጋፍ"
+  "role_support": "ድጋፍ",
+  "hub_slot_ad_platforms": "የማስታወቂያ መድረኮች"
  }
 }

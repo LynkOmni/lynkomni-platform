@@ -309,6 +309,7 @@
   "role_security_reviewer": "Sikkerhetsgransker",
   "role_support": "Brukerstøtte",
   "hub_slot_emission_register": "Utslippsregistre for kjøretøy",
-  "hub_slot_toll_network": "Bompengenettverk"
+  "hub_slot_toll_network": "Bompengenettverk",
+  "hub_slot_ad_platforms": "Annonseplattformer"
  }
 }

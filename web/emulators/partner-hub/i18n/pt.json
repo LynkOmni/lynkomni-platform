@@ -309,6 +309,7 @@
   "role_legal_reviewer": "Advogado",
   "role_partner_manager": "Gestor de parceiros",
   "role_security_reviewer": "Revisor de segurança",
-  "role_support": "Apoio"
+  "role_support": "Apoio",
+  "hub_slot_ad_platforms": "Plataformas de publicidade"
  }
 }

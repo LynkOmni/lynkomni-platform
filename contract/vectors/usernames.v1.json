@@ -473,7 +473,15 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones"
+  "zones",
+  "advertising",
+  "facebook",
+  "instagram",
+  "others",
+  "outsideadvertisingplatformsfacebookandinstagramgoogleandyoutubetiktokandtheothers",
+  "platforms",
+  "tiktok",
+  "youtube"
  ],
  "cases": [
   {

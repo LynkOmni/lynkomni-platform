@@ -302,5 +302,6 @@
  "hub_slot_check_registry": "Business registry checks",
  "hub_slot_check_bank_account": "Bank account ownership checks",
  "hub_slot_toll_network": "Toll networks",
- "hub_slot_emission_register": "Vehicle emission registers"
+ "hub_slot_emission_register": "Vehicle emission registers",
+ "hub_slot_ad_platforms": "Advertising platforms"
 }

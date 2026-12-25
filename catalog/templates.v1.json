@@ -510,6 +510,9 @@
   },
   "property": {
    "template": "list"
+  },
+  "adverts": {
+   "template": "list"
   }
  },
  "places": {

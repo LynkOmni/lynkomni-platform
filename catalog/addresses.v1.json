@@ -644,7 +644,9 @@
   "/health/supply/arrived",
   "/health/supply/recalls",
   "/health/supply/report",
-  "/property/care"
+  "/property/care",
+  "/business/adverts",
+  "/external/business/adverts"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -914,7 +916,8 @@
    "/map",
    "/business/settings/work-apps",
    "/business/settings/passes",
-   "/search-research"
+   "/search-research",
+   "/business/adverts"
   ],
   "storefront_only": [
    "/external/academy/listings",

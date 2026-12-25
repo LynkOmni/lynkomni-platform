@@ -309,6 +309,7 @@
   "role_security_reviewer": "Проверител по сигурността",
   "role_support": "Поддръжка",
   "hub_slot_emission_register": "Регистри за емисии на автомобили",
-  "hub_slot_toll_network": "Мрежи за пътни такси"
+  "hub_slot_toll_network": "Мрежи за пътни такси",
+  "hub_slot_ad_platforms": "Рекламни платформи"
  }
 }

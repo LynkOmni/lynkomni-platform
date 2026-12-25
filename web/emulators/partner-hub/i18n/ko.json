@@ -309,6 +309,7 @@
   "role_legal_reviewer": "변호사",
   "role_partner_manager": "파트너 관리자",
   "role_security_reviewer": "보안 검토자",
-  "role_support": "지원"
+  "role_support": "지원",
+  "hub_slot_ad_platforms": "광고 플랫폼"
  }
 }

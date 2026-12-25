@@ -309,6 +309,7 @@
   "role_security_reviewer": "Evaluator de securitate",
   "role_support": "Asistență",
   "hub_slot_emission_register": "Registre de emisii ale vehiculelor",
-  "hub_slot_toll_network": "Rețele de taxare rutieră"
+  "hub_slot_toll_network": "Rețele de taxare rutieră",
+  "hub_slot_ad_platforms": "Platforme de publicitate"
  }
 }

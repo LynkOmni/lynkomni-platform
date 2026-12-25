@@ -309,6 +309,7 @@
   "role_legal_reviewer": "Avukat",
   "role_partner_manager": "Ortak yöneticisi",
   "role_security_reviewer": "Güvenlik denetçisi",
-  "role_support": "Destek"
+  "role_support": "Destek",
+  "hub_slot_ad_platforms": "Reklam platformları"
  }
 }

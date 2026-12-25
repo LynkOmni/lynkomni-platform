@@ -309,6 +309,7 @@
   "role_legal_reviewer": "আইনজীবী",
   "role_partner_manager": "অংশীদার ব্যবস্থাপক",
   "role_security_reviewer": "নিরাপত্তা পর্যালোচক",
-  "role_support": "সহায়তা"
+  "role_support": "সহায়তা",
+  "hub_slot_ad_platforms": "বিজ্ঞাপনের প্ল্যাটফর্ম"
  }
 }

@@ -309,6 +309,7 @@
   "role_security_reviewer": "Ελεγκτής ασφαλείας",
   "role_support": "Υποστήριξη",
   "hub_slot_emission_register": "Μητρώα εκπομπών οχημάτων",
-  "hub_slot_toll_network": "Δίκτυα διοδίων"
+  "hub_slot_toll_network": "Δίκτυα διοδίων",
+  "hub_slot_ad_platforms": "Διαφημιστικές πλατφόρμες"
  }
 }

@@ -309,6 +309,7 @@
   "role_security_reviewer": "Säkerhetsgranskare",
   "role_support": "Support",
   "hub_slot_emission_register": "Utsläppsregister för fordon",
-  "hub_slot_toll_network": "Vägtullsnätverk"
+  "hub_slot_toll_network": "Vägtullsnätverk",
+  "hub_slot_ad_platforms": "Annonsplattformar"
  }
 }

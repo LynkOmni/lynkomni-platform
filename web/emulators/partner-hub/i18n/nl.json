@@ -309,6 +309,7 @@
   "role_legal_reviewer": "Advocaat",
   "role_partner_manager": "Partnerbeheerder",
   "role_security_reviewer": "Beveiligingscontroleur",
-  "role_support": "Ondersteuning"
+  "role_support": "Ondersteuning",
+  "hub_slot_ad_platforms": "Advertentieplatforms"
  }
 }

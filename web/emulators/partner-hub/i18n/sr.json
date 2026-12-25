@@ -309,6 +309,7 @@
   "role_security_reviewer": "Безбедносни рецензент",
   "role_support": "Подршка",
   "hub_slot_emission_register": "Регистри емисија возила",
-  "hub_slot_toll_network": "Мреже за путарину"
+  "hub_slot_toll_network": "Мреже за путарину",
+  "hub_slot_ad_platforms": "Платформе за оглашавање"
  }
 }

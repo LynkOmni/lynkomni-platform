@@ -4,6 +4,7 @@
  "rule": "LynkOmni's Control Center (staff.lynkomni.com/control-center) shows totals only: no business, person, device or place is ever named, and every look is logged. One part is about companies that chose to be known: apps names the apps that ask to use Continue with LynkOmni, never a person who signs in or reports. Each part opens only for the roles listed here. An alert is told once when a figure falls and once when it is back; it only tells, a person decides. A figure with too few behind it is never judged. All thresholds are working values.",
  "parts": {
   "apps": ["owner", "signin_lead", "signin_staff"],
+  "adverts": ["owner", "ads_reviewer"],
   "assist": ["owner", "assist_lead", "assist_staff"],
   "checks": ["owner", "check_lead", "check_reviewer"],
   "feedback": ["owner", "feedback_lead", "feedback_staff"],

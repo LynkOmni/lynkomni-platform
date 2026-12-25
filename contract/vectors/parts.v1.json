@@ -29318,6 +29318,1154 @@
     "/authorize",
     "/code"
    ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/agent-earnings",
+   "trail": [
+    "/",
+    "/business",
+    "/business/agent-earnings"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/pickup-point",
+   "trail": [
+    "/",
+    "/business",
+    "/business/pickup-point"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/automations",
+   "trail": [
+    "/",
+    "/business",
+    "/business/automations"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/daily-close",
+   "trail": [
+    "/",
+    "/business",
+    "/business/daily-close"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/devices",
+   "trail": [
+    "/",
+    "/business",
+    "/business/devices"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/money",
+   "trail": [
+    "/",
+    "/business",
+    "/business/money"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/online-shop",
+   "trail": [
+    "/",
+    "/business",
+    "/business/online-shop"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/pay-links",
+   "trail": [
+    "/",
+    "/business",
+    "/business/pay-links"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/plans",
+   "trail": [
+    "/",
+    "/business",
+    "/business/plans"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/recovery",
+   "trail": [
+    "/",
+    "/business",
+    "/business/recovery"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/settings",
+   "trail": [
+    "/",
+    "/business",
+    "/business/settings"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/team",
+   "trail": [
+    "/",
+    "/business",
+    "/business/team"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/money",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/money"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/pay-links",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/pay-links"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/recovery",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/recovery"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/automations",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/automations"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/plans",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/plans"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/team",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/team"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/settings",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/settings"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/emulators",
+   "trail": [
+    "/",
+    "/business",
+    "/business/emulators"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/emulators",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/emulators"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/calendar",
+   "trail": [
+    "/",
+    "/business",
+    "/business/calendar"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/calendar",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/calendar"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/contacts",
+   "trail": [
+    "/",
+    "/business",
+    "/business/contacts"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/contacts",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/contacts"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/recycle-bin",
+   "trail": [
+    "/",
+    "/business",
+    "/business/recycle-bin"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/recycle-bin",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/recycle-bin"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/audit",
+   "trail": [
+    "/",
+    "/business",
+    "/business/audit"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/audit",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/audit"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/team-inbox",
+   "trail": [
+    "/",
+    "/business",
+    "/business/team-inbox"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/urgent-messages",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/team-inbox",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/team-inbox"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/urgent-messages",
+   "trail": [
+    "/",
+    "/business",
+    "/business/urgent-messages"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/message-results",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/urgent-messages",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/urgent-messages"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/message-results",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/message-results",
+   "trail": [
+    "/",
+    "/business",
+    "/business/message-results"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/adverts"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/message-results",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/message-results"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/adverts",
+   "trail": [
+    "/",
+    "/business",
+    "/business/adverts"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/adverts",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/adverts"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/orders",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/orders"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/adverts"
+   ]
   }
  ],
  "wording": [

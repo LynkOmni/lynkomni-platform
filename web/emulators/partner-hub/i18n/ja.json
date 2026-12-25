@@ -309,6 +309,7 @@
   "role_legal_reviewer": "弁護士",
   "role_partner_manager": "パートナー管理者",
   "role_security_reviewer": "セキュリティ審査者",
-  "role_support": "サポート"
+  "role_support": "サポート",
+  "hub_slot_ad_platforms": "広告プラットフォーム"
  }
 }

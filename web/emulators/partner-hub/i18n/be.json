@@ -309,6 +309,7 @@
   "role_security_reviewer": "Правершчык бяспекі",
   "role_support": "Падтрымка",
   "hub_slot_emission_register": "Рэестры выкідаў транспарту",
-  "hub_slot_toll_network": "Сеткі платных дарог"
+  "hub_slot_toll_network": "Сеткі платных дарог",
+  "hub_slot_ad_platforms": "Рэкламныя платформы"
  }
 }

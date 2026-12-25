@@ -309,6 +309,7 @@
   "role_legal_reviewer": "Юрист",
   "role_partner_manager": "Менеджер партнёров",
   "role_security_reviewer": "Специалист по безопасности",
-  "role_support": "Поддержка"
+  "role_support": "Поддержка",
+  "hub_slot_ad_platforms": "Рекламные платформы"
  }
 }
