@@ -6,7 +6,7 @@ export type AdDays = Record<string, Record<string, readonly [number, number]>>;
 export interface AdRun { id: string; days: AdDays }
 export type AdResultRow = [string | number, number, number, number | null];
 const ADT_FEW = 5;
-function adtAt(days: AdDays, k: string, day: number): readonly [number, number] {
+export function adtAt(days: AdDays, k: string, day: number): readonly [number, number] {
   let d = -1; for (const [x, v] of Object.entries(days)) { const n = Number(x); if (n <= day && n > d && v[k]) d = n; }
   return d < 0 ? [0, 0] : days[String(d)]![k]!;
 }

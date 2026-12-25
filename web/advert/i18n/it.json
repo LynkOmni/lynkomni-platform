@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "I tuoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -246,6 +246,20 @@
   "adp_d_go": "Prosegui",
   "adp_d_drop": "Butta via",
   "adp_drafts": "Bozze",
-  "adp_r_day": "Giorno"
+  "adp_r_day": "Giorno",
+  "adp_t_two": "Provare due annunci",
+  "adp_t_hint": "Ognuno riceve metà del denaro e cambiano solo le parole.",
+  "adp_e_tdays": "Scelga tra {a} e {b} giorni, entro la durata dell'annuncio.",
+  "adp_e_tsame": "Scriva qualcosa di diverso dal primo annuncio.",
+  "adp_t_wait": "Il vincitore appare dopo il {n}.",
+  "adp_t_few": "Troppo pochi risultati per dire quale è migliore.",
+  "adp_t_same": "Nessuna differenza chiara: potrebbe essere fortuna.",
+  "adp_t_win": "{name} è andato meglio, e difficilmente è fortuna.",
+  "adp_t_use": "Tenere questo e fermare l'altro",
+  "adp_h_guess": "La nostra stima: circa {n} risultati, tra {a} e {b}. Viene dai suoi ultimi annunci.",
+  "adp_h_none": "Ancora nessuna stima. Prima servono più risultati suoi.",
+  "adp_h_beyond": "Non ha mai speso tanto in un giorno, quindi la stima è meno sicura.",
+  "adp_h_check": "Avevamo stimato {n}, tra {a} e {b}. Arrivati davvero: {m}.",
+  "adp_e_room": "Il suo piano non ha posto per altri annunci ora. Ne fermi prima uno."
  }
 }

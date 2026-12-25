@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -246,6 +246,20 @@
   "adp_d_go": "Continuer",
   "adp_d_drop": "Jeter",
   "adp_drafts": "Brouillons",
-  "adp_r_day": "Jour"
+  "adp_r_day": "Jour",
+  "adp_t_two": "Tester deux annonces",
+  "adp_t_hint": "Chacune reçoit la moitié de l'argent, et seuls les mots changent.",
+  "adp_e_tdays": "Choisissez de {a} à {b} jours, sans dépasser les jours de l'annonce.",
+  "adp_e_tsame": "Écrivez autre chose que dans la première annonce.",
+  "adp_t_wait": "La gagnante s'affiche après le {n}.",
+  "adp_t_few": "Trop peu de résultats pour dire laquelle est la meilleure.",
+  "adp_t_same": "Pas de différence nette : cela peut être le hasard.",
+  "adp_t_win": "{name} a fait mieux, et ce n'est guère le hasard.",
+  "adp_t_use": "Garder celle-ci et arrêter l'autre",
+  "adp_h_guess": "Notre estimation : environ {n} résultats, entre {a} et {b}. Elle vient de vos propres dernières annonces.",
+  "adp_h_none": "Pas encore d'estimation. Il nous faut d'abord plus de vos propres résultats.",
+  "adp_h_beyond": "Vous n'avez jamais dépensé autant en un jour, l'estimation est donc moins sûre.",
+  "adp_h_check": "Notre estimation était de {n}, entre {a} et {b}. Résultat réel : {m}.",
+  "adp_e_room": "Votre formule n'a plus de place pour d'autres annonces. Arrêtez-en une d'abord."
  }
 }

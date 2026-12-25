@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Àwọn ìpolówó rẹ",
   "adp_new": "Ìpolówó tuntun",
@@ -246,6 +246,20 @@
   "adp_d_go": "Tẹ̀síwájú",
   "adp_d_drop": "Jù ú nù",
   "adp_drafts": "Àwọn àkọ́pamọ́",
-  "adp_r_day": "Ọjọ́"
+  "adp_r_day": "Ọjọ́",
+  "adp_t_two": "Dán ìpolówó méjì wò",
+  "adp_t_hint": "Ọ̀kọ̀ọ̀kan gba ìdajì owó náà, ọ̀rọ̀ nìkan ló yàtọ̀.",
+  "adp_e_tdays": "Yan ọjọ́ {a} sí {b}, láàrin àwọn ọjọ́ ìpolówó náà.",
+  "adp_e_tsame": "Kọ ohun tó yàtọ̀ sí ti ìpolówó àkọ́kọ́.",
+  "adp_t_wait": "Èyí tó borí yóò hàn lẹ́yìn {n}.",
+  "adp_t_few": "Àbájáde kéré jù láti sọ èyí tó dára jù.",
+  "adp_t_same": "Kò sí ìyàtọ̀ tó hàn kedere: ó lè jẹ́ oríire.",
+  "adp_t_win": "{name} ṣe dáadáa jù, ó sì ṣòro kó jẹ́ oríire.",
+  "adp_t_use": "Mú èyí dúró, kí o sì dá èkejì dúró",
+  "adp_h_guess": "Àfojúsùn wa: nǹkan bí àbájáde {n}, láàrin {a} sí {b}. Ó wá láti inú àwọn ìpolówó rẹ tó kẹ́yìn.",
+  "adp_h_none": "Kò tíì sí àfojúsùn. A nílò àbájáde tìrẹ sí i ná.",
+  "adp_h_beyond": "O kò tíì ná iye yìí rí lọ́jọ́ kan, nítorí náà àfojúsùn náà kò dájú púpọ̀.",
+  "adp_h_check": "A fojú sùn {n}, láàrin {a} sí {b}. Ohun tó wá lóòótọ́: {m}.",
+  "adp_e_room": "Ètò rẹ kò ní àyè fún ìpolówó mìíràn báyìí. Kọ́kọ́ dá ọ̀kan dúró."
  }
 }

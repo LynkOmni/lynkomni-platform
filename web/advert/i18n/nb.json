@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Dine annonser",
   "adp_new": "Ny annonse",
@@ -246,6 +246,20 @@
   "adp_d_go": "Gå videre",
   "adp_d_drop": "Kast",
   "adp_drafts": "Utkast",
-  "adp_r_day": "Dag"
+  "adp_r_day": "Dag",
+  "adp_t_two": "Test to annonser",
+  "adp_t_hint": "Hver får halvparten av pengene, og bare ordene er ulike.",
+  "adp_e_tdays": "Velg {a} til {b} dager, innenfor annonsens egne dager.",
+  "adp_e_tsame": "Skriv noe annet enn i den første annonsen.",
+  "adp_t_wait": "Vinneren vises etter {n}.",
+  "adp_t_few": "For få resultater til å si hvilken som er best.",
+  "adp_t_same": "Ingen klar forskjell: det kan være flaks.",
+  "adp_t_win": "{name} gjorde det bedre, og det er neppe flaks.",
+  "adp_t_use": "Behold denne og stopp den andre",
+  "adp_h_guess": "Vårt anslag: omtrent {n} resultater, mellom {a} og {b}. Det kommer fra dine egne siste annonser.",
+  "adp_h_none": "Ikke noe anslag ennå. Vi trenger først flere av dine egne resultater.",
+  "adp_h_beyond": "Du har aldri brukt så mye på én dag, så anslaget er mindre sikkert.",
+  "adp_h_check": "Vi anslo {n}, mellom {a} og {b}. Så mange kom: {m}.",
+  "adp_e_room": "Abonnementet ditt har ikke plass til flere annonser nå. Stopp en først."
  }
 }

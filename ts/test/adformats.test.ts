@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
+import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
 const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
@@ -37,4 +38,11 @@ test("campaigns, groups and LynkAds Spot agree with the Python reference", () =>
 
 test("one result page agrees with the Python reference", () => {
   for (const c of load("ad-results")) { for (const by of ["platform", "campaign", "day"] as const) assert.deepEqual(adResultTable(c.camps, by, c.a, c.b), c[by], by); assert.deepEqual(adResultTotal(c.camps, c.a, c.b), c.total); }
+});
+
+test("tests of two adverts and guesses agree with the Python reference", () => {
+  const v = load("ad-learn");
+  for (const [a, b, x, y, rows, over, early] of v.tests) { assert.deepEqual(adPairs(a, b, x, y), rows); assert.equal(adVerdict(rows, true), over); assert.equal(adVerdict(rows, false), early); }
+  for (const [runs, day, known, money, days, guess, got, check] of v.guess) { assert.deepEqual(adKnown(runs, day), known); assert.deepEqual(adGuess(known, money, days), guess); assert.deepEqual(adGuessCheck(known, money, got), check); }
+  assert.deepEqual(adDiffers({ words: "a", who: ["RW"] }, { words: "b", who: ["RW"] }), ["words"]);
 });

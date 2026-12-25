@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -246,6 +246,20 @@
   "adp_d_go": "Devam et",
   "adp_d_drop": "At",
   "adp_drafts": "Taslaklar",
-  "adp_r_day": "Gün"
+  "adp_r_day": "Gün",
+  "adp_t_two": "İki reklamı dene",
+  "adp_t_hint": "Her biri paranın yarısını alır ve yalnızca sözler farklıdır.",
+  "adp_e_tdays": "Reklamın günleri içinde {a} ile {b} gün arasında seçin.",
+  "adp_e_tsame": "İlk reklamdakinden başka bir şey yazın.",
+  "adp_t_wait": "Kazanan şu tarihten sonra görünür: {n}.",
+  "adp_t_few": "Hangisinin daha iyi olduğunu söylemek için sonuç çok az.",
+  "adp_t_same": "Net bir fark yok: şans olabilir.",
+  "adp_t_win": "{name} daha iyi sonuç verdi ve bu pek şans değil.",
+  "adp_t_use": "Bunu tut, diğerini durdur",
+  "adp_h_guess": "Tahminimiz: yaklaşık {n} sonuç, {a} ile {b} arasında. Kendi son reklamlarınızdan gelir.",
+  "adp_h_none": "Henüz tahmin yok. Önce daha çok kendi sonucunuz gerekiyor.",
+  "adp_h_beyond": "Bir günde hiç bu kadar harcamadınız, bu yüzden tahmin daha az kesin.",
+  "adp_h_check": "Tahminimiz {n} idi, {a} ile {b} arasında. Gerçekten gelen: {m}.",
+  "adp_e_room": "Planınızda şimdi başka reklam için yer yok. Önce birini durdurun."
  }
 }

@@ -239,5 +239,19 @@
  "adp_d_go": "Go on",
  "adp_d_drop": "Throw away",
  "adp_drafts": "Drafts",
- "adp_r_day": "Day"
+ "adp_r_day": "Day",
+ "adp_t_two": "Test two adverts",
+ "adp_t_hint": "Each gets half the money, and only the words differ.",
+ "adp_e_tdays": "Choose {a} to {b} days, within the advert's own days.",
+ "adp_e_tsame": "Write something else than in the first advert.",
+ "adp_t_wait": "The winner shows after {n}.",
+ "adp_t_few": "Too few results to say which is better.",
+ "adp_t_same": "No clear difference: it could be luck.",
+ "adp_t_win": "{name} did better, and it is hardly luck.",
+ "adp_t_use": "Keep this one and stop the other",
+ "adp_h_guess": "Our guess: about {n} results, between {a} and {b}. It comes from your own last adverts.",
+ "adp_h_none": "No guess yet. We need more of your own results first.",
+ "adp_h_beyond": "You have never spent this much in a day, so the guess is less sure.",
+ "adp_h_check": "We guessed {n}, between {a} and {b}. Really came: {m}.",
+ "adp_e_room": "Your plan has no room for more adverts now. Stop one first."
 }

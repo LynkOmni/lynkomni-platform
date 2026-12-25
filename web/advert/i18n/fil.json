@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -246,6 +246,20 @@
   "adp_d_go": "Magpatuloy",
   "adp_d_drop": "Itapon",
   "adp_drafts": "Mga draft",
-  "adp_r_day": "Araw"
+  "adp_r_day": "Araw",
+  "adp_t_two": "Subukan ang dalawang patalastas",
+  "adp_t_hint": "Kalahati ng pera ang makukuha ng bawat isa, at ang mga salita lang ang magkaiba.",
+  "adp_e_tdays": "Pumili ng {a} hanggang {b} araw, sa loob ng mga araw ng patalastas.",
+  "adp_e_tsame": "Sumulat ng iba sa unang patalastas.",
+  "adp_t_wait": "Lalabas ang panalo pagkatapos ng {n}.",
+  "adp_t_few": "Masyadong kaunti ang mga resulta para sabihin kung alin ang mas mahusay.",
+  "adp_t_same": "Walang malinaw na pagkakaiba: maaaring tsamba lang.",
+  "adp_t_win": "Mas mahusay ang {name}, at malabong tsamba lang ito.",
+  "adp_t_use": "Panatilihin ito at ihinto ang isa",
+  "adp_h_guess": "Ang tantiya namin: mga {n} resulta, sa pagitan ng {a} at {b}. Mula ito sa sarili mong mga huling patalastas.",
+  "adp_h_none": "Wala pang tantiya. Kailangan muna namin ng mas marami mong sariling resulta.",
+  "adp_h_beyond": "Hindi ka pa gumastos nang ganito kalaki sa isang araw, kaya hindi gaanong tiyak ang tantiya.",
+  "adp_h_check": "Ang tantiya namin ay {n}, sa pagitan ng {a} at {b}. Ang talagang dumating: {m}.",
+  "adp_e_room": "Wala nang lugar ang plan mo para sa iba pang patalastas ngayon. Ihinto muna ang isa."
  }
 }

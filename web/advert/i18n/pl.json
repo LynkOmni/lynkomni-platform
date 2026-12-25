@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -246,6 +246,20 @@
   "adp_d_go": "Dalej",
   "adp_d_drop": "Wyrzuć",
   "adp_drafts": "Szkice",
-  "adp_r_day": "Dzień"
+  "adp_r_day": "Dzień",
+  "adp_t_two": "Przetestuj dwie reklamy",
+  "adp_t_hint": "Każda dostaje połowę pieniędzy, a różnią się tylko słowa.",
+  "adp_e_tdays": "Wybierz od {a} do {b} dni, w granicach dni reklamy.",
+  "adp_e_tsame": "Napisz coś innego niż w pierwszej reklamie.",
+  "adp_t_wait": "Zwycięzca pokaże się po {n}.",
+  "adp_t_few": "Za mało wyników, aby powiedzieć, która jest lepsza.",
+  "adp_t_same": "Brak wyraźnej różnicy: to może być przypadek.",
+  "adp_t_win": "{name}: lepszy wynik i raczej nie jest to przypadek.",
+  "adp_t_use": "Zostaw tę i zatrzymaj drugą",
+  "adp_h_guess": "Nasz szacunek: około {n} wyników, od {a} do {b}. Pochodzi z Twoich ostatnich reklam.",
+  "adp_h_none": "Jeszcze bez szacunku. Najpierw potrzebujemy więcej Twoich wyników.",
+  "adp_h_beyond": "Nigdy nie wydano tyle w jeden dzień, więc szacunek jest mniej pewny.",
+  "adp_h_check": "Szacowaliśmy {n}, od {a} do {b}. Naprawdę przyszło: {m}.",
+  "adp_e_room": "Twój plan nie ma teraz miejsca na więcej reklam. Najpierw zatrzymaj jedną."
  }
 }

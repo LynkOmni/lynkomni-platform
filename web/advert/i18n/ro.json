@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Anunțurile tale",
   "adp_new": "Anunț nou",
@@ -246,6 +246,20 @@
   "adp_d_go": "Mai departe",
   "adp_d_drop": "Aruncați",
   "adp_drafts": "Ciorne",
-  "adp_r_day": "Zi"
+  "adp_r_day": "Zi",
+  "adp_t_two": "Testați două reclame",
+  "adp_t_hint": "Fiecare primește jumătate din bani și diferă doar cuvintele.",
+  "adp_e_tdays": "Alegeți între {a} și {b} zile, în limita zilelor reclamei.",
+  "adp_e_tsame": "Scrieți altceva decât în prima reclamă.",
+  "adp_t_wait": "Câștigătoarea apare după {n}.",
+  "adp_t_few": "Prea puține rezultate pentru a spune care este mai bună.",
+  "adp_t_same": "Nicio diferență clară: poate fi noroc.",
+  "adp_t_win": "{name} a mers mai bine, și cu greu este noroc.",
+  "adp_t_use": "Păstrați-o pe aceasta și opriți-o pe cealaltă",
+  "adp_h_guess": "Estimarea noastră: circa {n} rezultate, între {a} și {b}. Vine din ultimele reclame ale firmei dumneavoastră.",
+  "adp_h_none": "Încă nicio estimare. Mai întâi ne trebuie mai multe rezultate proprii.",
+  "adp_h_beyond": "Nu ați cheltuit niciodată atât într-o zi, deci estimarea este mai puțin sigură.",
+  "adp_h_check": "Am estimat {n}, între {a} și {b}. Au venit cu adevărat: {m}.",
+  "adp_e_room": "Planul dumneavoastră nu mai are loc pentru alte reclame acum. Opriți mai întâi una."
  }
 }

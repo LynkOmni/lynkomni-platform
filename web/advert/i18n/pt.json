@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Os seus anúncios",
   "adp_new": "Novo anúncio",
@@ -246,6 +246,20 @@
   "adp_d_go": "Seguir",
   "adp_d_drop": "Descartar",
   "adp_drafts": "Rascunhos",
-  "adp_r_day": "Dia"
+  "adp_r_day": "Dia",
+  "adp_t_two": "Testar dois anúncios",
+  "adp_t_hint": "Cada um recebe metade do dinheiro e só mudam as palavras.",
+  "adp_e_tdays": "Escolha entre {a} e {b} dias, enquanto o anúncio durar.",
+  "adp_e_tsame": "Escreva algo diferente do primeiro anúncio.",
+  "adp_t_wait": "O vencedor aparece depois de {n}.",
+  "adp_t_few": "Há poucos resultados para dizer qual é melhor.",
+  "adp_t_same": "Sem diferença clara: pode ser sorte.",
+  "adp_t_win": "{name} foi melhor, e dificilmente é sorte.",
+  "adp_t_use": "Ficar com este e parar o outro",
+  "adp_h_guess": "A nossa estimativa: cerca de {n} resultados, entre {a} e {b}. Vem dos seus próprios últimos anúncios.",
+  "adp_h_none": "Ainda não há estimativa. Primeiro precisamos de mais resultados seus.",
+  "adp_h_beyond": "Nunca gastou tanto num dia, por isso a estimativa é menos segura.",
+  "adp_h_check": "Estimámos {n}, entre {a} e {b}. Vieram de verdade: {m}.",
+  "adp_e_room": "O seu plano não tem lugar para mais anúncios agora. Pare um primeiro."
  }
 }

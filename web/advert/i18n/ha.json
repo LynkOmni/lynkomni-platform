@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -246,6 +246,20 @@
   "adp_d_go": "Ci gaba",
   "adp_d_drop": "Jefar",
   "adp_drafts": "Daftari",
-  "adp_r_day": "Rana"
+  "adp_r_day": "Rana",
+  "adp_t_two": "Gwada talla biyu",
+  "adp_t_hint": "Kowace tana samun rabin kuɗin, kuma kalmomi ne kawai suka bambanta.",
+  "adp_e_tdays": "Zaɓi kwanaki {a} zuwa {b}, a cikin kwanakin tallar.",
+  "adp_e_tsame": "Rubuta wani abu daban da talla ta farko.",
+  "adp_t_wait": "Wadda ta ci za ta bayyana bayan {n}.",
+  "adp_t_few": "Sakamakon ya yi kaɗan don a ce wacce ta fi kyau.",
+  "adp_t_same": "Babu bambanci sarai: yana iya zama sa'a.",
+  "adp_t_win": "{name} ta fi kyau, kuma da wuya a ce sa'a ce.",
+  "adp_t_use": "Riƙe wannan ka tsayar da ɗayar",
+  "adp_h_guess": "Kiyasinmu: kusan sakamako {n}, tsakanin {a} da {b}. Ya fito ne daga tallace-tallacenka na ƙarshe.",
+  "adp_h_none": "Babu kiyasi tukuna. Da farko muna buƙatar ƙarin sakamakonka.",
+  "adp_h_beyond": "Ba ka taɓa kashe haka a rana ɗaya ba, don haka kiyasin bai da tabbas sosai.",
+  "adp_h_check": "Mun kiyasta {n}, tsakanin {a} da {b}. Abin da ya zo da gaske: {m}.",
+  "adp_e_room": "Tsarinka ba shi da wurin ƙarin talla yanzu. Ka fara tsayar da ɗaya."
  }
 }

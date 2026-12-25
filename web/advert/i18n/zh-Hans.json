@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -246,6 +246,20 @@
   "adp_d_go": "继续",
   "adp_d_drop": "丢弃",
   "adp_drafts": "草稿",
-  "adp_r_day": "日期"
+  "adp_r_day": "日期",
+  "adp_t_two": "测试两个广告",
+  "adp_t_hint": "每个广告各用一半的钱,只有文字不同。",
+  "adp_e_tdays": "请在广告日期内选择 {a} 到 {b} 天。",
+  "adp_e_tsame": "请写与第一个广告不同的内容。",
+  "adp_t_wait": "胜出者在 {n} 之后显示。",
+  "adp_t_few": "结果太少,无法判断哪个更好。",
+  "adp_t_same": "没有明显差别:可能是运气。",
+  "adp_t_win": "{name} 效果更好,几乎不可能是运气。",
+  "adp_t_use": "保留这个,停止另一个",
+  "adp_h_guess": "我们的估计:约 {n} 个结果,在 {a} 到 {b} 之间。依据是您自己最近的广告。",
+  "adp_h_none": "还没有估计。首先需要更多您自己的结果。",
+  "adp_h_beyond": "您从未在一天内花这么多,所以估计不太可靠。",
+  "adp_h_check": "我们估计 {n},在 {a} 到 {b} 之间。实际得到:{m}。",
+  "adp_e_room": "您的套餐现在没有空位放更多广告。请先停止一个。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -246,6 +246,20 @@
   "adp_d_go": "Gå vidare",
   "adp_d_drop": "Släng",
   "adp_drafts": "Utkast",
-  "adp_r_day": "Dag"
+  "adp_r_day": "Dag",
+  "adp_t_two": "Testa två annonser",
+  "adp_t_hint": "Var och en får hälften av pengarna och bara orden skiljer.",
+  "adp_e_tdays": "Välj {a} till {b} dagar, inom annonsens egna dagar.",
+  "adp_e_tsame": "Skriv något annat än i den första annonsen.",
+  "adp_t_wait": "Vinnaren visas efter {n}.",
+  "adp_t_few": "För få resultat för att säga vilken som är bättre.",
+  "adp_t_same": "Ingen tydlig skillnad: det kan vara tur.",
+  "adp_t_win": "{name} gick bättre, och det är knappast tur.",
+  "adp_t_use": "Behåll den här och stoppa den andra",
+  "adp_h_guess": "Vår gissning: ungefär {n} resultat, mellan {a} och {b}. Den kommer från dina egna senaste annonser.",
+  "adp_h_none": "Ingen gissning än. Vi behöver först fler av dina egna resultat.",
+  "adp_h_beyond": "Du har aldrig lagt så mycket på en dag, så gissningen är mindre säker.",
+  "adp_h_check": "Vi gissade {n}, mellan {a} och {b}. Så många kom: {m}.",
+  "adp_e_room": "Ditt abonnemang har inte plats för fler annonser nu. Stoppa en först."
  }
 }

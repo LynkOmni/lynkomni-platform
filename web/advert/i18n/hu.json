@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -246,6 +246,20 @@
   "adp_d_go": "Tovább",
   "adp_d_drop": "Eldobás",
   "adp_drafts": "Piszkozatok",
-  "adp_r_day": "Nap"
+  "adp_r_day": "Nap",
+  "adp_t_two": "Két hirdetés kipróbálása",
+  "adp_t_hint": "Mindkettő a pénz felét kapja, és csak a szavak térnek el.",
+  "adp_e_tdays": "Válasszon {a} és {b} nap között, a hirdetés napjain belül.",
+  "adp_e_tsame": "Írjon mást, mint az első hirdetésben.",
+  "adp_t_wait": "A győztes ezután látszik: {n}.",
+  "adp_t_few": "Túl kevés az eredmény ahhoz, hogy kiderüljön, melyik jobb.",
+  "adp_t_same": "Nincs világos különbség: lehet véletlen is.",
+  "adp_t_win": "{name} jobban teljesített, és ez aligha véletlen.",
+  "adp_t_use": "Ezt megtartom, a másikat leállítom",
+  "adp_h_guess": "Becslésünk: körülbelül {n} eredmény, {a} és {b} között. A saját legutóbbi hirdetéseiből számoljuk.",
+  "adp_h_none": "Még nincs becslés. Előbb több saját eredményre van szükség.",
+  "adp_h_beyond": "Egy nap alatt még sosem költött ennyit, ezért a becslés bizonytalanabb.",
+  "adp_h_check": "Becslésünk {n} volt, {a} és {b} között. Valójában ennyi jött: {m}.",
+  "adp_e_room": "A csomagjában most nincs hely több hirdetésnek. Előbb állítson le egyet."
  }
 }

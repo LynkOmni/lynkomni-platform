@@ -6033,7 +6033,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 12, with tests of two adverts"
+   "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
    "id": "ads-forecast-checked",
@@ -6050,7 +6050,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 12, with the forecast"
+   "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
    "id": "ads-refused-fix",

@@ -211,6 +211,22 @@ class AdAutomations:
             for _, c in self.running(shop): c["notes"] = []
             return {"corrected": out, "why": "a platform changed figures it had already given; both the old and the new ones are kept"} if out else None
 
+        def tested(f, shop, pl, now):
+            out = []
+            for t, r in x.tests.items():
+                if x._row(r["org"])["shop"] != shop or r["chosen"]: continue
+                s = x.test_says(t, _day(now))
+                if s["verdict"] != "running" and self._once("test", t): out.append({"test": t, "says": s["verdict"], "a": s["sum"][:2], "b": s["sum"][2:]})
+            return {"drafts": out, "why": "the test is over: a winner is named only when luck alone would hardly show such a difference, and you choose what stays"} if out else None
+
+        def guessed(f, shop, pl, now):
+            out = []
+            for i, c in x.camps.items():
+                if x._row(c["org"])["shop"] != shop or not (c["over"] or c.get("end", _day(now)) < _day(now)): continue
+                g = x.guess_checked(i)
+                if g and self._once("guess", i): out.append({"campaign": i, **g})
+            return {"campaigns": out, "why": "what was guessed beside what came, for the money that was really spent"} if out else None
+
         # ---- watching
         def refused(f, shop, pl, now):
             out = []
@@ -240,7 +256,7 @@ class AdAutomations:
         return {"ads-new-product": new_product, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
-                "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
+                "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
                 "ads-morning-summary": morning, "ads-client-report": report}
 
 

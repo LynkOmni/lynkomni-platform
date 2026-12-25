@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_formats as F, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_formats as F, ad_learn as L, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.control import COMPANY
@@ -14,7 +14,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits = {}, {}, {}, {}, {}
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}
 
     def _log(self, what, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -88,8 +88,58 @@ class AdOutside:
         if bad: return None, bad, {}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
         i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]])
-        if i: self.camps[i]["goal"] = c["goal"]
+        if i:
+            x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
+            x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}, c["end"] - today_ + 1))
         return i, [], left
+
+    def _runs(self, org): return [{"id": i, "days": c["by_day"]} for i, c in self.camps.items() if c["org"] == org]
+    def guess(self, who, money, days, today=None):
+        """What this money could bring, from this business's own last days only; None when they say too little."""
+        return L.guess(L.base(self._runs(self._org(who)), int(time.time()) // 86400 if today is None else today), money, days)
+    def guess_checked(self, i):
+        """The guess beside what came, for the money really spent."""
+        c = self.camps[i]; return L.check(c["known"], {k: x["spent"] for k, x in c["reach"].p.items()}, {k: v.get("results", 0) for k, v in c["seen"].items()}) if c.get("guess") else None
+
+    # ---- a test of two adverts
+    def test(self, who, c, a, b, days, today=None):
+        """Two adverts side by side with half the money each. a and b: {brief, link, inside, groups}; exactly one thing differs. days: how long the
+        test runs, fixed now. Returns (its id, what is wrong); nothing starts unless both can."""
+        org = self._org(who); o = self._row(org); today = int(time.time()) // 86400 if today is None else today
+        arms = [{"link": "", "inside": None, "groups": c["groups"], **x} for x in (a, b)]
+        said = [{"words": x["brief"]["words"].get("text"), "headline": x["brief"]["words"].get("headline"), "files": x["brief"]["files"], "link": x["link"], "places": [g["formats"] for g in x["groups"]], "hours": [g["hours"] for g in x["groups"]], "who": [g["who"] for g in x["groups"]]} for x in arms]
+        bad = [] if len(L.differs(*said)) == 1 else [[-1, "test", "one"]]
+        if not L.T["days"][0] <= days <= min(L.T["days"][1], c["end"] - c["start"] + 1): bad.append([-1, "test", "days"])
+        money = Q.split(c["total"], {0: 1, 1: 1}); bad += [x for x in K.problems({**c, "total": min(money.values())}, today)]
+        for x in arms:
+            ready = self.plan(who, x["brief"])["ready"]
+            if any(ready.get(f, 1) for g in x["groups"] for f in g["formats"]): bad.append([-1, "test", "fit"])
+        n = F.limit(o["plan"], "running")
+        if 0 <= n < 2 + sum(x["org"] == org and not x["over"] for x in self.camps.values()): bad.append([-1, "test", "plan"])
+        if bad: return None, bad
+        ids = []
+        try:
+            for k, x in enumerate(arms): ids.append(self.campaign(who, {**c, "name": f"{c['name']} {'AB'[k]}", "total": money[k], "groups": x["groups"]}, x["brief"], x["link"], inside=x["inside"], today=today)[0])
+        except ValueError:
+            for i in ids: self.stop(who, i)                                            # never half a test
+            raise
+        t = uuid7(); self.tests[t] = {"org": org, "arms": ids, "first": c["start"], "last": c["start"] + days - 1, "part": L.differs(*said)[0], "chosen": ""}
+        for i in ids: self.camps[i]["test"] = t
+        self._log("adtest.started", test=t, part=self.tests[t]["part"], days=days); return t, []
+
+    def test_says(self, t, today=None):
+        """{verdict, rows by platform, sums}: running until its last day is over, whatever the figures look like before."""
+        x = self.tests[t]; today = int(time.time()) // 86400 if today is None else today; a, b = (self.camps[i]["by_day"] for i in x["arms"])
+        rows = L.pairs(a, b, x["first"], min(x["last"], today)); over = today > x["last"] or all(self.camps[i]["over"] for i in x["arms"])
+        return {"verdict": L.verdict(rows, over), "rows": rows, "sum": [sum(r[n] for r in rows.values()) for n in range(4)]}
+
+    def choose(self, who, t, side, today=None):
+        """The person keeps one advert and the other stops everywhere; its unused money is not spent. Nothing chooses by itself."""
+        x = self.tests.get(t)
+        if not x or x["org"] != self._org(who): raise PermissionError("not_yours")
+        if self.test_says(t, today)["verdict"] == "running": return "early"
+        if x["chosen"]: return "done"
+        x["chosen"] = "ab"[side]; self._log("adtest.chosen", test=t, side=x["chosen"]); self.stop(who, x["arms"][1 - side]); return ""
 
     def spot(self, who, words, total, days, lang="en", goal="visits", files=(), country="RW", category="other", media=None, link="", today=None):
         """LynkAds Spot: one advert from one screen. LynkAds picks the places that suit it, LynkOmni's own first; everything can be changed later."""
@@ -204,7 +254,7 @@ class AdOutside:
         x = [sum(r["spent"] for r in c["reach"].p.values()), sum(v.get("results", 0) for v in c["seen"].values())]
         if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
-        m = c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
+        m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m
 

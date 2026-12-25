@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -246,6 +246,20 @@
   "adp_d_go": "Teruskan",
   "adp_d_drop": "Buang",
   "adp_drafts": "Draf",
-  "adp_r_day": "Hari"
+  "adp_r_day": "Hari",
+  "adp_t_two": "Uji dua iklan",
+  "adp_t_hint": "Setiap satu mendapat separuh wang, dan hanya kata-katanya berbeza.",
+  "adp_e_tdays": "Pilih {a} hingga {b} hari, dalam tempoh iklan.",
+  "adp_e_tsame": "Tulis sesuatu yang berbeza daripada iklan pertama.",
+  "adp_t_wait": "Pemenang dipaparkan selepas {n}.",
+  "adp_t_few": "Keputusan terlalu sedikit untuk mengatakan yang mana lebih baik.",
+  "adp_t_same": "Tiada perbezaan jelas: mungkin kebetulan.",
+  "adp_t_win": "{name} lebih baik, dan ini hampir pasti bukan kebetulan.",
+  "adp_t_use": "Simpan yang ini dan hentikan yang lain",
+  "adp_h_guess": "Anggaran kami: sekitar {n} keputusan, antara {a} dan {b}. Ia datang daripada iklan terakhir anda sendiri.",
+  "adp_h_none": "Belum ada anggaran. Kami perlukan lebih banyak keputusan anda sendiri dahulu.",
+  "adp_h_beyond": "Anda tidak pernah berbelanja sebanyak ini dalam sehari, jadi anggaran kurang pasti.",
+  "adp_h_check": "Anggaran kami {n}, antara {a} dan {b}. Hasil sebenarnya: {m}.",
+  "adp_e_room": "Pelan anda tiada ruang untuk iklan lagi sekarang. Hentikan satu dahulu."
  }
 }

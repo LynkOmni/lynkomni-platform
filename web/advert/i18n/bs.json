@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -246,6 +246,20 @@
   "adp_d_go": "Nastavi",
   "adp_d_drop": "Baci",
   "adp_drafts": "Nacrti",
-  "adp_r_day": "Dan"
+  "adp_r_day": "Dan",
+  "adp_t_two": "Isprobajte dva oglasa",
+  "adp_t_hint": "Svaki dobija pola novca, a razlikuju se samo riječi.",
+  "adp_e_tdays": "Odaberite od {a} do {b} dana, u okviru dana oglasa.",
+  "adp_e_tsame": "Napišite nešto drugačije nego u prvom oglasu.",
+  "adp_t_wait": "Pobjednik se prikazuje nakon {n}.",
+  "adp_t_few": "Premalo rezultata da se kaže koji je bolji.",
+  "adp_t_same": "Nema jasne razlike: može biti slučajnost.",
+  "adp_t_win": "{name}: bolji rezultat, i to je teško slučajnost.",
+  "adp_t_use": "Zadrži ovaj i zaustavi drugi",
+  "adp_h_guess": "Naša procjena: oko {n} rezultata, između {a} i {b}. Dolazi iz vaših posljednjih oglasa.",
+  "adp_h_none": "Još nema procjene. Prvo nam treba više vaših rezultata.",
+  "adp_h_beyond": "Nikada niste potrošili toliko u danu, pa je procjena manje sigurna.",
+  "adp_h_check": "Procijenili smo {n}, između {a} i {b}. Stvarno je stiglo: {m}.",
+  "adp_e_room": "Vaš plan sada nema mjesta za još oglasa. Prvo zaustavite jedan."
  }
 }

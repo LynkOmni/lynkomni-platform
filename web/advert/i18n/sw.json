@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -246,6 +246,20 @@
   "adp_d_go": "Endelea",
   "adp_d_drop": "Tupa",
   "adp_drafts": "Rasimu",
-  "adp_r_day": "Siku"
+  "adp_r_day": "Siku",
+  "adp_t_two": "Jaribu matangazo mawili",
+  "adp_t_hint": "Kila moja linapata nusu ya pesa, na maneno tu ndiyo tofauti.",
+  "adp_e_tdays": "Chagua siku {a} hadi {b}, ndani ya siku za tangazo.",
+  "adp_e_tsame": "Andika kitu tofauti na tangazo la kwanza.",
+  "adp_t_wait": "Mshindi ataonekana baada ya {n}.",
+  "adp_t_few": "Matokeo ni machache mno kusema lipi ni bora.",
+  "adp_t_same": "Hakuna tofauti ya wazi: huenda ni bahati.",
+  "adp_t_win": "{name} lilifanya vizuri zaidi, na si rahisi iwe bahati.",
+  "adp_t_use": "Baki na hili na simamisha lingine",
+  "adp_h_guess": "Makadirio yetu: takriban matokeo {n}, kati ya {a} na {b}. Yanatokana na matangazo yako ya mwisho.",
+  "adp_h_none": "Bado hakuna makadirio. Kwanza tunahitaji matokeo yako zaidi.",
+  "adp_h_beyond": "Hujawahi kutumia kiasi hiki kwa siku moja, kwa hiyo makadirio hayana uhakika sana.",
+  "adp_h_check": "Tulikadiria {n}, kati ya {a} na {b}. Yaliyokuja kweli: {m}.",
+  "adp_e_room": "Mpango wako hauna nafasi ya matangazo zaidi sasa. Simamisha moja kwanza."
  }
 }

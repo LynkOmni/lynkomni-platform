@@ -5,7 +5,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_campaign as K, ad_results as T, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -98,12 +98,32 @@ def results():
     return out
 
 
+def learn():
+    r, out = random.Random(12), {"tests": [], "guess": []}
+    def run(ks, rate, a, b):
+        days, now = {}, {}
+        for d in range(a, b):
+            if r.random() < 0.1: continue
+            for k in ks:
+                if r.random() < 0.9: s, n = now.get(k, [0, 0]); c = r.randrange(50, 900); now[k] = [s + c, n + sum(r.random() < rate for _ in range(c // 50))]
+            days[d] = copy.deepcopy(now)
+        return days
+    for _ in range(60):
+        ks = r.sample(["meta", "meta.2", "google", "lynkomni"], r.randrange(1, 5)); q = r.choice([0.05, 0.2, 0.3]); a, b = run(ks, q, 100, 114), run(ks, q * r.choice([1, 1, 1.6, 2.2]), 100, 114)
+        p = L.pairs(a, b, 100, 113); out["tests"].append([a, b, 100, 113, p, L.verdict(p, True), L.verdict(p, False)])
+    for _ in range(60):
+        runs = [{"id": f"c{n}", "days": run(r.sample(["meta", "meta.2", "google", "tiktok"], r.randrange(1, 4)), r.choice([0.05, 0.3]), r.randrange(30, 90), 100)} for n in range(r.randrange(1, 3))]
+        k = L.base(runs, 100); m = {x: r.choice([0, 100, 5000, 30_000, 2_000_000]) for x in r.sample(["meta", "meta.2", "google", "x"], r.randrange(1, 5))}; g = {x: r.randrange(200) for x in m}
+        out["guess"].append([runs, 100, k, m, 7, L.guess(k, m, 7), g, L.check(k, m, g)])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
-    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}
+    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

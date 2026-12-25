@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -246,6 +246,20 @@
   "adp_d_go": "Tiếp tục",
   "adp_d_drop": "Bỏ đi",
   "adp_drafts": "Bản nháp",
-  "adp_r_day": "Ngày"
+  "adp_r_day": "Ngày",
+  "adp_t_two": "Thử hai quảng cáo",
+  "adp_t_hint": "Mỗi quảng cáo nhận một nửa số tiền và chỉ khác nhau ở lời.",
+  "adp_e_tdays": "Chọn từ {a} đến {b} ngày, trong các ngày của quảng cáo.",
+  "adp_e_tsame": "Hãy viết khác với quảng cáo đầu tiên.",
+  "adp_t_wait": "Kết quả thắng sẽ hiện sau ngày {n}.",
+  "adp_t_few": "Quá ít kết quả để biết cái nào tốt hơn.",
+  "adp_t_same": "Không có khác biệt rõ ràng: có thể là ngẫu nhiên.",
+  "adp_t_win": "{name} tốt hơn, và khó có thể là ngẫu nhiên.",
+  "adp_t_use": "Giữ cái này và dừng cái kia",
+  "adp_h_guess": "Ước tính của chúng tôi: khoảng {n} kết quả, từ {a} đến {b}. Dựa trên các quảng cáo gần đây của chính bạn.",
+  "adp_h_none": "Chưa có ước tính. Trước hết cần thêm kết quả của chính bạn.",
+  "adp_h_beyond": "Bạn chưa từng chi nhiều như vậy trong một ngày, nên ước tính kém chắc chắn hơn.",
+  "adp_h_check": "Chúng tôi ước tính {n}, từ {a} đến {b}. Thực tế đạt: {m}.",
+  "adp_e_room": "Gói của bạn hiện không còn chỗ cho quảng cáo khác. Hãy dừng một cái trước."
  }
 }

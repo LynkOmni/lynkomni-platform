@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Iklan Anda",
   "adp_new": "Iklan baru",
@@ -246,6 +246,20 @@
   "adp_d_go": "Teruskan",
   "adp_d_drop": "Buang",
   "adp_drafts": "Draf",
-  "adp_r_day": "Hari"
+  "adp_r_day": "Hari",
+  "adp_t_two": "Uji dua iklan",
+  "adp_t_hint": "Setiap iklan mendapat separuh uang, dan hanya katanya yang berbeda.",
+  "adp_e_tdays": "Pilih {a} sampai {b} hari, dalam masa tayang iklan.",
+  "adp_e_tsame": "Tulis sesuatu yang berbeda dari iklan pertama.",
+  "adp_t_wait": "Pemenang tampil setelah {n}.",
+  "adp_t_few": "Hasilnya terlalu sedikit untuk mengatakan mana yang lebih baik.",
+  "adp_t_same": "Tidak ada perbedaan jelas: bisa jadi kebetulan.",
+  "adp_t_win": "{name} lebih baik, dan ini hampir pasti bukan kebetulan.",
+  "adp_t_use": "Simpan yang ini dan hentikan yang lain",
+  "adp_h_guess": "Perkiraan kami: sekitar {n} hasil, antara {a} dan {b}. Ini berasal dari iklan terakhir Anda sendiri.",
+  "adp_h_none": "Belum ada perkiraan. Kami perlu lebih banyak hasil Anda sendiri dulu.",
+  "adp_h_beyond": "Anda belum pernah mengeluarkan sebanyak ini dalam sehari, jadi perkiraan kurang pasti.",
+  "adp_h_check": "Perkiraan kami {n}, antara {a} dan {b}. Hasil nyatanya: {m}.",
+  "adp_e_room": "Paket Anda sekarang tidak punya tempat untuk iklan lagi. Hentikan satu dulu."
  }
 }

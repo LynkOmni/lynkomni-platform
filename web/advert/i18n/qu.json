@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -246,6 +246,20 @@
   "adp_d_go": "Qatichiy",
   "adp_d_drop": "Wikch'uy",
   "adp_drafts": "Qallariy qillqakuna",
-  "adp_r_day": "P'unchaw"
+  "adp_r_day": "P'unchaw",
+  "adp_t_two": "Iskay willakuyta pruebay",
+  "adp_t_hint": "Sapankanmi qullqip kuskanta chaskin, simikunallam hukniray.",
+  "adp_e_tdays": "{a} manta {b} p'unchawkama akllay, willakuypa p'unchawninkuna ukhupi.",
+  "adp_e_tsame": "Ñawpaq willakuymanta huk nirayta qillqay.",
+  "adp_t_wait": "Atipaqqa {n} qhipamanmi rikhurinqa.",
+  "adp_t_few": "Lluqsiqkunaqa ancha pisin mayqin aswan allin kasqanta ninapaq.",
+  "adp_t_same": "Manam sut'i hukniray kasqan kanchu: yaqapas suertella.",
+  "adp_t_win": "{name} aswan allinmi karqan, manam suertellachu kanman.",
+  "adp_t_use": "Kayta waqaychay, huknintataq sayachiy",
+  "adp_h_guess": "Yuyaykusqayku: yaqa {n} lluqsiqkuna, {a} hinaspa {b} chawpipi. Qampa qhipa willakuyniykikunamantam hamun.",
+  "adp_h_none": "Manaraqmi yuyaykusqa kanchu. Ñawpaqta qampa astawan lluqsiqniykikunatam munayku.",
+  "adp_h_beyond": "Manam hayk'aqpas huk p'unchawpi chaynata gastarqankichu, chaymi yuyaykusqaqa pisi seguro.",
+  "adp_h_check": "{n} ta yuyaykurqayku, {a} hinaspa {b} chawpipi. Chiqaptapuni hamuqkuna: {m}.",
+  "adp_e_room": "Planniykipiqa kunan manam aswan willakuykunapaq kiti kanchu. Ñawpaqta hukninta sayachiy."
  }
 }

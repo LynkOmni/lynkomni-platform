@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -246,6 +246,20 @@
   "adp_d_go": "Weitermachen",
   "adp_d_drop": "Wegwerfen",
   "adp_drafts": "Entwürfe",
-  "adp_r_day": "Tag"
+  "adp_r_day": "Tag",
+  "adp_t_two": "Zwei Anzeigen testen",
+  "adp_t_hint": "Jede bekommt die Hälfte des Geldes, und nur die Worte sind anders.",
+  "adp_e_tdays": "Wählen Sie {a} bis {b} Tage, innerhalb der Tage der Anzeige.",
+  "adp_e_tsame": "Schreiben Sie etwas anderes als in der ersten Anzeige.",
+  "adp_t_wait": "Der Sieger erscheint nach dem {n}.",
+  "adp_t_few": "Zu wenige Ergebnisse, um zu sagen, welche besser ist.",
+  "adp_t_same": "Kein klarer Unterschied: Es könnte Zufall sein.",
+  "adp_t_win": "{name} war besser, und das ist kaum Zufall.",
+  "adp_t_use": "Diese behalten und die andere stoppen",
+  "adp_h_guess": "Unsere Schätzung: etwa {n} Ergebnisse, zwischen {a} und {b}. Sie kommt aus Ihren eigenen letzten Anzeigen.",
+  "adp_h_none": "Noch keine Schätzung. Wir brauchen erst mehr eigene Ergebnisse von Ihnen.",
+  "adp_h_beyond": "So viel haben Sie noch nie an einem Tag ausgegeben, daher ist die Schätzung weniger sicher.",
+  "adp_h_check": "Unsere Schätzung war {n}, zwischen {a} und {b}. Wirklich gekommen: {m}.",
+  "adp_e_room": "Ihr Tarif hat jetzt keinen Platz für weitere Anzeigen. Stoppen Sie zuerst eine."
  }
 }

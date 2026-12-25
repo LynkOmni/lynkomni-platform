@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -246,6 +246,20 @@
   "adp_d_go": "Komeza",
   "adp_d_drop": "Jugunya",
   "adp_drafts": "Imishinga",
-  "adp_r_day": "Umunsi"
+  "adp_r_day": "Umunsi",
+  "adp_t_two": "Gerageza amatangazo abiri",
+  "adp_t_hint": "Buri rimwe rihabwa kimwe cya kabiri cy'amafaranga, kandi amagambo ni yo yonyine atandukanye.",
+  "adp_e_tdays": "Hitamo iminsi {a} kugeza {b}, mu minsi y'itangazo.",
+  "adp_e_tsame": "Andika ikindi gitandukanye n'itangazo rya mbere.",
+  "adp_t_wait": "Iryatsinze rizagaragara nyuma ya {n}.",
+  "adp_t_few": "Ibyavuyemo ni bike cyane ku buryo utamenya iryiza kurusha irindi.",
+  "adp_t_same": "Nta tandukaniro rigaragara: bishobora kuba amahirwe.",
+  "adp_t_win": "{name} ryagenze neza kurushaho, kandi biragoye ko byaba amahirwe.",
+  "adp_t_use": "Gumana iri uhagarike irindi",
+  "adp_h_guess": "Igereranya ryacu: hafi ibizavamo {n}, hagati ya {a} na {b}. Rituruka ku matangazo yawe aheruka.",
+  "adp_h_none": "Nta gereranya riraboneka. Tubanza gukenera ibindi byavuye mu matangazo yawe.",
+  "adp_h_beyond": "Ntiwigeze ukoresha amafaranga angana atya ku munsi umwe, bityo igereranya ntiryizewe cyane.",
+  "adp_h_check": "Twari twagereranyije {n}, hagati ya {a} na {b}. Ibyaje by'ukuri: {m}.",
+  "adp_e_room": "Ifatabuguzi ryawe nta mwanya rifite w'andi matangazo ubu. Banza uhagarike rimwe."
  }
 }

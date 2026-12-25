@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Jouw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -246,6 +246,20 @@
   "adp_d_go": "Verdergaan",
   "adp_d_drop": "Weggooien",
   "adp_drafts": "Concepten",
-  "adp_r_day": "Dag"
+  "adp_r_day": "Dag",
+  "adp_t_two": "Twee advertenties testen",
+  "adp_t_hint": "Elk krijgt de helft van het geld en alleen de woorden verschillen.",
+  "adp_e_tdays": "Kies {a} tot {b} dagen, binnen de dagen van de advertentie.",
+  "adp_e_tsame": "Schrijf iets anders dan in de eerste advertentie.",
+  "adp_t_wait": "De winnaar verschijnt na {n}.",
+  "adp_t_few": "Te weinig resultaten om te zeggen welke beter is.",
+  "adp_t_same": "Geen duidelijk verschil: het kan geluk zijn.",
+  "adp_t_win": "{name} deed het beter, en dat is nauwelijks geluk.",
+  "adp_t_use": "Deze houden en de andere stoppen",
+  "adp_h_guess": "Onze schatting: ongeveer {n} resultaten, tussen {a} en {b}. Die komt uit uw eigen laatste advertenties.",
+  "adp_h_none": "Nog geen schatting. We hebben eerst meer eigen resultaten van u nodig.",
+  "adp_h_beyond": "U gaf nog nooit zoveel uit op één dag, dus de schatting is minder zeker.",
+  "adp_h_check": "We schatten {n}, tussen {a} en {b}. Echt gekomen: {m}.",
+  "adp_e_room": "Uw abonnement heeft nu geen plaats voor meer advertenties. Stop er eerst een."
  }
 }

@@ -10,10 +10,10 @@ import type { AdpHost, AdpLook } from "../src/adpagesview.js";
 const AT = 29_900_000, T = (k: string, v?: Record<string, string | number>): string => (v && Object.keys(v).length ? `${k}(${Object.values(v).join(",")})` : k), E = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const money = (c: number): string => `$${(c / 100).toFixed(2)}`;
 const L: AdpLook = { t: T, esc: E, icon: () => "", lang: "en", locale: "en", btn: { primary: "p", secondary: "s" }, money, day: (d) => `d${d}`, country: (c) => c, language: "English" };
-const make = (): { p: ReturnType<typeof sampleAdverts>; log: string[]; act: (a: string) => boolean; net: { on: boolean } } => {
+const make = (tests = false): { p: ReturnType<typeof sampleAdverts>; log: string[]; act: (a: string) => boolean; net: { on: boolean } } => {
   const log: string[] = [], net = { on: true }, c = { index: 100, blocked: [], allowed: [], on: true };
   const h: AdpHost = { me: "una", org: "acme", at: () => AT, online: () => net.on, home: () => "RW", sample: true, countries: () => ({ RW: c, KE: { ...c, index: 50 }, FR: { ...c, on: false } }), later: (fn: () => void) => fn(), log: (t) => { log.push(t); } };
-  const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); return { p, log, net, act: (a) => p.act(a, T, money, "en") };
+  const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); if (!tests && p.outside) { p.outside.tests = []; p.outside.camps = p.outside.camps.filter((c) => !c.id.startsWith("test")); } return { p, log, net, act: (a) => p.act(a, T, money, "en") };
 };
 test("an amount is read as typed, in any script's digits, and nothing else is", () => {
   assert.deepEqual(["5", "5.5", "5,50", " $12.05 ", "٥٫٢٥", "५०", "5.555", "", "-3", "1e3"].map(adpCents), [500, 550, 550, 1205, 525, 5000, -1, -1, -1, -1]);
@@ -117,4 +117,16 @@ test("one result page: platforms, campaigns and days add up to the same, and the
   const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:results"); act("adp:o_span:14"); const h = p.html(L), d = (p.outside as any).doc; assert.match(h, /\$197\.90/);          // 84.50 + 51.20 + 49.80 + 12.40, all of it in 14 days
   const sum = (n: number, col: number): number => d.sections[n].table.rows.reduce((s: number, r: any) => s + (typeof r[col] === "string" ? Number(r[col].replace(/\D/g, "")) : r[col].minor), 0);
   assert.deepEqual([sum(0, 1), sum(2, 1), sum(3, 1)], [19_790, 19_790, 19_790]); assert.deepEqual([sum(0, 2), sum(2, 2), sum(3, 2)], [115, 115, 115]); assert.equal(d.sections[3].table.rows.length, 14); assert.match(toCsv(d), /adp_r_by_day/);
+});
+test("a test of two adverts: named only when it is over and hardly luck, and a person chooses", () => {
+  const { p, act, log } = make(true); act("adp:tab:out"); const o = p.outside!; assert.match(p.html(L), /adp_t_win\(Bread B\)/);          // 21 against 48 for about the same money: 34.5 expected, 13 x 13 = 169 over 3.8415 x 17.2 = 66
+  act("adp:o_use:s.1"); assert.ok(o.camps.find((c) => c.id === "test0")!.reach.stopping); assert.ok(!o.camps.find((c) => c.id === "test1")!.reach.stopping); assert.doesNotMatch(p.html(L), /o_use/); assert.ok(log.includes("adtest.chosen"));
+  act("adp:o_open:test0"); assert.match(p.html(L), /adp_h_check\(30/);                                                                 // $30.10 at 200 results for $200: 30.1
+});
+test("starting a test: the same advert twice, too few days or no room is refused, and both get half", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, was = o.camps.length; act("adp:o_new"); p.input("adp:o_name", "Rolls"); p.input("adp:o_text", "Warm rolls"); p.input("adp:o_total", "50.01"); assert.match(p.html(L), /adp_h_guess/);
+  act("adp:o_test"); p.input("adp:o_other", "Warm rolls "); act("adp:o_send"); assert.deepEqual(o.wrong.map((w) => w.text), ["adp_e_tsame", "adp_e_tdays(7,7)"]);          // the advert runs 7 days, and 14 were asked
+  p.input("adp:o_other", "Rolls, still warm"); p.input("adp:o_tdays", "7"); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.camps.length, was + 2);
+  assert.deepEqual(o.camps.slice(0, 2).map((c) => [c.name, c.text, c.reach.total]), [["Rolls A", "Warm rolls", 2_501], ["Rolls B", "Rolls, still warm", 2_500]]); assert.match(p.html(L), /adp_t_wait/); act(`adp:o_use:${o.tests[0]!.id}.0`); assert.ok(!o.camps[1]!.reach.stopping);
+  (o as any).h.plan = "free"; act("adp:o_new"); p.input("adp:o_name", "More"); p.input("adp:o_text", "More"); act("adp:o_send"); assert.equal(o.msg!.text, "adp_e_room"); assert.equal(o.camps.length, was + 2);
 });

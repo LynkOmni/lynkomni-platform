@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "55bfebb6ab1571f83e1cb76cba2eb1990248d6b88f6f6d88b3b64db725a62258",
+ "source_sha256": "4f8d38b3ed73a62d23d4268f8f1c363933cb37e033659fa1b7935203ddabfdc7",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -246,6 +246,20 @@
   "adp_d_go": "Qhubeka",
   "adp_d_drop": "Lahla",
   "adp_drafts": "Okusalungiswa",
-  "adp_r_day": "Usuku"
+  "adp_r_day": "Usuku",
+  "adp_t_two": "Hlola izikhangiso ezimbili",
+  "adp_t_hint": "Ngasinye sithola uhhafu wemali, futhi kuhluke amagama kuphela.",
+  "adp_e_tdays": "Khetha izinsuku ezingu-{a} kuya ku-{b}, phakathi kwezinsuku zesikhangiso.",
+  "adp_e_tsame": "Bhala okuhlukile kwesikhangiso sokuqala.",
+  "adp_t_wait": "Esinqobile sizovela ngemva kuka-{n}.",
+  "adp_t_few": "Imiphumela mincane kakhulu ukuthi kungashiwo ukuthi yisiphi esingcono.",
+  "adp_t_same": "Awukho umehluko ocacile: kungaba yinhlanhla.",
+  "adp_t_win": "U-{name} wenze kangcono, futhi kunzima ukuthi kube yinhlanhla.",
+  "adp_t_use": "Gcina lesi umise esinye",
+  "adp_h_guess": "Isilinganiso sethu: cishe imiphumela engu-{n}, phakathi kuka-{a} no-{b}. Sivela ezikhangisweni zakho zakamuva.",
+  "adp_h_none": "Asikabi khona isilinganiso. Okokuqala sidinga eminye imiphumela yakho.",
+  "adp_h_beyond": "Awukaze usebenzise imali engaka ngosuku olulodwa, ngakho isilinganiso asiqinisekile kangako.",
+  "adp_h_check": "Besilinganisele ku-{n}, phakathi kuka-{a} no-{b}. Okufike ngempela: {m}.",
+  "adp_e_room": "Uhlelo lwakho alunayo indawo yezinye izikhangiso manje. Misa esisodwa kuqala."
  }
 }
