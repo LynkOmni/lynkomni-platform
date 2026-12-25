@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-g7UlP1qo/h9AvojBZIyp46ZezdzzkhfclAcr+vFat2k=' 'sha256-6UVWQlMjPK5icH4Qy9irpGxTHcP+hLpsEk8sO8FQCMU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-g7UlP1qo/h9AvojBZIyp46ZezdzzkhfclAcr+vFat2k=' 'sha256-1+LZIXXAgAUQOY2G0alaWDu8nsv7YnrUUqm8eCQXcdY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1555,6 +1555,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .rn-steps li.now i { border-color: var(--brand-ink); border-inline-end-color: transparent; animation: rn-turn 1s linear infinite; }
 .rn-steps li.done i { background: var(--status-success-bg); border-color: var(--status-success-border); color: var(--status-success-text); }
 @keyframes rn-turn { to { transform: rotate(360deg); } }
+/* A phone keeps room for the name: its settings are on the page with the chats. */
+@container rn (max-width: 879.98px) { .rn-only-wide { display: none !important; } }
 @container rn (min-width: 880px) {
   .rn-side { display: flex; flex-direction: column; gap: 14px; inline-size: 288px; padding: 16px 12px; border-inline-end: 1px solid var(--border-subtle); background: var(--bg-surface); overflow-y: auto; }
   .rn-only-small { display: none !important; }
@@ -16399,8 +16401,8 @@ class RianView {
     html() {
         const t = this.h.t, s = this.screen, wide = this.sideHtml();
         return `<div class="rn"><header class="rn-head">${s === "chat" ? this.h.picture("header") : this.iconB("go:chat", "ui-arrow-left", "rn_back")}<div class="rn-name"><strong>${esc(s === "chat" ? "LynkAssist" : t(s === "history" ? "rn_open_history" : s === "use" ? "rn_open_use" : s === "controls" ? "rn_controls" : "rn_crux"))}</strong>${s === "chat" ? `<span>${esc(t("ch_id_not_person"))}</span>` : ""}</div>
-      ${s === "chat" ? this.iconB("go:history", "ui-clock", "rn_open_history", "rn-only-small") + this.iconB("new", "ui-plus", "rn_new", "rn-only-small") + this.iconB("go:use", "ui-settings", "rn_open_use") : ""}</header>
-      <div class="rn-main"><aside class="rn-side" aria-label="${esc(t("rn_open_history"))}">${wide}</aside>${s === "chat" ? this.talkHtml() : `<div class="rn-page"><div class="rn-in">${s === "history" ? wide : s === "use" ? this.useHtml() : s === "controls" ? this.controlsHtml() : this.cruxHtml()}</div></div>`}</div></div>`;
+      ${s === "chat" ? this.iconB("go:history", "ui-clock", "rn_open_history", "rn-only-small") + this.iconB("new", "ui-plus", "rn_new", "rn-only-small") + this.iconB("go:use", "ui-settings", "rn_open_use", "rn-only-wide") : ""}</header>
+      <div class="rn-main"><aside class="rn-side" aria-label="${esc(t("rn_open_history"))}">${wide}</aside>${s === "chat" ? this.talkHtml() : `<div class="rn-page"><div class="rn-in">${s === "history" ? wide + this.b("go:use", "rn_open_use", { icon: "ui-settings" }) : s === "use" ? this.useHtml() : s === "controls" ? this.controlsHtml() : this.cruxHtml()}</div></div>`}</div></div>`;
     }
     sideHtml() {
         const t = this.h.t, all = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day()), found = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day(), this.search), id = this.screen === "history" ? "rn-search" : "rn-search-side";
