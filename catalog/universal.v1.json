@@ -290,7 +290,7 @@
   },
   {
    "id": "real_names",
-   "what": "Every person signs up with their legal name (a business its registered name), kept only in the PII vault and never in an event, search, public page, list, export to others, API, webhook or advert, and is shown to everyone else by the display name they chose with the @username; the legal name passes only through the gate for a use listed in catalog/ways-in.v1.json legal_name_uses, after the person is told, and every pass is listed in Where your legal name went (owner, 2026-12-01, blueprint 103)",
+   "what": "Every person signs up with their legal name (a business its registered name), kept only in the PII vault and never in an event, search, public page, list, export to others, API, webhook or ad, and is shown to everyone else by the display name they chose with the @username; the legal name passes only through the gate for a use listed in catalog/ways-in.v1.json legal_name_uses, after the person is told, and every pass is listed in Where your legal name went (owner, 2026-12-01, blueprint 103)",
    "enforced_by": "tests/test_real_names.py"
   },
   {

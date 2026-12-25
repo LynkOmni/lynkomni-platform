@@ -173,10 +173,10 @@
   },
   {
    "@type": "Question",
-   "name": "Why do I see adverts?",
+   "name": "Why do I see ads?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Adverts help pay for the free plan. Paid plans have none."
+    "text": "Ads help pay for the free plan. Paid plans have none."
    }
   },
   {
@@ -237,15 +237,15 @@
   },
   {
    "@type": "Question",
-   "name": "How do I report an advert?",
+   "name": "How do I report an ad?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Choose Report this ad under the advert and say why."
+    "text": "Choose Report this ad under the ad and say why."
    }
   },
   {
    "@type": "Question",
-   "name": "Why was my advert stopped?",
+   "name": "Why was my ad stopped?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "A person found that it broke a rule. We tell you which one and why."

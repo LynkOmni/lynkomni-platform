@@ -445,7 +445,7 @@
      "sections": [
       "12"
      ],
-     "part": "Partner Hub connectors for the new channels, social pages, listings, call partner, lenders and warehouses. The advertiser portal, advert review and advertiser invoices (67.14). The disputes desk and risk signals on the staff side (67.8)",
+     "part": "Partner Hub connectors for the new channels, social pages, listings, call partner, lenders and warehouses. The advertiser portal, ad review and advertiser invoices (67.14). The disputes desk and risk signals on the staff side (67.8)",
      "done": {}
     },
     {
@@ -616,7 +616,7 @@
      "sections": [
       "6"
      ],
-     "part": "Help and LynkAssist answers in 38 languages; safety reports for job and property adverts; the human-review request path",
+     "part": "Help and LynkAssist answers in 38 languages; safety reports for job and property ads; the human-review request path",
      "done": {}
     },
     {
@@ -679,7 +679,7 @@
      "sections": [
       "12"
      ],
-     "part": "Partner Hub entries; employer, recruiter, school and landlord verification; advert screening and takedowns; the bias-review files; public job-centre onboarding",
+     "part": "Partner Hub entries; employer, recruiter, school and landlord verification; ad screening and takedowns; the bias-review files; public job-centre onboarding",
      "done": {}
     },
     {
@@ -951,7 +951,7 @@
      },
      "progress": {
       "4": [
-       "v0.55.0: 21 new tracker kinds registered with their build sections (bill to pay, expense claim, message delivery, signature request, approval, document request, verification, plan change, vote, dispute, held payment, pre-order, return, card request, journey, advert review, deposit return, report card, app review, purchase order, stock transfer), named in 38 languages; kinds whose identifier is chosen in their own section wait for it",
+       "v0.55.0: 21 new tracker kinds registered with their build sections (bill to pay, expense claim, message delivery, signature request, approval, document request, verification, plan change, vote, dispute, held payment, pre-order, return, card request, journey, ad review, deposit return, report card, app review, purchase order, stock transfer), named in 38 languages; kinds whose identifier is chosen in their own section wait for it",
        "v0.83.0: the trackers planned for section 4 (bills to pay, expense claims, message delivery) and services that keep their own state feeding the tracker (from_service_events), which also fixes the invoice tracker"
       ]
      }
@@ -1009,7 +1009,7 @@
       "9B",
       "10"
      ],
-     "part": "Booking and journey; application, advert review and freelance milestone; top-up and bill payment; admission, fees, report cards, rental application, lease, deposit return; exchange and transfer",
+     "part": "Booking and journey; application, ad review and freelance milestone; top-up and bill payment; admission, fees, report cards, rental application, lease, deposit return; exchange and transfer",
      "done": {}
     },
     {
@@ -1640,7 +1640,7 @@
      "sections": [
       "12"
      ],
-     "part": "The advertiser portal, the advert review screen and advertiser invoices (with 67.17); the invalid-traffic desk; pacing, budget and earnings automations in the register; ad events in the next contract version; ad totals in the Control Center; agencies and verification partners through the Partner Hub; the ad streams in the revenue model as assumptions",
+     "part": "The advertiser portal, the ad review screen and advertiser invoices (with 67.17); the invalid-traffic desk; pacing, budget and earnings automations in the register; ad events in the next contract version; ad totals in the Control Center; agencies and verification partners through the Partner Hub; the ad streams in the revenue model as assumptions",
      "done": {}
     },
     {

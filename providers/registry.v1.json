@@ -2435,7 +2435,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "SIX SERVICES UPDATE 69.6: LynkProperty adverts on other sites.",
+   "notes": "SIX SERVICES UPDATE 69.6: LynkProperty ads on other sites.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -4642,27 +4642,27 @@
    "name": "The lawyer clears the LynkAds names",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkAds and its parts Manager, Campaign, Spot, Studio, Earn, Social, Search, Video, Direct, Network and Insights.",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or ad until the lawyer clears LynkAds and its parts Manager, Campaign, Spot, Studio, Earn, Social, Search, Video, Direct, Network and Insights.",
    "placeholders": [],
    "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
-   "blocks_note": "LynkAds' product mark, picture, billing family, product page, domain and adverts"
+   "blocks_note": "LynkAds' product mark, picture, billing family, product page, domain and ads"
   },
   {
    "id": "lynkquery_name_clearance",
    "name": "The lawyer clears the name LynkQuery",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkQuery.",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or ad until the lawyer clears LynkQuery.",
    "placeholders": [],
    "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
-   "blocks_note": "LynkQuery's product mark, picture, billing family, product page, domain and adverts"
+   "blocks_note": "LynkQuery's product mark, picture, billing family, product page, domain and ads"
   },
   {
    "id": "lynkrian_name_clearance",
    "name": "The lawyer clears the LynkRian names",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkRian, LynkRian Zap, Flex, Volt and Crux, and every model licence.",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or ad until the lawyer clears LynkRian, LynkRian Zap, Flex, Volt and Crux, and every model licence.",
    "placeholders": [],
    "done_when": "The lawyer's written yes is kept; then the name joins catalog/names.v1.json, its page /assistant/lynkrian is built and LynkAssist may say Powered by LynkRian.",
    "blocks_note": "LynkRian's name on any screen, its page and its mark"
@@ -4672,10 +4672,10 @@
    "name": "The lawyer clears the LynkMedix names",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's locked rule (24 December 2026): no logo, domain or advert until the lawyer clears the names LynkMedix Care, Cover, Supply, Bundle, Sponsor, Enterprise and Study, and Works with LynkMedix.",
+   "why_not_now": "The owner's locked rule (24 December 2026): no logo, domain or ad until the lawyer clears the names LynkMedix Care, Cover, Supply, Bundle, Sponsor, Enterprise and Study, and Works with LynkMedix.",
    "placeholders": [],
    "done_when": "The lawyer's written yes for each name is kept; then the product mark and picture are made, the billing families join the registers and the product page may be built.",
-   "blocks_note": "LynkMedix's product mark, picture, billing families, product page, domain and adverts"
+   "blocks_note": "LynkMedix's product mark, picture, billing families, product page, domain and ads"
   },
   {
    "id": "medix_first_patient",

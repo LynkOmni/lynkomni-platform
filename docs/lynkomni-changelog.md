@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.448.0 (2026-12-25)
+Ads, never adverts.
+- Every screen, message and register now says ad or ads, as in LynkAds. A test refuses the old word from now on.
+
 ## v0.447.0 (2026-12-25)
 One map everywhere: the rule and its list.
 - Every map in every service must be the full LynkMap with its five colours and the settings that fit the service. The list names 26 services linked to LynkMap and 6 more to link, each with its session and section.

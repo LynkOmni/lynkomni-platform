@@ -133,8 +133,8 @@
    ],
    [
     "ads_why",
-    "Why do I see adverts?",
-    "Adverts help pay for the free plan. Paid plans have none."
+    "Why do I see ads?",
+    "Ads help pay for the free plan. Paid plans have none."
    ],
    [
     "location_private",
@@ -173,12 +173,12 @@
    ],
    [
     "ad_report",
-    "How do I report an advert?",
-    "Choose Report this ad under the advert and say why."
+    "How do I report an ad?",
+    "Choose Report this ad under the ad and say why."
    ],
    [
     "ad_stopped",
-    "Why was my advert stopped?",
+    "Why was my ad stopped?",
     "A person found that it broke a rule. We tell you which one and why."
    ]
   ]
