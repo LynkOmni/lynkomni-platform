@@ -98,16 +98,6 @@ export class Trail {
   }
   get here(): Entry { return this.entries[this.index]!; }
   canBack(): boolean { return this.popups.length > 0 || this.index > 0 || (this.outside && this.parent !== null); }
-  /** The address Back goes to, so the arrow can name it; null while a pop-up is open or nothing is behind. */
-  backTo(): string | null { return this.popups.length ? null : this.index > 0 ? this.entries[this.index - 1]!.address : this.outside ? this.parent : null; }
-  /** Opened from a link, an email, a notification, a QR code or a search result: the places above are built behind the page. */
-  arrive(behind: readonly string[]): Result {
-    const here = this.here;
-    for (const a of behind) { const names = addressProblems(this.R, a); if (names.length) return { did: "refused", why: "secret_in_address", names }; }
-    this.entries = [...behind.filter((a) => a !== here.address).map((address) => ({ address, kind: "page", flow: null, state: {} })), here];
-    this.index = this.entries.length - 1; this.popups = []; this.outside = false; this.parent = null;
-    return { did: "arrived", behind: this.entries.slice(0, -1).map((e) => e.address) };
-  }
   canForward(): boolean { return this.popups.length === 0 && this.index < this.entries.length - 1; }
   recent(): string[] { return this.shared && !this.R.recent.shared_devices ? [] : [...this.recentList]; }
   snapshot() { return { index: this.index, addresses: this.entries.map((e) => e.address), popups: [...this.popups], recent: this.recent() }; }
@@ -192,27 +182,6 @@ export class Trail {
     if (this.R.recent.cleared_on.includes(reason) || this.shared) this.recentList = [];
     return { did: "cleared", to: landing };
   }
-}
-
-export interface Step { op: string; [k: string]: unknown }
-/** Run a scripted case of the shared vectors. */
-export function runScript(R: HistoryRules, script: { start: Start; steps: Step[] }) {
-  const h = new Trail(R, script.start);
-  return script.steps.map((s) => {
-    let r: Result;
-    switch (s.op) {
-      case "move": r = h.move(s.kind as string, s.address as string, s.state as ViewState | undefined, s.flow as string | undefined); break;
-      case "save": r = { did: "saved", kept: h.saveState(s.state as ViewState) }; break;
-      case "popup": r = h.openPopup(s.name as string); break;
-      case "back": r = h.back((s.screen as string) ?? null, (s.dirty as boolean) ?? false, (s.confirmed as boolean) ?? false); break;
-      case "forward": r = h.forward(); break;
-      case "complete": r = h.complete(s.flow as string, s.address as string); break;
-      case "arrive": r = h.arrive(s.behind as string[]); break;
-      case "clear": r = h.clear(s.reason as string, s.landing as string); break;
-      default: throw new Error(s.op);
-    }
-    return { result: r, ...h.snapshot(), can_back: h.canBack(), can_forward: h.canForward(), back_to: h.backTo() };
-  });
 }
 
 // ---- On the browser's own history ------------------------------------------------------------------------------
@@ -317,16 +286,6 @@ export class BrowserTrail {
     const land = () => this.win.history.replaceState(this.mark(), "", address);
     if (steps > 0) { this.pending = land; this.quiet += 1; this.win.history.go(-steps); } else if (steps === 0) land();
     else this.win.history.pushState(this.mark(), "", address);
-    return r;
-  }
-
-  /** The path behind a page opened from outside, in the browser's history too: the start page first, this page last. */
-  arrive(behind: readonly string[]): Result {
-    const r = this.trail.arrive(behind), last = this.trail.index;
-    if (r.did !== "arrived") return r;
-    this.gen += 1;
-    this.trail.entries.forEach((e, i) => { this.trail.index = i; if (i) this.win.history.pushState(this.mark(), "", e.address); else this.win.history.replaceState(this.mark(), "", e.address); });
-    this.trail.index = last;
     return r;
   }
 
@@ -451,12 +410,12 @@ export interface ScreenHost<T> {
  *  and Back or Forward put the earlier copy of the state back. */
 export class ScreenTrail<T> {
   readonly nav: BrowserTrail;
-  private copies = new Map<string, T>();
+  readonly copies = new Map<string, T>();
   private restoring = false;
   private lastPopup: string | null = null;
   /** Nothing real is behind yet (the trail began, or was cleared, on a lock or splash that is not a page): the first place
    *  seen becomes the start, so Back never brings the lock screen back. */
-  private blank: boolean;
+  blank: boolean;
 
   readonly guard: LeaveGuard | null;
   constructor(readonly R: HistoryRules, readonly host: ScreenHost<T>, opts: { win?: WindowLike; device?: Device; keys?: boolean; guard?: LeaveGuard } = {}) {
@@ -529,27 +488,8 @@ export class ScreenTrail<T> {
     this.lastView = {};
   }
   /** A flow ends when the person lands on its result (a receipt, a done page, home), not when they step back out of it. */
-  private isEnd(address: string): boolean { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
+  isEnd(address: string): boolean { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
 
-  /** Where Back will go from the place being drawn, for the arrow that names it. Asked while drawing, before seen(): a place not
-   *  yet in the trail has the current one behind it, and a finished flow has what came before the flow. */
-  backTo(address = this.host.address()): string | null {
-    const t = this.nav.trail;
-    if (this.blank || !address) return null;
-    if (address === t.here.address) return t.backTo();
-    const flow = t.here.flow, ends = flow !== null && (this.host.flowOf?.(address) ?? null) !== flow && this.R.done_replaces.includes(flow) && this.isEnd(address);
-    return ends ? (t.entries[t.flowStart(flow) - 1]?.address ?? null) : t.here.address;
-  }
-  /** The kept copy of a place, so its name can be read from it. */
-  copyOf(address: string): T | undefined { return this.copies.get(address); }
-  /** Opened from a link, an email, a notification, a QR code or a search result: each place above this one, the start first. */
-  arrive(behind: readonly { address: string; copy: T }[]): Result {
-    const a = this.host.address() || "/"; this.copies.set(a, this.host.snapshot());
-    if (a !== this.nav.trail.here.address) this.nav.clear("next_pin", a);   // a fresh start on this page
-    for (const b of behind) this.copies.set(b.address, structuredClone(b.copy));
-    this.blank = false; this.lastView = {}; this.lastPopup = this.host.popup?.() ?? null;
-    return this.nav.arrive(behind.map((b) => b.address));
-  }
   back(): void { this.nav.back(); }
   forward(): void { this.nav.forward(); }
   canBack(): boolean { return this.nav.trail.canBack(); }

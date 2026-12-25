@@ -47,7 +47,7 @@ import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../.
 import { idcn } from "../../../ts/src/attendance.js";
 import { ticketCard } from "../../../ts/src/peopleparts.js";
 import type { MyAddresses } from "../../../ts/src/myaddresses.js";
-import { wayBackHtml, wayRecentHtml } from "../../../ts/src/wayback.js";
+import { wayArrive, wayBackHtml, wayBackTo, wayRecentHtml } from "../../../ts/src/wayback.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
 import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
@@ -364,12 +364,12 @@ const wayLook = () => ({ t: (k: string) => t(k), name: placeName });
 function arrived(page: Page): void {
   S.overlay = null; S.screen = page; draw();
   const behind = trail("account.lynkomni.com", screenPath()).slice(0, -1).map((address) => ({ address, copy: { ...Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])), screen: PAGES.find((x) => pagePath(x) === address) ?? "overview" } as Place }));
-  TRAIL?.arrive(behind); draw();
+  if (TRAIL) wayArrive(TRAIL, behind); draw();
 }
 function crumbs(): string {
   if (!signedIn()) return "";
   if (S.screen === "messages" && S.pcThread) return "";   // an open chat has its own way back to all chats
-  if (S.size === "phone") { const back = wayBackHtml(wayLook(), TRAIL?.backTo() ?? null); if (back) return back; }   // no browser bar here: the arrow says where it goes
+  if (S.size === "phone") { const back = wayBackHtml(wayLook(), wayBackTo(TRAIL)); if (back) return back; }   // no browser bar here: the arrow says where it goes
   let steps: string[] = []; try { steps = trail("account.lynkomni.com", screenPath()); } catch { return ""; }
   const label = (p: string) => (p === "/" ? t("page_overview") : t(`page_${PAGES.find((x) => pagePath(x) === p) ?? "overview"}`));
   const sibs = siblings("account.lynkomni.com", screenPath()).filter((p) => PAGES.some((x) => pagePath(x) === p)).map((p) => ({ path: p, label: label(p) }));

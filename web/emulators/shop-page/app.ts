@@ -32,7 +32,7 @@ import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
 import { ownLookVars } from "../../../ts/src/ownlook.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { wayBackHtml } from "../../../ts/src/wayback.js";
+import { wayArrive, wayBackHtml, wayBackTo } from "../../../ts/src/wayback.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
@@ -209,13 +209,13 @@ function body(): string {
 const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
 function page(): string {
   return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`shop.lynkomni.com${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
-    ${P.step ? "" : wayBackHtml({ t, name: placeName }, TRAIL?.backTo() ?? null)}<div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
+    ${P.step ? "" : wayBackHtml({ t, name: placeName }, wayBackTo(TRAIL))}<div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
 }
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
 type Copy = { M: MkState; P: typeof P };
 const GUARD = new LeaveGuard(HISTORY_RULES, () => $("#screen"), (k) => t(k));
 /** What the Back arrow names: the place kept for that address (a payment step or a check has none of its own). */
-const placeName = (a: string): string => { const c = TRAIL?.copyOf(a); return !c || c.P.step ? "" : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
+const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
 /** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
 const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
@@ -343,7 +343,7 @@ function load(k: Sample): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); draw(); if (k === "list_opened") { TRAIL?.arrive(mkAbove(M.place, world()).map((place) => ({ address: mkAddress(place, world()), copy: structuredClone({ M: { ...M, place }, P }) }))); draw(); } });   // opened from a link: the path is built behind it
+  stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); draw(); if (k === "list_opened") { if (TRAIL) wayArrive(TRAIL, mkAbove(M.place, world()).map((place) => ({ address: mkAddress(place, world()), copy: structuredClone({ M: { ...M, place }, P }) }))); draw(); } });   // opened from a link: the path is built behind it
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
