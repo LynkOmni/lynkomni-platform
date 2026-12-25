@@ -140,6 +140,20 @@
    "retranslated": 124,
    "texts": 106
   },
+  "checkout": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "3af027123c3358fc825d30f8acb8fe96402fd9a91db5915778b23c20caf29f09",
+   "retranslated": 15,
+   "texts": 162
+  },
   "counter-tablet": {
    "checks": [
     "counts",
@@ -209,6 +223,20 @@
    "fingerprint": "dd03db3441a1991faef500019f05169b8e3a45c16efc1cf7eae431f3b3730b3d",
    "retranslated": 0,
    "texts": 68
+  },
+  "ideas": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "dd70fdb16a6858bc67fe0e94aaebcefcfb7539d94ee09fefdc0f439d9051eea9",
+   "retranslated": 1,
+   "texts": 83
   },
   "kitchen-screen": {
    "checks": [
@@ -532,6 +560,20 @@
    "retranslated": 1,
    "texts": 23
   },
+  "safety-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "f327c9e20e4306aecff5700f428af785681c454e36279b7a38a2e6fffd72d26e",
+   "retranslated": 2,
+   "texts": 94
+  },
   "shared": {
    "checks": [
     "counts",
@@ -545,6 +587,20 @@
    "fingerprint": "e5db84ef7126c602508a1a9eb27e8d6c158607af6f5255c948ffc0ffbe629d47",
    "retranslated": 1,
    "texts": 151
+  },
+  "shell": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "086deecf5718024128845cb895dd721d119cdbf80332d1fcc4af33a8631cc09e",
+   "retranslated": 2,
+   "texts": 1571
   },
   "status-page": {
    "checks": [
@@ -671,6 +727,20 @@
    "fingerprint": "a4856214e02edf7383ebf42a58d5d3b08182a731ccbc9997569c1f167afc60f0",
    "retranslated": 3,
    "texts": 323
+  },
+  "work": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "fec6dc0c85e90fb13111843ea00a7c4c5ca4d6e4c136f78caebea1946140a667",
+   "retranslated": 2,
+   "texts": 1485
   }
  },
  "voice": "vous (polite form)"
