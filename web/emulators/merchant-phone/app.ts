@@ -1682,6 +1682,8 @@ function workHub(id: string, svc: WorkService): string {
   if (!lateReady()) { whenLate(() => draw()); return `${menu}<div class="of-phone">${skeletonHtml("list", t("loading"))}</div>`; }
   return `${menu}<div class="of-phone">${WV.draw(svc, cur)}</div>`;
 }
+/** A page of a hub is drawn under the hub's own list, so a tap on a row brings the page into view; without this the tap looks dead. */
+function hubPageInView(): void { document.querySelector(".of-phone")?.scrollIntoView({ block: "start" }); }
 function hubBody(id: string): string {
   const reg = DATA.screens.find((s) => s.id === id); if (!reg) return "";
   if ((SHARED_PAGES as readonly string[]).includes(id)) { SHV.role = S.role === "owner" ? "owner" : S.role === "manager" ? "manager" : "staff";
@@ -1699,7 +1701,7 @@ function hubBody(id: string): string {
   let extra = "";
   switch (id) {
     case "daily_close": extra = `<p class="sub">${esc(t("daily_close_help"))}</p><button class="primary inline" data-act="closeday">${esc(t("close_day"))}</button>`; break;
-    case "reports": case "invoicing": case "customers": case "books": case "contact_centre": case "feedback_programme": case "agents": case "flows": case "campaigns": case "protect": case "shipments": case "driving": case "sailing": case "flying": case "developers": extra = officeHub(id, OF_HUB[id]!); break;
+    case "reports": case "invoicing": case "customers": case "books": case "contact_centre": case "feedback_programme": case "agents": case "flows": case "campaigns": case "protect": case "shipments": case "driving": case "sailing": case "flying": case "developers": case "school": case "property": extra = officeHub(id, OF_HUB[id]!); break;
     case "people": case "projects": case "documents": extra = workHub(id, WK_HUB[id]!); break;
     case "assistant": extra = `<label class="field"><span>${esc(t("it_ask"))}</span><input id="askIn" data-in="ask" value="${esc(S.ask)}" autocomplete="off" placeholder="${esc(t("hint_ask"))}" aria-label="${esc(t("it_ask"))}"></label><button class="ghost inline" data-act="ask">${esc(t("send"))}</button>
       ${S.answer ? laSalesAnswer() : ""}<p class="sub">${esc(t("assist_never"))}</p>${laPreview()}${m3Assistant()}${laControls()}`; break;
@@ -2094,7 +2096,13 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
 KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+/** The part of the screen that scrolls. A tap on a page keeps the reader where they were; only another place starts at its top. */
+const scroller = (): HTMLElement => document.querySelector<HTMLElement>("#app .body") ?? $("#app");
+let LAST_PLACE = "";
+/** What the page's message says; a new message is always brought into view, so nobody misses that something was saved or went wrong. */
+const pageSays = (): string => document.querySelector(".of-phone .ebx")?.textContent ?? "";
+const placeKey = (): string => JSON.stringify([PLACE_KEYS.map((k) => S[k]), OFP, WKP]);
+function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */
@@ -2115,8 +2123,8 @@ function startTrail(): void {
     address: placeAddress,
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
     restore: (c) => { Object.assign(S, c); draw(); },
-    view: () => ({ scroll: $("#app").scrollTop }),
-    putView: (v) => { const el = $("#app"); requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+    view: () => ({ scroll: scroller().scrollTop }),
+    putView: (v) => { requestAnimationFrame(() => { scroller().scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
     popup: () => (S.sheet ? "sheet" : null),
     closePopup: () => { S.sheet = false; draw(); },
@@ -2203,11 +2211,11 @@ function act(a: string): void {
   if (hardwareAct(HWL, HWS, a, S.role)) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
-  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
+  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); hubPageInView(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
-  if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
+  if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); hubPageInView(); return; }   // an office page inside its hub
   if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device

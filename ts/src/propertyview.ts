@@ -52,7 +52,7 @@ export class PropertyView {
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
 
   // ---- parts ----
-  btn(act: string, word: string, cls = "secondary", v?: Record<string, string | number>): string { return `<button class="${cls}" data-act="of:prp:${pqEsc(act)}">${pqEsc(this.t(word, v))}</button>`; }
+  btn(act: string, word: string, cls = "secondary", v?: Record<string, string | number>): string { return `<button class="${cls}" data-act="of:prp:${pqEsc(act)}"><span>${pqEsc(this.t(word, v))}</span></button>`; }
   field(key: string, label: string, eg: string, mode = "text"): string { return `<label class="of-field" for="prp_${key}"><span>${pqEsc(this.t(label))}</span><input id="prp_${key}" data-in="of:prp:f:${key}" inputmode="${mode}" autocomplete="off" value="${pqEsc(this.f[key] ?? "")}" placeholder="${pqEsc(this.t("of_grid_eg", { x: eg }))}"></label>`; }
   select(key: string, label: string, opts: readonly (readonly [string, string])[]): string {
     if (!opts.some(([a]) => a === this.f[key])) this.f[key] = opts[0]?.[0] ?? "";
