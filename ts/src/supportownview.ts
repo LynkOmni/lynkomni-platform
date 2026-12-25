@@ -8,6 +8,7 @@ import { spHas, spLimit, spLook, spMonth, spMove } from "./supportplan.js";
 import type { SpBad, SpLimit, SpLook, SpTier } from "./supportplan.js";
 import { newSvState, visitorHtml } from "./supportvisit.js";
 import type { SvState } from "./supportvisit.js";
+import { caDomain } from "./cart.js";
 import { OwnLooks, newOlMore, olCheck } from "./ownlook.js";
 import type { OlMore, OlNow } from "./ownlook.js";
 import { OLV_PARTS, olvAct, olvBadHtml, olvCodeHtml, olvInput, olvPartHtml, olvPreviewHtml } from "./ownlookview.js";
@@ -21,9 +22,12 @@ export interface SowView { t: SowT; esc: (s: string) => string; lang: string; /*
 /** The desk its helpers work on (ts/src/ownhelpview.ts), handed in by the host: its pages and their words. */
 export interface SowDesk { tabs: readonly { id: SowTab; label: string }[]; html: (id: SowTab) => string; /** The help page itself, working, as its customers meet it (ts/src/ownpageview.ts). */ page?: () => string }
 export type SowTab = "work" | "setup" | "report" | "look" | "plan" | "page";
-export interface SowState { tab: SowTab; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
+/** A business's own web address for one brand's help page, as the cloud says it is: the record to add, and on only while that record is found. */
+export interface SowSite { host: string; name: string; value: string; on: boolean; /** Looked for, and not there yet. */ asked: boolean }
+export type SowSiteWhy = "" | "host" | "taken" | "limit";
+export interface SowState { /** The own address of each brand, what is typed, why it cannot be, and what the host must ask the cloud now. */ sites: Map<string, SowSite>; siteText: string; siteWhy: SowSiteWhy; siteAsk: { what: "ask" | "check" | "drop"; brand: string; host: string } | null; tab: SowTab; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
   now: SpLook; saved: SpLook; /** The rest of the look being changed, what customers see now, what is planned and what can be undone. */ more: OlvState; looks: OwnLooks; /** Now, in minutes since 1970, and the opening hours in the reader's words. */ clock: number; hours: string; /** The business itself, whose name is always said under every brand. */ business: string; page: string; /** Changes of the other brands that are not saved yet, the name of a new brand, and whether this one is about to leave. */ drafts: Map<string, { now: SpLook; more: OlMore }>; brandName: string | null; brandGone: boolean; brandMsg: "" | "empty" | "limit" | "same"; /** The business asks its customers not to write private details. */ warn: boolean; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: SvState }
-export const newSowState = (tier: SpTier, look: SpLook, more: OlMore = newOlMore()): SowState => ({ tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), more: { tier, part: "main", more: structuredClone(more), tried: false, day: "", planned: "" }, looks: new OwnLooks(tier, [{ look, more }]), clock: 0, hours: "", business: look.name, page: "https://shop.lynkomni.com/", drafts: new Map(), brandName: null, brandGone: false, brandMsg: "", warn: false, mode: "light", tried: false, done: false, online: true, ask: newSvState() });
+export const newSowState = (tier: SpTier, look: SpLook, more: OlMore = newOlMore()): SowState => ({ sites: new Map(), siteText: "", siteWhy: "", siteAsk: null, tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), more: { tier, part: "main", more: structuredClone(more), tried: false, day: "", planned: "" }, looks: new OwnLooks(tier, [{ look, more }]), clock: 0, hours: "", business: look.name, page: "https://shop.lynkomni.com/", drafts: new Map(), brandName: null, brandGone: false, brandMsg: "", warn: false, mode: "light", tried: false, done: false, online: true, ask: newSvState() });
 /** What customers see of this brand now. */
 const sowSeen = (st: SowState): { look: SpLook; more: OlMore } => st.looks.now.get(st.now.brand)!;
 const sowBack = (st: SowState): void => { const x = sowSeen(st); st.now = structuredClone(x.look); st.saved = structuredClone(x.look); st.more.more = structuredClone(x.more); };
@@ -51,6 +55,16 @@ function sowBrandHtml(L: SowView, st: SowState): string {
 function sowBrandGo(st: SowState, to: string): void {
   if (!st.looks.now.has(to)) return; if (st.looks.now.has(st.now.brand)) st.drafts.set(st.now.brand, { now: st.now, more: st.more.more }); const d = st.drafts.get(to); st.now = { ...st.now, brand: to }; sowBack(st); if (d) { st.now = d.now; st.more.more = d.more; } st.tried = false; st.done = false; st.more.planned = "";
 }
+/** The business's own web address for this brand's page. Customers use LynkOmni's address until the record is found, and again when it is gone. */
+function sowSiteHtml(L: SowView, st: SowState): string {
+  const { t, esc } = L, D = st.sites.get(st.now.brand), can = spHas(st.tier, "own_address"), row = (label: string, value: string): string => `<div class="sow-row"><dt>${esc(t(label))}</dt><dd data-names="off"><bdi dir="ltr">${esc(value)}</bdi></dd></div>`, max = spLimit(st.tier, "own_addresses");
+  const why = st.siteWhy === "limit" ? noticeHtml(t, { level: "info", text: t("ohv_full", { n: L.num(max ?? 0) }), fix: { label: t("ohv_see_plan"), act: "sow:tab:plan" } }) : st.siteWhy ? noticeHtml(t, { level: "error", text: t(st.siteWhy === "taken" ? "ohv_same" : "ows_e_host"), fix: { label: t("sow_addr"), focus: "sowAddress" } }) : "";
+  return `<section class="sup-card"><h2>${esc(t("sow_addr"))}</h2>${!D ? `${sowBox(L, "sowAddress", "site", "gw_slug", st.siteText, "help.example.com", { off: !can, from: sowFrom(L, st, "own_address"), ltr: true })}${why}${can ? `<div class="sup-btns">${sowBtn(L, "sow:site:ask", "sow_save")}</div>` : ""}`
+    : D.on ? `${noticeHtml(t, { level: "success", text: t("ows_on") })}<p data-names="off"><bdi dir="ltr">${esc(D.host)}</bdi></p><div class="sup-btns">${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`
+    : `<p>${esc(t("ows_how"))}</p><dl class="sow-rows">${row("ows_type", "TXT")}${row("ohv_name", D.name)}${row("ows_value", D.value)}</dl>${D.asked ? noticeHtml(t, { level: "info", text: t("ows_not") }) : ""}<div class="sup-btns">${sowBtn(L, "sow:site:check", "ows_check", "sup-primary")}${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`}</section>`;
+}
+/** The cloud's answer about an own address. */
+export function supportSite(st: SowState, brand: string, r: SowSite | SowSiteWhy | null): void { st.siteAsk = null; if (typeof r === "string") { st.siteWhy = r; return; } st.siteWhy = ""; st.siteText = ""; if (r) st.sites.set(brand, r); else st.sites.delete(brand); }
 function sowLookHtml(L: SowView, st: SowState): string {
   const n = st.now, V = st.more; V.tier = st.tier; V.trial = (id) => st.looks.trial(n.brand, id); const r = spLook(st.tier, n, st.proven), code = spHas(st.tier, "any_colour"), W = n.welcome[L.lang] ?? n.welcome["en"] ?? "", seen = sowSeen(st);
   const bad = st.tried ? r.bad.map((b) => noticeHtml(L.t, { level: "error", text: L.t(sowBad[b]), field: sowPlace[b], fix: V.part === "main" ? { label: L.t(sowLabel[sowPlace[b]]!), focus: sowPlace[b] } : { label: L.t("olv_p_main"), act: "olv:part:main" } })).join("") + olvBadHtml(L, V) : "";
@@ -60,10 +74,9 @@ function sowLookHtml(L: SowView, st: SowState): string {
     ${sowBox(L, "sowCode", "code", "sow_code", n.colour, "#0F766E", { off: !code, from: sowFrom(L, st, "any_colour"), ltr: true })}${r.moved ? noticeHtml(L.t, { level: "info", text: L.t("sow_moved") }) : ""}
     ${sowBox(L, "sowWelcome", "welcome", "sow_welcome", W, L.t("sow_welcome_hint"), { long: true })}
     ${sowBox(L, "sowAssist", "assist", "sow_assist", n.assistant, "Kivu Guide", { off: !spHas(st.tier, "assistant_name"), from: sowFrom(L, st, "assistant_name") })}
-    ${sowBox(L, "sowAddress", "address", "sow_addr", n.address, "help.example.com", { off: !spHas(st.tier, "own_address"), from: sowFrom(L, st, "own_address"), ltr: true })}
     <label class="sow-tick" for="sowPowered"><input type="checkbox" id="sowPowered" data-in="sow:powered"${n.powered ? " checked" : ""}${spHas(st.tier, "remove_powered_by") ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`}><span>${L.esc(L.t("sow_powered"))} ${sowFrom(L, st, "remove_powered_by")}</span></label>`;
   return `${st.done && same ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}${bad}${sowBrandHtml(L, st)}<label class="sup-field" for="olvPart"><span>${L.esc(L.t("olv_part"))}</span><select id="olvPart" data-in="olv:part">${sortedOptions(part, L.lang).rest.map((o) => `<option value="${o.value}"${o.value === V.part ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>
-    <section class="sup-card"><h2>${L.esc(L.t(`olv_p_${V.part}`))}</h2>${V.part === "main" ? main : olvPartHtml(L, V, n)}${V.part === "code" ? olvCodeHtml(L, n, V.more, st.page) : ""}<div class="sup-btns">${sowBtn(L, "sow:save", "sow_save", "sup-primary")}${st.looks.canUndo(n.brand) ? sowBtn(L, "sow:undo", "sow_undo") : ""}</div></section>
+    <section class="sup-card"><h2>${L.esc(L.t(`olv_p_${V.part}`))}</h2>${V.part === "main" ? main : olvPartHtml(L, V, n)}${V.part === "code" ? olvCodeHtml(L, n, V.more, st.page) : ""}<div class="sup-btns">${sowBtn(L, "sow:save", "sow_save", "sup-primary")}${st.looks.canUndo(n.brand) ? sowBtn(L, "sow:undo", "sow_undo") : ""}</div></section>${V.part === "main" ? sowSiteHtml(L, st) : ""}
     <section class="sup-card"><label class="sup-field" for="olvDay"><span>${L.esc(L.t("olv_plan"))}</span><input type="text" dir="ltr" autocomplete="off" id="olvDay" data-in="olv:day" value="${L.esc(V.day)}" placeholder="2027-12-25"></label>${V.planned === "bad" ? noticeHtml(L.t, { level: "error", text: L.t("olv_e_time"), fix: { label: L.t("olv_plan"), focus: "olvDay" } }) : V.planned ? noticeHtml(L.t, { level: "success", text: L.t("olv_planned", { date: L.day ? L.day(V.planned) : V.planned }) }) : ""}<div class="sup-btns">${sowBtn(L, "sow:plan", "olv_plan_b")}</div></section>
     <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.business, st.hours, sowMoment(V))}</section>`;
 }
@@ -93,6 +106,10 @@ export const supportLookInput = (L: SowView, st: SowState, box: string, value: s
 /** One press. True: draw again. */
 export function supportOwnAct(st: SowState, act: string): boolean {
   const [area, what = "", a = ""] = act.split(":"); if (area !== "sow") return false;
+  if (what === "site") {
+    const host = caDomain(st.siteText); st.siteWhy = ""; if (a === "ask" && !host) { st.siteWhy = "host"; return true; } const max = spLimit(st.tier, "own_addresses"); if (a === "ask" && max !== null && st.sites.size >= max) { st.siteWhy = "limit"; return true; }
+    st.siteAsk = { what: a as "ask" | "check" | "drop", brand: st.now.brand, host: host ?? "" }; return true;
+  }
   if (what === "tab") { st.tab = a as SowTab; return true; }
   if (what === "mode") { st.mode = a as Mode; return true; }
   if (what === "colour") { st.now.colour = a; st.done = false; return true; }
@@ -117,6 +134,6 @@ export function supportOwnInput(st: SowState, lang: string, box: string, value: 
   if (k === "brand") { sowBrandGo(st, value); return "chosen"; } if (k === "brandname") { st.brandName = value; return "typed"; }
   if (k === "powered") { n.powered = on; st.done = false; return "chosen"; }
   st.done = false;
-  if (k === "name") n.name = value; else if (k === "code") n.colour = value.trim(); else if (k === "welcome") n.welcome[lang] = value; else if (k === "footer") n.footer = value.trim() ? [value] : []; else if (k === "assist") n.assistant = value; else if (k === "address") n.address = value.trim(); else return "";
+  if (k === "name") n.name = value; else if (k === "code") n.colour = value.trim(); else if (k === "welcome") n.welcome[lang] = value; else if (k === "footer") n.footer = value.trim() ? [value] : []; else if (k === "assist") n.assistant = value; else if (k === "site") { st.siteText = value; return "typed"; } else return "";
   return "typed";
 }

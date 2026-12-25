@@ -5,12 +5,14 @@ business saved and never from what a browser says.
 Rules kept here: only a person who may set the desk up changes the look; what an app sends is built again by core/own_look.py `whole`; the
 words, contacts and links live in the vault, and the log hears only which step was taken; a visitor is only a short mark, counted once."""
 import json
+import secrets
 import time
 
-from core import bizcal, own_look as O
+from core import bizcal, cart, own_look as O
 
 minute = lambda t: int(t // 60)
 HOST = "shop.lynkomni.com"
+RECORD = "_lynkomni-help"
 CHANGES = ("undo", "unplan", "add_brand", "remove_brand", "copy", "keep_version")
 
 
@@ -26,7 +28,8 @@ class Met:
 class OwnLooks:
     def __init__(s, p):
         s.p, s.db, s.desks, s.looks, s.proven = p, p.c.store.db, p.own_help, {}, lambda business: ()        # proven: names other businesses have shown are theirs
-        s.db.execute("create table if not exists own_look(business text primary key, ref text)"); s.db.execute("create table if not exists own_look_met(business text, mark text, primary key(business, mark))"); s.db.commit()
+        s.db.execute("create table if not exists own_look(business text primary key, ref text)"); s.db.execute("create table if not exists own_look_met(business text, mark text, primary key(business, mark))"); s.db.execute("create table if not exists own_look_sites(business text, brand text, host text, token text, is_on int, looked real, n integer primary key autoincrement, unique(business, brand))"); s.db.commit()
+        s.records = None                                       # the texts found now at a name of the internet's address book, or None while nothing can be looked up (later item own_page_hosting)
 
     # ---- kept
     def of(s, business, now=None):
@@ -76,15 +79,57 @@ class OwnLooks:
     def _handle(s, business): r = s.p.business.db.execute("select username from biz where lynkoid=?", (business,)).fetchone(); return r[0] if r and r[0] else None
     def address(s, business, brand="main"):
         """The address customers get, also in the printed code; None until the business has its handle and its desk is open."""
+        own = s.site_host(business, brand)
+        return f"https://{own}/" if own else s._ours(business, brand)
+    def _ours(s, business, brand):
         h, L = s._handle(business), s.of(business); return f"https://{HOST}/{h}/help" + ("" if brand == "main" else f"/{brand}") if h and L and brand in L.now else None
-    def answer(s, path):
+    def answer(s, path, host=HOST):
         """What an address answers: {status 200, business, brand}, {status 301, to} for another way of writing it, or {status 404}. A desk that is not open, a brand that
         left and a handle nobody has get the same answer."""
-        bare = str(path).split("?")[0].split("#")[0]; parts = [x for x in bare.split("/") if x]
+        bare = str(path).split("?")[0].split("#")[0]
+        if host != HOST:
+            r = s.db.execute("select business, brand from own_look_sites where host=? and is_on=1", (str(host).lower(),)).fetchone()
+            return {"status": 200, "business": r[0], "brand": r[1]} if r and s.site_host(*r) and bare in ("", "/") else {"status": 404}
+        parts = [x for x in bare.split("/") if x]
         if len(parts) not in (2, 3) or parts[1].lower() != "help": return {"status": 404}
         r = s.p.business.db.execute("select lynkoid from biz where username=?", (parts[0].lower().lstrip("@"),)).fetchone(); L = s.of(r[0]) if r else None; brand = parts[2].lower() if len(parts) == 3 else "main"
         if not L or brand not in L.now: return {"status": 404}
         main = s.address(r[0], brand); return {"status": 200, "business": r[0], "brand": brand} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}
+
+    # ---- the business's own web address, one for each brand. It counts only while the record LynkOmni gave is found at the business's own domain settings; when the
+    # record is gone, or the plan no longer has it, customers go to LynkOmni's address by themselves.
+    def _sites(s, business): return s.db.execute("select brand, host, token, is_on from own_look_sites where business=? order by n", (business,)).fetchall()
+    def site_host(s, business, brand="main"):
+        d, L = s.desks.of(business), s.of(business); most = O.PLANS["limits"]["own_addresses"][d.tier] if d else 0
+        rows = [r for r in s._sites(business) if L and r[0] in L.now]; rows = rows if most is None else rows[:most]; return next((r[1] for r in rows if r[0] == brand and r[3]), None)
+    def site(s, business, by, brand="main", now=None):
+        s._may(business, by, now); r = next((r for r in s._sites(business) if r[0] == brand), None)
+        return r and {"host": r[1], "on": s.site_host(business, brand) == r[1], "record": {"name": f"{RECORD}.{r[1]}", "value": r[2]}}
+    def ask_site(s, business, by, brand, text, now=None):
+        """The record to add; nothing changes for customers until it is found."""
+        L, d = s._may(business, by, now), s.desks.of(business); most, h = O.PLANS["limits"]["own_addresses"][d.tier], cart.domain(text)
+        if brand not in L.now: raise KeyError("there is no such brand")
+        if most == 0: return {"ok": False, "why": "plan"}
+        if not h: return {"ok": False, "why": "host"}
+        if most is not None and sum(r[0] != brand and r[0] in L.now for r in s._sites(business)) >= most: return {"ok": False, "why": "limit", "limit": most}
+        if s.db.execute("select 1 from own_look_sites where host=? and (is_on=1 or business=?) and not (business=? and brand=?)", (h, business, business, brand)).fetchone() or any(x["host"] == h and (x["on"] or k[0] == business) for k, x in s.p.domains.rows.items()): return {"ok": False, "why": "taken"}
+        if not any(r[0] == brand and r[1] == h for r in s._sites(business)):
+            s.db.execute("delete from own_look_sites where business=? and brand=?", (business, brand)); s.db.execute("insert into own_look_sites(business, brand, host, token, is_on, looked) values(?,?,?,?,0,0)", (business, brand, h, secrets.token_hex(16))); s.db.commit(); s._keep(business, "site_asked", now)
+        return {"ok": True, **s.site(business, by, brand, now)}
+    def drop_site(s, business, by, brand, now=None):
+        s._may(business, by, now); n = s.db.execute("delete from own_look_sites where business=? and brand=?", (business, brand)).rowcount; s.db.commit()
+        if n: s._keep(business, "site_dropped", now)
+        return n > 0
+    def check_site(s, business, by, brand, now=None):
+        s._may(business, by, now); return s._look_up(business, brand, time.time() if now is None else now)
+    def _look_up(s, business, brand, now):
+        """Looked up by the cloud itself, never told by an app. While nothing can be looked up nothing changes."""
+        r = next((r for r in s._sites(business) if r[0] == brand), None); found = s.records(f"{RECORD}.{r[1]}") if r and s.records else None
+        if found is None: return bool(r and r[3])
+        on = r[2] in found and not s.db.execute("select 1 from own_look_sites where host=? and is_on=1 and business<>?", (r[1], business)).fetchone() and not any(x["host"] == r[1] and x["on"] for x in s.p.domains.rows.values())
+        s.db.execute("update own_look_sites set is_on=?, looked=? where business=? and brand=?", (int(on), now, business, brand)); s.db.commit()
+        if on != bool(r[3]): s._keep(business, "site_on" if on else "site_off", now)
+        return on
 
     # ---- the customer's page
     def _moment(s, d, page, back, visitor, at):
@@ -99,7 +144,7 @@ class OwnLooks:
         if g and visitor and O.said(next(x for x in more["greets"] if x["id"] == g["id"])["second"]): L.saw(brand, g, visitor); s._keep(business, "", now)
         return {"brand": brand, "title": look["name"], "behind": L.now["main"]["look"]["name"] if "main" in L.now else look["name"], "powered": look["powered"], "assistant": look["assistant"], "not_a_person": True, "open": when["open"], "welcome": O.welcome(look, more, lang, when), "greet": g and {"id": g["id"], "version": g["version"]},
                 "words": {k: O.say(more["words"].get(k), lang) for k in O.P["words"]}, "colours": {m: O.colours(look, more, m) for m in ("light", "dark")}, "letters": more["letters"], "sounds": more["sounds"], "chat": {**more["chat"], "words": O.say(more["chat"]["words"], lang)}, "foot": O.foot(look["name"], more, hours),
-                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand), "own_address": look["address"]}
+                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand)}
     def ask(s, business, customer, name, text, lang, brand="main", said=None, page="", visitor=None, greet=None, now=None, **more):
         """A customer asks on that page: the answers to the questions before the chat are checked here, and join the ticket as its first note."""
         L = s.of(business, now)
@@ -115,6 +160,7 @@ class OwnLooks:
 
     def tick(s, business, now):
         """What was planned for this day becomes what customers see."""
+        for (brand,) in s.db.execute("select brand from own_look_sites where business=? and is_on=1 and looked<?", (business, now - 86400)).fetchall(): s._look_up(business, brand, now)          # once a day: is the record still there
         if not s.db.execute("select 1 from own_look where business=?", (business,)).fetchone(): return []
         L = s.of(business, now); done = L.tick(minute(now)) if L else []
         if done: s._keep(business, "came_by_plan", now)

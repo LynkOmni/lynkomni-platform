@@ -401,5 +401,13 @@
  "owp_visitor": "Ask without an account",
  "owp_sign_in": "Sign in",
  "owp_as": "See it as a customer",
- "owp_thanks": "Thank you."
+ "owp_thanks": "Thank you.",
+ "ows_how": "Add this record where you bought your web address, then check it here.",
+ "ows_on": "Your own web address is on.",
+ "ows_check": "Check now",
+ "ows_e_host": "That is not a web address you can use here.",
+ "ows_not": "The record is not there yet. It can take a day.",
+ "ows_type": "Type",
+ "ows_value": "Value",
+ "gw_slug": "Web address"
 }

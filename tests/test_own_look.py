@@ -60,6 +60,20 @@ class OwnLookTest(unittest.TestCase):
         for no in ("/shut/help", "/nobody/help", "/kivu.fresh/help/b9", "/kivu.fresh/help/x/y", "/help", "/", "", "/kivu.fresh/chat"): self.assertEqual(self.k.answer(no), {"status": 404}, no)
         self.k.change("kivu", "ama", "remove_brand", b, now=MON); self.assertEqual(self.k.answer(f"/kivu.fresh/help/{b}"), {"status": 404}); self.assertEqual(self.page()["address"], home)
 
+    def test_a_business_s_own_address_counts_only_while_its_record_is_found_and_the_plan_has_it(self):
+        self.p.business.db.execute("insert into biz(lynkoid, name, username) values('kivu','Kivu','kivu.fresh')"); b = self.k.change("kivu", "ama", "add_brand", "main", "Hill", now=MON)["id"]; ours = "https://shop.lynkomni.com/kivu.fresh/help"; ask = lambda text, brand="main": self.k.ask_site("kivu", "ama", brand, text, MON); book = {}
+        for bad in ("", "help", "lynkomni.com", "help.lynkomni.example", "https://kivu.example", "10.0.0.1", "a b.example", None): self.assertEqual(ask(bad)["why"], "host", bad)
+        r = ask("Help.Kivu.Example "); self.assertEqual((r["host"], r["on"], r["record"]["name"]), ("help.kivu.example", False, "_lynkomni-help.help.kivu.example")); self.assertFalse(self.k.check_site("kivu", "ama", "main", MON)); self.k.records = lambda name: book.get(name, []); self.assertFalse(self.k.check_site("kivu", "ama", "main", MON)); self.assertEqual(self.k.address("kivu"), ours)
+        self.assertEqual(ask("help.kivu.example")["record"], r["record"]); self.assertEqual(ask("help.kivu.example", b)["why"], "taken"); book[r["record"]["name"]] = ["other", r["record"]["value"]]; self.assertTrue(self.k.check_site("kivu", "ama", "main", MON))
+        self.assertEqual((self.k.address("kivu"), self.page()["address"], self.k.address("kivu", b)), ("https://help.kivu.example/", "https://help.kivu.example/", f"{ours}/{b}")); self.assertEqual(self.k.answer("/", "help.kivu.example"), {"status": 200, "business": "kivu", "brand": "main"}); self.assertEqual(self.k.answer("/kivu.fresh/help"), {"status": 301, "to": "https://help.kivu.example/"})
+        self.assertEqual(self.k.answer("/x", "help.kivu.example")["status"], 404); self.assertEqual(self.k.answer("/", "other.example")["status"], 404)
+        self.p.shared.set_role("shut", "eve", "owner", "platform"); self.h.start("shut", "eve", "Eve", ["en"], "Help", "Shop", 0, MON); self.assertEqual(self.k.ask_site("shut", "eve", "main", "help.kivu.example", MON)["why"], "taken")
+        self.plan("pro"); self.assertEqual(ask("hill.example", b), {"ok": False, "why": "limit", "limit": 1}); self.plan("free"); self.assertEqual((self.k.address("kivu"), ask("x.example")["why"]), (ours, "plan")); self.assertEqual(self.k.answer("/", "help.kivu.example")["status"], 404); self.plan("max"); self.assertEqual(self.k.address("kivu"), "https://help.kivu.example/")
+        book.clear(); self.k.tick("kivu", MON + 3600); self.assertEqual(self.k.address("kivu"), "https://help.kivu.example/"); self.k.tick("kivu", MON + 2 * DAY); self.assertEqual(self.k.address("kivu"), ours); self.assertTrue(self.k.drop_site("kivu", "ama", "main", MON)); self.assertIsNone(self.k.site("kivu", "ama", "main", MON))
+        self.h.do("kivu", "ama", "add_person", {"id": "ben", "name": "Ben", "role": "helper", "teams": ["t1"], "langs": ["en"]}, now=MON)
+        for f in (lambda: self.k.ask_site("kivu", "ben", "main", "a.example", MON), lambda: self.k.check_site("kivu", "ben", "main", MON), lambda: self.k.drop_site("kivu", "ben", "main", MON)): self.assertRaises(PermissionError, f)
+        self.assertNotIn("kivu.example", json.dumps([e["payload"] for e in self.p.c.store.of("_own_help", "own_help.step")]))
+
 
 if __name__ == "__main__":
     unittest.main()
