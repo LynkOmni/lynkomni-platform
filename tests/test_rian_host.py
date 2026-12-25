@@ -72,9 +72,8 @@ class Own(unittest.TestCase):
                 self.assertEqual("too_big", d.call("ama", "photo", w=60, h=0, grey="", lang="en")["why"])
                 self.assertEqual("broken", d.call("ama", "photo", w=9, h=9, grey=H.base64.b64encode(H.zlib.compress(b"x" * 5_000)).decode(), lang="en")["why"])   # holds more than it says
                 self.assertEqual("machine", d.call("ama", "photo", w=9, h=9, grey="%%%", lang="en")["why"])
-            import random
-            big = random.Random(2).randbytes(1600 * 1200)
-            self.assertEqual("too_big", d.photo("ama", 1600, 1200, big, "en")["why"], "a picture that cannot be made small is refused before it is sent")
+            with mock.patch.object(H, "MAX_BYTES", 40):
+                self.assertEqual("too_big", d.photo("ama", 60, 40, list(range(240)) * 10, "en")["why"])   # refused before it is sent
         finally:
             s.shutdown(); s.server_close()
 
