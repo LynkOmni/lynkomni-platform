@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ml7A8ypg6aPo/fZlJIAs3G8zje5L4TJyn6tkMGlCVks='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-dfv9SDD9OiLJcAexNVYy5Z9ip9guWlzSYpFqbTx1yLw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -11817,8 +11817,8 @@ function ssManageHtml(s, f, role, today, L) {
     const kind = (k) => `<button type="button" class="ghost small" data-act="ss:kind:${k}" aria-pressed="${f.kind === k}">${ssEsc(t(k === "offer" ? "ss_offer" : "ss_news"))}</button>`;
     const form = f.open ? `<div class="ss-form"><div class="ss-acts">${SSR.kinds.map(kind).join("")}</div>${say("full")}
       <label class="fld" for="ss-title"><span>${ssEsc(t("ss_f_title"))}</span><input id="ss-title" type="text" data-in="ss:title" value="${ssEsc(f.title)}" placeholder="${ssEsc(t("ss_h_title"))}"></label>${say("title")}
-      <label class="fld" for="ss-text"><span>${ssEsc(t("ss_f_text"))}</span><textarea id="ss-text" rows="2" data-in="ss:text" placeholder="${ssEsc(t("ss_h_text"))}">${ssEsc(f.text)}</textarea></label>${say("text")}
-      <div class="ss-days"><label class="fld" for="ss-from"><span>${ssEsc(t("ss_f_from"))}</span><input id="ss-from" type="date" data-in="ss:from" value="${ssEsc(f.from)}"></label><label class="fld" for="ss-until"><span>${ssEsc(t("ss_f_until"))}</span><input id="ss-until" type="date" data-in="ss:until" value="${ssEsc(f.until)}"></label></div>${say("end")}${say("dates")}
+      <label class="fld" for="ss-text"><span>${ssEsc(t("ss_f_text"))}</span><textarea id="ss-text" rows="2" data-in="ss:text" data-draft="ss:text" placeholder="${ssEsc(t("ss_h_text"))}">${ssEsc(f.text)}</textarea></label>${say("text")}
+      <div class="ss-days"><label class="fld" for="ss-from"><span>${ssEsc(t("ss_f_from"))}</span><input id="ss-from" type="date" placeholder="${ssEsc(L.day(today))}" data-in="ss:from" value="${ssEsc(f.from)}"></label><label class="fld" for="ss-until"><span>${ssEsc(t("ss_f_until"))}</span><input id="ss-until" type="date" placeholder="${ssEsc(L.day(today))}" data-in="ss:until" value="${ssEsc(f.until)}"></label></div>${say("end")}${say("dates")}
       <button type="button" class="primary" data-act="ss:save" data-saves>${ssEsc(t("ss_save"))}</button></div>` : `<button type="button" class="ghost" data-act="ss:new">+ ${ssEsc(t("ss_new"))}</button>`;
     return `<section class="ss-manage" data-item="screen_show"><h2>${ssEsc(t("ss_title"))}</h2><p class="sub">${ssEsc(t("ss_help"))}</p>${rows ? `<ul class="ss-list">${rows}</ul>` : `<p class="sub">${ssEsc(t("ss_none"))}</p>`}${form}</section>`;
 }
