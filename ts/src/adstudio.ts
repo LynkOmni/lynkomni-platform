@@ -2,6 +2,8 @@
  *  rules and the video reader, cut for each place with a slider or the arrow keys, described, and shown as they will look. Drawn only
  *  here. Words adp_ (web/advert) and bd_ (web/shell). Nothing leaves the device before the advert is sent; the cloud reads every file
  *  again (services/ad_files.py). A video cannot play in this page yet, so its cover photo stands for it. */
+import { STU_SHAPE, adPictureHtml } from "./admediaview.js";
+import type { AdGood } from "./admediaview.js";
 import { AD_SALES } from "./adsales.generated.js";
 import { adCut, adFormats, adMediaProblems, adShapeSize } from "./admedia.js";
 import type { AdCrop, AdFile, AdFormat, AdMedia, AdShape } from "./admedia.js";
@@ -14,47 +16,32 @@ import { uploadHtml } from "./placeholder.js";
 import { readVideo } from "./videoread.js";
 
 export interface StudioLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; locale: string; btn: { primary: string; secondary: string } }
-type StudioKind = "words" | "photo" | "video" | "cards";
+type StudioKind = "words" | "photo" | "video" | "cards" | "collection";
 const STU = AD_SALES.media;
-const STU_KIND: Readonly<Record<StudioKind, string>> = { words: "adp_words", photo: "adp_photo", video: "adp_video", cards: "adp_cards" };
-export const STU_SHAPE: Readonly<Record<AdShape, string>> = { square: "adp_sh_square", card: "adp_sh_card", wide: "adp_sh_wide", tall: "adp_sh_tall", banner: "adp_sh_banner" };
+const STU_KIND: Readonly<Record<StudioKind, string>> = { words: "adp_words", photo: "adp_photo", video: "adp_video", cards: "adp_cards", collection: "adp_products" };
 const stuEmpty = (kind: AdFormat): AdMedia => ({ format: kind, files: [], cover: null, cut: [0, 0], quiet: false, captions: [], products: [] });
 const stuMb = (n: number): number => Math.floor(n / 1_048_576);
-
-/** The part of a photo a place shows, drawn from the whole photo: nothing is cut away from the file itself. */
-export function adPictureHtml(esc: (s: string) => string, f: AdFile, shape: AdShape): string {
-  if (!f.src) return "";
-  const [x, y, w, h] = adCut(shape, f.w, f.h, f.crop[shape]).box;
-  return `<svg class="ad-pic" data-shape="${shape}" viewBox="${x} ${y} ${w} ${h}" ${f.alt.trim() ? `role="img" aria-label="${esc(f.alt.trim())}"` : `aria-hidden="true"`}><image href="${esc(f.src)}" x="0" y="0" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/></svg>`;
-}
-/** An advert as a screen shows it, with its photo, cover or cards. */
-export function adMediaHtml(L: Pick<StudioLook, "t" | "esc">, m: AdMedia | null, shape: AdShape): string {
-  if (!m || !m.files.length) return "";
-  if (m.format === "cards") return `<ul class="ad-cards">${m.files.map((f) => `<li>${adPictureHtml(L.esc, f, "square")}<span dir="auto" data-names="off">${L.esc(f.words ?? "")}</span></li>`).join("")}</ul>`;
-  const f = m.format === "video" ? m.cover : m.files[0]!;
-  return f ? `<div class="ad-frame">${adPictureHtml(L.esc, f, shape)}${m.format === "video" ? `<span class="ad-play" aria-hidden="true"></span>` : ""}</div>` : "";
-}
 
 export class AdStudio {
   kind: StudioKind = "words"; m: AdMedia = stuEmpty("photo"); shape: AdShape = "square"; at = 0; tried = false;
   private bad: { src: string; problems: PicProblem[]; to: string; keep: AdFile | null } | null = null; private vbad = "";
   /** Crop to fit, Make it smaller or Trim the edges, on the photo that was just refused. */
   redo: ((how: string) => void) | null = null;
-  constructor(public stream: string) {}
+  constructor(public stream: string, private goods: () => readonly AdGood[] = () => []) {}
 
   /** The place changed: only what it can show stays chosen; the files themselves stay. */
   place(stream: string): void { this.stream = stream; if (this.kind !== "words" && !adFormats(stream).includes(this.kind)) this.kind = "words"; const s = this.shapes(); if (!s.includes(this.shape)) this.shape = s[0] ?? "square"; }
-  shapes(): AdShape[] { return this.kind === "cards" ? ["square"] : [...((STU.streams as unknown as Record<string, { shapes: AdShape[] }>)[this.stream]?.shapes ?? [])]; }
-  take(m: AdMedia | null): void { if (m) { this.m = { ...m, files: m.files.map((f) => ({ ...f, crop: { ...f.crop } })), captions: [...m.captions] }; this.kind = m.format as StudioKind; } else { this.m = stuEmpty("photo"); this.kind = "words"; } this.at = 0; this.bad = null; this.vbad = ""; this.tried = false; this.place(this.stream); }
+  shapes(): AdShape[] { return this.kind === "cards" || this.kind === "collection" ? ["square"] : [...((STU.streams as unknown as Record<string, { shapes: AdShape[] }>)[this.stream]?.shapes ?? [])]; }
+  take(m: AdMedia | null): void { if (m) { this.m = { ...m, files: m.files.map((f) => ({ ...f, crop: { ...f.crop } })), captions: [...m.captions], products: [...m.products] }; this.kind = m.format as StudioKind; } else { this.m = stuEmpty("photo"); this.kind = "words"; } this.at = 0; this.bad = null; this.vbad = ""; this.tried = false; this.place(this.stream); }
   media(): AdMedia | null { return this.kind === "words" ? null : { ...this.m, format: this.kind, captions: this.m.captions.map((x) => x.trim()).filter(Boolean) }; }
   problems(): [string, string][] { this.tried = true; return this.kind === "words" ? [] : this.m.files.length ? adMediaProblems(this.stream, this.media()) : [["files", "file"]]; }
 
   why(t: StudioLook["t"], field: string, code: string): string {
     const v = STU.video, W: Readonly<Record<string, () => string>> = { file: () => t("adp_e_file"), small: () => t("adp_e_small", { name: t(STU_SHAPE[this.shapes()[0] ?? "square"]) }), video_size: () => t("adp_e_small", { name: t(STU_SHAPE[this.shapes()[0] ?? "square"]) }), codec: () => t("adp_e_vtype"), type: () => t("adp_e_vtype"), heavy: () => t("adp_e_heavy", { n: stuMb(v.max_bytes) }),
-      length: () => t("adp_e_length", { a: v.seconds[0], b: v.seconds[1] }), description: () => t("adp_e_alt"), cover: () => t("adp_e_cover"), captions: () => t("adp_e_caps"), captions_long: () => t("adp_e_capslong", { n: STU.captions.lines, m: STU.captions.max }), cards: () => t("adp_e_cards", { a: STU.cards[0], b: STU.cards[1] }), card_words: () => t("adp_e_cardwords", { n: STU.card_words_max }) };
+      length: () => t("adp_e_length", { a: v.seconds[0], b: v.seconds[1] }), description: () => t("adp_e_alt"), cover: () => t("adp_e_cover"), captions: () => t("adp_e_caps"), captions_long: () => t("adp_e_capslong", { n: STU.captions.lines, m: STU.captions.max }), cards: () => t("adp_e_cards", { a: STU.cards[0], b: STU.cards[1] }), products: () => t("adp_e_products", { a: STU.products[0], b: STU.products[1] }), card_words: () => t("adp_e_cardwords", { n: STU.card_words_max }) };
     void field; return (W[code] ?? W["file"]!)();
   }
-  box(field: string, code: string): string { return code === "description" ? "adpAlt" : code === "card_words" ? "adpCard" : code === "length" ? "adpCutA" : code === "captions" || code === "captions_long" ? "adpCaps" : code === "cover" || field === "cover" ? "adpFcover" : this.kind === "video" ? "adpFvideo" : "adpFphoto"; }
+  box(field: string, code: string): string { return code === "description" ? "adpAlt" : code === "products" ? "adpGoods" : code === "card_words" ? "adpCard" : code === "length" ? "adpCutA" : code === "captions" || code === "captions_long" ? "adpCaps" : code === "cover" || field === "cover" ? "adpFcover" : this.kind === "video" ? "adpFvideo" : "adpFphoto"; }
 
   // ---- drawing
   private pick(L: StudioLook, what: "photo" | "video" | "cover", word: string): string {
@@ -76,15 +63,16 @@ export class AdStudio {
       ${f.sound ? `<label class="ad-tick"><input type="checkbox" data-act="adp:stu_quiet"${this.m.quiet ? " checked" : ""}><span>${L.esc(L.t("adp_quiet"))}</span></label>` : ""}`;
   }
   html(L: StudioLook): string {
-    const { t, esc } = L, can = adFormats(this.stream).filter((k): k is "photo" | "video" | "cards" => k !== "collection"); if (!can.length) return "";
+    const { t, esc } = L, can = adFormats(this.stream).filter((k) => k !== "collection" || this.goods().length >= STU.products[0]); if (!can.length) return "";
     const v = STU.video, f = this.kind === "video" ? this.m.cover : this.m.files[this.at], n = this.m.files.length;
     const kinds = `<div class="sv-chips" role="group" aria-label="${esc(t("adp_files"))}">${(["words", ...can] as StudioKind[]).map((k) => `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_kind:${k}" aria-pressed="${k === this.kind}">${esc(t(STU_KIND[k]))}</button>`).join("")}</div>`;
     let body = "";
-    if (this.kind === "photo" || this.kind === "cards") {
+    if (this.kind === "photo" || this.kind === "cards" || this.kind === "collection") {
       const list = this.kind === "cards" && n ? `<div class="ad-thumbs" role="group" aria-label="${esc(t("adp_cards"))}">${this.m.files.map((c, i) => `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_at:${i}" aria-pressed="${i === this.at}" aria-label="${i + 1}">${adPictureHtml(esc, { ...c, alt: "" }, "square")}</button>`).join("")}</div>` : "";
-      const more = this.kind === "photo" ? "adp_photo_add" : "adp_add_card";
-      body = `${list}${f ? `${this.cutter(L, f)}${uploadHtml(t("adp_photo"), 0, "queued", t)}${this.alt(L, f)}${this.kind === "cards" ? `<label class="sv-field" for="adpCard"><span>${esc(t("adp_card_words"))}</span><input class="text" id="adpCard" maxlength="${STU.card_words_max}" data-in="adp:stu_card" placeholder="${esc(t("adp_x_bread"))}" value="${esc(f.words ?? "")}" autocomplete="off"></label>` : ""}` : pictureRulesHtml(t, "ad_photo")}
-        <p class="sv-btns">${this.kind === "photo" && f ? this.pick(L, "photo", "bd_change") : n < STU.cards[1] ? this.pick(L, "photo", more) : ""}${f ? `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_drop">${esc(t("bd_remove"))}</button>` : ""}</p>`;
+      const more = this.kind !== "cards" ? "adp_photo_add" : "adp_add_card";
+      const goods = this.kind === "collection" ? `<fieldset class="ad-pickgoods" id="adpGoods" tabindex="-1"><legend>${esc(t("adp_e_products", { a: STU.products[0], b: STU.products[1] }))}</legend>${this.goods().map((g) => { const on = this.m.products.includes(g.id), out = g.left !== null && g.left <= 0, id = `adpG_${g.id}`; return `<label class="ad-tick" for="${esc(id)}"><input type="checkbox" id="${esc(id)}" data-act="adp:stu_good:${esc(g.id)}"${on ? " checked" : ""}${out && !on ? ` disabled data-why="${esc(t("adp_sold_out"))}"` : ""}><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(g.name)}</span><span class="sv-sub">${esc(g.price)}${out ? ` · ${esc(t("adp_sold_out"))}` : ""}</span></span></label>`; }).join("")}</fieldset><p class="sv-note">${esc(t("adp_goods_rule"))}</p>` : "";
+      body = `${goods}${list}${f ? `${this.cutter(L, f)}${uploadHtml(t("adp_photo"), 0, "queued", t)}${this.alt(L, f)}${this.kind === "cards" ? `<label class="sv-field" for="adpCard"><span>${esc(t("adp_card_words"))}</span><input class="text" id="adpCard" maxlength="${STU.card_words_max}" data-in="adp:stu_card" placeholder="${esc(t("adp_x_bread"))}" value="${esc(f.words ?? "")}" autocomplete="off"></label>` : ""}` : pictureRulesHtml(t, "ad_photo")}
+        <p class="sv-btns">${this.kind !== "cards" && f ? this.pick(L, "photo", "bd_change") : n < STU.cards[1] ? this.pick(L, "photo", more) : ""}${f ? `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_drop">${esc(t("bd_remove"))}</button>` : ""}</p>`;
     } else if (this.kind === "video") {
       body = `${n ? `${this.film(L)}${f ? `${this.cutter(L, f)}${this.alt(L, f)}` : ""}` : `<p class="sv-note">${esc(t("adp_v_rule", { a: v.seconds[0], b: v.seconds[1], n: stuMb(v.max_bytes) }))}</p>`}<p class="sv-btns">${this.pick(L, "video", n ? "bd_change" : "adp_add_video")}${f ? this.pick(L, "cover", "adp_add_cover") : ""}${n ? `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_drop">${esc(t("bd_remove"))}</button>` : ""}</p>`;
     }
@@ -94,10 +82,11 @@ export class AdStudio {
 
   // ---- pressing and typing
   act(w: string, v: string): boolean {
-    if (w === "stu_kind") { const old = this.kind; this.kind = v as StudioKind; if ((old === "video") !== (v === "video") && v !== "words" && this.m.files.length && Boolean(this.m.files[0]!.ms) !== (v === "video")) this.m = stuEmpty("photo"); if (v === "photo") this.m.files = this.m.files.slice(0, 1); this.at = 0; this.bad = null; this.vbad = ""; this.place(this.stream); return true; }
+    if (w === "stu_kind") { const old = this.kind; this.kind = v as StudioKind; if ((old === "video") !== (v === "video") && v !== "words" && this.m.files.length && Boolean(this.m.files[0]!.ms) !== (v === "video")) this.m = stuEmpty("photo"); if (v === "photo" || v === "collection") this.m.files = this.m.files.slice(0, 1); this.at = 0; this.bad = null; this.vbad = ""; this.place(this.stream); return true; }
     if (w === "stu_shape") { this.shape = v as AdShape; return true; }
     if (w === "stu_at") { this.at = Number(v); return true; }
     if (w === "stu_drop") { if (this.kind === "video") this.m = stuEmpty("video"); else { this.m.files.splice(this.at, 1); this.at = Math.max(0, Math.min(this.at, this.m.files.length - 1)); } return true; }
+    if (w === "stu_good") { const p = this.m.products; this.m.products = p.includes(v) ? p.filter((x) => x !== v) : p.length < STU.products[1] ? [...p, v] : p; return true; }
     if (w === "stu_quiet") { this.m.quiet = !this.m.quiet; return true; }
     if (w === "stu" && this.bad) { if (v === "ask" && this.bad.keep) { this.put({ ...this.bad.keep, asked: true }, this.bad.to); this.bad = null; } else this.redo?.(v); return true; }
     return false;
@@ -116,7 +105,7 @@ export class AdStudio {
   }
   private put(f: AdFile, to: string): void {
     if (to === "cover") { this.m.cover = f; return; }
-    if (this.kind === "photo") this.m.files = [f]; else { this.m.files.push(f); this.at = this.m.files.length - 1; }
+    if (this.kind === "photo" || this.kind === "collection") this.m.files = [f]; else { this.m.files.push(f); this.at = this.m.files.length - 1; }
   }
   tooBig(): void { this.bad = null; this.vbad = "heavy"; }
   get found(): readonly PicProblem[] { return this.bad?.problems ?? []; }

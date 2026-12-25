@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "1c2c649d838173d4454cae4e4e4915193d135accbf428ee6832c552c58d18689",
+ "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
  "texts": {
   "adp_title": "ئېلانلىرىڭىز",
   "adp_new": "يېڭى ئېلان",
@@ -209,6 +209,9 @@
   "adp_who": "كىم كۆرىدۇ",
   "adp_goal": "بۇ نېمە ئۈچۈن؟",
   "adp_always": "ھەمىشە",
-  "adp_g_contacts": "ئالاقىداشلار"
+  "adp_g_contacts": "ئالاقىداشلار",
+  "adp_e_products": "زاپاستا بار {a} دىن {b} گىچە مەھسۇلات تاللاڭ.",
+  "adp_sold_out": "تۈگىدى",
+  "adp_goods_rule": "ئىسىم ۋە باھالار دۇكىنىڭىزدىن كېلىدۇ. تۈگىگەن مەھسۇلات ئېلاندىن ئۆزلۈكىدىن چىقىپ كېتىدۇ."
  }
 }

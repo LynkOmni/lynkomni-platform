@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: deze week van {before} naar {now}.",
   "cc_alert_many": "{service}: {n} meldingen in {minutes} minuten.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Tussen plekken om te boeken",
   "asv_x_bread": "Elke ochtend vers brood",
   "asv_x_money": "Verdubbel uw geld in 30 dagen",
-  "asv_x_beds": "Nieuwe bedden, vandaag voor de halve prijs"
+  "asv_x_beds": "Nieuwe bedden, vandaag voor de halve prijs",
+  "asv_g_asked": "De controle twijfelde over deze foto",
+  "asv_g_listen": "De video heeft geluid: kijk of er niets belangrijks wordt gezegd",
+  "asv_film": "Getoond van seconde {a} tot {b}.",
+  "asv_caps": "Ondertitels",
+  "asv_watch": "Bewaar de video om hem te bekijken",
+  "asv_watched": "Ik heb de hele video bekeken",
+  "asv_e_watch": "Bekijk eerst de hele video.",
+  "asv_new_files": "De foto of video is nieuw. De oude blijft zichtbaar tot u beslist.",
+  "asv_x_alt": "Een boodschappentas",
+  "adp_files": "Foto of video",
+  "adp_alt": "Wat erop staat, voor mensen die het niet kunnen zien",
+  "adp_sh_square": "Vierkant",
+  "adp_sh_card": "Hoge kaart",
+  "adp_sh_wide": "Breed scherm",
+  "adp_sh_tall": "Hoog scherm",
+  "adp_sh_banner": "Banner"
  }
 }

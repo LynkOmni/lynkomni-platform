@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: da {before} a {now} questa settimana.",
   "cc_alert_many": "{service}: {n} segnalazioni in {minutes} minuti.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Tra i luoghi da prenotare",
   "asv_x_bread": "Pane fresco ogni mattina",
   "asv_x_money": "Raddoppia i tuoi soldi in 30 giorni",
-  "asv_x_beds": "Letti nuovi, oggi a metà prezzo"
+  "asv_x_beds": "Letti nuovi, oggi a metà prezzo",
+  "asv_g_asked": "Il controllo aveva un dubbio su questa foto",
+  "asv_g_listen": "Il video ha l'audio: verifica che non si dica nulla di importante",
+  "asv_film": "Mostrato dal secondo {a} al {b}.",
+  "asv_caps": "Sottotitoli",
+  "asv_watch": "Salva il video per guardarlo",
+  "asv_watched": "Ho guardato tutto il video",
+  "asv_e_watch": "Guarda prima tutto il video.",
+  "asv_new_files": "La foto o il video è nuovo. Quello vecchio resta visibile finché non decidi.",
+  "asv_x_alt": "Una borsa della spesa",
+  "adp_files": "Foto o video",
+  "adp_alt": "Che cosa mostra, per chi non può vederlo",
+  "adp_sh_square": "Quadrato",
+  "adp_sh_card": "Scheda alta",
+  "adp_sh_wide": "Schermo largo",
+  "adp_sh_tall": "Schermo alto",
+  "adp_sh_banner": "Banner"
  }
 }

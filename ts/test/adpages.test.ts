@@ -1,7 +1,9 @@
 /** A business's own adverts: the page writes, sends, follows and pays by the real rules of ts/src/adsales.ts. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { adMediaHtml } from "../src/admediaview.js";
 import { adpCents, sampleAdverts } from "../src/adpagesview.js";
+import { AdStudio } from "../src/adstudio.js";
 import type { AdpHost, AdpLook } from "../src/adpagesview.js";
 
 const AT = 29_900_000, T = (k: string, v?: Record<string, string | number>): string => (v && Object.keys(v).length ? `${k}(${Object.values(v).join(",")})` : k), E = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -75,4 +77,12 @@ test("the studio: a photo is cut for each place, and only what is wrong is said"
   p.input("adp:stu_alt", "Bread"); assert.deepEqual(p.studio.problems(), []);
   p.input("adp:stu_zoom", "200"); assert.match(p.html(L), /viewBox="480 270 960 540"/); assert.match(p.html(L), /adp_e_small\(adp_sh_wide\)/);   // 960 x 540 is under 1280 x 720
   p.input("adp:stream", "receipts"); assert.equal(p.studio.media(), null); assert.doesNotMatch(p.html(L), /ad-studio/);                          // receipts show words only
+});
+test("products from the shop: 3 or 4 in stock, their own prices, a sold-out one leaves, and shopping places open", () => {
+  const goods = [{ id: "a", name: "Rice", price: "$1", left: 24 }, { id: "b", name: "Bread", price: "$2", left: 3 }, { id: "c", name: "Milk", price: "$3", left: null }, { id: "d", name: "Tea", price: "$4", left: 5 }, { id: "e", name: "Soap", price: "$5", left: 0 }];
+  const s = new AdStudio("places", () => goods), look = { ...L } as any; s.act("stu_kind", "collection"); s.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Shop", crop: {}, src: "data:," }];
+  for (const x of ["a", "b"]) s.act("stu_good", x); assert.deepEqual(s.problems(), [["products", "products"]]); s.act("stu_good", "c"); assert.deepEqual(s.problems(), []); s.act("stu_good", "d"); s.act("stu_good", "e"); assert.deepEqual(s.media()!.products, ["a", "b", "c", "d"]);
+  assert.match(s.html(look), /id="adpG_e"[^>]* disabled/); assert.match(adMediaHtml(look, s.media(), "square", goods), /Rice.*\$1.*Tea/s);
+  goods[1]!.left = 0; assert.doesNotMatch(adMediaHtml(look, s.media(), "square", goods), /Bread/); goods[0]!.left = 0; assert.doesNotMatch(adMediaHtml(look, s.media(), "square", goods), /ad-goods/);   // two left: the photo alone
+  assert.doesNotMatch(new AdStudio("places").html(look), /stu_kind:collection/);
 });

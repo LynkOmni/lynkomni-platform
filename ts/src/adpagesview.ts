@@ -5,7 +5,9 @@ import { AdSalesDesk, adFloor, adProblems, adSpent, sponsorCents } from "./adsal
 import type { AdCountry, AdHow, AdPlan, SoldAd } from "./adsales.js";
 import { AD_SALES } from "./adsales.generated.js";
 import { AdOut } from "./adoutview.js";
-import { AdStudio, adMediaHtml } from "./adstudio.js";
+import { adMediaHtml } from "./admediaview.js";
+import type { AdGood } from "./admediaview.js";
+import { AdStudio } from "./adstudio.js";
 import type { AdMedia, AdShape } from "./admedia.js";
 import { noticeHtml, summaryHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
@@ -14,7 +16,7 @@ import type { Notice } from "./errorbox.js";
 export interface AdpCount { seen: number | null; clicks: number | null; sales: number | null; days: Record<string, readonly [number, number]> }
 export interface AdpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; btn: { primary: string; secondary: string };
   money: (cents: number) => string; day: (day: number) => string; country: (code: string) => string; language: string }
-export interface AdpHost { me: string; org: string; at: () => number; online: () => boolean; countries: () => Record<string, AdCountry>; home: () => string; sample: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
+export interface AdpHost { /** the shop's own products, with their names, prices and what is left; without them an advert has no products */ products?: () => readonly AdGood[]; me: string; org: string; at: () => number; online: () => boolean; countries: () => Record<string, AdCountry>; home: () => string; sample: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
 interface AdpForm { id: string; name: string; stream: string; how: AdHow; countries: string[]; about: string; words: string; price: string; day: string; total: string; start: string; end: string }
 
 const ADP_STREAM: Readonly<Record<string, string>> = { places: "adp_st_places", receipts: "adp_st_receipts", till: "adp_st_till", dashboard: "adp_st_dashboard", screens: "adp_st_screens", listings: "adp_st_listings", suppliers: "adp_st_suppliers", offers: "adp_st_offers", sponsor: "adp_st_sponsor", bookings: "adp_st_bookings" };
@@ -34,7 +36,7 @@ const MEDIA_CODE: ReadonlySet<string> = new Set(["format", "file", "cards", "typ
 const adpText = (cents: number): string => (cents / 100).toFixed(2);
 
 export class AdPages {
-  open = ""; edit: "" | "budget" | "words" = ""; form: AdpForm | null = null; msg: Notice | null = null; wrong: [string, string][] = []; tab: "in" | "out" = "in"; studio = new AdStudio("listings"); outside: AdOut | null = null;
+  open = ""; edit: "" | "budget" | "words" = ""; form: AdpForm | null = null; msg: Notice | null = null; wrong: [string, string][] = []; tab: "in" | "out" = "in"; studio = new AdStudio("listings", () => this.h.products?.() ?? []); outside: AdOut | null = null;
   budget = { day: "", total: "" }; words = ""; private n = 100;
   constructor(public D: AdSalesDesk, public counts: Record<string, AdpCount>, private h: AdpHost) {}
 
@@ -65,7 +67,7 @@ export class AdPages {
   private price(L: AdpLook, how: AdHow, p: number): string { return L.t(ADP_HOW[how], { k: new Intl.NumberFormat(L.locale).format(1000), n: how === "share" ? new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(p / 10_000) : L.money(p) }); }
   private num(L: AdpLook, n: number | null): string { return n === null ? "–" : new Intl.NumberFormat(L.locale).format(n); }
   private row(L: AdpLook, word: string, value: string): string { return `<li><span class="sv-main"><span class="sv-nm">${L.esc(L.t(word))}</span></span><span>${L.esc(value)}</span></li>`; }
-  private card(L: AdpLook, words: string, m: AdMedia | null = null, shape: AdShape = "square"): string { return `<aside class="ad-slot"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}</span>${adMediaHtml(L, m, shape)}<p class="ad-text" dir="auto" data-names="off">${L.esc(words)}</p></aside>`; }
+  private card(L: AdpLook, words: string, m: AdMedia | null = null, shape: AdShape = "square"): string { return `<aside class="ad-slot"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}</span>${adMediaHtml(L, m, shape, this.h.products?.() ?? [])}<p class="ad-text" dir="auto" data-names="off">${L.esc(words)}</p></aside>`; }
   private note(L: AdpLook): string {
     if (!this.wrong.length) return this.msg ? noticeHtml(L.t, this.msg) : "";
     const box: Readonly<Record<string, string>> = { name: "adpName", countries: "adpCountry", category: "adpAbout", words: "adpWords", price: "adpPrice", start: "adpStart", end: "adpEnd", day: "adpDay", total: "adpTotal" }, low = this.form ? this.low(this.form) : 0;
@@ -146,10 +148,10 @@ export class AdPages {
     if (w.startsWith("stu")) return this.studio.act(w, v);
     const ok = (word: string, type: string, id: string): true => { this.msg = { level: "success", text: t(word) }; this.edit = ""; this.h.log(type, { ad: id }); return true; };
     const no = (text: string, focus: string, label: string): true => { this.msg = { level: "error", text, fix: { label: t(label), focus } }; return true; };
-    if (w === "new") { this.form = this.fresh(null, lang); this.studio = new AdStudio(this.form.stream); return true; }
+    if (w === "new") { this.form = this.fresh(null, lang); this.studio = new AdStudio(this.form.stream, () => this.h.products?.() ?? []); return true; }
     if (w === "open") { this.open = v; this.edit = ""; return true; }
     if (w === "back") { if (this.form) this.form = null; else this.open = ""; this.edit = ""; return true; }
-    if (w === "edit" && a) { this.form = this.fresh(a, lang); this.studio = new AdStudio(a.stream); this.studio.take(a.media ?? null); return true; }
+    if (w === "edit" && a) { this.form = this.fresh(a, lang); this.studio = new AdStudio(a.stream, () => this.h.products?.() ?? []); this.studio.take(a.media ?? null); return true; }
     if (w === "drop" && this.form) { this.form.countries = this.form.countries.filter((c) => c !== v); return true; }
     if (w === "budget" && a) { this.edit = this.edit === "budget" ? "" : "budget"; this.budget = { day: adpText(a.day), total: adpText(a.total) }; return true; }
     if (w === "words" && a) { this.edit = this.edit === "words" ? "" : "words"; this.words = Object.values(a.words)[0] ?? ""; return true; }
@@ -183,5 +185,5 @@ export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; 
   const counts: Record<string, AdpCount> = { ad1: { seen: 4_210, clicks: Object.values(days).reduce((n, d) => n + d[0], 0), sales: null, days } };
   D.close_month(h.org, "sample", { ad1: Math.floor(adSpent(D.ads.get("ad1")!, days) / 2000) }, at - 3 * 1440);
   const p = new AdPages(D, counts, h);
-  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds); return p;
+  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, ...(h.products ? { products: h.products } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds); return p;
 }

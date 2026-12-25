@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: kutoka {before} hadi {now} wiki hii.",
   "cc_alert_many": "{service}: ripoti {n} ndani ya dakika {minutes}.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Kati ya mahali pa kuweka nafasi",
   "asv_x_bread": "Mkate mpya kila asubuhi",
   "asv_x_money": "Zidisha pesa zako mara mbili kwa siku 30",
-  "asv_x_beds": "Vitanda vipya, nusu bei leo"
+  "asv_x_beds": "Vitanda vipya, nusu bei leo",
+  "asv_g_asked": "Ukaguzi ulikuwa na shaka na picha hii",
+  "asv_g_listen": "Video ina sauti: hakikisha hakuna jambo muhimu linalosemwa",
+  "asv_film": "Huonyeshwa kutoka sekunde {a} hadi {b}.",
+  "asv_caps": "Manukuu",
+  "asv_watch": "Hifadhi video ili uitazame",
+  "asv_watched": "Nimetazama video yote",
+  "asv_e_watch": "Tazama kwanza video yote.",
+  "asv_new_files": "Picha au video ni mpya. Ya zamani inaonyeshwa hadi uamue.",
+  "asv_x_alt": "Mfuko wa ununuzi",
+  "adp_files": "Picha au video",
+  "adp_alt": "Inaonyesha nini, kwa wasioweza kuona",
+  "adp_sh_square": "Mraba",
+  "adp_sh_card": "Kadi ndefu",
+  "adp_sh_wide": "Skrini pana",
+  "adp_sh_tall": "Skrini ndefu",
+  "adp_sh_banner": "Bango"
  }
 }

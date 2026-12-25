@@ -202,5 +202,8 @@
  "adp_who": "Who sees it",
  "adp_goal": "What is it for?",
  "adp_always": "Always",
- "adp_g_contacts": "Contacts"
+ "adp_g_contacts": "Contacts",
+ "adp_e_products": "Choose {a} to {b} products that are in stock.",
+ "adp_sold_out": "Sold out",
+ "adp_goods_rule": "Names and prices come from your shop. A sold-out product leaves the advert by itself."
 }

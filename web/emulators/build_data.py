@@ -738,6 +738,7 @@ def main(emulator):
         # LynkAttend, LynkQueue and LynkSurvey plan numbers (billing FAMILIES and FEATURES, locked), for every device that runs their engine
         **({"people": people_plans()} if imports_part(emulator, "peopleparts.ts") else {}),
         # the agent point picture on the agent home (visuals need agent-point), in both themes; its text alternative is a translated screen text
+        **({"adPhoto": svg(visuals.get("product-essential", "light").path)} if emulator == "control-center" else {}),   # the photo of a sample advert
         **({"agentPicture": {th: svg(visuals.get("agent-point", th).path) for th in ("light", "dark")}} if emulator == "merchant-phone" else {}),
         # the launcher of the app shell (INTERFACE UPDATE 73.5): every product's short name and app address, from the catalog and billing
         **({"launcher": launcher()} if imports_part(emulator, "appshell.ts") else {}),

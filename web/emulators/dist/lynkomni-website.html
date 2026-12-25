@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4DeI9SfPlCk0M5M9NLBuIFb2rTm8MM9B9T+rnfCs28E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NLAIAgFdMwgJ736kvbYHFLGuZVrruBW1ekLwOFoFTFE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -2824,7 +2824,7 @@ function slotHtml(place, ad, L, kind = "card") {
     const label = `<span class="ad-label">${L.esc(L.t("ad_sponsored"))}${ad.sample ? ` · ${L.esc(L.t("ad_sample"))}` : ""}</span>`;
     if (kind === "line")
         return `<p class="ad-line" data-ad="${L.esc(place)}">${label} ${L.esc(ad.text)}</p>`;
-    return `<aside class="ad-slot" data-ad="${L.esc(place)}" aria-label="${L.esc(L.t("ad_sponsored"))}">${label}<p class="ad-text">${L.esc(ad.text)}</p>`
+    return `<aside class="ad-slot" data-ad="${L.esc(place)}" aria-label="${L.esc(L.t("ad_sponsored"))}">${label}${ad.art ?? ""}<p class="ad-text">${L.esc(ad.text)}</p>`
         + `<p class="ad-acts"><button type="button" class="linkbtn" data-act="ad:why:${L.esc(ad.id)}">${L.esc(L.t("ad_why"))}</button>`
         + `<button type="button" class="linkbtn" data-act="ad:report:${L.esc(ad.id)}">${L.esc(L.t("ad_report"))}</button></p></aside>`;
 }

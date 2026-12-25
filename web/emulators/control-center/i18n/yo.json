@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: láti {before} sí {now} ní ọ̀sẹ̀ yìí.",
   "cc_alert_many": "{service}: ìròyìn {n} láàrin ìṣẹ́jú {minutes}.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Láàárín àwọn ibi tí a lè gbà sílẹ̀",
   "asv_x_bread": "Búrẹ́dì tuntun láràárọ̀",
   "asv_x_money": "Sọ owó rẹ di méjì ní ọjọ́ 30",
-  "asv_x_beds": "Ibùsùn tuntun, ìdajì owó lónìí"
+  "asv_x_beds": "Ibùsùn tuntun, ìdajì owó lónìí",
+  "asv_g_asked": "Àyẹ̀wò náà ṣiyèméjì nípa fọ́tò yìí",
+  "asv_g_listen": "Fídíò náà ní ohùn: rí i dájú pé a kò sọ ohun pàtàkì kankan",
+  "asv_film": "Ó ń hàn láti ìṣẹ́jú àáyá {a} sí {b}.",
+  "asv_caps": "Àkọlé ìsàlẹ̀",
+  "asv_watch": "Tọ́jú fídíò náà kí o lè wò ó",
+  "asv_watched": "Mo ti wo gbogbo fídíò náà",
+  "asv_e_watch": "Kọ́kọ́ wo gbogbo fídíò náà.",
+  "asv_new_files": "Fọ́tò tàbí fídíò náà jẹ́ tuntun. Ti àtijọ́ ń hàn títí o fi pinnu.",
+  "asv_x_alt": "Àpò ìrajà kan",
+  "adp_files": "Fọ́tò tàbí fídíò",
+  "adp_alt": "Ohun tí ó fi hàn, fún àwọn tí kò lè ríran",
+  "adp_sh_square": "Onígun mẹ́rin",
+  "adp_sh_card": "Káàdì gíga",
+  "adp_sh_wide": "Ojú ìwòran fífẹ̀",
+  "adp_sh_tall": "Ojú ìwòran gíga",
+  "adp_sh_banner": "Àsíá"
  }
 }

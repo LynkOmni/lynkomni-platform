@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: ezen a héten {before} helyett {now}.",
   "cc_alert_many": "{service}: {n} jelzés {minutes} perc alatt.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "A foglalható helyek között",
   "asv_x_bread": "Minden reggel friss kenyér",
   "asv_x_money": "Duplázza meg a pénzét 30 nap alatt",
-  "asv_x_beds": "Új ágyak, ma fél áron"
+  "asv_x_beds": "Új ágyak, ma fél áron",
+  "asv_g_asked": "Az ellenőrzés bizonytalan volt ennél a fotónál",
+  "asv_g_listen": "A videónak van hangja: nézze meg, hogy nem hangzik-e el fontos dolog",
+  "asv_film": "Ettől a másodperctől eddig látszik: {a} – {b}.",
+  "asv_caps": "Feliratok",
+  "asv_watch": "Videó mentése megnézéshez",
+  "asv_watched": "Megnéztem az egész videót",
+  "asv_e_watch": "Előbb nézze meg az egész videót.",
+  "asv_new_files": "A fotó vagy videó új. A régi látszik, amíg nem dönt.",
+  "asv_x_alt": "Egy bevásárlótáska",
+  "adp_files": "Fotó vagy videó",
+  "adp_alt": "Mit mutat, azoknak, akik nem látják",
+  "adp_sh_square": "Négyzet",
+  "adp_sh_card": "Magas kártya",
+  "adp_sh_wide": "Széles képernyő",
+  "adp_sh_tall": "Magas képernyő",
+  "adp_sh_banner": "Szalag"
  }
 }

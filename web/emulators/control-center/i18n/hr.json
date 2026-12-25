@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: s {before} na {now} ovaj tjedan.",
   "cc_alert_many": "{service}: {n} prijava u {minutes} minuta.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Među mjestima za rezervaciju",
   "asv_x_bread": "Svježi kruh svako jutro",
   "asv_x_money": "Udvostručite novac u 30 dana",
-  "asv_x_beds": "Novi kreveti, danas u pola cijene"
+  "asv_x_beds": "Novi kreveti, danas u pola cijene",
+  "asv_g_asked": "Provjera je imala sumnju za ovu fotografiju",
+  "asv_g_listen": "Video ima zvuk: provjerite da se ne govori ništa važno",
+  "asv_film": "Prikazuje se od sekunde {a} do {b}.",
+  "asv_caps": "Titlovi",
+  "asv_watch": "Spremite video da ga pogledate",
+  "asv_watched": "Pogledao sam cijeli video",
+  "asv_e_watch": "Prvo pogledajte cijeli video.",
+  "asv_new_files": "Fotografija ili video je nov. Stari se prikazuje dok ne odlučite.",
+  "asv_x_alt": "Torba za kupnju",
+  "adp_files": "Fotografija ili videozapis",
+  "adp_alt": "Što prikazuje, za ljude koji ne vide",
+  "adp_sh_square": "Kvadrat",
+  "adp_sh_card": "Visoka kartica",
+  "adp_sh_wide": "Široki zaslon",
+  "adp_sh_tall": "Visoki zaslon",
+  "adp_sh_banner": "Natpis"
  }
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qbkkh7/AomUF1nHzachREiVjZWKUIMTe4aPctH3tteM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-V0VcndgI+CMewJMwDfXLK/055TC5+AFJvTuTQWin/n8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -2582,7 +2582,7 @@ function slotHtml(place, ad, L, kind = "card") {
     const label = `<span class="ad-label">${L.esc(L.t("ad_sponsored"))}${ad.sample ? ` · ${L.esc(L.t("ad_sample"))}` : ""}</span>`;
     if (kind === "line")
         return `<p class="ad-line" data-ad="${L.esc(place)}">${label} ${L.esc(ad.text)}</p>`;
-    return `<aside class="ad-slot" data-ad="${L.esc(place)}" aria-label="${L.esc(L.t("ad_sponsored"))}">${label}<p class="ad-text">${L.esc(ad.text)}</p>`
+    return `<aside class="ad-slot" data-ad="${L.esc(place)}" aria-label="${L.esc(L.t("ad_sponsored"))}">${label}${ad.art ?? ""}<p class="ad-text">${L.esc(ad.text)}</p>`
         + `<p class="ad-acts"><button type="button" class="linkbtn" data-act="ad:why:${L.esc(ad.id)}">${L.esc(L.t("ad_why"))}</button>`
         + `<button type="button" class="linkbtn" data-act="ad:report:${L.esc(ad.id)}">${L.esc(L.t("ad_report"))}</button></p></aside>`;
 }

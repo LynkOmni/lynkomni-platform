@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}، {group}: دا اونۍ له {before} څخه {now} ته.",
   "cc_alert_many": "{service}: په {minutes} دقیقو کې {n} راپورونه.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "د بکولو په ځایونو کې",
   "asv_x_bread": "هر سهار تازه ډوډۍ",
   "asv_x_money": "خپلې پیسې په 30 ورځو کې دوه برابره کړئ",
-  "asv_x_beds": "نوي کټونه، نن په نیمه بیه"
+  "asv_x_beds": "نوي کټونه، نن په نیمه بیه",
+  "asv_g_asked": "کتنې د دې عکس په اړه شک درلود",
+  "asv_g_listen": "ویډیو غږ لري: وګورئ چې کومه مهمه خبره نه وي شوې",
+  "asv_film": "له {a} ثانیې تر {b} پورې ښودل کېږي.",
+  "asv_caps": "لیکلي ژباړې",
+  "asv_watch": "د لیدلو لپاره ویډیو خوندي کړئ",
+  "asv_watched": "ما ټوله ویډیو ولیدله",
+  "asv_e_watch": "لومړی ټوله ویډیو وګورئ.",
+  "asv_new_files": "عکس یا ویډیو نوې ده. ستاسو تر پرېکړې پورې زوړ ښکاري.",
+  "asv_x_alt": "د پېر کڅوړه",
+  "adp_files": "انځور یا ویډیو",
+  "adp_alt": "څه ښيي، د هغو لپاره چې نه ویني",
+  "adp_sh_square": "مربع",
+  "adp_sh_card": "اوږد کارت",
+  "adp_sh_wide": "پراخه پرده",
+  "adp_sh_tall": "اوږده پرده",
+  "adp_sh_banner": "بینر"
  }
 }

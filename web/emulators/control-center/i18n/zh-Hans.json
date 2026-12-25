@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}，{group}：本周从 {before} 变为 {now}。",
   "cc_alert_many": "{service}：{minutes} 分钟内收到 {n} 份报告。",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "在可预订的地点中",
   "asv_x_bread": "每天早晨新鲜面包",
   "asv_x_money": "30 天让您的钱翻倍",
-  "asv_x_beds": "全新床具，今日半价"
+  "asv_x_beds": "全新床具，今日半价",
+  "asv_g_asked": "检查时对这张照片有疑问",
+  "asv_g_listen": "视频有声音：请确认没有说到重要内容",
+  "asv_film": "从第 {a} 秒显示到第 {b} 秒。",
+  "asv_caps": "字幕",
+  "asv_watch": "保存视频后观看",
+  "asv_watched": "我看完了整个视频",
+  "asv_e_watch": "请先看完整个视频。",
+  "asv_new_files": "照片或视频是新的。在您决定之前仍显示旧的。",
+  "asv_x_alt": "一个购物袋",
+  "adp_files": "照片或视频",
+  "adp_alt": "画面内容,给看不见的人",
+  "adp_sh_square": "正方形",
+  "adp_sh_card": "竖版卡片",
+  "adp_sh_wide": "宽屏",
+  "adp_sh_tall": "竖屏",
+  "adp_sh_banner": "横幅"
  }
 }

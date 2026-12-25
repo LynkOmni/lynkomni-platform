@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: från {before} till {now} den här veckan.",
   "cc_alert_many": "{service}: {n} rapporter på {minutes} minuter.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Bland platser att boka",
   "asv_x_bread": "Färskt bröd varje morgon",
   "asv_x_money": "Dubbla dina pengar på 30 dagar",
-  "asv_x_beds": "Nya sängar, halva priset i dag"
+  "asv_x_beds": "Nya sängar, halva priset i dag",
+  "asv_g_asked": "Kontrollen var osäker på det här fotot",
+  "asv_g_listen": "Videon har ljud: kontrollera att inget viktigt sägs",
+  "asv_film": "Visas från sekund {a} till {b}.",
+  "asv_caps": "Undertexter",
+  "asv_watch": "Spara videon för att se den",
+  "asv_watched": "Jag har sett hela videon",
+  "asv_e_watch": "Se hela videon först.",
+  "asv_new_files": "Fotot eller videon är ny. Den gamla visas tills du bestämmer dig.",
+  "asv_x_alt": "En shoppingkasse",
+  "adp_files": "Foto eller video",
+  "adp_alt": "Vad den visar, för den som inte kan se",
+  "adp_sh_square": "Kvadrat",
+  "adp_sh_card": "Högt kort",
+  "adp_sh_wide": "Bred skärm",
+  "adp_sh_tall": "Hög skärm",
+  "adp_sh_banner": "Banner"
  }
 }

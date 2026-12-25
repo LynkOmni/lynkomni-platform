@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: dari {before} ke {now} minggu ini.",
   "cc_alert_many": "{service}: {n} laporan dalam {minutes} menit.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Di antara tempat untuk dipesan",
   "asv_x_bread": "Roti segar setiap pagi",
   "asv_x_money": "Gandakan uang Anda dalam 30 hari",
-  "asv_x_beds": "Ranjang baru, hari ini setengah harga"
+  "asv_x_beds": "Ranjang baru, hari ini setengah harga",
+  "asv_g_asked": "Pemeriksaan ragu pada foto ini",
+  "asv_g_listen": "Video ada suaranya: pastikan tidak ada hal penting yang diucapkan",
+  "asv_film": "Ditampilkan dari detik {a} sampai {b}.",
+  "asv_caps": "Teks film",
+  "asv_watch": "Simpan video untuk menontonnya",
+  "asv_watched": "Saya sudah menonton seluruh video",
+  "asv_e_watch": "Tonton dulu seluruh video.",
+  "asv_new_files": "Foto atau videonya baru. Yang lama tetap tampil sampai Anda memutuskan.",
+  "asv_x_alt": "Sebuah tas belanja",
+  "adp_files": "Foto atau video",
+  "adp_alt": "Apa yang tampak, untuk orang yang tidak bisa melihat",
+  "adp_sh_square": "Persegi",
+  "adp_sh_card": "Kartu tinggi",
+  "adp_sh_wide": "Layar lebar",
+  "adp_sh_tall": "Layar tinggi",
+  "adp_sh_banner": "Spanduk"
  }
 }

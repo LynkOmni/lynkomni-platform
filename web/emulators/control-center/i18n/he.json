@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: השבוע מ-{before} ל-{now}.",
   "cc_alert_many": "{service}: {n} דיווחים ב-{minutes} דקות.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "בין מקומות להזמנה",
   "asv_x_bread": "לחם טרי בכל בוקר",
   "asv_x_money": "הכפילו את הכסף תוך 30 יום",
-  "asv_x_beds": "מיטות חדשות, היום בחצי מחיר"
+  "asv_x_beds": "מיטות חדשות, היום בחצי מחיר",
+  "asv_g_asked": "לבדיקה היה ספק לגבי התמונה הזאת",
+  "asv_g_listen": "יש קול בסרטון: בדקו שלא נאמר משהו חשוב",
+  "asv_film": "מוצג משנייה {a} עד {b}.",
+  "asv_caps": "כתוביות",
+  "asv_watch": "שמרו את הסרטון כדי לצפות בו",
+  "asv_watched": "צפיתי בכל הסרטון",
+  "asv_e_watch": "צפו קודם בכל הסרטון.",
+  "asv_new_files": "התמונה או הסרטון חדשים. הישן מוצג עד שתחליטו.",
+  "asv_x_alt": "שקית קניות",
+  "adp_files": "תמונה או סרטון",
+  "adp_alt": "מה רואים, למי שאינו יכול לראות",
+  "adp_sh_square": "ריבוע",
+  "adp_sh_card": "כרטיס גבוה",
+  "adp_sh_wide": "מסך רחב",
+  "adp_sh_tall": "מסך גבוה",
+  "adp_sh_banner": "כרזה"
  }
 }

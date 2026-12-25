@@ -1,0 +1,13 @@
+/* An advert's photo, video cover and cards (ts/src/admediaview.ts), on every page that draws them. */
+.ad-frame { position: relative; display: flex; justify-content: center; border-radius: var(--radius-control); overflow: hidden; background: var(--bg-subtle); }
+.ad-pic { display: block; inline-size: auto; block-size: auto; max-inline-size: 100%; max-block-size: 260px; }
+.ad-play { position: absolute; inset: 0; margin: auto; inline-size: 48px; block-size: 48px; border-radius: 50%; background: var(--bg-surface); border: 1px solid var(--border-strong); }
+.ad-play::after { content: ""; position: absolute; inset: 14px; background: var(--brand-ink); clip-path: polygon(20% 0, 100% 50%, 20% 100%); }
+.ad-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ad-cards li { display: flex; flex-direction: column; gap: 4px; min-inline-size: 0; font-size: 13px; overflow-wrap: anywhere; }
+.ad-cards .ad-pic { inline-size: 100%; border-radius: var(--radius-small); }
+.ad-slot .ad-pic { max-block-size: 160px; }
+.ad-goods { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.ad-goods li { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); font-size: 13px; overflow-wrap: anywhere; }
+.ad-pickgoods { margin: 0; padding: 0; border: 0; min-inline-size: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); column-gap: 14px; }
+.ad-pickgoods legend { padding: 0; font: 600 13px var(--font-body); color: var(--text-secondary); }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: from {before} to {now} this week.",
   "cc_alert_many": "{service}: {n} reports in {minutes} minutes.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Among places to book",
   "asv_x_bread": "Fresh bread every morning",
   "asv_x_money": "Double your money in 30 days",
-  "asv_x_beds": "New beds, half price today"
+  "asv_x_beds": "New beds, half price today",
+  "asv_g_asked": "The check had a doubt about this photo",
+  "asv_g_listen": "The video has sound: make sure that nothing important is said",
+  "asv_film": "Shown from second {a} to {b}.",
+  "asv_caps": "Captions",
+  "asv_watch": "Save the video to watch it",
+  "asv_watched": "I watched the whole video",
+  "asv_e_watch": "Watch the whole video first.",
+  "asv_new_files": "The photo or video is new. The old one shows until you decide.",
+  "asv_x_alt": "A shopping bag",
+  "adp_files": "Photo or video",
+  "adp_alt": "What it shows, for people who cannot see it",
+  "adp_sh_square": "Square",
+  "adp_sh_card": "Tall card",
+  "adp_sh_wide": "Wide screen",
+  "adp_sh_tall": "Tall screen",
+  "adp_sh_banner": "Banner"
  }
 }

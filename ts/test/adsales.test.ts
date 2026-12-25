@@ -48,3 +48,13 @@ test("the staff page: one advert at a time, a rule and words to refuse, and neve
   act("rafa", "asv:take_off:a:0"); assert.equal(v.msg?.text, "aw_need"); adSalesInput(v, "asv:odd", "One phone"); act("rafa", "asv:take_off:a:0"); assert.equal(D.odd.length, 0);
   assert.deepEqual(log, ["adsale.looked", "ad.invalid"]);
 });
+test("a video is approved only by someone who says they watched all of it, and every shape is shown", () => {
+  const land = { RW: { index: 100, blocked: [], allowed: [], on: true } }, D = new AdSalesDesk({ una: "acme", nia: "staff" }), v = newAsvView(), pic = { type: "webp", w: 1920, h: 1920, bytes: 9_000, alt: "A bag", crop: {}, src: "data:," };
+  const media = { format: "video" as const, files: [{ type: "mp4", w: 1920, h: 1080, bytes: 9_000, alt: "A bag", crop: {}, ms: 21_000, codec: "h264", sound: true, src: "blob:x" }], cover: pic, cut: [2_000, 12_000] as [number, number], quiet: true, captions: [], products: [] };
+  D.draft("una", "v1", { name: "Bag", stream: "screens", how: "cpm", places: ["dscreen_signage"], countries: ["RW"], category: "goods", licensed: [], price: 300, day: 500, total: 5_000, start: 20_000, end: 20_009, words: { en: "A bag" }, managed: false, media });
+  assert.equal(D.send("una", "v1", land, 20_000 * 1440), "");
+  const t = (k: string): string => k, L: any = { t, esc: (s: string) => s, lang: "en", money: String, day: String, when: String, name: String, country: String, language: String }, X = { desk: D, odd: [] }, act = (a: string): boolean => adSalesAct(X, v, t, "nia", "ads_reviewer", true, 20_000 * 1440, a, () => undefined);
+  const h = adSalesHtml(X, L, v, "nia", "ads_reviewer", 20_000 * 1440); assert.match(h, /adp_sh_wide/); assert.match(h, /adp_sh_tall/); assert.match(h, /asv_g_listen/); assert.match(h, /download="video.mp4"/);
+  v.outcome = "approved"; act("asv:look:v1"); assert.equal(D.ads.get("v1")!.state, "checking"); assert.equal(v.msg!.text, "asv_e_watch");
+  act("asv:watched"); act("asv:look:v1"); assert.equal(D.ads.get("v1")!.state, "approved"); assert.equal(v.watched, false);
+});

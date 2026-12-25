@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: diese Woche von {before} auf {now}.",
   "cc_alert_many": "{service}: {n} Meldungen in {minutes} Minuten.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Unter Orten zum Buchen",
   "asv_x_bread": "Jeden Morgen frisches Brot",
   "asv_x_money": "Verdoppeln Sie Ihr Geld in 30 Tagen",
-  "asv_x_beds": "Neue Betten, heute zum halben Preis"
+  "asv_x_beds": "Neue Betten, heute zum halben Preis",
+  "asv_g_asked": "Die Prüfung war bei diesem Foto unsicher",
+  "asv_g_listen": "Das Video hat Ton: Prüfen Sie, ob nichts Wichtiges gesagt wird",
+  "asv_film": "Gezeigt von Sekunde {a} bis {b}.",
+  "asv_caps": "Untertitel",
+  "asv_watch": "Video speichern und ansehen",
+  "asv_watched": "Ich habe das ganze Video gesehen",
+  "asv_e_watch": "Sehen Sie zuerst das ganze Video an.",
+  "asv_new_files": "Das Foto oder Video ist neu. Das alte bleibt sichtbar, bis Sie entscheiden.",
+  "asv_x_alt": "Eine Einkaufstasche",
+  "adp_files": "Foto oder Video",
+  "adp_alt": "Was zu sehen ist, für Menschen, die nicht sehen können",
+  "adp_sh_square": "Quadrat",
+  "adp_sh_card": "Hohe Karte",
+  "adp_sh_wide": "Breiter Bildschirm",
+  "adp_sh_tall": "Hoher Bildschirm",
+  "adp_sh_banner": "Banner"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: 이번 주 {before}에서 {now}(으)로.",
   "cc_alert_many": "{service}: {minutes}분 동안 신고 {n}건.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "예약할 수 있는 곳 사이",
   "asv_x_bread": "매일 아침 갓 구운 빵",
   "asv_x_money": "30일 만에 돈을 두 배로",
-  "asv_x_beds": "새 침대, 오늘 반값"
+  "asv_x_beds": "새 침대, 오늘 반값",
+  "asv_g_asked": "검사에서 이 사진이 의심스러웠습니다",
+  "asv_g_listen": "동영상에 소리가 있습니다. 중요한 말이 없는지 확인하세요",
+  "asv_film": "{a}초부터 {b}초까지 보입니다.",
+  "asv_caps": "자막",
+  "asv_watch": "동영상을 저장해 보기",
+  "asv_watched": "동영상을 끝까지 보았습니다",
+  "asv_e_watch": "먼저 동영상을 끝까지 보세요.",
+  "asv_new_files": "사진이나 동영상이 새것입니다. 결정할 때까지 이전 것이 보입니다.",
+  "asv_x_alt": "장바구니 하나",
+  "adp_files": "사진 또는 동영상",
+  "adp_alt": "무엇이 보이는지, 볼 수 없는 분을 위해",
+  "adp_sh_square": "정사각형",
+  "adp_sh_card": "세로 카드",
+  "adp_sh_wide": "가로 화면",
+  "adp_sh_tall": "세로 화면",
+  "adp_sh_banner": "배너"
  }
 }

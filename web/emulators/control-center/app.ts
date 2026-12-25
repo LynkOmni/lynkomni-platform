@@ -47,8 +47,8 @@ import { adSalesAct, adSalesHtml, adSalesInput, newAsvView } from "../../../ts/s
 import type { AsvData, AsvLook } from "../../../ts/src/adsalesview.js";
 import { tokens } from "../../../ts/src/tokens.js";
 
-declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name", "advert_waiting", "advert_new_words", "odd_clicks", "adverts_board"] as const;
+declare const DATA: Build & { adPhoto: string };
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name", "advert_waiting", "advert_new_words", "advert_photo", "advert_video", "odd_clicks", "adverts_board"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -174,7 +174,7 @@ function legal(k: Stage): LdvData {
   return d;
 }
 /** Adverts waiting for a person, clicks to look at and invoices (samples; services/ad_sales.py in real use). */
-const AD_STAGE: Partial<Record<Stage, string>> = { advert_waiting: "tia", advert_new_words: "tia", odd_clicks: "ola", adverts_board: "tia" };
+const AD_STAGE: Partial<Record<Stage, string>> = { advert_waiting: "tia", advert_new_words: "tia", advert_photo: "tia", advert_video: "tia", odd_clicks: "ola", adverts_board: "tia" };
 const ADV_NAME: Readonly<Record<string, string>> = { "ad-shop": "Kivu Beds", "ad-bakery": "Imena Bakery", "ad-money": "Quick Gains" };
 let ADV: AsvData = { desk: new AdSalesDesk({}), odd: [] }, ADVV = newAsvView();
 const advlook = (): AsvLook => ({ t, esc, lang: C.locale(), money: (c) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(c / 100), day: (d) => look().day(d * DAYMS), when: clook().when, name: (id) => ADV_NAME[id] ?? id, country: look().country, language: plook().language });
@@ -183,6 +183,10 @@ function adverts(k: Stage): AsvData {
   const put = (id: string, who: string, word: string, ago: number, more: Partial<AdPlan> = {}): void => { d.draft(who, id, { name: id, stream: "listings", how: "cpc", places: ["shop_search_sponsored"], countries: ["RW"], category: "food", licensed: [], price: 12, day: 500, total: 5_000, start: day, end: day + 13, words: { [S.lang]: word }, managed: false, ...more }); d.send(who, id, lands, AT - ago); };
   put("ad1", "una", t("asv_x_bread"), 1_300); d.look("tia", "ad1", "approved", "", "", AT - 1_200);
   if (k === "advert_new_words") { d.words("una", "ad1", { [S.lang]: `${t("asv_x_bread")}!!` }, AT - 60); return { desk: d, odd: [] }; }
+  // a sample photo: LynkOmni's own drawing, never a stock picture
+  const pic = { type: "webp", w: 1600, h: 1600, bytes: 90_000, alt: t("asv_x_alt"), crop: {}, src: `data:image/svg+xml,${encodeURIComponent(DATA.adPhoto as unknown as string)}` }, media = { format: "photo" as const, files: [pic], cover: null, cut: [0, 0] as [number, number], quiet: false, captions: [], products: [] };
+  if (k === "advert_photo") { put("ad3", "kim", t("asv_x_beds"), 200, { stream: "places", how: "cpm", places: ["discover_listing"], price: 200, media: { ...media, files: [{ ...pic, asked: true }] } }); return { desk: d, odd: [] }; }
+  if (k === "advert_video") { put("ad3", "kim", t("asv_x_beds"), 200, { stream: "screens", how: "cpm", places: ["dscreen_signage"], price: 300, media: { ...media, format: "video", cover: { ...pic, w: 1920, h: 1920 }, cut: [2_000, 12_500], quiet: true, files: [{ type: "mp4", w: 1920, h: 1080, bytes: 6_000_000, alt: t("asv_x_alt"), crop: {}, ms: 21_000, codec: "h264", sound: true }] } }); return { desk: d, odd: [] }; }
   if (k === "advert_waiting") put("ad2", "max", `${t("asv_x_money")} +250 788 000 000`, 400, { stream: "till", how: "cpm", places: ["pos_idle"], price: 100, countries: ["RW", "KE"] }), put("ad3", "kim", t("asv_x_beds"), 200);
   if (k === "adverts_board") { put("ad3", "kim", t("asv_x_beds"), 900); d.look("rafa", "ad3", "approved", "", "", AT - 800); d.close_month("ad-shop", "a", { ad3: 1_860 }, AT - 25 * 1440); d.close_month("ad-bakery", "a", { ad1: 2_496 }, AT - 5 * 1440); d.close_month("ad-bakery", "b", { ad1: 2_424 }, AT - 60); }
   return { desk: d, odd: k === "odd_clicks" ? [{ ad: "ad1", sign: "burst", shop: "s1", device: "d1", clicks: ["c1", "c2", "c3", "c4", "c5", "c6"] }, { ad: "ad1", sign: "rate", shop: "s2", device: "", clicks: Array.from({ length: 24 }, (_, n) => `e${n}`) }] : [] };

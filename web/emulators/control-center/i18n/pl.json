@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: w tym tygodniu z {before} na {now}.",
   "cc_alert_many": "{service}: zgłoszeń {n} w ciągu {minutes} minut.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Wśród miejsc do rezerwacji",
   "asv_x_bread": "Świeży chleb każdego ranka",
   "asv_x_money": "Podwój swoje pieniądze w 30 dni",
-  "asv_x_beds": "Nowe łóżka, dziś za pół ceny"
+  "asv_x_beds": "Nowe łóżka, dziś za pół ceny",
+  "asv_g_asked": "Kontrola miała wątpliwość co do tego zdjęcia",
+  "asv_g_listen": "Film ma dźwięk: sprawdź, czy nie mówi się nic ważnego",
+  "asv_film": "Pokazywany od sekundy {a} do {b}.",
+  "asv_caps": "Napisy",
+  "asv_watch": "Zapisz film, aby go obejrzeć",
+  "asv_watched": "Obejrzałem cały film",
+  "asv_e_watch": "Najpierw obejrzyj cały film.",
+  "asv_new_files": "Zdjęcie lub film jest nowy. Stary widać, dopóki nie zdecydujesz.",
+  "asv_x_alt": "Torba na zakupy",
+  "adp_files": "Zdjęcie lub film",
+  "adp_alt": "Co widać, dla osób, które nie widzą",
+  "adp_sh_square": "Kwadrat",
+  "adp_sh_card": "Wysoka karta",
+  "adp_sh_wide": "Szeroki ekran",
+  "adp_sh_tall": "Wysoki ekran",
+  "adp_sh_banner": "Baner"
  }
 }

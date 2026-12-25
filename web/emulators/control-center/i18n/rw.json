@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: byavuye kuri {before} bijya kuri {now} muri iki cyumweru.",
   "cc_alert_many": "{service}: raporo {n} mu minota {minutes}.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Mu hantu ho kubika umwanya",
   "asv_x_bread": "Umugati mushya buri gitondo",
   "asv_x_money": "Kuba kabiri amafaranga yawe mu minsi 30",
-  "asv_x_beds": "Ibitanda bishya, uyu munsi ku gice cy’igiciro"
+  "asv_x_beds": "Ibitanda bishya, uyu munsi ku gice cy’igiciro",
+  "asv_g_asked": "Isuzuma ryashidikanyije kuri iyi foto",
+  "asv_g_listen": "Videwo ifite ijwi: reba ko nta kintu cy'ingenzi kivugwa",
+  "asv_film": "Yerekanwa kuva ku isegonda {a} kugeza kuri {b}.",
+  "asv_caps": "Inyandiko zo hasi",
+  "asv_watch": "Bika videwo kugira ngo uyirebe",
+  "asv_watched": "Narebye videwo yose",
+  "asv_e_watch": "Banza urebe videwo yose.",
+  "asv_new_files": "Ifoto cyangwa videwo ni nshya. Iya kera iragaragara kugeza ufashe icyemezo.",
+  "asv_x_alt": "Umufuka wo guhahiramo",
+  "adp_files": "Ifoto cyangwa videwo",
+  "adp_alt": "Ibyo yerekana, ku batabona",
+  "adp_sh_square": "Kare",
+  "adp_sh_card": "Ikarita ndende",
+  "adp_sh_wide": "Ecran ngari",
+  "adp_sh_tall": "Ecran ndende",
+  "adp_sh_banner": "Icyapa"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "1c2c649d838173d4454cae4e4e4915193d135accbf428ee6832c552c58d18689",
+ "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -209,6 +209,9 @@
   "adp_who": "Tko vidi",
   "adp_goal": "Za što je?",
   "adp_always": "Uvijek",
-  "adp_g_contacts": "Kontakti"
+  "adp_g_contacts": "Kontakti",
+  "adp_e_products": "Odaberite od {a} do {b} proizvoda koji su na zalihi.",
+  "adp_sold_out": "Rasprodano",
+  "adp_goods_rule": "Nazivi i cijene dolaze iz vaše trgovine. Rasprodani proizvod sam nestaje iz oglasa."
  }
 }

@@ -33,18 +33,11 @@
 .adp .sv-chips button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-primary); color: var(--brand-ink); font-weight: 700; }
 .ad-studio { margin-block: 10px; display: flex; flex-direction: column; gap: 10px; max-inline-size: 520px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
 .ad-studio h3, .adp h3 { margin: 0; font: 700 15px var(--font-heading); }
-.ad-frame { position: relative; display: flex; justify-content: center; border-radius: var(--radius-control); overflow: hidden; background: var(--bg-subtle); }
-.ad-pic { display: block; inline-size: auto; block-size: auto; max-inline-size: 100%; max-block-size: 260px; }
-.ad-play { position: absolute; inset: 0; margin: auto; inline-size: 48px; block-size: 48px; border-radius: 50%; background: var(--bg-surface); border: 1px solid var(--border-strong); }
-.ad-play::after { content: ""; position: absolute; inset: 14px; background: var(--brand-ink); clip-path: polygon(20% 0, 100% 50%, 20% 100%); }
 .ad-cut, .ad-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px 14px; }
 .ad-thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
 .ad-thumbs button { padding: 4px; min-inline-size: 64px; min-block-size: 64px; }
 .adp .ad-thumbs button[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
 .ad-thumbs .ad-pic { inline-size: 54px; block-size: 54px; }
-.ad-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
-.ad-cards li { display: flex; flex-direction: column; gap: 4px; min-inline-size: 0; font-size: 13px; overflow-wrap: anywhere; }
-.ad-cards .ad-pic { inline-size: 100%; border-radius: var(--radius-small); }
 .ad-tick { display: flex; align-items: flex-start; gap: 10px; min-block-size: 44px; inline-size: 100%; font: 400 14px var(--font-body); color: var(--text-primary); }
 .adp input[type="range"], .ad-tick input { accent-color: var(--brand-primary); }
 .adp input[type="range"] { box-sizing: border-box; margin: 0; inline-size: 100%; min-block-size: 44px; padding: 0; border: 0; background: transparent; }

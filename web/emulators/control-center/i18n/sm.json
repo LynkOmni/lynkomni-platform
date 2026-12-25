@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: mai le {before} i le {now} i lenei vaiaso.",
   "cc_alert_many": "{service}: {n} lipoti i le {minutes} minute.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "I nofoaga e faʻapolopolo",
   "asv_x_bread": "Falaoa fou i taeao uma",
   "asv_x_money": "Faʻaluaina lau tupe i aso e 30",
-  "asv_x_beds": "Moega fou, afa le tau i le aso"
+  "asv_x_beds": "Moega fou, afa le tau i le aso",
+  "asv_g_asked": "Sa masalosalo le siaki i lenei ata",
+  "asv_g_listen": "E iai le leo o le vitiō: siaki e leai se mea tāua o faʻamatala mai",
+  "asv_film": "E faʻaali mai le sekone {a} i le {b}.",
+  "asv_caps": "Faʻamatalaga i lalo",
+  "asv_watch": "Sefe le vitiō e te matamata ai",
+  "asv_watched": "Ua ou matamata i le vitiō atoa",
+  "asv_e_watch": "Muamua matamata i le vitiō atoa.",
+  "asv_new_files": "E fou le ata poʻo le vitiō. O loʻo faʻaali le mea tuai seia e filifili.",
+  "asv_x_alt": "O se ato faʻatau",
+  "adp_files": "Ata po o le vitio",
+  "adp_alt": "O le mea o loʻo faʻaali, mo i latou e le vaʻai",
+  "adp_sh_square": "Sikuea",
+  "adp_sh_card": "Kata maualuga",
+  "adp_sh_wide": "Mata lautele",
+  "adp_sh_tall": "Mata maualuga",
+  "adp_sh_banner": "Fuʻa"
  }
 }

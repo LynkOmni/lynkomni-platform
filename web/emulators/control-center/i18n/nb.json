@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: fra {before} til {now} denne uken.",
   "cc_alert_many": "{service}: {n} meldinger på {minutes} minutter.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Blant steder å bestille",
   "asv_x_bread": "Ferskt brød hver morgen",
   "asv_x_money": "Doble pengene dine på 30 dager",
-  "asv_x_beds": "Nye senger, halv pris i dag"
+  "asv_x_beds": "Nye senger, halv pris i dag",
+  "asv_g_asked": "Kontrollen var i tvil om dette bildet",
+  "asv_g_listen": "Videoen har lyd: sjekk at ingenting viktig blir sagt",
+  "asv_film": "Vises fra sekund {a} til {b}.",
+  "asv_caps": "Undertekster",
+  "asv_watch": "Lagre videoen for å se den",
+  "asv_watched": "Jeg har sett hele videoen",
+  "asv_e_watch": "Se hele videoen først.",
+  "asv_new_files": "Bildet eller videoen er ny. Den gamle vises til du bestemmer deg.",
+  "asv_x_alt": "En handlepose",
+  "adp_files": "Bilde eller video",
+  "adp_alt": "Hva det viser, for dem som ikke kan se",
+  "adp_sh_square": "Kvadrat",
+  "adp_sh_card": "Høyt kort",
+  "adp_sh_wide": "Bred skjerm",
+  "adp_sh_tall": "Høy skjerm",
+  "adp_sh_banner": "Banner"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1c2c649d838173d4454cae4e4e4915193d135accbf428ee6832c552c58d18689",
+ "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
  "texts": {
   "adp_title": "你的廣告",
   "adp_new": "新廣告",
@@ -209,6 +209,9 @@
   "adp_who": "誰能看到",
   "adp_goal": "用於什麼？",
   "adp_always": "一律",
-  "adp_g_contacts": "聯絡人"
+  "adp_g_contacts": "聯絡人",
+  "adp_e_products": "請選擇 {a} 到 {b} 件有庫存的產品。",
+  "adp_sold_out": "已售完",
+  "adp_goods_rule": "名稱和價格來自您的店舖。售完的產品會自動離開廣告。"
  }
 }

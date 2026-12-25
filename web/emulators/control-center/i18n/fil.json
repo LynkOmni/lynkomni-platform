@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: mula {before} naging {now} ngayong linggo.",
   "cc_alert_many": "{service}: {n} ulat sa loob ng {minutes} minuto.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Kasama ng mga lugar na mabobook",
   "asv_x_bread": "Sariwang tinapay tuwing umaga",
   "asv_x_money": "Doblehin ang pera mo sa loob ng 30 araw",
-  "asv_x_beds": "Mga bagong kama, kalahati ang presyo ngayon"
+  "asv_x_beds": "Mga bagong kama, kalahati ang presyo ngayon",
+  "asv_g_asked": "May duda ang pagsusuri sa larawang ito",
+  "asv_g_listen": "May tunog ang video: tiyaking walang mahalagang sinasabi",
+  "asv_film": "Ipinapakita mula segundo {a} hanggang {b}.",
+  "asv_caps": "Mga subtitle",
+  "asv_watch": "I-save ang video para mapanood",
+  "asv_watched": "Napanood ko ang buong video",
+  "asv_e_watch": "Panoorin muna ang buong video.",
+  "asv_new_files": "Bago ang larawan o video. Nakikita ang luma hanggang magpasya ka.",
+  "asv_x_alt": "Isang bag na pamili",
+  "adp_files": "Larawan o video",
+  "adp_alt": "Ano ang makikita, para sa hindi nakakakita",
+  "adp_sh_square": "Parisukat",
+  "adp_sh_card": "Mataas na kard",
+  "adp_sh_wide": "Malapad na screen",
+  "adp_sh_tall": "Mataas na screen",
+  "adp_sh_banner": "Banner"
  }
 }

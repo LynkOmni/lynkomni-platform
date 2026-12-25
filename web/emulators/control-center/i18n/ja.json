@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}、{group}：今週{before}から{now}へ。",
   "cc_alert_many": "{service}：{minutes}分間に報告{n}件。",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "予約できる場所の中",
   "asv_x_bread": "毎朝焼きたてのパン",
   "asv_x_money": "30日でお金を2倍に",
-  "asv_x_beds": "新しいベッド、本日半額"
+  "asv_x_beds": "新しいベッド、本日半額",
+  "asv_g_asked": "自動確認ではこの写真に疑いが残りました",
+  "asv_g_listen": "動画に音声があります。大切なことが話されていないか確認してください",
+  "asv_film": "{a} 秒から {b} 秒まで表示します。",
+  "asv_caps": "字幕",
+  "asv_watch": "動画を保存して見る",
+  "asv_watched": "動画を最後まで見ました",
+  "asv_e_watch": "先に動画を最後まで見てください。",
+  "asv_new_files": "写真か動画が新しくなりました。決めるまで前のものが表示されます。",
+  "asv_x_alt": "買い物袋",
+  "adp_files": "写真または動画",
+  "adp_alt": "写っているもの(見えない方のため)",
+  "adp_sh_square": "正方形",
+  "adp_sh_card": "縦長カード",
+  "adp_sh_wide": "横長画面",
+  "adp_sh_tall": "縦長画面",
+  "adp_sh_banner": "バナー"
  }
 }

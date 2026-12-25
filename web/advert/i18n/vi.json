@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1c2c649d838173d4454cae4e4e4915193d135accbf428ee6832c552c58d18689",
+ "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -209,6 +209,9 @@
   "adp_who": "Ai thấy",
   "adp_goal": "Để làm gì?",
   "adp_always": "Không thời hạn",
-  "adp_g_contacts": "Danh bạ"
+  "adp_g_contacts": "Danh bạ",
+  "adp_e_products": "Chọn từ {a} đến {b} sản phẩm còn hàng.",
+  "adp_sold_out": "Hết hàng",
+  "adp_goods_rule": "Tên và giá lấy từ cửa hàng của bạn. Sản phẩm hết hàng tự rời khỏi quảng cáo."
  }
 }

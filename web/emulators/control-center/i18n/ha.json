@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: daga {before} zuwa {now} a wannan makon.",
   "cc_alert_many": "{service}: rahotanni {n} cikin minti {minutes}.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Cikin wuraren yin booking",
   "asv_x_bread": "Sabon burodi kowace safiya",
   "asv_x_money": "Ninka kuɗinka cikin kwana 30",
-  "asv_x_beds": "Sababbin gadaje, rabin farashi yau"
+  "asv_x_beds": "Sababbin gadaje, rabin farashi yau",
+  "asv_g_asked": "Binciken ya yi shakka kan wannan hoton",
+  "asv_g_listen": "Bidiyon yana da sauti: duba ko ba a faɗi abu mai muhimmanci ba",
+  "asv_film": "Ana nunawa daga daƙiƙa {a} zuwa {b}.",
+  "asv_caps": "Rubutun ƙasa",
+  "asv_watch": "Adana bidiyon don kallo",
+  "asv_watched": "Na kalli duka bidiyon",
+  "asv_e_watch": "Ka fara kallon duka bidiyon.",
+  "asv_new_files": "Hoton ko bidiyon sabo ne. Tsohon yana nunawa har sai ka yanke shawara.",
+  "asv_x_alt": "Jakar siyayya",
+  "adp_files": "Hoto ko bidiyo",
+  "adp_alt": "Abin da yake nunawa, ga waɗanda ba sa gani",
+  "adp_sh_square": "Murabba'i",
+  "adp_sh_card": "Dogon kati",
+  "adp_sh_wide": "Faffadan allo",
+  "adp_sh_tall": "Dogon allo",
+  "adp_sh_banner": "Tuta"
  }
 }

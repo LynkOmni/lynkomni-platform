@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}，{group}：本週從 {before} 變為 {now}。",
   "cc_alert_many": "{service}：{minutes} 分鐘內收到 {n} 份回報。",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "在可預訂的地點中",
   "asv_x_bread": "每天早晨新鮮麵包",
   "asv_x_money": "30 天讓您的錢翻倍",
-  "asv_x_beds": "全新床具，今日半價"
+  "asv_x_beds": "全新床具，今日半價",
+  "asv_g_asked": "檢查時對這張照片有疑問",
+  "asv_g_listen": "影片有聲音：請確認沒有說到重要內容",
+  "asv_film": "從第 {a} 秒顯示到第 {b} 秒。",
+  "asv_caps": "字幕",
+  "asv_watch": "儲存影片後觀看",
+  "asv_watched": "我看完了整部影片",
+  "asv_e_watch": "請先看完整部影片。",
+  "asv_new_files": "照片或影片是新的。在您決定之前仍顯示舊的。",
+  "asv_x_alt": "一個購物袋",
+  "adp_files": "照片或影片",
+  "adp_alt": "畫面內容,給看不見的人",
+  "adp_sh_square": "正方形",
+  "adp_sh_card": "直式卡片",
+  "adp_sh_wide": "寬螢幕",
+  "adp_sh_tall": "直式螢幕",
+  "adp_sh_banner": "橫幅"
  }
 }

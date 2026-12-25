@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group} : de {before} à {now} cette semaine.",
   "cc_alert_many": "{service} : {n} signalements en {minutes} minutes.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Parmi les lieux à réserver",
   "asv_x_bread": "Du pain frais chaque matin",
   "asv_x_money": "Doublez votre argent en 30 jours",
-  "asv_x_beds": "Lits neufs, à moitié prix aujourd’hui"
+  "asv_x_beds": "Lits neufs, à moitié prix aujourd’hui",
+  "asv_g_asked": "L'analyse avait un doute sur cette photo",
+  "asv_g_listen": "La vidéo a du son : vérifiez que rien d'important n'est dit",
+  "asv_film": "Montré de la seconde {a} à la seconde {b}.",
+  "asv_caps": "Sous-titres",
+  "asv_watch": "Enregistrer la vidéo pour la regarder",
+  "asv_watched": "J'ai regardé toute la vidéo",
+  "asv_e_watch": "Regardez d'abord toute la vidéo.",
+  "asv_new_files": "La photo ou la vidéo est nouvelle. L'ancienne reste affichée jusqu'à votre décision.",
+  "asv_x_alt": "Un sac de courses",
+  "adp_files": "Photo ou vidéo",
+  "adp_alt": "Ce qu'on y voit, pour les personnes qui ne peuvent pas voir",
+  "adp_sh_square": "Carré",
+  "adp_sh_card": "Carte haute",
+  "adp_sh_wide": "Écran large",
+  "adp_sh_tall": "Écran haut",
+  "adp_sh_banner": "Bannière"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: dari {before} ke {now} minggu ini.",
   "cc_alert_many": "{service}: {n} laporan dalam {minutes} minit.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Antara tempat untuk ditempah",
   "asv_x_bread": "Roti segar setiap pagi",
   "asv_x_money": "Gandakan wang anda dalam 30 hari",
-  "asv_x_beds": "Katil baharu, separuh harga hari ini"
+  "asv_x_beds": "Katil baharu, separuh harga hari ini",
+  "asv_g_asked": "Semakan ragu tentang foto ini",
+  "asv_g_listen": "Video ini ada bunyi: pastikan tiada perkara penting disebut",
+  "asv_film": "Dipaparkan dari saat {a} hingga {b}.",
+  "asv_caps": "Sari kata",
+  "asv_watch": "Simpan video untuk menontonnya",
+  "asv_watched": "Saya sudah menonton seluruh video",
+  "asv_e_watch": "Tonton seluruh video dahulu.",
+  "asv_new_files": "Foto atau video ini baharu. Yang lama dipaparkan sehingga anda memutuskan.",
+  "asv_x_alt": "Sebuah beg beli-belah",
+  "adp_files": "Foto atau video",
+  "adp_alt": "Apa yang kelihatan, untuk orang yang tidak dapat melihat",
+  "adp_sh_square": "Segi empat sama",
+  "adp_sh_card": "Kad tinggi",
+  "adp_sh_wide": "Skrin lebar",
+  "adp_sh_tall": "Skrin tinggi",
+  "adp_sh_banner": "Sepanduk"
  }
 }

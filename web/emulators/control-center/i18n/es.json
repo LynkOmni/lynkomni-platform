@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "8bb15a174b3a220c380024d9de4a4898ec85ed7825bed609a288772d7116f82b",
+ "source_sha256": "6dd42a7f87887a6ff8762195b3f5c3754a48bfe58d0d4941bf0ec09726c0c008",
  "texts": {
   "cc_alert_drop": "{service}, {group}: de {before} a {now} esta semana.",
   "cc_alert_many": "{service}: {n} avisos en {minutes} minutos.",
@@ -395,6 +395,22 @@
   "asv_st_bookings": "Entre los lugares para reservar",
   "asv_x_bread": "Pan fresco cada mañana",
   "asv_x_money": "Duplique su dinero en 30 días",
-  "asv_x_beds": "Camas nuevas, hoy a mitad de precio"
+  "asv_x_beds": "Camas nuevas, hoy a mitad de precio",
+  "asv_g_asked": "La revisión tuvo dudas con esta foto",
+  "asv_g_listen": "El vídeo tiene sonido: compruebe que no se dice nada importante",
+  "asv_film": "Se muestra del segundo {a} al {b}.",
+  "asv_caps": "Subtítulos",
+  "asv_watch": "Guardar el vídeo para verlo",
+  "asv_watched": "He visto todo el vídeo",
+  "asv_e_watch": "Vea primero todo el vídeo.",
+  "asv_new_files": "La foto o el vídeo es nuevo. El anterior sigue visible hasta que usted decida.",
+  "asv_x_alt": "Una bolsa de la compra",
+  "adp_files": "Foto o vídeo",
+  "adp_alt": "Qué se ve, para quienes no pueden verlo",
+  "adp_sh_square": "Cuadrado",
+  "adp_sh_card": "Tarjeta alta",
+  "adp_sh_wide": "Pantalla ancha",
+  "adp_sh_tall": "Pantalla alta",
+  "adp_sh_banner": "Banner"
  }
 }
