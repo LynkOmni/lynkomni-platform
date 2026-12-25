@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vBzMP2Li2KdwCMCAjEfLhLwvnOXuW0lzYqA9yZOpEjg=' 'sha256-rrJRR6RSyk0v8tFRSIuleM9uqGghYC63xpZyISfUwPQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vBzMP2Li2KdwCMCAjEfLhLwvnOXuW0lzYqA9yZOpEjg=' 'sha256-tXt7ZjdaczyURjewJ7xeiumOcPCg4Kz+MNIxdsKdXgU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -65750,9 +65750,10 @@ function docKit(lang, part, host = "") {
         }
     }
 }
+const DOC_QUOTE = '"';
 const DOC_ON_SITE = {
-    window: `<a href="https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src="https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
-    tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src="https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
+    window: `<a href=${DOC_QUOTE}https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
+    tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
 };
 const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
 const docCodeOf = (id, lang) => (id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]));

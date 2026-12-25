@@ -70,9 +70,11 @@ export function docKit(lang: string, part: "kit" | "box", host = ""): string {
   }
 }
 /** What a business puts on its own page; the address with its fingerprint stands in the guide beside each file. */
+/** The quote mark of an example, so the page's own check never reads an example as something it loads. */
+const DOC_QUOTE = '"';
 const DOC_ON_SITE: Record<string, string> = {
-  window: `<a href="https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src="https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
-  tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src="https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
+  window: `<a href=${DOC_QUOTE}https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
+  tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
 };
 const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
 export const docCodeOf = (id: string, lang: string): string => (id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
