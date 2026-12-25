@@ -136,6 +136,77 @@ def pick(waiting, screen=None, busy=None, asked_this_visit=0, now=0):
     return min(can, key=lambda w: (ORDER.index(w["family"]), w["at"], w["id"]))["id"]
 
 
+def matter(kind, record=None):
+    """The one line a message belongs to outside LynkOmni: the record's, else the kind's. The same matter replaces its own line."""
+    return f"r:{record}" if record else f"k:{kind}"
+
+
+def outside(kind, record=None, where="closed", chosen="neutral", shared=False, sharing_screen=False, private=False, again=False, sound_plays=False):
+    """What the device is asked to show for one message. again: the line is there already and only moves on, so it does not ring
+    twice unless somebody is in danger. sound_plays: LynkOmni is open and plays the person's own sound itself."""
+    p = present(kind, where, chosen, shared, sharing_screen, private)
+    return {"tag": matter(kind, record), "words": p["words"], "silent": p["sound"] is None or sound_plays or (again and p["family"] != "danger"),
+            "ring_again": again and p["family"] == "danger", "stay": p["family"] in REG["outside"]["stay_for"], "actions": p["actions"]}
+
+
+def badge(lines):
+    """The count on LynkOmni's icon: matters nobody has seen that somebody must or may act on. lines: [(kind, record, seen)]"""
+    o = REG["outside"]
+    return min(o["badge_most"], len({matter(k, r) for k, r, seen in lines if not seen and family(k) in o["badge_for"] and level(k) != "passive"}))
+
+
+def live(tracker, step, steps, now, updated, over_at=None):
+    """A live line, or None when it is not (or no longer) shown. step: the place of the current step, from 0; steps: how many the
+    person may see; over_at: when the last step came."""
+    v = REG["outside"]["live"]
+    if tracker not in v["kinds"] or steps < 2 or not 0 <= step < steps or (over_at is not None and now >= over_at + v["over_min"] * 60):
+        return None
+    return {"at": step + 1, "of": steps, "pct": 100 if over_at is not None else step * 100 // (steps - 1), "stale": over_at is None and now > updated + v["stale_min"] * 60, "over": over_at is not None}
+
+
+def install_way(browser, can_prompt=False, standalone=False):
+    """How this browser installs LynkOmni (catalog/notice.v1.json install ways)."""
+    if standalone:
+        return "none"
+    if can_prompt:
+        return "button"
+    return next((w for w, bs in REG["install"]["way_for"].items() if browser in bs), "menu")
+
+
+def install_offer(browser, weak=None, can_prompt=False, standalone=False, visits=1, ordered=False, reading=False, shared=False, role="person", opened=False, screen=None, busy=None, asked_this_visit=0, said=(), now=0):
+    """The install card, or None. weak: why the device is weak (core/lite.py), None when it is strong or cannot say."""
+    i, way = REG["install"], install_way(browser, can_prompt, standalone)
+    if way == "none":
+        return None
+    if not opened and (shared or reading or role not in i["offer_on_roles"] or not (visits >= i["after_visits"] or (ordered and i["or_after_order"]))):
+        return None
+    if may_show("install", screen, busy, opened, asked_this_visit, said, now) != "show":
+        return None
+    app = "lite" if weak else "full"
+    return {"way": way, "app": app, "other": "full" if app == "lite" else "lite", "why": weak}
+
+
+def switch_offer(installed, weak_days):
+    """Which other LynkOmni to offer later, or None. weak_days: for the last days, oldest first, whether the device was weak."""
+    last = list(weak_days)[-REG["install"]["switch"]["days"]:]
+    if len(last) < REG["install"]["switch"]["days"]:
+        return None
+    return "lite" if installed == "full" and all(last) else "full" if installed == "lite" and not any(last) else None
+
+
+def health(supported, permission, needs_install=False, sound="ok", last_arrived=None, now=0):
+    """Notification health of one device: [(check, state)]. permission: granted, denied, ask or None (the browser cannot say)."""
+    h = REG["health"]
+    arrived = "unsure" if last_arrived is None or now - last_arrived > h["quiet_after_days"] * DAY else "ok"
+    out = {"can": "ok" if supported or needs_install else "fix", "installed": "fix" if needs_install else "ok",
+           "allowed": {"granted": "ok", None: "unsure"}.get(permission, "fix"), "sound": sound, "arrives": arrived}
+    return [(k, out[k]) for k in h["order"]]
+
+
+def first_fix(checks):
+    return next((k for k, s in checks if s == "fix"), None)
+
+
 def answers(kind):
     """The nine questions, answered for one message (point 98). Every answer comes from a register; a missing one is an error."""
     k, p = KINDS[kind], present(kind)
@@ -162,6 +233,8 @@ def problems():
     out += [f"{a} is in two ways" for a in set(REG["actions"]["here"]) & set(REG["actions"]["unlock"])]
     out += [f"family_of: {k} is not a message" for k in REG["family_of"] if k not in KINDS]
     out += [f"short: {k} is not a message" for k in REG["short"] if k not in KINDS]
+    out += [f"install: {b} has two ways" for b in {b for bs in REG["install"]["way_for"].values() for b in bs} if sum(b in bs for bs in REG["install"]["way_for"].values()) > 1]
+    out += [f"outside: {f} is not in the order" for k in ("badge_for", "stay_for") for f in REG["outside"][k] if f not in ORDER]
     for p in REG["popups"]:
         if p["family"] not in ORDER or p["shape"] not in REG["shapes"] or not p.get("who") or not p.get("often"):
             out.append(f"pop-up {p['id']}: family, shape, who and how often are needed")

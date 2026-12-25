@@ -142,7 +142,7 @@ const calls = (): string => (hidden() ? "" : alertListHtml(t, cards(), num));
 let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || hidden()) return;
-  const all = cards(), s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
+  const all = cards(), s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06, s === "critical" ? "danger" : "work");
   if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && all.length) draw(); }
 }
 function beds(): string {

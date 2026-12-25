@@ -3,6 +3,7 @@
  *  "now" only; the rest of the card is a normal card. Every level has its own shape and word, never colour alone. The card says who or
  *  what, how long, who is called, and offers I'm going, I need help, Pass to someone else and Done. Words in web/alerts (prefix al_),
  *  styles web/shell/alerts.css. Who may do what, and who is called, comes only from ts/src/alerts.ts. */
+import { ringFor, stopSound } from "./soundplay.js";
 import { alertLevel, alertSound, type AlertLevel, type AlertState, type AlertWord } from "./alerts.js";
 
 type T = (k: string, v?: Record<string, string | number>) => string;
@@ -85,23 +86,27 @@ export function alertRead(a: string): { what: string; id: string; to: string } |
 
 /** When a device sounds: an urgent alert that nobody has taken, when it comes and again at each call; softer ones once, never at night. */
 export class AlertBell {
-  private rang = new Map<string, number>();
+  private rang = new Map<string, number>(); private loud = false;
   due(all: readonly { id: string; word: AlertWord; st: AlertState }[], o: { night?: boolean; silent?: boolean } = {}): "critical" | "normal" | null {
     let out: "critical" | "normal" | null = null;
     const live = all.filter((a) => a.st.state === "open" || (a.st.state === "going" && a.st.call.length));
     for (const id of [...this.rang.keys()]) if (!live.some((a) => a.id === id)) this.rang.delete(id);
+    if (this.rang.size === 0 && this.loud) { this.loud = false; stopSound(); }   // somebody took it: a sound that goes on stops at once
     for (const a of live) {
       const s = alertSound(a.word, o), turn = a.st.state === "going" ? -1 : a.st.calls, was = this.rang.get(a.id);
       if (!s) continue;
       if (was === undefined || (s === "critical" && was !== turn)) { this.rang.set(a.id, turn); if (s === "critical" || !out) out = s; }
     }
+    if (out === "critical") this.loud = true;
     return out;
   }
 }
-/** Plays the tones handed in (ts/src/notify.ts feelFor). A device with no sound still shows everything in words. */
-export function alertRing(tones: readonly (readonly [number, number])[], gain: number): void {
+/** Rings an alert: the sound the person chose for this group (ts/src/soundplay.ts), else the tones handed in (ts/src/notify.ts
+ *  feelFor) as the spare. A device with no sound still shows everything in words. */
+export function alertRing(tones: readonly (readonly [number, number])[], gain: number, group = "danger"): void { if (tones.length) ringFor(group, () => alertTones(tones, gain)); }
+function alertTones(tones: readonly (readonly [number, number])[], gain: number): void {
   try {
-    const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC || !tones.length) return;
+    const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return;
     const ac = new AC(), out = ac.createGain(); out.gain.value = gain; out.connect(ac.destination);
     let at = ac.currentTime;
     for (const [f, ms] of tones) { if (f) { const o = ac.createOscillator(); o.frequency.value = f; o.connect(out); o.start(at); o.stop(at + ms / 1000); } at += ms / 1000; }

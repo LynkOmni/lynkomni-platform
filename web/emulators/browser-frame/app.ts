@@ -18,6 +18,7 @@ import { arrowNav, gestures } from "../../../ts/src/gestures.js";
 import { afterWrong, numberChoices, numberMatch, numberShown, pinPad, KEY_TONE } from "../../../ts/src/signin.js";
 import { alertSounds, loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import { supportMail } from "../../../ts/src/supportmail.js";
+import { ringFor } from "../../../ts/src/soundplay.js";
 import { banner, bell, count, feelFor, mailPart, messagesList, priorityOf, textPart, whySheet } from "../../../ts/src/notify.js";
 import { bannerNow } from "../../../ts/src/notice.js";
 import type { Line, Priority, Sent } from "../../../ts/src/notify.js";
@@ -141,10 +142,13 @@ function feel(p: Priority, area = "security"): void {
   const me = loadPrefs();   // the person's Sounds and vibration (catalog/sounds.v1.json); security and safety always sound
   try { if (me.vibration) (navigator as Navigator & { vibrate?: (p: number[]) => boolean }).vibrate?.(f.vibrate); } catch { /* not every device vibrates */ }
   if (!f.tones.length || !alertSounds(me, area)) return;
+  ringFor(area === "security" || area === "account" ? "security" : area === "safety" ? "danger" : area === "selling" ? "orders" : "other", () => spareTones(f.tones));   // the sound the person chose first (NOTICE part 4)
+}
+function spareTones(tones: [number, number][]): void {
   try {
     audio ??= new AudioContext();
     let at = audio.currentTime;
-    for (const [hz, ms] of f.tones) {
+    for (const [hz, ms] of tones) {
       if (hz) { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = hz; g.gain.setValueAtTime(0.08, at); g.gain.exponentialRampToValueAtTime(0.0001, at + ms / 1000); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + ms / 1000); }
       at += ms / 1000;
     }

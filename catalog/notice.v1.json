@@ -628,5 +628,97 @@
   "access",
   "taken_back"
  ],
- "questions_note": "The nine questions every message and every function answers (point 98). Nothing is a good answer, with its reason."
+ "questions_note": "The nine questions every message and every function answers (point 98). Nothing is a good answer, with its reason.",
+ "outside": {
+  "rule": "Outside LynkOmni (the device's top bar, locked screen, icon). One matter is one line that moves on and takes itself back: the record names it, else the kind. The words are the locked-screen words when the device is locked. An action here never pays, opens a gate or approves; it opens LynkOmni for that.",
+  "bytes_most": 1024,
+  "badge_most": 99,
+  "badge_for": [
+   "danger",
+   "security",
+   "call",
+   "waited",
+   "work"
+  ],
+  "stay_for": [
+   "danger",
+   "call"
+  ],
+  "live": {
+   "note": "A line that shows real progress until it is over (point 13): the steps the customer may see, never a position, never an amount. stale_min: after this long without news the line says from when it is. over_min: how long the last step stays before the line goes away by itself.",
+   "kinds": [
+    "delivery",
+    "market_order",
+    "order",
+    "queue_ticket",
+    "repair",
+    "shipment"
+   ],
+   "later": {
+    "booking": "9",
+    "parking": "9",
+    "charging": "9",
+    "ride": "9"
+   },
+   "stale_min": 30,
+   "over_min": 15
+  }
+ },
+ "install": {
+  "rule": "Offered after something worth it, never on the first page, never over what someone reads, never on a customer's or a shared device by itself, and nothing is locked to force it. The device decides which one fits, on the device only; the other one is always one tap away.",
+  "after_visits": 2,
+  "or_after_order": true,
+  "ways": {
+   "button": "the browser's own Install question",
+   "share": "iPhone and iPad: Share, then Add to Home Screen",
+   "dock": "Safari on a Mac: File, then Add to Dock",
+   "menu": "the browser's menu, then Install or Add to Home Screen",
+   "qr": "a computer whose browser cannot install: a code to open LynkOmni on the phone",
+   "none": "already installed, or nothing to do here"
+  },
+  "way_for": {
+   "share": [
+    "ios_safari",
+    "ios_other"
+   ],
+   "dock": [
+    "mac_safari"
+   ],
+   "menu": [
+    "android_firefox",
+    "android_other",
+    "samsung"
+   ],
+   "qr": [
+    "desktop_firefox",
+    "desktop_other"
+   ]
+  },
+  "offer_on_roles": [
+   "person",
+   "owner",
+   "staff"
+  ],
+  "switch": {
+   "note": "Later, once: to Lite when the device has been nearly full or slow on this many days in a row; up to the full LynkOmni when it has been strong on as many.",
+   "days": 3
+  }
+ },
+ "health": {
+  "note": "Notification health, in this order; the first that is not in order is the one to fix. A browser that cannot say counts as unsure, never as fine.",
+  "order": [
+   "can",
+   "installed",
+   "allowed",
+   "sound",
+   "arrives"
+  ],
+  "states": [
+   "ok",
+   "fix",
+   "unsure"
+  ],
+  "quiet_after_days": 7,
+  "without": "Where notifications cannot work: the bell, email, a count on the tab, a dot on its icon and a sound while the page is open."
+ }
 }

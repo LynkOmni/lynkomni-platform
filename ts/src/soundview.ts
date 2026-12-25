@@ -2,55 +2,24 @@
  *  device, chooses the sound of each group and edits it. Rules from ts/src/sounds.ts, the editing from ts/src/soundedit.ts. The original
  *  and the finished sound stay on this device (ts/src/storage.ts, item sound_files); nothing is sent. Words: sy_ in web/sounds. */
 import { noticeHtml } from "./errorbox.js";
-import { playSound } from "./keytones.js";
-import { SOUNDS } from "./sounds.generated.js";
 import { SOUND_CHOICE, SOUND_EDIT } from "./soundchoice.generated.js";
 import { alike, applyRecipe, joinSounds, loudnessDb, mixDown, soundMs, soundPicture, toRate, vibrationFrom, wavFile } from "./soundedit.js";
 import { pickSound, recipeProblems, soundProblem } from "./sounds.js";
 import type { SoundPick, SoundPlan, SoundPrefsFor, SoundRecipe, SoundRepeat, SoundSource } from "./sounds.js";
-import { dropFile, keepFile, keepValue, keptFile, keptFileNames, keptValue } from "./storage.js";
+import { dropFile, keepFile, keepValue, keptFile, keptFileNames } from "./storage.js";
+import { SY_FILES, SY_KEY, loadPicks, playPlan, stopSound, syContext, sySamples } from "./soundplay.js";
+import type { KeptSound } from "./soundplay.js";
 import type { Icon, T } from "./shell.js";
 
-const SY_KEY = "lynkomni.soundpicks.v1", SY_FILES = "sound_files";
 /** The groups in their fixed order: everything first, then by how much they matter (a scale, not an alphabet). */
 export const SOUND_ROWS = ["all", "danger", "security", "call", "messages", "orders", "money", "work", "reminders", "other"] as const;
 export type SoundRow = (typeof SOUND_ROWS)[number];
-/** What is kept for one sound: the original as it came, the recipe on top of it, and the finished sound every place plays. */
-interface KeptSound { original: ArrayBuffer; recipe: SoundRecipe; ready: ArrayBuffer; vibration: number[] }
 type SyProblem = "open" | "big" | "long" | "short" | "quiet" | "never";
 interface Draft { source: SoundSource; volume: number; repeat: SoundRepeat; bytes: ArrayBuffer | null; samples: Float32Array | null; recipe: SoundRecipe; problem: SyProblem | null; more: boolean }
 
 const syEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const syNum = (v: unknown, lo: number, hi: number, or: number): number => (Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? v as number : or);
-export function loadPicks(): SoundPrefsFor { try { const p = JSON.parse(keptValue(SY_KEY) ?? "{}") as SoundPrefsFor; return p && typeof p === "object" ? p : {}; } catch { return {}; } }
 const syOne = (p: SoundPrefsFor, row: string): SoundPick | undefined => (row === "all" ? p.all : p.group?.[row]);
-
-/** The one player: a sound of the person's own, LynkOmni's tone, or nothing where the device plays its own. */
-let syAudio: AudioContext | null = null, syPlaying: AudioBufferSourceNode | null = null;
-const syContext = (): AudioContext | null => { const AC = (globalThis as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return null; syAudio ??= new AC(); if (syAudio.state === "suspended") void syAudio.resume(); return syAudio; };
-export function stopSound(): void { try { syPlaying?.stop(); } catch { /* already over */ } syPlaying = null; }
-function sySamples(x: Float32Array, rate: number, volume: number, times: number, pauseMs: number, over: () => void): boolean {
-  const ac = syContext(); if (!ac || !x.length) return false;
-  stopSound();
-  const gap = Math.round((pauseMs * rate) / 1000), all = new Float32Array(x.length * times + gap * (times - 1));
-  for (let i = 0; i < times; i++) all.set(x, i * (x.length + gap));
-  const b = ac.createBuffer(1, all.length, rate); b.getChannelData(0).set(all);
-  const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = b; g.gain.value = (volume / 100) ** 2; n.connect(g).connect(ac.destination);
-  n.onended = () => { if (syPlaying === n) { syPlaying = null; over(); } }; syPlaying = n; n.start(); return true;
-}
-/** Plays the plan of one message (ts/src/sounds.ts soundForMessage). Returns false when the device must play its own sound: the caller
- *  then shows the notification with the device's sound, or its spare tone. Never throws and never leaves danger silent. */
-export async function playPlan(plan: SoundPlan, vibration = true): Promise<boolean> {
-  const buzz = (p: number[]): void => { try { if (vibration && typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(p); } catch { /* no vibration here */ } };
-  if (plan.source === "silent") return true;
-  if (plan.source === "vibrate") { buzz([200, 100, 200]); return true; }
-  if (plan.source === "lynk") { playSound(SOUNDS, "confirm", { tones: true, vibration, volume: plan.volume < 34 ? "low" : plan.volume < 67 ? "medium" : "high" }); return true; }
-  if (plan.source !== "device" && plan.id) {
-    const f = await keptFile<KeptSound>(SY_FILES, plan.id), ac = syContext();
-    if (f && ac) { try { const b = await ac.decodeAudioData(f.ready.slice(0)); buzz(f.vibration); return sySamples(b.getChannelData(0), b.sampleRate, plan.volume, plan.repeat === "once" ? 1 : 3, plan.pause_ms, () => undefined); } catch { return false; } }
-  }
-  return false;
-}
 
 export class SoundHost {
   prefs: SoundPrefsFor = loadPicks(); open: SoundRow | null = null; draft: Draft | null = null; playing = false; recording = false; saved: "" | "device" | "visit" = "";

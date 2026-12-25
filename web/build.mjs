@@ -159,6 +159,15 @@ for (const e of EMULATORS) {
   if (appSrc.includes("ts/src/blogview.js") && !e.modules.includes("ts/src/blogview.js")) e.modules.splice(e.modules.length - 1, 0, ...["ts/src/errorbox.js", "ts/src/phone.generated.js", "ts/src/emailfield.js", "ts/src/hints.js"].filter((m) => !e.modules.includes(m)), "ts/src/blog.generated.js", "ts/src/bloglive.js", ...["ts/src/sha256.js"].filter((m) => !e.modules.includes(m)), "ts/src/letter.generated.js", "ts/src/letterlive.js", "ts/src/blogview.js");   // LynkBlog: the register, the engine, LynkLetter's register and engine, then its pages
 }
 
+// NOTICE part 4 (owner 2026-12-25): every page that rings, chats or has Device settings plays the person's own sounds through the one
+// player (ts/src/soundplay.ts), and Device settings carries the sound screen; the rules come first, straight after the storage part.
+for (const e of EMULATORS) {
+  const kit = e.modules.includes("ts/src/emkit.js") || e.modules.includes("ts/src/soundview.js"), src = readFileSync(join(ROOT, "web", "emulators", e.id, "app.ts"), "utf8");
+  if (!kit && !e.modules.some((m) => m === "ts/src/chatview.js" || m === "ts/src/alertcard.js") && !src.includes("ts/src/soundplay.js")) continue;
+  const part = ["ts/src/sounds.generated.js", "ts/src/soundchoice.generated.js", "ts/src/parts.generated.js", "ts/src/notice.generated.js", "ts/src/notice.js", "ts/src/sounds.js", "ts/src/keytones.js", "ts/src/soundprefs.js", "ts/src/soundplay.js", ...(kit ? ["ts/src/soundedit.js", "ts/src/soundview.js"] : [])];
+  e.modules = e.modules.filter((m) => !part.includes(m)); e.modules.splice(e.modules.indexOf("ts/src/storage.js") + 1, 0, ...part);
+}
+
 const read = (p) => readFileSync(p, "utf8");
 const tsc = process.env.TSC || "tsc";
 execFileSync(tsc, ["-p", join(WEB, "tsconfig.json")], { stdio: "inherit" });
