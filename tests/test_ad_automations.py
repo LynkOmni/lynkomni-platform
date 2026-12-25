@@ -32,7 +32,7 @@ class World(unittest.TestCase):
 
     def test_every_registered_one_has_its_code_and_every_handler_is_registered(self):
         built = {a["id"] for a in REG if a["implemented_by"].endswith("AdAutomations")}
-        self.assertEqual(built, set(self.a.handlers())); self.assertEqual(len(REG), 48)                       # 44 here, with the two that were there before
+        self.assertEqual(built, set(self.a.handlers())); self.assertEqual(len(REG), 49)                       # 44 here, with the two that were there before
         self.assertFalse([a["id"] for a in REG if a["implemented_by"].startswith("planned") and bs.status(a["build_section"]) == "locked"])
 
     def test_sold_out_and_back(self):

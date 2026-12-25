@@ -5594,6 +5594,23 @@
    "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
+   "id": "ads-areas-changed",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell each business which places joined or left its running adverts; a new one starts with a small part of the money, and one tap takes it off",
+   "level": "auto_undo",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
    "id": "ads-season-plan",
    "area": "Ads",
    "build_section": 14,

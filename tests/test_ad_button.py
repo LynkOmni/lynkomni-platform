@@ -127,7 +127,7 @@ class World(unittest.TestCase):
             screens = [a for a in self.own(i) if a["stream"] == "screens"]; self.assertEqual([a["places"] == ["tram_board"] for a in screens], [False, True]); self.assertNotIn("stop_board", screens[0]["places"])
             self.assertEqual(screens[1]["total"], sum(a["total"] for a in self.own(i)) // 20 + 1 if sum(a["total"] for a in self.own(i)) % 20 else sum(a["total"] for a in self.own(i)) // 20)
             self.assertNotIn("meta:horizon", self.w["meta"].camps["meta-1"]["without"]); self.assertEqual(self.x.camps[i]["whole"], before); self.assertEqual(self.b.notes["m1"], [{"campaign": i, "came": ["tram_board", "meta:horizon"], "asks": [], "left": ["stop_board"]}])
-        self.assertEqual(self.b.refresh()[i]["left"], ["tram_board", "meta:horizon"])
+        self.assertEqual(self.b.refresh()[i]["left"], ["tram_board", "meta:horizon"]); r = self.b.told("m1"); self.assertEqual([len(x["came"]) for x in r], [2, 1]); self.assertEqual(self.b.told("m1"), [])
 
     def test_the_last_area_leaves(self):
         i, _ = self.send("out", off=["group:search", "group:video"]); r = self.b.refresh(platforms=[x for x in B.R["platforms"] if x["id"] != "meta"]); self.assertEqual(len(r[i]["left"]), 4); self.assertEqual(self.x.camps[i]["why"], ["no_area"]); self.assertEqual(self.there()["meta"], 0)

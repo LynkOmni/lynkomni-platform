@@ -9,7 +9,7 @@ from core.regions import enabled
 
 
 class AdButton:
-    def __init__(self, outside): self.x, self.list, self.sets, self.locks, self.notes = outside, B.listed(), {}, {}, {}
+    def __init__(self, outside): self.x, self.list, self.sets, self.locks, self.notes, self.said = outside, B.listed(), {}, {}, {}, {}
 
     # ---- the list
     def _ctx(self, org, country):
@@ -199,6 +199,13 @@ class AdButton:
             d = {"came": [a for a in d["came"] if a in ok and b["side"] in ("all", side[a])], "asks": [a for a in d["asks"] if a in ok and b["side"] in ("all", side[a])], "left": [a for a in d["left"] if a in mine]}
             if d["came"] or d["left"]: self._apply(i, d["came"])
             if any(d.values()): out[i] = d; self.notes.setdefault(c["org"], []).append({"campaign": i, **d}); self.x._log("adbutton.areas_changed", campaign=i, **{k: len(v) for k, v in d.items()})
+        return out
+
+    def told(self, shop):
+        """What changed by itself since the last time, for each business of this shop; told once."""
+        out = []
+        for org, n in self.notes.items():
+            if self.x._row(org)["shop"] == shop: out += n[self.said.get(org, 0):]; self.said[org] = len(n)
         return out
 
     # ---- what the business sees

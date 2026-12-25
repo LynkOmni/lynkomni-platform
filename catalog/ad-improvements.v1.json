@@ -161,5 +161,30 @@
   {"n": 158, "state": "part", "file": "services/ad_control.py", "marker": "def history", "left": "the history; own sign-in and yearly promise are open"},
   {"n": 159, "state": "part", "file": "services/ad_platforms.py", "marker": "class SandboxAdPlatform", "left": "the practice world; a switch for a team is open"},
   {"n": 160, "state": "waits", "waits_on": "tasks really passed"}
+ ],
+ "one_button_rule": "BTN-1 to BTN-22 of the one button, the same way.",
+ "one_button": [
+  {"n": 1, "state": "built", "file": "services/ad_button.py", "marker": "def differs("},
+  {"n": 2, "state": "part", "file": "core/ad_areas.py", "marker": "A[\"itself\"]", "left": "a kind where the platform chooses alone is not used once a place is unticked; the page does not say so before sending"},
+  {"n": 3, "state": "open", "left": "a preview beside each ticked place"},
+  {"n": 4, "state": "part", "file": "services/ad_button.py", "marker": "def keep_set(", "left": "kept in the cloud for each business; the page forgets them when it closes until the online account"},
+  {"n": 5, "state": "part", "file": "ts/src/adbuttonview.ts", "marker": "adp_b_good", "left": "good for your goal is said, the reason is not"},
+  {"n": 6, "state": "part", "file": "core/ad_areas.py", "marker": "much", "left": "less, normal, more and a most work in the cloud; the page has no control for them yet"},
+  {"n": 7, "state": "built", "file": "services/ad_button.py", "marker": "def lock("},
+  {"n": 8, "state": "built", "file": "ts/src/adbuttonview.ts", "marker": "abFind"},
+  {"n": 9, "state": "part", "file": "core/ad_areas.py", "marker": "def by_words(", "left": "the names on the screen are understood in every language; free speech waits for LynkAssist's own AI"},
+  {"n": 10, "state": "built", "file": "core/ad_areas.py", "marker": "def advice("},
+  {"n": 11, "state": "part", "file": "ts/src/adbuttonview.ts", "marker": "sidesHtml", "left": "the estimates change with each tick before sending; before and after do not stand side by side"},
+  {"n": 12, "state": "part", "file": "ts/src/adoutview.ts", "marker": "adp_h_beyond", "left": "said when a day is dearer than ever tried; the exact point is open"},
+  {"n": 13, "state": "part", "file": "core/ad_areas.py", "marker": "def least(", "left": "known in the cloud; the page says only what must be paid ahead"},
+  {"n": 14, "state": "built", "file": "services/ad_button.py", "marker": "def right("},
+  {"n": 15, "state": "part", "file": "ts/src/adbuttonview.ts", "marker": "adp_b_twice", "left": "the warning is there; no range yet"},
+  {"n": 16, "state": "built", "file": "services/ad_button.py", "marker": "def state("},
+  {"n": 17, "state": "built", "file": "core/ad_areas.py", "marker": "def newcomer("},
+  {"n": 18, "state": "part", "file": "services/ad_button.py", "marker": "def results(", "left": "by place in the cloud; the page shows results by platform, with the tick beside each place"},
+  {"n": 19, "state": "built", "file": "core/ad_areas.py", "marker": "def best_first("},
+  {"n": 20, "state": "built", "file": "services/ad_button.py", "marker": "def undo("},
+  {"n": 21, "state": "built", "file": "ts/src/adbuttonview.ts", "marker": "o_b_join"},
+  {"n": 22, "state": "waits", "waits_on": "the text partner"}
  ]
 }
