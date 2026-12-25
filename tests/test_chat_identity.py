@@ -136,7 +136,7 @@ class ChatIdentity(unittest.TestCase):
         self.assertGreaterEqual(len(pages), 3)
         for e in pages:
             src = read("web", "emulators", e, "app.ts")
-            self.assertIn("setChatPictures(DATA.brand.identity)", src, e)
+            self.assertRegex(src, r"setChatPictures\(DATA\.brand\.identity\)|pictures: DATA\.brand\.identity", e)   # itself, or handed to the office pages of its later part
             self.assertNotIn("lynkomni-picture-", src, e)                 # a place, never a file
         for name in os.listdir(os.path.join(ROOT, "ts", "src")):
             if name.endswith(".ts") and name not in ("chatview.ts", "brand.ts", "identitymark.ts"):
