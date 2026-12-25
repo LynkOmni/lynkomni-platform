@@ -1,6 +1,6 @@
 {
  "$id": "lynkomni/command-policy-register.v27",
- "description": "Command register version 27: version 26's commands. Every new event is written by the cloud alone, so no command is added.",
+ "description": "Command register version 27: version 26's commands plus recording what LynkSchool's staff phone writes with no internet.",
  "class_defaults": {
   "A": {
    "retry": "none",
@@ -5733,6 +5733,366 @@
     "sent",
     "confirmed",
     "failed"
+   ]
+  },
+  {
+   "name": "RecordRegisterMarked",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "RegisterMarked"
+   ]
+  },
+  {
+   "name": "RecordLearnerLeftEarly",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "LearnerLeftEarly"
+   ]
+  },
+  {
+   "name": "RecordVisitorArrived",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "VisitorArrived"
+   ]
+  },
+  {
+   "name": "RecordVisitorLeft",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "VisitorLeft"
+   ]
+  },
+  {
+   "name": "RecordRollCallStarted",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "RollCallStarted"
+   ]
+  },
+  {
+   "name": "RecordRollCallTicked",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "RollCallTicked"
+   ]
+  },
+  {
+   "name": "RecordRollCallEnded",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "RollCallEnded"
+   ]
+  },
+  {
+   "name": "RecordBusTripStarted",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "BusTripStarted"
+   ]
+  },
+  {
+   "name": "RecordBusBoarded",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "BusBoarded"
+   ]
+  },
+  {
+   "name": "RecordBusLeft",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "BusLeft"
+   ]
+  },
+  {
+   "name": "RecordBusTripEnded",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "BusTripEnded"
+   ]
+  },
+  {
+   "name": "RecordMealServed",
+   "class": "A",
+   "v27": true,
+   "permission": null,
+   "channels": [
+    "mobile",
+    "web"
+   ],
+   "local_only": true,
+   "local_rejections": [
+    "not_allowed_for_role"
+   ],
+   "offline": {
+    "allowed": true
+   },
+   "cloud_may_reject": false,
+   "cloud_outcomes": [
+    "accepted",
+    "accepted_flagged"
+   ],
+   "ui_states": [
+    "recorded",
+    "pending_sync",
+    "accepted"
+   ],
+   "emits": [
+    "MealServed"
    ]
   }
  ]

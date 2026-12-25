@@ -7,8 +7,10 @@ Nothing older changes: the new fields are optional and the lists only grow.
   Conversations  ConversationRouted and ConversationHandedOver may say why (one of the routing register's reasons) and whether it was the
                  end of somebody's shift, and name every desk LynkSupport has
   LynkBooking    a booking moved to another time
+  LynkSchool     what its staff phone and office write down: the register, who left early, visitors, the roll call, the bus, meals, and what
+                 goes to LynkInv, LynkAttend and LynkAcademy
   LynkChat       a shared chat opened and ended, an agreement both sides said yes to, and the card "product"
-No event says who is in a shared chat, what anybody wrote, or who a booking is for.
+A learner is only their own reference, never a name, a reason, a health note or a place. No event says who is in a shared chat, what anybody wrote, or who a booking is for.
 
 The lists below are frozen (a published version never reads a later register change).
 
@@ -24,6 +26,7 @@ WHEN = {"$ref": "#/$defs/timestamp_utc"}
 MONEY = {"$ref": "#/$defs/money"}
 CURRENCY = {"$ref": "#/$defs/currency"}
 YES = {"type": "boolean"}
+COUNT = {"type": "integer", "minimum": 0}
 REF = {"type": "string", "pattern": "^[0-9a-f]{12,64}$", "description": "The record's own reference inside its service; it opens nothing by itself."}
 # Frozen with version 27 from the registers of 2026-12-25 (tests/test_contract_v27.py compares them while they are the newest).
 CARDS = ["product"]
@@ -42,10 +45,31 @@ def ev(origins, blueprint, note, required, props):
 def one_of(values): return {"enum": list(values)}
 
 
-SRV = ["server"]
+SRV, DEV = ["server"], ["device", "server"]
+SCH = "80 SCHOOL UPDATE"
+CLASS = {"type": "string", "minLength": 1, "maxLength": 40, "description": "The school's own label of the class, never a person."}
 EVENTS = {
     "BookingRescheduled": ev(SRV, "64 BOOKING UPDATE", "A booking moved to another time, after the new time was free: the new start and length, and who asked. Never who it is for.",
                              ["booking_id", "starts_at", "by"], {"booking_id": U7, "starts_at": WHEN, "minutes": {"type": "integer", "minimum": 1}, "by": one_of(["customer", "business"])}),
+    # ---- LynkSchool: the staff phone works with no internet, so it writes these; the office's own are the cloud's
+    "RegisterMarked": ev(DEV, SCH, "A class register was marked, for one learner or for the whole class. Never a name or a reason.",
+                         ["class", "mark"], {"class": CLASS, "learner": U7, "mark": one_of(["present", "late", "absent", "excused"])}),
+    "LearnerLeftEarly": ev(DEV, SCH, "A learner left before the end of the day with somebody who may fetch them. Never who, or why.", ["learner"], {"learner": U7}),
+    "VisitorArrived": ev(DEV, SCH, "A visitor came in at the school's gate. Never who.", [], {}),
+    "VisitorLeft": ev(DEV, SCH, "A visitor went out again. Never who.", [], {}),
+    "RollCallStarted": ev(DEV, SCH, "An emergency roll call began: how many people are looked for.", ["people"], {"people": COUNT}),
+    "RollCallTicked": ev(DEV, SCH, "Somebody was found: how many are still looked for. Never who.", ["left"], {"left": COUNT}),
+    "RollCallEnded": ev(DEV, SCH, "The person in charge ended the roll call.", [], {}),
+    "BusTripStarted": ev(DEV, SCH, "The school bus set out: to school or home.", ["way"], {"way": one_of(["to_school", "home"])}),
+    "BusBoarded": ev(DEV, SCH, "A learner got on. Never where.", ["learner"], {"learner": U7}),
+    "BusLeft": ev(DEV, SCH, "A learner got off at their own stop. Never where, or who met them.", ["learner"], {"learner": U7}),
+    "BusTripEnded": ev(DEV, SCH, "The bus trip ended after every seat was checked.", [], {}),
+    "MealServed": ev(DEV, SCH, "A learner had a meal. Never what they may not eat.", ["learner"], {"learner": U7}),
+    "FeeInvoiced": ev(SRV, SCH, "A term's fees became one invoice for a family in LynkInv.", ["invoice_id", "amount", "currency"], {"invoice_id": U7, "amount": MONEY, "currency": CURRENCY}),
+    "LessonAttended": ev(SRV, SCH, "A lesson's register was closed for LynkAttend: counts only.", ["class", "present", "absent"], {"class": CLASS, "present": COUNT, "absent": COUNT}),
+    "ClassSynced": ev(SRV, SCH, "A class and its learners were put beside the same class in LynkAcademy: how many.", ["class", "learners"], {"class": CLASS, "learners": COUNT}),
+    "MarkProposed": ev(SRV, SCH, "LynkAcademy proposed a mark; the class teacher decides. Never the mark or whose it is.", ["class", "proposal"], {"class": CLASS, "proposal": REF}),
+    # ---- LynkChat
     "SharedChatOpened": ev(SRV, "125 CHAT UPDATE", "A chat shared by several people opened around one thing. Never who is in it or what it says.",
                            ["chat", "about"], {"chat": REF, "about": one_of(SHARED_ABOUT)}),
     "SharedChatEnded": ev(SRV, "125 CHAT UPDATE", "The matter a shared chat was about ended, so the chat ended with it.",
@@ -82,10 +106,17 @@ def build():
             raise SystemExit(f"{name} already exists in version 26")
         e = copy.deepcopy(e)
         e["payload"]["properties"]["side"] = {"$ref": "#/$defs/side"}
+        if "device" in e["origins"]:                                     # how it came in, as every event a device may write (version 21)
+            e["payload"]["properties"].update(copy.deepcopy({k: v["events"]["BookingCheckedIn"]["payload"]["properties"][k] for k in ("came_in", "intake_id")}))
         v["events"][name] = {"schema_version": VERSION, **e}
     reg = copy.deepcopy(load("command-policy-register.v26.json"))
     reg["$id"] = "lynkomni/command-policy-register.v27"
-    reg["description"] = "Command register version 27: version 26's commands. Every new event is written by the cloud alone, so no command is added."
+    reg["description"] = "Command register version 27: version 26's commands plus recording what LynkSchool's staff phone writes with no internet."
+    like = next(c for c in reg["commands"] if c["name"] == "RecordHardwareChanged")
+    for name, e in EVENTS.items():
+        if "device" in e["origins"]:
+            c = {k: x for k, x in copy.deepcopy(like).items() if k != "v25"}
+            reg["commands"].append({"name": f"Record{name}", "class": c["class"], "v27": True, **{k: x for k, x in c.items() if k not in ("name", "class", "emits")}, "emits": [name]})
     return {"event-payloads.v27.json": v, "command-policy-register.v27.json": reg}
 
 

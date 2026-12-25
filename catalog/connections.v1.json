@@ -438,11 +438,11 @@
    "from": "lynkschool",
    "to": "lynkacademy",
    "what": "One list of learners and classes; quiz and exam results come back as proposed marks the teacher confirms",
-   "events": [],
-   "planned_events": [
+   "events": [
     "ClassSynced",
     "MarkProposed"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -451,10 +451,10 @@
    "from": "lynkschool",
    "to": "lynkinv",
    "what": "School fees become invoices paid through LynkCart or in cash",
-   "events": [],
-   "planned_events": [
+   "events": [
     "FeeInvoiced"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -463,10 +463,10 @@
    "from": "lynkschool",
    "to": "lynkattend",
    "what": "Class attendance, and joining a live class, recorded in the register",
-   "events": [],
-   "planned_events": [
+   "events": [
     "LessonAttended"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },

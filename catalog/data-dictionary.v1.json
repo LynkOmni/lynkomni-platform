@@ -1645,6 +1645,67 @@
    "required": []
   },
   {
+   "type": "BusBoarded",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "learner",
+    "side"
+   ],
+   "required": [
+    "learner"
+   ]
+  },
+  {
+   "type": "BusLeft",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "learner",
+    "side"
+   ],
+   "required": [
+    "learner"
+   ]
+  },
+  {
+   "type": "BusTripEnded",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "side"
+   ],
+   "required": []
+  },
+  {
+   "type": "BusTripStarted",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "side",
+    "way"
+   ],
+   "required": [
+    "way"
+   ]
+  },
+  {
    "type": "CardRequestConfirmed",
    "written_by": [
     "server"
@@ -2235,6 +2296,21 @@
     "member_id",
     "minutes",
     "record_id"
+   ]
+  },
+  {
+   "type": "ClassSynced",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "class",
+    "learners",
+    "side"
+   ],
+   "required": [
+    "class",
+    "learners"
    ]
   },
   {
@@ -3874,6 +3950,23 @@
    ]
   },
   {
+   "type": "FeeInvoiced",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "amount",
+    "currency",
+    "invoice_id",
+    "side"
+   ],
+   "required": [
+    "amount",
+    "currency",
+    "invoice_id"
+   ]
+  },
+  {
    "type": "FieldTaskDone",
    "written_by": [
     "device"
@@ -4813,6 +4906,22 @@
    ]
   },
   {
+   "type": "LearnerLeftEarly",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "learner",
+    "side"
+   ],
+   "required": [
+    "learner"
+   ]
+  },
+  {
    "type": "LeaseConfirmed",
    "written_by": [
     "server"
@@ -4938,6 +5047,23 @@
    "required": [
     "document_id",
     "on"
+   ]
+  },
+  {
+   "type": "LessonAttended",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "absent",
+    "class",
+    "present",
+    "side"
+   ],
+   "required": [
+    "absent",
+    "class",
+    "present"
    ]
   },
   {
@@ -5135,6 +5261,37 @@
    "required": [
     "mandate_id",
     "reason_code"
+   ]
+  },
+  {
+   "type": "MarkProposed",
+   "written_by": [
+    "server"
+   ],
+   "fields": [
+    "class",
+    "proposal",
+    "side"
+   ],
+   "required": [
+    "class",
+    "proposal"
+   ]
+  },
+  {
+   "type": "MealServed",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "learner",
+    "side"
+   ],
+   "required": [
+    "learner"
    ]
   },
   {
@@ -6290,6 +6447,25 @@
    ]
   },
   {
+   "type": "RegisterMarked",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "class",
+    "intake_id",
+    "learner",
+    "mark",
+    "side"
+   ],
+   "required": [
+    "class",
+    "mark"
+   ]
+  },
+  {
    "type": "RegistrationApproved",
    "written_by": [
     "server"
@@ -6566,6 +6742,51 @@
     "rating",
     "receipt_id",
     "review_id"
+   ]
+  },
+  {
+   "type": "RollCallEnded",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "side"
+   ],
+   "required": []
+  },
+  {
+   "type": "RollCallStarted",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "people",
+    "side"
+   ],
+   "required": [
+    "people"
+   ]
+  },
+  {
+   "type": "RollCallTicked",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "left",
+    "side"
+   ],
+   "required": [
+    "left"
    ]
   },
   {
@@ -8334,6 +8555,19 @@
    ]
   },
   {
+   "type": "VisitorArrived",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "side"
+   ],
+   "required": []
+  },
+  {
    "type": "VisitorDecision",
    "written_by": [
     "device",
@@ -8352,6 +8586,19 @@
     "decision",
     "visitor_id"
    ]
+  },
+  {
+   "type": "VisitorLeft",
+   "written_by": [
+    "device",
+    "server"
+   ],
+   "fields": [
+    "came_in",
+    "intake_id",
+    "side"
+   ],
+   "required": []
   },
   {
    "type": "VisitorSignedIn",

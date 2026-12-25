@@ -18,7 +18,8 @@ class ContractV27(unittest.TestCase):
     def test_built_from_v26_and_current(self):
         r = subprocess.run([sys.executable, str(ROOT / "contract" / "tools" / "build_v27.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertGreaterEqual(CURRENT, 27)
-        self.assertEqual(load("command-policy-register.v27.json")["commands"], load("command-policy-register.v26.json")["commands"])
+        was, now = load("command-policy-register.v26.json")["commands"], load("command-policy-register.v27.json")["commands"]
+        self.assertEqual(now[:len(was)], was); self.assertEqual({c["emits"][0] for c in now[len(was):]}, {n for n, e in B.EVENTS.items() if "device" in e["origins"]})
 
     def test_nothing_older_changes_but_lists_that_grow_and_optional_fields(self):
         self.assertEqual(set(V27["events"]) - set(V26["events"]), set(B.EVENTS))
@@ -31,15 +32,17 @@ class ContractV27(unittest.TestCase):
             new = set(now.get("properties", {})) - set(was.get("properties", {}))
             self.assertEqual(new, {"ConversationRouted": {"shift_end"}, "ConversationHandedOver": {"shift_end", "reason"}}.get(name, set()), name)
 
-    def test_the_cloud_alone_writes_them_and_none_says_who(self):
+    def test_only_the_school_s_phone_writes_from_a_device_and_none_says_who(self):
         for n in B.EVENTS:
-            e = V27["events"][n]; self.assertEqual(e["origins"], ["server"], n); self.assertFalse(e["payload"]["additionalProperties"], n); self.assertNotIn(n, SIGNALS)
+            e = V27["events"][n]; self.assertEqual("device" in e["origins"], n in ("RegisterMarked", "LearnerLeftEarly", "VisitorArrived", "VisitorLeft", "RollCallStarted", "RollCallTicked", "RollCallEnded",
+                                                                                   "BusTripStarted", "BusBoarded", "BusLeft", "BusTripEnded", "MealServed"), n); self.assertFalse(e["payload"]["additionalProperties"], n); self.assertNotIn(n, SIGNALS)
             self.assertFalse(PERSONAL & {w for f in e["payload"]["properties"] for w in f.split("_")}, n)
 
     def test_the_frozen_lists_are_the_registers(self):
         s, w, c = load("support.v1.json", "catalog"), load("chat-world.v1.json", "catalog"), load("chat.v1.json", "catalog")
         desks = {d["id"] for d in s["desks"]} if isinstance(s["desks"], list) else set(s["desks"])
         self.assertLessEqual(desks, set(V27["events"]["ConversationHandedOver"]["payload"]["properties"]["desk"]["enum"]))
+        self.assertEqual(V27["events"]["RegisterMarked"]["payload"]["properties"]["mark"]["enum"], load("school.v1.json", "catalog")["record"]["attendance"]["marks"])
         self.assertEqual(B.HANDED[:len(s["desk_team"]["pass_reasons"])], s["desk_team"]["pass_reasons"]); self.assertEqual(B.SHARED_ABOUT, w["shared"]["about"])
         self.assertEqual(sorted(ids_marked(load("emulators.v1.json", "catalog"), 27)), sorted(B.EMULATORS))
         self.assertEqual([k for k, x in c["cards"]["kinds"].items() if x.get("contract_since") == 27], B.CARDS)

@@ -20612,6 +20612,584 @@
     }
    }
   },
+  "RegisterMarked": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A class register was marked, for one learner or for the whole class. Never a name or a reason.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "class",
+     "mark"
+    ],
+    "properties": {
+     "class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The school's own label of the class, never a person."
+     },
+     "learner": {
+      "$ref": "#/$defs/uuid7"
+     },
+     "mark": {
+      "enum": [
+       "present",
+       "late",
+       "absent",
+       "excused"
+      ]
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "LearnerLeftEarly": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A learner left before the end of the day with somebody who may fetch them. Never who, or why.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "learner"
+    ],
+    "properties": {
+     "learner": {
+      "$ref": "#/$defs/uuid7"
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "VisitorArrived": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A visitor came in at the school's gate. Never who.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "VisitorLeft": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A visitor went out again. Never who.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "RollCallStarted": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "An emergency roll call began: how many people are looked for.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "people"
+    ],
+    "properties": {
+     "people": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "RollCallTicked": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "Somebody was found: how many are still looked for. Never who.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "left"
+    ],
+    "properties": {
+     "left": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "RollCallEnded": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "The person in charge ended the roll call.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "BusTripStarted": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "The school bus set out: to school or home.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "way"
+    ],
+    "properties": {
+     "way": {
+      "enum": [
+       "to_school",
+       "home"
+      ]
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "BusBoarded": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A learner got on. Never where.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "learner"
+    ],
+    "properties": {
+     "learner": {
+      "$ref": "#/$defs/uuid7"
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "BusLeft": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A learner got off at their own stop. Never where, or who met them.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "learner"
+    ],
+    "properties": {
+     "learner": {
+      "$ref": "#/$defs/uuid7"
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "BusTripEnded": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "The bus trip ended after every seat was checked.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "MealServed": {
+   "schema_version": 27,
+   "origins": [
+    "device",
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A learner had a meal. Never what they may not eat.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "learner"
+    ],
+    "properties": {
+     "learner": {
+      "$ref": "#/$defs/uuid7"
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     },
+     "came_in": {
+      "enum": [
+       "hardware",
+       "stand_in",
+       "by_hand",
+       "file",
+       "paper"
+      ]
+     },
+     "intake_id": {
+      "$ref": "#/$defs/uuid7"
+     }
+    }
+   }
+  },
+  "FeeInvoiced": {
+   "schema_version": 27,
+   "origins": [
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A term's fees became one invoice for a family in LynkInv.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "invoice_id",
+     "amount",
+     "currency"
+    ],
+    "properties": {
+     "invoice_id": {
+      "$ref": "#/$defs/uuid7"
+     },
+     "amount": {
+      "$ref": "#/$defs/money"
+     },
+     "currency": {
+      "$ref": "#/$defs/currency"
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     }
+    }
+   }
+  },
+  "LessonAttended": {
+   "schema_version": 27,
+   "origins": [
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A lesson's register was closed for LynkAttend: counts only.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "class",
+     "present",
+     "absent"
+    ],
+    "properties": {
+     "class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The school's own label of the class, never a person."
+     },
+     "present": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "absent": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     }
+    }
+   }
+  },
+  "ClassSynced": {
+   "schema_version": 27,
+   "origins": [
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "A class and its learners were put beside the same class in LynkAcademy: how many.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "class",
+     "learners"
+    ],
+    "properties": {
+     "class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The school's own label of the class, never a person."
+     },
+     "learners": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     }
+    }
+   }
+  },
+  "MarkProposed": {
+   "schema_version": 27,
+   "origins": [
+    "server"
+   ],
+   "since": "v27",
+   "blueprint": "80 SCHOOL UPDATE",
+   "note": "LynkAcademy proposed a mark; the class teacher decides. Never the mark or whose it is.",
+   "payload": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "class",
+     "proposal"
+    ],
+    "properties": {
+     "class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The school's own label of the class, never a person."
+     },
+     "proposal": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12,64}$",
+      "description": "The record's own reference inside its service; it opens nothing by itself."
+     },
+     "side": {
+      "$ref": "#/$defs/side"
+     }
+    }
+   }
+  },
   "SharedChatOpened": {
    "schema_version": 27,
    "origins": [
