@@ -64,9 +64,9 @@ export class RewardsView {
     put("lv", (p.levels ?? []).map((x) => ({ name: this.say(x.name), from: String(x.from), bonus: pc(x.bonus_bp) }))); put("st", (p.stamps ?? []).map((x) => ({ reward: this.say(x.reward), need: String(x.need), least: this.plain(x.least), id: x.id }))); put("re", (p.rewards ?? []).map((x) => ({ name: this.say(x.name), cost: String(x.cost), id: x.id })));
   }
   private programmePage(): string {
-    this.fill(); const R = this.R, p = R.programme, grid = (id: string): string => this.grid(id).html(this.c.t, rwEsc, "of:rw:grid", this.why[id] ?? []);
+    this.fill(); const grid = (id: string): string => this.grid(id).html(this.c.t, rwEsc, "of:rw:grid", this.why[id] ?? []);
     if (!this.leads) return `${this.top("rw_programme")}<p>${rwEsc(this.t("rw_why_role"))}</p>`;
-    const now = this.started ? this.part("rw_now", `<ul class="rows">${[p.points ? this.t("rw_now_points", { money: this.money(p.points.every), n: p.points.give }) : "", p.points ? (p.points.months ? this.t("rw_now_months", { n: p.points.months }) : this.t("rw_now_never")) : "", ...(p.levels ?? []).map((x) => this.t("rw_now_level", { level: this.say(x.name), n: x.from, p: x.bonus_bp / 100 })), ...(p.stamps ?? []).map((x) => this.t("rw_now_stamp", { n: x.need, reward: this.say(x.reward) })), p.cashback_bp ? this.t("rw_now_back", { p: p.cashback_bp / 100 }) : ""].filter(Boolean).map((x) => `<li>${rwEsc(x)}</li>`).join("")}</ul>`) : `<div class="acl-acts">${this.btn("sample", "so_load_sample")}</div>`;
+    const now = this.started ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample")}</div>`;
     return `${this.top("rw_programme")}${now}${this.part("rw_points", `<div class="acl-form">${this.field("every", "rw_f_every", this.plain(this.unit))}${this.field("give", "rw_f_give", "1", "numeric")}${this.select("months", "rw_f_months", [["none", this.t("rw_never")], ...RW.points.expire_months.map((n): [string, string] => [String(n), this.t("rw_months_n", { n })])])}</div>`, "rw_points_rule")}
       ${this.part("rw_levels", grid("lv"), "rw_levels_rule")}${this.part("rw_stamps", grid("st"), "rw_stamps_rule")}${this.part("rw_rewards", grid("re"), "rw_rewards_rule")}
       ${this.part("rw_more", `<div class="acl-form">${this.field("back", "rw_f_back", "1")}${this.field("gift", "rw_f_gift", "rw_s_cake", "text")}${this.field("month", "rw_f_month_price", this.plain(5 * this.unit))}${this.field("year", "rw_f_year_price", this.plain(50 * this.unit))}</div>`, "rw_more_rule")}<div class="acl-acts">${this.btn("save", "rw_save_programme", "primary")}</div>`;
@@ -86,7 +86,7 @@ export class RewardsView {
     if (!(back >= 0)) { this.said({ ok: false, why: "cashback" }, ""); return; } if (back) p.cashback_bp = back; if (f("gift")) p.birthday_reward = keep(f("gift"), old.birthday_reward ? [old.birthday_reward] : []);
     for (const k of ["month", "year"] as const) if (f(k)) { const n = this.amount(f(k)); if (!n || n < 0) { this.said({ ok: false, why: "amount" }, ""); return; } club[k] = n; } if (club.month || club.year) p.club = club;
     if (!Object.keys(p).length) { this.said({ ok: false, why: "nothing" }, ""); return; } if ((levels.length || rewards.length) && !p.points) { this.said({ ok: false, why: "points_first" }, ""); return; }
-    if (this.said(this.R.setProgramme(this.role, p), "rw_programme_saved")) { this.why = {}; this.filled = false; }
+    if (this.said(this.R.setProgramme(this.role, p), "rw_saved")) { this.why = {}; this.filled = false; }
   }
 
   // ---- at the till ------------------------------------------------------------------------------------------------------------------
@@ -101,7 +101,7 @@ export class RewardsView {
       ${can.length ? this.part("rw_can", this.table(["rw_f_reward", "rw_f_cost", "of_col_action"], can.map((r) => [rwEsc(this.say(r.name)), String(r.cost), this.btn(`redeem:${r.id}`, "rw_get", "link", this.say(r.name))]), [1])) : ""}
       ${sales.length ? this.part("rw_sales", `${this.table(["rw_f_ref", "of_col_date", "of_col_amount", "rw_col_points", "of_col_action"], sales, [2, 3])}<div class="acl-form">${this.field("backpart", "rw_f_backpart", this.plain(5 * this.unit))}</div>`, "rw_refund_rule") : ""}${join}`;
   }
-  private joinPart(): string { return this.part("rw_join", `<div class="acl-form">${this.field("name", "crl_f_name", "Grace", "text")}${this.select("yes", "rw_f_yes", [["no", this.t("rw_not_yet")], ["yes", this.t("rw_said_yes")]])}</div><div class="acl-acts">${this.btn("join", "rw_join_do", "primary")}</div>`, "rw_join_rule"); }
+  private joinPart(): string { return this.part("rw_join", `<div class="acl-form">${this.field("name", "crl_f_name", "Grace", "text")}${this.select("yes", "rw_f_yes", [["no", this.t("rw_not_yet")], ["yes", this.t("rw_said_yes")]])}</div><div class="acl-acts">${this.btn("join", "rw_join", "primary")}</div>`, "rw_join_rule"); }
 
   // ---- members ----------------------------------------------------------------------------------------------------------------------
   private membersPage(): string {
@@ -125,7 +125,7 @@ export class RewardsView {
       }
       case "refund": { const s = R.sales.get(v), part = (this.f["backpart"] ?? "").trim(), n = !s ? null : part ? this.amount(part) : s.total - s.back; if (!s || !n || n < 0 || n > s.total - s.back) { this.said({ ok: false, why: "back" }, ""); break; } this.note = { ok: true, text: this.t("rw_took_back", { n: R.refund(v, n, d), sale: v }) }; delete this.f["backpart"]; break; }
       case "redeem": this.said(R.redeem(who, v, d), "rw_got"); break; case "use": { const r = R.use(v, `till-${++this.no}`, d); this.said(r === "used" ? { ok: true } : { ok: false, why: "voucher" }, "rw_used"); break; }
-      case "fine": { const c = R.checks[Number(v)]; if (!this.leads) this.said({ ok: false, why: "role" }, ""); else if (c) { c.settled = true; this.note = { ok: true, text: this.t("rw_settled") }; } break; }
+      case "fine": { const c = R.checks[Number(v)]; if (!this.leads) this.said({ ok: false, why: "role" }, ""); else if (c) { c.settled = true; this.note = { ok: true, text: this.t("rw_saved") }; } break; }
     }
     return true;
   }
