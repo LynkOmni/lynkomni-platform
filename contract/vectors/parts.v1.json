@@ -17084,6 +17084,17 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/property/care",
+   "trail": [
+    "/",
+    "/property",
+    "/property/care"
+   ],
+   "up": "/property",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/motion/sea/shore",
    "trail": [
     "/",
