@@ -120,6 +120,8 @@
  "es_t_stopped": "This was stopped before it was paid.",
  "es_code": "Your code",
  "es_copy": "Copy the code",
+ "es_receipt": "Receipt",
+ "es_not_tax": "Not a tax receipt",
  "es_try": "Try once more",
  "es_save_it": "Save for next time",
  "es_name": "Name to remember it by",

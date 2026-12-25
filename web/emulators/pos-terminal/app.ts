@@ -330,7 +330,7 @@ function scan(): void {
 let PV: { country: string; view: EssentialView } | null = null;
 function pvView(): EssentialView {
   const cur = pack().currency; if (PV?.country === pack().code) return PV.view;
-  const dec = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2, now = (): number => Math.floor(Date.now() / 1000), number = (id: string): string | null => PV_PHONE[id] || null;
+  const dec = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2, now = (): number => Math.floor(Date.now() / 1000), number = (id: string): string | null => PV_FULL[id] || null;
   const k = new LiveEssential(esSample(pack().code, cur, 10 ** dec * (dec ? 1 : 100), Math.floor(now() / 86400), () => (S.outcome === "fail" ? "failed" : "delivered")), "customer", now, () => null, { ready: () => !S.realUser });
   const view = new EssentialView(k, { t, icon: (id) => icon(id), lang: () => (S.lang.startsWith("xx") ? "en" : S.lang), prefix: "es:", online: () => S.online, country: () => pack().code, now, money: (n, c) => new Intl.NumberFormat(S.lang.startsWith("xx") ? "en" : S.lang, { style: "currency", currency: c }).format(n / 10 ** dec), decimals: () => dec,
     phone: (id, label) => phoneFieldHtml(fieldCtx(), { id, label, country: pack().code, digits: PV_PHONE[id] ?? "" }), number, chip, copy: () => { /* the code is on the receipt */ }, draw: () => draw(), stepUp: (then) => then(), classes: { secondary: "ghost", note: "es-note", field: "es-field" },
@@ -346,7 +346,7 @@ function pvView(): EssentialView {
     } });
   PV = { country: pack().code, view }; return view;
 }
-const PV_PHONE: Record<string, string> = {};
+const PV_PHONE: Record<string, string> = {}, PV_FULL: Record<string, string> = {};       // what is typed, and the whole number once it is complete
 /** The device's own number keys type into the box that was used last, or the first one. */
 let PV_BOX = "";
 function pvType(d: string | null): void {
@@ -632,7 +632,7 @@ function receiptByMessage(): string {
 function fieldCtx(): FieldCtx {
   const packs = DATA.packs as unknown as FieldCtx["packs"];
   return { t, lang: locale(), packs, packOrder: DATA.packOrder, countryName: countryNamer(locale(), packs, t("sample_country")),
-    onPhone: (id, v) => { if (id === "esPhone") { PV_PHONE[id] = v.digits; return; } S.rcptCc = v.country; S.rcptTo = v.digits; }, onEmail: (_id, v) => { S.rcptTo = v.text; } };
+    onPhone: (id, v) => { if (id === "esPhone") { PV_PHONE[id] = v.digits; PV_FULL[id] = v.valid ? v.international : ""; return; } S.rcptCc = v.country; S.rcptTo = v.digits; }, onEmail: (_id, v) => { S.rcptTo = v.text; } };
 }
 
 /** Touch or buttons (DEVICE 48.17.14): the registered hardware version decides; a button terminal works by its keys alone. */

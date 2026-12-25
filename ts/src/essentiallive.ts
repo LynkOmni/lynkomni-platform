@@ -10,7 +10,7 @@ export interface EsCheck { ok: boolean; holder?: string | null; due?: number; du
 /** One provider, as its adapter gives it. Its name is its own and never translated. */
 export interface EsProvider {
   id: string; name: string; services: readonly EsServiceId[]; countries: readonly string[]; currency: string; said?: "down" | null;
-  offers(service: EsServiceId): readonly EsOffer[]; rule(service: EsServiceId): EsRule; check(service: EsServiceId, detail: string): EsCheck; buy(purchase: string): EsAnswer; happened(purchase: string): EsAnswer;
+  offers(service: EsServiceId): readonly EsOffer[]; rule(service: EsServiceId): EsRule; check(service: EsServiceId, detail: string): EsCheck; buy(purchase: string, service: EsServiceId): EsAnswer; happened(purchase: string): EsAnswer;
 }
 export interface EsAsk { provider: string; service: EsServiceId; country: string; detail: string; offer?: string | null; amount?: number | null; mine?: string }
 export interface EsQuote extends EsPrice { id: string; made: number; ask: EsAsk; amount: number; amount_currency: string; holder: string | null; signs: EsSign[]; must: EsSign[]; step_up: boolean }
@@ -77,7 +77,7 @@ export class LiveEssential {
   /** The payment partner's answer. A second answer changes nothing. */
   paid(id: string, confirmed: boolean): EsState {
     const b = this.b(id), t = this.now(); if (b.state !== "waiting_payment") return b.state; if (!confirmed) { this.to(b, "payment_failed"); return b.state; }
-    this.to(b, "paid"); b.paid_at = t; this.answer(id, this.p(b.quote.ask.provider).buy(id)); return b.state;
+    this.to(b, "paid"); b.paid_at = t; this.answer(id, this.p(b.quote.ask.provider).buy(id, b.quote.ask.service)); return b.state;
   }
   /** The provider's answer: delivered, not delivered, or not clear, and then it is asked what happened, never to deliver again. */
   answer(id: string, a: EsAnswer): void {
@@ -175,7 +175,7 @@ export function esSample(country: string, currency: string, unit: number, today:
   const make = (id: string, name: string, services: readonly EsServiceId[], offers: Partial<Record<EsServiceId, EsOffer[]>>, rules: Partial<Record<EsServiceId, EsRule>>, holders: Record<string, string> = {}, due: Record<string, [number, number]> = {}): EsProvider => ({
     id, name, services, countries: [country], currency, offers: (s) => offers[s] ?? [], rule: (s) => rules[s] ?? {},
     check: (s, d) => (esService(s).detail === "phone" || esService(s).detail === "passengers" || esService(s).detail === "device" || esService(s).detail === "plate" ? { ok: true } : d in holders ? { ok: true, holder: holders[d]!, ...(due[d] ? { due: due[d][0], due_day: due[d][1] } : {}) } : { ok: false, why: "not_known" }),
-    buy: (p) => { const state = say(), a: EsAnswer = state === "delivered" ? { state, result: { kind: "token", text: code(p).replace(/(\d{4})(?=\d)/g, "$1 ") } } : { state }; happened.set(p, a); return a; },
+    buy: (p, s) => { const state = say(), a: EsAnswer = state === "delivered" ? !["token", "voucher", "ticket", "esim"].includes(esService(s).result ?? "") ? { state } : { state, result: { kind: "token", text: code(p).replace(/(\d{4})(?=\d)/g, "$1 ") } } : { state }; happened.set(p, a); return a; },
     happened: (p) => { const a = happened.get(p); return a?.state === "unknown" ? { state: "delivered", result: { kind: "token", text: code(p).replace(/(\d{4})(?=\d)/g, "$1 ") } } : a ?? { state: "failed", why: "never_received" }; },
   });
   const meter: EsRule = { digits: true, lengths: [11], check: "luhn", least: unit, most: 500 * unit }, bill: EsRule = { digits: true, lengths: [8] };
