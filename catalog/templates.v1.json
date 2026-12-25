@@ -540,6 +540,7 @@
   "guard-gate-post": "device",
   "gate-kiosk": "device",
   "gate-desk": "device",
+  "gate-control": "device",
   "gate-sign": "device",
   "motion-map": "device",
   "motion-tracker-phone": "device",

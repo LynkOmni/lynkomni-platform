@@ -1343,6 +1343,10 @@
    "side": "internal"
   },
   {
+   "address": "/gate/control",
+   "side": "internal"
+  },
+  {
    "address": "/gate/guard",
    "side": "internal"
   },
@@ -2814,6 +2818,10 @@
   },
   {
    "path": "/gate/booth",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/control",
    "kind": "workspace_only"
   },
   {

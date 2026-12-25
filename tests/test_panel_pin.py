@@ -24,6 +24,7 @@ DEVICES = {
     "motion-bridge": ("1357", "pin:{}"),
     "guard-gate-post": ("1357", "pin:{}"),
     "gate-desk": ("2580", "pin:{}"),
+    "gate-control": ("2580", "pin:{}"),
     "gate-lane-booth": ("1357", "pin:{}"),
     "gate-guard": ("1357", "pin:{}"),
     "guard-patrol-phone": ("1357", "pin:{}"),
@@ -77,7 +78,7 @@ class PanelNeverSkipsThePin(unittest.TestCase):
             b.close()
 
 
-LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "trace-rider-phone": "lock_screen", "motion-drone-pilot": "lock_screen", "motion-crew-phone": "lock_screen", "motion-bridge": "lock_screen", "guard-gate-post": "lock_screen", "gate-desk": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "health-clinic": "lock_screen", "health-pharmacy": "lock_screen", "health-ward": "lock_screen", "health-laboratory": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "motion-hangar": "lock_screen", "motion-flight-ops": "lock_screen", "motion-cockpit": "lock_screen", "motion-shore-office": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
+LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "trace-rider-phone": "lock_screen", "motion-drone-pilot": "lock_screen", "motion-crew-phone": "lock_screen", "motion-bridge": "lock_screen", "guard-gate-post": "lock_screen", "gate-desk": "lock_screen", "gate-control": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "health-clinic": "lock_screen", "health-pharmacy": "lock_screen", "health-ward": "lock_screen", "health-laboratory": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "motion-hangar": "lock_screen", "motion-flight-ops": "lock_screen", "motion-cockpit": "lock_screen", "motion-shore-office": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
 DOTS = ".pinpad .pdot, .lock .dots i"
 LANG = '#cLang, select[data-ctl="lang"]'
 KEYS_FIT = """() => { const k = document.querySelector('.pinpad .pkeys') || document.querySelector('.lock .soft');

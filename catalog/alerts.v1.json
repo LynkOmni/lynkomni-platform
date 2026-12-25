@@ -803,7 +803,9 @@
    "what": "A gate was forced",
    "word": "urgent",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "gate-control"
+   ],
    "section": "9",
    "session": "M5"
   },
@@ -813,7 +815,33 @@
    "what": "A gate does not open or close",
    "word": "please_check",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "gate-control"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_help",
+   "service": "lynkgate",
+   "what": "A driver asks for help at a lane or a kiosk",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "gate-control"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_quiet",
+   "service": "lynkgate",
+   "what": "A lane's reader or barrier gives no sign",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-control"
+   ],
    "section": "9",
    "session": "M5"
   },
@@ -824,7 +852,8 @@
    "word": "urgent",
    "private": false,
    "shown_in": [
-    "gate-lane-booth"
+    "gate-lane-booth",
+    "gate-control"
    ],
    "section": "9",
    "session": "M5"
@@ -837,7 +866,8 @@
    "private": false,
    "shown_in": [
     "gate-lane-booth",
-    "gate-guard"
+    "gate-guard",
+    "gate-control"
    ],
    "section": "9",
    "session": "M5"
