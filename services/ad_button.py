@@ -55,29 +55,12 @@ class AdButton:
     def known(self, org, today): return {k: v[:2] for k, v in L.base(self.x._runs(org), today).items()}
 
     def _best(self, ids, brief, goal, c):
-        """The best ready format for each ticked area outside, and how well the goal fits each platform (small is good); LynkOmni is judged the same way."""
-        fam, out, fit = F.R["goals"][goal], [], {}; rank = lambda f: (fam.index(x) if (x := F.FORMAT[f]["family"]) in fam else len(fam))  # noqa: E731
-        ready = [f for f, m in F.spread(brief, c["plan"], c["live"], c["mine"], c["refused"]).items() if not m]
-        for a in self.list:
-            if a["id"] not in ids: continue
-            fs = [f for f in ready if f in CAMP["own"]] if a["side"] == "in" else [f for f in ready if f in B.feeds(a) and f not in B.A["itself"]] or [f for f in ready if f in B.feeds(a)]
-            if not fs: continue
-            f = min(fs, key=lambda f: (rank(f), ready.index(f))); fit[a["platform"]] = min(fit.get(a["platform"], 99), rank(f))
-            if a["side"] == "out" and f not in out: out.append(f)
-        return out, fit
+        return B.best(self.list, ids, [f for f, m in F.spread(brief, c["plan"], c["live"], c["mine"], c["refused"]).items() if not m], CAMP["own"], goal)
 
     def _share(self, org, ids, brief, goal, total, country, today, much=(), known=None, but=None):
         """({platform: cents}, platforms that wait for results, what each is sent, cents that need a payment ahead first)."""
-        c = self._ctx(org, country); formats, fit = self._best(ids, brief, goal, c); sent = B.sent(self.list, ids, formats); paid = self.paid(org, but)
-        order = B.best_first(list(sent), self.known(org, today) if known is None else known, fit); now, later = B.begin(total, order); much = dict(much)
-        while now:
-            cents, over = B.payers(total, {k: B.A["much"][much.get(k, "normal")] for k in now}, paid)
-            small = [k for k in now if cents[k] < (S.P["day_min"] if k == "lynkomni" else CAMP["least"])]
-            if not small: return cents, later, sent, over
-            gone = small[-1]; now = [k for k in now if k != gone]
-            if later and gone == "lynkomni" and paid < S.P["day_min"]: now.append(later.pop(0))      # nothing is paid ahead: its turn goes to the next one
-            later.append(gone)
-        return {}, later, sent, max(0, total - paid) if "lynkomni" in sent else 0
+        formats, fit = self._best(ids, brief, goal, self._ctx(org, country)); sent = B.sent(self.list, ids, formats); order = B.best_first(list(sent), self.known(org, today) if known is None else known, fit)
+        cents, later, over = B.share(total, order, dict(much), self.paid(org, but), CAMP["least"], S.P["day_min"]); return cents, later, sent, over
 
     def estimate(self, who, brief, total, days, off=(), goal="visits", country=None, much=(), today=None):
         """What the budget may bring for each of the three choices, side by side: {side: {areas, cents, seen, clicks, results, silent (platforms that

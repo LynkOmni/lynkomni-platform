@@ -117,6 +117,51 @@ def begin(total, order):
     n = max(1, total // A["each"]); return order[:n], order[n:]
 
 
+def best(areas, ids, ready, own, goal):
+    """The best ready format for each ticked area outside, and how well the goal fits each platform (small is good); LynkOmni is judged the same
+    way, by its own formats (own). A format where the platform chooses its places alone comes only when nothing else fits."""
+    fam, out, fit = R["goals"][goal], [], {}
+    def rank(f): x = FORMAT[f]["family"]; return fam.index(x) if x in fam else len(fam)
+    for a in areas:
+        if a["id"] not in ids: continue
+        fs = [f for f in ready if f in own] if a["side"] == "in" else (mine := [f for f in ready if f in feeds(a)]) and ([f for f in mine if f not in A["itself"]] or mine)
+        if not fs: continue
+        f = min(fs, key=lambda f: (rank(f), ready.index(f))); fit[a["platform"]] = min(fit.get(a["platform"], 99), rank(f))
+        if a["side"] == "out" and f not in out: out.append(f)
+    return out, fit
+
+
+def share(total, order, much, paid, least, own_least):
+    """({platform: cents}, those that wait, cents that must be paid ahead first). Whoever would get too little to begin with waits instead."""
+    now, later = begin(total, order)
+    while now:
+        cents, over = payers(total, {k: A["much"][much.get(k, "normal")] for k in now}, paid); small = [k for k in now if cents[k] < (own_least if k == "lynkomni" else least)]
+        if not small: return cents, later, over
+        gone = small[-1]; now = [k for k in now if k != gone]
+        if later and gone == "lynkomni" and paid < own_least: now.append(later.pop(0))                # nothing is paid ahead: its turn goes to the next one
+        later.append(gone)
+    return {}, later, max(0, total - paid) if "lynkomni" in order else 0
+
+
+def _named(name, low):
+    """Is this name in the text as a word of its own? In scripts with capitals it begins a word, and a short one ends it too; others have no spaces."""
+    n = name.casefold(); i = low.find(n) if n else -1; cased = lambda c: c.lower() != c.upper()  # noqa: E731
+    while i >= 0:
+        if not (cased(n[0]) and cased(low[i - 1])) and not (len(n) < 4 and cased(n[-1]) and cased(low[i + len(n)])): return True
+        i = low.find(n, i + 1)
+    return False
+
+
+def by_words(text, names, sides):
+    """The ticks a person asks for in words, by the names on the screen in their language: (choice, what is unticked, or None for "only these").
+    names: {area or "group:...": name}; sides: {choice: its button's words}. With a choice in the text, every other name in it is left out; without one,
+    only the names in it are meant. None when nothing is recognised. A person still checks the ticks and sends it."""
+    low = f" {' '.join(text.casefold().split())} "; found = sorted((k for k, n in names.items() if _named(n, low)), key=lambda k: (-len(names[k]), k))
+    side = next((k for k in sorted(sides, key=lambda k: (-len(sides[k]), k)) if _named(sides[k], low)), "")
+    if not side and not found: return None
+    return (side or "all"), (sorted(found) if side else None), sorted(found)
+
+
 def newcomer(left, least):
     """What a new area starts with out of the money that is left; 0 when that is too little to begin with."""
     n = left * A["start_pct"] // 100; return n if n >= least else 0

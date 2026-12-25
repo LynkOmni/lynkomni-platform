@@ -55,3 +55,11 @@
 .ad-why { margin: 0; padding-inline-start: 20px; font: 400 14px var(--font-body); color: var(--text-primary); } .ad-why li { padding-block: 3px; }
 @container (max-width: 480px) { .ad-cards .of-table, .ad-cards tbody, .ad-cards tr, .ad-cards .of-table th, .ad-cards .of-table td { display: block; } .ad-cards thead { display: none; } .ad-cards tr { padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .ad-cards .of-table th, .ad-cards .of-table td { padding: 2px 0; border: 0; text-align: start; font-size: 14px; } .ad-cards .of-table td { display: flex; justify-content: space-between; gap: 12px; } .ad-cards td::before { content: attr(data-h); color: var(--text-secondary); min-inline-size: 0; overflow-wrap: anywhere; white-space: normal; } }
 .ad-line { position: relative; display: block; inline-size: 100%; block-size: 8px; margin-block-start: 6px; background: var(--bg-subtle); } .ad-line i, .ad-line b { position: absolute; inset-block: 0; background: var(--brand-primary); } .ad-line b { inset-block: -3px; }
+/* The one button for adverts (ts/src/adbuttonview.ts): three choices side by side where there is room, and groups of areas that open */
+.ad-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; margin-block: 8px; }
+.ad-sides > .ad-side { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; text-align: start; white-space: normal; overflow-wrap: anywhere; block-size: auto; min-width: 0; padding: 10px 12px; }
+.adp .ad-side[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-primary); color: var(--brand-ink); }
+.ad-side .sv-sub { font-weight: 400; }
+.ad-areas > li.ad-area { display: block; padding-block: 6px; } .ad-area-top { display: flex; align-items: center; gap: 8px 12px; } .ad-area-top > .ad-tick { flex: 1 1 0; min-width: 0; }
+.ad-area > .sv-rows { margin-inline-start: 32px; } .ad-area > .sv-rows > li { padding-block: 4px; } .ad-area > .sv-rows > li:last-child { border: 0; }
+.ad-notick { padding-inline-start: 32px; align-items: center; }

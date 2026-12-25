@@ -33,9 +33,11 @@ export function adAreas(places: readonly string[] = ADS.places, platforms: reado
   return out;
 }
 /** The formats that can show in this area of an outside platform. */
+const aaFed = new Map<string, string[]>();
 export function adFeeds(a: AdArea): string[] {
+  const was = aaFed.get(a.id); if (was) return was;
   const part = a.id.split(":")[1] ?? "", none = AD_AREAS.apart.includes(part) ? "-" : "";
-  return adFormatRows().filter((x) => x.platform === a.platform && (!part || ["", part].includes(AD_AREAS.only[x.id] ?? none))).map((x) => x.id);
+  const out = adFormatRows().filter((x) => x.platform === a.platform && (!part || ["", part].includes(AD_AREAS.only[x.id] ?? none))).map((x) => x.id); aaFed.set(a.id, out); return out;
 }
 const aaNeed = (family: string, part: string): string => part === "products" ? "products" : !part.startsWith("file") ? "words" : ["video", "short", "sound"].includes(family) ? "video" : family === "cards" ? "cards" : "photo";
 /** Why an area cannot be used now, "" when it can; what has to be done first comes first. */
@@ -85,6 +87,39 @@ export function adBestFirst(platforms: readonly string[], known: AdKnownCost, fi
 }
 /** A small budget begins in few places; the others wait for results. */
 export function adBegin(total: number, order: readonly string[]): [string[], string[]] { const n = Math.max(1, Math.floor(total / AD_AREAS.each)); return [order.slice(0, n), order.slice(n)]; }
+/** The best ready format for each ticked area outside, and how well the goal fits each platform; LynkOmni is judged the same way. */
+export function adBest(areas: readonly AdArea[], ids: readonly string[], ready: readonly string[], own: readonly string[], goal: string): [string[], Record<string, number>] {
+  const fam = (AD_FORMATS.goals as unknown as Record<string, string[]>)[goal]!, out: string[] = [], fit: Record<string, number> = {}, rank = (f: string): number => { const n = fam.indexOf(adFormatRow(f).family); return n < 0 ? fam.length : n; };
+  for (const a of areas) {
+    if (!ids.includes(a.id)) continue;
+    const fed = a.side === "in" ? own : adFeeds(a), mine = ready.filter((f) => fed.includes(f)), alone = a.side === "in" ? [] : mine.filter((f) => !AD_AREAS.itself.includes(f)), fs = alone.length ? alone : mine; if (!fs.length) continue;
+    const f = fs.reduce((b, x) => (rank(x) < rank(b) ? x : b)); fit[a.platform] = Math.min(fit[a.platform] ?? 99, rank(f)); if (a.side === "out" && !out.includes(f)) out.push(f);
+  }
+  return [out, fit];
+}
+/** [what each platform gets, those that wait, what must be paid ahead first]; whoever would get too little to begin with waits instead. */
+export function adShareOut(total: number, order: readonly string[], much: Record<string, string>, paid: number, least: number, ownLeast: number): [Record<string, number>, string[], number] {
+  let [now, later] = adBegin(total, order);
+  while (now.length) {
+    const [cents, over] = adPayers(total, Object.fromEntries(now.map((k) => [k, AD_AREAS.much[much[k] ?? "normal"]!])), paid), gone = now.filter((k) => cents[k]! < (k === "lynkomni" ? ownLeast : least)).pop();
+    if (gone === undefined) return [cents, later, over];
+    now = now.filter((k) => k !== gone); if (later.length && gone === "lynkomni" && paid < ownLeast) { now.push(later[0]!); later = later.slice(1); } later = [...later, gone];
+  }
+  return [{}, later, order.includes("lynkomni") ? Math.max(0, total - paid) : 0];
+}
+const aaCased = (c: string | undefined): boolean => Boolean(c) && c!.toLowerCase() !== c!.toUpperCase();
+/** Is this name in the text as a word of its own? In scripts with capitals it begins a word, and a short one ends it too. */
+function aaNamed(name: string, low: string): boolean {
+  const n = name.toLowerCase(); if (!n) return false;
+  for (let i = low.indexOf(n); i >= 0; i = low.indexOf(n, i + 1)) if (!(aaCased(n[0]) && aaCased(low[i - 1])) && !(n.length < 4 && aaCased(n[n.length - 1]) && aaCased(low[i + n.length]))) return true;
+  return false;
+}
+/** The ticks a person asks for in words, by the names on the screen: [choice, what is unticked or null for "only these", the names found]. */
+export function adByWords(text: string, names: Record<string, string>, sides: Record<string, string>): [string, string[] | null, string[]] | null {
+  const low = ` ${text.toLowerCase().split(/\s+/).filter(Boolean).join(" ")} `, has = (n: string): boolean => aaNamed(n, low);
+  const found = Object.keys(names).filter((k) => has(names[k]!)).sort(aaCmp), side = Object.keys(sides).sort((a, b) => [...sides[b]!].length - [...sides[a]!].length || aaCmp(a, b)).find((k) => has(sides[k]!)) ?? "";
+  return !side && !found.length ? null : [side || "all", side ? found : null, found];
+}
 export function adNewcomer(left: number, least: number): number { const n = aaCut(left * AD_AREAS.start_pct, 100); return n >= least ? n : 0; }
 export function adChanged(was: readonly { id: string }[], now: readonly { id: string; group: string }[], off: readonly string[]): { came: string[]; asks: string[]; left: string[] } {
   const old = new Set(was.map((a) => a.id)), ids = new Set(now.map((a) => a.id)), fresh = now.filter((a) => !old.has(a.id));

@@ -82,7 +82,7 @@ export class AdPages {
     if (o && this.tab === "out") return `<div class="sv adp">${tabs}${o.html(L)}</div>`;
     return `<div class="sv adp">${tabs}${this.note(L)}${this.form ? this.formHtml(L, this.form) : a ? this.one(L, a) : this.list(L)}</div>`;
   }
-  private used(): Record<string, number> { return Object.fromEntries(this.mine().filter((a) => this.counts[a.id]).map((a) => [a.id, adGross(this.cents(a), a.managed)])); }
+  used(): Record<string, number> { return Object.fromEntries(this.mine().filter((a) => this.counts[a.id]).map((a) => [a.id, adGross(this.cents(a), a.managed)])); }
   /** What was paid ahead and is left. Adverts in LynkOmni show only while it lasts; what nobody uses goes back when the person asks. */
   private money(L: AdpLook): string {
     const { t, esc } = L, left = Math.max(0, this.purse.left(this.used())), wait = Object.values(this.purse.asked).filter((x) => x[1] === "asked").reduce((s, x) => s + x[0], 0), live = this.mine().some((a) => a.state === "approved"), idle = left > 0 && !this.mine().some((a) => ["approved", "paused", "checking"].includes(a.state));
@@ -202,5 +202,5 @@ export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; 
   const counts: Record<string, AdpCount> = { ad1: { seen: 4_210, clicks: Object.values(days).reduce((n, d) => n + d[0], 0), sales: null, days } };
   D.close_month(h.org, "sample", { ad1: Math.floor(adSpent(D.ads.get("ad1")!, days) / 2000) }, at - 3 * 1440);
   const p = new AdPages(D, counts, h); p.purse.ask("p0", 5_000); p.purse.answer("p0", true); for (const d of D.docs) D.paid(d.n, at - 2 * 1440);
-  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, ...(h.products ? { products: h.products } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds, words.why); return p;
+  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, paid: () => Math.max(0, p.purse.left(p.used())), index: (c) => h.countries()[c]?.index ?? 100, ...(h.products ? { products: h.products } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds, words.why); return p;
 }

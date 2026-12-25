@@ -245,6 +245,10 @@ def areas():
         w = {k: r.randrange(0, 5) for k in r.sample(["lynkomni", *pl], r.randrange(1, 6))}; t, paid = r.choice([1, 500, 10_000, 99_999]), r.choice([0, 300, 5_000, 10**6]); out["payers"].append([t, w, paid, B.payers(t, w, paid)])
         ks = list(w); known = {k: [r.randrange(1, 9000), r.choice([0, 3, 9, 27])] for k in ks if r.random() < 0.7}; fit = {k: r.randrange(3) for k in ks if r.random() < 0.8}; o = B.best_first(ks, known, fit); out["order"].append([ks, known, fit, o, t, B.begin(t, o), B.newcomer(t, 100)])
         st = r.sample(list(B.S), r.randrange(1, 6)); ix = [r.choice([30, 55, 100, 120]) for _ in range(r.randrange(3))]; room = r.choice([None, {"places": 900, "screens": 50}]); out["own"].append([t, st, ix, room, B.own_estimate(t, st, ix, room)]); out["advice"].append([known, [k for k in ks if k != "lynkomni"], B.advice(known, [k for k in ks if k != "lynkomni"])])
+        ids = r.sample([a["id"] for a in now()], r.randrange(1, 14)); rd = r.sample(list(F.FORMAT), 50); own = list(K.C["own"]); g = r.choice(list(F.R["goals"])); out.setdefault("best", []).append([ids, rd, own, g, B.best(now(), ids, rd, own, g)])
+        mu = {k: r.choice(["less", "more"]) for k in ks if r.random() < 0.3}; out.setdefault("share", []).append([t, o, mu, paid, B.share(t, o, mu, paid, 100, 100)])
+    nm = {"receipt_footer": "Receipts", "tiktok": "TikTok", "group:screens": "On screens in shops", "group:receipts": "On receipts", "x": "X"}; sd = {"in": "On LynkOmni", "out": "Outside LynkOmni", "all": "Everywhere"}
+    out["words"] = [[w, nm, sd, B.by_words(w, nm, sd)] for w in ("Everywhere except on receipts", "only  TikTok", "Outside LynkOmni but not tiktok", "good morning", "on lynkomni", "", "Everywhere except X", "everywhere, next to tiktok videos", "ทุกที่TikTok")]
     x = [e[4] for e in out["own"][:9]]; out["together"] = [x, B.together(x)]
     return out
 
