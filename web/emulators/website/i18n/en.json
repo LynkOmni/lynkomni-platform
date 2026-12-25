@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-about-facts": "Every figure here comes from our own records. You may quote this page.",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "The map areas you saved for no internet",
   "ws_ck_map_mine": "Your own places and lists on the map",
   "ws_ck_menu_pins": "Which items you pinned in long menus",
+  "ws_ck_menu_recent": "Whether menus show what you opened recently",
   "ws_ck_menu_seen": "Whether you have closed the notice about menus in A to Z order and its dots",
   "ws_ck_names_brackets": "Whether plain words stay beside product names",
   "ws_ck_names_device": "The same choice, set by the owner for a business device",

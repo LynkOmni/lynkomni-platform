@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "Ang mga bahagi ng mapa na itinabi mo para kapag walang internet",
   "ws_ck_map_mine": "Ang sarili mong mga lugar at listahan sa mapa",
   "ws_ck_menu_pins": "Ang mga item na ini-pin mo sa mahahabang menu",
+  "ws_ck_menu_recent": "Kung ipinapakita ng mga menu ang mga kabubukas mo lang",
   "ws_ck_menu_seen": "Kung naisara mo na ang paalala tungkol sa A hanggang Z na menu at ang mga tuldok nito",
   "ws_ck_names_brackets": "Kung mananatili ang simpleng salita sa tabi ng pangalan ng produkto",
   "ws_ck_names_device": "Parehong pili, itinakda ng may-ari para sa device ng negosyo",

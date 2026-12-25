@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "Aktive økter",
   "add_passkey": "Legg til en passnøkkel",
@@ -195,6 +195,7 @@
   "page_cards": "Kort",
   "page_checks": "Mine kontroller",
   "page_collect": "Hentekode",
+  "page_ideas": "Ideer og vurderinger",
   "page_invoices": "Fra leverandørene dine",
   "page_learning": "Læringen min",
   "page_me": "Meg",

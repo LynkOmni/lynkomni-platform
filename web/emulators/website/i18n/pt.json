@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "A LynkOmni ajuda-o a gerir o seu negócio, o seu dinheiro e a sua vida, tudo numa só aplicação, com ou sem ligação. Criada pelo CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada número desta página vem dos nossos próprios registos. Pode citar esta página.",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "As áreas do mapa que você salvou para quando não houver internet",
   "ws_ck_map_mine": "Seus próprios lugares e listas no mapa",
   "ws_ck_menu_pins": "Os itens que fixou nos menus longos",
+  "ws_ck_menu_recent": "Se os menus mostram o que abriu recentemente",
   "ws_ck_menu_seen": "Se fechou o aviso dos menus em ordem alfabética e os seus pontos",
   "ws_ck_names_brackets": "Se as palavras simples ficam ao lado dos nomes de produto",
   "ws_ck_names_device": "A mesma escolha, definida pelo dono para um dispositivo da empresa",

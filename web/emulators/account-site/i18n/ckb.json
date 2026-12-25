@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "دانیشتنە چالاکەکان",
   "add_passkey": "کلیلی تێپەڕ زیاد بکە",
@@ -195,6 +195,7 @@
   "page_cards": "کارتەکان",
   "page_checks": "پشکنینەکانم",
   "page_collect": "کۆدی وەرگرتن",
+  "page_ideas": "بیرۆکە و هەڵسەنگاندن",
   "page_invoices": "لە دابینکەرەکانتەوە",
   "page_learning": "فێربوونم",
   "page_me": "من",

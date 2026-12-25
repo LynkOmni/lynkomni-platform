@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "활성 세션",
   "add_passkey": "패스키 추가",
@@ -195,6 +195,7 @@
   "page_cards": "카드",
   "page_checks": "내 확인",
   "page_collect": "수령 코드",
+  "page_ideas": "아이디어와 평가",
   "page_invoices": "공급업체에서",
   "page_learning": "내 학습",
   "page_me": "나",

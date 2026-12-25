@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "LynkOmni 帮您用一个应用管理生意、资金和生活，无论在线还是离线。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本页的每个数字都来自我们自己的记录。您可以引用本页。",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "您为没有网络时保存的地图区域",
   "ws_ck_map_mine": "您在地图上的地点和列表",
   "ws_ck_menu_pins": "您在长菜单中固定的项目",
+  "ws_ck_menu_recent": "菜单是否显示您最近打开的内容",
   "ws_ck_menu_seen": "您是否已关闭菜单按字母顺序排列的通知及其圆点",
   "ws_ck_names_brackets": "简明说法是否一直显示在产品名称旁",
   "ws_ck_names_device": "同一选择，由店主为营业设备设定",

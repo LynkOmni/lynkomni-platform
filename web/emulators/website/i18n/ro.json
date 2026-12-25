@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "LynkOmni te ajută să îți conduci afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-about-facts": "Fiecare cifră de pe această pagină provine din propriile noastre registre. Puteți cita această pagină.",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "Zonele de hartă salvate pentru când nu este internet",
   "ws_ck_map_mine": "Locurile și listele dvs. de pe hartă",
   "ws_ck_menu_pins": "Elementele pe care le-ai fixat în meniurile lungi",
+  "ws_ck_menu_recent": "Dacă meniurile arată ce ați deschis recent",
   "ws_ck_menu_seen": "Dacă ai închis anunțul despre meniurile de la A la Z și punctele lui",
   "ws_ck_names_brackets": "Dacă cuvintele simple rămân lângă numele produselor",
   "ws_ck_names_device": "Aceeași alegere, stabilită de proprietar pentru un dispozitiv al afacerii",

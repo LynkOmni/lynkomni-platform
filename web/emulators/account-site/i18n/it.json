@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "Sessioni attive",
   "add_passkey": "Aggiungi una passkey",
@@ -195,6 +195,7 @@
   "page_cards": "Carte",
   "page_checks": "Le mie verifiche",
   "page_collect": "Collect Pass",
+  "page_ideas": "Idee e valutazioni",
   "page_invoices": "Dai tuoi fornitori",
   "page_learning": "I miei corsi",
   "page_me": "Io",

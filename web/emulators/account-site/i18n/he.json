@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "הפעלות פעילות",
   "add_passkey": "הוסף מפתח גישה",
@@ -195,6 +195,7 @@
   "page_cards": "כרטיסים",
   "page_checks": "הבדיקות שלי",
   "page_collect": "קוד איסוף",
+  "page_ideas": "רעיונות ודירוגים",
   "page_invoices": "מהספקים שלך",
   "page_learning": "הלמידה שלי",
   "page_me": "אני",

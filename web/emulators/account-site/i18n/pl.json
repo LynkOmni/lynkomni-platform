@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "Aktywne sesje",
   "add_passkey": "Dodaj klucz dostępu",
@@ -195,6 +195,7 @@
   "page_cards": "Karty",
   "page_checks": "Moje sprawdzenia",
   "page_collect": "Collect Pass",
+  "page_ideas": "Pomysły i oceny",
   "page_invoices": "Od Twoich dostawców",
   "page_learning": "Moja nauka",
   "page_me": "Ja",

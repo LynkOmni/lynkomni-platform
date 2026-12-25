@@ -166,6 +166,7 @@
  "ws_ck_books": "Your business's books, kept on this device until the cloud has them",
  "ws_ck_menu_pins": "Which items you pinned in long menus",
  "ws_ck_menu_seen": "Whether you have closed the notice about menus in A to Z order and its dots",
+ "ws_ck_menu_recent": "Whether menus show what you opened recently",
  "ws_nf_title": "We could not find that page",
  "ws_nf_text": "The address may have a typo, or the page may have moved. These pages will take you somewhere useful.",
  "ws_gone_title": "This page has been removed",

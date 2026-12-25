@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-about-facts": "このページの数字はすべて当社の記録に基づいています。このページは引用できます。",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "インターネットがない時のために保存した地図の範囲",
   "ws_ck_map_mine": "地図上のご自分の場所とリスト",
   "ws_ck_menu_pins": "長いメニューで固定した項目",
+  "ws_ck_menu_recent": "最近開いたものをメニューに表示するかどうか",
   "ws_ck_menu_seen": "メニューの並び順のお知らせとドットを閉じたかどうか",
   "ws_ck_names_brackets": "わかりやすい言葉を製品名の横に残すかどうか",
   "ws_ck_names_device": "同じ選択を、オーナーが店の端末に設定したもの",

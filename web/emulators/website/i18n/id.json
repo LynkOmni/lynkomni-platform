@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini berasal dari catatan kami sendiri. Anda boleh mengutip halaman ini.",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "Area peta yang Anda simpan untuk saat tanpa internet",
   "ws_ck_map_mine": "Tempat dan daftar Anda sendiri di peta",
   "ws_ck_menu_pins": "Item yang Anda sematkan di menu panjang",
+  "ws_ck_menu_recent": "Apakah menu menampilkan yang baru saja Anda buka",
   "ws_ck_menu_seen": "Apakah Anda sudah menutup pemberitahuan menu A sampai Z dan titiknya",
   "ws_ck_names_brackets": "Apakah kata sederhana tetap di samping nama produk",
   "ws_ck_names_device": "Pilihan yang sama, diatur pemilik untuk perangkat usaha",

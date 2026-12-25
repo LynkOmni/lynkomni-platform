@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "Obszary mapy zapisane na czas bez internetu",
   "ws_ck_map_mine": "Twoje miejsca i listy na mapie",
   "ws_ck_menu_pins": "Które elementy przypiąłeś w długich menu",
+  "ws_ck_menu_recent": "Czy menu pokazują, co ostatnio otwierano",
   "ws_ck_menu_seen": "Czy zamknąłeś informację o menu od A do Z i jej kropki",
   "ws_ck_names_brackets": "Czy proste słowa zostają obok nazw produktów",
   "ws_ck_names_device": "Ten sam wybór, ustawiony przez właściciela dla urządzenia firmy",

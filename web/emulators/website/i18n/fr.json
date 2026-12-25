@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "050e9be9a109b31abc8da0f97040f82de6f8ca8655455db2a64eeea7868d0904",
+ "source_sha256": "56a0dc05ba3dd544486478ec3953e97290fcec8a25bedf87ccc99cd2fde95ffe",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -331,6 +331,7 @@
   "ws_ck_map_areas": "Les zones de carte que vous avez enregistrées pour les utiliser sans internet",
   "ws_ck_map_mine": "Vos propres lieux et listes sur la carte",
   "ws_ck_menu_pins": "Les éléments que vous avez épinglés dans les longs menus",
+  "ws_ck_menu_recent": "Si les menus montrent ce que vous avez ouvert récemment",
   "ws_ck_menu_seen": "Si vous avez fermé l’avis sur les menus de A à Z et ses points",
   "ws_ck_names_brackets": "Si les mots simples restent à côté des noms de produits",
   "ws_ck_names_device": "Le même choix, réglé par le propriétaire pour un appareil de l'entreprise",

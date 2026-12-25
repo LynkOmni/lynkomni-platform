@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "ንቁ ክፍለ ጊዜዎች",
   "add_passkey": "ፓስኪ ያክሉ",
@@ -195,6 +195,7 @@
   "page_cards": "ካርዶች",
   "page_checks": "ማረጋገጫዎቼ",
   "page_collect": "የመቀበያ ኮድ",
+  "page_ideas": "ሐሳቦችና ደረጃዎች",
   "page_invoices": "ከአቅራቢዎችዎ",
   "page_learning": "ትምህርቴ",
   "page_me": "እኔ",

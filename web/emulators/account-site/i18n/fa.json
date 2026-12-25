@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
+ "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
  "texts": {
   "active_sessions": "نشست‌های فعال",
   "add_passkey": "افزودن کلید عبور",
@@ -195,6 +195,7 @@
   "page_cards": "کارت‌ها",
   "page_checks": "بررسی‌های من",
   "page_collect": "کد تحویل",
+  "page_ideas": "ایده‌ها و امتیازها",
   "page_invoices": "از تأمین‌کنندگان شما",
   "page_learning": "یادگیری من",
   "page_me": "من",

@@ -3,48 +3,235 @@
  "agreed": "LynkID in full (build section 7; beat-the-leader, master blueprint section 112): what LynkOmni keeps about a person, seen and deleted in one place, and the privacy checkup.",
  "rule": "A person sees every kind of thing kept about them, how many, for how long and why, at account.lynkomni.com/privacy. What is theirs to delete goes at once, one by one or all together, or by itself after the time they choose. What the law or their own safety needs is never offered for deletion, and the page says why. Deleting never removes a safety message they have not read. An event names only the kind and how many, never what was deleted. The privacy checkup is a walk through who sees what and what is kept: each step shows the real state now, is changed on the spot, and comes back when something in it changes or a year has passed. A step never scores the person and nothing is hidden to make them say yes.",
  "kinds": [
-  { "id": "assist", "place": "cloud", "delete": "item", "days": [90, 365], "default_days": null, "why": null, "from": "services/assist_account.py history" },
-  { "id": "memory", "place": "cloud", "delete": "item", "days": [], "default_days": null, "why": null, "from": "identity/my_data.py memory, on core/assist_trust.py remember" },
-  { "id": "messages", "place": "cloud", "delete": "item", "days": [30, 90], "default_days": 90, "why": null, "from": "services/messages.py lines of the person's own" },
-  { "id": "searches", "place": "device", "delete": "all", "days": [], "default_days": null, "why": null, "from": "ts/src/placeholder.ts recent searches (catalog/storage.v1.json recent_searches)" },
-  { "id": "checks", "place": "cloud", "delete": "page", "page": "checks", "days": [], "default_days": null, "why": null, "from": "services/check_cases.py mine and forget" },
-  { "id": "votes", "place": "cloud", "delete": "page", "page": "votes", "days": [], "default_days": null, "why": null, "from": "services/vote_voter.py mine and forget_receipt" },
-  { "id": "sign_ins", "place": "cloud", "delete": "never", "days": [365], "default_days": 365, "why": "safety", "from": "identity/account.py acct_sessions" },
-  { "id": "orders", "place": "cloud", "delete": "never", "page": "orders", "days": [], "default_days": null, "why": "law", "from": "the shops' and payment records" }
+  {
+   "id": "assist",
+   "place": "cloud",
+   "delete": "item",
+   "days": [
+    90,
+    365
+   ],
+   "default_days": null,
+   "why": null,
+   "from": "services/assist_account.py history"
+  },
+  {
+   "id": "memory",
+   "place": "cloud",
+   "delete": "item",
+   "days": [],
+   "default_days": null,
+   "why": null,
+   "from": "identity/my_data.py memory, on core/assist_trust.py remember"
+  },
+  {
+   "id": "messages",
+   "place": "cloud",
+   "delete": "item",
+   "days": [
+    30,
+    90
+   ],
+   "default_days": 90,
+   "why": null,
+   "from": "services/messages.py lines of the person's own"
+  },
+  {
+   "id": "searches",
+   "place": "device",
+   "delete": "all",
+   "days": [],
+   "default_days": null,
+   "why": null,
+   "from": "ts/src/placeholder.ts recent searches (catalog/storage.v1.json recent_searches)"
+  },
+  {
+   "id": "checks",
+   "place": "cloud",
+   "delete": "page",
+   "page": "checks",
+   "days": [],
+   "default_days": null,
+   "why": null,
+   "from": "services/check_cases.py mine and forget"
+  },
+  {
+   "id": "votes",
+   "place": "cloud",
+   "delete": "page",
+   "page": "votes",
+   "days": [],
+   "default_days": null,
+   "why": null,
+   "from": "services/vote_voter.py mine and forget_receipt"
+  },
+  {
+   "id": "sign_ins",
+   "place": "cloud",
+   "delete": "never",
+   "days": [
+    365
+   ],
+   "default_days": 365,
+   "why": "safety",
+   "from": "identity/account.py acct_sessions"
+  },
+  {
+   "id": "orders",
+   "place": "cloud",
+   "delete": "never",
+   "page": "orders",
+   "days": [],
+   "default_days": null,
+   "why": "law",
+   "from": "the shops' and payment records"
+  }
  ],
  "checkup": {
   "again_days": 365,
   "steps": [
-   { "id": "sharing", "page": "security" },
-   { "id": "name", "page": "profile" },
-   { "id": "picture", "page": "profile" },
-   { "id": "places", "page": "trips" },
-   { "id": "memory", "page": null },
-   { "id": "kept", "page": null }
+   {
+    "id": "sharing",
+    "page": "security"
+   },
+   {
+    "id": "name",
+    "page": "profile"
+   },
+   {
+    "id": "picture",
+    "page": "profile"
+   },
+   {
+    "id": "places",
+    "page": "trips"
+   },
+   {
+    "id": "memory",
+    "page": null
+   },
+   {
+    "id": "kept",
+    "page": null
+   }
   ],
-  "states": ["new", "fine", "changed", "again"]
+  "states": [
+   "new",
+   "fine",
+   "changed",
+   "again"
+  ]
  },
  "download": {
   "rule": "One file with everything, made at the moment the person fetches it and kept nowhere by LynkOmni. The person ticks the parts and proves it is them. A plain page to read, and one data file for each part that any other service can read; a list with each file's fingerprint shows that nothing was changed. Never in it: a password, a key, a code, a card number, anything about another person beyond the names on the person's own records, or how LynkOmni protects accounts. A copy may go straight to the person's own cloud storage: only the storage's own answer, written by the cloud, says it arrived.",
   "days": 7,
-  "parts": ["profile", "settings", "sharing", "assist", "memory", "messages", "checks", "votes", "sign_ins", "orders", "addresses"],
+  "parts": [
+   "profile",
+   "settings",
+   "sharing",
+   "assist",
+   "memory",
+   "messages",
+   "checks",
+   "votes",
+   "sign_ins",
+   "orders",
+   "addresses"
+  ],
   "most_bytes": 52428800,
-  "copy_states": ["sent", "confirmed", "failed"],
-  "bring_back": ["settings"]
+  "copy_states": [
+   "sent",
+   "confirmed",
+   "failed"
+  ],
+  "bring_back": [
+   "settings"
+  ]
  },
  "follow": {
   "rule": "A choice made once follows the person to every device they sign in on: it lives in their account, the last change wins, and a change made offline joins when the device is online again with the time it was made (never later than now). A shared device never takes or gives a person's choices. The person may keep one device apart. A choice holds only what its kind allows, never a card number, code or password. Saved addresses live only in the vault and are used only when the person picks one.",
   "most_bytes": 2048,
   "choices": [
-   { "id": "language", "is": "language", "storage": null },
-   { "id": "theme", "is": "one_of", "of": ["auto", "light", "dark"], "storage": null },
-   { "id": "sounds", "is": "map", "storage": "sounds" },
-   { "id": "names_first", "is": "one_of", "of": ["brand_first", "plain_first"], "storage": "names_first" },
-   { "id": "names_brackets", "is": "one_of", "of": ["1", "0"], "storage": "names_brackets" },
-   { "id": "menu_pins", "is": "map", "storage": "menu_pins" },
-   { "id": "menu_seen", "is": "map", "storage": "menu_seen" },
-   { "id": "map", "is": "map", "storage": "map" }
+   {
+    "id": "language",
+    "is": "language",
+    "storage": null
+   },
+   {
+    "id": "theme",
+    "is": "one_of",
+    "of": [
+     "auto",
+     "light",
+     "dark"
+    ],
+    "storage": null
+   },
+   {
+    "id": "sounds",
+    "is": "map",
+    "storage": "sounds"
+   },
+   {
+    "id": "names_first",
+    "is": "one_of",
+    "of": [
+     "brand_first",
+     "plain_first"
+    ],
+    "storage": "names_first"
+   },
+   {
+    "id": "names_brackets",
+    "is": "one_of",
+    "of": [
+     "1",
+     "0"
+    ],
+    "storage": "names_brackets"
+   },
+   {
+    "id": "menu_pins",
+    "is": "map",
+    "storage": "menu_pins"
+   },
+   {
+    "id": "menu_seen",
+    "is": "map",
+    "storage": "menu_seen"
+   },
+   {
+    "id": "menu_recent",
+    "is": "one_of",
+    "of": [
+     "1",
+     "0"
+    ],
+    "storage": "menu_recent"
+   },
+   {
+    "id": "map",
+    "is": "map",
+    "storage": "map"
+   },
+   {
+    "id": "early_access",
+    "is": "one_of",
+    "of": [
+     "1",
+     "0"
+    ],
+    "storage": null
+   }
   ],
-  "addresses": { "labels": ["home", "work", "other"], "most": 10, "most_letters": 200 }
+  "addresses": {
+   "labels": [
+    "home",
+    "work",
+    "other"
+   ],
+   "most": 10,
+   "most_letters": 200
+  }
  }
 }
