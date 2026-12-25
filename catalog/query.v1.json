@@ -1,0 +1,2786 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25 (owner: LynkQuery approved in full; own data only, no paid data supplier; 72 improvements; 40 tasks; built in its own session and merged by M)",
+ "rule": "LynkQuery makes its own data and pays no data supplier. The crawler says who it is, obeys each website's robots file, never slows a website and never reads a search engine's result pages. A customer's Google data serves that customer only and is never pooled, not even as totals. LynkOmni's own searches and the Fair Compare club are totals only, with nothing under 5, and never mixed with Google data. Every figure carries its source, its day and how sure it is; missing data says no data, never zero and never a guess; an estimate is always called one. A finding becomes a drafted fix, a person approves it, and it can be undone. No link is bought, no review is invented, and nobody who said no is written to. LynkAssist drafts and never sends, publishes, spends or approves. First place is never promised, and beating a leader is proven, never claimed.",
+ "robot": {
+  "name": "LynkQueryBot",
+  "pace_ms": 1000,
+  "pace_max_ms": 60000,
+  "slow_ms": 3000,
+  "back_off": 2,
+  "tries": 3,
+  "robots_keep_s": 86400,
+  "robots_max_bytes": 512000,
+  "page_max_bytes": 5000000,
+  "address_max": 2048,
+  "never_hosts_note": "Result pages of search engines are never read.",
+  "never_paths": [
+   "/search",
+   "/search/",
+   "/webhp"
+  ],
+  "never_labels": [
+   "google",
+   "bing",
+   "yahoo",
+   "baidu",
+   "yandex",
+   "duckduckgo",
+   "naver",
+   "ecosia"
+  ]
+ },
+ "plans": {
+  "free": {
+   "keywords": 100,
+   "reports": 10,
+   "pages": 500,
+   "sites": 1,
+   "people": 1
+  },
+  "plus": {
+   "keywords": 1000,
+   "reports": 500,
+   "pages": 50000,
+   "sites": 3,
+   "people": null
+  },
+  "pro": {
+   "keywords": 10000,
+   "reports": 2500,
+   "pages": 250000,
+   "sites": 15,
+   "people": null
+  },
+  "max": {
+   "keywords": 50000,
+   "reports": 10000,
+   "pages": 1000000,
+   "sites": 40,
+   "people": null
+  }
+ },
+ "roles": {
+  "read": [
+   "owner",
+   "manager",
+   "staff",
+   "viewer",
+   "client"
+  ],
+  "research": [
+   "owner",
+   "manager",
+   "staff"
+  ],
+  "draft": [
+   "owner",
+   "manager",
+   "staff"
+  ],
+  "approve": [
+   "owner",
+   "manager"
+  ],
+  "connect": [
+   "owner"
+  ],
+  "people": [
+   "owner",
+   "manager"
+  ],
+  "clients": [
+   "owner",
+   "manager"
+  ],
+  "spend": [
+   "owner"
+  ]
+ },
+ "sources": {
+  "own_crawl": {
+   "trust": 3,
+   "pool": true
+  },
+  "public_copy": {
+   "trust": 2,
+   "pool": true
+  },
+  "lynkomni_searches": {
+   "trust": 3,
+   "pool": true
+  },
+  "search_box": {
+   "trust": 3,
+   "pool": false
+  },
+  "wikipedia": {
+   "trust": 1,
+   "pool": true
+  },
+  "chrome_bands": {
+   "trust": 2,
+   "pool": true
+  },
+  "club": {
+   "trust": 3,
+   "pool": true
+  },
+  "counter": {
+   "trust": 4,
+   "pool": false
+  },
+  "google_console": {
+   "trust": 4,
+   "pool": false
+  },
+  "google_profile": {
+   "trust": 4,
+   "pool": false
+  },
+  "planner_file": {
+   "trust": 4,
+   "pool": false
+  },
+  "by_hand": {
+   "trust": 2,
+   "pool": false
+  }
+ },
+ "privacy": {
+  "min_group": 5,
+  "counter_keeps": [
+   "day",
+   "page",
+   "kind_of_source",
+   "kind_of_device"
+  ],
+  "never_kept": [
+   "name",
+   "email",
+   "phone",
+   "address",
+   "visitor_id",
+   "cookie",
+   "ip"
+  ]
+ },
+ "keywords": {
+  "max_letters": 80,
+  "max_words": 10,
+  "group_share": 4,
+  "results_read": 10,
+  "rise_ratio_pct": 200,
+  "rise_sources": 2,
+  "rise_weeks": 2,
+  "season_months": 24,
+  "season_peak_pct": 130
+ },
+ "demand": {
+  "weights": {
+   "google_console": 4,
+   "planner_file": 4,
+   "lynkomni_searches": 3,
+   "search_box": 3,
+   "own_crawl": 2,
+   "public_copy": 2,
+   "wikipedia": 1
+  }
+ },
+ "forecast": {
+  "spread_pct": 20
+ },
+ "links": {
+  "attack_share_pct": 60,
+  "attack_days": 7,
+  "attack_min": 500,
+  "gap_rivals": 3,
+  "bad_signs": 2
+ },
+ "proof": {
+  "min_pages": 10,
+  "sure_z100": 196
+ },
+ "grid": {
+  "points": 49,
+  "good": 3,
+  "weak": 10
+ },
+ "answers": {
+  "repeat_min": 3
+ },
+ "logs": {
+  "waste_status": [
+   301,
+   302,
+   307,
+   308,
+   404,
+   410,
+   500,
+   502,
+   503
+  ]
+ },
+ "fixes": {
+  "states": [
+   "draft",
+   "approved",
+   "live",
+   "undone",
+   "refused"
+  ],
+  "moves": {
+   "draft": [
+    "approved",
+    "refused"
+   ],
+   "approved": [
+    "live"
+   ],
+   "live": [
+    "undone"
+   ],
+   "undone": [],
+   "refused": []
+  },
+  "undo_days": 90
+ },
+ "assist": {
+  "may": [
+   "draft",
+   "explain",
+   "suggest"
+  ],
+  "never": [
+   "send",
+   "publish",
+   "spend",
+   "approve"
+  ]
+ },
+ "offline": {
+  "works": [
+   "open_saved",
+   "edit_draft",
+   "checklist",
+   "notes"
+  ],
+  "waits": [
+   "crawl",
+   "research",
+   "send_fix",
+   "connect"
+  ]
+ },
+ "answers_robots": [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "PerplexityBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Bingbot",
+  "Googlebot",
+  "CCBot"
+ ],
+ "levels": [
+  "high",
+  "medium",
+  "low"
+ ],
+ "groups": [
+  "address",
+  "answer",
+  "title",
+  "headings",
+  "words",
+  "main_address",
+  "open_to_search",
+  "basics",
+  "pictures",
+  "links",
+  "languages",
+  "sharing",
+  "speed",
+  "safety",
+  "everyone",
+  "scripts",
+  "trust",
+  "whole_site",
+  "page_data",
+  "assistants"
+ ],
+ "page_data": {
+  "Product": {
+   "name": "medium",
+   "image": "medium",
+   "description": "low",
+   "offers": "medium",
+   "brand": "low",
+   "sku": "low"
+  },
+  "Offer": {
+   "price": "medium",
+   "priceCurrency": "medium",
+   "availability": "medium"
+  },
+  "AggregateRating": {
+   "ratingValue": "medium",
+   "reviewCount": "medium"
+  },
+  "Review": {
+   "author": "medium",
+   "reviewRating": "medium",
+   "itemReviewed": "medium"
+  },
+  "Recipe": {
+   "name": "medium",
+   "image": "medium",
+   "recipeIngredient": "medium",
+   "recipeInstructions": "medium",
+   "totalTime": "low",
+   "recipeYield": "low"
+  },
+  "Event": {
+   "name": "medium",
+   "startDate": "medium",
+   "location": "medium",
+   "endDate": "low",
+   "offers": "medium"
+  },
+  "JobPosting": {
+   "title": "medium",
+   "description": "low",
+   "datePosted": "medium",
+   "hiringOrganization": "medium",
+   "jobLocation": "medium",
+   "validThrough": "low"
+  },
+  "LocalBusiness": {
+   "name": "medium",
+   "address": "medium",
+   "telephone": "medium",
+   "openingHoursSpecification": "medium",
+   "geo": "low",
+   "url": "medium"
+  },
+  "Restaurant": {
+   "name": "medium",
+   "address": "medium",
+   "servesCuisine": "low",
+   "menu": "low",
+   "telephone": "medium"
+  },
+  "Hotel": {
+   "name": "medium",
+   "address": "medium",
+   "telephone": "medium",
+   "image": "medium"
+  },
+  "Organization": {
+   "name": "medium",
+   "url": "medium",
+   "logo": "medium",
+   "contactPoint": "low"
+  },
+  "Article": {
+   "headline": "medium",
+   "image": "medium",
+   "datePublished": "medium",
+   "author": "medium",
+   "publisher": "medium"
+  },
+  "NewsArticle": {
+   "headline": "medium",
+   "image": "medium",
+   "datePublished": "medium",
+   "author": "medium"
+  },
+  "BlogPosting": {
+   "headline": "medium",
+   "image": "medium",
+   "datePublished": "medium",
+   "author": "medium"
+  },
+  "FAQPage": {
+   "mainEntity": "medium"
+  },
+  "QAPage": {
+   "mainEntity": "medium"
+  },
+  "HowTo": {
+   "name": "medium",
+   "step": "medium"
+  },
+  "VideoObject": {
+   "name": "medium",
+   "thumbnailUrl": "medium",
+   "uploadDate": "medium",
+   "description": "low",
+   "duration": "low"
+  },
+  "BreadcrumbList": {
+   "itemListElement": "medium"
+  },
+  "ListItem": {
+   "position": "medium"
+  },
+  "Course": {
+   "name": "medium",
+   "description": "low",
+   "provider": "medium"
+  },
+  "SoftwareApplication": {
+   "name": "medium",
+   "offers": "medium",
+   "applicationCategory": "medium",
+   "operatingSystem": "low"
+  },
+  "Book": {
+   "name": "medium",
+   "author": "medium",
+   "isbn": "low"
+  },
+  "Movie": {
+   "name": "medium",
+   "image": "medium",
+   "director": "low"
+  },
+  "Person": {
+   "name": "medium"
+  },
+  "Place": {
+   "name": "medium",
+   "address": "medium"
+  },
+  "Service": {
+   "name": "medium",
+   "provider": "medium",
+   "areaServed": "low"
+  },
+  "WebSite": {
+   "name": "medium",
+   "url": "medium"
+  },
+  "ImageObject": {
+   "contentUrl": "medium",
+   "creditText": "low"
+  },
+  "Dataset": {
+   "name": "medium",
+   "description": "low",
+   "license": "low"
+  },
+  "Vehicle": {
+   "name": "medium",
+   "offers": "medium",
+   "mileageFromOdometer": "low"
+  },
+  "PostalAddress": {
+   "addressCountry": "medium",
+   "addressLocality": "medium"
+  },
+  "Accommodation": {
+   "name": "medium",
+   "address": "medium",
+   "numberOfRooms": "medium"
+  },
+  "MedicalClinic": {
+   "name": "medium",
+   "address": "medium",
+   "telephone": "medium"
+  },
+  "EducationalOrganization": {
+   "name": "medium",
+   "address": "medium"
+  },
+  "Trip": {
+   "name": "medium",
+   "itinerary": "medium"
+  }
+ },
+ "checks": [
+  {
+   "id": "not_secure",
+   "group": "address",
+   "level": "high",
+   "fact": "https",
+   "op": "eq",
+   "value": 0,
+   "say": "The page is not on a secure address",
+   "fix": "Move it to https and redirect the old address in one step"
+  },
+  {
+   "id": "address_long",
+   "group": "address",
+   "level": "low",
+   "fact": "url_len",
+   "op": "gt",
+   "value": 115,
+   "say": "The address is very long",
+   "fix": "Use a short address with the main words"
+  },
+  {
+   "id": "address_capitals",
+   "group": "address",
+   "level": "low",
+   "fact": "url_upper",
+   "op": "gt",
+   "value": 0,
+   "say": "The address has capital letters",
+   "fix": "Use small letters and redirect the old address"
+  },
+  {
+   "id": "address_many_parts",
+   "group": "address",
+   "level": "low",
+   "fact": "url_params",
+   "op": "gt",
+   "value": 2,
+   "say": "The address carries many extras after the question mark",
+   "fix": "Give the page one clean address"
+  },
+  {
+   "id": "address_underscore",
+   "group": "address",
+   "level": "low",
+   "fact": "url_underscore",
+   "op": "gt",
+   "value": 0,
+   "say": "Words in the address are joined by underscores",
+   "fix": "Join words with hyphens"
+  },
+  {
+   "id": "address_space",
+   "group": "address",
+   "level": "medium",
+   "fact": "url_space",
+   "op": "gt",
+   "value": 0,
+   "say": "The address has a space",
+   "fix": "Replace spaces with hyphens"
+  },
+  {
+   "id": "address_double_slash",
+   "group": "address",
+   "level": "medium",
+   "fact": "url_double_slash",
+   "op": "gt",
+   "value": 0,
+   "say": "The address has a double slash",
+   "fix": "Remove it and redirect"
+  },
+  {
+   "id": "address_deep",
+   "group": "address",
+   "level": "low",
+   "fact": "url_depth",
+   "op": "gt",
+   "value": 5,
+   "say": "The address has many levels",
+   "fix": "Keep it to a few levels"
+  },
+  {
+   "id": "address_session",
+   "group": "address",
+   "level": "high",
+   "fact": "url_session",
+   "op": "gt",
+   "value": 0,
+   "say": "The address carries a visit code",
+   "fix": "Never put visit codes in an address"
+  },
+  {
+   "id": "address_repeat",
+   "group": "address",
+   "level": "medium",
+   "fact": "url_repeat",
+   "op": "gt",
+   "value": 0,
+   "say": "The address repeats the same part",
+   "fix": "Fix the link that builds it"
+  },
+  {
+   "id": "page_gone",
+   "group": "answer",
+   "level": "high",
+   "fact": "status",
+   "op": "in",
+   "value": [
+    404,
+    410
+   ],
+   "say": "The page does not exist",
+   "fix": "Bring it back or redirect it to the closest page"
+  },
+  {
+   "id": "server_fault",
+   "group": "answer",
+   "level": "high",
+   "fact": "status_5xx",
+   "op": "gt",
+   "value": 0,
+   "say": "The website's server failed",
+   "fix": "Ask the host to fix the server fault"
+  },
+  {
+   "id": "refused",
+   "group": "answer",
+   "level": "medium",
+   "fact": "status",
+   "op": "in",
+   "value": [
+    401,
+    403
+   ],
+   "say": "The page is closed to visitors",
+   "fix": "Open it, or take it out of links and the page list"
+  },
+  {
+   "id": "too_busy",
+   "group": "answer",
+   "level": "medium",
+   "fact": "status",
+   "op": "in",
+   "value": [
+    429
+   ],
+   "say": "The server said it is too busy",
+   "fix": "Ask the host to allow more visits"
+  },
+  {
+   "id": "no_answer",
+   "group": "answer",
+   "level": "high",
+   "fact": "status",
+   "op": "eq",
+   "value": 0,
+   "say": "The page did not answer",
+   "fix": "Check that the server is running"
+  },
+  {
+   "id": "moved_twice",
+   "group": "answer",
+   "level": "medium",
+   "fact": "hops",
+   "op": "gt",
+   "value": 1,
+   "say": "The visitor is sent on more than once",
+   "fix": "Point the first address straight to the last one"
+  },
+  {
+   "id": "moved_round",
+   "group": "answer",
+   "level": "high",
+   "fact": "loop",
+   "op": "gt",
+   "value": 0,
+   "say": "The page sends visitors in a circle",
+   "fix": "Break the circle with one final address"
+  },
+  {
+   "id": "moved_short_time",
+   "group": "answer",
+   "level": "low",
+   "fact": "temp_redirect",
+   "op": "gt",
+   "value": 0,
+   "say": "The move is marked as temporary",
+   "fix": "Mark it permanent if it will stay"
+  },
+  {
+   "id": "moved_by_page",
+   "group": "answer",
+   "level": "medium",
+   "fact": "meta_refresh",
+   "op": "gt",
+   "value": 0,
+   "say": "The page moves visitors by itself",
+   "fix": "Use a server redirect"
+  },
+  {
+   "id": "moved_to_unsafe",
+   "group": "answer",
+   "level": "high",
+   "fact": "redirect_to_http",
+   "op": "gt",
+   "value": 0,
+   "say": "A secure page sends visitors to an unsafe one",
+   "fix": "Send them to the secure address"
+  },
+  {
+   "id": "says_found_but_empty",
+   "group": "answer",
+   "level": "medium",
+   "fact": "soft_404",
+   "op": "gt",
+   "value": 0,
+   "say": "The page says it exists but shows not found",
+   "fix": "Answer with not found, or redirect"
+  },
+  {
+   "id": "title_missing",
+   "group": "title",
+   "level": "high",
+   "fact": "title_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The page has no title",
+   "fix": "Write a title that says what the page gives"
+  },
+  {
+   "id": "title_empty",
+   "group": "title",
+   "level": "high",
+   "fact": "title_empty",
+   "op": "gt",
+   "value": 0,
+   "say": "The title is empty",
+   "fix": "Write a title"
+  },
+  {
+   "id": "title_many",
+   "group": "title",
+   "level": "medium",
+   "fact": "title_n",
+   "op": "gt",
+   "value": 1,
+   "say": "The page has more than one title",
+   "fix": "Keep one"
+  },
+  {
+   "id": "title_long",
+   "group": "title",
+   "level": "low",
+   "fact": "title_len",
+   "op": "gt",
+   "value": 60,
+   "say": "The title is too long and may be cut",
+   "fix": "Keep it to about 60 letters"
+  },
+  {
+   "id": "title_short",
+   "group": "title",
+   "level": "low",
+   "fact": "title_len",
+   "op": "between",
+   "value": [
+    1,
+    14
+   ],
+   "say": "The title is very short",
+   "fix": "Add what the page is about"
+  },
+  {
+   "id": "title_same",
+   "group": "title",
+   "level": "medium",
+   "fact": "title_dup",
+   "op": "gt",
+   "value": 0,
+   "say": "Another page has the same title",
+   "fix": "Give each page its own title"
+  },
+  {
+   "id": "title_shouts",
+   "group": "title",
+   "level": "low",
+   "fact": "title_caps",
+   "op": "gt",
+   "value": 0,
+   "say": "The title is all in capitals",
+   "fix": "Write it normally"
+  },
+  {
+   "id": "title_repeats",
+   "group": "title",
+   "level": "low",
+   "fact": "title_repeat",
+   "op": "gt",
+   "value": 2,
+   "say": "The title repeats a word many times",
+   "fix": "Say it once"
+  },
+  {
+   "id": "title_misplaced",
+   "group": "title",
+   "level": "medium",
+   "fact": "title_in_body",
+   "op": "gt",
+   "value": 0,
+   "say": "The title is in the wrong part of the page",
+   "fix": "Put it in the head"
+  },
+  {
+   "id": "description_missing",
+   "group": "title",
+   "level": "medium",
+   "fact": "desc_n",
+   "op": "eq",
+   "value": 0,
+   "say": "No description for search results",
+   "fix": "Write one or two sentences"
+  },
+  {
+   "id": "description_many",
+   "group": "title",
+   "level": "medium",
+   "fact": "desc_n",
+   "op": "gt",
+   "value": 1,
+   "say": "More than one description",
+   "fix": "Keep one"
+  },
+  {
+   "id": "description_long",
+   "group": "title",
+   "level": "low",
+   "fact": "desc_len",
+   "op": "gt",
+   "value": 160,
+   "say": "The description may be cut",
+   "fix": "Keep it to about 160 letters"
+  },
+  {
+   "id": "description_short",
+   "group": "title",
+   "level": "low",
+   "fact": "desc_len",
+   "op": "between",
+   "value": [
+    1,
+    49
+   ],
+   "say": "The description says very little",
+   "fix": "Say what the visitor gets"
+  },
+  {
+   "id": "description_same",
+   "group": "title",
+   "level": "low",
+   "fact": "desc_dup",
+   "op": "gt",
+   "value": 0,
+   "say": "Another page has the same description",
+   "fix": "Write one for each page"
+  },
+  {
+   "id": "main_heading_missing",
+   "group": "headings",
+   "level": "medium",
+   "fact": "h1_n",
+   "op": "eq",
+   "value": 0,
+   "say": "No main heading",
+   "fix": "Add one main heading"
+  },
+  {
+   "id": "main_heading_many",
+   "group": "headings",
+   "level": "low",
+   "fact": "h1_n",
+   "op": "gt",
+   "value": 1,
+   "say": "Several main headings",
+   "fix": "Keep one and make the rest smaller"
+  },
+  {
+   "id": "main_heading_long",
+   "group": "headings",
+   "level": "low",
+   "fact": "h1_len",
+   "op": "gt",
+   "value": 90,
+   "say": "The main heading is long",
+   "fix": "Shorten it"
+  },
+  {
+   "id": "main_heading_same",
+   "group": "headings",
+   "level": "low",
+   "fact": "h1_dup",
+   "op": "gt",
+   "value": 0,
+   "say": "Another page has the same main heading",
+   "fix": "Give each page its own"
+  },
+  {
+   "id": "heading_empty",
+   "group": "headings",
+   "level": "low",
+   "fact": "h_empty",
+   "op": "gt",
+   "value": 0,
+   "say": "A heading is empty",
+   "fix": "Write it or remove it"
+  },
+  {
+   "id": "heading_jump",
+   "group": "headings",
+   "level": "low",
+   "fact": "h_skip",
+   "op": "gt",
+   "value": 0,
+   "say": "The headings jump a level",
+   "fix": "Use the levels in order"
+  },
+  {
+   "id": "sections_missing",
+   "group": "headings",
+   "level": "low",
+   "fact": "no_sections",
+   "op": "gt",
+   "value": 0,
+   "say": "A long page has no section headings",
+   "fix": "Split it with headings"
+  },
+  {
+   "id": "few_words",
+   "group": "words",
+   "level": "medium",
+   "fact": "words",
+   "op": "between",
+   "value": [
+    1,
+    149
+   ],
+   "say": "The page has very few words",
+   "fix": "Answer the visitor's question fully, or join it to another page"
+  },
+  {
+   "id": "no_words",
+   "group": "words",
+   "level": "high",
+   "fact": "words",
+   "op": "eq",
+   "value": 0,
+   "say": "The page shows no words",
+   "fix": "Add the content as text"
+  },
+  {
+   "id": "same_page",
+   "group": "words",
+   "level": "high",
+   "fact": "dup_exact",
+   "op": "gt",
+   "value": 0,
+   "say": "Another page has exactly the same words",
+   "fix": "Keep one and redirect the other"
+  },
+  {
+   "id": "nearly_same_page",
+   "group": "words",
+   "level": "medium",
+   "fact": "dup_near",
+   "op": "gt",
+   "value": 0,
+   "say": "Another page is nearly the same",
+   "fix": "Join them or make each different"
+  },
+  {
+   "id": "filler_words",
+   "group": "words",
+   "level": "high",
+   "fact": "filler",
+   "op": "gt",
+   "value": 0,
+   "say": "The page still has filler words",
+   "fix": "Write the real text"
+  },
+  {
+   "id": "mostly_code",
+   "group": "words",
+   "level": "low",
+   "fact": "text_pct",
+   "op": "lt",
+   "value": 5,
+   "say": "Very little of the page is text",
+   "fix": "Remove code that is not needed"
+  },
+  {
+   "id": "word_overused",
+   "group": "words",
+   "level": "low",
+   "fact": "stuffing",
+   "op": "gt",
+   "value": 0,
+   "say": "One word is used far too often",
+   "fix": "Write it the way people speak"
+  },
+  {
+   "id": "hidden_words",
+   "group": "words",
+   "level": "medium",
+   "fact": "hidden_text",
+   "op": "gt",
+   "value": 0,
+   "say": "Words are hidden from visitors",
+   "fix": "Show them or remove them"
+  },
+  {
+   "id": "old_parts",
+   "group": "words",
+   "level": "medium",
+   "fact": "plugins",
+   "op": "gt",
+   "value": 0,
+   "say": "The page uses parts that browsers no longer open",
+   "fix": "Replace them"
+  },
+  {
+   "id": "main_address_missing",
+   "group": "main_address",
+   "level": "low",
+   "fact": "canon_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The page does not name its main address",
+   "fix": "Name it"
+  },
+  {
+   "id": "main_address_many",
+   "group": "main_address",
+   "level": "high",
+   "fact": "canon_n",
+   "op": "gt",
+   "value": 1,
+   "say": "The page names more than one main address",
+   "fix": "Keep one"
+  },
+  {
+   "id": "main_address_short_form",
+   "group": "main_address",
+   "level": "low",
+   "fact": "canon_rel",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address is not written in full",
+   "fix": "Write the full address"
+  },
+  {
+   "id": "main_address_other_site",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_other_site",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address is on another website",
+   "fix": "Check that this is meant"
+  },
+  {
+   "id": "main_address_broken",
+   "group": "main_address",
+   "level": "high",
+   "fact": "canon_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address does not open",
+   "fix": "Point it to a page that opens"
+  },
+  {
+   "id": "main_address_moved",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_redirect",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address has moved",
+   "fix": "Name the final address"
+  },
+  {
+   "id": "main_address_hidden",
+   "group": "main_address",
+   "level": "high",
+   "fact": "canon_noindex",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address is hidden from search",
+   "fix": "Open it or name another"
+  },
+  {
+   "id": "main_address_chain",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_chain",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address names yet another one",
+   "fix": "Name the last one"
+  },
+  {
+   "id": "main_address_part",
+   "group": "main_address",
+   "level": "low",
+   "fact": "canon_fragment",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address points to a part of a page",
+   "fix": "Name the whole page"
+  },
+  {
+   "id": "main_address_unsafe",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_http",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address is not secure",
+   "fix": "Name the secure one"
+  },
+  {
+   "id": "main_address_misplaced",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_in_body",
+   "op": "gt",
+   "value": 0,
+   "say": "The main address is in the wrong part of the page",
+   "fix": "Put it in the head"
+  },
+  {
+   "id": "hidden_from_search",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "noindex",
+   "op": "gt",
+   "value": 0,
+   "say": "The page asks not to be in search",
+   "fix": "Remove that if people should find it"
+  },
+  {
+   "id": "links_not_followed",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "nofollow",
+   "op": "gt",
+   "value": 0,
+   "say": "The page asks that its links are not followed",
+   "fix": "Remove that on your own pages"
+  },
+  {
+   "id": "mixed_orders",
+   "group": "open_to_search",
+   "level": "high",
+   "fact": "robots_conflict",
+   "op": "gt",
+   "value": 0,
+   "say": "The page and the server give different orders to search robots",
+   "fix": "Give one order"
+  },
+  {
+   "id": "no_preview",
+   "group": "open_to_search",
+   "level": "low",
+   "fact": "nosnippet",
+   "op": "gt",
+   "value": 0,
+   "say": "The page forbids a preview text",
+   "fix": "Allow it, unless you have a reason"
+  },
+  {
+   "id": "closed_by_robots_file",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "robots_blocked",
+   "op": "gt",
+   "value": 0,
+   "say": "The robots file closes this page",
+   "fix": "Open it if people should find it"
+  },
+  {
+   "id": "hidden_and_closed",
+   "group": "open_to_search",
+   "level": "high",
+   "fact": "noindex_blocked",
+   "op": "gt",
+   "value": 0,
+   "say": "The page is hidden and closed at once, so robots never see that it is hidden",
+   "fix": "Open it in the robots file first"
+  },
+  {
+   "id": "needed_file_closed",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "asset_blocked",
+   "op": "gt",
+   "value": 0,
+   "say": "Files the page needs are closed to robots",
+   "fix": "Open styles and scripts"
+  },
+  {
+   "id": "not_in_page_list",
+   "group": "open_to_search",
+   "level": "low",
+   "fact": "not_in_sitemap",
+   "op": "gt",
+   "value": 0,
+   "say": "The page is not in the page list",
+   "fix": "Add it"
+  },
+  {
+   "id": "listed_but_hidden",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_noindex",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list holds a hidden page",
+   "fix": "Take it out"
+  },
+  {
+   "id": "listed_but_closed",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_blocked",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list holds a closed page",
+   "fix": "Take it out"
+  },
+  {
+   "id": "listed_but_broken",
+   "group": "open_to_search",
+   "level": "high",
+   "fact": "sitemap_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list holds a page that does not open",
+   "fix": "Take it out"
+  },
+  {
+   "id": "listed_but_moved",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_redirect",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list holds an old address",
+   "fix": "List the new one"
+  },
+  {
+   "id": "listed_not_main",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_not_main",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list holds a page that names another as main",
+   "fix": "List the main one"
+  },
+  {
+   "id": "language_missing",
+   "group": "basics",
+   "level": "medium",
+   "fact": "lang_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The page does not say its language",
+   "fix": "Name the language"
+  },
+  {
+   "id": "language_wrong",
+   "group": "basics",
+   "level": "medium",
+   "fact": "lang_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "The language code is not a real one",
+   "fix": "Use a real code"
+  },
+  {
+   "id": "letters_unknown",
+   "group": "basics",
+   "level": "medium",
+   "fact": "charset_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The page does not say how its letters are written",
+   "fix": "Say UTF-8"
+  },
+  {
+   "id": "letters_late",
+   "group": "basics",
+   "level": "low",
+   "fact": "charset_late",
+   "op": "gt",
+   "value": 0,
+   "say": "The page says it too late",
+   "fix": "Say it first"
+  },
+  {
+   "id": "not_for_phones",
+   "group": "basics",
+   "level": "high",
+   "fact": "viewport_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The page is not set for phones",
+   "fix": "Set the page width to the device"
+  },
+  {
+   "id": "phone_setting_twice",
+   "group": "basics",
+   "level": "medium",
+   "fact": "viewport_n",
+   "op": "gt",
+   "value": 1,
+   "say": "The phone setting is there twice",
+   "fix": "Keep one"
+  },
+  {
+   "id": "phone_width_fixed",
+   "group": "basics",
+   "level": "medium",
+   "fact": "viewport_fixed",
+   "op": "gt",
+   "value": 0,
+   "say": "The page has one fixed width",
+   "fix": "Use the device's width"
+  },
+  {
+   "id": "old_page_type",
+   "group": "basics",
+   "level": "low",
+   "fact": "doctype_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The page does not say what type it is",
+   "fix": "Add the page type"
+  },
+  {
+   "id": "head_cut",
+   "group": "basics",
+   "level": "medium",
+   "fact": "head_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "Something in the head ends it too early",
+   "fix": "Move page content out of the head"
+  },
+  {
+   "id": "icon_missing",
+   "group": "basics",
+   "level": "low",
+   "fact": "favicon_n",
+   "op": "eq",
+   "value": 0,
+   "say": "No small icon for the browser tab",
+   "fix": "Add one"
+  },
+  {
+   "id": "picture_no_words",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_no_alt",
+   "op": "gt",
+   "value": 0,
+   "say": "Pictures have no description",
+   "fix": "Describe each picture, or mark it as decoration"
+  },
+  {
+   "id": "picture_words_long",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_alt_long",
+   "op": "gt",
+   "value": 0,
+   "say": "A picture's description is very long",
+   "fix": "Say it in one sentence"
+  },
+  {
+   "id": "picture_words_file",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_alt_file",
+   "op": "gt",
+   "value": 0,
+   "say": "A picture's description is only its file name",
+   "fix": "Describe what it shows"
+  },
+  {
+   "id": "picture_no_size",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_no_size",
+   "op": "gt",
+   "value": 0,
+   "say": "Pictures have no size, so the page jumps",
+   "fix": "Give width and height"
+  },
+  {
+   "id": "picture_heavy",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_heavy",
+   "op": "gt",
+   "value": 0,
+   "say": "Heavy pictures",
+   "fix": "Make them smaller"
+  },
+  {
+   "id": "picture_broken",
+   "group": "pictures",
+   "level": "high",
+   "fact": "img_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "Pictures that do not open",
+   "fix": "Fix or remove them"
+  },
+  {
+   "id": "picture_unsafe",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_http",
+   "op": "gt",
+   "value": 0,
+   "say": "Pictures from an unsafe address",
+   "fix": "Use https"
+  },
+  {
+   "id": "picture_empty",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_empty",
+   "op": "gt",
+   "value": 0,
+   "say": "A picture has no file",
+   "fix": "Remove it"
+  },
+  {
+   "id": "picture_inside_page",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_data_big",
+   "op": "gt",
+   "value": 0,
+   "say": "Large pictures are written inside the page",
+   "fix": "Keep them as files"
+  },
+  {
+   "id": "first_picture_waits",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_first_lazy",
+   "op": "gt",
+   "value": 0,
+   "say": "The first picture is told to wait",
+   "fix": "Load it at once"
+  },
+  {
+   "id": "pictures_all_at_once",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_no_lazy",
+   "op": "gt",
+   "value": 10,
+   "say": "Many pictures load at once",
+   "fix": "Load those lower down later"
+  },
+  {
+   "id": "picture_old_kind",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_old",
+   "op": "gt",
+   "value": 0,
+   "say": "Pictures use an older, heavier kind of file",
+   "fix": "Use WebP or AVIF"
+  },
+  {
+   "id": "link_broken",
+   "group": "links",
+   "level": "high",
+   "fact": "link_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "Links to your own pages that do not open",
+   "fix": "Fix the link or redirect the page"
+  },
+  {
+   "id": "link_out_broken",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_out_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "Links to other websites that do not open",
+   "fix": "Change or remove them"
+  },
+  {
+   "id": "link_moved",
+   "group": "links",
+   "level": "low",
+   "fact": "link_moved",
+   "op": "gt",
+   "value": 0,
+   "say": "Links to pages that have moved",
+   "fix": "Point them to the new address"
+  },
+  {
+   "id": "link_empty",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_empty",
+   "op": "gt",
+   "value": 0,
+   "say": "Links with no words",
+   "fix": "Say where the link goes"
+  },
+  {
+   "id": "link_vague",
+   "group": "links",
+   "level": "low",
+   "fact": "link_vague",
+   "op": "gt",
+   "value": 0,
+   "say": "Links that only say click here",
+   "fix": "Say where the link goes"
+  },
+  {
+   "id": "link_script",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_script",
+   "op": "gt",
+   "value": 0,
+   "say": "Links that robots cannot follow",
+   "fix": "Use a real address"
+  },
+  {
+   "id": "link_unsafe",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_http",
+   "op": "gt",
+   "value": 0,
+   "say": "Links to unsafe addresses of your own",
+   "fix": "Use https"
+  },
+  {
+   "id": "link_not_trusted",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_nofollow_own",
+   "op": "gt",
+   "value": 0,
+   "say": "Links to your own pages marked not to follow",
+   "fix": "Remove the mark"
+  },
+  {
+   "id": "link_test_place",
+   "group": "links",
+   "level": "high",
+   "fact": "link_local",
+   "op": "gt",
+   "value": 0,
+   "say": "Links to a test computer",
+   "fix": "Use the real address"
+  },
+  {
+   "id": "link_part_missing",
+   "group": "links",
+   "level": "low",
+   "fact": "link_part_missing",
+   "op": "gt",
+   "value": 0,
+   "say": "Links to a part of the page that is not there",
+   "fix": "Fix the link"
+  },
+  {
+   "id": "link_too_many",
+   "group": "links",
+   "level": "low",
+   "fact": "links_out",
+   "op": "gt",
+   "value": 300,
+   "say": "Very many links on one page",
+   "fix": "Keep the useful ones"
+  },
+  {
+   "id": "link_none",
+   "group": "links",
+   "level": "medium",
+   "fact": "links_own",
+   "op": "eq",
+   "value": 0,
+   "say": "No links to your other pages",
+   "fix": "Link to the next useful page"
+  },
+  {
+   "id": "link_space",
+   "group": "links",
+   "level": "low",
+   "fact": "link_space",
+   "op": "gt",
+   "value": 0,
+   "say": "Spaces inside a link's address",
+   "fix": "Remove them"
+  },
+  {
+   "id": "link_phone_wrong",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_tel_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "A phone link that cannot call",
+   "fix": "Write the number in full"
+  },
+  {
+   "id": "link_mail_wrong",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_mail_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "An email link that cannot send",
+   "fix": "Fix the address"
+  },
+  {
+   "id": "link_new_window_open",
+   "group": "links",
+   "level": "low",
+   "fact": "link_blank",
+   "op": "gt",
+   "value": 0,
+   "say": "A link opens a new window without protection",
+   "fix": "Add noopener"
+  },
+  {
+   "id": "nobody_links_here",
+   "group": "links",
+   "level": "high",
+   "fact": "links_in",
+   "op": "eq",
+   "value": 0,
+   "say": "No page links to this one",
+   "fix": "Link to it from a page people visit"
+  },
+  {
+   "id": "one_link_here",
+   "group": "links",
+   "level": "low",
+   "fact": "links_in",
+   "op": "eq",
+   "value": 1,
+   "say": "Only one page links to this one",
+   "fix": "Link to it from related pages"
+  },
+  {
+   "id": "too_deep",
+   "group": "links",
+   "level": "medium",
+   "fact": "depth",
+   "op": "between",
+   "value": [
+    4,
+    6
+   ],
+   "say": "The page is many taps from the start",
+   "fix": "Bring it closer"
+  },
+  {
+   "id": "far_too_deep",
+   "group": "links",
+   "level": "high",
+   "fact": "depth",
+   "op": "gt",
+   "value": 6,
+   "say": "The page is very far from the start",
+   "fix": "Bring it closer"
+  },
+  {
+   "id": "other_language_code",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "A language code is not a real one",
+   "fix": "Use a real code"
+  },
+  {
+   "id": "other_language_no_self",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_no_self",
+   "op": "gt",
+   "value": 0,
+   "say": "The page does not list itself among its languages",
+   "fix": "Add it"
+  },
+  {
+   "id": "other_language_no_return",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_no_return",
+   "op": "gt",
+   "value": 0,
+   "say": "A page in another language does not link back",
+   "fix": "Add the link back"
+  },
+  {
+   "id": "other_language_twice",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_dup",
+   "op": "gt",
+   "value": 0,
+   "say": "One language is listed twice",
+   "fix": "Keep one"
+  },
+  {
+   "id": "other_language_short",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_rel",
+   "op": "gt",
+   "value": 0,
+   "say": "A language address is not written in full",
+   "fix": "Write the full address"
+  },
+  {
+   "id": "other_language_default",
+   "group": "languages",
+   "level": "low",
+   "fact": "hl_no_default",
+   "op": "gt",
+   "value": 0,
+   "say": "No page for everyone else",
+   "fix": "Name one"
+  },
+  {
+   "id": "other_language_broken",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "A language page does not open",
+   "fix": "Fix or remove it"
+  },
+  {
+   "id": "other_language_moved",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_moved",
+   "op": "gt",
+   "value": 0,
+   "say": "A language page has moved",
+   "fix": "Name the final address"
+  },
+  {
+   "id": "other_language_hidden",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_noindex",
+   "op": "gt",
+   "value": 0,
+   "say": "A language page is hidden from search",
+   "fix": "Open it or remove it"
+  },
+  {
+   "id": "other_language_not_main",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_not_main",
+   "op": "gt",
+   "value": 0,
+   "say": "A language page names another as main",
+   "fix": "List the main one"
+  },
+  {
+   "id": "other_language_mismatch",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_lang_differs",
+   "op": "gt",
+   "value": 0,
+   "say": "A page is listed under a language it is not in",
+   "fix": "Fix the code"
+  },
+  {
+   "id": "share_title",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_title",
+   "op": "eq",
+   "value": 0,
+   "say": "No title for sharing",
+   "fix": "Add one"
+  },
+  {
+   "id": "share_description",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_description",
+   "op": "eq",
+   "value": 0,
+   "say": "No description for sharing",
+   "fix": "Add one"
+  },
+  {
+   "id": "share_picture",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_image",
+   "op": "eq",
+   "value": 0,
+   "say": "No picture for sharing",
+   "fix": "Add one"
+  },
+  {
+   "id": "share_address",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_url",
+   "op": "eq",
+   "value": 0,
+   "say": "No address for sharing",
+   "fix": "Add one"
+  },
+  {
+   "id": "share_kind",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_type",
+   "op": "eq",
+   "value": 0,
+   "say": "No kind for sharing",
+   "fix": "Add one"
+  },
+  {
+   "id": "share_picture_short",
+   "group": "sharing",
+   "level": "medium",
+   "fact": "og_image_rel",
+   "op": "gt",
+   "value": 0,
+   "say": "The sharing picture's address is not in full",
+   "fix": "Write it in full"
+  },
+  {
+   "id": "share_address_differs",
+   "group": "sharing",
+   "level": "medium",
+   "fact": "og_url_differs",
+   "op": "gt",
+   "value": 0,
+   "say": "The sharing address differs from the main address",
+   "fix": "Make them the same"
+  },
+  {
+   "id": "share_card",
+   "group": "sharing",
+   "level": "low",
+   "fact": "tw_card",
+   "op": "eq",
+   "value": 0,
+   "say": "No card kind for sharing",
+   "fix": "Add one"
+  },
+  {
+   "id": "slow_start",
+   "group": "speed",
+   "level": "high",
+   "fact": "ms_first",
+   "op": "gt",
+   "value": 800,
+   "say": "The server answers slowly",
+   "fix": "Use a nearer or faster server and keep ready copies"
+  },
+  {
+   "id": "page_heavy",
+   "group": "speed",
+   "level": "medium",
+   "fact": "bytes_html",
+   "op": "gt",
+   "value": 150000,
+   "say": "The page itself is heavy",
+   "fix": "Cut code that is not needed"
+  },
+  {
+   "id": "total_heavy",
+   "group": "speed",
+   "level": "high",
+   "fact": "bytes_total",
+   "op": "gt",
+   "value": 2000000,
+   "say": "All together the page is heavy for a phone",
+   "fix": "Cut pictures and scripts"
+  },
+  {
+   "id": "many_styles",
+   "group": "speed",
+   "level": "low",
+   "fact": "css_n",
+   "op": "gt",
+   "value": 6,
+   "say": "Many style files",
+   "fix": "Join them"
+  },
+  {
+   "id": "many_scripts",
+   "group": "speed",
+   "level": "medium",
+   "fact": "js_n",
+   "op": "gt",
+   "value": 15,
+   "say": "Many scripts",
+   "fix": "Remove what you do not use"
+  },
+  {
+   "id": "scripts_heavy",
+   "group": "speed",
+   "level": "high",
+   "fact": "bytes_js",
+   "op": "gt",
+   "value": 500000,
+   "say": "Heavy scripts",
+   "fix": "Remove what you do not use"
+  },
+  {
+   "id": "styles_heavy",
+   "group": "speed",
+   "level": "medium",
+   "fact": "bytes_css",
+   "op": "gt",
+   "value": 150000,
+   "say": "Heavy styles",
+   "fix": "Remove what you do not use"
+  },
+  {
+   "id": "scripts_block",
+   "group": "speed",
+   "level": "medium",
+   "fact": "js_blocking",
+   "op": "gt",
+   "value": 0,
+   "say": "Scripts hold up the first screen",
+   "fix": "Let them wait"
+  },
+  {
+   "id": "not_packed",
+   "group": "speed",
+   "level": "medium",
+   "fact": "not_compressed",
+   "op": "gt",
+   "value": 0,
+   "say": "The page is sent without packing",
+   "fix": "Switch packing on"
+  },
+  {
+   "id": "no_copy_kept",
+   "group": "speed",
+   "level": "low",
+   "fact": "no_cache",
+   "op": "gt",
+   "value": 0,
+   "say": "Phones are not told what they may keep",
+   "fix": "Say how long files may be kept"
+  },
+  {
+   "id": "styles_inside",
+   "group": "speed",
+   "level": "low",
+   "fact": "inline_css",
+   "op": "gt",
+   "value": 50000,
+   "say": "Many styles written inside the page",
+   "fix": "Move them to a file"
+  },
+  {
+   "id": "scripts_inside",
+   "group": "speed",
+   "level": "low",
+   "fact": "inline_js",
+   "op": "gt",
+   "value": 100000,
+   "say": "Much script written inside the page",
+   "fix": "Move it to a file"
+  },
+  {
+   "id": "page_complex",
+   "group": "speed",
+   "level": "medium",
+   "fact": "dom_n",
+   "op": "gt",
+   "value": 1500,
+   "say": "The page has very many parts",
+   "fix": "Make it simpler"
+  },
+  {
+   "id": "page_nested",
+   "group": "speed",
+   "level": "low",
+   "fact": "dom_deep",
+   "op": "gt",
+   "value": 32,
+   "say": "The parts are nested very deep",
+   "fix": "Make it simpler"
+  },
+  {
+   "id": "many_letters_files",
+   "group": "speed",
+   "level": "low",
+   "fact": "font_n",
+   "op": "gt",
+   "value": 4,
+   "say": "Many letter files",
+   "fix": "Use fewer"
+  },
+  {
+   "id": "outside_scripts",
+   "group": "speed",
+   "level": "low",
+   "fact": "js_outside",
+   "op": "gt",
+   "value": 5,
+   "say": "Many scripts from other companies",
+   "fix": "Keep only those you need"
+  },
+  {
+   "id": "safe_only",
+   "group": "safety",
+   "level": "medium",
+   "fact": "no_hsts",
+   "op": "gt",
+   "value": 0,
+   "say": "Browsers are not told to stay on the secure address",
+   "fix": "Switch it on"
+  },
+  {
+   "id": "no_content_rule",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_csp",
+   "op": "gt",
+   "value": 0,
+   "say": "No rule about what may run on the page",
+   "fix": "Add a content rule"
+  },
+  {
+   "id": "file_kind_guess",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_nosniff",
+   "op": "gt",
+   "value": 0,
+   "say": "Browsers may guess a file's kind",
+   "fix": "Forbid guessing"
+  },
+  {
+   "id": "may_be_framed",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_frame_rule",
+   "op": "gt",
+   "value": 0,
+   "say": "Other websites may show this page inside theirs",
+   "fix": "Forbid it"
+  },
+  {
+   "id": "sends_full_address",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_referrer",
+   "op": "gt",
+   "value": 0,
+   "say": "The page tells others the full address",
+   "fix": "Send only the website"
+  },
+  {
+   "id": "no_device_rule",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_permissions",
+   "op": "gt",
+   "value": 0,
+   "say": "No rule about camera, microphone and place",
+   "fix": "Add one"
+  },
+  {
+   "id": "unsafe_parts",
+   "group": "safety",
+   "level": "high",
+   "fact": "mixed",
+   "op": "gt",
+   "value": 0,
+   "say": "Unsafe parts on a secure page",
+   "fix": "Use https for all of them"
+  },
+  {
+   "id": "form_unsafe",
+   "group": "safety",
+   "level": "high",
+   "fact": "form_http",
+   "op": "gt",
+   "value": 0,
+   "say": "A form sends to an unsafe address",
+   "fix": "Use https"
+  },
+  {
+   "id": "password_unsafe",
+   "group": "safety",
+   "level": "high",
+   "fact": "password_http",
+   "op": "gt",
+   "value": 0,
+   "say": "A password box on an unsafe page",
+   "fix": "Use https at once"
+  },
+  {
+   "id": "server_tells",
+   "group": "safety",
+   "level": "low",
+   "fact": "server_version",
+   "op": "gt",
+   "value": 0,
+   "say": "The server tells its version",
+   "fix": "Hide it"
+  },
+  {
+   "id": "cookie_unsafe",
+   "group": "safety",
+   "level": "medium",
+   "fact": "cookie_unsafe",
+   "op": "gt",
+   "value": 0,
+   "say": "A cookie is not marked secure",
+   "fix": "Mark it secure"
+  },
+  {
+   "id": "outside_script_unchecked",
+   "group": "safety",
+   "level": "low",
+   "fact": "js_no_sri",
+   "op": "gt",
+   "value": 0,
+   "say": "An outside script is not checked for changes",
+   "fix": "Add its fingerprint"
+  },
+  {
+   "id": "box_no_name",
+   "group": "everyone",
+   "level": "high",
+   "fact": "input_no_label",
+   "op": "gt",
+   "value": 0,
+   "say": "Typing boxes without a name",
+   "fix": "Name each box"
+  },
+  {
+   "id": "button_no_name",
+   "group": "everyone",
+   "level": "high",
+   "fact": "button_empty",
+   "op": "gt",
+   "value": 0,
+   "say": "Buttons without a name",
+   "fix": "Name each button"
+  },
+  {
+   "id": "frame_no_name",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "iframe_no_title",
+   "op": "gt",
+   "value": 0,
+   "say": "A frame without a name",
+   "fix": "Name it"
+  },
+  {
+   "id": "table_no_head",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "table_no_head",
+   "op": "gt",
+   "value": 0,
+   "say": "A table without headings",
+   "fix": "Add them"
+  },
+  {
+   "id": "same_mark_twice",
+   "group": "everyone",
+   "level": "low",
+   "fact": "dup_id",
+   "op": "gt",
+   "value": 0,
+   "say": "Two parts share one mark",
+   "fix": "Give each its own"
+  },
+  {
+   "id": "key_order_forced",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "tabindex_pos",
+   "op": "gt",
+   "value": 0,
+   "say": "The order of the Tab key is forced",
+   "fix": "Leave it natural"
+  },
+  {
+   "id": "video_no_words",
+   "group": "everyone",
+   "level": "high",
+   "fact": "video_no_track",
+   "op": "gt",
+   "value": 0,
+   "say": "A video without written words",
+   "fix": "Add captions"
+  },
+  {
+   "id": "plays_by_itself",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "autoplay",
+   "op": "gt",
+   "value": 0,
+   "say": "Sound or video starts by itself",
+   "fix": "Let the visitor start it"
+  },
+  {
+   "id": "no_zoom",
+   "group": "everyone",
+   "level": "high",
+   "fact": "viewport_noscale",
+   "op": "gt",
+   "value": 0,
+   "say": "The page stops people from making it bigger",
+   "fix": "Allow zooming"
+  },
+  {
+   "id": "main_part_missing",
+   "group": "everyone",
+   "level": "low",
+   "fact": "main_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The main part is not marked",
+   "fix": "Mark it"
+  },
+  {
+   "id": "menu_not_marked",
+   "group": "everyone",
+   "level": "low",
+   "fact": "nav_n",
+   "op": "eq",
+   "value": 0,
+   "say": "The menu is not marked",
+   "fix": "Mark it"
+  },
+  {
+   "id": "moving_words",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "moving_text",
+   "op": "gt",
+   "value": 0,
+   "say": "Words move or blink",
+   "fix": "Keep them still"
+  },
+  {
+   "id": "role_unknown",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "role_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "A part has a role that does not exist",
+   "fix": "Use a real one"
+  },
+  {
+   "id": "hidden_but_reached",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "hidden_focus",
+   "op": "gt",
+   "value": 0,
+   "say": "A hidden part can still be reached by keys",
+   "fix": "Take it out of the order"
+  },
+  {
+   "id": "box_no_hint",
+   "group": "everyone",
+   "level": "low",
+   "fact": "input_no_autofill",
+   "op": "gt",
+   "value": 0,
+   "say": "Boxes do not help phones fill in names and addresses",
+   "fix": "Say what each box is for"
+  },
+  {
+   "id": "words_need_script",
+   "group": "scripts",
+   "level": "high",
+   "fact": "js_words_pct",
+   "op": "gt",
+   "value": 50,
+   "say": "Most words appear only after scripts run",
+   "fix": "Send the words with the page"
+  },
+  {
+   "id": "links_need_script",
+   "group": "scripts",
+   "level": "medium",
+   "fact": "js_links_only",
+   "op": "gt",
+   "value": 0,
+   "say": "Links appear only after scripts run",
+   "fix": "Send the links with the page"
+  },
+  {
+   "id": "title_changed_by_script",
+   "group": "scripts",
+   "level": "medium",
+   "fact": "js_title",
+   "op": "gt",
+   "value": 0,
+   "say": "A script changes the title",
+   "fix": "Send the right title at once"
+  },
+  {
+   "id": "main_address_changed",
+   "group": "scripts",
+   "level": "high",
+   "fact": "js_canon",
+   "op": "gt",
+   "value": 0,
+   "say": "A script changes the main address",
+   "fix": "Send the right one at once"
+  },
+  {
+   "id": "hidden_by_script",
+   "group": "scripts",
+   "level": "high",
+   "fact": "js_noindex",
+   "op": "gt",
+   "value": 0,
+   "say": "A script hides the page from search",
+   "fix": "Remove it"
+  },
+  {
+   "id": "heading_needs_script",
+   "group": "scripts",
+   "level": "low",
+   "fact": "js_h1",
+   "op": "gt",
+   "value": 0,
+   "say": "The main heading appears only after scripts run",
+   "fix": "Send it with the page"
+  },
+  {
+   "id": "page_data_needs_script",
+   "group": "scripts",
+   "level": "low",
+   "fact": "js_data",
+   "op": "gt",
+   "value": 0,
+   "say": "The page data appears only after scripts run",
+   "fix": "Send it with the page"
+  },
+  {
+   "id": "no_writer",
+   "group": "trust",
+   "level": "low",
+   "fact": "no_author",
+   "op": "gt",
+   "value": 0,
+   "say": "An article does not say who wrote it",
+   "fix": "Name the writer"
+  },
+  {
+   "id": "no_date",
+   "group": "trust",
+   "level": "low",
+   "fact": "no_date",
+   "op": "gt",
+   "value": 0,
+   "say": "An article does not say when it was written",
+   "fix": "Show the date"
+  },
+  {
+   "id": "no_sources",
+   "group": "trust",
+   "level": "low",
+   "fact": "no_sources",
+   "op": "gt",
+   "value": 0,
+   "say": "A long article links to no source",
+   "fix": "Link to where the facts come from"
+  },
+  {
+   "id": "page_data_broken",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "The page data cannot be read",
+   "fix": "Fix it"
+  },
+  {
+   "id": "page_data_missing",
+   "group": "trust",
+   "level": "low",
+   "fact": "ld_n",
+   "op": "eq",
+   "value": 0,
+   "say": "No page data for search engines and assistants",
+   "fix": "Add it"
+  },
+  {
+   "id": "page_data_unknown",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_no_type",
+   "op": "gt",
+   "value": 0,
+   "say": "Page data without a kind",
+   "fix": "Name its kind"
+  },
+  {
+   "id": "price_differs",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_price_differs",
+   "op": "gt",
+   "value": 0,
+   "say": "The price in the page data differs from the price shown",
+   "fix": "Make them the same"
+  },
+  {
+   "id": "robots_file_missing",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_no_robots",
+   "op": "gt",
+   "value": 0,
+   "say": "No robots file",
+   "fix": "Add one"
+  },
+  {
+   "id": "robots_file_fails",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_robots_5xx",
+   "op": "gt",
+   "value": 0,
+   "say": "The robots file fails, so search robots stay away",
+   "fix": "Fix it at once"
+  },
+  {
+   "id": "everything_closed",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_all_blocked",
+   "op": "gt",
+   "value": 0,
+   "say": "The robots file closes the whole website",
+   "fix": "Open it"
+  },
+  {
+   "id": "page_list_missing",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_no_sitemap",
+   "op": "gt",
+   "value": 0,
+   "say": "No page list",
+   "fix": "Add one"
+  },
+  {
+   "id": "page_list_broken",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_sitemap_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list cannot be read",
+   "fix": "Fix it"
+  },
+  {
+   "id": "page_list_too_long",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_sitemap_big",
+   "op": "gt",
+   "value": 50000,
+   "say": "One page list holds too many pages",
+   "fix": "Split it"
+  },
+  {
+   "id": "two_front_doors",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_two_hosts",
+   "op": "gt",
+   "value": 0,
+   "say": "The website opens with and without www",
+   "fix": "Send one to the other"
+  },
+  {
+   "id": "unsafe_door_open",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_http_open",
+   "op": "gt",
+   "value": 0,
+   "say": "The unsafe address still opens",
+   "fix": "Send it to the secure one"
+  },
+  {
+   "id": "not_found_says_found",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_soft_404",
+   "op": "gt",
+   "value": 0,
+   "say": "Unknown addresses are answered as if they exist",
+   "fix": "Answer not found"
+  },
+  {
+   "id": "assistants_file_missing",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_no_llms",
+   "op": "gt",
+   "value": 0,
+   "say": "No guide for AI readers",
+   "fix": "Add one"
+  },
+  {
+   "id": "title_is_description",
+   "group": "title",
+   "level": "low",
+   "fact": "title_is_desc",
+   "op": "gt",
+   "value": 0,
+   "say": "The title and the description are the same",
+   "fix": "Let the description say more"
+  },
+  {
+   "id": "same_words_other_place",
+   "group": "links",
+   "level": "low",
+   "fact": "link_same_words",
+   "op": "gt",
+   "value": 0,
+   "say": "The same words lead to different pages",
+   "fix": "Give each link its own words"
+  },
+  {
+   "id": "phone_not_tappable",
+   "group": "links",
+   "level": "low",
+   "fact": "phone_plain",
+   "op": "gt",
+   "value": 0,
+   "say": "A phone number cannot be tapped",
+   "fix": "Make it a phone link"
+  },
+  {
+   "id": "style_broken",
+   "group": "speed",
+   "level": "high",
+   "fact": "css_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "A style file does not open",
+   "fix": "Fix or remove it"
+  },
+  {
+   "id": "script_broken",
+   "group": "speed",
+   "level": "high",
+   "fact": "js_broken",
+   "op": "gt",
+   "value": 0,
+   "say": "A script does not open",
+   "fix": "Fix or remove it"
+  },
+  {
+   "id": "page_two_names_first",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "pager_first",
+   "op": "gt",
+   "value": 0,
+   "say": "Page two of a list names page one as main",
+   "fix": "Let each page name itself"
+  },
+  {
+   "id": "data_price_wrong",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_price_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "A price in the page data is not a number",
+   "fix": "Write only the number"
+  },
+  {
+   "id": "data_date_wrong",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_date_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "A date in the page data is not a real date",
+   "fix": "Write year, month and day"
+  },
+  {
+   "id": "data_rating_wrong",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_rating_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "A rating in the page data is outside its scale",
+   "fix": "Fix the rating"
+  },
+  {
+   "id": "data_address_short",
+   "group": "trust",
+   "level": "low",
+   "fact": "ld_url_rel",
+   "op": "gt",
+   "value": 0,
+   "say": "An address in the page data is not in full",
+   "fix": "Write it in full"
+  },
+  {
+   "id": "data_money_wrong",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_currency_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "The money code in the page data is not a real one",
+   "fix": "Use the three-letter code"
+  },
+  {
+   "id": "data_stock_wrong",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_avail_bad",
+   "op": "gt",
+   "value": 0,
+   "say": "The stock word in the page data is not a known one",
+   "fix": "Use a known word"
+  },
+  {
+   "id": "data_twice",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_twice",
+   "op": "gt",
+   "value": 0,
+   "say": "The page describes two different products as its main one",
+   "fix": "Keep one"
+  },
+  {
+   "id": "video_no_data",
+   "group": "trust",
+   "level": "low",
+   "fact": "video_no_data",
+   "op": "gt",
+   "value": 0,
+   "say": "A video without page data",
+   "fix": "Describe the video"
+  },
+  {
+   "id": "contact_missing",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_no_contact",
+   "op": "gt",
+   "value": 0,
+   "say": "No page says how to reach you",
+   "fix": "Add a contact page"
+  },
+  {
+   "id": "privacy_missing",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_no_privacy",
+   "op": "gt",
+   "value": 0,
+   "say": "No privacy page",
+   "fix": "Add one"
+  },
+  {
+   "id": "about_missing",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_no_about",
+   "op": "gt",
+   "value": 0,
+   "say": "No page says who you are",
+   "fix": "Add one"
+  },
+  {
+   "id": "certificate_ends",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_cert_days",
+   "op": "lt",
+   "value": 21,
+   "say": "The security certificate ends soon",
+   "fix": "Renew it"
+  },
+  {
+   "id": "old_security",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_old_tls",
+   "op": "gt",
+   "value": 0,
+   "say": "The website still accepts old security",
+   "fix": "Allow TLS 1.2 and newer only"
+  },
+  {
+   "id": "robots_no_page_list",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_robots_no_sitemap",
+   "op": "gt",
+   "value": 0,
+   "say": "The robots file does not name the page list",
+   "fix": "Name it"
+  },
+  {
+   "id": "page_list_future",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_sitemap_future",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list has dates that have not come yet",
+   "fix": "Write true dates"
+  },
+  {
+   "id": "page_list_no_dates",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_sitemap_undated",
+   "op": "gt",
+   "value": 0,
+   "say": "The page list has no dates",
+   "fix": "Say when each page changed"
+  },
+  {
+   "id": "robots_slow",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_robots_delay",
+   "op": "gt",
+   "value": 10,
+   "say": "The robots file makes search robots wait long",
+   "fix": "Lower the wait"
+  }
+ ]
+}
