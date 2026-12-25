@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-IabSE74GZMMqxM2szKhni+sg4EuhweB5FHs6kAGDF3I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qKNOKfRIBr2w9llkZLo23jiw4K1iAgupnid1IgmIrx0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -9418,6 +9418,14 @@ async function askDevice(kind) {
 async function openCamera() {
     try {
         return await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    }
+    catch {
+        return null;
+    }
+}
+async function openMicrophone() {
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
     }
     catch {
         return null;

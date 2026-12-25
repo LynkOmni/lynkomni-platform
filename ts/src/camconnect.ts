@@ -2,10 +2,11 @@
  *  connect): look, choose, sign in, "Connected", or the one thing to fix. The camera is spoken to only by services/camera_connect.py on
  *  the recorder itself, behind CameraDoor. A password goes through and is never kept, shown again or logged here. */
 import { CCTV_RULES } from "./cctv.generated.js";
+import { mvHome } from "./cammove.js";
 
 export type CcFix = (typeof CCTV_RULES.connect.fixes)[number];
 export interface CcFound { id: string; address: string; name: string; hardware: string }
-export type CcTry = { ok: true; maker: string; model: string; first_picture_ms: number; clock_off_s: number } | { ok: false; why: CcFix };
+export type CcTry = { ok: true; maker: string; model: string; first_picture_ms: number; clock_off_s: number; video_only?: boolean } | { ok: false; why: CcFix };
 export interface CameraDoor { find(): CcFound[]; connect(address: string, user: string, password: string): CcTry; newPassword(camera: string, openLine: boolean): CcCare; newSoftware(camera: string, file: CcFile, code: string): CcSoft }
 /** services/camera_care.py on the recorder: the new password comes back once, to be written down. */
 export type CcCareFix = "not_private" | "not_taken" | "unsure" | "no_answer";
@@ -23,12 +24,21 @@ export const CC_WORDS = {
   no_standard: ["cv_n_stream", "cv_n_stream_how"], no_stream: ["cv_n_stream", "cv_n_stream_how"], no_picture: ["cv_n_picture", "cv_n_picture_how"], bad_answer: ["cv_n_picture", "cv_n_bad_how"],
 } as const satisfies Record<CcFix, readonly [string, string]>;
 
+/** The address without a name and password that may be in it, or null when it is not on a site's own network. */
+export function ccAddress(text: string): string | null {
+  const s = text.trim(), m = /^(?:(https?|rtsps?):\/\/)?(?:[^@/\s]*@)?([^/\s]+)(\/\S*)?$/i.exec(s); if (!m || !mvHome(m[2]!.replace(/:\d{1,5}$/, ""))) return null;
+  const port = Number(/:(\d{1,5})$/.exec(m[2]!)?.[1] ?? 80); if (port < 1 || port > 65_535) return null; return `${m[1] ? `${m[1].toLowerCase()}://` : ""}${m[2]}${m[1] ? (m[3] ?? "") : ""}`;
+}
 export class LiveConnect {
   found: CcFound[] | null = null;
   chosen: CcFound | null = null;
   said: CcTry | null = null;
   constructor(private door: CameraDoor) {}
   look(): void { this.found = this.door.find(); this.chosen = null; this.said = null; }
+  /** A camera that was not found by itself, by the address a person typed: its number on this network, or its video's own address. False when it is neither. */
+  typed(text: string): boolean {
+    const a = ccAddress(text); if (!a) return false; const c = { id: "typed", address: a, name: a, hardware: "" }; this.found = [...(this.found ?? []).filter((x) => x.id !== "typed"), c]; this.choose("typed"); return true;
+  }
   choose(id: string): void { this.chosen = this.found?.find((c) => c.id === id) ?? null; this.said = null; }
   /** One try for one press: a camera may lock itself, so nothing is tried again by itself. */
   go(user: string, password: string): boolean {
@@ -56,5 +66,5 @@ export class SandboxCameraDoor implements CameraDoor {
   newSoftware(): CcSoft { return this.soft ? { ok: false, why: this.soft } : { ok: true, after: "2.4" }; }
   why: CcFix | null = null; empty = false; clock = 0;
   find(): CcFound[] { return this.empty ? [] : [{ id: "f1", address: "192.168.1.21", name: "Camera 21", hardware: "Dome 4" }, { id: "f2", address: "192.168.1.22", name: "Camera 22", hardware: "Bullet 2" }]; }
-  connect(): CcTry { return this.why ? { ok: false, why: this.why } : { ok: true, maker: "Sample Maker", model: "Dome 4", first_picture_ms: 812, clock_off_s: this.clock }; }
+  connect(address = ""): CcTry { if (!this.why && /^rtsps?:/.test(address)) return { ok: true, maker: "", model: "", first_picture_ms: 940, clock_off_s: 0, video_only: true }; return this.why ? { ok: false, why: this.why } : { ok: true, maker: "Sample Maker", model: "Dome 4", first_picture_ms: 812, clock_off_s: this.clock }; }
 }

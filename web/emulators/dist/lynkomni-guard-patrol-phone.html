@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-D4It2gnMey7WPWe8olazb8r5vRGrtSqyQ4cKj7MM8Aw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-sxGH7Msbu56DGudUMhiVm+leK409yL8Ht16KSUbnGJs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGuard Patrol App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a guard carries with LynkGuard: sign in with your own PIN, walk the round and scan each point, mark a point by hand with a reason when its code cannot be read, report a problem, take an alarm and call for help. The round works with no connection, and no position is kept.">
@@ -9475,6 +9475,14 @@ async function askDevice(kind) {
 async function openCamera() {
     try {
         return await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    }
+    catch {
+        return null;
+    }
+}
+async function openMicrophone() {
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
     }
     catch {
         return null;

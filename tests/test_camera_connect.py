@@ -78,6 +78,27 @@ class Connecting(unittest.TestCase):
         L = C.find(NET, self.sim.udp.getsockname(), 1)
         self.assertEqual(L, [{"id": "urn:uuid:cam-1", "address": self.sim.address, "name": "Front door", "hardware": "Dome4"}])
 
+    def test_a_camera_that_was_not_found_is_connected_by_what_a_person_types(self):
+        self.sim = Sim()
+        self.addCleanup(self.sim.close)
+        web, tv = self.sim.web.server_port, self.sim.tv.getsockname()[1]
+        for text in (f"127.0.0.1:{web}", f" http://127.0.0.1:{web} ", f"http://127.0.0.1:{web}/onvif/device_service"):
+            self.assertTrue(C.connect_typed(text, "admin", "right one", NET)["ok"], text)
+        O.RULES["ports"], was = [9, web], O.RULES["ports"]                                 # nothing answers at the first door, so the next is tried
+        try:
+            self.assertEqual(C.connect_typed("127.0.0.1", "admin", "right one", NET)["model"], "Dome 4")
+            self.assertEqual(C.connect_typed("127.0.0.1", "admin", "wrong one", NET)["why"], "wrong_password")
+            self.assertEqual(self.sim.wrong, 1)
+        finally:
+            O.RULES["ports"] = was
+        r = C.connect_typed(f"rtsp://admin:right%20one@127.0.0.1:{tv}/main", "", "", NET)   # only its video
+        self.assertTrue(r["ok"], r)
+        self.assertEqual((r["keep"], r["warnings"]), ({"id": "video", "codec": "h265", "stream": f"rtsp://127.0.0.1:{tv}/main"}, ["video_only", "not_private"]))
+        self.assertNotIn("right", repr(r))
+        self.assertEqual(C.connect_typed(f"rtsp://127.0.0.1:{tv}/main", "admin", "wrong", NET)["why"], "wrong_password")
+        for bad in ("", "camera", "203.0.113.9", "rtsp://203.0.113.9/a", "ftp://192.168.1.4", "192.168.1.4:99999", "rtsp://192.168.1.4@203.0.113.9/x", "192.168.1.4/../x y"):
+            self.assertFalse(C.connect_typed(bad, "a", "b")["ok"], bad)
+
     def test_the_known_answer_of_the_standard(self):
         # ONVIF's own worked example: nonce LKqI6G/AikKCQrN0zqZFlg==, 2010-09-16T07:50:45Z, userpassword gives tuOSpGlFlIXsozq4HFNeeGeFLEI=
         import base64

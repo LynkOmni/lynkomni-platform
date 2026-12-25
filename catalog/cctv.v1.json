@@ -259,7 +259,8 @@
    "clock_s": 300,
    "steps": ["reach", "sign_in", "clock", "stream", "picture"],
    "fixes": ["not_home", "no_answer", "wrong_password", "locked", "no_password", "no_standard", "no_stream", "no_picture", "bad_answer"],
-   "warnings": ["clock_wrong", "old_standard", "not_private"]
+   "ports": [80, 8000, 8080, 8899, 2020, 443],
+   "warnings": ["clock_wrong", "old_standard", "not_private", "video_only"]
  },
  "live": {
   "rule": "Many cameras open at once without choking the line. An alarm's picture comes first, then the one the person chose, then the others small. What does not fit becomes a still picture now and then, and says so; no camera ever disappears without a word. A share of the line always stays free for the shop's own work.",

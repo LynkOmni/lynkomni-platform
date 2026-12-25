@@ -1,7 +1,7 @@
 /** Connecting a camera on the recorder's screen: one try for one press, and a fix for every trouble. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CC_SOFT_WORDS, CC_WORDS, LiveConnect, SandboxCameraDoor } from "../src/camconnect.js";
+import { ccAddress, CC_SOFT_WORDS, CC_WORDS, LiveConnect, SandboxCameraDoor } from "../src/camconnect.js";
 import { CCTV_RULES } from "../src/cctv.generated.js";
 
 test("a camera is looked for, chosen and connected, and a password is tried once for each press", () => {
@@ -22,4 +22,11 @@ test("new software goes to a camera only when the maker's file matches the code 
   L.soft!.file = file; assert.deepEqual(L.software(` ${good.slice(0, 32).toUpperCase()} ${good.slice(32)}\n`), { ok: true, after: "2.4" }); assert.equal(asked, 1);      // as people copy it
   for (const why of Object.keys(CC_SOFT_WORDS) as (keyof typeof CC_SOFT_WORDS)[]) { D.soft = why; assert.deepEqual(L.software(good), { ok: false, why }); }
   L.clear(); assert.equal(L.soft, null);
+});
+
+test("an address a person types is on the site's own network or it is refused, and a password in it is left out", () => {
+  const is = (a: string): string | null => ccAddress(a);
+  assert.deepEqual(["192.168.1.21", " 10.0.0.4:8080 ", "http://172.16.0.9/onvif", "RTSP://admin:secret@192.168.1.40:554/stream1?ch=1"].map(is), ["192.168.1.21", "10.0.0.4:8080", "http://172.16.0.9/onvif", "rtsp://192.168.1.40:554/stream1?ch=1"]);
+  assert.deepEqual(["", "camera", "203.0.113.9", "192.168.1.4:99999", "192.168.1.4:0", "ftp://192.168.1.4", "rtsp://192.168.1.4@203.0.113.9/x", "169.254.169.254"].map(is), Array(8).fill(null));
+  const L = new LiveConnect(new SandboxCameraDoor()); assert.equal(L.typed("203.0.113.9"), false); assert.equal(L.chosen, null); L.look(); assert.ok(L.typed("rtsp://192.168.1.40/stream1")); assert.equal(L.found!.length, 3); L.typed("192.168.1.41"); assert.equal(L.found!.length, 3); assert.equal(L.chosen!.address, "192.168.1.41"); assert.ok(L.go("admin", "x"));
 });

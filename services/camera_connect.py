@@ -12,7 +12,7 @@ import uuid
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from core import onvif as O
 
@@ -291,6 +291,50 @@ def connect(address, user, password, nets=(), now=time.time):
     if user and first and urlsplit(address).scheme == "http":
         about["warnings"].append("not_private")            # the password itself never travels, but the picture does without a lock on this network
     return {"ok": True, "address": address, **about, "first_picture_ms": first["ms"], "took_ms": int((time.monotonic() - start) * 1000), "done": done}
+
+
+def connect_video(url, user, password, nets=(), now=time.time):
+    """A camera that speaks no standard but gives its video at an address: it can be seen and recorded, and nothing else about it is known."""
+    start = time.monotonic()
+    u = urlsplit(url)
+    try:
+        cam = Camera(f"http://{f'[{u.hostname}]' if ':' in (u.hostname or '') else u.hostname}/", user, password, nets, now)
+        first = cam.picture(url, "")
+        if first["codec"] not in ("h264", "h265"):
+            raise O.Trouble("no_stream")
+    except O.Trouble as e:
+        step = "reach" if e.why == "not_home" else "sign_in" if e.why in ("wrong_password", "no_password") else "stream"
+        return {"ok": False, "why": e.why, "step": step, "done": []}
+    one = {"id": "video", "codec": first["codec"], "stream": url}
+    return {"ok": True, "address": url, "maker": "", "model": "", "software": "", "standards": [], "keep": one, "wall": one, "clock_off_s": 0, "warnings": ["video_only", "not_private"] if u.scheme == "rtsp" else ["video_only"],
+            "first_picture_ms": first["ms"], "took_ms": int((time.monotonic() - start) * 1000), "done": ["reach", "sign_in", "stream", "picture"]}
+
+
+def connect_typed(text, user, password, nets=(), now=time.time):
+    """What a person typed when a camera was not found by itself: its number on this network, or the whole address of its video. A name and
+    a password inside the address are used, and are not in the answer."""
+    text = text.strip()
+    try:
+        u = urlsplit(text if "://" in text else f"//{text}" if text.count(":") < 2 else f"//[{text.strip('[]')}]")
+        host, port = u.hostname or "", u.port
+    except ValueError:
+        return {"ok": False, "why": "not_home", "step": "reach", "done": []}
+    if u.scheme not in ("", "http", "https", "rtsp", "rtsps") or not O.home(host, nets) or re.search(r"[\s\x00-\x1f]", text):
+        return {"ok": False, "why": "not_home", "step": "reach", "done": []}
+    if u.username and not user:
+        user, password = unquote(u.username), unquote(u.password or "")
+    if u.scheme.startswith("rtsp"):
+        return connect_video(O.own(text, host, (u.scheme,)), user, password, nets, now)
+    at = f"[{host}]" if ":" in host else host
+    ways = [f"{u.scheme or ('https' if p == 443 else 'http')}://{at}:{p}{u.path if len(u.path) > 1 else '/onvif/device_service'}" for p in ([port] if port else [443] if u.scheme == "https" else RULES["ports"])]
+    for way in ways:
+        try:
+            O.clock(Camera(way, nets=nets, now=now).ask(way, O.CLOCK, signed=False))     # every camera of the standard says the time without a password
+        except O.Trouble as e:
+            if e.why == "no_answer" or len(ways) > 1:
+                continue
+        return connect(way, user, password, nets, now)
+    return {"ok": False, "why": "no_answer", "step": "reach", "done": []}
 
 
 def find(nets=(), to=("239.255.255.250", 3702), seconds=None):

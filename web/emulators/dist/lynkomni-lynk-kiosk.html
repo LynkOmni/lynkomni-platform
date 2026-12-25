@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lFR8jSKX57XwA9ASxTPvRxp+qcHkPHMr+GJ1yFzqwyg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OiTJCnPD/u+3+xml1QunKXHDkHhu40ndETBj+j/NLm8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -12277,6 +12277,14 @@ async function askDevice(kind) {
 async function openCamera() {
     try {
         return await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    }
+    catch {
+        return null;
+    }
+}
+async function openMicrophone() {
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
     }
     catch {
         return null;

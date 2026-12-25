@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-VZebSgZKdQgCwJBcddxMC20EQdGpQClAuloWUr95kRs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CXOeOZ1uo+90L05WB473UlS6qcm7xd/r/M1U72VLbZg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Control Room on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkGate control room: sign in with your own PIN and see what needs somebody now at every lane, who is on the way and what was done. Open a gate from here with a reason, close a lane, turn a lane round safely with a second person, see the free spaces and the charging bays, find a parked car, and answer a charge a driver says is wrong. In an emergency the gates open without a PIN.">
@@ -9447,6 +9447,14 @@ async function askDevice(kind) {
 async function openCamera() {
     try {
         return await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    }
+    catch {
+        return null;
+    }
+}
+async function openMicrophone() {
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
     }
     catch {
         return null;

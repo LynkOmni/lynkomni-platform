@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1AcWHmbnY5tnMPz3e0+eCi8Lw5CUAr4gjKVZ9I6j+pE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aJHZQXOA0rESHupGg4cjv+OoOvBsy54fL3P4bXRekHw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Shore Office on LynkPC</title>
 <meta name="description" content="Interactive emulator of the computer in the shore office with LynkMotion Sea: sign in with your own PIN and see every boat, the ones that need you first. A boat that is late, silent, off its route or has someone overboard comes to the top with what to do next. Set a new time with a reason, see the crew's certificates and rest, and read or print each voyage's report. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -9726,6 +9726,14 @@ async function askDevice(kind) {
 async function openCamera() {
     try {
         return await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    }
+    catch {
+        return null;
+    }
+}
+async function openMicrophone() {
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
     }
     catch {
         return null;

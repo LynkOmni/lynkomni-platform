@@ -466,5 +466,9 @@
  "cv_vo_first": "Record the words first.",
  "cv_ly_t": "Somebody lying still",
  "cv_ly_how": "You are told when a person lies in one spot for {n} seconds. It can miss somebody, so it never replaces your own care.",
- "cv_ly_trial": "On trial: it calls nobody yet. Seen so far: {n}."
+ "cv_ly_trial": "On trial: it calls nobody yet. Seen so far: {n}.",
+ "cv_at_label": "Camera's address",
+ "cv_at_how": "For a camera that is not found by itself: type its number on this network, or the whole address of its video.",
+ "cv_at_go": "Use this address",
+ "cv_at_only": "This camera gives only its video. LynkCCTV can show and record it; its time and settings stay on the camera."
 }

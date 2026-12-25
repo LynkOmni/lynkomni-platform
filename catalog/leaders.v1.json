@@ -2639,9 +2639,8 @@
     {
      "id": "camera_drivers",
      "leader": "Thousands of supported camera models",
-     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site box",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site recorder, by finding a camera or by typing its address; cameras that give only their video are shown and recorded too. Proven on simulated cameras; the list of real models grows with real sites",
+     "built": true
     },
     {
      "id": "eyes",
