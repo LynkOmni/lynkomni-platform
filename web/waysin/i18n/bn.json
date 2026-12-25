@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "নিরাপত্তা কার্যকলাপ",
   "wy_add_contact": "একজন যোগ করুন",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "আপনার দেশ লক বদলানোর",
   "wy_su_act_data_download": "আপনার ডেটা ডাউনলোড করার",
   "wy_su_act_developer_key_new": "নতুন ডেভেলপার কি বানানোর",
+  "wy_su_act_exchange_money": "টাকা বদলানো বা পাঠানো",
   "wy_su_act_large_payment": "বড় পেমেন্ট করার",
   "wy_su_act_link_outside_sign_in": "বাইরের সাইন-ইন যুক্ত করার",
   "wy_su_act_new_backup_codes": "নতুন ব্যাকআপ কোড বানানোর",

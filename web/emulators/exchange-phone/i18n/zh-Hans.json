@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "f1db224fa57c2c1bd40ca5cc1211486341532d70b3f6fd9d7ed323ee5c63bb47",
+ "texts": {
+  "title": "手机上的 LynkExchange"
+ }
+}

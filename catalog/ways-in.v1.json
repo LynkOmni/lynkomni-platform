@@ -372,7 +372,8 @@
       "advanced_protection_change",
       "account_merge",
       "assist_sensitive_action",
-      "card_details"
+      "card_details",
+      "exchange_money"
     ]
   },
   "offline_sign_in": {

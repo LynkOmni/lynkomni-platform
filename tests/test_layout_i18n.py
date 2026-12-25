@@ -452,6 +452,7 @@ DEVICES = {
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-lane-booth": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "exchange-phone": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-pass": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

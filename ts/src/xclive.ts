@@ -108,7 +108,7 @@ export class LiveExchange {
     if (!found.length) return xcNo(why); found.sort((a, b) => (x.want !== undefined ? a.amount - b.amount : b.to_amount - a.to_amount) || a.arrives_s - b.arrives_s || (a.partner < b.partner ? -1 : 1)); const quote = { ...found[0]!, id: this.id("xq") }; this.quotes.push(quote); return { ok: true, id: quote.id, quote, others: found.length - 1 };
   }
   /** Every way it can arrive, side by side, with its price and time. */
-  ways(x: { from: string; to: string; amount: number; country: string }, by: string): XcQuote[] { return EXCHANGE_RULES.ways.flatMap((way) => { const r = this.price({ ...x, way }, by); return r.quote ? [r.quote] : []; }).sort((a, b) => b.to_amount - a.to_amount || a.arrives_s - b.arrives_s); }
+  ways(x: { from: string; to: string; amount: number; country: string; practice?: boolean }, by: string): XcQuote[] { return EXCHANGE_RULES.ways.flatMap((way) => { const r = this.price({ ...x, way }, by); if (!r.quote) return []; this.quotes = this.quotes.filter((q) => q !== r.quote); return [r.quote]; }).sort((a, b) => b.to_amount - a.to_amount || a.arrives_s - b.arrives_s); }
   whyThis(q: Pick<XcQuote, "amount" | "fee" | "rate" | "mid" | "part_bps">): ReturnType<typeof xcWhy> { return xcWhy(q.amount, q.fee, q.rate, q.mid, q.part_bps); }
 
   // ---- placing an order

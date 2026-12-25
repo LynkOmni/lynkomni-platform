@@ -4,7 +4,7 @@
 import { roundDiv } from "./books.js";
 
 export type Levels = readonly (readonly [number, number])[];
-const big = (n: number): bigint => BigInt(n);
+const xbig = (n: number): bigint => BigInt(n);
 const whole = (...v: unknown[]): boolean => v.every((x) => typeof x === "number" && Number.isInteger(x));
 
 export function levelBps(levels: Levels, volume: number): number {
@@ -19,11 +19,11 @@ export function quote(amount: number, rateNum: number, rateDen: number, part: nu
   if (!whole(amount, rateNum, rateDen, part)) throw new Error("whole numbers only");
   if (amount <= 0 || rateNum <= 0 || rateDen <= 0 || !(part >= 0 && part < 10000)) throw new Error("an amount and a rate are more than nothing, and a part is below 100%");
   const fee = roundDiv(amount * part, 10000);
-  return { part: fee, to_amount: Number((big(amount - fee) * big(rateNum)) / big(rateDen)) };
+  return { part: fee, to_amount: Number((xbig(amount - fee) * xbig(rateNum)) / xbig(rateDen)) };
 }
 
 export function aboveMidBps(amount: number, toAmount: number, midNum: number, midDen: number): number {
-  const atMid = Number((big(amount) * big(midNum)) / big(midDen));
+  const atMid = Number((xbig(amount) * xbig(midNum)) / xbig(midDen));
   if (atMid <= 0) throw new Error("the mid-market rate gives nothing for this amount");
   return Math.max(0, roundDiv((atMid - toAmount) * 10000, atMid));
 }
@@ -39,29 +39,29 @@ export type XcRate = readonly [num: number, den: number];
 export function xcArrives(amount: number, fee: number, rateNum: number, rateDen: number, part: number): number {
   if (!whole(amount, fee, rateNum, rateDen, part)) throw new Error("whole numbers only");
   if (amount <= 0 || fee < 0 || rateNum <= 0 || rateDen <= 0 || !(part >= 0 && part <= 1000)) throw new Error("an amount and a rate are more than nothing, a fee is never negative and a part is at most 10%");
-  return Number((big(Math.max(0, amount - roundDiv(amount * part, 10000) - fee)) * big(rateNum)) / big(rateDen));
+  return Number((xbig(Math.max(0, amount - roundDiv(amount * part, 10000) - fee)) * xbig(rateNum)) / xbig(rateDen));
 }
 /** The least a person pays so that at least `want` arrives, the way's fee and LynkOmni's part included. */
 export function xcNeed(want: number, fee: number, rateNum: number, rateDen: number, part: number): number {
   if (!whole(want)) throw new Error("whole numbers only"); if (want <= 0) throw new Error("more than nothing is wanted"); xcArrives(1, fee, rateNum, rateDen, part);
-  const got = (a: number): number => xcArrives(a, fee, rateNum, rateDen, part), net = Number((big(want) * big(rateDen) + big(rateNum) - 1n) / big(rateNum)) + fee;
-  let a = Math.max(1, Number((big(net) * 10000n) / big(10000 - part)) - 2); while (got(a) < want) a++; while (a > 1 && got(a - 1) >= want) a--; return a;
+  const got = (a: number): number => xcArrives(a, fee, rateNum, rateDen, part), net = Number((xbig(want) * xbig(rateDen) + xbig(rateNum) - 1n) / xbig(rateNum)) + fee;
+  let a = Math.max(1, Number((xbig(net) * 10000n) / xbig(10000 - part)) - 2); while (got(a) < want) a++; while (a > 1 && got(a - 1) >= want) a--; return a;
 }
 /** What the full price is made of, in the to currency: at_mid = arrives + part + way + partner, exactly. */
 export function xcWhy(amount: number, fee: number, rate: XcRate, mid: XcRate, part: number): { at_mid: number; arrives: number; part: number; way: number; partner: number } {
-  const arrives = xcArrives(amount, fee, rate[0], rate[1], part), at = (n: number): number => Number((big(n) * big(mid[0])) / big(mid[1])), at_mid = at(amount), ours = at(roundDiv(amount * part, 10000)), way = at(fee);
+  const arrives = xcArrives(amount, fee, rate[0], rate[1], part), at = (n: number): number => Number((xbig(n) * xbig(mid[0])) / xbig(mid[1])), at_mid = at(amount), ours = at(roundDiv(amount * part, 10000)), way = at(fee);
   return { at_mid, arrives, part: ours, way, partner: at_mid - arrives - ours - way };
 }
 /** A rate worked out through a common currency, as the shortest fraction. */
 export function xcCross(a: XcRate, b: XcRate): [number, number] {
   if (!whole(...a, ...b)) throw new Error("whole numbers only"); if (Math.min(...a, ...b) <= 0) throw new Error("a rate is more than nothing");
-  const n = big(a[0]) * big(b[0]), d = big(a[1]) * big(b[1]); let x = n, y = d; while (y) [x, y] = [y, x % y];
-  if (n / x > big(Number.MAX_SAFE_INTEGER) || d / x > big(Number.MAX_SAFE_INTEGER)) throw new Error("too long for a rate"); return [Number(n / x), Number(d / x)];
+  const n = xbig(a[0]) * xbig(b[0]), d = xbig(a[1]) * xbig(b[1]); let x = n, y = d; while (y) [x, y] = [y, x % y];
+  if (n / x > xbig(Number.MAX_SAFE_INTEGER) || d / x > xbig(Number.MAX_SAFE_INTEGER)) throw new Error("too long for a rate"); return [Number(n / x), Number(d / x)];
 }
-export const xcReached = (rate: XcRate, target: XcRate): boolean => big(rate[0]) * big(target[1]) >= big(target[0]) * big(rate[1]);
+export const xcReached = (rate: XcRate, target: XcRate): boolean => xbig(rate[0]) * xbig(target[1]) >= xbig(target[0]) * xbig(rate[1]);
 /** An amount shared by weights: it adds up exactly, and nobody is a whole unit away from their exact share. */
 export function xcShares(total: number, weights: readonly number[]): number[] {
   if (!whole(total, ...weights)) throw new Error("whole numbers only"); if (total < 0 || !weights.length || Math.min(...weights) <= 0) throw new Error("an amount and every share are more than nothing");
-  const w = big(weights.reduce((a, b) => a + b, 0)), out = weights.map((x) => Number((big(total) * big(x)) / w)), rest = weights.map((x) => (big(total) * big(x)) % w), order = weights.map((_, i) => i).sort((a, b) => (rest[a]! > rest[b]! ? -1 : rest[a]! < rest[b]! ? 1 : a - b));
+  const w = xbig(weights.reduce((a, b) => a + b, 0)), out = weights.map((x) => Number((xbig(total) * xbig(x)) / w)), rest = weights.map((x) => (xbig(total) * xbig(x)) % w), order = weights.map((_, i) => i).sort((a, b) => (rest[a]! > rest[b]! ? -1 : rest[a]! < rest[b]! ? 1 : a - b));
   for (const i of order.slice(0, total - out.reduce((a, b) => a + b, 0))) out[i]!++; return out;
 }

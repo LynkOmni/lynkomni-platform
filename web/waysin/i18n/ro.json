@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "Activitate de securitate",
   "wy_add_contact": "Adaugă o persoană",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "schimbi blocarea pe țări",
   "wy_su_act_data_download": "descarci datele tale",
   "wy_su_act_developer_key_new": "faci o cheie nouă de dezvoltator",
+  "wy_su_act_exchange_money": "schimbarea sau trimiterea banilor",
   "wy_su_act_large_payment": "faci o plată mare",
   "wy_su_act_link_outside_sign_in": "legi o conectare din afară",
   "wy_su_act_new_backup_codes": "faci coduri de rezervă noi",

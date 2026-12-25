@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "Aktiviti keselamatan",
   "wy_add_contact": "Tambah orang",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "menukar kunci negara anda",
   "wy_su_act_data_download": "memuat turun data anda",
   "wy_su_act_developer_key_new": "mencipta kunci pembangun baharu",
+  "wy_su_act_exchange_money": "menukar atau menghantar wang",
   "wy_su_act_large_payment": "membuat bayaran besar",
   "wy_su_act_link_outside_sign_in": "memautkan log masuk luar",
   "wy_su_act_new_backup_codes": "mencipta kod sandaran baharu",

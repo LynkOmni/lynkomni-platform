@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "Beveiligingsactiviteit",
   "wy_add_contact": "Persoon toevoegen",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "je landvergrendeling te wijzigen",
   "wy_su_act_data_download": "je gegevens te downloaden",
   "wy_su_act_developer_key_new": "een nieuwe ontwikkelaarssleutel te maken",
+  "wy_su_act_exchange_money": "geld wisselen of sturen",
   "wy_su_act_large_payment": "een grote betaling te doen",
   "wy_su_act_link_outside_sign_in": "een externe aanmelding te koppelen",
   "wy_su_act_new_backup_codes": "nieuwe back-upcodes te maken",

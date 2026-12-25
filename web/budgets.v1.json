@@ -269,6 +269,12 @@
    "file_kb": 1900,
    "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkGate lane sign carries the shared device parts and words in all 51 language packs with LynkGate's engine, as its lane booth does; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "exchange-phone": {
+   "first_tap": "#screen [data-act=\"xc:tab:rates\"]",
+   "root": "#screen",
+   "file_kb": 2100,
+   "file_kb_reason": "Set on 25 December 2026 (build section 10, lane M5): LynkExchange on a person's phone with its engine, the shared step-up card, the phone's keyboard and the words in all 51 language packs; a real phone downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "gate-pass": {
    "first_tap": "#screen [data-act=\"gp:tab:car\"]",
    "root": "#screen",

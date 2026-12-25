@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "பாதுகாப்பு செயல்பாடு",
   "wy_add_contact": "ஒருவரைச் சேர்",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "உங்கள் நாட்டுப் பூட்டை மாற்ற",
   "wy_su_act_data_download": "உங்கள் தரவைப் பதிவிறக்க",
   "wy_su_act_developer_key_new": "புதிய டெவலப்பர் விசையை உருவாக்க",
+  "wy_su_act_exchange_money": "பணத்தை மாற்ற அல்லது அனுப்ப",
   "wy_su_act_large_payment": "பெரிய தொகையைச் செலுத்த",
   "wy_su_act_link_outside_sign_in": "வெளிப் புகுபதிவை இணைக்க",
   "wy_su_act_new_backup_codes": "புதிய காப்புக் குறியீடுகளை உருவாக்க",

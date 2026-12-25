@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "Безбедносна активност",
   "wy_add_contact": "Додај особу",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "променити закључавање на земље",
   "wy_su_act_data_download": "преузети своје податке",
   "wy_su_act_developer_key_new": "направити нови кључ за програмере",
+  "wy_su_act_exchange_money": "замену или слање новца",
   "wy_su_act_large_payment": "извршити велико плаћање",
   "wy_su_act_link_outside_sign_in": "повезати спољну пријаву",
   "wy_su_act_new_backup_codes": "направити нове резервне кодове",

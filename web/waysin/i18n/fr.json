@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "Activité de sécurité",
   "wy_add_contact": "Ajouter une personne",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "changer votre verrou par pays",
   "wy_su_act_data_download": "télécharger vos données",
   "wy_su_act_developer_key_new": "créer une nouvelle clé développeur",
+  "wy_su_act_exchange_money": "changer ou envoyer de l’argent",
   "wy_su_act_large_payment": "effectuer un paiement important",
   "wy_su_act_link_outside_sign_in": "lier une connexion externe",
   "wy_su_act_new_backup_codes": "créer de nouveaux codes de secours",

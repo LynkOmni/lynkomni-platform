@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
+ "source_sha256": "c51ee26537ab3b5d3575247ae05a9f823c5dfcda0244657f7a24927e717cfbe4",
  "texts": {
   "wy_activity_title": "Дії з безпеки",
   "wy_add_contact": "Додати людину",
@@ -261,6 +261,7 @@
   "wy_su_act_country_lock_change": "змінити блокування за країною",
   "wy_su_act_data_download": "завантажити свої дані",
   "wy_su_act_developer_key_new": "створити новий ключ розробника",
+  "wy_su_act_exchange_money": "обміняти або надіслати гроші",
   "wy_su_act_large_payment": "здійснити великий платіж",
   "wy_su_act_link_outside_sign_in": "прив'язати зовнішній вхід",
   "wy_su_act_new_backup_codes": "створити нові резервні коди",
