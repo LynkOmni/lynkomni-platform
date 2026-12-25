@@ -1,0 +1,30 @@
+/** LynkQuery's website check as the cloud runs it (services/query_check.py): pages are read one after another over hours or days, so each
+ *  page is boiled down as soon as it arrives and the whole website is judged from what was kept. The same checks as on every screen
+ *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
+import { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole } from "./querycheck.js";
+import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./querycheck.js";
+import { qyPageList, qyRobots } from "./queryweb.js";
+
+const QN_MOVED = /^(url_|https$|status|hops$|loop$|temp_redirect$|redirect_to_http$)/;
+const qnMark = (words: string[]): string => { const s = words.join(" ").toLowerCase(); let a = 0xdeadbeef, b = 0x41c6ce57, c = 0x811c9dc5, d = 0x9e3779b9; for (let i = 0; i < s.length; i++) { const x = s.charCodeAt(i); a = Math.imul(a ^ x, 2654435761); b = Math.imul(b ^ x, 1597334677); c = Math.imul(c ^ x, 0x01000193); d = Math.imul(d ^ x, 0x5bd1e995); d ^= d >>> 13; } return [s.length, a, b, c, d].map((x) => (x >>> 0).toString(36)).join("-"); };
+
+/** One page, small enough to keep. A page that sends people on is judged by its address and its way only: what they then see is another page. */
+export function qyKeep(r: QyRead, robots_text: string | null = null): QyPage {
+  const moved = r.hops > 0, p = qyFacts(moved ? { ...r, html: "" } : r, robots_text === null ? null : qyRobots(robots_text));
+  if (moved) { const facts: QyFacts = {}; for (const [k, v] of Object.entries(p.facts)) if (QN_MOVED.test(k)) facts[k] = v; return { ...p, facts, title: "", desc: "", h1: "", words: [], mark: "", main: null, own: [], hl: [], data: [], hidden: false }; }
+  return { ...p, words: p.words.length ? [qnMark(p.words)] : [] };
+}
+export interface QyResult { health: number | null; asked: number; pages: number; findings: QyFinding[] }
+/** The whole website once every page has been read. `visits` says how many people came to each path lately. */
+export function qyFinish(pages: QyPage[], site: QySiteFacts, front: string, visits: Record<string, number> = {}): QyResult {
+  const all = pages.map((p) => ({ ...p, facts: { ...p.facts } })), whole = qyWhole(all, site, front), r = [...all.map((p) => qyCheck(p.facts, p.address, p.data)), qyCheck(whole, front)];
+  return { health: qyHealth(r), asked: r.reduce((n, x) => n + x.asked, 0), pages: pages.length, findings: qyFirst(r.flatMap((x) => x.findings), (a) => { try { return visits[new URL(a).pathname] ?? 0; } catch { return 0; } }) };
+}
+export type QyJob = { do: "pages"; reads: QyRead[]; robots_text: string | null } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
+/** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
+export function qyJob(j: QyJob): unknown {
+  if (j.do === "pages") return j.reads.map((r) => { try { return qyKeep(r, j.robots_text); } catch { return null; } });
+  if (j.do === "list") return qyPageList(j.xml);
+  if (j.do === "robots") return { lists: qyRobots(j.text).lists };
+  return qyFinish(j.pages, j.site, j.front, j.visits);
+}

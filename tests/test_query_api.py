@@ -129,6 +129,7 @@ class Fields(QueryBase):
         q.db.execute("insert into qy_visit values('m1',?,?,'/','search','phone',3,1)", (site, DAY)); q.db.execute("insert into qy_find values('m1',?,?,'rye',1,5)", (site, DAY))
         self.assertEqual(self.ask("query:words.write", "POST", body={"website": site, "word": "Rye Bread"})[0], 200)
         q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 1, "at": T, "kind": "goal", "data": {"site": site, "kind": "visits", "target": 9, "by_day": "2099-01-01"}}], T)
+        q.db.execute("insert into qy_found values('m1',?,?,'title_missing',?,'high',?,?,'open',0,0)", (site, f"https://{site}/", json.dumps({"count": 1}), T, T))
         for scope, want in QA.MINE["fields"]["gives"].items():
             r = self.ok(scope)["records"] if not D.is_write(scope) else [q.keep.words("m1")[0]]
             self.assertTrue(r, scope); self.assertEqual(set(r[0]), set(want), scope)

@@ -6,7 +6,7 @@
   "id": "query",
   "family": "lynkquery",
   "name": "LynkQuery API",
-  "can": "Your websites and how they are, pages waiting to be read, what each page answered, visits as totals by day, page, source or device, words searched on your website from 5 times up, the words you follow with your place in search, your goals, and the fixes waiting for a person; never who a visitor was, never a rival's private figures",
+  "can": "Your websites and how they are, pages waiting to be read, what each page answered, visits as totals by day, page, source or device, words searched on your website from 5 times up, the words you follow with your place in search, your goals, what each check found and since when, and the fixes waiting for a person; never who a visitor was, never a rival's private figures",
   "usage": "plan_limits",
   "build_section": 12,
   "scopes": [
@@ -18,7 +18,8 @@
    "fixes.read",
    "words.read",
    "words.write",
-   "goals.read"
+   "goals.read",
+   "findings.read"
   ],
   "own_account": true
  },
@@ -89,6 +90,18 @@
     "now_x10": "whole?",
     "by_day": "text",
     "state": "text"
+   },
+   "query:findings.read": {
+    "id": "text",
+    "website": "text",
+    "page": "text",
+    "check": "text",
+    "level": "text",
+    "times": "whole",
+    "state": "text",
+    "first_seen": "time",
+    "last_seen": "time",
+    "came_back": "whole"
    }
   },
   "takes": {

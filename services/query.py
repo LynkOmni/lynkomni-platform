@@ -181,6 +181,8 @@ class QueryCloud:
         create table if not exists qy_draft(id integer primary key, owner text, kind text, about text, made integer, state text, by_who text);""")
         from services.query_keep import QueryKeep
         s.keep = QueryKeep(s)
+        from services.query_check import QueryCheck
+        s.check = QueryCheck(s)
 
     # ---- websites
     def tier(s, owner):
@@ -268,8 +270,9 @@ class QueryCloud:
     def step(s, now=None, most=50):
         """Visits whose turn has come: at most one for each website now, whoever asked. The robots file is asked first and always obeyed."""
         t, done = _now(now), []
-        rows = s.db.execute("select w.id, w.owner, w.site, w.address, w.tries, coalesce(p.pace_ms, ?) from qy_wait w left join qy_pace p on p.site=w.site where w.due<=? and coalesce(p.next_at, 0)<=? group by w.site order by min(w.id) limit ?", (ROBOT["pace_ms"], t, t, most)).fetchall()
-        for i, owner, site, address, tries, pace in rows:
+        rows = s.db.execute("select w.id, w.owner, w.site, w.address, w.why, w.tries, coalesce(p.pace_ms, ?) from qy_wait w left join qy_pace p on p.site=w.site where w.due<=? and coalesce(p.next_at, 0)<=? group by w.site order by min(w.id) limit ?", (ROBOT["pace_ms"], t, t, most)).fetchall()
+        for i, owner, site, address, why, tries, pace in rows:
+            probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
             if not s.left(owner, t):
                 s.db.execute("update qy_wait set due=? where owner=?", (t + DAY, owner)); continue
             try:
@@ -278,8 +281,10 @@ class QueryCloud:
                     s.db.execute("insert or replace into qy_pace values(?,?,?)", (site, t + -(-pace // 1000), pace)); continue
                 if rob == "closed":
                     s.db.execute("update qy_wait set due=? where owner=? and site=?", (t + 3600, owner, site)); continue
-                if not allowed(rob, address):
-                    s.db.execute("delete from qy_wait where id=?", (i,)); s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True}))); continue
+                if why != "probe:robots" and not allowed(rob, address):
+                    s.db.execute("delete from qy_wait where id=?", (i,))
+                    if not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
+                    continue
                 least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], rob["delay_s"] * 1000))
                 a = s.visit(address)
             except PermissionError:
@@ -291,9 +296,9 @@ class QueryCloud:
             s.db.execute("insert or replace into qy_pace values(?,?,?)", (site, t + -(-pace // 1000), pace))
             if busy and tries + 1 < ROBOT["tries"]:
                 s.db.execute("update qy_wait set tries=tries+1, due=? where id=?", (t + -(-pace // 1000), i)); continue
-            s.db.execute("delete from qy_wait where id=?", (i,)); s._use(owner, t)
-            s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "ms": a["ms"], "bytes": len(a["body"])})))
-            done.append({"owner": owner, "site": site, "address": address, "status": a["status"], "answer": a})
+            s.db.execute("delete from qy_wait where id=?", (i,))
+            if not probe: s._use(owner, t); s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "ms": a["ms"], "bytes": len(a["body"])})))
+            done.append({"owner": owner, "site": site, "address": address, "why": why, "status": a["status"], "answer": a})
         s.db.commit()
         return done
 
@@ -418,7 +423,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.db.commit()
+        s.keep.forget(owner); s.check.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -436,10 +441,14 @@ class QueryAutomations:
         return out or None
 
     def crawl(s, subject, payload, now=None):
-        n = len(s.q.step(now)); return {"visited": n} if n else None
+        n = len(s.q.check.step(now)); return {"visited": n} if n else None
 
     def weekly_check(s, subject, payload, now=None):
-        n = s.q.ask(subject, [s.q._site(subject, x)["front"] for x in s.q.sites(subject)], "weekly", now); return {"waiting": n} if n else None
+        n = 0
+        for x in s.q.sites(subject):
+            try: s.q.check.start(subject, "owner", x, now); n += 1
+            except ValueError: break                           # the month's pages are used
+        return {"waiting": n} if n else None
 
     def page_moved(s, subject, payload, now=None):
         old, new = payload.get("from"), payload.get("to")

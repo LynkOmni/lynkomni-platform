@@ -109,7 +109,11 @@ def register(p, now=time.time):
         of(m, q)
         return [g for g in c.keep.goals(m, now()) if q.get("website") in (None, g["website"])]
 
-    ways = {"words.read": reads(words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
+    def findings(m, q):
+        of(m, q)
+        return c.check.rows(m, q.get("website"))
+
+    ways = {"findings.read": reads(findings), "words.read": reads(words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
     for scope, fn in ways.items():
         d.route(f"query:{scope}", fn)

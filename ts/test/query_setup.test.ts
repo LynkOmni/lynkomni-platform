@@ -2,6 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { qyFinish, qyJob, qyKeep } from "../src/queryrun.js";
 import { qyFindTable, qyOpenFile, qyReadTable } from "../src/queryfile.js";
 import { qyFault, qyNorm } from "../src/querywords.js";
 import { QueryView } from "../src/queryview.js";
@@ -83,4 +86,9 @@ test("what a device sends is what the cloud takes (contract/vectors/query-change
   const at = Date.UTC(2026, 11, 25) / 1000, q = new LiveQuery("Ama", "pro", () => at); q.addSite("Ama", "ama-cafe.example"); q.follow("Ama", "ama-cafe.example", ["Mandazi", "rye bread"]); q.addClient("Ama", "Hill Bread", ""); q.addSite("Ama", "hill.example", [...q.clients.keys()][0]!); q.bring("Ama", [["mandazi", 1300]], "2026-12-25");
   const g = q.setGoal("Ama", { site: "ama-cafe.example", kind: "place", word: "Mandazi", target: 3, by_day: "2027-03-31" }); q.setGoal("Ama", { site: "ama-cafe.example", kind: "visits", word: null, target: 500, by_day: "2027-03-31" }); assert.ok(g.ok); q.removeGoal("Ama", g.id);
   assert.deepEqual(q.send().map(({ seq, at: t, kind, data }) => ({ seq, at: t, kind, data })), JSON.parse(readFileSync(new URL("../../../contract/vectors/query-changes.v1.json", import.meta.url), "utf8")).changes);
+});
+test("the program the cloud runs is the one these checks make", () => {
+  execFileSync(process.execPath, [fileURLToPath(new URL("../../../tools/query_worker.mjs", import.meta.url)), "--check"], { stdio: "pipe" });
+  const p = qyKeep({ address: "https://a.example/x", status: 200, hops: 1, headers: {}, html: "<h1>Hi</h1>", ms: 1 }); assert.ok(!("h1_n" in p.facts) && p.facts["hops"] === 1); assert.equal(qyFinish([], { robots_status: 404, robots_text: "", list_status: 404, list: null, now: 0 }, "https://a.example/").pages, 0);
+  assert.deepEqual(qyJob({ do: "pages", robots_text: null, reads: [{ address: "nonsense", status: 200, hops: 0, headers: {}, html: "", ms: 0 }] }), [null]);
 });
