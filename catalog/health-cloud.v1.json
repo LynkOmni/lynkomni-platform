@@ -581,6 +581,18 @@
     "join"
    ],
    "part": "identity"
+  },
+  "parted": {
+   "act": [
+    "settle"
+   ],
+   "part": "identity"
+  },
+  "parted_seen": {
+   "act": [
+    "confirm"
+   ],
+   "part": "identity"
   }
  },
  "kiosk_writes": [
@@ -609,7 +621,10 @@
   "most_days": 365,
   "kinds_never": [
    "maybe_same",
-   "not_same"
+   "not_same",
+   "joined",
+   "parted",
+   "parted_seen"
   ]
  },
  "person": {
@@ -626,7 +641,10 @@
    "ward_looked",
    "check_in_answered",
    "maybe_same",
-   "not_same"
+   "not_same",
+   "joined",
+   "parted",
+   "parted_seen"
   ],
   "dangerous_result_waits_for_a_person": true,
   "code_minutes": 30

@@ -74,7 +74,7 @@ export class LiveCheckIn {
   }
   /** Whom the cloud thinks somebody may be. It is only a question: a named person says whether it is the same person. */
   maybe(p: string): string[] {
-    const said = new Set(this.M.of(p, "not_same").map((o) => this.M.id(String(o.d.other)))), me = this.M.id(p);
+    const said = new Set([...this.M.of(p, "not_same").map((o) => this.M.id(String(o.d.other))), ...this.M.partedFrom(p)]), me = this.M.id(p);
     return [...new Set(this.M.of(p, "maybe_same").flatMap((o) => o.d.with as string[]).map((q) => this.M.id(q)))].filter((q) => q !== me && !said.has(q) && this.M.patients().includes(q));
   }
   /** The same person: today's arrival goes on under the record that was here first, and everything of both stays. */

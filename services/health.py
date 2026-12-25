@@ -71,7 +71,9 @@ class HealthCloud:
         create table if not exists hc_keys(owner text primary key, locked blob);
         create table if not exists hc_rows(place text, n integer, oid text, owner text, box blob, bh text, chain text, primary key(place, n), unique(place, oid));
         create table if not exists hc_names(place text, p text, box blob, primary key(place, p));
-        create table if not exists hc_joined(place text, gone text, keep text, primary key(place, gone));
+        create table if not exists hc_joined(place text, gone text, keep text, at integer, dev text, num integer, primary key(place, gone));
+        create table if not exists hc_moved(place text, oid text, owner text, box blob, primary key(place, oid));
+        create table if not exists hc_parted(place text, p text, primary key(place, p));
         create table if not exists hc_aside(id text primary key, place text, device text, at integer, why text, box blob, settled text);
         create table if not exists hc_codes(code text primary key, place text, p text, ends integer);
         create table if not exists hc_links(account text, place text, p text, guardian integer, primary key(account, place, p));
@@ -224,13 +226,59 @@ class HealthCloud:
 
     def _add(s, place, op):
         owner, text = s._owner(place, op["p"]), H.text(op)
-        box = s._lock(owner, text)
+        whose = s._whose(place, op)                            # after two records were parted, an entry may belong to the other one
+        box = s._lock(whose or owner, text)
         last = s.db.execute("select n, chain from hc_rows where place=? order by n desc limit 1", (place,)).fetchone() or (0, "")
         n, bh = last[0] + 1, _h(box)
-        s.db.execute("insert into hc_rows values(?,?,?,?,?,?,?)", (place, n, op["id"], owner, box, bh, _h(f"{last[1]}|{n}|{op['id']}|{bh}")))
-        if op["kind"] == "joined":
-            s.db.execute("insert or replace into hc_joined values(?,?,?)", (place, op["d"].get("gone"), op["p"]))
+        s.db.execute("insert into hc_rows values(?,?,?,?,?,?,?)", (place, n, op["id"], owner, None if whose else box, bh, _h(f"{last[1]}|{n}|{op['id']}|{bh}")))
+        if whose:
+            s.db.execute("insert or replace into hc_moved values(?,?,?,?)", (place, op["id"], whose, box))
+        if op["kind"] in ("joined", "parted"):
+            gone, key = str(op["d"].get("gone")), H.order(op)
+            old = s.db.execute("select at, dev, num from hc_joined where place=? and gone=?", (place, gone)).fetchone()
+            if not old or tuple(old) < key:                    # a tablet that was offline for days never undoes what a person did later
+                s.db.execute("insert or replace into hc_joined values(?,?,?,?,?,?)", (place, gone, op["p"] if op["kind"] == "joined" else None, *key))
+            if op["kind"] == "parted":
+                s._part(place, op, gone)
         return n
+
+    def _whose(s, place, op):
+        """None, or the owner a new entry belongs to instead: named when two records were parted, or by the entry it refers to."""
+        r = s.db.execute("select owner from hc_moved where place=? and oid=?", (place, op["id"])).fetchone()
+        if r:
+            return r[0]
+        if not s.db.execute("select 1 from hc_parted where place=? and p=?", (place, op["p"])).fetchone():
+            return None
+        for v in op["d"].values():
+            r = s.db.execute("select coalesce(m.owner, r.owner) from hc_rows r left join hc_moved m on m.place=r.place and m.oid=r.oid where r.place=? and r.oid=?", (place, v)).fetchone() if isinstance(v, str) else None
+            if r and s.db.execute("select 1 from hc_parted where place=? and p=?", (place, r[0].rsplit("/", 1)[1])).fetchone():
+                return r[0] if r[0] != s._owner(place, op["p"]) else None
+        return None
+
+    def _part(s, place, op, gone):
+        """Every entry goes under the key of the person it belongs to, so that erasing one of the two never touches the other."""
+        two = {p: s._owner(place, p) for p in (op["p"], gone)}
+        for p in two:
+            s.db.execute("insert or ignore into hc_parted values(?,?)", (place, p))
+        said = {**{i: gone for i in op["d"].get("gone_too", [])}, **{i: op["p"] for i in op["d"].get("keep_too", [])}}
+        rows = [(json.loads(x), o) for p, o in two.items() for _, _, x in s._raw(place, o) if x is not None]
+        whose = {}
+        for e, o in sorted(rows, key=lambda r: H.order(r[0])):
+            now = o.rsplit("/", 1)[1]
+            p = said.get(e["id"]) or H.follows(e, whose) or now
+            whose[e["id"]] = p
+            if p != now:
+                s.db.execute("insert or replace into hc_moved values(?,?,?,?)", (place, e["id"], two[p], s._lock(two[p], H.text(e))))
+                s.db.execute("update hc_rows set box=null where place=? and oid=?", (place, e["id"]))
+        for i, p in said.items():                              # an entry another tablet has not brought yet
+            if i not in whose:
+                s.db.execute("insert or replace into hc_moved values(?,?,?,null)", (place, i, two[p]))
+        calls = getattr(s.p, "plan_calls", None)
+        if calls:
+            for p in two:                                      # a call must never read one person's medicines to the other
+                calls.parted(place, p, op["at"] * 60)
+        linked = s.db.execute("select count(*) from hc_links where place=? and p in (?,?)", (place, *two)).fetchone()[0]
+        s._say(s._place(place)["merchant"], "records_parted", place=place, seen_by_a_person=bool(linked))
 
     def _aside(s, place, device, op, why, t):
         text = json.dumps(op, ensure_ascii=False, sort_keys=True, default=str)[: 2 * H.ENTRY["most_bytes"]]
@@ -283,7 +331,7 @@ class HealthCloud:
         return n
 
     def _why(s, place, dev, op, known):
-        r = s.db.execute("select owner, box from hc_rows where place=? and oid=?", (place, op["id"])).fetchone()
+        r = s.db.execute("select coalesce(m.owner, r.owner), case when m.oid is null then r.box else m.box end from hc_rows r left join hc_moved m on m.place=r.place and m.oid=r.oid where r.place=? and r.oid=?", (place, op["id"])).fetchone()
         if r:
             return "same" if s._open(r[0], r[1]) in (H.text(op), None) else "changed"
         # the writing device must be, or have been, one of this place; a colleague's tablet may carry its entries here
@@ -347,11 +395,16 @@ class HealthCloud:
 
     # ---- entries out
     def _rows(s, place, after=0, most=None, owner=None):
-        q, a = "select n, owner, box from hc_rows where place=? and n>?", [place, after]
         if owner:
-            q, a = q + " and owner=?", a + [owner]
-        q += " order by n" + (f" limit {int(most)}" if most else "")
-        return [(n, json.loads(x)) for n, o, b in s.db.execute(q, a).fetchall() if (x := s._open(o, b)) is not None]
+            return sorted(((n, json.loads(x)) for n, _, x in s._raw(place, owner) if x is not None and n > after), key=lambda r: r[0])
+        q = "select r.n, coalesce(m.owner, r.owner), case when m.oid is null then r.box else m.box end from hc_rows r left join hc_moved m on m.place=r.place and m.oid=r.oid where r.place=? and r.n>? order by r.n" + (f" limit {int(most)}" if most else "")
+        return [(n, json.loads(x)) for n, o, b in s.db.execute(q, (place, after)).fetchall() if (x := s._open(o, b)) is not None]
+
+    def _raw(s, place, owner):
+        """(number, entry id, text) of everything that belongs to this owner now; the text is None once it was erased."""
+        rows = s.db.execute("select n, oid, box from hc_rows r where owner=? and place=? and not exists(select 1 from hc_moved m where m.place=r.place and m.oid=r.oid)", (owner, place)).fetchall()
+        rows += s.db.execute("select r.n, r.oid, m.box from hc_moved m join hc_rows r on r.place=m.place and r.oid=m.oid where m.place=? and m.owner=?", (place, owner)).fetchall()
+        return [(n, i, s._open(owner, b)) for n, i, b in rows]
 
     def give(s, device, after=0, now=None):
         """Everything of its own place that the device does not have yet, in the cloud's order. Kiosks and screens get nothing."""
@@ -365,17 +418,20 @@ class HealthCloud:
         return {"entries": [op for _, op in rows], "at": at, "more": at < end}
 
     def verify(s, place):
-        """True while nothing in the place's log was changed, taken out or put in between."""
+        """True while nothing in the place's log was changed, taken out or put in between. An entry that went to its right person when two
+        records were parted stands under that person's key, and is missed when it is gone."""
         last = ""
-        for i, (n, oid, box, bh, chain) in enumerate(s.db.execute("select n, oid, box, bh, chain from hc_rows where place=? order by n", (place,)), 1):
-            if n != i or chain != _h(f"{last}|{n}|{oid}|{bh}") or (box is not None and _h(box) != bh):
+        moved = {i for i, in s.db.execute("select oid from hc_moved where place=?", (place,))}
+        keys = {o for o, in s.db.execute("select owner from hc_keys")}
+        for i, (n, oid, owner, box, bh, chain) in enumerate(s.db.execute("select n, oid, owner, box, bh, chain from hc_rows where place=? order by n", (place,)).fetchall(), 1):
+            if n != i or chain != _h(f"{last}|{n}|{oid}|{bh}") or (box is not None and _h(box) != bh) or (box is None and oid not in moved and owner in keys):
                 return False
             last = chain
         return True
 
     def _record(s, place, p):
         """Everything of one person here. Records that a named person joined are one record."""
-        up = dict(s.db.execute("select gone, keep from hc_joined where place=?", (place,)).fetchall())
+        up = dict(s.db.execute("select gone, keep from hc_joined where place=? and keep is not null", (place,)).fetchall())
 
         def root(x):
             seen = set()
@@ -384,7 +440,7 @@ class HealthCloud:
                 x = up[x]
             return x
         same = {p} | {x for x in set(up) | set(up.values()) if root(x) == root(p)}
-        return [op for _, op in sorted((r for x in same for r in s._rows(place, owner=s._owner(place, x))), key=lambda r: r[0])]
+        return [op for _, op in sorted(((n, dict(op, p=x)) for x in same for n, op in s._rows(place, owner=s._owner(place, x))), key=lambda r: r[0])]
 
     # ---- names, beside the record and never in it
     def hand_name(s, device, p, name, born="", now=None):
@@ -412,7 +468,7 @@ class HealthCloud:
         return {"ok": True}
 
     def _names(s, place):
-        up = dict(s.db.execute("select gone, keep from hc_joined where place=?", (place,)).fetchall())
+        up = dict(s.db.execute("select gone, keep from hc_joined where place=? and keep is not null", (place,)).fetchall())
         out = {}
         for p, b in sorted(s.db.execute("select p, box from hc_names where place=? order by p", (place,)).fetchall(), key=lambda r: r[0] in up):
             x = s._open(s._owner(place, p), b)
@@ -611,6 +667,7 @@ class HealthCloud:
         owners = {s._owner(place, op["p"]) for op in s._record(place, p)}
         for o in owners:
             s.db.execute("update hc_rows set box=null where owner=?", (o,))
+            s.db.execute("update hc_moved set box=null where owner=?", (o,))
             s.db.execute("delete from hc_keys where owner=?", (o,))
             s.db.execute("delete from hc_names where place=? and p=?", (place, o.rsplit("/", 1)[1]))
         s.db.execute("delete from hc_links where place=? and p=?", (place, p))

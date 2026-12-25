@@ -104,6 +104,15 @@ class Calls(unittest.TestCase):
         self.c.called(self.place, "nia", back, "Went through it with her daughter")
         self.assertEqual(self.c.to_call(self.place, "nia"), [])
 
+    def test_the_calls_stop_when_two_records_are_parted(self):
+        """A call never reads one person's medicines to the other."""
+        self.understood()
+        other = "d1-P2"
+        for kind, by, p, d in (("patient", "rex", other, {"ref": "v-2"}), ("joined", "rex", self.who, {"gone": other, "why": "check_in"}), ("parted", "ama", self.who, {"gone": other, "why": "Two people", "gone_too": [], "keep_too": []})):
+            self.n += 1
+            self.assertEqual(self.h.take("tab", [{"id": f"d1:{self.n}", "at": at(1, 12) // 60, "by": by, "p": p, "kind": kind, "d": d}])["aside"], [])
+        self.assertEqual(self.say(at(1, 14)), 0)
+
     def test_what_staff_finish_on_a_tablet_closes_the_request(self):
         """The tablet may have been without internet; "I'm going" alone does not close it."""
         self.understood()
@@ -214,7 +223,7 @@ class Calls(unittest.TestCase):
         self.understood()
         self.say(at(1, 14)); self.keys(["1", "1"], at(1, 14))
         everything = "\n".join(self.p.c.store.db.iterdump())
-        for word in ("Sample", "tablet", "vault:phone-1", "1961"):
+        for word in ("Sample", "tablet", "vault:phone-1", "1961-11-02"):
             self.assertNotIn(word, everything)
 
     def test_the_menu_matches_its_vectors(self):

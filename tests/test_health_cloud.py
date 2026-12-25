@@ -268,6 +268,44 @@ class ThePerson(Case):
         self.assertEqual(h.erase(self.place, ALMA, "cl", "own"), 2)
         self.assertEqual(h.names("dev-d1"), {other: "Alma Uwase"})
 
+    def test_two_people_joined_by_mistake_become_two_again(self):
+        """The devices and the cloud agree on whose every entry is, in whatever order they arrive; erasing one leaves the other whole."""
+        A = DAYS["apart"]
+        for order in ((0, 1), (1, 0)):
+            p = Platform()
+            h = p.health = HealthCloud(p, key=b"k" * 32, now=lambda: T)
+            place = h.open_place("m-clinic", "RW")
+            h.add_staff(place, "own", "owner", "own", now=0)
+            for x in DAYS["team"]:
+                h.add_staff(place, x["id"], x["role"], "own", now=0)
+            for n in range(1, 8):
+                self.assertEqual(h.add_device(place, f"dev-d{n}", "staff", "own", now=0), f"d{n}")
+            for i in order:
+                h.take(f"dev-{A['devices'][i]['code']}", A["devices"][i]["entries"])
+            self.assertEqual(h.set_aside(place, "cl"), [], "what came before its person was taken in by itself")
+            for who in ("one", "two"):
+                self.assertEqual(sorted(e["id"] for e in h._record(place, A[who])), sorted(A["of"][who]), (order, who))
+            two = h._record(place, A["two"])
+            self.assertEqual({e["d"]["to"] for e in two if e["kind"] == "allergy"}, {"latex"})
+            self.assertEqual(sorted(e["d"]["value"] for e in two if e["kind"] == "result"), [41, 42], "a result goes with its test, also from a tablet that knew nothing")
+            self.assertTrue(h.verify(place))
+            given = h.give("dev-d1")["entries"]
+            self.assertEqual(sorted(map(H.text, given)), sorted(H.text(e) for d in A["devices"] for e in d["entries"]), "the devices get every entry exactly as it was written")
+            self.assertEqual(h.take("dev-d6", A["devices"][0]["entries"])["aside"], [], "brought twice")
+            h.link("acc-one", h.person_code(place, "rex", A["one"]))
+            seen = json.dumps(h.mine("acc-one"))
+            for secret in ("latex", "Of the second", A["two"], "Another birth day"):
+                self.assertNotIn(secret, seen)
+            self.assertIn("Of the first", seen)
+            moved = h.db.execute("select * from hc_moved where place=? limit 1", (place,)).fetchone()
+            h.db.execute("delete from hc_moved where place=? and oid=?", (place, moved[1]))
+            self.assertFalse(h.verify(place), "a moved entry that disappears is found")
+            h.db.execute("insert into hc_moved values(?,?,?,?)", moved)
+            h.erase(place, A["one"], "cl", "own")
+            self.assertEqual(sorted(e["id"] for e in h._record(place, A["two"])), sorted(A["of"]["two"]), "erasing one person never touches the other")
+            self.assertEqual(h._record(place, A["one"]), [])
+            self.assertTrue(h.verify(place))
+
     def test_the_same_name_is_only_ever_a_question(self):
         for a, b, same in ((("Jean Paul", "1961-02-03"), ("PAUL, Jéan", "1961-02-03"), True), (("Ama", "1961"), ("Ama", "1961-05-05"), True), (("Ama", "1961-05-06"), ("Ama", "1961-05-05"), False),
                            (("Ama", ""), ("Ama", "1961"), False), (("Ama", "1961"), ("Amy", "1961"), False), (("...", "1961"), ("!", "1961"), False)):

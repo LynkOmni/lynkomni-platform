@@ -306,6 +306,20 @@ function coverCard(p: string): string {
     ${queued ? `<p class="sub">${esc(t("hc_cv_waits"))}</p>` : ""}<div class="acts">${on && bill ? btn("cv_claim", t("hc_cv_send"), true) : ""}${q ? `<span class="tag">${esc(`${t("hc_cv_scan")} · ${q.answer ? t(q.answer.ok ? "hc_cv_yes" : "hc_cv_no") : t("hc_cv_sent")}`)}</span>` : COV.waiting(`a:${scan}`) ? `<span class="tag">${esc(t("hc_cv_waits"))}</span>` : on ? btn("cv_scan", `${t("hc_cv_scan")} · ${t("hc_cv_ask_scan")}`) : ""}</div><p class="sub">${esc(t("hc_cv_urgent"))}</p>`);
 }
 const claimId = (bill: string): string => `K-${bill.replace(":", "-").toUpperCase()}`;
+/** Two records that were joined and may be two people. A doctor or the clinical lead says whose each entry written since then is, one by one;
+ *  what each had before, and every result of a test, goes to the right person by itself. */
+const twoWord = (p: string, born: string): string => [NAMES[p] ?? name(p), born].filter(Boolean).join(" · ");
+const entryWord = (o: MedOp): string => [ASIDE_WORD[o.kind] ? t(ASIDE_WORD[o.kind]!) : "", o.kind === "order" ? testWord(String(o.d["test"])) : String(o.d["text"] ?? o.d["to"] ?? o.d["item"] ?? o.d["value"] ?? "")].filter(Boolean).join(": ");
+function twoCard(p: string): string {
+  if (!M.can(me(), "settle")) return "";
+  return M.joins(p).map((j) => { const pair = [["keep", twoWord(j.keep, j.born[1])], ["gone", twoWord(j.gone, j.born[0])]] as const;
+    if (S.f.un !== j.gone) return card(`two${j.gone}`, t("hc_un"), `<p>${esc(pair.map((x) => x[1]).join(" / "))}</p><p class="sub">${esc(t("hc_un_by", { day: C.date(j.at * 60_000), name: who(j.by) }))}</p><div class="acts">${btn(`un_open:${esc(j.gone)}`, t("hc_un_two"))}</div>`);
+    const l = M.unsorted(j.gone);
+    return card(`two${j.gone}`, t("hc_un_two"), `${l.length ? `<p>${esc(t("hc_un_sort"))}</p>` : ""}<ul data-order="fixed" data-why="steps">${l.map((o) => `<li class="whose"><p><strong>${esc(entryWord(o))}</strong> <span class="sub">${esc(`${who(o.by)} · ${C.clock(o.at * 60_000)}`)}</span></p><div class="acts">${pair.map(([k, w]) => `<button class="secondary" data-act="un_is:${esc(o.id)}|${k}" aria-pressed="${S.f[`w_${o.id}`] === k}">${esc(w)}</button>`).join("")}</div></li>`).join("")}</ul>${field("un_why", t("hc_un_why"), t("hc_un_why_hint"), { max: 200 })}<div class="acts">${btn(`un_go:${esc(j.gone)}`, t("hc_un_go"), true)}${btn("un_shut", t("back"))}</div>`);
+  }).join("");
+}
+/** After two records were parted, each asks for a check with the person, the other one's allergies beside it. */
+const partedNote = (p: string): string => M.partNews(p).map((x) => alertNoteHtml(t, { word: "please_check", text: t("hc_un_news"), ...(x.allergies.length && role() !== "reception" ? { how: `${twoWord(x.other, "")} · ${t("hc_allergies")}: ${x.allergies.join(", ")}` } : {}), acts: M.can(me(), "confirm") ? [{ label: t("hc_un_seen"), act: `un_seen:${x.id}` }] : [] })).join("");
 function patient(): string {
   const p = S.p, r = role(), can = (a: Parameters<LiveMed["can"]>[1]) => M.can(me(), a), v = SHOWN;
   const last = M.of(p, "signs").at(-1), signs = (last?.d.s ?? {}) as Record<string, number>, colour = last?.d.colour as MedColour | undefined;
@@ -325,7 +339,8 @@ function patient(): string {
   if (can("prescribe") || can("question")) parts.push(planCard(p));
   if (can("cover")) parts.push(coverCard(p));
   if (can("register")) parts.push(codeCard(p));
-  return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}${sameNote(p)}${parts.join("")}${can("note") && M.line().some((x) => x.p === p) ? `<div class="acts">${btn("finish", t("hc_finish"), true)}</div>` : ""}`;
+  parts.push(twoCard(p));
+  return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}${partedNote(p)}${sameNote(p)}${parts.join("")}${can("note") && M.line().some((x) => x.p === p) ? `<div class="acts">${btn("finish", t("hc_finish"), true)}</div>` : ""}`;
 }
 const VISIT = 5_000;
 let WARN: string[] | null = null, SHOWN: Record<string, unknown> = {};
@@ -386,6 +401,11 @@ function act(a: string): void {
   else if (k === "as_in" || k === "as_out") ask(CDESK.settle(u, v, k === "as_in").then((r) => { if (r.ok) window.setTimeout(() => { done(); draw(); }); return r; }), t("hc_as"));
   else if (k === "pcode") ask(CDESK.code(u, p), t("hc_pcode"));
   else if (k === "else") ask(CDESK.elsewhere(u, p), t("hc_else"), { not_shared: "hc_else_no" });
+  else if (k === "un_open") { S.f = { un: v }; S.msg = null; }
+  else if (k === "un_shut") { S.f = {}; S.msg = null; }
+  else if (k === "un_is") { const [id = "", w = ""] = v.split("|"); if (w === "keep" || w === "gone") S.f[`w_${id}`] = w; S.msg = null; }
+  else if (k === "un_go") { const l = M.unsorted(v), whose = Object.fromEntries(l.flatMap((o) => { const w = S.f[`w_${o.id}`]; return w === "keep" || w === "gone" ? [[o.id, w] as const] : []; })); if (l.some((o) => !whose[o.id])) S.msg = { level: "error", text: t("hc_need"), how: t("hc_un_sort") }; else if (!f("un_why")) need("un_why"); else if (M.part(u, v, f("un_why"), whose).ok) { S.f = {}; done(); look(); } }
+  else if (k === "un_seen") { if (M.partSeen(u, p, v).ok) done(); }
   else if (k === "same" || k === "other") { const [x = "", y = ""] = v.split("|"); if ((k === "same" ? KIOSK.same(u, x, y) : KIOSK.other(u, x, y)).ok) done(); }
   else if (k === "el_add") { if (M.allergy(u, p, v).ok) done(); }
   else if (k === "em_sample") { S.f.em_code = CARD_SAMPLE; S.msg = null; }
@@ -436,10 +456,11 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }
     GATE.goAfterPin(() => { seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = k === "set_aside" ? "open" : (k === "medicines" || k === "tests" || k === "open" || k === "calls") ? k : k === "feels_ill" ? "calls" : "waiting"; const byName = (x: string): string => M.patients().find((q) => NAMES[q] === x) ?? "", alma = byName("Alma"), omar = byName("Omar");
       if (k === "same_person") { const sam = byName("Sam"), r = KIOSK.withName(() => [], "Sam", "1984", "vault-Sam-2", { lang: "en" }), p = r.ok ? KIOSK.arrivals().find((x) => x.number === r.ticket.number)?.p : ""; if (p) { NAMES[p] = "Sam"; M.put("machine", p, "maybe_same", { with: [sam] }); tell(); if (!M.can(me(), "join")) act(`open:${p}`); } }
+      if (k === "parting" || k === "parted") { const sam = byName("Sam"), r = KIOSK.withName(() => [], "Sam", "1984-11-02", "vault-Sam-2", { lang: "en" }), p = r.ok ? KIOSK.arrivals().find((x) => x.number === r.ticket.number)?.p : ""; if (p) { NAMES[p] = "Sam"; M.put("machine", p, "maybe_same", { with: [sam] }); KIOSK.same("rosa", p, sam); M.allergy("nia", sam, "latex"); M.note("ama", sam, t("hc_note_hint")); M.order("ama", sam, "glucose"); if (k === "parted") M.part("ama", p, t("hc_un_why_hint"), Object.fromEntries(M.unsorted(p).map((o) => [o.id, "gone" as const]))); tell(); act(`open:${sam}`); if (k === "parting" && M.can(me(), "settle")) act(`un_open:${p}`); } }
       if (k === "set_aside") act("view:open"); if (k === "elsewhere" || k === "own_code") { act(`open:${alma}`); act(k === "elsewhere" ? "else" : "pcode"); } if (k === "life") { act("em_sample"); S.f.em_why = t("hc_em_hint"); act("em_open"); }
       if (k === "calls" || k === "feels_ill") { (k === "calls" ? [["Omar", "missed"], ["Bea", "plan"], ["Samira", "no_answer"], ["Alma", "year"]] : [["Lina", "ill"], ["Omar", "missed"]]).forEach(([n, why], i) => { const q = byName(n!); if (q) { M.put("machine", q, "call_back", { back: `PB-${i + 1}`, why }); TEL[q] = { country: S.country, digits: SAMPLE_TEL() }; } }); tell(); }
       if (k === "visit" || k === "allergy_warning" || k === "heard") { S.view = "patient"; S.p = alma; look(); if (k === "heard" && M.can(me(), "note")) { const id = `L${++RUNS}`; LISTEN.start(id, me(), alma, true); (MED_SAMPLE_TALK[S.lang] ?? MED_SAMPLE_TALK["en"]!).forEach((x, i) => LISTEN.hear(id, { id: String(i + 1), lang: S.lang, ...x })); LISTEN.stop(id); TALK = { id, p: alma, next: 9 }; } if (k === "allergy_warning") { S.f = { item: "Amoxicillin", qty: "20", take: t("hc_take_hint") }; WARN = M.check(alma, "Amoxicillin").warnings; } }

@@ -70,3 +70,13 @@ test("a kiosk hands a name in only once the cloud has the arrival, and then forg
   N.hand(p, " Alma ", "1990"); assert.equal(await N.flush(), true); assert.deepEqual([got.length, N.waiting().length], [0, 1], "the arrival has not gone up yet");
   await S.round(); assert.equal(await N.flush(), false); assert.equal(N.waiting().length, 1, "nothing is lost with no internet"); net.on = true; await N.flush(); await N.flush(); assert.deepEqual([got, N.waiting().length], [[`${p}:Alma`], 0]);
 });
+
+test("two records joined by mistake become two again: every entry gets its person, and both ask for a check", () => {
+  const t = { n: 1000 }, M = new LiveMed("d", [...TEAM2, { id: "ama", role: "doctor" }], () => t.n++), a = reg(M), b = reg(M), yes = (x: { ok: boolean }) => assert.ok(x.ok, JSON.stringify(x)), no = (x: { ok: boolean; why?: string }, w: string) => assert.equal(x.why, w);
+  yes(M.allergy("nia", b, "nuts")); yes(M.joinPatients("rex", a, b, "check_in")); assert.deepEqual(M.allergies(a), ["nuts"]); yes(M.allergy("nia", a, "latex")); yes(M.note("ama", a, "Of b")); assert.equal(M.patients().length, 1);
+  const l = M.unsorted(b); assert.deepEqual(l.map((o) => o.kind), ["allergy", "note"]); assert.equal(M.joins(a)[0]!.gone, b);
+  no(M.part("rex", b, "x", {}), "role"); no(M.part("ama", a, "x", {}), "unknown"); no(M.part("ama", b, " ", {}), "reason"); no(M.part("ama", b, "x", { [l[0]!.id]: "keep" }), "not_sorted");
+  yes(M.part("ama", b, "Two people", { [l[0]!.id]: "keep", [l[1]!.id]: "gone" })); assert.deepEqual([M.patients().length, M.allergies(a), M.allergies(b)], [2, ["latex"], ["nuts"]]); assert.deepEqual([M.of(a, "note").length, M.of(b, "note").length], [0, 1]);
+  assert.deepEqual(M.partNews(a).map((x) => [x.other, x.allergies]), [[b, ["nuts"]]]); assert.deepEqual(M.partNews(b)[0]!.allergies, ["latex"]); const id = M.partNews(a)[0]!.id; no(M.partSeen("rex", a, id), "role"); yes(M.partSeen("nia", a, id)); assert.deepEqual([M.partNews(a).length, M.partNews(b).length], [0, 1]);
+  assert.deepEqual([M.joins(a), M.partedFrom(a)], [[], [b]]); yes(M.joinPatients("cleo", a, b, "They are one after all")); assert.equal(M.patients().length, 1); assert.equal(M.of(a, "note").length, 1);
+});

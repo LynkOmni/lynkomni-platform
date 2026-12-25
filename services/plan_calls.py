@@ -87,6 +87,10 @@ class PlanCalls:
             s.h._own(place, by, p, "call_stop", {}, t)
         s.db.commit()
 
+    def parted(s, place, p, t):
+        """Two records joined by mistake became two again: the calls stop, and staff write each plan again for the right person."""
+        s._stop(place, p, t)
+
     def to_call(s, place, by, now=None):
         """People somebody of the clinic must call now: who feels ill first, then the longest waiting."""
         s._staff(place, by, s.h._t(now), ("prescribe", "question", "signs"))

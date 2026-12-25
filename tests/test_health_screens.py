@@ -198,6 +198,32 @@ class HealthScreens(unittest.TestCase):
         self.assertEqual(pg.locator('#screen [data-act^="same:"]').count(), 0, "only the desk joins two records")
         self.assertEqual(self.errors, [])
 
+    def test_a_wrong_same_person_is_undone(self):
+        pg = self.page("health-clinic")
+        text = lambda: pg.inner_text("#screen")
+        pg.click('#stateButtons [data-state="parting"]')
+        self.sign(pg, "nia")
+        self.assertEqual(pg.locator('#screen [data-act^="un_open:"]').count(), 0, "a nurse does not part records")
+        self.sign(pg, "ama")
+        pg.click('#stateButtons [data-state="parting"]')
+        go = '#screen [data-act^="un_go:"]'
+        pg.click(go)
+        self.assertIn("Whose is each entry written since then?", text())
+        mine = pg.locator('#screen [data-act^="un_is:"][data-act$="|gone"]')
+        self.assertEqual(mine.count(), 3)
+        for i in range(3):
+            mine.nth(i).click()
+        pg.click(go)
+        self.assertIn("Fill this in first.", text())
+        pg.fill('#screen [data-field="un_why"]', "Another birth day on the card")
+        pg.click(go)
+        self.assertIn("This record was parted from another one.", text())
+        self.assertIn("Allergies: latex", text())
+        self.assertNotIn("Two records are one here", text())
+        pg.click('#screen [data-act^="un_seen:"]')
+        self.assertNotIn("This record was parted", text())
+        self.assertEqual(self.errors, [])
+
     def test_a_passing_minute_keeps_the_keyboard_where_it_is(self):
         """The waiting times are drawn again each minute; whoever uses the keyboard must not start at the top again (seen by SUPPORT, 25 December 2026)."""
         for emu, state in (("health-clinic", "feels_ill"), ("health-ward", None)):

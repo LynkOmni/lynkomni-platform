@@ -211,5 +211,14 @@
  "hc_contact": "Person to call",
  "hc_ill": "Long illnesses",
  "hc_samples": "Sample codes",
- "hc_same": "Same person"
+ "hc_same": "Same person",
+ "hc_un": "Two records are one here",
+ "hc_un_by": "Joined on {day} by {name}",
+ "hc_un_two": "They are two people",
+ "hc_un_sort": "Whose is each entry written since then?",
+ "hc_un_why": "Why they are two people",
+ "hc_un_why_hint": "Another birth day on the card",
+ "hc_un_go": "Part the two records",
+ "hc_un_news": "This record was parted from another one. Check allergies and medicines with the person.",
+ "hc_un_seen": "I have checked"
 }

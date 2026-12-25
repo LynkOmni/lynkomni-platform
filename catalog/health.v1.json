@@ -1227,5 +1227,31 @@
   "missed_in_a_row": 2,
   "most_lines": 8,
   "most_times": 4
+ },
+ "parting": {
+  "rule": "Two records joined by mistake are parted by a doctor or the clinical lead with a reason. What each record held before stays its own; a person says whose every entry written since is; an entry that refers to another one (a result to its test, a pack to its prescription) always goes with it; nothing is deleted, and both records ask for a check until somebody has done it.",
+  "never_asked": [
+   "patient",
+   "joined",
+   "parted",
+   "parted_seen",
+   "maybe_same",
+   "not_same",
+   "look",
+   "share",
+   "unshare",
+   "visit_code",
+   "arrived",
+   "check_in",
+   "check_in_answered",
+   "call",
+   "room",
+   "seen",
+   "call_stop",
+   "call_back",
+   "call_back_answered",
+   "plan_heard",
+   "dose_said"
+  ]
  }
 }

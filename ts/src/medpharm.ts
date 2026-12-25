@@ -91,7 +91,7 @@ export class LivePharmacy {
   /** The book of one medicine: every unit in and out, both names, and what is left after each line. */
   book(item: string): MedBookLine[] {
     const mine = new Set(this.M.stock().filter((b) => b.item === item).map((b) => b.batch)), out: MedBookLine[] = []; let balance = 0;
-    for (const o of this.M.log.all()) {
+    for (const o of this.M.all()) {
       if (!mine.has(String(o.d.batch))) continue; const q = Number(o.d.qty);
       const [kind, qty] = o.kind === "batch" ? ["in" as const, q] : o.kind === "dispensed" || o.kind === "vaccine" ? ["out" as const, -q] : o.kind === "unpacked" ? ["in" as const, q] : o.kind === "written_off" ? ["thrown" as const, -q] : o.kind === "counted" ? ["counted" as const, Number(o.d.diff)] : [null, 0]; if (!kind) continue;
       balance += qty; out.push({ at: o.at, kind, batch: String(o.d.batch), qty, by: o.by, second: (o.d.second as string | null | undefined) ?? null, p: o.p, balance });

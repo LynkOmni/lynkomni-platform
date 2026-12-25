@@ -78,6 +78,17 @@ def for_other_place(op, topics=()):
     return not locked(op) or op["d"]["topic"] in topics
 
 
+def follows(op, whose):
+    """Whose the entry is that this one names (ts/src/medcare.ts medFollows): a result goes with its test, a pack with its prescription."""
+    return next((whose[v] for v in op["d"].values() if isinstance(v, str) and v in whose), None)
+
+
+def order(op):
+    """The one order every device and the cloud agree on: the time, then the entry's own id (ts/src/medcare.ts medOrder)."""
+    dev, n = op["id"].rsplit(":", 1)
+    return (op["at"], dev, int(n))
+
+
 def plain_name(name):
     """One name written in two ways reads the same: small letters, no marks, and the parts in any order."""
     x = "".join(c for c in unicodedata.normalize("NFD", str(name)) if not unicodedata.combining(c)).casefold()
