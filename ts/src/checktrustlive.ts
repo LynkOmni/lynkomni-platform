@@ -1,5 +1,5 @@
 /** LynkCheck's trust page and the list of checked issuers on a device (CHECK UPDATE, blueprint 117.8 and 117.10; catalog/checks.v1.json trust;
- *  services/check_trust.py is the cloud side): only checks that passed, are still good and that the business chose are ever shown. */
+ *  services/check_trust_page.py is the cloud side): only checks that passed, are still good and that the business chose are ever shown. */
 import { CHECKS_REG } from "./checks.generated.js";
 import type { KdRole, KdSaid } from "./checklive.js";
 

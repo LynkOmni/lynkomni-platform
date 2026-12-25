@@ -1815,6 +1815,36 @@
    "status": "planned"
   },
   {
+   "url": "https://lynkomni.com/developers/api/{api}",
+   "kind": "developers",
+   "title_key": "seo_title_www-developers-api-api",
+   "description_key": "seo_desc_www-developers-api-api",
+   "breadcrumb": [
+    "/",
+    "/developers",
+    "/developers/api",
+    "/developers/api/{api}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/developers/docs/{page}",
+   "kind": "developers",
+   "title_key": "seo_title_www-developers-docs-page",
+   "description_key": "seo_desc_www-developers-docs-page",
+   "breadcrumb": [
+    "/",
+    "/developers",
+    "/developers/docs",
+    "/developers/docs/{page}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
    "url": "https://lynkomni.com/industries",
    "kind": "page",
    "title_key": "seo_title_www-industries",
@@ -2073,6 +2103,20 @@
     "/",
     "/check",
     "/check/coverage"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/map/coverage",
+   "kind": "page",
+   "title_key": "seo_title_www-map-coverage",
+   "description_key": "seo_desc_www-map-coverage",
+   "breadcrumb": [
+    "/",
+    "/map",
+    "/map/coverage"
    ],
    "langs": "all",
    "build_section": 5,

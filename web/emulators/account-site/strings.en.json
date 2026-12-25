@@ -509,7 +509,7 @@
  "pd_apart": "Keep this device apart",
  "pd_addr": "Saved addresses",
  "pd_addr_label": "Which address",
- "pd_l_home": "Home",
+ "pd_l_home": "My home",
  "pd_l_work": "Work",
  "pd_l_other": "Other",
  "pd_addr_text": "Address",
@@ -525,5 +525,6 @@
  "av_eg_chair": "Choose the new chair",
  "av_eg_sunday": "Open on Sundays",
  "av_eg_project": "Which project first?",
- "pc_card_vote_invitation": "Invitation to vote"
+ "pc_card_vote_invitation": "Invitation to vote",
+ "page_passes": "Passes and certificates"
 }

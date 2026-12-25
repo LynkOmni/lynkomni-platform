@@ -89,6 +89,25 @@ INCLUDES = {("lynkpos", "pro"): {"lynkrewards": "plus"}, ("lynkpos", "max"): {"l
             ("lynkschool", "max"): {"lynkacademy": "max"}}
 
 
+# LynkChat's plan (CHAT, owner locked 2026-12-25; project doc claude/lynkomni-support-chat-plans.md 3 and 4). Prices do not change.
+# At a limit nothing is cut off: customers can always write and are always answered, the owner is told at 80 of 100 and nothing is
+# charged without a yes. None is no limit. The conversation and assistant numbers are working values until the real server cost is
+# known; a change needs the owner's yes. "extra_1000_cents" is the price of 1,000 more conversations (None: move up instead).
+CHAT_LIMITS = {
+    "free": dict(staff=1, conversations=500, extra_1000_cents=None, assistant_solved=20, history_months=6, links=1, file_mb=100, saved_replies=10, queues=1, paths=0,
+                 shared_open=3, offer_people=100, side_threads=False, suppliers=False, calls=("voice_note",), ask_requests=5, basket=False, paid_advice=False, brands=1, api=False,
+                 look=dict(colours=1, any_colour=False, ready=3, welcome=1, footers=3, own_footer="contact", powered_by="required", buttons=3, own_addresses=0, before=1)),
+    "plus": dict(staff=2, conversations=3000, extra_1000_cents=300, assistant_solved=100, history_months=24, links=5, file_mb=500, saved_replies=None, queues=3, paths=1,
+                 shared_open=20, offer_people=2000, side_threads=False, suppliers=False, calls=("voice_note", "call"), ask_requests=50, basket=True, paid_advice=True, brands=1, api=False,
+                 look=dict(colours=1, any_colour=True, ready=12, welcome=3, footers=10, own_footer="links", powered_by="removable", buttons=10, own_addresses=0, before=3)),
+    "pro": dict(staff=5, conversations=15000, extra_1000_cents=200, assistant_solved=300, history_months=60, links=50, file_mb=2048, saved_replies=None, queues=None, paths=20,
+                shared_open=200, offer_people=20000, side_threads=True, suppliers=False, calls=("voice_note", "call", "video"), ask_requests=500, basket=True, paid_advice=True, brands=5, api=False,
+                look=dict(colours=4, any_colour=True, ready=30, welcome=20, footers=25, own_footer="columns", powered_by="removable", buttons=None, own_addresses=1, before=10)),
+    "max": dict(staff=None, conversations=100000, extra_1000_cents=100, assistant_solved=1000, history_months=None, links=None, file_mb=5120, saved_replies=None, queues=None, paths=None,
+                shared_open=None, offer_people=200000, side_threads=True, suppliers=True, calls=("voice_note", "call", "video", "call_desk"), ask_requests=None, basket=True, paid_advice=True, brands=None, api=True,
+                look=dict(colours=None, any_colour=True, ready=None, welcome=None, footers=None, own_footer="free", powered_by="removable", buttons=None, own_addresses=None, before=None)),
+}
+
 def bundle_price(bundle, tier):
     """What a bundle's members cost at this tier when bought separately (LynkOps counted at its own price inside LynkSuite)."""
     i = MT.index(tier)
@@ -131,7 +150,7 @@ FEATURES = {
               dict(businesses=None, viewers=None, imported_records_per_month=1000000, outside_sources=None, history_months=None, predictions=True,
                    custom_ai_reports=True, consolidation=True, white_label=True, api=True, webhooks=True, custom_reports=True, scheduled_reports=True)],   # LynkStat (took over LynkDash); LynkOmni's own data is never counted
  "lynkgrow": [dict(daily_insight=True), dict(weekly_insights=True), dict(full_intelligence=True, marketplace_tools=True, financing_access=True), dict(business_protection=True, priority_financing=True)],
- "lynkchat": [dict(seats=1, customer_messaging=True), dict(seats=1, shared_inbox=True, saved_replies=True), dict(seats=5, team_inbox=True, automation=True), dict(seats=None, api=True, priority_messaging=True)],
+ "lynkchat": [dict(seats=1, customer_messaging=True), dict(seats=2, shared_inbox=True, saved_replies=True), dict(seats=5, team_inbox=True, automation=True), dict(seats=None, api=True, priority_messaging=True)],
  "lynkmpay": [dict(providers=1, proof_packs_per_month=3, proof_fee_cents=500, split_max_legs=0, split_discount_pct=0),
               dict(providers=2, higher_limits=True, proof_packs_per_month=20, split_max_legs=2),
               dict(providers=None, auto_routing=True, fast_reconciliation=True, proof_packs_per_month=100, proof_fee_cents=400, split_max_legs=5),
@@ -415,12 +434,12 @@ FEATURES["lynkbet"] = [
 # never counts (core/emulators.py). Extra devices on Plus and Pro: EMULATOR_EXTRA_CENTS; a day pass for events: SERVICE_FEES.
 EMULATOR_LADDER = (1, 2, 5, None)
 EMULATOR_FAMILIES = ("lynkpos", "lynkstock", "lynkrewards", "lynkessential", "lynkbooking", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry",
-                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles")   # build section 4B: no new limit, their own locked units
+                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkgate")   # build section 4B and LynkGate: no new limit, their own locked units
 for _f in EMULATOR_FAMILIES:
     for _i in range(len(MT)):
         if _f == "lynkpos":
             _v = [d["devices"] for d in FEATURES[_f][: _i + 1] if "devices" in d][-1]     # the locked device numbers
-        elif _f in ("lynkattend", "lynkqueue", "lynksurvey", "lynkbooking", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynksentry"):    # own locked units (places, counters, creators, booking places, betting counters, staff, members, storage, alarm desk seats)
+        elif _f in ("lynkattend", "lynkqueue", "lynksurvey", "lynkbooking", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynksentry", "lynkgate"):    # own locked units (lanes, places, counters, creators, booking places, betting counters, staff, members, storage, alarm desk seats)
             _v = "own_units"
         else:
             _v = EMULATOR_LADDER[_i]

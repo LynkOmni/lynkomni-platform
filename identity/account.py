@@ -26,7 +26,7 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
 PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
-         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "checks", "votes", "learning", "shopping", "cards", "names", "ideas")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
+         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "passes", "checks", "votes", "learning", "shopping", "cards", "names", "ideas")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
 
@@ -79,6 +79,8 @@ class Account:
         create table if not exists acct_requests(id text primary key, person text, opened real, due real, ready real, expires real);
         create table if not exists acct_apps(application_id text primary key, person text, lodoc text, country text, steps text, status text, gateway_ref text, lynkoid text);
         create table if not exists acct_display_names(person text, name text, latin text, at real, first int);
+        create table if not exists acct_legal_quiet(person text, request text, receiver text, at real);
+        create table if not exists acct_display_refused(person text, name text, at real);
         create table if not exists acct_legal_told(person text, use text, receiver text, at real);
         create table if not exists acct_legal_went(person text, use text, receiver text, at real);
         create table if not exists acct_standing(losub text primary key, person text, merchant text, cap_minor int, currency text, provider text, approved real, revoked real, uses int);""")
@@ -99,6 +101,8 @@ class Account:
         from identity.take_data import TakeData
         s.follow, s.take = Follow(s), TakeData(s)      # LynkID: choices that follow the person, and the file they take away
         s.outside = OutsideSignIn(s)    # OUTSIDE SIGN-IN UPDATE: Continue with Google, Microsoft and Apple (blueprint 101)
+        from identity.elsewhere import SignInElsewhere
+        s.elsewhere = SignInElsewhere(s)    # Continue with LynkOmni: signing in to other companies' apps (build section 11)
     # ---- events
     def _lynkid(s, person):
         r = s.db.execute("select lynkid from acct_people where person=?", (person,)).fetchone(); return r[0] if r else None
@@ -110,6 +114,7 @@ class Account:
         eid = uuid.uuid4().hex
         s.c.store.append(person, "server", type_, payload, id_=eid)
         if s.flow: s.flow.on_event(person, {"id": eid, "type": type_, "payload": payload}, now=now)
+        if type_ == "PasswordChanged": s.elsewhere.plus.changed(person, now)      # apps signed in to with LynkOmni hear that a way in changed, never which or why
         return eid
     # ---- sign-up: username, contact check, passkey, recovery code shown once
     def username_status(s, value): return s.usernames.status(value)
@@ -204,21 +209,43 @@ class Account:
         t = _now(now)
         why = ways_in.display_name_problem(name, checked)
         if why: raise ValueError(f"display name: {why}")
+        refused = s._refused_names(person)
+        if ways_in.display_name_tidy(name).casefold() in {n.casefold() for n in refused}: raise ValueError("display name: refused")
         if latin and ways_in.display_name_problem(latin, checked) not in (None,):
             raise ValueError("display name: the Latin spelling follows the same rules")
         rows = s.db.execute("select at, first from acct_display_names where person=? order by at", (person,)).fetchall()
-        first = not rows
-        if not first and not ways_in.display_change_allowed([r[0] for r in rows if not r[1]], t):
+        first = not rows; again = s._last_name_refused(person)       # a name LynkOmni refused: the next one is free and never counts
+        if not first and not ways_in.display_change_allowed([r[0] for r in rows if not r[1]], t) and not again:
             raise PermissionError("display name: changed too often; try again later")
-        s.db.execute("insert into acct_display_names values(?,?,?,?,?)", (person, ways_in.display_name_tidy(name), ways_in.display_name_tidy(latin) or None, t, int(first)))
+        s.db.execute("insert into acct_display_names values(?,?,?,?,?)", (person, ways_in.display_name_tidy(name), ways_in.display_name_tidy(latin) or None, t, int(first or again)))
         s.db.commit()
+        if s.name_review: s.name_review(person, ways_in.display_name_tidy(name), now=now)
         if not first: s.emit(person, "DisplayNameChanged", {"lynkid": s._lynkid(person)}, now)   # the first one is part of AccountCreated
         return {"next": "email"} if first else {"ok": True}
+    name_review = None                                                # the staff review of build section 12 (services/look_review.py)
+    def _refused_names(s, person): return {r[0] for r in s.db.execute("select name from acct_display_refused where person=?", (person,))}
+    def _last_name_refused(s, person):
+        r = s.db.execute("select name from acct_display_names where person=? order by at desc, rowid desc limit 1", (person,)).fetchone()
+        return bool(r) and r[0] in s._refused_names(person)
+    def refuse_display_name(s, person, name, now=None):
+        """A person at LynkOmni decided this name may not stay (staff review, never a computer): the earlier name that was fine shows
+        again, or the @username, until its owner chooses another."""
+        if name not in s._refused_names(person): s.db.execute("insert into acct_display_refused values(?,?,?)", (person, name, _now(now))); s.db.commit()
+        s.emit(person, "DisplayNameChanged", {"lynkid": s._lynkid(person)}, now)
+    def restore_display_name(s, person, name, now=None):
+        """Another person looked again and the name may stay after all."""
+        if name in s._refused_names(person):
+            s.db.execute("delete from acct_display_refused where person=? and name=?", (person, name)); s.db.commit()
+            s.emit(person, "DisplayNameChanged", {"lynkid": s._lynkid(person)}, now)
     def display_name(s, person, now=None):
         """What others see: the name, its Latin spelling if given, and the earlier name for a while after a change."""
         from core import ways_in
         rows = s.db.execute("select name, latin, at from acct_display_names where person=? order by at", (person,)).fetchall()
         if not rows: return None
+        refused = s._refused_names(person)
+        if refused:
+            rows = [r for r in rows if r[0] not in refused]
+            if not rows: u = s.db.execute("select username from acct_people where person=?", (person,)).fetchone(); return {"name": f"@{u[0]}", "latin": None, "was_called": None}
         return {"name": rows[-1][0], "latin": rows[-1][1], "was_called": ways_in.was_called([(r[0], r[2]) for r in rows], _now(now))}
     def past_display_names(s, person, now=None):
         """Earlier display names, kept old_names_kept_days for safety reviews (staff tools, section 12), never shown publicly."""
@@ -296,6 +323,30 @@ class Account:
     def legal_name_for(s, person, use, receiver, now=None):
         """The gate: the legal name itself, only for a registered use the person was told about first."""
         return s.p.vault.get(s._legal_gate(person, use, receiver, now))
+    # ---- requests from an authority (build section 12; services/legal_desk.py is the only caller, after two people decided)
+    def record_for_law(s, person, fields):
+        """Only the approved fields of the account itself."""
+        r = s.db.execute("select username from acct_people where person=?", (person,)).fetchone(); su = s.db.execute("select country, at from acct_signup where person=?", (person,)).fetchone()
+        if not r: raise KeyError("no such account")
+        c = s.auth.db.execute("select phone, email from identities where person=?", (person,)).fetchone() if "contact" in fields else None
+        get = {"username": lambda: r[0], "opened": lambda: su[1], "country": lambda: su[0], "contact": lambda: [s.p.vault.get(x) for x in (c or ()) if x],
+               "display_names": lambda: [n for n, in s.db.execute("select name from acct_display_names where person=? order by at", (person,))]}
+        return {f: get[f]() for f in fields}
+    def legal_name_by_law(s, person, request, receiver, quiet, now=None):
+        """A legal request two people approved. The person is told first, or, where the law forbids telling, on the day that ban
+        ends (law_told); until then the pass is not on their list but in LynkOmni's own log."""
+        if not quiet: return s.p.vault.get(s.share_legal_name_ref(person, "legal_request", receiver, now))
+        r = s.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone()
+        if not r or not r[0]: raise ValueError("the account has no legal name")
+        s.db.execute("insert into acct_legal_quiet values(?,?,?,?)", (person, request, receiver, _now(now))); s.db.commit()
+        return s.p.vault.get(r[0])
+    def law_told(s, person, request, now=None):
+        """The ban on telling has ended: every quiet pass joins Where your legal name went, with its own day."""
+        rows = s.db.execute("select receiver, at from acct_legal_quiet where person=? and request=?", (person, request)).fetchall()
+        for receiver, at in rows:
+            s.tell_legal_name_use(person, "legal_request", receiver, now); s.db.execute("insert into acct_legal_went values(?,?,?,?)", (person, "legal_request", receiver, at))
+            s.emit(person, "LegalNameShared", {"lynkid": s._lynkid(person), "use": "legal_request", "receiver": "authority"}, now)
+        s.db.execute("delete from acct_legal_quiet where person=? and request=?", (person, request)); s.db.commit()
     def own_details(s, person):
         """The person's own details for the person alone (the file they take away, identity/take_data.py): never for anyone else."""
         r = s.db.execute("select lynkid,username,lang from acct_people where person=?", (person,)).fetchone(); c = s.auth.db.execute("select phone,email from identities where person=?", (person,)).fetchone() or (None, None)
@@ -482,7 +533,7 @@ class Account:
         return False
     def sign_out_everywhere(s, person, now=None):
         for r in s.sessions(person): s.revoke_session(person, r["token_tail"], "self", now)
-        s.idp.revoke_sessions(person, now)
+        s.idp.revoke_sessions(person, now); s.elsewhere.end_all(person, now)
     # ---- Security Center (blueprint 22)
     def security_center(s, person, now=None):
         lid = s._lynkid(person)
@@ -594,7 +645,7 @@ class Account:
         n = _now(now)
         return [{"request_id": r[0], "person": r[1], "due_at": r[2]} for r in s.db.execute("select id,person,due from acct_requests where ready is null").fetchall() if r[2] - n <= within_days * DAY]
     def request_close(s, person, stepup_token, now=None):
-        if not s.auth.stepup_valid(stepup_token, now=now): raise PermissionError("closing an account needs a fresh step-up")
+        if not s.auth.stepup_valid(stepup_token, now=now): raise PermissionError("closing an account needs a fresh step-up")          # the page first shows elsewhere.apps: the sign-ins that end with it
         closes = _now(now) + CLOSE_GRACE_DAYS * DAY
         s.db.execute("update acct_people set status='closing', closes_at=? where person=?", (closes, person)); s.db.commit()
         s.emit(person, "AccountCloseRequested", {"lynkid": s._lynkid(person), "closes_at": closes}, now); return closes
@@ -602,7 +653,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.p.wallet.gone(person); s.follow.gone(person); s.take.gone(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.elsewhere.end_all(person, now, stop=True); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.p.wallet.gone(person); s.follow.gone(person); s.take.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

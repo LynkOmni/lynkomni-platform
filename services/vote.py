@@ -295,7 +295,7 @@ class Voting:
         if prev:
             old = s.ballots.get(f"{vid}|{prev['code']}")
             old["counts"] = False
-            s._emit(m, "BallotReplaced", {"vote_id": vid, "tracking_code": prev["code"], "by": "vote_again"})
+            s._emit(m, "BallotReplaced", {"vote_id": vid, "by": "vote_again"})                  # never which ballot: the events must not tell what the voter kept to themselves
         if v["rules"]["vote_again"] or way == "proxy":
             s.links.put(link, {"code": tcode})                       # deleted at closing, so no ballot can be tied to a voter afterwards
         voter["used"] = "proxy" if way == "proxy" else True
@@ -398,7 +398,7 @@ class Voting:
             sh = V.shuffle(s.key(v), rows, rng or V.real_rng(), vid, rounds=REG["shuffle"]["rounds"]) if rows else {"rows": [], "proof": []}
             if rows and not V.check_shuffle(s.key(v), rows, sh, vid):
                 raise ValueError("the shuffle proof does not check")
-            v["opening"] = {"mode": "rows", "cts": [ct for row in sh["rows"] for ct in row], "width": n}
+            v["opening"] = {"mode": "rows", "cts": [ct for row in sh["rows"] for ct in row], "width": n, "proof": sh["proof"]}
             s._emit(m, "BallotsShuffled", {"vote_id": vid, "round": 1, "proof_sha256": _sha(sh["proof"])})
         return v["opening"]["cts"]
 
@@ -419,9 +419,27 @@ class Voting:
         values = [V.combine(ct, [parts_by_trustee[j][i] for j in chosen], limit) for i, ct in enumerate(op["cts"])]
         results = s._count(rules, op, values, len(s._counted(vid)) - sum(values) if rules.get("blank") and op["mode"] == "totals" else None)
         proofs = {"parts": {str(j): parts_by_trustee[j] for j in chosen}, "opened": values}
-        v["results"], v["state"] = results, "counted"
+        v["results"], v["proofs"], v["state"] = results, proofs, "counted"
         s._emit(m, "TallyPublished", {"vote_id": vid, "results_sha256": _sha(results), "proofs_sha256": _sha(proofs), "trustees": len(chosen)})
         return results
+
+    def record(s, vid):
+        """Everything a stranger needs to check a counted vote with their own copy of the published tool (ts/src/votecheck.ts), line by
+        line: the rules and the trustees' public parts, every locked ballot in the order of the public list, the shuffle and its proof
+        where ballots are read one by one, the trustees' openings with their proofs, and the result. Never a voter, a code, a choice, a
+        time or a way of voting. A weighted vote's ballots carry no weight, because a weight could tell who voted; the tool says so."""
+        v = s.votes.get(vid)
+        if not v or v["state"] not in ("counted", "certified"): raise PermissionError("a vote's record is published once it is counted")
+        op, pr = v["opening"], v["proofs"]; x = lambda o: {k: x(w) for k, w in o.items()} if isinstance(o, dict) else [x(w) for w in o] if isinstance(o, (list, tuple)) else format(o, "x") if isinstance(o, int) and not isinstance(o, bool) else o
+        yield {"line": "vote", "format": 1, "id": vid, "public_id": v["public_id"], "rules": v["rules"], "rules_sha256": _sha(v["rules"]), "voters": len(v["roll"]),
+               "trustees": [{"index": t["index"], "commits": x(t["commits"]), "proof": x(t["proof"])} for t in v["publics"]]}
+        for k, b in s.ballots.items():
+            if k.startswith(vid + "|"): yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof")}} for c in b["ballot"]]}
+        if op["mode"] == "rows":
+            w = op["width"]; yield {"line": "rows", "rows": x([op["cts"][i:i + w] for i in range(0, len(op["cts"]), w)])}
+            for r in op["proof"]: yield {"line": "round", "open": r["open"], "perm": r["perm"], "rand": x(r["rand"]), "shadow": x(r["shadow"])}
+        for j, parts in pr["parts"].items(): yield {"line": "opening", "trustee": int(j), "parts": x([{"d": q["d"], "proof": q["proof"]} for q in parts])}
+        yield {"line": "result", "opened": pr["opened"], "results": v["results"], "certificate_sha256": _sha({"vote": v["public_id"], "results": v["results"], "rules": _sha(v["rules"])})}
 
     @staticmethod
     def trustee_open(publics, j, x_j, cts, vid, rng=None):

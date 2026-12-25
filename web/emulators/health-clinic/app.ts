@@ -1,0 +1,255 @@
+/** The clinic's tablet (MED, build section 9C; catalog/health.v1.json). Each person signs in with their own PIN and sees only their part:
+ *  reception the arrivals and the bill, the nurse the signs and the colour, the doctor the visit, the pharmacist the medicines and the
+ *  laboratory the tests. Danger comes first, an allergy stops the hand, a critical result calls until a clinician has seen it, and nothing
+ *  is lost. Everything runs on the real engine (ts/src/medcare.ts LiveMed) with no internet. Sample people, medicine list and limits only,
+ *  never medical advice. The product's name and mark wait for the lawyer (ledger item medix_name_clearance), so neither is shown here. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
+import type { Entry } from "../../../ts/src/shell.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
+import { turnDevice } from "../../../ts/src/turn.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { alertNoteHtml, alertTagHtml, AlertBell, alertRing } from "../../../ts/src/alertcard.js";
+import { medAlertAct, medAlertCards, medAlertsHtml } from "../../../ts/src/medalert.js";
+import type { MedAlertBox, MedAlertHost } from "../../../ts/src/medalert.js";
+import { loadPrefs } from "../../../ts/src/soundprefs.js";
+import { feelFor } from "../../../ts/src/notify.js";
+import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { LiveMed } from "../../../ts/src/medcare.js";
+import type { MedColour, MedList, MedOp, MedOrder, MedRole, MedRx } from "../../../ts/src/medcare.js";
+import { medEvent } from "../../../ts/src/medreach.js";
+import { LivePharmacy } from "../../../ts/src/medpharm.js";
+import { medAskAct, medAskHtml } from "../../../ts/src/medask.js";
+
+import { medKeepOrder, medValueRead, medValueText } from "../../../ts/src/medlab.js";
+import { MED_SAMPLE_LIMITS, MED_SAMPLE_TESTS, medSampleTest } from "../../../ts/src/medsample.js";
+
+declare const DATA: Build & { brand: { body: string } };
+type View = "waiting" | "patient" | "tests" | "medicines" | "open";
+type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
+const S: PanelState & { view: View; p: string; f: Record<string, string>; msg: Msg; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "waiting", p: "", f: {}, msg: null, ticks: 0 };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+
+/** Everyone has their own PIN (owner rule 2026-11-24). 8642 is the doctor's sample duress PIN: the screen looks the same but shows nobody,
+ *  while the alert leaves silently. Samples only: a real device keeps a slow salted hash in its encrypted database. */
+const TEAM: { id: string; name: string; role: MedRole; pin: string; duress?: string }[] = [
+  { id: "ama", name: "Ama", role: "doctor", pin: "2580", duress: "8642" }, { id: "nia", name: "Nia", role: "nurse", pin: "1357" }, { id: "rosa", name: "Rosa", role: "reception", pin: "2468" },
+  { id: "paul", name: "Paul", role: "pharmacist", pin: "3691" }, { id: "leo", name: "Leo", role: "laboratory", pin: "4719" }];
+const STAFF = new StaffLock(TEAM.map((x) => ({ person: x.id, name: x.name, role: x.role, pin: x.pin, ...(x.duress ? { duress: x.duress } : {}) })));
+const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "health-clinic", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
+const me = (): string => GATE.me()?.person ?? "";
+const who = (id: string): string => TEAM.find((x) => x.id === id)?.name ?? "";
+
+// ---- the real engine, with sample people
+const CLINIC_DAY = 1440, now = (): number => Math.floor(Date.now() / 60_000);
+const ITEMS = ["Amoxicillin", "Ibuprofen", "Paracetamol", "Warfarin"], TESTS = MED_SAMPLE_TESTS.map((x) => x.id);
+/** The list and limits a licensed partner and the laboratory lead hand in; here a sample of them. */
+const LIST = (): MedList => ({ day: now() - 3 * CLINIC_DAY, of: { Amoxicillin: ["penicillin"], Ibuprofen: ["anti-inflammatory"], Paracetamol: ["paracetamol"], Warfarin: ["thinner"] }, clash: [["thinner", "anti-inflammatory"]] });
+let M: LiveMed, P: LivePharmacy, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
+function seed(): void {
+  let at = now() - 60; const c = () => at;
+  M = new LiveMed("tab", TEAM.map((x) => ({ id: x.id, role: x.role })), () => (at ? c() : now()), { list: LIST(), limits: MED_SAMPLE_LIMITS }); P = new LivePharmacy(M); NAMES = {}; TRACK = {}; sent = 0;
+  const add = (name: string, colour: MedColour | null, pulse: number): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (!r.ok) return ""; NAMES[r.p] = name; M.arrive("rosa", r.p); if (colour) M.signs("nia", r.p, { pulse }, colour); at += 6; return r.p; };
+  for (const [item, batch, qty, days] of [["Amoxicillin", "A-114", 300, 200], ["Paracetamol", "P-220", 500, 90], ["Paracetamol", "P-198", 40, 20], ["Ibuprofen", "I-031", 200, 300], ["Warfarin", "W-007", 60, 150]] as const) M.receive("paul", item, batch, qty, now() + days * CLINIC_DAY);
+  const alma = add("Alma", "yellow", 96), jean = add("Jean", "red", 128); add("Bea", null, 0); const omar = add("Omar", "green", 74), lina = add("Lina", "green", 80);
+  { const old = M.prescribe("ama", omar, "Amoxicillin", 21, undefined, t("hc_take_hint")); if (old.ok) { M.allergy("nia", omar, "penicillin"); P.ask("paul", old.id, t("ma_question_hint")); } }
+  M.allergy("nia", alma, "penicillin"); M.prescribe("ama", jean, "Warfarin", 10, undefined, t("hc_take_hint")); M.order("ama", omar, "glucose"); M.seen("ama", omar); M.seen("ama", lina); M.prescribe("ama", lina, "Paracetamol", 20, undefined, t("hc_take_hint")); M.bill("rosa", lina, [{ code: "C1", cents: VISIT }, { code: "M1", cents: 1_500 }]); M.refer("ama", omar, "eye_clinic");
+  at = 0; sent = M.log.size;
+}
+/** What leaves the device: a kind, a time and a tracking number, never who with what (ts/src/medreach.ts medEvent). */
+function tell(): void {
+  const all = [...M.log.all()].sort((a, b) => Number(a.id.split(":")[1]) - Number(b.id.split(":")[1]));
+  for (const o of all.slice(sent)) { const e = medEvent(o as MedOp, (p) => (TRACK[p] ??= `T${Object.keys(TRACK).length + 1}`)); LOG.emit(e.type, { ref: e.ref }); }
+  sent = all.length;
+}
+const role = (): MedRole => M.roleOf(me()) ?? "reception";
+const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { doctor: ["waiting", "open"], nurse: ["waiting", "open"], reception: ["waiting"], pharmacist: ["medicines"], laboratory: ["tests"] };
+const tabs = (): View[] => CLINIC_TABS[role()] ?? ["waiting"];
+const PATH: Record<View, string> = { waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open" };
+const tabWord = (v: View): string => t(v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : "hc_open");
+const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? "";
+const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
+/** A value with its unit, in the reader's own way of writing numbers. */
+const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return medKeepOrder(`${n} ${m.unit}`, W.dir()); };
+const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
+/** Every colour has its word beside it, so nothing hangs on the colour alone. */
+const colourWord = (c: MedColour): string => t(c === "red" ? "hc_c_red" : c === "orange" ? "hc_c_orange" : c === "yellow" ? "hc_c_yellow" : "hc_c_green");
+const colourTag = (c: MedColour): string => `<span class="tri tri-${c}">${esc(colourWord(c))}</span>`;
+const hidden = (): boolean => GATE.limited;               // the quiet duress view shows nobody
+
+const DSH = panelShell({
+  st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
+  native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
+  pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
+  screen: () => ({ id: S.view, title: document.querySelector("#screen h2")?.textContent?.trim() || t("hc_title"), path: PATH[S.view] }),
+  entries: (): Entry[] => [...tabs().map((v): Entry => ({ id: v, kind: "action", title: tabWord(v), act: `view:${v}` })),
+    ...(hidden() || !tabs().includes("waiting") ? [] : M.patients().map((p): Entry => ({ id: p, kind: "customer", title: name(p), act: `open:${p}` })))],
+  account: () => sampleAccount(t, "manager", ["manager"], t("hc_place"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
+  run: (a) => { act(a); }, redraw: () => draw(),
+});
+
+// ---- the screens
+const field = (id: string, label: string, hint: string, o: { whole?: boolean; max?: number } = {}): string => `<label class="field" for="f_${id}"><span>${esc(label)}</span><input id="f_${id}" data-field="${id}" value="${esc(S.f[id] ?? "")}" placeholder="${esc(hint)}" aria-label="${esc(label)}" maxlength="${o.max ?? 300}"${o.whole ? ' inputmode="numeric"' : ""} autocomplete="off"></label>`;
+const choice = (id: string, label: string, all: readonly string[], word: (x: string) => string): string => `<label class="field" for="f_${id}"><span>${esc(label)}</span><select id="f_${id}" data-field="${id}">${all.map((x) => `<option value="${esc(x)}"${(S.f[id] ?? all[0]) === x ? " selected" : ""}>${esc(word(x))}</option>`).join("")}</select></label>`;
+const btn = (a: string, word: string, main = false): string => `<button class="${main ? "primary" : "secondary"}" data-act="${a}" data-saves>${esc(word)}</button>`;
+const card = (id: string, title: string, body: string): string => `<section class="card" aria-labelledby="c_${id}"><h3 id="c_${id}">${esc(title)}</h3>${body}</section>`;
+const line = (a: string, b: string, more = ""): string => `<li class="row"><div><strong>${esc(a)}</strong>${b ? `<span class="sub">${esc(b)}</span>` : ""}</div>${more}</li>`;
+const list = (rows: string[], none: string): string => (rows.length ? `<ul data-order="fixed" data-why="time_size">${rows.join("")}</ul>` : `<p class="sub">${esc(none)}</p>`);
+const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: S.msg.text, ...(S.msg.how ? { how: S.msg.how } : {}), ...(S.msg.field ? { field: S.msg.field } : {}) } as Parameters<typeof noticeHtml>[1]) : "");
+const allergyBar = (p: string): string => { const a = M.allergies(p); return a.length ? alertNoteHtml(t, { word: "allergy", text: a.join(", "), how: t("hc_allergic_how") }) : `<p class="sub">${esc(t("hc_no_allergy"))}</p>`; };
+/** A dangerous result calls the clinicians on whatever page they are, until somebody says what was done (LIVE ALERTS). */
+let BOX: MedAlertBox | null = null; const BELL = new AlertBell();
+const host = (): MedAlertHost => ({ t, me: me(), line: ["ama", "nia"], people: [...TEAM], name: who, num, when: (m) => C.clock(m * 60_000), text: (o) => t("hc_critical", { name: name(o.p), test: testWord(o.test), n: val(o.test, o.result ?? 0) }), typed: S.f.al_text ?? "", box: BOX });
+const calls = (): string => (["doctor", "nurse"].includes(role()) && !hidden() ? medAlertsHtml(M, host()) : "");
+/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types. */
+let MINUTE = 0;
+function ringNow(): void {
+  if (!GATE.open || !(["doctor", "nurse"].includes(role()) && !hidden())) return;
+  const s = BELL.due(medAlertCards(M, host())); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
+  if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && M.dangerous([]).length) draw(); }
+}
+
+function waiting(): string {
+  const l = hidden() ? [] : M.line();
+  const rows = l.map((x) => { const signed = M.of(x.p, "signs").length > 0; return `<li><button class="jb" data-act="open:${esc(x.p)}">${signed ? colourTag(x.colour) : `<span class="tri">${esc(t("hc_not_checked"))}</span>`}<strong>${esc(name(x.p))}</strong><span>${esc(t("hc_minutes", { n: num(Math.max(0, now() - x.at)) }))}${M.allergies(x.p).length && role() !== "reception" ? ` · ${esc(t("hc_allergies"))}` : ""}</span></button></li>`; });
+  const others = hidden() ? [] : M.patients().filter((p) => !l.some((x) => x.p === p));
+  const un = l.filter((x) => !M.of(x.p, "signs").length).length;
+  return `<h2>${esc(t("hc_waiting"))} <span class="count">${esc(num(l.length))}</span></h2><p class="sub">${esc(t("hc_waiting_note"))}</p>${un ? alertNoteHtml(t, { word: "please_check", text: `${t("hc_not_checked")}: ${num(un)}`, how: t("hc_unchecked_how") }) : ""}
+    ${rows.length ? `<ul class="line" data-order="fixed" data-why="safety">${rows.join("")}</ul>` : `<p class="sub">${esc(t("hc_nobody"))}</p>`}
+    ${M.can(me(), "register") && !hidden() ? card("new", t("hc_new"), `${field("name", t("hc_name"), t("hc_name_hint"), { max: 60 })}<div class="acts">${btn("register", t("hc_add"), true)}</div>`) : ""}
+    ${others.length ? card("seen", t("hc_seen_today"), list(others.map((p) => line(name(p), "", `<button class="secondary" data-act="open:${esc(p)}">${esc(t("hc_open_visit"))}</button>`)), "")) : ""}`;
+}
+/** Dangerous and not finished: it stays marked until somebody says what was done. */
+const burning = (o: MedOrder): boolean => o.critical && !o.steps.some((x) => x.what === "done");
+const orderLine = (o: MedOrder): string => line(testWord(o.test), o.result === null ? t("hc_no_result") : `${t("hc_result")}: ${val(o.test, o.result)}`,
+  o.released === null ? "" : burning(o) ? alertTagHtml(t, "urgent") : o.confirmed ? `<span class="tag">${esc(t("hc_seen_by", { name: who(o.confirmed.by) }))}</span>` : M.can(me(), "confirm") ? `<button class="secondary" data-act="seen:${esc(o.id)}">${esc(t("hc_seen_it"))}</button>` : "");
+function patient(): string {
+  const p = S.p, r = role(), can = (a: Parameters<LiveMed["can"]>[1]) => M.can(me(), a), v = SHOWN;
+  const last = M.of(p, "signs").at(-1), signs = (last?.d.s ?? {}) as Record<string, number>, colour = last?.d.colour as MedColour | undefined;
+  const parts: string[] = [];
+  if (r !== "reception") parts.push(allergyBar(p) + (can("allergy") ? `<div class="inline">${field("allergy", t("hc_allergies"), "penicillin", { max: 60 })}${btn("allergy", t("hc_add"))}</div>` : ""));
+  if (can("signs")) parts.push(card("signs", t("hc_signs"), `${last ? `<p>${colour ? colourTag(colour) : ""} <span class="sub">${signs.pulse ? esc(`${t("hc_pulse")}: ${num(signs.pulse)}`) : ""}${signs.breaths ? ` · ${esc(`${t("hc_breaths")}: ${num(signs.breaths)}`)}` : ""}</span></p>` : ""}
+    <div class="two">${field("pulse", t("hc_pulse"), num(80), { whole: true, max: 3 })}${field("breaths", t("hc_breaths"), num(16), { whole: true, max: 3 })}</div><p class="sub">${esc(t("hc_choose_colour"))}</p><div class="acts">${(["red", "orange", "yellow", "green"] as const).map((c) => `<button class="tri tri-${c} trib" data-act="colour:${c}" data-saves>${esc(colourWord(c))}</button>`).join("")}</div>`));
+  if (can("note")) parts.push(card("notes", t("hc_notes"), `${list(((v.notes as string[] | undefined) ?? []).map((x) => line(x, "")), t("hc_none"))}${field("note", t("hc_notes"), t("hc_note_hint"))}<div class="acts">${btn("note", t("hc_sign"))}</div>`));
+  if (v.tests) parts.push(card("tests", t("hc_tests"), `${list(M.orders(p).map(orderLine), t("hc_none"))}${can("order") ? `<div class="inline">${choice("test", t("hc_tests"), TESTS, testWord)}${btn("order", t("hc_order"))}</div>` : ""}`));
+  if (v.medicines) parts.push(card("meds", t("hc_medicines"), `${list(M.rx(p).map((x) => line(`${x.item} · ${num(x.qty)}`, [x.how ?? "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), `<span class="tag">${esc(t(x.left < 1 ? "hc_given" : x.stopped ? "ma_stopped" : "hc_to_do"))}</span>`)), t("hc_none"))}
+    ${can("prescribe") ? `${WARN ? `${alertNoteHtml(t, { word: "please_check", text: warnWords(WARN), how: t("hc_warn_how") })}${field("reason", t("hc_reason"), t("hc_reason_hint"))}` : ""}<div class="inline">${choice("item", t("hc_medicines"), ITEMS, (x) => x)}${field("qty", t("hc_how_many"), num(20), { whole: true, max: 4 })}${field("days", t("hc_days"), num(7), { whole: true, max: 3 })}</div><div class="inline">${field("take", t("hc_take"), t("hc_take_hint"), { max: 120 })}${btn("prescribe", t("hc_prescribe"), !WARN)}</div>` : ""}`));
+  if (can("refer")) parts.push(card("refer", t("hc_refer"), `<div class="inline">${field("to", t("hc_refer_to"), t("hc_refer_hint"), { max: 80 })}${btn("refer", t("hc_send"))}</div>`));
+  if (can("bill")) { const bills = M.of(p, "bill"), owed = bills.reduce((n, b) => n + M.owed(b.id), 0);
+    parts.push(card("bill", t("hc_bill"), `<p><strong>${esc(t("hc_owed", { amount: C.money(owed) }))}</strong></p><div class="acts">${owed ? btn("cash", t("hc_cash_all"), true) : ""}${btn("bill", t("hc_add_visit", { amount: C.money(VISIT) }))}</div>`)); }
+  return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}${parts.join("")}${can("note") && M.line().some((x) => x.p === p) ? `<div class="acts">${btn("finish", t("hc_finish"), true)}</div>` : ""}`;
+}
+const VISIT = 5_000;
+let WARN: string[] | null = null, SHOWN: Record<string, unknown> = {};
+const warnWords = (w: string[]): string => w.map((x) => (x.startsWith("allergy:") ? `${t("hc_allergic", { list: x.slice(8) })}.` : x.startsWith("clash:") ? t("hc_w_clash", { what: x.slice(6) }) : t("hc_w_list"))).join(" ");
+function medicines(): string {
+  const all: MedRx[] = hidden() ? [] : M.rx(), todo = all.filter((x) => x.left > 0 && !x.stopped);
+  return `<h2>${esc(t("hc_medicines"))}</h2>${notice()}${card("give", t("hc_to_do"), list(todo.map((x) => line(`${name(x.p)} · ${x.item} · ${num(x.qty)}`, [x.how ?? "", M.allergies(x.p).length ? t("hc_allergic", { list: M.allergies(x.p).join(", ") }) : "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), x.asked ? `<span class="tag">${esc(t("ma_waits"))}</span>` : M.news(x).length ? `<span class="tri tri-orange">${esc(t("ma_new"))}</span><button class="secondary" data-act="askdoc:${esc(x.id)}">${esc(t("ma_ask"))}</button>` : `<button class="primary" data-act="dispense:${esc(x.id)}">${esc(t("hc_give"))}</button>`)), t("hc_nobody")))}
+    ${card("stock", t("hc_stock"), hidden() ? "" : list([...M.stock()].sort((a, b) => a.expiry - b.expiry).map((b) => line(`${b.item} · ${b.batch}`, `${t("hc_left", { n: num(b.left) })} · ${t("hc_until", { day: C.date(b.expiry * 60_000) })}`, b.hold ? `<span class="tag">${esc(t("hc_held"))}</span>` : `<button class="secondary" data-act="hold:${esc(b.batch)}">${esc(t("hc_hold"))}</button>`)), ""))}`;
+}
+function tests(): string {
+  const all = hidden() ? [] : M.orders(), todo = all.filter((o) => o.result === null);
+  return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, `${t("hc_result")} (${medSampleTest(o.test).unit})`, medValueText(medSampleTest(o.test).usual.low, medSampleTest(o.test).places), { max: 8 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
+    ${card("done", t("hc_done"), list(all.filter((o) => o.result !== null).map((o) => line(`${name(o.p)} · ${testWord(o.test)}`, `${t("hc_result")}: ${val(o.test, o.result ?? 0)}`, burning(o) ? alertTagHtml(t, "urgent") : `<span class="tag">${esc(o.confirmed ? t("hc_seen_by", { name: who(o.confirmed.by) }) : t("hc_not_seen"))}</span>`)), t("hc_none")))}`;
+}
+function open(): string {
+  const all = hidden() ? [] : M.open();
+  return `<h2>${esc(t("hc_open"))}</h2><p class="sub">${esc(t("hc_open_note"))}</p>${notice()}${role() === "doctor" && !hidden() ? medAskHtml(P, { t, esc, name, who, num, warn: warnWords, typed: (k) => S.f[k] ?? "" }) : ""}${card("open", t("hc_open"), list(all.map((x) => line(`${name(x.p)} · ${x.kind === "test" ? testWord(M.orders().find((o) => o.id === x.id)?.test ?? "") : t("hc_refer")}`, who(x.owner), x.kind === "referral" ? `<button class="secondary" data-act="closeref:${esc(x.id)}">${esc(t("hc_patient_back"))}</button>` : `<button class="secondary" data-act="open:${esc(x.p)}">${esc(t("hc_open_visit"))}</button>`)), t("hc_done")))}`;
+}
+
+const DM = new DeviceMode(DEVICES, "tablet");
+const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => back(), redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
+const WAIT = new PageWait();
+let REFIT: () => void = () => undefined;
+const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tab"), screens: [$("#screen")], turn: S.turn, width: 760, sidewaysWidth: 540, shape: { width: 1280, height: 800, device: "tablet" } }, REFIT);
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: S.view, path: PATH[S.view], step: S.view === "patient" ? "visit" : undefined } : null), state: S, keys: ["view", "p"], draw: () => { S.msg = null; WARN = null; S.f = {}; look(); draw(); }, scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "tablet" });
+}
+function draw(): void {
+  const el = $("#screen"); if (!el) return;
+  if (GATE.open && S.view !== "patient" && !tabs().includes(S.view)) S.view = tabs()[0]!;
+  if (GATE.open && S.view === "patient" && (hidden() || !tabs().includes("waiting"))) S.view = tabs()[0]!;   // the next person never lands on a visit that is not theirs
+  DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const top = (bar: string): string => `<header class="rtop"><strong>${esc(t("hc_place"))}</strong>${bar}</header>`;
+  if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
+  else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : waiting();
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("hc_place"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${calls()}${body}<p class="sub">${esc(t("hc_sample"))}</p></div>${DSH.overlay()}`; }
+  $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
+  wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
+  if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen();
+}
+/** Opening a visit is one look, written down with who looked; the parts are the ones this person's role may see. */
+function look(): void { SHOWN = {}; if (S.view !== "patient" || !GATE.open || hidden()) return; const v = M.view(me(), S.p); if (v.ok) SHOWN = v.parts; tell(); }
+const refresh = (): void => { const v = S.view === "patient" ? SHOWN : null; if (v?.notes) v.notes = M.of(S.p, "note").filter((o) => !o.d.topic).map((o) => String(o.d.text)); };
+function back(): void { S.msg = null; S.f = {}; WARN = null; if (TRAIL?.canBack()) TRAIL.back(); else { S.view = tabs()[0]!; draw(); } }
+const whole = (k: string): number | null => { const v = plain(S.f[k] ?? "").trim(); return /^\d{1,6}$/.test(v) ? Number(v) : null; };
+const need = (k: string, text = t("hc_need")): void => { S.msg = { level: "error", text, how: t("hc_need_how"), field: `f_${k}` }; };
+const done = (...k: string[]): void => { for (const x of k) delete S.f[x]; S.msg = { level: "success", text: t("hc_saved") }; };
+function act(a: string): void {
+  if (GATE.act(a)) { if (!GATE.open) { S.f = {}; S.msg = null; WARN = null; S.p = ""; S.view = "waiting"; SHOWN = {}; } draw(); return; }
+  if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
+  { const r = medAlertAct(M, me(), a, S.f.al_text ?? ""); if (r) { BOX = r.box; if (!BOX) delete S.f.al_text; if (r.wrote) S.msg = null; tell(); draw(); return; } }
+  const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), p = S.p, f = (x: string): string => (S.f[x] ?? "").trim();
+  if (k === "back") { back(); return; }
+  if (k !== "prescribe") WARN = null;
+  if (k === "view") { S.view = v as View; S.p = ""; S.msg = null; S.f = {}; }
+  else if (k === "open") { if (M.patients().includes(v) && tabs().includes("waiting")) { S.view = "patient"; S.p = v; S.msg = null; S.f = {}; look(); } }
+  else if (k === "register") { if (!f("name")) need("name"); else { const r = M.register(u, { ref: `vault-${M.patients().length + 1}` }); if (r.ok) { NAMES[r.p] = f("name"); M.arrive(u, r.p); done("name"); } } }
+  else if (k === "allergy") { if (!f("allergy")) need("allergy"); else if (M.allergy(u, p, f("allergy").toLowerCase()).ok) done("allergy"); }
+  else if (k === "colour") { const s: Record<string, number> = {}; for (const x of ["pulse", "breaths"]) { const n = whole(x); if (n === null && f(x)) { need(x, t("hc_need_whole")); draw(); return; } if (n !== null) s[x] = n; } if (M.signs(u, p, s, v as MedColour).ok) done("pulse", "breaths"); }
+  else if (k === "note") { if (!f("note")) need("note"); else if (M.note(u, p, f("note")).ok) done("note"); }
+  else if (k === "order") { if (M.order(u, p, f("test") || "glucose").ok) done(); }
+  else if (k === "seen") { if (M.confirm(u, v).ok) done(); }
+  else if (k === "prescribe") { const q = whole("qty"), dd = f("days") ? whole("days") : undefined; if (!q) need("qty", t("hc_need_whole")); else if (dd === null || dd === 0) need("days", t("hc_need_whole")); else if (!f("take")) need("take"); else { const r = M.prescribe(u, p, f("item") || ITEMS[0]!, q, f("reason") || undefined, f("take"), dd ?? undefined); if (r.ok) { WARN = null; done("qty", "reason", "take", "days"); } else if (r.why === "warning" && "warnings" in r) { if (WARN) need("reason", t("hc_need")); else S.msg = null; WARN = r.warnings; } } }
+  else if (k === "refer") { if (!f("to")) need("to"); else if (M.refer(u, p, f("to")).ok) done("to"); }
+  else if (k === "closeref") { if (M.closeReferral(u, v, "came_back").ok) done(); }
+  else if (k === "finish") { M.seen(u, p); S.view = "waiting"; S.p = ""; S.f = {}; done(); }
+  else if (k === "bill") { if (M.bill(u, p, [{ code: "C1", cents: VISIT }]).ok) done(); }
+  else if (k === "cash") { for (const b of M.of(p, "bill")) { const o = M.owed(b.id); if (o > 0) M.cash(u, b.id, o); } done(); }
+  else if (k === "dispense") { const r = M.dispense(u, v); if (r.ok) S.msg = { level: "success", text: `${t("hc_given")}: ${r.from.map((x) => `${x.batch} · ${num(x.qty)}`).join(", ")}` }; else S.msg = { level: "error", text: t("hc_not_enough"), how: t("hc_not_enough_how") }; }
+  else if (k === "askdoc") { const x = M.rx().find((y) => y.id === v); if (x && P.ask(u, v, warnWords(M.news(x))).ok) done(); }
+  else if (k === "hold") { if (M.hold(u, v, "checked_by_hand").ok) done(); }
+  else if (k === "result") { const x = medSampleTest(M.orders().find((o) => o.id === v)?.test ?? ""), n = medValueRead(plain(S.f[`r_${v}`] ?? ""), x.places); if (n === null || n < x.possible.low || n > x.possible.high) need(`r_${v}`, t("hc_not_possible")); else { const r = M.result(u, v, n); if (r.ok) { delete S.f[`r_${v}`]; S.msg = r.critical ? { level: "info", text: t("hc_calling") } : { level: "success", text: t("hc_saved") }; } } }
+  else { const r = medAskAct(P, u, a, (x) => S.f[x] ?? ""); if (r) { if ("done" in r) done(); else if ("need" in r) need(r.need, t("ma_why")); } }
+  refresh(); tell(); draw();
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "visit", "allergy_warning", "critical", "medicines", "tests", "open"], (k) => {
+    if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }
+    GATE.goAfterPin(() => { seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = (k === "medicines" || k === "tests" || k === "open") ? k : "waiting"; const [alma, , , omar] = M.patients();
+      if (k === "visit" || k === "allergy_warning") { S.view = "patient"; S.p = alma!; look(); if (k === "allergy_warning") { S.f = { item: "Amoxicillin", qty: "20", take: t("hc_take_hint") }; WARN = M.check(alma!, "Amoxicillin").warnings; } }
+      if (k === "critical") { M.order("ama", omar!, "potassium"); M.result("leo", M.orders(omar!).at(-1)!.id, 68); }
+      tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
+  (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
+  const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
+  document.addEventListener("input", typed); document.addEventListener("change", typed);
+  $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); ringNow(); }, 400);
+  new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
+  REFIT = fitRig($("#rig"), 760); turnNow();
+}
+main(); startTrail();
+watchNames(document.body, () => t);

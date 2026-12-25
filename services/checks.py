@@ -30,6 +30,8 @@ class Checks:
             out.append({"service": "lynkqueue", "kind": "queue.staff_pattern", "record": row["staff"], "reasons": [row["sign"]], "check": row["check"]})
         for row in s.p.survey.please_check(merchant):
             out.append({"service": "lynksurvey", "kind": "survey.answer", "record": row["answer_id"], "reasons": [row["reason"]] if row["reason"] else [], "check": row["check"]})
+        for row in s.p.vehicle_checks.please_check(merchant):
+            out.append({"service": "lynkmotion_land", "kind": "motion.vehicle_register", "record": row["lover"], "reasons": [row["reason"]], "check": row["check"]})
         for row in s.p.check_codes.please_check(merchant):
             out.append({"service": "lynkcheck", "kind": "thing.label", "record": row["code"], "reasons": [row["sign"]], "check": row["check"]})
         for row in s.p.check_cases.please_check(merchant):

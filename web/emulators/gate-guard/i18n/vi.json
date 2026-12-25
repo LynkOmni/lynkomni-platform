@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "50494d6c6b4a5f02a234e58b07656e346f7b20d41329c9dedf28c3315d16943d",
+ "texts": {
+  "title": "Bảo vệ LynkGate"
+ }
+}

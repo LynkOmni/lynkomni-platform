@@ -7502,6 +7502,30 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/developers/api/{api}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/api",
+    "/developers/api/{api}"
+   ],
+   "up": "/developers/api",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/developers/docs/{page}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/docs",
+    "/developers/docs/{page}"
+   ],
+   "up": "/developers/docs",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/industries",
    "trail": [
     "/",
@@ -7995,6 +8019,17 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/map/coverage",
+   "trail": [
+    "/",
+    "/map",
+    "/map/coverage"
+   ],
+   "up": "/map",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/about/facts",
    "trail": [
     "/",
@@ -8262,7 +8297,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8339,7 +8380,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8416,7 +8463,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8467,7 +8520,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8518,7 +8577,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8549,7 +8614,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -8580,7 +8646,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -8631,7 +8698,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8662,7 +8735,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -8725,7 +8799,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8756,7 +8836,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -8787,7 +8868,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -8838,7 +8920,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8915,7 +9003,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8946,7 +9040,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -8977,7 +9072,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -9008,7 +9104,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -9039,7 +9136,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -9070,7 +9168,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -9101,7 +9200,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -9121,7 +9221,9 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
-    "/business/settings/message-wording"
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -9141,7 +9243,9 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
-    "/business/settings/message-wording"
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -9161,7 +9265,9 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
-    "/business/settings/message-wording"
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -9192,7 +9298,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -9243,7 +9350,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9305,7 +9418,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9356,7 +9475,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9533,7 +9658,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9595,7 +9726,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9646,7 +9783,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9723,7 +9866,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9774,7 +9923,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -10014,7 +10169,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -10065,7 +10226,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -11213,7 +11380,6 @@
    "up": "/external/business",
    "siblings": [
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -11227,7 +11393,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -11241,49 +11409,22 @@
    "up": "/external/business",
    "siblings": [
     "/external/business/money",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/orders",
     "/external/business/public-page",
-    "/external/business/recovery",
-    "/external/business/automations",
-    "/external/business/plans",
-    "/external/business/team",
-    "/external/business/settings",
-    "/external/business/emulators",
-    "/external/business/calendar",
-    "/external/business/contacts",
-    "/external/business/recycle-bin",
-    "/external/business/audit",
-    "/external/business/team-inbox",
-    "/external/business/urgent-messages",
-    "/external/business/message-results",
-    "/external/business/orders"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/external/business/public-page",
-   "trail": [
-    "/external",
-    "/external/business",
-    "/external/business/public-page"
-   ],
-   "up": "/external/business",
-   "siblings": [
-    "/external/business/money",
-    "/external/business/pay-links",
-    "/external/business/recovery",
-    "/external/business/automations",
-    "/external/business/plans",
-    "/external/business/team",
-    "/external/business/settings",
-    "/external/business/emulators",
-    "/external/business/calendar",
-    "/external/business/contacts",
-    "/external/business/recycle-bin",
-    "/external/business/audit",
-    "/external/business/team-inbox",
-    "/external/business/urgent-messages",
-    "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/apps"
    ]
   },
   {
@@ -11298,7 +11439,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -11311,7 +11451,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -11560,7 +11702,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/plans",
     "/external/business/team",
@@ -11573,7 +11714,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -11600,7 +11743,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/team",
@@ -11613,7 +11755,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -11628,7 +11772,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -11641,7 +11784,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -11656,7 +11801,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -11669,7 +11813,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -11687,7 +11833,9 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
-    "/external/business/settings/message-wording"
+    "/external/business/settings/message-wording",
+    "/external/business/settings/work-apps",
+    "/external/business/settings/passes"
    ]
   },
   {
@@ -11984,7 +12132,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -12139,7 +12293,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -12400,7 +12560,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -12451,7 +12617,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -13142,7 +13314,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -13473,7 +13651,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -13801,7 +13985,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -14348,7 +14538,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -14471,7 +14662,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -14484,7 +14674,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -14549,7 +14741,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -14704,7 +14902,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -14807,7 +15011,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -14910,7 +15120,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15013,7 +15229,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15116,7 +15338,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15219,7 +15447,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15322,7 +15556,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15425,7 +15665,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15508,7 +15754,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -15523,7 +15770,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -15536,7 +15782,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -15567,7 +15815,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -15582,7 +15831,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -15595,7 +15843,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -15626,7 +15876,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -15641,7 +15892,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -15654,7 +15904,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -15685,7 +15937,8 @@
     "/business/recycle-bin",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -15700,7 +15953,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -15713,7 +15965,9 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -15733,7 +15987,9 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
-    "/business/settings/message-wording"
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -15751,7 +16007,9 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
-    "/external/business/settings/message-wording"
+    "/external/business/settings/message-wording",
+    "/external/business/settings/work-apps",
+    "/external/business/settings/passes"
    ]
   },
   {
@@ -15771,7 +16029,9 @@
     "/business/settings/consents",
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
-    "/business/settings/message-wording"
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -15789,7 +16049,9 @@
     "/external/business/settings/consents",
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
-    "/external/business/settings/message-wording"
+    "/external/business/settings/message-wording",
+    "/external/business/settings/work-apps",
+    "/external/business/settings/passes"
    ]
   },
   {
@@ -15809,7 +16071,9 @@
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/forward-by-email",
-    "/business/settings/message-wording"
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -15827,7 +16091,9 @@
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
     "/external/business/settings/forward-by-email",
-    "/external/business/settings/message-wording"
+    "/external/business/settings/message-wording",
+    "/external/business/settings/work-apps",
+    "/external/business/settings/passes"
    ]
   },
   {
@@ -15858,7 +16124,8 @@
     "/business/recycle-bin",
     "/business/audit",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -15873,7 +16140,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -15886,7 +16152,9 @@
     "/external/business/audit",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -15917,7 +16185,8 @@
     "/business/recycle-bin",
     "/business/audit",
     "/business/team-inbox",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/apps"
    ]
   },
   {
@@ -15932,7 +16201,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -15945,7 +16213,9 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -15976,7 +16246,8 @@
     "/business/recycle-bin",
     "/business/audit",
     "/business/team-inbox",
-    "/business/urgent-messages"
+    "/business/urgent-messages",
+    "/business/apps"
    ]
   },
   {
@@ -15991,7 +16262,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -16004,7 +16274,9 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page",
+    "/external/business/apps"
    ]
   },
   {
@@ -16024,7 +16296,9 @@
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/suggestions",
-    "/business/settings/message-wording"
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -16042,7 +16316,9 @@
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
-    "/external/business/settings/message-wording"
+    "/external/business/settings/message-wording",
+    "/external/business/settings/work-apps",
+    "/external/business/settings/passes"
    ]
   },
   {
@@ -16062,7 +16338,9 @@
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/suggestions",
-    "/business/settings/forward-by-email"
+    "/business/settings/forward-by-email",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
    ]
   },
   {
@@ -16080,7 +16358,9 @@
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
-    "/external/business/settings/forward-by-email"
+    "/external/business/settings/forward-by-email",
+    "/external/business/settings/work-apps",
+    "/external/business/settings/passes"
    ]
   },
   {
@@ -16131,7 +16411,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16182,7 +16468,13 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16337,7 +16629,13 @@
     "/gate",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16388,7 +16686,13 @@
     "/gate",
     "/essential",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16603,7 +16907,13 @@
     "/gate",
     "/essential",
     "/developers",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16706,7 +17016,13 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16788,7 +17104,6 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
-    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -16801,7 +17116,932 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/public-page",
+    "/external/business/apps"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/bridge",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/bridge"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/crew",
+    "/motion/sea/shore"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/crew",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/crew"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/bridge",
+    "/motion/sea/shore"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/shore",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/shore"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/bridge",
+    "/motion/sea/crew"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/cockpit",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/cockpit"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/operations",
+    "/motion/air/drone",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/operations",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/operations"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/drone",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/drone",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/drone"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/operations",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/hangar",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/hangar"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/operations",
+    "/motion/air/drone"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/waiting",
+   "trail": [
+    "/",
+    "/health/waiting"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/visit",
+   "trail": [
+    "/",
+    "/health/visit"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests",
+   "trail": [
+    "/",
+    "/health/tests"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/sample",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/sample"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/quality",
+    "/health/tests/machine",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/quality",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/quality"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/machine",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/machine",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/machine"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/quality",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/released",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/released"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/quality",
+    "/health/tests/machine"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines",
+   "trail": [
+    "/",
+    "/health/medicines"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/open",
+    "/health/ward"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/pack",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/pack"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/packed",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/packed"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/stock",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/stock"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/batch",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/batch"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/controlled",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/controlled"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/orders",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/orders"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/recalls",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/recalls"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/questions",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/questions"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/open",
+   "trail": [
+    "/",
+    "/health/open"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/ward"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/public-page",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/public-page"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/orders",
+    "/external/business/apps"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/booth",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/booth"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/guard"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/guard",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/guard"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/booth"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward",
+   "trail": [
+    "/",
+    "/health/ward"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/patient",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/patient"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/round",
+    "/health/ward/dose",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/round",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/round"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/dose",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/dose",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/dose"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/round",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/shift",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/shift"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/round",
+    "/health/ward/dose"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/apps",
+   "trail": [
+    "/",
+    "/business",
+    "/business/apps"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/apps",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/apps"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/orders",
+    "/external/business/public-page"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/settings/work-apps",
+   "trail": [
+    "/",
+    "/business",
+    "/business/settings",
+    "/business/settings/work-apps"
+   ],
+   "up": "/business/settings",
+   "siblings": [
+    "/business/settings/data-sharing",
+    "/business/settings/tips",
+    "/business/settings/brand",
+    "/business/settings/consents",
+    "/business/settings/test-copy",
+    "/business/settings/suggestions",
+    "/business/settings/forward-by-email",
+    "/business/settings/message-wording",
+    "/business/settings/passes"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/settings/work-apps",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/settings",
+    "/external/business/settings/work-apps"
+   ],
+   "up": "/external/business/settings",
+   "siblings": [
+    "/external/business/settings/data-sharing",
+    "/external/business/settings/consents",
+    "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
+    "/external/business/settings/forward-by-email",
+    "/external/business/settings/message-wording",
+    "/external/business/settings/passes"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/settings/passes",
+   "trail": [
+    "/",
+    "/business",
+    "/business/settings",
+    "/business/settings/passes"
+   ],
+   "up": "/business/settings",
+   "siblings": [
+    "/business/settings/data-sharing",
+    "/business/settings/tips",
+    "/business/settings/brand",
+    "/business/settings/consents",
+    "/business/settings/test-copy",
+    "/business/settings/suggestions",
+    "/business/settings/forward-by-email",
+    "/business/settings/message-wording",
+    "/business/settings/work-apps"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/settings/passes",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/settings",
+    "/external/business/settings/passes"
+   ],
+   "up": "/external/business/settings",
+   "siblings": [
+    "/external/business/settings/data-sharing",
+    "/external/business/settings/consents",
+    "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
+    "/external/business/settings/forward-by-email",
+    "/external/business/settings/message-wording",
+    "/external/business/settings/work-apps"
    ]
   },
   {
@@ -16855,7 +18095,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16865,7 +18104,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -16910,7 +18154,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16920,7 +18163,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -16965,7 +18213,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16975,7 +18222,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17020,7 +18272,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17030,7 +18281,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17075,7 +18331,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17085,7 +18340,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17130,7 +18390,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17140,7 +18399,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17185,7 +18449,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17195,7 +18458,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17251,7 +18519,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17261,7 +18528,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17306,7 +18578,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17316,7 +18587,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17361,7 +18637,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17371,7 +18646,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17416,7 +18696,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17426,7 +18705,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17471,7 +18755,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17481,7 +18764,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17526,7 +18814,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17536,7 +18823,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17581,7 +18873,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17591,7 +18882,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17636,7 +18932,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17646,7 +18941,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17691,7 +18991,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17701,7 +19000,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17757,7 +19061,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17767,7 +19070,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17812,7 +19120,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17822,7 +19129,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17867,7 +19179,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17877,7 +19188,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17922,7 +19238,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17932,7 +19247,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17977,7 +19297,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -17987,7 +19306,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18032,7 +19356,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18042,7 +19365,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18087,7 +19415,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18097,7 +19424,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18142,7 +19474,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18152,7 +19483,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18197,7 +19533,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18207,7 +19542,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18252,7 +19592,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18262,7 +19601,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18307,7 +19651,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18317,7 +19660,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18362,7 +19710,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18372,7 +19719,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18417,7 +19769,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18427,7 +19778,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18472,7 +19828,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18482,7 +19837,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18527,7 +19887,6 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18537,7 +19896,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18582,7 +19946,6 @@
     "/answers",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18592,7 +19955,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18637,7 +20005,6 @@
     "/answers",
     "/panel",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18647,7 +20014,12 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18692,7 +20064,6 @@
     "/answers",
     "/panel",
     "/permissions",
-    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -18702,7 +20073,703 @@
     "/me",
     "/pay",
     "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/documents",
+   "trail": [
+    "/",
+    "/documents"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/work",
+   "trail": [
+    "/",
+    "/work"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/saved",
+   "trail": [
+    "/",
+    "/saved"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/school",
+   "trail": [
+    "/",
+    "/school"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/home",
+   "trail": [
+    "/",
+    "/home"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/bets",
+   "trail": [
+    "/",
+    "/bets"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/me",
+   "trail": [
+    "/",
+    "/me"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/pay",
+   "trail": [
+    "/",
+    "/pay"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/scan",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/scan",
+   "trail": [
+    "/",
+    "/scan"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/checks",
+   "trail": [
+    "/",
     "/checks"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health",
+   "trail": [
+    "/",
+    "/health"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/shopping",
+    "/cards",
+    "/names",
+    "/ideas",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/learning",
+    "/authorize",
+    "/code",
+    "/passes"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health/card",
+   "trail": [
+    "/",
+    "/health",
+    "/health/card"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/sharing",
+    "/health/looks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health/sharing",
+   "trail": [
+    "/",
+    "/health",
+    "/health/sharing"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/card",
+    "/health/looks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health/looks",
+   "trail": [
+    "/",
+    "/health",
+    "/health/looks"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/card",
+    "/health/sharing"
    ]
   },
   {
@@ -18757,15 +20824,19 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/authorize",
+    "/code",
+    "/passes"
    ]
   },
   {
    "host": "account.lynkomni.com",
-   "path": "/documents",
+   "path": "/authorize",
    "trail": [
     "/",
-    "/documents"
+    "/authorize"
    ],
    "up": "/",
    "siblings": [
@@ -18803,7 +20874,7 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
+    "/documents",
     "/work",
     "/saved",
     "/school",
@@ -18812,15 +20883,19 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/code",
+    "/passes"
    ]
   },
   {
    "host": "account.lynkomni.com",
-   "path": "/work",
+   "path": "/code",
    "trail": [
     "/",
-    "/work"
+    "/code"
    ],
    "up": "/",
    "siblings": [
@@ -18858,8 +20933,8 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
+    "/work",
     "/saved",
     "/school",
     "/home",
@@ -18867,15 +20942,19 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/passes"
    ]
   },
   {
    "host": "account.lynkomni.com",
-   "path": "/saved",
+   "path": "/passes",
    "trail": [
     "/",
-    "/saved"
+    "/passes"
    ],
    "up": "/",
    "siblings": [
@@ -18913,402 +20992,32 @@
     "/panel",
     "/permissions",
     "/votes",
-    "/learning",
     "/documents",
     "/work",
+    "/saved",
     "/school",
     "/home",
     "/bets",
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health",
+    "/learning",
+    "/authorize",
+    "/code"
    ]
   },
   {
    "host": "account.lynkomni.com",
-   "path": "/school",
+   "path": "/passes/show",
    "trail": [
     "/",
-    "/school"
+    "/passes",
+    "/passes/show"
    ],
-   "up": "/",
-   "siblings": [
-    "/billing",
-    "/businesses",
-    "/buyers",
-    "/invoices",
-    "/memberships",
-    "/notifications",
-    "/orders",
-    "/payments",
-    "/payslips",
-    "/privacy",
-    "/profile",
-    "/recover",
-    "/security",
-    "/sign-in",
-    "/sign-up",
-    "/start",
-    "/storefront",
-    "/support",
-    "/transactions",
-    "/wallet",
-    "/shopping",
-    "/cards",
-    "/names",
-    "/ideas",
-    "/trips",
-    "/collect",
-    "/messages",
-    "/assist",
-    "/attendance",
-    "/tickets",
-    "/answers",
-    "/panel",
-    "/permissions",
-    "/votes",
-    "/learning",
-    "/documents",
-    "/work",
-    "/saved",
-    "/home",
-    "/bets",
-    "/me",
-    "/pay",
-    "/scan",
-    "/checks"
-   ]
-  },
-  {
-   "host": "account.lynkomni.com",
-   "path": "/home",
-   "trail": [
-    "/",
-    "/home"
-   ],
-   "up": "/",
-   "siblings": [
-    "/billing",
-    "/businesses",
-    "/buyers",
-    "/invoices",
-    "/memberships",
-    "/notifications",
-    "/orders",
-    "/payments",
-    "/payslips",
-    "/privacy",
-    "/profile",
-    "/recover",
-    "/security",
-    "/sign-in",
-    "/sign-up",
-    "/start",
-    "/storefront",
-    "/support",
-    "/transactions",
-    "/wallet",
-    "/shopping",
-    "/cards",
-    "/names",
-    "/ideas",
-    "/trips",
-    "/collect",
-    "/messages",
-    "/assist",
-    "/attendance",
-    "/tickets",
-    "/answers",
-    "/panel",
-    "/permissions",
-    "/votes",
-    "/learning",
-    "/documents",
-    "/work",
-    "/saved",
-    "/school",
-    "/bets",
-    "/me",
-    "/pay",
-    "/scan",
-    "/checks"
-   ]
-  },
-  {
-   "host": "account.lynkomni.com",
-   "path": "/bets",
-   "trail": [
-    "/",
-    "/bets"
-   ],
-   "up": "/",
-   "siblings": [
-    "/billing",
-    "/businesses",
-    "/buyers",
-    "/invoices",
-    "/memberships",
-    "/notifications",
-    "/orders",
-    "/payments",
-    "/payslips",
-    "/privacy",
-    "/profile",
-    "/recover",
-    "/security",
-    "/sign-in",
-    "/sign-up",
-    "/start",
-    "/storefront",
-    "/support",
-    "/transactions",
-    "/wallet",
-    "/shopping",
-    "/cards",
-    "/names",
-    "/ideas",
-    "/trips",
-    "/collect",
-    "/messages",
-    "/assist",
-    "/attendance",
-    "/tickets",
-    "/answers",
-    "/panel",
-    "/permissions",
-    "/votes",
-    "/learning",
-    "/documents",
-    "/work",
-    "/saved",
-    "/school",
-    "/home",
-    "/me",
-    "/pay",
-    "/scan",
-    "/checks"
-   ]
-  },
-  {
-   "host": "account.lynkomni.com",
-   "path": "/me",
-   "trail": [
-    "/",
-    "/me"
-   ],
-   "up": "/",
-   "siblings": [
-    "/billing",
-    "/businesses",
-    "/buyers",
-    "/invoices",
-    "/memberships",
-    "/notifications",
-    "/orders",
-    "/payments",
-    "/payslips",
-    "/privacy",
-    "/profile",
-    "/recover",
-    "/security",
-    "/sign-in",
-    "/sign-up",
-    "/start",
-    "/storefront",
-    "/support",
-    "/transactions",
-    "/wallet",
-    "/shopping",
-    "/cards",
-    "/names",
-    "/ideas",
-    "/trips",
-    "/collect",
-    "/messages",
-    "/assist",
-    "/attendance",
-    "/tickets",
-    "/answers",
-    "/panel",
-    "/permissions",
-    "/votes",
-    "/learning",
-    "/documents",
-    "/work",
-    "/saved",
-    "/school",
-    "/home",
-    "/bets",
-    "/pay",
-    "/scan",
-    "/checks"
-   ]
-  },
-  {
-   "host": "account.lynkomni.com",
-   "path": "/pay",
-   "trail": [
-    "/",
-    "/pay"
-   ],
-   "up": "/",
-   "siblings": [
-    "/billing",
-    "/businesses",
-    "/buyers",
-    "/invoices",
-    "/memberships",
-    "/notifications",
-    "/orders",
-    "/payments",
-    "/payslips",
-    "/privacy",
-    "/profile",
-    "/recover",
-    "/security",
-    "/sign-in",
-    "/sign-up",
-    "/start",
-    "/storefront",
-    "/support",
-    "/transactions",
-    "/wallet",
-    "/shopping",
-    "/cards",
-    "/names",
-    "/ideas",
-    "/trips",
-    "/collect",
-    "/messages",
-    "/assist",
-    "/attendance",
-    "/tickets",
-    "/answers",
-    "/panel",
-    "/permissions",
-    "/votes",
-    "/learning",
-    "/documents",
-    "/work",
-    "/saved",
-    "/school",
-    "/home",
-    "/bets",
-    "/me",
-    "/scan",
-    "/checks"
-   ]
-  },
-  {
-   "host": "account.lynkomni.com",
-   "path": "/scan",
-   "trail": [
-    "/",
-    "/scan"
-   ],
-   "up": "/",
-   "siblings": [
-    "/billing",
-    "/businesses",
-    "/buyers",
-    "/invoices",
-    "/memberships",
-    "/notifications",
-    "/orders",
-    "/payments",
-    "/payslips",
-    "/privacy",
-    "/profile",
-    "/recover",
-    "/security",
-    "/sign-in",
-    "/sign-up",
-    "/start",
-    "/storefront",
-    "/support",
-    "/transactions",
-    "/wallet",
-    "/shopping",
-    "/cards",
-    "/names",
-    "/ideas",
-    "/trips",
-    "/collect",
-    "/messages",
-    "/assist",
-    "/attendance",
-    "/tickets",
-    "/answers",
-    "/panel",
-    "/permissions",
-    "/votes",
-    "/learning",
-    "/documents",
-    "/work",
-    "/saved",
-    "/school",
-    "/home",
-    "/bets",
-    "/me",
-    "/pay",
-    "/checks"
-   ]
-  },
-  {
-   "host": "account.lynkomni.com",
-   "path": "/checks",
-   "trail": [
-    "/",
-    "/checks"
-   ],
-   "up": "/",
-   "siblings": [
-    "/billing",
-    "/businesses",
-    "/buyers",
-    "/invoices",
-    "/memberships",
-    "/notifications",
-    "/orders",
-    "/payments",
-    "/payslips",
-    "/privacy",
-    "/profile",
-    "/recover",
-    "/security",
-    "/sign-in",
-    "/sign-up",
-    "/start",
-    "/storefront",
-    "/support",
-    "/transactions",
-    "/wallet",
-    "/shopping",
-    "/cards",
-    "/names",
-    "/ideas",
-    "/trips",
-    "/collect",
-    "/messages",
-    "/assist",
-    "/attendance",
-    "/tickets",
-    "/answers",
-    "/panel",
-    "/permissions",
-    "/votes",
-    "/learning",
-    "/documents",
-    "/work",
-    "/saved",
-    "/school",
-    "/home",
-    "/bets",
-    "/me",
-    "/pay",
-    "/scan"
-   ]
+   "up": "/passes",
+   "siblings": []
   },
   {
    "host": "shop.lynkomni.com",
@@ -32104,6 +33813,671 @@
    "class": "A"
   },
   {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "motion_today"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "motion"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "motion_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "motion_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "trace_why_late"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "tracking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "trace_why_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "trace_why_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "guard_what_now"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "protection"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "guard_what_now"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "guard_what_now"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "sentry_hand_over"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "protection"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "sentry_hand_over"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "sentry_hand_over"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "sentry_review_draft"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "protection"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "sentry_review_draft"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "sentry_review_draft"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
    "action": "academy_study_help",
    "ask": {
     "role": "person"
@@ -36276,7 +38650,7 @@
     "id": "help-fake_email",
     "topic": "how_to",
     "q": "Is this email really from LynkOmni?",
-    "a": "LynkOmni never asks for your password, PIN or codes in a message. If you set a safety word, real emails show it. If something looks wrong, do not open the links, and report it on the safety page.",
+    "a": "LynkOmni never asks for your password, PIN or codes in a message. If you set a secret word, real emails show it. If something looks wrong, do not open the links, and report it on the safety page.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -37566,7 +39940,7 @@
     "id": "help-reach_person",
     "topic": "how_to",
     "q": "كيف أصل إلى شخص؟",
-    "a": "افتح سؤالًا هنا واختر ما زلت أحتاج إلى مساعدة. ما سألت عنه وما قرأته ينتقلان معك. يرى موظفو الدعم بياناتك فقط بموافقتك ولوقت محدود. لن يطلبوا أبدًا كلمة مرورك أو PIN أو رموزك.",
+    "a": "افتح سؤالًا هنا واختر ما زلت تحتاج إلى مساعدة. ما سألت عنه وما قرأته ينتقلان معك. يرى موظفو الدعم بياناتك فقط بموافقتك ولوقت محدود. لن يطلبوا أبدًا كلمة مرورك أو PIN أو رموزك.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -37650,7 +40024,7 @@
     "id": "help-fake_email",
     "topic": "how_to",
     "q": "هل هذا البريد من LynkOmni حقًا؟",
-    "a": "لا يطلب LynkOmni أبدًا كلمة المرور أو رقم PIN أو الرموز في رسالة. إذا حددتم كلمة أمان فستظهر في الرسائل الحقيقية. وإذا بدا شيء غير صحيح فلا تفتحوا الروابط، وأبلغوا عنه في صفحة الأمان.",
+    "a": "لا يطلب LynkOmni أبدًا كلمة المرور أو رقم PIN أو الرموز في رسالة. إذا حددتم كلمة سرية فستظهر في الرسائل الحقيقية. وإذا بدا شيء غير صحيح فلا تفتحوا الروابط، وأبلغوا عنه في صفحة الأمان.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -37664,7 +40038,7 @@
     "id": "help-check_failed",
     "topic": "how_to",
     "q": "لم ينجح تحقق يخصني. ماذا أفعل؟",
-    "a": "ترون ما الذي لم ينجح ولماذا وكيف يمكن إصلاحه. تعني «يُرجى التحقق» أن شخصًا ما زال عليه أن ينظر، وليست اتهامًا أبدًا. وإذا رأيتم أن النتيجة خاطئة فاطلبوا من الدعم النظر مجددًا.",
+    "a": "ترون ما الذي لم ينجح ولماذا وكيف يمكن إصلاحه. تعني «يرجى المراجعة» أن شخصًا ما زال عليه أن ينظر، وليست اتهامًا أبدًا. وإذا رأيتم أن النتيجة خاطئة فاطلبوا من الدعم النظر مجددًا.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -38940,7 +41314,7 @@
     "id": "help-reach_person",
     "topic": "how_to",
     "q": "担当者に連絡するには？",
-    "a": "ここで質問を開き、まだ解決しないを選んでください。質問した内容と読んだ記事が一緒に引き継がれます。 サポート担当者は、あなたの同意がある場合に限り、限られた時間だけデータを見ることができます。パスワード、PIN、コードを尋ねることはありません。",
+    "a": "ここで質問を開き、まだ解決しませんかを選んでください。質問した内容と読んだ記事が一緒に引き継がれます。 サポート担当者は、あなたの同意がある場合に限り、限られた時間だけデータを見ることができます。パスワード、PIN、コードを尋ねることはありません。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -39024,7 +41398,7 @@
     "id": "help-fake_email",
     "topic": "how_to",
     "q": "このメールは本当に LynkOmni からですか?",
-    "a": "LynkOmni がメッセージでパスワード、PIN、コードを尋ねることはありません。 安全の合言葉を設定している場合、本物のメールにはそれが表示されます。おかしいと思ったらリンクを開かず、安全のページで報告してください。",
+    "a": "LynkOmni がメッセージでパスワード、PIN、コードを尋ねることはありません。 合言葉を設定している場合、本物のメールにはそれが表示されます。おかしいと思ったらリンクを開かず、安全のページで報告してください。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -39038,7 +41412,7 @@
     "id": "help-check_failed",
     "topic": "how_to",
     "q": "私についての確認が通りませんでした。どうすればよいですか?",
-    "a": "何が通らなかったか、その理由、直し方がわかります。 「ご確認ください」は、まだ人が見る必要があるという意味で、非難ではありません。結果が違うと思ったら、サポートに見直しを頼んでください。",
+    "a": "何が通らなかったか、その理由、直し方がわかります。 「確認してください」は、まだ人が見る必要があるという意味で、非難ではありません。結果が違うと思ったら、サポートに見直しを頼んでください。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -39705,7 +42079,7 @@
     "id": "what-chat",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkChat ?",
-    "a": "LynkChat (Discussion professionnelle) : Discutez avec vos clients et votre équipe dans une seule boîte.",
+    "a": "LynkChat (Discussion professionnelle) : Discutez avec vos clients et votre équipe dans une seule boîte de réception.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39761,7 +42135,7 @@
     "id": "what-essential",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkEssential ?",
-    "a": "LynkEssential (Factures et connectivité) : Payez vos factures, achetez du crédit et rechargez vos services du quotidien.",
+    "a": "LynkEssential (Factures et connectivité) : Payez vos factures, achetez du crédit téléphonique et rechargez vos services du quotidien.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39817,7 +42191,7 @@
     "id": "what-hr",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkHR ?",
-    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et la paie.",
+    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et les dossiers de paie.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39943,7 +42317,7 @@
     "id": "what-status",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkStatus ?",
-    "a": "LynkStatus (État du service) : Vérifiez que chaque service fonctionne normalement.",
+    "a": "LynkStatus (État du service) : Voyez si chaque service fonctionne normalement.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -40034,7 +42408,7 @@
     "id": "what-edge",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkEdge ?",
-    "a": "LynkEdge (Bande passante et mesure) : Mesure l'utilisation des applications des développeurs.",
+    "a": "LynkEdge (Bande passante et mesure) : Mesure ce que consomment les applications des développeurs.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -40111,7 +42485,7 @@
     "id": "compare-people",
     "topic": "how_to",
     "q": "Lequel me faut-il ? LynkHR, LynkAttend",
-    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et la paie. LynkAttend (Présence) : Enregistrez qui arrive et qui part : personnel, élèves et visiteurs.",
+    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et les dossiers de paie. LynkAttend (Présence) : Enregistrez qui arrive et qui part : personnel, élèves et visiteurs.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -40258,7 +42632,7 @@
     "id": "help-device_keeps",
     "topic": "how_to",
     "q": "Que conserve LynkOmni sur mon appareil ?",
-    "a": "Seulement ce qui vous garde connecté, vos propres choix et le travail que vous n'avez pas encore envoyé. Il n'y a ni cookies publicitaires, ni pixels de suivi, ni empreinte numérique. Effacer mes réglages supprime vos choix et ne supprime jamais les enregistrements en attente d'envoi.",
+    "a": "Seulement ce qui vous garde connecté, vos propres choix et le travail que vous n'avez pas encore envoyé. Il n'y a ni cookies publicitaires, ni pixels de suivi, ni prise d'empreinte de l'appareil. « Effacer mes réglages » supprime vos choix, jamais les enregistrements en attente d'envoi.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -40279,14 +42653,14 @@
     "id": "help-cant_sign_in",
     "topic": "how_to",
     "q": "Je n'arrive pas à me connecter. Que puis-je faire ?",
-    "a": "Choisissez Impossible de se connecter ? sur l'écran de connexion. Il montre les moyens de revenir que vous avez configurés, le plus sûr en premier. Le personnel d'assistance et LynkAssist ne peuvent jamais terminer une récupération ni modifier vos informations de connexion à votre place. Après une récupération, certaines actions attendent 24 heures pour protéger votre compte.",
+    "a": "Choisissez « Impossible de vous connecter ? » sur l'écran de connexion. Il montre les moyens de revenir que vous avez configurés, le plus sûr en premier. Le personnel d'assistance et LynkAssist ne peuvent jamais terminer une récupération ni modifier vos informations de connexion à votre place. Après une récupération, certaines actions attendent 24 heures pour protéger votre compte.",
     "source": "catalog/help.v1.json"
    },
    {
     "id": "help-lite",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkOmni Lite ?",
-    "a": "La même application, livrée plus légère pour les téléphones ayant peu d'espace ou une connexion faible. Elle démarre avec un petit noyau et télécharge chaque service la première fois que vous l'ouvrez. Toutes les fonctions sont toujours là, et il n'y a ni formule ni prix séparé.",
+    "a": "La même application, plus légère, pour les téléphones ayant peu d'espace ou une connexion faible. Elle démarre avec un petit noyau et télécharge chaque service la première fois que vous l'ouvrez. Toutes les fonctions sont toujours là, et il n'y a ni formule ni prix séparé.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -40314,7 +42688,7 @@
     "id": "help-reach_person",
     "topic": "how_to",
     "q": "Comment joindre une personne ?",
-    "a": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu vous accompagnent. Le personnel d'assistance ne voit vos données qu'avec votre accord, pour une durée limitée. Il ne vous demandera jamais votre mot de passe, votre PIN ni vos codes.",
+    "a": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu sont transmis avec vous. Le personnel d'assistance ne voit vos données qu'avec votre accord, pour une durée limitée. Il ne vous demandera jamais votre mot de passe, votre PIN ni vos codes.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -40342,7 +42716,7 @@
     "id": "help-safer_betting",
     "topic": "how_to",
     "q": "Comment garder le contrôle de mes paris ?",
-    "a": "Décidez avant de commencer combien d’argent et de temps vous pouvez perdre, et arrêtez-vous à cette limite. Parier n’est pas un moyen de gagner sa vie ou de rembourser une dette. Ne pariez jamais pour récupérer ce que vous avez perdu. Les paris sont réservés aux adultes. Demandez au point de paris de vous fixer une limite ou de vous empêcher de parier pendant un temps.",
+    "a": "Décidez avant de commencer combien d’argent et de temps vous pouvez vous permettre de perdre, et arrêtez-vous à cette limite. Parier n’est pas un moyen de gagner de l’argent ni de payer une dette. Ne pariez jamais pour récupérer ce que vous avez perdu. Les paris sont réservés aux adultes. Demandez au point de paris de vous fixer une limite ou de vous empêcher de parier pendant un temps.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -40398,7 +42772,7 @@
     "id": "help-fake_email",
     "topic": "how_to",
     "q": "Cet e-mail vient-il vraiment de LynkOmni ?",
-    "a": "LynkOmni ne demande jamais votre mot de passe, votre PIN ou vos codes dans un message. Si vous avez choisi un mot de sécurité, les vrais e-mails l’affichent. Si quelque chose semble anormal, n’ouvrez pas les liens et signalez-le sur la page de sécurité.",
+    "a": "LynkOmni ne demande jamais votre mot de passe, votre PIN ou vos codes dans un message. Si vous avez choisi un mot secret, les vrais e-mails l’affichent. Si quelque chose semble anormal, n’ouvrez pas les liens et signalez-le sur la page de sécurité.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -40411,8 +42785,8 @@
    {
     "id": "help-check_failed",
     "topic": "how_to",
-    "q": "Une vérification me concernant n’est pas passée. Que faire ?",
-    "a": "Vous voyez ce qui n’est pas passé, pourquoi, et comment le corriger. « À vérifier » veut dire qu’une personne doit encore regarder, et n’est jamais une accusation. Si le résultat vous semble faux, demandez à l’assistance de regarder à nouveau.",
+    "q": "Une vérification me concernant n’a pas réussi. Que faire ?",
+    "a": "Vous voyez ce qui n’a pas réussi, pourquoi, et comment le corriger. « À vérifier » veut dire qu’une personne doit encore regarder, et n’est jamais une accusation. Si le résultat vous semble faux, demandez à l’assistance de regarder à nouveau.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -41688,7 +44062,7 @@
     "id": "help-reach_person",
     "topic": "how_to",
     "q": "Nitampataje mtu?",
-    "a": "Fungua swali hapa na uchague Bado nahitaji msaada. Ulichouliza na ulichosoma vinaenda pamoja nawe. Wafanyakazi wa msaada huona data yako kwa idhini yako tu, kwa muda maalum. Hawatakuuliza kamwe nenosiri, PIN wala misimbo yako.",
+    "a": "Fungua swali hapa na uchague Bado unahitaji msaada. Ulichouliza na ulichosoma vinaenda pamoja nawe. Wafanyakazi wa msaada huona data yako kwa idhini yako tu, kwa muda maalum. Hawatakuuliza kamwe nenosiri, PIN wala misimbo yako.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -41772,7 +44146,7 @@
     "id": "help-fake_email",
     "topic": "how_to",
     "q": "Je, barua pepe hii imetoka LynkOmni kweli?",
-    "a": "LynkOmni haiombi kamwe nenosiri, PIN au misimbo yako kwenye ujumbe. Ukiwa umeweka neno la usalama, barua pepe za kweli hulionyesha. Kitu kikionekana si sawa, usifungue viungo, na ukiripoti kwenye ukurasa wa usalama.",
+    "a": "LynkOmni haiombi kamwe nenosiri, PIN au misimbo yako kwenye ujumbe. Ukiwa umeweka neno la siri, barua pepe za kweli hulionyesha. Kitu kikionekana si sawa, usifungue viungo, na ukiripoti kwenye ukurasa wa usalama.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -43146,7 +45520,7 @@
     "id": "help-fake_email",
     "topic": "how_to",
     "q": "这封邮件真的来自 LynkOmni 吗？",
-    "a": "LynkOmni 绝不会在消息中索要您的密码、PIN 或验证码。 如果您设置了安全词，真正的邮件会显示它。如果有什么不对劲，请不要打开链接，并在安全页面上举报。",
+    "a": "LynkOmni 绝不会在消息中索要您的密码、PIN 或验证码。 如果您设置了暗语，真正的邮件会显示它。如果有什么不对劲，请不要打开链接，并在安全页面上举报。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -43160,7 +45534,7 @@
     "id": "help-check_failed",
     "topic": "how_to",
     "q": "关于我的一项检查没有通过。我该怎么办？",
-    "a": "您会看到什么没有通过、为什么，以及如何解决。 “请核查”表示仍需真人查看，绝不是指控。如果您认为结果有误，请让客服重新查看。",
+    "a": "您会看到什么没有通过、为什么，以及如何解决。 “请核对”表示仍需真人查看，绝不是指控。如果您认为结果有误，请让客服重新查看。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -44380,7 +46754,7 @@
     "id": "help-device_keeps",
     "topic": "how_to",
     "q": "LynkOmni मेरे डिवाइस पर क्या रखता है?",
-    "a": "केवल वह जो आपको साइन इन रखता है, आपकी अपनी पसंद और वह काम जो आपने अभी भेजा नहीं है। कोई विज्ञापन कुकी, ट्रैकिंग पिक्सेल या डिवाइस फ़िंगरप्रिंटिंग नहीं है। मेरी सेटिंग साफ़ करें आपकी पसंद हटाता है और भेजे जाने की प्रतीक्षा कर रहे रिकॉर्ड कभी नहीं हटाता।",
+    "a": "केवल वह जो आपको साइन इन रखता है, आपकी अपनी पसंद और वह काम जो आपने अभी भेजा नहीं है। कोई विज्ञापन कुकी, ट्रैकिंग पिक्सेल या डिवाइस फ़िंगरप्रिंटिंग नहीं है। मेरी सेटिंग्स साफ़ करें आपकी पसंद हटाता है और भेजे जाने की प्रतीक्षा कर रहे रिकॉर्ड कभी नहीं हटाता।",
     "source": "catalog/help.v1.json"
    },
    {
@@ -44520,7 +46894,7 @@
     "id": "help-fake_email",
     "topic": "how_to",
     "q": "क्या यह ईमेल सच में LynkOmni से है?",
-    "a": "LynkOmni संदेश में कभी आपका पासवर्ड, PIN या कोड नहीं माँगता। अगर आपने सुरक्षा शब्द रखा है, तो असली ईमेल उसे दिखाते हैं। कुछ गलत लगे तो लिंक न खोलें, और सुरक्षा पेज पर रिपोर्ट करें।",
+    "a": "LynkOmni संदेश में कभी आपका पासवर्ड, PIN या कोड नहीं माँगता। अगर आपने गुप्त शब्द रखा है, तो असली ईमेल उसे दिखाते हैं। कुछ गलत लगे तो लिंक न खोलें, और सुरक्षा पेज पर रिपोर्ट करें।",
     "source": "catalog/help.v1.json"
    },
    {
@@ -44555,7 +46929,7 @@
     "id": "help-ad_report",
     "topic": "how_to",
     "q": "मैं किसी विज्ञापन की शिकायत कैसे करूँ?",
-    "a": "विज्ञापन के नीचे इस विज्ञापन की शिकायत करें चुनें और कारण बताएँ। जब कई अलग दुकानें एक ही विज्ञापन की शिकायत करती हैं, तो वह किसी व्यक्ति के फ़ैसले तक रुक जाता है। विज्ञापनदाता को कभी पता नहीं चलता कि शिकायत किसने की।",
+    "a": "विज्ञापन के नीचे इस विज्ञापन की रिपोर्ट करें चुनें और कारण बताएँ। जब कई अलग दुकानें एक ही विज्ञापन की शिकायत करती हैं, तो वह किसी व्यक्ति के फ़ैसले तक रुक जाता है। विज्ञापनदाता को कभी पता नहीं चलता कि शिकायत किसने की।",
     "source": "catalog/help.v1.json"
    },
    {
@@ -46921,6 +49295,106 @@
    "run": false,
    "needs": "prepare_for_later",
    "offline": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
   },
   {
    "action": "academy_study_help",

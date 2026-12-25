@@ -45,7 +45,7 @@ test("in training: answers go out only while their lead is there, and the person
   assert.deepEqual(lines(S, id, at(0, 9, 7)), ["customer", "supervisor_joined:lea", "joined:ana", "support", "support", "support"]);
 });
 test("a limit is kept, hard ones are shared, and a quieter desk helps only at risk", () => {
-  const S = new LiveSupport([helper("ana"), helper("ben"), helper("lea", { lead: true, online: false }), helper("gen", { desk: "general" })]);
+  const S = new LiveSupport([helper("ana"), helper("ben"), helper("lea", { lead: true, online: false }), helper("gen", { desk: "general", skills: ["selling"] })]);
   assert.equal(S.setHelper("lea", "ana", { limit: 6 }).why, "limit"); S.setHelper("lea", "ana", { limit: 1 }); S.setHelper("lea", "ben", { limit: 1 });
   const h1 = ask(S, { account: "p1", level: "dedicated" }); S.assign(at(0, 9)); assert.equal(S.find(h1)!.helper, "ana"); S.say("ana", h1, "Done", at(0, 9, 5)); S.resolve("ana", h1, at(0, 9, 6));
   const h2 = ask(S, { account: "p2", level: "dedicated", at: at(0, 9, 10) }); S.helpers[1]!.last = at(0, 9, 9); S.assign(at(0, 9, 10)); assert.equal(S.find(h2)!.helper, "ben");      // ben was given one later, but none was hard

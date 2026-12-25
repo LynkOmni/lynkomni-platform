@@ -6109,7 +6109,8 @@
     "content_store",
     "logo_storage",
     "files_scanning",
-    "document_reading"
+    "document_reading",
+    "cloud_events"
    ],
    "covers": [
     "@ALL"
@@ -10997,77 +10998,6 @@
    "cost": "paid"
   },
   {
-   "id": "sumsub_bank",
-   "name": "Sumsub bank account check",
-   "slots": [
-    "check_bank_account"
-   ],
-   "covers": [
-    "@EEA",
-    "ZA"
-   ],
-   "how": [
-    "rest_api",
-    "webhooks"
-   ],
-   "auth": "api_key_header",
-   "sandbox": "self_serve",
-   "route": "sales",
-   "signup": "https://sumsub.com/",
-   "docs": "https://docs.sumsub.com/reference/south-africa-bank-check-details",
-   "ask_for": [
-    "app token and secret key"
-   ],
-   "cost": "paid"
-  },
-  {
-   "id": "paystack_accounts",
-   "name": "Paystack account check",
-   "slots": [
-    "check_bank_account"
-   ],
-   "covers": [
-    "NG",
-    "GH",
-    "ZA"
-   ],
-   "how": [
-    "rest_api"
-   ],
-   "auth": "api_key_header",
-   "sandbox": "self_serve",
-   "route": "self_serve",
-   "signup": "https://paystack.com/",
-   "docs": "https://paystack.com/docs/identity-verification/verify-account-number/",
-   "ask_for": [
-    "secret API key"
-   ],
-   "cost": "paid"
-  },
-  {
-   "id": "lean",
-   "name": "Lean Technologies",
-   "slots": [
-    "check_bank_account"
-   ],
-   "covers": [
-    "AE"
-   ],
-   "how": [
-    "rest_api"
-   ],
-   "auth": "api_key_header",
-   "sandbox": "on_request",
-   "route": "sales",
-   "signup": "https://www.leantech.me/",
-   "docs": "https://docs.leantech.me/docs/how-to-use-international-account-verification",
-   "ask_for": [
-    "application token",
-    "the list of countries beyond the United Arab Emirates"
-   ],
-   "cost": "paid"
-  },
-  {
    "id": "adp_global_payroll",
    "name": "ADP Global Payroll",
    "slots": [
@@ -11301,6 +11231,185 @@
     "publisher verification for the delegated calendar and mail permissions"
    ],
    "cost": "free"
+  },
+  {
+   "id": "vincario",
+   "name": "Vincario (stolen vehicle check)",
+   "slots": [
+    "vehicle_register"
+   ],
+   "covers": [
+    "CZ",
+    "HU",
+    "IT",
+    "RO",
+    "SI",
+    "SK"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_path",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://vincario.com/",
+   "docs": "https://vincario.com/api-docs/",
+   "ask_for": [
+    "API key and secret",
+    "which police registers answer today",
+    "written confirmation that only yes, no or not known is returned"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "carvertical",
+   "name": "carVertical (vehicle history API)",
+   "slots": [
+    "vehicle_register"
+   ],
+   "covers": [
+    "LT",
+    "US"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.carvertical.com/business/api",
+   "docs": "https://www.carvertical.com/business/api",
+   "ask_for": [
+    "API contract and keys",
+    "the full list of countries with theft and register data",
+    "written confirmation that no owner's name is sent"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "wmo_swic",
+   "name": "WMO Severe Weather Information Centre",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://severeweather.wmo.int/note.html",
+   "docs": "https://severeweather.wmo.int/feeds.html",
+   "ask_for": [
+    "permission to show the national services' warnings in LynkOmni, and the attribution text",
+    "how often the feeds may be read"
+   ]
+  },
+  {
+   "id": "ifrc_alert_hub",
+   "name": "IFRC Alert Hub",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://alerthub.ifrc.org/",
+   "docs": "https://alerthub.ifrc.org/",
+   "ask_for": [
+    "permission to use the aggregated warnings, and the attribution text",
+    "how often the feeds may be read"
+   ]
+  },
+  {
+   "id": "sumsub_bank",
+   "name": "Sumsub bank account check",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "@EEA",
+    "ZA"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "sales",
+   "signup": "https://sumsub.com/",
+   "docs": "https://docs.sumsub.com/reference/south-africa-bank-check-details",
+   "ask_for": [
+    "app token and secret key"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "paystack_accounts",
+   "name": "Paystack account check",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "NG",
+    "GH",
+    "ZA"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://paystack.com/",
+   "docs": "https://paystack.com/docs/identity-verification/verify-account-number/",
+   "ask_for": [
+    "secret API key"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "lean",
+   "name": "Lean Technologies",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "AE"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.leantech.me/",
+   "docs": "https://docs.leantech.me/docs/how-to-use-international-account-verification",
+   "ask_for": [
+    "application token",
+    "the list of countries beyond the United Arab Emirates"
+   ],
+   "cost": "paid"
   },
   {
    "id": "google_drive_copy",
@@ -13008,7 +13117,8 @@
      "test and live credentials"
     ]
    }
-  }
+  },
+  "vehicle_register": {}
  },
  "authority_slots": [
   "e_invoice_network",
@@ -13026,7 +13136,8 @@
   "svc_government_fees",
   "svc_transport_billers",
   "vote_identity_connectors",
-  "vote_print_post"
+  "vote_print_post",
+  "vehicle_register"
  ],
  "gap_reasons": {
   "no_residents": "No one lives there, so nothing is offered.",

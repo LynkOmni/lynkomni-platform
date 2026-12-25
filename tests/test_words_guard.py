@@ -20,7 +20,7 @@ def imported_sources(emulator):
             continue
         seen.add(path)
         with open(path, encoding="utf-8") as f:
-            src = f.read()
+            src = B.with_late(f.read(), path)
         out.append(src)
         todo += [os.path.join(ROOT, "ts", "src", f"{n}.ts") for n in IMPORT.findall(src)]
     return "\n".join(out)

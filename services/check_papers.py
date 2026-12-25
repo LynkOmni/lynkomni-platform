@@ -25,7 +25,7 @@ class CheckPapers:
         s.members, s.badges = {}, {}                                    # (merchant, holder) -> group; badge id -> row
         s.access, s.rounds, s.items, s.pick, s.leaving = {}, {}, {}, {}, {}                # leaving: (merchant, holder) -> their last day
 
-    def _signal(s, m, type_, payload): s.p.cloud.signal(m, type_, payload)
+    def _signal(s, m, type_, payload): s.p.cloud.write(m, type_, payload)
     @staticmethod
     def _may(role):
         if role not in MAY: raise PermissionError("the owner, a manager or a reviewer decides this")

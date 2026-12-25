@@ -11,8 +11,8 @@ export type SnKind = "theft" | "tamper" | "crash" | "sos" | "custody" | "other";
 export type SnOutcome = (typeof SI.outcomes)[number];
 export interface SnRes { ok: boolean; why?: string; id?: string }
 export interface SnAlarm { id: string; about: string; alarm: GdAlarmName; level: GdLevel; t: number }
-export interface SnStep { t: number; by: string; what: "alarm" | "told" | "has_it" | "note" | "handed" | "safe" | "closed"; text: string }
-export interface SnIncident { id: string; about: string; kind: SnKind; level: GdLevel; opened: number; alarms: SnAlarm[]; has: string | null; next: number; told_at: number | null; steps: SnStep[]; closed: { t: number; by: string; outcome: SnOutcome } | null; person_safe: boolean }
+export interface SnStep { t: number; by: string; what: "alarm" | "told" | "has_it" | "still" | "quiet" | "note" | "handed" | "accepted" | "safe" | "closed"; text: string }
+export interface SnIncident { id: string; about: string; kind: SnKind; level: GdLevel; opened: number; alarms: SnAlarm[]; has: string | null; /** Asked to take it over; it stays with `has` until they accept. */ to: string | null; /** Last sign of whoever has it. */ held: number; /** Nobody has heard from whoever has it. */ again: boolean; next: number; told_at: number | null; steps: SnStep[]; closed: { t: number; by: string; outcome: SnOutcome } | null; person_safe: boolean }
 
 const snNo = (why: string): SnRes => ({ ok: false, why });
 const snRank = (l: GdLevel): number => (GUARDING.levels as readonly string[]).indexOf(l);
@@ -22,6 +22,8 @@ export class LiveSentry {
   notices: SnAlarm[] = [];
   /** Who is told, in turn. An empty list means the owners. */
   chain: string[] = [];
+  /** What still holds an incident open, for example a step of its response plan (sentryplans.ts). */
+  holds: (i: SnIncident) => string | null = () => null;
   private n = 0;
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, public tell: (to: string, incident: SnIncident) => void = () => undefined) {}
 
@@ -46,7 +48,7 @@ export class LiveSentry {
       else if (louder && !open.has) { open.next = 0; open.told_at = null; this.tick(); }                 // it got worse: start again at once
       return { ok: true, id: open.id };
     }
-    const i: SnIncident = { id: `i${++this.n}`, about: a.about, kind: def.incident ?? "other", level: a.level, opened: this.now(), alarms: [{ ...a }], has: null, next: 0, told_at: null, steps: [], closed: null, person_safe: false };
+    const i: SnIncident = { id: `i${++this.n}`, about: a.about, kind: def.incident ?? "other", level: a.level, opened: this.now(), alarms: [{ ...a }], has: null, to: null, held: 0, again: false, next: 0, told_at: null, steps: [], closed: null, person_safe: false };
     this.incidents.push(i);
     this.step(i, "system", "alarm", a.alarm);
     if (a.alarm === "sos") this.everyone(i); else this.tick();
@@ -58,12 +60,28 @@ export class LiveSentry {
     i.told_at = this.now();
   }
 
-  /** Tells the next person when nobody has it yet: every two minutes when urgent, every ten for a warning; an SOS repeats to all. */
+  /** Nobody has it any more: the calls start again from the first person. */
+  release(i: SnIncident): void { i.has = null; i.to = null; i.again = false; i.next = 0; i.told_at = null; }
+  /** A sign from whoever has it: a note, a step of the plan or "I'm still on it". */
+  sign(id: string, by: string): void { const i = this.incident(id); if (i && i.has === by) { i.held = this.now(); i.again = false; } }
+
+  /** Tells the next person when nobody has it yet: every two minutes when urgent, every ten for a warning; an SOS repeats to all.
+   *  Whoever has it and stays quiet is called again, and after twice that time it is open for everyone again. Who was asked to take it
+   *  over is called again until they accept. */
   tick(): number {
     let told = 0;
     for (const i of this.incidents) {
-      if (i.closed || i.has) continue;
-      const wait = i.level === "urgent" ? SI.step_s : SI.warning_step_s;
+      if (i.closed) continue;
+      const urgent = i.level === "urgent", wait = urgent ? SI.step_s : SI.warning_step_s, quiet = urgent ? SI.quiet_s : SI.warning_quiet_s;
+      if (i.has && this.now() - i.held >= 2 * quiet) { this.step(i, "system", "quiet", i.has); this.release(i); }
+      if (i.has) {
+        const first = !i.again && this.now() - i.held >= quiet;
+        if (first) { i.again = true; this.step(i, "system", "quiet", i.has); }
+        const call = [...(i.again ? [i.has] : []), ...(i.to ? [i.to] : [])];
+        if (!call.length || (!first && i.told_at !== null && this.now() - i.told_at < wait)) continue;
+        for (const p of call) { this.step(i, "system", "told", p); this.tell(p, i); told++; }
+        i.told_at = this.now(); continue;
+      }
       if (i.told_at !== null && this.now() - i.told_at < wait) continue;
       if (i.kind === "sos") { this.everyone(i); told += this.line().length; continue; }
       const line = this.line();
@@ -81,22 +99,33 @@ export class LiveSentry {
     const i = this.incident(id);
     if (!i || i.closed) return snNo("no_incident");
     if (!this.may(by) && !this.line().includes(by)) return snNo("not_allowed");
-    if (i.has) return i.has === by ? { ok: true } : snNo("someone_has_it");
-    i.has = by;
+    if (i.has === by) { if (i.again) this.step(i, by, "still"); this.sign(id, by); return { ok: true }; }
+    if (i.has) return snNo("someone_has_it");
+    i.has = by; i.to = null; i.again = false; i.held = this.now();
     this.step(i, by, "has_it");
     return { ok: true };
   }
 
-  /** At the end of a shift: the incident goes to a named person with what they need to know, never to nobody. */
+  /** At the end of a shift: a named person is asked to take it over, with what they need to know, never nobody. It stays with the
+   *  first person until the other accepts. */
   handOver(id: string, by: string, to: string, text: string): SnRes {
     const i = this.incident(id);
     if (!i || i.closed) return snNo("no_incident");
     if (i.has !== by) return snNo("not_yours");
     if (to === by || (!this.may(to) && !this.line().includes(to))) return snNo("no_person");
     if (!text.trim()) return snNo("note_missing");
-    i.has = to;
+    i.to = to; i.told_at = this.now(); this.sign(id, by);
     this.step(i, by, "handed", `${to}: ${text.trim()}`);
     this.tell(to, i);
+    return { ok: true };
+  }
+  /** The person who was asked says yes: only now is it theirs. */
+  accept(id: string, by: string): SnRes {
+    const i = this.incident(id);
+    if (!i || i.closed) return snNo("no_incident");
+    if (i.to !== by) return snNo("not_yours");
+    i.has = by; i.to = null; i.again = false; i.held = this.now();
+    this.step(i, by, "accepted");
     return { ok: true };
   }
 
@@ -105,7 +134,7 @@ export class LiveSentry {
     if (!i || i.closed) return snNo("no_incident");
     if (!this.may(by) && i.has !== by) return snNo("not_allowed");
     if (!text.trim()) return snNo("note_missing");
-    this.step(i, by, "note", text.trim());
+    this.step(i, by, "note", text.trim()); this.sign(id, by);
     return { ok: true };
   }
 
@@ -126,7 +155,9 @@ export class LiveSentry {
     if (!(SI.outcomes as readonly string[]).includes(outcome)) return snNo("outcome");
     if (!text.trim()) return snNo("reason_missing");
     if (i.kind === "sos" && !i.person_safe && !["owner", "manager"].includes(this.people.find((p) => p.id === by)?.role ?? "")) return snNo("person_not_safe");
-    i.closed = { t: this.now(), by, outcome };
+    const held = this.holds(i);
+    if (held) return snNo(held);
+    i.closed = { t: this.now(), by, outcome }; i.to = null; i.again = false;
     this.step(i, by, "closed", text.trim());
     return { ok: true };
   }

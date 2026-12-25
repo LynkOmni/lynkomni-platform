@@ -18,17 +18,31 @@ DEVICES = {
     "stock-scanner": ("2468", "pin:{}"),
     "rider-phone": ("1357", "pin:{}"),
     "motion-driver-phone": ("1357", "pin:{}"),
+    "trace-rider-phone": ("1357", "pin:{}"),
+    "motion-drone-pilot": ("1357", "pin:{}"),
+    "motion-crew-phone": ("1357", "pin:{}"),
+    "motion-bridge": ("1357", "pin:{}"),
     "guard-gate-post": ("1357", "pin:{}"),
+    "gate-lane-booth": ("1357", "pin:{}"),
+    "gate-guard": ("1357", "pin:{}"),
     "guard-patrol-phone": ("1357", "pin:{}"),
+    "health-clinic": ("2580", "pin:{}"),
+    "health-pharmacy": ("3691", "pin:{}"),
+    "health-ward": ("1357", "pin:{}"),
+    "health-laboratory": ("4719", "pin:{}"),
     "motion-map": ("2580", "pin:{}"),
     "motion-tracker-phone": ("1357", "pin:{}"),
     "sentry-control-room": ("2580", "pin:{}"),
     "motion-dispatch-desk": ("2580", "pin:{}"),
+    "motion-hangar": ("1357", "pin:{}"),
+    "motion-flight-ops": ("1357", "pin:{}"),
+    "motion-cockpit": ("1357", "pin:{}"),
+    "motion-shore-office": ("1357", "pin:{}"),
     "kitchen-screen": ("3691", "pin:{}"),
     "bet-counter": ("1234", "pin:{}"),
 }
 # Buttons that only lock, pick a person or ask for the duress PIN; a manager's approval pad is its own screen.
-NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second"}
+NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second", "locked_emergency"}
 # On the kitchen screen's Free plan the orders print on paper and nobody uses the screen, so there is nothing to sign in to.
 NO_SCREEN_IN_USE = {("kitchen-screen", "printed")}
 PAD = '[data-act^="pin:"], [data-act="d1"]'
@@ -62,7 +76,7 @@ class PanelNeverSkipsThePin(unittest.TestCase):
             b.close()
 
 
-LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "guard-gate-post": "lock_screen", "guard-patrol-phone": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
+LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "trace-rider-phone": "lock_screen", "motion-drone-pilot": "lock_screen", "motion-crew-phone": "lock_screen", "motion-bridge": "lock_screen", "guard-gate-post": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "health-clinic": "lock_screen", "health-pharmacy": "lock_screen", "health-ward": "lock_screen", "health-laboratory": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "motion-hangar": "lock_screen", "motion-flight-ops": "lock_screen", "motion-cockpit": "lock_screen", "motion-shore-office": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
 DOTS = ".pinpad .pdot, .lock .dots i"
 LANG = '#cLang, select[data-ctl="lang"]'
 KEYS_FIT = """() => { const k = document.querySelector('.pinpad .pkeys') || document.querySelector('.lock .soft');

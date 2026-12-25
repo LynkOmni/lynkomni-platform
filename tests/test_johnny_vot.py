@@ -71,7 +71,7 @@ class Tasks(Vot):
         self.codes = self.v.import_roll("m1", vid, "lynkacc", S.HEADER, rows, "c")["codes"]; self.v.lock_roll("m1", vid); self.v.open("m1", vid)
         with self.assertRaises(ValueError): self.lock(vid, self.codes["M8"], [400, 0])                                                      # 15 shares never vote as 400
         for n, yes in ((1, 1), (2, 0), (3, 0), (4, 1), (5, 0), (7, 1)): self.vote(vid, f"M{n}", [w[n - 1], 0] if yes else [0, w[n - 1]])
-        r = self.count(vid); self.assertEqual((r["totals"], r["winners"]), ({"for": 515, "against": 430}, ["for"])); self.assertEqual(self.x.results(vid)["rows"][0]["share_bp"], 5450); self.assertNotRegex(self.words(), r"(?<![0-9a-f])400(?![0-9a-f])")
+        r = self.count(vid); self.assertEqual((r["totals"], r["winners"]), ({"for": 515, "against": 430}, ["for"])); self.assertEqual(self.x.results(vid)["rows"][0]["share_bp"], 5450); self.assertNotRegex(self.words(), r"(?<![0-9a-f])400(?![0-9a-f])")    # the number itself, never three signs inside a random code
 
     def test_vot06_three_ranked_methods_disagree_and_the_secret_count_agrees_with_paper(self):
         """9 ballots: 4 A>C>B, 3 B>C>A, 2 C>B>A. First choices 4, 3, 2: C goes, its 2 move to B: B 5, A 4: B wins by rounds. By points (2, 1, 0): A 8; B 6 + 2 = 8; C 4 + 3 + 4 = 11: C wins.

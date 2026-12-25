@@ -37,7 +37,7 @@ class CheckCases:
         s.good = {}                                  # (person, step) -> {check, at, until}: the person's own passed checks, reused only with their yes
         s.caps, s.fees, s.counted, s.asked, s.looks = {}, [], {}, {}, []; s.open, s.month, s.marked, s.untold, s.board = {}, {}, {}, {}, {}          # what is set aside for open requests, and what a business paid in a month
 
-    def _signal(s, m, type_, payload, t): s.p.cloud.signal(m, type_, payload, now=t)
+    def _signal(s, m, type_, payload, t): s.p.cloud.write(m, type_, payload, now=t)
     @staticmethod
     def _role(role, what):
         if role not in C["roles"][what]: raise PermissionError(f"not for this role: {what}")
@@ -217,7 +217,7 @@ class CheckCases:
         if charged and native != "not_done" and whole:                                                                  # kept even when the person withdrew: the work was done and is paid by whoever agreed to
             s.fees.append({k: r[k] for k in ("merchant", "check", "step", "partner", "price", "share", "payer")} | {"month": _month(t)})
             if r["payer"] == "business": s.month[(r["merchant"], _month(t))] = s.spent(r["merchant"], t) + whole
-            s._signal(r["merchant"], "CheckFeeRecorded", {"check": r["check"], "price": r["price"], "share": r["share"], "payer": r["payer"]}, t); s.fees[-1]["booked"] = False
+            s._signal(r["merchant"], "CheckFeeRecorded", {"check": r["check"], "price": r["price"], "share": r["share"], "currency": billing.PRICE_CURRENCY, "payer": r["payer"]}, t); s.fees[-1]["booked"] = False
         if not c or c["state"] != "running": return "dropped"                                                                   # stopped or withdrawn meanwhile: the answer is not kept
         s._answered(r["check"], x, "unclear" if native == "not_done" else native, t, until); return "taken"
 

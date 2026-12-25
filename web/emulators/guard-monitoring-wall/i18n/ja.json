@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "警報",
+  "gwl_k_crash": "衝突",
+  "gwl_k_custody": "封印の破損",
+  "gwl_k_other": "警報",
+  "gwl_k_tamper": "不正な操作",
+  "gwl_k_theft": "盗難の可能性",
+  "gwl_k_urgent": "緊急: 管制室の対応が必要",
+  "gwl_more": "ほかの警報: {n}",
+  "gwl_n_taken": "対応中: {n}",
+  "gwl_n_waiting": "待機中: {n}",
+  "gwl_nobody": "まだ誰も担当していません",
+  "gwl_old": "最新ではありません。最後の情報は{time}です。",
+  "gwl_quiet": "未対応の警報はありません",
+  "gwl_rule": "警報は決して告発ではありません。",
+  "gwl_since": "{time}から",
+  "gwl_taken": "対応中",
+  "gwl_truck": "トラック {n}",
+  "gwl_van": "バン {n}",
+  "title": "LynkSentry 監視ウォール"
+ }
+}

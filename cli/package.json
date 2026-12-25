@@ -1,0 +1,10 @@
+{
+  "name": "@lynkomni/lynkdev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LynkDev on the command line: practice shops, requests and signed notices on your own computer, offline.",
+  "bin": { "lynkdev": "lynkdev.mjs" },
+  "files": ["lynkdev.mjs", "dist"],
+  "engines": { "node": ">=22" }
+}

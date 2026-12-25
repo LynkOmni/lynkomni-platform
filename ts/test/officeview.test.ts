@@ -12,6 +12,7 @@ import { PORT_DOORS } from "../src/portview.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { OfficeView } from "../src/officeview.js";
+import { CW_PAGES } from "../src/cwview.js";
 import { OFFICE_PAGES, OFFICE_SERVICES } from "../src/officepages.js";
 import { CRM_PAGES } from "../src/crmview.js";
 import { SALES_PAGES } from "../src/salesview.js";
@@ -23,6 +24,10 @@ import { COM_PAGES } from "../src/comview.js";
 import { RV_PAGES } from "../src/revview.js";
 import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
+import { GD_PAGES } from "../src/guardview.js";
+import { TC_PAGES } from "../src/traceview.js";
+import { DV_PAGES } from "../src/coachview.js";
+import { AIR_PAGES, SEA_PAGES } from "../src/seaairview.js";
 import { CC_PAGES } from "../src/ccview.js";
 import { FB_PAGES } from "../src/feedview.js";
 import { RD_PAGES } from "../src/readview.js";
@@ -44,7 +49,7 @@ import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
-const EN: Record<string, string> = JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8"));
+const EN: Record<string, string> = { ...JSON.parse(readFileSync(`${root}/web/devdocs/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8")) };
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
@@ -63,15 +68,64 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && s !== "lynkrewards" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(GV_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(KD_PAGES as readonly string[]).includes(p.id) && !(AC_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && s !== "lynkrewards" && !(CW_PAGES as readonly string[]).includes(p.id) && s !== "lynkops" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(GV_PAGES as readonly string[]).includes(p.id) && !(TC_PAGES as readonly string[]).includes(p.id) && !([...DV_PAGES, ...SEA_PAGES, ...AIR_PAGES] as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(KD_PAGES as readonly string[]).includes(p.id) && !(AC_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkDev's pages say they are practice, start with a first step, and draw the sample in full", () => {
   const v = view();
-  for (const p of DEV_PAGES) assert.ok(v.draw("lynkdev", p).includes(EN["dp_practice"]!), `${p} is labelled practice`);
-  v.act("of:dp:sample"); v.input("of:dp:f:record", "sample-8");
-  for (const p of DEV_PAGES) { const h = v.draw("lynkdev", p); assert.ok(h.includes(EN["dp_practice"]!) && !h.includes("MISSING:"), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
-  assert.ok(v.draw("lynkdev", "dev_record").includes("sample-6"), "the record page names the sale the invoice belongs with");
+  for (const p of DEV_PAGES.filter((x) => x !== "dev_docs")) assert.ok(v.draw("lynkdev", p).includes(EN["dp_practice"]!), `${p} is labelled practice`);
+  v.act("of:dp:sample"); v.input("of:dp:f:record", "sample-10");
+  for (const p of DEV_PAGES) { const h = v.draw("lynkdev", p); assert.ok((p === "dev_docs" || h.includes(EN["dp_practice"]!)) && !h.includes("MISSING:"), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  assert.ok(v.draw("lynkdev", "dev_record").includes("sample-4"), "the record page names the customer the invoice belongs with");
+});
+test("Try a request sends the fields that were typed, reads, makes and changes one record, and its code says the same in every language", () => {
+  const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "dev_try"), app = v.dp.app!, place = app.places[0]!; page();
+  v.input("of:dp:f:try_scope", "invoicing:invoices.write"); v.input("of:dp:f:try_shop", place.id); let h = page(); assert.ok(h.includes(EN["dp_try_write"]!) && h.includes('value="customer"'), "a made-up record is ready to send");
+  const at = Number(/data-in="of:dp:grid:tryf:(\d+):value"/.exec(h)![1]); v.input(`of:dp:grid:tryf:${at}:value`, "Ana's \"5\""); v.act("of:dp:grid:tryf:add"); h = page();
+  const rows = [...h.matchAll(/of:dp:grid:tryf:(\d+):name/g)].length, last = rows - 1; v.input(`of:dp:grid:tryf:${last}:value`, "7"); assert.ok(page().includes(EN["of_issue_required_empty"]!), "a value without a name says so"); v.input(`of:dp:grid:tryf:${last}:name`, "copies"); v.act("of:dp:run"); assert.equal(v.dp.answer!.status, 422); assert.ok(page().includes(EN["dp_x_wrong_fields"]!)); v.input(`of:dp:grid:tryf:${last}:name`, "due_days");
+  v.act("of:dp:run"); assert.equal(v.dp.answer!.status, 200); const made = v.dp.answer!.body as Record<string, unknown>; assert.equal(made["customer"], "Ana's \"5\""); assert.equal((made["due_at"] as number) - (made["issued_at"] as number), 7 * 86400);
+  for (const [l, want] of [["curl", "'\\''"], ["JavaScript", "JSON.stringify"], ["Python", "json={"], ["PHP", "Ana\\'s"], ["lynkdev", "lynkdev post invoicing/invoices"]] as const) { v.input("of:dp:f:lang", l); const c = page().replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&amp;/g, "&"); assert.ok(c.includes(want), l); assert.ok(!c.includes("MISSING:")); }
+  v.input("of:dp:f:try_scope", "invoicing:invoices.read"); v.input("of:dp:f:try_record", String(made["id"])); page(); v.act("of:dp:run"); assert.equal((v.dp.answer!.body as { id: string }).id, made["id"]);
+  v.input("of:dp:f:try_record", "none"); v.act("of:dp:run"); assert.equal(v.dp.answer!.status, 404); assert.ok(page().includes(EN["dp_x_not_found"]!));
+  v.input("of:dp:f:try_record", ""); v.act("of:dp:run"); assert.ok(Array.isArray((v.dp.answer!.body as { records: unknown[] }).records));
+});
+test("the AI agents page: an agent reads, asks, and the person's yes makes the record", () => {
+  const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "dev_agents"), place = v.dp.app!.places[0]!; let h = page(); assert.ok(h.includes(EN["ag_waiting"]!) && h.includes("lynkdev door"));
+  const yes = /data-act="(of:dp:agentyes:[^"]+)"/.exec(h)![1]!, n = place.doc.records.length; v.act(yes); assert.equal(place.doc.records.length, n + 1); h = page(); assert.ok(h.includes(EN["dp_fine"]!) && !h.includes("agentyes"));
+  v.act("of:dp:agentread"); assert.ok(page().includes("sample-")); v.act("of:dp:agentask"); v.act(/data-act="(of:dp:agentno:[^"]+)"/.exec(page())![1]!); assert.equal(place.doc.records.length, n + 1);
+  v.input("of:dp:f:agname", "Reader"); v.input("of:dp:f:aglevel", "look"); v.act("of:dp:tick:agent|pos:sales.read"); v.act("of:dp:agentmake"); assert.ok(page().includes(EN["dp_once"]!)); assert.equal(v.dp.app!.agents.length, 2);
+  v.act(`of:dp:agentstop:${v.dp.app!.agents[1]!.id}`); assert.ok(page().includes(EN["ag_state_stopped"]!)); v.act(`of:dp:agentgone:${v.dp.app!.agents[1]!.id}`); assert.equal(v.dp.app!.agents.length, 1); assert.ok(!/MISSING:/.test(page()));
+});
+test("the settings file page shows every step first, names each problem, and sends a batch once it is right", () => {
+  const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "dev_file"), app = v.dp.app!; let h = page(); assert.ok(h.includes("&quot;lynkdev&quot;: 1") && !h.includes("lkwh_"));
+  v.input("of:dp:f:filetext", "{"); v.act("of:dp:fileshow"); assert.ok(page().includes(EN["dp_x_not_json"] ?? EN["dp_file_wrong"]!)); const text = JSON.stringify({ lynkdev: 1, app: app.name, team: { "lin.w": "developer" }, places: [{ name: "Second" }] });
+  v.input("of:dp:f:filetext", text); v.act("of:dp:fileshow"); h = page(); assert.ok(h.includes(EN["dp_file_left"]!) && h.includes("Second")); assert.equal(app.places.length, 1); v.act("of:dp:filedo"); assert.equal(app.places.length, 2); assert.ok(page().includes(EN["dp_file_same"]!));
+  v.act("of:dp:tick:file|gone"); v.input("of:dp:f:filetext", text); v.act("of:dp:fileshow"); v.act("of:dp:filedo"); assert.equal(app.places.length, 1); assert.equal(app.team.length, 2);
+  const n = app.places[0]!.doc.records.length, row = (r: string, more = ""): string => `{"ref": "${r}", "do": "make", "in": "invoicing/invoices", "fields": {"customer": "c", "lines": [{"quantity_thousandths": 1000, "unit_minor": 5}]}${more}}`; v.input("of:dp:f:batchtext", `${row("a")}\nno`); v.act("of:dp:batch"); assert.equal(app.places[0]!.doc.records.length, n); assert.ok(page().includes(EN["of_col_problem"]!));
+  v.input("of:dp:f:batchtext", `${row("a")}\n${row("b")}`); v.act("of:dp:batch"); assert.equal(app.places[0]!.doc.records.length, n + 2); h = page(); assert.ok(h.includes("&quot;ref&quot;:&quot;b&quot;") && !/MISSING:/.test(h));
+});
+test("own apps start with a first step; the sample shows an app in use, a plan waiting for a yes and the spaces, and a record keeps what fits", () => {
+  const v = view(), P = ["ow_spaces", "ow_use", "ow_build", "ow_people"], draw = (p: string): string => { const h = v.draw("lynkops", p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); return h; };
+  assert.ok(draw("ow_spaces").includes("of:ow:sample")); draw("ow_build"); v.act("of:ow:sample"); for (const p of P) assert.ok(draw(p).includes(EN["fw_sample_on"]!), p);
+  // Ana's own record waits for someone else: hers is not in her list, Johnny's is
+  assert.equal((draw("ow_spaces").match(/of:ow:open:/g) ?? []).length, 1); const X = v.ow.cloud.X, app = X.apps[0]!.id, jobs = X.rows.filter((r) => r.table === "jobs"); v.act(`of:ow:open:${jobs[1]!.id}`); assert.equal(v.takeJump(), "ow_use"); draw("ow_use"); v.act(`of:ow:move:${jobs[1]!.id}:done`); assert.equal(jobs[1]!.step, "done"); draw("ow_use"); v.act("of:ow:list");
+  // two rows typed, one of them wrong: one goes in, the other stays with its reason
+  draw("ow_use"); for (const [k, x] of [["0:what", "Door lock"], ["0:hours", "1.5"], ["1:what", "Gate"], ["1:hours", "1.55"]] as const) v.input(`of:ow:grid:rows:${k}`, x); v.act("of:ow:addrows"); assert.equal(X.list(app, "jobs", "ana").length, 4); assert.equal(X.rows.at(-1)!.v["hours"], 15); assert.ok(draw("ow_use").includes('class="dg-bad"'));
+  // the visitor book is Ana's: she cannot approve it, Grace can
+  const book = X.apps[1]!; v.input("of:ow:f:b_app", book.id); v.act("of:ow:approve"); assert.equal(book.versions[0]!.state, "sent"); assert.ok(draw("ow_build").includes(EN["ow_why_own"]!)); v.input("of:ow:who", "grace"); v.act("of:ow:approve"); assert.equal(book.versions[0]!.state, "live");
+  // a new field on a live app makes a draft beside it; a formula is written with the names people gave
+  v.input("of:ow:f:b_app", app); draw("ow_build"); v.input("of:ow:f:f_name", "Half price"); v.input("of:ow:f:f_kind", "formula"); v.input("of:ow:f:f_expr", "[Hours] * [Rate per hour] / 2"); v.act("of:ow:tick:fh|staff"); v.act("of:ow:fadd"); const d = X.draft(X.app(app)!)!; assert.equal(d.n, 2); assert.equal(d.def.tables[0]!.fields.at(-1)!.expr, "{hours} * {rate} / 2"); v.act("of:ow:try"); v.act("of:ow:send"); assert.equal(d.state, "sent"); draw("ow_build");
+  // staff see what their role allows, and never the builder
+  v.input("of:ow:who", "johnny"); assert.ok(!draw("ow_use").includes("Rate per hour")); assert.ok(!draw("ow_build").includes("of:ow:make")); assert.ok(draw("ow_spaces").includes("Shop floor") && !draw("ow_spaces").includes("Month end"));
+  // a plan goes out and comes back in without a record
+  v.input("of:ow:who", "ana"); draw("ow_build"); v.act("of:ow:plan"); const text = v.ow.f["p_text"]!; assert.ok(!text.includes("Water pump")); v.input("of:ow:f:p_text", text.replace(X.app(app)!.name, "Second desk")); v.act("of:ow:bring"); assert.equal(X.apps.length, 3); v.input("of:ow:f:p_text", "{}"); v.act("of:ow:bring"); assert.equal(X.apps.length, 3); draw("ow_build");
+});
+test("own apps without a connection: a job is typed and moved on, waits on the device, goes in by itself, and a refused one says why", () => {
+  const v = view(), draw = (): string => { const h = v.draw("lynkops", "ow_use"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }; let on = true; (v.ow as unknown as { c: { online: () => boolean } }).c.online = () => on; v.draw("lynkops", "ow_build"); v.act("of:ow:sample"); v.input("of:ow:who", "johnny"); draw();
+  const X = v.ow.cloud.X, app = X.apps[0]!.id, had = X.rows.length; on = false; draw(); v.input("of:ow:grid:rows:0:what", "Door lock"); v.input("of:ow:grid:rows:0:hours", "1.5"); v.act("of:ow:addrows"); assert.equal(X.rows.length, had); let h = draw(); assert.ok(h.includes(EN["bd_ds_queued"]!) && h.includes(EN["gl_offline_waiting"]!.replace("{n}", "1")), "it says that it waits");
+  const mine = v.ow.X.rows.find((r) => r.v["what"] === "Door lock")!; v.act(`of:ow:open:${mine.id}`); draw(); v.act(`of:ow:move:${mine.id}:check`); X.add(app, "jobs", "ana", { what: "Boiler" }); on = true; h = draw(); assert.deepEqual(X.rows.filter((r) => r.v["what"] === "Door lock").map((r) => r.step), ["check"]); assert.ok(!h.includes(EN["bd_ds_queued"]!)); v.act("of:ow:list");
+  on = false; draw(); v.input("of:ow:grid:rows:0:what", "Radio"); v.act("of:ow:addrows"); X.add(app, "jobs", "ana", { what: "Radio" }); on = true; h = draw(); if (h.includes(EN["acl_t_refused"]!)) { v.act(`of:ow:forget:${(h.match(/of:ow:forget:([\w-]+)/) ?? [])[1]}`); assert.ok(!draw().includes(EN["acl_t_refused"]!)); }
+  on = false; v.input("of:ow:who", "ana"); on = true; v.draw("lynkops", "ow_build"); on = false; const apps = X.apps.length; v.input("of:ow:f:m_name", "New one"); v.act("of:ow:make"); assert.equal(X.apps.length, apps); assert.ok(v.draw("lynkops", "ow_build").includes(EN["fd_go_online"] ?? "Connect to the internet"), "building waits for the internet");
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();
@@ -97,6 +151,37 @@ test("LynkChat's contact centre starts empty with a first step, and a loaded sam
   v.input("of:cc:who", byPerson.author); assert.ok(inbox().includes("ch-msg out")); v.act(`of:cc:ch:details:${byPerson.id}`); assert.ok(inbox().includes("ch-details")); v.act("of:cc:ch:closedetails"); assert.ok(!inbox().includes("ch-details")); v.input("of:cc:who", "ana"); v.act("of:cc:close");
   v.input("of:cc:ca:f:try", "I want a refund"); v.act("of:cc:ca:try"); assert.ok(pageA().includes(EN["ca_do_person"]!.replace("{why}", EN["ca_f_topics"]!)));
   v.input("of:cc:ca:ans:0:title", "Parking"); v.act("of:cc:ca:saveans"); assert.ok(pageA().includes(EN["sd_why_empty"]!)); assert.equal(A.draft.cards.length, 3);
+});
+test("LynkGuard: things, lending with the driver's yes, both sides' notes, the second tracker and the owner's pack", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkguard", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  for (const p of GD_PAGES) assert.ok(!clean(p).includes(EN["gd_sample_on"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:gd:sample");
+  for (const p of GD_PAGES) assert.ok(clean(p).includes(EN["gd_sample_on"]!), `${p} is labelled Sample`);
+  assert.ok(clean("gd_trackers").includes(EN["gd_took_over"]!)); assert.ok(clean("gd_things").includes(`${EN["gd_lent"]} · Paul`));
+  // Chantal sees only her own loan, the trackers' number and never where they are; she agrees herself
+  v.input("of:gd:who", "Chantal"); const L = v.gd.X.loans.find((l) => l.driver === "Chantal")!;
+  v.act(`of:gd:open:${L.id}`); const hers = clean("gd_lending");
+  assert.ok(hers.includes(t("gd_told", { n: 2 })) && !hers.includes("Van 7") && !hers.includes(EN["gd_lend"]!)); assert.ok(!clean("gd_trackers").includes(EN["gd_hint_where"]!));
+  assert.ok(clean("gd_evidence").includes(EN["acl_why_owner_only"]!));
+  v.act("of:gd:agree"); assert.notEqual(L.agreed, null);
+  v.input("of:gd:who", "eric"); v.input("of:gd:f:odo", "900"); v.act("of:gd:take"); assert.ok(clean("gd_lending").includes(EN["gd_why_loan_time"]!));
+  v.act("of:gd:tick:86400"); v.act("of:gd:take"); assert.ok(L.out); v.input("of:gd:who", "Chantal"); v.act("of:gd:confirm:out"); assert.equal(L.out!.agreed, "Chantal");
+  v.input("of:gd:f:odo", "899"); v.act("of:gd:giveback"); assert.ok(clean("gd_lending").includes(EN["gd_why_odometer"]!));
+  v.input("of:gd:f:odo", "1050"); v.act("of:gd:giveback"); assert.ok(clean("gd_lending").includes(t("gd_driven", { n: 150 })));   // 1050 - 900
+  // a new loan needs an adult; km/h become whole millimetres a second: 90 x 2500 / 9 = 25 000
+  v.input("of:gd:who", "grace"); for (const [k, x] of [["unit", "Trailer 2"], ["driver", "Rose"], ["from", "2026-11-25"], ["until", "2026-11-26"], ["max", "90"]]) v.input(`of:gd:f:${k}`, x!);
+  v.act("of:gd:lend"); assert.ok(clean("gd_lending").includes(EN["gd_why_adult_only"]!)); v.act("of:gd:adult"); v.act("of:gd:lend");
+  const R = v.gd.X.loans.at(-1)!; assert.deepEqual([R.driver, R.limits.max_mms, R.until - R.from], ["Rose", 25_000, 2 * 86_400]);
+  v.input("of:gd:f:eu", "Motorbike 3"); v.input("of:gd:f:e1", "2026-11-20"); v.input("of:gd:f:e2", "2026-11-21"); v.act("of:gd:evidence");
+  // animals share one area; a cow that walked out is told, and "it was me" ends it
+  let h = clean("gd_things"); assert.ok(h.includes("Cow 12") && h.includes(EN["gd_a_zone_breach"]!)); const cow = v.gd.X.guard.alarms.find((a) => a.unit === "Cow 12")!;
+  assert.equal(v.gd.X.guard.alarms.filter((a) => a.alarm === "zone_breach").length, 1); v.act(`of:gd:mine:${cow.id}`); assert.equal(cow.ended!.by, "grace"); assert.ok(!clean("gd_things").includes(EN["gd_a_zone_breach"]!));
+  const herd = (n: string, m: string, f: string) => { v.input("of:gd:f:hn", n); v.input("of:gd:f:hm", m); v.input("of:gd:f:hf", f); v.act("of:gd:herd"); return clean("gd_things"); };
+  assert.ok(herd("Goat 1, Goat 2", "north", "300").includes(EN["gd_why_area"]!)); assert.ok(herd("Goat 1, Goat 2", "-1.5, 30.6", "10").includes(EN["gd_why_area"]!)); assert.ok(herd("Goat 1, Trailer 2", "-1.5, 30.6", "300").includes(EN["dv_why_name"]!));
+  assert.ok(herd("Goat 1, Goat 2", "-1.5, 30.6", "300").includes(t("acl_rows_saved", { n: 2 }))); assert.equal(v.gd.X.guard.item("Goat 2")!.kind, "animal"); assert.equal(v.gd.X.guard.item("Trailer 2")!.kind, "vehicle");
+  // vehicle health is LynkMotion's own word, read by name and entered nowhere else; alone, LynkGuard says nothing about it
+  assert.ok(!clean("gd_things").includes("LynkMotion:")); v.act("of:dv:sample"); h = clean("gd_things"); assert.ok(h.includes(`LynkMotion: ${EN["dv_why_unsafe"]!}`), "Van 4's brakes"); 
+  assert.match(clean("gd_evidence"), /[0-9a-f]{64}/); assert.ok(clean("gd_evidence").includes(EN["gd_a_tamper"]!));
 });
 test("LynkSurvey's feedback programme starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();
@@ -925,6 +1010,128 @@ test("Customer data: likely matches with their evidence, purposes, an audience, 
   v.act(`of:cd:copy:${X.requests[0]!.id}`); let h = clean("crm_privacy"); assert.ok(h.includes(EN["cd_their_copy"]!) && h.includes("maya.lindqvist@halden.example"));
   const del = X.requests[1]!.id; v.input(`of:cd:f:how${del}`, "Called the number on file"); v.act(`of:cd:know:${del}`); v.act(`of:cd:do:${del}`); v.act(`of:cd:do:${del}`); assert.equal(v.cd.note!.text, EN["so_why_own"]); v.input("of:cd:who", "u-jean"); v.act(`of:cd:do:${del}`); assert.equal(v.gr.X.contacts.has("cd4"), false); assert.ok(clean("crm_privacy").includes(EN["crl_ev_erased"]!));
   v.input("of:cd:f:vcountry", "DE"); v.act("of:cd:review"); assert.equal(v.cd.note!.text, EN["cd_why_review"]); v.input("of:cd:f:vlawyer", "K. Weber"); v.input("of:cd:f:vref", "Letter 14"); v.act("of:cd:review"); assert.equal(X.ruleFor("DE").reviewed, true); h = clean("crm_privacy"); assert.ok(h.includes("K. Weber"));
+});
+
+test("LynkTrace: shipments, delivery times with the receiver's code, details to check, offers and shared views", () => {
+  const v = view(), X = v.tc.X, clean = (p: string): string => { const h = v.draw("lynktrace", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, g = (r: number, k: string, x: string) => v.input(`of:tc:grid:tc:${r}:${k}`, x);
+  assert.ok(X); for (const p of TC_PAGES) assert.ok(!clean(p).includes(EN["tc_sample_on"]!), `${p} shows no sample before it is loaded`);
+  for (const [k, x] of [["ref", "A-1"], ["from", "Shop"], ["to", "Home"], ["pieces", "2"], ["kg", "3"], ["leave", "2026-11-21"], ["arrive", "2026-11-22"]]) g(0, k!, x!);
+  for (const [k, x] of [["ref", "A-1"], ["from", "Shop"], ["to", "Home"], ["kg", "3"], ["leave", "2026-11-21"], ["arrive", "2026-11-22"]]) g(1, k!, x!);
+  v.act("of:tc:saveships"); assert.deepEqual(v.tc.X.trace.shipments.map((s) => [s.ref, s.weights]), [["A-1", [3000, 3000]]]); assert.ok(clean("tc_shipments").includes(EN["tc_why_ref"]!), "the same reference twice stays on its row with its reason");
+  v.act("of:tc:sample"); for (const p of TC_PAGES) assert.ok(clean(p).includes(EN["tc_sample_on"]!), `${p} is labelled Sample`);
+  const W = v.tc.X, L = W.trace;
+  // eight shipments: five finished, two on the way, one still to leave
+  assert.deepEqual([L.shipments.length, L.shipments.filter((s) => L.receiverView(s.id)!.step === "delivered").length], [8, 5]);
+  // details to check: an unknown word, a wrong number, a piece not seen, and a day without news
+  assert.deepEqual([W.held.map((h) => h.word), W.fixes.map((f) => f.what).sort()], [["X-DOCK"], ["no_word", "number", "scan_missing"]]);
+  assert.ok(clean("tc_checks").includes("X-DOCK")); v.input("of:tc:f:h:RoadCo:3", "at_hub"); v.act("of:tc:settle:0"); assert.equal(W.held[0]!.done!.step, "at_hub");
+  // offers: 480 and 440 in the books' currency, the cheaper first; one late of five trips is 80%... all from the sample's own legs
+  const o = clean("tc_offers"); assert.ok(o.indexOf("$440.00") > 0 && o.indexOf("$440.00") < o.indexOf("$480.00")); assert.ok(o.includes("80% (5)"));
+  v.act(`of:tc:book:${W.tenders[0]!.id}:SkyCo`); assert.ok(clean("tc_offers").includes(EN["tc_b_waiting"]!)); v.act(`of:tc:says:yes:${W.tenders[0]!.id}`); assert.equal(L.shipments.at(-1)!.legs[0]!.carrier, "SkyCo");
+  // RoadCo's own tracking page, with its own number, only for the business
+  const a1 = L.shipments.find((x) => x.ref === "CM-1001")!; v.act(`of:tc:open:${a1.id}`); assert.ok(clean("tc_shipments").includes(EN["tc_their_number"]!)); assert.equal(W.theirPage(a1.id, 0), "https://roadco.example/track/CM-1001");
+  v.input("of:tc:f:no", "RC 4711"); v.act("of:tc:number_of:0"); assert.equal(W.theirPage(a1.id, 0), "https://roadco.example/track/RC%204711"); v.input("of:tc:f:pg", "http://roadco.example"); v.act("of:tc:page:0"); assert.ok(v.tc.note!.text.includes("{ref}") && !v.tc.note!.ok); v.act("of:tc:close");
+  // the receiver's code
+  v.input("of:tc:f:code", "WRONG1"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(t("tc_why_code", { n: 4 }))); v.input("of:tc:f:code", "k7m4p2"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(EN["so_o_delivered"]!));
+  assert.equal(L.receiverView(L.shipments.find((s) => s.ref === "CM-1001")!.id)!.step, "delivered");
+  // shared: the code is shown once, and what they see has no carrier
+  v.input("of:tc:f:st", "Clinic"); v.input("of:tc:f:sd", "7"); v.act("of:tc:share"); assert.match(clean("tc_shared"), /[0-9a-f]{48}/); v.act(`of:tc:see:${W.shares[1]!.id}`); assert.doesNotMatch(clean("tc_shared"), /[0-9a-f]{48}/);
+  assert.equal(W.shares[1]!.opened.length, 0, "the business's own look is no opening"); v.act(`of:tc:stop:${W.shares[1]!.id}`); assert.notEqual(W.shares[1]!.stopped, null);
+});
+
+test("LynkMotion: a week seen by the driver first, why it happened, tips, the hours rule and confirmed days", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkmotion_land", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:dv:${a}`), put = (k: string, x: string) => v.input(`of:dv:f:${k}`, x), who = (x: string) => v.input("of:dv:who", x);
+  for (const p of DV_PAGES) assert.ok(!clean(p).includes(EN["dv_sample_on"]!), `${p} shows no sample before it is loaded`);
+  act("sample"); for (const p of DV_PAGES) assert.ok(clean(p).includes(EN["dv_sample_on"]!), `${p} is labelled Sample`);
+  // Paul's last week: 4 days of 25 + 20 km = 180 km; 3 + 2 + 1 = 6 points is 3.33 for 100 km: 97. He has looked, so the owner sees it
+  let h = clean("dv_drive"); assert.ok(h.includes(t("gl_score", { n: 97 })) && h.includes(t("gd_driven", { n: 180 })) && h.includes(EN["dv_eg_say"]!));
+  put("driver", "Chantal"); h = clean("dv_drive"); assert.ok(h.includes(EN["dv_driver_first"]!) && !h.includes(EN["dv_e_hard_brake"]!) || !h.includes(EN["dv_driver_first"]!), "a week she has not looked at stays hers");
+  put("driver", "Paul"); act("answer:yes:0"); assert.ok(clean("dv_drive").includes(t("gl_score", { n: 98 })), "3 points on 180 km is 1.67: 98");
+  who("Paul"); act(`agree:${v.dv.X.tips[0]!.id}`); assert.notEqual(v.dv.X.tips[0]!.agreed, null);
+  // today 3 h 45 without a break against 4 h: a quarter of an hour left
+  h = clean("dv_hours"); assert.ok(h.includes(t("dv_left", { time: "0:15", limit: EN["dv_l_drive_unbroken_s"]! })) && h.includes(EN["dv_break_soon"]!) && h.includes(t("dv_longer", { time: "0:30" })), "yesterday 4 h 30 without a break");
+  act("confirm"); assert.deepEqual(v.dv.X.days.map((d) => [d.day, d.drive_s]), [["2026-11-19", 4.5 * 3600]]);
+  { const g = (v.dv as unknown as { grid(): { rows: Record<string, string>[] } }).grid(); g.rows = [{ day: "2026-11-19", from: "13:00", to: "13:30", note: "Loading" }, { day: "2026-11-19", from: "15:00", to: "14:00", note: "Washing" }]; act("work"); h = clean("dv_hours"); assert.ok(h.includes(t("crl_rows_to_fix", { n: 1 })) && h.includes("Washing") && !h.includes('value="Loading"'), "the good row is kept, the other stays with its reason"); }
+  act("confirm"); assert.ok(clean("dv_hours").includes(EN["ct_why_reason"]!)); put("dreason", "Loading"); act("confirm"); assert.equal(v.dv.X.days.length, 2);
+  // the rule: one writes it, another approves it
+  who("eric"); for (const [k, x] of [["drive_day_s", "9:00"], ["drive_unbroken_s", "4:30"], ["break_s", "0:45"], ["rest_s", "11:00"], ["drive_week_s", "48:00"], ["src", "Policy 2"]]) put(k!, x!); act("rule"); const r = v.dv.X.rules.at(-1)!; act(`approve:${r.id}`); assert.ok(clean("dv_hours").includes(EN["dv_why_someone"]!)); assert.equal(r.ok, null); who("grace"); act(`approve:${r.id}`); assert.equal(v.dv.X.limits()!.drive_unbroken_s, 4.5 * 3600);
+  // vehicles, fuel and costs, and questions (the sample's own figures, worked by hand from its litres and trips)
+  who("grace"); const fv = (a: string): boolean => act(`fv:${a}`), typed = (k: string, x: string): boolean => v.input(`of:dv:fv:f:${k}`, x), M = v.dv.motion;
+  h = clean("dv_fleet"); assert.ok(h.includes(EN["dv_unsafe"]!) && h.includes(EN["dv_service_soon"]!) && h.includes(EN["dv_nobody"]!));
+  typed("unit", M.units[3]!.id); typed("driver", "Samuel"); fv(`give:${M.units[3]!.id}`); h = clean("dv_fleet"); assert.ok(h.includes(EN["dv_why_unsafe"]!) && h.includes(EN["dv_eg_fault"]!), "an unsafe vehicle is not given out");
+  const c0 = M.checks[0]!; fv(`fixed:${c0.id}:brakes`); fv(`clear:${c0.id}:brakes`); fv(`give:${M.units[3]!.id}`); assert.equal(M.driverAt(M.units[3]!.id, v.dv.now), "Samuel");
+  typed("h_cm", "2.6"); fv(`size:${M.units[3]!.id}`); assert.ok(clean("dv_fleet").includes(EN["dv_why_size"]!)); typed("h_cm", "260"); fv(`size:${M.units[3]!.id}`); assert.ok(clean("dv_fleet").includes(`${EN["dv_height"]}: 260`));
+  h = clean("dv_costs"); assert.ok(h.includes(EN["dv_ck_over_tank"]!) && h.includes("T-318") === false && h.includes(EN["dv_not_sent"]!));
+  const left = v.dv.fleet.F.toSend(v.dv.fleet.F.span("this_month").from.slice(0, 7), "grace"), repair = M.costs.find((x) => x.ref === "G-88")!; fv(`there:${repair.id}`); typed("thereref", "B-12"); fv("thereok"); assert.equal(v.dv.fleet.F.stateOf(repair), "there");
+  fv(`send:${v.dv.fleet.F.span("this_month").from.slice(0, 7)}`); h = clean("dv_costs"); assert.ok(h.includes(EN["ts_ok_sent"]!) && h.includes(EN["of_state_awaiting_approval"]!)); assert.equal(v.dv.fleet.F.batches[0]!.costs.length, left.length - 1);
+  typed("famount", "abc"); fv("fill"); assert.ok(clean("dv_costs").includes(EN["dv_why_litres"]!)); const n0 = M.fills.length; typed("famount", "30,5"); typed("fcost", "45.10"); fv("fill"); assert.equal(M.fills.length, n0 + 1); assert.equal(M.fills.at(-1)!.amount, 30_500);
+  typed("q", EN["dv_q_unsafe"]!); fv("ask"); assert.ok(clean("dv_ask").includes(EN["sd_none"]!)); typed("q", "Is Paul a bad driver?"); fv("ask"); assert.ok(clean("dv_ask").includes(EN["dv_about_driver"]!));
+  fv("q:papers"); h = clean("dv_ask"); assert.ok(h.includes(t("dv_days_left", { n: 12 })) && h.includes(t("dv_from_records", { n: 1 })));
+  who("Paul"); h = clean("dv_costs"); assert.ok(!h.includes(EN["fa_col_costs"]!) && h.includes(EN["dv_add_fill"]!), "a driver adds a fill and never sees the costs"); for (const p of DV_PAGES) clean(p);
+});
+
+test("LynkMotion Sea and Air pages: every voyage and flight in one place, who needs you, arrival in parts, weather and who is nearby", () => {
+  const v = view(), clean = (svc: "lynkmotion_sea" | "lynkmotion_air", p: string): string => { const h = v.draw(svc, p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); assert.ok(!/\{\w+\}/.test(h), h.match(/.{30}\{\w+\}/)?.[0]); return h; };
+  const sea = (a: string) => v.act(`of:vf:se:${a}`), air = (a: string) => v.act(`of:vf:ai:${a}`), sp = (k: string, x: string) => v.input(`of:vf:se:f:${k}`, x), ap = (k: string, x: string) => v.input(`of:vf:ai:f:${k}`, x);
+  for (const p of SEA_PAGES) clean("lynkmotion_sea", p); for (const p of AIR_PAGES) clean("lynkmotion_air", p);
+  sea("sample"); let h = clean("lynkmotion_sea", "vf_voyages"); const S = v.sea.S;
+  assert.ok(h.includes(t("vf_asking_sea", { n: 1 })) && h.includes("Nuru") && h.includes(EN["vf_do_late"]!), "Nuru is half an hour past its time"); assert.ok(h.includes("V-101") && h.includes("27"));
+  for (const p of SEA_PAGES) assert.ok(clean("lynkmotion_sea", p).includes(EN["vf_sample_on"]!), `${p} is labelled Sample`);
+  const nuru = S.voyages.find((x) => x.ref === "V-103")!; v.input("of:vf:se:f:open", nuru.id); sp("more", "x"); sea(`extend:${nuru.id}`); assert.ok(clean("lynkmotion_sea", "vf_voyages").includes(EN["vf_hours_how"]!));
+  sp("more", "2"); sea(`extend:${nuru.id}`); assert.ok(clean("lynkmotion_sea", "vf_voyages").includes(EN["so_why_reason"]!)); sp("moreWhy", "Slow engine"); sea(`extend:${nuru.id}`); assert.equal(nuru.deadline, v.sea.now + 2 * 3600); assert.ok(clean("lynkmotion_sea", "vf_voyages").includes(EN["vf_calm_sea"]!));
+  sp("port", "Kisumu"); sea(`end:${nuru.id}`); assert.equal(nuru.state, "ended");
+  for (const [k, x] of [["skipper", "Ben"], ["ref", "V-200"], ["a", "-0.1, 34.74"], ["b", "north"], ["inh", "1"], ["away", "5"]]) sp(k!, x!); sea("plan"); assert.ok(clean("lynkmotion_sea", "vf_voyages").includes(EN["vf_why_place"]!)); sp("b", "-0.32, 32.6"); sea("plan"); assert.equal(S.voyages.at(-1)!.ref, "V-200"); assert.equal(S.voyages.at(-1)!.skipper, "Ben");
+  { const g = (v.sea as unknown as { grid(): { rows: Record<string, string>[] } }).grid(); g.rows = [{ name: "Jua", speed: "8,5", cap: "10", wind: "", wave: "1.2" }, { name: "Bad", speed: "fast", cap: "", wind: "", wave: "" }]; const n = S.vessels.length; sea("many"); assert.equal(S.vessels.length, n + 1); assert.equal(S.vessels.at(-1)!.usual_mms, 4373); assert.ok(clean("lynkmotion_sea", "vf_voyages").includes(EN["vf_why_speed"]!)); }   // 8.5 x 1852 / 3.6 = 4 372.8 mm/s
+  h = clean("lynkmotion_sea", "vf_ships"); assert.ok(h.includes("SAMPLE TWO") && h.includes("675000303") && h.indexOf("SAMPLE ONE") < h.indexOf("SAMPLE TWO"), "nearest first");
+  sp("heard", "noise"); sea("read"); assert.ok(clean("lynkmotion_sea", "vf_ships").includes(t("vf_unread", { n: 1 }))); sp("here", "x"); sea("look"); assert.ok(clean("lynkmotion_sea", "vf_ships").includes(EN["vf_why_place"]!));
+  sea("tick:3600"); sp("here", "-0.13, 34.40"); assert.ok(!clean("lynkmotion_sea", "vf_ships").includes("SAMPLE ONE"), "an hour later nobody is shown any more");
+
+  air("sample"); h = clean("lynkmotion_air", "vf_flights"); const A = v.air.A, f = A.flights.find((x) => x.ref === "F-205")!;
+  assert.ok(h.includes(t("vf_asking_air", { n: 1 })) && h.includes(EN["vf_do_contacts_air"]!), "F-205 had to land at 09:30"); assert.ok(h.includes(t("vf_parts", { a: 10, b: 98, c: 6 })), "the middle of 9, 10, 12; of 96, 98, 101; of 5, 6, 7");
+  assert.ok(h.includes(EN["vf_cloud"]!) && h.includes(t("vf_from_flights", { n: 3 }))); v.input("of:vf:ai:f:open", f.id); air(`land:${f.id}`); assert.equal(f.state, "landed"); assert.ok(clean("lynkmotion_air", "vf_flights").includes(EN["vf_calm_air"]!));
+  for (const [k, x] of [["pilot", "Paul"], ["ref", "F-300"], ["a", "HRYR"], ["b", "HTDA"], ["souls", "2"], ["inh", "9"], ["within", "6"], ["fuel", "5"]]) ap(k!, x!); air("plan"); assert.ok(clean("lynkmotion_air", "vf_flights").includes(EN["vf_no_fuel"]!)); ap("within", "4"); air("plan"); const g = A.flights.at(-1)!; assert.equal(g.ref, "F-300"); v.input("of:vf:ai:f:open", g.id); assert.ok(clean("lynkmotion_air", "vf_flights").includes(EN["vf_parts_few"]!));
+  { const g = (v.air as unknown as { grid(): { rows: Record<string, string>[] } }).grid(); g.rows = [{ name: "D-1", kind: "drone", wind: "15", vis: "", cloud: "" }]; air("many"); const d = A.crafts.at(-1)!; assert.equal(d.kind, "drone"); assert.equal(d.limits?.wind_mms, 7717); }   // 15 knots
+  for (const p of AIR_PAGES) assert.ok(clean("lynkmotion_air", p).includes(EN["vf_sample_on"]!), `${p} is labelled Sample`);
+  h = clean("lynkmotion_air", "vf_planes"); assert.ok(h.includes("SAMPLE1") && h.includes(t("vf_height", { n: 3658 }))); v.input("of:vf:ai:who", "Paul"); assert.ok(!clean("lynkmotion_air", "vf_flights").includes(EN["vf_add_craft"]!));
+});
+
+test("LynkTrace: packing against the order, seals, a border paper, a claim and a recalled lot, on the pages", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynktrace", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:tc:${a}`), put = (k: string, x: string) => v.input(`of:tc:f:${k}`, x), who = (x: string) => v.input("of:tc:who", x), note = () => v.tc.note!.text;
+  act("sample"); const K = v.tc.care, L = v.tc.X.trace, big = L.shipments.find((s) => s.ref === "CM-1022")!;
+  // the order of CM-1022 says 40 and 8; 10 of the first are packed
+  let h = clean("tc_packing"); assert.ok(h.includes("10/40") && h.includes("0/8")); assert.ok(h.includes(EN["tc_pk_customs"]!));
+  put("kc", "TEA"); act("k:pack"); assert.equal(note(), EN["so_why_line"]); put("kc", "cup-6"); put("kq", "9"); act("k:pack"); assert.equal(note(), EN["mk_why_more"]);
+  put("kp", "2"); put("kc", "cup-6"); put("kq", "8"); act("k:pack"); put("kp", "3"); put("kc", "milk-1l"); put("kq", "10"); act("k:pack"); put("kp", "4"); put("kc", "milk-1l"); put("kq", "10"); act("k:pack"); assert.ok(clean("tc_packing").includes("30/40"));
+  act("k:close"); assert.equal(note(), EN["tc_why_short"]); put("kr", "The rest goes next week"); put("seal1", "S-7"); put("kt", "1"); act("k:close"); assert.equal(K.packing(big.id).closed, true);
+  h = clean("tc_packing"); assert.ok(h.includes("CM-1022 4/4") && h.includes("<svg"));
+  act("k:hand"); assert.equal(note(), EN["tc_why_seal"]); put("seal1", "S-8"); act("k:hand"); assert.equal(note(), EN["tc_why_second"]); put("kw", "eric"); act("k:hand"); assert.ok(clean("tc_packing").includes(EN["tc_pk_seal_off"]!.replace("{n}", "1")));
+  act("k:left"); assert.equal(note(), EN["tc_why_paper"]); put("pf", "CMR-118.pdf"); act("k:paper:0"); act("k:left"); assert.notEqual(big.legs[0]!.left, null);
+  // 6 at 2.00 each: 12.00 at most, already claimed by Eric, so Grace approves it
+  h = clean("tc_claims"); assert.ok(h.includes("$12.00") && h.includes("photo-1.jpg")); put("ca", "12"); put("ct", "RoadCo"); put("cu", "2026-12-20"); put("cs", K.claims[0]!.shipment); put("kp", "1"); act("k:claim"); assert.equal(note(), EN["tc_why_claimed"]);
+  who("eric"); act("k:approve:cl1"); assert.equal(note(), EN["so_why_own"]); who("grace"); act("k:approve:cl1"); act("k:sent:cl1"); put("aw", "part"); put("aa", "7.50"); act("k:answer:cl1"); assert.equal(note(), EN["fa_why_evidence"]); put("ae", "letter.pdf"); act("k:answer:cl1"); assert.deepEqual([K.claims[0]!.state, K.claims[0]!.answer!.amount], ["answered", 750]);
+  // lot 118: 12 in CM-1001 and 6 in CM-1010, both on their way
+  put("rc", "milk-1l"); put("rl", "118"); act("k:reach"); assert.ok(clean("tc_claims").includes(EN["tc_rc_held"]!.replace("{n}", "18"))); act("k:recall"); assert.equal(note(), EN["so_why_reason"]); put("rw", "May have gone sour"); act("k:recall"); assert.equal(K.holds.length, 2);
+  put("fw", "Tested"); act("k:free:0"); assert.equal(note(), EN["so_why_own"]); who("eric"); act("k:free:0"); assert.equal(K.holds.filter((x) => !x.ended).length, 1);
+  // CM-1001 was let go and can be delivered; CM-1010 is still held back
+  who("grace"); const give = (ref: string): string => { put("ws", L.shipments.find((s) => s.ref === ref)!.id); put("code", "K7M4P2"); act("deliver"); return note(); }; assert.deepEqual([give("CM-1010"), give("CM-1001")], [EN["tc_why_held"], EN["so_o_delivered"]]);
+});
+test("a business says yes to an app's automation by name and sees what it did", () => {
+  const v = view(); v.act("of:dp:sample"); const X = v.dp.X, a = v.dp.app!, r = a.rules.find((x) => a.keys.find((k) => k.id === x.key)?.env === "live")!; v.draw("lynkdev", "dev_connected"); v.act(`of:dp:ruleyes:${a.id}:${r.id}`); assert.equal(r.yes.length, 0);
+  v.act(`of:dp:allow:${a.id}:invoicing:invoices.write`); v.act(`of:dp:ruleyes:${a.id}:${r.id}`); assert.deepEqual(r.yes, ["corner-shop"]); assert.ok(X.gives("corner-shop", a.id).has("invoicing:invoices.write"));
+  v.draw("lynkdev", "dev_rules"); v.act("of:dp:ruleplay"); const run = r.runs.at(-1)!; assert.equal(run.state, "done"); assert.ok(v.draw("lynkdev", "dev_connected").includes(run.record));
+});
+test("LynkHub's pages: find, join with a yes for each permission, leave, and see that the data is gone", () => {
+  const v = view(); let h = v.draw("lynkdev", "hub_find"); assert.ok(h.includes("Busy Hours") && !/MISSING:|undefined/.test(h)); v.input("of:dp:f:hb_words", "stock"); v.act("of:dp:hub:search"); h = v.draw("lynkdev", "hub_find"); assert.ok(h.includes("Shelf Helper") && !h.includes("Busy Hours"));
+  v.act(/data-act="(of:dp:hub:show:[^"]+)"/.exec(h)![1]!); h = v.draw("lynkdev", "hub_find"); assert.ok(h.includes(EN["hb_q_words_are_honest"]!) && h.includes(EN["hb_charge"]!)); v.act("of:dp:hub:tick:stock:stock.read"); v.act("of:dp:hub:join"); assert.ok(v.draw("lynkdev", "hub_find").includes(EN["hb_w_needed"]!));
+  v.act("of:dp:hub:tick:stock:stock.read"); v.act("of:dp:hub:join"); h = v.draw("lynkdev", "hub_mine"); assert.ok(h.includes("Shelf Helper")); v.act(/data-act="(of:dp:hub:leave:[^"]+)"/.exec(h)![1]!); h = v.draw("lynkdev", "hub_mine"); v.act(/data-act="(of:dp:hub:gone:[^"]+)"/.exec(h)![1]!); h = v.draw("lynkdev", "hub_mine"); assert.ok(h.includes(EN["hb_left"]!)); v.act(/data-act="(of:dp:hub:answers:[^"]+)"/.exec(h)![1]!); assert.ok(v.draw("lynkdev", "hub_mine").includes("deleted on"));
+});
+test("LynkHub's page for a developer names every problem, and the sample app can be sent again", () => {
+  const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "hub_show"); let h = page(); assert.ok(h.includes(EN["hb_st_listed"]!) && !/MISSING:|undefined/.test(h)); v.input("of:dp:f:hs_long", "Guaranteed. " + "x".repeat(80)); v.act("of:dp:hub:save"); h = page(); assert.ok(h.includes("Leave out big promises: guaranteed") && h.includes("Make at least 20 good requests"));
+  assert.ok(v.dp.X.gives("corner-shop", v.dp.app!.id).has("pos:sales.read")); assert.ok(v.draw("lynkdev", "dev_connected").includes("Till Reports")); v.input("of:dp:f:shop", "blue-hill-cafe"); assert.ok(v.draw("lynkdev", "dev_connected").includes(EN["hb_no_apps"]!)); assert.equal(v.dp.X.apps.length, 4); assert.ok(!v.draw("lynkdev", "dev_apps").includes("Busy Hours"));
+});
+test("LynkHub: a price for one business, one yes for all of them, and quality only from real figures", () => {
+  const v = view(); v.act("of:dp:sample"); v.draw("lynkdev", "hub_show"); v.input("of:dp:f:hs_offer_to", "blue-hill-cafe"); v.input("of:dp:f:hs_offer", "4,50"); v.act("of:dp:hub:offer"); v.input("of:dp:f:shop", "blue-hill-cafe"); let h = v.draw("lynkdev", "hub_mine"); assert.ok(h.includes(EN["hb_offers"]!)); v.act(/data-act="(of:dp:hub:take:[^"]+)"/.exec(h)![1]!);
+  const L = v.dp.hb.hub, id = v.dp.app!.id; assert.deepEqual(L.priceFor(id, "blue-hill-cafe"), { cents: 450, period: "month" }); h = v.draw("lynkdev", "hub_find"); const busy = L.rows.find((r) => r.live?.name === "Busy Hours")!.app; v.act(`of:dp:hub:show:${busy}`); v.act("of:dp:hub:joinall"); assert.equal(L.figures(busy).inside, 2); assert.deepEqual(L.missing(busy), ["calls"]); assert.ok(!v.draw("lynkdev", "hub_find").includes(EN["hb_quality"]!));
 });
 test("LynkCheck's review desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();

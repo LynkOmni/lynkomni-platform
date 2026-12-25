@@ -7,11 +7,11 @@
  "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
  "texts": {
   "battery_10": "Bátìrì ti lọ sílẹ̀ gan-an. Ìtọpinpin ń ṣe àtúnṣe díẹ̀díẹ̀ láti fi agbára pamọ́.",
-  "battery_20": "Bátìrì ti lọ sílẹ̀. Gba agbára láìpẹ́: à ń tọpinpin ìfijiṣẹ́ rẹ.",
+  "battery_20": "Bátìrì ti lọ sílẹ̀. Ẹ gba agbára láìpẹ́: à ń tọpinpin ìfijiṣẹ́ yín.",
   "car_next": "Èyí tó kàn: {step}",
-  "car_stop": "Dá ọkọ̀ dúró láti lo ojú iboju.",
-  "car_voice_only": "Ní ìwakọ̀: ohùn nìkan. Sọ \"ìfijiṣẹ́ tó kàn\" tàbí \"a ti gbé e\".",
-  "last_report": "A ti fi ìfiránṣẹ́ tó kẹ́yìn ránṣẹ́: ṣọ́ọ̀bù mọ̀ pé fóònù rẹ fẹ́ pa, àti ìdí rẹ̀.",
+  "car_stop": "Ẹ dá ọkọ̀ dúró láti lo ojú iboju.",
+  "car_voice_only": "Ní ìwakọ̀: ohùn nìkan. Ẹ sọ \"ìfijiṣẹ́ tó kàn\" tàbí \"a ti gbé e\".",
+  "last_report": "A ti fi ìfiránṣẹ́ tó kẹ́yìn ránṣẹ́: ṣọ́ọ̀bù mọ̀ pé fóònù yín fẹ́ pa, àti ìdí rẹ̀.",
   "rk_battery": "Bátìrì",
   "rk_car": "Ojú iboju ọkọ̀",
   "rk_device": "Ẹ̀rọ (ìdánwò)",
@@ -24,9 +24,9 @@
   "shift_on": "Lẹ́nu iṣẹ́",
   "sos": "SOS",
   "sos_cancel": "Fagilé",
-  "sos_confirm": "Fi SOS ránṣẹ́ sí ṣọ́ọ̀bù rẹ àti àwọn tí o gbẹ́kẹ̀lé?",
+  "sos_confirm": "Ẹ fi SOS ránṣẹ́ sí ṣọ́ọ̀bù yín àti àwọn tí ẹ gbẹ́kẹ̀lé?",
   "sos_send": "Fi SOS ránṣẹ́",
-  "sos_sent": "A ti fi SOS ránṣẹ́. A ti sọ fún ṣọ́ọ̀bù rẹ àti àwọn tí o gbẹ́kẹ̀lé. Tí o bá wà nínú ewu, pe nọ́mbà pàjáwìrì àdúgbò rẹ.",
+  "sos_sent": "A ti fi SOS ránṣẹ́. A ti sọ fún ṣọ́ọ̀bù yín àti àwọn tí ẹ gbẹ́kẹ̀lé. Tí ẹ bá wà nínú ewu, pe nọ́mbà pàjáwìrì àdúgbò yín.",
   "title": "Fóònù agbéjà fún ìfijíṣẹ́ òṣìṣẹ́ ara ẹni",
   "watch_more": "Púpọ̀ sí i lórí fóònù"
  }

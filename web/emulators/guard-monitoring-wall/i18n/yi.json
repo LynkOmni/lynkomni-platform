@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yi",
+ "native": "ייִדיש",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "אַלאַרמען",
+  "gwl_k_crash": "צוזאַמענשטויס",
+  "gwl_k_custody": "צעבראָכענער זיגל",
+  "gwl_k_other": "אַלאַרעם",
+  "gwl_k_tamper": "אַרומשפּילן",
+  "gwl_k_theft": "מעגלעכע גנבֿה",
+  "gwl_k_urgent": "דרינגענד: מע דאַרף דעם קאָנטראָל־צימער",
+  "gwl_more": "נאָך אַלאַרמען: {n}",
+  "gwl_n_taken": "אין באַהאַנדלונג: {n}",
+  "gwl_n_waiting": "וואַרטן: {n}",
+  "gwl_nobody": "קיינער האָט עס נאָך נישט גענומען",
+  "gwl_old": "נישט דערהײַנטיקט. לעצטע נײַעס {time}.",
+  "gwl_quiet": "קיין אָפֿענע אַלאַרמען",
+  "gwl_rule": "אַן אַלאַרעם איז קיין מאָל נישט קיין באַשולדיקונג.",
+  "gwl_since": "זינט {time}",
+  "gwl_taken": "אין באַהאַנדלונג",
+  "gwl_truck": "לאַסטאויטאָ {n}",
+  "gwl_van": "פֿורגאָן {n}",
+  "title": "LynkSentry אויפֿזיכט־וואַנט"
+ }
+}

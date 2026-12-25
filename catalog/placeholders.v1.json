@@ -96,6 +96,9 @@
    "atId",
    "atFull"
   ],
+  "web/emulators/trace-rider-phone/app.ts": [
+   "code"
+  ],
   "web/emulators/motion-driver-phone/app.ts": [
    "code"
   ]
@@ -159,6 +162,7 @@
    "data-in=\"mk:${key}\"": "What a person asks LynkAssist while shopping is kept nowhere, not even as a draft on their own device (catalog/market.v1.json helper).",
    "site:real:text": "The Is It Real? page says of a pasted message only what it finds in it: the message can be private, so nothing of it is kept on the device; it stays on the page while it is open.",
    "site:tpl:v:": "The free templates of the website say that nothing typed is kept (names and addresses of other people), so no draft is stored on the device; what is typed stays on the page while it is open.",
+   "of:vf:${this.hand}:f:heard": "What a receiver heard about other people's ships and aircraft: it is shown live and never kept, so no draft is kept either.",
    "class=\"dg-long\"": "A cell of an editable table: rows move and are filled by a paste or by LynkAssist, so a draft kept for a cell could come back in the wrong row. Like every other cell, its typing stays while the table is open and Leave without saving? asks before it is lost."
   }
  }

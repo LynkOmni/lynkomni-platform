@@ -344,12 +344,36 @@
   "helper": {
    "rule": "LynkAssist's LynkVote skill for voters: it explains voting and lists the person's own votes. It never suggests a choice, never asks how somebody voted, never gives or takes a code, and never casts a ballot.",
    "topics": [
-    { "id": "seen", "q": "vt_ask_seen", "a": "vt_secret" },
-    { "id": "change", "q": "vt_ask_change", "a": "vt_ask_change_a" },
-    { "id": "arrived", "q": "vt_ask_arrived", "a": "vt_ask_arrived_a" },
-    { "id": "code", "q": "vt_lost", "a": "vt_ask_code_a" },
-    { "id": "who", "q": "vt_ask_who", "a": "vt_ask_who_a" },
-    { "id": "pressure", "q": "vt_press", "a": "vt_press_note" }
+    {
+     "id": "seen",
+     "q": "vt_ask_seen",
+     "a": "vt_secret"
+    },
+    {
+     "id": "change",
+     "q": "vt_ask_change",
+     "a": "vt_ask_change_a"
+    },
+    {
+     "id": "arrived",
+     "q": "vt_ask_arrived",
+     "a": "vt_ask_arrived_a"
+    },
+    {
+     "id": "code",
+     "q": "vt_lost",
+     "a": "vt_ask_code_a"
+    },
+    {
+     "id": "who",
+     "q": "vt_ask_who",
+     "a": "vt_ask_who_a"
+    },
+    {
+     "id": "pressure",
+     "q": "vt_press",
+     "a": "vt_press_note"
+    }
    ]
   },
   "looks": {
@@ -465,7 +489,7 @@
   "badge": {
    "rule": "The I voted badge is made on the device and never holds a choice, a code, a receipt or a time."
   },
-  "planned_events": [
+  "events": [
    "VoteDelegated",
    "PetitionSigned",
    "ContestVotesPaid",

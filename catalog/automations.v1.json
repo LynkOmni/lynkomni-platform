@@ -1432,7 +1432,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/dev_rules.py"
   },
   {
    "id": "key-rotation-reminder",
@@ -1484,7 +1485,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/docs.py docs_assistant"
   },
   {
    "id": "licence-expiry",
@@ -1500,7 +1502,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/partner_watch.py PartnerWatch.daily"
   },
   {
    "id": "scorecard-compute",
@@ -1516,7 +1519,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/partner_watch.py PartnerWatch.hourly"
   },
   {
    "id": "partner-failover",
@@ -1534,7 +1538,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/partner_watch.py PartnerWatch.answer"
   },
   {
    "id": "dunning",
@@ -1635,7 +1640,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/message_care.py deliver"
   },
   {
    "id": "bounce-handling",
@@ -1651,7 +1657,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py stop"
   },
   {
    "id": "unsubscribe-within-a-day",
@@ -1667,7 +1674,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py remove"
   },
   {
    "id": "dmarc-reading",
@@ -1683,7 +1691,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py read"
   },
   {
    "id": "autoscale",
@@ -2013,7 +2022,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py window",
    "consent": "transactional"
   },
   {
@@ -2031,8 +2040,11 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
-   "consent": "transactional"
+   "implemented_by": "services/move_automations.py exception",
+   "consent": "transactional",
+   "never_doubles_with": [
+    "redelivery-offer"
+   ]
   },
   {
    "id": "redelivery-offer",
@@ -2049,7 +2061,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py redelivery",
    "consent": "transactional"
   },
   {
@@ -2067,7 +2079,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py ready",
    "consent": "transactional"
   },
   {
@@ -2087,7 +2099,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py zone_moves",
    "consent": "transactional"
   },
   {
@@ -2105,7 +2117,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py still"
   },
   {
    "id": "promise-at-risk",
@@ -2122,7 +2134,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py risk"
   },
   {
    "id": "proof-onto-invoice",
@@ -2139,7 +2151,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py proof"
   },
   {
    "id": "cash-on-delivery-check",
@@ -2156,7 +2168,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py unpaid"
   },
   {
    "id": "theft-tamper-alert",
@@ -2173,7 +2185,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py theft"
   },
   {
    "id": "curfew-zone-breach",
@@ -2190,7 +2202,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py breach"
   },
   {
    "id": "rental-ending",
@@ -2207,7 +2219,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py rental",
    "consent": "transactional"
   },
   {
@@ -2225,7 +2237,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py tag",
    "consent": "transactional"
   },
   {
@@ -2245,7 +2257,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py share_ending",
    "consent": "transactional"
   },
   {
@@ -2263,7 +2275,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py daily"
   },
   {
    "id": "control-tower-summary",
@@ -2280,7 +2292,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py summary"
   },
   {
    "id": "attend-hours-to-payroll",
@@ -2386,7 +2398,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/move_automations.py field_shift"
   },
   {
    "id": "attend-fire-list-incident",
@@ -2403,7 +2415,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/move_automations.py fire_list"
   },
   {
    "id": "attend-was-this-you",
@@ -3559,7 +3571,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/cold_goods.py register"
   },
   {
    "id": "points-expiry-notice",
@@ -4191,7 +4204,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7B on the tracking engine (services/tracking.py)"
+   "implemented_by": "services/move_automations.py assign"
   },
   {
    "id": "tracking-replan-failed",
@@ -4208,8 +4221,12 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7B on the tracking engine (services/tracking.py)",
-   "consent": "transactional"
+   "implemented_by": "services/move_automations.py replan",
+   "consent": "transactional",
+   "never_doubles_with": [
+    "order-updates",
+    "tracking-delay-notice"
+   ]
   },
   {
    "id": "tracking-close-the-loop",
@@ -4418,23 +4435,6 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "identity/automations.py number_confirm (daily): NumberConfirmDue once a year; Account.confirm_number answers it"
-  },
-  {
-   "id": "history-auto-delete",
-   "area": "Account and sign-in",
-   "build_section": 7,
-   "family": "platform",
-   "min_tier": "free",
-   "trigger": "schedule:daily",
-   "action": "What LynkOmni keeps about a person deletes itself after the time they chose (LynkAssist's history, messages already read), and sign-ins that ended more than a year ago; a safety message not read yet always stays",
-   "level": "auto",
-   "assist": null,
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "identity/automations.py history_auto_delete (daily): identity/my_data.py tick"
   },
   {
    "area": "Account and sign-in",
@@ -5469,6 +5469,268 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "merchant/automations.py"
+  },
+  {
+   "id": "flight-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_air",
+   "min_tier": "free",
+   "trigger": "event:FlightOverdue",
+   "action": "Tell the operations desk, then the contacts in the plan, that a flight has not landed by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_flight"
+  },
+  {
+   "id": "voyage-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_sea",
+   "min_tier": "free",
+   "trigger": "event:VoyageLate",
+   "action": "Tell the shore office, then the contacts in the plan, that a vessel has not arrived by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_voyage"
+  },
+  {
+   "id": "history-auto-delete",
+   "area": "Account and sign-in",
+   "build_section": 7,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "What LynkOmni keeps about a person deletes itself after the time they chose (LynkAssist's history, messages already read), and sign-ins that ended more than a year ago; a safety message not read yet always stays",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py history_auto_delete (daily): identity/my_data.py tick"
+  },
+  {
+   "id": "chat-reply-due",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:minutely",
+   "action": "Tell the person who has a conversation, or the leads when nobody has it, once when its reply is nearly late and once when it is late",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py"
+  },
+  {
+   "id": "chat-quiet-reminder",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:hourly",
+   "action": "Send the business's own reminder once when a conversation waits on a customer who stays quiet",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py",
+   "consent": "transactional"
+  },
+  {
+   "id": "new-app-sign-in",
+   "area": "Account and sign-in",
+   "build_section": 11,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "event:SignedInElsewhere",
+   "action": "Tell the person the first time an app is signed in to with their LynkOmni account",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "credentials"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py new_app_sign_in"
+  },
+  {
+   "id": "unused-apps",
+   "area": "Account and sign-in",
+   "build_section": 11,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "An app not used for six months: remind once; after a year its access ends, unless the person keeps it",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "consent"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py unused_apps on identity/elsewhere.py"
+  },
+  {
+   "id": "ticket-fill-in",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:ConversationOpened",
+   "action": "Fill in the issue and the service of a support ticket before a person has it; the person and staff can correct it",
+   "level": "auto",
+   "assist": "summarize",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts fillIn"
+  },
+  {
+   "id": "ticket-similar",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:ConversationOpened",
+   "action": "Show the person their open support ticket about the same thing before a new one opens",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts similar"
+  },
+  {
+   "id": "ticket-new-problem",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Group tickets that look like one new problem, for a person to confirm",
+   "level": "draft",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts newProblem"
+  },
+  {
+   "id": "ticket-silence",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Remind the person who has not answered after 3 and 7 days and mark it solved after 10; money, complaints and urgent tickets go to a person",
+   "level": "auto_undo",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts silence",
+   "consent": "transactional"
+  },
+  {
+   "id": "ticket-widen",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Look for a helper step by step, from the person's country outward, and keep the reason; never to someone who cannot solve it",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts widen"
+  },
+  {
+   "id": "ticket-day-end",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "At the end of a helper's day pass on only urgent tickets and live chats",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts dayEnd"
+  },
+  {
+   "id": "ticket-article-draft",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:CaseResolved",
+   "action": "Draft a help article from a well solved ticket, with nothing personal in it",
+   "level": "draft",
+   "assist": "summarize",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts articleDraft"
+  },
+  {
+   "id": "ticket-fix-out",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:CaseResolved",
+   "action": "Tell each person once when the fix they waited for is out",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts fixOut",
+   "consent": "transactional"
   }
  ],
  "careful": [

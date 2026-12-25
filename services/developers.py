@@ -6,14 +6,21 @@ to sign); no key, secret or person's detail is ever in an event, a log or a noti
 app asked for, the business allowed and the plan includes; a repeated request never does its work twice; a notice is thin and is sent
 to every endpoint in order of its own number; stopping an app or taking back a permission works at once, webhooks included."""
 import datetime as dt, json, secrets, time, uuid
+from urllib.parse import parse_qs, parse_qsl, unquote, urlencode, urlsplit
 from core import developers as D
 from core.secrethash import lookup_digest
-from services.billing import API_OWN_ACCOUNT
+from services.billing import API_BUSINESS_DISCOUNT_BPS, API_OWN_ACCOUNT, API_PRICES
 from services.control import COMPANY
 
 DAY = 86400
+UNITS = {"translated_characters": (API_PRICES["translation_per_million_chars_cents"], 1_000_000), "assistant_questions": (API_PRICES["lynkassist_requests_per_1000_cents"], 1000)}      # sold by the amount: cents for how many
 def _now(n): return time.time() if n is None else n
 def _day(t): return time.strftime("%Y-%m-%d", time.gmtime(t))
+API_FIELDS = D._read("api-fields.v1.json")
+def only_fields(out, names):
+    """A smaller answer for a slow line: only the fields asked for, and always the id."""
+    names = {n.strip() for n in names if n.strip()} | {"id"}; cut = lambda r: {k: v for k, v in r.items() if k in names}
+    return {**out, "records": [cut(r) for r in out["records"]]} if isinstance(out.get("records"), list) else cut(out) if "id" in out else out
 def record_in(path):
     """The record a path names (its last part), or nothing when it names a list."""
     parts = [x for x in (path or "").split("?")[0].split("/") if x]
@@ -23,11 +30,16 @@ def _date(t): return dt.datetime.fromtimestamp(t, dt.timezone.utc).date()
 
 class PracticeWeb:
     """Stands in for the internet in tests and practice: every address answers what it was told to (200 when nothing was said)."""
-    def __init__(s): s.answers, s.got, s.points_to = {}, [], {}
+    def __init__(s): s.answers, s.got, s.points_to, s.records = {}, [], {}, {}
     def addresses(s, host): return s.points_to.get(host, ["93.184.216.34"])
+    def texts(s, name): return s.records.get(name, [])            # the text records found at a name in the owner's domain settings
     def post(s, url, headers, body, timeout_s):
         s.got.append((url, headers, body)); a = s.answers.get(url, 200)
         return a.pop(0) if isinstance(a, list) else a
+    def send(s, method, url, headers, body, timeout_s):
+        """A request whose answer is read too: (status, words). A new record gets a number."""
+        s.got.append((f"{method} {url}", headers, body)); a = s.answers.get(f"{method} {url}"); a = a.pop(0) if isinstance(a, list) and a else a
+        return a if a else (201, json.dumps({"id": f"r{len(s.got)}"})) if method == "POST" else (200, "{}")
 
 
 class Developers:
@@ -35,7 +47,9 @@ class Developers:
         s.p, s.c, s.db, s.web, s.routes = p, p.c, p.c.store.db, web or PracticeWeb(), {}
         from services.practice_places import PracticePlaces
         s.places = PracticePlaces(s)
+        from services.agent_door import AgentDoor
         s.db.executescript("""
+        create table if not exists dv_units(owner text, business text, month text, kind text, n integer, included integer, primary key(owner, business, month, kind));
         create table if not exists dv_apps(app text primary key, owner text, name text, scopes text, state text, version text, own text, at real);
         create table if not exists dv_team(app text, person text, role text, primary key(app, person));
         create table if not exists dv_keys(key_id text primary key, app text, env text, digest text unique, name text, scopes text, networks text, at real, ends real, stopped real, last_used real, place text);
@@ -52,6 +66,16 @@ class Developers:
         create index if not exists dv_sends_due on dv_sends(state, next_at);
         create table if not exists dv_places(place text primary key, app text, name text, doc text, at real, used real);
         create table if not exists dv_seen(business text primary key, seq integer);""")
+        s.agents = AgentDoor(s)
+        from services.cloud_events import SandboxCloudEvents
+        s.clouds = SandboxCloudEvents()
+        from services.dev_files import SettingsFile, Batches
+        s.files, s.batches = SettingsFile(s), Batches(s)
+        from services.dev_rules import Rules
+        s.rules = Rules(s)
+        from services.hub import Hub
+        s.hub = Hub(s)
+        s.gate = s.hub.gate                                                       # no permission is written down for an app nobody looked at
 
     # ---- small helpers
     def _fact(s, type_, now=None, **facts):
@@ -74,11 +98,12 @@ class Developers:
         s.db.execute("insert into dv_told values(?)", (key,)); s.db.commit(); return True
 
     # ---- apps and their team
-    def create_app(s, person, name, scopes, own_business=None, now=None):
-        """An app of a developer, or (own_business) a business's own app for its own data: that one needs no LynkDev plan."""
+    def create_app(s, person, name, scopes, own_business=None, now=None, sign_in_only=False):
+        """An app of a developer, or (own_business) a business's own app for its own data: that one needs no LynkDev plan. One that only signs people in
+        (identity/elsewhere.py) asks no business for anything."""
         name = (name or "").strip()
         if not 1 <= len(name) <= 50: raise ValueError("an app's name has 1 to 50 characters")
-        scopes = D.check_scopes(scopes)
+        scopes = [] if sign_in_only else D.check_scopes(scopes)
         if own_business and not all(D.APIS[x.split(":")[0]]["own_account"] for x in scopes): raise D.ApiError("scope_missing")
         app = secrets.token_hex(6)
         s.db.execute("insert into dv_apps values(?,?,?,?,?,?,?,?)", (app, person, name, json.dumps(scopes), "on", D.REG["versions"]["current"], own_business, _now(now)))
@@ -98,6 +123,19 @@ class Developers:
         a = s._need(app, by, "build"); new = sorted(set(a["scopes"]) | set(D.check_scopes(scopes)))
         s.db.execute("update dv_apps set scopes=? where app=?", (json.dumps(new), app)); s.db.commit()
         s._fact("dev.app.asks", now, app_id=app, scopes=new); return new
+    def ask_less(s, app, by, scopes, now=None):
+        """The app gives permissions up: gone from every business and every key at once. A key left with nothing stops."""
+        a = s._need(app, by, "team"); gone = set(scopes) & set(a["scopes"])
+        if gone == set(a["scopes"]): raise ValueError("an app keeps at least one permission: switch the app off instead")
+        s.db.execute("update dv_apps set scopes=? where app=?", (json.dumps(sorted(set(a["scopes"]) - gone)), app))
+        for (b,) in s.db.execute("select distinct business from dv_allowed where app=?", (app,)).fetchall(): s.take_back(b, app, gone, now)
+        for kid, sc in s.db.execute("select key_id,scopes from dv_keys where app=? and stopped is null", (app,)).fetchall():
+            left = sorted(set(json.loads(sc)) - gone)
+            if left != sorted(json.loads(sc)): s.db.execute("update dv_keys set scopes=?, stopped=? where key_id=?", (json.dumps(left), None if left else _now(now), kid))
+        for h in [s._hook(x[0]) for x in s.db.execute("select hook from dv_hooks where app=? and state!='removed'", (app,)).fetchall()]:
+            ev = [e for e in h["events"] if D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in gone]
+            if ev != h["events"]: s.db.execute("update dv_hooks set events=?, state=? where hook=?", (json.dumps(ev), h["state"] if ev else "removed", h["hook"]))
+        s.db.commit(); s._fact("dev.app.asks", now, app_id=app, scopes=sorted(set(a["scopes"]) - gone)); return sorted(set(a["scopes"]) - gone)
     def set_app(s, app, by, on, now=None):
         s._need(app, by, "team"); s.db.execute("update dv_apps set state=? where app=?", ("on" if on else "stopped", app)); s.db.commit()
         s._fact("dev.app.state", now, app_id=app, on=bool(on))
@@ -156,6 +194,7 @@ class Developers:
         """The business says yes to each permission by name; never to all at once and never to one the app did not ask for."""
         a = s._app(app)
         if a["own"] and a["own"] != business: raise PermissionError("this app belongs to another business")
+        s.gate(business, app, scopes, now)
         for x in D.check_scopes(scopes):
             if x not in a["scopes"]: raise D.ApiError("scope_missing")
             s.db.execute("insert or ignore into dv_allowed values(?,?,?,?,?)", (app, business, x, by, _now(now)))
@@ -199,11 +238,27 @@ class Developers:
     def extra_cents(s, person, month, more=0, day=None):
         """This month's price of the calls above each day's allowance ($0.0005 each, services/improvements.py Meter)."""
         limit = s.p.billing.entitlement(person, "lynkdev").get("api_calls_per_day")
-        if limit is None: return 0
+        if limit is None: return s.unit_cents(person, month)
         days = dict(s.db.execute("select day,n from dv_day where owner=? and day like ?", (person, month + "%")).fetchall())
         if more: days[day] = days.get(day, 0) + more
         from services.improvements import Meter
-        return D.cost_cents(sum(max(0, n - limit) for n in days.values()), 0, int(Meter.OVER_USD * 100000))
+        return D.cost_cents(sum(max(0, n - limit) for n in days.values()), 0, int(Meter.OVER_USD * 100000)) + s.unit_cents(person, month)
+    def unit_cents(s, person, month, kind=None, more=0):
+        """This month's price of what is sold by its amount (services/billing.py API_PRICES), only above what each business's plan holds."""
+        use = {}
+        for k, n, inc in s.db.execute("select kind,n,included from dv_units where owner=? and month=?", (person, month)).fetchall(): use[k] = use.get(k, 0) + (0 if inc is None else max(0, n - inc))
+        if kind: use[kind] = use.get(kind, 0) + more
+        return sum(D.price_of(n, *UNITS[k], s._off(person)) for k, n in use.items())
+    def _off(s, person): return API_BUSINESS_DISCOUNT_BPS if s.p.billing.tier(person, "lynkdev") == "business" else 0
+    def spend(s, business, kind, n, included=0, only_ask=False):
+        """What the call now being answered uses of something with a price. Above the plan it is used only under the spending limit its payer set, and
+        nothing is ever charged without one; practice places never come here."""
+        who, t = s._payer; month = _day(t)[:7]; had = s.db.execute("select n from dv_units where owner=? and business=? and month=? and kind=?", (who, business, month, kind)).fetchone(); had = had[0] if had else 0
+        over = 0 if included is None else max(0, had + n - included) - max(0, had - included)
+        if over:
+            cap = (s.db.execute("select cap_cents from dv_limits where owner=?", (who,)).fetchone() or (None,))[0]
+            if not cap or s.extra_cents(who, month) - s.unit_cents(who, month) + s.unit_cents(who, month, kind, over) > cap: raise D.ApiError("cap_reached")
+        if not only_ask: s.db.execute("insert into dv_units values(?,?,?,?,?,?) on conflict(owner,business,month,kind) do update set n=n+excluded.n, included=excluded.included", (who, business, month, kind, n, included))
     def _speed(s, a, key_id, env, t):
         most = D.REG["rates"]["per_second"]["test" if env == "test" else "business" if a["own"] else s._tier(a)]
         r = s.db.execute("select at,n from dv_second where key_id=?", (key_id,)).fetchone(); sec = int(t)
@@ -225,26 +280,47 @@ class Developers:
         """A service's own function that answers one permission: fn(business, method, path, body) -> a plain answer. The front door never
         reads a service's records itself."""
         D.check_scopes([scope]); s.routes[scope] = fn
-    def call(s, key, scope, business, method="GET", path="", body=None, repeat_key=None, address="", version=None, now=None):
-        """One request. Always returns {status, body, headers}: a refusal says why and how to fix it."""
+    def call(s, key, scope, business, method="GET", path="", body=None, repeat_key=None, address="", version=None, now=None, door=None, have=None):
+        """One request. have is the mark (ETag) of the answer the app already holds: when nothing changed, 304 comes back without the answer. (door is the key of an AI agent, whose requests come only through its own door.) Always returns {status, body, headers}: a refusal says why and how to fix it."""
         t, rid, began = _now(now), "req_" + secrets.token_hex(12), time.perf_counter()
         seen = {"app": None, "key_id": None, "env": None, "place": None, "record": None}
-        try: status, out, headers = s._answer(key, scope, business, method.upper(), path, body, repeat_key, address, version, t, seen)
+        try: status, out, headers = s._answer(key, scope, business, method.upper(), path, body, repeat_key, address, version, t, seen, door)
         except D.ApiError as e:
             status, out, headers = e.status, e.body(rid), {"Retry-After": str(e.retry_after)} if e.retry_after is not None else {}
+        if status == 200 and method.upper() == "GET":
+            only = parse_qs(urlsplit(path).query).get("only")
+            if only: out = only_fields(out, only[0].split(","))
+            mark = '"' + D.fingerprint("GET", "", out)[:32] + '"'; headers = {**headers, "ETag": mark}
+            if have and have == mark: status, out = 304, {}
         code = out["error"]["code"] if status >= 400 and "error" in out else None
         s.db.execute("insert into dv_log values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (rid, seen["app"], seen["key_id"], seen["env"], business if seen["app"] else None, scope if seen["app"] else None, method.upper(),
                      path.split("?")[0][:200] if seen["app"] else None, json.dumps(D.clean(sorted(body) if isinstance(body, dict) else None)), status, code, int((time.perf_counter() - began) * 1000), t, seen["place"], seen["record"]))
         s.db.commit()
         return {"status": status, "body": out, "headers": {**headers, "Request-Id": rid}}
-    def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen):
-        if not key: raise D.ApiError("no_key")
-        r = s.db.execute("select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where digest=?", (lookup_digest(key),)).fetchone() if D.KEY_FORM.match(key) else None
+    def http(s, method, url, headers, raw=b"", address="", now=None):
+        """One request as it comes over the web (api.lynkomni.com/v1/...): the address and the method say which permission it needs, everything else is
+        call()'s. Gives the status, the headers and the body to send back."""
+        h = {k.lower(): v for k, v in headers.items()}; u = urlsplit(url); q = parse_qsl(u.query); business = next((v for k, v in q if k == "business"), ""); path = u.path + ("?" + urlencode([x for x in q if x[0] != "business"]) if [x for x in q if x[0] != "business"] else "")
+        key = h.get("authorization", ""); key = key[7:] if key.startswith("Bearer ") else ""
+        parts = [unquote(x) for x in u.path.split("/") if x]; api = D.APIS.get(parts[1]) if len(parts) > 2 and parts[0] == "v1" else None
+        fits = [f"{api['id']}:{x}" for x in api["scopes"] if x.rsplit(".", 1)[0] == parts[2] and D.is_write(f"{api['id']}:{x}") == (method != "GET")] if api else []
+        held = set(json.loads((s.db.execute("select scopes from dv_keys where digest=?", (lookup_digest(key),)).fetchone() or ["[]"])[0])) if key else set()
+        scope = next((x for x in fits if x in held), fits[0] if fits else "")
+        try: body = json.loads(raw, parse_float=lambda x: float(x)) if raw else None
+        except ValueError: body = "not JSON"
+        if len(parts) > 4: scope = ""
+        r = s.call(key, scope, business, method, path, body, h.get("idempotency-key"), address, h.get("lynkomni-version"), now, None, h.get("if-none-match"))
+        return r["status"], {"Content-Type": "application/json", "Cache-Control": "private, no-store", **r["headers"]}, b"" if r["status"] == 304 else json.dumps(r["body"], ensure_ascii=False).encode()
+    def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen, door=None):
+        if not key and not door: raise D.ApiError("no_key")
+        q = "select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where "
+        r = s.db.execute(q + "key_id=?", (door,)).fetchone() if door else s.db.execute(q + "digest=?", (lookup_digest(key),)).fetchone() if D.KEY_FORM.match(key) else None
         if not r: raise D.ApiError("bad_key")
+        if not door and s.agents.is_agent(r[0]): raise D.ApiError("agent_only")
         kid, a, env = r[0], s._app(r[1]), r[2]; seen.update(app=a["app"], key_id=kid, env=env, place=r[7]); slot = f"{env}|{r[7]}" if r[7] else env
         if r[6]: raise D.ApiError("key_stopped")
         if r[5] <= t: raise D.ApiError("key_ended")
-        if not D.network_ok(json.loads(r[4]), address): raise D.ApiError("wrong_network")
+        if not door and not D.network_ok(json.loads(r[4]), address): raise D.ApiError("wrong_network")
         if a["state"] != "on": raise D.ApiError("app_stopped")
         s._speed(a, kid, env, t)
         D.check_scopes([scope])
@@ -277,7 +353,7 @@ class Developers:
         try:
             if r[7]: st, out = 200, s.places.answer(r[7], a, scope, method, path, body, kid, t, seen)
             elif env == "test": st, out = 200, {"test": True, "api": scope.split(":")[0], "path": path}
-            else: st, out = 200, s.routes[scope](business, method, path, body)
+            else: s._payer = (a["own"] or a["owner"], t); st, out = 200, s.routes[scope](business, method, path, body)
         except D.ApiError:
             if rep: s.db.execute("delete from dv_repeat where app=? and env=? and k=?", (a["app"], slot, rep))
             raise
@@ -303,7 +379,20 @@ class Developers:
         n, bad = s.db.execute("select count(*), coalesce(sum(status>=400),0) from dv_log where app=? and at>?", (app, since)).fetchone()
         why = s.db.execute("select code,count(*) c from dv_log where app=? and at>? and status>=400 group by code order by c desc, code", (app, since)).fetchall()
         hooks = [r[0] for r in s.db.execute("select url from dv_hooks where app=? and (state='stopped' or failing_since is not null)", (app,))]
-        return {"calls": n, "errors": bad, "why": [{"code": c, "times": k, "fix": (D.REG["errors"].get(c) or [0, "", "Read the message of the request."])[2]} for c, k in why], "failing_endpoints": hooks}
+        ms = [r[0] for r in s.db.execute("select ms from dv_log where app=? and at>? order by ms", (app, since)).fetchall()]; at = lambda p: ms[max(0, -(-len(ms) * p // 100) - 1)] if ms else None
+        return {"half_within_ms": at(50), "most_within_ms": at(95), "calls": n, "errors": bad, "why": [{"code": c, "times": k, "fix": (D.REG["errors"].get(c) or [0, "", "Read the message of the request."])[2]} for c, k in why], "failing_endpoints": hooks}
+    def unusual(s, now=None):
+        """Keys used far more than usual, or mostly refused, in the last day: told once a day to the developer and, for a live key, to the
+        businesses it read. Never an accusation; nothing stops by itself."""
+        t, U, out = _now(now), API_FIELDS["unusual"], []
+        for app, kid, env, n, bad in s.db.execute("select app,key_id,env,count(*),sum(status>=400) from dv_log where at>? and at<=? and key_id is not null group by key_id", (t - DAY, t)).fetchall():
+            old = s.db.execute("select count(*), min(at) from dv_log where key_id=? and at<=? and at>?", (kid, t - DAY, t - (U["days"] + 1) * DAY)).fetchone(); days = min(U["days"], int((t - DAY - old[1]) // DAY) + 1) if old[0] else 0
+            why = "much_more" if days and n >= U["least"] and n * days >= U["times"] * old[0] else "mostly_refused" if n >= U["refused_least"] and bad * 100 > U["refused_percent"] * n else None
+            if not why or not s._once(f"odd|{kid}|{_day(t)}"): continue
+            out.append({"key_id": kid, "why": why, "calls": n, "refused": bad, "usual": old[0] // days if days else None}); a = s._app(app); s._tell(a, "dev_unusual_use", kid, {"why": why, "calls": n})
+            if env == "live":
+                for (b,) in s.db.execute("select distinct business from dv_log where key_id=? and at>? and status<400 and business is not null", (kid, t - DAY)).fetchall(): s.c.store.append(b, "server", "AlertSent", {"kind": "dev_unusual_use", "ref": app, "detail": {"app": a["name"], "why": why}, "by_automation": "lynkdev"})
+        return out
     def record(s, app, by, business, api, id_, now=None):
         """One real record as this app may see it: what happened to it (from the business's own log, only what the app is allowed), what it
         belongs with, and this app's own requests and notices about it. Never what the record says: the app reads that through the API."""
@@ -325,13 +414,16 @@ class Developers:
                 "requests": [dict(zip(("request_id", "method", "scope", "status", "at"), r)) for r in asked], "notices": [dict(zip(("send", "type", "sequence", "state", "tries"), r)) for r in told]}
     def usage(s, person, month):
         limit = s.p.billing.entitlement(person, "lynkdev").get("api_calls_per_day")
-        return {"days": dict(s.db.execute("select day,n from dv_day where owner=? and day like ? order by day", (person, month + "%")).fetchall()), "per_day": limit, "extra_cents": s.extra_cents(person, month)}
+        return {"days": dict(s.db.execute("select day,n from dv_day where owner=? and day like ? order by day", (person, month + "%")).fetchall()), "per_day": limit, "extra_cents": s.extra_cents(person, month),
+                "priced": {k: {"used": n, "above_plan": o, "cents": D.price_of(o, *UNITS[k], s._off(person))} for k, n, o in s.db.execute("select kind,sum(n),sum(case when included is null or n<=included then 0 else n-included end) from dv_units where owner=? and month=? group by kind order by kind", (person, month)).fetchall()}}
 
     # ---- webhooks
     def add_endpoint(s, app, by, env, url, events, now=None):
         a = s._need(app, by, "build"); W = D.REG["webhooks"]
         if env not in D.REG["environments"]: raise ValueError("test or live")
-        bad = D.endpoint_problem(url) or D.endpoint_problem(url, s.web.addresses(D.urlsplit(url).hostname))
+        cloud = D.destination(url)
+        if cloud and env == "live" and not s.clouds.signed: raise ValueError("cloud_soon")
+        bad = None if cloud else D.endpoint_problem(url) or D.endpoint_problem(url, s.web.addresses(D.urlsplit(url).hostname))
         if bad: raise ValueError(bad)
         if not events: raise ValueError("choose the events")
         for e in events:
@@ -360,6 +452,14 @@ class Developers:
         secret = "lkwh_" + secrets.token_urlsafe(32)
         keep = [[r, min(e or 9e15, t + overlap_h * 3600)] for r, e in h["secrets"] if e is None or e > t] if overlap_h else []
         s.db.execute("update dv_hooks set secrets=? where hook=?", (json.dumps([[s._keep(secret), None]] + keep[:1]), hook)); s.db.commit(); return secret
+    def remove_endpoint(s, hook, by, now=None):
+        """Gone for good, with what still waited for it."""
+        h = s._hook(hook); s._need(h["app"], by, "build"); s.db.execute("update dv_hooks set state='removed' where hook=?", (hook,))
+        s.db.execute("update dv_sends set state='failed', last_code='endpoint_removed' where hook=? and state in ('queued','sent')", (hook,)); s.db.commit(); s._fact("dev.endpoint.removed", now, app_id=h["app"], hook=hook)
+    def set_events(s, hook, by, events, now=None):
+        h = s._hook(hook); a = s._need(h["app"], by, "build")
+        if not events or any(e not in D.EVENTS or D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in a["scopes"] for e in events): raise ValueError("choose events the app has permission for")
+        s.db.execute("update dv_hooks set events=? where hook=?", (json.dumps(sorted(set(events))), hook)); s.db.commit()
     def set_endpoint(s, hook, by, on, now=None):
         h = s._hook(hook); s._need(h["app"], by, "build")
         s.db.execute("update dv_hooks set state=?, failing_since=null where hook=?", ("on" if on else "off", hook)); s.db.commit()
@@ -369,10 +469,13 @@ class Developers:
         r = s.db.execute("select seq from dv_seen where business=?", (business,)).fetchone(); t, n = _now(now), 0
         if not r: return 0
         hooks = [s._hook(x[0]) for x in s.db.execute("select distinct h.hook from dv_hooks h join dv_allowed a on a.app=h.app where a.business=? and h.state in ('on','stopped') and h.env='live'", (business,)).fetchall()]
-        last, may = r[0], {}
+        last, may = r[0], {}; ruled = [x for (x,) in s.db.execute("select distinct r.app from dv_rule_yes y join dv_rules r on r.rule=y.rule where y.business=? and r.state='on'", (business,)).fetchall()]
         for e in s.c.store.since(business, r[0]):
             last = e["seq"]; k = D.EVENTS.get(e["type"])
             if not k: continue
+            for app in ruled:
+                if app not in may: may[app] = s.allowed(business, app) if s._app(app)["state"] == "on" else set()
+                if D.full(k["api"], k["scope"]) in may[app]: s.rules.heard(app, business, e, t, True)
             for h in hooks:
                 if e["type"] not in h["events"]: continue
                 if h["app"] not in may: may[h["app"]] = s.allowed(business, h["app"]) if s._app(h["app"])["state"] == "on" else set()
@@ -392,9 +495,13 @@ class Developers:
         body = json.dumps({**D.notice(made, "sample", 0, False), "test": True}, separators=(",", ":"))
         return s._post(h, made["id"], body, t)
     def _post(s, h, send, body, t):
+        marks, cloud = [s._open(r) for r, e in h["secrets"] if e is None or e > t], D.destination(h["url"])
+        if cloud:                                                                # the cloud's own answer counts, like a web server's 200
+            try: got = s.clouds.put(cloud, h["url"], {"id": send, "order": h["hook"], "signature": D.signature_header(marks, t, body), "body": body})
+            except Exception: return "no_answer"
+            return 200 if got == "taken" else got
         bad = D.endpoint_problem(h["url"], s.web.addresses(D.urlsplit(h["url"]).hostname))      # looked up again at every send
         if bad: return bad
-        marks = [s._open(r) for r, e in h["secrets"] if e is None or e > t]
         try: got = s.web.post(h["url"], {"Content-Type": "application/json", "LynkOmni-Delivery": send, "LynkOmni-Signature": D.signature_header(marks, t, body)}, body, D.REG["webhooks"]["timeout_s"])
         except Exception: return "no_answer"
         return got
@@ -444,7 +551,7 @@ class Developers:
     def tidy(s, now=None):
         t = _now(now)
         s.db.execute("delete from dv_log where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_repeat where at<?", (t - D.REG["idempotency"]["keep_days"] * DAY,))
-        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.places.tidy(t); s.db.commit()
+        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
 
 
 def register(flow, p):
@@ -452,6 +559,9 @@ def register(flow, p):
 
     def webhooks(f, person, pl, now):
         return {"hook": pl.get("hook"), "sent": pl.get("confirmed", 0), "why": "apps this business approved were told of its new records"} if pl.get("confirmed") else None
+
+    def app_automations(f, business, pl, now):
+        return {"automations": pl["rule_day"], "why": "apps did what this business allowed them to do by themselves"} if pl.get("rule_day") else None
 
     def webhook_resend(f, person, pl, now):
         return {"hook": pl["hook"], "again": len(pl["again"]), "failed_before": sorted({x["failed_before"] for x in pl["again"]}), "why": "the developer asked for the failed notices again"}
@@ -483,15 +593,20 @@ def register(flow, p):
             if line is not None and d._once(f"eol|{app}|{ver}|{line}"): d._tell(d._app(app), "api_end_of_life", ver, {"days": left, "ends_on": v["ends_on"]}); out.append(app)
         return {"apps": out, "why": "an app uses a version that ends"} if out else None
 
-    for k, fn in {"webhooks": webhooks, "webhook-resend": webhook_resend, "key-rotation-reminder": key_rotation_reminder, "usage-alert": usage_alert, "api-end-of-life": api_end_of_life}.items(): flow.handle(k, fn)
+    for k, fn in {"webhooks": webhooks, "app-automations": app_automations, "webhook-resend": webhook_resend, "key-rotation-reminder": key_rotation_reminder, "usage-alert": usage_alert, "api-end-of-life": api_end_of_life}.items(): flow.handle(k, fn)
 
     def watch(kind, subjects, now):
-        """Every minute: new events are read once and due notices go out. The run is recorded once an hour for each business, so the history stays readable."""
-        if kind == "daily": d.tidy(now)
-        if kind != "minutely": return []
+        """Every minute: new events are read once and due notices go out. The run is recorded once a day, so the history stays readable."""
         out = []
+        if kind == "daily":                                                      # one line a day in each business's history, however busy the day was
+            for m in subjects:
+                y = d.rules.day_of(m, int(now // DAY) - 1)
+                if y: out += flow.on_event(m, {"id": f"dv:rules:{int(now // DAY) - 1}", "type": "any_subscribed", "payload": {"rule_day": y}}, now=now)
+            d.tidy(now)
+        if kind == "hourly": d.hub.tick(now); d.unusual(now)
+        if kind != "minutely": return out
         for m in subjects: d.follow(m, now)
-        got = d.deliver(now)
-        if got["confirmed"]: out += flow.on_event("lynkdev", {"id": f"dv:sent:{int(now // 3600)}", "type": "any_subscribed", "payload": got}, now=now)
+        got = d.deliver(now); d.batches.run(now); d.rules.run(now)
+        if got["confirmed"]: out += flow.on_event("lynkdev", {"id": f"dv:sent:{int(now // DAY)}", "type": "any_subscribed", "payload": got}, now=now)
         return out
     flow.on_tick.append(watch)

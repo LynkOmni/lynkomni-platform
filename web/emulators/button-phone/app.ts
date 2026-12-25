@@ -43,7 +43,7 @@ const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
 const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
-  acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, ageRefusedAt: null as number | null };
+  acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
  *  menu only asks; ticket codes and the order come from the queue rules (ts/src/queue.ts). "#" plays the counter serving the next person. */
 const QQ = { st: chQStart() as ChQState, place: newId(), last: null as string | null, said: -1, order: ["a", "b", "c", "d"] as string[], me: null as null | { id: string; code: string; late: boolean; state: "waiting" | "called" | "served" } };
@@ -84,7 +84,9 @@ const mfCtx = (): MfCtx => { const km = (x: number): string => new Intl.NumberFo
 const ACCT_PIN = "4719";                 // the sample account's PIN
 const DURESS_PIN = "8642";               // the sample duress PIN (owner rule 2026-11-24): the same pages, and the cloud raises the alert silently
 const SAMPLE_USER = "ama.shop";          // "*" types it: a basic phone types letters by tapping a key several times
-const acctCtx = (): BpCtx => { const d = new Date(); return { age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042", articles: helpArticles(DATA.i18n[S.lang]?.texts ?? DATA.i18n["en"]?.texts ?? {}).map((x): [string, string, string] => [x.id, x.q, x.short]) }; };
+/** Another screen asks for this person (Continue with LynkOmni; identity/elsewhere_phone.py): the sample screen shows this number. */
+const APP_SCREEN = { id: "r1", app: "Rota Board", screen: "Sample TV", number: "48", numbers: ["27", "48", "91"] };
+const acctCtx = (): BpCtx => { const d = new Date(); return { signins: PH.appDone ? [] : [[APP_SCREEN.id, APP_SCREEN.app, APP_SCREEN.screen, t("bp_app_x_fact"), APP_SCREEN.numbers]], age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042", articles: helpArticles(DATA.i18n[S.lang]?.texts ?? DATA.i18n["en"]?.texts ?? {}).map((x): [string, string, string] => [x.id, x.q, x.short]) }; };
 const acctRules = {
   pinCheck: (p: string): PinCheck => { if (p === ACCT_PIN) { PH.wrong = 0; return "ok"; } if (p === DURESS_PIN) { PH.wrong = 0; return "duress"; } PH.wrong += 1; return PH.wrong >= 10 ? "locked" : ["wrong", 10 - PH.wrong]; },
   usernameCheck: (u: string): string | null => { const r = check(u); return r.ok ? null : r.reason; },
@@ -115,7 +117,7 @@ function channelBody(): string {
   const soft = (l: string, r: string): string => `<div class="bsoft"><span>${esc(l)}</span><span>${esc(r)}</span></div>`;
   if (PH.mode === "acct") {
     const text = chRender(bpPage(PH.acct, acctCtx()), (k) => t(k));
-    return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.acct.screen === "pin" || PH.acct.screen === "new_pin" || PH.acct.screen === "pin_again" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>${PH.acct.screen === "username" ? `<p class="bnote">${esc(t("bp_star_hint", { name: SAMPLE_USER }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`;
+    return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.acct.screen === "pin" || PH.acct.screen === "app_pin" || PH.acct.screen === "new_pin" || PH.acct.screen === "pin_again" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>${PH.acct.screen === "username" ? `<p class="bnote">${esc(t("bp_star_hint", { name: SAMPLE_USER }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`;
   }
   if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial"), t("mp_h_near")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
   if (PH.mode === "queue") {
@@ -140,6 +142,9 @@ function sellFromChannel(prod: number, qtyMilli: number): void {
   LOG.emit("SaleRecorded", sale, "server"); LOG.emit("PaymentRecorded", { payment_id: newId(), sale_id: sale.sale_id, method: "cash", amount: sale.total, status: "cash_received", currency: C.pack().currency }, "server");
   p.level -= qtyMilli; S.total += sale.total; S.count += 1; cart.clear();
 }
+/** An SOS from a basic phone (LynkSentry, ts/src/sentryin.ts LiveSos.press): the cloud raises it once, whichever way it came. */
+const SOS_ME = newId();                  // the sample seller
+function sosFromChannel(): void { LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: SOS_ME, alert: "sos", level: "urgent" }, "server"); }
 function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
@@ -157,7 +162,7 @@ function channelAct(a: string): void {
       const c = parseSms(PH.sms);
       if (!c) PH.reply = t("ch_no_command");
       else if (c.command === "sell") { if (c.pin === PIN && PRODUCTS[c.product]) { sellFromChannel(c.product, c.qty_milli); PH.reply = chRender([["ch_sale_saved", { receipt: S.last }]], (k) => t(k)); } else PH.reply = t("ch_no_command"); }
-      else PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k));
+      else { if (c.command === "sos_sent") sosFromChannel(); PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k)); }
       PH.sms = "";
     }
     draw(); return;
@@ -199,6 +204,7 @@ function channelAct(a: string): void {
       if (action && "age_refused" in action) PH.ageRefusedAt = Math.floor(Date.now() / 1000);   // the cloud blocks this number until an ID check clears it (identity/account.py age_refused)
       if (action && "create" in action) { PH.created = true; LOG.emit("AccountCreated", { username: action.create.username, channel: "ussd" }, "server"); }
       if (action && "sign_in" in action) { LOG.emit("SessionStarted", { site: "basic_phone", channel: "ussd" }, "server"); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "account", path: "text", at: Date.now() }, "server"); }
+      if (action && "app_answer" in action) { const x = action.app_answer; PH.appDone = true; LOG.emit("SignedInElsewhere", { app: APP_SCREEN.app, signed_in: x.yes && x.number === APP_SCREEN.number && !action.duress, channel: "ussd" }, "server"); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "account", path: "text", at: Date.now() }, "server"); }
       if (action && "read" in action) { PH.read.add(action.read); LOG.emit("NotificationRead", { nid: action.read, channel: "ussd" }, "server"); }
       if (action && "hand_over" in action) LOG.emit("SupportCaseOpened", { case: "LOCASE-2101-7710-0042", channel: "ussd" }, "server");
       if (action && "send_link" in action) PH.reply = textNotification(t("bp_link_sent"), null, (k) => t(k));
@@ -208,8 +214,10 @@ function channelAct(a: string): void {
   }
   if (n) PH.input = (PH.input + n[1]).slice(0, 4);
   else if (a === "call" || a === "soft:left") {
-    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx());   // a voice call: the spoken word back is 0 PH.input = "";
-    if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
+    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx());   // a voice call: the spoken word back is 0
+    PH.input = "";
+    if (action && "sos" in action) sosFromChannel();
+    else if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
     PH.st = st; PH.ended = ends;
   }
   draw();

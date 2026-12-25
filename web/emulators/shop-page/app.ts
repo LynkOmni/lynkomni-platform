@@ -179,7 +179,7 @@ function send(): void {
     draw();
   }, 1200);
 }
-/** Each sample shop's own marks; in use services/check_trust.py works them out when the page is opened. */
+/** Each sample shop's own marks; in use services/check_trust_page.py works them out when the page is opened. */
 const ktDay = (days: number): string => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 const TRUST: Record<string, Omit<KtPage, "business" | "handle">> = { kitchen: { marks: [{ what: "registry", checked: ktDay(-40), until: ktDay(325) }, { what: "insurance", checked: ktDay(-200), until: ktDay(165) }], issuer: null }, music: { marks: [{ what: "registry", checked: ktDay(-90), until: ktDay(275) }], issuer: { kind: "training_centre", since: ktDay(-60) } } };
 const ISSUERS = (): KtIssuer[] => [["Hill University", "university", 300], ["Lake Exam Board", "exam_board", 210], ["Blue Bird School", "school", 120], ["Riverside Health Council", "licensing_body", 95], [world().shops.find((x) => x.id === "music")!.name, "training_centre", 60]].map(([business, kind, d]) => ({ business: String(business), kind: String(kind), since: ktDay(-Number(d)) }));

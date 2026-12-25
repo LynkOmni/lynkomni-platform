@@ -9,6 +9,7 @@ from itertools import combinations
 from core import checkcodes as CC
 from core import checksealed as Z
 from core import checks as CK
+from merchant.cloud import _ts
 from services import sealing
 
 
@@ -30,7 +31,7 @@ class CheckSealed:
         key, pub = sealing.generate_keypair(); tid = uuid.uuid4().hex; ours, theirs = {}, {o: {} for o in openers}
         for a, b in combinations(openers, 2): pa, pb, po = Z.split(key, 3, secrets.token_bytes); theirs[a][b], theirs[b][a], ours[(a, b)] = pa.hex(), pb.hex(), po
         s.tenders[tid] = {"merchant": m, "title": str(title).strip(), "opens_for": openers, "closes": closes, "public": pub.hex(), "ours": ours, "rows": [], "boxes": {}, "by": {}, "given": {}, "show": None}
-        s.p.cloud.signal(m, "CheckTenderSet", {"tender": tid, "closes": closes}, now=t); return tid, theirs
+        s.p.cloud.write(m, "CheckTenderSet", {"tender": tid, "closes_at": _ts(closes)}, now=t); return tid, theirs
 
     def bid(s, tid, bidder, box, now=None):
         """A locked bid arrives: a signed receipt, or why not. Nobody sees how many came or from whom before the opening. A bidder may send another
@@ -53,7 +54,7 @@ class CheckSealed:
             try: show["bids"][b] = sealing.unseal(box, key).decode()
             except Exception: show["bids"][b] = None
         if "key" in Z.opening_problems(show): del x["given"][pair]; raise ValueError("these parts do not fit: give them again")
-        x["show"] = show; s.p.cloud.signal(x["merchant"], "CheckTenderOpened", {"tender": tid, "bids": len(show["counts"])}, now=t); return show
+        x["show"] = show; s.p.cloud.write(x["merchant"], "CheckTenderOpened", {"tender": tid, "bids": len(show["counts"])}, now=t); return show
 
     # ---- fair draws
     def draw(s, m, role, title, closes, prizes, now=None):

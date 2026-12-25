@@ -64,7 +64,7 @@ class CheckCodes:
 
     def used_of_plan(s, m, now=None): return s.counted.get((m, _month(_now(now))), 0), s.p.billing.entitlement(m, "lynkcheck")["codes_per_month"]
 
-    def _signal(s, m, type_, payload, t): s.p.cloud.signal(m, type_, payload, now=t)
+    def _signal(s, m, type_, payload, t): s.p.cloud.write(m, type_, payload, now=t)
     @staticmethod
     def _ref(code): return hashlib.sha256(f"lynkcheck-ref|{code}".encode()).hexdigest()[:16]          # an event never carries a code that opens a page
 
@@ -250,7 +250,7 @@ class CheckCodes:
         if u in r["uses"]: return s._say("first_use" if before == u else "used", p, {"used": before}), None                                     # the same scan sent twice
         r["uses"].append(u); first = C.first_use(r["uses"])
         if first is not before: s._tell(m, p["code"], {"used": first})
-        if before is not None: s._signal(m, "CheckCodeUsed", {"ref": s._ref(p["code"]), "again": True, "where": where}, t)
+        if before is not None: s._signal(m, "CheckCodeUsed", {"ref": s._ref(p["code"]), "again": True, "where": str(where)[:40]}, t)
         return s._say("used" if first is not u else "first_use", p, {"used": first}), "again" if before is not None else "first"
 
     def arrive(s, m, device, scans, now=None):

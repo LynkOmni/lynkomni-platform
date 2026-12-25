@@ -331,7 +331,7 @@ export class LiveBooks {
     return r;
   }
   /** A customer's credit balance (paid on account, not yet used). */
-  creditOf = (customer: string): number => (this.partyMoves("2510", -1).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
+  creditOf = (customer: string): number => (this.partyMoves("2510", -1, customer).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
   /** Uses a customer's credit balance against what they owe (oldest first), as far as both go. */
   applyCredit(customer: string, o: { date: string; by: string }): Result {
     const n = Math.min(this.creditOf(customer), this.owedBy(customer));
@@ -1238,33 +1238,34 @@ export class LiveBooks {
   }
 
   // ---- customers and suppliers: the lists behind the control accounts -----------------------------------------------------
-  private partyMoves(account: string, sign: 1 | -1): Map<string, { date: string; due: string; amount: number }[]> {
+  /** `only` reads one customer or supplier, so a large business does not wait for the lists of all the others. */
+  private partyMoves(account: string, sign: 1 | -1, only?: string): Map<string, { date: string; due: string; amount: number }[]> {
     const m = new Map<string, { date: string; due: string; amount: number }[]>();
     for (const e of this.entries) e.lines.forEach(([a, d, c], i) => {
       const who = e.lp?.[i] || e.party;
-      if (a !== account || !who) return;
+      if (a !== account || !who || (only !== undefined && who !== only)) return;
       const list = m.get(who) ?? []; list.push({ date: e.date, due: e.due, amount: sign * (d - c) }); m.set(who, list);
     });
     return m;
   }
-  owedBy = (customer: string): number => (this.partyMoves("1100", 1).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
-  owedTo = (supplier: string): number => (this.partyMoves("2000", -1).get(supplier) ?? []).reduce((s, x) => s + x.amount, 0);
+  owedBy = (customer: string): number => (this.partyMoves("1100", 1, customer).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
+  owedTo = (supplier: string): number => (this.partyMoves("2000", -1, supplier).get(supplier) ?? []).reduce((s, x) => s + x.amount, 0);
   private base = (a: string): string => this.own.find((o) => o.code === a)?.parent ?? a;
   /** Every invoice or bill on a customer or supplier account as at a day, with what is still open on it: receipts, payments and
    *  credit notes settle the items they were allocated to; anything left unallocated settles the oldest (and is counted). */
-  openItems(side: "customers" | "suppliers", asOf = "9999-12-31"): { items: OpenItem[]; unallocated: Record<string, number>; onAccount: Record<string, number> } {
+  openItems(side: "customers" | "suppliers", asOf = "9999-12-31", only?: string): { items: OpenItem[]; unallocated: Record<string, number>; onAccount: Record<string, number> } {
     const acct = side === "customers" ? "1100" : "2000", sign = side === "customers" ? 1 : -1;
     const items = new Map<string, OpenItem>(), credits: { party: string; amount: number; alloc: Alloc[]; date: string }[] = [];
     for (const e of this.entries) {
       if (e.date > asOf) continue;
       let credit = 0; const who = (i: number) => e.lp?.[i] || e.party;
       e.lines.forEach(([a, d, c], i) => {
-        if (this.base(a) !== acct || !who(i)) return;
+        if (!who(i) || (only !== undefined && who(i) !== only) || this.base(a) !== acct) return;
         const v = sign * (d - c);
         if (v > 0) { const inv = e.inv?.[i]; items.set(`${e.id}#${i}`, { item: `${e.id}#${i}`, party: who(i), no: inv?.no || e.ref || String(e.no), date: inv?.date || e.date, due: inv?.due || e.due || e.date, amount: v, open: v, late: 0, bucket: 0, disputed: 0 }); }
         else if (v < 0) credit += -v;
       });
-      if (credit) credits.push({ party: e.lp?.find(Boolean) || e.party, amount: credit, alloc: e.alloc ?? [], date: e.date });
+      if (credit && (only === undefined || (e.lp?.find(Boolean) || e.party) === only)) credits.push({ party: e.lp?.find(Boolean) || e.party, amount: credit, alloc: e.alloc ?? [], date: e.date });
     }
     const unallocated: Record<string, number> = {}, onAccount: Record<string, number> = {};
     for (const c of credits) {
@@ -1287,11 +1288,11 @@ export class LiveBooks {
   /** An open item found by its invoice or bill number (or its key) for one customer or supplier. */
   findItem(acct: string, party: string, no: string): OpenItem | null {
     const n = no.trim().toLowerCase();
-    return this.openItems(acct === "1100" ? "customers" : "suppliers").items.find((it) => it.party === party && (it.item === no || it.no.toLowerCase() === n)) ?? null;
+    return this.openItems(acct === "1100" ? "customers" : "suppliers", undefined, party).items.find((it) => it.party === party && (it.item === no || it.no.toLowerCase() === n)) ?? null;
   }
   /** How an amount settles one customer's or supplier's open items: the named invoices first, then the oldest due. */
   private allocate(acct: string, party: string, amount: number, named: readonly string[], asOf: string): Alloc[] {
-    const items = this.openItems(acct === "1100" ? "customers" : "suppliers", asOf).items.filter((it) => it.party === party);
+    const items = this.openItems(acct === "1100" ? "customers" : "suppliers", asOf, party).items.filter((it) => it.party === party);
     const order = [...named.map((n) => items.find((it) => it.item === n || it.no.toLowerCase() === n.trim().toLowerCase())).filter((x): x is OpenItem => !!x), ...items];
     const out: Alloc[] = [], seen = new Set<string>(); let left = amount;
     for (const it of order) { if (seen.has(it.item) || left <= 0) continue; seen.add(it.item); const n = Math.min(it.open, left); if (n > 0) { out.push({ item: it.item, amount: n }); left -= n; } }
@@ -1438,15 +1439,17 @@ export class LiveBooks {
     const credit: Line = o.way === "credit" ? ["2000", 0, o.amount] : [ACC_WAY_ACCOUNT[o.way], 0, o.amount];
     return this.post("stock_in", o.date, o.ref.trim(), [["1200", o.amount, 0], credit], o.by, null, null, o.way === "credit" ? (o.supplier ?? "").trim() : "");
   }
-  /** A credit note from LynkInv for returned goods: the same sales and tax accounts as the invoice line, never more than is open. */
-  creditNoteFromSales(o: { date: string; customer: string; invoice: string; income: readonly [string, number][]; taxes: readonly [string, number][]; reason: string; ref: string; by: string }): Result {
-    const customer = o.customer.trim(), it = customer ? this.findItem("1100", customer, o.invoice) : null;
-    const net = o.income.reduce((s, [, n]) => s + n, 0), total = net + o.taxes.reduce((s, [, n]) => s + n, 0);
-    const bad = this.amountProblem(total) ?? (it ? null : "acl_why_no_invoice") ?? (o.reason.trim() ? null : "acl_why_reason") ?? (it && total > it.open ? "acl_why_more_than_open" : null);
+  /** A credit note from LynkInv for returned goods: the same sales and tax accounts as the invoice line, never more than is open;
+   *  with `paid`, what the customer had already paid becomes their credit balance, to use or to have back. */
+  creditNoteFromSales(o: { date: string; customer: string; invoice: string; income: readonly [string, number][]; taxes: readonly [string, number][]; reason: string; ref: string; by: string; /** Goods came back on an invoice that was paid, or partly: what is more than still open becomes the customer's credit balance, never more than they paid. */ paid?: boolean }): Result {
+    const customer = o.customer.trim(), it = customer ? this.findItem("1100", customer, o.invoice) : null, sold = o.paid && customer ? this.entries.find((e) => e.kind === "sales_invoice" && e.party === customer && e.ref.toLowerCase() === o.invoice.trim().toLowerCase()) : undefined;
+    const net = o.income.reduce((s, [, n]) => s + n, 0), total = net + o.taxes.reduce((s, [, n]) => s + n, 0), item = it?.item ?? (sold ? `${sold.id}#${sold.lines.findIndex(([a]) => this.base(a) === "1100")}` : ""), now = Math.min(total, it?.open ?? 0), back = total - now;
+    const room = (): number => this.entries.reduce((n, e) => { const x = e.alloc?.find((y) => y.item === item); return !x ? n : e.kind === "receipt" || e.kind === "credit_used" ? n + x.amount : e.kind === "credit_note" ? n - e.lines.reduce((m, [a, , c]) => m + (a === "2510" ? c : 0), 0) : n; }, 0);
+    const bad = this.amountProblem(total) ?? (item ? null : "acl_why_no_invoice") ?? (o.reason.trim() ? null : "acl_why_reason") ?? (back > 0 && (!sold || back > room()) ? "acl_why_more_than_open" : null);
     if (bad) return this.fail("acl_t_credit_note", bad);
-    const lines: Line[] = [...o.income.filter(([, n]) => n).map(([, n]) => ["4050", n, 0] as Line), ...o.taxes.filter(([, n]) => n).map(([a, n]) => [a, n, 0] as Line), ["1100", 0, total]];
-    const r = this.post("credit_note", o.date, o.ref.trim() || it!.no, lines, o.by, null, null, customer, "", [], { alloc: [{ item: it!.item, amount: total }] });
-    this.step(r.ok ? "acl_t_credit_note" : "acl_t_refused", { amount: total, no: it!.no, why: r.why ?? o.reason }, r.ok, r.id);
+    const lines: Line[] = [...o.income.filter(([, n]) => n).map(([, n]) => ["4050", n, 0] as Line), ...o.taxes.filter(([, n]) => n).map(([a, n]) => [a, n, 0] as Line), ...(now ? [["1100", 0, now] as Line] : []), ...(back ? [["2510", 0, back] as Line] : [])], no = it?.no ?? o.invoice.trim();
+    const r = this.post("credit_note", o.date, o.ref.trim() || no, lines, o.by, null, null, customer, "", [], { alloc: [{ item, amount: now }] });
+    this.step(r.ok ? "acl_t_credit_note" : "acl_t_refused", { amount: total, no, why: r.why ?? o.reason }, r.ok, r.id);
     return r;
   }
   /** Days sales outstanding for a period: receivables at its end times its days, over its credit sales (whole days, rounded). */

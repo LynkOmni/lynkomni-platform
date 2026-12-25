@@ -35,6 +35,24 @@
 .ch-head-sub { font: 400 13px/1.35 var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
 .ch-verified { display: inline-flex; flex: none; align-items: center; justify-content: center; inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--brand-primary); color: var(--on-brand); }
 .ch-verified .ic, .ch-verified svg { inline-size: 12px; block-size: 12px; stroke-width: 3; }
+/* Finding a person (SUPPORT, 2026-12-25): the ring stands outside the 44 px picture, which never moves. It turns only while someone is
+   really being looked for; the words under the name always say the same. */
+.ch-ring { position: relative; display: inline-flex; flex: none; padding: 5px; overflow: clip; }
+.ch-ring::before, .ch-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; pointer-events: none; }
+.ring-turning::before, .ring-closing::before, .ring-still::before { border-color: var(--chat-own-bg); }
+.ring-turning::after { border-block-start-color: var(--chat-ring); border-inline-end-color: var(--chat-ring); animation: ch-turn 1.5s linear infinite; }
+.ring-still::after { border-block-start-color: var(--chat-ring); border-inline-end-color: var(--chat-ring); }
+.ring-closing::after { border-color: var(--chat-ring); animation: ch-close 1.6s ease-out 1 forwards; }
+.ring-closing::before { animation: ch-close 1.6s ease-out 1 forwards; }
+.ring-broken::before { border-color: var(--border-strong); border-style: dashed; }
+.ch-dot { position: absolute; inset-inline-end: 4px; inset-block-end: 4px; inline-size: 13px; block-size: 13px; border-radius: 50%; border: 2px solid var(--bg-base); background: var(--border-strong); }
+.dot-green { background: var(--status-success-text); }
+.dot-amber { background: var(--status-warning-text); }
+@keyframes ch-turn { to { transform: rotate(360deg); } }
+@keyframes ch-close { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ring-turning::after { animation: none; } .ring-closing::before, .ring-closing::after { animation: none; border-color: transparent; } }
+[data-motion="none"] .ring-turning::after { animation: none; }
+[data-motion="none"] .ring-closing::before, [data-motion="none"] .ring-closing::after { animation: none; border-color: transparent; }
 /* Join, transfer, waiting and exit lines (CHAT IDENTITY 119.8): no background, no card, no border; centred violet words with a
    small icon and a fine line on each side that fades toward the edges. */
 .ch-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0; padding: 0; align-self: stretch; text-align: center; font: 600 13px/1.4 var(--font-body); color: var(--chat-line); background: none; border: 0; overflow-wrap: anywhere; }
@@ -85,6 +103,7 @@
 .ch-warn { margin: 0 12px; }
 .ch-warn .primary, .ch-form .primary { background: var(--brand-primary); color: var(--on-brand); border-color: var(--brand-primary); }
 .ch-compose { position: sticky; inset-block-end: 0; display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "label label label label" "attach input record send"; gap: 4px 6px; align-items: center; padding: 8px 12px; border-block-start: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.ch-compose[data-local] { grid-template-columns: 1fr auto; grid-template-areas: "label label" "input send"; }
 .ch-compose .ch-label { grid-area: label; font: 600 12px/1.3 var(--font-body); color: var(--text-secondary); }
 .ch-compose input { grid-area: input; min-inline-size: 0; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: 400 15px/1.3 var(--font-body); }
 .ch-compose .iconbtn { inline-size: 44px; block-size: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; }

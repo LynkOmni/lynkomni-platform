@@ -1,6 +1,6 @@
 {
  "version": 1,
- "agreed": "Owner, 23 December 2026: CHECK UPDATE (master blueprint section 117; project doc claude/lynkomni-lynkcheck.md), approved with all 102 improvements. This register is the one check engine's rules: v0.275.0 holds the results, the rules that always hold, the tiers (which agree with services/billing.py FEATURES lynkcheck), what is always free, and the already built checks of LynkAttend, LynkQueue, LynkSurvey, sign-up and the phone owner check moved onto the engine as a catch-up. The rest of LynkCheck joins in its build sections (build table 117.16).",
+ "agreed": "Owner, 23 December 2026: CHECK UPDATE (master blueprint section 117; project doc claude/lynkomni-lynkcheck.md), approved with all 102 improvements. This register is the one check engine's rules: v0.275.0 holds the results, the rules that always hold, the tiers (which agree with services/billing.py FEATURES lynkcheck), what is always free, and the already built checks of LynkAttend, LynkQueue, LynkSurvey, sign-up and the phone owner check moved onto the engine as a catch-up. The rest of LynkCheck joins in its build sections (build table 117.16). Section 7B (lane M4) added the driver, vehicle, custody and hand-over checks of LynkMotion and LynkTrace.",
  "rule": "One check engine, one register: every service asks LynkCheck instead of checking by itself, and every check answers with one of three results: passed, not_passed or please_check (waiting while a partner or a person has not answered). Please check never acts by itself and is never an accusation: a person looks. LynkAssist never decides about a person. The asker sees the result and the fields it needs, never the whole ID. No event carries a name, number, face, ID number or position. A check inside another service's own plan is never billed twice. A kind is added here first, with the native outcomes of its service mapped to the three results (core/checks.py, ts/src/checks.ts; python3 tools/checks_vectors.py after a change; tests/test_checks.py).",
  "results": [
   "passed",
@@ -292,6 +292,316 @@
    "code": "identity/phone_owner.py PhoneOwner.network_answer"
   },
   {
+   "id": "support.caller",
+   "service": "support",
+   "group": "people",
+   "what": "Before support changes anything about an account, the person confirms on their own signed-in device that they asked: they choose the number the helper tells them",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "match": "passed",
+    "wrong_number": "not_passed",
+    "not_me": "please_check",
+    "asked": "waiting",
+    "ended": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/checkhelp.ts LiveCheckHelp"
+  },
+  {
+   "id": "attachment.scan",
+   "service": "chat",
+   "group": "people",
+   "what": "Every file sent in a chat, a case or a comment is looked at before it is delivered: its bytes against its name, programs, hidden macros and size. A held file waits for a person and is never lost",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "device_first",
+   "native": {
+    "safe": "passed",
+    "warned": "passed",
+    "held": "please_check",
+    "refused": "not_passed",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "core/attachments.py judge"
+  },
+  {
+   "id": "account.sent_me",
+   "service": "account",
+   "group": "people",
+   "what": "A person compares a doubtful email or text with the list of what LynkOmni really sent them; a known address alone never proves a message",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "sent": "passed",
+    "not_ours": "not_passed",
+    "not_listed": "please_check",
+    "person": "please_check",
+    "choose": "waiting",
+    "offline": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/sentme.ts smeOutcome"
+  },
+  {
+   "id": "device.fit",
+   "service": "lynkcheck",
+   "group": "devices",
+   "what": "Will It Work?: whether a device a person has can show a service's screens, all of them, with something missing, or not at all",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "works": "passed",
+    "needs_more": "please_check",
+    "too_small": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "ts/src/site.ts deviceCheckHtml"
+  },
+  {
+   "id": "message.origin",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "Is it real? on lynkomni.com/verify: a pasted link, email address, message or LynkOmni code",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "link_ours": "passed",
+    "link_outside": "please_check",
+    "link_look_alike": "not_passed",
+    "link_unsafe": "not_passed",
+    "email_ours": "please_check",
+    "email_outside": "not_passed",
+    "email_look_alike": "not_passed",
+    "code_written_right": "waiting",
+    "code_mistyped": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "core/verify.py find"
+  },
+  {
+   "id": "motion.paper",
+   "service": "lynkmotion_land",
+   "group": "documents",
+   "what": "A paper of a vehicle or its driver: in date, ending soon, ended or never given",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "ok": "passed",
+    "ends_soon": "passed",
+    "ended": "not_passed",
+    "missing": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/movechecks.ts mcPaper"
+  },
+  {
+   "id": "motion.walk_round",
+   "service": "lynkmotion_land",
+   "group": "things",
+   "what": "The look round a vehicle before a trip: fine, a small fault, or a fault that makes it unsafe",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "clean": "passed",
+    "minor": "passed",
+    "unsafe": "not_passed",
+    "not_done": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/movechecks.ts mcWalkRound"
+  },
+  {
+   "id": "motion.start_work",
+   "service": "lynkmotion_land",
+   "group": "people",
+   "what": "May this driver or rider start with this vehicle: who they are, their papers, the vehicle's papers and the look round, together",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "ready": "passed",
+    "blocked": "not_passed",
+    "look": "please_check",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/movechecks.ts mcStartWork"
+  },
+  {
+   "id": "motion.vehicle_register",
+   "service": "lynkmotion_land",
+   "group": "things",
+   "what": "Is this vehicle this business's, and is it reported stolen: only what an official register or its licensed partner answers",
+   "how": "partner",
+   "partner": "vehicle_register",
+   "consent": "merchant",
+   "record": "LOVER",
+   "offline": "never",
+   "native": {
+    "matches": "passed",
+    "differs": "please_check",
+    "reported_stolen": "please_check",
+    "not_known": "please_check",
+    "sent": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/vehicle_checks.py VehicleChecks.answer"
+  },
+  {
+   "id": "trace.hand_over",
+   "service": "lynktrace",
+   "group": "things",
+   "what": "One hand-over of a delivery: from whom it was expected, with its proof, sealed onto the one before",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "sealed": "passed",
+    "gap": "please_check",
+    "no_proof": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/movechecks.ts mcHandOver"
+  },
+  {
+   "id": "trace.custody",
+   "service": "lynktrace",
+   "group": "things",
+   "what": "The whole chain of hand-overs of a shipment: complete, with a gap, or changed after it was sealed",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "whole": "passed",
+    "gap": "please_check",
+    "changed": "not_passed",
+    "none": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/movechecks.ts mcCustody"
+  },
+  {
+   "id": "delivery.rider",
+   "service": "lynkmarket",
+   "group": "people",
+   "what": "A rider who delivers for shops: identity with a live face, phone, address, vehicle papers, training and, where the law allows, a record check, then a yes from two people",
+   "how": "partner",
+   "partner": "delivery_partners",
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "waiting": "waiting",
+    "paused": "not_passed",
+    "please_check": "please_check",
+    "removed": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/deliverers.py Deliverers.state"
+  },
+  {
+   "id": "delivery.company",
+   "service": "lynkmarket",
+   "group": "businesses",
+   "what": "A company that delivers for shops: register, owners, licence, tax number, insurance and payout account, then a yes from two people",
+   "how": "partner",
+   "partner": "delivery_partners",
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "waiting": "waiting",
+    "paused": "not_passed",
+    "please_check": "please_check",
+    "removed": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/deliverers.py Deliverers.state"
+  },
+  {
+   "id": "trace.pass",
+   "service": "lynktrace",
+   "group": "results",
+   "what": "An open tracking pass: every line signed and sealed, a line a person should look at, or a pass that was changed",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "intact": "passed",
+    "look": "please_check",
+    "broken": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/track_passes.py TrackPasses.take"
+  },
+  {
+   "id": "partner.paper",
+   "service": "partner_hub",
+   "group": "businesses",
+   "what": "A partner's own licence, contract, data terms or insurance, filed in the Partner Hub and checked by a second person",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "needs_internet",
+   "native": {
+    "fine": "passed",
+    "ending": "please_check",
+    "waiting": "waiting",
+    "ended": "not_passed",
+    "missing": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/partner_watch.py PartnerWatch.check"
+  },
+  {
    "id": "document.code",
    "service": "lynkcheck",
    "group": "documents",
@@ -421,114 +731,6 @@
    "billed": "helper_proofs",
    "status": "built",
    "code": "services/check_watch.py CheckWatch.helper_may"
-  },
-  {
-   "id": "support.caller",
-   "service": "support",
-   "group": "people",
-   "what": "Before support changes anything about an account, the person confirms on their own signed-in device that they asked: they choose the number the helper tells them",
-   "how": "own",
-   "partner": null,
-   "consent": "person",
-   "record": "own",
-   "offline": "never",
-   "native": {
-    "match": "passed",
-    "wrong_number": "not_passed",
-    "not_me": "please_check",
-    "asked": "waiting",
-    "ended": "not_passed"
-   },
-   "billed": "inside_own_plan",
-   "status": "built",
-   "code": "ts/src/checkhelp.ts LiveCheckHelp"
-  },
-  {
-   "id": "attachment.scan",
-   "service": "chat",
-   "group": "people",
-   "what": "Every file sent in a chat, a case or a comment is looked at before it is delivered: its bytes against its name, programs, hidden macros and size. A held file waits for a person and is never lost",
-   "how": "own",
-   "partner": null,
-   "consent": "none",
-   "record": "own",
-   "offline": "device_first",
-   "native": {
-    "safe": "passed",
-    "warned": "passed",
-    "held": "please_check",
-    "refused": "not_passed",
-    "waiting": "waiting"
-   },
-   "billed": "inside_own_plan",
-   "status": "built",
-   "code": "core/attachments.py judge"
-  },
-  {
-   "id": "account.sent_me",
-   "service": "account",
-   "group": "people",
-   "what": "A person compares a doubtful email or text with the list of what LynkOmni really sent them; a known address alone never proves a message",
-   "how": "own",
-   "partner": null,
-   "consent": "none",
-   "record": "own",
-   "offline": "works",
-   "native": {
-    "sent": "passed",
-    "not_ours": "not_passed",
-    "not_listed": "please_check",
-    "person": "please_check",
-    "choose": "waiting",
-    "offline": "waiting"
-   },
-   "billed": "inside_own_plan",
-   "status": "built",
-   "code": "ts/src/sentme.ts smeOutcome"
-  },
-  {
-   "id": "device.fit",
-   "service": "lynkcheck",
-   "group": "devices",
-   "what": "Will It Work?: whether a device a person has can show a service's screens, all of them, with something missing, or not at all",
-   "how": "own",
-   "partner": null,
-   "consent": "none",
-   "record": "own",
-   "offline": "works",
-   "native": {
-    "works": "passed",
-    "needs_more": "please_check",
-    "too_small": "not_passed"
-   },
-   "billed": "always_free",
-   "status": "built",
-   "code": "ts/src/site.ts deviceCheckHtml"
-  },
-  {
-   "id": "message.origin",
-   "service": "lynkcheck",
-   "group": "things",
-   "what": "Is it real? on lynkomni.com/verify: a pasted link, email address, message or LynkOmni code",
-   "how": "own",
-   "partner": null,
-   "consent": "none",
-   "record": "own",
-   "offline": "works",
-   "native": {
-    "link_ours": "passed",
-    "link_outside": "please_check",
-    "link_look_alike": "not_passed",
-    "link_unsafe": "not_passed",
-    "email_ours": "please_check",
-    "email_outside": "not_passed",
-    "email_look_alike": "not_passed",
-    "code_written_right": "waiting",
-    "code_mistyped": "not_passed"
-   },
-   "billed": "always_free",
-   "status": "built",
-   "code": "core/verify.py find"
   }
  ],
  "planned": [

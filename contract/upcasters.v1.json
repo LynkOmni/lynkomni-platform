@@ -325,6 +325,34 @@
     "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
     "add a position, a place name, a plate or a registration"
    ]
+  },
+  {
+   "from_schema_version": 24,
+   "to_schema_version": 25,
+   "agreed": "2026-12-24 (master blueprint sections 90, 91, 94 and 95: LynkGate, the location services, files in conversations and hardware)",
+   "rule": "Version 25 only adds events (LynkGuard and LynkSentry, LynkMotion, LynkGate, files in conversations and hardware), three chat cards (alert, product, open_vote), ten tracking kinds and the emulator trace.rider. A version 24 event reads as version 25 with schema_version raised and nothing else changed.",
+   "never": [
+    "rescale an amount",
+    "rewrite a stored event",
+    "change an identifier",
+    "change an event type",
+    "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
+    "add a position, a place name, a plate or a registration"
+   ]
+  },
+  {
+   "from_schema_version": 25,
+   "to_schema_version": 26,
+   "agreed": "2026-12-25 (master blueprint sections 117, 78 and 90: LynkCheck, LynkVote's voters and LynkGate's staff screens)",
+   "rule": "Version 26 only adds events (LynkCheck and LynkVote), the chat card vote_invitation and the emulators gate.lane_booth and gate.guard, and no longer asks BallotReplaced to name the ballot. A version 25 event reads as version 26 with schema_version raised and nothing else changed.",
+   "never": [
+    "rescale an amount",
+    "rewrite a stored event",
+    "change an identifier",
+    "change an event type",
+    "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
+    "add a position, a place name, a plate or a registration"
+   ]
   }
  ]
 }

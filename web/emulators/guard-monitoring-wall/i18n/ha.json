@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Ƙararrawa",
+  "gwl_k_crash": "Karo",
+  "gwl_k_custody": "Hatimin da ya karye",
+  "gwl_k_other": "Ƙararrawa",
+  "gwl_k_tamper": "Taɓawa",
+  "gwl_k_theft": "Mai yiwuwa sata ce",
+  "gwl_k_urgent": "Gaggawa: ana buƙatar ɗakin sarrafawa",
+  "gwl_more": "Ƙarin ƙararrawa: {n}",
+  "gwl_n_taken": "Ana kula da shi: {n}",
+  "gwl_n_waiting": "Suna jira: {n}",
+  "gwl_nobody": "Babu wanda ya karɓa tukuna",
+  "gwl_old": "Ba sabo ba ne. Labarin ƙarshe da {time}.",
+  "gwl_quiet": "Babu ƙararrawa a buɗe",
+  "gwl_rule": "Ƙararrawa ba zargi ba ce ko kaɗan.",
+  "gwl_since": "Tun {time}",
+  "gwl_taken": "Ana kula da shi",
+  "gwl_truck": "Babbar mota {n}",
+  "gwl_van": "Ƙaramar motar kaya {n}",
+  "title": "Bangon sa ido na LynkSentry"
+ }
+}

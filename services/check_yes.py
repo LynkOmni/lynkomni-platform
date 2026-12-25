@@ -52,7 +52,7 @@ class CheckYes:
     def say_yes(s, person, code, now=None):
         t = _now(now); r = s._open(person, code, t)
         if not s._can(person, r, t): raise ValueError("there is no passed check for this")
-        r["state"] = "yes"; s.p.cloud.signal(r["merchant"], "CheckYesReceived", {"question": r["question"]}, now=t); return "yes"
+        r["state"] = "yes"; s.p.cloud.write(r["merchant"], "CheckYesReceived", {"question": r["question"]}, now=t); return "yes"
 
     def result(s, m, code, now=None):
         """yes, waiting or over: never why, and never who."""

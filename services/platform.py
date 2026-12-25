@@ -25,7 +25,11 @@ class Platform(_Base):
         s.control = ControlCenter(s.c)
         from services.assist_quality import AssistQuality
         from services.check_desk import CheckDesk
+        from services.check_trust import CheckTrust
+        from services.partner_watch import PartnerWatch
         s.check_desk = s.control.check_desk = CheckDesk(s)     # LynkCheck's staff review desk (build section 12, table 117.16)
+        s.check_trust = CheckTrust(s)                          # LynkCheck's fairness file, regulator's view and yearly report (table 117.16)
+        s.partner_watch = PartnerWatch(s)                      # partners' papers, scorecards and backups (build section 12, blueprint 44 G)
         s.assist_quality = AssistQuality(s)                    # LynkAssist's quality desk and safety switches (build section 12, table 75.9)
         s.services = ServiceCatalog(s.c, s.payments, s.rights, s.control)
         s.ads = Ads(s.c, s.control)
@@ -106,13 +110,27 @@ class Platform(_Base):
         s.notifier = Notifier()                               # the one message engine (catalog/messages.v1.json)
         s.notifier.on_state = lambda line, state, channel: s.c.store.append(line["business"] or line["person"], "server", "notification.state",
                                                                             {"nid": line["nid"], "kind": line["kind"], "state": state, "channel": channel})
+        from services.look_review import LookReview
+        from services.legal_desk import LegalDesk
+        s.legal_desk = LegalDesk(s)                           # legal requests, and a legal name with the person's own yes (build section 12, table 103.9)
+        s.look_review = LookReview(s)                         # the staff review of display names and pictures (build section 12, tables 103.9 and 106.9)
+        from services.notify_settings import Settings as NotifySettings
+        s.notify_settings = NotifySettings(s.notifier)        # each person's own choices, asked by every message
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
         from people.survey import Survey
         from services.people_partners import SandboxSurveyRewards, SandboxSurveyVoice
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)
+        from services.vehicle_checks import VehicleChecks
+        s.vehicle_checks = VehicleChecks(s)                   # LynkCheck's vehicle ownership check for LynkMotion, through a register partner (blueprint 117; section 7B)
+        from services.deliverers import Deliverers
+        s.deliverers = Deliverers(s)                          # who may deliver for shops: every rider and company checked in full (blueprint 104.8)
         from services.checks import Checks
+        from services.sealed_codes import SealedCodes
+        from services.track_passes import TrackPasses
+        s.track_passes = TrackPasses(s)                       # one record of goods from company to company, signed line by line
+        s.sealed_codes = SealedCodes(s)                         # the codes a business seals its own documents with
         from services.check_codes import CheckCodes
         s.check_codes = CheckCodes(s)                         # LynkCheck's signed check codes for documents, tickets and labels (117.3 C to E and H)
         from services.check_cases import CheckCases
@@ -120,10 +138,10 @@ class Platform(_Base):
         from services.check_papers import CheckPapers
         from services.check_sealed import CheckSealed
         s.check_papers, s.check_sealed = CheckPapers(s), CheckSealed(s)      # LynkCheck's papers, badges, access reviews and inspections; sealed bids and fair draws
-        from services.check_trust import CheckTrust
+        from services.check_trust_page import CheckTrustPage
         from services.check_yes import CheckYes
         from services.check_watch import CheckWatch
-        s.check_trust = CheckTrust(s)                         # LynkCheck's trust page and the list of checked issuers (117.8, 117.10)
+        s.check_trust_page = CheckTrustPage(s)                # LynkCheck's trust page and the list of checked issuers (117.8, 117.10)
         s.check_yes = CheckYes(s)                             # LynkCheck's yes or no questions
         from services.check_automations import register as register_check_7
         s.check_watch = CheckWatch(s)                         # LynkCheck's re-checks, registry changes, updates told once and software helpers
@@ -147,12 +165,25 @@ class Platform(_Base):
         s.track_links = TrackLinks(s)                         # private tracking links and requests from the tracker (catalog/track-links.v1.json)
         from services.person_chats import PersonChats
         s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
+        s.flow.on_tick.append(lambda kind, subjects, now: s.account.elsewhere.tell(now) and [] if kind == "minutely" else [])      # apps signed in to with LynkOmni hear of a sign-out
+        from services.contact_centre import ContactCentre, register as register_contact_11
+        s.contact = ContactCentre(s)                          # LynkChat's contact centre: queues, people, reply times (build section 11)
+        register_contact_11(s.flow, s)
+        from services.studio import OwnApps
+        from services.outside_goods import OutsideGoods
+        s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)
+        from services.outside_orders import OutsideOrders
+        s.outside_orders = OutsideOrders(s)                   # orders from other sales channels, on LynkMarket's steps (build section 11)
+        s.own_apps = OwnApps(s)                               # own apps and spaces of LynkOps and LynkSuite (build section 11)
         from services.track_automations import register as register_tracking_7
         register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
         from services.checkout import Checkout
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.cold_goods import ColdGoods, register as register_cold
+        s.cold = ColdGoods(s)                                 # cold goods in LynkStock: limits, readings and the alert (67.3; section 7B)
+        register_cold(s.flow, s)
         from services.cart import Cart
         from services.domains import Domains
         s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
@@ -162,6 +193,7 @@ class Platform(_Base):
         s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person) + [s.wallet.mine(person)])      # the file a person takes away (LynkID)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
+        from services.outside_orders import register as register_outside_orders
         from services.market_automations import register as register_market_7
         register_market_7(s.flow, s)
         from services.person_side import PersonSide
@@ -174,19 +206,37 @@ class Platform(_Base):
         from services.card_side import CardSide
         s.card_side = CardSide(s)                             # a cardholder's own side of LynkVCard (SERVICES UPDATE 67.11; section 7)
         register_person_7(s.flow, s)
+        register_outside_orders(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
+        from services.safe_checks import SafeChecks
+        s.safe_checks = SafeChecks(s)                         # LynkSentry's "are you safe?" sent to everyone in a place (catalog/protection.v1.json safe_check, section 7B)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.safe_checks.tick(now), [])[1] if kind == "minutely" else [])
+        from services.move_automations import register as register_moves_7b
+        register_moves_7b(s.flow, s)                          # the automations of the location services (section 7B)
+        from services.move_watch import register as register_watch_7b
+        register_watch_7b(s.flow, s)                          # late flights and voyages, and the state LynkMotion reports (section 7B)
+        from services.location_send import LocationSending
+        s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)
+        from services.message_care import MessageCare, register as register_messages_13
+        s.message_care = MessageCare(s)                       # what keeps messages arriving: one door, emails that come back, leaving the news, the providers' reports (71.7; section 13)
+        register_messages_13(s.flow, s)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
         from services.public_check import FakeReports, register as register_check_5
         s.fake_reports = FakeReports(s)                       # Report a fake on lynkomni.com/verify (LynkCheck, build section 5)
         register_check_5(s.flow, s)
         from services.developers import Developers, register as register_dev_11
+        from services.docs import Docs, register as register_docs
+        s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
+        s.translator = None                                   # the translation engine of texts people type; set where its server runs (ledger later item translation_server)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
-        register_dev_11(s.flow, s)
+        register_dev_11(s.flow, s); register_docs(s.flow, s)
+        from services.api_routes import register as register_apis
+        register_apis(s)                                      # LynkAPI: what each permission really answers, from the service that owns the records (section 11)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay
