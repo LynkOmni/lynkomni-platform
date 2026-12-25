@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "69a336a34876dee0b9fca25a1ff6ae397fb50c1eb4ab176f235dea610d26e88e",
+ "source_sha256": "5097ab89590155920ddc776ef4c76eb3f574f911e779a6194304076687b4d65e",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -6971,7 +6971,7 @@
   "of_page_acc_journal": "Journal and ledger",
   "of_page_acc_ladder": "Maturity ladder",
   "of_page_acc_leases": "Leases",
-  "of_page_acc_overview": "Statements",
+  "of_page_acc_overview": "Financial statements",
   "of_page_acc_partner_fees": "Fees owed to partners",
   "of_page_acc_periods": "Periods and close",
   "of_page_acc_profit": "Profitability",
