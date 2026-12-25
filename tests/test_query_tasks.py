@@ -110,7 +110,7 @@ class Tasks(unittest.TestCase):
         """Before and after from the own account. /gone answered 404: 300 clicks. /shut is hidden from search: 200. Both causes come from the check, never a guess."""
         s = Service().start(); F = f"https://{A}/"; s.pages = {F: html("Start", '<a href="/gone">g</a><a href="/shut">s</a><a href="/same">m</a>'), F + "shut": html("Shut", head='<meta name="robots" content="noindex">'), F + "same": html("Same")}; s.go(asks=[("check", {})]); s.run(20)
         s.q.desk.shown("m", A, [(F + "gone", "w", "2026-11-10", 1000, 300), (F + "shut", "w", "2026-11-10", 1000, 250), (F + "shut", "w", "2026-12-10", 100, 50), (F + "same", "w", "2026-11-10", 500, 50), (F + "same", "w", "2026-12-10", 500, 50)])
-        d = {x["page"]: x for x in s.go()["world"]["drop"]}; self.assertEqual([(d[p]["status"], d[p]["hidden"], d[p]["before"]["clicks"] - d[p]["after"]["clicks"]) for p in ("/gone", "/shut", "/same")], [(404, False, 300), (200, True, 200), (200, False, 0)])
+        d = {x["page"]: x for x in s.go()["world"]["drop"]}; self.assertEqual([(d[p]["status"], d[p]["hidden"], d[p]["before"]["clicks"] - d[p]["after"]["clicks"]) for p in ("/gone", "/shut")], [(404, False, 300), (200, True, 200)]); self.assertNotIn("/same", d, "a page that lost nothing is not sent")
 
     def test_28_forty_websites_each_its_own(self):
         """40 websites, 50 words, two devices: 4,000 places. A word both on phone (2.0, shown 300 times) and computer (6.0, 100 times) is at (2 x 300 + 6 x 100) / 400 = 3.0."""

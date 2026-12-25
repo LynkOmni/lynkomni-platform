@@ -57,6 +57,7 @@ class QueryCheck:
         create table if not exists qy_title(owner text, site text, address text, title text, primary key(owner, site, address));
         create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
         create index if not exists qy_found_first on qy_found(owner, site, state, place, id, page);
+        create index if not exists qy_found_page on qy_found(owner, page, id);
         create index if not exists qy_run_now on qy_run(owner, site, ended);""")
         cloud.check = s
 
@@ -212,9 +213,10 @@ class QueryCheck:
         l = [dict(zip(("ended", "health", "asked", "pages", "new", "fixed", "back"), r)) for r in s.db.execute("select ended, health, asked, pages, new, fixed, back from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 53", (owner, site))]
         return {"running": bool(s.running(owner, site)), "last": l[0] if l else None, "history": [{"at": x["ended"], "health": x["health"]} for x in reversed(l)], "findings": [json.loads(a) for a, in s.db.execute("select about from qy_found where owner=? and site=? and state='open' order by place, id, page limit ?", (owner, site, most))], "all": s.db.execute("select count(*) from qy_found where owner=? and site=? and state='open'", (owner, site)).fetchone()[0]}
 
-    def rows(s, owner, site=None):
-        """For a business's own app: every open or fixed finding with the day it was first seen."""
-        return [{"id": f"{i} {p}", "website": w, "page": p, "check": i, "level": lv, "times": json.loads(a)["count"], "state": st, "first_seen": f, "last_seen": e, "came_back": b} for w, p, i, a, lv, f, e, st, b in s.db.execute("select site, page, id, about, level, first_seen, last_seen, state, times_back from qy_found where owner=? and (? is null or site=?) order by site, state desc, place", (owner, site, site))]
+    def rows(s, owner, site=None, one=None, after=None, most=-1):
+        """For a business's own app, page by page: every open or fixed finding with the day it was first seen."""
+        c, p = (one or after or " ").split(" ", 1); where = "and page=? and id=?" if one else "and (page, id)>(?, ?)" if after else ""
+        return [{"id": f"{i} {p}", "website": w, "page": p, "check": i, "level": lv, "times": json.loads(a)["count"], "state": st, "first_seen": f, "last_seen": e, "came_back": b} for w, p, i, a, lv, f, e, st, b in s.db.execute(f"select site, page, id, about, level, first_seen, last_seen, state, times_back from qy_found where owner=? and (? is null or site=?) {where} order by page, id limit ?", (owner, site, site, *((p, c) if where else ()), most))]
 
     def forget(s, owner):
         for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

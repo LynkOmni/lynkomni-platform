@@ -7,7 +7,7 @@ import os
 import time
 
 from core import developers as D
-from services.api_routes import _ask, _fit, _show
+from services.api_routes import PAGE, _ask, _fit, _show
 from services.query_keep import norm
 
 MINE = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "query-api.v1.json"), encoding="utf-8"))
@@ -44,10 +44,6 @@ def register(p, now=time.time):
     def websites(m, q):
         return c.site_rows(m, now())
 
-    def pages(m, q):
-        of(m, q)
-        return c.page_rows(m, q.get("website"))
-
     def visits(m, q):
         by = q.get("by", "day")
         if by not in PARTS:
@@ -67,6 +63,23 @@ def register(p, now=time.time):
                 raise D.ApiError("wrong_method")
             one, q = _ask(path)
             return _show(rows(m, q), one, q)
+        return fn
+
+    def walk(rows):
+        """For long lists: only the records asked for are looked up, however long the list is."""
+        def fn(m, method, path, body):
+            if method != "GET":
+                raise D.ApiError("wrong_method")
+            one, q = _ask(path)
+            of(m, q)
+            w, after = q.get("website"), q.get("after")
+            named = one if one is not None else after
+            if named is not None and not (got := rows(m, w, one=named) if " " in named or named.startswith("http") else []):
+                raise KeyError("there is no such record" if one is not None else "there is no such record to go on from")
+            if one is not None:
+                return got[0]
+            l = rows(m, w, after=after, most=PAGE + 1)
+            return {"records": l[:PAGE], "next": l[PAGE - 1]["id"] if len(l) > PAGE else None}
         return fn
 
     def writes(m, method, path, body):
@@ -99,19 +112,11 @@ def register(p, now=time.time):
         got = c.keep.apply(m, "an app", "staff", "api", app, now())[0]
         if got["state"] == "failed":
             raise ValueError({"plan_limit": "the plan holds no more words"}.get(got["why"], "this is not a word that can be followed"))
-        return next(r for r in c.keep.words(m, body["website"]) if r["word"] == norm(body["word"]))
-
-    def words(m, q):
-        of(m, q)
-        return c.keep.words(m, q.get("website"))
+        return c.keep.words(m, one=f"{body['website']} {norm(body['word'])}")[0]
 
     def goals(m, q):
         of(m, q)
         return [g for g in c.keep.goals(m, now()) if q.get("website") in (None, g["website"])]
-
-    def findings(m, q):
-        of(m, q)
-        return c.check.rows(m, q.get("website"))
 
     def each(fn):
         """Rows of every website asked for."""
@@ -123,7 +128,7 @@ def register(p, now=time.time):
     listings = each(lambda m, w: [(r["address"], {"address": r["address"], "state": r["state"], "missing": r["missing"], "looked_on": r["day"]}) for r in c.site.listings(m, w)])
     rivals = each(lambda m, w: [(r["rival"], {"rival": r["rival"], "among_most_visited": r["band"] and r["band"]["band"], "visits_low": r["visits"] and r["visits"]["low"], "visits_high": r["visits"] and r["visits"]["high"]}) for r in c.rivals.report(m, w, now())["rivals"]])
     reports = each(lambda m, w: [(r["name"], {k: r[k] for k in ("name", "note", "parts", "monthly")}) for r in c.write.sheets(m, w)])
-    ways = {"speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "reports.read": reports, "findings.read": reads(findings), "words.read": reads(words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
+    ways = {"speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "reports.read": reports, "findings.read": walk(c.check.rows), "words.read": walk(c.keep.words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": walk(c.page_rows), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
     for scope, fn in ways.items():
         d.route(f"query:{scope}", fn)

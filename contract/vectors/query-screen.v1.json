@@ -848,7 +848,8 @@
      "words": 4,
      "list": 2,
      "parts": null,
-     "old": 3
+     "old": 3,
+     "drop": 1
     },
     "health": 81,
     "findings": [
@@ -2160,7 +2161,8 @@
      "words": 4,
      "list": 2,
      "parts": null,
-     "old": 3
+     "old": 3,
+     "drop": 1
     },
     "health": 81,
     "findings": [
@@ -3087,7 +3089,8 @@
      "words": 0,
      "list": 0,
      "parts": null,
-     "old": 0
+     "old": 0,
+     "drop": 0
     },
     "health": null,
     "findings": [],

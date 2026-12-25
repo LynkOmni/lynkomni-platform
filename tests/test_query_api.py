@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import unittest
+from urllib.parse import quote
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,6 +38,18 @@ class QueryBase(Base):
 
 
 class Answers(QueryBase):
+    def test_a_long_list_goes_on_where_it_stopped_and_never_shows_another_business(self):
+        a, b = self.add(), self.add("https://other.example/"); q, n = self.p.query, D.REG["practice"]["page"]
+        q.db.executemany("insert into qy_word values(?,?,?,?)", [("m1", a, f"word {i:03}", 1) for i in range(n + 5)] + [("m1", b, "word 001", 1), ("m2", "x.example", "secret", 1)])
+        q.db.executemany("insert into qy_found values('m1',?,?,?,'{\"count\": 1}','low',1,1,'open',0,?)", [(a, f"https://{a}/{i:03}", c, i) for i in range(n) for c in ("title_missing", "h1_none")])
+        for scope, whole in (("query:words.read", n + 6), ("query:findings.read", 2 * n)):
+            seen, after = [], None
+            while True:
+                r = self.ok(scope, tail="?after=" + quote(after) if after else ""); seen += [x["id"] for x in r["records"]]; after = r["next"]
+                if not after: break
+            self.assertEqual((len(seen), len(set(seen))), (whole, whole), scope); self.assertFalse(any("secret" in x for x in seen))
+            self.assertEqual(self.ok(scope, tail="/" + quote(seen[7], safe=""))["id"], seen[7])
+
     def test_every_permission_of_the_row_answers_and_is_empty_at_first(self):
         self.assertEqual(self.joined, sorted(QA.MINE["row"]["scopes"]))
         for s in self.scopes:

@@ -25,6 +25,23 @@ def nothing_yet(plan, who, team, now):
 def _side(shows, clicks, counted): return {"shows": shows, "clicks": clicks, "position_x10": 0, "counted": counted}
 
 
+def drops(c, owner, site, t, most):
+    """Own pages in the last 28 days beside the 28 before, those that lost most first, and how many lost anything."""
+    db = c.db; d = dt.date.fromisoformat(_today(t)); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
+    seen = lambda a, b: {p: (x, y) for p, x, y in db.execute("select page, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (owner, site, a, b))}
+    counted = lambda a, b: dict(db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and source='search' group by page", (owner, site, a, b)))
+    was, new, cold, cnew = seen(day(56), day(29)), seen(day(28), day(1)), counted(day(56), day(29)), counted(day(28), day(1)); drop = []
+    for p, (x, y) in sorted(was.items()) if new else ():                      # a connection that stopped is not a fall
+        path = Q.urllib.parse.urlsplit(p).path or "/"; a = new.get(p, (0, 0))
+        drop.append({"page": path, "before": _side(x, y, cold.get(path)), "after": _side(*a, cnew.get(path, 0) if path in cold else None), "address": p})
+    n = lambda x: x["clicks"] if x["counted"] is None else x["counted"]; lost = lambda x: n(x["before"]) - n(x["after"]); fell = [x for x in drop if lost(x) > 0]
+    out = sorted(fell, key=lambda x: (-lost(x), x["page"]))[:most] if fell else drop[:1]                       # nothing fell is not the same as no data
+    for x in out:
+        p = x.pop("address"); r = db.execute("select json_extract(answer,'$.status') from qy_page where owner=? and site=? and address=?", (owner, site, p)).fetchone()
+        x.update(status=200 if r is None else r[0] or 0, hidden=bool(db.execute("select 1 from qy_found where owner=? and site=? and page=? and id='hidden_from_search' and state='open'", (owner, site, p)).fetchone()))
+    return out, len(fell)
+
+
 def _parts(db, owner, site, since):
     """A big website by its parts, counted here: ts/src/querysee.ts qyWebParts gives the same from the pages of a small one."""
     out, part = {}, lambda path: "/" + (path.split("/") + [""])[1]
@@ -88,7 +105,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     if many["pages"] > len(pages) or many["findings"] > len(findings): many["parts"] = _parts(db, owner, site, since)
     gone = [a for a, in db.execute("select address from qy_page where owner=? and site=? and (coalesce(json_extract(answer,'$.status'),0)=0 or json_extract(answer,'$.status')>=400) and " + PAGE + " order by address limit ?", (owner, site, S["gone"]))]
     old = desk.old_pages(owner, site, t, S["old"]); many["old"] = whole(OPEN)
-    outlines = desk.outlines(owner, site); state = lambda a: (db.execute("select json_extract(answer,'$.status') from qy_page where owner=? and site=? and address=?", (owner, site, a)).fetchone() or (200,))[0] or 0
+    outlines = desk.outlines(owner, site)
     mine = words.get(site, []); had = {w: (a or 0, b or 0) for w, a, b in c.keep.known(owner, site, "month", today, lambda: db.execute("select word, sum(shows), sum(clicks) from qy_place where owner=? and site=? and day>? group by word", (owner, site, day(28))).fetchall())}
     most = dict(db.execute("select word, max(value) from (select word, value, max(day) from qy_fig where owner=? group by word, source, country) group by word", (owner,)))
     use = lambda w: (-had.get(w, (0, 0))[0], -most.get(w, 0)); ranked = sorted(mine, key=use); top_words = set(ranked[:S["words"]]); own = set(mine)
@@ -97,12 +114,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     for w in [w for w in mine if w in top_words] + more:
         a, b = had.get(w, (0, 0)); rows.append({"word": w, "figs": c.keep.figures(owner, w), "click_bp": (2 * b * 10_000 + a) // (2 * a) if a else 0, "price": 0, "now": c.keep._place(owner, site, w) or 0, "before": c.keep._place(owner, site, w, day(28)) or 0, "results": asked.get(w, [])})
     if not me or client is not None: kept["history"] = c.begin.trail(owner, site, {w: i for i, w in enumerate(ranked)}, S["history_words"], S["history_rows"], today)
-    seen = lambda a, b: {p: (x, y) for p, x, y in db.execute("select page, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (owner, site, a, b))}
-    counted = lambda a, b: dict(db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and source='search' group by page", (owner, site, a, b)))
-    was, new, cold, cnew = seen(day(56), day(29)), seen(day(28), day(1)), counted(day(56), day(29)), counted(day(28), day(1)); drop = []
-    for p, (x, y) in sorted(was.items()) if new else ():                      # a connection that stopped is not a fall
-        path = Q.urllib.parse.urlsplit(p).path or "/"; a = new.get(p, (0, 0))
-        drop.append({"page": path, "before": _side(x, y, cold.get(path)), "after": _side(*a, cnew.get(path, 0) if path in cold else None), "status": state(p), "hidden": p in shut})
+    drop, many["drop"] = drops(c, owner, site, t, S["drop"])
     # a searched word without own visits counts in the whole; without any own figures nothing is known
     voice = [{"word": w, "mine": had.get(w, (0, 0))[1], "all": most[w]} for w in mine if had and w in most and most[w] >= had.get(w, (0, 0))[1]]
     if len(voice) > S["voice"]:                                             # the rest in one line, so the sum stays whole

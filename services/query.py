@@ -481,11 +481,11 @@ class QueryCloud:
         return [{"id": site, "address": front, "proven": bool(proven), "counter": bool(on), "state": {"query_site_down": "down", "query_site_hidden": "hidden"}.get(ill, "well"), "pages_waiting": n, "pages_left_this_month": left}
                 for site, front, proven, ill, on, n in s.db.execute("select q.site, q.front, q.proven, q.ill, exists(select 1 from qy_key k where k.owner=q.owner and k.site=q.site), (select count(*) from qy_wait w where w.owner=q.owner and w.site=q.site) from qy_site q where q.owner=? order by q.site", (owner,))]
 
-    def page_rows(s, owner, site=None):
+    def page_rows(s, owner, site=None, one=None, after=None, most=-1):
+        """The pages read, one after another by their address; `after` goes on from there without looking at the ones before."""
         out = []
-        for address, w, t, a in s.db.execute("select address, site, seen_at, answer from qy_page where owner=? order by site, address", (owner,)):
-            x = json.loads(a)
-            if site in (None, w): out.append({"id": address, "website": w, "read_at": t, "closed_by_robots": bool(x.get("closed_by_robots")), "status": x.get("status"), "sent_on_times": x.get("hops"), "milliseconds": x.get("ms"), "bytes": x.get("bytes")})
+        for address, w, t, a in s.db.execute("select address, site, seen_at, answer from qy_page where owner=? and (? is null or site=?) and (? is null or address=?) and (? is null or address>?) order by address limit ?", (owner, site, site, one, one, after, after, most)):
+            x = json.loads(a); out.append({"id": address, "website": w, "read_at": t, "closed_by_robots": bool(x.get("closed_by_robots")), "status": x.get("status"), "sent_on_times": x.get("hops"), "milliseconds": x.get("ms"), "bytes": x.get("bytes")})
         return out
 
     def draft_rows(s, owner):
@@ -590,10 +590,10 @@ class QueryAutomations:
 
     def fall(s, subject, payload, now=None):
         """Told when visits fell by a tenth or more, once in 28 days for each website, with what made them fall."""
-        from services.query_screen import screen
+        from services.query_screen import drops
         out, t = [], _now(now)
         for x in s.q.sites(subject):
-            r = s.q.check.reader({"do": "fall", "rows": rows}) if (rows := screen(s.q, subject, "", "owner", x, now=t)["world"]["drop"]) else None
+            r = s.q.check.reader({"do": "fall", "rows": rows}) if (rows := drops(s.q, subject, x, t, 1_000_000)[0]) else None
             if r and s.q.once(subject, x, "fall", str(t // (28 * DAY)), t): s._tell(subject, "query_fall", x, "query-fall"); out.append({"website": x, "lost": r["lost"], "cause": r["causes"][0]["cause"]})
         s.q.db.commit(); return {"fell": out} if out else None
 
