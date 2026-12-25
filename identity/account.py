@@ -26,7 +26,7 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
 PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
-         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "passes", "checks", "votes", "learning", "shopping", "cards", "names", "ideas")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
+         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "passes", "checks", "votes", "learning", "shopping", "cards", "names", "ideas", "expenses", "device", "work", "documents")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
 

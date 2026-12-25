@@ -83,7 +83,11 @@
    "shopping",
    "cards",
    "names",
-   "ideas"
+   "ideas",
+   "expenses",
+   "device",
+   "work",
+   "documents"
   ]
  },
  "recovery": [
