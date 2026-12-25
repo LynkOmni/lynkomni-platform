@@ -106,7 +106,7 @@ function startTrail(): void {
   wireSystemBack($("#screen"), () => goBack());
 }
 /** The tablet's own Back (edge swipe, Alt with the Left arrow): never while a payment waits for the provider or the till is locked. */
-function goBack(): void { if (!S.unlocked || S.view === "waiting") return; TRAIL?.back(); }
+function goBack(): void { if (!S.unlocked || S.view === "waiting") return; if (PART.back()) { draw(); return; } TRAIL?.back(); }
 const named = (p: Product): Product => ({ ...p, name: t(p.name) });
 const money = (n: number): string => C.money(n);
 const toast = (m: string): void => { S.flash = m; draw(); window.setTimeout(() => { S.flash = ""; draw(); }, 1500); };

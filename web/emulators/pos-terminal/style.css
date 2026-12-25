@@ -233,3 +233,5 @@ button.net { border: 0; background: transparent; color: inherit; padding: 0 6px;
 .rcpt-ways { display: grid; align-items: stretch; grid-template-columns: 1fr 1fr; padding-inline: 8px; }
 .rcpt-ways button { display: flex; align-items: center; justify-content: center; gap: 6px; inline-size: 100%; }
 .rcpt-ways button svg { flex: none; } .rcpt-ways button:last-child { grid-column: 1 / -1; }
+
+.app > .tp-step .tp-head button { display: none; }   /* the terminal has its own Back: the arrow above and the Back key */

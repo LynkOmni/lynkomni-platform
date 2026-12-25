@@ -9,7 +9,7 @@
 .tp-step { display: flex; flex-direction: column; gap: 4px; inline-size: 100%; max-inline-size: 560px; margin-inline: auto; padding: 12px; box-sizing: border-box; }
 .tp-head { display: flex; align-items: center; gap: 12px; }
 .tp-head h2 { margin: 0; font: 700 20px var(--font-heading); }
-.tp-head button { min-block-size: 44px; padding: 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-head button, .tp-head button.ghost, .tp-head button.link { flex: none; inline-size: auto; min-block-size: 44px; padding: 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-list { list-style: none; margin: 0; padding: 0; }
 .tp-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
 .tp-list li > button { flex: none; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
@@ -25,3 +25,6 @@
 .basket ul.tp-gave { flex: none; min-height: 0; overflow: visible; }
 .basket ul.tp-gave li { display: flex; font-size: 11px; }
 .tp-step .dk-staff h2, .tp-step .dk-note { display: none; }
+.tp-note { margin: 4px 0; color: var(--text-secondary); font: 13px var(--font-body); }
+.app > .tp-gave, .app > .tp-pay { padding-inline: 12px; }
+.tp-pay output { display: block; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); font: 700 18px var(--font-heading); }

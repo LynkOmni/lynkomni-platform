@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kyHd7WqECE4H7xBTEK7WqjlXUxB98kkavuO3eu1HvXU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3LZQQW1SoP15NG0uSSuv2xu6UBXyVOe1aQA9seqx+/c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -536,7 +536,7 @@ html { font-size: 100%; }
 .tp-step { display: flex; flex-direction: column; gap: 4px; inline-size: 100%; max-inline-size: 560px; margin-inline: auto; padding: 12px; box-sizing: border-box; }
 .tp-head { display: flex; align-items: center; gap: 12px; }
 .tp-head h2 { margin: 0; font: 700 20px var(--font-heading); }
-.tp-head button { min-block-size: 44px; padding: 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-head button, .tp-head button.ghost, .tp-head button.link { flex: none; inline-size: auto; min-block-size: 44px; padding: 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-list { list-style: none; margin: 0; padding: 0; }
 .tp-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
 .tp-list li > button { flex: none; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
@@ -552,6 +552,9 @@ html { font-size: 100%; }
 .basket ul.tp-gave { flex: none; min-height: 0; overflow: visible; }
 .basket ul.tp-gave li { display: flex; font-size: 11px; }
 .tp-step .dk-staff h2, .tp-step .dk-note { display: none; }
+.tp-note { margin: 4px 0; color: var(--text-secondary); font: 13px var(--font-body); }
+.app > .tp-gave, .app > .tp-pay { padding-inline: 12px; }
+.tp-pay output { display: block; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); font: 700 18px var(--font-heading); }
 
 /* Shared by every real-device emulator: page head, stage, control panel, event log, the five state chips. Colours are design tokens only. */
 * { box-sizing: border-box; }
@@ -10461,7 +10464,7 @@ class TillCart extends Cart {
     remove(productId) { this.setQty(productId, 0); }
     clear() { const s = this.sale(); if (s && s.state === "open")
         for (const l of [...s.lines])
-            this.till.less(s.id, l.id, l.qty, this.who()); this.id = ""; this.why = ""; this.pays = {}; }
+            this.till.less(s.id, l.id, l.qty, this.who()); this.id = ""; this.why = ""; }
     leave() { const s = this.sale(); if (s && s.state === "open") {
         s.lines = [];
     } this.id = ""; this.why = ""; }
@@ -10494,6 +10497,9 @@ class TillCart extends Cart {
             this.pays[p.payment_id] = `${s.id}/${r.id}`;
         return r.ok;
     }
+    voided(id) { const s = this.till.sale(id); if (s)
+        for (const l of s.lines)
+            s.back[l.id] = l.qty; }
     answered(paymentId, ok) { const [s = "", p = ""] = (this.pays[paymentId] ?? "").split("/"); if (p)
         this.till.answer(s, p, ok ? "confirmed" : "failed"); }
 }
@@ -10553,7 +10559,7 @@ class TillPart {
             return this.yesHtml(head("tp_second"));
         if (v === "more") {
             const has = !!C.sale()?.lines.length, held = C.till.held().length;
-            return `<div class="tp-step">${head("tp_more")}<div class="tp-menu">${has ? this.btn("hold", this.t("tp_hold")) + this.btn("open:cut", this.t("tp_discount")) + this.btn("open:code", this.t("tp_code")) : ""}${this.btn("open:held", `${this.t("tp_held")}${held ? ` (${held})` : ""}`)}${this.btn("open:back", this.t("tp_give_back"))}</div></div>`;
+            return `<div class="tp-step">${head("tp_more")}<div class="tp-menu">${has ? this.btn("hold", this.t("tp_hold")) + this.btn("open:cut", this.t("tp_discount")) + (this.h.letters?.() === false ? "" : this.btn("open:code", this.t("tp_code"))) : ""}${this.btn("open:held", `${this.t("tp_held")}${held ? ` (${held})` : ""}`)}${this.btn("open:back", this.t("tp_give_back"))}</div></div>`;
         }
         if (v === "check") {
             const age = C.age();
@@ -10561,7 +10567,7 @@ class TillPart {
         }
         if (v === "held") {
             const L = C.till.held();
-            return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.map((s) => `<li><span><strong>${tpEsc(this.h.money(C.till.total(s.id).total))}</strong> · ${tpEsc(this.h.clock(s.held_at * 1000))}<br><small>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(`fetch:${s.id}`, this.t("tp_go_on"), "ghost", "", this.h.clock(s.held_at * 1000))}</li>`).join("")}</ul>` : `<p class="note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`;
+            return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.map((s) => `<li><span><strong>${tpEsc(this.h.money(C.till.total(s.id).total))}</strong> · ${tpEsc(this.h.clock(s.held_at * 1000))}<br><small>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(`fetch:${s.id}`, this.t("tp_go_on"), "ghost", "", this.h.clock(s.held_at * 1000))}</li>`).join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`;
         }
         if (v === "code")
             return `<div class="tp-step">${head("tp_code")}${this.say()}<label class="tp-field"><span>${tpEsc(this.t("tp_code"))}</span><input id="tpCode" data-tp="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${tpEsc(this.typed)}" placeholder="SAVE10"></label><div class="tp-row">${this.btn("usecode", this.t("tp_use_code"), "primary")}</div></div>`;
@@ -10571,23 +10577,23 @@ class TillPart {
                 return "";
             const on = s.lines.some((l) => l.id === this.line) ? this.line : (this.line = s.lines[0].id), l = s.lines.find((x) => x.id === on), p = this.h.staff.find(this.h.who()), most = C.till.discountLimit((["manager", "owner"].includes(p?.role ?? "") ? p.role : "cashier"));
             return `<div class="tp-step">${head("tp_discount")}${this.say()}${s.lines.length > 1 ? this.chips("line", s.lines.map((x) => [x.id, this.h.name(x.sku)]), on) : `<p><strong>${tpEsc(this.h.name(l.sku))}</strong></p>`}${this.chips("bp", TP_CUTS.map((b) => [String(b), `${b / 100}%`]), String(this.bp))}<p class="tp-label">${tpEsc(this.t("tp_reason"))}</p>${this.chips("why", TP_WHYS.map((w) => [w, this.t(`tp_r_${w}`)]), this.why)}
-        ${this.bp > most ? `<p class="note">${tpEsc(this.t("tp_why_manager"))}</p>` : ""}<div class="tp-row">${this.btn("give", this.t("tp_give"), "primary", this.why ? "" : "tp_why_reason")}</div></div>`;
+        ${this.bp > most ? `<p class="tp-note">${tpEsc(this.t("tp_why_manager"))}</p>` : ""}<div class="tp-row">${this.btn("give", this.t("tp_give"), "primary", this.why ? "" : "tp_why_reason")}</div></div>`;
         }
         const s = this.sale ? C.till.sale(this.sale) : null;
         if (!s) {
             const L = C.till.sales.filter((x) => x.state === "done" && !x.practice).slice(-12).reverse();
-            return `<div class="tp-step">${head("tp_give_back")}${this.say()}${L.length ? `<ul class="tp-list">${L.map((x) => `<li><span><strong>${tpEsc(this.h.money(x.total.total))}</strong> · ${tpEsc(this.h.clock(x.day * 1000))}<br><small>${tpEsc(x.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(`sale:${x.id}`, this.t("tp_open"), "ghost", "", this.h.clock(x.day * 1000))}</li>`).join("")}</ul>` : `<p class="note">${tpEsc(this.t("tp_no_sales"))}</p>`}</div>`;
+            return `<div class="tp-step">${head("tp_give_back")}${this.say()}${L.length ? `<ul class="tp-list">${L.map((x) => `<li><span><strong>${tpEsc(this.h.money(x.total.total))}</strong> · ${tpEsc(this.h.clock(x.day * 1000))}<br><small>${tpEsc(x.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(`sale:${x.id}`, this.t("tp_open"), "ghost", "", this.h.clock(x.day * 1000))}</li>`).join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_no_sales"))}</p>`}</div>`;
         }
-        return `<div class="tp-step">${head("tp_give_back")}${this.say()}<p class="note">${tpEsc(this.t("tp_back_rule"))}</p><p class="tp-label">${tpEsc(this.t("tp_reason"))}</p>${this.chips("why", TP_BACKS.map((w) => [w, this.t(`tp_r_${w}`)]), this.why)}<ul class="tp-list">${s.lines.map((l) => { const left = l.qty - (s.back[l.id] ?? 0); return `<li><span>${tpEsc(this.h.name(l.sku))} × ${left / 1000}</span>${left > 0 ? this.btn(`take:${l.id}`, this.t("tp_take_back"), "ghost", this.why ? "" : "tp_why_reason", this.h.name(l.sku)) : `<span class="note">${tpEsc(this.t("tp_all_back"))}</span>`}</li>`; }).join("")}</ul></div>`;
+        return `<div class="tp-step">${head("tp_give_back")}${this.say()}<p class="tp-note">${tpEsc(this.t("tp_back_rule"))}</p><p class="tp-label">${tpEsc(this.t("tp_reason"))}</p>${this.chips("why", TP_BACKS.map((w) => [w, this.t(`tp_r_${w}`)]), this.why)}<ul class="tp-list">${s.lines.map((l) => { const left = l.qty - (s.back[l.id] ?? 0); return `<li><span>${tpEsc(this.h.name(l.sku))} × ${left / 1000}</span>${left > 0 ? this.btn(`take:${l.id}`, this.t("tp_take_back"), "ghost", this.why ? "" : "tp_why_reason", this.h.name(l.sku)) : `<span class="tp-note">${tpEsc(this.t("tp_all_back"))}</span>`}</li>`; }).join("")}</ul></div>`;
     }
     payHtml() {
         const C = this.cart, s = C.sale(), had = s?.pays.filter((p) => p.state !== "failed") ?? [], due = C.due(), d = this.h.decimals(), plain = d ? (due / 10 ** d).toFixed(d) : String(due);
         if (!s || due <= 0)
             return "";
-        return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(`method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" placeholder="${tpEsc(plain)}"></label></div>`;
+        return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(`method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" placeholder="${tpEsc(plain)}"></label></div>`}`;
     }
     takes() {
-        const due = this.cart.due(), x = this.h.digits(this.part.trim()).replace(",", "."), d = this.h.decimals();
+        const due = this.cart.due(), x = this.h.digits(this.part.trim()).replace(",", "."), d = this.h.keys ? 0 : this.h.decimals();
         if (!x)
             return due;
         const m = /^(\d{1,12})(?:\.(\d+))?$/.exec(x);
@@ -10596,12 +10602,20 @@ class TillPart {
         const n = Number(m[1]) * 10 ** d + Number((m[2] ?? "").padEnd(d, "0") || "0");
         return n <= 0 ? this.no("tl_why_amount") : n > due ? this.no("tl_why_over") : n;
     }
+    key(k, paying = false) { if (this.view === "yes" && this.boss) {
+        for (const c of k === "clear" ? ["clear"] : k)
+            if (this.view === "yes")
+                this.pinKey(c);
+        return true;
+    } if (!paying || this.view)
+        return false; this.note = null; this.part = k === "clear" ? this.part.slice(0, -1) : (this.part + k).replace(/^0+/, "").slice(0, 9); return true; }
+    back() { return !!this.view && this.act(this.view === "yes" ? "tp:no" : "tp:close"); }
     no(why) { this.note = { ok: false, text: this.whyText(why) }; return 0; }
     took() { this.part = ""; this.note = null; }
     yesHtml(head) {
         const S = this.h.staff;
         if (!this.boss)
-            return `<div class="tp-step">${head}<p class="note">${tpEsc(this.t("tp_why_manager"))}</p>${staffPicker(S.staff.filter((x) => (x.role === "manager" || x.role === "owner") && x.person !== this.h.who()), this.t, this.h.icon)}</div>`;
+            return `<div class="tp-step">${head}<p class="tp-note">${tpEsc(this.t("tp_why_manager"))}</p>${staffPicker(S.staff.filter((x) => (x.role === "manager" || x.role === "owner") && x.person !== this.h.who()), this.t, this.h.icon)}</div>`;
         const m = S.find(this.boss), wait = Math.max(0, Math.ceil(((S.waitUntil.get(this.boss) ?? 0) - this.h.now() * 1000) / 1000));
         return `<div class="tp-step">${head}<div data-fit-pin>${pinPad({ entered: this.pin.length, length: S.lengthOf(this.boss), wrong: S.wrong.get(this.boss) ?? 0, waitLeft: wait, pictures: false, sound: false, title: this.t("dk_pin_for", { name: m?.name ?? "" }) }, this.t, this.h.icon)}</div></div>`;
     }
@@ -11691,7 +11705,10 @@ function startTrail() {
     wireSystemBack($("#screen"), () => goBack());
 }
 function goBack() { if (!S.unlocked || S.view === "waiting")
-    return; TRAIL?.back(); }
+    return; if (PART.back()) {
+    draw();
+    return;
+} TRAIL?.back(); }
 const named = (p) => ({ ...p, name: t(p.name) });
 const money = (n) => C.money(n);
 const toast = (m) => { S.flash = m; draw(); window.setTimeout(() => { S.flash = ""; draw(); }, 1500); };

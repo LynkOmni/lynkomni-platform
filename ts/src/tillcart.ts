@@ -31,7 +31,7 @@ export class TillCart extends Cart {
   }
   override remove(productId: string): void { this.setQty(productId, 0); }
   /** A new sale. A basket nobody paid is taken off and stays in the log. */
-  override clear(): void { const s = this.sale(); if (s && s.state === "open") for (const l of [...s.lines]) this.till.less(s.id, l.id, l.qty, this.who()); this.id = ""; this.why = ""; this.pays = {}; }
+  override clear(): void { const s = this.sale(); if (s && s.state === "open") for (const l of [...s.lines]) this.till.less(s.id, l.id, l.qty, this.who()); this.id = ""; this.why = ""; }
   /** The basket went on elsewhere (to the kitchen, to another table): it leaves the till, and nobody took anything off. */
   leave(): void { const s = this.sale(); if (s && s.state === "open") { s.lines = []; } this.id = ""; this.why = ""; }
   worked(): TpTotal | null { const s = this.sale(); return s?.lines.length ? this.till.total(s.id) : null; }
@@ -56,6 +56,8 @@ export class TillCart extends Cart {
     const s = this.sale(); if (!s) return false; const way: Record<PaymentMethod, string> = { cash: "cash", mobile_money: "mobile_money", bank_transfer: "bank_transfer", card: "card", credit: "wallet", other: "wallet" };
     const r = this.till.pay(s.id, way[p.method], p.amount, given === undefined ? {} : { given }); this.why = r.why ?? ""; if (r.ok) this.pays[p.payment_id] = `${s.id}/${r.id}`; return r.ok;
   }
+  /** A whole sale was voided: nothing of it can come back a second time. */
+  voided(id: string): void { const s = this.till.sale(id); if (s) for (const l of s.lines) s.back[l.id] = l.qty; }
   /** Only the provider's answer confirms or fails it. */
   answered(paymentId: string, ok: boolean): void { const [s = "", p = ""] = (this.pays[paymentId] ?? "").split("/"); if (p) this.till.answer(s, p, ok ? "confirmed" : "failed"); }
 }
