@@ -65,7 +65,7 @@ class Site(unittest.TestCase):
         pen.says = None; self.assertEqual([ask("rye"), ask("rye")], ["accepted", "already_done"]); self.assertEqual([(f["after"], f["by"], f["state"]) for f in self.s.fixes("m", S)], [("Dark rye bread baked in Kigali", "LynkAssist", "draft")])
         for n, (path, i) in enumerate((("rye", "title_short"), ("tea", "title_short"), ("tea", "slow"), ("gone", "title_short"))): self.q.db.execute("insert into qy_found(owner, site, page, id, about, level, state, place) values('m',?,?,?,'{}','low','open',?)", (S, F + path, i, n))
         self.assertEqual([self.s.propose("m", T), self.s.propose("m", T + 7 * Q.DAY)], [1, 0]); self.go("fix_move", page=F + "tea", check="title", to="refused", reason="No"); self.assertEqual([self.s.propose("m", T + 8 * Q.DAY), self.s.propose("m", T + 100 * Q.DAY)], [0, 1], "a refused one is left alone for 90 days")
-        r = self.q.draft_rows("m"); self.assertEqual((r[0]["id"], r[0]["kind"], r[0]["page"], r[0]["to"]), ("page 1", "title", F + "rye", "Dark rye bread baked in Kigali"))
+        r = self.q.draft_rows("m"); self.assertEqual((r[0]["id"], r[0]["kind"], r[0]["page"], r[0]["becomes"]), ("page 1", "title", F + "rye", "Dark rye bread baked in Kigali"))
 
     def test_old_addresses_are_watched_and_told_once(self):
         a = lambda **x: got(F + "new", **x); self.assertEqual([look("o", F + "new", y) for y in (a(hops=(301,)), a(hops=(302,)), a(hops=(301, 301)), a(), got(F, hops=(301,)), a(status=404, hops=(301,)), a(loop=True, status=301), None)], ["right", "for_now", "long_way", "still_there", "elsewhere", "broken", "broken", "closed"])

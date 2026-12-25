@@ -165,7 +165,7 @@ class QuerySite:
 
     def fixes(s, owner, site): return [dict(zip(("page", "check", "before", "after", "state", "by", "approved_by", "live_at", "reason"), r)) for r in s.db.execute("select page, part, was, now, state, by_who, approved_by, live_at, reason from qy_fix where owner=? and site=? order by id", (owner, site))]
 
-    def fix_rows(s, owner): return [{"id": f"page {i}", "kind": k, "state": st, "made_at": t, "page": p, "from": a or None, "to": b} for i, k, st, t, p, a, b in s.db.execute("select id, part, state, made, page, was, now from qy_fix where owner=? order by id", (owner,))]
+    def fix_rows(s, owner): return [{"id": f"page {i}", "kind": k, "state": st, "made_at": t, "page": p, "was": a or None, "becomes": b} for i, k, st, t, p, a, b in s.db.execute("select id, part, state, made, page, was, now from qy_fix where owner=? order by id", (owner,))]
 
     def shown(s, key):
         """What the website's own script puts on its pages: only words a person approved and put live, the newest for each part (42)."""

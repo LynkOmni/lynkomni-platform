@@ -505,7 +505,7 @@ class QueryCloud:
         return out
 
     def draft_rows(s, owner):
-        return [{"id": str(i), "kind": k, "state": st, "made_at": t, "page": None, "from": json.loads(a).get("from"), "to": json.loads(a).get("to")} for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? order by id", (owner,))] + s.site.fix_rows(owner)
+        return [{"id": str(i), "kind": k, "state": st, "made_at": t, "page": None, "was": json.loads(a).get("from"), "becomes": json.loads(a).get("to")} for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? order by id", (owner,))] + s.site.fix_rows(owner)
 
     def forget(s, owner):
         """Everything of a business that leaves, in every table that has an owner."""

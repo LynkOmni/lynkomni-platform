@@ -7,7 +7,7 @@ import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qyWorld } from "../src/queryload.js";
 import type { QyScreen } from "../src/queryload.js";
 
-const read = (p: string): unknown => JSON.parse(readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8")), W = read("web/query/strings.en.json") as Record<string, string>, C = read("web/querychecks/strings.en.json") as Record<string, string>;
+const read = (p: string): unknown => JSON.parse(readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")), W = read("web/query/strings.en.json") as Record<string, string>, C = read("web/querychecks/strings.en.json") as Record<string, string>;
 const V = read("contract/vectors/query-screen.v1.json") as { now: number; cases: Record<"owner" | "client" | "new", QyScreen> };
 const make = (k: keyof typeof V.cases) => { const w = qyWorld(structuredClone(V.cases[k]), () => V.now), v = new QueryView({ t: (x, y = {}) => { const s = W[x] ?? C[x]; assert.ok(s !== undefined, x); return s.replace(/\{(\w+)\}/g, (_, n: string) => String(y[n])); }, num: String, money: (n) => `$${n}`, day: (d) => d }, w); v.who = V.cases[k].kept.who; return { v, w }; };
 

@@ -74,6 +74,8 @@ export function qvNamed(html: string): string {
 // The parts as the device names them, then as the cloud does (services/query_keep.py KINDS)
 const QV_PARTS: Record<string, string> = { website: "qy_sites", person: "qy_people", google: "qy_p_ranks", goal: "qy_goals", fact: "qy_fc", answer_noted: "qy_an", answer_corrected: "qy_wrong", links: "qy_lk", questions: "qy_ai_q", rival: "qy_rv", rival_words: "qy_gp", club: "qy_rv_club", no_letter: "qy_lt", limit: "qy_lm", ad_result: "qy_lr", report: "qy_p_report", log: "qy_lg", mark: "qy_nt", announce: "qy_sl", history: "qy_ht", ai: "qy_ai", law: "qy_old", advert: "qy_forecast", task: "qy_three", figures: "qy_searches", moved: "qy_mw", listing: "qy_lb", website_asked: "qy_sh_prove", prove: "qy_sh_prove", harm: "qy_hm", meaning: "qy_mc", site_out: "qy_sites", site_gone: "qy_sites", counter: "qy_sh_count",
   site: "qy_sites", follow: "qy_follow", unfollow: "qy_follow", client: "qy_clients", answer: "qy_an", corrected: "qy_wrong", question: "qy_ai_q", name: "qy_ai_rivals", watch: "qy_rv_changed", hand: "qy_hp", tag: "qy_lo", tone: "qy_an", sheet: "qy_p_report", fix: "qy_fixes", fix_move: "qy_fixes", fix_ask: "qy_fixes" };
+/** The product names stand in one place: no screen text carries them while the lawyer's clearance is open (ledger items lynkquery_name_clearance and lynkads_name_clearance). */
+const QV_NAMES: Record<string, string | number> = { me: "LynkQuery", ads: "LynkAds" };
 const qvApart = (x: string): string => `\u2066${x}\u2069`;
 /** Reasons the cloud gives that have words of their own; any other says to try again. */
 const QY_WHYS = new Set(["not_allowed", "plan_limit", "not_found", "not_yours", "prove_first", "wrong_state", "same_person", "too_long", "too_many", "bad_address", "engine", "newer_kept", "needs_reason", "not_clear", "no_consent"]);
@@ -111,9 +113,9 @@ export class QueryView {
   constructor(c: QyCtx, private w: QsWorld) {
     this.f["budget"] = c.num(320); this.f["sales"] = c.num(3);
     const own = (s: string): string => s.replace(/(?<![\w<.,])\d{1,3}(?:,\d{3})+(?!\w)|(?<![\w<.,])\d+(?!\w)/g, (x) => c.num(Number(x.replace(/,/g, ""))));
-    this.c = { ...c, money: (n) => qvApart(c.money(n)), t: (k, v) => {
-      const names = Object.keys(v ?? {}), whole = c.t(k, Object.fromEntries(names.map((x) => [x, `{${x}}`]))), said = k.startsWith("qy_") ? own(whole) : whole;
-      return names.reduce((s, x) => s.split(`{${x}}`).join(typeof v![x] === "number" ? c.num(v![x] as number) : String(v![x])), said);
+    this.c = { ...c, money: (n) => qvApart(c.money(n)), t: (k, given) => {
+      const v = { ...QV_NAMES, ...given }; const names = Object.keys(v), whole = c.t(k, Object.fromEntries(names.map((x) => [x, `{${x}}`]))), said = k.startsWith("qy_") ? own(whole) : whole;
+      return names.reduce((s, x) => s.split(`{${x}}`).join(typeof v[x] === "number" ? c.num(v[x] as number) : String(v[x])), said);
     } };
   }
   /** This page's results as one document, from the very figures on the screen and in the reader's language; null when the page holds no result. */
@@ -141,7 +143,7 @@ export class QueryView {
     if (this.page === "setup") { S.push({ heading: t("qy_sites"), lines: q.mySites(this.who) }, { heading: t("qy_follow"), lines: q.followed(w.site) }); }
     if (this.page === "approve") add(t("qy_fixes"), ["page", "do", "state"], [...q.fixes.values()].map((x) => [x.page, `${t(`qy_f_${x.check}`)}: ${x.check === "search" ? t("qy_f_search") : x.after}`, x.reason ? `${t(`qy_st_${x.state}`)}: ${x.reason}` : t(`qy_st_${x.state}`)]));
     if (this.page === "report") S.push(...this.reportSections(dir === "rtl"));
-    const who = this.page === "report" ? (this.f["rpfor"] ?? "").trim() : "", title = `${who || "LynkQuery"}: ${t(`qy_p_${this.page}`)}`;
+    const who = this.page === "report" ? (this.f["rpfor"] ?? "").trim() : "", title = `${who || String(QV_NAMES["me"])}: ${t(`qy_p_${this.page}`)}`;
     return S.length ? { title, about: [w.site, this.c.day(w.today), ...(this.page === "report" && (this.f["rpnote"] ?? "").trim() ? [this.f["rpnote"]!.trim()] : [])], sections: S, lang, dir, file: `lynkquery-${w.site}-${this.page}` } : null;
   }
   /** Print, PDF, Word, Excel or CSV: "out:pdf" and the like. True when it was one of these. */
@@ -367,7 +369,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
   private whatChanged(x: { at: number; who: string; what: string; about: string }): { name: string; text: string } {
     const t = this.c.t, day = this.c.day(new Date(x.at * 1000).toISOString().slice(0, 10)), out = (x.what === "unfollow" || /_(removed|ended|left|off|out|gone)$/.test(x.what)), f = this.w.live.fixes.get(x.about), k = x.what.replace(/_(removed|ended|connected|left|joined|off|on|out|set|added|proven|made|kept|draft|page|key)$/, "");
     const part = f ? `${t(`qy_f_${f.check}`)} ${qvApart(qvPath(f.page))}` : QV_PARTS[k] ? t(QV_PARTS[k]!) : "", done = f ? t(`qy_st_${f.state === "draft" ? "draft" : ({ fix_approved: "approved", fix_refused: "refused", fix_live: "live", fix_undone: "undone" } as Record<string, string>)[x.what] ?? "draft"}`) : t(out ? "qy_wh_removed" : "qy_wh_added");
-    return { name: x.who || "LynkQuery", text: [part, done, ...(f || !x.about || x.about === this.w.site || /^[a-z]\d[0-9a-z]*$|^\d+$/.test(x.about) ? [] : [/^\d{4}-\d{2}-\d{2}$/.test(x.about) ? this.c.day(x.about) : qvApart(x.about)]), day].filter(Boolean).join(" · ") };
+    return { name: x.who || String(QV_NAMES["me"]), text: [part, done, ...(f || !x.about || x.about === this.w.site || /^[a-z]\d[0-9a-z]*$|^\d+$/.test(x.about) ? [] : [/^\d{4}-\d{2}-\d{2}$/.test(x.about) ? this.c.day(x.about) : qvApart(x.about)]), day].filter(Boolean).join(" · ") };
   }
   private whoCard(): string {
     const t = this.c.t, q = this.w.live; if (!["owner", "manager"].includes(q.role(this.who) ?? "")) return ""; const l = q.log.filter((x) => x.what !== "refused").slice(-30).reverse(); if (!l.length) return "";

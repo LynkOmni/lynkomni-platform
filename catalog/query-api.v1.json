@@ -70,8 +70,8 @@
     "state": "text",
     "made_at": "time",
     "page": "text?",
-    "from": "text?",
-    "to": "text?"
+    "was": "text?",
+    "becomes": "text?"
    },
    "query:words.read": {
     "id": "text",

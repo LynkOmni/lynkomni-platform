@@ -11,7 +11,7 @@ import type { QyDoors } from "../src/querylive.js";
 import { QueryView } from "../src/queryview.js";
 import type { QsWorld } from "../src/querysample.js";
 
-export const ROOT = new URL("../../../", import.meta.url), read = (p: string): unknown => JSON.parse(readFileSync(new URL(p, ROOT), "utf8")), W = read("web/query/strings.en.json") as Record<string, string>, C = read("web/querychecks/strings.en.json") as Record<string, string>;
+export const ROOT = new URL("../../../", import.meta.url), read = (p: string): unknown => JSON.parse(readFileSync(new URL(p, ROOT), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")), W = read("web/query/strings.en.json") as Record<string, string>, C = read("web/querychecks/strings.en.json") as Record<string, string>;
 const cloud = spawn("python3", ["-W", "ignore", fileURLToPath(new URL("tests/query_door_lines.py", ROOT))], { stdio: ["pipe", "pipe", "inherit"] }), lines = createInterface({ input: cloud.stdout })[Symbol.asyncIterator]();
 after(() => cloud.kill());
 let T = 1798156800; export const clock = (): number => T; export const say = async (x: unknown): Promise<unknown> => { cloud.stdin.write(`${JSON.stringify(x)}\n`); return JSON.parse((await lines.next()).value as string); };

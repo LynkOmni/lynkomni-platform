@@ -89,11 +89,11 @@ class Answers(QueryBase):
         q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY)); one = lambda s: self.ok(f"query:{s}.read")["records"]
         self.assertEqual([(r["page"], r["visits"], r["shown_within_ms"], r["answered_within_ms"]) for r in one("speed")], [("", 20, 2500, None), ("/", 20, 2500, None)])
         self.assertEqual([one("moves")[0][k] for k in ("old", "state", "looked_on")], [F + "old", None, None]); self.assertEqual([one("listings")[0][k] for k in ("address", "missing")], ["https://map.example/b", []])
-        self.assertEqual([one("rivals")[0][k] for k in ("rival", "among_most_visited", "visits_low")], ["good.example", None, None]); self.assertEqual([one("reports")[0][k] for k in ("name", "parts", "monthly")], ["Hill", ["visits"], True]); self.assertEqual([one("fixes")[0][k] for k in ("kind", "page", "to")], ["title", F, "Bread in Kigali"])
+        self.assertEqual([one("rivals")[0][k] for k in ("rival", "among_most_visited", "visits_low")], ["good.example", None, None]); self.assertEqual([one("reports")[0][k] for k in ("name", "parts", "monthly")], ["Hill", ["visits"], True]); self.assertEqual([one("fixes")[0][k] for k in ("kind", "page", "becomes")], ["title", F, "Bread in Kigali"])
 
     def test_a_fix_is_shown_and_never_approved_by_an_app(self):
         self.add(); i = self.p.query.draft("m1", "redirect", {"from": "/old", "to": "/rye"}, T)
-        self.assertEqual(self.ok("query:fixes.read")["records"], [{"id": str(i), "kind": "redirect", "state": "draft", "made_at": T, "page": None, "from": "/old", "to": "/rye"}])
+        self.assertEqual(self.ok("query:fixes.read")["records"], [{"id": str(i), "kind": "redirect", "state": "draft", "made_at": T, "page": None, "was": "/old", "becomes": "/rye"}])
         self.assertFalse([s for s in QA.MINE["row"]["scopes"] if s.startswith("fixes") and D.is_write(s)])
         for how in ("POST", "PATCH", "DELETE"):
             self.assertGreaterEqual(self.ask("query:fixes.read", how, f"/{i}", {"state": "approved"})[0], 400, how)
