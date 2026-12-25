@@ -72,6 +72,8 @@
 .acl-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; min-block-size: 64px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-secondary); font: 13px var(--font-body); cursor: pointer; }
 .acl-card strong { font: 700 18px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
 .acl-card:hover { border-color: var(--border-strong); }
+div.acl-card { cursor: default; }
+div.acl-card:hover { border-color: var(--border-subtle); }
 .acl-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: end; }
 .acl-form .of-field { max-inline-size: none; }
 .acl-form > :not(.of-field) { grid-column: 1 / -1; }   /* notes, tables, lists and the paste box take the whole width; only single fields sit side by side */

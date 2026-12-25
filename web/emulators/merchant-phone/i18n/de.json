@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
+ "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -356,6 +356,7 @@
   "it_survey": "Umfragen",
   "it_taxes": "Steuern",
   "it_team": "Team",
+  "it_till_office": "Kassen und Preise",
   "it_time_clock": "Zeiterfassung",
   "it_timeline": "Zeitachse",
   "it_unusual": "Auffällig",

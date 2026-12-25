@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { ivMoney } from "../src/invview.js";
 import { TL_PAGES, TillView } from "../src/tillview.js";
 const W: Record<string, string> = JSON.parse(readFileSync(new URL("../../../web/office/strings.en.json", import.meta.url), "utf8")), F: Record<string, string> = JSON.parse(readFileSync(new URL("../../../web/fields/strings.en.json", import.meta.url), "utf8"));
 const t = (k: string, v: Record<string, string | number> = {}): string => (W[k] ?? F[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
@@ -12,7 +13,7 @@ test("an empty shop says what to do first, and the sample is labelled on every p
   for (const cur of ["EUR", "RWF"]) { const v = view(cur); for (const p of TL_PAGES) { const h = v.draw(p); clean(h, p); assert.ok(!h.includes(W["tl_sample_on"]!)); } v.act("of:tl:sample"); for (const p of TL_PAGES) { const h = v.draw(p); clean(h, p); assert.ok(h.includes(W["tl_sample_on"]!), p); } }
   const v = view(); v.act("of:tl:sample"); const d = v.O.day();                                   // breads 3 for 6.00 and one 2.50, two milks 2.40; oil 6.00; two wines 18.00 and a bread 2.50; two juices 6.00
   assert.equal(d.total, 1090 + 600 + 2050 + 600); assert.equal(d.off, 150); assert.equal(d.back, 120); assert.equal(d.sales, 4);
-  const h = v.draw("tl_day"); assert.ok(h.includes("€43.40")); assert.ok(h.includes("-€6.00"), "the second drawer is short by its cash sale");
+  const h = v.draw("tl_day"); assert.ok(h.includes("€43.40")); assert.ok(h.includes("-€0.50"), "the second drawer is fifty cents short");
 });
 test("items are typed in a table: a good row is kept, a wrong one keeps its reason, and only the owner or a manager may", () => {
   const v = view(), g = (r: number, k: string, x: string): boolean => v.input(`of:tl:grid:it:${r}:${k}`, x); v.draw("tl_items"); g(0, "sku", "TEA"); g(0, "name", "Tea"); g(0, "price", "2.40"); g(1, "sku", "CAKE"); g(1, "name", "Cake"); g(1, "price", "x");
@@ -36,3 +37,4 @@ test("rules only get stricter, a stopped item shows its receipts, and tips are s
   v.act("of:tl:seen:MILK"); assert.match(v.draw("tl_rules"), /T1-/); v.input("of:tl:who", "u-jean"); v.act("of:tl:free:MILK"); assert.ok(v.O.stops["MILK"], "who stopped it does not free it"); v.input("of:tl:who", "u-owner"); v.act("of:tl:free:MILK"); assert.equal(v.O.stops["MILK"], undefined);
   v.draw("tl_tables"); for (const [i, [n, m]] of [["Ana", "480"], ["Ben", "240"], ["Eve", "240"]].entries()) { v.act("of:tl:grid:ti:add"); v.input(`of:tl:grid:ti:${i}:name`, n!); v.input(`of:tl:grid:ti:${i}:minutes`, m!); } f("tip", "100.01"); v.act("of:tl:tips"); const h = v.draw("tl_tables"); assert.ok(h.includes("€50.01") && h.includes("€25.00")); clean(h, "tips");
 });
+test("less than one whole unit below nothing shows one minus sign", () => { assert.equal(ivMoney(-50, "USD"), "-0.50 USD"); assert.equal(ivMoney(-150, "USD"), "-1.50 USD"); assert.equal(ivMoney(0, "USD"), "0.00 USD"); });

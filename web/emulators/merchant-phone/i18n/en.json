@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
+ "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
  "texts": {
   "account": "Account",
   "active": "Active",
@@ -356,6 +356,7 @@
   "it_survey": "Surveys",
   "it_taxes": "Taxes",
   "it_team": "Team",
+  "it_till_office": "Tills and prices",
   "it_time_clock": "Time clock",
   "it_timeline": "Timeline",
   "it_unusual": "Unusual",

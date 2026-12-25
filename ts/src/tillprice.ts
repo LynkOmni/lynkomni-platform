@@ -2,7 +2,7 @@
  *  scale, offers (three for a price, buy three pay two, a part off, two things together, spend and save) with the best mix for the customer, a
  *  hand discount, deposits on bottles, tax inside or on top, and cash rounded to the coins there are. Pure and offline: the same file runs
  *  on every till, in the cloud and in the tests. Whole minor units, whole thousandths, whole basis points. */
-import { TILL } from "./till.generated.js";
+import { TILL_RULES } from "./till.generated.js";
 
 /** top/bottom to the nearest whole number, half up; exact at any size. */
 export const tpHalf = (a: number, b: number, bottom: number): number => Number((2n * BigInt(a) * BigInt(b) + BigInt(bottom)) / (2n * BigInt(bottom)));
@@ -33,13 +33,13 @@ export function tpLabel(code: string, L: TpLabel): { item: string; price?: numbe
 
 export interface TpLine { id: string; sku: string; qty: number; unit: number; extra: number; group: string; tax: string; deposit: number; hand_bp: number; no_offers: boolean }
 /** An offer. days: 1 Monday to 7 Sunday; from_min and to_min: minutes of the day, for a happy hour. */
-export interface TpOffer { id: string; kind: (typeof TILL.offers.kinds)[number]; from: number; to: number; skus?: readonly string[]; groups?: readonly string[]; n?: number; pay?: number; price?: number; bp?: number; off?: number; least?: number; with?: readonly string[]; days?: readonly number[]; from_min?: number; to_min?: number; customers?: string; code?: string; most?: number }
+export interface TpOffer { id: string; kind: (typeof TILL_RULES.offers.kinds)[number]; from: number; to: number; skus?: readonly string[]; groups?: readonly string[]; n?: number; pay?: number; price?: number; bp?: number; off?: number; least?: number; with?: readonly string[]; days?: readonly number[]; from_min?: number; to_min?: number; customers?: string; code?: string; most?: number }
 export interface TpAsk { at: number; day: number; minute: number; customers?: string | undefined; codes?: readonly string[]; used?: Readonly<Record<string, number>> }
 export const tpOpen = (o: TpOffer, a: TpAsk): boolean => a.at >= o.from && a.at < o.to && (!o.days || o.days.includes(a.day)) && (o.from_min === undefined || (a.minute >= o.from_min && a.minute < o.to_min!)) && (!o.customers || o.customers === a.customers) && (!o.code || (a.codes ?? []).includes(o.code)) && (o.most === undefined || (a.used?.[o.id] ?? 0) < o.most);
 
 interface Unit { line: number; price: number }
 /** One offer on what is still free. Whole units only for "n" offers; weighed goods take part in a part off. */
-function one(o: TpOffer, L: readonly TpLine[], free: number[], off: number[], hits: Record<string, number>, times = Infinity): number {
+function tpOne(o: TpOffer, L: readonly TpLine[], free: number[], off: number[], hits: Record<string, number>, times = Infinity): number {
   let done = 0;
   const inn = (l: TpLine): boolean => !l.no_offers && !l.hand_bp && ((!o.skus && !o.groups) || !!o.skus?.includes(l.sku) || !!o.groups?.includes(l.group)), gain = (i: number, amount: number): void => { off[i]! += amount; hits[o.id] = (hits[o.id] ?? 0) + amount; };
   if (o.kind === "percent" || o.kind === "amount") { L.forEach((l, i) => { if (!inn(l) || !free[i]) return; const whole = tpHalf(free[i]!, l.unit, 1000), cut = o.kind === "percent" ? tpHalf(whole, o.bp!, 10_000) : Math.min(whole, tpHalf(free[i]!, o.off!, 1000)); if (cut > 0) { gain(i, cut); free[i] = 0; } }); return 0; }
@@ -64,12 +64,12 @@ export function tpTotal(lines: readonly TpLine[], offers: readonly TpOffer[], as
   const goods = lines.map((l) => tpHalf(l.qty, l.unit, 1000) + tpHalf(l.qty, l.extra, 1000)), open = offers.filter((o) => tpOpen(o, ask)), items = open.filter((o) => o.kind !== "spend");
   let best = { off: lines.map(() => 0), hits: {} as Record<string, number>, sum: 0, order: [] as readonly TpOffer[], caps: {} as Record<string, number>, did: {} as Record<string, number> };
   const run = (order: readonly TpOffer[], caps: Record<string, number> = {}): boolean => {
-    const free = lines.map((l) => l.qty), off = lines.map(() => 0), hits: Record<string, number> = {}, did: Record<string, number> = {}; for (const o of order) did[o.id] = one(o, lines, free, off, hits, caps[o.id]);
+    const free = lines.map((l) => l.qty), off = lines.map(() => 0), hits: Record<string, number> = {}, did: Record<string, number> = {}; for (const o of order) did[o.id] = tpOne(o, lines, free, off, hits, caps[o.id]);
     const sum = off.reduce((a, b) => a + b, 0); if (sum <= best.sum) return false; best = { off, hits, sum, order, caps, did }; return true; };
   // only offers that touch this basket are tried, in every order while they are few; many: the best saving first
-  const alone = items.map((o) => { const free = lines.map((l) => l.qty), off = lines.map(() => 0); one(o, lines, free, off, {}); return { o, sum: off.reduce((a, b) => a + b, 0) }; }).filter((x) => x.sum > 0).sort((a, b) => b.sum - a.sum || (a.o.id < b.o.id ? -1 : 1)).map((x) => x.o);
+  const alone = items.map((o) => { const free = lines.map((l) => l.qty), off = lines.map(() => 0); tpOne(o, lines, free, off, {}); return { o, sum: off.reduce((a, b) => a + b, 0) }; }).filter((x) => x.sum > 0).sort((a, b) => b.sum - a.sum || (a.o.id < b.o.id ? -1 : 1)).map((x) => x.o);
   const walk = (left: TpOffer[], done: TpOffer[]): void => { if (!left.length) { run(done); return; } left.forEach((o, i) => walk([...left.slice(0, i), ...left.slice(i + 1)], [...done, o])); };
-  if (alone.length <= TILL.offers.tries_most) walk(alone, []); else { run(alone); alone.forEach((o) => run([o, ...alone.filter((x) => x !== o)])); }
+  if (alone.length <= TILL_RULES.offers.tries_most) walk(alone, []); else { run(alone); alone.forEach((o) => run([o, ...alone.filter((x) => x !== o)])); }
   // an offer in groups may be better used fewer times, when another one saves more on what is left
   for (let more = true; more;) { more = false; for (const o of best.order) { const n = best.did[o.id] ?? 0; if (n > 0 && run(best.order, { ...best.caps, [o.id]: n - 1 })) { more = true; break; } } }
   const hand = lines.map((l, i) => tpHalf(goods[i]!, l.hand_bp, 10_000)), after = goods.map((g, i) => g - best.off[i]! - hand[i]!), sum = after.reduce((a, b) => a + b, 0);
