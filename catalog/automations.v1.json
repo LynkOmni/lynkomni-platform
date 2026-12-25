@@ -1344,6 +1344,23 @@
    "implemented_by": "services/booking_automations.py _disrupted"
   },
   {
+   "id": "layout-clean-up",
+   "area": "Bookings",
+   "build_section": 8,
+   "family": "customer",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "A saved layout nobody used is told 7 days and 1 day before it goes, moved to Deleted Layouts for 30 days, and only then removed; what is still needed is never touched",
+   "level": "auto",
+   "assist": "none",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/saved_layouts.py tick"
+  },
+  {
    "id": "bill-due-reminder",
    "area": "Essentials",
    "build_section": 9,

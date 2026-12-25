@@ -2999,6 +2999,26 @@
    "note": "The hall, airline or bus company changed its layout and a place the person bought is no longer there: they choose another free place or their money back (services/layouts.py)"
   },
   {
+   "id": "layout_deletes_soon",
+   "area": "bookings",
+   "trigger": "a saved layout goes in 7 days or in 1 day",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkLayout (LL): a saved layout nobody used goes soon. The person opens it, keeps it free of charge, downloads it or switches No Deletion on (services/saved_layouts.py)"
+  },
+  {
    "id": "leave_request_waiting",
    "area": "work",
    "trigger": "LeaveRequested",

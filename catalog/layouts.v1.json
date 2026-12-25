@@ -832,6 +832,22 @@
   "lynkkiosk": [],
   "lynkdscreen": []
  },
+ "saving": {
+  "$comment": "LL (owner, 26 December 2026, 00:23 to 00:49; project doc lynkomni-lynkbooking-plan-maker, Saving layouts). As many layouts as anybody wants on every LynkBooking tier; one that is not used is deleted after its tier's period, told 7 days and 1 day before, and can be put back for 30 days. No Deletion is one switch for all layouts of the organisation, priced a month; a year costs what billing YEARLY_MONTHS says. The four prices move to services/billing.py with their pin through Lynk Build M. core/saved_layouts.py and ts/src/plansaved.ts.",
+  "keep": {
+   "free": { "days": 30 },
+   "plus": { "months": 6 },
+   "pro": { "months": 12 },
+   "max": { "months": 24 }
+  },
+  "no_deletion_cents": { "free": 400, "plus": 300, "pro": 200, "max": 100 },
+  "year_months": 10,
+  "tell_days": [7, 1],
+  "restore_days": 30,
+  "grace_days": 7,
+  "booked_free_months": 12,
+  "needed": ["sale", "coming", "present", "organiser", "booked", "offline"]
+ },
  "in_use": {
   "$comment": "ts/src/layoutlive.ts. A layout of something that was built with its seats is locked as soon as it is used; changing it needs an owner or a manager and a reason. What an organiser may change in a hired hall is what its owner allows. One hall has many layouts, each for its own hours, with time to set up in between.",
   "built": [

@@ -6,6 +6,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import layouts as LY  # noqa: E402
+from core import saved_layouts as SV  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "layouts.v1.json")
 NOW = 1767225600                                                     # 1 January 2026
@@ -49,9 +50,20 @@ def merges():
     return [{"base": b, "mine": m, "theirs": t, "keep": k, "out": LY.merge(b, m, t, k)} for b, m, t, k in l]
 
 
+def saving():
+    """Every rule of a saved layout: each tier, the end of a month, still needed, told in time and late, No Deletion on and stopped, a lower tier, deleted and put back."""
+    D, t = 86400, 1769817600                                         # 31 January 2026
+    org = lambda tier="free", **x: {"tier": tier, **x}; it = lambda last=t, **x: {"last": last, **x}
+    l = [(it(), org(k), t) for k in SV.TIERS] + [(it(), org(), t + 23 * D - 1), (it(), org(), t + 23 * D), (it(told7=t + 23 * D), org(), t + 29 * D), (it(told7=t + 23 * D, told1=t + 29 * D), org(), t + 30 * D),
+         (it(), org(), t + 90 * D), (it(told7=t + 90 * D), org(), t + 95 * D), (it(told7=t + 90 * D, told1=t + 96 * D), org(), t + 97 * D), (it(event_end=t + 40 * D), org(), t + 31 * D), (it(event_end=t + 40 * D), org(), t + 41 * D),
+         (it(booked=t + 5 * D), org(), t + 300 * D), (it(booked=t + 5 * D), org(), t + 380 * D), (it(needed=["sale"]), org(), t + 90 * D), (it(needed=["offline"]), org(), t + 90 * D), (it(provider="air"), org(), t + 900 * D),
+         (it(), org("max", forever=True), t + 900 * D), (it(), org("plus", ended=t + 400 * D), t + 401 * D), (it(), org(lower=t + 100 * D), t + 101 * D), (it(gone=t), org(), t + 29 * D), (it(gone=t), org(), t + 30 * D)]
+    return {"states": [{"x": x, "org": o, "now": n, "out": SV.state(x, o, n)} for x, o, n in l], "prices": {k: [SV.price(k), SV.price(k, True)] for k in SV.TIERS}}
+
+
 def build():
     return {"$comment": "Made by tools/layouts_vectors.py from core/layouts.py; ts/test/layoutvectors.test.ts holds ts/src/placeplan.ts against it.", "now": NOW, "cases": [
-        {"book": b, "names": LY.names(b, NOW), "sellable": sorted(x["id"] for x in LY.places(b, NOW) if x["mark"] != "closed"), "capacity": LY.capacity(b, NOW), "gone": LY.gone(b, ["A1", "Stalls A1", "Nowhere 9"], NOW)} for b in BOOKS], "merges": merges()}
+        {"book": b, "names": LY.names(b, NOW), "sellable": sorted(x["id"] for x in LY.places(b, NOW) if x["mark"] != "closed"), "capacity": LY.capacity(b, NOW), "gone": LY.gone(b, ["A1", "Stalls A1", "Nowhere 9"], NOW)} for b in BOOKS], "merges": merges(), "saving": saving()}
 
 
 if __name__ == "__main__":
