@@ -33,7 +33,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -116,6 +116,11 @@ function lookStage(k: Stage): void {
   const L = sview(), say = (box: string, x: string): void => { supportLookInput(L, V, `olv:${box}`, x); }, part = (x: string): void => say("part", x), press = (a: string): void => { supportLookAct(L, V, a); };
   if (k === "look_ready") { part("ready"); press("olv:ready:3"); }
   else if (k === "look_colours") { V.tier = "pro"; part("colours"); say("second", "#1D4ED8"); say("message", "#B45309"); }
+  else if (k === "look_welcomes" || k === "look_two_versions") {
+    V.tier = k === "look_welcomes" ? "pro" : "max"; V.looks.tier = V.tier; V.more.tier = V.tier; part("greets"); press("olv:greet"); say("gpage0", "/prices"); say("gwords0", t("olv_btn_hint"));
+    if (k === "look_welcomes") { press("olv:greet"); say("gpage1", "/shop*"); say("gwho1", "back"); say("gwords1", t("sow_welcome_hint")); }
+    else { say("gsecond0", t("sow_welcome_hint")); V.looks.save({ look: V.now, more: V.more.more }); for (let i = 0; i < 260; i++) { const g = { id: "g1", version: i % 2 ? "b" as const : "a" as const }; V.looks.saw(V.now.brand, g, `v${i}`); if (i % 2 ? i % 6 === 1 : i % 20 === 0) V.looks.asked(V.now.brand, g, `v${i}`); } }
+  }
   else if (k === "look_words") { part("words"); say("w_waiting", t("ohv_ready_hint", { name: "Jean", number: "2101" })); }
   else if (k === "look_footer") { part("footer"); press("olv:footer:7"); say("contact", "help@example.com"); say("links", "https://example.com/returns\nhttps://example.com/delivery"); }
   else if (k === "look_button") { V.tier = "pro"; part("chat"); press("olv:chat:3"); press("olv:size:large"); say("btnwords", t("olv_btn_hint")); }

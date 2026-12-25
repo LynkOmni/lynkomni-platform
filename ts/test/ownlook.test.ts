@@ -2,8 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SUPPORT_PLANS } from "../src/supportplans.generated.js";
-import { newOlMore, olAnswers, olAsk, olCheck, olColours, olDown, olFooter, olLink, olMany, olReady, olWelcome, OwnLooks } from "../src/ownlook.js";
-import type { OlMore } from "../src/ownlook.js";
+import { newOlMore, olAnswers, olAsk, olBetter, olGreet, olCheck, olColours, olDown, olFooter, olLink, olMany, olReady, olWelcome, OwnLooks } from "../src/ownlook.js";
+import type { OlGreet, OlMore, OlNow } from "../src/ownlook.js";
 import type { SpLook, SpTier } from "../src/supportplan.js";
 import { contrastX100, parseColour } from "../src/branding.js";
 
@@ -41,4 +41,22 @@ test("undo, a planned day, a copy to another brand, and a lower plan that gives 
   assert.equal(B.copy("sea", "hill"), true); const h = B.now.get("hill")!; assert.deepEqual([h.look.name, h.look.colour, h.more.letters, h.more.chat.words], ["Hotel hill", "#15803D", 4, {}]);
   const before = JSON.stringify(B.now.get("sea")); B.move("free", 1000); const f = B.now.get("sea")!; assert.deepEqual(olCheck("free", f.more), []); assert.deepEqual([f.more.second, f.more.letters, f.more.rating.style], ["", 0, "stars"]); B.move("max", 2000); assert.equal(JSON.stringify(B.now.get("sea")), before);
   B.move("free", 3000); B.move("max", 3000 + 12 * 30 * 1440 + 1); assert.notEqual(JSON.stringify(B.now.get("sea")), before); for (const t of T) assert.deepEqual(olCheck(t, olDown(t, m)), [], t);
+});
+const greet = (id: string, x: Partial<OlGreet>): OlGreet => ({ id, page: "", who: "", lang: "", open: "", days: [], words: { en: id }, second: {}, ...x });
+test("a welcome for each page: the closest match, only when it fits, and never an open-hours one while closed", () => {
+  const m = with_((x) => { x.welcomes.closed = { en: "Closed" }; x.greets = [greet("shop", { page: "/shop*" }), greet("shoes", { page: "/Shop/shoes" }), greet("back", { page: "/shop*", who: "back" }), greet("prices", { page: "/prices" }), greet("night", { page: "/prices", open: "closed" }), greet("sunday", { days: [7] }), greet("french", { page: "/prices", lang: "fr", words: { fr: "Nos prix" } })]; });
+  const at = (page: string, now: Partial<OlNow> = {}, lang = "en"): string => olWelcome(look(), m, lang, { open: true, back: false, page, ...now });
+  assert.deepEqual([at("/shop/shoes?x=1"), at("https://kivu.example/Shop/hats/"), at("/shop"), at("/shop/hats", { back: true }), at("/shop/shoes", { back: true }), at("/prices#top"), at("/prices", {}, "fr-CA"), at("/about"), at("/about", { day: 7 }), at("/about", { day: 1 })], ["shoes", "shop", "shop", "back", "shoes", "prices", "Nos prix", "Hello", "sunday", "Hello"]);
+  assert.deepEqual([at("/prices", { open: false }), at("/shop", { open: false }), at("/prices", { open: false }, "fr")], ["night", "Closed", "night"]);
+});
+test("a welcome is checked: its page, its words, at least one condition, and its plan", () => {
+  const w = (tier: SpTier, x: Partial<OlGreet>): string => why(tier, with_((m) => { m.greets = [greet("a", x)]; })); assert.deepEqual([w("pro", { page: "/a" }), w("plus", { page: "/a" }), w("pro", { who: "new" }), w("pro", { page: "/a", days: [1] }), w("max", { page: "/a", days: [1], second: { en: "b" } })], ["", "gwords0:plan", "", "gwords0:plan", ""]);
+  for (const page of ["prices", "//evil.example", "https://a.example/x", "/a b", "/a*b", "/a?x"]) assert.equal(w("max", { page }), "gpage0:page", page); assert.equal(w("max", {}), "gpage0:when"); assert.equal(w("max", { page: "/a", words: { en: " " } }), "gwords0:empty");
+  const m = with_((x) => { x.greets = [greet("a", { page: "/a", second: { en: "b" } }), greet("c", { days: [2] })]; }); assert.deepEqual(olDown("pro", m).greets.map((g) => [g.id, g.second]), [["a", {}]]); assert.deepEqual(olDown("plus", m).greets, []);
+});
+test("two versions: a visitor always meets the same one and counts once, and better is said only when it is", () => {
+  const m = with_((x) => { x.greets = [greet("a", { page: "/a", words: { en: "One" }, second: { en: "Two" } })]; }), v = (visitor?: string): string => olGreet(m, "en", { open: true, back: false, page: "/a", ...(visitor ? { visitor } : {}) })!.version; const all = Array.from({ length: 1000 }, (_, i) => v(`p${i}`)); assert.deepEqual(all, Array.from({ length: 1000 }, (_, i) => v(`p${i}`))); const b = all.filter((x) => x === "b").length; assert.ok(b > 430 && b < 570, String(b)); assert.equal(v(), "a");
+  const t = (a: number, x: number, c: number, y: number): string => olBetter({ a: { saw: a, asked: x }, b: { saw: c, asked: y } }); assert.deepEqual([t(200, 20, 99, 40), t(200, 20, 200, 40), t(200, 40, 200, 20), t(200, 20, 200, 35), t(200, 0, 200, 0), t(150, 150, 150, 150)], ["early", "b", "a", "same", "same", "same"]);     // 20 of 200 against 40 of 200 gives 7.84, above 6.63; against 35 it gives 4.74
+  const L = new OwnLooks("max", [{ look: look(), more: m }]), g = { id: "a", version: "b" as const }; L.asked("sea", g, "ann"); L.saw("sea", g, "ann"); L.saw("sea", g, "ann"); L.asked("sea", g, "ann"); L.asked("sea", g, "ann"); assert.deepEqual(L.trial("sea", "a"), { a: { saw: 0, asked: 0 }, b: { saw: 1, asked: 1 } });
+  assert.equal(L.keepVersion("sea", "a", "b"), true); assert.deepEqual(L.now.get("sea")!.more.greets[0], greet("a", { page: "/a", words: { en: "Two" } })); assert.deepEqual(L.trial("sea", "a").b, { saw: 0, asked: 0 }); assert.equal(L.keepVersion("sea", "a", "a"), false); assert.equal(L.undo("sea"), true);
 });

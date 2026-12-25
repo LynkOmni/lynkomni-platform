@@ -2,10 +2,11 @@
  *  time, from the engine ts/src/ownlook.ts, with what comes with a higher plan shown and named, never hidden. Drawn only here, inside the
  *  page of ts/src/supportownview.ts, which keeps the preview. Words: prefix olv_. Acts are olv:<what>:<id>; boxes are olv:<box>. */
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
-import { olCheck, olColours, olFooter, olMany, olReady, olWelcome, olWord } from "./ownlook.js";
-import type { OlBad, OlKind, OlMoment, OlMore, OlPart, OlQuestion, OlWhen } from "./ownlook.js";
+import { olBetter, olCheck, olColours, olFooter, olMany, olReady, olWelcome, olWord } from "./ownlook.js";
+import type { OlBad, OlGreet, OlKind, OlMoment, OlMore, OlNow, OlPart, OlQuestion, OlTrial, OlWhen } from "./ownlook.js";
 import type { SpLook, SpTier } from "./supportplan.js";
 import { noticeHtml } from "./errorbox.js";
+import { sortedOptions } from "./menuorder.js";
 import { qrSvg } from "./qr.js";
 import { contrastX100, parseColour } from "./branding.js";
 import type { Mode } from "./branding.js";
@@ -14,8 +15,8 @@ const OV = SUPPORT_PLANS.look.parts;
 type OvT = (k: string, v?: Record<string, string | number>) => string;
 export interface OlvLook { t: OvT; esc: (s: string) => string; lang: string; num: (n: number) => string; /** Read from right to left: the start of a line is then its right side. */ rtl?: boolean; /** A day (2027-02-01) as this person reads it. */ day?: (iso: string) => string }
 export type OlvPart = "main" | OlPart;
-export const OLV_PARTS: readonly OlvPart[] = ["main", "ready", "colours", "words", "footer", "chat", "letters", "sounds", "questions", "rating", "code"];
-export interface OlvState { tier: SpTier; part: OlvPart; more: OlMore; tried: boolean; day: string; planned: string }
+export const OLV_PARTS: readonly OlvPart[] = ["main", "ready", "colours", "words", "greets", "footer", "chat", "letters", "sounds", "questions", "rating", "code"];
+export interface OlvState { tier: SpTier; part: OlvPart; more: OlMore; tried: boolean; day: string; planned: string; /** The figures of a welcome with two versions, handed in by the host. */ trial?: (id: string) => OlTrial }
 
 const olvOff = (L: OlvLook, st: OlvState, from: string): string => (["free", "plus", "pro", "max"].indexOf(st.tier) >= ["free", "plus", "pro", "max"].indexOf(from) ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`);
 const olvFrom = (L: OlvLook, st: OlvState, from: string): string => (olvOff(L, st, from) ? ` <span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t(`pv_${from}`) }))}</span>` : "");
@@ -34,7 +35,7 @@ const olvEg = (L: OlvLook, k: OlMoment | OlWhen): string => (k === "waiting" ? L
 const olvLang = (w: Record<string, string> | undefined, lang: string): string => w?.[lang] ?? "";
 const olvLines = (s: string): string[] => s.split("\n").map((x) => x.trim()).filter(Boolean);
 const OLV_WHEN: readonly OlWhen[] = ["open", "closed", "new", "back"];
-const OLV_BAD: Readonly<Record<OlBad["why"], string>> = { plan: "sow_e_plan", colour: "sow_e_colour", empty: "sud_empty", link: "olv_e_link", choices: "olv_e_choices", after: "olv_e_after", limit: "sow_e_plan" };
+const OLV_BAD: Readonly<Record<OlBad["why"], string>> = { plan: "sow_e_plan", colour: "sow_e_colour", empty: "sud_empty", link: "olv_e_link", choices: "olv_e_choices", after: "olv_e_after", limit: "sow_e_plan", page: "olw_e_page", when: "olw_e_when" };
 /** What this person must correct, each with the way to its box, also when the box is in another part. */
 export const olvBadHtml = (L: OlvLook, st: OlvState): string => olCheck(st.tier, st.more).map((b) => noticeHtml(L.t, { level: "error", text: L.t(OLV_BAD[b.why]), fix: st.part === b.part && !["preset", "style", "code", "size", "shape", "ready", "letters", "sounds"].includes(b.box) ? { label: L.t("fd_go_to", { field: L.t(`olv_p_${b.part}`) }), focus: `olv_${b.box.replace(/\W/g, "_")}` } : { label: L.t(`olv_p_${b.part}`), act: `olv:part:${b.part}` } })).join("");
 
@@ -42,6 +43,15 @@ function olvQuestion(L: OlvLook, st: OlvState, q: OlQuestion, i: number): string
   const { t } = L, before = st.more.questions.slice(0, i).filter((x) => x.kind === "choice"), opts = [{ value: "", label: t("olv_always") }, ...before.flatMap((b) => b.choices.map((c) => ({ value: JSON.stringify([b.id, c]), label: `${olvLang(b.ask, L.lang)} ${c}` })))];
   return `<fieldset class="sow-set olv-q" aria-label="${L.esc(t("olv_q"))} ${L.esc(L.num(i + 1))}">${olvBox(L, st, `ask${i}`, "olv_q", olvLang(q.ask, L.lang), t("olv_q_hint"), { n: i + 1, long: true })}${olvPick(L, `kind${i}`, "olv_q_kind", q.kind, (["text", "choice", "number"] as const).map((k) => ({ value: k, label: t(`olv_k_${k}`) })))}${q.kind === "choice" ? olvBox(L, st, `choices${i}`, "olv_choices", q.choices.join("\n"), t("sud_t_orders"), { long: true }) : ""}
     <label class="sow-tick" for="olv_must${i}"><input type="checkbox" id="olv_must${i}" data-in="olv:must${i}"${q.must ? " checked" : ""}><span>${L.esc(t("olv_must"))}</span></label>${before.length && !olvOff(L, st, OV.question_after_from) ? olvPick(L, `after${i}`, "olv_after", q.after ? JSON.stringify([q.after.id, q.after.is]) : "", opts) : ""}<div class="sup-btns"><button type="button" data-act="olv:remove:${i}">${L.esc(t("olv_remove"))}</button></div></fieldset>`;
+}
+/** Languages a welcome can be for: those of the page itself, without written forms. */
+const OLV_LANGS = ["am", "ar", "bn", "de", "en", "es", "fr", "ha", "hi", "it", "ja", "ko", "nl", "pl", "pt", "ru", "rw", "sw", "tr", "uk", "ur", "yo", "zh", "zu"] as const;
+const olvDay = (L: OlvLook, d: number): string => new Intl.DateTimeFormat(L.lang, { weekday: "short", timeZone: "UTC" }).format(Date.UTC(2024, 0, d));
+function olvGreet(L: OlvLook, st: OlvState, g: OlGreet, i: number): string {
+  const { t, esc } = L, G = OV.greets, max = !olvOff(L, st, G.more_from), names = new Intl.DisplayNames([L.lang], { type: "language", fallback: "code" }), T = olvLang(g.second, L.lang) ? st.trial?.(g.id) : undefined, says = T ? olBetter(T) : "";
+  return `<fieldset class="sow-set olv-q" aria-label="${esc(t("olv_p_greets"))} ${esc(L.num(i + 1))}">${olvBox(L, st, `gpage${i}`, "olw_page", g.page, "/prices", { ltr: true, n: i + 1 })}${olvPick(L, `gwho${i}`, "olw_who", g.who || "all", [{ value: "all", label: t("olw_all") }, { value: "new", label: t("olw_new") }, { value: "back", label: t("olw_back") }])}${olvBox(L, st, `gwords${i}`, "sow_welcome", olvLang(g.words, L.lang), t("sow_welcome_hint"), { long: true })}
+    ${max ? `${olvPick(L, `glang${i}`, "sud_lang", g.lang || "all", [{ value: "all", label: t("olw_lang") }, ...sortedOptions(OLV_LANGS.map((x) => ({ value: x as string, label: names.of(x) ?? x })), L.lang).rest])}${olvPick(L, `gopen${i}`, "olw_when", g.open || "all", [{ value: "all", label: t("olw_always") }, { value: "open", label: t("ohv_hours") }, { value: "closed", label: t("ohr_closed") }])}<fieldset class="sow-set"><legend>${esc(t("olw_days"))}</legend><div class="ohv-days">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<button type="button" class="ohv-day" data-act="olv:gday:${i}-${d}" aria-pressed="${g.days.includes(d)}">${esc(olvDay(L, d))}</button>`).join("")}</div></fieldset>${olvBox(L, st, `gsecond${i}`, "olw_second", olvLang(g.second, L.lang), t("olv_btn_hint"), { long: true })}` : `<p>${esc(t("olw_second"))}, ${esc(t("sud_lang"))}, ${esc(t("ohv_hours"))}${olvFrom(L, st, G.more_from)}</p>`}
+    ${T ? `<div class="olw-trial"><p>${esc(t("olw_count", { v: "A", n: L.num(T.a.saw), m: L.num(T.a.asked) }))}</p><p>${esc(t("olw_count", { v: "B", n: L.num(T.b.saw), m: L.num(T.b.asked) }))}</p><p><strong>${esc(says === "early" ? t("olw_early", { n: L.num(G.min_people) }) : says === "same" ? t("olw_even") : t("olw_better", { v: says.toUpperCase() }))}</strong></p><div class="sup-btns">${(["a", "b"] as const).map((v) => `<button type="button" data-act="olv:gkeep:${g.id}-${v}">${esc(t("olw_keep", { v: v.toUpperCase() }))}</button>`).join("")}</div></div>` : ""}<div class="sup-btns"><button type="button" data-act="olv:gremove:${i}" aria-label="${esc(t("olv_remove"))}: ${esc(L.num(i + 1))}">${esc(t("olv_remove"))}</button></div></fieldset>`;
 }
 /** One part, ready to change. */
 export function olvPartHtml(L: OlvLook, st: OlvState, look: SpLook): string {
@@ -55,6 +65,7 @@ export function olvPartHtml(L: OlvLook, st: OlvState, look: SpLook): string {
     case "letters": return olvChoices(L, st, "letters", m.letters, (i) => `<b class="olv-letters" style="${olvFont(i, true)}">${esc(look.name.slice(0, 12) || "Aa")}</b>`);
     case "sounds": return `${olvChoices(L, st, "sounds", m.sounds, () => "")}<div class="sup-btns"><button type="button" data-act="olv:listen">${esc(t("olv_listen"))}</button></div>`;
     case "questions": return `${m.questions.map((q, i) => olvQuestion(L, st, q, i)).join("")}<div class="sup-btns"><button type="button" data-act="olv:ask">${esc(t("ohv_add"))}</button></div>`;
+    case "greets": return `<p>${esc(t("olw_rule")).replace("/shop*", '<bdi dir="ltr">/shop*</bdi>')}</p>${m.greets.map((g, i) => olvGreet(L, st, g, i)).join("")}<div class="sup-btns"><button type="button" data-act="olv:greet"${olvOff(L, st, OV.greets.from)}>${esc(t("ohv_add"))}${olvFrom(L, st, OV.greets.from)}</button></div>`;
     case "rating": return `${ways(["stars", "faces", "thumbs"], m.rating.style, "style", OV.ratings, (x) => `olv_r_${x}`)}${olvRatingHtml(L, m)}${olvBox(L, st, "rask", "olv_r_ask", olvLang(m.rating.ask, L.lang), t("olv_r_hint"), { from: OV.rating_question_from, long: true })}`;
     case "code": return `${ways(["standard", "colour", "framed"], m.code, "code", OV.codes, (x) => `olv_c_${x}`)}`;
     default: return "";
@@ -79,15 +90,15 @@ export function olvCodeHtml(L: OlvLook, look: SpLook, m: OlMore, address: string
   const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure><p class="sup-ref" data-names="off"><bdi>${L.esc(address.replace("https://", ""))}</bdi></p>`;
 }
 /** The customer page with everything chosen: the first words, the questions, the foot and the button. */
-export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string): string {
+export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string, now: OlNow = { open: true, back: false }): string {
   const c = olColours(look, m, mode); if (!c) return ""; const f = olFooter(look.name || business, m, hours), waits = olWord(m, "waiting", L.lang);
   return `<div class="olv-pv ${mode}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.second.fill};--olv-msg:${c.message.fill};--olv-on-msg:${c.message.on};--olv-main:${c.button.fill};--olv-on-main:${c.button.on};--olv-line:${c.button.ink};${olvFont(m.letters)}">
-    <div class="sow-bar" style="${olvFont(m.letters, true)}"><strong dir="auto">${L.esc(look.name || business)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, m, L.lang, { open: true, back: false }))}</p>${waits ? `<p class="olv-msg" dir="auto">${L.esc(waits)}</p>` : ""}
+    <div class="sow-bar" style="${olvFont(m.letters, true)}"><strong dir="auto">${L.esc(look.name || business)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, m, L.lang, now))}</p>${waits ? `<p class="olv-msg" dir="auto">${L.esc(waits)}</p>` : ""}
     ${m.questions.filter((q) => !q.after).map((q) => `<p class="olv-ask" dir="auto">${L.esc(olvLang(q.ask, L.lang))}</p>`).join("")}<p class="sow-who">${look.assistant ? `<strong dir="auto">${L.esc(look.assistant)}</strong> · ` : ""}${L.esc(L.t("sow_np"))}</p>
     <div class="olv-feet">${f.map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}<p class="sow-foot">${L.esc(L.t("sow_behind", { name: business }))}</p>${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div><div class="olv-place olv-${m.chat.side}">${olvButtonHtml(L, m)}</div></div>`;
 }
 /** One press; the look and the rest change together when a ready look is taken. Null: not this part's. */
-export function olvAct(L: OlvLook, st: OlvState, look: SpLook, act: string): { look?: SpLook; listen?: number } | null {
+export function olvAct(L: OlvLook, st: OlvState, look: SpLook, act: string): { look?: SpLook; listen?: number; /** A version that is kept; the host tells the looks. */ keep?: { id: string; version: "a" | "b" } } | null {
   const [area, what = "", a = ""] = act.split(":"), m = st.more, n = Number(a); if (area !== "olv") return null;
   if (what === "part") st.part = a as OlvPart;
   else if (what === "ready") { const r = olReady(n, look, m); if (r && n < olMany(st.tier, "ready")) { st.more = r.more; return { look: r.look }; } }
@@ -95,6 +106,9 @@ export function olvAct(L: OlvLook, st: OlvState, look: SpLook, act: string): { l
   else if (what === "listen") return { listen: m.sounds };
   else if (what === "side") m.chat.side = a as OlMore["chat"]["side"]; else if (what === "size") m.chat.size = a as OlMore["chat"]["size"]; else if (what === "style") m.rating.style = a as OlMore["rating"]["style"]; else if (what === "code") m.code = a as OlMore["code"];
   else if (what === "ask") m.questions.push({ id: `q${m.questions.reduce((x, q) => Math.max(x, Number(q.id.slice(1)) || 0), 0) + 1}`, ask: {}, kind: "text", choices: [], must: false });
+  else if (what === "greet") { if (!olvOff(L, st, OV.greets.from) && m.greets.length < OV.greets.max) m.greets.push({ id: `g${m.greets.reduce((x, g) => Math.max(x, Number(g.id.slice(1)) || 0), 0) + 1}`, page: "", who: "", lang: "", open: "", days: [], words: {}, second: {} }); }
+  else if (what === "gremove") m.greets.splice(n, 1); else if (what === "gday") { const [i, d] = a.split("-").map(Number) as [number, number], g = m.greets[i]; if (g) g.days = g.days.includes(d) ? g.days.filter((x) => x !== d) : [...g.days, d].sort(); }
+  else if (what === "gkeep") { const [id, v] = a.split("-") as [string, "a" | "b"], g = m.greets.find((x) => x.id === id); if (g) { if (v === "b") g.words = { ...g.second }; g.second = {}; } return { keep: { id, version: v } }; }
   else if (what === "remove") { const gone = m.questions.splice(n, 1)[0]; for (const q of m.questions) if (q.after && q.after.id === gone?.id) delete q.after; }
   return {};
 }
@@ -106,6 +120,7 @@ export function olvInput(L: OlvLook, st: OlvState, box: string, value: string, o
   const w = /^([wv])_(\w+)$/.exec(k); if (w) { if (w[1] === "w") say(m.words[w[2] as OlMoment] ??= {}); else say(m.welcomes[w[2] as OlWhen] ??= {}); return "typed"; }
   if (k === "contact" || k === "legal") { m.footer[k] = value; return "typed"; } if (k === "links" || k === "social") { m.footer[k] = olvLines(value); return "typed"; }
   if (k === "btnwords") { say(m.chat.words); return "typed"; } if (k === "rask") { say(m.rating.ask); return "typed"; }
+  const gr = /^g(page|who|words|lang|open|second)(\d+)$/.exec(k), g = gr ? m.greets[Number(gr[2])] : undefined; if (gr && g) { if (gr[1] === "page") { g.page = value.trim(); return "typed"; } if (gr[1] === "words") { say(g.words); return "typed"; } if (gr[1] === "second") { say(g.second); return "typed"; } const v = value === "all" ? "" : value; if (gr[1] === "who") g.who = v as OlGreet["who"]; else if (gr[1] === "lang") g.lang = v; else g.open = v as OlGreet["open"]; return "chosen"; }
   const q = /^(ask|kind|choices|must|after)(\d+)$/.exec(k), x = q ? m.questions[Number(q[2])] : undefined; if (!q || !x) return "";
   if (q[1] === "ask") { say(x.ask); return "typed"; } if (q[1] === "choices") { x.choices = olvLines(value); return "typed"; }
   if (q[1] === "kind") x.kind = value as OlKind; else if (q[1] === "must") x.must = on; else if (value) { const [id, is] = JSON.parse(value) as [string, string]; x.after = { id, is }; } else delete x.after;

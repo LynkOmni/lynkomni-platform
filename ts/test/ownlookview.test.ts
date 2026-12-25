@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { newSowState, supportLookAct, supportLookInput, supportOwnAct, supportOwnHtml, supportOwnInput } from "../src/supportownview.js";
 import { OLV_PARTS, olvCodeHtml } from "../src/ownlookview.js";
+import { olCheck } from "../src/ownlook.js";
 import type { SpLook } from "../src/supportplan.js";
 const look: SpLook = { brand: "main", name: "Kivu", colour: "#0F766E", welcome: { en: "Hello" }, footer: [], address: "", powered: true, assistant: "" };
 const V = { t: (k: string, v: Record<string, string | number> = {}): string => [k, ...Object.values(v)].join(" "), esc: (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: "en", num: String };
@@ -35,4 +36,10 @@ test("brands: each keeps its own page, unsaved changes wait, and the plan says h
   const st = newSowState("pro", look); st.now.name = "Kivu Two"; supportOwnAct(st, "sow:addbrand"); supportOwnAct(st, "sow:addbrand:yes"); assert.equal(st.brandMsg, "empty"); supportOwnInput(st, "en", "sow:brandname", "Kivu"); supportOwnAct(st, "sow:addbrand:yes"); assert.equal(st.brandMsg, "same");
   supportOwnInput(st, "en", "sow:brandname", "Bakery"); supportOwnAct(st, "sow:addbrand:yes"); assert.equal(st.now.name, "Bakery"); supportOwnInput(st, "en", "sow:brand", "main"); assert.equal(st.now.name, "Kivu Two"); assert.equal(st.saved.name, "Kivu"); supportOwnInput(st, "en", "sow:brand", "b2"); supportOwnAct(st, "sow:dropbrand"); assert.equal(st.looks.now.size, 2); supportOwnAct(st, "sow:dropbrand:yes"); assert.equal(st.looks.now.size, 1); assert.equal(st.now.name, "Kivu Two");
   const free = newSowState("free", look); assert.match(supportOwnHtml(V, free), /data-act="sow:addbrand" disabled/); free.brandName = "Two"; supportOwnAct(free, "sow:addbrand:yes"); assert.equal(free.looks.now.size, 1);
+});
+test("a welcome for each page on screen: added, filled in, refused with its reason, tried in two versions and kept", () => {
+  const st = newSowState("max", look), act = (a: string): void => { supportLookAct(V, st, a); }, put = (b: string, x: string): void => { supportLookInput(V, st, `olv:${b}`, x); }, html = (): string => supportOwnHtml(V, st); act("olv:part:greets"); act("olv:greet"); put("gpage0", "prices"); put("gwords0", "Ask about <prices>"); assert.equal(olCheck("max", st.more.more).map((b) => b.why).join(), "page");
+  put("gpage0", "/prices"); put("gsecond0", "Need a price?"); put("gwho0", "back"); act("olv:gday:0-3"); put("gwho0", "all"); assert.deepEqual([st.more.more.greets[0]!.who, st.more.more.greets[0]!.days], ["", [3]]); assert.ok(html().includes("Ask about &lt;prices>") || html().includes("Ask about &lt;prices&gt;")); assert.ok(html().includes("olw_early"));
+  st.looks.save({ look: st.now, more: st.more.more }); act("olv:gkeep:g1-b"); assert.equal(st.more.more.greets[0]!.words["en"], "Need a price?"); assert.deepEqual(st.looks.now.get(st.now.brand)!.more.greets, st.more.more.greets); act("olv:gremove:0"); assert.equal(st.more.more.greets.length, 0);
+  const low = newSowState("plus", look); supportLookAct(V, low, "olv:part:greets"); supportLookAct(V, low, "olv:greet"); assert.equal(low.more.more.greets.length, 0); assert.match(supportOwnHtml(V, low), /data-act="olv:greet" disabled/);
 });

@@ -9,7 +9,7 @@ import type { SpBad, SpLimit, SpLook, SpTier } from "./supportplan.js";
 import { newSvState, visitorHtml } from "./supportvisit.js";
 import type { SvState } from "./supportvisit.js";
 import { OwnLooks, newOlMore, olCheck } from "./ownlook.js";
-import type { OlMore } from "./ownlook.js";
+import type { OlMore, OlNow } from "./ownlook.js";
 import { OLV_PARTS, olvAct, olvBadHtml, olvCodeHtml, olvInput, olvPartHtml, olvPreviewHtml } from "./ownlookview.js";
 import type { OlvState } from "./ownlookview.js";
 import { sortedOptions } from "./menuorder.js";
@@ -52,7 +52,7 @@ function sowBrandGo(st: SowState, to: string): void {
   if (!st.looks.now.has(to)) return; if (st.looks.now.has(st.now.brand)) st.drafts.set(st.now.brand, { now: st.now, more: st.more.more }); const d = st.drafts.get(to); st.now = { ...st.now, brand: to }; sowBack(st); if (d) { st.now = d.now; st.more.more = d.more; } st.tried = false; st.done = false; st.more.planned = "";
 }
 function sowLookHtml(L: SowView, st: SowState): string {
-  const n = st.now, V = st.more; V.tier = st.tier; const r = spLook(st.tier, n, st.proven), code = spHas(st.tier, "any_colour"), W = n.welcome[L.lang] ?? n.welcome["en"] ?? "", seen = sowSeen(st);
+  const n = st.now, V = st.more; V.tier = st.tier; V.trial = (id) => st.looks.trial(n.brand, id); const r = spLook(st.tier, n, st.proven), code = spHas(st.tier, "any_colour"), W = n.welcome[L.lang] ?? n.welcome["en"] ?? "", seen = sowSeen(st);
   const bad = st.tried ? r.bad.map((b) => noticeHtml(L.t, { level: "error", text: L.t(sowBad[b]), field: sowPlace[b], fix: V.part === "main" ? { label: L.t(sowLabel[sowPlace[b]]!), focus: sowPlace[b] } : { label: L.t("olv_p_main"), act: "olv:part:main" } })).join("") + olvBadHtml(L, V) : "";
   const same = JSON.stringify([n, V.more]) === JSON.stringify([seen.look, seen.more]), part = OLV_PARTS.map((x) => ({ value: x, label: L.t(`olv_p_${x}`) }));
   const main = `${sowBox(L, "sowName", "name", "sow_name", n.name, "Kivu Fresh Market")}
@@ -65,7 +65,7 @@ function sowLookHtml(L: SowView, st: SowState): string {
   return `${st.done && same ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}${bad}${sowBrandHtml(L, st)}<label class="sup-field" for="olvPart"><span>${L.esc(L.t("olv_part"))}</span><select id="olvPart" data-in="olv:part">${sortedOptions(part, L.lang).rest.map((o) => `<option value="${o.value}"${o.value === V.part ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>
     <section class="sup-card"><h2>${L.esc(L.t(`olv_p_${V.part}`))}</h2>${V.part === "main" ? main : olvPartHtml(L, V, n)}${V.part === "code" ? olvCodeHtml(L, n, V.more, st.page) : ""}<div class="sup-btns">${sowBtn(L, "sow:save", "sow_save", "sup-primary")}${st.looks.canUndo(n.brand) ? sowBtn(L, "sow:undo", "sow_undo") : ""}</div></section>
     <section class="sup-card"><label class="sup-field" for="olvDay"><span>${L.esc(L.t("olv_plan"))}</span><input type="text" dir="ltr" autocomplete="off" id="olvDay" data-in="olv:day" value="${L.esc(V.day)}" placeholder="2027-12-25"></label>${V.planned === "bad" ? noticeHtml(L.t, { level: "error", text: L.t("olv_e_time"), fix: { label: L.t("olv_plan"), focus: "olvDay" } }) : V.planned ? noticeHtml(L.t, { level: "success", text: L.t("olv_planned", { date: L.day ? L.day(V.planned) : V.planned }) }) : ""}<div class="sup-btns">${sowBtn(L, "sow:plan", "olv_plan_b")}</div></section>
-    <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.business, st.hours)}</section>`;
+    <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.business, st.hours, sowMoment(V))}</section>`;
 }
 function sowPlanHtml(L: SowView, st: SowState): string {
   const { t, esc, num } = L, M = spMonth(st.tier, st.used.tickets_a_month ?? 0), mx = (tier: SpTier, id: SpLimit): string => { const v = spLimit(tier, id); return v === null ? t("sow_nolimit") : num(v); };
@@ -76,6 +76,8 @@ function sowPlanHtml(L: SowView, st: SowState): string {
     <section class="sup-card"><label class="sup-field" for="sowOther"><span>${esc(t("sow_try"))}</span><select id="sowOther" data-in="sow:other">${[["", t("sow_choose")] as const, ...(["free", "plus", "pro", "max"] as const).filter((x) => x !== st.tier).map((x) => [x, t(`pv_${x}`)] as const)].map(([v, w]) => `<option value="${v}"${v === st.other ? " selected" : ""}>${esc(w)}</option>`).join("")}</select></label>
       ${move ? `<dl class="sow-rows">${SOW_LIMITS.map((id) => `<div class="sow-row"><dt>${esc(t(`sow_l_${id}`))}</dt><dd>${esc(mx(st.other as SpTier, id))}</dd></div>`).join("")}</dl>${move.over.length ? noticeHtml(t, { level: "warning", text: `${t("sow_move_over")} ${move.over.map((o) => t(`sow_l_${o.id}`)).join(", ")}`, how: t("sow_move_rule") }) : noticeHtml(t, { level: "success", text: t("sow_move_ok") })}` : ""}</section>`;
 }
+/** The preview shows the welcome that was made last, as the customer it is for would meet it. */
+const sowMoment = (V: OlvState): OlNow => { const g = V.part === "greets" ? V.more.greets.at(-1) : undefined; return !g ? { open: true, back: false } : { open: g.open !== "closed", back: g.who === "back", page: g.page.replace("*", ""), ...(g.days[0] ? { day: g.days[0] } : {}) }; };
 /** The business's own help page as a customer meets it, with or without an account. */
 function sowPageHtml(L: SowView, st: SowState): string {
   const x = sowSeen(st); return `${olvPreviewHtml(L, x.look, x.more, st.mode, st.business, st.hours)}${st.warn ? noticeHtml(L.t, { level: "info", text: L.t("ohx_warn_text") }) : ""}${visitorHtml(L, st.ask)}`;
@@ -85,7 +87,7 @@ export function supportOwnHtml(L: SowView, st: SowState, desk?: SowDesk): string
   return `<nav class="sow-tabs" data-order="fixed" data-why="most_used" aria-label="${L.esc(L.t("sow_heading"))}">${(desk?.tabs ?? []).map((x) => tab(x.id, x.label)).join("")}${set ? tab("look", "sow_tab_look") + tab("plan", "sow_tab_plan") : ""}${tab("page", "sow_tab_page")}</nav>${st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sow_offline") })}${own ? desk!.html(st.tab) : st.tab === "plan" ? sowPlanHtml(L, st) : st.tab === "page" ? sowPageHtml(L, st) : sowLookHtml(L, st)}`;
 }
 /** A press in the rest of Your look: null when it is not one; `listen` asks the host to play that set of tones. */
-export function supportLookAct(L: SowView, st: SowState, act: string): { listen?: number } | null { const r = olvAct(L, st.more, st.now, act); if (!r) return null; st.done = false; if (r.look) st.now = r.look; return r; }
+export function supportLookAct(L: SowView, st: SowState, act: string): { listen?: number } | null { const r = olvAct(L, st.more, st.now, act); if (!r) return null; st.done = false; if (r.look) st.now = r.look; if (r.keep) st.looks.keepVersion(st.now.brand, r.keep.id, r.keep.version); return r; }
 /** Typing and choosing in the rest of Your look. */
 export const supportLookInput = (L: SowView, st: SowState, box: string, value: string, on = false): "typed" | "chosen" | "" => { const r = olvInput(L, st.more, box, value, on); if (r) st.done = false; return r; };
 /** One press. True: draw again. */
