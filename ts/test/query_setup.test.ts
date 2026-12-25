@@ -8,7 +8,8 @@ import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
 import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { qyFinish, qyInsidePage, qyJob, qyKeep } from "../src/queryrun.js";
+import type { QyFinding, QyPage, QyRead } from "../src/querycheck.js";
+import { qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src/queryrun.js";
 import { qyTopPages, qyWhatChanged } from "../src/querynews.js";
 import { qyLabelTrail, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
@@ -284,4 +285,11 @@ test("a client's person sees only the own website, no other client, no staff, an
   other!.people.add("Cora"); for (const p of [...QY_PAGES, "report", "shop"] as const) { v.page = p; assert.ok(v.draw().includes(W["qy_not_shared"]!), p); assert.equal(v.doc("en", "ltr"), null, p); }
   q.sites.get(w.site)!.client = mine!.id; mine!.people.add("Cora"); for (const p of [...QY_PAGES, "report", "shop"] as const) { v.page = p; const h = v.draw(), all = h + JSON.stringify(v.doc("en", "ltr")); for (const x of ["Secret Hotel", "amas-cafe", "Keza", "Joel", "Lina"]) assert.ok(!all.includes(x), `${p}: ${x}`); assert.ok(!/data-qy="(yes|no|site|follow|rival|links|fact|hand|goal|client|askfix|task|keepsheet|mark|tone|send)[:"]/.test(h), p); if (["links", "answers", "visitors"].includes(p)) assert.ok(!/<(input|textarea|select)/.test(h), p); }
   v.page = "setup"; v.draw(); assert.equal(v.page, "home"); v.who = "Keza"; v.page = "approve"; assert.ok(!/data-qy="(yes|no):/.test(v.draw())); v.who = "Joel"; assert.ok(/data-qy="yes:/.test(v.draw()));
+});
+test("a website checked in two parts gives exactly what one whole check gives", () => {
+  const F = "https://a.example/", pg = (i: number): QyRead => ({ address: i ? `${F}p${i}` : F, status: i === 7 ? 404 : 200, hops: i === 8 ? 1 : 0, headers: {}, ms: 1, html: `<html lang=en><title>Page ${i % 4}</title><link rel=canonical href="${F}p${i % 5}"><h1>Bread ${i % 3}</h1>${i % 2 ? "<img src=x.png>" : ""}<p>${`rye ${i % 6} `.repeat(60)}</p><a href="/p${i + 1}">next</a><a href="/p7">seven</a><script type="application/ld+json">{"@type":"Product"}</script>` });
+  const site = { robots_status: 200, robots_text: "User-agent: *\nDisallow: /p3", list_status: 200, list: [{ address: `${F}p1`, changed: null }, { address: `${F}p7`, changed: "2030-01-01" }], now: 1798156800, llms_status: 404 }, reads = Array.from({ length: 12 }, (_, i) => pg(i));
+  const one = qyFinish(reads.map((r) => qyKeep(r, site.robots_text)), site, F), first = qyJob({ do: "pages", robots_text: site.robots_text, reads, names: [] }) as (QyPage & { found: { findings: QyFinding[]; asked: number; lost: number } })[], sum = (k: "asked" | "lost"): number => first.reduce((n, p) => n + p.found[k], 0);
+  const two = qyAcross(first.map(({ facts: _f, data: _d, found: _g, ...p }) => p), site, F, { asked: sum("asked"), lost: sum("lost") }), key = (l: QyFinding[]): string[] => l.map((x) => JSON.stringify(x)).sort();
+  assert.ok(one.findings.length > 30); assert.deepEqual(key([...first.flatMap((p) => p.found.findings), ...two.findings]), key(one.findings)); assert.deepEqual([two.asked, two.health], [one.asked, one.health]);
 });

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AFTIcTbTkxN6eFRQ5mhz6GwXIUrc2Rgq6vtQGOBZ228='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kizcD7qUdMKmmr4JA2R1JYi65CLNakdSVW3BChrpwZE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -9889,11 +9889,12 @@ function qyFirst(fs, visits) {
     const w = { high: 9, medium: 3, low: 1 }, worth = (x) => w[x.level] * (1 + visits(x.page));
     return [...fs].sort((a, b) => worth(b) - worth(a) || b.count - a.count || (a.id < b.id ? -1 : 1));
 }
+const qyLost = (l) => l.reduce((t, x) => t + { high: 5, medium: 2, low: 1 }[x.level], 0);
 function qyHealth(pages) {
     const asked = pages.reduce((s, p) => s + p.asked, 0);
     if (!asked)
         return null;
-    const w = { high: 5, medium: 2, low: 1 }, lost = pages.reduce((s, p) => s + p.findings.reduce((t, x) => t + w[x.level], 0), 0);
+    const lost = pages.reduce((s, p) => s + qyLost(p.findings), 0);
     return Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked));
 }
 

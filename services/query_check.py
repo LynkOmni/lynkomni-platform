@@ -6,6 +6,7 @@ the one before: what is new, what is fixed, and what came back. A page that was 
 
 Pages from the web are read by a separate program (services/workers/query_check.mjs) without keys or network, with a time and memory limit."""
 import codecs
+import itertools
 import json
 import os
 import re
@@ -18,13 +19,15 @@ import zlib
 from services import query as Q
 
 WORKER = os.path.join(Q.ROOT, "services", "workers", "query_check.mjs")
+WHOLE = {"seconds": 900, "memory": 4096}          # the one job that looks at all pages of a website together
+WEIGHT = {"high": 9, "medium": 3, "low": 1}
 SECONDS, MEMORY_MB, LISTS, SAME_PATH = 60, 512, 10, 20
 
 
-def node(job, seconds=SECONDS):
+def node(job, seconds=SECONDS, memory=MEMORY_MB):
     """One job for the reader. None when it broke or took too long."""
     try:
-        r = subprocess.run([shutil.which("node") or "node", f"--max-old-space-size={MEMORY_MB}", WORKER], input=json.dumps(job).encode("utf-8", "replace"), capture_output=True, timeout=seconds, env={"PATH": os.defpath})
+        r = subprocess.run([shutil.which("node") or "node", f"--max-old-space-size={memory}", WORKER], input=json.dumps(job).encode("utf-8", "replace"), capture_output=True, timeout=seconds, env={"PATH": os.defpath})
         return json.loads(r.stdout) if r.returncode == 0 else None
     except (subprocess.TimeoutExpired, OSError, ValueError):
         return None
@@ -41,16 +44,19 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_found", "qy_title", "qy_inside")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
         s.db.executescript("""
         create table if not exists qy_run(id integer primary key, owner text, site text, began integer, ended integer, most integer, facts text, health integer, asked integer, pages integer, new integer, fixed integer, back integer);
         create table if not exists qy_part(run integer, owner text, address text, page text, primary key(run, address));
+        create table if not exists qy_listed(run integer, owner text, address text, changed text, primary key(run, address)) without rowid;
+        create table if not exists qy_part_found(run integer, owner text, address text, asked integer, lost integer, findings text, primary key(run, address));
         create table if not exists qy_found(owner text, site text, page text, id text, about text, level text, first_seen integer, last_seen integer, state text, times_back integer default 0, place integer, primary key(owner, site, page, id));
         create table if not exists qy_title(owner text, site text, address text, title text, primary key(owner, site, address));
         create table if not exists qy_inside(owner text, site text, address text, target text, words text, primary key(owner, site, address, target));
+        create index if not exists qy_found_first on qy_found(owner, site, state, place, id, page);
         create index if not exists qy_run_now on qy_run(owner, site, ended);""")
         cloud.check = s
 
@@ -120,7 +126,8 @@ class QueryCheck:
                 got = s.reader({"do": "list", "xml": body.decode("utf-8", "replace")}) if 200 <= st < 300 else None
                 facts.setdefault("list_status", st)
                 if got and got["ok"]:
-                    facts["list_status"] = st; facts["list"] = (facts.get("list") or []) + got["pages"][:r[1]]
+                    facts["list_status"] = st; facts["list_ok"] = True
+                    s.db.executemany("insert or replace into qy_listed values(?,?,?,?)", [(run, x["owner"], p["address"], p.get("changed")) for p in got["pages"][:r[1]]])
                     facts["lists"] = (facts.get("lists", []) + [y for y in got["lists"] if s.q.host_of(y) == x["site"]])[:LISTS - facts.get("lists_read", 0)]
                     s._add(x["owner"], x["site"], run, most, [p["address"] for p in got["pages"]], t)
                 facts["lists_read"] = facts.get("lists_read", 0) + 1
@@ -139,6 +146,9 @@ class QueryCheck:
         if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
         page = got[0] if got else None; later = page.pop("later", []) if page else []
         s._names(x, page.pop("inside", []) if page else [], page)
+        if page:
+            f = page.pop("found"); page.pop("facts"); page.pop("data")
+            s.db.execute("insert or replace into qy_part_found values(?,?,?,?,?,?)", (run, x["owner"], x["address"], f["asked"], f["lost"], json.dumps(f["findings"])))
         s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
         s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []) + later, t)
 
@@ -165,30 +175,42 @@ class QueryCheck:
         pages = [json.loads(p) for p, in s.db.execute("select page from qy_part where run=? and page is not null order by rowid", (run,))]
         visits = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - 30 * Q.DAY)))))
         whole = {k: facts[k] for k in ("two_hosts", "http_open", "unknown_status", "llms_status") if k in facts}
-        res = s.reader({"do": "finish", "pages": pages, "front": front, "visits": visits, "site": {**whole, "robots_status": facts.get("robots_status", 0), "robots_text": facts.get("robots_text", ""), "list_status": facts.get("list_status", 0), "list": facts.get("list"), "now": t}}) if pages else None
+        listed = [{"address": a, "changed": c} for a, c in s.db.execute("select address, changed from qy_listed where run=?", (run,))] if facts.get("list_ok") else None
+        base = dict(zip(("asked", "lost"), s.db.execute("select coalesce(sum(asked),0), coalesce(sum(lost),0) from qy_part_found where run=?", (run,)).fetchone()))
+        res = s.reader({"do": "finish", "pages": pages, "front": front, "base": base, "site": {**whole, "robots_status": facts.get("robots_status", 0), "robots_text": facts.get("robots_text", ""), "list_status": facts.get("list_status", 0), "list": listed, "now": t}}, **WHOLE) if pages else None
         if not res:                                            # nothing could be read: the results before stay as they were
-            s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
+            s._clear(owner, site); s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
-        s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in facts.get("list") or []])
+        s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
         here = set()
-        for place, f in enumerate(res["findings"]):
+        def worth(f):
+            """What to fix first, as qyFirst in ts/src/querycheck.ts: the level, how many visits the page brings, how often; a smaller number comes first."""
+            try: v = visits.get(urllib.parse.urlsplit(f["page"]).path or "/", 0)
+            except ValueError: v = 0
+            return -(WEIGHT[f["level"]] * (1 + v) * 1000 + min(f["count"], 999))
+        parts = (f for l, in s.db.execute("select findings from qy_part_found where run=? order by rowid", (run,)).fetchall() for f in json.loads(l))
+        for f in itertools.chain(parts, res["findings"]):
+            place = worth(f)
             key = (f["page"], f["id"]); here.add(key); was = old.get(key)
             if was is None: n["new"] += 1
             elif was == "fixed": n["back"] += 1
             s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,'open',0,?) on conflict do update set about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state='open', place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, place))
         for (p, i), st in old.items():
             if st == "open" and (p, i) not in here and p in read: n["fixed"] += 1; s.db.execute("update qy_found set state='fixed' where owner=? and site=? and page=? and id=?", (owner, site, p, i))
-        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts='{}' where id=?", (t, res["health"], res["asked"], res["pages"], n["new"], n["fixed"], n["back"], run))
-        s.db.execute("delete from qy_part where owner=? and run in (select id from qy_run where owner=? and site=? and ended is not null)", (owner, owner, site))
+        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts='{}' where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], run))
+        s._clear(owner, site)
+
+    def _clear(s, owner, site):
+        for x in ("qy_part", "qy_part_found", "qy_listed"): s.db.execute(f"delete from {x} where owner=? and run in (select id from qy_run where owner=? and site=? and ended is not null)", (owner, owner, site))
 
     # ---- reading
-    def report(s, owner, site):
+    def report(s, owner, site, most=-1):
         """The last finished check for the screens: the same shape the engines give, with what changed since the one before."""
         s.q._site(owner, site)
         l = [dict(zip(("ended", "health", "asked", "pages", "new", "fixed", "back"), r)) for r in s.db.execute("select ended, health, asked, pages, new, fixed, back from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 53", (owner, site))]
-        return {"running": bool(s.running(owner, site)), "last": l[0] if l else None, "history": [{"at": x["ended"], "health": x["health"]} for x in reversed(l)], "findings": [json.loads(a) for a, in s.db.execute("select about from qy_found where owner=? and site=? and state='open' order by place", (owner, site))]}
+        return {"running": bool(s.running(owner, site)), "last": l[0] if l else None, "history": [{"at": x["ended"], "health": x["health"]} for x in reversed(l)], "findings": [json.loads(a) for a, in s.db.execute("select about from qy_found where owner=? and site=? and state='open' order by place, id, page limit ?", (owner, site, most))], "all": s.db.execute("select count(*) from qy_found where owner=? and site=? and state='open'", (owner, site)).fetchone()[0]}
 
     def rows(s, owner, site=None):
         """For a business's own app: every open or fixed finding with the day it was first seen."""

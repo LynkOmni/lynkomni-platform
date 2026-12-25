@@ -25,14 +25,14 @@ def nothing_yet(plan, who, team, now):
 def _side(shows, clicks, counted): return {"shows": shows, "clicks": clicks, "position_x10": 0, "counted": counted}
 
 
-def _parts(db, owner, site, since, findings):
+def _parts(db, owner, site, since):
     """A big website by its parts, counted here: ts/src/querysee.ts qyWebParts gives the same from the pages of a small one."""
     out, part = {}, lambda path: "/" + (path.split("/") + [""])[1]
     at = lambda path: out.setdefault(part(path), {"part": part(path), "pages": 0, "visits": 0, "faults": 0})
     for a, in db.execute(f"select address from qy_page where owner=? and site=? and {PAGE}", (owner, site)): at(Q.urllib.parse.urlsplit(a).path or "/")["pages"] += 1
     for p, n in db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, since)): at(p)["visits"] += n
-    for f in findings:
-        if f["page"].startswith("http"): at(Q.urllib.parse.urlsplit(f["page"]).path or "/")["faults"] += 1
+    for p, n in db.execute("select page, count(*) from qy_found where owner=? and site=? and state='open' group by page", (owner, site)):
+        if p.startswith("http"): at(Q.urllib.parse.urlsplit(p).path or "/")["faults"] += n
     return sorted(out.values(), key=lambda x: (-x["visits"], -x["pages"], x["part"]))[:20]
 
 
@@ -71,9 +71,9 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "listings": [x["address"] for x in st.listings(owner, site)], "fixes": [{"site": site, **f} for f in st.fixes(owner, site)], "log": [x for x in reversed(c.keep.history(owner, S["log"]))],
         "visits": [list(r) for r in db.execute(f"select day, {many} p, source, device, sum(visits) from qy_visit where owner=? and site=? and day>=? group by day, p, source, device having sum(visits)>0 order by day, p, source, device", (*([] if many == "page" else top), owner, site, since))],
         "finds": [[w, bool(f), n] for f in (1, 0) for w, n in c.searches(owner, site, day(28), today, f)], "ways": see.ways(owner, site, day(28), today)}
-    found = c.check.report(owner, site); shut = {p for p, in db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state='open'", (owner, site))}
-    findings = found["findings"][:S["findings"]]; whole = lambda sql, *a: db.execute(f"select count(*) from qy_page where owner=? and site=? and {sql}", (owner, site, *a)).fetchone()[0]
-    many = {"pages": whole(PAGE), "findings": len(found["findings"]), "words": len(words.get(site, [])), "list": 0, "parts": None}
+    found = c.check.report(owner, site, S["findings"]); shut = {p for p, in db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state='open'", (owner, site))}
+    findings = found["findings"]; whole = lambda sql, *a: db.execute(f"select count(*) from qy_page where owner=? and site=? and {sql}", (owner, site, *a)).fetchone()[0]
+    many = {"pages": whole(PAGE), "findings": found["all"], "words": len(words.get(site, [])), "list": 0, "parts": None}
     # a big website: the pages with something to say, then the first by address; the rest is counted, never left out in silence
     first = [] if many["pages"] <= S["pages_shown"] else list(dict.fromkeys([next(x["address"] for x in sites if x["id"] == site)] + [f["page"] for f in findings] + ["https://" + site + p for p in top]))[:S["pages_shown"]]
     rows = [r for a in first for r in db.execute(f"select address, answer from qy_page where owner=? and site=? and address=? and {PAGE}", (owner, site, a))]; got = {a for a, _ in rows}
@@ -85,7 +85,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         r = db.execute("select title, descr, h1, lang from qy_face where owner=? and site=? and page=?", (owner, site, p["address"])).fetchone()
         if r: p["title"], p["desc"], p["h1"], p["lang"] = r
     many["list"] = max(0, min(whole(OPEN), Q.REG["see"]["list_most"] + len(shut)) - len(shut))
-    if many["pages"] > len(pages) or many["findings"] > len(findings): many["parts"] = _parts(db, owner, site, since, found["findings"])
+    if many["pages"] > len(pages) or many["findings"] > len(findings): many["parts"] = _parts(db, owner, site, since)
     gone = [a for a, in db.execute("select address from qy_page where owner=? and site=? and (coalesce(json_extract(answer,'$.status'),0)=0 or json_extract(answer,'$.status')>=400) and " + PAGE + " order by address limit ?", (owner, site, S["gone"]))]
     old = desk.old_pages(owner, site, t, S["old"]); many["old"] = whole(OPEN)
     outlines = desk.outlines(owner, site); state = lambda a: (db.execute("select json_extract(answer,'$.status') from qy_page where owner=? and site=? and address=?", (owner, site, a)).fetchone() or (200,))[0] or 0

@@ -855,14 +855,15 @@ function qyFirst(fs, visits) {
     return [...fs].sort((a, b) => worth(b) - worth(a) || b.count - a.count || (a.id < b.id ? -1 : 1));
 }
 /** A website's health from 0 to 100: the share of asked checks that passed, high ones weighing most. */
+const qyLost = (l) => l.reduce((t, x) => t + { high: 5, medium: 2, low: 1 }[x.level], 0);
 function qyHealth(pages) {
     const asked = pages.reduce((s, p) => s + p.asked, 0);
     if (!asked)
         return null;
-    const w = { high: 5, medium: 2, low: 1 }, lost = pages.reduce((s, p) => s + p.findings.reduce((t, x) => t + w[x.level], 0), 0);
+    const lost = pages.reduce((s, p) => s + qyLost(p.findings), 0);
     return Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked));
 }
-return { qyMark, qyApart, qyFacts, qyReturns, qyWhole, qyCheck, qyChecksTotal, qyFirst, qyHealth };
+return { qyMark, qyApart, qyFacts, qyReturns, qyWhole, qyCheck, qyChecksTotal, qyFirst, qyLost, qyHealth };
 })();
 
 // ---- querysite.js
@@ -1942,7 +1943,7 @@ PART["queryrun.js"] = (() => {
 /** LynkQuery's website check as the cloud runs it (services/query_check.py): pages are read one after another over hours or days, so each
  *  page is boiled down as soon as it arrives and the whole website is judged from what was kept. The same checks as on every screen
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
-const { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole } = PART["querycheck.js"];
+const { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole, qyLost } = PART["querycheck.js"];
 const { qyFrontCheck } = PART["querysite.js"];
 const { qyChanges } = PART["queryrivals.js"];
 const { qyNorm } = PART["querywords.js"];
@@ -1991,6 +1992,20 @@ function qyFinish(pages, site, front, visits = {}) {
             return 0;
         } }) };
 }
+/** The same in two parts, for websites of any size: what a page shows by itself is asked when it is read, and here only what is known once
+ *  all pages are there. `base` holds the sums of the first part. Both parts together give what qyFinish gives. */
+function qyAcross(pages, site, front, base) {
+    const all = pages.map((p) => ({ ...p, facts: {}, data: [] })), whole = qyWhole(all, site, front), findings = [];
+    let { asked, lost } = base;
+    for (const [f, a] of [...all.map((p) => [p.facts, p.address]), [whole, front]]) {
+        const r = qyCheck(f, a);
+        asked += r.asked;
+        lost += qyLost(r.findings);
+        for (const x of r.findings)
+            findings.push(x);
+    }
+    return { findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
+}
 /** What a page plan keeps of a page: its language, headings and length. */
 function qyOutline(html) {
     const p = qyParts(html), h = p.tags.filter((t) => /^h[1-6]$/.test(t.name) && t.text).map((t) => t.text.slice(0, 200));
@@ -2019,7 +2034,11 @@ function qyJob(j) {
     if (j.do === "pages")
         return j.reads.map((r) => { try {
             const later = r.rendered === undefined ? {} : { later: qyFacts({ ...r, html: r.rendered, rendered: undefined }).own };
-            return j.names ? { ...qyKeep(r, j.robots_text), inside: qyInsidePage(r, j.names), ...later } : qyKeep(r, j.robots_text);
+            const p = qyKeep(r, j.robots_text);
+            if (!j.names)
+                return p;
+            const c = qyCheck(p.facts, p.address, p.data);
+            return { ...p, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyLost(c.findings) }, ...later };
         }
         catch {
             return null;
@@ -2048,9 +2067,9 @@ function qyJob(j) {
         return qyPageList(j.xml);
     if (j.do === "robots")
         return { lists: qyRobots(j.text).lists };
-    return qyFinish(j.pages, j.site, j.front, j.visits);
+    return qyAcross(j.pages, j.site, j.front, j.base);
 }
-return { qyKeep, qyInsidePage, qyFinish, qyOutline, qySeenNow, qyLinked, qyJob };
+return { qyKeep, qyInsidePage, qyFinish, qyAcross, qyOutline, qySeenNow, qyLinked, qyJob };
 })();
 
 const out = Buffer.from(JSON.stringify(PART["queryrun.js"].qyJob(JSON.parse(readFileSync(0, "utf8"))))); for (let i = 0; i < out.length;) { try { i += writeSync(1, out, i); } catch (e) { if (e.code !== "EAGAIN") throw e; } }

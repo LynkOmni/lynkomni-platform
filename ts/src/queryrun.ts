@@ -1,7 +1,7 @@
 /** LynkQuery's website check as the cloud runs it (services/query_check.py): pages are read one after another over hours or days, so each
  *  page is boiled down as soon as it arrives and the whole website is judged from what was kept. The same checks as on every screen
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
-import { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole } from "./querycheck.js";
+import { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole, qyLost } from "./querycheck.js";
 import { qyFrontCheck } from "./querysite.js";
 import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./querycheck.js";
 import { qyChanges } from "./queryrivals.js";
@@ -35,6 +35,13 @@ export function qyFinish(pages: QyPage[], site: QySiteFacts, front: string, visi
   const all = pages.map((p) => ({ ...p, facts: { ...p.facts } })), whole = qyWhole(all, site, front), r = [...all.map((p) => qyCheck(p.facts, p.address, p.data)), qyCheck(whole, front)];
   return { health: qyHealth(r), asked: r.reduce((n, x) => n + x.asked, 0), pages: pages.length, findings: qyFirst(r.flatMap((x) => x.findings), (a) => { try { return visits[new URL(a).pathname] ?? 0; } catch { return 0; } }) };
 }
+/** The same in two parts, for websites of any size: what a page shows by itself is asked when it is read, and here only what is known once
+ *  all pages are there. `base` holds the sums of the first part. Both parts together give what qyFinish gives. */
+export function qyAcross(pages: Omit<QyPage, "facts" | "data">[], site: QySiteFacts, front: string, base: { asked: number; lost: number }): { findings: QyFinding[]; health: number | null; asked: number } {
+  const all = pages.map((p) => ({ ...p, facts: {}, data: [] })), whole = qyWhole(all, site, front), findings: QyFinding[] = []; let { asked, lost } = base;
+  for (const [f, a] of [...all.map((p) => [p.facts, p.address] as const), [whole, front] as const]) { const r = qyCheck(f, a); asked += r.asked; lost += qyLost(r.findings); for (const x of r.findings) findings.push(x); }
+  return { findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
+}
 /** What a page plan keeps of a page: its language, headings and length. */
 export function qyOutline(html: string): { lang: string; headings: string[]; words: number; kinds: string[] } {
   const p = qyParts(html), h = p.tags.filter((t) => /^h[1-6]$/.test(t.name) && t.text).map((t) => t.text.slice(0, 200)); return { lang: (p.tags.find((t) => t.name === "html")?.attrs["lang"] ?? "").toLowerCase().split("-")[0]!, headings: [...new Set(h)].slice(0, 60), words: p.words.length, kinds: qyFacts({ address: "https://page.example/", status: 200, hops: 0, headers: {}, ms: 0, html }).data.map((d) => d.type).filter((x, i, l) => l.indexOf(x) === i).slice(0, 20) };
@@ -51,10 +58,10 @@ export function qyLinked(html: string, address: string, to: string, words: reado
   const flat = (s: string): string => ` ${qyNorm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, text = flat(p.words.join(" ")), w = words.map((x) => flat(x).trim()).filter(Boolean);
   return { links: !!me, anchor: me ? qyNorm(me.text).slice(0, 120) : "", hidden: !!me && ("hidden" in me.attrs || /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|text-indent\s*:\s*-\d{3}/i.test(me.attrs["style"] ?? "")), outside: new Set(all.map((x) => x.site).filter((x) => x && x !== own)).size, topic: w.length ? w.some((x) => (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(x) ? text.includes(x) : text.includes(` ${x} `))) : null, mark: p.words.length >= 30 ? qnMark(p.words) : "" };
 }
-export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "paid"; paid: { word: string; spend: number }[]; own: { word: string; position_x10: number }[] } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
+export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "paid"; paid: { word: string; spend: number }[]; own: { word: string; position_x10: number }[] } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: Omit<QyPage, "facts" | "data">[]; site: QySiteFacts; front: string; base: { asked: number; lost: number } };
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
 export function qyJob(j: QyJob): unknown {
-  if (j.do === "pages") return j.reads.map((r) => { try { const later = r.rendered === undefined ? {} : { later: qyFacts({ ...r, html: r.rendered, rendered: undefined }).own }; return j.names ? { ...qyKeep(r, j.robots_text), inside: qyInsidePage(r, j.names), ...later } : qyKeep(r, j.robots_text); } catch { return null; } });
+  if (j.do === "pages") return j.reads.map((r) => { try { const later = r.rendered === undefined ? {} : { later: qyFacts({ ...r, html: r.rendered, rendered: undefined }).own }; const p = qyKeep(r, j.robots_text); if (!j.names) return p; const c = qyCheck(p.facts, p.address, p.data); return { ...p, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyLost(c.findings) }, ...later }; } catch { return null; } });
   if (j.do === "linked") return qyLinked(j.html, j.address, j.to, j.words);
   if (j.do === "attack") return qyAttack(j.links);
   if (j.do === "fall") return QY_AUTO.fall(j.rows);
@@ -67,5 +74,5 @@ export function qyJob(j: QyJob): unknown {
   if (j.do === "outline") return qyOutline(j.html);
   if (j.do === "list") return qyPageList(j.xml);
   if (j.do === "robots") return { lists: qyRobots(j.text).lists };
-  return qyFinish(j.pages, j.site, j.front, j.visits);
+  return qyAcross(j.pages, j.site, j.front, j.base);
 }
