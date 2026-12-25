@@ -1,12 +1,14 @@
 {
  "version": 1,
- "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Deep: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or advert.",
- "rule": "The model never gives a figure or a quote on its own word. It points at figures and writes the sum; LynkOmni checks that each figure stands in the document and works the sum out exactly. Several separate tries must agree. What does not agree, or is not in the documents, is said to be unsure. Deep never acts, sends, pays or approves anything.",
+ "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Crux: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or advert.",
+ "rule": "The model never gives a figure or a quote on its own word. It points at figures and writes the sum; LynkOmni checks that each figure stands in the document and works the sum out exactly. Several separate tries must agree. What does not agree, or is not in the documents, is said to be unsure. Crux never acts, sends, pays or approves anything.",
  "members": {
-  "go": {"runs_on": ["device"]},
-  "core": {"runs_on": ["business_computer", "organisation_server", "lynkomni_server"]},
-  "deep": {"runs_on": ["business_computer", "organisation_server", "lynkomni_server"]}
+  "zap": {"runs_on": ["device", "business_computer", "organisation_server"]},
+  "flex": {"runs_on": ["device"]},
+  "volt": {"runs_on": ["business_computer", "organisation_server", "lynkomni_server"]},
+  "crux": {"runs_on": ["business_computer", "organisation_server", "lynkomni_server"]}
  },
+ "names": {"approved": "2026-12-25 (owner): Zap, Flex, Volt, Crux", "rule": "Always with LynkRian in front, the same in every language, the version at the end (LynkRian Crux 1.0). Free, Plus, Pro and Max are LynkAssist's plans, never a model."},
  "places": {
   "device": {"paid_by": "person", "users": true},
   "business_computer": {"paid_by": "business", "users": true},
@@ -14,7 +16,7 @@
   "lynkomni_server": {"paid_by": "lynkomni", "users": true},
   "free_test_machine": {"paid_by": "nobody", "users": false}
  },
- "deep": {
+ "crux": {
   "asks_max": 6,
   "agree": 3,
   "tries_max": 5,
@@ -44,7 +46,7 @@
  "models": [
   {
    "id": "qwen4-35b-a3b",
-   "for": "deep",
+   "for": "crux",
    "licence": "apache-2.0",
    "repo": "Qwen/Qwen4-35B-A3B",
    "memory_gb": 24,
@@ -54,7 +56,7 @@
   },
   {
    "id": "qwen3.5-9b",
-   "for": "deep",
+   "for": "crux",
    "licence": "apache-2.0",
    "repo": "Qwen/Qwen3.5-9B",
    "memory_gb": 8,
@@ -71,8 +73,8 @@
   "words": "To find:\n{{ask}}\n\nPassages:\n{{passages}}\n\nCopy the exact words from the passage that answer it, and say the answer in one short sentence. If the passages do not answer it, leave quote empty.\n{\"quote\":\"...\",\"passage\":1,\"say\":\"...\"}"
  },
  "selling": {
-  "state": "proposed",
-  "rule": "LynkOmni never pays for Deep. On LynkOmni's server a question starts only against a paid question left in the subscriber's pack, the server is rented by the second and sleeps when nobody asks, and a question stops at server_seconds_max. A question that ends with nothing answered is given back. On a business's or an organisation's own computer Deep needs no pack. A pack is offered only while its price still leaves at least margin_min_bp after the dearest question allowed, the given-back ones and the payment costs. Never an automatic charge above the pack.",
+  "state": "approved by the owner 2026-12-25; into the price lock after the load test",
+  "rule": "LynkOmni never pays for Crux. On LynkOmni's server a question starts only against a paid question left in the subscriber's pack, the server is rented by the second and sleeps when nobody asks, and a question stops at server_seconds_max. A question that ends with nothing answered is given back. On a business's or an organisation's own computer Crux needs no pack. A pack is offered only while its price still leaves at least margin_min_bp after the dearest question allowed, the given-back ones and the payment costs. Never an automatic charge above the pack.",
   "server_seconds_max": 120,
   "margin_min_bp": 4000,
   "costs": {
@@ -83,6 +85,8 @@
    "payment_fixed_cents": 30,
    "note": "One 80 GB card at the per-second price published by one supplier, read 25 December 2026. given_back_per_100: unpaid questions run for each 100 paid ones. The load test and the signed payment partner replace these."
   },
-  "packs": [{"id": "deep_30", "questions": 30, "cents": 900}, {"id": "deep_100", "questions": 100, "cents": 2500}, {"id": "deep_300", "questions": 300, "cents": 6500}]
+  "included_max": 30,
+  "packs_for": "max",
+  "packs": [{"id": "crux_30", "questions": 30, "cents": 900}, {"id": "crux_100", "questions": 100, "cents": 2500}, {"id": "crux_300", "questions": 300, "cents": 6500}]
  }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tries LynkRian Deep on a real open model running on this computer, with the hard questions of tools/assist/deep_tasks.v1.json, and
-writes a report. A plain ask of the same model (no checks) runs beside it, to show what Deep adds.
-  python3 tools/assist/deep_try.py PORT MODEL REPORT.json"""
+"""Tries LynkRian Crux on a real open model running on this computer, with the hard questions of tools/assist/crux_tasks.v1.json, and
+writes a report. A plain ask of the same model (no checks) runs beside it, to show what Crux adds.
+  python3 tools/assist/crux_try.py PORT MODEL REPORT.json"""
 import json, os, sys, time
 from fractions import Fraction
 
@@ -50,7 +50,7 @@ def plain_right(task, text):
 
 
 def main(port, name, path):
-    with open(os.path.join(ROOT, "tools", "assist", "deep_tasks.v1.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "tools", "assist", "crux_tasks.v1.json"), encoding="utf-8") as f:
         tasks = json.load(f)["tasks"]
     rows = []
     for t in tasks:

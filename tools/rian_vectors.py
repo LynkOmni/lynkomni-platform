@@ -21,11 +21,11 @@ JOBS = [
     ("What is the margin, and the notice?", DOCS, "business_computer", None, [PLAN, READ, M, "nonsense", '{"sum":"100 * (F1-F2)/F1"}', M, W, W.replace("60 days.", "90 days."), W]),
     ("What is the margin, and the notice?", DOCS, "organisation_server", None, [PLAN, READ, M, '{"sum":"F1-F2"}', '{"sum":"F1/F2"}', M, '{"sum":"F1 + 999"}', '{"quote":"","passage":1}', '{"quote":""}', '{"quote":""}']),
     ("Notice?", DOCS, "device", None, []), ("Notice?", DOCS, "free_test_machine", None, []), ("Notice?", DOCS, "lynkomni_server", None, []), (" ", DOCS, "business_computer", None, []), ("Q", [{"name": "a", "text": " \n "}], "business_computer", None, []),
-    ("Notice?", DOCS, "lynkomni_server", "deep_30", ["not json", W, W, W]),
-    ("Notice?", DOCS, "lynkomni_server", "deep_30", ["{}", '{"quote":"made up words","passage":3}', "{}", '{"quote":"60 days","passage":2}', "[]", '{"x":1}']),
-    ("Notice?", DOCS, "lynkomni_server", "deep_30", [("{}", 70_000), (W, 50_000)]),
+    ("Notice?", DOCS, "lynkomni_server", "crux_30", ["not json", W, W, W]),
+    ("Notice?", DOCS, "lynkomni_server", "crux_30", ["{}", '{"quote":"made up words","passage":3}', "{}", '{"quote":"60 days","passage":2}', "[]", '{"x":1}']),
+    ("Notice?", DOCS, "lynkomni_server", "crux_30", [("{}", 70_000), (W, 50_000)]),
     ("What about penguins, and how many in all?", LONG, "business_computer", None, ['{"asks":[{"ask":"what about penguins","kind":"words"},{"ask":"how many","kind":"number"}]}'] + ["{}"] * 20 + ['{"sum":"","missing":"the total"}'] * 3),
-    ("STOP", DOCS, "lynkomni_server", "deep_100", [PLAN, READ, M]),
+    ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
 
 

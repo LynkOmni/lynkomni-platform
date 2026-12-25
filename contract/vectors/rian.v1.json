@@ -477,7 +477,7 @@
  "earns": [
   [
    {
-    "id": "deep_30",
+    "id": "crux_30",
     "questions": 30,
     "cents": 900
    },
@@ -492,7 +492,7 @@
   ],
   [
    {
-    "id": "deep_100",
+    "id": "crux_100",
     "questions": 100,
     "cents": 2500
    },
@@ -507,7 +507,7 @@
   ],
   [
    {
-    "id": "deep_300",
+    "id": "crux_300",
     "questions": 300,
     "cents": 6500
    },
@@ -1222,7 +1222,7 @@
     }
    ],
    "place": "lynkomni_server",
-   "pack": "deep_30",
+   "pack": "crux_30",
    "started": {
     "ok": true,
     "state": "reading",
@@ -1377,7 +1377,7 @@
    },
    "counts": true,
    "pack_after": {
-    "id": "deep_30",
+    "id": "crux_30",
     "questions": 30,
     "used": 1,
     "running": 0
@@ -1400,7 +1400,7 @@
     }
    ],
    "place": "lynkomni_server",
-   "pack": "deep_30",
+   "pack": "crux_30",
    "started": {
     "ok": true,
     "state": "reading",
@@ -1570,7 +1570,7 @@
    },
    "counts": false,
    "pack_after": {
-    "id": "deep_30",
+    "id": "crux_30",
     "questions": 30,
     "used": 0,
     "running": 0
@@ -1593,7 +1593,7 @@
     }
    ],
    "place": "lynkomni_server",
-   "pack": "deep_30",
+   "pack": "crux_30",
    "started": {
     "ok": true,
     "state": "reading",
@@ -1713,7 +1713,7 @@
    },
    "counts": false,
    "pack_after": {
-    "id": "deep_30",
+    "id": "crux_30",
     "questions": 30,
     "used": 0,
     "running": 0
@@ -2318,7 +2318,7 @@
     }
    ],
    "place": "lynkomni_server",
-   "pack": "deep_100",
+   "pack": "crux_100",
    "started": {
     "ok": true,
     "state": "reading",
@@ -2477,7 +2477,7 @@
    },
    "counts": true,
    "pack_after": {
-    "id": "deep_100",
+    "id": "crux_100",
     "questions": 100,
     "used": 1,
     "running": 0

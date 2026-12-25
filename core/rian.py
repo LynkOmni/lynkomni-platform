@@ -1,4 +1,4 @@
-"""LynkRian Deep (owner, 25 December 2026; catalog/rian.v1.json): hard questions about a person's own documents, answered slowly and
+"""LynkRian Crux (owner, 25 December 2026; catalog/rian.v1.json): hard questions about a person's own documents, answered slowly and
 carefully by an open model on the business's or organisation's own computer, or on LynkOmni's server against a question the subscriber has paid for.
 
 The model only points and proposes: which figures and words in the documents matter, and which sum answers the question. This module checks
@@ -13,14 +13,14 @@ from fractions import Fraction
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian.v1.json"), encoding="utf-8") as _f:
     RIAN = json.load(_f)
-D = RIAN["deep"]
+D = RIAN["crux"]
 _NUM = re.compile(r"[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?")
 _SPACES = re.compile(r"\s+")
 
 
 # ---- where it may run ----
 def may_run(member, place, testing=False, pack=None):
-    """(True, None), or (False, why). On LynkOmni's server Deep needs a paid question left; a free test machine never serves people."""
+    """(True, None), or (False, why). On LynkOmni's server Crux needs a paid question left; a free test machine never serves people."""
     p = RIAN["places"].get(place)
     if p is None or member not in RIAN["members"]:
         return False, "unknown"
@@ -28,7 +28,7 @@ def may_run(member, place, testing=False, pack=None):
         return (True, None) if testing else (False, "tests_only")
     if place not in RIAN["members"][member]["runs_on"]:
         return False, "too_weak"
-    if member == "deep" and p["paid_by"] == "lynkomni" and left(pack) < 1:
+    if member == "crux" and p["paid_by"] == "lynkomni" and left(pack) < 1:
         return False, "pack_needed"
     return True, None
 
@@ -206,7 +206,7 @@ def shown(value, places=None):
 
 
 # ---- the job ----
-def start(question, docs, place, member="deep", decimal=".", testing=False, pack=None):
+def start(question, docs, place, member="crux", decimal=".", testing=False, pack=None):
     """A new job as plain data, or {"ok": False, "why"}."""
     ok, why = may_run(member, place, testing, pack)
     if not ok:
@@ -218,7 +218,7 @@ def start(question, docs, place, member="deep", decimal=".", testing=False, pack
         return {"ok": False, "why": "documents_needed"}
     if len(ps) > D["passages_max"]:
         return {"ok": False, "why": "too_long"}
-    if place == "lynkomni_server" and member == "deep":
+    if place == "lynkomni_server" and member == "crux":
         pack["running"] += 1
     left_out = [p["n"] for p in ps if orders_in(p["text"])]
     return {"ok": True, "state": "reading", "question": question.strip(), "decimal": decimal, "passages": ps, "left_out": left_out,

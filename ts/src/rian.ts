@@ -1,10 +1,10 @@
-/** LynkRian Deep: the port of core/rian.py. An open model points at figures and words in a person's own documents and writes the sum; this
+/** LynkRian Crux: the port of core/rian.py. An open model points at figures and words in a person's own documents and writes the sum; this
  *  checks that each one stands there, works the sum out exactly and wants several separate tries to agree. A job is plain data, saved after
  *  every step. Rules: catalog/rian.v1.json; cases: contract/vectors/rian.v1.json (python3 tools/rian_vectors.py). */
 import { RIAN } from "./rian.generated.js";
 import { mqDigits } from "./mapask.js";
 
-const RD = RIAN.deep, RN = /[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g;
+const RD = RIAN.crux, RN = /[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g;
 export interface RiFrac { n: bigint; d: bigint }
 export interface RiPassage { n: number; doc: string; text: string }
 export interface RiTry { key: string; sum?: string; quote?: string; say?: string }
@@ -27,7 +27,7 @@ export function riMayRun(member: string, place: string, testing = false, pack: R
   if (!p || !m) return { ok: false, why: "unknown" };
   if (!p.users) return testing ? { ok: true, why: null } : { ok: false, why: "tests_only" };
   if (!m.runs_on.includes(place)) return { ok: false, why: "too_weak" };
-  return member === "deep" && p.paid_by === "lynkomni" && riLeft(pack) < 1 ? { ok: false, why: "pack_needed" } : { ok: true, why: null };
+  return member === "crux" && p.paid_by === "lynkomni" && riLeft(pack) < 1 ? { ok: false, why: "pack_needed" } : { ok: true, why: null };
 }
 // ---- who pays ----
 export function riEarns(pack: { questions: number; cents: number }): { price: number; server: number; payment: number; profit: number; margin_bp: number; ok: boolean } {
@@ -108,10 +108,10 @@ export function riShown(v: RiFrac, places: number = RD.places_shown): { text: st
 }
 // ---- the job ----
 export function riStart(question: string, docs: readonly { name: string; text: string }[], place: string, o: { member?: string; decimal?: string; testing?: boolean; pack?: RiPack | null } = {}): RiJob | { ok: false; why: string } {
-  const member = o.member ?? "deep", may = riMayRun(member, place, o.testing, o.pack ?? null); if (!may.ok) return { ok: false, why: may.why! };
+  const member = o.member ?? "crux", may = riMayRun(member, place, o.testing, o.pack ?? null); if (!may.ok) return { ok: false, why: may.why! };
   if (!question.trim()) return { ok: false, why: "question_needed" };
   const ps = riPassages(docs); if (!ps.length) return { ok: false, why: "documents_needed" }; if (ps.length > RD.passages_max) return { ok: false, why: "too_long" };
-  if (place === "lynkomni_server" && member === "deep") o.pack!.running++;
+  if (place === "lynkomni_server" && member === "crux") o.pack!.running++;
   return { ok: true, state: "reading", question: question.trim(), decimal: o.decimal ?? ".", passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, read_to: 0, calls: 0, ms: 0, facts: [], asks: null };
 }
 function riJson(text: string): Record<string, unknown> { const i = text.indexOf("{"), j = text.lastIndexOf("}"); try { const v: unknown = i >= 0 ? JSON.parse(text.slice(i, j + 1)) : {}; return v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {}; } catch { return {}; } }
