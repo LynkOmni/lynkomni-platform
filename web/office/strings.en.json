@@ -11244,6 +11244,8 @@
  "pp_k_now": "Now press your place.",
  "pp_k_none": "No {n} places together here. Try another section or fewer people.",
  "pp_k_taken": "Someone else already has this place. Choose another one.",
+ "pp_friends": "Your friends",
+ "pp_k_friend": "{name} chose this place. Choose another one.",
  "pp_k_most": "One order can have at most {n} places.",
  "pp_k_yours": "Your places",
  "pp_k_nothing": "Nothing chosen yet.",

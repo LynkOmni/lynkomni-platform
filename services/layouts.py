@@ -7,9 +7,11 @@
 - The guests of a private party are kept apart in the vault and never in the layout, an event or the public copy. Every version stays and can be opened again.
 - It belongs to the business that made it: no other business ever reads it."""
 import json
+import secrets
 import time
 
 from core import layouts as LY
+from core.secrethash import lookup_digest
 from services.improvements import Table
 
 MAY = tuple(LY.LAYOUTS["in_use"]["may_change"])
@@ -23,6 +25,7 @@ class Refused(ValueError):
 class Layouts:
     def __init__(s, platform):
         s.p, s.t, s.v, s.lost = platform, Table(platform.c.store.db, "ly_uses"), Table(platform.c.store.db, "ly_versions"), Table(platform.c.store.db, "ly_lost")
+        s.groups = Table(platform.c.store.db, "ly_together")
         s.on_gone = {}                                              # service: fn(merchant, ref, names of the places that are gone, now)
 
     @staticmethod
@@ -146,6 +149,37 @@ class Layouts:
     def offers(s, m, service, ref, section, n, taken=(), now=None):
         """What a basic phone or a call offers (core/channels.py seats menu): only from the layout in use."""
         r = s.t.get(s._key(m, service, ref)); return LY.offers(r["book"], section, n, taken, time.time() if now is None else now) if r else []
+
+    # ---- friends who choose their own places, each on their own phone (ts/src/plantogether.ts has the same rules)
+    def together(s, m, service, ref, by, n, until, now=None):
+        """One person asks up to n-1 others. The code travels in the link after the # and is kept only as a digest. Choosing holds nothing."""
+        t = time.time() if now is None else now
+        if s.t.get(s._key(m, service, ref)) is None or not (isinstance(n, int) and 2 <= n <= 20) or until <= t: raise Refused("together")
+        code = secrets.token_urlsafe(24); i = lookup_digest(code)
+        s.groups.put(i, {"id": i, "m": m, "service": service, "ref": ref, "who": [by], "n": n, "until": until, "picks": {}}); return code
+
+    def _group(s, code, t):
+        g = s.groups.get(lookup_digest(code))
+        if g is None or t >= g["until"]: raise KeyError("this link has ended")
+        return g
+
+    def join(s, code, person, now=None):
+        g = s._group(code, time.time() if now is None else now)
+        if person not in g["who"]:
+            if len(g["who"]) >= g["n"]: raise Refused("full")
+            g["who"].append(person); s.groups.put(g["id"], g)
+        return {"places": dict(g["picks"]), "people": len(g["who"]), "of": g["n"], "until": g["until"]}
+
+    def pick(s, code, person, place, taken=(), now=None):
+        """One place each: another one changes it, the same one gives it back; never a friend's place and never one that is gone."""
+        t = time.time() if now is None else now; g = s._group(code, t); book = s.t.get(s._key(g["m"], g["service"], g["ref"]))["book"]
+        if person not in g["who"]: raise KeyError("this link is not for you yet")
+        called = LY.names(book, t); marks = {called[x["id"]]: x["mark"] for x in LY.places(book, t)}
+        if g["picks"].get(person) == place: g["picks"].pop(person)
+        elif place in g["picks"].values(): raise Refused("friend", [place])
+        elif place in taken or marks.get(place, "closed") in ("closed", "companion", "women"): raise Refused("taken", [place])
+        else: g["picks"][person] = place
+        s.groups.put(g["id"], g); return dict(g["picks"])
 
     def versions(s, m, service, ref):
         key = s._key(m, service, ref) + "|"

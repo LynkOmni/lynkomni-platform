@@ -77,6 +77,13 @@ class Cloud(unittest.TestCase):
         self.assertEqual(o(2), [["A1", "A2"], ["B1", "B2"], ["B3", "B4"]]); self.assertEqual(o(2, ["A2", "B1"]), [["B2", "B3"]]); self.assertEqual((o(5), self.L.offers(M, "event", "none", s, 1)), ([], []))
         self.assertEqual(LY.offers(BOOKS[1], "s1", 1, (), NOW), [["Stalls B2"]] if "Stalls B2" in LY.names(BOOKS[1], NOW).values() else [["B2"]])      # the wheelchair place and its companion are not given out unasked
 
+    def test_friends_choose_their_own_places_and_the_link_ends(self):
+        L = self.L; self.refused("together", L.together, M, "event", "e1", "ama", 3, NOW + 600, NOW); L.use(M, "event", "e1", self.hall, "own", now=NOW); c = L.together(M, "event", "e1", "ama", 2, NOW + 600, NOW)
+        self.assertNotIn(c, str(list(L.groups.items()))); L.pick(c, "ama", "A1", now=NOW); self.assertEqual(L.join(c, "leo", NOW)["places"], {"ama": "A1"}); self.refused("full", L.join, c, "nia", NOW)
+        self.refused("friend", L.pick, c, "leo", "A1", now=NOW); self.refused("taken", L.pick, c, "leo", "A2", ["A2"], NOW); self.refused("taken", L.pick, c, "leo", "Z9", now=NOW); self.assertEqual(L.pick(c, "leo", "A3", now=NOW), {"ama": "A1", "leo": "A3"})
+        self.assertEqual(L.pick(c, "ama", "A1", now=NOW), {"leo": "A3"})
+        with self.assertRaises(KeyError): L.pick(c, "ama", "A1", now=NOW + 600)
+
     def test_the_businesss_own_website_shows_the_same_layout_without_guests(self):
         self.L.use(M, "event", "e1", {**self.hall, "guests": [{"id": "g1", "name": "Ama Osei"}]}, "own", now=NOW); self.L.use("m2", "event", "e9", self.hall, "own", now=NOW) if self.p.shared.set_role("m2", "own", "owner", "x") else None
         l = self.p.developers.routes["bookings:layouts.read"](M, "GET", "/v1/bookings/layouts", None); self.assertEqual([(r["id"], r["places"], r["set_by"]) for r in l["records"]], [("event.e1", 7, None)]); self.assertNotIn("Ama", str(l))
