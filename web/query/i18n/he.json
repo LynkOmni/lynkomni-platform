@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "4d4a87001a1ad49f1b2b4c48958d0ba80f7fb3ed2dc7223c23cb5e2061751936",
+ "source_sha256": "eb0cd0fcf5136e8ddac3f365fb575f0a22ba066541838e2cf367fdebe972def6",
  "texts": {
   "qy_add": "הוסיפו את זה לאתר שלכם",
   "qy_add_code": "קוד להדבקה",
@@ -42,7 +42,7 @@
   "qy_f_search": "גלוי בחיפוש",
   "qy_f_title": "כותרת העמוד",
   "qy_fell": "למה הביקורים ירדו",
-  "qy_fell_sub": "{n} ביקורים פחות מהחודש שעבר.",
+  "qy_fell_sub": "פחות ביקורים מהחודש שעבר: {n}.",
   "qy_fewer": "להציג פחות",
   "qy_fixes": "תיקונים שמחכים לאדם",
   "qy_fixes_sub": "LynkAssist והעובדים כותבים טיוטות. הבעלים או מנהל מאשרים. כל תיקון אפשר לבטל במשך 90 יום.",
