@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LiveSchool } from "../src/schoollive.js";
-import { LiveCare } from "../src/schoolcare.js";
+import { LiveSchoolCare } from "../src/schoolcare.js";
 import { LiveSchoolYears } from "../src/schoolyears.js";
 import type { SyOp } from "../src/schoolyears.js";
 
@@ -12,7 +12,7 @@ const make = (name = "Hill School") => {
   const t1 = s.addTerm("head", "Term 1", "2026-09-07", "2026-12-18").id!, t2 = s.addTerm("head", "Term 2", "2027-01-11", "2027-03-26").id!;
   const p4 = s.addClass("off", "P4", "ta", [{ subject: "Maths", teacher: "ta" }, { subject: "Science", teacher: "ta" }]).id!, p5 = s.addClass("off", "P5", "ta", []).id!;
   const kid = (n: string): string => { const l = s.enrol("off", { name: n, adult: false, cls: p4, since: "2026-09-07" }).id!; s.addGuardian("off", l, `${n}-mum`, n, "Mother"); return l; };
-  const k = new LiveCare(s), y = new LiveSchoolYears(s, k, name, () => `ABCD-EFGH-JK${String(++c.code).padStart(2, "0")}`, (r) => c.sent.push(r.id));
+  const k = new LiveSchoolCare(s), y = new LiveSchoolYears(s, k, name, () => `ABCD-EFGH-JK${String(++c.code).padStart(2, "0")}`, (r) => c.sent.push(r.id));
   const card = (l: string, term: string, maths: number, sci: number): void => { for (const [subject, p] of [["Maths", maths], ["Science", sci]] as const) { const w = s.works.find((x) => x.subject === subject && x.term === term)?.id ?? s.addWork("ta", { cls: p4, subject, term, title: "Exam", max: 100, weight: 10_000 }).id!; s.mark("ta", w, l, p); } s.publish(s.draft("ta", l, term, "Well done").id!, "head"); };
   return { c, s, k, y, t1, t2, p4, p5, ana: kid("Ana"), bo: kid("Bo"), card };
 };

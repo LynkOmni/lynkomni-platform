@@ -7,7 +7,7 @@ import { moveInCheck, parseDate } from "./enterprise.js";
 import type { CheckError, EnterpriseRegister } from "./enterprise.js";
 import { scRound } from "./schoollive.js";
 import type { LiveSchool, ScHere, ScRes } from "./schoollive.js";
-import type { LiveCare } from "./schoolcare.js";
+import type { LiveSchoolCare } from "./schoolcare.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 const SYR = SCHOOL.years;
@@ -31,7 +31,7 @@ export class LiveSchoolYears {
   private trace = new Map<string, Record<string, string[]>>();
   private seen = new Set<string>(); private n = 0;
   /** `code` gives a new unguessable code; `partner` is the signed register partner, when there is one. */
-  constructor(public school: LiveSchool, public care: LiveCare, public name: string, private code: () => string, public partner: ((r: SyReturn) => void) | null = null) {}
+  constructor(public school: LiveSchool, public care: LiveSchoolCare, public name: string, private code: () => string, public partner: ((r: SyReturn) => void) | null = null) {}
   private lead(who: string): boolean { return this.school.can(who, SYR.year_end.decide); }
   private mayAsk(who: string, learner: string): boolean { const l = this.school.learner(learner); return !!l && ((l.adult && who === learner) || this.school.guardians.some((g) => g.learner === learner && g.person === who && g.limit === "none")); }
 

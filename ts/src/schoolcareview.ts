@@ -3,7 +3,7 @@
  *  ts/src/schoolview.ts, from schoolcare.ts and schoolyears.ts. The person serving, driving or at the gate sees what to do and never why; no
  *  place where a child is, is ever shown; a flag is never an accusation. Words live in web/office (prefix sch_). */
 import { SCHOOL } from "./school.generated.js";
-import { LiveCare } from "./schoolcare.js";
+import { LiveSchoolCare } from "./schoolcare.js";
 import type { SkHealth, SkIncident } from "./schoolcare.js";
 import { LiveSchoolYears } from "./schoolyears.js";
 import type { SyFlag, SyOutcome, SyPack, SyReturn } from "./schoolyears.js";
@@ -23,12 +23,12 @@ const SQ_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const sqParts = (s: string | undefined): string[] => (s ?? "").split(/[,;،、，]/).map((x) => x.trim()).filter(Boolean);
 
 export class SchoolCareView {
-  C: LiveCare; Y: LiveSchoolYears; told = 0;
+  C: LiveSchoolCare; Y: LiveSchoolYears; told = 0;
   private look: { learner: string; full: { kind: SkHealth; what: string; act: string }[] | null; act: string[]; ok: boolean } | null = null;
   private lines: { t: number; text: string }[] | null = null; private gate: { ok: boolean; text: string } | null = null;
   private code = ""; private seen: string[] | null = null; private pack: SyPack | null = null; private counts: { figure: string; list: string[] } | null = null; private file: { row: number; column: string; issue: string }[] | null = null;
   constructor(private v: SchoolView) {
-    this.C = new LiveCare(v.E, () => { this.told++; });
+    this.C = new LiveSchoolCare(v.E, () => { this.told++; });
     this.Y = new LiveSchoolYears(v.E, this.C, v.t("of_entity_school"), () => Array.from({ length: SCHOOL.years.transcript.code_groups }, () => Array.from({ length: 4 }, () => SQ_LETTERS[randomBelow(SQ_LETTERS.length)]!).join("")).join("-"));
   }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
@@ -42,7 +42,7 @@ export class SchoolCareView {
   private note(text: string): string { return `<p class="note">${shEsc(text)}</p>`; }
   private link(act: string, word: string): string { return this.v.btn(act, word, "link"); }
   private bold(name: string, under = ""): string { return `<span class="sch-who"><strong dir="auto">${shEsc(name)}</strong>${under ? `<br><span class="note" dir="auto">${shEsc(under)}</span>` : ""}</span>`; }
-  private area(id: string, key: string, label: string, eg: string, rows = 2): string { return `<label class="of-field" for="${id}"><span>${shEsc(this.t(label))}</span><textarea id="${id}" rows="${rows}" data-draft data-in="of:sch:f:${key}" placeholder="${shEsc(this.t("of_grid_eg", { x: eg }))}">${shEsc(this.v.f[key] ?? "")}</textarea></label>`; }
+  private area(id: string, key: string, label: string, eg: string, rows = 2): string { return `<label class="of-field" for="${id}"><span>${shEsc(this.t(label))}</span><textarea class="of-note" id="${id}" rows="${rows}" data-draft data-in="of:sch:f:${key}" placeholder="${shEsc(this.t("of_grid_eg", { x: eg }))}">${shEsc(this.v.f[key] ?? "")}</textarea></label>`; }
   private all(): [string, string][] { return this.v.E.learners.filter((l) => l.state === "enrolled").map((l) => [l.id, l.name]); }
   private learner(id: string, key: string): string { return this.v.select(id, key, "sch_learner", this.all()); }
   private clock(t: number): string { const m = Math.floor((((t + this.v.c.offset()) % 86_400) + 86_400) % 86_400 / 60); return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; }
@@ -74,7 +74,7 @@ export class SchoolCareView {
       ${v.section(this.t("sch_early"), `${this.gate ? noticeHtml(this.t, this.gate.ok ? { level: "success", text: this.gate.text } : { level: "warning", text: this.gate.text, how: this.t("sch_gate_no_how") }) : ""}<div class="acl-form">${this.learner("sqGL", "glearner")}${v.field("sqGP", "gperson", "sch_with_whom", "Nadia")}</div><div class="acl-acts">${v.btn("gate:home", "sch_gate_go", "primary")}</div>
         ${C.gone.length ? `<ul class="rows">${C.gone.map((g) => `<li><span dir="auto">${shEsc(`${v.name(g.learner)} · ${g.to}`)}</span><span>${shEsc(this.clock(g.t))}</span></li>`).join("")}</ul>` : ""}
         <h3>${shEsc(this.t("sch_may_fetch"))}</h3><div class="acl-form">${v.select("sqGN", "npair", "sch_named_by", pairs)}${v.field("sqGW", "nperson", "crl_f_name", "Marta")}</div><div class="acl-acts">${v.btn("gate:name", "acl_save")}</div>`)}
-      ${v.section(this.t("ppl_at_visitors"), `${inside.length ? v.table(["crl_f_name", "sch_comes_to", "sc_col_in", "of_col_action"], inside.map((x) => [this.bold(x.name), shEsc(v.name(x.host)), shEsc(this.clock(x.in)), this.link(`gate:out:${x.id}`, "sch_gone_out")])) : this.none()}<div class="acl-form">${v.field("sqVN", "vname", "crl_f_name", "Lin")}${v.select("sqVH", "vhost", "sch_comes_to", E.staff.map((s) => [s.id, s.name]))}</div><div class="acl-acts">${v.btn("gate:in", "sch_let_in")}${v.btn("gate:me:in", "sch_i_am_in")}${v.btn("gate:me:out", "sch_i_go")}</div>`)}`;
+      ${v.section(this.t("sch_visitors"), `${inside.length ? v.table(["crl_f_name", "sch_comes_to", "sc_col_in", "of_col_action"], inside.map((x) => [this.bold(x.name), shEsc(v.name(x.host)), shEsc(this.clock(x.in)), this.link(`gate:out:${x.id}`, "sch_gone_out")])) : this.none()}<div class="acl-form">${v.field("sqVN", "vname", "crl_f_name", "Lin")}${v.select("sqVH", "vhost", "sch_comes_to", E.staff.map((s) => [s.id, s.name]))}</div><div class="acl-acts">${v.btn("gate:in", "sch_let_in")}${v.btn("gate:me:in", "sch_i_am_in")}${v.btn("gate:me:out", "sch_i_go")}</div>`)}`;
   }
 
   // ---- the bus ----
@@ -112,7 +112,7 @@ export class SchoolCareView {
       ${v.section(this.t("sch_close_year"), `<div class="acl-form">${v.field("sqYY", "yyear", "of_col_year", "2026/27")}${v.select("sqYF", "yfrom", "sch_first_term", terms)}${v.select("sqYT", "yto", "sch_last_term", terms)}${v.select("sqYO", "yout", "sch_outcome", SCHOOL.years.year_end.outcomes.map((o) => [o, this.t(SQ_OUT[o])]))}${v.select("sqYN", "ynext", "sch_next_class", other.length ? other : [["", "–"]])}${v.field("sqYR", "ywhy", "acl_f_reason", this.t("sch_repeat_eg"))}</div><div class="acl-acts">${v.btn("rec:close", "sch_close_year", "primary")}</div>`)}
       ${v.section(this.t("sch_record"), `${this.code ? noticeHtml(this.t, { level: "success", text: this.t("sch_code_once", { code: this.code }) }) : ""}${recs.length ? v.table(["of_col_date", "of_page_sch_records", "of_col_state", "of_col_action"], recs.map((r) => [shEsc(r.issued), shEsc(r.years.map((y) => y.year).join(", ")), r.cancelled ? `${shEsc(this.t("rv_st_cancelled"))}<br><span class="note" dir="auto">${shEsc(r.cancelled.reason)}</span>` : shEsc(this.t("sch_valid")), r.cancelled ? "" : this.link(`rec:cancel:${r.id}`, "sch_cancel_record")])) : ""}
         <div class="acl-form">${ask.length ? v.select("sqRA", "rask", "sch_asked_by", ask) : ""}${recs.some((r) => !r.cancelled) ? v.field("sqRW", "rwhy", "acl_f_reason", this.t("sch_cancel_eg")) : ""}</div><div class="acl-acts">${v.btn("rec:issue", "sch_issue", "primary")}</div>
-        <h3>${shEsc(this.t("sch_check_code"))}</h3>${told}<div class="acl-form">${v.field("sqRC", "rcode", "ppl_at_cert_code", "K7QM-2XWP-9DRT")}</div><div class="acl-acts">${v.btn("rec:check", "sc_f_check")}</div>`)}
+        <h3>${shEsc(this.t("sch_check_code"))}</h3>${told}<div class="acl-form">${v.field("sqRC", "rcode", "sch_code_f", "K7QM-2XWP-9DRT")}</div><div class="acl-acts">${v.btn("rec:check", "sc_f_check")}</div>`)}
       ${v.section(this.t("sch_move"), `${this.pack && this.pack.learner === l.name ? `${noticeHtml(this.t, { level: "success", text: this.t("sch_pack_ready") })}<ul class="rows"><li><span>${shEsc(this.t("of_page_sch_records"))}</span><span>${this.pack.years.length}</span></li><li><span>${shEsc(this.t("of_page_sch_cards"))}</span><span>${this.pack.cards.length}</span></li><li><span>${shEsc(this.t("sch_notes"))}</span><span>${this.pack.health ? this.pack.health.length : "–"}</span></li><li><span>${shEsc(this.t("sch_seal"))}</span><span dir="ltr">${shEsc(this.pack.print.slice(0, 16))}</span></li></ul>` : ""}<div class="acl-form">${v.field("sqPS", "pto", "sch_new_school", "Bay School")}${v.select("sqPH", "phealth", "sch_with_health", this.yn())}</div><div class="acl-acts">${v.btn("rec:pack", "sch_make_pack")}</div>`)}
       ${v.section(this.t("sch_help_look"), `${flags.length ? v.table(["sch_learner", "of_credit_reason", "of_col_action"], flags.map((f) => [this.bold(v.name(f.learner)), shEsc(f.reasons.map((r) => this.t(SQ_FLAG[r.what], r.what === "marks" ? { share: v.c.share(r.n) } : { n: r.n })).join(" · ")), `${this.link(`rec:did:${f.id}`, "sch_i_helped")} ${this.link(`rec:fine:${f.id}`, "sch_not_needed")}`])) + this.area("sqFT", "ftext", "sch_did_words", this.t("sch_did_eg")) : this.none()}<div class="acl-acts">${v.btn("rec:look", "sch_look_now")}</div>`)}`;
   }

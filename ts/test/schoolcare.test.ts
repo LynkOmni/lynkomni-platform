@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LiveSchool } from "../src/schoollive.js";
-import { LiveCare } from "../src/schoolcare.js";
+import { LiveSchoolCare } from "../src/schoolcare.js";
 
 const make = () => {
   const c = { day: "2026-09-07", t: 1000 }, told: string[] = [];
@@ -10,7 +10,7 @@ const make = () => {
   s.addTerm("head", "Term 1", "2026-09-07", "2026-12-18");
   const cls = s.addClass("off", "P1", "ta", [{ subject: "Reading", teacher: "ta" }]).id!;
   const kid = (n: string): string => { const l = s.enrol("off", { name: n, adult: false, cls }).id!; s.addGuardian("off", l, `${n}-mum`, n, "Mother"); return l; };
-  return { c, s, told, cls, ana: kid("Ana"), bo: kid("Bo"), cy: kid("Cy"), k: new LiveCare(s, (p, w, l) => told.push(`${p}:${w}:${l}`)) };
+  return { c, s, told, cls, ana: kid("Ana"), bo: kid("Bo"), cy: kid("Cy"), k: new LiveSchoolCare(s, (p, w, l) => told.push(`${p}:${w}:${l}`)) };
 };
 
 test("a health note tells the teacher what to do and only the nurse why", () => {

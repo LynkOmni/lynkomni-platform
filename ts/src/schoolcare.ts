@@ -18,7 +18,7 @@ export interface SkLoan { id: string; item: string; learner: string; given: stri
 const skNo = (why: string): ScRes => ({ ok: false, why });
 const skFold = (s: string): string => s.normalize("NFKC").trim().toLowerCase();
 
-export class LiveCare {
+export class LiveSchoolCare {
   notes: SkNote[] = []; reports: SkReport[] = []; line: { t: number; text: string; seen: string | null }[] = []; visits: SkVisit[] = [];
   rolls: SkRoll[] = []; routes: SkRoute[] = []; trips: SkTrip[] = []; loans: SkLoan[] = [];
   /** Who a guardian named to collect a learner, beside the guardians. */

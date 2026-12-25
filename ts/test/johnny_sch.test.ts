@@ -7,7 +7,7 @@ import { LiveSchool } from "../src/schoollive.js";
 import type { ScHere, ScStaff } from "../src/schoollive.js";
 import { LiveAdmissions } from "../src/schooladmit.js";
 import { LiveFees } from "../src/schoolfees.js";
-import { LiveCare } from "../src/schoolcare.js";
+import { LiveSchoolCare } from "../src/schoolcare.js";
 import { LiveTimetable } from "../src/schooltime.js";
 import type { StNeed } from "../src/schooltime.js";
 import { LiveSchoolYears } from "../src/schoolyears.js";
@@ -23,7 +23,7 @@ function world(classes = 1, size = 1) {
   const t1 = s.addTerm("johnny", "Term 1", "2026-09-07", "2026-12-18").id!, t2 = s.addTerm("johnny", "Term 2", "2027-01-11", "2027-03-26").id!;
   const cls = Array.from({ length: classes }, (_, i) => s.addClass("off", `Class ${i + 1}`, `t${i}`, [{ subject: "Maths", teacher: `t${i}` }]).id!);
   const kids = cls.map((k, i) => Array.from({ length: size }, (_, j) => { const l = s.enrol("off", { name: `Learner ${i + 1}-${String(j + 1).padStart(3, "0")}`, adult: false, cls: k, since: "2026-09-07" }).id!; s.addGuardian("off", l, `g${l}`, `h${l}`, "Mother"); return l; }));
-  const care = new LiveCare(s, (p, w, l) => told.push(`${p}:${w}:${l}`)), y = new LiveSchoolYears(s, care, "School of Fine Art", () => `SFA2-${String(++c.code).padStart(4, "0")}-QRST`);
+  const care = new LiveSchoolCare(s, (p, w, l) => told.push(`${p}:${w}:${l}`)), y = new LiveSchoolYears(s, care, "School of Fine Art", () => `SFA2-${String(++c.code).padStart(4, "0")}-QRST`);
   const exam = (i: number, term: string, max = 100): string => s.addWork(`t${i}`, { cls: cls[i]!, subject: "Maths", term, title: "Exam", max, weight: 10_000 }).id!;
   return { c, s, told, t1, t2, cls, kids, care, y, exam };
 }

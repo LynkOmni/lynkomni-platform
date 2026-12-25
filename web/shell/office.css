@@ -79,7 +79,7 @@
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
 .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-inline-size: 0; }
 .sch-who { display: inline-block; min-inline-size: 5.5em; }   /* a short name in a busy table never breaks inside a word */
-td > input + .acl-acts { margin-block-start: 8px; }
+td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .pl-score + .pl-acts { margin-block-start: 8px; }
 .acl-acts > button, .acl-acts > a, .of-sample > button { max-inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; height: auto; }
 .acl-who { max-inline-size: 320px; }
