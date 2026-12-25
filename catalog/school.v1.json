@@ -372,5 +372,39 @@
    ],
    "rule": "A book or device is one learner's until it comes back. Late or lost ones are listed for the school and told to the guardian; they never keep a learner from anything."
   }
+ },
+ "timetable": {
+  "make": [
+   "owner",
+   "head",
+   "office"
+  ],
+  "approve": [
+   "owner",
+   "head"
+  ],
+  "days": [
+   1,
+   7
+  ],
+  "periods": [
+   1,
+   16
+  ],
+  "teacher_day_max": 8,
+  "tries": 200000,
+  "rule": "A timetable is proposed from what each class needs and never uses a teacher, a class or a room twice at the same time, nor a teacher when they cannot come. When no timetable is possible it says which lesson did not fit, and never drops one in silence. A head approves it; the approved one never changes, a change is a new version. Cover for an absent teacher goes to someone free, first one who teaches the subject, then whoever covered least; a head confirms each one."
+ },
+ "exams": {
+  "plan": [
+   "owner",
+   "head",
+   "office"
+  ],
+  "extra_bp": [
+   0,
+   10000
+  ],
+  "rule": "No learner has two exams at once, and no room holds more than its seats. Neighbours sit different papers wherever there are enough papers, and where not it is said. Extra time and a separate room are for those the school agreed them for, and the seating plan never says why."
  }
 }

@@ -3398,43 +3398,43 @@
      "id": "enrolment",
      "leader": "Online registration and enrolment",
      "lynkomni": "Applications, waiting list, entrance tests and a named person who admits; the guardian does it once for several children",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schooladmit.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
     },
     {
      "id": "scheduling",
      "leader": "A master scheduler",
      "lynkomni": "A timetable built and checked for teachers, rooms and classes, proposed by LynkAssist and confirmed by the head, with cover lessons",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schooltime.ts (ts/test/schooltime.test.ts); its screens follow in 9B"
     },
     {
      "id": "fees",
      "leader": "Fee collection and online payment",
      "lynkomni": "Fees as LynkInv invoices paid by link or cash, family statements, payment plans, sponsors and grants; a learner is never locked out over money",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolfees.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
     },
     {
      "id": "health_safety",
      "leader": "Health records and incidents",
      "lynkomni": "Health notes only for those who need them, incidents, visitors, an emergency roll call that works offline, a private line about bullying",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
     },
     {
      "id": "transport_meals",
      "leader": "Transport in day-to-day operations",
      "lynkomni": "Bus routes with attendance on the bus, never a child's position; meals with allergy alerts and free meals nobody else sees",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
     },
     {
      "id": "library_assets",
      "leader": "Library and school property through partners",
      "lynkomni": "Textbooks, library loans and devices issued to a learner and returned",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
     },
     {
      "id": "exams",

@@ -35,6 +35,8 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in k[part]["rule"]]
     if "teacher" in k["health"]["read"] or "driver" in k["health"]["read"] or not set(k["incidents"]["private"]) <= set(k["incidents"]["kinds"]):
         out.append("health notes in full are for the nurse and the head, and private kinds are kinds of incident")
+    for part, words in (("timetable", ("says which lesson did not fit", "a head confirms each one", "A head approves it")), ("exams", ("never says why", "two exams at once"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
     if not set(r["admissions"]["decide"]) <= set(c["lead"]) or not set(r["fees"]["approve"]) <= set(c["lead"]):
         out.append("only an owner or a head admits a learner or approves help with fees")
     if r["children"]["no_learner_account_under"] != 18:
