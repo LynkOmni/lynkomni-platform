@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Darussa da horo",
   "nm_acc": "Lissafi",
@@ -74,6 +74,7 @@
   "nm_recover": "Dawo da biyan da ya kasa",
   "nm_renamed": "{old} ya sami sabon suna: {name}. Babu wani abu da zai canza.",
   "nm_rewards": "Aminci",
+  "nm_rian": "Ƙwaƙwalwar AI",
   "nm_safety": "Tsaro da bayar da rahoto",
   "nm_say": "Ana fadarsa haka: {spoken}",
   "nm_school": "Gudanar da makaranta",

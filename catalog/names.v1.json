@@ -405,6 +405,14 @@
    "spoken": "Link F A Q"
   },
   {
+   "id": "rian",
+   "name": "LynkRian",
+   "kind": "feature",
+   "part_of": "assist",
+   "icon": "product-assist",
+   "spoken": "Link Rian"
+  },
+  {
    "id": "support",
    "name": "LynkSupport",
    "kind": "service",

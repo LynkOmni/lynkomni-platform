@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "レッスンと修了証つきのコースを作成し、受講できます。",
   "nma_acc": "帳簿、経費、レポートを整理しておけます。",
@@ -55,6 +55,7 @@
   "nma_queue": "整理券を配り、混雑なしで順番に呼び出します。",
   "nma_recover": "失敗した支払いをフォローし、お客様がもう一度支払えるようにします。",
   "nma_rewards": "常連のお客様にポイント、特典、ギフトカードでお礼をします。",
+  "nma_rian": "LynkAssist の中にある AI。自由な質問に答え、数字を確認します。",
   "nma_safety": "安全上の問題を報告し、すぐに助けを受けられます。",
   "nma_school": "学校を運営します。クラス、学費、成績、保護者まで。",
   "nma_sdk": "アプリ開発のためのすぐに使えるコードキット。",

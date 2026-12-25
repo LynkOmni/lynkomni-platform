@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Ƙirƙira ka ɗauki kwasa-kwasai, da darussa da takardun shaida.",
   "nma_acc": "Ka riƙe littattafanka, kuɗaɗen da ka kashe da rahotanni cikin tsari.",
@@ -55,6 +55,7 @@
   "nma_queue": "Raba lambobin jerin gwano kuma ka kira mutane bi da bi, ba tare da cunkoso ba.",
   "nma_recover": "Bibiyi biyan da bai yi nasara ba don abokan ciniki su sake biya.",
   "nma_rewards": "Ba abokan ciniki masu aminci lada da maki, tayi da katunan kyauta.",
+  "nma_rian": "AI ɗin da ke cikin LynkAssist, mai amsa buɗaɗɗun tambayoyi da duba lambobi.",
   "nma_safety": "Ba da rahoton matsalar tsaro kuma ka sami taimako da sauri.",
   "nma_school": "Gudanar da makaranta: azuzuwa, kuɗin makaranta, maki da iyaye.",
   "nma_sdk": "Kayan lambar shirye don gina manhajoji.",

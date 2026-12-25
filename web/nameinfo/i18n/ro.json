@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Creează și urmează cursuri, cu lecții și certificate.",
   "nma_acc": "Ține în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -55,6 +55,7 @@
   "nma_queue": "Dă bonuri și cheamă oamenii pe rând, fără aglomerație.",
   "nma_recover": "Urmărește plățile eșuate ca clienții să poată plăti din nou.",
   "nma_rewards": "Răsplătește clienții fideli cu puncte, oferte și carduri cadou.",
+  "nma_rian": "AI-ul din LynkAssist care răspunde la întrebări deschise și verifică cifrele.",
   "nma_safety": "Raportează o problemă de siguranță și primește ajutor rapid.",
   "nma_school": "Conduce o școală: clase, taxe, note și părinți.",
   "nma_sdk": "Kituri de cod gata făcute pentru a construi aplicații.",

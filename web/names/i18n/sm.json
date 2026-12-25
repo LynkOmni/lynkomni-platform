@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Vasega ma aʻoaʻoga",
   "nm_acc": "Tausitusi",
@@ -74,6 +74,7 @@
   "nm_recover": "Toe aumai o totogi na le manuia",
   "nm_renamed": "O {old} ua i ai se igoa fou: {name}. E leai se isi mea e suia.",
   "nm_rewards": "Faʻamaoni",
+  "nm_rian": "Faiʻai o le AI",
   "nm_safety": "Saogalemu ma lipoti",
   "nm_say": "Fai mai: {spoken}",
   "nm_school": "Pulega o aʻoga",

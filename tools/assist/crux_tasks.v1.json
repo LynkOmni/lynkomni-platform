@@ -1031,6 +1031,184 @@
    ],
    "working": "360,000 - 45,000",
    "set": "fifth"
+  },
+  {
+   "id": "rand_trip",
+   "question": "How much in RWF does the student pay for the rand?",
+   "docs": [
+    {
+     "name": "Rates today",
+     "text": "South African rand: buying 74 RWF, selling 79 RWF.\nKenyan shilling: buying 10.6 RWF, selling 11.4 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The student wants 1,500 rand and pays in RWF."
+    }
+   ],
+   "expect": [
+    "118500"
+   ],
+   "working": "selling: 1,500 x 79",
+   "set": "sixth"
+  },
+  {
+   "id": "shilling_back",
+   "question": "How many RWF does the driver receive?",
+   "docs": [
+    {
+     "name": "Rates today",
+     "text": "Kenyan shilling: buying 10.6 RWF, selling 11.4 RWF.\nUgandan shilling: buying 0.37 RWF, selling 0.41 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The driver brings back 25,000 Ugandan shillings and takes RWF. There is no fee."
+    }
+   ],
+   "expect": [
+    "9250"
+   ],
+   "working": "buying: 25,000 x 0.37",
+   "set": "sixth"
+  },
+  {
+   "id": "used_phones",
+   "question": "What does the shop pay for the five phones?",
+   "docs": [
+    {
+     "name": "Second-hand desk",
+     "text": "We buy used phones at 45 USD each and sell used phones at 80 USD each."
+    },
+    {
+     "name": "Ticket 12",
+     "text": "The school hands in five used phones and is paid in cash."
+    }
+   ],
+   "expect": [
+    "225"
+   ],
+   "working": "buying: 5 x 45",
+   "set": "sixth"
+  },
+  {
+   "id": "maize",
+   "question": "How much does the family pay for the maize?",
+   "docs": [
+    {
+     "name": "Mill",
+     "text": "The mill buys maize at 420 RWF a kilo and sells maize at 560 RWF a kilo.\nMilling costs 30 RWF a kilo."
+    },
+    {
+     "name": "Order",
+     "text": "The family takes 60 kilos of maize, already milled, and pays the milling too."
+    }
+   ],
+   "expect": [
+    "35400"
+   ],
+   "working": "60 x (560 + 30)",
+   "set": "sixth"
+  },
+  {
+   "id": "oro",
+   "question": "¿Cuántos euros recibe la clienta?",
+   "docs": [
+    {
+     "name": "Tarifa",
+     "text": "Compramos oro a 58 EUR el gramo y vendemos oro a 71 EUR el gramo."
+    },
+    {
+     "name": "Visita",
+     "text": "La clienta entrega una pulsera de oro de 15 gramos. Se descuentan 20 EUR por el análisis."
+    }
+   ],
+   "expect": [
+    "850"
+   ],
+   "working": "15 x 58 - 20",
+   "set": "sixth"
+  },
+  {
+   "id": "margin_bag",
+   "question": "How much does the shop gain on each bag?",
+   "docs": [
+    {
+     "name": "Price list",
+     "text": "The shop buys flour at 18,500 RWF a bag and sells it at 21,000 RWF a bag. Carrying costs 700 RWF a bag."
+    }
+   ],
+   "expect": [
+    "1800"
+   ],
+   "working": "21,000 - 18,500 - 700",
+   "set": "sixth"
+  },
+  {
+   "id": "tank",
+   "question": "How many full days does the water last?",
+   "docs": [
+    {
+     "name": "Tank",
+     "text": "The tank holds 5,000 litres and is three quarters full."
+    },
+    {
+     "name": "Use",
+     "text": "The clinic uses 420 litres a day."
+    }
+   ],
+   "expect": [
+    "8"
+   ],
+   "working": "3,750 / 420 = 8.9, full days only",
+   "set": "sixth"
+  },
+  {
+   "id": "discount_order",
+   "question": "Which discount, in percent, does an order of 45 chairs get?",
+   "docs": [
+    {
+     "name": "Price list",
+     "text": "Orders of 20 chairs or more get 5 percent off, orders of 50 or more get 9 percent off."
+    }
+   ],
+   "expect": [
+    "5"
+   ],
+   "working": "45 is below 50",
+   "set": "sixth"
+  },
+  {
+   "id": "late_fee",
+   "question": "How much must Paul pay on 18 June?",
+   "docs": [
+    {
+     "name": "Rule",
+     "text": "A loan paid back late costs 2,000 RWF for each day after the due day."
+    },
+    {
+     "name": "Loan",
+     "text": "Paul owes 150,000 RWF. The due day is 12 June."
+    }
+   ],
+   "expect": [
+    "162000"
+   ],
+   "working": "6 days: 150,000 + 12,000",
+   "set": "sixth"
+  },
+  {
+   "id": "no_vat",
+   "question": "What is the VAT number of the supplier?",
+   "docs": [
+    {
+     "name": "Invoice",
+     "text": "Kivu Paper Ltd, invoice 311 of 4 May, total 88,500 RWF."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "no VAT number is given",
+   "set": "sixth"
   }
  ]
 }

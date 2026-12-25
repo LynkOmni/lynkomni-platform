@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "படிப்புகள் மற்றும் பயிற்சி",
   "nm_acc": "கணக்கியல்",
@@ -74,6 +74,7 @@
   "nm_recover": "தோல்வி கட்டண மீட்பு",
   "nm_renamed": "{old}-க்குப் புதிய பெயர்: {name}. வேறு எதுவும் மாறாது.",
   "nm_rewards": "விசுவாசம்",
+  "nm_rian": "AI மூளை",
   "nm_safety": "பாதுகாப்பு, புகார்",
   "nm_say": "இப்படிச் சொல்லுங்கள்: {spoken}",
   "nm_school": "பள்ளி மேலாண்மை",

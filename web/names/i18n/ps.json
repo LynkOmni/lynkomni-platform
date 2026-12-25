@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "کورسونه او روزنه",
   "nm_acc": "محاسبه",
@@ -74,6 +74,7 @@
   "nm_recover": "د ناکامو تادیو راګرځول",
   "nm_renamed": "{old} نوی نوم لري: {name}. بل هېڅ نه بدلېږي.",
   "nm_rewards": "وفاداري",
+  "nm_rian": "د AI مغز",
   "nm_safety": "خوندیتوب او راپور",
   "nm_say": "داسې یې ووایاست: {spoken}",
   "nm_school": "د ښوونځي مدیریت",

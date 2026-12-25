@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
  "texts": {
   "nma_academy": "Cipta dan ikuti kursus, dengan pelajaran dan sijil.",
   "nma_acc": "Pastikan akaun, perbelanjaan dan laporan anda teratur.",
@@ -55,6 +55,7 @@
   "nma_queue": "Beri nombor giliran dan panggil orang mengikut giliran, tanpa kesesakan.",
   "nma_recover": "Susuli bayaran yang gagal supaya pelanggan boleh membayar semula.",
   "nma_rewards": "Ganjari pelanggan setia dengan mata ganjaran, tawaran dan kad hadiah.",
+  "nma_rian": "AI di dalam LynkAssist yang menjawab soalan terbuka dan menyemak angka.",
   "nma_safety": "Laporkan masalah keselamatan dan dapatkan bantuan dengan cepat.",
   "nma_school": "Urus sekolah: kelas, yuran, markah dan ibu bapa.",
   "nma_sdk": "Kit kod sedia guna untuk membina aplikasi.",
