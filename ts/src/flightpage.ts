@@ -1,0 +1,8 @@
+/** LynkBooking's flights as the page's later part (ts/src/later.ts): most visits never open them, so the first screen never carries them. */
+import { FS_AIRPORTS, fsOffers } from "./flightsample.js";
+import { FlightView } from "./flightview.js";
+import type { FvHost } from "./flightview.js";
+
+/** Opened once, on the sample suppliers. unit: one whole of the currency in its smallest unit. */
+export const fpOpen = (h: Omit<FvHost, "airports" | "offers">, currency: () => string, unit: () => number): FlightView =>
+  new FlightView({ ...h, airports: FS_AIRPORTS, offers: (from, to, out, back) => fsOffers(from, to, out, back, currency(), unit(), h.doors.now(), true) });

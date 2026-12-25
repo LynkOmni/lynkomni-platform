@@ -8,8 +8,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 APPS = ("merchant-phone", "owner-web")
-# Pages whose later part is something else: the name it hands over, a class that must be in it and never in the first part.
-OTHERS = {"booking-page": ("bwOpen", "class BookWay")}                      # LynkBooking's map (LynkMap) runs after its first screen
+# Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
+OTHERS = {"booking-page": ("bwOpen, fpOpen", ("class BookWay", "class FlightView"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
 LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
 
@@ -40,11 +40,13 @@ class LaterParts(unittest.TestCase):
             self.assertLess(len(first), len(html) // 4, f"{app}: the first part should stay small")
 
     def test_a_page_with_its_own_later_part_keeps_it_out_of_the_first_screen(self):
-        for app, (name, held) in OTHERS.items():
-            self.assertFalse(re.search(r'^import (?!type )[^;]*from "[^"]*/bookway(page)?\.js";', read("web", "emulators", app, "app.ts"), re.M), app)
+        for app, (names, held) in OTHERS.items():
+            self.assertFalse(re.search(r'^import (?!type )[^;]*from "[^"]*/(bookway|bookwaypage|flightview|flightlive|flightpage)\.js";', read("web", "emulators", app, "app.ts"), re.M), app)
             scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", f"lynkomni-{app}.html"), re.S | re.I)
             first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
-            self.assertNotIn(held, first, app); self.assertIn(held, later, app); self.assertIn(f"globalThis.__lynkLate = {{ {name} }}", later, app)
+            self.assertIn(f"globalThis.__lynkLate = {{ {names} }}", later, app)
+            for part in held:
+                self.assertNotIn(part, first, app); self.assertIn(part, later, app)
 
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
