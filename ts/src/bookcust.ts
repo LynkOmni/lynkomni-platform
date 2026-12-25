@@ -201,13 +201,13 @@ function askShareHtml(S: BcState, L: BcLook, id: string): string {
   return `<div class="bc-ask">${bcPick(L, "shareN", t("bc_share_n"), String(S.shareN), n, "time_size")}<div class="bc-acts">${btn(L, `share:${id}`, t("bc_share_go"), "primary", " data-wait")}${btn(L, "keep", t("bc_not_now"))}</div></div>`;
 }
 /** Where the others pay. The code comes after the #, so it is never sent to a server with the address. */
-export const bcShareLink = (x: BcShare): string => `pay.lynkomni.com/link#${x.code}`;
+export const bcShareLink = (x: BcShare): string => `https://pay.lynkomni.com/link#${x.code}`;
 function shareHtml(S: BcState, w: BcWorld, L: BcLook, b: Bk, x: BcShare): string {
   const { t, esc } = L, now = w.F.book.now(), m = (n: number): string => L.money(n, b.quote.currency), paid = x.parts.filter((p) => p.ref).length, st = ckState(x.kind, b.quote.total, w.F.book.paidIn(b), x.ends, false, now), mine = x.kind === "collect" ? x.parts[0] : undefined, link = bcShareLink(x);
   const rows = x.parts.map((p, i) => `<div><dt>${esc(x.kind === "pay_link" ? t("bc_share_one") : i ? t("bc_person", { n: L.num(i + 1) }) : t("bc_you"))}</dt><dd>${esc(m(p.amount))} ${p.ref ? L.chat.chip(ckShown("paid")) : ""}</dd></div>`).join("");
   return `<section class="bc-ask"><h2 class="bc-g">${esc(t(x.kind === "collect" ? "bc_share" : "bc_share_one"))}</h2><dl class="bc-sums">${rows}<div class="bc-total sum"><dt>${esc(t("bc_full_price"))}</dt><dd>${esc(m(b.quote.total))}</dd></div></dl>${x.kind === "collect" ? `<p class="bc-sub">${esc(t("bc_share_paid", { paid: L.num(paid), all: L.num(x.parts.length) }))}</p>` : ""}
     ${mine && !mine.ref ? `<div class="bc-acts">${btn(L, `paynow:${b.id}`, t("bc_pay_part", { amount: m(mine.amount) }), "primary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`)}</div>` : ""}
-    ${st === "paid" ? "" : `<div class="bc-qr">${qrSvg(`https://${link}`, t("bc_share_link"), esc)}</div><p>${esc(t("bc_share_how"))}</p><p class="bc-link" dir="ltr">${esc(link)}</p><div class="bc-acts">${btn(L, `copy:${b.id}`, t(S.copied ? "copied" : "crumbs_copy"))}</div>`}
+    ${st === "paid" ? "" : `<div class="bc-qr">${qrSvg(link, t("bc_share_link"), esc)}</div><p>${esc(t("bc_share_how"))}</p><p class="bc-link" dir="ltr">${esc(link.slice(8))}</p><div class="bc-acts">${btn(L, `copy:${b.id}`, t(S.copied ? "copied" : "crumbs_copy"))}</div>`}
     ${noticeHtml(t, { level: "info", text: t("bc_share_until", { time: moment(L, w, b.until ?? x.ends, b.service) }) })}</section>`;
 }
 /** A person's own part, paid. Only the provider's answer, written by the cloud, calls this; the same answer twice changes nothing. */
@@ -309,7 +309,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
     const who = Array.from({ length: S.shareN }, (_, i) => String(i + 1)), each = S.shareN > 1 ? ckEqualShares(b.quote.total, who) : { 1: b.quote.total }; if (!each) return null;
     S.shares[v] = { kind: S.shareN > 1 ? "collect" : "pay_link", code: w.linkCode(), ends: kept.until!, parts: who.map((x) => ({ who: x, amount: (each as Record<string, number>)[x]!, ref: "" })) }; return null;
   }
-  if (k === "copy" && S.shares[v]) { S.copied = true; return { do: "copy", text: `https://${bcShareLink(S.shares[v]!)}` }; }
+  if (k === "copy" && S.shares[v]) { S.copied = true; return { do: "copy", text: bcShareLink(S.shares[v]!) }; }
   if (k === "back") return go(S.place.at === "map" ? { at: "results" } : S.place.at === "way" ? (S.place.of ? { at: "ticket", id: S.place.of } : { at: "item", id: S.place.id }) : S.place.at === "chat" ? { at: "ticket", id: S.place.id } : S.place.at === "item" ? (S.shop ? { at: "shop", id: S.shop } : { at: "results" }) : S.place.at === "ticket" || S.place.at === "late" ? { at: "mine" } : { at: "home" });
   if (k === "svc") { S.ask = { ...S.ask, svc: v as BfSvc }; S.again = false; return go({ at: "results" }); }
   if (k === "say") {

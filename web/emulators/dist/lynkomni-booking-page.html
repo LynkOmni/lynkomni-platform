@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-geMe5X5EG9aKo0sGGN4rcBX1za3PYF5DmsPRBbAagUY=' 'sha256-ATkzWi7q2MNHUYvG6KkW/7Xm/wYZ/r4MrNyJxfcsdA8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7oMVIOcn6atQN/21nnRMI4OJMz28olekFyKhN7CjSrc=' 'sha256-ATkzWi7q2MNHUYvG6KkW/7Xm/wYZ/r4MrNyJxfcsdA8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -1725,7 +1725,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .bc-shop { display: flex; align-items: center; gap: 12px; } .bc-shop > div:last-child { display: grid; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; } .bc-chat { min-inline-size: 0; }
 .bc-found { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-start: 12px; } .bc-found p { margin: 0; }
 .bc-map { min-block-size: 390px; } .bc-map .fm-map { block-size: 320px; } .bc-no { font: 700 16px/1 var(--font-body); }
-.bc-to { margin-block: 4px; } .bc-door, .bc-leave { display: flex; gap: 8px; align-items: flex-start; margin-block: 8px; } .bc-door svg, .bc-leave svg { inline-size: 20px; block-size: 20px; flex: none; } .bc-leave { font-weight: 600; }
+.bc-to { margin-block: 4px; } .bc-door, .bc-leave { display: flex; gap: 8px; align-items: flex-start; margin-block: 8px; } .bc-door > .ic, .bc-leave > .ic, .bc-steps li > .ic { inline-size: 20px; block-size: 20px; flex: none; } .bc-door svg, .bc-leave svg { inline-size: 20px; block-size: 20px; flex: none; } .bc-leave { font-weight: 600; }
 .bc-steps { list-style: none; margin: 0; padding: 0; } .bc-steps li { display: flex; gap: 10px; align-items: center; padding-block: 8px; border-block-start: 1px solid var(--border-subtle); } .bc-steps li > span:nth-child(2) { flex: 1; min-inline-size: 0; } .bc-steps li strong { display: block; } .bc-steps svg { inline-size: 20px; block-size: 20px; }
 .bc-ask > .bc-qr { justify-self: center; } .bc-link { overflow-wrap: anywhere; text-align: start; font-weight: 600; }
 /* script cover */
@@ -14282,13 +14282,13 @@ function askShareHtml(S, L, id) {
     const { t } = L, n = Array.from({ length: SHARE_MOST }, (_, i) => ({ v: String(i + 1), w: i ? L.num(i + 1) : t("bc_share_one") }));
     return `<div class="bc-ask">${bcPick(L, "shareN", t("bc_share_n"), String(S.shareN), n, "time_size")}<div class="bc-acts">${btn(L, `share:${id}`, t("bc_share_go"), "primary", " data-wait")}${btn(L, "keep", t("bc_not_now"))}</div></div>`;
 }
-const bcShareLink = (x) => `pay.lynkomni.com/link#${x.code}`;
+const bcShareLink = (x) => `https://pay.lynkomni.com/link#${x.code}`;
 function shareHtml(S, w, L, b, x) {
     const { t, esc } = L, now = w.F.book.now(), m = (n) => L.money(n, b.quote.currency), paid = x.parts.filter((p) => p.ref).length, st = ckState(x.kind, b.quote.total, w.F.book.paidIn(b), x.ends, false, now), mine = x.kind === "collect" ? x.parts[0] : undefined, link = bcShareLink(x);
     const rows = x.parts.map((p, i) => `<div><dt>${esc(x.kind === "pay_link" ? t("bc_share_one") : i ? t("bc_person", { n: L.num(i + 1) }) : t("bc_you"))}</dt><dd>${esc(m(p.amount))} ${p.ref ? L.chat.chip(ckShown("paid")) : ""}</dd></div>`).join("");
     return `<section class="bc-ask"><h2 class="bc-g">${esc(t(x.kind === "collect" ? "bc_share" : "bc_share_one"))}</h2><dl class="bc-sums">${rows}<div class="bc-total sum"><dt>${esc(t("bc_full_price"))}</dt><dd>${esc(m(b.quote.total))}</dd></div></dl>${x.kind === "collect" ? `<p class="bc-sub">${esc(t("bc_share_paid", { paid: L.num(paid), all: L.num(x.parts.length) }))}</p>` : ""}
     ${mine && !mine.ref ? `<div class="bc-acts">${btn(L, `paynow:${b.id}`, t("bc_pay_part", { amount: m(mine.amount) }), "primary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`)}</div>` : ""}
-    ${st === "paid" ? "" : `<div class="bc-qr">${qrSvg(`https://${link}`, t("bc_share_link"), esc)}</div><p>${esc(t("bc_share_how"))}</p><p class="bc-link" dir="ltr">${esc(link)}</p><div class="bc-acts">${btn(L, `copy:${b.id}`, t(S.copied ? "copied" : "crumbs_copy"))}</div>`}
+    ${st === "paid" ? "" : `<div class="bc-qr">${qrSvg(link, t("bc_share_link"), esc)}</div><p>${esc(t("bc_share_how"))}</p><p class="bc-link" dir="ltr">${esc(link.slice(8))}</p><div class="bc-acts">${btn(L, `copy:${b.id}`, t(S.copied ? "copied" : "crumbs_copy"))}</div>`}
     ${noticeHtml(t, { level: "info", text: t("bc_share_until", { time: moment(L, w, b.until ?? x.ends, b.service) }) })}</section>`;
 }
 function bcPartPaid(S, w, booking, who, ref) {
@@ -14447,7 +14447,7 @@ function bcAct(S, w, a, L, codes, amount) {
     }
     if (k === "copy" && S.shares[v]) {
         S.copied = true;
-        return { do: "copy", text: `https://${bcShareLink(S.shares[v])}` };
+        return { do: "copy", text: bcShareLink(S.shares[v]) };
     }
     if (k === "back")
         return go(S.place.at === "map" ? { at: "results" } : S.place.at === "way" ? (S.place.of ? { at: "ticket", id: S.place.of } : { at: "item", id: S.place.id }) : S.place.at === "chat" ? { at: "ticket", id: S.place.id } : S.place.at === "item" ? (S.shop ? { at: "shop", id: S.shop } : { at: "results" }) : S.place.at === "ticket" || S.place.at === "late" ? { at: "mine" } : { at: "home" });

@@ -43,12 +43,12 @@ test("three people share 65.00 exactly, the place is kept for a day, and only th
   const { S, w, E, act, id } = town(86_400); S.shareN = 3; act(`share:${id}`);
   // 6500 / 3 = 2166 and 2 left over: 2167 + 2167 + 2166 = 6500
   const x = S.shares[id]!; assert.deepEqual(x.parts.map((p) => p.amount), [2167, 2167, 2166]); assert.equal(x.kind, "collect");
-  assert.equal(E.get(id)!.until! - E.get(id)!.made, 86_400); assert.equal(bcDue(S, w, id), 2167); assert.equal(bcShareLink(x), "pay.lynkomni.com/link#secret");
+  assert.equal(E.get(id)!.until! - E.get(id)!.made, 86_400); assert.equal(bcDue(S, w, id), 2167); assert.equal(bcShareLink(x), "https://pay.lynkomni.com/link#secret");
   assert.equal(bcPartPaid(S, w, id, "1", "a").code, undefined); assert.equal(E.get(id)!.state, "held");
   assert.equal(bcPartPaid(S, w, id, "1", "a").ok, true); assert.equal(E.paidIn(E.get(id)!), 2167);        // the same answer twice changes nothing
   assert.equal(bcPartPaid(S, w, id, "1", "b").ok, false); assert.equal(bcPartPaid(S, w, id, "9", "c").ok, false);
   bcPartPaid(S, w, id, "2", "d"); assert.equal(E.get(id)!.state, "held");
-  assert.match(bcPartPaid(S, w, id, "3", "e").code!, /^CODE/); assert.equal(E.get(id)!.state, "confirmed");
+  assert.ok(bcPartPaid(S, w, id, "3", "e").code!.startsWith("CODE")); assert.equal(E.get(id)!.state, "confirmed");
 });
 test("not everyone paid in time: the place goes free and all that was paid is owed back", () => {
   const { S, w, E, act, id, pass } = town(86_400); S.shareN = 2; act(`share:${id}`); bcPartPaid(S, w, id, "1", "a"); pass(86_401); E.tick();
