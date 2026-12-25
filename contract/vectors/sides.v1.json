@@ -1215,11 +1215,19 @@
    "side": "internal"
   },
   {
+   "address": "/search-research",
+   "side": "internal"
+  },
+  {
    "address": "/support-desk",
    "side": "internal"
   },
   {
    "address": "/external/check",
+   "side": "external"
+  },
+  {
+   "address": "/external/search-research",
    "side": "external"
   },
   {
@@ -2689,11 +2697,19 @@
    "kind": "mirrored"
   },
   {
+   "path": "/search-research",
+   "kind": "mirrored"
+  },
+  {
    "path": "/support-desk",
    "kind": "mirrored"
   },
   {
    "path": "/external/check",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/search-research",
    "kind": "mirrored"
   },
   {
@@ -3317,6 +3333,10 @@
   {
    "workspace": "/business/settings/passes",
    "storefront": "/external/business/settings/passes"
+  },
+  {
+   "workspace": "/search-research",
+   "storefront": "/external/search-research"
   }
  ]
 }

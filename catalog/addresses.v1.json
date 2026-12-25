@@ -571,8 +571,10 @@
   "/external/motion/checks",
   "/external/motion/checks/new",
   "/check",
+  "/search-research",
   "/support-desk",
   "/external/check",
+  "/external/search-research",
   "/external/support-desk",
   "/map",
   "/external/map",
@@ -869,7 +871,8 @@
    "/support-desk",
    "/map",
    "/business/settings/work-apps",
-   "/business/settings/passes"
+   "/business/settings/passes",
+   "/search-research"
   ],
   "storefront_only": [
    "/external/academy/listings",
