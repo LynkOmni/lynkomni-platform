@@ -8,6 +8,7 @@ import type { SpLook, SpTier } from "./supportplan.js";
 import { noticeHtml } from "./errorbox.js";
 import { sortedOptions } from "./menuorder.js";
 import { qrSvg } from "./qr.js";
+import { avatarHtml } from "./brandview.js";
 import { contrastX100, parseColour } from "./branding.js";
 import type { Mode } from "./branding.js";
 
@@ -92,11 +93,13 @@ export function olvRatingHtml(L: OlvLook, m: OlMore): string {
 export function olvCodeHtml(L: OlvLook, look: SpLook, m: OlMore, address: string): string {
   const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure><p class="sup-ref" data-names="off"><bdi>${L.esc(address.replace("https://", ""))}</bdi></p>`;
 }
+/** The business's own logo beside its name; without one only the name. */
+export const olvLogo = (name: string, src: string): string => (src ? avatarHtml({ name, src, size: "m", shape: "square", label: "" }) : "");
 /** The customer page with everything chosen: the first words, the questions, the foot and the button. */
-export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string, now: OlNow = { open: true, back: false }): string {
+export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string, now: OlNow = { open: true, back: false }, logo = ""): string {
   const c = olColours(look, m, mode); if (!c) return ""; const f = olFooter(look.name || business, m, hours), waits = olWord(m, "waiting", L.lang);
   return `<div class="olv-pv ${mode}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.second.fill};--olv-msg:${c.message.fill};--olv-on-msg:${c.message.on};--olv-main:${c.button.fill};--olv-on-main:${c.button.on};--olv-line:${c.button.ink};${olvFont(m.letters)}">
-    <div class="sow-bar" style="${olvFont(m.letters, true)}"><strong dir="auto">${L.esc(look.name || business)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, m, L.lang, now))}</p>${waits ? `<p class="olv-msg" dir="auto">${L.esc(waits)}</p>` : ""}
+    <div class="sow-bar" style="${olvFont(m.letters, true)}">${olvLogo(look.name || business, logo)}<strong dir="auto">${L.esc(look.name || business)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, m, L.lang, now))}</p>${waits ? `<p class="olv-msg" dir="auto">${L.esc(waits)}</p>` : ""}
     ${m.questions.filter((q) => !q.after).map((q) => `<p class="olv-ask" dir="auto">${L.esc(olvLang(q.ask, L.lang))}</p>`).join("")}<p class="sow-who">${look.assistant ? `<strong dir="auto">${L.esc(look.assistant)}</strong> · ` : ""}${L.esc(L.t("sow_np"))}</p>
     <div class="olv-feet">${f.map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}<p class="sow-foot">${L.esc(L.t("sow_behind", { name: business }))}</p>${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div><div class="olv-place olv-${m.chat.side}">${olvButtonHtml(L, m)}</div></div>`;
 }

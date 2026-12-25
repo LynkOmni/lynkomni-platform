@@ -45,12 +45,17 @@ const DAY = Math.floor(Date.UTC(2027, 0, 4) / 60_000), at = (h: number, m = 0): 
 const fmt = (x: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), { ...o, timeZone: "UTC" }).format(x * 60_000);
 const look = (): OwpLook => ({ t, esc, lang: W.htmlLang(), rtl: W.dir() === "rtl", num: (n) => new Intl.NumberFormat(C.locale()).format(n), reg: CHAT, when: (x) => fmt(x, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (x) => fmt(x, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
+/** A sample logo, drawn here: a basket with two leaves. */
+function sampleLogo(): string {
+  const c = document.createElement("canvas"); c.width = c.height = 160; const g = c.getContext("2d")!, css = getComputedStyle(document.documentElement), col = (k: string, or: string): string => css.getPropertyValue(k).trim() || or;
+  g.fillStyle = col("--on-brand", "white"); g.fillRect(0, 0, 160, 160); g.fillStyle = col("--status-confirmed-text", "green"); g.beginPath(); g.moveTo(24, 78); g.lineTo(136, 78); g.lineTo(118, 134); g.lineTo(42, 134); g.closePath(); g.fill(); g.beginPath(); g.ellipse(62, 52, 26, 12, -0.7, 0, 7); g.ellipse(100, 50, 28, 12, 0.6, 0, 7); g.fill(); return c.toDataURL("image/png");
+}
 function sample(): OwpState {
   const lang = W.htmlLang(), D = new OwnHelpDesk("pro", { id: "ama", name: "Ama", langs: [lang] }, { team: t("sud_d_general"), hours: t("ohv_hours"), offset: 0 }, (s) => mask(CHAT, s).text), T0 = at(8);
   D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohv_article_hint") }, live: true }, T0); D.setOnline("ama", true, T0);
   const ask = (customer: string, name: string, key: string, h: number, m: number): string => { const id = D.open({ customer, name, way: "help_page", text: t(key), lang, at: at(h, m), brand: "main" }).id!; D.assign(at(h, m)); return id; };
   const old = ask("jean", "Jean", "sup_is_order_wrong", 9, 0); D.say("ama", old, t("ohv_article_hint"), at(9, 5), 1); D.solve("ama", old, at(9, 20)); ask("jean", "Jean", "sup_is_delivery_late", 9, 30);
-  const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.me = { id: "jean", name: "Jean" }; return p;
+  const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "", team: "Fresh Care" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.logos = new Map([["main", sampleLogo()]]); p.me = { id: "jean", name: "Jean" }; return p;
 }
 let P: OwpState;
 const pageAddress = (): string => `shop.lynkomni.com/kivufreshmarket/help${P.brand === "main" ? "" : `/${P.brand}`}`;

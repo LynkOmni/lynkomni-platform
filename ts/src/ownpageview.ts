@@ -8,7 +8,7 @@ import { ohSeen } from "./ownhelp.js";
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
 import { olAnswers, olAsk, olColours, olFooter, olGreet, olSay, olWelcome, olWord } from "./ownlook.js";
 import type { OlNow, OlWhole, OwnLooks } from "./ownlook.js";
-import { olvButtonHtml, olvFont, olvRates } from "./ownlookview.js";
+import { olvButtonHtml, olvFont, olvLogo, olvRates } from "./ownlookview.js";
 import type { OlvLook } from "./ownlookview.js";
 import { bizMinutes } from "./bizcal.js";
 import { uploadHtml } from "./placeholder.js";
@@ -23,8 +23,8 @@ import type { Mode } from "./branding.js";
 
 export interface OwpLook extends OlvLook { reg: ChatRegister; chat: ChatLook; /** A moment in the reader's words. */ when: (at: number) => string }
 export interface OwpState { D: OwnHelpDesk; looks: OwnLooks; brand: string; /** The customer who is signed in, or null. */ me: { id: string; name: string } | null; now: number; mode: Mode; online: boolean; hours: string; /** A mark of the visitor and the page they came from. */ visitor: string; from: string;
-  find: string; text: string; said: Record<string, string>; bad: string[]; open: string; draft: string; warn: string[]; details: string; helped: string[]; msg: Notice | null; ask: SvState }
-export const newOwpState = (D: OwnHelpDesk, looks: OwnLooks, now: number, brand = "main"): OwpState => ({ D, looks, brand, me: null, now, mode: "light", online: true, hours: "", visitor: "", from: "/help", find: "", text: "", said: {}, bad: [], open: "", draft: "", warn: [], details: "", helped: [], msg: null, ask: newSvState() });
+  find: string; text: string; said: Record<string, string>; bad: string[]; open: string; draft: string; warn: string[]; details: string; helped: string[]; /** The logo of each brand, as a small picture kept on the page. */ logos: ReadonlyMap<string, string>; msg: Notice | null; ask: SvState }
+export const newOwpState = (D: OwnHelpDesk, looks: OwnLooks, now: number, brand = "main"): OwpState => ({ D, looks, brand, me: null, now, mode: "light", online: true, hours: "", visitor: "", from: "/help", find: "", text: "", said: {}, bad: [], open: "", draft: "", warn: [], details: "", helped: [], logos: new Map(), msg: null, ask: newSvState() });
 
 const owpBtn = (L: OwpLook, act: string, key: string, cls = "", more = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${more}>${L.esc(L.t(key))}</button>`;
 /** One's own tickets with this brand, the newest first; blanked ones belong to nobody. */
@@ -36,7 +36,7 @@ export function owpMoment(st: OwpState): OlNow {
 function owpFrame(L: OwpLook, st: OwpState, body: string): string {
   const { look, more } = owpWhole(st), c = olColours(look, more, st.mode)!, business = st.looks.now.get("main")?.look.name ?? look.name, name = look.name || business;
   return `<div class="olv-pv owp ${st.mode}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.second.fill};--olv-msg:${c.message.fill};--olv-on-msg:${c.message.on};--olv-main:${c.button.fill};--olv-on-main:${c.button.on};--olv-line:${c.button.ink};${olvFont(more.letters)}">
-    <div class="sow-bar" style="${olvFont(more.letters, true)}"><strong dir="auto">${L.esc(name)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, more, L.lang, owpMoment(st)) || L.t("olv_btn_hint"))}</p><div class="owp-body">${body}</div>
+    <div class="sow-bar" style="${olvFont(more.letters, true)}">${olvLogo(name, st.logos.get(st.brand) ?? "")}<strong dir="auto">${L.esc(name)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, more, L.lang, owpMoment(st)) || L.t("olv_btn_hint"))}</p><div class="owp-body">${body}</div>
     <div class="olv-feet">${olFooter(name, more, st.hours).map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}<p class="sow-foot">${L.esc(L.t("sow_behind", { name: business }))}</p>${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div></div>`;
 }
 const owpOwn = (r: Record<string, string>, lang: string): string => r[lang.split("-")[0]!] ?? Object.values(r)[0] ?? "";
@@ -58,7 +58,7 @@ function owpList(L: OwpLook, st: OwpState): string {
   const { t, esc } = L, list = owpMine(st); return `<section class="sup-card"><h2>${esc(t("owp_cases"))}</h2>${list.length ? `<ul class="sup-list" data-order="fixed" data-why="time_size">${list.map((x) => `<li class="sup-row"><button type="button" class="sup-q" data-act="owp:open:${esc(x.id)}"><span class="sup-title" dir="auto">${esc(x.text)}</span><span>${esc(owpStep(L, x))}</span><span class="sup-ref"><bdi>${esc(x.ref)}</bdi></span></button></li>`).join("")}</ul>` : `<p>${esc(t("owp_none"))}</p>`}</section>`;
 }
 function owpTalk(L: OwpLook, st: OwpState, T: OhTicket, messages: readonly OhMessage[]): ChatMsg[] {
-  const out: ChatMsg[] = []; let who = ""; const name = (id: string): string => st.D.person(id)?.name ?? st.D.left.get(id) ?? "", business = owpWhole(st).look.name;
+  const out: ChatMsg[] = []; let who = ""; const name = (id: string): string => st.D.person(id)?.name ?? st.D.left.get(id) ?? "", business = owpWhole(st).look.team || owpWhole(st).look.name;
   messages.forEach((m, i) => {
     if (m.from === "helper" && m.who !== who) { who = m.who; out.push({ id: `${T.id}-j${i}`, author: "system", out: false, text: "", at: m.at, state: "accepted", line: { kind: "business_joined", values: { name: name(m.who) } } }); }
     out.push({ id: `${T.id}-${i}`, author: m.from === "customer" ? "customer" : m.from === "assistant" ? "assistant" : "business", out: m.from === "customer", text: m.file ? (ohSeen(m.file) || m.file.state === "checking" ? m.file.name : L.t(m.file.state === "refused" ? "ohv_f_refused" : "ohv_f_waits")) : m.text, at: m.at, state: "accepted", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: name(m.who), business } } : {}) });

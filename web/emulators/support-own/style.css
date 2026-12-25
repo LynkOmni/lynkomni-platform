@@ -75,7 +75,7 @@
 .sow-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .sow-tab { flex: 1 1 auto; min-height: 44px; padding: 6px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.25 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
 .sow-tab[aria-current="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
-.sow-set { border: 0; margin: 0; padding: 0; min-width: 0; } .sow-set legend { padding: 0; margin-block-end: 8px; font: 600 14px var(--font-body); }
+.sow-set { border: 0; margin: 0; padding: 0; min-width: 0; } .sow-stack > .sup-field + .sup-field { margin-block-start: 12px; } .sow-set legend { padding: 0; margin-block-end: 8px; font: 600 14px var(--font-body); }
 .sow-colours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .sow-dot { block-size: 44px; border: 2px solid var(--bg-surface); outline: 1px solid var(--border-input); border-radius: var(--radius-control); cursor: pointer; }
 .sow-dot[aria-pressed="true"] { outline: 3px solid var(--text-primary); }
