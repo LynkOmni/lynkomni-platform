@@ -18,6 +18,7 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camGridHtml, cvBad, type CvLook, type CvPicture } from "../../../ts/src/camview.js";
+import { cdLast, cdMake } from "../../../ts/src/camcode.js";
 import { CC_WORDS, LiveConnect, SandboxCameraDoor } from "../../../ts/src/camconnect.js";
 import { cvBytesADay, cvDaysOnDisk, cvKeepDays, cvKeeperHealth, type CvKeeper } from "../../../ts/src/cctv.js";
 import { CCTV_RULES } from "../../../ts/src/cctv.generated.js";
@@ -37,8 +38,8 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 /** The staff lock (owner rule 2026-11-24): each person signs in with their own PIN, so every look and every answer is theirs. 8642 is the
  *  sample duress PIN: the screen looks the same but shows no cameras, while the alert leaves silently. Samples only. */
 const STAFF = new StaffLock([
-  { person: "m1", name: "Eric", role: "manager", pin: "2580", duress: "8642" },
-  { person: "o1", name: "Grace", role: "owner", pin: "4719" },
+  { person: "o1", name: "Grace", role: "owner", pin: "4719", duress: "8642" },
+  { person: "m1", name: "Eric", role: "manager", pin: "2580" },
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "cctv-recorder", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
 
@@ -51,7 +52,7 @@ const L: CvLook = { t, esc, icon: (id) => icon(id), clock };
 const DOOR = new SandboxCameraDoor(), LINK = new LiveConnect(DOOR), WELL: CvKeeper = { used_bp: 4200, disk_ok: true, heat_tenths_c: 520, busy_bp: 3100, late_s: 0, lost_bp: 0, spare_quiet_s: 2, clock_ok: true };
 let KEEPER = WELL;
 const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", battery: 0, names: {} as Record<string, string> };
-function clear(): void { LINK.clear(); F.user = ""; F.secret = ""; F.name = ""; F.place = "public"; F.quality = "mid"; F.msg = ""; F.how = ""; F.field = ""; }
+function clear(): void { CLOUD.code = ""; CLOUD.last = ""; LINK.clear(); F.user = ""; F.secret = ""; F.name = ""; F.place = "public"; F.quality = "mid"; F.msg = ""; F.how = ""; F.field = ""; }
 /** One recorder at the shop and its spare. */
 function seed(): void {
   W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; clear(); DOOR.why = null; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.battery = 0; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
@@ -93,10 +94,20 @@ function addView(): string {
     <section class="card" aria-labelledby="rPlace"><h3 id="rPlace">${esc(t("cv_r_where"))}</h3>${error("rPlace")}${choices("place", F.place, [["public", "cv_r_public"], ["staff", "cv_r_staffp"], ["toilet", "cv_r_toilet"]])}${F.place === "staff" ? `<p class="sub">${esc(t("cv_r_staff"))}</p>` : ""}</section>
     <section class="card" aria-labelledby="r_q"><h3 id="r_q">${esc(t("cv_r_quality"))}</h3>${choices("quality", F.quality, [["low", "cv_q_low"], ["mid", "cv_q_mid"], ["high", "cv_q_high"]])}<p role="status">${esc(fit === null ? "" : t("cv_r_after", { n: num(fit) }))}</p></section><div class="acts">${btn("save", "cv_r_add", true)}</div>`}`;
 }
+/** Copies in the cloud: video is locked here first, and only the owner's paper opens it without this recorder. The code is shown once. */
+const REGION = { africa: "cv_k_africa", americas: "cv_k_americas", asia: "cv_k_asia", europe: "cv_k_europe", middle_east: "cv_k_middle_east", oceania: "cv_k_oceania" } as const;
+type Region = keyof typeof REGION;
+const CLOUD = { region: "africa" as Region, code: "", on: false, last: "" };
+function cloudHtml(): string {
+  const body_ = CLOUD.on ? `<p>${icon("ui-check")} ${esc(t("cv_k_on", { place: t(REGION[CLOUD.region]) }))}</p>` : GATE.role() !== "owner" ? noticeHtml(t, { level: "info", text: t("cv_k_owner") })
+    : CLOUD.code ? `<p><strong>${esc(t("cv_k_write"))}</strong></p><p class="rcode" dir="ltr" data-names="off">${CLOUD.code.split("-").map((g) => `<span>${esc(g)}</span>`).join("")}</p><p>${esc(t("cv_k_lost"))}</p>${error("rLast")}<label class="field" for="rLast"><span>${esc(t("cv_k_last"))}</span><input id="rLast" data-sensitive data-field="last" value="${esc(CLOUD.last)}" autocomplete="off" autocapitalize="characters" dir="ltr"></label><div class="acts">${btn("cloud_on", "confirm", true)}</div>`
+    : `<label class="field" for="rRegion"><span>${esc(t("cv_k_where"))}</span><select id="rRegion" data-pick="region" data-order="alpha">${(Object.keys(REGION) as Region[]).map((r) => `<option value="${r}"${r === CLOUD.region ? " selected" : ""}>${esc(t(REGION[r]))}</option>`).join("")}</select></label><div class="acts">${btn("cloud_code", "cv_k_start", true)}</div>`;
+  return `<section class="card" aria-labelledby="r_cl"><h3 id="r_cl">${esc(t("cv_k_title"))}</h3><p class="sub">${esc(t("cv_k_how"))}</p>${body_}</section>`;
+}
 function keepingView(): string {
   const s = CAMS.site(SITE)!, most = cvKeepDays(CCTV_RULES.keep.days_max, CAMS.law.keep_days);
   return `<h2>${esc(t("cv_r_store"))}</h2>${mine().map((x) => { const f = CAMS.forecast(x.id), pc = Math.round((x.used * 100) / x.disk); return `<section class="card" aria-labelledby="k_${x.id}"><h3 id="k_${x.id}">${esc(t(x.spare ? "cv_r_spare" : "cv_recorder"))}</h3><div class="cv-bar" role="img" aria-label="${esc(t("cv_disk", { n: num(pc) }))}"><span class="cv-rec" style="inset-inline-start:0;inline-size:${pc}%"></span></div><p>${facts(t(CAMS.quiet(x.id) ? "cv_rec_quiet" : "cv_rec_ok"), t("cv_disk", { n: num(pc) }), f.days === null ? "" : t("cv_fits", { n: num(f.days) }))}</p></section>`; }).join("")}
-    <section class="card" aria-labelledby="r_k"><h3 id="r_k">${esc(t("cv_r_days"))}</h3><p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p>${error("rDays")}<label class="field" for="rDays"><span>${esc(t("cv_r_days_no"))}</span><input id="rDays" data-field="days" inputmode="numeric" value="${esc(F.days)}" placeholder="30" autocomplete="off"></label><p class="sub">${esc(t("cv_r_days_max", { n: num(most) }))}</p><div class="acts">${btn("keep", "save", true)}</div></section>`;
+    <section class="card" aria-labelledby="r_k"><h3 id="r_k">${esc(t("cv_r_days"))}</h3><p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p>${error("rDays")}<label class="field" for="rDays"><span>${esc(t("cv_r_days_no"))}</span><input id="rDays" data-field="days" inputmode="numeric" value="${esc(F.days)}" placeholder="30" autocomplete="off"></label><p class="sub">${esc(t("cv_r_days_max", { n: num(most) }))}</p><div class="acts">${btn("keep", "save", true)}</div></section>${cloudHtml()}`;
 }
 const tell = (field: string, word: string, how: string): void => { F.field = field; F.msg = t(word); F.how = t(how); };
 /** What this recorder does with a button; its own work only, never the alarms. */
@@ -111,7 +122,9 @@ function work(k: string, v: string): void {
     const x = CAMS.addCamera({ site: SITE, name: F.name, place: F.place, kbps: CCTV_RULES.quality.kbps[F.quality], share_bp: 4000, recorder: mine()[0]!.id }, me());
     if (x.ok) { F.names[x.id!] = F.name.trim(); clear(); S.view = "recording"; F.done = t("cv_r_added"); }
     else if (x.why === "never_here") tell("rPlace", "cv_r_never", "cv_r_never_how"); else if (x.why === "recorder_full" || x.why === "higher_plan") tell("rName", "cv_r_full", "cv_r_full_how"); else tell("rName", "cv_need_name", "ga_need_how");
-  } else if (k === "keep") { const x = CAMS.setKeep(SITE, /^\d{1,4}$/.test(F.days.trim()) ? Number(F.days.trim()) : -1, me()); if (x.ok) F.done = t("saved"); else tell("rDays", "cv_r_days_bad", x.why === "not_allowed" ? "fd_ask_manager" : "ga_need_how"); }
+  } else if (k === "cloud_code") { if (GATE.role() === "owner") { CLOUD.code = cdMake(crypto.getRandomValues(new Uint8Array(35))); CLOUD.last = ""; } }
+  else if (k === "cloud_on") { if (CLOUD.code && cdLast(CLOUD.code, CLOUD.last)) { CLOUD.on = true; CLOUD.code = ""; CLOUD.last = ""; } else tell("rLast", "cv_k_wrong", "cv_k_wrong_how"); }
+  else if (k === "keep") { const x = CAMS.setKeep(SITE, /^\d{1,4}$/.test(F.days.trim()) ? Number(F.days.trim()) : -1, me()); if (x.ok) F.done = t("saved"); else tell("rDays", "cv_r_days_bad", x.why === "not_allowed" ? "fd_ask_manager" : "ga_need_how"); }
 }
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
 const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
@@ -173,9 +186,9 @@ let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "needs_care", "days_wrong", "days_saved"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); QUIET = ""; S.view = "recording"; const main_ = mine()[0]!;
+    GATE.goAfterPin(() => { seed(); CLOUD.on = false; CLOUD.region = "africa"; QUIET = ""; S.view = "recording"; const main_ = mine()[0]!;
       if ((REC_VIEWS as readonly string[]).includes(k)) act(`view:${k}`);
       if (k === "one_stopped") act(`off:${CAM["till"]!}`); if (k === "on_battery") F.battery = 45;
       if (k === "spare_working") { QUIET = main_.id; main_.beat = now() - 120; CAMS.watchRecorders(); }
@@ -183,6 +196,7 @@ function panel(): void {
       if (k === "needs_care") KEEPER = { ...WELL, used_bp: 9200, heat_tenths_c: 910, spare_quiet_s: null };
       if (["found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong"].includes(k)) { act("view:add"); { DOOR.empty = k === "no_camera"; DOOR.why = k === "wrong_password" || k === "no_picture" ? k : null; DOOR.clock = k === "clock_wrong" ? -7200 : 0; act("find"); if (k === "sign_in") act("choose:f1"); else if (k !== "found" && k !== "no_camera") link(); } }
       if (["name_missing", "toilet", "high_quality", "added", "no_room"].includes(k)) { act("view:add"); link(); if (k !== "name_missing") F.name = t("cv_s_hall"); if (k === "toilet") act("place:toilet"); if (k === "high_quality") act("quality:high"); if (k === "no_room") main_.room = 5; if (k !== "high_quality") act("save"); }
+      if (k.startsWith("cloud_")) { act("view:keeping"); if (["cloud_code", "cloud_wrong", "cloud_on"].includes(k)) act("cloud_code"); if (k === "cloud_wrong") CLOUD.last = "00000"; if (k === "cloud_on") CLOUD.last = CLOUD.code.slice(-5); if (k === "cloud_wrong" || k === "cloud_on") act("cloud_on"); }
       if (k === "days_wrong" || k === "days_saved") { act("view:keeping"); F.days = k === "days_wrong" ? "999" : "14"; act("keep"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
@@ -192,7 +206,8 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"] ?? "", v = plain(el.value).slice(0, 300);
-if (f === "name" || f === "days" || f === "user") F[f] = v; else if (f === "secret") F.secret = el.value.slice(0, 128); });
+if (f === "name" || f === "days" || f === "user") F[f] = v; else if (f === "last") CLOUD.last = v; else if (f === "secret") F.secret = el.value.slice(0, 128); });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["pick"] === "region" && el.value in REGION) { CLOUD.region = el.value as Region; draw(); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const l = alive(); if (GATE.tick() || (l && GATE.open && !(document.activeElement instanceof HTMLInputElement && $("#screen").contains(document.activeElement)))) draw(); }, 400);

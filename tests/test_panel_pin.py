@@ -28,7 +28,7 @@ DEVICES = {
     "cctv-room": ("2580", "pin:{}"),
     "cctv-phone": ("2580", "pin:{}"),
     "cctv-monitor": ("1357", "pin:{}"),
-    "cctv-recorder": ("2580", "pin:{}"),
+    "cctv-recorder": ("4719", "pin:{}"),
     "cctv-camera": ("2580", "pin:{}"),
     "gate-lane-booth": ("1357", "pin:{}"),
     "gate-guard": ("1357", "pin:{}"),

@@ -23,6 +23,7 @@ class Keys(unittest.TestCase):
         wrong = ("2" if c[0] != "2" else "3") + c[1:]
         self.assertIsNone(K.read_code(wrong))
         self.assertIsNone(K.read_code(c[:-1]))
+        self.assertEqual(K.read_code("01234-56789-ABCDE-FGHJK-MNPQR-STVWX-YZ012-JVFW6"), "01234-56789-ABCDE-FGHJK-MNPQR-STVWX-YZ012-JVFW6".replace("-", ""))         # the same answer as ts/src/camcode.ts
 
     def test_a_piece_opens_only_with_its_own_key_and_in_its_own_place(self):
         s, v = K.Site("s1"), b"video of ten seconds"

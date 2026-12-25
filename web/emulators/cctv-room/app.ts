@@ -49,7 +49,7 @@ const me = (): string => GATE.me()?.person ?? "";
 let W0 = camSample(t("cv_plate_hint")), { cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0;
 const PATH = "/cctv/control", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (s: number): string => C.clock(s * 1000);
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
-const D = camDesk({ t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S }, W0), F = D.F;
+const D = camDesk({ lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S }, W0), F = D.F;
 function seed(): void { W0 = camSample(t("cv_plate_hint")); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
 const BELL = new AlertBell();
 function ring(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
@@ -113,7 +113,7 @@ let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "nothing", "next", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); D.clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); S.view = "cameras"; draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
     GATE.goAfterPin(() => { seed(); QUIET = ""; S.view = "now"; S.camera = ""; const al = A.alarms.find((q) => q.kind === "intrusion")!.id, base = now(), yard = CAM["yard"]!;
@@ -124,6 +124,7 @@ function panel(): void {
       if (["one_camera", "moving", "in_use", "earlier", "gap", "keep_reason", "kept"].includes(k)) act(`camera:${yard}`); if (k === "no_picture") act(`camera:${CAM["cars"]!}`); if (k === "covered") { A.camera(CAM["door"]!, "covered"); act(`camera:${CAM["door"]!}`); }
       if (k === "moving") act("move:left"); if (k === "in_use") Q.moving[yard] = { who: me() === "o1" ? "m1" : "o1", rank: "alarm", t: base }; if (k === "earlier") F.at = base - 7 * H + 190; if (k === "gap") F.at = base - 4 * H - 1800;
       if (k === "keep_reason" || k === "kept") { act("ask:keep"); if (k === "kept") F.reason = t("cv_keep_hint"); act("keep"); }
+      if (k === "in_words" || k === "no_word") { act("view:find"); F.ask_words = k === "no_word" ? "…" : `${t("ga_c_car")}, ${t("cv_c_red")}`; act("ask_words"); }
       if (["found", "nothing", "next"].includes(k)) { act("view:find"); F.colour = k === "nothing" ? "yellow" : "red"; act("find"); if (k === "next") act("next:s1"); }
       if (k === "plate_empty") { act("view:find"); act("plate"); }
       if (["packed", "share_name", "shared"].includes(k)) { CAMS.lock({ cameras: [yard], start: base - 5 * H - 600, end: base - 4 * H - 1800, days: 90, reason: t("cv_keep_hint") }, "o1"); act("view:proof"); act(`pack:${CAMS.locks[0]!.id}`); const p = CAMS.packs[0]; if (p && k !== "packed") { act(`ask:${p.id}`); if (k === "shared") F.viewer = "Kofi Mensah"; act(`share:${p.id}`); } }
