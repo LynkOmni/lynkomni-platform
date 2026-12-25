@@ -51,3 +51,11 @@
 .qv-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 @container qv (min-width: 760px) { .qv-cols { display: block; columns: 2; column-gap: 16px; } .qv-cols > * { break-inside: avoid; margin-block-end: 16px; } .qv-two { grid-template-columns: 1fr 1fr; } }
 .qv .out-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .qv .out-label { color: var(--text-secondary); font: 600 14px var(--font-body); }
+.qv-field :is(input, select) { max-inline-size: 100%; }
+.qv-find { flex-wrap: wrap; }
+.qv-find .qv-main { flex: 1 1 200px; }
+/* the browser's own file box speaks the browser's language: it stays reachable by keys, and LynkOmni's button is what people see */
+.qv-pick { position: relative; justify-self: start; }
+.qv-pick input { position: absolute; inset: 0; inline-size: 100%; opacity: 0; cursor: pointer; }
+.qv-pick .qv-btn { display: grid; align-items: center; }
+.qv-pick input:focus-visible + .qv-btn { outline: 3px solid var(--brand-ink); outline-offset: 2px; }

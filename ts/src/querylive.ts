@@ -30,7 +30,9 @@ export interface QyDoors {
   /** LynkCRM, LynkInv, LynkMarket or LynkBooking: orders and money that came from a page, totals only. */
   sales?: (address: string, from: string, to: string) => { orders: number; money: number; currency: string } | null;
   /** LynkProj: a task from a finding; null when that person may not plan there. */
-  task?: (title: string, by: string) => string | null;
+  task?: (title: string, by: string, about?: string) => string | null;
+  /** LynkProj: whether that task is still to be done. */
+  taskOpen?: (id: string) => boolean;
   tell?: (to: string, kind: QyNews, about: string) => void;
 }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
@@ -58,7 +60,7 @@ export class LiveQuery {
 
   // ---- websites and consent
   addSite(by: string, address: string, client: string | null = null): QyDo<{ id: string }> {
-    const w = this.may(by, "draft"); if (w) return qyNo(w); const a = qyAddress(address); if (!a || !qyHost(a).includes(".")) return qyNo("bad_address"); const id = qySite(a);
+    const w = this.may(by, "draft"); if (w) return qyNo(w); const typed = address.trim(), a = qyAddress(/^[a-z][a-z0-9+.-]*:/i.test(typed) ? typed : ["https", typed].join("://")); if (!a || !qyHost(a).includes(".")) return qyNo("bad_address"); const id = qySite(a);
     if (this.sites.has(id)) return qyNo("already_done"); if (client !== null && !this.clients.has(client)) return qyNo("not_found"); if (!this.left().sites) return qyNo("plan_limit");
     this.sites.set(id, { id, address: new URL(a).origin + "/", proven: false, client, google: null }); this.note(by, "website_added", id); return { ok: true, id };
   }
@@ -124,7 +126,11 @@ export class LiveQuery {
   // ---- doors
   toAds(by: string, d: QyAdDraft): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.doors.ads) return qyNo("no_door"); const id = this.doors.ads(d, by); this.note(by, "advert_draft", id); return { ok: true, id }; }
   sales(who: string, page: string, from: string, to: string): QyDo<{ orders: number; money: number; currency: string }> { const s = this.see(who, qySite(page)); if (!s.ok) return s; const x = this.doors.sales?.(page, from, to); return x ? { ok: true, ...x } : qyNo("no_door"); }
-  toTask(by: string, title: string): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.doors.task) return qyNo("no_door"); if (!title.trim()) return qyNo("needs_reason"); const id = this.doors.task(title, by); return id === null ? qyNo("not_allowed") : { ok: true, id }; }
+  /** `about` names the finding whatever the language of its words, so the same finding never becomes two open tasks. */
+  private tasks = new Map<string, string>();
+  get hasTasks(): boolean { return this.doors.task !== undefined; }
+  tasked(about: string): boolean { const id = this.tasks.get(about); return id !== undefined && (this.doors.taskOpen?.(id) ?? true); }
+  toTask(by: string, title: string, about = title): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.doors.task) return qyNo("no_door"); if (!title.trim()) return qyNo("needs_reason"); if (this.doors.taskOpen && this.tasked(about)) return { ok: true, id: this.tasks.get(about)! }; const id = this.doors.task(title, by, about); if (id === null) return qyNo("not_allowed"); this.tasks.set(about, id); this.note(by, "task_made", id); return { ok: true, id }; }
 }
 
 /** LynkOmni's own searches: totals only. A word shows once enough different businesses' pages were searched for it, never who searched. */

@@ -13,3 +13,5 @@ export function qyProjDoor(port: LivePortfolio, at: { project: string; wbs: stri
     return r.ok ? r.id! : null;
   };
 }
+/** Whether a task made from a finding is still to be done. */
+export const qyProjOpen = (port: LivePortfolio): NonNullable<QyDoors["taskOpen"]> => (id) => port.tasks.some((x) => x.id === id && !x.done);
