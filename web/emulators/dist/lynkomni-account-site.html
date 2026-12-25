@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Bfug4Dbo6zstlc3rLdKqD0+obMwvhlBwHy4ltOQN4gQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NlZTja+xNF4h6l8+uQuWcm78kJQ/sEGa660AEFyW6+0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -13585,10 +13585,14 @@ function overlay() {
 }
 let lastOverlay = null;
 const WAIT = new PageWait(), FIRST = { on: false };
+const DRAWN = new Map();
+const drawnOnce = (id, v, put) => { if (DRAWN.get(id) === v)
+    return; const el = document.getElementById(id); if (!el)
+    return; put(el); DRAWN.set(id, v); };
+const textOnce = (id, v) => drawnOnce(id, v, (el) => { el.textContent = v; });
 function draw() {
-    const dv = document.getElementById("cDevice");
-    if (dv)
-        dv.innerHTML = anyDeviceHtml(t); /* how this device is used (owner, 2026-11-26) */
+    const dh = anyDeviceHtml(t);
+    drawnOnce("cDevice", dh, (el) => { el.innerHTML = dh; }); /* how this device is used (owner, 2026-11-26) */
     if (lastOverlay === "bell" && S.overlay !== "bell" && S.overlay !== "why")
         S.lastOpened = Date.now(); // New becomes Earlier once the bell was seen
     if (S.overlay === "bell")
@@ -13597,13 +13601,18 @@ function draw() {
     S.choice = choose();
     S.size = SIZE_OF_CLASS[S.choice.class] ?? "computer";
     const d = $("#display");
-    d.dataset["deviceClass"] = S.choice.class;
-    d.dataset["interface"] = S.choice.interface; // type scale and focus rules per device (design tokens)
-    d.className = `display ${S.theme}`;
-    if (S.mode)
-        d.setAttribute("data-mode", S.mode);
-    else
-        d.removeAttribute("data-mode");
+    if (d.dataset["deviceClass"] !== S.choice.class)
+        d.dataset["deviceClass"] = S.choice.class;
+    if (d.dataset["interface"] !== S.choice.interface)
+        d.dataset["interface"] = S.choice.interface; // type scale and focus rules per device (design tokens)
+    if (d.className !== `display ${S.theme}`)
+        d.className = `display ${S.theme}`;
+    if ((S.mode || null) !== d.getAttribute("data-mode")) {
+        if (S.mode)
+            d.setAttribute("data-mode", S.mode);
+        else
+            d.removeAttribute("data-mode");
+    }
     const wantLang = S.lang === "xx-rtl" ? "ar" : S.lang === "xx" ? "en" : S.lang;
     if (d.lang !== wantLang)
         d.lang = wantLang; // only on a change: setting the same value still restyles the whole screen
@@ -13629,13 +13638,16 @@ function draw() {
         d.innerHTML = shellHtml;
         placeFooter(d);
     }
-    $("#device").className = `device ${S.size}${turned() ? " side" : ""}`;
+    const dc = `device ${S.size}${turned() ? " side" : ""}`;
+    if ($("#device").className !== dc)
+        $("#device").className = dc;
     if (S.testSize !== "auto")
         applyLayout(d, layout);
-    $("#tab").className = `tab ${S.theme}`; // the tab and its icon follow the page theme (brand surface "favicon")
-    $("#url").textContent = `https://account.lynkomni.com${screenPath()}`;
-    $("#tabTitle").textContent = t("site_title");
-    $("#screensHint").textContent = t("screens_hint");
+    if ($("#tab").className !== `tab ${S.theme}`)
+        $("#tab").className = `tab ${S.theme}`; // the tab and its icon follow the page theme (brand surface "favicon")
+    textOnce("url", `https://account.lynkomni.com${screenPath()}`);
+    textOnce("tabTitle", t("site_title"));
+    textOnce("screensHint", t("screens_hint"));
     document.querySelectorAll("#stateButtons button").forEach((b) => b.classList.toggle("on", b.dataset["state"] === S.screen));
     if (WAIT.firstOpen !== FIRST.on)
         WAIT.setFirstOpen(FIRST.on); // PLACEHOLDER UPDATE 83: the page waits well on a first open
@@ -14792,6 +14804,7 @@ function startTrail() {
 init();
 watchNames(document.body, () => t);
 wireCrumbs(document); // the up key and Copy link of the breadcrumb trail (CONNECT UPDATE 71.5)
+(globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 200)))(() => act("keep"), { timeout: 1500 });
 void NAME_INFO_KEYS; // this page carries the one-line descriptions, so search and the name notes say what each product does
 new DeviceKeyboard(() => document.getElementById("display"), (k) => t(k), () => ["phone", "tablet"].includes(document.getElementById("display")?.dataset["deviceClass"] ?? ""));
 
