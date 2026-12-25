@@ -60,3 +60,4 @@
 .qv-pick .qv-btn { display: grid; align-items: center; }
 .qv-pick input:focus-visible + .qv-btn { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
 .qv-send { display: grid; gap: 12px; }
+.qv-lvl.good { background: var(--status-success-bg); color: var(--status-success-text); }

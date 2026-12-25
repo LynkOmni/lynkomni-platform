@@ -20,6 +20,11 @@ const qyNo = (why: QyWhy): { ok: false; why: QyWhy } => ({ ok: false, why });
 
 export interface QyWebsite { id: string; address: string; proven: boolean; client: string | null; google: { by: string; at: number } | null }
 export interface QyFix { id: string; site: string; page: string; check: string; before: string; after: string; state: typeof QUERY_REG.fixes.states[number]; by: string; approved_by: string | null; live_at: number | null; reason: string | null }
+/** A figure to reach by a day. A place in search is better when it is smaller. */
+export interface QyGoal { id: string; site: string; kind: "visits" | "place"; word: string | null; target: number; by_day: string }
+export type QyGoalState = "reached" | "going" | "missed" | "no_data";
+/** Checked only against real figures; without one it is "no data", never a guess. */
+export const qyGoalState = (g: QyGoal, now: number | null, today: string): QyGoalState => (now !== null && (g.kind === "place" ? now <= g.target : now >= g.target) ? "reached" : today > g.by_day ? "missed" : now === null ? "no_data" : "going");
 export interface QyClient { id: string; name: string; logo: string; people: Set<string>; send: boolean }
 /** Other services, each optional. LynkQuery never needs one of them. */
 export interface QyDoors {
@@ -87,6 +92,12 @@ export class LiveQuery {
   reports(month: string, figures: (site: string) => Record<string, number>): { client: string; logo: string; to: string[]; sites: { site: string; figures: Record<string, number> }[] }[] {
     const out: ReturnType<LiveQuery["reports"]> = []; for (const c of this.clients.values()) { const k = `${month}|${c.id}`; if (!c.send || this.sent.has(k)) continue; this.sent.add(k); const to = [...c.people].sort(); out.push({ client: c.name, logo: c.logo, to, sites: [...this.sites.values()].filter((s) => s.client === c.id).map((s) => ({ site: s.id, figures: figures(s.id) })) }); for (const p of to) this.doors.tell?.(p, "query_report_ready", c.id); } return out;
   }
+
+  // ---- goals
+  readonly goals = new Map<string, QyGoal>();
+  /** One goal for visits and one for each followed word; a new one takes the old one's place. */
+  setGoal(by: string, g: Omit<QyGoal, "id">): QyDo<{ id: string }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(g.site)) return qyNo("not_found"); if (g.kind === "place" && (!g.word || !this.followed(g.site).includes(qyNorm(g.word)))) return qyNo("not_found"); if (!Number.isSafeInteger(g.target) || g.target < 1 || (g.kind === "place" && g.target > 100) || g.by_day <= new Date(this.now() * 1000).toISOString().slice(0, 10)) return qyNo("wrong_state"); const word = g.kind === "place" ? qyNorm(g.word!) : null; for (const [k, o] of this.goals) if (o.site === g.site && o.kind === g.kind && o.word === word) this.goals.delete(k); const id = `g${++this.n}`; this.goals.set(id, { ...g, word, id }); this.note(by, "goal_set", id); return { ok: true, id }; }
+  removeGoal(by: string, id: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.goals.delete(id)) return qyNo("not_found"); this.note(by, "goal_removed", id); return { ok: true }; }
 
   // ---- checking a website
   check(who: string, site: string, pages: QyPage[], whole: Record<string, number>, visits: (page: string) => number = () => 0): QyDo<{ health: number | null; findings: QyFinding[]; asked: number; pages: number; stopped_at_limit: boolean }> {

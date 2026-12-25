@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { qyFindTable, qyOpenFile, qyReadTable } from "../src/queryfile.js";
 import { QueryView } from "../src/queryview.js";
+import { qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
 
 const W = Object.assign({}, ...["query", "querychecks"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8")))) as Record<string, string>;
@@ -40,13 +41,18 @@ test("a finding becomes one task; offline it waits and is made once back online"
   const { v, w } = make(); v.act("go:site"); const id = /data-qy="task:(\d+)"/.exec(v.draw())![1]!; v.act(`task:${id}`); v.act(`task:${id}`); assert.equal(v.note!.text, W["qy_said_task"]); assert.equal(w.told.filter((x) => x.startsWith("task ")).length, 1); assert.ok(v.draw().includes(W["qy_in_task"]!)); assert.ok(!v.draw().includes(`"task:${id}"`));
   const next = /data-qy="task:(\d+)"/.exec(v.draw())![1]!; v.act("line"); v.act(`task:${next}`); v.act(`task:${next}`); assert.equal(v.note!.text, W["qy_waits"]); assert.equal(w.told.filter((x) => x.startsWith("task ")).length, 1); v.act("line"); assert.equal(w.told.filter((x) => x.startsWith("task ")).length, 2);
 });
-test("people and clients: only an owner or a manager, never the owner removed, each client's website carries its name", () => {
-  const { v, w } = make(), say = (act: string): string => { v.act(act); return v.note!.text; }; v.act("go:setup");
-  v.f["person"] = "Lina"; v.f["role"] = "viewer"; assert.equal(say("person"), W["qy_said_person"]); assert.equal(w.live.role("Lina"), "viewer");
-  v.f["person"] = ""; v.act("person"); assert.equal(w.live.role("Musa"), "viewer"); assert.ok(v.draw().includes(W["qy_all_in"]!));   // the first free person when none is chosen
-  v.f["person"] = "Nobody"; v.act("person"); assert.equal(w.live.role("Nobody"), null);
-  assert.equal(say("out:Ama"), W["qy_why_not_allowed"]); assert.equal(say("out:Lina"), W["qy_said_out"]); assert.equal(w.live.role("Lina"), null);
+test("people show with their role and are never changed here; each client's website carries its name", () => {
+  const { v, w } = make(), say = (act: string): string => { v.act(act); return v.note!.text; }; v.act("go:setup"); const h = v.draw(); for (const [who, role] of [["Ama", "owner"], ["Keza", "staff"], ["Lina", "viewer"]]) assert.ok(h.includes(`<b>${who}</b><span>${role}</span>`)); assert.ok(!/data-qy="(person|out:)/.test(h));
   assert.equal(say("client"), W["qy_why_client"]); v.f["client"] = " Hill Bread "; assert.equal(say("client"), W["qy_said_client"]); v.f["client"] = "hill bread"; assert.equal(say("client"), W["qy_why_client_twice"]);
   v.f["of"] = [...w.live.clients.keys()][0]!; v.f["site"] = "hill-bread.example"; assert.equal(say("site"), W["qy_said_site"]); assert.equal(w.live.sites.get("hill-bread.example")!.client, v.f["of"]);
-  v.act("who:Keza"); const h = v.draw(); assert.ok(!h.includes('data-qy="person"') && !h.includes('data-qy="out:')); v.f["person"] = "Lina"; assert.equal(say("person"), W["qy_why_not_allowed"]);
+  v.act("who:Keza"); assert.ok(!v.draw().includes('data-qy="client"')); v.f["client"] = "Other"; assert.equal(say("client"), W["qy_why_not_allowed"]);
+});
+test("goals: this month's 1,260 visits against 1,500, place 2.1 against 3, and faults", () => {
+  const { v, w } = make(), say = (act: string): string => { v.act(act); return v.note!.text; }; let h = v.draw();
+  assert.ok(h.includes("Now: 1260. Goal: 1500. Until 2027-03-31.")); assert.ok(h.includes("Now: 2.1. Goal: 3. Until 2027-03-31.")); assert.ok(h.includes(W["qy_goal_reached"]!) && h.includes(W["qy_goal_going"]!));   // 620+210+160+140+90+40 = 1,260
+  v.act("go:setup"); for (const bad of ["", "0", "ten", "-5"]) { v.f["target"] = bad; assert.equal(say("goal"), W["qy_why_goal"], bad); }
+  v.f["target"] = "1,200"; assert.equal(say("goal"), W["qy_said_goal"]); assert.equal(w.live.goals.size, 2); assert.ok(v.draw().includes("Goal: 1200. Until 2027-01-31."));   // the day shown first is the day that is kept
+  v.f["goal"] = "place:birthday cake kigali"; v.f["target"] = "101"; assert.equal(say("goal"), W["qy_why_goal"]);
+  v.act("who:Lina"); v.f["target"] = "5"; assert.equal(say("goal"), W["qy_why_not_allowed"]); assert.ok(!v.draw().includes('data-qy="goal"')); v.act("who:Ama"); assert.equal(say(`goalout:${[...w.live.goals.keys()][0]}`), W["qy_said_goal_out"]); assert.equal(w.live.goals.size, 1);
+  const g = { id: "g", site: "s", kind: "place" as const, word: "x", target: 3, by_day: "2026-12-31" }; assert.deepEqual([[3, "2027-01-01"], [3.1, "2026-12-31"], [3.1, "2027-01-01"], [null, "2026-12-01"]].map(([n, d]) => qyGoalState(g, n as number | null, d as string)), ["reached", "going", "missed", "no_data"]);
 });
