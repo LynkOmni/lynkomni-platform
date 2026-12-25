@@ -10,7 +10,7 @@ import { CwMore } from "./cwmore.js";
 
 /** The sample shops beside the business, and the sample person who asks (sample names, never translated). */
 const CW_SHOPS = ["Lake Shop", "Hill Store"], CW_ASKER = "Aline", CW_ME = "me";
-const CW_SHOP_ACTS = ["askadd", "asksend", "askoffer", "askchoose", "asknew", "item", "more", "less", "basket", "again", "care", "remind", "offwrite", "offother", "offback", "branch", "comes"];
+const CW_SHOP_ACTS = ["askadd", "asksend", "askoffer", "askchoose", "asknew", "item", "more", "less", "basket", "again", "care", "nudge", "offwrite", "offother", "offback", "branch", "comes"];
 interface CwOrder { id: string; lines: { sku: string; quantity: number; price: number }[]; total: number }
 
 export class CwShop extends CwMore {
@@ -48,7 +48,7 @@ export class CwShop extends CwMore {
     const rows = [...this.goods].map(([s, g], i) => [cwEsc(s), cwEsc(this.c.money(g.price)), cwEsc(g.stock), cwEsc(inB(s)), `<span class="acl-acts">${this.btn(`more:${i}:customer`, "cw_one_more_c", "link")}${this.btn(`more:${i}:seller`, "cw_one_more_s", "link")}${inB(s) ? this.btn(`less:${i}`, "cw_one_less", "link") : ""}</span>`]);
     const add = `<div class="acl-form">${this.field("good", "of_item", this.t("cw_hint_what"))}${this.field("goodp", "of_price", "4.50", "decimal")}${this.field("goodn", "wh_col_in_stock", "10", "numeric")}</div><div class="acl-acts">${this.btn("item", "ex_add_line", names.length ? "secondary" : "primary")}</div>`;
     const total = b?.lines.length ? `<p><strong>${cwEsc(this.t("of_total"))}: ${cwEsc(this.c.money(b.total))}</strong></p><div class="acl-acts">${this.btn("basket", "cw_agree_basket", "primary")}</div>` : "";
-    const done = this.orders.map((o, i) => [cwEsc(this.things(o.lines)), cwEsc(this.c.money(o.total)), `<span class="acl-acts">${this.btn(`again:${i}`, "cw_again", "link")}${this.btn(`care:${i}:return`, "so_k_return", "link")}${this.btn(`care:${i}:repair`, "fa_mk_repair", "link")}${this.btn(`care:${i}:guarantee`, "cw_guarantee", "link")}${this.btn(`remind:${i}`, "cw_remind", "link")}</span>`]).reverse();
+    const done = this.orders.map((o, i) => [cwEsc(this.things(o.lines)), cwEsc(this.c.money(o.total)), `<span class="acl-acts">${this.btn(`again:${i}`, "cw_again", "link")}${this.btn(`care:${i}:return`, "so_k_return", "link")}${this.btn(`care:${i}:repair`, "fa_mk_repair", "link")}${this.btn(`care:${i}:guarantee`, "cw_guarantee", "link")}${this.btn(`nudge:${i}`, "cw_remind", "link")}</span>`]).reverse();
     return `${this.top("cht_basket")}${this.section("cw_new_item", add)}${rows.length ? this.section("of_page_cht_basket", this.table(["of_item", "of_price", "wh_col_in_stock", "of_quantity", "of_col_action"], rows, [1, 2, 3]) + total) : ""}${done.length ? this.section("cw_orders_title", this.table(["bu_k_order", "of_total", "of_col_action"], done, [1])) : ""}`;
   }
 
@@ -92,7 +92,7 @@ export class CwShop extends CwMore {
     }
     else if (k === "again") { const o = this.orders[Number(v)]; if (!o) return no("missing"); const r = this.cards.again(o.lines, this.shelf); this.open_ = this.baskets.open(); for (const l of r.lines) this.baskets.change(this.open_, "customer", `s-${++this.step}`, { sku: l.sku, add: l.quantity }); this.said({ ok: true }, "cw_ok_again"); }
     else if (k === "care") { const o = this.orders[Number(v)]; if (!o) return no("missing"); this.said(this.cards.aftercare(o.id, w as "return" | "repair" | "guarantee", `receipt:${o.id}`, now), "cw_ok_care"); }
-    else if (k === "remind") this.said(this.cards.remind(CW_ME, this.orders[Number(v)]?.id ?? "", now + 1440, now), "cw_ok_remind");
+    else if (k === "nudge") this.said(this.cards.remind(CW_ME, this.orders[Number(v)]?.id ?? "", now + 1440, now), "cw_ok_remind");
     else if (k === "offwrite") { const m = text("otext"); if (!m) return no("empty"); const seen = this.c.inbox().of(v).at(-1)?.id; this.desk.write({ ref: `off-${++this.writes}`, conv: v, person: CW_ME, text: m, at: now, seen }); f["otext"] = ""; this.said({ ok: true }, "cw_ok_waiting"); }
     else if (k === "offother") this.said(this.c.inbox().write(v, "colleague", "public", this.t("cw_hint_welcome"), now, true), "cw_colleague_did");
     else if (k === "offback") { const r = OfflineDesk.settle(this.c.inbox(), [this.desk], now); this.note = { ok: true, text: this.t("cw_ok_settled", { n: r.sent, m: r.held }) }; }

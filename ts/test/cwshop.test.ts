@@ -23,7 +23,7 @@ test("several shops answer one request; none sees another's offer or the person,
 test("two hands fill one basket, stock moves once, and an order is repeated at today's price", () => {
   const { v, put, tap } = make(); put("good", "Rice"); put("goodp", "4.50"); put("goodn", "3"); assert.ok(tap("item")); tap("more:0:customer"); tap("more:0:seller"); tap("more:0:seller"); tap("more:0:customer"); assert.equal(tap("basket"), false); assert.equal(v.note!.text, EN["cw_why_short"]); assert.equal(v.goods.get("Rice")!.stock, 3);
   tap("less:0"); assert.ok(v.draw("cht_basket").includes("Total: $13.50")); assert.ok(tap("basket")); assert.equal(v.goods.get("Rice")!.stock, 0); assert.ok(tap("care:0:return")); assert.equal(tap("care:0:return"), false); assert.ok(tap("care:0:repair")); assert.equal(v.cards.care[0]!.receipt.startsWith("receipt:"), true);
-  put("good", "Rice"); put("goodp", "5.00"); put("goodn", "9"); tap("item"); assert.ok(tap("again:0")); assert.ok(v.draw("cht_basket").includes("Total: $15.00")); assert.equal(v.orders[0]!.total, 1_350, "the first order keeps its price"); assert.ok(tap("remind:0")); assert.equal(v.cards.due(T0).length, 0); assert.equal(v.cards.due(T0 + 1440).length, 1);
+  put("good", "Rice"); put("goodp", "5.00"); put("goodn", "9"); tap("item"); assert.ok(tap("again:0")); assert.ok(v.draw("cht_basket").includes("Total: $15.00")); assert.equal(v.orders[0]!.total, 1_350, "the first order keeps its price"); assert.ok(tap("nudge:0")); assert.equal(v.cards.due(T0).length, 0); assert.equal(v.cards.due(T0 + 1440).length, 1);
 });
 
 test("an answer written without internet goes once, or is held when a colleague was first", () => {
