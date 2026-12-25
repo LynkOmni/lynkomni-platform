@@ -144,8 +144,8 @@ function onMap(): FmShow {
   const p = path[Math.min(S.at, path.length - 1)], list: Mark[] = u && p ? [{ u, at: p, is: (p.speed_mms ?? 0) > 0 ? "moving" : "still" }] : marksOf(u ? [u] : shown());
   const label = u && p ? `${nameOf(u)}. ${clock(p.t)} · ${pace(p.speed_mms ?? 0)}` : S.view === "zones" ? `${t("mmp_z_depot")}. ${t("mmp_z_area")}` : list.map((m) => `${nameOf(m.u)}: ${doing(m.u).says}`).join(". ") || t("mmp_none");
   const letter = (z: FmZone): LocPlace => (z.shape === "circle" ? [z.lat, z.lon] : z.points[1]!);
-  return { key: `${S.view}/${S.open}/${S.trip}/${GATE.limited}`, label, paths, zones: ZONES.map((z) => z.zone),
-    marks: [...ZONES.map((z): FmMark => ({ id: `z${z.id}`, at: letter(z.zone), text: z.sign, look: "word" })), ...path.filter((x) => x.state !== "ok").map((x): FmMark => ({ id: `r${x.seq}`, at: pt(x), text: "", look: "rough" })),
+  return { key: `${S.view}/${S.open}/${S.trip}/${GATE.limited}`, label, paths, zones: ZONES.map((z) => z.zone), zone_layers: ZONES.map(() => "zones"), offer: { layers: [{ id: "zones", name: t("mmp_zones") }] },
+    marks: [...ZONES.map((z): FmMark => ({ id: `z${z.id}`, at: letter(z.zone), text: z.sign, look: "word", layer: "zones" })), ...path.filter((x) => x.state !== "ok").map((x): FmMark => ({ id: `r${x.seq}`, at: pt(x), text: "", look: "rough" })),
       ...list.map((m): FmMark => ({ id: m.u.id, at: pt(m.at), text: num(m.u.n), look: m.is === "off_shift" ? "silent" : m.is }))],
     fit: path.length ? path.map(pt) : [...list.map((m) => pt(m.at)), ...ZONES.flatMap((z) => fmEdge(z.zone))] };
 }

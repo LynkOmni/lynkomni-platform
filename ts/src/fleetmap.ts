@@ -3,11 +3,15 @@
  *  LynkTrace's shipments, LynkSurvey's results. A mark with a name of its own is a button; marks that would cover each other are one mark
  *  until the map is close enough (fmGroups). The page draws its screen again and again; the map stays the same one and only moves into its
  *  new place. A time without positions is a dashed line, never a solid one. Full screen fills the device's screen and Escape leaves it. */
-import { mpFit, mpProject } from "./mapdraw.js";
+import { mpFit, mpMppOf, mpProject } from "./mapdraw.js";
 import type { MpOver } from "./mapdraw.js";
 import { MapFrame } from "./mapframe.js";
 import type { MfHit } from "./mapframe.js";
-import { mwCountry, mwKeep, mwKept, mwLand, mwPictures } from "./mapworld.js";
+import { mwAreas, mwCountry, mwKeep, mwKeepAreas, mwKept, mwLand, mwPictures } from "./mapworld.js";
+import { MF_INNER } from "./mapframe.js";
+import { MapOffer, MapTools } from "./maptools.js";
+import type { MtOffer } from "./maptools.js";
+import { MAP_STYLES } from "./mapstyle.generated.js";
 import type { MuPad } from "./mapui.js";
 import type { MwDoor, MwSays } from "./mapwhere.js";
 import { locDistanceM } from "./location.js";
@@ -15,8 +19,8 @@ import type { LocPlace, LocZone } from "./location.js";
 
 /** The zones LynkMotion draws: round ones and drawn ones. */
 export type FmZone = Exclude<LocZone, { shape: "corridor" }>;
-export interface FmMark { id: string; at: LocPlace; text: string; look: "moving" | "still" | "silent" | "rough" | "word" | "stop" | "many"; /** What a press on it means, and its name for someone who cannot see it. */ press?: { act: string; name: string; on: boolean | "mixed" } }
-export interface FmShow { key: string; label: string; marks: readonly FmMark[]; zones?: readonly FmZone[]; paths?: NonNullable<MpOver["paths"]>; route?: readonly LocPlace[]; fit: readonly LocPlace[]; /** Zooming in with the button goes towards these: first until they fill the picture, then to the first of them. */ toward?: readonly LocPlace[] }
+export interface FmMark { /** The part of the map it belongs to, when the page offers layers. */ layer?: string; id: string; at: LocPlace; text: string; look: "moving" | "still" | "silent" | "rough" | "word" | "stop" | "many"; /** What a press on it means, and its name for someone who cannot see it. */ press?: { act: string; name: string; on: boolean | "mixed" } }
+export interface FmShow { /** Settings this page offers besides the ones every map has. */ offer?: MtOffer; /** The layer of each zone, in the order of the zones. */ zone_layers?: readonly string[]; key: string; label: string; marks: readonly FmMark[]; zones?: readonly FmZone[]; paths?: NonNullable<MpOver["paths"]>; route?: readonly LocPlace[]; fit: readonly LocPlace[]; /** Zooming in with the button goes towards these: first until they fill the picture, then to the first of them. */ toward?: readonly LocPlace[] }
 /** t: the page's own words with LynkMap's among them. all: the words on the button that shows everything of this page. door: this device's own way
  *  to its position (a shared device asks its manager); left out, it is the person's own device. */
 export interface FmHost { t: (k: string, v?: Record<string, string | number>) => string; all: () => string; dark: () => boolean; locale: () => string; /** The country and clock of the reader; left out, the business's country (mapworld.ts) and the device's own clock. */ home?: () => { country: string; zone: string }; door?: () => MwDoor; /** After every move, so the page can put its marks together again. */ moved?: () => void }
@@ -38,36 +42,49 @@ export function fmGroups(at: readonly ({ x: number; y: number } | null)[], px = 
 const fmEsc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export class FleetMap extends MapFrame {
-  private box: HTMLElement | null = null; private on: FmShow | null = null; private key = ""; private drawn = new Map<string, HTMLElement>(); private picked: LocPlace | null = null; private telling = false; private slot: HTMLElement | null = null; private big: { host: HTMLElement; over: string; watch: MutationObserver } | null = null;
+  private box: HTMLElement | null = null; private on: FmShow | null = null; private key = ""; private drawn = new Map<string, HTMLElement>(); private picked: LocPlace | null = null; private telling = false; private more = false; readonly kit: MapTools; readonly offer: MapOffer; private slot: HTMLElement | null = null; private big: { host: HTMLElement; over: string; watch: MutationObserver } | null = null;
   constructor(private f: FmHost) {
     super({ t: f.t, esc: fmEsc, locale: f.locale, lang: f.locale, home: () => f.home?.() ?? { country: mwCountry(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, dark: f.dark, still: () => matchMedia("(prefers-reduced-motion: reduce)").matches, now: () => Math.floor(Date.now() / 1000), font: "Inter, sans-serif", keep: mwKeep, kept: mwKept, pictures: mwPictures(), ...(f.door ? { door: f.door } : {}) }, mwLand());
+    const say = { t: f.t, esc: fmEsc, locale: f.locale, km: this.km, btn: (a: string, x: string, o?: { main?: boolean; on?: boolean; id?: string }) => this.btn(a, x, o) };
+    this.kit = new MapTools({ ...say, now: this.h.now, net: () => this.land.city().net, box: () => this.seen(), look: (at, zoom) => { this.ui.go({ at, zoom, tilt: 0, turn: 0, fly: true, pad: this.pad() }); }, keep: (_k, v) => mwKeepAreas(v), kept: () => mwAreas(), places: MF_INNER });
+    this.offer = new MapOffer({ ...say, me: () => { const W = this.whereI; return W.near && W.fix ? [W.fix.at[0], W.fix.at[1]] : null; }, clock: (t) => new Intl.DateTimeFormat(f.locale(), { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: this.h.home().zone }).format(new Date(t * 1000)) });
   }
   private made(): HTMLElement {
     if (this.box) return this.box; const b = document.createElement("div"); this.box = b; b.classList.add("mp-pane"); this.build(b); this.names_again(); this.open(false);
     // The map answers its own presses and typing; a mark with an act of the page goes on to the page.
-    b.addEventListener("click", (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>("[data-act]")?.dataset["act"] ?? ""; if (a.startsWith("map:")) { e.stopPropagation(); this.act(a); } });
+    b.addEventListener("click", (e) => { const c = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"), a = c?.dataset["act"] ?? "", to = c?.dataset["near"]?.split(",").map(Number); if (to) { this.more = false; this.panel(); this.ui.go({ at: [to[0]!, to[1]!], zoom: Math.max(14, this.ui.cam.zoom), tilt: 0, turn: 0, fly: true, pad: this.pad() }); } if (a.startsWith("map:")) { e.stopPropagation(); this.act(a); } });
     b.addEventListener("submit", (e) => { e.preventDefault(); e.stopPropagation(); this.act("map:find"); });
-    b.addEventListener("input", (e) => { const x = e.target as HTMLInputElement; if (x.dataset["in"] === "map:q") { e.stopPropagation(); this.query = x.value; this.search(); this.results(); } });
+    b.addEventListener("input", (e) => { const x = e.target as HTMLInputElement; if (x.dataset["in"] === "map:q") { e.stopPropagation(); this.query = x.value; this.search(); this.results(); } else if (x.dataset["in"] === "map:x-at") { e.stopPropagation(); this.offer.at = Number(x.value); const o = this.on?.offer, m = o && this.offer.moment(o); b.querySelector("[data-replay]")!.innerHTML = o ? this.offer.saysHtml(o) : ""; if (m?.at && !this.spots([m.at])[0]) this.ui.set({ at: m.at }); this.ui.paint(); } });
     b.addEventListener("keydown", (e) => { if (e.key === "Escape" && this.big) { e.stopPropagation(); this.full(false); } });
     new ResizeObserver(() => { const c = this.ui.cam, w = c.w, h = c.h; this.ui.size(); this.room(); if (this.ui.cam.w !== w || this.ui.cam.h !== h) this.fit(0); }).observe(this.q(".mp-map"));
     return b;
   }
   words(): void { this.names_again(); this.dress_frame(this.T("mp_search")); this.room(); this.ui.size(); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
-  protected override moreTools(): string { return `${this.btn("whole", this.f.all())}${this.btn("full", this.T("mp_full"), { on: !!this.big })}`; }
+  protected override moreTools(): string { return `${this.btn("whole", this.f.all())}${this.btn("full", this.T("mp_full"), { on: !!this.big })}${this.btn("more", this.T("mp_more"), { on: this.more })}`; }
+  /** The part of the world in the picture. */
+  private seen(): { south: number; north: number; west: number; east: number } { const c = this.ui.cam, half = (px: number): number => ((px / 2) * mpMppOf(c)) / 0.111195, w = Math.max(0.05, Math.cos((c.at[0] * Math.PI) / 180e6)); return { south: Math.round(c.at[0] - half(c.h)), north: Math.round(c.at[0] + half(c.h)), west: Math.round(c.at[1] - half(c.w) / w), east: Math.round(c.at[1] + half(c.w) / w) }; }
   protected over(): MpOver {
     const s = this.on, W = this.whereI, me = W.fix && W.near ? { at: [W.fix.at[0], W.fix.at[1]] as LocPlace, turn: null, acc_m: W.fix.acc_m, ...(W.guides ? {} : { estimated: true }) } : null;
-    return { ...this.always(), me, ...(this.picked ? { pins: [{ id: "chosen", at: this.picked, chosen: true }] } : {}), ...(s ? { marks: s.marks.map((m) => m.at), areas: (s.zones ?? []).map((z) => ({ pts: fmEdge(z) })), ...(s.paths ? { paths: s.paths } : {}), ...(s.route ? { route: s.route } : {}) } : {}) };
+const o = s?.offer ?? {}, box = this.seen(), heat = this.offer.squares(o, box.east - box.west), hot = MAP_STYLES[this.look()].trail, P = this.kit.points, played = this.offer.moment(o), ok = (l?: string): boolean => this.offer.shows(l);
+    const pins = [...(this.picked ? [{ id: "chosen", at: this.picked, chosen: true }] : []), ...P.map((at, i) => ({ id: `p${i}`, at, n: 2, name: this.num(i + 1) })), ...(played?.at ? [{ id: "played", at: played.at, chosen: true }] : [])];
+    return { ...this.always(), me, pins, ...(P.length > 1 ? { trail: P } : {}), ...(s ? { marks: s.marks.filter((m) => ok(m.layer)).map((m) => m.at), areas: [...heat.squares.flatMap((x) => Array.from({ length: x.dark }, () => ({ pts: x.pts, colour: hot }))), ...(s.zones ?? []).filter((_, i) => ok(s.zone_layers?.[i])).map((z) => ({ pts: fmEdge(z) }))], ...(s.paths ? { paths: s.paths } : {}), ...(s.route ? { route: s.route } : {}) } : {}) };
   }
   protected override moved(): void { super.moved(); if (this.telling) return; this.telling = true; try { this.f.moved?.(); } finally { this.telling = false; } }
-  protected tap(): void { if (this.picked) { this.picked = null; this.ui.paint(); } }
+  protected tap(p: LocPlace): void { if (this.kit.tap(p)) { this.panel(); this.ui.paint(); return; } if (this.picked) { this.picked = null; this.ui.paint(); } }
   protected choose(x: MfHit): void { this.picked = x.at; this.ui.go({ at: x.at, zoom: x.zoom, fly: true, tilt: 0, turn: 0, pad: this.room() }); }
   protected placed(was: MwSays): void { const W = this.whereI; if (W.near && !["here", "rough", "approximate_only", "only_while_open"].includes(was)) { this.loud = true; this.ui.go({ at: [W.fix!.at[0], W.fix!.at[1]], zoom: W.guides ? 16 : 13, fly: true, tilt: 0, turn: 0, pad: this.room() }); } if (W.says !== was) { this.tool("me", W.says !== "off"); this.panel(); } this.ui.paint(); }
   private open(y: boolean): void { this.q(".mp-panel").classList.toggle("low", !y); this.q(".mp-grab").setAttribute("aria-expanded", String(y)); }
   protected panel(): void {
-    const b = this.q(".mp-body"), had = (document.activeElement as HTMLElement | null)?.dataset["act"], at = b.scrollTop, html = this.styles ? `${this.stylesHtml()}<h3>${this.X("mp_units")}</h3><div class="mp-seg">${this.btn("miles:0", this.T("mp_km"), { on: !this.mi })}${this.btn("miles:1", this.T("mp_mi"), { on: this.mi })}</div>` : this.whereHtml();
-    b.innerHTML = html; this.open(!!html); b.scrollTop = at; if (had && b.contains(document.activeElement) === false && this.styles) b.querySelector<HTMLElement>(`[data-act="${CSS.escape(had)}"]`)?.focus({ preventScroll: true }); this.tool("look", this.styles);
+    const b = this.q(".mp-body"), had = (document.activeElement as HTMLElement | null)?.dataset["act"], at = b.scrollTop, opened = [...b.querySelectorAll("details[open]")].map((d) => d.id), html = this.styles ? `${this.stylesHtml()}<h3>${this.X("mp_units")}</h3><div class="mp-seg">${this.btn("miles:0", this.T("mp_km"), { on: !this.mi })}${this.btn("miles:1", this.T("mp_mi"), { on: this.mi })}</div>` : this.more ? this.moreHtml() : this.whereHtml();
+    b.innerHTML = html; for (const id of opened) if (id) b.querySelector(`#${id}`)?.setAttribute("open", ""); this.open(!!html); this.tool("more", this.more); b.scrollTop = at; if (had && b.contains(document.activeElement) === false && (this.styles || this.more)) b.querySelector<HTMLElement>(`[data-act="${CSS.escape(had)}"]`)?.focus({ preventScroll: true }); this.tool("look", this.styles);
   }
   /** Narrow, the tools stand under the map instead of on it, as high as their words need. */
+  /** Everything this map can do besides the tools on it: what the page offers first, then measuring and areas for no internet. */
+  private moreHtml(): string {
+    const o = this.on?.offer ?? {}, near = (this.on?.marks ?? []).filter((m) => m.press && this.offer.shows(m.layer)).map((m) => ({ at: m.at, name: m.press!.name, act: m.press!.act })), id = this.slot?.id || "fm";
+    if (this.kit.measuring) return `<h2>${this.X("mp_x_h")}</h2>${this.kit.measureHtml()}`;      // short, so the map stays free for the next point
+    return `<h2>${this.X("mp_more")}</h2>${this.whereHtml()}${this.offer.html(o, near)}<details id="${id}M"${this.kit.measuring ? " open" : ""}><summary>${this.X("mp_x_h")}</summary>${this.kit.measureHtml()}</details><details id="${id}O"${this.kit.told ? " open" : ""}><summary>${this.X("mp_o_h")}</summary>${this.kit.areasHtml()}</details><div class="mp-row">${this.btn("more", this.T("mp_close"), { main: true })}</div>`;
+  }
   protected room(): MuPad { const n = this.narrow, h = n ? this.q(".mp-tools").offsetHeight : 0; this.el.dataset["wide"] = String(this.large); if (this.el.dataset["narrow"] !== String(n)) { this.el.dataset["narrow"] = String(n); return this.room(); } this.el.style.setProperty("--mp-tools", `${h}px`); return this.pad(); }
   private get narrow(): boolean { return this.el.clientWidth < 480; }
   /** What the search box, the tools and the words cover, so that everything of the page lies where it can be seen. */
@@ -81,7 +98,9 @@ export class FleetMap extends MapFrame {
   private closer(): void { const u = this.ui, to = this.on?.toward; if (!to?.length) { u.zoomBy(1); return; } const c = mpFit(to, u.cam.w, u.cam.h, this.pad()), all = u.cam.zoom < c.zoom - 0.05; u.go({ at: all ? c.at : to[0]!, zoom: Math.min(16, u.cam.zoom + 1, all ? c.zoom : 16), ms: 250 }); }
   act(a: string): void {
     const [, k = "", v = ""] = a.split(":"); if (k === "in") this.closer(); else if (k === "out") this.ui.zoomBy(-1); else if (k === "whole") { this.picked = null; this.fit(500); } else if (k === "full") this.full(!this.big);
-    else if (k === "look" || k === "panel") { this.styles = !this.styles && k === "look"; if (k === "panel") this.loud = false; this.panel(); } else if (k === "me") { this.styles = false; if (this.whereI.says === "off" || !this.whereI.near) { this.loud = true; void this.whereI.find(); } else { this.whereI.stop(); this.loud = false; this.tool("me", false); this.panel(); } }
+    else if (k === "more") { this.more = !this.more; this.styles = false; this.kit.again(); this.kit.quiet(); if (!this.more) { this.kit.measuring = false; this.offer.at = null; } this.panel(); }
+    else if (k.startsWith("x-")) { this.kit.quiet(); const x = k.slice(2); if (!this.kit.act(x, v)) { this.offer.act(x, v); if (x === "near" && this.offer.near && !this.whereI.near) { this.loud = true; void this.whereI.find(); } if (x === "layer" && this.on && this.slot) this.show(this.slot, this.on); } this.panel(); }
+    else if (k === "look" || k === "panel") { this.styles = !this.styles && k === "look"; this.more = false; if (k === "panel") this.loud = false; this.panel(); } else if (k === "me") { this.styles = false; if (this.whereI.says === "off" || !this.whereI.near) { this.loud = true; void this.whereI.find(); } else { this.whereI.stop(); this.loud = false; this.tool("me", false); this.panel(); } }
     else if (k === "unsaid") { this.loud = false; if (!this.whereI.near) { this.whereI.stop(); this.tool("me", false); } this.panel(); } else this.tools(k, v);
     this.ui.paint();
   }
@@ -103,8 +122,8 @@ export class FleetMap extends MapFrame {
     if (!slot) return; const again = this.box?.parentElement !== slot || this.lang !== this.h.lang(); this.into(slot); this.on = s; const ui = this.ui, some = s.marks.some((m) => m.press), map = this.q(".mp-map");
     if (again) { this.choices(); this.words(); }
     map.setAttribute("aria-label", s.label); map.setAttribute("role", some ? "group" : "img"); const layer = this.q(".mp-marks"); if (some) layer.removeAttribute("aria-hidden"); else layer.setAttribute("aria-hidden", "true");
-    const have = new Set(s.marks.map((m) => m.id)); for (const id of [...this.drawn.keys()]) if (!have.has(id)) { ui.mark(id, null); this.drawn.delete(id); }
-    for (const m of s.marks) { const e = this.drawn.get(m.id) ?? document.createElement(m.press ? "button" : "span"); e.className = `fm-mark ${m.look}`; e.textContent = m.text; if (m.press) { e.dataset["act"] = m.press.act; e.setAttribute("type", "button"); e.setAttribute("aria-label", m.press.name); e.setAttribute("aria-pressed", String(m.press.on)); e.title = m.press.name; } this.drawn.set(m.id, e); ui.mark(m.id, e, m.at); }
+    const marks = s.marks.filter((m) => this.offer.shows(m.layer)), have = new Set(marks.map((m) => m.id)); for (const id of [...this.drawn.keys()]) if (!have.has(id)) { ui.mark(id, null); this.drawn.delete(id); }
+    for (const m of marks) { const e = this.drawn.get(m.id) ?? document.createElement(m.press ? "button" : "span"); e.className = `fm-mark ${m.look}`; e.textContent = m.text; if (m.press) { e.dataset["act"] = m.press.act; e.setAttribute("type", "button"); e.setAttribute("aria-label", m.press.name); e.setAttribute("aria-pressed", String(m.press.on)); e.title = m.press.name; } this.drawn.set(m.id, e); ui.mark(m.id, e, m.at); }
     ui.size(); if (this.key !== s.key) { this.key = s.key; this.fit(0); } ui.paint();
   }
 }

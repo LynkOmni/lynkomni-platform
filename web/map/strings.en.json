@@ -270,7 +270,6 @@
  "mp_k_stop": "Stop {n}",
  "mp_k_promised": "Promised: {a} to {b}",
  "mp_k_reached": "Customers within {time} by car: {n} of {all}",
- "mp_k_heat_s": "Darker squares have more customers.",
  "mp_k_reach_s": "Tap the map to start from another place.",
  "mp_k_in": "Bring in places",
  "mp_k_paste": "Or paste a list",
@@ -472,5 +471,12 @@
  "mp_x_go": "Work it out",
  "mp_x_bad": "Type an amount above zero.",
  "mp_x_sample": "Sample rate",
- "mp_full": "Full screen"
+ "mp_full": "Full screen",
+ "mp_more": "More",
+ "mp_heat": "Heat map",
+ "mp_heat_s": "Darker squares hold more. A square with fewer than {n} is not shown.",
+ "mp_layers": "Layers",
+ "mp_near_me": "Near me",
+ "mp_unknown": "Not known at this moment.",
+ "mp_worked": "Worked out between two positions."
 }

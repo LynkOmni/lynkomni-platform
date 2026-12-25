@@ -142,7 +142,7 @@ export class StockView {
   private mapWhat(): PlShow | null {
     const S = this.S, W = S.warehouses, name = (c: string): string => W.find((w) => w.code === c)?.name ?? c; if (!W.length) return null;
     const way = S.transfers.filter((t) => t.lines.some((l) => l.arrived < l.qty));
-    return { title: "whm_title", rule: "whm_rule", lines: way.map((t) => ({ from: name(t.from), to: name(t.to), gap: true })), marks: W.map((w) => ({ key: w.code, place: w.name, text: w.code.slice(0, 5), name: `${w.code} ${w.name}` })),
+    return { near: true, title: "whm_title", rule: "whm_rule", lines: way.map((t) => ({ from: name(t.from), to: name(t.to), gap: true })), marks: W.map((w) => ({ key: w.code, place: w.name, text: w.code.slice(0, 5), name: `${w.code} ${w.name}` })),
       card: (key) => { const value = S.layers.filter((l) => l.wh === key && l.qty > 0).reduce((n, l) => n + l.value, 0), to = way.filter((t) => t.to === key).length, from = way.filter((t) => t.from === key).length; return `<p><strong>${whEsc(name(key))}</strong> · ${whEsc(this.t("whm_holds"))}: ${this.m(value)}</p>${to + from ? `<p class="note">${whEsc(this.t("whm_way", { in: to, out: from }))}</p>` : ""}`; } };
   }
 

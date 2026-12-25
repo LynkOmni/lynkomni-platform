@@ -55,7 +55,7 @@ def map_frame_words():
     """Every word the one map frame shows (ts/src/mapframe.ts, ts/src/fleetmap.ts): a page whose maps are in its later part carries them."""
     import re
     out = set()
-    for name in ("mapframe", "fleetmap"):
+    for name in ("mapframe", "fleetmap", "maptools"):
         with open(os.path.join(ROOT, "ts", "src", f"{name}.ts"), encoding="utf-8") as f:
             out |= set(re.findall(r'"(mp_[a-z0-9_]+|pm_[a-z0-9_]+)"', f.read()))
     return out

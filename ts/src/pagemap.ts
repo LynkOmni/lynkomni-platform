@@ -3,12 +3,13 @@
  *  drawing, keeps the person's own zoom, and keeps the keyboard on the mark pressed last. Used by LynkCRM and LynkTrace. */
 import { FleetMap, fmGroups } from "./fleetmap.js";
 import type { FmMark, FmShow } from "./fleetmap.js";
+import type { MtOffer } from "./maptools.js";
 import type { LocPlace } from "./location.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 /** id: letters, digits and dashes only, because it travels in the mark's own press. */
 export interface PmItem { id: string; at: LocPlace; text: string; name: string; on: boolean }
-export interface PmShow { label: string; act: string; items: readonly PmItem[]; paths?: FmShow["paths"]; /** What several marks together say; the number of them when not given. */ many?: (items: readonly PmItem[]) => string }
+export interface PmShow { /** Settings this page offers besides the ones every map has. */ offer?: MtOffer; label: string; act: string; items: readonly PmItem[]; paths?: FmShow["paths"]; /** What several marks together say; the number of them when not given. */ many?: (items: readonly PmItem[]) => string }
 
 export class PageMap {
   private fm: FleetMap | null = null; private lang = ""; private last: string[] = []; private back = false;
@@ -30,7 +31,7 @@ export class PageMap {
       return { id: `c${all[0]!.id}`, at: one ? all[0]!.at : [Math.round(all.reduce((n, d) => n + d.at[0], 0) / all.length), all[0]!.at[1]], text: one ? all[0]!.text : s.many?.(all) ?? `×${all.length}`, look: one ? "moving" : "many",
         press: { act: `${s.act}:${all.map((d) => d.id).join("+")}`, name: all.map((d) => d.name).join(", "), on: on === all.length || (on ? "mixed" : false) } };
     });
-    this.fm.show(slot, { key, label: s.label, marks, fit: at, ...(s.paths ? { paths: s.paths } : {}), toward: s.items.filter((d) => this.last.includes(d.id)).map((d) => d.at) });
+    this.fm.show(slot, { key, label: s.label, marks, fit: at, ...(s.paths ? { paths: s.paths } : {}), ...(s.offer ? { offer: s.offer } : {}), toward: s.items.filter((d) => this.last.includes(d.id)).map((d) => d.at) });
     if (this.back) { this.back = false; const own = (b: HTMLElement): string[] => (b.dataset["act"] ?? "").split(":").at(-1)!.split("+"); [...slot.querySelectorAll<HTMLElement>("button.fm-mark")].find((b) => own(b).includes(this.last[0] ?? ""))?.focus({ preventScroll: true }); }
   }
 }

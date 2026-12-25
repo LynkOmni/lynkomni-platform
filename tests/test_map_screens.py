@@ -359,7 +359,7 @@ class WhenLocationIsOff(unittest.TestCase):
             middle = lambda slot: pg.evaluate("s=>{const c=document.querySelector(`#${s} canvas`),g=c.getContext('2d'),n={};const d=g.getImageData(0,Math.floor(c.height*.45),c.width,Math.floor(c.height*.3)).data;for(let i=0;i<d.length;i+=4000){const k=[d[i]>>4,d[i+1]>>4,d[i+2]>>4].join();n[k]=(n[k]||0)+1}return Object.entries(n).sort((a,b)=>b[1]-a[1])[0][0]}", slot)
             go("st_warehouses", "whMap", "of:wh:sample")
             tools = pg.evaluate("()=>[...document.querySelectorAll('#whMap .mp-tools [data-act]')].map(e=>e.dataset.act)")
-            self.assertEqual(sorted(tools), sorted(f"map:{k}" for k in ("me", "look", "globe", "tilt", "grid", "night", "north", "in", "out", "whole", "full")))
+            self.assertEqual(sorted(tools), sorted(f"map:{k}" for k in ("me", "look", "globe", "tilt", "grid", "night", "north", "in", "out", "whole", "full", "more")))
             press("whMap", "map:look")
             styles = pg.evaluate("()=>[...document.querySelectorAll('#whMap [data-act^=\"map:style:\"]')].map(e=>e.dataset.act.slice(10))")
             self.assertEqual(styles, ["standard", "light", "dark", "satellite", "terrain", ""])
@@ -387,6 +387,55 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.wait_for_timeout(400)
             press("fbMap", "map:hit:0", 2200)
             self.assertRegex(pg.evaluate("()=>document.querySelector('#fbMap .mp-xy').textContent"), r"-1\.9\d+, 30\.0")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_the_settings_all_maps_share(self):
+        """Measuring, near me (only after a tap), a heat map without squares of fewer than five, an area kept once for every map, and layers off and on."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            ctx = b.new_context(viewport={"width": 1400, "height": 1000}, geolocation={"latitude": -1.2921, "longitude": 36.8219}, permissions=["geolocation"])
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")
+            pg.wait_for_timeout(500)
+            ctx.set_offline(True)
+
+            def go(page, slot, sample):
+                pg.evaluate("s=>document.querySelector(`#stateButtons [data-state='${s}']`).click()", page)
+                pg.wait_for_timeout(600)
+                if not pg.query_selector(f"#{slot}"):
+                    pg.evaluate("a=>document.querySelector(`[data-act='${a}']`).click()", sample)
+                pg.wait_for_timeout(1300)
+                pg.locator(f"#{slot}").scroll_into_view_if_needed()
+
+            def press(slot, act, wait=500):
+                pg.evaluate("([s,a])=>document.querySelector(`#${s} [data-act='${a}']`).click()", [slot, act])
+                pg.wait_for_timeout(wait)
+            body = lambda slot: pg.evaluate("s=>document.querySelector(`#${s} .mp-body`).innerText", slot)
+            go("st_warehouses", "whMap", "of:wh:sample")
+            press("whMap", "map:more")
+            self.assertNotIn("City store", body("whMap"), "no distance before the person asked for their position")
+            press("whMap", "map:x-near", 1800)
+            got = body("whMap")
+            self.assertRegex(got, r"City store[\s\S]*Main warehouse", "the nearer one first")
+            press("whMap", "map:x-measure")
+            box = pg.locator("#whMap canvas").bounding_box()
+            for fx, fy in ((.2, .42), (.45, .38), (.5, .5)):
+                pg.mouse.click(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy)
+                pg.wait_for_timeout(450)
+            self.assertRegex(body("whMap"), r"\d m\s+[\d,]+ m²")
+            press("whMap", "map:x-clear")
+            press("whMap", "map:x-area")
+            self.assertIn("Roads:", body("whMap"))
+            press("whMap", "map:more")
+            go("fb_results", "fbMap", "of:fb:sample")
+            press("fbMap", "map:more")
+            self.assertIn("Roads:", pg.evaluate("()=>document.querySelector('#fbMap .mp-body').textContent"), "an area kept on one map is there on every map")
+            press("fbMap", "map:x-heat")
+            self.assertIn("fewer than 5", body("fbMap"))
             b.close()
         self.assertEqual(errs, [])
 

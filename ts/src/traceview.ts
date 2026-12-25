@@ -205,7 +205,7 @@ export class TraceView {
   private names(): string[] { return this.onWay().flatMap((s) => this.seen(s).way); }
   private mapWhat(): PlShow | null {
     if (!this.onWay().length) return null; const stands = this.stands(), ends = new Map(this.names().map((n) => [pbKey(n), n] as const));
-    return { title: "tcm_title", rule: "tcm_rule", many: (x) => `×${x.length}`, lines: this.onWay().flatMap((s) => { const w = this.seen(s); return w.way.slice(1).map((to, i) => ({ from: w.way[i]!, to, gap: i + 1 > w.at })); }),
+    return { near: true, title: "tcm_title", rule: "tcm_rule", many: (x) => `×${x.length}`, lines: this.onWay().flatMap((s) => { const w = this.seen(s); return w.way.slice(1).map((to, i) => ({ from: w.way[i]!, to, gap: i + 1 > w.at })); }),
       marks: [...ends].map(([key, name]) => { const n = stands.get(key)?.list.length ?? 0; return { key, place: name, text: String(n), name: `${name}: ${this.t("of_page_tc_shipments")} ${n}` }; }),
       card: (key) => { const here = stands.get(key); return `<p><strong>${tvEsc(ends.get(key) ?? "")}</strong></p>${here ? `<ul class="rows">${here.list.map((s) => `<li><span><strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span></span>${this.btn(`open:${s.id}`, "sd_open", "link")}</li>`).join("")}</ul>` : `<p class="note">${tvEsc(this.t("sd_none"))}</p>`}`; } };
   }
