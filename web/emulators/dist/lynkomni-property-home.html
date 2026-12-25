@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-eCy2dfmezV9/kP3Es7IYgejpgOLus16Q+HKFyEZWTmg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vCeDDskAin9E7DWP/etPC7qZncsI5IS/dq0n8/+nMDc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkProperty for Tenants and Owners on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkProperty on a person's own phone: the agreement, rent, the deposit and repairs of a tenant, and what an owner's property brought in.">
@@ -11740,7 +11740,7 @@ function wireBrowserBar(doc, ways) {
 
 
 
-const S = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "home", ticks: 0 };
+const S = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "home", ticks: 0, me: "Nadia" };
 const W = new Words(DATA.i18n, () => S.lang);
 const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -11749,13 +11749,13 @@ const icon = (id) => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""
 const STAFF = [["mia", "manager"], ["leo", "letting"], ["bea", "accountant"], ["cal", "caretaker"]].map(([id, role]) => ({ id: id, name: id, role }));
 const nowS = () => Math.floor(Date.now() / 1000), TODAY = () => new Date(nowS() * 1000).toISOString().slice(0, 10);
 const F = {};
-let ME = "Nadia", HDAY = "", SURE = false, NOTE = null, H, CARE;
+let HDAY = "", SURE = false, NOTE = null, H, CARE;
 function seed(k = "") {
     NOTE = null;
     SURE = false;
     for (const x of Object.keys(F))
         delete F[x];
-    ME = k === "sign" ? "Rosa" : k === "deposit" ? "Karl" : k === "owner" || k === "both" ? "Ann" : k === "none" ? "Zed" : "Nadia";
+    S.me = k === "sign" ? "Rosa" : k === "deposit" ? "Karl" : k === "owner" ? "Ben" : k === "both" ? "Ann" : k === "none" ? "Zed" : "Nadia";
     HDAY = TODAY();
     H = new LiveProperty(STAFF.map((s) => ({ ...s })), () => HDAY);
     CARE = new LiveUpkeep(H, nowS);
@@ -11766,7 +11766,7 @@ function seed(k = "") {
         for (const x of d.tenants)
             H.sign(id, x, H.hash(H.lease(id))); return id; };
     HDAY = start;
-    const mine = write(terms(a1, "Nadia")), gone = write(terms(a3, "Karl", { to: letAdd(first, -1) })), hers = k === "both" ? write(terms(b1, "Ann", { rent: 700 * unit, deposit: 700 * unit })) : "", all = [mine, gone, hers].filter(Boolean);
+    const mine = write(terms(a1, "Nadia")), gone = write(terms(a3, "Karl", { to: letAdd(first, -1) })), hers = write(terms(b1, "Ann", { rent: 700 * unit, deposit: 700 * unit })), all = [mine, gone, hers];
     for (const [i, l] of all.entries())
         H.takeDeposit("bea", l, H.lease(l).deposit, "scheme", `S-102${i + 1}`);
     for (let m = 0; m <= 3; m++) {
@@ -11794,7 +11794,7 @@ function seed(k = "") {
     const c = H.cost("bea", { place, kind: "insurance", what: t("prp_building_insurance"), amount: 80 * unit, day: end });
     if (c.id)
         H.okCost(c.id, "mia");
-    const p = H.preparePayout("bea", place, "Ann", 300 * unit);
+    const p = H.preparePayout("bea", place, k === "owner" ? "Ben" : "Ann", 300 * unit);
     if (p.id)
         H.approvePayout(p.id, "mia");
     const wk = CARE.addWorker("cal", { name: "Pia", does: ["plumbing", "flood"], insured_to: letAdd(end, 200), licence_to: null }).id, tap = CARE.report("Nadia", { place, unit: a1, kind: "plumbing", what: t("prp_tap_drips") }).id;
@@ -11817,18 +11817,18 @@ const ul = (rows) => (rows.length ? `<ul data-order="fixed" data-why="time_size"
 const btn = (a, word, kind = "secondary", off = false) => `<button class="${kind}" data-act="${a}"${off ? " disabled" : ""}>${esc(word)}</button>`;
 const box = (id, label, eg, more = "") => `<label class="mfield" for="${id}"><span>${esc(t(label))}</span><input id="${id}" value="${esc(F[id] ?? "")}" placeholder="${esc(t("of_grid_eg", { x: eg }))}" autocomplete="off"${more}></label>`;
 const says = () => (NOTE ? noticeHtml(t, NOTE.ok ? { level: "success", text: NOTE.text } : { level: "warning", text: NOTE.text, how: t("fd_check_retry") }) : "");
-const mine = () => H.tenantSees(ME).leases, lease = () => mine().find((l) => H.state(l) === "running") ?? mine().at(-1);
+const mine = () => H.tenantSees(S.me).leases, lease = () => mine().find((l) => H.state(l) === "running") ?? mine().at(-1);
 const where = (l) => `${H.placeOf(l).name} · ${H.unit(l.unit).name}`;
 const offline = () => (S.online ? "" : `<p class="note">${esc(t("fd_go_online"))}</p>`);
 const PH_REPAIR = { gas: "prp_gas_smell", fire: "prp_fire", flood: "prp_water_coming_in", no_power: "prp_no_power", no_water: "prp_no_water", locked_out: "prp_locked_out", heating: "prp_heating", plumbing: "prp_plumbing", electric: "prp_electric", appliance: "prp_appliance", door_window: "prp_door_window", pest: "prp_pests", shared_area: "prp_shared_area", other: "acl_bk_other" };
 const PH_JOB = { new: "of_stage_new", given: "prp_given_out", done: "of_done", closed: "bu_o_closed" };
 const PH_HELD = { scheme: "prp_licensed_scheme", landlord_account: "prp_landlords_own_separate_account", guarantee: "prp_guarantee" };
-const danger = () => { const j = CARE.tenantJobs(ME).find((x) => x.haste === "urgent" && (x.state === "new" || x.state === "given")); return j ? alertNoteHtml(t, { word: "urgent", text: t("hom_danger", { what: t(PH_REPAIR[j.kind]) }), how: t("hom_danger_how") }) : ""; };
+const danger = () => { const j = CARE.tenantJobs(S.me).find((x) => x.haste === "urgent" && (x.state === "new" || x.state === "given")); return j ? alertNoteHtml(t, { word: "urgent", text: t("hom_danger", { what: t(PH_REPAIR[j.kind]) }), how: t("hom_danger_how") }) : ""; };
 function home() {
     const l = lease();
     if (!l)
         return `<p class="note">${esc(t("hom_none"))}</p>`;
-    const st = H.state(l), signed = !!l.signed[ME], end = H.ends(l), rise = l.rises.find((r) => r.ok && r.told && r.from > H.today()), dep = H.deposits.find((d) => d.lease === l.id);
+    const st = H.state(l), signed = !!l.signed[S.me], end = H.ends(l), rise = l.rises.find((r) => r.ok && r.told && r.from > H.today()), dep = H.deposits.find((d) => d.lease === l.id);
     const facts = ul([row(t("prp_rent_each_month"), "", tag(money(H.rentOn(l, H.today() < l.from ? l.from : H.today())))), row(t("so_f_promo_from"), "", tag(date(l.from))), ...(end ? [row(t("so_f_promo_to"), "", tag(date(end)))] : []), row(t("prp_rent_deposit"), "", tag(money(l.deposit))), row(t("ct_f_notice"), "", tag(String(l.notice_days))), ...l.extras.map((x) => row(x.name, "", tag(money(x.amount)))), ...(l.rise?.cap_bp ? [row(t("prp_highest_rise_in_year"), "", tag(share(l.rise.cap_bp)))] : []), ...(l.late ? [row(t("prp_late_fee"), "", tag(l.late.amount !== null ? money(l.late.amount) : share(l.late.bp ?? 0)))] : [])]) + `<p dir="auto">${esc(l.words)}</p>`;
     const leave = st !== "running" ? "" : l.notice ? card("leave", t("hom_leave"), `<p>${esc(t("hom_left", { day: date(l.notice.last) }))}</p>`) : card("leave", t("hom_leave"), `<p class="note">${esc(t("hom_leave_note", { n: l.notice_days }))}</p>${box("last", "so_f_promo_to", letAdd(H.today(), l.notice_days + 5), ' inputmode="numeric"')}${SURE ? `<p>${esc(t("hom_leave_sure"))} ${esc(/^\d{4}-\d\d-\d\d$/.test(F["last"] ?? "") ? date(F["last"]) : "")}</p><div class="days">${btn("leaveyes", t("hom_leave_yes"), "primary", !S.online)}${btn("leaveno", t("acl_no"))}</div>` : btn("leave", t("hom_leave"), "secondary", !S.online)}${offline()}`);
     const kept = (dep?.less ?? []).map((x, i) => ({ x, i })).filter(({ x }) => x.ok);
@@ -11840,7 +11840,7 @@ function rent() {
     const l = lease();
     if (!l)
         return `<p class="note">${esc(t("hom_none"))}</p>`;
-    const v = H.tenantSees(ME), open = v.bills.filter((b) => b.lease === l.id && H.open(b) > 0), owed = open.reduce((n, b) => n + H.open(b), 0), wait = v.pays.find((p) => p.lease === l.id && p.state === "sent"), credit = H.credit(l.id);
+    const v = H.tenantSees(S.me), open = v.bills.filter((b) => b.lease === l.id && H.open(b) > 0), owed = open.reduce((n, b) => n + H.open(b), 0), wait = v.pays.find((p) => p.lease === l.id && p.state === "sent"), credit = H.credit(l.id);
     const word = { sent: "iv_waiting_provider", confirmed: "hom_confirmed", failed: "bu_p_failed" };
     return `${card("owe", t("sch_to_pay"), `<p class="big">${esc(money(owed))}</p>${wait ? `<p>${esc(t("hom_pay_wait"))}</p>` : owed > 0 ? `${btn(`pay:${owed}`, `${t("of_do_pay_all")} · ${money(owed)}`, "primary", !S.online)}${offline()}` : ""}${credit > 0 ? `<p>${esc(t("prp_paid_ahead"))}: ${esc(money(credit))}</p>` : ""}`)}
     ${open.length ? card("due", t("cs_f_due"), ul(open.map((b) => row(`${date(b.from)} – ${date(b.to)}`, date(b.due), tag(money(H.open(b))))))) : ""}
@@ -11856,15 +11856,15 @@ function repairs() {
     if (!l)
         return `<p class="note">${esc(t("hom_none"))}</p>`;
     const kinds = PROPERTY.upkeep.kinds.map((k) => `<option value="${k}"${(F["kind"] ?? "plumbing") === k ? " selected" : ""}>${esc(t(PH_REPAIR[k]))}</option>`).join("");
-    return `<p class="note">${esc(t("hom_visit_rule"))}</p>${[...CARE.tenantJobs(ME)].reverse().map(job).join("")}
+    return `<p class="note">${esc(t("hom_visit_rule"))}</p>${[...CARE.tenantJobs(S.me)].reverse().map(job).join("")}
     ${card("new", t("prp_write_down_problem"), `<label class="mfield" for="kind"><span>${esc(t("acl_col_journal_kind"))}</span><select id="kind" data-order="fixed" data-why="safety">${kinds}</select></label>${box("what", "mk_f_wrong", t("prp_tap_drips"))}${btn("report", t("hom_send"), "primary")}`)}`;
 }
 function own() {
     const d = H.today(), from = `${d.slice(0, 7)}-01`;
     const status = { let: "prp_let_tenant", partly: "prp_partly_let", empty: "prp_empty", off: "prp_out_use" };
-    return H.ownerSees(ME).map((id) => {
-        const p = H.place(id), r = H.statement(id, from, d).find((x) => x.owner === ME), way = H.payouts.filter((x) => x.place === id && x.owner === ME && x.state === "sent"), jobs = CARE.jobs.filter((j) => j.place === id && j.state !== "closed");
-        return `${card(`o${id}`, p.name, `<p>${esc(t("hom_share", { share: share(H.sharesOn(p, d).find((s) => s.owner === ME)?.bp ?? 0) }))}</p><p class="big">${esc(money(r.closing))}</p><p class="note">${esc(t("hom_yours"))}</p>${way.map((x) => `<p>${esc(t("hom_coming"))}: ${esc(money(x.amount))}</p>`).join("")}`)}
+    return H.ownerSees(S.me).map((id) => {
+        const p = H.place(id), r = H.statement(id, from, d).find((x) => x.owner === S.me), way = H.payouts.filter((x) => x.place === id && x.owner === S.me && x.state === "sent"), jobs = CARE.jobs.filter((j) => j.place === id && j.state !== "closed");
+        return `${card(`o${id}`, p.name, `<p>${esc(t("hom_share", { share: share(H.sharesOn(p, d).find((s) => s.owner === S.me)?.bp ?? 0) }))}</p><p class="big">${esc(money(r.closing))}</p><p class="note">${esc(t("hom_yours"))}</p>${way.map((x) => `<p>${esc(t("hom_coming"))}: ${esc(money(x.amount))}</p>`).join("")}`)}
       ${card(`m${id}`, new Intl.DateTimeFormat(C.locale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${from}T12:00:00Z`)), `<p class="note">${esc(t("hom_owner_note"))}</p>${ul([row(t("hom_came_in"), "", tag(money(r.income))), row(t("hom_fee"), "", tag(money(r.fee))), row(t("fa_col_costs"), "", tag(money(r.costs))), row(t("prp_paid_out"), "", tag(money(r.paid)))])}`)}
       ${card(`u${id}`, t("prp_homes_units"), `${ul(H.roll(id, d).map((x) => row(H.unit(x.unit)?.name ?? x.unit, t(status[x.status]), x.rent ? tag(money(x.rent)) : "")))}<p class="note">${esc(t("hom_private"))}</p>`)}
       ${jobs.length ? card(`j${id}`, t("of_page_prp_repairs"), ul(jobs.map((j) => row(t(PH_REPAIR[j.kind]), "", tag(t(PH_JOB[j.state])))))) : ""}`;
@@ -11872,7 +11872,7 @@ function own() {
 }
 const HOME_TABS = [["home", "hom_title", "ui-home"], ["rent", "of_page_prp_rent", "ui-doc"], ["repairs", "of_page_prp_repairs", "ui-check"], ["own", "hom_own", "ui-user"]];
 const PATH = { home: "/home", rent: "/home/rent", repairs: "/home/repairs", own: "/home/property" };
-const tabs = () => { const l = mine().length > 0, o = H.ownerSees(ME).length > 0; return HOME_TABS.filter(([v]) => (v === "own" ? o : l || !o)); };
+const tabs = () => { const l = mine().length > 0, o = H.ownerSees(S.me).length > 0; return HOME_TABS.filter(([v]) => (v === "own" ? o : l || !o)); };
 const DM = new DeviceMode(DEVICES, "rider-phone");
 const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { if (TRAIL?.canBack())
         TRAIL.back(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
@@ -11916,9 +11916,9 @@ function act(a) {
             b.scrollTop = 0;
     }
     else if (k === "sign" && S.online && l)
-        said(H.sign(v, ME, H.hash(l)));
+        said(H.sign(v, S.me, H.hash(l)));
     else if (k === "say" && l)
-        said(H.says(l.id, Number(v), ME, w === "1"));
+        said(H.says(l.id, Number(v), S.me, w === "1"));
     else if (k === "leave" && l) {
         const d = F["last"] ?? "", ok = /^\d{4}-\d\d-\d\d$/.test(d) && d >= letAdd(H.today(), l.notice_days);
         if (ok)
@@ -11930,22 +11930,22 @@ function act(a) {
         SURE = false;
     else if (k === "leaveyes" && S.online && l) {
         SURE = false;
-        said(H.notice(l.id, "tenant", ME, H.today(), F["last"] ?? ""));
+        said(H.notice(l.id, "tenant", S.me, H.today(), F["last"] ?? ""));
     }
     else if (k === "pay" && S.online && l) {
-        H.pay(ME, l.id, Number(v), "link");
+        H.pay(S.me, l.id, Number(v), "link");
         S.ticks = 0;
     }
     else if (k === "enter")
-        said(CARE.sayYes(v, ME));
+        said(CARE.sayYes(v, S.me));
     else if (k === "fixed")
-        said(CARE.fixed(v, ME, true));
+        said(CARE.fixed(v, S.me, true));
     else if (k === "again") {
-        if (said(CARE.fixed(v, ME, false, { note: F["still"] ?? "" })))
+        if (said(CARE.fixed(v, S.me, false, { note: F["still"] ?? "" })))
             delete F["still"];
     }
     else if (k === "report" && l) {
-        if (said(CARE.report(ME, { place: H.placeOf(l).id, ...(F["kind"] === "shared_area" ? {} : { unit: l.unit }), kind: (F["kind"] ?? "plumbing"), what: F["what"] ?? "" }), "hom_sent")) {
+        if (said(CARE.report(S.me, { place: H.placeOf(l).id, ...(F["kind"] === "shared_area" ? {} : { unit: l.unit }), kind: (F["kind"] ?? "plumbing"), what: F["what"] ?? "" }), "hom_sent")) {
             delete F["what"];
             const b = document.querySelector("#screen .rbody");
             if (b)
@@ -11986,7 +11986,7 @@ function main() {
     } }, 700);
     REFIT = fitRig($("#rig"), 400);
     turnNow();
-    TRAIL = deviceTrail(HISTORY_RULES, { where: () => ({ id: S.view, path: PATH[S.view] }), state: S, keys: ["view"], draw: () => { NOTE = null; draw(); }, scroll: () => document.querySelector("#screen .rbody"), device: "phone" });
+    TRAIL = deviceTrail(HISTORY_RULES, { where: () => ({ id: S.view, path: PATH[S.view] }), state: S, keys: ["view", "me"], draw: () => { NOTE = null; draw(); }, scroll: () => document.querySelector("#screen .rbody"), device: "phone" });
 }
 main();
 watchNames(document.body, () => t);
