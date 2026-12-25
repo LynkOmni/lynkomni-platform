@@ -172,6 +172,7 @@ test("money day by day, busy days, a ceiling for the month, more headlines, and 
   act("adp:o_page:list"); act("adp:o_page:control"); p.input("adp:o_c_mmonth", "0.50"); act("adp:o_c_caps"); assert.deepEqual(at(), ["adcMmonth"]); p.input("adp:o_c_mmonth", "220"); act("adp:o_c_caps"); assert.equal(o.msg!.text, "adp_ok_kept");
   const used = Object.values((o as unknown as { holds: () => Record<string, { now: number; base: { month: number } }> }).holds()).reduce((s, x) => s + x.now - Math.min(x.base.month, x.now), 0); assert.ok(used <= 22_000, String(used)); act("adp:o_page:list"); act("adp:o_new"); act("adp:o_pick:lynkomni"); p.input("adp:o_name", "More"); p.input("adp:o_text", "More"); p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }];
   act("adp:o_send"); assert.match(o.msg!.text, /adp_e_ceiling/); assert.ok(o.drafts().some((x) => x.name === "More"));
+});
 test("a shape or a kind that is not one of ours never reaches the page", () => {
   const s = new AdStudio("places"); s.act("stu_kind", '"><i>'); assert.equal(s.kind, "words"); s.act("stu_kind", "photo"); s.act("stu_shape", '"><i>'); assert.equal(s.shape, "square");
 });
