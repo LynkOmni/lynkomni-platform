@@ -1148,7 +1148,7 @@
     {
      "id": "side_conversations",
      "leader": "Side conversations and child tickets to other teams, Slack and Teams",
-     "lynkomni": "Not yet: a side thread to another team or a supplier from inside a conversation",
+     "lynkomni": "Not yet on screen: the engine keeps a side thread to a team or a supplier beside the chat, and neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33)",
      "built": false,
      "where": "section 14 (LynkChat's home section)",
      "build_in": "14"
@@ -1156,7 +1156,7 @@
     {
      "id": "presence",
      "leader": "End-user presence detection for messaging",
-     "lynkomni": "Not yet: whether the customer is still on the page or the app",
+     "lynkomni": "Closed another way (owner, 25 December 2026): a business is never shown when a customer is online. Not yet on screen: the staff member sees that the customer will be notified",
      "built": false,
      "where": "section 14",
      "build_in": "14"
@@ -1164,7 +1164,7 @@
     {
      "id": "voice_console",
      "leader": "Call console, priority lines, voicemail outside business hours",
-     "lynkomni": "Not yet: the phone channel is carried, the call console and voicemail come with a voice partner",
+     "lynkomni": "Not yet on screen: the engine carries calls that go on after a break, drawings, a yes from everyone before recording, voice notes and call back (ts/src/chatteam.ts CallDesk, CHT-34); the call partner is still to be signed",
      "built": false,
      "where": "section 14 with the provider ledger",
      "build_in": "14"
@@ -1187,7 +1187,7 @@
     {
      "id": "offline",
      "leader": "Not offered by the leader",
-     "lynkomni": "Not yet: answering offline with the answer queued and the one-answer rule settled when it reaches the cloud",
+     "lynkomni": "Not yet on screen: answers written without internet go in once each, in order, and a second answer is held (ts/src/chatreach.ts OfflineDesk, CHT-22)",
      "built": false,
      "where": "section 14",
      "build_in": "14"
@@ -1214,6 +1214,36 @@
     "CHT-17",
     "CHT-18",
     "CHT-19",
+    "CHT-20",
+    "CHT-21",
+    "CHT-22",
+    "CHT-23",
+    "CHT-24",
+    "CHT-25",
+    "CHT-26",
+    "CHT-27",
+    "CHT-28",
+    "CHT-29",
+    "CHT-30",
+    "CHT-31",
+    "CHT-32",
+    "CHT-33",
+    "CHT-34",
+    "CHT-35",
+    "CHT-36",
+    "CHT-37",
+    "CHT-38",
+    "CHT-39",
+    "CHT-40",
+    "CHT-41",
+    "CHT-42",
+    "CHT-43",
+    "CHT-44",
+    "CHT-45",
+    "CHT-46",
+    "CHT-47",
+    "CHT-48",
+    "CHT-49",
     "CRM-08"
    ],
    "status": "building",

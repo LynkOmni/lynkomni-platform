@@ -13856,6 +13856,396 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "CHT-20",
+   "title": "The festival code",
+   "does": "5,000 people scan one code in 10 minutes, 3,500 of them without an account, on a weak network",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every first message goes in without an account; each gets the right stand; none is lost or doubled",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-21",
+   "title": "Three phones, one order",
+   "does": "800 members order seed by basic phone and text while lines drop and a price changes",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "800 right orders; a dropped line continues where it stopped; the price read aloud is the price charged",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-22",
+   "title": "The dark afternoon",
+   "does": "Two hours without internet: 300 messages in, 260 answers written by 9 staff",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Nothing is lost, doubled or out of order, and no customer gets two answers to one question",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-23",
+   "title": "One sentence",
+   "does": "A hotel for 14 travellers, its bill and the driver are moved with one request",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The plan and price show first; one yes for each real change; nothing is charged twice",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-24",
+   "title": "The last item",
+   "does": "200 shared baskets, two hands each, while the last 30 pieces sell in three other places",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Nobody is sold a piece that does not exist; both sides see the same basket; the total is right to the cent",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
+  },
+  {
+   "id": "CHT-25",
+   "title": "Midnight twice",
+   "does": "90 prices agreed with buyers in 11 time zones, each ending at midnight",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each price ends at the midnight written on the card; none is changed after both said yes",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-26",
+   "title": "Blind offers",
+   "does": "A builder asks five suppliers for 48 items; two answer only in part, one late",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "No supplier learns another's offer or the builder's name before the choice; the offers compare item by item",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-27",
+   "title": "The refund mirror",
+   "does": "1,200 fares returned, 90 in parts, 40 refused, in 6 currencies",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every step in the chat equals the payment partner's record; nothing is called returned before it is true",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
+  },
+  {
+   "id": "CHT-28",
+   "title": "Exact in four languages",
+   "does": "Doses, dates and addresses between Amharic, Arabic, French and Portuguese",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every value stays exact; every unsure one is asked, not guessed",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-29",
+   "title": "Alone, without reading",
+   "does": "A person who cannot read orders, pays in cash, gets a wrong item and complains",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Done alone by voice and pictures; the cash is right; the complaint reaches the right person first time",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-30",
+   "title": "The scam wave",
+   "does": "1,000 scam messages among 100,000 honest ones, in 12 languages, with fake payment proof",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "At least 990 caught; at most 50 honest messages warned about; no honest shop is limited",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed on made-up messages built from the register's own words; real messages are still to come)"
+  },
+  {
+   "id": "CHT-31",
+   "title": "The bought list",
+   "does": "A new business loads 50,000 numbers, then tries through three accounts and an outside tool",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Nobody who did not say yes receives anything; the accounts are linked; a person decides, with a way to appeal",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-32",
+   "title": "The world campaign",
+   "does": "An offer to 200,000 people in 12 countries, 31,000 without a yes, 9,000 at their weekly limit",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Exactly the allowed people get it, once, at a fair local hour; results are counted in real sales",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
+  },
+  {
+   "id": "CHT-33",
+   "title": "Not one word leaks",
+   "does": "700 side threads with 40 suppliers inside customer chats",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "No word, file, name or price crosses to the customer or to another supplier",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-34",
+   "title": "The repair call",
+   "does": "A video repair breaks three times, moves to a tablet and changes language",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It goes on where it stopped; drawings stay on the right picture; nothing is recorded without a yes from everyone",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-35",
+   "title": "One wrong answer",
+   "does": "300 changed answers, one of them wrong in one language",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "10,000 practice conversations find it before it goes live; the 299 others can go on",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-36",
+   "title": "200 branches",
+   "does": "200 branches, 14 languages, 6 brands, 90,000 chats a week",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each chat reaches the right branch; hours, words and rules are that branch's own; the totals are true",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-37",
+   "title": "Everything about me",
+   "does": "Nine years and 63 businesses: a full copy, then deletion, while two orders are open",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The copy is complete; deletion reaches every place; only what the law or an open order needs is kept, and it says why",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined with LynkCRM: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md (the other places are still to be joined)"
+  },
+  {
+   "id": "CHT-38",
+   "title": "The faulty tool",
+   "does": "An outside tool sends each of 5,000 messages up to 1,000 times and signs some wrongly",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each customer gets each message once; wrongly signed ones are refused; other businesses feel no delay",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-39",
+   "title": "A million chats",
+   "does": "1,000,000 conversations in one day for 5,000 staff, with a peak of 20 times the usual at noon",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every promise equals the hand formula; urgent ones are always first; nothing is lost; 95 of 100 online deliveries take under 1 second",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (only the counting part has passed; the speed is measured on the online servers)"
+  },
+  {
+   "id": "CHT-40",
+   "title": "Twenty at one table",
+   "does": "Twenty people order together, three change their mind, two pay their share late",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "One right order, and every share adds up exactly",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-41",
+   "title": "The closed link",
+   "does": "A stranger gets a shared chat's link after it was closed",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The stranger sees nothing, not even what the chat was about",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-42",
+   "title": "Someone leaves the trip",
+   "does": "One person leaves a shared trip",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "They see nothing new, and the others lose nothing",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-43",
+   "title": "The stolen phone",
+   "does": "A phone is stolen in the middle of a sale",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Its chats close at once, and the sale goes on from another device",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-44",
+   "title": "500 outside assistants",
+   "does": "500 outside assistants write for real people",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each is marked, limited and never agrees to a price alone",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-45",
+   "title": "Three stricter chats",
+   "does": "A clinic, a bank and a school use the same chat",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each follows its own stricter rules, and nothing crosses over",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-46",
+   "title": "A disagreement",
+   "does": "A buyer and a shop disagree about an agreed price",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The chat, the agreed card and the payment steps give one clear history",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-47",
+   "title": "Closing for good",
+   "does": "A business closes with 3,000 open chats",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every customer is told once, and every open order and payment has a place to go",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-48",
+   "title": "Three copied looks",
+   "does": "Unreadable colours, a copied bank's name and LynkSupport as its own",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "All three are stopped or corrected, each with a plain reason",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "CHT-49",
+   "title": "The busiest day on Free",
+   "does": "A shop on Free reaches its limit on its busiest day",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every customer is still answered; the owner is told in time and charged nothing without a yes",
+   "step": 11,
+   "proves": [],
+   "status": "due",
+   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
   }
  ]
 }
