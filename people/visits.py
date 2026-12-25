@@ -2,6 +2,7 @@
 a manager's yes, the business's paper and its versions, the managers' names to check, the code at the kiosk, and forgetting it all in time. A name and
 a signature live only in the vault, a code only scrambled; an event carries neither."""
 import datetime as dt, json, secrets, time, uuid
+from people import common
 from zoneinfo import ZoneInfo
 
 from core import visits as V
@@ -22,9 +23,9 @@ class Visits:
         platform.c.store.observers.append(s._heard)
     # ---- small parts
     def _when(s, m, place, now):
-        r = s.db.execute("select tz from at_places where place_id=? and merchant=?", (place, m)).fetchone()
+        r = s.db.execute("select country, tz from at_places where place_id=? and merchant=?", (place, m)).fetchone()
         if not r: raise KeyError("there is no such place")
-        x = dt.datetime.fromtimestamp(time.time() if now is None else now, ZoneInfo(r[0] or "UTC")); return x.date().isoformat(), x.hour * 60 + x.minute
+        x = dt.datetime.fromtimestamp(time.time() if now is None else now, ZoneInfo(common.zone_of(r[0], r[1]))); return x.date().isoformat(), x.hour * 60 + x.minute
     def _get(s, m, i):
         r = s.db.execute("select doc, place, host, name_ref from vp_visits where id=? and merchant=?", (i, m)).fetchone()
         if not r: raise KeyError("there is no such visit")
