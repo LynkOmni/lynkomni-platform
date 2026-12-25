@@ -77,7 +77,7 @@ function rcSumIn(text: string, known: Readonly<Record<string, RiFrac>>, allowed:
 export function rcWritten(v: RiFrac, sources: readonly { text: string }[], decimal = "."): string {
   const [whole, part] = riShown(v).text.split(".") as [string, string?]; let mark = "";
   for (const s of sources) for (const m of s.text.matchAll(/(?<![0-9.,])[0-9]{1,3}([,.'\u2019\u00a0\u202f ])[0-9]{3}(?![0-9])/g)) if (!mark && m[1] !== decimal) mark = m[1]!;
-  const other = mark ? new RegExp("[0-9]" + mark.replace(/[.]/g, "\\.") + "[0-9]{2}" + mark.replace(/[.]/g, "\\.") + "[0-9]{3}") : null, group = mark && whole.replace("-", "").length > 3 && !sources.some((s) => other!.test(s.text));
+  const other = mark ? new RegExp(`[0-9][${mark}][0-9]{2}[${mark}][0-9]{3}`) : null, group = mark && whole.replace("-", "").length > 3 && !sources.some((s) => other!.test(s.text));
   return (group ? whole.replace(/(?<=[0-9])(?=(?:[0-9]{3})+$)/g, mark) : whole) + (part ? decimal + part : "");
 }
 /** Works out the sums a model wrote between double braces and looks up every other figure and quote in the sources the answer stands on. */
