@@ -50,7 +50,7 @@ export function ranked(lines: Line[]): Line[] {
 }
 
 export type Filter = "all" | "unread" | string;     // or an area of the register (security, sales, stock ...)
-export const AREA_ICON: Record<string, string> = { security: "ui-lock", account: "ui-user", safety: "product-guard", selling: "ui-receipt", money: "ui-pay-wallet", stock: "product-stock", devices: "ui-settings", staff: "ui-user", support: "product-chat", assist: "product-assist", orders: "ui-cart", marketing: "ui-bell", agent: "ui-float", billing: "ui-receipt", bookings: "product-booking", developers: "product-dev", movement: "product-motion", office: "product-ops", proof: "ui-doc", storefront: "ui-cart" };
+export const AREA_ICON: Record<string, string> = { security: "ui-lock", account: "ui-user", safety: "product-guard", selling: "ui-receipt", money: "ui-pay-wallet", stock: "product-stock", devices: "ui-settings", staff: "ui-user", support: "product-chat", assist: "product-assist", orders: "ui-cart", marketing: "ui-bell", agent: "ui-float", billing: "ui-receipt", bookings: "product-booking", developers: "product-dev", gate: "product-gate", movement: "product-motion", office: "product-ops", proof: "ui-doc", storefront: "ui-cart" };
 /** The picture of who speaks (CHAT IDENTITY 119): LynkAssist or LynkSupport where the register says so, else the area's icon. */
 const NTF_PIC = 28;
 const faceFor = (kind: string, icon: Icon): string => { const who = kindOf(kind)?.speaker; return (who && identityMark(who, NTF_PIC)) || icon(iconFor(kind)); };

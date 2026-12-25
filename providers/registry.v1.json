@@ -3921,6 +3921,79 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "none"
+  },
+  {
+   "id": "toll_network",
+   "name": "Toll networks (one tag on other operators' roads)",
+   "kind": "toll_network",
+   "used_by": [
+    "toll_network"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.gate_partners:TollNetwork",
+   "sandbox": "services.gate_partners:SandboxTollNetwork",
+   "needed_from_provider": [
+    "agreement as a toll operator in the country's toll network",
+    "list of accepted and refused tags, and how often it is refreshed",
+    "format for sending trips and reading the answers",
+    "settlement terms and fees, shown to the operator first",
+    "sandbox and live access"
+   ],
+   "placeholders": [
+    {
+     "file": "services/gate_partners.py",
+     "token": "SandboxTollNetwork"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "GATE UPDATE (blueprint 90): private gates and car parks need none. LynkOmni never holds the toll; only the network's own answer pays a trip.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's toll or zone rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "emission_register",
+   "name": "Official emission classes of vehicles",
+   "kind": "emission_register",
+   "used_by": [
+    "emission_register"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.gate_partners:EmissionRegister",
+   "sandbox": "services.gate_partners:SandboxEmissionRegister",
+   "needed_from_provider": [
+    "access agreement or open data terms of the vehicle register",
+    "the emission class for one vehicle, and never its owner",
+    "how often the data is refreshed, and its attribution rules",
+    "price inside the plan or shown first"
+   ],
+   "placeholders": [
+    {
+     "file": "services/gate_partners.py",
+     "token": "SandboxEmissionRegister"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "GATE UPDATE (blueprint 90): for zones that charge or allow by emission class. A class nobody can give is unknown and is never guessed; without a partner the site keeps its own list.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's toll or zone rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [

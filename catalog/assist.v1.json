@@ -2277,6 +2277,44 @@
    ],
    "note": "Drafts a check flow from the fixed templates and what the person ticked, with the reason for each step; nothing is kept until the person saves it",
    "offline": "device"
+  },
+  {
+   "id": "gate_today",
+   "area": "gates",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "LynkGate: what needs a person at the gates now, worst first, from their own records (ts/src/gateassist.ts); a sign is something to look at; never opens a gate, never says who somebody is and never accuses",
+   "offline": "device"
+  },
+  {
+   "id": "gate_answer_facts",
+   "area": "gates",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "LynkGate: puts the facts of a charge a driver says is wrong beside a draft answer (ts/src/gateassist.ts); never says who is right and never gives money back; a person who did not make the charge decides",
+   "offline": "device"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

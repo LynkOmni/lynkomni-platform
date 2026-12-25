@@ -304,5 +304,11 @@
  "trk_k_unit_service": "Maintenance",
  "trk_k_trip": "Trip",
  "trk_k_unit_document": "Document renewal",
- "trk_k_theft_recovery": "Theft recovery"
+ "trk_k_theft_recovery": "Theft recovery",
+ "trk_k_gate_pass": "Code for a visitor",
+ "trk_k_gate_permit": "Season permit",
+ "trk_k_gate_dispute": "Wrong charges",
+ "trk_k_gate_bill": "Pay by plate",
+ "trk_k_gate_topup": "Top up an account",
+ "trk_k_gate_tag": "Vehicle tag"
 }

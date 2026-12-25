@@ -2792,9 +2792,16 @@
     {
      "id": "cloud",
      "leader": "A back office in the cloud with recovery",
-     "lynkomni": "LynkGate in the cloud with its events, trackers, messages, automations and API",
+     "lynkomni": "LynkGate in the cloud: passes, permits, wrong charges, bills, top-ups and tags followed step by step, what the site wrote down offline counted once, 16 automations, and a site that goes quiet told to its desk while its gates keep working",
+     "built": true,
+     "where": "services/gate_cloud.py (tests/test_gate_cloud.py)"
+    },
+    {
+     "id": "api",
+     "leader": "Open links for other systems",
+     "lynkomni": "The LynkGate API: lanes, passages, passes, permits and toll records, with notices; it never opens a gate",
      "built": false,
-     "build_in": "9"
+     "build_in": "11"
     },
     {
      "id": "satellite_charging",

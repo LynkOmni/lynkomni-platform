@@ -1868,6 +1868,30 @@
    "build_section": "9"
   },
   {
+   "id": "gate-inv",
+   "from": "lynkgate",
+   "to": "lynkinv",
+   "what": "A month of an account's passages, added up as a draft, becomes one invoice when the owner, a manager or the accountant sends it",
+   "events": [
+    "InvoiceIssued"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 9
+  },
+  {
+   "id": "gate-mpay",
+   "from": "lynkgate",
+   "to": "lynkmpay",
+   "what": "A bill by plate or a top-up counts as paid only when the payment provider confirms it",
+   "events": [
+    "PaymentStatusChanged"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 9
+  },
+  {
    "id": "school-map",
    "from": "lynkschool",
    "to": "lynkmap",

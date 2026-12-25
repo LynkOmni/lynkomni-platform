@@ -208,7 +208,9 @@
   {
    "id": "lynkgate",
    "slots": [
-    "svc_transport_billers"
+    "svc_transport_billers",
+    "toll_network",
+    "emission_register"
    ]
   },
   {
