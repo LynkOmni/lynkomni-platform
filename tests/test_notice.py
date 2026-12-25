@@ -33,6 +33,31 @@ class Register(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(ROOT, p["file"])), p["file"])
 
 
+class EveryFunction(unittest.TestCase):
+    """Points 89 and 97 to 100: made from the registers, so nothing new can stay without an answer."""
+    def test_every_function_answers_the_nine_questions_and_every_link_says_something(self):
+        from core import notice_functions as F
+        self.assertEqual(F.problems(), [])
+        c = F.counts()
+        self.assertEqual(sum(c["links"].values()), len(F.LINKS)); self.assertGreater(c["links"]["tells"], 0)
+
+    def test_what_is_new_starts_private_quiet_and_without_buttons(self):
+        from core import notice_functions as F
+        for w, i, a in F.every():
+            if w in ("automation", "skill"):
+                self.assertIn("no sound", a["level_and_sound"], i); self.assertEqual(a["locked_screen"], "neutral", i)
+                self.assertTrue(isinstance(a["actions"], str) or all(x.split(":")[1] in ("unlock", "open") for x in a["actions"]), i)
+
+    def test_no_part_of_notice_costs_lynkomni_anything(self):
+        import json as J
+        led = J.load(open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8"))
+        names = [e["id"] for e in led["entries"]] if "entries" in led else []
+        for f in ("services/web_push.py", "services/notice_care.py", "core/notice.py", "core/notice_functions.py", "core/sounds.py"):
+            src = open(os.path.join(ROOT, f), encoding="utf-8").read()
+            self.assertNotIn("providers", src, f"{f} uses no partner, so nobody can send LynkOmni a bill for it")
+            self.assertFalse([n for n in names if f'"{n}"' in src], f)
+
+
 class Rules(unittest.TestCase):
     def test_nothing_during_a_protected_step_but_danger_and_security(self):
         for s in N.REG["protected"]:

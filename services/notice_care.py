@@ -26,7 +26,7 @@ class NoticeCare:
         self.n, self.st = notifier, settings
         self.on_shift, self.on_call = on_shift or (lambda p: None), on_call or (lambda p: False)
         self.emit = emit or (lambda who, type_, payload: None)
-        self.mine, self.held, self.guests, self.rung, self.must, self.drills = {}, {}, {}, [], {}, []
+        self.mine, self.held, self.guests, self.rung, self.must, self.drills, self.waits = {}, {}, {}, [], {}, [], {}
 
     # ---- one person
     def of(self, person):
@@ -204,6 +204,29 @@ class NoticeCare:
     def drill_due(self, chain, now):
         last = max((d["at"] for d in self.drills if d["chain"] == chain), default=None)
         return last is None or now - last >= 30 * DAY
+
+    # ---- "Tell me when": one thing, one step, then it ends
+    def tell_when(self, person, tracker, record, step, now):
+        """step: the one the person waits for, or None for the last one."""
+        if tracker not in GUEST["for"]:
+            raise ValueError("only for something that is on its way or being made ready")
+        self.waits[(person, tracker, record)] = {"step": step, "ends": now + GUEST["ends_after_days"] * DAY if now else None}
+
+    def stop_telling(self, person, tracker, record):
+        self.waits.pop((person, tracker, record), None)
+
+    def reached(self, tracker, record, step, now, over=False):
+        """Who asked to hear of this step; each is told once."""
+        out = []
+        for k, w in list(self.waits.items()):
+            if k[1:] != (tracker, record):
+                continue
+            if w["ends"] and now >= w["ends"]:
+                del self.waits[k]
+            elif over or w["step"] == step:
+                out.append(k[0])
+                del self.waits[k]
+        return out
 
     # ---- guests: one order, one ticket, no account
     def tell_me(self, tracker, record, contact_ref, now):

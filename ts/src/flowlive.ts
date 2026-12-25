@@ -27,6 +27,7 @@ export interface FwStep {
   template?: string; title?: string; text?: string; lines?: [string, number, number][]; supplier?: string; account?: string; net?: number; emit?: string;
   /** A decision's paths and where the run goes when none matches. */ paths?: FwPath[]; otherwise?: number;
   /** A call: the sub-automation and its inputs (a value starting with $ is read from the record or event). */ flow?: string; inputs?: Record<string, string | number | boolean>;
+  /** Ask yes or no: the roles in the order they are asked, and the minutes each has to answer. */ to?: string[]; minutes?: number;
 }
 export type FwEvery = (typeof FW.schedule.every)[number];
 export type FwChange = (typeof FW.record_changes.changes)[number];
@@ -51,6 +52,7 @@ export interface FwRun {
   pc: number; until: number; items: string[] | null; next: number; released: boolean; retry: { pc: number; item: number; attempt: number; at: number } | null; why: string; log: FwStepLog[];
   /** The person the run acts as (a sub-automation acts as its caller's person), the sub-automation it waits for, and its caller. */
   as: string; child: string | null; parent: string | null;
+  /** The question open now: which role of the step's order is asked. */ ask?: { at: number };
 }
 export interface FwDead { id: string; run: string; pc: number; item: string; key: string; why: string; at: number; state: "open" | "retried" | "discarded"; reason: string }
 export interface FwLog { at: number; who: string; what: (typeof FW.audit)[number]; flow: string; version: number; detail: string }
@@ -165,6 +167,7 @@ export class LiveFlow {
       if (s.kind === "call" && (!s.flow || !s.inputs || typeof s.inputs !== "object" || Object.keys(s.inputs).length > FW.limits.max_inputs)) return "call";
       if (s.kind === "condition" && (!s.field || !s.op || !(FW.operators as readonly string[]).includes(s.op) || s.value === undefined)) return "condition";
       if (s.kind === "wait" && (!Number.isInteger(s.days) || s.days! < 1 || s.days! > FW.limits.max_wait_days)) return "wait";
+      if (s.kind === "ask" && (!s.to?.length || new Set(s.to).size !== s.to.length || s.to.some((r) => !(FW.ask.roles as readonly string[]).includes(r)) || !Number.isInteger(s.minutes) || s.minutes! < 1 || s.minutes! > FW.limits.max_ask_minutes)) return "ask";
       if (s.kind === "for_each" && (!s.query || ++each > 1)) return "for_each";
       if (s.kind === "draft_journal" && !fwBalanced(s.lines ?? [])) return "accounting";
       if (s.kind === "draft_bill" && (!s.supplier || !s.account || !Number.isInteger(s.net) || s.net! <= 0)) return "accounting";
@@ -308,7 +311,7 @@ export class LiveFlow {
       if (s.kind === "condition") { if (!fwCmp(rec()[s.field!], s.op!, s.value)) { t.end = "skipped"; return t; } pc += 1; continue; }
       if (s.kind === "branch") { const o = fwChoose(s, rec()), name = o ? o.name : "otherwise"; t.paths.push(name); t.seen.add(`${pc}:${name}`); pc = o ? o.to : s.otherwise!; continue; }
       if (s.kind === "end") return t;
-      if (s.kind === "wait") { t.waits += 1; pc += 1; continue; }
+      if (s.kind === "wait" || s.kind === "ask") { t.waits += 1; pc += 1; continue; }   // a simulation takes the yes
       if (s.kind === "for_each") { items = door?.list(s.query!, e.record) ?? []; if (items.length > FW.limits.fan_out_max) { t.end = "held"; return t; } pc += 1; continue; }
       if (s.kind === "call") {
         const c = this.flow(s.flow!), cv = c ? this.live(c) : undefined;
@@ -572,6 +575,12 @@ export class LiveFlow {
         if (this.now() < r.until) { r.state = "waiting"; return; }
         r.until = 0; r.pc += 1; continue;
       }
+      if (s.kind === "ask") {
+        if (!r.ask) { r.ask = { at: 0 }; r.until = this.now() + s.minutes!; r.state = "waiting"; this.push(r, s, s.to![0]!, "waiting"); return; }
+        if (this.now() < r.until) { r.state = "waiting"; return; }
+        if (r.ask.at + 1 >= s.to!.length) { this.push(r, s, "", "stopped", "unanswered"); r.ask = undefined; r.until = 0; this.stop(r, "unanswered"); return; }   // nobody answered: never taken as a yes
+        r.ask.at += 1; r.until = this.now() + s.minutes!; r.state = "waiting"; this.push(r, s, s.to![r.ask.at]!, "waiting"); return;
+      }
       if (s.kind === "for_each") {
         const items = door?.list(s.query!, r.event.record) ?? [];
         if (items.length > FW.limits.fan_out_max && !r.released) { r.state = "held"; r.why = "fan_out"; this.push(r, s, String(items.length), "held", "fan_out"); this.note("", "held", f.id, v.n, String(items.length)); return; }
@@ -623,6 +632,15 @@ export class LiveFlow {
     this.dead.push({ id: this.id("dead"), run: r.id, pc: r.pc, item: t, key, why, at: this.now(), state: "open", reason: "" });
     this.push(r, s, t, "dead", why, key, tries);
     this.note("", "dead", r.flow, r.version, why);
+  }
+  /** A person answers an open question: anyone of a role that was asked so far. No ends the run; it is never undone by time. */
+  answer(by: string, runId: string, yes: boolean): FwRes {
+    const r = this.run(runId); if (!r || r.state !== "waiting" || !r.ask) return { ok: false, why: "state" };
+    const s = this.version(r).steps[r.pc]!, p = this.person(by);
+    if (!p || p.business !== r.business || !s.to!.slice(0, r.ask.at + 1).includes(p.role)) return { ok: false, why: "role" };
+    r.ask = undefined; r.until = 0; this.push(r, s, by, yes ? "done" : "skipped", yes ? "" : "said_no");
+    if (yes) { r.pc += 1; this.advance(r); } else r.state = "done";
+    return { ok: true };
   }
   /** The clock moves on: waits that are due go on, retries that are due are tried again with the same key. */
   tick(): number {

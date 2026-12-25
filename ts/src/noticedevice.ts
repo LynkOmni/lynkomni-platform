@@ -19,7 +19,7 @@ export function outsideFrom(lines: () => OutsideNote[], clock?: (ms: number) => 
 export const outsideClock = (or: (ms: number) => string): ((ms: number) => string) => nxClock ?? or;
 export const outsideNotes = (t: T, now: number, all = false): OutsideNote[] => {
   const own = (nxLines?.() ?? []).filter((l) => all || !l.read && !l.acknowledged && !l.doneBy);
-  return own.length ? own : nxLines ? [] : [{ nid: "test", kind: "personal_reminder", title: t("nx_h_test_title"), body: t("nx_h_test_body"), at: now }];
+  return own.length ? own : [{ nid: "test", kind: "personal_reminder", title: t("nx_h_test_title"), body: t("nx_h_test_body"), at: now }];
 };
 /** Progress as steps and a bar, always in words too: never a position. */
 export function liveHtml(l: LiveLine & { now: string; from?: string }, t: T): string {
