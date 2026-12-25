@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8EZfHv/4lrXzFhVoH52Ye8i46bjx0rIloGPn5+CYb3g=' 'sha256-iiwjwrSLtObZUl68h5iJu3Sb+I1ag4WkplQNRzYOwWY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8EZfHv/4lrXzFhVoH52Ye8i46bjx0rIloGPn5+CYb3g=' 'sha256-trU5agt0Ui/yRr6jZym9Co78xFhsXJpcDf1NOWePT0w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -22398,7 +22398,7 @@ class RidePart {
         }
         const { esc, num } = this.k, e = this.L.passes.get(p.pass), back = e ? Math.floor((p.price * e.left) / p.trips) : 0;
         const uses = (e?.uses ?? []).map((u) => { const t = this.L.trips.get(u.trip); return `<li>${this.k.icon("ui-check")}<span>${esc(this.when(t.start, this.L.route(t).stops[0].zone))}</span></li>`; }).join("");
-        return `${this.head(this.t("bc_p_mine"))}<article class="bc-tkt"><header><strong data-names="off">${esc(`${p.from} – ${p.to}`)}</strong><span class="bc-chip bc-${p.gone ? "cancelled" : "confirmed"}">${esc(this.t(p.gone ? "bo_s_cancelled" : e ? "bo_s_confirmed" : "bo_to_pay"))}</span></header><p class="bc-big">${esc(this.t("bc_p_left", { n: num(e?.left ?? p.trips), m: num(p.trips) }))}</p><p class="bc-sub">${esc(p.company)}</p></article>${uses ? `<ul class="bc-has">${uses}</ul>` : ""}${p.owed ? noticeHtml(this.t, { level: "info", text: this.t("bc_back_waits", { amount: this.money(p.owed) }) }) : ""}${p.gone ? "" : e ? `<div class="bc-acts">${this.btn("passgo", this.t("bc_p_book"), "primary", false)}${back ? this.btn("passback", this.t("bc_p_money", { amount: this.money(back) })) : ""}</div>` : `<div class="bc-acts">${this.btn("passpay", this.t("bc_pay_now"), "primary")}</div>`}`;
+        return `${this.head(this.t("bc_p_mine"))}<article class="bc-tkt"><header><strong data-names="off">${esc(`${p.from} – ${p.to}`)}</strong><span class="bc-chip bc-${p.gone ? "cancelled" : "confirmed"}">${esc(this.t(p.gone ? "bo_s_cancelled" : e ? "bo_s_confirmed" : "bo_to_pay"))}</span></header><p class="bc-big">${esc(this.t("bc_p_left", { n: num(e?.left ?? p.trips), m: num(p.trips) }))}</p><p class="bc-sub">${esc(p.company)}</p></article>${uses ? `<ul class="bc-has">${uses}</ul>` : ""}${p.owed ? noticeHtml(this.t, { level: "info", text: this.t("bc_back_waits", { amount: this.money(p.owed) }) }) : p.back ? noticeHtml(this.t, { level: "success", text: this.t("bc_back_done", { amount: this.money(p.back) }) }) : ""}${p.gone ? "" : e ? `<div class="bc-acts">${this.btn("passgo", this.t("bc_p_book"), "primary", false)}${back ? this.btn("passback", this.t("bc_p_money", { amount: this.money(back) })) : ""}</div>` : `<div class="bc-acts">${this.btn("passpay", this.t("bc_pay_now"), "primary")}</div>`}`;
     }
     sailing(t) { const s = this.boats.sailings.get(t.id) ?? this.boats.sail(t.id, { people: 400, jackets: 400, infant_jackets: 20, deck_cm: 6000, weight_kg: 60000, lift: true, cabins: {}, kept: 0 }, t.start, this.h.zone()); for (const [ref, c] of this.cars)
         if (c.trip === t.id && !["held", "confirmed"].includes(this.L.orders.get(c.order)?.state ?? "")) {
@@ -22597,7 +22597,7 @@ class RidePart {
             if (!r || !price)
                 return null;
             const id = L.id("pack");
-            this.packs.set(id, { id, svc: S.svc, company: L.route(r.trip).company, from: S.from, to: S.to, trips: LR_PASS.trips, price, paid: 0, pass: "", owed: 0, gone: false });
+            this.packs.set(id, { id, svc: S.svc, company: L.route(r.trip).company, from: S.from, to: S.to, trips: LR_PASS.trips, price, paid: 0, pass: "", owed: 0, back: 0, gone: false });
             S.pass = id;
             return { do: "pay", order: id, amount: price };
         }
@@ -22748,8 +22748,10 @@ class RidePart {
     } const r = this.L.paid(order, amount, ref); for (const [k, c] of Object.entries(r.codes ?? {}))
         this.h.codes.set(k, c); return r.ok; }
     owes(id) { return this.packs.get(id)?.owed ?? this.L.orders.get(id)?.owed_back ?? 0; }
-    gaveBack(id, n, ref) { const p = this.packs.get(id); if (p)
+    gaveBack(id, n, ref) { const p = this.packs.get(id); if (p) {
         p.owed = Math.max(0, p.owed - n);
+        p.back += n;
+    }
     else
         this.L.refunded(id, n, ref); }
     carry(order) { const o = this.L.orders.get(order), x = this.live(order)[0]; for (const [ref, c] of this.cars) {
