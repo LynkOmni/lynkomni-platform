@@ -14,7 +14,10 @@ import type { Mode, Palette } from "./branding.js";
 
 type SowT = (k: string, v?: Record<string, string | number>) => string;
 export interface SowView { t: SowT; esc: (s: string) => string; lang: string; /** Whole numbers in the reader's digits. */ num: (n: number) => string }
-export interface SowState { tab: "look" | "plan" | "page"; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
+/** The desk its helpers work on (ts/src/ownhelpview.ts), handed in by the host: its pages and their words. */
+export interface SowDesk { tabs: readonly { id: SowTab; label: string }[]; html: (id: SowTab) => string }
+export type SowTab = "work" | "setup" | "report" | "look" | "plan" | "page";
+export interface SowState { tab: SowTab; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
   now: SpLook; saved: SpLook; past: SpLook[]; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: SvState }
 export const newSowState = (tier: SpTier, look: SpLook): SowState => ({ tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), past: [], mode: "light", tried: false, done: false, online: true, ask: newSvState() });
 
@@ -66,14 +69,14 @@ function sowPageHtml(L: SowView, st: SowState): string {
   const r = spLook(st.tier, st.saved, st.proven);
   return `${sowPreviewHtml(L, st.saved, r.colours, st.mode, st.saved.name)}${visitorHtml(L, st.ask)}`;
 }
-export function supportOwnHtml(L: SowView, st: SowState): string {
-  const tab = (id: SowState["tab"]): string => `<button type="button" class="sow-tab" data-act="sow:tab:${id}" aria-current="${st.tab === id}">${L.esc(L.t(`sow_tab_${id}`))}</button>`;
-  return `<nav class="sow-tabs" aria-label="${L.esc(L.t("sow_heading"))}">${tab("look")}${tab("plan")}${tab("page")}</nav>${st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sow_offline") })}${st.tab === "look" ? sowLookHtml(L, st) : st.tab === "plan" ? sowPlanHtml(L, st) : sowPageHtml(L, st)}`;
+export function supportOwnHtml(L: SowView, st: SowState, desk?: SowDesk): string {
+  const tab = (id: SowTab, label: string): string => `<button type="button" class="sow-tab" data-act="sow:tab:${id}" aria-current="${st.tab === id}">${L.esc(L.t(label))}</button>`, own = desk?.tabs.some((x) => x.id === st.tab), set = !desk || desk.tabs.some((x) => x.id === "setup");
+  return `<nav class="sow-tabs" data-order="fixed" data-why="most_used" aria-label="${L.esc(L.t("sow_heading"))}">${(desk?.tabs ?? []).map((x) => tab(x.id, x.label)).join("")}${set ? tab("look", "sow_tab_look") + tab("plan", "sow_tab_plan") : ""}${tab("page", "sow_tab_page")}</nav>${st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sow_offline") })}${own ? desk!.html(st.tab) : st.tab === "plan" ? sowPlanHtml(L, st) : st.tab === "page" ? sowPageHtml(L, st) : sowLookHtml(L, st)}`;
 }
 /** One press. True: draw again. */
 export function supportOwnAct(st: SowState, act: string): boolean {
   const [area, what = "", a = ""] = act.split(":"); if (area !== "sow") return false;
-  if (what === "tab") { st.tab = a as SowState["tab"]; return true; }
+  if (what === "tab") { st.tab = a as SowTab; return true; }
   if (what === "mode") { st.mode = a as Mode; return true; }
   if (what === "colour") { st.now.colour = a; st.done = false; return true; }
   if (what === "undo") { const p = st.past.pop(); if (p) { st.now = structuredClone(p); st.saved = p; st.tried = false; st.done = true; } return true; }

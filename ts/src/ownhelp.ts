@@ -47,7 +47,8 @@ export const ohWay = (tier: SpTier, way: OhWay, signed: readonly string[] = []):
 export class OwnHelpDesk {
   readonly hours: OhHours[] = []; readonly teams: OhTeam[] = []; readonly people: OhPerson[] = []; readonly kinds: OhKind[] = []; readonly ready: OhReady[] = []; readonly articles: OhArticle[] = []; readonly rules: OhRule[] = []; readonly tickets: OhTicket[] = [];
   readonly log: { at: number; by: string; what: string; id: string }[] = [];
-  /** Tickets the owner or a lead was told about by a rule. */ readonly told: { id: string; why: string }[] = [];
+  /** Tickets the owner or a lead was told about by a rule. */
+  readonly told: { id: string; why: string }[] = [];
   private n = 0; private readonly refs = new Set<string>(); private readonly seen = new Set<string>();
   /** `clean` hides card numbers and codes before a text is kept (ts/src/chat.ts mask); `offset`: the business's own clock, in minutes from UTC. */
   constructor(public tier: SpTier, owner: { id: string; name: string; langs: string[] }, first: { team: string; hours: string; offset: number }, private readonly clean: (s: string) => string = (s) => s) {
@@ -267,4 +268,6 @@ export class OwnHelpDesk {
   forCustomer(customer: string, id: string): { ref: string; step: OhStep; helper: string; promise: number; messages: OhMessage[] } | null { const t = this.find(id); if (!t || t.customer !== customer) return null; return { ref: t.ref, step: t.step, helper: t.helper ? this.person(t.helper)?.name ?? "" : "", promise: t.promise, messages: t.messages.filter((m) => m.from !== "note").map((m) => ({ ...m })) }; }
 }
 /** Hours that open at least once a week; a team with no hours could promise nothing. */
-export function ohOpens(cal: Omit<BizCalendar, "id">): boolean { return cal.days.length > 0 && cal.days.every((d) => Number.isInteger(d) && d >= 1 && d <= 7) && new Set(cal.days).size === cal.days.length && Number.isInteger(cal.open) && Number.isInteger(cal.close) && cal.open >= 0 && cal.close <= 1440 && cal.close > cal.open; }
+export function ohOpens(cal: Omit<BizCalendar, "id">): boolean { return cal.days.length > 0 && cal.days.every((d) => Number.isInteger(d) && d >= 1 && d <= 7) && new Set(cal.days).size === cal.days.length && Number.isInteger(cal.open) && Number.isInteger(cal.close) && cal.open >= 0 && cal.close <= 1440 && cal.close > cal.open && cal.holidays.every(ohDate); }
+/** A real day, written year-month-day. */
+export const ohDate = (x: string): boolean => /^\d{4}-\d\d-\d\d$/.test(x) && new Date(`${x}T00:00:00Z`).toJSON()?.slice(0, 10) === x;

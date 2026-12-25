@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Kuphenduliwe",
   "ch_assist_first": "I-LynkAssist iphendula kuqala. Umuntu ukude ngokuthinta okukodwa.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Umphathi",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Kuqinisekisiwe",
+  "ch_line_business_joined": "{name} ujoyine ingxoxo",
   "ch_line_joined": "U-{name} wakwa-LynkSupport ujoyine ingxoxo",
   "ch_line_left": "U-{name} uphumile engxoxweni. I-LynkAssist isibuyile.",
   "ch_line_passed": "U-{from} ukudlulisele ku-{to} wakwa-{team}. U-{to} unayo yonke ingxoxo, ngakho ngeke kudingeke uphinde lutho.",

@@ -91,3 +91,18 @@
 .sup-field input:disabled { background: var(--bg-subtle); }
 
 .sup-field .sow-long { min-height: 64px; } .sup-field textarea:disabled { background: var(--bg-subtle); }
+/* the desk its helpers work on (ts/src/ownhelpview.ts) */
+.ohv-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--text-primary); }
+.sud-chip { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 12px var(--font-body); }
+.sud-chip.sud-met { background: var(--status-success-bg); border-color: var(--status-success-border); }
+.ohv-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; }
+.ohv-day { min-height: 44px; padding: 4px 8px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.ohv-day[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.ohv-day:focus-visible { outline: 3px solid var(--focus-ring); }
+.ohv-talk .ch-msg.out .ch-meta, .ohv-talk .ch-msg.out .ch-more, .ohv-talk .ch-help .lpl { color: var(--text-primary); }
+.sup-btns button:disabled { background: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary); cursor: default; }
+.out-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .out-row .out-label { inline-size: 100%; font-size: 13px; color: var(--text-primary); }
+.out-row button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.out-row button:focus-visible { outline: 3px solid var(--focus-ring); }
+/* files and voice on a business's own ticket come with the shared attachments; until then no button promises them */
+.ohv-talk [data-act="ch:attach"], .ohv-talk [data-act="ch:record"] { display: none; }
