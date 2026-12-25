@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1449,6 +1449,9 @@
   "sme_report": "I-report ito",
   "sme_sent": "Ipinadala ito sa iyo ng LynkOmni noong {when}.",
   "sme_title": "Ipinadala ba ito sa akin ng LynkOmni?",
+  "sn_help": "Unang pangalan lang o pangalang pinili ng tao ang ipinapakita ng mga pinagsasaluhang screen, hindi kailanman ang buong pangalan.",
+  "sn_initials": "Mga inisyal lang",
+  "sn_title": "Mga pangalan sa mga pinagsasaluhang screen",
   "spm_again": "Hindi pa nalutas? Sumulat muli sa loob ng {days} araw at magbubukas ito ulit.",
   "spm_answered": "Sinagot ni {name} ang hiling mo",
   "spm_number": "Ang numero ng hiling mo ay {id}. May taong sasagot bago ang {when}.",

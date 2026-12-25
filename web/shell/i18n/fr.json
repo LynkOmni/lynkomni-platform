@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -1449,6 +1449,9 @@
   "sme_report": "Signaler",
   "sme_sent": "LynkOmni vous a envoyé ceci le {when}.",
   "sme_title": "LynkOmni m'a-t-il envoyé ceci ?",
+  "sn_help": "Les écrans partagés ne montrent que le prénom ou le nom choisi par la personne, jamais un nom complet.",
+  "sn_initials": "Initiales seulement",
+  "sn_title": "Noms sur les écrans partagés",
   "spm_again": "Pas résolue ? Écrivez de nouveau sous {days} jours et elle se rouvre.",
   "spm_answered": "{name} a répondu à votre demande",
   "spm_number": "Votre numéro de demande est {id}. Une personne répond avant {when}.",

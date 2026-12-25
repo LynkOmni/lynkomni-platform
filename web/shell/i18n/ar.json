@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -1449,6 +1449,9 @@
   "sme_report": "أبلغ عنها",
   "sme_sent": "أرسل LynkOmni هذا إليك في {when}.",
   "sme_title": "هل أرسل LynkOmni هذا إليّ؟",
+  "sn_help": "تعرض الشاشات المشتركة الاسم الأول أو الاسم الذي اختاره الشخص فقط، ولا تعرض الاسم الكامل أبدًا.",
+  "sn_initials": "الأحرف الأولى فقط",
+  "sn_title": "الأسماء على الشاشات المشتركة",
   "spm_again": "لم يُحلّ؟ اكتب مرة أخرى خلال {days} يومًا وسيُفتح من جديد.",
   "spm_answered": "رد {name} على طلبك",
   "spm_number": "رقم طلبك هو {id}. يرد عليك شخص قبل {when}.",

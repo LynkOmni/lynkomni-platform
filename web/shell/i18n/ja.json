@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1449,6 +1449,9 @@
   "sme_report": "報告する",
   "sme_sent": "LynkOmni が {when} にお送りしたものです。",
   "sme_title": "これは LynkOmni が送ったもの？",
+  "sn_help": "共用画面には、名前の一部か本人が選んだ名前だけが表示され、氏名の全体は表示されません。",
+  "sn_initials": "頭文字のみ",
+  "sn_title": "共用画面の名前",
   "spm_again": "解決していませんか？{days} 日以内にもう一度書くと再開します。",
   "spm_answered": "{name} がお問い合わせに回答しました",
   "spm_number": "受付番号は {id} です。{when} までに担当者がお答えします。",

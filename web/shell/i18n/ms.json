@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1449,6 +1449,9 @@
   "sme_report": "Laporkan",
   "sme_sent": "LynkOmni menghantar ini kepada anda pada {when}.",
   "sme_title": "Adakah LynkOmni menghantar ini kepada saya?",
+  "sn_help": "Skrin kongsi hanya menunjukkan nama pertama atau nama pilihan orang itu, tidak sekali-kali nama penuh.",
+  "sn_initials": "Huruf awal sahaja",
+  "sn_title": "Nama pada skrin kongsi",
   "spm_again": "Belum selesai? Tulis semula dalam {days} hari dan ia dibuka semula.",
   "spm_answered": "{name} menjawab permintaan anda",
   "spm_number": "Nombor permintaan anda ialah {id}. Seseorang menjawab sebelum {when}.",

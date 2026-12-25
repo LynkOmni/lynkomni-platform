@@ -29,6 +29,7 @@ import { TrackHere } from "../../../ts/src/trackhere.js";
 import { Tracking } from "../../../ts/src/tracking.js";
 import type { View } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
+import { screenName } from "../../../ts/src/screenname.js";
 import { PlaceChat } from "../../../ts/src/placechat.js";
 import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
@@ -98,7 +99,7 @@ const PL = new PlaceChat({ now: Date.now, id: newId, online: () => S.online, reg
 let ANSWERS = 0;
 /** The demo's cloud and counter: the message arrives, someone writes, and the answer comes back. */
 function staffDemo(): void {
-  const id = PL.id, sent = PL.msgs.filter((m) => m.out && m.state === "sent"); if (!sent.length) return; const from = { name: PH.att.people[1]?.name ?? "", business: t("k_place") };
+  const id = PL.id, sent = PL.msgs.filter((m) => m.out && m.state === "sent"); if (!sent.length) return; const from = { name: screenName(PH.att.people[1] ?? { name: "" }, PH.att.names), business: t("k_place") };
   window.setTimeout(() => { if (PL.id !== id) return; for (const m of sent) { PL.told(m.id, "accepted"); LOG.emit("MessageStateChanged", { message_id: m.id, state: "accepted" }, "server"); } PL.writing = true; draw(); }, 600);
   window.setTimeout(() => { if (PL.id !== id) return; for (const m of sent) { PL.told(m.id, "confirmed"); LOG.emit("MessageStateChanged", { message_id: m.id, state: "confirmed" }, "server"); } PL.answer(id, t(ANSWERS++ ? "pl_r2" : "pl_r1"), from); draw(); }, 2600);
 }
@@ -134,7 +135,7 @@ function screen(): string {
     const m = PH.att.door.ownLang ? null : PH.att.door.member, tt = m ? SPEAK.t(m.lang) : t, attrs = m ? ` lang="${esc(SPEAK.code(m.lang))}" dir="${SPEAK.dir(m.lang)}"` : "";
     return bar(tt("k_attend"), tt, attrs) + atDoor(PH.att, look(), SPEAK, true);
   }
-  if (S.mode === "visitor") return bar(t("vp_k_visitor")) + vpKioskHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: false, day: (x) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
+  if (S.mode === "visitor") return bar(t("vp_k_visitor")) + vpKioskHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: false, names: PH.att.names, day: (x) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
   if (S.mode === "tickets") return bar(t("k_ticket")) + quKioskView(PH.q, quLook());
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
   if (S.mode === "track") return bar(t("kt_title")) + trackHtml();
@@ -193,7 +194,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
@@ -207,7 +208,7 @@ function panel(): void {
     else if (k.startsWith("ask")) { S.mode = "ask"; ASK.clear(); if (k === "ask-answer") ASK.act("ah:card:s2"); else if (k === "ask-person") ASK.act("ah:no"); else if (k === "ask-which") ASK.state = { on: "which", cards: ["s1", "s4"] }; }
     else if (k.startsWith("chat")) {
       S.mode = "chat"; PL.clear(); if (k === "chat") { draw(); return; } PL.draft = t("pl_sample"); PL.send(t); const m = PL.msgs[0]; if (m && PL.tick() || m?.state === "sent") PL.told(m!.id, "confirmed");
-      PL.answer(PL.id, t("pl_r1"), { name: PH.att.people[1]?.name ?? "", business: t("k_place") }); if (k === "chat-phone") PL.act("pl:phone", t);
+      PL.answer(PL.id, t("pl_r1"), { name: screenName(PH.att.people[1] ?? { name: "" }, PH.att.names), business: t("k_place") }); if (k === "chat-phone") PL.act("pl:phone", t);
     }
     else if (k === "tickets") S.mode = "tickets";
     else if (k === "ticket-taken") { S.mode = "tickets"; act("qu:kiosk:SRV"); return; }
@@ -215,7 +216,7 @@ function panel(): void {
     else if (k === "answer-done") { S.mode = "answer"; PH.s.restartKiosk(); act("sv:k:5"); act("sv:knext"); act("sv:k:ppl_sv_c_under5:c"); act("sv:knext"); act("sv:k:yes:c"); act("sv:knext"); return; }
     else if (k === "door") { S.mode = "door"; PH.att.doorReset(); }
     else if (k === "door-finger" && aline) { PH.att.readers.finger = true; typePin(aline.pin); }
-    else if (eric) { typePin(eric.pin); if (k === "door-done") { for (const d of eric.idcn) PH.att.doorDigit(d); PH.att.pickChecker(aline?.name ?? ""); PH.att.doorIdcn(); } }
+    else if (eric) { typePin(eric.pin); PH.att.names = k === "door-initials" ? "initials" : "display"; if (k === "door-done" || k === "door-initials") { for (const d of eric.idcn) PH.att.doorDigit(d); PH.att.pickChecker(aline?.name ?? ""); PH.att.doorIdcn(); } }
     draw();
   });
 }

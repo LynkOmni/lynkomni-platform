@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8r0DE+e6Ac6wFgGuCPJNoPYaxjnUurQD+gJupAewo0o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DUc7DoQH73+jkTwHMlhDMYOJPvVncZpTY00Th19rA48='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -8228,7 +8228,7 @@ function ticketCard(v, t, icon) {
 }
 function idcnEntry(e, t) {
     const dots = Array.from({ length: IDCN_LENGTH }, (_, i) => `<span class="dot${i < e.typed ? " on" : ""}"></span>`).join("");
-    const opts = checkerChoices(e.checkers, e.me).map((c) => `<option value="${esc(c)}"${c === e.chosen ? " selected" : ""}>${esc(c)}</option>`).join("");
+    const opts = checkerChoices(e.checkers, e.me).map((c) => `<option value="${esc(c)}"${c === e.chosen ? " selected" : ""}>${esc(e.shown?.(c) ?? c)}</option>`).join("");
     const left = e.triesLeft !== null ? noticeHtml(t, { level: "warning", text: t("ppl_idcn_wrong", { n: String(e.triesLeft) }), how: t("fd_type_again") }) : "";
     return `<div class="idcn"><p class="plabel" id="idcnL">${esc(t("ppl_idcn_label"))}</p><div class="dots" role="img" aria-labelledby="idcnL" aria-describedby="idcnN">${dots}</div>`
         + `<p class="sr" id="idcnN">${esc(t("ppl_digits_typed", { n: String(e.typed), of: String(IDCN_LENGTH) }))}</p>${left}`

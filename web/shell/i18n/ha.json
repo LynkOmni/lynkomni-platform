@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1449,6 +1449,9 @@
   "sme_report": "Kai rahotonsa",
   "sme_sent": "LynkOmni ya aiko maka wannan a {when}.",
   "sme_title": "Shin LynkOmni ne ya aiko mini wannan?",
+  "sn_help": "Allunan da ake rabawa suna nuna sunan farko ko sunan da mutum ya zaɓa kawai, ba cikakken suna ba har abada.",
+  "sn_initials": "Baƙaƙen farko kawai",
+  "sn_title": "Sunaye a allunan da ake rabawa",
   "spm_again": "Ba a warware ba? Sake rubutawa cikin kwanaki {days} kuma za ta sake buɗewa.",
   "spm_answered": "{name} ya amsa buƙatarka",
   "spm_number": "Lambar buƙatarka ita ce {id}. Mutum zai amsa kafin {when}.",

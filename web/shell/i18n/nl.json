@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -1449,6 +1449,9 @@
   "sme_report": "Melden",
   "sme_sent": "LynkOmni heeft u dit gestuurd op {when}.",
   "sme_title": "Heeft LynkOmni mij dit gestuurd?",
+  "sn_help": "Gedeelde schermen tonen alleen een voornaam of de naam die de persoon koos, nooit een volledige naam.",
+  "sn_initials": "Alleen initialen",
+  "sn_title": "Namen op gedeelde schermen",
   "spm_again": "Niet opgelost? Schrijf binnen {days} dagen opnieuw en het gaat weer open.",
   "spm_answered": "{name} heeft uw verzoek beantwoord",
   "spm_number": "Uw verzoeknummer is {id}. Een mens antwoordt vóór {when}.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1449,6 +1449,9 @@
   "sme_report": "Melden",
   "sme_sent": "LynkOmni hat Ihnen das am {when} geschickt.",
   "sme_title": "Hat LynkOmni mir das geschickt?",
+  "sn_help": "Gemeinsame Bildschirme zeigen nur den Vornamen oder den Namen, den die Person gewählt hat, nie einen ganzen Namen.",
+  "sn_initials": "Nur Initialen",
+  "sn_title": "Namen auf gemeinsamen Bildschirmen",
   "spm_again": "Nicht gelöst? Schreiben Sie innerhalb von {days} Tagen erneut, dann öffnet sie sich wieder.",
   "spm_answered": "{name} hat Ihre Anfrage beantwortet",
   "spm_number": "Ihre Anfragenummer ist {id}. Ein Mensch antwortet bis {when}.",

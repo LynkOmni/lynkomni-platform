@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -1449,6 +1449,9 @@
   "sme_report": "راپور یې ورکړئ",
   "sme_sent": "LynkOmni دا په {when} درلېږلی.",
   "sme_title": "ایا دا LynkOmni ماته رالېږلی؟",
+  "sn_help": "ګډ سکرینونه یوازې لومړی نوم یا هغه نوم ښيي چې کس ټاکلی، هیڅکله بشپړ نوم نه.",
+  "sn_initials": "یوازې لومړي توري",
+  "sn_title": "په ګډو سکرینونو کې نومونه",
   "spm_again": "نه ده حل شوې؟ په {days} ورځو کې بیا ولیکئ، بېرته به پرانیستل شي.",
   "spm_answered": "{name} ستاسو غوښتنې ته ځواب ورکړ",
   "spm_number": "ستاسو د غوښتنې شمېره {id} ده. یو انسان تر {when} پورې ځواب درکوي.",

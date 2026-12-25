@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1449,6 +1449,9 @@
   "sme_report": "Iripoti",
   "sme_sent": "LynkOmni ilikutumia hii tarehe {when}.",
   "sme_title": "Je, LynkOmni ndiyo ilinitumia hii?",
+  "sn_help": "Skrini za pamoja huonyesha jina la kwanza au jina ambalo mtu alichagua tu, kamwe si jina kamili.",
+  "sn_initials": "Herufi za mwanzo tu",
+  "sn_title": "Majina kwenye skrini za pamoja",
   "spm_again": "Halijatatuliwa? Andika tena ndani ya siku {days} na litafunguka tena.",
   "spm_answered": "{name} amejibu ombi lako",
   "spm_number": "Namba ya ombi lako ni {id}. Mtu atajibu kabla ya {when}.",

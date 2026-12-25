@@ -8,5 +8,11 @@
  "finished_after_seconds": 20,
  "welcome_after_seconds": 45,
  "welcome_step_seconds": 8,
+ "names": {
+  "rule": "A screen that many people see shows a person only by the display name they chose; without one, only by the first word of the business's own record, or by initials when an owner or manager chooses that. A whole name from a record, a legal name, an email address or a phone number never shows. Two people who would read the same get one more letter, then a number.",
+  "how": ["display", "initials"],
+  "default": "display",
+  "max_letters": 24
+ },
  "device_keeps": ["signin", "queue", "app_files", "books", "names_device", "names_welcomed", "names_renamed", "sounds", "map_areas", "menu_seen", "site_choices"]
 }

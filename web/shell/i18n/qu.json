@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1449,6 +1449,9 @@
   "sme_report": "Willakuy",
   "sme_sent": "LynkOmni kayta apachisurqanki {when} punchawpi.",
   "sme_title": "LynkOmnichu kayta apachimuwarqa?",
+  "sn_help": "Llapanpaq pantallakunaqa ñawpaq sutillata utaq runap akllasqan sutillatam qawachin, manam haykaqpas huntasqa sutitaqa.",
+  "sn_initials": "Qallariy qillqakunalla",
+  "sn_title": "Llapanpaq pantallakunapi sutikuna",
   "spm_again": "Manaraqchu allichasqa? {days} punchawpi huktawan qillqay, huktawanmi kichakunqa.",
   "spm_answered": "{name} mañakuyniykita kutichin",
   "spm_number": "Mañakuyniykipa yupayninqa {id}. Huk runam {when} kama kutichisunki.",

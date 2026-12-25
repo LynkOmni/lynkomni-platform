@@ -19,4 +19,24 @@ class SharedScreens(unittest.TestCase):
         self.assertTrue({"draft", "recent_searches", "names_first", "easy_reading", "map_mine", "saved_posts"} <= set(S.forgotten())); self.assertTrue({"signin", "queue", "app_files", "sounds"}.isdisjoint(S.forgotten()))
 
 
+class Names(unittest.TestCase):
+    """REAL NAME UPDATE, 103.9 section 13: display names or initials only."""
+
+    def test_never_a_whole_name_from_a_record_and_never_a_contact_detail(self):
+        for name in ("Ama Mensah", "Jean-Pierre Habimana", "王小明", "김 민수", "محمد علي"):
+            for how in S.R["names"]["how"]: self.assertNotEqual(S.screen_name(name, "", how).replace(" ", ""), name.replace(" ", ""), (name, how))
+        self.assertEqual(S.screen_name("Ama Mensah", "Queen Ama"), "Queen Ama")
+        self.assertEqual(S.screen_name("Ama Mensah", "ama@shop.com"), "Ama")
+        self.assertEqual(S.screen_name("+250 788 123 456"), "")
+
+    def test_two_people_never_read_the_same(self):
+        for how in S.R["names"]["how"]:
+            out = S.screen_names([["Ama Mensah", ""], ["Ama Mugisha", ""], ["Ama Owusu", ""], ["Ama", ""]], how)
+            self.assertEqual(len(set(out)), 4, out)
+
+    def test_every_shared_people_screen_uses_the_one_rule(self):
+        for f, n in (("ts/src/attenddesk.ts", "screenName(m, d.names)"), ("ts/src/attenddesk.ts", "screenNames(l, d.names)"), ("ts/src/visitlive.ts", "screenName(people.find"), ("web/emulators/lynk-kiosk/app.ts", "screenName(PH.att.people[1]")):
+            self.assertIn(n, read(f), f)
+
+
 if __name__ == "__main__": unittest.main()

@@ -1,6 +1,8 @@
 /** Visitors invited before the day (LynkAttend, build section 13). Rules: catalog/visits.v1.json; the Python reference is core/visits.py
  *  (contract/vectors/visits.v1.json, `python3 tools/visits_vectors.py` after a change). The kiosk never refuses anybody and never says
  *  why someone waits; names, codes and signatures never go into an event. */
+import { screenName } from "./screenname.js";
+import type { NameHow } from "./screenname.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { VISITS } from "./visits.generated.js";
 import { noticeHtml } from "./errorbox.js";
@@ -100,7 +102,7 @@ export class LiveVisits {
 }
 
 type VpT = (k: string, vars?: Record<string, string | number>) => string;
-export interface VpLook { t: VpT; icon: (id: string) => string; day: (d: string) => string; time: (minutes: number) => string; boss: boolean }
+export interface VpLook { t: VpT; icon: (id: string) => string; day: (d: string) => string; time: (minutes: number) => string; boss: boolean; /** what a shared screen shows of a name */ names?: NameHow }
 const vpE = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const vpMin = (s: string): number => { const m = /^(\d\d):(\d\d)$/.exec(s); return m ? +m[1]! * 60 + +m[2]! : -1; };
 const vpWhen = (v: VpRules, L: VpLook): string => `${L.day(v.from)}${v.until === v.from ? "" : ` – ${L.day(v.until)}`}, ${L.time(v.start)} – ${L.time(v.end)}`;
@@ -134,7 +136,7 @@ export function vpKioskHtml(s: LiveVisits, people: { id: string; name: string }[
   if (k.step === "paper" && s.paper) return `<div class="vp-kiosk"><h3 dir="auto">${vpE(s.paper.title)}</h3><div class="vp-text" dir="auto" tabindex="0">${vpE(s.paper.text)}</div>
       <button type="button" class="ghost vp-agree" data-act="vp:agree" aria-pressed="${k.agree}">${k.agree ? L.icon("ui-check") : ""}<span>${vpE(t("vp_k_agree"))}</span></button>${vpField("vp-sign", t("vp_k_sign"), `<input id="vp-sign" aria-label="${vpE(t("vp_k_sign"))}" type="text" autocomplete="off" data-in="vp:sign" placeholder="${vpE(t("hint_name"))}" value="${vpE(k.sign)}">`)}${vpBtn("vp:signed", t("vp_sign"), "primary")}</div>`;
   if (k.step === "doc") return `<div class="vp-kiosk"><h3>${vpE(t("vp_k_id"))}</h3>${VISITS.documents.map((d) => vpBtn(`vp:doc:${d}`, t(`ppl_at_doc_${d}`), "kchoice")).join("")}</div>`;
-  return `<div class="vp-kiosk" role="status"><span class="bigcheck">${L.icon(k.waits ? "ui-clock" : "ui-check")}</span><h3>${vpE(k.waits ? t("vp_k_hold") : t("vp_k_done", { host: people.find((p) => p.id === v?.host)?.name ?? "" }))}</h3>${vpBtn("go:home", t("ppl_at_done"), "primary")}</div>`;
+  return `<div class="vp-kiosk" role="status"><span class="bigcheck">${L.icon(k.waits ? "ui-clock" : "ui-check")}</span><h3>${vpE(k.waits ? t("vp_k_hold") : t("vp_k_done", { host: screenName(people.find((p) => p.id === v?.host) ?? { name: "" }, L.names) }))}</h3>${vpBtn("go:home", t("ppl_at_done"), "primary")}</div>`;
 }
 export function vpAct(a: string, s: LiveVisits, who: { id: string; boss: boolean }): boolean {
   const [x, what = "", id = ""] = a.split(":"); if (x !== "vp") return false; const k = s.kiosk, f = s.form;

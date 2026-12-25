@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1449,6 +1449,9 @@
   "sme_report": "Rapporter",
   "sme_sent": "LynkOmni sendte deg dette {when}.",
   "sme_title": "Har LynkOmni sendt meg dette?",
+  "sn_help": "Delte skjermer viser bare fornavnet eller navnet personen har valgt, aldri et helt navn.",
+  "sn_initials": "Bare initialer",
+  "sn_title": "Navn på delte skjermer",
   "spm_again": "Ikke løst? Skriv igjen innen {days} dager, så åpnes den på nytt.",
   "spm_answered": "{name} har svart på forespørselen din",
   "spm_number": "Nummeret på forespørselen er {id}. Et menneske svarer innen {when}.",

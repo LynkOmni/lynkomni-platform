@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1449,6 +1449,9 @@
   "sme_report": "檢舉",
   "sme_sent": "LynkOmni 於 {when} 傳給您的。",
   "sme_title": "這是 LynkOmni 傳給我的嗎？",
+  "sn_help": "共用螢幕只顯示姓名的一部分或本人選擇的名稱，絕不顯示全名。",
+  "sn_initials": "僅顯示首字",
+  "sn_title": "共用螢幕上的姓名",
   "spm_again": "還沒解決？在 {days} 天內再次留言，請求會重新開啟。",
   "spm_answered": "{name} 回覆了您的請求",
   "spm_number": "您的請求編號是 {id}。會有人在 {when} 之前回覆您。",

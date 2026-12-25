@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1449,6 +1449,9 @@
   "sme_report": "Denunciar",
   "sme_sent": "LynkOmni le envió esto el {when}.",
   "sme_title": "¿Me envió esto LynkOmni?",
+  "sn_help": "Las pantallas compartidas solo muestran el primer nombre o el nombre que eligió la persona, nunca un nombre completo.",
+  "sn_initials": "Solo iniciales",
+  "sn_title": "Nombres en pantallas compartidas",
   "spm_again": "¿No está resuelta? Escriba de nuevo en {days} días y se abrirá otra vez.",
   "spm_answered": "{name} respondió a su solicitud",
   "spm_number": "El número de su solicitud es {id}. Una persona responde antes de {when}.",

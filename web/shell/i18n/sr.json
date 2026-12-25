@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -1449,6 +1449,9 @@
   "sme_report": "Пријави",
   "sme_sent": "LynkOmni вам је ово послао {when}.",
   "sme_title": "Да ли ми је LynkOmni ово послао?",
+  "sn_help": "Заједнички екрани приказују само прво име или име које је особа изабрала, никада пуно име.",
+  "sn_initials": "Само иницијали",
+  "sn_title": "Имена на заједничким екранима",
   "spm_again": "Није решен? Пишите поново у року од {days} дана и опет се отвара.",
   "spm_answered": "{name}: стигао је одговор на ваш захтев",
   "spm_number": "Број вашег захтева је {id}. Особа одговара до {when}.",

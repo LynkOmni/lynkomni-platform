@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -1449,6 +1449,9 @@
   "sme_report": "Докладване",
   "sme_sent": "LynkOmni ви изпрати това на {when}.",
   "sme_title": "LynkOmni ли ми изпрати това?",
+  "sn_help": "Споделените екрани показват само първото име или името, което човекът е избрал, никога цялото име.",
+  "sn_initials": "Само инициали",
+  "sn_title": "Имена на споделени екрани",
   "spm_again": "Не е решена? Пишете отново до {days} дни и тя ще се отвори пак.",
   "spm_answered": "{name} отговори на заявката ви",
   "spm_number": "Номерът на заявката ви е {id}. Човек отговаря до {when}.",

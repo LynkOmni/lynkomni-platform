@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1449,6 +1449,9 @@
   "sme_report": "Zgłoś",
   "sme_sent": "LynkOmni wysłał Ci to {when}.",
   "sme_title": "Czy to LynkOmni mi to wysłał?",
+  "sn_help": "Wspólne ekrany pokazują tylko pierwsze imię lub nazwę wybraną przez osobę, nigdy pełne imię i nazwisko.",
+  "sn_initials": "Tylko inicjały",
+  "sn_title": "Imiona na wspólnych ekranach",
   "spm_again": "Nierozwiązane? Napisz ponownie w ciągu {days} dni, a otworzy się znowu.",
   "spm_answered": "{name}: jest odpowiedź na Twoje zgłoszenie",
   "spm_number": "Numer Twojego zgłoszenia to {id}. Człowiek odpowie do {when}.",

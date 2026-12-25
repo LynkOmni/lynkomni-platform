@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1449,6 +1449,9 @@
   "sme_report": "Segnala",
   "sme_sent": "LynkOmni le ha inviato questo il {when}.",
   "sme_title": "Me l'ha inviato LynkOmni?",
+  "sn_help": "Gli schermi condivisi mostrano solo il primo nome o il nome scelto dalla persona, mai un nome intero.",
+  "sn_initials": "Solo iniziali",
+  "sn_title": "Nomi sugli schermi condivisi",
   "spm_again": "Non è risolta? Scriva di nuovo entro {days} giorni e si riapre.",
   "spm_answered": "{name} ha risposto alla sua richiesta",
   "spm_number": "Il numero della sua richiesta è {id}. Una persona risponde entro {when}.",

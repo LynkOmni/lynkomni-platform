@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1449,6 +1449,9 @@
   "sme_report": "Báo cáo",
   "sme_sent": "LynkOmni đã gửi cho bạn tin này vào {when}.",
   "sme_title": "LynkOmni có gửi cho tôi cái này không?",
+  "sn_help": "Màn hình dùng chung chỉ hiện tên gọi hoặc tên mà người đó đã chọn, không bao giờ hiện họ tên đầy đủ.",
+  "sn_initials": "Chỉ chữ cái đầu",
+  "sn_title": "Tên trên màn hình dùng chung",
   "spm_again": "Chưa giải quyết xong? Viết lại trong vòng {days} ngày và yêu cầu sẽ mở lại.",
   "spm_answered": "{name} đã trả lời yêu cầu của bạn",
   "spm_number": "Số yêu cầu của bạn là {id}. Có người trả lời trước {when}.",

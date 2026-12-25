@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Аккаунт",
   "action_add": "Добавить первый",
@@ -1449,6 +1449,9 @@
   "sme_report": "Сообщить",
   "sme_sent": "LynkOmni отправил вам это {when}.",
   "sme_title": "Это мне прислал LynkOmni?",
+  "sn_help": "На общих экранах видно только первое имя или имя, которое выбрал человек, но никогда не полное имя.",
+  "sn_initials": "Только инициалы",
+  "sn_title": "Имена на общих экранах",
   "spm_again": "Не решён? Напишите снова в течение {days} дней, и он откроется.",
   "spm_answered": "{name}: есть ответ на ваш запрос",
   "spm_number": "Номер вашего запроса: {id}. Человек ответит до {when}.",

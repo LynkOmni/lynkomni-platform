@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1449,6 +1449,9 @@
   "sme_report": "Rapportera",
   "sme_sent": "LynkOmni skickade det här till dig {when}.",
   "sme_title": "Har LynkOmni skickat det här till mig?",
+  "sn_help": "Delade skärmar visar bara förnamnet eller namnet som personen valt, aldrig ett helt namn.",
+  "sn_initials": "Bara initialer",
+  "sn_title": "Namn på delade skärmar",
   "spm_again": "Inte löst? Skriv igen inom {days} dagar så öppnas det på nytt.",
   "spm_answered": "{name} har svarat på ditt ärende",
   "spm_number": "Ditt ärendenummer är {id}. En människa svarar före {when}.",

@@ -1533,5 +1533,8 @@
  "ln_done": "You know this screen now. You can take the lesson again at any time.",
  "ln_again": "Take it again",
  "ln_finish": "Finish",
- "emk_em_guard_gate_post": "Gate post app"
+ "emk_em_guard_gate_post": "Gate post app",
+ "sn_title": "Names on shared screens",
+ "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
+ "sn_initials": "Initials only"
 }

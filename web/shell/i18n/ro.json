@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1449,6 +1449,9 @@
   "sme_report": "Raportează",
   "sme_sent": "LynkOmni v-a trimis acest mesaj pe {when}.",
   "sme_title": "Mi-a trimis LynkOmni acest mesaj?",
+  "sn_help": "Ecranele comune arată doar prenumele sau numele ales de persoană, niciodată un nume întreg.",
+  "sn_initials": "Doar inițiale",
+  "sn_title": "Nume pe ecranele comune",
   "spm_again": "Nu este rezolvată? Scrieți din nou în {days} zile și se redeschide.",
   "spm_answered": "{name} a răspuns la cererea dumneavoastră",
   "spm_number": "Numărul cererii este {id}. O persoană răspunde până la {when}.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -1449,6 +1449,9 @@
   "sme_report": "رپورٽ ڪريو",
   "sme_sent": "LynkOmni توهان کي هي {when} تي موڪليو.",
   "sme_title": "ڇا هي مون کي LynkOmni موڪليو؟",
+  "sn_help": "گڏيل اسڪرينون صرف پهريون نالو يا اهو نالو ڏيکارين ٿيون جيڪو ماڻهوءَ چونڊيو، پورو نالو ڪڏهن به نه.",
+  "sn_initials": "صرف پهريان اکر",
+  "sn_title": "گڏيل اسڪرينن تي نالا",
   "spm_again": "حل نه ٿي؟ {days} ڏينهن اندر ٻيهر لکو، اها ٻيهر کلندي.",
   "spm_answered": "{name} توهان جي درخواست جو جواب ڏنو",
   "spm_number": "توهان جي درخواست نمبر {id} آهي. هڪ ماڻهو {when} تائين جواب ڏيندو.",

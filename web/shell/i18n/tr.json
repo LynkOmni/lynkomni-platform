@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1449,6 +1449,9 @@
   "sme_report": "Bildir",
   "sme_sent": "LynkOmni bunu size {when} tarihinde gönderdi.",
   "sme_title": "Bunu bana LynkOmni mi gönderdi?",
+  "sn_help": "Ortak ekranlar yalnızca ilk adı veya kişinin seçtiği adı gösterir, tam adı asla göstermez.",
+  "sn_initials": "Yalnızca baş harfler",
+  "sn_title": "Ortak ekranlardaki adlar",
   "spm_again": "Çözülmedi mi? {days} gün içinde yeniden yazın, tekrar açılır.",
   "spm_answered": "{name} talebinizi yanıtladı",
   "spm_number": "Talep numaranız {id}. Bir kişi en geç {when} yanıt verir.",

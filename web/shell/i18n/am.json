@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1449,6 +1449,9 @@
   "sme_report": "ሪፖርት አድርግ",
   "sme_sent": "LynkOmni ይህን በ{when} ልኮልዎታል።",
   "sme_title": "ይህን የላከልኝ LynkOmni ነው?",
+  "sn_help": "የጋራ ማያ ገጾች የመጀመሪያ ስምን ወይም ሰውየው የመረጠውን ስም ብቻ ያሳያሉ፣ ሙሉ ስምን በፍጹም አያሳዩም።",
+  "sn_initials": "የመጀመሪያ ፊደላት ብቻ",
+  "sn_title": "በጋራ ማያ ገጾች ላይ ያሉ ስሞች",
   "spm_again": "አልተፈታም? በ{days} ቀናት ውስጥ እንደገና ይጻፉ፣ እንደገና ይከፈታል።",
   "spm_answered": "{name} ለጥያቄዎ መልስ ሰጥተዋል",
   "spm_number": "የጥያቄዎ ቁጥር {id} ነው። ሰው እስከ {when} ድረስ ይመልሳል።",

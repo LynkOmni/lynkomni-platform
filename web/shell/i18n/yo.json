@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1449,6 +1449,9 @@
   "sme_report": "Fi ẹjọ́ sùn",
   "sme_sent": "LynkOmni fi èyí ránṣẹ́ sí ọ ní {when}.",
   "sme_title": "Ṣé LynkOmni ló fi èyí ránṣẹ́ sí mi?",
+  "sn_help": "Àwọn ojú ẹ̀rọ àjọlò máa ń fi orúkọ àkọ́kọ́ tàbí orúkọ tí ẹni náà yàn nìkan hàn, kì í ṣe orúkọ kíkún láé.",
+  "sn_initials": "Àwọn lẹ́tà ìbẹ̀rẹ̀ nìkan",
+  "sn_title": "Àwọn orúkọ lórí àwọn ojú ẹ̀rọ àjọlò",
   "spm_again": "Kò tíì yanjú? Kọ̀wé lẹ́ẹ̀kan sí i láàárín ọjọ́ {days}, yóò sì tún ṣí.",
   "spm_answered": "{name} ti dáhùn ìbéèrè rẹ",
   "spm_number": "Nọ́mbà ìbéèrè rẹ ni {id}. Ènìyàn yóò dáhùn kí ó tó di {when}.",

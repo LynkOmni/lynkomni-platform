@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1449,6 +1449,9 @@
   "sme_report": "রিপোর্ট করুন",
   "sme_sent": "LynkOmni {when} তারিখে আপনাকে এটি পাঠিয়েছে।",
   "sme_title": "এটি কি LynkOmni আমাকে পাঠিয়েছে?",
+  "sn_help": "ভাগ করা পর্দায় শুধু প্রথম নাম বা ব্যক্তির বেছে নেওয়া নাম দেখা যায়, পুরো নাম কখনও নয়।",
+  "sn_initials": "শুধু আদ্যক্ষর",
+  "sn_title": "ভাগ করা পর্দায় নাম",
   "spm_again": "সমাধান হয়নি? {days} দিনের মধ্যে আবার লিখুন, এটি আবার খুলবে।",
   "spm_answered": "{name} আপনার অনুরোধের উত্তর দিয়েছেন",
   "spm_number": "আপনার অনুরোধ নম্বর {id}। একজন মানুষ {when}-এর মধ্যে উত্তর দেবেন।",

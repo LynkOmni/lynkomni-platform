@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "dd1d3c6783bbc03ef1a94bbbb4268d10fd5b40ae7c9f49f8422b3be19e07bb79",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1449,6 +1449,9 @@
   "sme_report": "举报",
   "sme_sent": "LynkOmni 于 {when} 发给您的。",
   "sme_title": "这是 LynkOmni 发给我的吗？",
+  "sn_help": "共用屏幕只显示名字的一部分或本人选择的名称，绝不显示全名。",
+  "sn_initials": "仅显示首字",
+  "sn_title": "共用屏幕上的姓名",
   "spm_again": "还没解决？在 {days} 天内再次留言，请求会重新打开。",
   "spm_answered": "{name} 答复了您的请求",
   "spm_number": "您的请求编号是 {id}。会有人在 {when} 之前答复您。",
