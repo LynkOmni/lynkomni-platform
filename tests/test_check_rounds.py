@@ -62,6 +62,12 @@ class Rounds(Desk):
         self.assertEqual(self.q.due(T0 + 23 * DAY), [(self.m, self.r, 7, 30)]); self.assertEqual(self.q.close(self.m, self.r, T0 + 30 * DAY), {"confirmed": 0, "please_check": 0, "waiting": 30})
         self.q.decide(self.m, "owner", "Ada", self.r, 5, "not_confirmed", "died, family brought the paper"); self.assertEqual(self.q.figures(self.m, "owner", self.r)["not_confirmed"], 1)
 
+    def test_the_owner_hears_before_the_end_and_it_closes_on_its_day(self):
+        run = lambda day: self.p.flow.tick("daily", [self.m], T0 + day * DAY)
+        told = lambda: [e for e in self.of("AlertSent") if e["kind"] == "check_confirm_round"]
+        run(10); self.assertEqual(told(), []); run(23); run(23); self.assertEqual([(e["detail"]["days"], e["detail"]["open"]) for e in told()], [(7, 30)])
+        run(30); run(31); self.assertEqual(len(told()), 2); self.assertTrue(self.q.rounds[self.r]["closed"]); self.assertEqual(len(self.of("ConfirmRoundClosed")), 1)
+
     def test_another_business_sees_nothing(self):
         with self.assertRaises(ValueError): self.q.figures("someone-else", "owner", self.r)
 

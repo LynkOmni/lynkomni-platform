@@ -137,6 +137,15 @@ def register(flow, platform):
         return {"update": p["update"], "businesses": n, "why": "you changed a detail: you choose which businesses hear that it changed, and none hears before you say so"}
     def helper(f, m, p, now): alert(f, m, "check-helper-past-permission", "check_helper", p["helper"], {"why": p["why"]}, now); return {"helper": p["helper"], "refused": p["why"], "why": "a software helper tried what it may not do: nothing happened, and its owner is told"}
 
+    def presence(f, m, p, now):
+        """A round that confirms everyone on a list: its owner hears when it nears its end, with how many are still open, and it closes on its day."""
+        R = platform.check_rounds; out = {"told": 0, "closed": 0}
+        for who, r, left, still in R.due(now):
+            if who == m and still: alert(f, m, "check-presence-confirmation", "check_confirm_round", f"{r}:{left}", {"days": left, "open": still}, now); out["told"] += 1
+        for r, x in list(R.rounds.items()):
+            if x["merchant"] == m and not x["closed"] and now >= x["closes"]: alert(f, m, "check-presence-confirmation", "check_confirm_round", f"{r}:end", {"days": 0, **R.close(m, r, now)}, now); out["closed"] += 1
+        return {**out, "why": "LynkOmni has no names, so you write to those who have not answered; nobody loses anything by itself"} if any(out.values()) else None
+
     # ---- time
     def quiet(f, m, p, now):
         x = K.tick(now, m, ("quiet",)); last = CK.REGISTER["cases"]["notice_days"]
@@ -155,7 +164,7 @@ def register(flow, platform):
     HANDLERS = {"check-paper-expiry": paper_expiry, "check-passed-next-step": passed_next, "check-failed-how-to-fix": failed_fix, "check-please-check-escalate": escalate, "check-recheck": recheck, "check-partner-down": partner_down,
                 "check-document-changed": changed, "check-ticket-used-twice": used_twice, "check-consent-withdrawn": withdrawn, "check-dispute-opened": dispute, "check-unusual-pattern": unusual, "check-partner-fee": fees, "check-plan-limit": plan_limit,
                 "check-weekly-summary": weekly, "check-inactive-close": quiet, "check-registry-change": registry, "check-update-once": update_once, "check-spending-cap": cap, "check-id-pictures-deleted": pictures, "check-not-me": not_me,
-                "check-label-scanned-too-often": label, "check-yearly-round": yearly, "check-inspection-due": inspection_due, "check-staff-leaves": staff_leaves, "check-access-review": access_review, "check-helper-past-permission": helper}
+                "check-label-scanned-too-often": label, "check-yearly-round": yearly, "check-inspection-due": inspection_due, "check-staff-leaves": staff_leaves, "check-access-review": access_review, "check-helper-past-permission": helper, "check-presence-confirmation": presence}
 
     def in_plan(aid, fn):
         """An automation of a higher plan does nothing below it."""
@@ -169,6 +178,7 @@ def register(flow, platform):
             for m in subjects:
                 if flow.is_on(m, "check-access-review"): close_rounds(m, int(now))
                 if flow.is_on(m, "check-recheck"): chase(flow, m, int(now))
+                if flow.is_on(m, "check-presence-confirmation"): presence(flow, m, {}, int(now))
         return []
     flow.on_tick.append(clock)
 

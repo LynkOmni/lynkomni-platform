@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "檢查",
   "of_page_ck_links": "關聯核查",
   "of_page_ck_owners": "企業擁有者",
+  "of_page_ck_point": "當面確認",
+  "of_page_ck_rounds": "確認名單上的所有人",
   "of_page_ck_scan": "掃描核對",
   "of_page_ck_trust": "信任頁面",
   "of_page_ck_yesno": "是或否的問題",

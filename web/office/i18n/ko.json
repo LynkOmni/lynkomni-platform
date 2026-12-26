@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "점검",
   "of_page_ck_links": "연결된 확인",
   "of_page_ck_owners": "사업체 소유자",
+  "of_page_ck_point": "직접 만나 확인",
+  "of_page_ck_rounds": "전체 명단 확인",
   "of_page_ck_scan": "스캔하고 확인",
   "of_page_ck_trust": "신뢰 페이지",
   "of_page_ck_yesno": "예 또는 아니요 질문",

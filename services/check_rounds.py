@@ -193,8 +193,13 @@ class CheckRounds:
         x, t = s._round(m, r), _now(now); c = Q.counts(x["state"]); s._signal(m, "ConfirmRoundCounted", {"round": r, "day": (t - x["opened"]) // DAY, **{k: c[k] for k in ("phone", "agent", "home", "vouched", "please_check", "waiting")}}, t); return c
 
     def due(s, now=None):
-        """Rounds with a reminder today: (merchant, round, days left, how many still open). The organisation writes to its own people; LynkOmni has no names."""
-        t = _now(now); return [(x["merchant"], r, (x["closes"] - t) // DAY, x["state"].count(S["waiting"])) for r, x in s.rounds.items() if not x["closed"] and (x["closes"] - t) // DAY in R["remind_days"]]
+        """Rounds that reached a reminder, each told once: (merchant, round, days left, how many still open). The organisation writes to its own people; LynkOmni has no names."""
+        t, out = _now(now), []
+        for r, x in s.rounds.items():
+            left = (x["closes"] - t) // DAY; hit = [d for d in R["remind_days"] if left <= d < (x["closes"] - x["opened"]) // DAY and d not in x["told"]]
+            if x["closed"] or left < 0 or not hit: continue
+            x["told"].update(hit); out.append((x["merchant"], r, left, x["state"].count(S["waiting"])))
+        return out
 
     def still_open(s, m, role, r, first=1, most=10_000):
         """The numbers that have not answered, in blocks, so the organisation can write or visit."""

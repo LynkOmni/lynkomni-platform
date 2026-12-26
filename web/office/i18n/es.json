@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "Inspecciones",
   "of_page_ck_links": "Comprobaciones conectadas",
   "of_page_ck_owners": "Dueños de la empresa",
+  "of_page_ck_point": "Confirmar en persona",
+  "of_page_ck_rounds": "Confirmar a toda una lista",
   "of_page_ck_scan": "Escanear y comprobar",
   "of_page_ck_trust": "Página de confianza",
   "of_page_ck_yesno": "Preguntas de sí o no",

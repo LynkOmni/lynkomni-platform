@@ -3602,6 +3602,13 @@
      "where": "services/check_yes.py, ts/src/yesno.ts"
     },
     {
+     "id": "whole_list",
+     "leader": "None found on its public pages",
+     "lynkomni": "A ministry or pension fund confirms everyone on its list once a year by phone, agent point, home visit or two trusted people who vouch, without LynkOmni ever getting a name; nobody loses anything by itself, the records stay in the chosen place and an inspector only reads",
+     "built": true,
+     "where": "core/checkrounds.py, services/check_rounds.py, ts/src/checkrounds.ts, ts/src/checkroundsview.ts, ts/src/checkphone.ts"
+    },
+    {
      "id": "agents",
      "leader": "Know Your Agent: checks for software helpers",
      "lynkomni": "Not yet: a helper's proof of who it acts for, its limits and its end",
@@ -3655,6 +3662,7 @@
     "CHK-14",
     "CHK-15",
     "CHK-16",
+    "CHK-18",
     "CHK-19",
     "CHK-20"
    ],

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "निरीक्षण",
   "of_page_ck_links": "जुड़ी हुई जाँचें",
   "of_page_ck_owners": "कारोबार के मालिक",
+  "of_page_ck_point": "आमने-सामने पुष्टि करें",
+  "of_page_ck_rounds": "पूरी सूची की पुष्टि करें",
   "of_page_ck_scan": "स्कैन करें और जाँचें",
   "of_page_ck_trust": "भरोसे का पेज",
   "of_page_ck_yesno": "हाँ या नहीं वाले सवाल",

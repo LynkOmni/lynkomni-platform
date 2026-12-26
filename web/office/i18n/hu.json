@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "Szemlék",
   "of_page_ck_links": "Összefüggő ellenőrzések",
   "of_page_ck_owners": "A cég tulajdonosai",
+  "of_page_ck_point": "Személyes megerősítés",
+  "of_page_ck_rounds": "Egy teljes lista megerősítése",
   "of_page_ck_scan": "Beolvasás és ellenőrzés",
   "of_page_ck_trust": "Bizalmi oldal",
   "of_page_ck_yesno": "Igen-nem kérdések",

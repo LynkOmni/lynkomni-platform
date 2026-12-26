@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "ביקורות",
   "of_page_ck_links": "בדיקות קשורות",
   "of_page_ck_owners": "בעלי העסק",
+  "of_page_ck_point": "אישור פנים אל פנים",
+  "of_page_ck_rounds": "אישור רשימה שלמה",
   "of_page_ck_scan": "סריקה ובדיקה",
   "of_page_ck_trust": "עמוד אמון",
   "of_page_ck_yesno": "שאלות כן או לא",

@@ -5386,15 +5386,15 @@
    "family": "lynkcheck",
    "min_tier": "max",
    "trigger": "schedule:yearly",
-   "action": "A yearly presence confirmation (pensions, benefits) brings reminders, the nearest agent point and a home visit task for those who cannot travel",
+   "action": "A round that confirms everyone on a pension or benefit list tells its owner 30 and 7 days before the end how many have not answered, so the office writes to them or visits those who cannot travel, and closes on its day; nobody loses anything by itself",
    "level": "inform",
    "assist": null,
    "touches": [],
-   "customer_message": true,
+   "customer_message": false,
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "implemented_by": "services/check_automations.py presence"
   },
   {
    "id": "map-names-follow",

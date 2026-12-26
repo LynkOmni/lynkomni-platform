@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "Ukaguzi",
   "of_page_ck_links": "Ukaguzi uliounganishwa",
   "of_page_ck_owners": "Wamiliki wa biashara",
+  "of_page_ck_point": "Thibitisha ana kwa ana",
+  "of_page_ck_rounds": "Thibitisha orodha nzima",
   "of_page_ck_scan": "Changanua na uangalie",
   "of_page_ck_trust": "Ukurasa wa uaminifu",
   "of_page_ck_yesno": "Maswali ya ndiyo au hapana",

@@ -11948,6 +11948,19 @@
    "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
   },
   {
+   "id": "CHK-18",
+   "title": "A ministry confirms two million people",
+   "does": "40 areas of 50,000: 60,000 with no paper through 2,400 trusted people, 1,500,000 with a phone of whom one in twenty comes in person, 400,000 at 200 agent points, 40,000 without an answer; one false trusted person sends 50 to a look; records stay in the country; an inspector only reads, for 30 days.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
    "id": "CHK-19",
    "title": "A tender with 35 sealed bids",
    "does": "36 boxes, one late bid, two openers and a lost row.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "点検",
   "of_page_ck_links": "関連する確認",
   "of_page_ck_owners": "事業の所有者",
+  "of_page_ck_point": "対面で確認",
+  "of_page_ck_rounds": "名簿の全員を確認",
   "of_page_ck_scan": "読み取りと確認",
   "of_page_ck_trust": "信頼ページ",
   "of_page_ck_yesno": "はい・いいえの質問",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "Ispezioni",
   "of_page_ck_links": "Controlli collegati",
   "of_page_ck_owners": "Proprietari dell'azienda",
+  "of_page_ck_point": "Conferma di persona",
+  "of_page_ck_rounds": "Conferma un intero elenco",
   "of_page_ck_scan": "Scansiona e controlla",
   "of_page_ck_trust": "Pagina di fiducia",
   "of_page_ck_yesno": "Domande sì o no",

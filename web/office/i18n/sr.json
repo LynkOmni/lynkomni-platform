@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "Прегледи",
   "of_page_ck_links": "Повезане провере",
   "of_page_ck_owners": "Власници фирме",
+  "of_page_ck_point": "Потврдите лично",
+  "of_page_ck_rounds": "Потврдите цео списак",
   "of_page_ck_scan": "Скенирај и провери",
   "of_page_ck_trust": "Страница поверења",
   "of_page_ck_yesno": "Питања са да или не",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "Inspections",
   "of_page_ck_links": "Connected checks",
   "of_page_ck_owners": "Business owners",
+  "of_page_ck_point": "Confirm in person",
+  "of_page_ck_rounds": "Confirm everyone on a list",
   "of_page_ck_scan": "Scan and check",
   "of_page_ck_trust": "Trust page",
   "of_page_ck_yesno": "Yes or no questions",

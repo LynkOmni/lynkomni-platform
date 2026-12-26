@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "Pemeriksaan",
   "of_page_ck_links": "Semakan berkaitan",
   "of_page_ck_owners": "Pemilik perniagaan",
+  "of_page_ck_point": "Sahkan secara bersemuka",
+  "of_page_ck_rounds": "Sahkan seluruh senarai",
   "of_page_ck_scan": "Imbas dan semak",
   "of_page_ck_trust": "Halaman kepercayaan",
   "of_page_ck_yesno": "Soalan ya atau tidak",

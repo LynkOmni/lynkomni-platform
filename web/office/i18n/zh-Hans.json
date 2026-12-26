@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f01c685cb6e30ef8c033e1eb8ade6002c6b0c51377439361e2c3b82a25b26c95",
+ "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -7351,6 +7351,8 @@
   "of_page_ck_inspect": "检查",
   "of_page_ck_links": "关联核查",
   "of_page_ck_owners": "企业所有者",
+  "of_page_ck_point": "当面确认",
+  "of_page_ck_rounds": "确认名单上的所有人",
   "of_page_ck_scan": "扫描核对",
   "of_page_ck_trust": "信任页面",
   "of_page_ck_yesno": "是或否的问题",
