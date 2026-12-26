@@ -104,6 +104,54 @@ class HealthScreens(unittest.TestCase):
         self.assertIn(soon, pg.inner_text("#screen"))
         self.assertEqual(self.errors, [])
 
+    def until(self, rows, n):
+        for _ in range(40):
+            if rows.count() == n:
+                return
+            rows.page.wait_for_timeout(100)
+        self.assertEqual(rows.count(), n)
+
+    def test_what_waits_for_you_is_each_persons_own_list_and_ends_only_with_a_note(self):
+        """The tasks of the health automations on five staff screens (ts/src/medtodo.ts)."""
+        td = shared("todo")
+        def opened(emu, who, pin=None):
+            pg = self.page(emu)
+            pg.click('#stateButtons [data-state="for_you"]')
+            if pg.locator('#screen [data-act="gate:lock"], #screen [data-act="staff:change"], #screen [data-act^="staff:pick:"]').count():
+                self.sign(pg, who, pin)
+            pg.locator("#screen .td-list > li").first.wait_for(timeout=5000)
+            self.assertIn(td["td_title"], pg.inner_text("#screen"))
+            return pg
+        pg = opened("health-clinic", "nia")
+        rows, text = pg.locator("#screen .td-list > li"), lambda: pg.inner_text("#screen")
+        self.assertEqual(rows.count(), 2)
+        self.assertIn(td["td_danger_sign"], rows.nth(0).inner_text(), "danger stands first")
+        self.assertIn("Lina", text())
+        for other in ("td_refill", "td_referral_waits", "td_expires_soon"):
+            self.assertNotIn(td[other], text(), "another role's task")
+        call = pg.locator("#screen .td-list > li", has_text=td["td_missed_visit"])
+        call.locator('[data-act^="td:done:"]').click()
+        pg.locator('#screen [data-act^="td:save:"]').click()
+        self.assertIn(al["al_need_note"], text())
+        self.assertEqual(rows.count(), 2, "nothing ends without a note")
+        pg.fill('#screen [data-field="td_note"]', "Called, comes on Friday")
+        pg.locator('#screen [data-act^="td:save:"]').click()
+        self.until(rows, 1)
+        self.assertNotIn(td["td_missed_visit"], text())
+        self.sign(pg, "cleo", "5937")
+        self.tap(pg, "view:tasks")
+        self.until(rows, 8)            # nine in the sample, one is done
+        self.sign(pg, "ama", "8642")
+        self.tap(pg, "view:tasks")
+        pg.wait_for_timeout(900)
+        self.assertEqual(rows.count(), 0, "the quiet view shows nobody")
+        for emu, who, pin, word in (("health-pharmacy", "paul", None, "td_reach_people"), ("health-ward", "nia", None, "td_going_home"), ("health-community", "ada", "1357", "td_date_passed"), ("health-cover", "kofi", "2580", "td_same_treatment")):
+            with self.subTest(emu):
+                pg = opened(emu, who, pin)
+                self.assertIn(td[word], pg.inner_text("#screen"))
+                self.assertNotIn("td_", pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
     def test_listening_needs_a_yes_and_puts_only_what_is_kept_in_the_note(self):
         """MED-26 on the screen (sample sentences, no microphone in the demo)."""
         pg = self.page("health-clinic")

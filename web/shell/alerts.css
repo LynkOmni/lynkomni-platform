@@ -21,6 +21,8 @@
 .al-tag.al-tag.al-tag.al-note { background: var(--status-neutral-bg); color: var(--status-neutral-text); border-color: var(--status-neutral-border); }
 .al-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
 .al-acts .al-act { min-block-size: 44px; white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+.td-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.td-list > li { margin: 0; }
 .al-field { margin-block-start: 10px; }
 .al-list { display: flex; flex-direction: column; gap: 10px; }
 .al-list .al-count { margin: 0; font-weight: 700; }

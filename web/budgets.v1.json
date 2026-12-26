@@ -254,14 +254,14 @@
   "health-community": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the community health worker's phone with the clinic and home-visit engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2000,
+   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the community health worker's phone with the clinic and home-visit engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. 26 December 2026: the list of what waits for you, in every language. First-screen and tap budgets are the shared ones."
   },
   "health-ward": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the ward's staff tablet with the clinic and ward engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2020,
+   "file_kb_reason": "26 December 2026: the list of what waits for you, in every language. New (MED, build section 9C), 24 December 2026: the ward's staff tablet with the clinic and ward engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "health-cover": {
    "first_tap": "[data-act=\"pin:3\"]",
@@ -272,14 +272,14 @@
   "health-pharmacy": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the pharmacy's staff tablet with the clinic and pharmacy engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2050,
+   "file_kb_reason": "26 December 2026: the list of what waits for you, in every language. New (MED, build section 9C), 24 December 2026: the pharmacy's staff tablet with the clinic and pharmacy engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "health-clinic": {
    "first_tap": "[data-act=\"pin:2\"]",
    "root": "#screen",
-   "file_kb": 2060,
-   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the clinic's staff tablet with the clinic engine and the staff PIN, with the shared device parts and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones. Raised from 1950 on 25 December 2026 for the shared phone number field with every country's numbers, which the medicine calls and the People to call page need, and from 2000 for what the tablet asks the cloud and for parting two records."
+   "file_kb": 2130,
+   "file_kb_reason": "26 December 2026: the list of what waits for you, in every language. New (MED, build section 9C), 24 December 2026: the clinic's staff tablet with the clinic engine and the staff PIN, with the shared device parts and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones. Raised from 1950 on 25 December 2026 for the shared phone number field with every country's numbers, which the medicine calls and the People to call page need, and from 2000 for what the tablet asks the cloud and for parting two records."
   },
   "health-my": {
    "first_tap": "[data-act=\"view:card\"]",

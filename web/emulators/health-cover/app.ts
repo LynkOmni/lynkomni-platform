@@ -22,12 +22,13 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
 import { HEALTH_REG } from "../../../ts/src/health.generated.js";
+import { LiveMedTodo, MedSandTasks, MedTodoView } from "../../../ts/src/medtodo.js";
 import { LiveCoverDesk } from "../../../ts/src/medcover.js";
 import type { MedAsk, MedCoverRole, MedFlag } from "../../../ts/src/medcover.js";
 import type { MedClaim } from "../../../ts/src/medlink.js";
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "todo" | "claim" | "approvals" | "members" | "pay" | "report";
+type View = "todo" | "claim" | "approvals" | "members" | "pay" | "report" | "tasks";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
 const S: PanelState & { view: View; id: string; f: Record<string, string>; told: string[]; msg: Msg; ticks: number } =
   { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "todo", id: "", f: {}, told: [], msg: null, ticks: 0 };
@@ -54,6 +55,13 @@ const hidden = (): boolean => GATE.limited;               // the quiet duress vi
 const today = (): number => Math.floor(Date.now() / 86_400_000), GRACE = 15, QUICK = 6_000;
 const NAMES: Record<string, string> = { "M-1041": "Alma", "M-1042": "Omar", "M-1043": "Lina", "M-1044": "Jean", "M-1045": "Bea", "M-1046": "Sam", "M-1047": "Noor" };
 let D: LiveCoverDesk, sent = 0;
+/** Sample tasks, as the automations of the cloud would write them. */
+let TASKS = new MedSandTasks(() => null);
+function taskSeed(): void {
+  TASKS = new MedSandTasks((by) => (TEAM.some((x) => x.id === by) ? "insurer" : null)); const s = Math.floor(Date.now() / 1000);
+  TASKS.add("approval_waits", "insurer", s - 86_400, { record: "Q-52" }); TASKS.add("same_treatment", "insurer", s - 3600); TASKS.add("network_licence", "insurer", s - 7200, { due: s + 30 * 86_400 }); TASKS.add("employer_change", "insurer", s - 1200);
+  TODO.use(new LiveMedTodo(TASKS, () => S.online));
+}
 function seed(): void {
   let back = 0; const n = today(); sent = 0; S.told = [];
   D = new LiveCoverDesk(TEAM.map((x) => ({ id: x.id, insurer: INS, role: x.role })), () => today() - back);
@@ -66,19 +74,22 @@ function seed(): void {
   claim("K-311", "M-1041", "M1", 9, 7_500, "north"); claim("K-312", "M-1043", "L1", 6, 9_000, "lake"); claim("K-313", "M-1043", "L1", 6, 9_000, "lake"); claim("K-314", "M-1042", "C1", 2, 5_000, "north"); claim("K-315", "M-1044", "X1", 1, 20_000, "lake"); claim("K-316", "M-1045", "C1", 1, 5_500, "north");
   back = 1; D.askApproval({ id: "Q-51", insurer: INS, member: "M-1041", place: "lake", code: "S1", cents: 40_000, emergency: false }); back = 0; D.askApproval({ id: "Q-52", insurer: INS, member: "M-1044", place: "lake", code: "S1", cents: 60_000, emergency: true });
   back = 4; D.ask({ id: "R-1", kind: "family", insurer: INS, member: "M-1046", plan: "std" }); back = 2; D.ask({ id: "R-2", kind: "join", insurer: INS, member: "M-1047", plan: "std" }); D.accept("mia", "R-2"); D.signed("R-2"); D.contribution(INS, "M-1047", n + 30); back = 1; D.ask({ id: "R-3", kind: "lost_card", insurer: INS, member: "M-1045" });
-  back = 0; sent = D.log.length;
+  back = 0; sent = D.log.length; taskSeed();
 }
 /** What leaves the device: a kind and a tracking number, never who with what. */
 function tell(): void { for (const l of D.log.slice(sent)) LOG.emit(l.kind, { ref: l.ref.startsWith("M-") ? "T" : l.ref }); sent = D.log.length; }
-const CV_TABS: Record<MedCoverRole, View[]> = { claims: ["todo", "approvals"], senior: ["todo", "approvals", "members", "pay", "report"], members: ["members", "report"], payments: ["pay", "report"] };
+const CV_TABS: Record<MedCoverRole, View[]> = { claims: ["todo", "tasks", "approvals"], senior: ["todo", "tasks", "approvals", "members", "pay", "report"], members: ["members", "tasks", "report"], payments: ["pay", "tasks", "report"] };
 const tabs = (): View[] => CV_TABS[role()];
 const tabOf = (v: View): View => (v === "claim" ? "todo" : v);
-const PATH: Record<View, string> = { todo: "/health/cover", claim: "/health/cover/claim", approvals: "/health/cover/approvals", members: "/health/cover/members", pay: "/health/cover/payments", report: "/health/cover/report" };
-const tabWord = (v: View): string => t(v === "todo" || v === "claim" ? "cv_claims" : v === "approvals" ? "cv_approvals" : v === "members" ? "cv_members" : v === "pay" ? "cv_pay" : "cv_report");
+const PATH: Record<View, string> = { todo: "/health/cover", claim: "/health/cover/claim", approvals: "/health/cover/approvals", members: "/health/cover/members", pay: "/health/cover/payments", report: "/health/cover/report", tasks: "/health/for-you" };
+const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : t(v === "todo" || v === "claim" ? "cv_claims" : v === "approvals" ? "cv_approvals" : v === "members" ? "cv_members" : v === "pay" ? "cv_pay" : "cv_report");
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), money = (c: number): string => C.money(c), day = (d: number): string => C.date(d * 86_400_000 + 43_200_000);
 const codeWord = (c: string): string => t(c === "C1" ? "cv_c_visit" : c === "S1" || c === "X1" ? "cv_c_scan" : c === "L1" ? "cv_c_tests" : "cv_c_medicines"), placeWord = (p: string): string => t(p === "north" ? "cv_north" : "cv_lake");
 const flagWord = (f: MedFlag): string => t(f === "likely_double" ? "cv_f_double" : f === "not_in_plan" ? "cv_f_plan" : f === "not_covered_that_day" ? "cv_f_day" : "cv_f_limit");
 const kindWord = (k: MedAsk["kind"]): string => t(k === "join" ? "cv_k_join" : k === "family" ? "cv_k_family" : k === "leave" ? "cv_k_leave" : k === "lost_card" ? "cv_k_lost" : "cv_k_died");
+
+/** What waits for whoever is signed in: the same list on every health screen (ts/src/medtodo.ts). */
+const TODO = new MedTodoView({ t, esc, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who, name: () => "", num, date: (s) => C.date(s * 1000), money: (c) => C.money(c), f: () => S.f }, new LiveMedTodo(TASKS, () => S.online));
 
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -155,7 +166,7 @@ function draw(): void {
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><strong>${esc(t("cv_insurer"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
-  else { const T = tabs(), body = { todo, claim, approvals, members, pay, report }[S.view]();
+  else { const T = tabs(), body = { todo, claim, approvals, members, pay, report, tasks: () => TODO.html() }[S.view]();
     el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("cv_insurer"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${tabOf(S.view) === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${body}<p class="sub">${esc(t("cv_sample"))}</p></div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
@@ -172,6 +183,7 @@ function go(r: { ok: boolean; why?: string }, k = "why"): boolean { if (r.ok) { 
 function act(a: string): void {
   if (GATE.act(a)) { if (!GATE.open) { fresh(); S.id = ""; S.view = "todo"; } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
+  if (TODO.act(a)) return;
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim();
   if (k === "back") { back(); return; }
   S.msg = null;
@@ -189,9 +201,9 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "claims", "claim", "to_look_at", "appeal", "before_treatment", "members", "payments", "payment_waits", "report"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "claims", "claim", "to_look_at", "appeal", "before_treatment", "members", "payments", "payment_waits", "report", "for_you"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); fresh(); S.view = "todo"; S.id = ""; draw(); return; }
-    GATE.goAfterPin(() => { seed(); fresh(); S.id = ""; S.view = k === "before_treatment" ? "approvals" : k === "members" ? "members" : k === "payments" || k === "payment_waits" ? "pay" : k === "report" ? "report" : k === "claims" ? "todo" : "claim";
+    GATE.goAfterPin(() => { seed(); fresh(); S.id = ""; S.view = k === "before_treatment" ? "approvals" : k === "members" ? "members" : k === "payments" || k === "payment_waits" ? "pay" : k === "report" ? "report" : k === "claims" ? "todo" : k === "for_you" ? "tasks" : "claim";
       if (k === "claim") S.id = "K-311"; if (k === "to_look_at") S.id = "K-312"; if (k === "appeal") S.id = "K-301"; if (k === "payment_waits") D.prepare("paul", INS, "north"); tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
@@ -202,7 +214,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
     if (S.online && S.ticks % 12 === 0) { const r = [...D.runs.values()].find((x) => x.state === "released"); if (r) { D.partner(r.id, !S.fail); tell(); const a = document.activeElement; if (!(a && $("#screen").contains(a) && a.tagName === "INPUT")) draw(); } } }, 400);   // the payment partner's answer, played here
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();

@@ -48,3 +48,9 @@ test("a likely match is a question for the desk: the same person joins two recor
   ok(M.allergy("nia", alma, "penicillin")); ok(C.same("rex", p, alma)); assert.deepEqual([C.arrivals()[0]!.p, C.arrivals()[0]!.number, M.allergies(p)], [alma, n.number, ["penicillin"]], "the same number, the record that was here first"); assert.deepEqual(C.maybe(alma), []);
   c.t++; ok(C.withName(() => [], "Alma", "1990", "v3", EN)); const q = C.arrivals().find((x) => x.p !== alma)!.p; M.put("machine", q, "maybe_same", { with: [alma] }); ok(C.other("rex", q, alma)); assert.deepEqual(C.maybe(q), []); assert.equal(why(C.same("rex", q, alma)), "unknown");
 });
+
+test("whoever came before midnight still waits after it, and a call for help goes on", () => {
+  const { c, C } = desk(); c.t = DAY0 + D - 10; const a = ok(C.withoutName(EN)).ticket, h = ok(C.help("fr")).ticket; c.t += 20;   // 23:50, then 00:10
+  assert.deepEqual(C.arrivals().map((x) => x.number).sort(), [a.number, h.number].sort()); assert.equal(C.calls().length, 1); assert.equal(C.ticket(a.number, false)!.before, 1);
+  c.t = DAY0 + D - 10 + 719; assert.equal(C.arrivals().length, 2); c.t++; assert.equal(C.arrivals().length, 0, "twelve hours after it came");
+});

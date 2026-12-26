@@ -144,8 +144,15 @@ class HealthAutomations:
         role = s._role(place, by, now)
         if role is None:
             raise PermissionError("role")
-        return [{"id": i, "kind": k, "role": r, "record": f, "due": d, "made": a, "calls": c, **s._unbox(place, b)} for i, k, r, f, d, a, c, b in
-                s.db.execute("select id, kind, role, ref, due, made, calls, box from ha_tasks where place=? and done is null order by ring is null, coalesce(due, made), made", (place,)) if r == role or role in LEAD]
+        out = [{"id": i, "kind": k, "role": r, "record": f, "due": d, "made": a, "calls": c, **s._person(place, f), **s._unbox(place, b)} for i, k, r, f, d, a, c, b in
+               s.db.execute("select id, kind, role, ref, due, made, calls, box from ha_tasks where place=? and done is null order by ring is null, coalesce(due, made), made", (place,)) if r == role or role in LEAD]
+        return [x for x in out if x.get("by") != by]           # a question about somebody is never shown to that person
+
+    def _person(s, place, ref):
+        """The person of this place behind a tracking word, for the place's own staff; the name itself stays on their devices."""
+        r = s.db.execute("select k from ha_refs where ref=?", (ref,)).fetchone()
+        p = r[0].split("|", 1)[1] if r and r[0].startswith(f"{place}|") else ""
+        return {"p": p} if p and "|" not in p else {}
 
     def finish(s, place, by, task, note, now):
         if not str(note or "").strip():
@@ -153,7 +160,9 @@ class HealthAutomations:
         x = next((t for t in s.tasks(place, by, now) if t["id"] == task), None)
         if x is None:
             raise KeyError("unknown")
-        s.db.execute("update ha_tasks set done=?, next=null, box=? where id=?", (by, s._box(place, {**{k: v for k, v in x.items() if k not in ("id", "kind", "role", "record", "due", "made", "calls")}, "note": str(note).strip()}), task))
+        if x["kind"] == "critical_result":
+            raise PermissionError("answer")                    # only a clinician's answer in the record ends these calls
+        s.db.execute("update ha_tasks set done=?, next=null, box=? where id=?", (by, s._box(place, {**{k: v for k, v in x.items() if k not in ("id", "kind", "role", "record", "due", "made", "calls", "p")}, "note": str(note).strip()}), task))
         s.p.cloud.signal(s._merchant(place), "HealthTaskDone", {"task": task, "kind": x["kind"]}, now=now)
         s.db.commit()
 
@@ -252,7 +261,7 @@ class HealthAutomations:
             calls += 1
             if calls > T["critical_up_after"] and role != "clinical_lead":
                 role = "clinical_lead"
-            s.db.execute("update ha_tasks set calls=?, next=?, role=? where id=?", (calls, now + ring, role, i))
+            s.db.execute("update ha_tasks set calls=?, next=? where id=?", (calls, now + ring, i))   # the first role keeps it on their list too
             aid = "health-critical-result" if kind == "critical_result" else "health-fridge-alarm"
             s._signal(s._merchant(place), "HealthTask", {"task": i, "kind": kind, "role": role, "record": ref, "due": None, "calls": calls}, aid, now)
 
