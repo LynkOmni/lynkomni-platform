@@ -2,10 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CW_PAGES } from "../src/cwview.js";
-import { CwOwn } from "../src/cwown.js";
+import { CwFirst } from "../src/cwfirst.js";
 import { LiveInbox } from "../src/inboxlive.js";
 
-const make = () => { const I = new LiveInbox(), v = new CwOwn({ currency: () => "USD", t: (k, x) => (x ? `${k} ${JSON.stringify(x)}` : k), icon: () => "", money: (m) => (m / 100).toFixed(2), today: "2026-12-14", lang: () => "en", inbox: () => I, now: () => Date.parse("2026-12-14T09:00:00Z") / 60_000, business: () => "Kivu Fresh Market" }); return { I, v, put: (k: string, x: string) => v.input(`of:cw:f:${k}`, x), tap: (a: string) => { assert.ok(v.act(`of:cw:${a}`), a); return v.note; } }; };
+const make = () => { const I = new LiveInbox(), v = new CwFirst({ currency: () => "USD", t: (k, x) => (x ? `${k} ${JSON.stringify(x)}` : k), icon: () => "", money: (m) => (m / 100).toFixed(2), today: "2026-12-14", lang: () => "en", inbox: () => I, now: () => Date.parse("2026-12-14T09:00:00Z") / 60_000, business: () => "Kivu Fresh Market" }); return { I, v, put: (k: string, x: string) => v.input(`of:cw:f:${k}`, x), tap: (a: string) => { assert.ok(v.act(`of:cw:${a}`), a); return v.note; } }; };
 
 test("a code is made, a guest writes, and the message is in the team inbox", () => {
   const { I, v, put, tap } = make(); assert.equal(tap("addlink")!.ok, false); put("name", "Front <b>door</b>"); assert.ok(tap("addlink")!.ok); const h = v.draw("cht_reach"); assert.ok(h.includes("<svg class=\"qr-code\"") && h.includes("Front &lt;b&gt;door") && !h.includes("<b>door")); assert.ok(tap(`guest:${v.reach.links[0]!.id}`)!.ok); assert.equal(I.messages.length, 1); assert.equal(v.use.used, 1);

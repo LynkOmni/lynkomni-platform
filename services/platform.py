@@ -164,6 +164,7 @@ class Platform(_Base):
         s.flow.is_test = s.shared.is_test_copy               # a test copy never sends a customer a message
         from services.message_desk import MessageDesk
         s.message_desk = MessageDesk(s, s.notifier)            # broadcast, replies, email-in, wording, test mode (CONNECT UPDATE 71.7)
+        s.message_desk.places["sd"] = ("side_thread", s.chat_world._side_reply)   # a supplier's answer by email lands in its own side chat (CHAT)
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)
         from services.tracking import PlatformTracking
         s.tracking = PlatformTracking(s)                      # one tracking engine for every service (catalog/tracking.v1.json)
@@ -171,10 +172,14 @@ class Platform(_Base):
         s.track_links = TrackLinks(s)                         # private tracking links and requests from the tracker (catalog/track-links.v1.json)
         from services.person_chats import PersonChats
         s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
+        from services.people_chats import PeopleChats
+        s.people_chats = PeopleChats(s)                       # LynkChat for people: carries sealed messages it cannot read (catalog/people-chats.v1.json)
         s.flow.on_tick.append(lambda kind, subjects, now: s.account.elsewhere.tell(now) and [] if kind == "minutely" else [])      # apps signed in to with LynkOmni hear of a sign-out
         from services.contact_centre import ContactCentre, register as register_contact_11
         s.contact = ContactCentre(s)                          # LynkChat's contact centre: queues, people, reply times (build section 11)
         register_contact_11(s.flow, s)
+        from services.chat_automations import register as register_chat
+        register_chat(s.flow, s)                              # LynkChat's assistant, news draft and rating (CHAT; platform.chat_auto)
         from services.studio import OwnApps
         from services.outside_goods import OutsideGoods
         s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)

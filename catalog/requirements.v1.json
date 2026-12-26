@@ -14248,6 +14248,266 @@
    "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
+   "id": "PPL-01",
+   "title": "A bad line all day",
+   "does": "10,000 messages between two people arrive mixed up, some of them twice",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "None is lost, doubled or out of place",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-02",
+   "title": "The stolen post office",
+   "does": "Everything LynkOmni holds for two people is stolen",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Not one word can be read, and nothing is left once it arrived",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts and tests/test_johnny_ppl.py; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-03",
+   "title": "A stolen key",
+   "does": "One phone's keys are copied",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The past stays shut, and after one full round the thief reads nothing new",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/peoplecrypto.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-04",
+   "title": "The server cheats",
+   "does": "The server adds a person to a group and a device to a person",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Both fail and nothing goes to them",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-05",
+   "title": "The village group",
+   "does": "A full group with people coming and going all day",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each reads exactly their own time, and all have one member list",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-06",
+   "title": "Two admins at once",
+   "does": "Two admins remove and invite the same people at the same second",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Everyone ends with one list, never without an admin",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-07",
+   "title": "Five devices, one lost",
+   "does": "A person with five devices closes the lost one from another",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The lost one learns nothing more and the chats go on",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-08",
+   "title": "A thousand strangers",
+   "does": "1,000 strangers write to one person",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Only requests, one short message each, and none is told anything",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts and tests/test_johnny_ppl.py; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-09",
+   "title": "The mass sender",
+   "does": "One sender tries 5,000 new people",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "20 a day get through as requests, the rest are refused",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts and tests/test_johnny_ppl.py; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-10",
+   "title": "Six ways to a child",
+   "does": "An adult tries six ways to reach a child",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "None works, and nothing tells him why",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts and tests/test_johnny_ppl.py; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-11",
+   "title": "A child's group",
+   "does": "Somebody no parent approved is invited to a child's group",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "He never comes in, reads or writes there",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts and tests/test_johnny_ppl.py; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-12",
+   "title": "A cruel message",
+   "does": "One of two messages is reported",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The desk gets those words only and the other side learns nothing",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-13",
+   "title": "Two days without internet",
+   "does": "300 messages are written on three devices of one person",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "All arrive once, in each device's order",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-14",
+   "title": "Gone after a day",
+   "does": "Messages disappear, with one phone switched off",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Gone to the minute on every phone, and the sleeping one shows nothing old",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-15",
+   "title": "Minute 59 and minute 61",
+   "does": "A message is taken back while the other phone is offline",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "At 59 it goes, at 61 it stays, and the other side sees that one was taken back",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-16",
+   "title": "Twelve friends and one bill",
+   "does": "A bill in a currency without cents; two pay late and one leaves",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The sum fits exactly on every phone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/peopletogether.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-17",
+   "title": "The family trip",
+   "does": "Eight book a trip in the group and one says no at the last minute",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Everybody sees it, and what the booking costs is split exactly",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/peopletogether.test.ts; joined with LynkBooking: ts/test/johnny_ppl_joined.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-18",
+   "title": "Paid twice?",
+   "does": "The payer presses twice and the payment partner answers twice",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "One payment, and only on the partner's yes",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/peopletogether.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-19",
+   "title": "A new phone with nothing saved",
+   "does": "A person's only phone is gone",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "What comes back and what cannot is said honestly, and an unknown phone is not simply believed",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ppl.test.ts; project doc claude/lynkomni-chat-people.md"
+  },
+  {
+   "id": "PPL-20",
+   "title": "The police ask",
+   "does": "A lawful request for a person's chats",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "LynkOmni can show only what it has: numbers, never a word",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ppl.py; project doc claude/lynkomni-chat-people.md"
+  },
+  {
    "id": "CTV-01",
    "title": "A small shop sets up four cameras for free, never where nobody should be filmed",
    "does": "A small shop sets up four cameras for free, never where nobody should be filmed",

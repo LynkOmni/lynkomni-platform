@@ -9,6 +9,8 @@ import { CC_METRICS, IN_ASSISTANT, LiveInbox } from "./inboxlive.js";
 import { CaPart } from "./caview.js";
 import { CHAT } from "./chat.generated.js";
 import { detailsHtml, messageHtml } from "./chatview.js";
+import { crLang, crRead } from "./chatread.js";
+import type { CrDoor } from "./chatread.js";
 import type { ChatLook, ChatMsg, ThreadView } from "./chatview.js";
 import type { CcPriority, CcState, CcTarget, Conversation, InChannel, InMessage } from "./inboxlive.js";
 import { SERVICE } from "./service.generated.js";
@@ -17,7 +19,7 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface CcCtx { t: Tf; icon: (id: string) => string; today: string; chip?: ChatLook["chip"]; /** the business's name beside its people's names */ business?: () => string }
+export interface CcCtx { t: Tf; icon: (id: string) => string; today: string; chip?: ChatLook["chip"]; /** the business's name beside its people's names */ business?: () => string; /** the reader's language, and whether this device is online */ lang?: () => string; online?: () => boolean; /** LynkOmni's own translation engine (services/chat_world.py read_in) */ read?: CrDoor }
 export const CC_PAGES = ["cht_board", "cht_inbox", "cht_assistant", "cht_people", "cht_queues", "cht_levels"] as const;
 const CCV = SERVICE.contact_centre;
 const ccEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -31,6 +33,11 @@ const CC_SEATS: readonly { id: string; role: "agent" | "lead" | "observer"; name
   { id: "max", role: "lead", name: "wk_sample_staff_3", groups: ["fr"], langs: ["fr", "en"] }, { id: "kim", role: "observer", name: "wk_sample_staff_4", groups: ["en"], langs: ["en"] },
 ];
 const CC_GROUPS = ["en", "fr"] as const;
+/** The sample's translations, written by hand; in the real app LynkOmni's own engine answers (services/chat_world.py read_in). */
+const CC_READS: Readonly<Record<string, string>> = {
+  "fr>en>Je ne trouve pas mon reçu (exemple).": "I cannot find my receipt (sample).", "sw>en>Habari, nahitaji msaada na ankara yangu (mfano).": "Hello, I need help with my invoice (sample).", "fr>en>Quelles sont vos heures d'ouverture ? (exemple)": "What are your opening hours? (sample)",
+  "en>fr>Our invoice shows the wrong number of seats (sample).": "Notre facture indique un mauvais nombre de places (exemple).", "en>fr>The export to a spreadsheet stopped working (sample).": "L'export vers un tableur ne marche plus (exemple).", "en>fr>Can I change my delivery day? (sample)": "Puis-je changer mon jour de livraison ? (exemple)", "en>fr>We cannot sign in at all (sample).": "Nous ne pouvons plus nous connecter (exemple).",
+};
 /** Reasons said in their own words; every other refusal says it cannot be done now. */
 /** Reasons LynkCRM's service pages already say in the same words. */
 const SD_SAME = new Set(["empty", "placeholder", "someone_else", "role"]);
@@ -53,7 +60,7 @@ export class CcView {
     }
     return this.E;
   }
-  private ca: CaPart | null = null; private more = "";
+  private ca: CaPart | null = null; private more = ""; private originals = new Set<string>();
   /** The assistant that answers first (ts/src/caview.ts), on this same inbox. */
   get assistant(): CaPart {
     void this.X;
@@ -63,7 +70,8 @@ export class CcView {
   reset(): void { this.note = null; this.held = false; }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
-  private who2(id: string | null): string { if (id === IN_ASSISTANT) return this.t("ca_name"); const s = CC_SEATS.find((p) => p.id === id); return s ? this.t(s.name) : id ?? ""; }
+  /** A team member's name, the assistant's included. */
+  who2(id: string | null): string { if (id === IN_ASSISTANT) return this.t("ca_name"); const s = CC_SEATS.find((p) => p.id === id); return s ? this.t(s.name) : id ?? ""; }
   private orgName(org: string): string { return CC_ORGS.find(([k]) => k === org)?.[1] ?? org; }
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
@@ -163,14 +171,18 @@ export class CcView {
     g.rows = keep; if (!keep.length) g.reset(2); this.srWhy = why;
     this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
+  private get reads(): CrDoor | undefined { return this.c.read ?? (this.sampleOn ? (text, from, to) => CC_READS[`${from}>${to}>${text}`] : undefined); }
   private look(): ChatLook { return { t: this.t, icon: (id) => this.c.icon(id), chip: this.c.chip ?? (() => ""), clock: (at) => ccHhmm(at) }; }
   private threadView(id: string, msgs: ChatMsg[]): ThreadView { return { id, kind: "customer_business", title: this.t("cc_console"), side: "internal", msgs, online: true, teamView: true, reader: "business", draft: "", draftHint: "", act: CC_CH }; }
   /** One message for the shared chat part (CHAT IDENTITY 119): the reader's own on their side, a colleague as 'Name · Business', the business's own assistant marked as not a person. */
   private chatMsg(m: InMessage): ChatMsg {
     const X = this.X, business = this.c.business?.() || CC_BUSINESS, helper = m.author === IN_ASSISTANT, mine = !m.fromCustomer && m.author === this.who;
+    const lang = this.c.lang?.() ?? "en", from = X.conv(m.conv)?.lang ?? lang, got = m.fromCustomer ? crRead(m.text, from, lang, this.reads, { original: this.originals.has(m.id), online: this.c.online?.() ?? true }) : null, name = crLang(from, lang);
+    const sure = got?.state === "translated" || got?.state === "original";
+    const read = !got || got.state === "own" ? "" : sure ? `<span class="cc-read"><span class="ch-note">${ccEsc(`${got.state === "original" ? "" : `${this.t("cw_translation")} · `}${name}`)}</span><button class="secondary" data-act="of:cc:orig:${ccEsc(m.id)}">${ccEsc(this.t(got.state === "original" ? "cw_translation" : "show_original"))}</button></span>` : `<span class="ch-note">${ccEsc(this.t(got.state === "failed" ? "could_not_translate" : "will_translate_online"))}</span>`;
     const note = m.fromCustomer ? `${this.t("sd_from_customer")} · ${m.answeredBy ? this.t("cc_answered_by", { name: this.who2(X.messages.find((x) => x.id === m.answeredBy)?.author ?? "") }) : this.t("cc_not_answered")}` : m.kind === "note" ? this.t("sd_note_only_team") : "";
-    return { id: m.id, author: m.fromCustomer ? "customer" : helper ? "assistant" : "business", out: mine, text: m.text, at: m.at, state: "accepted", times: { sent: m.at },
-      ...(m.fromCustomer ? {} : { from: { name: this.who2(m.author), business, ownAssistant: helper } }), ...(note ? { noteHtml: `<span class="ch-note">${ccEsc(note)}</span>` } : {}) };
+    return { id: m.id, author: m.fromCustomer ? "customer" : helper ? "assistant" : "business", out: mine, text: got?.text ?? m.text, at: m.at, state: "accepted", times: { sent: m.at },
+      ...(m.fromCustomer ? {} : { from: { name: this.who2(m.author), business, ownAssistant: helper } }), ...(note || read ? { noteHtml: `${read}${note ? `<span class="ch-note">${ccEsc(note)}</span>` : ""}` } : {}) };
   }
   private console(id: string): string {
     const X = this.X, c = X.conv(id); if (!c) return "";
@@ -251,6 +263,7 @@ export class CcView {
     else if (k === "tick") { this.now += Number(v); this.assistant.A.tick(this.now); const r = X.tick(this.now); this.note = { ok: true, text: this.t("cc_ok_tick", { away: r.away, routed: r.routed }) }; }
     else if (k === "route") this.note = { ok: true, text: this.t("cc_ok_routed", { n: X.route(this.now) }) };
     else if (k === "ch") this.more = v === "details" ? parts.slice(4).join(":") : "";
+    else if (k === "orig") { const id = parts.slice(3).join(":"); if (!this.originals.delete(id)) this.originals.add(id); }
     else if (k === "open") { this.more = ""; this.open = v; this.held = false; }
     else if (k === "close") this.open = "";
     else if (k === "accept") this.said(X.accept(this.open, this.who, this.now), "cc_ok_accepted");

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "90e9da379b21d15271af35a9f9787f28796479602f5af0375fa94b0de261ad41",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -89,6 +89,7 @@
   "em_vote_rules_changed": "אַ כּלל פֿון דער אָפּשטימונג האָט זיך געענדערט",
   "em_word": "אײַער סוד־וואָרט: {word}",
   "em_booking_place_gone": "ביטע קלײַבט אויס אַן אַנדער אָרט",
-  "em_layout_deletes_soon": "אַן אָפּגעהיטער אויסשטעל וועט באַלד אויסגעמעקט ווערן"
+  "em_layout_deletes_soon": "אַן אָפּגעהיטער אויסשטעל וועט באַלד אויסגעמעקט ווערן",
+  "em_side_question": "א פֿראַגע צו אײַך: ענטפֿערט פשוט אויף דעם אימעיל"
  }
 }

@@ -11,7 +11,7 @@ const make = (at = "/") => { const S = { at }; const T = new ScreenTrail<{ at: s
 
 test("the arrow names the place Back really goes to, asked before or after the draw", async () => {
   const { S, T, go } = make(); assert.equal(wayBackTo(T), null); assert.equal(wayBackHtml(look, null), "");
-  assert.equal(go("/orders"), "/"); assert.equal(go("/orders/a"), "/orders"); assert.match(wayBackHtml(look, wayBackTo(T)), /aria-label="key_back: Orders &amp; bookings"/);
+  assert.equal(go("/orders"), "/"); assert.equal(go("/orders/a"), "/orders"); assert.match(wayBackHtml(look, wayBackTo(T)), /aria-label="ln_back: Orders &amp; bookings"/);
   T.back(); await tick(); assert.equal(S.at, "/orders"); assert.equal(wayBackTo(T), "/");
   go("/pay"); go("/pay/way"); assert.equal(go("/wallet"), "/orders"); T.back(); await tick(); assert.equal(S.at, "/orders");   // a finished payment is never behind
   assert.equal(wayBackHtml(look, "/unknown"), "");
