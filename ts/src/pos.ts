@@ -28,7 +28,7 @@ export function lineTotal(qtyMilli: number, unitPrice: number, discount: number)
 }
 
 export class Cart {
-  private items: CartLine[] = [];
+  protected items: CartLine[] = [];
   add(product: Product, qtyMilli = 1000): void {
     const hit = this.items.find((l) => l.product.id === product.id);
     if (hit) hit.qtyMilli += qtyMilli; else this.items.push({ product, qtyMilli, discount: 0 });
@@ -46,7 +46,7 @@ export class Cart {
 }
 
 /** The SaleRecorded payload, exactly as the contract wants it. */
-export function salePayload(cart: Cart, saleId: string, receiptNo: string, currency: string): SalePayload {
+export function salePayload(cart: Pick<Cart, "lines">, saleId: string, receiptNo: string, currency: string): SalePayload {
   if (cart.lines().length === 0) throw new PosError("empty_cart");
   if (!/^[A-Z0-9]{2,8}-[0-9]{1,10}$/.test(receiptNo)) throw new PosError("bad_receipt_number");
   const lines = cart.lines().map((l, i) => ({ line_no: i + 1, product_id: l.product.id, product_name: l.product.name, quantity_milli: l.qtyMilli,

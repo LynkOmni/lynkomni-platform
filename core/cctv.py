@@ -107,3 +107,27 @@ def score(problems, cameras):
         return 100
     cost = REG["health"]["cost"]
     return max(0, 100 - -(-sum(cost[p] for p in problems) // cameras))
+
+
+def live_plan(line_kbps, tiles):
+    """How each open camera is shown on this line. tiles: [{"full", "small", "rank"}] in kilobits a second, rank 0 an alarm, 1 chosen, 2 the
+    others. Returns [("full" | "small" | "still" | "off", seconds between stills or None)] in the same order."""
+    L = REG["live"]
+    if not _whole(line_kbps) or any(not _whole(t["full"], t["small"], t["rank"]) or t["small"] > t["full"] for t in tiles):
+        raise ValueError("not_whole")
+    room, least = line_kbps * L["share_bp"] // 10_000, -(-L["still_kbit"] // L["still_max_s"])
+    order, out = sorted(range(len(tiles)), key=lambda i: tiles[i]["rank"]), ["still"] * len(tiles)
+    if room < least * len(tiles):                        # not even stills for everybody: the first ones, the rest say they are off
+        fit = room // least
+        return [("still", L["still_max_s"]) if i in order[:fit] else ("off", None) for i in range(len(tiles))]
+    room -= least * len(tiles)
+    for i in order:
+        if tiles[i]["small"] - least <= room:
+            out[i], room = "small", room - (tiles[i]["small"] - least)
+    for i in order:
+        t = tiles[i]
+        if t["rank"] < 2 and out[i] == "small" and t["full"] - t["small"] <= room:
+            out[i], room = "full", room - (t["full"] - t["small"])
+    n = out.count("still")
+    every = min(L["still_max_s"], max(L["still_min_s"], -(-L["still_kbit"] * n // (room + least * n)))) if n else None
+    return [(k, every if k == "still" else None) for k in out]

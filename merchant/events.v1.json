@@ -1449,6 +1449,13 @@
     "pre_order"
    ],
    "note": "An order waiting for goods took a step: waiting, arrived, collected or cancelled. Never who waits."
+  },
+  "BusinessDetailsChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "fields"
+   ],
+   "note": "Something the public may see changed (hours, address, phone, name or website): only which fields, never what they say."
   }
  }
 }

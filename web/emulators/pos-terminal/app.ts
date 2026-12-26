@@ -8,6 +8,10 @@ import { hintFor } from "../../../ts/src/hints.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { LiveTill } from "../../../ts/src/tilllive.js";
+import { TillCart, tcShop } from "../../../ts/src/tillcart.js";
+import type { TcItem } from "../../../ts/src/tillcart.js";
+import { TillPart } from "../../../ts/src/tillpart.js";
 import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, quickCash, receiptLines, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { HANDHELD_TILES } from "../../../ts/src/business.js";
@@ -67,7 +71,7 @@ type Step = "number" | "amount" | "confirm";
 interface Req { id: string; service: string; amount: number; fee: number; commission: number; state: AgentState; ref: string }
 type Lang = string;   // a language code from design/fonts/scripts.v1.json, or one of TEST_LANGS
 interface Ev { n: number; type: string; origin: "device" | "server"; payload: unknown; sync: UserState; at: number }
-interface Sale { sale: SalePayload; payments: PaymentPayload[]; tendered?: number; at: number; voided: boolean; receiptId: string }
+interface Sale { till?: string; sale: SalePayload; payments: PaymentPayload[]; tendered?: number; at: number; voided: boolean; receiptId: string }
 
 /** Screen words: English source in strings.en.json, every other language from the machine-translated language packs in
  *  i18n/<lang>.json (tools/translation/build_packs.py), all embedded by web/build.mjs so every language works offline. */
@@ -76,12 +80,12 @@ const EN: Record<string, string> = PACKS.en?.texts ?? {};
 
 /** An unbiased index below n (rejection sampling: bytes that would favour the low indexes are thrown away). */
 const pickIndex = (n: number): number => randomBelow(n);
-const CATALOG: Product[] = [
+const CATALOG: TcItem[] = [
   ["Rice 1 kg", 1500, "food", "6000000000011"], ["Sugar 1 kg", 1400, "food", "6000000000028"], ["Beans 1 kg", 1200, "food", "6000000000035"],
   ["Cooking oil 1 L", 3200, "food", "6000000000042"], ["Bread", 1000, "food", "6000000000059"], ["Eggs, tray of 30", 4500, "food", "6000000000066"],
   ["Milk 500 ml", 600, "drinks", "6000000000073"], ["Water 1.5 L", 700, "drinks", "6000000000080"], ["Soda 300 ml", 500, "drinks", "6000000000097"],
-  ["Tea leaves 100 g", 900, "drinks", "6000000000103"], ["Soap bar", 500, "home", "6000000000110"], ["Matches, pack", 300, "home", "6000000000127"],
-].map(([name, price, category, barcode]) => ({ id: newId(), name: String(name), price: Number(price), category: String(category), barcode: String(barcode) }));
+  ["Wine", 8000, "drinks", "6000000000134"], ["Tea leaves 100 g", 900, "drinks", "6000000000103"], ["Soap bar", 500, "home", "6000000000110"], ["Matches, pack", 300, "home", "6000000000127"],
+].map(([name, price, category, barcode]) => ({ id: newId(), name: String(name), price: Number(price), category: String(category), barcode: String(barcode), ...(name === "Wine" ? { age: 18 } : {}) }));
 const NOTES = [500, 1000, 2000, 5000, 10000];
 const SHOP = "Sample shop";
 const DEVICE = "PT";
@@ -105,7 +109,7 @@ const receiptAd = (): { label: string; text: string } | null =>
   mayShow("receipt_footer", { screen: "receipt", country_on: AD.on, hosting: AD.host }) ? { label: `${t("ad_sponsored")} · ${t("ad_sample")}`, text: SAMPLE_AD().text } : null;
 const S = {
   screen: "lock" as Screen, lang: "en" as Lang, theme: "light" as "light" | "dark", online: true, realUser: false, country: "", outcome: "confirm" as "confirm" | "fail",
-  input: "", note: "", category: "all", cart: new Cart(), current: null as Sale | null, method: "cash" as PaymentMethod, sales: [] as Sale[],
+  input: "", note: "", category: "all", cart: new Cart(), counted: false, cashBack: 0, current: null as Sale | null, method: "cash" as PaymentMethod, sales: [] as Sale[],
   events: [] as Ev[], receiptNo: 0, selected: -1, timer: 0, leds: 0, flash: "",
   tileGroup: "" as string, service: "bills", step: "number" as Step, number: "", amount: 0, req: null as Req | null, lowLiteracy: false, partnerFloat: 300_000, usedToday: 0,
   credit: [{ name: "Aline", owes: 4500 }, { name: "Eric", owes: 12000 }, { name: "Grace", owes: 0 }],
@@ -134,6 +138,20 @@ const clock = (ms: number, withDate = false): string => new Intl.DateTimeFormat(
 const reduced = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const methodOk = (m: PaymentMethod): boolean => m === "cash" || !S.realUser || (pack().ready[m]?.ok ?? false);
 
+/** One till, one basket (ts/src/tillcart.ts), with the sample shop's offer and its code. The shop sets both in Tills and prices. */
+const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "Bread")!.id;
+const TILL = new LiveTill(tcShop({ items: CATALOG, people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), DEVICE, nowSec);
+const CART = new TillCart(TILL, () => CATALOG, () => S.who); S.cart = CART;
+const PART: TillPart = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: STAFF, who: () => S.who, now: nowSec, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, keys: true, letters: () => DM.touch(), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }), gaveBack });
+/** Goods given back at what they really cost (ReturnRecorded); a damaged piece never goes on the shelf again. */
+function gaveBack(tillSale: string, sku: string, qty: number, amount: number, why: string): void {
+  const s = S.sales.find((x) => x.till === tillSale), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return;
+  emit("ReturnRecorded", { return_id: newId(), sale_id: s.sale.sale_id, lines: [{ line_no: l.line_no, product_id: sku, quantity_milli: qty, restock: why !== "damaged", refund_amount: amount }], refund_total: amount, reason_code: why === "damaged" ? "defective" : why === "wrong_item" ? "wrong_item" : "price_error", currency: pack().currency });
+  if (s.payments.some((p) => p.method === "cash")) S.cashBack += amount;
+}
+/** What the drawer should hold: the cash of the sales, less the cash given back. */
+const cashDue = (): number => S.sales.filter((x) => !x.voided).flatMap((x) => x.payments).filter((p) => p.status === "cash_received").reduce((a, p) => a + p.amount, 0) - S.cashBack;
+
 // ---- event log and the simulated cloud --------------------------------------------------------------------------
 function emit(type: string, payload: unknown, origin: "device" | "server" = "device"): void {
   S.events.unshift({ n: S.events.length + 1, type, origin, payload, sync: origin === "server" ? "accepted" : "queued", at: Date.now() });
@@ -159,9 +177,9 @@ function askProvider(s: Sale, p: PaymentPayload): void {   // the sandbox provid
     if (!S.online) { pendingTimers.delete(p.payment_id); return; }
     const to: PaymentStatus = S.outcome === "confirm" ? "confirmed" : "failed";
     emit("PaymentStatusChanged", { payment_id: p.payment_id, from_status: p.status, to_status: to, source: "provider_callback", provider_reference: `SBX-${p.payment_id.slice(-8).toUpperCase()}` }, "server");
-    p.status = to; pendingTimers.delete(p.payment_id);
+    p.status = to; CART.answered(p.payment_id, to === "confirmed"); pendingTimers.delete(p.payment_id);
     if (S.current === s && S.screen === "waiting") {
-      if (to === "confirmed") finish(); else { S.screen = "waiting"; draw(); }
+      if (to === "confirmed" && CART.due() <= 0) finish(); else if (to === "confirmed") { S.screen = "pay"; draw(); } else { S.screen = "waiting"; draw(); }
     } else draw();
   }, p.method === "card" ? 1800 : 3200);
 }
@@ -173,15 +191,17 @@ function recordSale(): Sale {
   const sale = salePayload(S.cart, newId(), `${DEVICE}-${S.receiptNo}`, pack().currency);
   emit("SaleRecorded", sale);
   emit("ReceiptIssued", { receipt_id: newId(), sale_id: sale.sale_id, receipt_number_local: sale.receipt_number_local, copy_number: 1, validity: "provisional" });
-  const s: Sale = { sale, payments: [], at: Date.now(), voided: false, receiptId: publicId("RCP") };   // the public receipt id (LORCP-) the verify QR opens
+  const s: Sale = { sale, payments: [], at: Date.now(), till: CART.id, voided: false, receiptId: publicId("RCP") };   // the public receipt id (LORCP-) the verify QR opens
   S.sales.unshift(s); S.current = s;
   return s;
 }
 function pay(method: PaymentMethod, tendered?: number): void {
+  const amount = PART.takes(), id = newId(), whole = amount === S.cart.total(); if (!amount) { S.screen = "pay"; draw(); return; }
+  if (!CART.took({ payment_id: id, method, amount }, method === "cash" ? Math.max(amount, tendered ?? amount) : undefined)) { setNote(PART.refused(), t("fd_check_retry")); draw(); return; } PART.took();
   const s = recordSale();
-  const p = paymentPayload(newId(), s.sale.sale_id, method, s.sale.total);
+  const p = paymentPayload(id, s.sale.sale_id, method, amount);
   s.payments.push(p); emit("PaymentRecorded", p);
-  if (method === "cash") { s.tendered = tendered; finish(); return; }
+  if (method === "cash") { if (whole) s.tendered = tendered; if (CART.due() > 0) { S.input = ""; S.screen = "pay"; draw(); return; } finish(); return; }
   S.screen = "waiting"; draw();
 }
 function finish(): void {
@@ -194,7 +214,7 @@ function setNote(text: string, how: string): void { S.note = text; NOTE_HOW = ho
 const POS_HOW: Record<string, string> = { invalid_amount: "fd_check_retry", empty_cart: "fd_add_item", bad_receipt_number: "fd_check_retry", not_enough_cash: "fd_enter_cash" };
 const noteBox = (): string => S.note && S.note !== "void" ? noticeHtml(t, { level: "error", text: S.note, how: NOTE_HOW || t("fd_check_retry") }) : `<p class="note" aria-live="polite"></p>`;
 const pinBox = (): string => S.pinNote ? noticeHtml(t, PIN_HARD ? { level: "error", text: S.pinNote, how: t("fd_ask_manager") } : { level: "warning", text: S.pinNote, how: t("fd_type_again") }) : "";
-function newSale(): void { S.cart.clear(); S.current = null; S.input = ""; S.note = ""; S.sent = ""; S.sendTo = ""; S.screen = "sell"; draw(); }
+function newSale(): void { S.cart.clear(); PART.shut(); S.current = null; S.input = ""; S.note = ""; S.sent = ""; S.sendTo = ""; S.screen = "sell"; draw(); }
 function activePayment(): PaymentPayload | undefined { return S.current?.payments[S.current.payments.length - 1]; }
 
 // ---- the printer --------------------------------------------------------------------------------------------------
@@ -238,6 +258,7 @@ function tear(): void { const w = $("#paperWrap"); w.classList.add("torn"); wind
 
 // ---- input: touch screen, physical keypad and keyboard -------------------------------------------------------------
 function digit(d: string): void {
+  if (PART.key(d, S.screen === "pay")) { settled(); return; }
   if (S.screen === "door") { PH.doorDigit(d); draw(); return; }      // the door's PIN and IDCN: dots only, never the digits
   const max = S.screen === "lock" ? STAFF.lengthOf(S.who) : S.screen === "momo" || (S.screen === "agent" && S.step === "number") ? 12 : S.screen === "code" ? 8 : 9;
   if (!["lock", "cash", "momo", "count", "agent", "code", "credit"].includes(S.screen) || (S.screen === "agent" && S.step === "confirm")) return;
@@ -246,8 +267,9 @@ function digit(d: string): void {
   if (S.screen === "lock" && S.input.length === STAFF.lengthOf(S.who)) { enter(); return; }   // full: checked at once, never a digit more
   draw();
 }
-function clearKey(): void { if (S.screen === "door") { PH.doorBack(); draw(); return; } S.input = S.input.slice(0, -1); draw(); }
+function clearKey(): void { if (PART.key("clear", S.screen === "pay")) { settled(); return; } if (S.screen === "door") { PH.doorBack(); draw(); return; } S.input = S.input.slice(0, -1); draw(); }
 function cancelKey(): void {
+  if (PART.back()) { draw(); return; }
   const back: Partial<Record<Screen, Screen>> = { sell: "home", cart: "sell", pay: "cart", cash: "pay", momo: "pay", card: "pay", off: "pay", menu: "home", sales: "home", sale: "sales", count: "menu", shopqr: "menu",
     pick: "home", agent: S.tileGroup ? "pick" : "home", agentdone: "home", code: "pick", credit: "home", door: "menu", reception: "menu", counter: "menu" };
   if (S.screen === "agent" && S.step !== "number") { S.step = S.step === "confirm" ? "amount" : "number"; S.input = S.step === "number" ? S.number : String(S.amount || ""); draw(); return; }
@@ -272,12 +294,12 @@ function enter(): void {
     case "code": redeem(); return;
     case "credit": { const c = S.credit[S.selected]; const a = Number(S.input || "0"); if (c && a > 0 && a <= c.owes) { c.owes -= a; emit("CustomerCreditPaid", { payment_id: newId(), credit_id: newId(), amount: a, currency: pack().currency, method: "cash" }); S.flash = t("saved"); S.input = ""; } break; }
     case "sell": if (S.cart.lines().length) S.screen = "cart"; break;
-    case "cart": if (S.cart.lines().length) S.screen = "pay"; break;
-    case "cash": { const v = Number(S.input || "0"); if (v >= S.cart.total()) { pay("cash", v); return; } setNote(t("not_enough"), t("fd_enter_cash")); break; }
+    case "cart": if (S.cart.lines().length && PART.ready()) S.screen = "pay"; break;
+    case "cash": { const v = Number(S.input || "0"); if (v >= (PART.takes() || CART.due())) { pay("cash", v); return; } setNote(t("not_enough"), t("fd_enter_cash")); break; }
     case "momo": if (S.input.length >= 9) { pay("mobile_money"); return; } break;
     case "done": newSale(); return;
     case "count": {
-      const expected = S.sales.filter((x) => !x.voided).flatMap((x) => x.payments).filter((p) => p.status === "cash_received").reduce((a, p) => a + p.amount, 0);
+      if (!S.counted) { if (S.input) S.counted = true; break; } const expected = cashDue(); S.counted = false;
       if (S.input && Number(S.input) !== expected) bellAdd("cash_difference", t("ln_cash", { amount: money(Math.abs(Number(S.input) - expected)) }));
       S.screen = "menu"; S.input = ""; break;
     }
@@ -310,7 +332,7 @@ function scan(): void {
   const beam = $("#beam"); beam.classList.remove("on"); void beam.offsetWidth; beam.classList.add("on");
   if (S.screen === "lock") return;
   if (!["sell", "cart"].includes(S.screen)) return;
-  S.cart.add(p); S.flash = `${t("scan_added")}: ${p.name}`; draw();
+  if (PART.view) return; S.cart.add(p); S.flash = CART.why ? PART.refused() : `${t("scan_added")}: ${p.name}`; draw();
   window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600);
 }
 
@@ -424,12 +446,13 @@ function top(title: string, backable = true): string {
 }
 function totalBar(label: string, act: string, enabled: boolean): string {
   return `<div class="foot"><div class="sum"><span>${S.cart.count()} ${esc(t("items"))}</span><strong>${esc(money(S.cart.total()))}</strong></div>
-    <button class="primary" data-act="${act}" ${enabled ? "" : "disabled"}>${esc(label)}</button></div>`;
+    ${S.view === "limited" ? "" : PART.moreHtml("iconbtn")}<button class="primary" data-act="${act}" ${enabled ? "" : "disabled"}>${esc(label)}</button></div>`;
 }
 function amountPad(label: string, value: string): string {
   return `<div class="field"><span>${esc(label)}</span><output aria-live="polite">${esc(value)}</output></div>`;
 }
 function view(): string {
+  if (PART.view && ["sell", "cart", "pay", "home", "sales"].includes(S.screen)) return `${top(t("sell"))}${PART.html()}`;
   const c = S.current;
   switch (S.screen) {
     case "lock":
@@ -481,14 +504,14 @@ function view(): string {
     case "cart":
       return `${top(t("cart"))}<ul class="lines">${S.cart.lines().map((l) => `<li><div><span class="nm">${esc(l.product.name)}</span><span class="sub">${esc(money(l.product.price))}</span></div>
           <div class="step"><button class="iconbtn" data-act="dec:${l.product.id}" aria-label="Less ${esc(l.product.name)}">${icon(l.qtyMilli > 1000 ? "ui-minus" : "ui-trash")}</button><span>${l.qtyMilli / 1000}</span>
-          <button class="iconbtn" data-act="inc:${l.product.id}" aria-label="More ${esc(l.product.name)}">${icon("ui-plus")}</button></div></li>`).join("") || `<li class="empty">${esc(t("empty"))}</li>`}</ul>
+          <button class="iconbtn" data-act="inc:${l.product.id}" aria-label="More ${esc(l.product.name)}">${icon("ui-plus")}</button></div></li>`).join("") || `<li class="empty">${esc(t("empty"))}</li>`}</ul>${PART.basketHtml()}
         ${S.flash ? `<div class="toast" role="status">${icon("ui-check")}${esc(S.flash)}</div>` : ""}${totalBar(t("charge"), "go:pay", S.cart.lines().length > 0)}`;
     case "pay":
-      return `${top(t("payment"))}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(S.cart.total()))}</strong></div><p class="ask">${esc(t("how_pay"))}</p>
+      return `${top(t("payment"))}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(CART.due() || S.cart.total()))}</strong></div>${PART.payHtml()}<p class="ask">${esc(t("how_pay"))}</p>
         <div class="methods">${((S.view === "limited" ? ["cash"] : ["cash", "mobile_money", "card"]) as PaymentMethod[]).map((m) => { const ok = methodOk(m); return `<button class="method${ok ? "" : " off"}" data-act="method:${m}">
           ${icon(m === "cash" ? "ui-receipt" : m === "card" ? "ui-pay-card" : "ui-pay-mobile-money")}<span>${esc(t("method_" + m))}</span>${ok ? (m !== "cash" ? `<em>${esc(t("sandbox"))}</em>` : "") : `<em>${esc(t("unavailable"))}</em>`}${icon("ui-chevron-right")}</button>`; }).join("")}</div>`;
     case "cash": {
-      const total = S.cart.total(), given = Number(S.input || "0");
+      const total = PART.takes() || CART.due(), given = Number(S.input || "0");
       return `${top(t("method_cash"))}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(total))}</strong></div>
         ${amountPad(t("cash_given"), S.input ? money(given) : "–")}
         <div class="quick">${quickCash(total, NOTES).map((v) => `<button data-act="cash:${v}">${esc(money(v))}</button>`).join("")}</div>
@@ -496,18 +519,18 @@ function view(): string {
         ${noteBox()}<div class="foot"><button class="primary" data-act="enter" ${given >= total ? "" : "disabled"}>${esc(t("complete"))}</button></div>`;
     }
     case "momo":
-      return `${top(t("method_mobile_money"))}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(S.cart.total()))}</strong></div>
+      return `${top(t("method_mobile_money"))}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(PART.takes() || CART.due()))}</strong></div>
         ${amountPad(t("phone"), S.input.replace(/(\d{3})(?=\d)/g, "$1 ") || "–")}<p class="sbx">${icon("ui-info")}${esc(t("sandbox"))}: ${esc(t("test_money"))}</p>
         <div class="foot"><button class="primary" data-act="enter" ${S.input.length >= 9 ? "" : "disabled"}>${esc(t("send_request"))}</button></div>`;
     case "card":
-      return `${top(t("method_card"))}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(S.cart.total()))}</strong></div>
+      return `${top(t("method_card"))}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(PART.takes() || CART.due()))}</strong></div>
         <div class="tapgfx" aria-hidden="true"><i></i><i></i><i></i></div><p class="ask">${esc(t("tap_card"))}</p>${noteBox()}<p class="sbx">${icon("ui-info")}${esc(t("sandbox"))}: ${esc(t("test_money"))}</p>
         <div class="foot"><button class="ghost" data-act="tapcard" data-wait>${esc(t("method_card"))}: ${esc(t("sandbox"))}</button></div>`;
     case "waiting": {
       const p = activePayment(); if (!p || !c) return "";
       const st = paymentState(p.status, S.online);
       const failed = st === "failed";
-      return `${top(t(p.method === "card" ? "method_card" : "method_mobile_money"), failed)}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(c.sale.total))}</strong></div>
+      return `${top(t(p.method === "card" ? "method_card" : "method_mobile_money"), failed)}<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(p.amount))}</strong></div>
         <div class="waitbox">${failed ? "" : `<div class="spinner" aria-hidden="true"></div>`}${st !== "cash" && st !== "credit" ? chip(st) : ""}
         <p>${esc(failed ? t("failed_note") : st === "queued" ? t("queued_note") : p.method === "card" ? t("wait_card") : t("wait_momo"))}</p></div>
         ${st === "queued" ? `<div class="foot"><button class="primary" data-act="newsale">${esc(t("new_sale"))}</button></div>` : ""}
@@ -551,10 +574,10 @@ function view(): string {
         : `<div class="foot two"><button class="ghost" data-act="askvoid">${esc(t("void"))}</button><button class="primary" data-act="reprint">${esc(t("reprint"))}</button></div>`}`;
     }
     case "count": {
-      const expected = S.sales.filter((s) => !s.voided).flatMap((s) => s.payments).filter((p) => p.status === "cash_received").reduce((a, p) => a + p.amount, 0);
+      const expected = cashDue();
       const got = Number(S.input || "0"), d = got - expected;
-      return `${top(t("count"))}<div class="due"><span>${esc(t("expected"))}</span><strong>${esc(money(expected))}</strong></div>${amountPad(t("counted"), S.input ? money(got) : "–")}
-        ${S.input ? `<div class="change ${d === 0 ? "ok" : "warn"}"><span>${esc(d === 0 ? t("matches") : d < 0 ? t("short") : t("over"))}</span><strong>${d === 0 ? icon("ui-check") : esc(money(Math.abs(d)))}</strong></div>` : ""}
+      return `${top(t("count"))}${S.counted ? `<div class="due"><span>${esc(t("expected"))}</span><strong>${esc(money(expected))}</strong></div>` : `<p class="ask">${esc(t("tp_count_first"))}</p>`}${amountPad(t("counted"), S.input ? money(got) : "–")}
+        ${S.counted ? `<div class="change ${d === 0 ? "ok" : "warn"}"><span>${esc(d === 0 ? t("matches") : d < 0 ? t("short") : t("over"))}</span><strong>${d === 0 ? icon("ui-check") : esc(money(Math.abs(d)))}</strong></div>` : ""}
         <div class="foot"><button class="primary" data-act="enter">${esc(t("ok"))}</button></div>`;
     }
   }
@@ -633,6 +656,8 @@ function drawLog(): void {
     <details><summary>payload</summary><pre>${esc(JSON.stringify(e.payload, null, 1))}</pre></details></li>`).join("") || `<li class="empty">No events yet. Make a sale.</li>`;
 }
 
+/** After a step of the shared selling part: on to the payment when a check is done, and its word on the screen. */
+function settled(): void { if (PART.goesOn()) S.screen = "pay"; const x = PART.said(); if (x) { S.flash = x; window.setTimeout(() => { S.flash = ""; draw(); }, 1600); } if (S.screen === "cart" && !S.cart.lines().length && !PART.view) S.screen = "sell"; draw(); }
 function act(a: string): void {
   if (DSH.act(a)) return;
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
@@ -640,6 +665,7 @@ function act(a: string): void {
   if (a.startsWith("at:")) { PH.att.act(a, { online: S.online, partner: !S.realUser }); draw(); return; }
   if (a.startsWith("qu:")) { const prints = a === "qu:issue" || a.startsWith("qu:reprint:"); PH.q.act(a, quCtx()); if (prints) printTicket(); draw(); return; }
   if (a.startsWith("ph:")) { PH.act(a, phCtx()); draw(); return; }
+  if (PART.act(a)) { settled(); return; }
   const [k, v = ""] = a.split(/:(.*)/s);
   try {
     if (k && /^d\d+$/.test(k)) { digit(k.slice(1)); return; }
@@ -653,13 +679,13 @@ function act(a: string): void {
       case "handcash": if (S.req && mayHandOverCash(S.req.state)) { S.flash = t("done"); S.screen = "home"; } draw(); return;
       case "cust": S.selected = Math.max(0, Math.min(S.credit.length - 1, Number(v) || 0)); S.input = ""; draw(); return;
       case "lowlit": S.lowLiteracy = !S.lowLiteracy; DSH.pictures = S.lowLiteracy; draw(); return;
-      case "lock": S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); return;
-      case "gate": if (v === "lock") { emit("DeviceLocked", { device_id: DEVICE, after_s: 0, by_automation: false }, "device"); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); } return;   // Lock beside the name on Home (owner, 2026-11-25)
+      case "lock": PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); return;
+      case "gate": if (v === "lock") { emit("DeviceLocked", { device_id: DEVICE, after_s: 0, by_automation: false }, "device"); PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); } return;   // Lock beside the name on Home (owner, 2026-11-25)
       case "cat": S.category = v; draw(); return;
-      case "add": { const p = CATALOG.find((x) => x.id === v); if (p) S.cart.add(p); draw(); return; }
+      case "add": { const p = CATALOG.find((x) => x.id === v); if (p) { S.cart.add(p); if (CART.why) S.flash = PART.refused(); } draw(); if (S.flash) window.setTimeout(() => { S.flash = ""; draw(); }, 1600); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
       case "dec": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli - 1000); if (!S.cart.lines().length) S.screen = "sell"; draw(); return; }
-      case "go": S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; S.input = ""; S.note = ""; draw(); return;
+      case "go": if (v === "pay" && S.screen !== "pay" && !PART.ready()) { S.screen = "cart"; draw(); return; } PART.view = ""; if (v === "count") S.counted = false; S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; S.input = ""; S.note = ""; draw(); return;
       case "method": {
         const m = v as PaymentMethod; S.method = m; S.input = "";
         S.screen = !methodOk(m) ? "off" : m === "cash" ? "cash" : m === "card" ? "card" : "momo"; draw(); return;
@@ -667,14 +693,14 @@ function act(a: string): void {
       case "cash": S.input = v; draw(); return;
       case "tapcard": tapCard(); return;
       case "newsale": newSale(); return;
-      case "retry": { const s = S.current; const p = activePayment(); if (s && p) { const q = paymentPayload(newId(), s.sale.sale_id, p.method, s.sale.total); s.payments.push(q); emit("PaymentRecorded", q); draw(); } return; }
+      case "retry": { const s = S.current; const p = activePayment(); if (s && p) { const q = paymentPayload(newId(), s.sale.sale_id, p.method, p.amount); if (!CART.took(q)) { S.screen = "pay"; draw(); return; } s.payments.push(q); emit("PaymentRecorded", q); draw(); } return; }
       case "sale": S.selected = Number(v); S.note = ""; S.screen = "sale"; draw(); return;
       case "reprint": { const s = S.sales[S.selected]; if (s) printReceipt(s); return; }
       case "askvoid": S.note = "void"; draw(); return;
       case "void": {
         const s = S.sales[S.selected];
         if (s && !s.voided && needsManager(S.role, "void", s.sale.total)) { S.approve = { act: "void", reason: v, amount: s.sale.total, pin: "", asked: false }; S.note = ""; draw(); return; }
-        if (s && !s.voided) { emit("SaleVoided", { sale_id: s.sale.sale_id, reason_code: v }); s.voided = true; } S.note = ""; draw(); return;
+        if (s && !s.voided) { emit("SaleVoided", { sale_id: s.sale.sale_id, reason_code: v }); s.voided = true; CART.voided(s.till ?? ""); } S.note = ""; draw(); return;
       }
       case "approve": {                    // a manager's PIN on this device (offline) or Ask the owner (online)
         const s = S.sales[S.selected], ap = S.approve;
@@ -685,7 +711,7 @@ function act(a: string): void {
         const mgr = STAFF.staff.find((x) => (x.role === "manager" || x.role === "owner") && x.pin === ap.pin && x.person !== S.who);
         if (mgr && STAFF.approve(S.who, mgr.person, ap.pin)) {
           emit("OverLimitApproved", { device_id: DEVICE, act: "void", amount: ap.amount, by: mgr.person });
-          emit("SaleVoided", { sale_id: s.sale.sale_id, reason_code: ap.reason }); s.voided = true; S.approve = null;
+          emit("SaleVoided", { sale_id: s.sale.sale_id, reason_code: ap.reason }); s.voided = true; CART.voided(s.till ?? ""); S.approve = null;
         } else ap.pin = "";
         draw(); return;
       }

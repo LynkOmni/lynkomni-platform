@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from services import translation as TR
 from services.assist_connect import ConnectAssist
 from uuid import uuid4
-from core import api_fields as F, developers as D, market as MK, surveys as SV
+from core import api_fields as F, developers as D, market as MK, stock_view, surveys as SV
 from people import common
 
 from core.tracking_pass import to_epcis
@@ -82,16 +82,7 @@ def register(p):
         return list(out.values())
     def stock(m, q):
         level, at = {}, {}
-        def move(e, product, n): level[product] = level.get(product, 0) + n; at[product] = _epoch(e["ts"])
-        lines, gone = {}, set()
-        for e in store.of(m, "StockReceived", "StockAdjusted", "StockCounted", "SaleRecorded", "SaleVoided", "ReturnRecorded"):
-            x, t = e["payload"], e["type"]
-            if t == "StockReceived": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"]]
-            elif t == "StockAdjusted": move(e, x["product_id"], x["delta_milli"])
-            elif t == "StockCounted": move(e, x["product_id"], x["counted_milli"] - x["device_view_milli"])            # a count moves by its difference, so sales made meanwhile stay counted
-            elif t == "SaleRecorded": lines[x["sale_id"]] = x["lines"]; [move(e, l["product_id"], -l["quantity_milli"]) for l in x["lines"]]
-            elif t == "SaleVoided" and x["sale_id"] in lines and x["sale_id"] not in gone: gone.add(x["sale_id"]); [move(e, l["product_id"], l["quantity_milli"]) for l in lines[x["sale_id"]]]
-            elif t == "ReturnRecorded": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"] if l["restock"]]
+        for e, product, n in stock_view.moves(store.of(m, *stock_view.TYPES)): level[product] = level.get(product, 0) + n; at[product] = _epoch(e["ts"])
         return [{"id": k, "quantity_thousandths": v, "below_nothing": v < 0, "changed_at": at[k]} for k, v in level.items()]
     reads("pos:sales.read", sales); reads("pos:catalog.read", products); reads("pos:shifts.read", shifts); reads("stock:stock.read", stock)
     def hold(m, b):
@@ -348,7 +339,7 @@ def register(p):
         return out
     reads("survey:answers.read", answers)
     reads("exchange:transfers.read", lambda m, q: [{"id": o["public_id"], "kind": o["kind"], "state": o["state"], "amount_minor": o["amount"], "currency": o["from"], "to_amount_minor": o.get("to_amount", o["to_amount_quoted"]), "to_currency": o["to"], "part_minor": o["part"], "practice": o["practice"]} for _, o in own(p.exchange_office.orders, m)])
-    reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, _ in p.exchange_office.payees.items() if a.startswith(m + "|")])
+    reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, x in p.exchange_office.payees.items() if a.startswith(m + "|") and not x.get("stopped")])
 
     # ---- LynkHR's new person (the name goes to the vault and never comes back) and LynkVote's new vote (set up only: people lock its roll and open it)
     def join_staff(m, b): i = p.hr.add(m, "api", b["kind"], b["start_day"], b["name"], b.get("role") or "staff", branch=b.get("branch"), department=b.get("department")); return next(x for x in staff(m, {}) if x["id"] == i)

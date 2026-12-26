@@ -41,6 +41,10 @@
         "motion-driver-phone",
         "trace-rider-phone",
         "guard-gate-post",
+        "gate-kiosk",
+        "gate-desk",
+        "gate-sign",
+        "cctv-wall",
         "guard-patrol-phone",
         "motion-map",
         "motion-tracker-phone",
@@ -62,9 +66,6 @@
         "health-ward",
         "health-cover",
         "health-community",
-        "gate-kiosk",
-        "gate-desk",
-        "gate-sign",
         "school-staff-phone",
         "booking-front-desk",
         "booking-ticket-checker",
@@ -73,6 +74,12 @@
         "health-supply",
         "property-care-phone",
         "order-board",
+        "gate-control",
+        "cctv-room",
+        "cctv-phone",
+        "cctv-monitor",
+        "cctv-recorder",
+        "cctv-camera",
         "check-phone"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
@@ -93,6 +100,10 @@
         "motion-driver-phone",
         "trace-rider-phone",
         "guard-gate-post",
+        "gate-kiosk",
+        "gate-desk",
+        "gate-sign",
+        "cctv-wall",
         "guard-patrol-phone",
         "motion-map",
         "motion-tracker-phone",
@@ -113,14 +124,17 @@
         "health-ward",
         "health-cover",
         "health-community",
-        "gate-kiosk",
-        "gate-desk",
-        "gate-sign",
         "school-staff-phone",
         "booking-front-desk",
         "booking-ticket-checker",
         "health-supply",
         "property-care-phone",
+        "gate-control",
+        "cctv-room",
+        "cctv-phone",
+        "cctv-monitor",
+        "cctv-recorder",
+        "cctv-camera",
         "check-phone"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
@@ -302,6 +316,34 @@
       "area": "safety",
       "status": "built",
       "build_section": "9C"
+    },
+    {
+      "id": "gate_alerts",
+      "what": "LIVE ALERTS in the LynkGate control room: a driver who asks for help or a gate that was forced, when it comes and again at each call until somebody is on the way; never in the quiet duress view",
+      "emulators": [
+        "gate-control"
+      ],
+      "switch": "Volume only (Device settings: low, medium or high); a safety alert always sounds",
+      "controls": "manager",
+      "can_turn_off": false,
+      "area": "safety",
+      "status": "built",
+      "build_section": "9"
+    },
+    {
+      "id": "cctv_alerts",
+      "what": "LIVE ALERTS in the LynkCCTV control room: a panic button, smoke or somebody where nobody should be, when it comes and again at each call until somebody is on the way; never in the quiet duress view",
+      "emulators": [
+        "cctv-room",
+        "cctv-phone",
+        "cctv-monitor"
+      ],
+      "switch": "Volume only (Device settings: low, medium or high); a safety alert always sounds",
+      "controls": "manager",
+      "can_turn_off": false,
+      "area": "safety",
+      "status": "built",
+      "build_section": "9"
     }
   ]
 }

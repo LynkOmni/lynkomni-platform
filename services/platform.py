@@ -252,6 +252,12 @@ class Platform(_Base):
         register_watch_7b(s.flow, s)                          # late flights and voyages, and the state LynkMotion reports (section 7B)
         from services.gate_cloud import register as register_gate_9
         register_gate_9(s.flow, s)                            # LynkGate in the cloud: its trackers, messages and automations (GATE UPDATE 90, section 9)
+        from services.cctv_cloud import register as register_cctv_9
+        register_cctv_9(s.flow, s)                            # LynkCCTV in the cloud: who is called, quiet cameras and sites, requests and shares (CCTV UPDATE 89, section 9)
+        from services.shop_automations import register as register_shop_14
+        register_shop_14(s.flow, s)                           # the shop's own automations: LynkPOS, LynkStock and LynkGrow (section 14)
+        from services.exchange_cloud import register as register_exchange_10
+        register_exchange_10(s.flow, s)                       # LynkExchange: alerts, held rates, standing instructions, asks, pauses and signs for the partner (EXCHANGE UPDATE 65, section 10)
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.school import register as register_school_9b

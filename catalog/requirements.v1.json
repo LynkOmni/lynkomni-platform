@@ -22033,6 +22033,487 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "STK-15",
+   "title": "People, planet and honesty",
+   "does": "Two suppliers answer the same questions; one has a no that stops new orders, a plan, and a late plan",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "Every figure agrees with the hand-worked one, only the owner goes on, and a late plan stops new orders again",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk15.test.ts"
+  },
+  {
+   "id": "CTV-23",
+   "title": "An ordinary computer says it can watch 12 cameras, not 16",
+   "does": "A computer with four cores measures its own looking and says how many cameras it can watch",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "It says 12; with 12 no look is ever late, with 16 it falls behind by 19.5 seconds in the first minute (a worked queue, not a real computer yet)",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_cctv_site.py"
+  },
+  {
+   "id": "CTV-24",
+   "title": "An alert in the owner's own words",
+   "does": "An owner writes an alert in Kinyarwanda, tries it on last week, sees that a car calls every day, and changes it to a van before switching it on",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Seven calls in seven days for the first words, two for the right ones, and nothing calls before it was tried",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-25",
+   "title": "Forty wrong alarms a week",
+   "does": "A flag in the wind looks like a person 40 times a week; the owner closes the wrong alarms and the site learns",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Three calls in the first week, none in the next, and a real person in that corner still calls",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-26",
+   "title": "A white van, not a taxi, after 20:00",
+   "does": "Somebody searches 64 cameras and 30 days in their own words, without internet",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Only what fits every word is shown, and what a camera cannot tell is said",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/camask.test.ts"
+  },
+  {
+   "id": "CTV-27",
+   "title": "A lost child in a market",
+   "does": "A guard follows a child in a red coat from camera to camera while it is going on, by clothing and time",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Another colour is never offered, each step is a person's yes, and no face is matched",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-28",
+   "title": "A theft across tills, a gate and six cameras",
+   "does": "A manager starts in the middle of a theft and builds one case with the sale, the gate, a note and every video",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "One case in ten minutes with six cameras, and a pack that nobody changed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-29",
+   "title": "A story with one wrong sentence",
+   "does": "A manager checks a drafted story against its moments and finds the sentence that is wrong",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "It cannot be signed before every sentence is checked, nor alone, and a later change shows",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-30",
+   "title": "Twelve cameras with the habits of six makers",
+   "does": "A shop owner connects twelve simulated cameras with only an address and the password on the sticker, and misreads one sticker",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "All twelve show a real picture, the one mistake is named, no camera locks itself and none leads LynkCCTV off the site",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_cctv_site.py"
+  },
+  {
+   "id": "CTV-31",
+   "title": "A hospital moves 300 cameras",
+   "does": "A hospital brings 300 cameras and their users over from another system as a list, with some lines that are wrong",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "296 of 300 cameras are added and 4 say why not, no password is read, and no camera is said to record before its picture came",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-32",
+   "title": "A software update fails on the third recorder",
+   "does": "New software goes onto recorders and cameras a few at a time, and the third one does not come back in time",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "The one before returns by itself and nothing else is touched",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_keeper.py"
+  },
+  {
+   "id": "CTV-33",
+   "title": "A changed second is found, signed by the camera or not",
+   "does": "Somebody changes one picture in the third second of a clip, once on a camera that signs its video and once on one that does not",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "LynkCCTV's seal finds the second both times, and the camera's own signature also names the picture",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_camera_proof.py"
+  },
+  {
+   "id": "CTV-34",
+   "title": "A farm offline for seven days",
+   "does": "A farm has no line for seven days, and its recorder stood still for two hours that the camera's own card kept",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "168 hours join in order, once each, with nothing missing and nothing changed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-35",
+   "title": "The recorder dies during an alarm",
+   "does": "The main recorder goes silent while somebody is in the yard",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "The spare records after half a minute, it stays one alarm, and the owner is called when the guard does not answer",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-36",
+   "title": "A stolen password opens nothing",
+   "does": "Somebody has the business's cloud password and every file kept there",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "No picture opens without the site's key or the recovery code on paper",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_camera_cloud.py"
+  },
+  {
+   "id": "CTV-37",
+   "title": "A blur taken off for a poor reason",
+   "does": "A manager lifts the blur because he is bored, and a guard tries too",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "The guard is refused, only the manager sees clearly, and the owner reads who, when and why",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-39",
+   "title": "200 alarms in one night, and nobody sent for a cat",
+   "does": "A monitoring company with two operators handles 200 alarms of 20 clients in ten hours",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Every alarm is looked at within 20 seconds by one operator, a guard goes to the ten real ones only, and each client reads the right report",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "POS-01",
+   "title": "One price list for a chain",
+   "does": "Prices by shop, customer and area, each from its own minute",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The nearest price wins, and a new one starts on its minute",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-02",
+   "title": "Labels of the scale",
+   "does": "Reads price and weight labels, a weighed item and ordinary codes",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "A wrong check digit is never sold and the weight is rounded once",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-03",
+   "title": "Offers that overlap",
+   "does": "Three for a price, buy three pay two, a part off, and two together on the same goods",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The mix that saves most is found and no piece is used twice",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-04",
+   "title": "Everything on one receipt",
+   "does": "Spend and save, a hand discount, bottle deposits, tax inside and on top, and coins",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every part adds up to the total exactly",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-05",
+   "title": "Who may do what",
+   "does": "A cashier asks for more discount than allowed, and a sale is dropped",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Another person says yes with their own PIN, and nobody approves themselves",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-06",
+   "title": "One sale paid three ways",
+   "does": "A gift card, a card that is refused, mobile money and cash",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Only a confirmed payment closes the sale, and only the cash part is rounded",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-07",
+   "title": "Things come back",
+   "does": "Pieces of an offer come back one by one, after a month too",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Never more than was paid, the way it was paid, with a manager above the limit",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-08",
+   "title": "No receipt",
+   "does": "A gift comes back with no receipt",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Store credit at the lowest price of the last weeks, with a manager",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-09",
+   "title": "Held here, paid there",
+   "does": "A basket is held at one till and paid at another after a price change",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "It is paid once, at the price of the moment",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-10",
+   "title": "Lay-by",
+   "does": "A lamp is paid in parts",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "It is handed over only when all of it is confirmed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-11",
+   "title": "The drawer",
+   "does": "Cash in, cash out, the safe, and a count that is short",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The count is blind, never changes, and a large difference has a reason",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-12",
+   "title": "An item with an age",
+   "does": "Wine is bought, and once refused",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "How it was checked is kept, never a birth date",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-13",
+   "title": "A recall in the middle of the day",
+   "does": "Milk is stopped while it sits in an open basket",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "No till sells it and the receipts that hold it are found",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-14",
+   "title": "A day with no network",
+   "does": "Two tills sell all day and join later, in any order and twice",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The day's figures are the same every time",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-15",
+   "title": "Practice",
+   "does": "A new cashier learns on the real till",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Nothing reaches a figure, a receipt number or the drawer",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-16",
+   "title": "Signs for a manager",
+   "does": "Four cashiers, one with many voids and one who is new",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Only a clear sign on enough sales is shown, and it accuses nobody",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-17",
+   "title": "Self-scanning",
+   "does": "Shoppers scan their own goods",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Weight, goods taken off and age are looked at, the rest by a fair draw",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-18",
+   "title": "A table of three",
+   "does": "Choices inside choices, courses, stations, an allergy and a dish that ran out",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Each dish goes to its station once, with its warning",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-19",
+   "title": "Two tables, one bill",
+   "does": "Tables join and the bill is split four ways, with a service charge and tips",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every way adds up to the last coin, and the team gets all the tips",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-20",
+   "title": "The busiest day",
+   "does": "300 large baskets with up to eight offers each",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every total is exact and no basket is slower than a person",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
   }
  ]
 }

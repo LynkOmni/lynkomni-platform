@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
+ "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -356,6 +356,7 @@
   "it_survey": "सर्वे",
   "it_taxes": "कर",
   "it_team": "टीम",
+  "it_till_office": "काउंटर और कीमतें",
   "it_time_clock": "हाज़िरी घड़ी",
   "it_timeline": "समयरेखा",
   "it_unusual": "असामान्य",

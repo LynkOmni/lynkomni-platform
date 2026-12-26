@@ -9593,5 +9593,380 @@
     }
    ]
   ]
+ },
+ "cctv": {
+  "ctx": {
+   "place": "Sample shop",
+   "mode": "closed",
+   "names": {
+    "alarms": "Alarms",
+    "open": "Open",
+    "closed": "Closed",
+    "go": "I am going there",
+    "nothing": "It was nothing"
+   },
+   "alarms": [
+    [
+     "a1",
+     "Alarm 1"
+    ],
+    [
+     "a2",
+     "Alarm 2"
+    ],
+    [
+     "a3",
+     "Alarm 3"
+    ],
+    [
+     "a4",
+     "Alarm 4"
+    ],
+    [
+     "a5",
+     "Alarm 5"
+    ],
+    [
+     "a6",
+     "Alarm 6"
+    ],
+    [
+     "a7",
+     "Alarm 7"
+    ],
+    [
+     "a8",
+     "Alarm 8"
+    ],
+    [
+     "a9",
+     "Alarm 9"
+    ],
+    [
+     "a10",
+     "Alarm 10"
+    ],
+    [
+     "a11",
+     "Alarm 11"
+    ]
+   ]
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "RECE-2345-AB67",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "ABCD-2345-WXYZ",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ]
+  ],
+  "calm": [
+   [
+    "ga_r_calm",
+    {}
+   ],
+   [
+    "ch_back",
+    {
+     "n": 0
+    }
+   ]
+  ]
  }
 }

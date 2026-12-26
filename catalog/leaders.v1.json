@@ -26,12 +26,169 @@
    "name": "LynkPOS",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "GK Software CLOUD4RETAIL with OmniPOS (the most new till installations worldwide in the Datos Insights Global POS Software study 2026), with Square compared for small shops and Toast for restaurants",
+   "sources": [
+    "https://www.morningstar.com/news/business-wire/20261110966146/gk-software-remains-the-global-leader-in-new-pos-system-installations",
+    "https://itbrief.com.au/story/gk-tops-ihl-retail-pos-study-on-ai-resilience",
+    "https://gk-software.com/us/industries/fashion-department-stores",
+    "https://www.gk-software.com/solutions/gk-cloud4retail",
+    "https://squareup.com/us/en/retail/capabilities",
+    "https://squareup.com/us/en/feature-log?audience=RETAIL",
+    "https://pos.toasttab.com/restaurants",
+    "https://pos.toasttab.com/ca"
+   ],
+   "gaps": [
+    {
+     "id": "chain_prices",
+     "leader": "Central prices for every shop and format",
+     "lynkomni": "Prices by shop, customer group and area, each from its minute",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tillprice.ts (POS-01); its screens are still to build"
+    },
+    {
+     "id": "scales",
+     "leader": "Scales and labels at the till and in self-service",
+     "lynkomni": "Labels with a price or grams, check digits, weighed goods",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tillprice.ts (POS-02); its screens are still to build"
+    },
+    {
+     "id": "promotions",
+     "leader": "A promotion engine across all touchpoints",
+     "lynkomni": "Six kinds of offer, codes, days and hours; the mix that saves most of all tried",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tillprice.ts, tilloffice.ts and tillview.ts: all six kinds with codes, days and hours, tried on the practice till (POS-03, POS-04, POS-20)"
+    },
+    {
+     "id": "roles_and_reasons",
+     "leader": "Permissions and manager approval",
+     "lynkomni": "Limits by role that a business may only make stricter; another person's yes, never the asker's",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tilllive.ts and tillview.ts: Rules at the till, and a second person on every discount above a limit (POS-05)"
+    },
+    {
+     "id": "split_ways",
+     "leader": "Several ways to pay in one sale, also with no connection",
+     "lynkomni": "Cash counts at once, everything else on the provider's word; coins rounded on the cash part only",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tilllive.ts, tillcart.ts and tillpart.ts on the counter tablet, the terminal and the phone: paid in parts, cash at once, the rest on the provider's word (POS-06)"
+    },
+    {
+     "id": "returns",
+     "leader": "Full and part refunds and exchanges",
+     "lynkomni": "What each piece really cost, back the way it was paid; store credit without a receipt",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-07, POS-08); its screens are still to build"
+    },
+    {
+     "id": "hold_and_layby",
+     "leader": "Baskets fetched at another till, payment in parts",
+     "lynkomni": "A held basket moves once; lay-by is handed over only when all is confirmed",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-09, POS-10); its screens are still to build"
+    },
+    {
+     "id": "cash_control",
+     "leader": "Drawer sessions and cash management",
+     "lynkomni": "A blind count, safe drops, a second person for cash out, a reason for a large difference",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-11); its screens are still to build"
+    },
+    {
+     "id": "age_and_recall",
+     "leader": "Age checks and stopped items",
+     "lynkomni": "How it was checked and never a birth date; an item stopped at every till, its receipts found",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tillcart.ts and tillpart.ts on the three tills ask before anything is paid; Rules at the till (tillview.ts) stops an item and lists its receipts (POS-12, POS-13)"
+    },
+    {
+     "id": "resilience",
+     "leader": "Selling through an outage",
+     "lynkomni": "A whole day with no network joins in any order and counts once",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-14); its screens are still to build"
+    },
+    {
+     "id": "training",
+     "leader": "A practice mode",
+     "lynkomni": "The same till, with nothing reaching a figure",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tilllive.ts and tillview.ts: the practice till, whose sales reach no figure (POS-15)"
+    },
+    {
+     "id": "loss_prevention",
+     "leader": "Loss prevention at the till and in self-checkout",
+     "lynkomni": "Signs beside the others, on enough sales, never an accusation; checks by weight, goods taken off, age and a fair draw",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-16, POS-17); its screens are still to build"
+    },
+    {
+     "id": "tables_and_courses",
+     "leader": "Tables, coursing, nested choices, allergens and kitchen screens",
+     "lynkomni": "The same, with a warning that travels with the dish and asks the kitchen when nothing is written",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tablepart.ts on the counter tablet and the phone: guests, courses, choices, allergies, the kitchen's list; the kitchen screen shows guest and warning (POS-18)"
+    },
+    {
+     "id": "split_checks",
+     "leader": "Split checks, service charges and tip sharing",
+     "lynkomni": "Four ways to split, service and tips to the last coin; the house takes none of the tips",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tablepart.ts: evenly, by guest or by dish, with the service charge in the bill; Tables and tips (tillview.ts) shares the tips (POS-19)"
+    },
+    {
+     "id": "picture_recognition",
+     "leader": "Produce and goods recognised by a camera at self-checkout",
+     "lynkomni": "A suggestion the shopper confirms, on the device, with no picture kept and no face looked at",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "fuel",
+     "leader": "Pumps and shop in one till for petrol stations",
+     "lynkomni": "Through LynkStation once its mark is there",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "POS-01",
+    "POS-02",
+    "POS-03",
+    "POS-04",
+    "POS-05",
+    "POS-06",
+    "POS-07",
+    "POS-08",
+    "POS-09",
+    "POS-10",
+    "POS-11",
+    "POS-12",
+    "POS-13",
+    "POS-14",
+    "POS-15",
+    "POS-16",
+    "POS-17",
+    "POS-18",
+    "POS-19",
+    "POS-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkacc",
@@ -689,10 +846,9 @@
     {
      "id": "sustainability",
      "leader": "Sustainability ratings and standard questionnaires (human rights) on the profile",
-     "lynkomni": "Not built",
-     "built": false,
-     "where": "section 9",
-     "build_in": "9"
+     "lynkomni": "The same 13 questions about people, planet and honesty for every supplier, in its own language; a yes counts in full only once its evidence was checked; a no about children, forced work or bribery stops new orders until the owner goes on with a plan; a rating from outside is kept with its proof and never mixed into the figures",
+     "built": true,
+     "where": "fairlive.ts; fairview.ts st_fair; fairpage.ts on the supplier's own page"
     },
     {
      "id": "auctions",
@@ -723,7 +879,8 @@
     "STK-11",
     "STK-12",
     "STK-13",
-    "STK-14"
+    "STK-14",
+    "STK-15"
    ],
    "status": "building",
    "compared": "2026-12-16",
@@ -3733,25 +3890,112 @@
      "id": "cloud",
      "leader": "Cloud archives and encryption",
      "lynkomni": "Video encrypted before it leaves the site, with cloud copies by plan, in the cloud part",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "core/camera_keys.py, services/camera_cloud.py, services/cctv_cloud.py (tests/test_cctv_cloud.py); the storage itself is a sandbox until video_storage is ready"
     },
     {
      "id": "camera_care",
      "leader": "Camera password and firmware management",
      "lynkomni": "Passwords and software of cameras changed from LynkCCTV through the on-site box; the problem is listed today",
-     "built": false,
-     "build_in": "9"
+     "built": true
     },
     {
      "id": "camera_drivers",
      "leader": "Thousands of supported camera models",
-     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site box",
+     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site recorder, by finding a camera or by typing its address; cameras that give only their video are shown and recorded too. Proven on simulated cameras; the list of real models grows with real sites",
+     "built": true
+    },
+    {
+     "id": "eyes",
+     "leader": "Built-in video analytics",
+     "lynkomni": "Own picture recognition on the site's own computer (people, vehicles, animals, bags, smoke), offline, only with openly licensed models listed in a register",
      "built": false,
      "build_in": "9"
+    },
+    {
+     "id": "measured_accuracy",
+     "leader": "Accuracy stated by each maker",
+     "lynkomni": "Accuracy measured on a fixed test set by day, night and weather, the weakest group shown; an alert kind stays off until it passes its bar",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "own_word_alerts",
+     "leader": "Rules set up by an installer, and alerts described in words",
+     "lynkomni": "Alerts in the owner's own words and alerts that join two or more things, tried on last week's video before they are switched on",
+     "built": true,
+     "where": "ts/src/camownlive.ts, ts/src/camcasedesk.ts (CTV-24)"
+    },
+    {
+     "id": "learns_site",
+     "leader": "Tuning by an installer",
+     "lynkomni": "One tap on Wrong alarm teaches that site only",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-25)"
+    },
+    {
+     "id": "search_words",
+     "leader": "Search with and, or, not, and by picture",
+     "lynkomni": "The same in every interface language, always 'looks like', never 'is'",
+     "built": true,
+     "where": "ts/src/camask.ts, ts/src/camlooks.ts, core/looks.py (CTV-26)"
+    },
+    {
+     "id": "live_journey",
+     "leader": "Following a person or a vehicle across cameras",
+     "lynkomni": "New sightings join one timeline by themselves with doors, gates and till sales, never by face",
+     "built": true,
+     "where": "ts/src/camcaselive.ts (CTV-27)"
+    },
+    {
+     "id": "case_desk",
+     "leader": "Case management and shared evidence",
+     "lynkomni": "Search, clips, notes and the evidence pack in one case, with a drafted story whose every sentence opens its clip and that a person signs",
+     "built": true,
+     "where": "ts/src/camcaselive.ts, ts/src/camcasedesk.ts (CTV-28, CTV-29)"
+    },
+    {
+     "id": "signed_video",
+     "leader": "Video signed from the camera to the export",
+     "lynkomni": "The camera's own signature checked and kept beside LynkCCTV's seal, with content credentials on exports",
+     "built": true
+    },
+    {
+     "id": "moving_in",
+     "leader": "Migration tools from other systems",
+     "lynkomni": "Camera lists, places, users and rights come over with a check report",
+     "built": true,
+     "where": "ts/src/cammove.ts (CTV-31)"
+    },
+    {
+     "id": "site_keys",
+     "leader": "Encryption with keys the customer may hold",
+     "lynkomni": "Video locked before it leaves the site with keys only the site holds, and a recovery key for the owner",
+     "built": true,
+     "where": "core/camera_keys.py, services/camera_cloud.py, ts/src/camcode.ts"
+    },
+    {
+     "id": "blur_first",
+     "leader": "People blurred until a permitted person lifts it",
+     "lynkomni": "The same for each camera, with a reason that is written down",
+     "built": true,
+     "where": "ts/src/camlive.ts, ts/src/camdesk.ts"
+    },
+    {
+     "id": "spoken_warning",
+     "leader": "Spoken warnings through the camera",
+     "lynkomni": "In the local language, by the owner's rule, only in closed hours, never an accusation",
+     "built": true
+    },
+    {
+     "id": "ai_door",
+     "leader": "An open door for a customer's own AI tools",
+     "lynkomni": "A read-only door for the AI tools a business already uses, with its consent, by camera group, written down and switched off in one tap",
+     "built": false,
+     "build_in": "11"
     }
    ],
-   "tasks_target": 20,
+   "tasks_target": 40,
    "johnny_tasks": [
     "CTV-01",
     "CTV-02",
@@ -3772,7 +4016,23 @@
     "CTV-17",
     "CTV-18",
     "CTV-19",
-    "CTV-20"
+    "CTV-20",
+    "CTV-23",
+    "CTV-24",
+    "CTV-25",
+    "CTV-26",
+    "CTV-27",
+    "CTV-28",
+    "CTV-29",
+    "CTV-30",
+    "CTV-31",
+    "CTV-32",
+    "CTV-33",
+    "CTV-34",
+    "CTV-35",
+    "CTV-36",
+    "CTV-37",
+    "CTV-39"
    ],
    "status": "building",
    "compared": "2026-12-25"
@@ -3892,8 +4152,8 @@
      "id": "screens",
      "leader": "Lane, booth, kiosk, sign, control room and customer screens",
      "lynkomni": "The eight LynkGate screens on the devices that fit them, in every language, online and offline",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "web/emulators/gate-lane-booth, gate-guard, gate-kiosk, gate-sign, gate-pass, gate-desk, gate-control; core/channels.py gate_* on a basic phone"
     },
     {
      "id": "cloud",
@@ -4498,8 +4758,8 @@
      "id": "cloud_parts",
      "leader": "Everything on the server",
      "lynkomni": "The new parts in the cloud beside the orders already there: lists, instructions, held rates, asks and alerts, with their events, messages and automations",
-     "built": false,
-     "build_in": "10"
+     "built": true,
+     "where": "services/exchange_cloud.py, services/exchange_office.py (tests/test_exchange_cloud.py)"
     },
     {
      "id": "api",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
+ "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -356,6 +356,7 @@
   "it_survey": "Анкете",
   "it_taxes": "Порези",
   "it_team": "Тим",
+  "it_till_office": "Касе и цене",
   "it_time_clock": "Евиденција радног времена",
   "it_timeline": "Временска линија",
   "it_unusual": "Необично",

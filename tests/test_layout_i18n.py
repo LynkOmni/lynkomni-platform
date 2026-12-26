@@ -231,7 +231,7 @@ class PhoneLayout(DarkPass, unittest.TestCase):
                 pg.click('[data-act="tab:services"]'); pg.click('[data-act="svc:cash_withdrawal"]'); check("agent service")
                 pg.click('.top [data-act="tab:services"]'); pg.click('[data-act="tab:home"]'); pg.click('[data-act="view:cashcheck"]'); check("cash check")
             if kind == "restaurant":
-                pg.click('[data-act="tab:tables"]'); pg.click('[data-act="opentable"]'); check("table open")
+                pg.click('[data-act="tab:tables"]'); pg.click('[data-act="tb:new"]'); check("new table"); pg.click('[data-act="tb:open"]'); check("table open")
         pg.select_option("#cType", "shop")
         for size in ("tablet", "web"):
             pg.select_option("#cSize", size)
@@ -492,11 +492,18 @@ DEVICES = {
     "guard-monitoring-wall": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-control": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "cctv-recorder": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "cctv-camera": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "cctv-monitor": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "cctv-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "cctv-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-lane-booth": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "exchange-phone": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-pass": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "cctv-wall": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-guard": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-front-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-ticket-checker": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

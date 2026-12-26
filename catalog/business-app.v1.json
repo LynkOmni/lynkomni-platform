@@ -1703,6 +1703,20 @@
     "invoices"
    ],
    "path": "/business/adverts"
+  },
+  {
+   "id": "till_office",
+   "blueprint": "14 (LynkPOS, POS-01 to POS-20)",
+   "service_section": 14,
+   "items": [
+    "tl_day",
+    "tl_items",
+    "tl_offers",
+    "tl_rules",
+    "tl_tables",
+    "tl_try"
+   ],
+   "path": "/pos/office"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

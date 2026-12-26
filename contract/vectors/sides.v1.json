@@ -219,6 +219,10 @@
    "side": "internal"
   },
   {
+   "address": "/pos/office",
+   "side": "internal"
+  },
+  {
    "address": "/pos/payment",
    "side": "internal"
   },
@@ -955,6 +959,14 @@
    "side": "external"
   },
   {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
+   "address": "/external/cctv/monitoring",
+   "side": "external"
+  },
+  {
    "address": "/business/emulators",
    "side": "internal"
   },
@@ -1355,6 +1367,22 @@
    "side": "internal"
   },
   {
+   "address": "/gate/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/recorder",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/camera",
+   "side": "internal"
+  },
+  {
    "address": "/gate/guard",
    "side": "internal"
   },
@@ -1457,10 +1485,6 @@
   {
    "address": "/health/cover/report",
    "side": "internal"
-  },
-  {
-   "address": "/external/gate/desk",
-   "side": "external"
   },
   {
    "address": "/gate/kiosk",
@@ -1814,6 +1838,10 @@
   },
   {
    "path": "/pos/kitchen",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/pos/office",
    "kind": "workspace_only"
   },
   {
@@ -2553,6 +2581,14 @@
    "kind": "storefront_only"
   },
   {
+   "path": "/external/gate/desk",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/external/cctv/monitoring",
+   "kind": "storefront_only"
+  },
+  {
    "path": "/business/emulators",
    "kind": "mirrored"
   },
@@ -2953,6 +2989,22 @@
    "kind": "workspace_only"
   },
   {
+   "path": "/gate/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/recorder",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/camera",
+   "kind": "workspace_only"
+  },
+  {
    "path": "/gate/guard",
    "kind": "workspace_only"
   },
@@ -3055,10 +3107,6 @@
   {
    "path": "/health/cover/report",
    "kind": "workspace_only"
-  },
-  {
-   "path": "/external/gate/desk",
-   "kind": "storefront_only"
   },
   {
    "path": "/gate/kiosk",

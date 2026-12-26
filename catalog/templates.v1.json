@@ -481,6 +481,9 @@
   "sailing": {
    "template": "list"
   },
+  "till_office": {
+   "template": "list"
+  },
   "flying": {
    "template": "list"
   },
@@ -548,6 +551,16 @@
   "motion-bridge": "device",
   "guard-monitoring-wall": "device",
   "guard-gate-post": "device",
+  "gate-kiosk": "device",
+  "gate-desk": "device",
+  "gate-control": "device",
+  "cctv-room": "device",
+  "cctv-phone": "device",
+  "cctv-monitor": "device",
+  "cctv-recorder": "device",
+  "cctv-camera": "device",
+  "gate-sign": "device",
+  "cctv-wall": "device",
   "motion-map": "device",
   "motion-tracker-phone": "device",
   "sentry-control-room": "device",
@@ -576,9 +589,6 @@
   "health-board": "device",
   "gate-pass": "page",
   "exchange-phone": "page",
-  "gate-kiosk": "device",
-  "gate-desk": "device",
-  "gate-sign": "device",
   "school-staff-phone": "device",
   "school-family": "page",
   "booking-front-desk": "device",

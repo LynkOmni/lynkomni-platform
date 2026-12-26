@@ -103,3 +103,9 @@ test("the seats menu (LynkLayout by basic phone) runs the reference's sessions s
   const { spStart, spPage, spStep } = await import("../src/seatphone.js"), B = V.seats, ctx = { ...B.ctx, offers: (_: number, n: number) => B.offers[String(n)] ?? [] };
   for (const steps of B.sessions) { let st = spStart(); assert.deepEqual(spPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = spStep(st, x.input, ctx); st = next; assert.deepEqual([spPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
 });
+
+test("LynkCCTV on a basic phone gives the same pages as the Python reference: a PIN before anything protects less", async () => {
+  const { cbStart, cbPage, cbStep } = await import("../src/cambasic.js"), K = V.cctv, ctx = { ...K.ctx, pinOk: (x: string) => x === V.pin, pinDuress: (x: string) => x === V.duress };
+  for (const steps of K.sessions) { let s = cbStart(); assert.deepEqual(cbPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = cbStep(s, w.input, ctx); s = n; assert.deepEqual(cbPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
+  assert.deepEqual(cbPage({ ...cbStart(), screen: "alarms" }, { ...ctx, alarms: [] }), K.calm);
+});

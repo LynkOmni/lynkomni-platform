@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
+ "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -356,6 +356,7 @@
   "it_survey": "Tinjauan",
   "it_taxes": "Cukai",
   "it_team": "Pasukan",
+  "it_till_office": "Kaunter dan harga",
   "it_time_clock": "Jam waktu",
   "it_timeline": "Garis masa",
   "it_unusual": "Luar biasa",

@@ -40,3 +40,5 @@
 .kcollect { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; padding: 10px 16px 0; max-height: 176px; overflow-y: auto; flex: none; } .kcollect h2 { margin: 0; font: 700 16px/44px var(--font-heading); }
 .ob-staff { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; min-width: 0; } .ob-staff li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .ob-staff strong { font: 700 20px var(--font-heading); min-width: 48px; } .ob-undo { margin: 0; }
 .ob-staff button, .ob-undo button { min-height: 44px; padding: 6px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.kwarn { display: flex; align-items: center; gap: 4px; font-weight: 700; }
+.ticket small.kwarn { color: var(--status-warning-text); }

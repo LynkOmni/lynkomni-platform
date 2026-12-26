@@ -1401,7 +1401,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py rate_alert"
   },
   {
    "id": "webhooks",
@@ -3449,7 +3450,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py promotion"
   },
   {
    "id": "pre-order-arrived",
@@ -3487,6 +3489,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py hold_reminder",
    "consent": "transactional"
   },
   {
@@ -3503,7 +3506,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py cash_high"
   },
   {
    "id": "recall-list",
@@ -3519,7 +3523,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py recall_list"
   },
   {
    "id": "planned-count",
@@ -3535,7 +3540,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py planned_count"
   },
   {
    "id": "slow-stock-price-cut",
@@ -3551,7 +3557,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py slow_stock"
   },
   {
    "id": "back-order-fill",
@@ -3567,7 +3574,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py fill_orders"
   },
   {
    "id": "cold-goods-alert",
@@ -3671,6 +3679,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py win_back",
    "consent": "opt_in"
   },
   {
@@ -3687,7 +3696,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py post_due"
   },
   {
    "id": "listing-sync",
@@ -3705,7 +3715,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py sync_listing"
   },
   {
    "id": "campaign-ideas",
@@ -3721,7 +3732,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py ideas"
   },
   {
    "id": "chat-assistant-answer",
@@ -6823,6 +6835,308 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/saved_layouts.py tick"
+  },
+  {
+   "id": "exchange-payee-changed",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "event:ExchangePayeeStepped",
+   "action": "Tell the owner when a receiver was added or its bank details changed, a day before money can go there",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py payee_changed"
+  },
+  {
+   "id": "exchange-instruction-soon",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Tell the owner a day before a standing instruction runs, in time to stop it",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py instruction_soon"
+  },
+  {
+   "id": "exchange-refund-due",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "event:ExchangeRefundDue",
+   "action": "Tell the owner that money could not be delivered and all of it is owed back",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py refund_due"
+  },
+  {
+   "id": "exchange-order-checking",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "event:ExchangeOrderHeld",
+   "action": "Tell the owner that the licensed partner is checking an order",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py order_checking"
+  },
+  {
+   "id": "exchange-order-late",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Tell the owner when an order was paid a day ago and has not arrived",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py order_late"
+  },
+  {
+   "id": "exchange-hold-ending",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "pro",
+   "trigger": "schedule:minutely",
+   "action": "Tell the owner that a held rate ends within a day",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py hold_ending"
+  },
+  {
+   "id": "cctv-alarm-call",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "free",
+   "trigger": "event:CameraAlarmRaised",
+   "action": "Call the first person in the owner's order when a camera saw something to look at; a silent alarm only to the people named for it",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py alarm_call"
+  },
+  {
+   "id": "cctv-alarm-next",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Call the next person when nobody answers an alarm in time, or somebody passes it on; say so when nobody did",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py alarm_next"
+  },
+  {
+   "id": "cctv-camera-down",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Tell the site's people when a camera has given no usable picture for ten minutes",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py camera_down"
+  },
+  {
+   "id": "cctv-site-quiet",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "plus",
+   "trigger": "schedule:minutely",
+   "action": "Tell the site's people when a site has not been heard from; its cameras keep recording by themselves",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py site_quiet"
+  },
+  {
+   "id": "cctv-video-copy-lost",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "plus",
+   "trigger": "event:VideoCopyLost",
+   "action": "Tell the site's people when a safe copy of some video was lost, at most once a day",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py copy_lost"
+  },
+  {
+   "id": "cctv-request-due",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Remind the business before the time to answer somebody who asked about video of themselves runs out",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py request_due"
+  },
+  {
+   "id": "cctv-request-answered",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "free",
+   "trigger": "event:VideoRequestStepped",
+   "action": "Tell a person that the business answered what they asked about video of them",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py request_answered",
+   "consent": "transactional"
+  },
+  {
+   "id": "cctv-share-opened",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "plus",
+   "trigger": "event:VideoShareChanged",
+   "action": "Tell the site's people when shared video is opened for the first time; never by whom",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py share_told"
+  },
+  {
+   "id": "cctv-monitoring-ending",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "pro",
+   "trigger": "schedule:daily",
+   "action": "Tell the site's people before a monitoring company stops watching a site",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py monitoring_ending"
+  },
+  {
+   "id": "cctv-software-back",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "free",
+   "trigger": "event:RecorderSoftwareChanged",
+   "action": "Tell the site's people when new software did not work and the earlier one was put back",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py software_back"
+  },
+  {
+   "id": "cctv-day-summary",
+   "area": "Cameras",
+   "build_section": 9,
+   "family": "lynkcctv",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "Yesterday's alarms in numbers, and what they turned out to be",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/cctv_cloud.py day_summary"
   }
  ],
  "careful": [

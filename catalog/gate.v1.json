@@ -509,5 +509,35 @@
    ]
   },
   "rule": "Working values. The cloud tells, reminds, counts and prepares; the gate on the site decides by itself. A late fee may be added only after the driver was reminded and had time to pay. Money counts as cash in the hand or on the provider's own confirmation. A site that is quiet keeps working and sends what it wrote down when it is back. Who a pass, a permit, a bill or a wrong charge was about is forgotten 30 days after it ended."
+ },
+ "watch": {
+  "open_s": 10,
+  "close_s": 60,
+  "quiet_s": 300,
+  "service_opens": 100000,
+  "keep_days": 90,
+  "kinds": {
+   "forced": {
+    "alert": "gate_forced",
+    "word": "urgent"
+   },
+   "stuck": {
+    "alert": "gate_stuck",
+    "word": "please_check"
+   },
+   "quiet": {
+    "alert": "gate_quiet",
+    "word": "please_check"
+   },
+   "look": {
+    "alert": "gate_look",
+    "word": "please_check"
+   },
+   "help": {
+    "alert": "gate_help",
+    "word": "urgent"
+   }
+  },
+  "rule": "Working values a site may shorten. A gate that moved without being opened was forced; one that does not open or close in time is stuck; a lane that gives no sign is told once until it speaks again. A signal never closes an alert: a person says what was done. A gate that is told to open and has a vehicle under it is never closed by LynkOmni."
  }
 }

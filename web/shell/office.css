@@ -72,6 +72,8 @@
 .acl-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; min-block-size: 64px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-secondary); font: 13px var(--font-body); cursor: pointer; }
 .acl-card strong { font: 700 18px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
 .acl-card:hover { border-color: var(--border-strong); }
+div.acl-card { cursor: default; }
+div.acl-card:hover { border-color: var(--border-subtle); }
 .acl-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: end; }
 .acl-form .of-field { max-inline-size: none; }
 .acl-form > :not(.of-field) { grid-column: 1 / -1; }   /* notes, tables, lists and the paste box take the whole width; only single fields sit side by side */
@@ -289,3 +291,6 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .hf-day i { inline-size: 100%; background: var(--brand-primary); border-start-start-radius: 2px; border-start-end-radius: 2px; } .hf-day i[data-few] { background: transparent; border: 1px dashed var(--border-strong); }
 .hf-ends { display: flex; justify-content: space-between; margin: 0; color: var(--text-secondary); font-size: 13px; }
 .sy-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 12px; } .sy-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .sy-wd { text-align: center; font-size: 12px; color: var(--text-secondary); overflow: hidden; } .sy-day { display: grid; justify-items: center; align-content: center; gap: 2px; min-block-size: 52px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); font-size: 12px; font-variant-numeric: tabular-nums; } .sy-day strong { font-size: 14px; } .sy-past { opacity: 0.6; border-style: dashed; } .sy-some { background: var(--brand-subtle); } .sy-none { background: var(--bg-subtle); border-style: dashed; }
+
+/* a supplier's questions (ts/src/fairpage.ts): every row takes the whole width, so its boxes line up */
+.rows li > .fr-line { flex: 1; min-inline-size: 0; }
