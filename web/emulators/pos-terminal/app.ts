@@ -9,7 +9,8 @@ import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../.
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
-import { TillCart, tcNext, tcShop } from "../../../ts/src/tillcart.js";
+import { TC_LABEL, TillCart, tcNext, tcShop } from "../../../ts/src/tillcart.js";
+import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
 import { tillDoors } from "../../../ts/src/tilldoors.js";
@@ -85,8 +86,8 @@ const CATALOG: TcItem[] = [
   ["Rice 1 kg", 1500, "food", "6000000000011"], ["Sugar 1 kg", 1400, "food", "6000000000028"], ["Beans 1 kg", 1200, "food", "6000000000035"],
   ["Cooking oil 1 L", 3200, "food", "6000000000042"], ["Bread", 1000, "food", "6000000000059"], ["Eggs, tray of 30", 4500, "food", "6000000000066"],
   ["Milk 500 ml", 600, "drinks", "6000000000073"], ["Water 1.5 L", 700, "drinks", "6000000000080"], ["Soda 300 ml", 500, "drinks", "6000000000097"],
-  ["Wine", 8000, "drinks", "6000000000134"], ["Tea leaves 100 g", 900, "drinks", "6000000000103"], ["Soap bar", 500, "home", "6000000000110"], ["Matches, pack", 300, "home", "6000000000127"],
-].map(([name, price, category, barcode]) => ({ id: newId(), name: String(name), price: Number(price), category: String(category), barcode: String(barcode), ...(name === "Wine" ? { age: 18 } : {}) }));
+  ["Wine", 8000, "drinks", "6000000000134"], ["Tea leaves 100 g", 900, "drinks", "6000000000103"], ["Soap bar", 500, "home", "6000000000110"], ["Matches, pack", 300, "home", "6000000000127"], ["Apples", 1800, "food", "6000000000141"],
+].map(([name, price, category, barcode]) => ({ id: newId(), name: String(name), price: Number(price), category: String(category), barcode: String(barcode), ...(name === "Wine" ? { age: 18 } : {}), ...(name === "Apples" ? { scale: "2345" } : {}) }));
 const NOTES = [500, 1000, 2000, 5000, 10000];
 const SHOP = "Sample shop";
 const DEVICE = "PT";
@@ -144,9 +145,9 @@ const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find
 const TILL = new LiveTill(tcShop({ items: CATALOG, people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), DEVICE, nowSec);
 const CART = new TillCart(TILL, () => CATALOG, () => S.who); S.cart = CART;
 /** The counter next door: a basket held there can go on here. */
-const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]);
+const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]), SELFS = sfSample(TILL.shop, nowSec, BREAD, CATALOG.find((p) => p.age)!.id);
 const PART: TillPart = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: STAFF, who: () => S.who, now: nowSec, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, keys: true, letters: () => DM.touch(), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
-  tills: () => (S.online ? [{ n: 2, till: NEXT }] : []),
+  tills: () => (S.online ? [{ n: 2, till: NEXT }] : []), selfs: () => (S.online ? SELFS : []), weight: (g) => new Intl.NumberFormat(S.lang, { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(CART, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: () => undefined,
     paid: () => { if (CART.due() > 0) { S.input = ""; S.screen = "pay"; } else finish(); }, drawer: { cash: () => cashDue(), add: (n) => { S.cashBack -= n; }, auto: true } }) });
 /** Goods given back at what they really cost (ReturnRecorded); a damaged piece never goes on the shelf again. */
@@ -333,12 +334,12 @@ function tapCard(): void {
   const step = (): void => { S.leds += 1; drawLeds(); if (S.leds < 4) window.setTimeout(step, reduced() ? 0 : 160); else window.setTimeout(() => { S.leds = 0; drawLeds(); pay("card"); }, reduced() ? 0 : 250); };
   step();
 }
+let SCANS = 0;
 function scan(): void {
-  const p = CATALOG[pickIndex(CATALOG.length)]!;
   const beam = $("#beam"); beam.classList.remove("on"); void beam.offsetWidth; beam.classList.add("on");
   if (S.screen === "lock") return;
   if (!["sell", "cart"].includes(S.screen)) return;
-  if (PART.view) return; S.cart.add(p); S.flash = CART.why ? PART.refused() : `${t("scan_added")}: ${p.name}`; draw();
+  if (PART.view) return; const p = CART.scan(SCANS++ % 3 === 1 ? TC_LABEL : CATALOG[pickIndex(CATALOG.length)]!.barcode ?? ""); S.flash = p ? `${t("scan_added")}: ${p.name}` : PART.refused();   // every third is a label of the scale draw();
   window.setTimeout(() => { S.flash = ""; draw(); }, 1600);
 }
 
@@ -690,7 +691,7 @@ function act(a: string): void {
       case "cat": S.category = v; draw(); return;
       case "add": { const p = CATALOG.find((x) => x.id === v); if (p) { S.cart.add(p); if (CART.why) S.flash = PART.refused(); } draw(); if (S.flash) window.setTimeout(() => { S.flash = ""; draw(); }, 1600); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
-      case "dec": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli - 1000); if (!S.cart.lines().length) S.screen = "sell"; draw(); return; }
+      case "dec": { CART.fewer(v); if (!S.cart.lines().length) S.screen = "sell"; draw(); return; }
       case "go": if (v === "pay" && S.screen !== "pay" && !PART.ready()) { S.screen = "cart"; draw(); return; } PART.view = ""; if (v === "count") S.counted = false; S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; S.input = ""; S.note = ""; draw(); return;
       case "method": {
         const m = v as PaymentMethod; S.method = m; S.input = "";

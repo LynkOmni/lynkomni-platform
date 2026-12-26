@@ -31,7 +31,8 @@ import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TablePart } from "../../../ts/src/tablepart.js";
-import { TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
+import { TC_LABEL, TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
+import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
 import { tillDoors } from "../../../ts/src/tilldoors.js";
@@ -195,9 +196,9 @@ const CATALOG: Item[] = ([
   ["Rice 1 kg", 1500, 1150, "food", 10, "6001234500017", "kg", "main", "s1"], ["Sugar 1 kg", 1400, 1100, "food", 8, "6001234500024", "kg", "main", "s1"], ["Beans 1 kg", 1200, 900, "food", 10, "6001234500031", "kg", "main", "s1"],
   ["Cooking oil 1 L", 3200, 2600, "food", 5, "6001234500048", "l", "main", "s2"], ["Bread", 1000, 700, "food", 6, "6001234500055", "pc", "main", "s2"], ["Eggs, tray of 30", 4500, 3800, "food", 3, "6001234500062", "pc", "north", "s2"],
   ["Milk 500 ml", 600, 420, "drinks", 10, "6001234500079", "pc", "main", "s2"], ["Water 1.5 L", 700, 450, "drinks", 12, "6001234500086", "pc", "main", "s1"], ["Soda 300 ml", 500, 330, "drinks", 12, "6001234500093", "pc", "north", "s1"],
-  ["Tea leaves 100 g", 900, 600, "drinks", 5, "6001234500109", "pc", "main", "s1"], ["Soap bar", 500, 320, "home", 6, "6001234500116", "pc", "main", "s2"], ["Matches, pack", 300, 180, "home", 10, "6001234500123", "pc", "north", "s2"],
-] as const).map(([name, price, cost, category, reorder, barcode, unit, branch, supplier]) => { const id = newId(); return { id, productId: id, name, price, cost, category, reorderAtMilli: P(reorder), barcode, unit, variants: [], branch, supplier }; });
-const START: Levels = Object.fromEntries(CATALOG.map((p, i) => [p.id, P([24, 6, 30, 2, 12, 1, 20, 36, 40, 15, 18, 50][i] ?? 0)]));
+  ["Tea leaves 100 g", 900, 600, "drinks", 5, "6001234500109", "pc", "main", "s1"], ["Soap bar", 500, 320, "home", 6, "6001234500116", "pc", "main", "s2"], ["Matches, pack", 300, 180, "home", 10, "6001234500123", "pc", "north", "s2"], ["Apples", 1800, 1100, "food", 8, "6001234500147", "kg", "main", "s1"],
+] as const).map(([name, price, cost, category, reorder, barcode, unit, branch, supplier]) => { const id = newId(); return { id, productId: id, name, price, cost, category, reorderAtMilli: P(reorder), barcode, unit, variants: [], branch, supplier, ...(name === "Apples" ? { scale: "2345" } : {}) }; });
+const START: Levels = Object.fromEntries(CATALOG.map((p, i) => [p.id, P([24, 6, 30, 2, 12, 1, 20, 36, 40, 15, 18, 50, 25][i] ?? 0)]));
 const COSTS = Object.fromEntries(CATALOG.map((p) => [p.id, p.cost]));
 const NOTES = [500, 1000, 2000, 5000, 10000];
 const BUSINESSES = ["Sample shop", "Sample shop, north branch"];
@@ -270,10 +271,10 @@ const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.nam
   limits: () => { const l = restaurantLimits(ent()); return { tables: l.tables, split: l.splitBills }; }, emit: (type, payload) => { emit(type, payload); }, second: (run, done) => PART.second(run, done), manager: (p) => ["manager", "owner"].includes(TILL.find(p)?.role ?? ""), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   pay: (n) => { AT_TABLE = true; PART.asks(n); S.input = ""; if (PART.ready()) { S.tab = "sell"; S.view = "pay"; } }, resumed: (cart) => { S.current = cart ? S.sales.find((x) => x.till === cart) ?? null : null; } }, { bp: 1000, from_guests: 6 });
 /** The counter next door: a basket held there can go on here. */
-const NEXT = tcNext(SELL.shop, nowSell, CATALOG.filter((p) => p.name === "Bread").flatMap((p) => [p.id, p.id]));
+const NEXT = tcNext(SELL.shop, nowSell, CATALOG.filter((p) => p.name === "Bread").flatMap((p) => [p.id, p.id])), SELFS = sfSample(SELL.shop, nowSell, CATALOG.find((p) => p.name === "Bread")!.id, null);
 const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: TILL, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
-  tills: () => (online() ? [{ n: 2, till: NEXT }] : []),
+  tills: () => (online() ? [{ n: 2, till: NEXT }] : []), selfs: () => (online() ? SELFS : []), weight: (g) => new Intl.NumberFormat(S.lang, { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(BASKET, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: level(sku) + n }; },
     paid: () => { if (BASKET.due() > 0) S.view = "pay"; else finishPay(); }, drawer: { cash: () => (S.shift ? expectedCash() : 0), add: (n) => { S.cashMoves += n; } } }),
   gaveBack: (id, sku, qty, amount, why) => {
@@ -282,6 +283,7 @@ const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) =
     if (shelf) S.levels = { ...S.levels, [sku]: level(sku) + qty }; s.returned += amount;
   } });
 /** In the quiet duress view only selling for cash and the receipt work (identity/device_access.py DURESS_VIEW). */
+let SCANS = 0;
 const DURESS_ACTS = new Set(["add", "cash", "cat", "dec", "inc", "newsale", "paycash", "receipt", "scan", "way", "view", "tab"]);
 function duressBlocks(k: string, v: string): boolean {
   if (!DURESS_ACTS.has(k)) return true;
@@ -2440,8 +2442,8 @@ function act(a: string): void {
       case "cat": S.category = v; draw(); return;
       case "add": { const p = item(v); if (p) S.cart.add(p); if (BASKET.why) { toast(PART.refused()); return; } draw(); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
-      case "dec": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli - 1000); if (!S.cart.lines().length) S.view = "main"; draw(); return; }
-      case "scan": { const p = CATALOG.find((x) => x.barcode); if (p) { S.cart.add(p); toast(t("scanned", { product: p.name })); } return; }
+      case "dec": { BASKET.fewer(v); if (!S.cart.lines().length) S.view = "main"; draw(); return; }
+      case "scan": { const p = BASKET.scan(SCANS++ % 2 ? TC_LABEL : CATALOG.find((x) => x.barcode)?.barcode ?? ""); toast(p ? t("scanned", { product: p.name }) : PART.refused()); return; }   // every second is a label of the scale
       case "voice": { for (const [id, q] of parseVoice(t("voice_sample"), CATALOG)) { const p = item(id); if (p) S.cart.add(p, P(q)); } toast(t("heard", { text: t("voice_sample") })); return; }
       case "way": payWith(v); return;
       case "cash": S.input = v; draw(); return;

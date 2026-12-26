@@ -13,7 +13,7 @@ export function tpShare(amount: number, weights: readonly number[]): number[] {
   let left = amount - out.reduce((a, b) => a + b, 0); for (const i of raw.map((_, k) => k).sort((x, y) => (raw[y]!.r > raw[x]!.r ? 1 : raw[y]!.r < raw[x]!.r ? -1 : x - y))) { if (!left) break; out[i]! += 1; left--; } return out;
 }
 
-export interface TpItem { sku: string; name: string; unit?: "each" | "weight"; tax?: string; group?: string; age?: number; deposit?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean; barcode?: string }
+export interface TpItem { sku: string; name: string; unit?: "each" | "weight"; tax?: string; group?: string; age?: number; deposit?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean; barcode?: string; /** Its number on the labels of the shop's scale. */ scale?: string }
 export interface TpChoice { id: string; least: number; most: number; options: readonly { id: string; price: number; choices?: readonly TpChoice[] }[] }
 /** A price from a time on: for everybody, for one area, for one shop, or for a group of customers. The nearest one wins, then the newest. */
 export interface TpPrice { sku: string; price: number; from: number; area?: string; shop?: string; customers?: string }

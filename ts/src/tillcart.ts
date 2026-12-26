@@ -7,16 +7,18 @@ import { LiveTill } from "./tilllive.js";
 import type { TlRole, TlSale, TlShop } from "./tilllive.js";
 import type { TpChoice, TpItem, TpOffer, TpTotal } from "./tillprice.js";
 
-export interface TcItem extends Product { age?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean }
+export interface TcItem extends Product { age?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean; /** Sold by weight: its number on the labels of the shop's scale; the price is for a kilogram. */ scale?: string }
 const TC_ROLES: readonly string[] = ["cashier", "manager", "owner"];
-export const tcItem = (p: TcItem): TpItem => ({ sku: p.id, name: p.name, group: p.category, ...(p.barcode ? { barcode: p.barcode } : {}), ...(p.age ? { age: p.age } : {}), ...(p.allergens ? { allergens: p.allergens } : {}), ...(p.choices ? { choices: p.choices } : {}), ...(p.station ? { station: p.station } : {}), ...(p.course ? { course: p.course } : {}), ...(p.no_offers ? { no_offers: true } : {}) });
+export const tcItem = (p: TcItem): TpItem => ({ sku: p.id, name: p.name, group: p.category, ...(p.barcode ? { barcode: p.barcode } : {}), ...(p.age ? { age: p.age } : {}), ...(p.allergens ? { allergens: p.allergens } : {}), ...(p.choices ? { choices: p.choices } : {}), ...(p.station ? { station: p.station } : {}), ...(p.course ? { course: p.course } : {}), ...(p.no_offers ? { no_offers: true } : {}), ...(p.scale ? { scale: p.scale, unit: "weight" as const } : {}) });
+/** How the sample shop's scale writes its labels, and one of them: 639 grams of the goods with the number 2345. */
+export const TC_LABELS = [{ prefix: "21", item: 5, value: "weight" as const }], TC_LABEL = "2102345006391";
 /** A sample of the counter next door with one basket somebody held there, for the screens until the shop's own tills are joined. */
 export function tcNext(shop: TlShop, now: () => number, skus: readonly string[]): LiveTill {
   const T = new LiveTill(shop, "C2", () => now() - 600), by = shop.people[0]!.id; T.start(by, 0); const id = T.open(by).id!; for (const s of skus) T.add(id, s, 1000); T.hold(id); return T;
 }
 /** The shop as this device knows it: its own list, its offers and its people. A role that never sells counts as a cashier here. */
 export function tcShop(o: { items: readonly TcItem[]; offers: readonly TpOffer[]; people: readonly { person: string; role: string }[]; currency: string; offset_min?: number }): TlShop {
-  return { id: "S1", currency: o.currency, cash_step: 1, taxes: { included: true, bp: {} }, offset_min: o.offset_min ?? 0, offers: [...o.offers], people: o.people.map((p) => ({ id: p.person, role: (TC_ROLES.includes(p.role) ? p.role : "cashier") as TlRole })),
+  return { labels: [...TC_LABELS], id: "S1", currency: o.currency, cash_step: 1, taxes: { included: true, bp: {} }, offset_min: o.offset_min ?? 0, offers: [...o.offers], people: o.people.map((p) => ({ id: p.person, role: (TC_ROLES.includes(p.role) ? p.role : "cashier") as TlRole })),
     items: o.items.map(tcItem), prices: o.items.map((p) => ({ sku: p.id, price: p.price, from: 0 })) };
 }
 export class TillCart extends Cart {
@@ -29,6 +31,10 @@ export class TillCart extends Cart {
     const r = this.till.open(by); this.why = r.why ?? ""; return (this.id = r.id ?? "");
   }
   override add(product: Product, qtyMilli = 1000): void { const id = this.start(); if (!id) return; const r = this.till.add(id, product.id, qtyMilli); this.why = r.why ?? ""; if (!r.ok && !this.sale()?.lines.length) { this.till.drop(id, this.who(), "-"); this.id = ""; } }
+  /** Whatever the scanner read: a product's own code, or a label of the shop's scale. The goods it was, or null and why. */
+  scan(code: string): TcItem | null { const id = this.start(); if (!id) return null; const r = this.till.scan(id, code), s = this.sale(), l = s?.lines.find((x) => x.id === r.id); this.why = r.why ?? ""; if (!r.ok) { if (!s?.lines.length) { this.till.drop(id, this.who(), "-"); this.id = ""; } return null; } return this.products().find((p) => p.id === l?.sku) ?? null; }
+  /** One piece less of what was added last; weighed goods go as they were weighed. */
+  fewer(productId: string): void { const s = this.sale(), l = [...(s?.lines ?? [])].reverse().find((x) => x.sku === productId); this.why = ""; if (!s || !l) return; const r = this.till.less(s.id, l.id, l.qty % 1000 ? l.qty : Math.min(1000, l.qty), this.who()); this.why = r.why ?? ""; }
   override setQty(productId: string, qtyMilli: number): void {
     const s = this.sale(), had = s?.lines.filter((l) => l.sku === productId) ?? []; let gap = Math.max(0, qtyMilli) - had.reduce((n, l) => n + l.qty, 0); this.why = ""; if (!s) return;
     if (gap > 0) { const r = this.till.add(s.id, productId, gap); this.why = r.why ?? ""; return; }

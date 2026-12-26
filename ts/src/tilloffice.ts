@@ -2,12 +2,13 @@
  *  only be stricter, items stopped at every till at once, the service charge and the smallest coin. An owner or a manager decides; every
  *  change is a line with who and when. Each till reads the same shop, so nothing is copied and nothing drifts apart. Whole numbers only. */
 import { TILL_RULES } from "./till.generated.js";
-import type { TpItem, TpOffer } from "./tillprice.js";
-import { LiveTill, tlDay, tlSigns, type TlRes, type TlRole, type TlShop } from "./tilllive.js";
+import { tpHalf, tpLabel, tpPriceAt, type TpItem, type TpLabel, type TpOffer, type TpPrice } from "./tillprice.js";
+import { LiveTill, tlDay, tlSigns, type TlRes, type TlRole, type TlSale, type TlShop } from "./tilllive.js";
 
 const toNo = (why: string): TlRes => ({ ok: false, why }), TO_OK: TlRes = { ok: true };
 const toWhole = (n: unknown, least = 0): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= least;
-export interface ToRow { sku: string; name: string; price: number; group?: string; age?: number; weight?: boolean; deposit?: number }
+export interface ToPlace { id: string; name: string; area: string }
+export interface ToRow { /** Its number on the labels of the scale; it is then sold by weight. */ scale?: string; sku: string; name: string; price: number; group?: string; age?: number; weight?: boolean; deposit?: number }
 
 export class LiveTillOffice {
   tills: LiveTill[] = []; log: { at: number; by: string; what: string; ref: string }[] = []; service = { bp: 0, from_guests: 1 };
@@ -21,11 +22,38 @@ export class LiveTillOffice {
   item(r: ToRow, by: string): TlRes {
     if (!this.boss(by)) return toNo("tl_why_manager"); const sku = r.sku.trim().toUpperCase(), name = r.name.trim(); if (!/^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(sku) || !name) return toNo("tl_why_item"); if (!toWhole(r.price, 1)) return toNo("tl_why_price"); if ((r.age !== undefined && (!toWhole(r.age, 1) || r.age > 99)) || (r.deposit !== undefined && !toWhole(r.deposit))) return toNo("tl_why_amount");
     if (this.shop.items.some((x) => x.sku === sku)) return toNo("tl_why_twice");
-    const it: TpItem = { sku, name, ...(r.group?.trim() ? { group: r.group.trim() } : {}), ...(r.age ? { age: r.age } : {}), ...(r.weight ? { unit: "weight" as const } : {}), ...(r.deposit ? { deposit: r.deposit } : {}) }; this.shop.items.push(it); this.shop.prices.push({ sku, price: r.price, from: this.now() }); return this.note(by, "item", sku);
+    const scale = (r.scale ?? "").trim(); if (scale && !/^\d{1,6}$/.test(scale)) return toNo("tl_why_item"); if (scale && this.shop.items.some((x) => x.scale !== undefined && Number(x.scale) === Number(scale))) return toNo("tl_why_twice");
+    const it: TpItem = { sku, name, ...(r.group?.trim() ? { group: r.group.trim() } : {}), ...(r.age ? { age: r.age } : {}), ...(r.weight ? { unit: "weight" as const } : {}), ...(r.deposit ? { deposit: r.deposit } : {}), ...(scale ? { scale, unit: "weight" as const } : {}) }; this.shop.items.push(it); this.shop.prices.push({ sku, price: r.price, from: this.now() }); return this.note(by, "item", sku);
   }
   /** A new price from a time on, never in the past: what was sold keeps its price. */
-  price(sku: string, price: number, from: number, by: string): TlRes { if (!this.boss(by)) return toNo("tl_why_manager"); if (!this.shop.items.some((x) => x.sku === sku)) return toNo("tl_why_item"); if (!toWhole(price, 1)) return toNo("tl_why_price"); if (from < this.now()) return toNo("tl_why_late"); this.shop.prices = this.shop.prices.filter((p) => !(p.sku === sku && p.from === from && !p.shop && !p.area && !p.customers)); this.shop.prices.push({ sku, price, from }); return this.note(by, "price", sku); }
-  coming(): { sku: string; price: number; from: number }[] { return this.shop.prices.filter((p) => p.from > this.now()).sort((a, b) => a.from - b.from || (a.sku < b.sku ? -1 : 1)); }
+  price(sku: string, price: number, from: number, by: string, where: { shop?: string; area?: string; customers?: string } = {}): TlRes {
+    if (!this.boss(by)) return toNo("tl_why_manager"); if (!this.shop.items.some((x) => x.sku === sku)) return toNo("tl_why_item"); if (!toWhole(price, 1)) return toNo("tl_why_price"); if (from < this.now()) return toNo("tl_why_late"); if ((where.shop && !this.places.some((p) => p.id === where.shop)) || (where.area && !this.places.some((p) => p.area === where.area))) return toNo("tl_why_shop");
+    const w = { ...(where.shop ? { shop: where.shop } : {}), ...(where.area ? { area: where.area } : {}), ...(where.customers?.trim() ? { customers: where.customers.trim() } : {}) }; this.shop.prices = this.shop.prices.filter((p) => !(p.sku === sku && p.from === from && p.shop === w.shop && p.area === w.area && p.customers === w.customers)); this.shop.prices.push({ sku, price, from, ...w }); return this.note(by, "price", sku);
+  }
+  // ---- the shops of a chain: one list of prices, and each shop reads the nearest one
+  places: ToPlace[] = [];
+  place(p: { name: string; area?: string }, by: string): TlRes { if (!this.boss(by)) return toNo("tl_why_manager"); const name = p.name.trim(), area = (p.area ?? "").trim(); if (!name) return toNo("crl_why_name"); if (this.places.some((x) => x.name.toLowerCase() === name.toLowerCase())) return toNo("tl_why_twice"); const id = this.places.length ? `S${this.places.length + 1}` : this.shop.id; this.places.push({ id, name, area }); return this.note(by, "place", id); }
+  /** What an item costs in every shop now, with the price that counts for everybody and for one group of customers. */
+  across(sku: string, customers = ""): { place: ToPlace; price: number | null; group: number | null }[] { const at = this.now(), P = (p: ToPlace, c?: string): number | null => tpPriceAt(this.shop.prices, sku, at, { shop: p.id, area: p.area || undefined, customers: c }); return this.places.map((place) => ({ place, price: P(place), group: customers ? P(place, customers) : null })); }
+
+  // ---- the scale's labels
+  label(L: TpLabel, by: string): TlRes { if (!this.boss(by)) return toNo("tl_why_manager"); if (!/^2\d?$/.test(L.prefix) || !toWhole(L.item, 3) || L.item > 6 || L.prefix.length + L.item > 9) return toNo("tl_why_label"); this.shop.labels = [...(this.shop.labels ?? []).filter((x) => !x.prefix.startsWith(L.prefix) && !L.prefix.startsWith(x.prefix)), L]; return this.note(by, "label", L.prefix); }
+  /** What a label says, before it is ever sold: the item, its grams and what it costs. null when it is no label of this scale. */
+  read(code: string): { name: string; grams: number | null; price: number | null } | null {
+    const c = code.replace(/[\s-]/g, ""), L = (this.shop.labels ?? []).find((x) => c.startsWith(x.prefix)), r = L ? tpLabel(c, L) : null, it = r && this.shop.items.find((x) => x.scale !== undefined && x.scale.padStart(L!.item, "0") === r.item); if (!r || !it) return null;
+    const kg = tpPriceAt(this.shop.prices, it.sku, this.now(), { shop: this.shop.id, area: this.shop.area }); return { name: it.name, grams: r.grams ?? null, price: r.price ?? (kg === null ? null : tpHalf(r.grams!, kg, 1000)) };
+  }
+
+  // ---- after an outage: a till sends all it did, in any order and as often as it likes, and nothing counts twice
+  heard: Record<string, number> = {};
+  /** A till spoke; what it sends joins by its own numbers. How many sales and returns were new. */
+  receive(name: string, sent: { sales: readonly TlSale[]; refunds: LiveTill["refunds"] }): { sales: number; refunds: number } {
+    const T = this.till(name), S = new Set(T.sales.map((s) => s.id)), R = new Set(T.refunds.map((r) => r.id)), out = { sales: 0, refunds: 0 }; this.heard[name] = this.now();
+    for (const s of sent.sales) { if (!S.has(s.id)) { T.sales.push(s); S.add(s.id); out.sales++; } else { const i = T.sales.findIndex((x) => x.id === s.id); if (T.sales[i]!.state !== "done") T.sales[i] = s; } } for (const r of sent.refunds) if (!R.has(r.id)) { T.refunds.push(r); R.add(r.id); out.refunds++; } return out;
+  }
+  /** Each till and how long nobody heard from it; a quiet one goes on selling by itself. */
+  links(): { till: string; heard: number | null; quiet: boolean }[] { return this.tills.map((t) => { const h = this.heard[t.till] ?? null; return { till: t.till, heard: h, quiet: h !== null && this.now() - h > TILL_RULES.link.quiet_s }; }); }
+  coming(): TpPrice[] { return this.shop.prices.filter((p) => p.from > this.now()).sort((a, b) => a.from - b.from || (a.sku < b.sku ? -1 : 1)); }
 
   // ---- offers
   offer(o: TpOffer, by: string): TlRes {

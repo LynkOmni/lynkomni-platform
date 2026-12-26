@@ -42,17 +42,17 @@
      "id": "chain_prices",
      "leader": "Central prices for every shop and format",
      "lynkomni": "Prices by shop, customer group and area, each from its minute",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tillprice.ts (POS-01); its screens are still to build"
+     "where": "ts/src/tillprice.ts (POS-01); ts/src/tilloffice.ts and tillview.ts: shops with their areas, a price for all, an area, a shop or a customer group from a day on, and what an item costs in each shop (ts/test/johnny_self.test.ts)"
     },
     {
      "id": "scales",
      "leader": "Scales and labels at the till and in self-service",
      "lynkomni": "Labels with a price or grams, check digits, weighed goods",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tillprice.ts (POS-02); its screens are still to build"
+     "where": "ts/src/tillprice.ts (POS-02); LiveTill.scan reads the labels of the shop's scale on every till and at self-checkout; the shop sets and tries its labels in ts/src/tillview.ts (ts/test/johnny_self.test.ts)"
     },
     {
      "id": "promotions",
@@ -114,9 +114,9 @@
      "id": "resilience",
      "leader": "Selling through an outage",
      "lynkomni": "A whole day with no network joins in any order and counts once",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-14); its screens are still to build"
+     "where": "ts/src/tilllive.ts (POS-14); LiveTillOffice.receive joins what a till did, in any order and once; ts/src/tillview.ts shows each till's connection (ts/test/johnny_self.test.ts)"
     },
     {
      "id": "training",
@@ -130,9 +130,9 @@
      "id": "loss_prevention",
      "leader": "Loss prevention at the till and in self-checkout",
      "lynkomni": "Signs beside the others, on enough sales, never an accusation; checks by weight, goods taken off, age and a fair draw",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-16, POS-17); its screens are still to build"
+     "where": "ts/src/tilllive.ts (POS-16, POS-17); signs on the day page of ts/src/tillview.ts; self-checkout on LynkKiosk (ts/src/selflive.ts, selfview.ts) with the answer on the staff devices (ts/test/johnny_self.test.ts)"
     },
     {
      "id": "tables_and_courses",

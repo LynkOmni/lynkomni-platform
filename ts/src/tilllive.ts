@@ -3,7 +3,7 @@
  *  stopped at every till, practice, self-scanning with checks, and signs for a manager to look at. It works with no network at all: every step
  *  is a line in the log, and joining the tills later gives the same shop whatever the order the lines come in. Whole numbers only. */
 import { TILL_RULES } from "./till.generated.js";
-import { tpCash, tpHalf, tpPriceAt, tpShare, tpTotal, type TpItem, type TpLine, type TpOffer, type TpPrice, type TpTotal } from "./tillprice.js";
+import { tpCash, tpHalf, tpLabel, tpPriceAt, tpShare, tpTotal, type TpItem, type TpLabel, type TpLine, type TpOffer, type TpPrice, type TpTotal } from "./tillprice.js";
 
 export type TlRole = (typeof TILL_RULES.roles)[number];
 export interface TlPerson { id: string; role: TlRole }
@@ -18,7 +18,7 @@ export interface TlFact { id: string; till: string; at: number; by: string; what
 const TL_OK: TlRes = { ok: true }, tlNo = (why: string): TlRes => ({ ok: false, why }), TL_DAY_S = 86_400, TL_LIM = TILL_RULES.limits;
 const tlAmt = (n: unknown, least = 1): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= least;
 
-export interface TlShop { id: string; area?: string; currency: string; cash_step: number; taxes: { included: boolean; bp: Record<string, number> }; items: TpItem[]; prices: TpPrice[]; offers: TpOffer[]; people: TlPerson[]; offset_min: number; limits?: Partial<{ discount_bp: Partial<Record<TlRole, number>>; return_days: number; refund_alone: number; count_reason_over: number }> }
+export interface TlShop { /** How the shop's own scale writes its labels. */ labels?: TpLabel[]; id: string; area?: string; currency: string; cash_step: number; taxes: { included: boolean; bp: Record<string, number> }; items: TpItem[]; prices: TpPrice[]; offers: TpOffer[]; people: TlPerson[]; offset_min: number; limits?: Partial<{ discount_bp: Partial<Record<TlRole, number>>; return_days: number; refund_alone: number; count_reason_over: number }> }
 
 export class LiveTill {
   sales: TlSale[] = []; shifts: TlShift[] = []; facts: TlFact[] = []; stopped: Record<string, { why: string; by: string; at: number }> = {}; stored: Record<string, number> = {}; used: Record<string, number> = {}; practice = false; private n = 0; private receipts = 0;
@@ -51,6 +51,11 @@ export class LiveTill {
     const extra = tlChoices(it, o.choices ?? {}); if (extra === null) return tlNo("tl_why_choice"); const pick = JSON.stringify(o.choices ?? {});
     const same = s.lines.find((l) => l.sku === it.sku && l.unit === unit && l.extra === extra && !l.hand_bp && o.price === undefined && s.names[l.id + "/c"] === pick); if (same && it.unit !== "weight") { same.qty += qty; return { ok: true, id: same.id }; }
     const l: TpLine = { id: this.id("l"), sku: it.sku, qty, unit, extra, group: it.group ?? "", tax: it.tax ?? "", deposit: it.deposit ?? 0, hand_bp: 0, no_offers: !!it.no_offers }; s.lines.push(l); s.names[l.id] = it.name; s.names[l.id + "/c"] = pick; return { ok: true, id: l.id };
+  }
+  /** Whatever was scanned: a product's own code, or a label of the shop's scale with its grams or its price. A wrong check digit is never sold. */
+  scan(id: string, code: string, qty = 1000): TlRes {
+    const c = code.replace(/[\s-]/g, ""); for (const L of this.shop.labels ?? []) { if (!c.startsWith(L.prefix) || c.length !== 13) continue; const r = tpLabel(c, L), it = r && this.shop.items.find((x) => x.scale !== undefined && x.scale.padStart(L.item, "0") === r.item); if (!it) return tlNo("tl_why_item"); return r.grams === undefined ? this.add(id, it.sku, 1000, { price: r.price! }) : this.add(id, it.sku, r.grams); }
+    return this.add(id, /^\d+$/.test(c) ? c : code, qty);
   }
   /** Fewer, or none: it stays in the log. After payment started nothing is taken off. On a self-scanning basket the shopper may, and it is counted. */
   less(id: string, line: string, qty: number, by: string): TlRes {

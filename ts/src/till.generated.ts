@@ -70,6 +70,10 @@ export const TILL_RULES = {
    "discounts"
   ]
  },
+ "link": {
+  "quiet_s": 600,
+  "rule": "A till that nobody heard from for this long is shown as working without a connection. It goes on selling, and all it did joins by itself, once, in any order."
+ },
  "self": {
   "check_bp": 500,
   "new_bp": 2000,

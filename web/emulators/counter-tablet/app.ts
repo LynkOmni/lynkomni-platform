@@ -41,7 +41,8 @@ import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
-import { TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
+import { TC_LABEL, TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
+import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
 import { tillDoors } from "../../../ts/src/tilldoors.js";
@@ -80,8 +81,8 @@ const WITH = [{ id: "tb_with", least: 1, most: 1, options: [{ id: "p_rice_plate"
 const KITCHEN: Record<string, Partial<TcItem>> = { p_bread: { station: "kitchen", course: 1, allergens: ["gluten"] }, p_soup: { station: "kitchen", course: 1, allergens: ["milk"] }, p_chicken: { station: "kitchen", course: 2, allergens: [], choices: WITH }, p_juice: { station: "bar", course: 1, allergens: [] }, p_water: { station: "bar", course: 1, allergens: [] }, p_soda: { station: "bar", course: 1, allergens: [] }, p_wine: { station: "bar", course: 1 } };
 const CATALOG: Item[] = ([["p_rice", 1500, 1150, "food", 24, "6001"], ["p_sugar", 1400, 1100, "food", 6, "6002"], ["p_beans", 1200, 900, "food", 30, "6003"], ["p_oil", 3200, 2600, "food", 2, "6004"],
   ["p_bread", 1000, 700, "food", 12, "6005"], ["p_eggs", 4500, 3800, "food", 1, "6006"], ["p_milk", 600, 420, "drinks", 20, "6007"], ["p_water", 700, 450, "drinks", 36, "6008"],
-  ["p_soda", 500, 330, "drinks", 40, "6009"], ["p_soup", 2500, 1200, "food", 50, "6010"], ["p_chicken", 6000, 3500, "food", 50, "6011"], ["p_juice", 1500, 600, "drinks", 50, "6012"], ["p_wine", 8000, 5200, "drinks", 12, "6013"]] as const)
-  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level), ...(key === "p_wine" ? { age: 18 } : {}), ...KITCHEN[key] }));
+  ["p_soda", 500, 330, "drinks", 40, "6009"], ["p_soup", 2500, 1200, "food", 50, "6010"], ["p_chicken", 6000, 3500, "food", 50, "6011"], ["p_juice", 1500, 600, "drinks", 50, "6012"], ["p_wine", 8000, 5200, "drinks", 12, "6013"], ["p_apples", 1800, 1100, "food", 25, "6014"]] as const)
+  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level), ...(key === "p_wine" ? { age: 18 } : {}), ...(key === "p_apples" ? { scale: "2345" } : {}), ...KITCHEN[key] }));
 S.levels = Object.fromEntries(CATALOG.map((p) => [p.id, p.level]));
 /** One till, one basket (ts/src/tillcart.ts), with the sample shop's offer and its code. The shop sets both in Tills and prices. */
 const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "p_bread")!.id;
@@ -89,9 +90,9 @@ const SERVICE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "
 const TILL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE], people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "CT", nowSec);
 const CART = new TillCart(TILL, () => [...CATALOG, SERVICE], () => WHO); S.cart = CART;
 /** The counter next door: a basket held there can go on here. */
-const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]);
+const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]), SELFS = sfSample(TILL.shop, nowSec, BREAD, CATALOG.find((p) => p.age)!.id);
 const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t(CATALOG.find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
-  tills: () => (S.online ? [{ n: 2, till: NEXT }] : []),
+  tills: () => (S.online ? [{ n: 2, till: NEXT }] : []), selfs: () => (S.online ? SELFS : []), weight: (g) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(CART, { emit: (type, p) => { LOG.emit(type, p); }, currency: () => C.pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: (S.levels[sku] ?? 0) + n }; },
     paid: () => { const left = CART.due() > 0; S.view = left ? "pay" : "done"; S.cdisplay = left ? "pay" : "thanks"; }, drawer: { cash: () => S.shift?.cash ?? 0, add: (n) => { if (S.shift) { S.shift.cash += n; S.seen = false; } openDrawer(); } } }) });
 /** Tables, shared with every LynkPOS screen (ts/src/tablepart.ts): the sample house adds 10 % from six guests on. */
@@ -180,10 +181,11 @@ function printReceipt(): void {
   $("#paperWrap").hidden = false; $("#paperWrap").classList.remove("torn"); $("#printerStatus").textContent = t("print");
   window.setTimeout(() => { $("#printerStatus").textContent = ""; }, 1500);
 }
+let SCANS = 0; const CODES = CATALOG.filter((x) => !x.choices).map((x) => x.barcode);
 function scan(): void {
-  const p = CATALOG[Math.floor(Math.random() * CATALOG.length)]; if (!p) return;
   if (S.view !== "main" || S.tab !== "sell") { S.tab = "sell"; S.view = "main"; }
-  S.cart.add(p); S.cdisplay = "basket"; if (CART.why) { toast(PART.refused()); return; } toast(t("scanned", { name: t(p.name) }));
+  // the sample goods in front of the scanner: a label of the scale with 639 grams, then other goods by their own codes
+  const p = CART.scan(SCANS++ % 3 === 1 ? TC_LABEL : CODES[randomBelow(CODES.length)]!); S.cdisplay = "basket"; if (!p) { toast(PART.refused()); return; } toast(t("scanned", { name: t(p.name) }));
 }
 
 // ---- screens
@@ -413,7 +415,7 @@ function act(a: string): void {
     case "tab": S.tab = LIMITED ? "sell" : pick([...TABS[S.type]] as Tab[], v, "home"); S.view = "main";   /* the duress view only sells */ PART.shut(); TABLES.shut(); if (S.tab === "sell") S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
     case "cat": S.cat = pick(["all", "food", "drinks", "home"], v, "all"); break;
     case "add": if (prod) { S.cart.add(prod); S.cdisplay = "basket"; if (CART.why) { toast(PART.refused()); return; } } break;
-    case "minus": if (prod) { const l = S.cart.lines().find((x) => x.product.id === prod.id); if (l) S.cart.setQty(prod.id, l.qtyMilli - 1000); } break;
+    case "minus": if (prod) CART.fewer(prod.id); break;
     case "charge": if (webRule("sell", S.registered) !== "ok") { toast(t("needs_registered_device")); return; } if (PART.ready()) { S.view = "pay"; S.cdisplay = "basket"; } break;
     case "method": { const m = pick(["cash", "card", "mobile_money", "bank_transfer"] as PaymentMethod[], v, "cash"); if (!C.methodOk(m, S.realUser)) { toast(t("coming_soon")); return; } S.method = m; if (m === "cash") { const part = PART.takes(); if (!part) break; S.view = "cash"; S.tendered = part; } else { S.cdisplay = "pay"; pay(m); return; } break; }
     case "tip": S.tipPct = pick(["0", "5", "10", "15"], v, "0") === v ? Number(v) : 0; break;

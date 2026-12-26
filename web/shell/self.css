@@ -1,0 +1,17 @@
+/* Self-checkout (ts/src/selfview.ts): the shopper's steps and the staff list. */
+.slf { display: flex; flex-direction: column; gap: 12px; inline-size: 100%; max-inline-size: 640px; margin-inline: auto; }
+.slf p { margin: 0; }
+.slf-big { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 12px; text-align: center; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.slf-big .ic { inline-size: 40px; block-size: 40px; color: var(--brand-ink); } .slf-big strong { font: 700 20px var(--font-heading); overflow-wrap: anywhere; }
+.slf-list, .slf-desk { list-style: none; margin: 0; padding: 0; }
+.slf-list li { display: flex; align-items: center; gap: 12px; min-block-size: 44px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); }
+.slf-list li > span:first-child { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; } .slf-list small { display: block; color: var(--text-secondary); font-size: 13px; }
+.slf-total, .slf-off { display: flex; justify-content: space-between; gap: 12px; } .slf-total strong { font: 700 24px var(--font-heading); } .slf-off { color: var(--status-success-text); }
+.slf button { min-block-size: 48px; padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; }
+.slf button.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .slf button.link { border-color: transparent; background: none; color: var(--brand-ink); padding-inline: 8px; }
+.slf button:disabled { opacity: .55; cursor: default; }
+.slf-acts, .slf-tries, .slf-scan { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .slf-acts button { flex: 1 1 140px; } .slf-tries .note { flex: 1 0 100%; }
+.slf-code { flex: 1 1 200px; display: grid; gap: 4px; font: 600 14px var(--font-body); } .slf-code input { inline-size: 100%; min-block-size: 48px; box-sizing: border-box; }
+.slf-eye { flex: 1 0 100%; inline-size: 100%; max-block-size: 220px; border-radius: var(--radius-card); background: var(--bg-subtle); object-fit: cover; }
+.slf-row { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); } .slf-row p { margin: 4px 0; overflow-wrap: anywhere; }
+.slf-scan > [data-act="sf:cam"] { flex: 1 0 100%; } .slf .slf-code input { padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 500 16px var(--font-body); }

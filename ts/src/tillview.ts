@@ -16,11 +16,11 @@ import type { TpOffer } from "./tillprice.js";
 import { tbTips } from "./tilltables.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface TlCtx { t: Tf; icon: (id: string) => string; today: string; money: (minor: number, currency: string) => string; currency: () => string; day?: (iso: string) => string }
+export interface TlCtx { t: Tf; icon: (id: string) => string; today: string; money: (minor: number, currency: string) => string; currency: () => string; day?: (iso: string) => string; lang?: () => string }
 export const TL_PAGES = ["tl_day", "tl_try", "tl_items", "tl_offers", "tl_rules", "tl_tables"] as const;
 const tillEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Every reason of the till in words that already exist where they fit. */
-const TL_WHY: Record<string, string> = { tl_why_state: "acl_why_state", tl_why_amount: "acl_why_amount", tl_why_reason: "ag_why_reason", tl_why_own: "ag_why_own", tl_why_person: "cm_why_person", tl_why_paying: "bo_why_pay_first", tl_why_owner: "acl_why_owner_only", tl_why_due: "cw_why_money", tl_why_twice: "co_why_code_taken", tl_why_price: "cw_why_number" };
+const TL_WHY: Record<string, string> = { tl_why_state: "acl_why_state", tl_why_amount: "acl_why_amount", tl_why_reason: "ag_why_reason", tl_why_own: "ag_why_own", tl_why_person: "cm_why_person", tl_why_paying: "bo_why_pay_first", tl_why_owner: "acl_why_owner_only", tl_why_due: "cw_why_money", tl_why_twice: "co_why_code_taken", tl_why_price: "cw_why_number", tl_why_shop: "acl_why_state" };
 const TL_WAY: Record<string, string> = { cash: "acl_way_cash", card: "acl_way_card", mobile_money: "acl_mobile", bank_transfer: "acl_way_bank", wallet: "tl_wallet", gift_card: "tl_gift_card", store_credit: "tl_store_credit" };
 const TL_SIGN: Record<string, string> = { voids: "tl_sign_voids", refunds: "tl_came_back", drawer: "tl_sign_drawer", discounts: "tl_off" };
 
@@ -76,8 +76,11 @@ export class TillView {
       <div class="acl-cards">${cell("of_fig_sales", String(d.sales))}${cell("of_total", this.m(d.total))}${cell("tl_given", this.m(d.off))}${cell("tl_came_back", this.m(d.back))}</div>
       ${d.waiting ? `<p class="note">${tillEsc(this.t("tl_waiting", { n: d.waiting }))}</p>` : ""}
       ${this.part("tl_by_way", ways.length ? this.table(["acl_f_way", "of_col_amount"], ways.map(([w, n]) => [tillEsc(this.t(TL_WAY[w]!)), this.m(n)]), [1]) : this.none())}
-      ${this.part("tl_drawers", shifts.length ? this.table(["tl_till", "gl_col_person", "of_col_state", "wh_counted", "of_col_difference", "of_credit_reason"], shifts.map(({ t, h }) => [`<bdi>${tillEsc(t.till)}</bdi>`, tillEsc(this.person(h.by)), tillEsc(this.t(h.closed === undefined ? "acl_dispute_open" : "bu_o_closed")), h.counted === undefined ? "–" : this.m(h.counted), h.diff === undefined ? "–" : this.m(h.diff), tillEsc(h.reason || "–")]), [3, 4]) : this.none(), "tl_drawers_rule")}`;
+      ${this.part("tl_drawers", shifts.length ? this.table(["tl_till", "gl_col_person", "of_col_state", "wh_counted", "of_col_difference", "of_credit_reason"], shifts.map(({ t, h }) => [`<bdi>${tillEsc(t.till)}</bdi>`, tillEsc(this.person(h.by)), tillEsc(this.t(h.closed === undefined ? "acl_dispute_open" : "bu_o_closed")), h.counted === undefined ? "–" : this.m(h.counted), h.diff === undefined ? "–" : this.m(h.diff), tillEsc(h.reason || "–")]), [3, 4]) : this.none(), "tl_drawers_rule")}${this.linksPart()}`;
   }
+
+  /** Which till was heard from, and which sells by itself; all it did joins once, in any order. */
+  private linksPart(): string { const L = this.O.links().filter((x) => x.heard !== null); return L.length ? this.part("tl_links", this.table(["tl_till", "of_col_state", "tl_heard"], L.map((x) => [`<bdi>${tillEsc(x.till)}</bdi>`, tillEsc(this.t(x.quiet ? "tl_quiet" : "dr_st_live")), tillEsc(new Intl.DateTimeFormat(this.c.lang?.() ?? undefined, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(x.heard! * 1000))])), "tl_links_rule") : ""; }
 
   // ---- the till to practise on ------------------------------------------------------------------------------------------------------
   private tryPage(): string {
@@ -99,7 +102,7 @@ export class TillView {
   // ---- items and prices -------------------------------------------------------------------------------------------------------------
   private grid(id: string): DataGrid {
     const C: Record<string, GridCol[]> = {
-      it: [{ key: "sku", label: "tl_item_code", kind: "text", eg: "MILK-1L" }, { key: "name", label: "crl_f_name", kind: "text", hint: "tl_s_milk" }, { key: "price", label: "of_price", kind: "amount", eg: "1250" }, { key: "group", label: "of_group", kind: "text", eg: "A" }, { key: "age", label: "tl_f_age", kind: "amount", eg: "18" }, { key: "deposit", label: "of_field_deposit", kind: "amount", eg: "25" }],
+      it: [{ key: "sku", label: "tl_item_code", kind: "text", eg: "MILK-1L" }, { key: "name", label: "crl_f_name", kind: "text", hint: "tl_s_milk" }, { key: "price", label: "of_price", kind: "amount", eg: "1250" }, { key: "group", label: "of_group", kind: "text", eg: "A" }, { key: "age", label: "tl_f_age", kind: "amount", eg: "18" }, { key: "deposit", label: "of_field_deposit", kind: "amount", eg: "25" }, { key: "scale", label: "tl_scale_no", kind: "amount", eg: "2345" }],
       ti: [{ key: "name", label: "gl_col_person", kind: "text", hint: "tl_eg_person" }, { key: "minutes", label: "sn_f_minutes", kind: "amount", eg: "480" }, { key: "weight", label: "cs_col_weight", kind: "amount", eg: "2" }] };
     return (this.g[id] ??= new DataGrid(id, C[id]!, 2));
   }
@@ -107,8 +110,24 @@ export class TillView {
   private itemsPage(): string {
     const O = this.O, sold = O.shop.items.map((x) => { const p = O.shop.prices.filter((q) => q.sku === x.sku && q.from <= this.at() && !q.shop && !q.area && !q.customers).sort((a, b) => b.from - a.from)[0]; return [`<strong>${tillEsc(x.name)}</strong><br><bdi class="note">${tillEsc(x.sku)}</bdi>`, tillEsc(x.group ?? "–"), p ? this.m(p.price) : "–", x.age ? `${x.age}+` : "–"]; }), next = O.coming();
     return `${this.part("wh_add_items", `${this.html("it")}${this.acts(this.btn("items", "acl_save", "primary"), ...(O.shop.items.length ? [] : [this.btn("sample", "so_load_sample")]))}`, "tl_items_rule")}
-      ${O.shop.items.length ? this.part("tl_new_price", `<div class="acl-form">${this.select("psku", "of_item", this.items())}${this.field("pprice", "of_price", this.plain(1250), "decimal", ` (${this.c.currency()})`)}${this.field("pfrom", "acl_f_from", fromDayNumber(dayNumber(this.c.today) + 7), "numeric")}</div>${this.acts(this.btn("price", "acl_save", "primary"))}${next.length ? this.table(["of_item", "of_price", "acl_f_from"], next.map((p) => [tillEsc(this.item(p.sku)), this.m(p.price), tillEsc(this.date(p.from))]), [1]) : ""}`, "tl_price_rule") : ""}
+      ${O.shop.items.length ? this.part("tl_new_price", `<div class="acl-form">${this.select("psku", "of_item", this.items())}${this.field("pprice", "of_price", this.plain(1250), "decimal", ` (${this.c.currency()})`)}${this.field("pfrom", "acl_f_from", fromDayNumber(dayNumber(this.c.today) + 7), "numeric")}${O.places.length ? this.select("pwhere", "tl_where", this.wheres()) : ""}${this.field("pgroup", "tl_group", this.t("tl_eg_group"))}</div>${this.acts(this.btn("price", "acl_save", "primary"))}${next.length ? this.table(["of_item", "of_price", "acl_f_from", "wh_col_where"], next.map((p) => [tillEsc(this.item(p.sku)), this.m(p.price), tillEsc(this.date(p.from)), tillEsc(this.whereIs(p))]), [1]) : ""}`, "tl_price_rule") : ""}
+      ${this.placesPart()}${this.scalePart()}
       ${sold.length ? this.part("cpq_col_items", this.table(["of_item", "of_group", "of_price", "tl_f_age"], sold, [2, 3])) : ""}`;
+  }
+
+  // ---- the shops of a chain, and the shop's scale
+  private areas = (): string[] => [...new Set(this.O.places.map((p) => p.area).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  private wheres(): [string, string][] { return [["", this.t("of_filter_all")], ...this.areas().map((a): [string, string] => [`a:${a}`, `${this.t("gv_col_area")}: ${a}`]), ...this.O.places.map((p): [string, string] => [`s:${p.id}`, p.name])]; }
+  private whereIs(p: { shop?: string; area?: string; customers?: string }): string { return [p.shop ? this.O.places.find((x) => x.id === p.shop)?.name ?? p.shop : p.area ? `${this.t("gv_col_area")}: ${p.area}` : this.t("of_filter_all"), p.customers ?? ""].filter(Boolean).join(" · "); }
+  private placesPart(): string {
+    const O = this.O, G = [...new Set(O.shop.prices.map((p) => p.customers).filter((x): x is string => !!x))], first = O.shop.prices.find((p) => p.shop || p.area)?.sku; if (first) this.f["asku"] ??= first; const g = G.includes(this.f["agroup"] ?? "") ? this.f["agroup"]! : G[0] ?? "";
+    const list = O.places.length && O.shop.items.length ? `<h3>${tillEsc(this.t("tl_across"))}</h3><div class="acl-form">${this.select("asku", "of_item", this.items())}${G.length > 1 ? this.select("agroup", "tl_group", G.map((x) => [x, x] as const)) : ""}</div>${this.table(["of_dept_shop", "gv_col_area", "of_price", ...(g ? ["tl_group"] : [])], O.across(this.f["asku"] ?? "", g).map((x) => [tillEsc(x.place.name), tillEsc(x.place.area || "–"), x.price === null ? "–" : this.m(x.price), ...(g ? [`${tillEsc(g)}: ${x.group === null ? "–" : this.m(x.group)}`] : [])]), [2])}` : "";
+    return this.part("gvp_retail", `<div class="acl-form">${this.field("sname", "crl_f_name", `${this.t("of_dept_shop")} 2`)}${this.field("sarea", "gv_col_area", "A")}</div>${this.acts(this.btn("place", "acl_save", "primary"))}${list}`, "tl_shops_rule");
+  }
+  private scalePart(): string {
+    const O = this.O, L = O.shop.labels?.[0], F = this.f; F["lp"] ??= L?.prefix ?? "21"; F["li"] ??= String(L?.item ?? 5); F["lh"] ??= L?.value ?? "weight"; const seen = (F["ltry"] ?? "").trim() ? O.read(asciiDigits(F["ltry"]!)) : null;
+    const say = !L || !(F["ltry"] ?? "").trim() ? "" : seen ? `<p><strong>${tillEsc(seen.name)}</strong>${seen.grams === null ? "" : ` · ${tillEsc(new Intl.NumberFormat(this.c.lang?.() ?? undefined, { style: "unit", unit: "gram" }).format(seen.grams))}`}${seen.price === null ? "" : ` · ${this.m(seen.price)}`}</p>` : noticeHtml(this.t, { level: "error", text: this.t("tl_why_unread"), how: this.t("acl_fix_and_save") });
+    return this.part("tl_scale", `<div class="acl-form">${this.field("lp", "tl_l_start", "21", "numeric")}${this.field("li", "tl_l_digits", "5", "numeric")}${this.select("lh", "tl_l_holds", [["weight", this.t("cs_col_weight")], ["price", this.t("of_price")]])}</div>${this.acts(this.btn("label", "acl_save", "primary"))}${L ? `<div class="acl-form">${this.field("ltry", "tl_l_try", "2102345006391", "numeric")}</div>${this.acts(this.btn("tryit", "fw_try"))}${say}` : ""}`, "tl_scale_rule");
   }
 
   // ---- offers -----------------------------------------------------------------------------------------------------------------------
@@ -147,6 +166,8 @@ export class TillView {
     a.start("u-amina", 100 * u * k); b.start("u-jean", 100 * u * k); const first = sell(a, "u-amina", "cash", [["BREAD", 4], ["MILK", 2]]); sell(a, "u-amina", "card", [["OIL", 1]]); sell(b, "u-jean", "mobile_money", [["WINE", 2], ["BREAD", 1]]); sell(b, "u-jean", "cash", [["JUICE", 2]]);
     a.giveBack(first, { [a.sale(first)!.lines[1]!.id]: 1000 }, "u-jean", w("tl_eg_broken")); b.count(106 * u * k - 50, "u-jean");
     O.stop("MILK", w("tl_eg_recall"), "u-jean"); O.charge(1000, 6, "u-owner");
+    for (const [n, area] of [[1, "A"], [2, "A"], [3, "B"]] as const) O.place({ name: `${w("of_dept_shop")} ${n}`, area }, "u-owner"); O.price("OIL", Math.round(5.8 * u * k), now, "u-owner", { area: "A" }); O.price("OIL", Math.round(5.5 * u * k), now, "u-owner", { shop: "S2" }); O.price("OIL", Math.round(5.6 * u * k), now, "u-owner", { customers: w("tl_eg_group") });
+    O.item({ sku: "APPLES", name: w("tl_s_apples"), price: Math.round(3.99 * u * k), group: "A", scale: "2345" }, "u-owner"); O.label({ prefix: "21", item: 5, value: "weight" }, "u-owner"); O.heard["T1"] = now - 60; O.heard["T2"] = now - 5400;
   }
 
   // ---- acts -------------------------------------------------------------------------------------------------------------------------
@@ -169,9 +190,12 @@ export class TillView {
     else if (k === "new") { this.sale = ""; wipe("why"); }
     else if (k === "items") {
       const G = this.grid("it"), left: typeof G.rows = [], bad: (string | null)[] = []; let n = 0;
-      for (const r of G.filled()) { const x = O.item({ sku: r["sku"] ?? "", name: r["name"] ?? "", price: this.amount(r["price"]), group: r["group"] ?? "", ...((r["age"] ?? "").trim() ? { age: this.int(r["age"]) } : {}), ...((r["deposit"] ?? "").trim() ? { deposit: this.amount(r["deposit"]) } : {}) }, by); if (x.ok) n++; else { left.push(r); bad.push(x.why!); } }
+      for (const r of G.filled()) { const x = O.item({ sku: r["sku"] ?? "", name: r["name"] ?? "", price: this.amount(r["price"]), group: r["group"] ?? "", ...((r["age"] ?? "").trim() ? { age: this.int(r["age"]) } : {}), ...((r["deposit"] ?? "").trim() ? { deposit: this.amount(r["deposit"]) } : {}), ...((r["scale"] ?? "").trim() ? { scale: asciiDigits(r["scale"]!) } : {}) }, by); if (x.ok) n++; else { left.push(r); bad.push(x.why!); } }
       if (!n && !left.length) this.note = { ok: false, text: this.t("acl_why_nothing") }; else { G.reset(2); G.rows = [...left, ...G.rows].slice(0, Math.max(2, left.length)); this.why["it"] = bad; this.note = left.length ? { ok: false, text: this.t("fw_some_left", { n }) } : { ok: true, text: this.t("cf_ok_manual", { n }) }; } }
-    else if (k === "price") { const at = this.when(F["pfrom"]); if (Number.isNaN(at)) this.note = { ok: false, text: this.t("cf_why_day") }; else if (this.said(O.price(F["psku"] ?? "", this.amount(F["pprice"]), at, by))) wipe("pprice", "pfrom"); }
+    else if (k === "price") { const at = this.when(F["pfrom"]); if (Number.isNaN(at)) this.note = { ok: false, text: this.t("cf_why_day") }; else if (this.said(O.price(F["psku"] ?? "", this.amount(F["pprice"]), at, by, { ...((F["pwhere"] ?? "").startsWith("s:") ? { shop: F["pwhere"]!.slice(2) } : {}), ...((F["pwhere"] ?? "").startsWith("a:") ? { area: F["pwhere"]!.slice(2) } : {}), ...((F["pgroup"] ?? "").trim() ? { customers: F["pgroup"]! } : {}) }))) wipe("pprice", "pfrom", "pgroup"); }
+    else if (k === "place") { if (this.said(O.place({ name: F["sname"] ?? "", area: F["sarea"] ?? "" }, by))) wipe("sname", "sarea"); }
+    else if (k === "label") this.said(O.label({ prefix: asciiDigits(F["lp"] ?? "").trim(), item: this.int(F["li"]), value: F["lh"] === "price" ? "price" : "weight" }, by));
+    else if (k === "tryit") { /* the page is drawn again with what the label says */ }
     else if (k === "offer") this.addOffer(by);
     else if (k === "end") this.said(O.endOffer(a.split(":").slice(3).join(":"), by));
     else if (k === "limits") { if (this.said(O.limits({ cashier_bp: this.pc(F["lc"]), manager_bp: this.pc(F["lm"]), return_days: this.int(F["ld"]), refund_alone: this.amount(F["lr"]), count_reason_over: this.amount(F["lx"]) }, by))) for (const x of ["lc", "lm", "ld", "lr", "lx"]) delete F[x]; }

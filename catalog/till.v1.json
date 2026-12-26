@@ -10,6 +10,7 @@
  "age_checks": ["looked_older", "id_seen"],
  "label": {"value": ["price", "weight"]},
  "watch": {"window_days": 30, "least_sales": 50, "times": 3, "signs": ["voids", "refunds", "drawer", "discounts"]},
+ "link": {"quiet_s": 600, "rule": "A till that nobody heard from for this long is shown as working without a connection. It goes on selling, and all it did joins by itself, once, in any order."},
  "self": {"check_bp": 500, "new_bp": 2000, "weight_off_g": 30, "signs": ["weight", "taken_off", "age"]},
  "table": {"split": ["even", "seats", "lines", "amounts"], "states": ["waiting", "sent", "ready", "served"], "tips": ["even", "hours"]}
 }

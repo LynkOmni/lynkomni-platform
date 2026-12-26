@@ -30,8 +30,17 @@ import { ScanCam } from "../../../ts/src/scancam.js";
 import { CkScan } from "../../../ts/src/scanview.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
+import { paymentPayload, salePayload } from "../../../ts/src/pos.js";
+import { asciiDigits } from "../../../ts/src/codefield.js";
+import { readBar } from "../../../ts/src/barread.js";
+import { LiveTill } from "../../../ts/src/tilllive.js";
+import { TC_LABEL, TillCart, tcShop, type TcItem } from "../../../ts/src/tillcart.js";
+import { LiveSelf } from "../../../ts/src/selflive.js";
+import { SelfPage } from "../../../ts/src/selfview.js";
+import { newId, randomBelow } from "../../../ts/src/emulator.js";
+
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "door" | "tickets" | "answer" | "near" | "check";
+type Mode = "home" | "door" | "tickets" | "answer" | "near" | "check" | "self";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -61,10 +70,28 @@ function nearHtml(): string {
 }
 /** LynkCheck on the kiosk: anyone checks a paper, a ticket or a label, with no account; nobody is let in here and nothing is kept. */
 const CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { void CHECK.read(text); }, () => draw());
+/** Self-checkout (LynkPOS): the sample shop's goods with their own codes, and apples by the kilogram with a label of the scale. */
+const GOODS: TcItem[] = ([["p_bread", 1000, "food", "6001234500055", 400], ["p_milk", 600, "drinks", "6001234500079", 520], ["p_rice", 1500, "food", "6001234500017", 1010], ["p_wine", 8000, "drinks", "6001234500130", 1300], ["p_apples", 1800, "food", "6001234500147", 0]] as const).map(([name, price, category, barcode]) => ({ id: newId(), name, price, category, barcode, ...(name === "p_wine" ? { age: 18 } : {}), ...(name === "p_apples" ? { scale: "2345" } : {}) }));
+const GRAMS: Record<string, number> = { p_bread: 400, p_milk: 520, p_rice: 1010, p_wine: 1300 }, nowSec = (): number => Math.floor(Date.now() / 1000), good = (sku: string): TcItem | undefined => GOODS.find((g) => g.id === sku);
+const STILL = new LiveTill(tcShop({ items: GOODS, people: [{ person: "s-self", role: "cashier" }], currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [GOODS[0]!.id], n: 3, price: 2400 }] }), "K5", nowSec);
+const SELF = new LiveSelf(STILL, nowSec, () => randomBelow(10_000), (sku) => GRAMS[good(sku)?.name ?? ""] ?? 0), SOLD = new TillCart(STILL, () => GOODS, () => "shopper"); let off = false, receipts = 0;
+const SPAGE: SelfPage = new SelfPage(SELF, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => C.money(n), weight: (g) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "gram" }).format(g), name: (sku) => t(good(sku)?.name ?? "p_bread"), online: () => S.online, camera: () => EYE.view(), redraw: () => draw(), signal: (yes) => KIT.press(yes ? "confirm" : "error"), digits: (x) => asciiDigits(x),
+  samples: () => [...GOODS.slice(0, 4).map((g) => ({ code: g.barcode ?? "", name: t(g.name) })), { code: TC_LABEL, name: t("p_apples") }],
+  paid: () => { const s = SELF.basket(), p = s?.pays.find((x) => x.state === "confirmed"); if (s && p) LOG.emit("PaymentConfirmed", { payment_id: payId, provider_reference: "SAMPLE" }, "server"); } });
+const EYE = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { SPAGE.read(text); }, () => draw(), "sfVideo", readBar);
+let payId = "";
+/** The payment went to the provider: the sale and its payment are written, and only the provider's answer confirms it. */
+function selfPay(): void {
+  const s = SELF.basket(), p = s?.pays.find((x) => x.state === "waiting"); if (!s || !p || payId === p.id + s.id) return; SOLD.resume(s.id); const sale = salePayload({ lines: () => SOLD.lines().map((l) => ({ ...l, product: { ...l.product, name: t(l.product.name) } })) }, newId(), `K5-${++receipts}`, C.pack().currency);
+  LOG.emit("SaleRecorded", sale); const q = paymentPayload(newId(), sale.sale_id, p.way as "card", p.amount); payId = q.payment_id; LOG.emit("PaymentRecorded", q); window.setTimeout(() => SPAGE.answered(!S.fail), 1600);
+}
+/** A member of staff answers on their own device; here the tester plays them. */
+function selfStaff(yes: boolean): void { const w = SELF.waiting(); if (!w) return; SELF.answer(w.id, yes, "s-self"); if (yes) off = false; SPAGE.told(w); }
 const CHECK = new CkScan({ t, icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw(), camera: () => CAM.view(), signal: (good) => KIT.press(good ? "confirm" : "error") }, undefined, "ck:scan:", false);
 function home(): string {
   return `<div class="khome" data-wait-area data-shape="tiles">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>
     <button type="button" class="kchoice" data-act="go:door">${icon("product-attend")}<span><strong>${esc(t("k_attend"))}</strong><span>${esc(t("k_attend_sub"))}</span></span></button>
+    <button type="button" class="kchoice" data-act="go:self">${icon("product-pos")}<span><strong>${esc(t("slf_title"))}</strong><span>${esc(t("slf_hint"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:tickets">${icon("product-queue")}<span><strong>${esc(t("k_ticket"))}</strong><span>${esc(t("k_ticket_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:answer">${icon("product-survey")}<span><strong>${esc(t("k_answer"))}</strong><span>${esc(t("k_answer_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:check">${icon("product-check")}<span><strong>${esc(t("of_page_ck_scan"))}</strong><span>${esc(t("kc_code"))}</span></span></button>
@@ -76,6 +103,7 @@ function screen(): string {
     const m = PH.att.door.ownLang ? null : PH.att.door.member, tt = m ? SPEAK.t(m.lang) : t, attrs = m ? ` lang="${esc(SPEAK.code(m.lang))}" dir="${SPEAK.dir(m.lang)}"` : "";
     return bar(tt("k_attend"), tt, attrs) + atDoor(PH.att, look(), SPEAK, true);
   }
+  if (S.mode === "self") { const told = SELF.told(); SELF.bag = told === null ? null : told + (off ? 250 : 0); return `${bar(t("slf_title"))}<div class="slf">${SPAGE.html()}</div>`; }
   if (S.mode === "tickets") return bar(t("k_ticket")) + quKioskView(PH.q, quLook());
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
   if (S.mode === "check") return `${bar(t("of_page_ck_scan"))}<div class="of-phone">${CHECK.html()}</div>`;
@@ -96,13 +124,13 @@ const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document
  *  start ends the visit and clears the trail, so the next person never goes back into someone else's visit. */
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 function startTrail(): void {
-  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (S.mode === "door" ? { id: "door", path: "/attendance/door" } : { id: S.mode, path: "/queue/kiosk", step: S.mode === "home" ? undefined : S.mode }),
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (S.mode === "door" ? { id: "door", path: "/attendance/door" } : S.mode === "self" ? { id: "self", path: "/pos/basket" } : { id: S.mode, path: "/queue/kiosk", step: S.mode === "home" ? undefined : S.mode }),
     state: S, keys: ["mode"], draw: () => draw(), device: "tablet" });
 }
-function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode !== "check") CAM.off(); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
+function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode !== "check") CAM.off(); if (S.mode !== "self") { EYE.off(); if (SELF.sale) SPAGE.leave(); } if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen();
-  $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : "";
+  $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "self" && SELF.waiting() ? `${esc(t("slf_desk"))}<br><button type="button" class="kstaff" data-act="sfstaff:1">${esc(t("slf_yes"))}</button> <button type="button" class="kstaff" data-act="sfstaff:0">${esc(t("slf_no"))}</button>` : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
   paper.hidden = !tk; paper.innerHTML = tk ? quPaper(PH.q, tk, { ...quLook(), paper: true }) : "";
@@ -114,6 +142,9 @@ function act(a: string): void {
   else if (a === "go:answer") { S.mode = "answer"; PH.s.restartKiosk(); }
   else if (a === "go:tickets") { S.mode = "tickets"; PH.q.kioskDone = null; PH.q.refused = ""; }
   else if (a === "go:door") { S.mode = "door"; PH.att.doorReset(); }
+  else if (a.startsWith("sf:")) { if (SPAGE.act(a) === "end") S.mode = "home"; selfPay(); }
+  else if (a.startsWith("sfstaff:")) { selfStaff(a.endsWith("1")); return; }
+  else if (a === "go:self") { S.mode = "self"; off = false; SPAGE.begin(); }
   else if (a.startsWith("ck:scan:")) CHECK.act(a.slice(8));
   else if (a === "go:check") { S.mode = "check"; CHECK.reset(); }
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
@@ -122,15 +153,16 @@ function act(a: string): void {
 }
 function panel(): void {
   const box = (id: string, on: boolean, label: string): string => `<label><input type="checkbox" data-kctl="${id}" ${on ? "checked" : ""}> <span>${esc(label)}</span></label>`;
-  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + `<div class="ctl-extra">${box("face", PH.att.readers.face, t("k_camera"))}${box("finger", PH.att.readers.finger, t("k_reader"))}</div>` + DEV.control();
+  $("#panel").innerHTML = panelHtml(["online", "fail", "country", "dark", "lang", "turn"], S, W, C) + `<div class="ctl-extra">${box("face", PH.att.readers.face, t("k_camera"))}${box("finger", PH.att.readers.finger, t("k_reader"))}</div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "near"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "self", "self-help", "self-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "near"], (k) => {
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
     if (k === "home") S.mode = "home";
     else if (k === "near") S.mode = "near";
+    else if (k.startsWith("self")) { S.mode = "self"; SPAGE.leave(); off = false; SPAGE.begin(); if (k !== "self") { for (const g of GOODS.slice(0, 2)) SELF.scan(g.barcode ?? ""); SELF.scan(TC_LABEL); } if (k === "self-help") SELF.call(); if (k === "self-done") { SELF.pay("card"); const w = SELF.waiting(); if (w) { SELF.answer(w.id, true, "s-self"); SELF.pay("card"); } const s = SELF.basket()!; STILL.answer(s.id, s.pays[0]!.id, "confirmed"); } }
     else if (k === "check" || k === "check-answer") { act("go:check"); if (k === "check-answer") act("ck:scan:try:real"); return; }
     else if (k === "tickets") S.mode = "tickets";
     else if (k === "ticket-taken") { S.mode = "tickets"; act("qu:kiosk:SRV"); return; }
@@ -146,7 +178,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if (el.dataset["in"] === "sf:code") SPAGE.input(el.value); else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });
@@ -157,6 +189,7 @@ function main(): void {
     if (panelChange(el, S, DATA)) panel(); draw();
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.target as HTMLElement).id === "sfCode") { act("sf:add"); e.preventDefault(); return; }
     if (DEV.key(e)) return;
     if ((e.target as HTMLElement).closest("input,select,textarea")) return;
     if (S.mode !== "door") return;
