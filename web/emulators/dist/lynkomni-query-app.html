@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0YFkNA6MbPYcCu6XehzSYU0TqidiuB5E5RPjbwIcL1A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-UysKy0yuVkZlBR2FAE4WNSvEmwu7ImxHaK/q+AGa49M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -11087,7 +11087,7 @@ class LiveQuery {
     dump(who, site) {
         const l = (m, none) => m.get(site) ?? none, role = this.people.get(who), u = this.month(), cut = (m) => [...m].map(([k, n]) => [k.split("\n"), n]).filter(([k]) => k[0] === site);
         return { who, role, plan: this.plan, used: { ...u }, team: role === "client" ? [] : this.team, clients: [...this.clients.values()].map(({ id, name, send }) => ({ id, name, send })),
-            sites: [...this.sites.values()].map((s) => ({ id: s.id, address: s.address, proven: s.proven, client: s.client, google: !!s.google, proof: s.proof ?? (s.proven ? "proven" : "not_asked"), mark: s.mark ?? null, counter: !!s.counter, key: s.key ?? null, goes: s.goes ?? null })), words: Object.fromEntries([...this.words].filter(([, w]) => w.size).map(([s, w]) => [s, [...w]])),
+            sites: [...this.sites.values()].map((s) => ({ id: s.id, address: s.address, proven: s.proven, client: s.client, google: !!s.google, proof: s.proof ?? (s.proven ? "proven" : "not_asked"), mark: s.mark ?? null, counter: !!s.counter, key: s.key ?? null, goes: s.goes ?? null, ill: s.ill ?? null })), words: Object.fromEntries([...this.words].filter(([, w]) => w.size).map(([s, w]) => [s, [...w]])),
             goals: [...this.goals.values()].map(({ site: s, kind, word, target, by_day }) => ({ site: s, kind, word, target, by_day })), facts: l(this.factList, []), meanings: l(this.meaningList, []), noted: l(this.notes, []), law: [...l(this.lawful, new Set())], links: Object.fromEntries(l(this.linkLists, new Map())),
             questions: l(this.questionList, []), names: l(this.nameList, []), rivals: l(this.rivalList, []), club: this.clubs.has(site), hand: l(this.handList, []), rival_words: [...l(this.rivalWordList, new Map())].flatMap(([rival, x]) => x.map(([word, value]) => ({ rival, word, value }))), said_no: [...this.saidNo], limit: this.limitList.get(site) ?? null,
             ad_results: l(this.resultList, []), sheets: l(this.sheetList, []), marks: l(this.markList, []), tones: l(this.toneList, []), announcing: this.announces.has(site), history: l(this.oldList, []).map(qyPackHist), elsewhere: this.elsewhere, tags: Object.fromEntries([...l(this.tagList, new Map())].filter(([, x]) => x.size).map(([w, x]) => [w, [...x]])), listings: this.listings(site),
@@ -14090,8 +14090,8 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
     }
     home() {
         const t = this.c.t, w = this.w, q = w.live, l = this.three();
-        const goes = q.sites.get(w.site)?.goes;
-        return `${goes ? `<p class="qv-note bad" role="status">${qvEsc(t("qy_lv_on", { d: this.c.day(goes) }))}</p>` : ""}<div class="qv-cols">${this.startCard()}${this.askCard()}${this.sitesCard()}${this.card(t("qy_three"), `<ol class="qv-three">${l.map((x) => `<li><b>${qvEsc(x.what)}</b><span>${qvEsc(x.more)}</span>${this.btn(`go:${x.go}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub"))}
+        const goes = q.sites.get(w.site)?.goes, ill = [...q.sites.values()].filter((s) => s.ill).map((s) => `<p class="qv-note bad" role="status">${qvEsc(`${t(s.ill === "down" ? "qy_c_page_broken" : "qy_c_hidden")}: ${qvApart(s.address)}`)}</p>`).join("");
+        return `${ill}${goes ? `<p class="qv-note bad" role="status">${qvEsc(t("qy_lv_on", { d: this.c.day(goes) }))}</p>` : ""}<div class="qv-cols">${this.startCard()}${this.askCard()}${this.sitesCard()}${this.card(t("qy_three"), `<ol class="qv-three">${l.map((x) => `<li><b>${qvEsc(x.what)}</b><span>${qvEsc(x.more)}</span>${this.btn(`go:${x.go}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub"))}
 ${this.card(t("qy_health"), `${w.health === null ? `<p>${qvEsc(t("qy_no_data"))}</p>` : `<p class="qv-big">${this.c.num(w.health)}<small>/${this.c.num(100)}</small></p>`}${w.health === null ? "" : `<p class="qv-sub">${qvEsc(t("qy_health_sub", { n: this.c.num(this.many("findings")), all: qyChecksTotal() }))}</p>`}${this.btn("go:site", t(w.health === null ? "qy_open" : "qy_see_all"))}`)}${q.goals.size ? this.card(t("qy_goals"), `${this.goalList(false)}${this.btn("go:setup", t("qy_open"))}`, t("qy_goals_sub")) : ""}${this.newsCard()}${this.notesCard()}${this.fell()}${this.reportCard()}</div>`;
     }
     fellBars() { return qyDrop(this.w.drop).causes.map((c) => ({ name: this.c.t(`qy_c_${c.cause}`), bp: c.share_bp, text: `${this.pct(c.share_bp)} · ${this.c.num(c.lost)}` })); }

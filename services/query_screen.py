@@ -58,7 +58,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     if role not in Q.REG["roles"]["read"]: raise PermissionError("not_a_member")
     t, db, me = Q._now(now), c.db, role == "client"; today = _today(t); d = dt.date.fromisoformat(today)
     day = lambda n: (d - dt.timedelta(days=n)).isoformat()
-    sites = [{"id": a, "address": f, "proven": bool(p), "client": k, "google": bool(g)} for a, f, k, p, g in db.execute("select site, front, client, proven, google_ref from qy_site where owner=? order by site", (owner,)) if not me or (client is not None and k == client)]
+    sites = [{"id": a, "address": f, "proven": bool(p), "client": k, "google": bool(g), "ill": {"query_site_down": "down", "query_site_hidden": "hidden"}.get(i)} for a, f, k, p, g, i in db.execute("select site, front, client, proven, google_ref, ill from qy_site where owner=? order by site", (owner,)) if not me or (client is not None and k == client)]
     if site not in {x["id"] for x in sites}: raise PermissionError("not_shared")
     names = {x["id"] for x in sites}
     going = {} if me else c.leave.waits(owner)

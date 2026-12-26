@@ -17,23 +17,31 @@ from tests.test_query_screen import web  # noqa: E402
 T, S, AT = 1798156800, "bakery.example", (-1_950_000, 30_060_000)
 
 
+def lines():
+    """LynkQuery's lines of the registers, until Lynk Build M puts them there: [(register, what joins it)]."""
+    a = billing.APPROVED_PLANS["lynkquery"]
+    return [(billing.FAMILIES, {"lynkquery": ("LynkOmni Search Research", a["name"], billing.MT, a["prices"], "growth", False)}), (billing.SERVICES, {"lynkquery": billing.MT}), (flow.REGISTER, {x["id"]: x for x in Q.REG["automations"]}),
+            (D.APIS, {"query": QA.MINE["row"]}), *((F.F[k], v) for k, v in QA.MINE["fields"].items())]
+
+
+def person(p, who, name, user):
+    p.account.db.execute("insert into acct_people values(?,?,?,?,?,?,0)", (who, "x" + user, user, "en", "active", None)); p.account.db.execute("insert into acct_display_names values(?,?,null,?,1)", (who, name, T))
+
+
 class Joined(unittest.TestCase):
     registered = True
 
     def setUp(self):
         os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
         if self.registered:
-            a = billing.APPROVED_PLANS["lynkquery"]
-            for where, more in ((billing.FAMILIES, {"lynkquery": ("LynkOmni Search Research", a["name"], billing.MT, a["prices"], "growth", False)}), (billing.SERVICES, {"lynkquery": billing.MT}), (flow.REGISTER, {x["id"]: x for x in Q.REG["automations"]}),
-                                (D.APIS, {"query": QA.MINE["row"]}), *((F.F[k], v) for k, v in QA.MINE["fields"].items())):
+            for where, more in lines():
                 x = mock.patch.dict(where, more); x.start(); self.addCleanup(x.stop)
         from services.platform import Platform
         self.p = Platform(); self.m = str(uuid.uuid4()); self.j = J.join(self.p, web); self.n = 0
         self.p.business.create(self.m, "Bakery", "shop", "XX", "USD", now=T)
         for who, role in (("ama", "owner"), ("joel", "manager"), ("keza", "staff"), ("abe", "auditor")): self.p.shared.set_role(self.m, who, role, "platform")
 
-    def person(self, who, name, user):
-        self.p.account.db.execute("insert into acct_people values(?,?,?,?,?,?,0)", (who, "x" + user, user, "en", "active", None)); self.p.account.db.execute("insert into acct_display_names values(?,?,null,?,1)", (who, name, T))
+    def person(self, *a): person(self.p, *a)
 
     def page(self, who, kind=None, data=None, ask=None, m=None, now=T, **k):
         self.n += 1; b = {"visit": ("a1b2c3d4e5f60718293a4b5c6d7e8f90"), "site": S, "changes": [{"seq": self.n, "at": now, "kind": kind, "data": {"site": S, **data}}] if kind else [], "asks": [{"id": self.n, "kind": ask, "data": {"site": S}}] if ask else [], **k}

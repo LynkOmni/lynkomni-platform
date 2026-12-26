@@ -180,7 +180,7 @@ class QueryCloud:
     """Websites, whose turn it is, and what waits. visit: how a page is fetched (tests hand in their own)."""
 
     def __init__(s, platform, visit=fetch):
-        s.p, s.db, s.visit = platform, platform.c.store.db, visit
+        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}
         s.db.executescript("""
         create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
         create table if not exists qy_once(owner text, site text, kind text, about text, at integer, primary key(owner, site, kind, about));
@@ -365,14 +365,16 @@ class QueryCloud:
 
     # ---- the day's watch
     def watch(s, owner, site, now=None):
-        """Down or hidden is told once, and again only after it was well in between."""
+        """Down or hidden is told once, and again only after it was well in between. One bad look proves nothing: the next one, a minute later, must say the same."""
         x = s._site(owner, site)
         try: a = s.visit(x["front"])
         except PermissionError: a = {"status": 0, "headers": {}, "body": b""}                  # its name leads nowhere we may go: nobody can open it
         head = a["body"][:200_000].decode("utf-8", "replace").lower()
         hidden = "noindex" in a["headers"].get("x-robots-tag", "").lower() or any("noindex" in part.split(">")[0] for part in head.split("<meta") if "robots" in part.split(">")[0])
         ill = "query_site_down" if a["status"] == 0 or a["status"] >= 500 else "query_site_hidden" if hidden else None
-        if ill == x["ill"]: return None
+        if ill == x["ill"]: s.maybe.pop((owner, site), None); return None
+        if ill and s.maybe.get((owner, site)) != ill: s.maybe[owner, site] = ill; return None
+        s.maybe.pop((owner, site), None)
         s.db.execute("update qy_site set ill=? where owner=? and site=?", (ill, owner, site)); s.db.commit()
         return ill
 
