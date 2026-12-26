@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { lsFigures, lsOffered, lsOwnWork, lsWorkers } from "../src/layoutsell.js";
+import { lsOffered } from "../src/layoutfit.js";
+import { lsFigures, lsOwnWork, lsWorkers } from "../src/layoutsell.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/layout-sell.v1.json", import.meta.url), "utf8")), attempt = (f: () => unknown): unknown => { try { return f(); } catch (e) { return (e as Error).message; } };
 test("workers, places, own work and figures are the same in both languages", () => {

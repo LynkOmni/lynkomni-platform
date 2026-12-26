@@ -13,8 +13,6 @@ export function lsWorkers(rates: Readonly<Record<string, number>>, ask: Readonly
   if (!l.length || l.some(([r, n]) => !(LS_RULES.roles as readonly string[]).includes(r) || !Object.hasOwn(rates, r) || !lsWhole(n) || n < 1) || l.reduce((a, [, n]) => a + n, 0) > LS_RULES.most_people) throw new LmBad("people");
   return roundDiv(l.reduce((a, [r, n]) => a + rates[r]! * n, 0) * quarters, LS_RULES.quarters);
 }
-/** Which places are offered to people who look for something that day: never those kept back, and never a wheelchair place, which stays for who needs it. */
-export function lsOffered(places: readonly (readonly [string, boolean])[], keep: number, taken: readonly string[] = []): string[] { if (!lsWhole(keep)) throw new LmBad("number"); const free = places.filter(([n, access]) => !access && !taken.includes(n)).map(([n]) => n); return free.slice(0, Math.max(0, free.length - keep)); }
 interface LsBook { parts?: readonly object[] }
 const LS_NOT: readonly string[] = ["id", "name", "x", "y", "price", "colour", "section", "lock"], lsSorted = (v: unknown): unknown => (Array.isArray(v) ? v.map(lsSorted) : v && typeof v === "object" ? Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, x]) => [k, lsSorted(x)]) : v);
 const lsShape = (b: LsBook): string => JSON.stringify((b.parts ?? []).map((p) => JSON.stringify(Object.entries(p).filter(([k]) => !LS_NOT.includes(k)).sort(([a], [z]) => (a < z ? -1 : 1)).map(([k, v]) => [k, lsSorted(v)]))).sort());

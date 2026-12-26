@@ -54,7 +54,8 @@ export class PlanView {
   readonly Q: PlanNeed;
   /** One order with several sellers. */
   readonly G: PlanGet;
-  /** What a business may earn with this layout. */ readonly W: PlanEarn;
+  /** What a business may earn with this layout. */
+  readonly W: PlanEarn;
   marking: PvMark | null = null; more = false; menu = true; renaming = false; tip = 0; tall = false; picked = ""; found = ""; private typed = ""; private finding = "";
   private pull: PvPull | null = null; private skip = false; private last = { id: "", t: 0 }; private scroll = { x: 0, y: 0 }; private pinch: { d: number; z: number } | null = null; private away: (() => void) | null = null; private to: [number, number] | null = null; private wide = 340;
   /** Floors, photo, guests' answers, papers, the day itself. */

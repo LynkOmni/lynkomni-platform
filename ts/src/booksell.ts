@@ -5,8 +5,7 @@
 import { bkDay } from "./booklive.js";
 import { MpPart } from "./bookmore.js";
 import type { MpAsked, MpHost, MpOrder } from "./bookmore.js";
-import { loFits } from "./layoutorder.js";
-import { lsOffered } from "./layoutsell.js";
+import { loFits, lsOffered } from "./layoutfit.js";
 import { pdBox, pdMini } from "./plandraw.js";
 import { PlacePlan } from "./placeplan.js";
 
@@ -59,7 +58,7 @@ export class SellPart extends MpPart<SlState> {
 
   private order(): string {
     const S = this.S, o = this.orders.get(S.id); if (!o) { S.at = "list"; return this.html(); } if (o.state === "held") return `${this.head(o.title)}${this.heldLine(o)}${this.acts(this.btn("again", this.t("bc_pay_now"), "primary"))}`;
-    const live = o.state === "booked", back = this.back(o); return `${this.head(this.t("bc_ticket"))}${this.say()}${this.card(o, [o.what])}${this.paidLine(o)}${S.open === "cancel" ? this.askCancel(o, back) : live && this.h.now() < o.at ? this.acts(this.btn("open:cancel", this.t("bo_cancel_booking"), "secondary", false)) : ""}`;
+    const live = o.state === "booked", back = this.back(o); return `${this.head(this.t("bc_ticket"))}${this.say()}${this.card(o)}${this.paidLine(o)}${S.open === "cancel" ? this.askCancel(o, back) : live && this.h.now() < o.at ? this.acts(this.btn("open:cancel", this.t("bo_cancel_booking"), "secondary", false)) : ""}`;
   }
   /** Free to cancel until three days before; after that half stays with the market or the hall. */
   private back(o: MpOrder): number { return o.at - this.h.now() > 3 * 86400 ? o.paid : Math.floor(o.paid / 2); }

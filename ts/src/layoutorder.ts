@@ -44,9 +44,6 @@ export const loMore = (o: LoOrder, id: string): number => { const p = loGet(o, i
 export const loOwed = (o: LoOrder): number => o.parts.reduce((a, p) => a + p.owed - p.back, 0);
 export const loSpent = (o: LoOrder): number => Object.values(o.answers).reduce((a, n) => a + n, 0);
 
-export interface LoHall { most: number; w: number; h: number }
-/** How much of the hall stays unused, in basis points, or null when the layout does not fit. A hall may be turned. */
-export function loFits(hall: LoHall, need: { people: number; w: number; h: number }): number | null { if (need.people > hall.most || !((need.w <= hall.w && need.h <= hall.h) || (need.w <= hall.h && need.h <= hall.w))) return null; return 10000 - roundDiv(need.people * 10000, Math.max(1, hall.most)); }
 export interface LoFound { id: string; unfit: number; metres: number; price: number; stars: number }
 /** What fits best, then nearest, cheapest and best rated. Nobody pays to stand higher here. */
 export function loBest(l: readonly LoFound[]): string[] { const f = (x: LoFound): number[] => [Math.floor(x.unfit / 1000), Math.floor(x.metres / 5000), x.price, -x.stars]; return [...l].sort((a, b) => { const p = f(a), q = f(b); for (let i = 0; i < 4; i++) if (p[i] !== q[i]) return p[i]! - q[i]!; return a.id < b.id ? -1 : 1; }).map((x) => x.id); }

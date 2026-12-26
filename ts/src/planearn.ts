@@ -3,7 +3,8 @@
  *  only from a customer that it brought. The sales here are a sample; the cloud's side is services/layout_sellers.py. Words pp_e_ (web/office). */
 import { noticeHtml } from "./errorbox.js";
 import { lmShare } from "./layoutmoney.js";
-import { lsFigures, lsOffered, lsOwnWork } from "./layoutsell.js";
+import { lsOffered } from "./layoutfit.js";
+import { lsFigures, lsOwnWork } from "./layoutsell.js";
 import type { LsFigures } from "./layoutsell.js";
 import { plKind, plPut, plStart } from "./placekinds.js";
 import { PlacePlan } from "./placeplan.js";

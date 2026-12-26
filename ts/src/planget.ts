@@ -12,9 +12,10 @@ import type { LmTerms } from "./layoutmoney.js";
 import { LW_LAST, lwInParts, lwOnce, lwSafe, lwSetting } from "./layoutways.js";
 import type { LwFails, LwParts, LwSetting, LwTake } from "./layoutways.js";
 import { LAYOUT_MONEY } from "./layoutmoney.generated.js";
+import { loFits } from "./layoutfit.js";
 import { lsWorkers } from "./layoutsell.js";
 import type { LsRole } from "./layoutsell.js";
-import { loAsk, loBest, loCancel, loDone, loFail, loFits, loGivenBack, loKept, loMore, loOrder, loPaid, loPart, loPay, loReady, loTook, loReplace, loReply, loTotal, loUnpaid } from "./layoutorder.js";
+import { loAsk, loBest, loCancel, loDone, loFail, loGivenBack, loKept, loMore, loOrder, loPaid, loPart, loPay, loReady, loTook, loReplace, loReply, loTotal, loUnpaid } from "./layoutorder.js";
 import type { LoOrder, LoPart, LoState } from "./layoutorder.js";
 import { scDate, scDay } from "./supplycal.js";
 
@@ -77,9 +78,9 @@ export class PlanGet {
     const { t, e, n, money, btn } = this.h; if (!this.needs().length) return ""; if (!this.open && !this.o) return this.card(`${this.note("pp_o_how")}<div class="acl-acts">${btn("getopen:1", "pp_o_h", "primary")}</div>`);
     if (!this.unit) return this.card(noticeHtml(t, { level: "info", text: t("pp_o_none") })); if (this.o) return this.card(this.order(this.o)); if (!this.day) this.day = scDate(Math.floor(this.h.now() / 86400) + 60);
     const groups = GT_GROUPS.filter((g) => g !== "van" || this.pick.get("hire")).map((g) => { const l = this.list(g), sel = (this.pick.get(g) ?? "").replace("none", ""), row = (id: string, name: string, line: string, price: string): string => `<label class="pp-offer"><input type="radio" id="pvg_${g}_${e(id)}" name="pvg_${g}" data-pv-set="getpick_${g}" value="${e(id)}"${sel === id ? " checked" : ""}><span><strong${id ? ' data-names="off"' : ""}>${e(name)}</strong>${line ? `<br><span class="note">${e(line)}</span>` : ""}</span><b>${e(price)}</b></label>`;
-      const crew = g !== "crew" ? "" : `<div class="acl-form">${GT_CREW.map((r) => this.h.field(`getcrew_${r}`, GT_ROLE[r], String(this.crew.get(r) ?? 0), "4", ' inputmode="numeric"')).join("")}${this.h.field("gethours", "co_unit_hours", String(this.hours), "5", ' inputmode="numeric"')}</div>${this.note("pp_o_adults")}`;
+      const crew = g !== "crew" ? "" : `<div class="pp-crew">${GT_CREW.map((r) => this.h.field(`getcrew_${r}`, GT_ROLE[r], String(this.crew.get(r) ?? 0), "4", ' inputmode="numeric"')).join("")}${this.h.field("gethours", "co_unit_hours", String(this.hours), "5", ' inputmode="numeric"')}</div>${this.note("pp_o_adults")}`;
       const line = (s: GtSeller): string => [this.km(s.metres), s.hall ? t("pp_o_most", { n: n(s.hall.most) }) : g === "hire" ? t("pp_o_has", { a: n(this.has(s).length), b: n(this.needs().length) }) : "", t("bo_stars_n", { n: new Intl.NumberFormat(this.h.lang(), { minimumFractionDigits: 1 }).format(s.stars / 10) })].filter(Boolean).join(" · ");
-      return `<fieldset class="pp-offers" data-order="fixed" data-why="most_used"><legend>${e(t(GT_WORD[g]))}</legend>${crew}${l.map((s) => row(s.id, s.name, line(s), money(this.cost(s)!))).join("") || noticeHtml(t, { level: "info", text: t("pp_o_nobody") })}${row("", t(g === "van" ? "pp_o_own" : "pp_o_have"), "", "")}</fieldset>`; }).join("");
+      return `<fieldset class="pp-offers" data-order="fixed" data-why="most_used"><legend>${e(t(GT_WORD[g]))}</legend>${crew}${l.map((s) => row(s.id, s.name, line(s), money(this.cost(s)!))).join("") || noticeHtml(t, { level: "info", text: t("pp_o_nobody") })}${row("", t(g === "van" ? "pp_o_own" : ["planner", "crew", "rooms", "rides"].includes(g) ? "fw_out_skipped" : "pp_o_have"), "", "")}</fieldset>`; }).join("");
     const l = this.chosen(), sum = l.reduce((a, s) => a + this.cost(s)!, 0), bad = this.on === null;
     return this.card(`${this.note("pp_o_how")}<div class="acl-form">${this.h.field("getday", "of_col_date", this.day, this.day, ' inputmode="numeric"')}${this.h.field("getarea", "pp_o_where", this.area, "Lakeside", "")}</div>${bad ? noticeHtml(t, { level: "warning", text: t("sy_w_late") }) : ""}<div class="pp-groups">${groups}</div><div class="pp-due"><span>${e(t("pp_o_total"))}</span><strong>${e(money(sum))}</strong></div>${noticeHtml(t, { level: "info", text: t("pp_o_see") })}<div class="acl-acts">${this.h.raw("getsend", t("pp_o_send", { n: n(l.length) }), "primary", l.length && !bad ? "" : ` disabled data-why="${e(t(bad ? "sy_w_late" : "pp_w_nothing"))}"`)}${btn("getopen:0", "pp_s_not")}</div>`);
   }
