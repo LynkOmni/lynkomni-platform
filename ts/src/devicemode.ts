@@ -53,8 +53,8 @@ const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), selec
  *  with nothing focused lands on the first control. Returns true when focus moved. */
 export function moveFocus(root: HTMLElement, dir: Dir, rtl = false): boolean {
   // Only controls a person can reach: never one taken out of the order (tabindex -1) or hidden from people (aria-hidden), such as
-  // the native list under LynkOmni's own drop-down, which sits exactly under its button.
-  const items = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
+  // the native list under LynkOmni's own drop-down, which sits exactly under its button, or what lies in a closed fold.
+  const items = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.checkVisibility() && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
   if (!items.length) return false;
   const cur = current(root);
   if (!cur || !items.includes(cur)) { items[0]!.focus(); return true; }

@@ -7,7 +7,8 @@ Repairs found by joining the sessions' work (merge train 16).
 - The Business app's menu stood five times in its register, so some places were hidden; it is one menu again.
 - A basic phone's list of what it can do comes in pages of eight, with 9 for More.
 - The gate, the counter and the owner's pages carry only the words and parts they use.
-- Hungarian speaks politely everywhere again.
+- The gate's and the visitors' kiosks end a visit the same way as every other customer screen: Are you still there?, then the welcome.
+- Hungarian, Dutch, German, Spanish, Italian, Romanian and Yoruba speak politely everywhere; Samoan is written with its own letter.
 
 ## v0.475.0 (2026-12-26)
 LynkVCard beside the leaders (lane M5).
@@ -59,9 +60,13 @@ LynkPOS and LynkCCTV beside the leaders (lane M5).
 LynkChat for people, a practice version until its gates are done: friends and family, sealed chats, split a bill, send money, order together, plan a trip, phone to phone without internet, and what each kind of screen may show; PPL-01 to PPL-20.
 
 ## v0.463.0 (2026-12-26)
-LynkBooking and LynkLayout.
-- LynkLayout (SEAT): one maker of seat, table, desk, bed, stall and parking layouts, by hand and with buttons, with 50 templates; customers choose their places on the picture, also on a basic phone.
-- My layouts, deleted layouts and No Deletion; things for hire; budgets, needs and the family who chooses.
+LynkBooking and LynkLayout, its maker of seat, table, desk, bed, stall and parking layouts.
+- Layouts are made by hand or with buttons, from 50 templates; customers choose their places on the picture, also on a basic phone.
+- Layouts are saved without a limit. One that nobody uses is deleted after 30 days, 6 months, 1 year or 2 years by plan, with notices 7 days and 1 day before and 30 days in Deleted layouts. One in use, on sale or with an event to come is never deleted.
+- A layout gives its shopping list, set-up sheet and return list, starts from a budget, is shown to the family who votes by a link, and is copied to next year or to every branch. Suppliers keep a calendar, so nothing is promised twice.
+- One order with several sellers, each with its own price, rule and refund. LynkOmni's share comes at the sale or on one monthly bill, posted once, with its own page in the Control Center.
+- Stalls, free places today, templates by designers, planners, workers for the day and Try Our Hall; labelled ads; automations, LynkAssist, help and the basic phone, each to be switched off.
+- When something was not as promised, the host asks for money back, the seller answers, and a person at LynkSupport decides if they do not agree.
 
 ## v0.462.0 (2026-12-26)
 One map everywhere (lane E): every service's map is the full LynkMap, with its streets, five colours, tools, search and full screen; road news on every map that offers it.
@@ -76,6 +81,7 @@ Repairs found by the watch and by the account page's own walk.
 - Pressing the eye keeps the caret where it was, also on a slow device, and LynkBooking's long Tamil buttons fit.
 - My receipts: the search box keeps the cursor while you type.
 - The test of the account page follows the addresses to their own page.
+- On a kiosk with buttons only, the arrows pass over what lies in a closed fold; on the shop page a link no longer touches the button above it.
 
 ## v0.461.1 (2026-12-25)
 Repairs found by the checks.
