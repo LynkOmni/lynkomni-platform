@@ -9,19 +9,19 @@ import { CH_MAIN_MENU, CH_MORE } from "./channels.js";
 
 export type BpScreen = "welcome" | "pin" | "locked" | "age" | "age_month" | "age_day" | "age_confirm" | "too_young" | "username" | "new_pin" | "pin_again" | "terms" | "created" | "home"
   | "messages" | "read" | "help" | "states" | "state" | "pin_help" | "pin_reset" | "pin_reset_sent" | "pin_reset_shop" | "link_sent" | "handed" | "articles" | "article" | "app" | "app_pin" | "app_done"
-  | "legal" | "show_name" | "me" | "names" | "name_new" | "name_saved" | "legal_fix" | "leave" | "bill_number" | "bill" | "bill_pin" | "bill_sent" | "bye";
+  | "legal" | "show_name" | "me" | "names" | "name_new" | "name_saved" | "legal_fix" | "name_code" | "name_ask" | "name_ask_pin" | "name_kept" | "leave" | "bill_number" | "bill" | "bill_pin" | "bill_sent" | "bye";
 /** An invoice held on paper: id, who asks, the amount, the day it is due (both as the person writes them) and whether anything is still to pay. */
 export type BpBill = readonly [string, string, string, string, boolean];
-export interface BpState { screen: BpScreen; signed_in: boolean; limited: boolean; username: string | null; pin: string | null; note: [string, Record<string, string | number>] | null; pick: number | null; back: BpScreen; birth: number[] | null; at: number; app: BpSignin | null; legal: string | null; shown: string | null; bill: BpBill | null }
+export interface BpState { screen: BpScreen; signed_in: boolean; limited: boolean; username: string | null; pin: string | null; note: [string, Record<string, string | number>] | null; pick: number | null; back: BpScreen; birth: number[] | null; at: number; app: BpSignin | null; legal: string | null; shown: string | null; bill: BpBill | null; /** the one-time code for a shop or agent point */ code: string | null }
 /** An app on another screen that waits for a yes: id, app, screen, the facts it needs in the person's language, the numbers to choose from. */
 export type BpSignin = readonly [string, string, string, string, readonly string[]];
 export type BpLine = [string, Record<string, string | number>];
 /** age: the age needed (never shown); today: [y, m, d]; age_blocked: this number came out under age and no ID check cleared it;
  *  security_unread: an unread security alert waits and is shown first on the home page. */
-export interface BpCtx { /** what others see, the username, whether a typing mistake in the legal name may still be fixed, and whether the name was changed too often */ names?: { shown: string; username: string; fix?: boolean; often?: boolean }; /** the leave days left at work: what, and how many */ leave?: readonly (readonly [string, string])[]; age: number; signins?: readonly BpSignin[]; today: [number, number, number]; age_blocked?: boolean; lines: [string, string][]; /** The public help articles in the person's language: id, title, short answer. */ articles?: [string, string, string][]; recovery?: string; case?: string; security_unread?: boolean }
+export interface BpCtx { /** what others see, the username, whether a typing mistake in the legal name may still be fixed, and whether the name was changed too often */ names?: { shown: string; username: string; fix?: boolean; often?: boolean; /** a new name typed at a shop or agent point that waits for this person's word: id, which name, the name, where */ asked?: readonly [string, "shown" | "legal", string, string] | null }; /** the leave days left at work: what, and how many */ leave?: readonly (readonly [string, string])[]; age: number; signins?: readonly BpSignin[]; today: [number, number, number]; age_blocked?: boolean; lines: [string, string][]; /** The public help articles in the person's language: id, title, short answer. */ articles?: [string, string, string][]; recovery?: string; case?: string; security_unread?: boolean }
 export type PinCheck = "ok" | "duress" | "locked" | ["wrong", number];
-export interface BpRules { /** an invoice by the 12 digits on the paper: null when nothing can be shown, the minutes to wait after too many wrong ones */ bill: (digits: string) => BpBill | number | null; pinCheck: (pin: string) => PinCheck; usernameCheck: (u: string) => string | null; taken: (u: string) => boolean }
-export type BpAction = { show_name: string; duress?: true } | { fix_legal: string; duress?: true } | { pay_bill: string; pin: string; duress?: true } | { app_answer: { id: string; yes: boolean; number?: string; pin?: string }; duress?: true } | { sign_in: true; duress?: true } | { wrong_pin: number } | { create: { username: string; pin: string; legal: string; shown: string } } | { read: string } | { send_link: string } | { hand_over: "help" } | { pin_reset: "menu" } | { age_refused: true };
+export interface BpRules { /** a new one-time code for a shop or agent point; quiet: after a duress PIN, one that opens nothing */ nameCode: (quiet: boolean) => string; /** an invoice by the 12 digits on the paper: null when nothing can be shown, the minutes to wait after too many wrong ones */ bill: (digits: string) => BpBill | number | null; pinCheck: (pin: string) => PinCheck; usernameCheck: (u: string) => string | null; taken: (u: string) => boolean }
+export type BpAction = { name_answer: { id: string; yes: boolean; pin?: string }; duress?: true } | { show_name: string; duress?: true } | { fix_legal: string; duress?: true } | { pay_bill: string; pin: string; duress?: true } | { app_answer: { id: string; yes: boolean; number?: string; pin?: string }; duress?: true } | { sign_in: true; duress?: true } | { wrong_pin: number } | { create: { username: string; pin: string; legal: string; shown: string } } | { read: string } | { send_link: string } | { hand_over: "help" } | { pin_reset: "menu" } | { age_refused: true };
 
 export const BP_WELCOME = ["sign_in", "create", "help"] as const;
 export const BP_HELP = ["states", "pin_help", "pin_reset", "link", "person", "articles"] as const;
@@ -29,10 +29,10 @@ export const BP_STATES = ["queued", "sent", "accepted", "confirmed", "failed"] a
 export const BP_MAX_LINES = 5;
 export const BP_ARTICLES_SHOWN = 2;
 
-export const bpStart = (): BpState => ({ screen: "welcome", signed_in: false, limited: false, username: null, pin: null, note: null, pick: null, back: "welcome", birth: null, at: 0, app: null, legal: null, shown: null, bill: null });
+export const bpStart = (): BpState => ({ screen: "welcome", signed_in: false, limited: false, username: null, pin: null, note: null, pick: null, back: "welcome", birth: null, at: 0, app: null, legal: null, shown: null, bill: null, code: null });
 
 /** The menus with a Back line, which take 00 for the Main menu too (identity/basic_phone.py MENUS). */
-export const BP_MENUS: readonly string[] = ["terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app", "me", "names", "leave", "bill"];
+export const BP_MENUS: readonly string[] = ["terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app", "me", "names", "name_code", "name_ask", "leave", "bill"];
 export const BP_ME = ["names", "leave", "bill_number"] as const;
 export function bpPage(state: BpState, ctx: BpCtx): BpLine[] {
   if (state.limited) ctx = { ...ctx, lines: [], signins: [], leave: [] };                 // the duress home: the same pages, no messages
@@ -59,7 +59,11 @@ export function bpPage(state: BpState, ctx: BpCtx): BpLine[] {
     case "app_pin": return [...note, ["bp_enter_pin", {}]];
     case "app_done": return [["bp_app_done", {}]];
     case "me": return [...BP_ME.map((k, i): BpLine => [`bp_me_${k}`, { n: i + 1 }]), ...back];
-    case "names": { const n = ctx.names ?? { shown: "", username: "" }; if (note.length) return [...note, ...back]; return [["bp_names_now", { name: n.shown, username: n.username }], ["bp_names_change", { n: 1 }], n.fix ? ["bp_names_fix", { n: 2 }] : ["bp_names_shop", {}], ...back]; }
+    case "names": { const n = ctx.names ?? { shown: "", username: "" }; if (note.length) return [...note, ...back]; return [["bp_names_now", { name: n.shown, username: n.username }], ["bp_names_change", { n: 1 }], n.fix ? ["bp_names_fix", { n: 2 }] : ["bp_names_shop", { n: 2 }], ...back]; }
+    case "name_code": return [["bp_nc_code", { code: state.code ?? "" }], ["bp_nc_how", {}], ...back];
+    case "name_ask": { const [, kind, name, where] = ctx.names!.asked!; return [[kind === "legal" ? "bp_na_legal" : "bp_na_shown", { where, name }], ["bp_yes", { n: 1 }], ["bp_na_no", { n: 2 }], ...back]; }
+    case "name_ask_pin": return [...note, ["bp_enter_pin", {}]];
+    case "name_kept": return [["bp_na_kept", {}]];
     case "name_new": return [...note, ["bp_name_type", {}]];
     case "name_saved": return [["bp_name_saved", {}]];
     case "leave": return [...(ctx.leave?.length ? ctx.leave.slice(0, BP_MAX_LINES).map(([title, days]): BpLine => ["bp_leave_line", { title, days }]) : [["bp_leave_none", {}] as BpLine]), ...back];
@@ -168,12 +172,25 @@ export function bpStep(state: BpState, text: string, ctx: BpCtx, rules: BpRules)
       return [s, false, null];
     case "me":
       if (t === "0") return [to(s, "home"), false, null];
+      if (t === "1" && ctx.names?.asked && !s.limited) return [to(s, "name_ask"), false, null];
       return n >= 1 && n <= BP_ME.length ? [to(s, BP_ME[n - 1]!), false, null] : [s, false, null];
     case "names":
       if (t === "0") return [to(s, "me"), false, null];
       if (t === "1") return [ctx.names?.often ? to(s, "names", ["bp_name_often", {}]) : to(s, "name_new"), false, null];
       if (t === "2" && ctx.names?.fix) return [to(s, "legal_fix"), false, null];
+      if (t === "2") return [to({ ...s, code: rules.nameCode(s.limited) }, "name_code"), false, null];
       return [s, false, null];
+    case "name_code": return t === "0" ? [to(s, "names"), false, null] : [s, false, null];
+    case "name_ask":
+      if (t === "0") return [to(s, "me"), false, null];
+      if (t === "1") return [to(s, "name_ask_pin"), false, null];
+      return t === "2" ? [to(s, "name_kept"), true, { name_answer: { id: ctx.names!.asked![0], yes: false } }] : [s, false, null];
+    case "name_ask_pin": {                                          // the PIN again: a phone left open changes no name
+      const r = rules.pinCheck(t);
+      if (r === "locked") return [to(s, "locked"), true, null];
+      if (r !== "ok" && r !== "duress") return [to(s, "name_ask_pin", ["bp_wrong_pin", { left: r[1] }]), false, { wrong_pin: r[1] }];
+      return [to(s, "name_saved"), true, { name_answer: { id: ctx.names!.asked![0], yes: true, pin: t }, ...(r === "duress" ? { duress: true as const } : {}) }];
+    }
     case "leave": return t === "0" ? [to(s, "me"), false, null] : [s, false, null];
     case "bill_number": {                                           // the 12 digits after LOINV- on the paper, with or without the dashes
       if (t === "0") return [to(s, "me"), false, null];

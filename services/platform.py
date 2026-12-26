@@ -196,6 +196,8 @@ class Platform(_Base):
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.phone_self import PhoneSelf
         s.phone_self = PhoneSelf(s)                           # names, leave and bills on a phone with no apps (blueprint 103.9 and 69.14; section 9)
+        from services.name_help import NameHelp
+        s.name_help = NameHelp(s)                             # changing a name with help at a shop or agent point (blueprint 103.9; section 9)
         from services.my_addresses import MyAddresses
         s.my_addresses = MyAddresses(s)                       # a person's saved addresses and delivery wishes (MAP 120.12, TRACKING 72.3; section 7)
         from services.market import Market

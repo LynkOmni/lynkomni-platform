@@ -126,7 +126,7 @@
  "bp_names_now": "Others see: {name}, @{username}",
  "bp_names_change": "{n}. Change what others see",
  "bp_names_fix": "{n}. Fix a mistake in my legal name",
- "bp_names_shop": "To change your legal name, take your ID to a LynkOmni shop or agent point.",
+ "bp_names_shop": "{n}. To change your legal name, take your ID to a LynkOmni shop or agent point.",
  "bp_name_type": "Type the new name:",
  "bp_name_saved": "Your name is sent. We message you if it cannot be used.",
  "bp_name_often": "You changed it too often. Try again later.",
@@ -141,5 +141,11 @@
  "bp_bill_closed": "Nothing more is to be paid on this invoice.",
  "bp_bill_due": "To be paid by {date}",
  "bp_x_annual": "Annual leave",
- "bp_x_sick": "Sick leave"
+ "bp_x_sick": "Sick leave",
+ "bp_nc_code": "Your code: {code}",
+ "bp_nc_how": "Show the staff your ID and this code. Then open this menu again.",
+ "bp_na_shown": "{where} asks to show others this name: {name}",
+ "bp_na_legal": "{where} asks to change your legal name to: {name}",
+ "bp_na_no": "{n}. No",
+ "bp_na_kept": "Nothing was changed."
 }

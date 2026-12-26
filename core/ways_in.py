@@ -133,6 +133,7 @@ def legal_name_problem(name):
 
 # ---- display names (REAL NAME UPDATE, blueprint 103) ---------------------------------------------------------------------
 DISPLAY = W["display_name"]
+NAME_HELP = W["name_help"]
 LEGAL_USES = {u["id"]: u for u in W["legal_name_uses"]}
 _CONTACT = re.compile(r"\d[\d\s().-]{5,}\d|[^\s@]+@[^\s@]+\.[^\s@]+|https?://|www\.|\b[a-z0-9-]+\.(?:com|net|org|app|io)\b", re.I)
 

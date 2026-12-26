@@ -10,6 +10,7 @@ import type { EsServiceId } from "../../../ts/src/essential.js";
 import { EssentialView } from "../../../ts/src/essentialview.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
+import { NameHelpDesk } from "../../../ts/src/namehelpview.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { shortPrinted } from "../../../ts/src/shortpay.js";
 import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, quickCash, receiptLines, salePayload, uuid7 } from "../../../ts/src/pos.js";
@@ -66,7 +67,7 @@ declare const DATA: BuildData;
 const pack = (): CountryPack => DATA.packs[S.country] ?? DATA.packs[DATA.packOrder[0] ?? ""] as CountryPack;
 
 type Screen = "lock" | "home" | "sell" | "cart" | "pay" | "cash" | "momo" | "card" | "waiting" | "done" | "off" | "menu" | "sales" | "sale" | "count" | "shopqr"
-  | "pick" | "agent" | "agentdone" | "provider" | "code" | "credit" | "staff" | "door" | "reception" | "counter";
+  | "pick" | "agent" | "agentdone" | "provider" | "code" | "credit" | "staff" | "door" | "reception" | "counter" | "namehelp";
 type Step = "number" | "amount" | "confirm";
 interface Req { id: string; service: string; amount: number; fee: number; commission: number; state: AgentState; ref: string }
 type Lang = string;   // a language code from design/fonts/scripts.v1.json, or one of TEST_LANGS
@@ -261,7 +262,7 @@ function digit(d: string): void {
 function clearKey(): void { if (S.screen === "provider") { pvType(null); return; } if (S.screen === "door") { PH.doorBack(); draw(); return; } S.input = S.input.slice(0, -1); draw(); }
 function cancelKey(): void {
   const back: Partial<Record<Screen, Screen>> = { sell: "home", cart: "sell", pay: "cart", cash: "pay", momo: "pay", card: "pay", off: "pay", menu: "home", sales: "home", sale: "sales", count: "menu", shopqr: "menu",
-    pick: "home", agent: S.tileGroup ? "pick" : "home", agentdone: "home", provider: "home", code: "pick", credit: "home", door: "menu", reception: "menu", counter: "menu" };
+    pick: "home", agent: S.tileGroup ? "pick" : "home", agentdone: "home", provider: "home", code: "pick", credit: "home", door: "menu", reception: "menu", counter: "menu", namehelp: "menu" };
   if (S.screen === "agent" && S.step !== "number") { S.step = S.step === "confirm" ? "amount" : "number"; S.input = S.step === "number" ? S.number : String(S.amount || ""); draw(); return; }
   if (S.screen === "provider" && pvView().step !== "home") { pvView().doAct("es:back"); draw(); return; }   // one step back inside the flow, then the tiles
   if (S.screen === "lock") { S.input = ""; draw(); return; }
@@ -355,6 +356,13 @@ function pvType(d: string | null): void {
   box.value = d === null ? box.value.slice(0, -1) : box.value + d; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus();
 }
 
+/** A customer changes a name with help (services/name_help.py; blueprint 103.9). The cloud and the customer's own phone are played here: the
+ *  sample phone shows the code 4MN 8RT, reads the new name and says yes a moment later. */
+let NH_WRONG = 0, NH_TIMER = 0;
+const NH = new NameHelpDesk({ t: (k, v) => t(k, v ?? {}), esc, icon: (id) => icon(id), online: () => S.online, door: {
+  open: (code) => { if (NH_WRONG >= 5) return 10; if (code !== "4MN8RT") { NH_WRONG += 1; return "code"; } NH_WRONG = 0; return { shown: "Ama", username: "ama.shop" }; },
+  propose: (kind, name) => { if (/lynk/i.test(name)) return false; window.clearTimeout(NH_TIMER); NH_TIMER = window.setTimeout(() => { if (S.online && NH.heard(S.outcome === "fail" ? "refused" : kind === "legal" ? "sent" : "done")) draw(); }, 5000); return true; } } });
+
 // ---- agent point, collection point, partner finance, credit book --------------------------------------------------
 function openTile(tile: string): void {
   S.input = ""; S.note = ""; S.tileGroup = "";
@@ -405,7 +413,7 @@ function redeem(): void {
 // ---- the shell parts on the terminal (41 B): search, help, account menu, first-run language card, every screen's address ---------
 const SCREEN_PATH: Record<Screen, string> = { lock: "/", home: "/", sell: "/pos", cart: "/pos/basket", pay: "/pos/payment", cash: "/pos/payment", momo: "/pos/payment",
   card: "/pos/payment", waiting: "/pos/payment", off: "/pos/payment", done: "/pos/receipt", menu: "/business", sales: "/pos/sales", sale: "/pos/sales", count: "/pos/shifts",
-  shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", provider: "/essential", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter" };
+  shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", provider: "/essential", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter", namehelp: "/services" };
 /** Back and Forward (NAVIGATION UPDATE 102): the payment's ways, a sale and the agent steps are steps of one address. */
 const STEP_OF: Partial<Record<Screen, true>> = { cash: true, momo: true, card: true, waiting: true, off: true, sale: true, agent: true, agentdone: true, code: true };
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
@@ -422,7 +430,7 @@ function entries(): Entry[] {
   return [
     { id: "new-sale", kind: "action", title: t("new_sale"), act: "newsale", keywords: [t("sell")] },
     go("sales", "sales", "report"), go("count", "count"), go("shopqr", "shop_qr"), go("menu", "menu", "setting"),
-    go("door", "ppl_door_title"), go("reception", "ppl_reception_title"), go("counter", "ppl_counter_title"),
+    go("door", "ppl_door_title"), go("reception", "ppl_reception_title"), go("counter", "ppl_counter_title"), go("namehelp", "nh_title"),
     { id: "lowlit", kind: "setting", title: t("low_literacy"), act: "lowlit" },
     ...HANDHELD_TILES.map((k): Entry => ({ id: `tile-${k}`, kind: "action", title: t(`tile_${k}`), act: `tile:${k}` })),
     ...CATALOG.map((p): Entry => ({ id: p.id, kind: "product", title: p.name, subtitle: money(p.price), act: `add:${p.id}`, keywords: [p.barcode ?? ""] })),
@@ -567,6 +575,7 @@ function view(): string {
     case "staff": return staffScreen();
     // NEW UPDATE 4 (section 3): the door (LynkAttend), reception and counter (LynkQueue) on LynkPOS, offline like the till
     case "door": return `${top(t("ppl_door_title"))}${atDoor(PH.att, atLook(), SPEAK)}${wasThisYou(PH.att, atLook())}<p class="keyhint">${icon("ui-info")}${doorSamples(PH.att, t).map((x) => esc(x)).join("<br>")}</p>`;
+    case "namehelp": return `${top(t("nh_title"))}${NH.html()}`;
     case "reception": return `${top(t("ppl_reception_title"))}<div class="ph-wrap">${quReceptionView(PH.q, quLook())}</div>`;
     case "counter": return `${top(t("ppl_counter_title"))}<div class="ph-wrap">${quCounterView(PH.q, quLook())}</div>`;
     case "menu":
@@ -578,6 +587,7 @@ function view(): string {
         <li><button data-act="go:door">${icon("product-attend")}<span>${esc(t("ppl_door_title"))} <span class="pn">LynkAttend</span></span>${icon("ui-chevron-right")}</button></li>
         <li><button data-act="go:reception">${icon("product-queue")}<span>${esc(t("ppl_reception_title"))} <span class="pn">LynkQueue</span></span>${icon("ui-chevron-right")}</button></li>
         <li><button data-act="go:counter">${icon("product-queue")}<span>${esc(t("ppl_counter_title"))} <span class="pn">LynkQueue</span></span>${icon("ui-chevron-right")}</button></li>
+        <li><button data-act="go:namehelp">${icon("ui-user")}${esc(t("nh_title"))}${icon("ui-chevron-right")}</button></li>
         <li><button data-act="dsh:account">${icon("ui-user")}${esc(t("account_menu"))}${icon("ui-chevron-right")}</button></li>
         <li><button data-act="dsh:sync" data-wait>${icon(S.online ? "ui-sync" : "ui-offline")}${esc(t("sync"))}${icon("ui-chevron-right")}</button></li>
         <li><button data-act="lowlit" aria-pressed="${S.lowLiteracy}">${icon("ui-grid")}${esc(t("low_literacy"))}${S.lowLiteracy ? icon("ui-check") : icon("ui-chevron-right")}</button></li>
@@ -678,6 +688,7 @@ function drawLog(): void {
 
 function act(a: string): void {
   if (DSH.act(a)) return;
+  if (a.startsWith("nh:")) { NH.act(a.slice(3)); draw(); return; }
   if (a.startsWith("es:")) {  pvView().doAct(a); draw(); return; }
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }   // the report goes to services/ads.py report_ad; three reports pause the ad
@@ -703,7 +714,7 @@ function act(a: string): void {
       case "add": { const p = CATALOG.find((x) => x.id === v); if (p) S.cart.add(p); draw(); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
       case "dec": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli - 1000); if (!S.cart.lines().length) S.screen = "sell"; draw(); return; }
-      case "go": S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; S.input = ""; S.note = ""; draw(); return;
+      case "go": S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter", "namehelp"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; NH.reset(); S.input = ""; S.note = ""; draw(); return;
       case "method": {
         const m = v as PaymentMethod; S.method = m; S.input = "";
         S.screen = !methodOk(m) ? "off" : m === "cash" ? "cash" : m === "card" ? "card" : "momo"; draw(); return;
@@ -777,7 +788,7 @@ function wire(): void {
     if (el && !(el as HTMLButtonElement).disabled) act(el.dataset["act"] ?? "");
   });
   $("#display").addEventListener("focusin", (ev) => { const b = ev.target as HTMLInputElement; if (b.closest?.(".es") && b.matches("input")) PV_BOX = b.id; });
-  $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } DSH.input(ev.target as HTMLInputElement); });
+  $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } if (b.dataset["in"]?.startsWith("nh:")) { NH.input(b.dataset["in"].slice(3), b.value); return; } DSH.input(ev.target as HTMLInputElement); });
   $("#display").addEventListener("change", (ev) => { const el = ev.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   $("#tapzone").addEventListener("click", tapCard);

@@ -8691,7 +8691,9 @@
       ],
       [
        "bp_names_shop",
-       {}
+       {
+        "n": 2
+       }
       ],
       [
        "ch_back",
@@ -8735,11 +8737,1092 @@
     },
     {
      "input": "2",
+     "screen": "name_code",
+     "page": [
+      [
+       "bp_nc_code",
+       {
+        "code": "4MN8RT"
+       }
+      ],
+      [
+       "bp_nc_how",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
      "screen": "names",
      "page": [
       [
-       "bp_name_often",
+       "bp_names_now",
+       {
+        "name": "Ama",
+        "username": "ama.shop"
+       }
+      ],
+      [
+       "bp_names_change",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_names_shop",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "screen": "name_code",
+     "page": [
+      [
+       "bp_nc_code",
+       {
+        "code": "4MN8RT"
+       }
+      ],
+      [
+       "bp_nc_how",
        {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ]
+  },
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "names",
+    "page": [
+     [
+      "bp_names_now",
+      {
+       "name": "Ama",
+       "username": "ama.shop"
+      }
+     ],
+     [
+      "bp_names_change",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_names_fix",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "names",
+    "page": [
+     [
+      "bp_names_now",
+      {
+       "name": "Ama",
+       "username": "ama.shop"
+      }
+     ],
+     [
+      "bp_names_change",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_names_fix",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "legal_fix",
+    "page": [
+     [
+      "bp_legal",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   }
+  ],
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "often": true
+   },
+   "leave": [],
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4719",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 3
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "names",
+     "page": [
+      [
+       "bp_names_now",
+       {
+        "name": "Ama",
+        "username": "ama.shop"
+       }
+      ],
+      [
+       "bp_names_change",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_names_shop",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "screen": "name_code",
+     "page": [
+      [
+       "bp_nc_code",
+       {
+        "code": "4MN8RT"
+       }
+      ],
+      [
+       "bp_nc_how",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "screen": "name_code",
+     "page": [
+      [
+       "bp_nc_code",
+       {
+        "code": "4MN8RT"
+       }
+      ],
+      [
+       "bp_nc_how",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "screen": "names",
+     "page": [
+      [
+       "bp_names_now",
+       {
+        "name": "Ama",
+        "username": "ama.shop"
+       }
+      ],
+      [
+       "bp_names_change",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_names_shop",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ]
+  },
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "often": true
+   },
+   "leave": [],
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 0
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true,
+      "duress": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "names",
+     "page": [
+      [
+       "bp_names_now",
+       {
+        "name": "Ama",
+        "username": "ama.shop"
+       }
+      ],
+      [
+       "bp_names_change",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_names_shop",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "screen": "name_code",
+     "page": [
+      [
+       "bp_nc_code",
+       {
+        "code": "7K2PQX"
+       }
+      ],
+      [
+       "bp_nc_how",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 0
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ]
+  },
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "asked": [
+     "h1",
+     "legal",
+     "Ama Serwaa Mensah",
+     "Hill Agent Point"
+    ]
+   },
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4719",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 3
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "name_ask",
+     "page": [
+      [
+       "bp_na_legal",
+       {
+        "where": "Hill Agent Point",
+        "name": "Ama Serwaa Mensah"
+       }
+      ],
+      [
+       "bp_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_na_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "screen": "name_ask",
+     "page": [
+      [
+       "bp_na_legal",
+       {
+        "where": "Hill Agent Point",
+        "name": "Ama Serwaa Mensah"
+       }
+      ],
+      [
+       "bp_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_na_no",
+       {
+        "n": 2
+       }
       ],
       [
        "ch_back",
@@ -8796,12 +9879,878 @@
      "action": null
     },
     {
-     "input": "2",
-     "screen": "leave",
+     "input": "1",
+     "screen": "name_ask",
      "page": [
       [
-       "bp_leave_none",
+       "bp_na_legal",
+       {
+        "where": "Hill Agent Point",
+        "name": "Ama Serwaa Mensah"
+       }
+      ],
+      [
+       "bp_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_na_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "name_ask_pin",
+     "page": [
+      [
+       "bp_enter_pin",
        {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1111",
+     "screen": "name_ask_pin",
+     "page": [
+      [
+       "bp_wrong_pin",
+       {
+        "left": 9
+       }
+      ],
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "wrong_pin": 9
+     }
+    },
+    {
+     "input": "4719",
+     "screen": "name_saved",
+     "page": [
+      [
+       "bp_name_saved",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "name_answer": {
+       "id": "h1",
+       "yes": true,
+       "pin": "4719"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "asked": [
+     "h1",
+     "shown",
+     "Tantie Ama",
+     "Hill Agent Point"
+    ]
+   },
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4719",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 3
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "name_ask",
+     "page": [
+      [
+       "bp_na_shown",
+       {
+        "where": "Hill Agent Point",
+        "name": "Tantie Ama"
+       }
+      ],
+      [
+       "bp_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_na_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "screen": "name_kept",
+     "page": [
+      [
+       "bp_na_kept",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "name_answer": {
+       "id": "h1",
+       "yes": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "asked": [
+     "h1",
+     "shown",
+     "Tantie Ama",
+     "Hill Agent Point"
+    ]
+   },
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4719",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 3
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "name_ask",
+     "page": [
+      [
+       "bp_na_shown",
+       {
+        "where": "Hill Agent Point",
+        "name": "Tantie Ama"
+       }
+      ],
+      [
+       "bp_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_na_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "name_ask_pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "screen": "name_saved",
+     "page": [
+      [
+       "bp_name_saved",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "name_answer": {
+       "id": "h1",
+       "yes": true,
+       "pin": "8642"
+      },
+      "duress": true
+     }
+    }
+   ]
+  },
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "asked": [
+     "h1",
+     "legal",
+     "Ama Serwaa Mensah",
+     "Hill Agent Point"
+    ]
+   },
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4719",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 3
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "name_ask",
+     "page": [
+      [
+       "bp_na_legal",
+       {
+        "where": "Hill Agent Point",
+        "name": "Ama Serwaa Mensah"
+       }
+      ],
+      [
+       "bp_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_na_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "name_ask_pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "LOCKED",
+     "screen": "locked",
+     "page": [
+      [
+       "bp_locked",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ]
+  },
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "asked": [
+     "h1",
+     "legal",
+     "Ama Serwaa Mensah",
+     "Hill Agent Point"
+    ]
+   },
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 0
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true,
+      "duress": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "names",
+     "page": [
+      [
+       "bp_names_now",
+       {
+        "name": "Ama",
+        "username": "ama.shop"
+       }
+      ],
+      [
+       "bp_names_change",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_names_shop",
+       {
+        "n": 2
+       }
       ],
       [
        "ch_back",

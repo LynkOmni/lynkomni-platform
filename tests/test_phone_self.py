@@ -25,7 +25,7 @@ class OnTheMenu(unittest.TestCase):
         self.digits = self.inv[6:].replace("-", "")
 
     def test_names_follow_the_account_s_own_rules(self):
-        self.assertEqual(self.s.names(self.ama, T0), {"shown": "Ama", "username": "ama.shop", "fix": True, "often": False})
+        self.assertEqual(self.s.names(self.ama, T0), {"shown": "Ama", "username": "ama.shop", "fix": True, "often": False, "asked": None})
         self.assertFalse(self.s.names(self.ama, T0 + 8 * DAY)["fix"])                              # seven days for a typing mistake, then the ID check
         for i, name in enumerate(("Ama S.", "Ama of the market", "Tantie Ama")): self.assertTrue(self.s.act(self.ama, {"show_name": name}, now=T0 + i)["ok"])
         self.assertTrue(self.s.names(self.ama, T0 + 10)["often"])                                  # three changes in 30 days

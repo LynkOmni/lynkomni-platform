@@ -26,7 +26,8 @@ class PhoneSelf:
         at = (a.db.execute("select at from acct_signup where person=?", (person,)).fetchone() or [0])[0] or 0
         changes = [r[0] for r in a.db.execute("select at from acct_display_names where person=? and first=0", (person,))]
         return {"shown": seen["name"], "username": seen["username"], "fix": t - at <= ways_in.SIGN_UP["legal_name"]["change"]["typo_fix_days"] * 86400,
-                "often": not ways_in.display_change_allowed(changes, t)}
+                "often": not ways_in.display_change_allowed(changes, t),
+                "asked": s.p.name_help.asked(person, now)}
 
     def leave(s, person):
         """[(kind, half days left)] of the person's own staff records: only kinds they were given days for."""
@@ -55,6 +56,8 @@ class PhoneSelf:
                 if not quiet: s.p.account.set_display_name(person, action["show_name"], now=now)
             elif "fix_legal" in action:
                 if not quiet: s.p.account.fix_legal_name(person, action["fix_legal"], s.p.vault.put(person, "legal_name", action["fix_legal"]), now)
+            elif "name_answer" in action:                                                          # a name typed at a shop or agent point waits for this person's own word
+                x = action["name_answer"]; s.p.name_help.answer(person, x["id"], x["yes"], x.get("pin") or "", now, bool(quiet))
             elif "pay_bill" in action:
                 if quiet: return {"ok": True}
                 s.p.account.idp.sign_in_pin(person, action.get("pin") or "", "ussd", now)            # the account itself checks the PIN and counts a wrong one

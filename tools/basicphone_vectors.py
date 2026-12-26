@@ -47,6 +47,9 @@ ME_SESSIONS = [["1", "4719", "4", "7", "1", "1", "LynkOmni", "0", "1", "Ama of t
     ["1", "8642", "4", "2", "0", "3", "771071483826", "1", "4719"], ["1", "8642", "4", "1", "1", "Ama"]]
 LATE = {"names": {"shown": "Ama", "username": "ama.shop", "fix": False, "often": True}, "leave": []}
 LATE_SESSIONS = [["1", "4719", "4", "1", "1", "2", "0", "2"]]
+ASKED = [{"names": {"shown": "Ama", "username": "ama.shop", "fix": False, "asked": ["h1", k, n, "Hill Agent Point"]}} for k, n in (("legal", "Ama Serwaa Mensah"), ("shown", "Tantie Ama"))]
+HELP_SESSIONS = [(["1", "4719", "4", "1", "3", "2"], {}), (["1", "4719", "4", "1", "2", "x", "0", "0"], LATE), (["1", "8642", "4", "1", "2", "00"], LATE), (["1", "4719", "4", "1", "x", "0", "1", "1", "1111", "4719"], ASKED[0]),
+    (["1", "4719", "4", "1", "2"], ASKED[1]), (["1", "4719", "4", "1", "1", "8642"], ASKED[1]), (["1", "4719", "4", "1", "1", "LOCKED"], ASKED[0]), (["1", "8642", "4", "1"], ASKED[0])]   # changing a name at a shop or agent point
 TEXTS = [["New sign-in on your account", None], ["Low stock: Rice 1 kg", "LOSTK-1100-2200-3302"]]
 
 
@@ -66,9 +69,9 @@ def username_check(u):
 
 def build():
     sessions = []
-    for inputs, extra in [(x, {}) for x in SESSIONS] + [(x, {"age_blocked": True}) for x in WAIT_SESSIONS] + [(x, APP) for x in APP_SESSIONS] + [(x, {}) for x in ME_SESSIONS] + [(x, LATE) for x in LATE_SESSIONS]:
+    for inputs, extra in [(x, {}) for x in SESSIONS] + [(x, {"age_blocked": True}) for x in WAIT_SESSIONS] + [(x, APP) for x in APP_SESSIONS] + [(x, {}) for x in ME_SESSIONS] + [(x, LATE) for x in LATE_SESSIONS] + HELP_SESSIONS:
         page_ctx = dict(CTX, **extra)
-        ctx = dict(page_ctx, pin_check=pin_check, username_check=username_check, taken=lambda u: u in TAKEN, bill=bill)
+        ctx = dict(page_ctx, pin_check=pin_check, username_check=username_check, taken=lambda u: u in TAKEN, bill=bill, name_code=lambda quiet: "7K2PQX" if quiet else "4MN8RT")
         st, steps = B.start(), []
         steps.append({"input": None, "page": B.page(st, page_ctx), "ends": False, "action": None})
         for x in inputs:
