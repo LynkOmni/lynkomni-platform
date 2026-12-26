@@ -138,12 +138,12 @@ const flagTags = (p: string): string => D.flags(p).map((f) => alertTagHtml(t, "t
 let BOX: MedAlertBox | null = null; const BELL = new AlertBell();
 const cards = (): AlertCard[] => D.danger(["nia", "ama"]).map((x) => ({ id: x.p, word: x.colour === "red" ? "urgent" : "please_check", text: t(x.colour === "red" ? "al_needs_now" : "al_needs_soon", { name: `${x.bed} ${name(x.p)}` }), st: x.st, minutes: x.st.waited, me: me(), name: who, num, when: time, answer: M.can(me(), "ward"), people: TEAM.filter((y) => M.can(y.id, "ward")), open: BOX?.id === x.p ? { what: BOX.what, text: S.f.al_text ?? "", missing: BOX.missing } : null }));
 const calls = (): string => (hidden() ? "" : alertListHtml(t, cards(), num));
-/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types. */
+/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types or while help outlines a part. */
 let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || hidden()) return;
   const all = cards(), s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06, s === "critical" ? "danger" : "work");
-  if (now() !== MINUTE) { MINUTE = now(); if (all.length) medMinuteDraw($("#screen"), draw); }
+  if (now() !== MINUTE && !document.querySelector(".mo-found")) { MINUTE = now(); if (all.length) medMinuteDraw($("#screen"), draw); }
 }
 function beds(): string {
   const all = D.beds(), free = all.filter((b) => b.state === "free").map((b) => b.bed), nurse = M.can(me(), "bed");

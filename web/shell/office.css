@@ -279,7 +279,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 /* LynkExchange: a money changer sees its own wall board as customers do (ts/src/xcboard.ts) */
 .xb { display: grid; gap: 6px; } .xb h2 { margin: 0; font: 700 16px/1.3 var(--font-heading); } .xb-top { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: space-between; } .xb-t { inline-size: 100%; border-collapse: collapse; } .xb-t th, .xb-t td { padding: 6px 4px; text-align: end; border-block-end: 1px solid var(--border-subtle); } .xb-t th:first-child { text-align: start; } .xb-t thead th { font-size: 12px; font-weight: 600; color: var(--text-secondary); } .xb-t td { font-feature-settings: var(--font-feature-tabular); white-space: nowrap; } .xb-foot { overflow-wrap: anywhere; } .xb .notice { display: flex; gap: 8px; align-items: center; margin: 0; }
 .xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
-.of-table:not(.of-stack) td:last-child:has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
+.of-table:not(.of-stack) td:last-child:not(.dg-act):has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
 
 /* How people find you (ts/src/foundview.ts): groups as bars, the days as columns. */
 .hf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .hf-total strong { font: 700 34px/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }

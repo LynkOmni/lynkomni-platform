@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KTGalrteEmlre7qGK2YRXXb7YmRh0DKWs6RUxqS8nHk=' 'sha256-6AzmexH88f4lmBvwQsNgZrXRVZmtXk90ncBSJAmMG9Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KTGalrteEmlre7qGK2YRXXb7YmRh0DKWs6RUxqS8nHk=' 'sha256-UkEzHe93Q4qgCVc+xhnGnsvxTdYkFdVdKlNpdtwXJeo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -1875,8 +1875,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
-.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
 .pc .lf-msg + .lf-msg { margin-block-start: 8px; }
+.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */
 
 /* LynkAssist's trust parts (ts/src/assistview.ts; ASSIST UPDATE 75). Tokens only; logical properties for right-to-left. */
 .at-answer { display: flex; flex-direction: column; gap: 8px; border-inline-start: 3px solid var(--brand-ink); }
@@ -2216,7 +2216,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
 .ln-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-block: 10px 6px; } .ln-seat { min-block-size: 44px; padding: 0; border: 1px solid var(--border-input); border-radius: var(--radius-small); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }   /* the seats of a bus, by their numbers */
 .ln-seat[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .ln-seat:disabled { background: var(--bg-subtle); color: var(--text-secondary); text-decoration: line-through; cursor: default; } .ln-women, .ln-wheelchair { border-width: 2px; border-style: double; }
-.of-table:not(.of-stack) td:last-child:has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
+.of-table:not(.of-stack) td:last-child:not(.dg-act):has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
 
 /* How people find you (ts/src/foundview.ts): groups as bars, the days as columns. */
 .hf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .hf-total strong { font: 700 34px/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }
@@ -2244,9 +2244,9 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .fm-foot { padding: 8px 10px; }
 .fm-tools { display: flex; flex-wrap: wrap; gap: 8px; }
 /* A mark with a name is a button: a finger's room round it, the chosen one ringed and ticked, never colour alone. */
-button.fm-mark { pointer-events: auto; cursor: pointer; margin: 0; min-block-size: 0; } button.fm-mark::before { content: ""; position: absolute; inset: -5px; }
+button.fm-mark { pointer-events: auto; cursor: pointer; margin: 0; min-inline-size: 44px; min-block-size: 44px; }   /* the mark is as large as its tap area, so nothing sticks out of it */
 .fm-mark.many { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-small); }
-button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"]) { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 0 0 3px var(--brand-primary); z-index: 1; } button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"])::after { content: "✓"; position: absolute; inset-block-start: -13px; right: -13px; inline-size: 20px; block-size: 20px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
+button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"]) { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 0 0 3px var(--brand-primary); z-index: 1; } button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"])::after { content: "✓"; position: absolute; inset-block-start: -13px; right: 0; inline-size: 20px; block-size: 20px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
 button.fm-mark:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; z-index: 1; }
 button.fm-mark[aria-pressed="mixed"]::after { content: "–"; }
 
@@ -88828,7 +88828,7 @@ class PropertyView {
         if (!rows.length)
             return `<p class="note">${pqEsc(this.t("so_none"))}</p>`;
         const h = head.map((x) => this.t(x));
-        return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${pqEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${pqEsc(h[i])}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="dg-wrap${h.length > 4 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${pqEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${pqEsc(h[i])}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     two(a, b) { return `<strong>${pqEsc(a)}</strong>${b ? `<br><span class="note">${pqEsc(b)}</span>` : ""}`; }
     section(title, body) { return `<section class="of-form"><h2>${pqEsc(title)}</h2>${body}</section>`; }

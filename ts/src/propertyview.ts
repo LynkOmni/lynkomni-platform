@@ -60,7 +60,7 @@ export class PropertyView {
   }
   table(head: string[], rows: string[][], num: number[] = []): string {
     if (!rows.length) return `<p class="note">${pqEsc(this.t("so_none"))}</p>`; const h = head.map((x) => this.t(x));
-    return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${pqEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${pqEsc(h[i])}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="dg-wrap${h.length > 4 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${pqEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${pqEsc(h[i])}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   two(a: string, b: string): string { return `<strong>${pqEsc(a)}</strong>${b ? `<br><span class="note">${pqEsc(b)}</span>` : ""}`; }
   section(title: string, body: string): string { return `<section class="of-form"><h2>${pqEsc(title)}</h2>${body}</section>`; }

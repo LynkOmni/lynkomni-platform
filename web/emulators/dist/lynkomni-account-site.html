@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-IyCH7PkjCLz8s1ensGpQOYrL/bCqZLYQY8QL5obt9nw=' 'sha256-dY8oHnqr0Fi+g2ulwrG/RL5yTtwgfp1TGWQ6N2LHhRc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kcOCd85DX+BlzfsDAS5zPToBnWnjk47H+iGJFsdIbCY=' 'sha256-dY8oHnqr0Fi+g2ulwrG/RL5yTtwgfp1TGWQ6N2LHhRc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1818,8 +1818,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
-.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
 .pc .lf-msg + .lf-msg { margin-block-start: 8px; }
+.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */
 
 /* The office pages (ts/src/officeview.ts; section 4 step D5). Tokens only; logical properties so right-to-left works. */
 .of-sample { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: var(--radius-control); background: var(--status-info-bg); color: var(--status-info-text); border: 1px solid var(--status-info-border); font-size: 13px; overflow-wrap: anywhere; }
@@ -2102,7 +2102,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
 .ln-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-block: 10px 6px; } .ln-seat { min-block-size: 44px; padding: 0; border: 1px solid var(--border-input); border-radius: var(--radius-small); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }   /* the seats of a bus, by their numbers */
 .ln-seat[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .ln-seat:disabled { background: var(--bg-subtle); color: var(--text-secondary); text-decoration: line-through; cursor: default; } .ln-women, .ln-wheelchair { border-width: 2px; border-style: double; }
-.of-table:not(.of-stack) td:last-child:has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
+.of-table:not(.of-stack) td:last-child:not(.dg-act):has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
 
 /* How people find you (ts/src/foundview.ts): groups as bars, the days as columns. */
 .hf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .hf-total strong { font: 700 34px/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }
@@ -2266,7 +2266,7 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 
 /* The Back arrow that names where it goes (ts/src/wayback.ts). */
 nav.crumbs.compact.way-back { margin: 0 0 4px; padding: 0; }
-.crumbs.way-back button { display: inline-flex; align-items: center; gap: 4px; max-inline-size: 100%; min-block-size: var(--touch-target); margin: 0; padding: 0; border: 0; background: none; color: var(--brand-ink); font-family: inherit; font-size: 14px; font-weight: 500; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+.crumbs.way-back button { display: inline-flex; align-items: center; gap: 4px; max-inline-size: 100%; min-inline-size: var(--touch-target); min-block-size: var(--touch-target); margin: 0; padding: 0; border: 0; background: none; color: var(--brand-ink); font-family: inherit; font-size: 14px; font-weight: 500; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
 .lf-msg.gap { margin-block: 12px; }
 
 /* Profile pictures, logos, covers and the Brand settings page (PROFILE AND BRAND UPDATE, blueprint 106; ts/src/brandview.ts).
@@ -10969,7 +10969,7 @@ function wireBrowserBar(doc, ways) {
 const wbEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function wayBackHtml(look, to, act = "way:back") {
     const name = to === null ? "" : look.name(to);
-    return name ? `<nav class="crumbs compact way-back" aria-label="${wbEsc(look.t("key_back"))}" data-order="fixed" data-why="steps"><button type="button" data-act="${wbEsc(act)}" aria-label="${wbEsc(`${look.t("key_back")}: ${name}`)}"><span aria-hidden="true">‹</span> ${wbEsc(name)}</button></nav>` : "";
+    return name ? `<nav class="crumbs compact way-back" aria-label="${wbEsc(look.t("nv_back"))}" data-order="fixed" data-why="steps"><button type="button" data-act="${wbEsc(act)}" aria-label="${wbEsc(`${look.t("nv_back")}: ${name}`)}"><span aria-hidden="true">‹</span> ${wbEsc(name)}</button></nav>` : "";
 }
 function wayRecent(look, recent, here) {
     if (!menuRecentOn())

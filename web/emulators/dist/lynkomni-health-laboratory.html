@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7DCcMg9l0TTUXiD/rymNJP38k41DByxDNLNR2NPuo2o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gKpFGOQm6rwlDSh/OkU8Nr+tGA1mnUbm6k7xyVh1nOI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratory on LynkTab</title>
 <meta name="description" content="Interactive emulator of a laboratory's tablet: tubes known by number, quality checks before results, a second look, corrections and other laboratories.">
@@ -11252,7 +11252,7 @@ function ringNow() {
     const s = BELL.due(medAlertCards(M, host()));
     if (s)
         alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
-    if (now() !== MINUTE) {
+    if (now() !== MINUTE && !document.querySelector(".mo-found")) {
         const f = document.activeElement;
         MINUTE = now();
         if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && M.dangerous([]).length)
