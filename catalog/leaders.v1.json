@@ -138,17 +138,17 @@
      "id": "tables_and_courses",
      "leader": "Tables, coursing, nested choices, allergens and kitchen screens",
      "lynkomni": "The same, with a warning that travels with the dish and asks the kitchen when nothing is written",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilltables.ts (POS-18); its screens are still to build"
+     "where": "ts/src/tablepart.ts on the counter tablet and the phone: guests, courses, choices, allergies, the kitchen's list; the kitchen screen shows guest and warning (POS-18)"
     },
     {
      "id": "split_checks",
      "leader": "Split checks, service charges and tip sharing",
      "lynkomni": "Four ways to split, service and tips to the last coin; the house takes none of the tips",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilltables.ts (POS-19); its screens are still to build"
+     "where": "ts/src/tablepart.ts: evenly, by guest or by dish, with the service charge in the bill; Tables and tips (tillview.ts) shares the tips (POS-19)"
     },
     {
      "id": "picture_recognition",
