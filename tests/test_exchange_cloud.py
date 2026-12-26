@@ -42,6 +42,14 @@ class Cloud(unittest.TestCase):
         self.assertEqual(self.of("ExchangeRefundDue"), [{"order_id": o, "amount": 100000, "currency": "USD"}]); self.assertEqual(self.lines("exchange_refund_due")[0]["facts"]["amount_minor"], 100000)
         self.o.partner_refunded(o, 100000, "p1"); self.assertEqual(self.o._order(o)["state"], "refunded"); self.assertEqual(self.c.partner_not_delivered(o), "refunded")
 
+    def test_the_partner_gets_a_persons_legal_name_only_through_the_gate(self):
+        a = self.p.account; who = a.begin_sign_up("ola.k", "en", T0, adult_confirmed=True)["person"]; from tests._signup import confirm_contacts; ref = self.p.vault.put(who, "legal_name", "Ola Kareem")
+        with mock.patch("providers.availability", return_value=ON): q = self.o.quote(M, "USD", "EUR", 100000)
+        with self.assertRaisesRegex(ValueError, "legal name"): self.o.place(M, q["quote_id"], {"person": who})
+        self.assertEqual(self.of("ExchangeOrderPlaced"), []); confirm_contacts(a, who, T0, "Ola Kareem", ref); a.finish_sign_up(who, "pk-1", "Ola's phone", ref, "pii_2", password="river stones under moonlight", now=T0); got = []
+        with mock.patch.object(self.o.partner, "place", side_effect=lambda *x: got.append(x)): self.o.place(M, q["quote_id"], {"person": who})
+        self.assertEqual(got[0][2], "vault:" + ref); self.assertNotIn("Kareem", json.dumps([e["payload"] for e in self.p.c.store.since(M)])); self.assertEqual([r[1] for r in a.db.execute("select person, use from acct_legal_went")], ["exchange"])
+
     def test_a_late_order_is_told_once(self):
         a, b = self.order(), self.order(); self.o.partner_paid(a, "a"); self.o.partner_paid(b, "b"); self.o.partner_settled(b, 90000, "b")
         for k in (D - 60, D, D + 60): self.tick(T0 + k)

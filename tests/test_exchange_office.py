@@ -154,6 +154,7 @@ class Office(unittest.TestCase):
         self.assertNotIn("DE89", events); self.assertNotIn("Supplier GmbH", events)
 
     def test_a_proof_of_exchange_anyone_can_check(self):
+        self.p.business.create(M, "Kigali Traders", "shop", "XX", "USD", now=1_794_200_000); self.p.business.db.execute("update biz set username=? where lynkoid=?", ("kigali", M))
         q, o = self.order("USD", "EUR", 100000)
         with self.assertRaises(ValueError):
             self.x.proof(M, o["order_id"])
@@ -162,7 +163,9 @@ class Office(unittest.TestCase):
         v = self.p.files.verify(pr["code"])
         self.assertEqual((v["ok"], v["issuer"], v["signers"]), (True, "lynkexchange", 0))
         ev = self.p.c.store.of(M, "ExchangeProofIssued")[0]["payload"]
-        self.assertNotIn(pr["code"], json.dumps(ev))
+        self.assertNotIn(pr["code"], json.dumps(ev)); self.assertNotIn(pr["check"]["code"], json.dumps([e["payload"] for e in self.p.c.store.since(M)]))
+        said = self.p.check_codes.check(pr["check"]["page"].split("#")[1]); self.assertEqual((said.get("result"), said.get("what")), ("passed", "proof_of_exchange"))      # LynkCheck's own check, also without internet
+        self.assertEqual(self.x.proof(M, o["order_id"])["check"], pr["check"])                                                                                  # asked twice, one code
 
     def test_a_refund_puts_the_cost_back(self):
         q, o = self.order("USD", "EUR", 100000)

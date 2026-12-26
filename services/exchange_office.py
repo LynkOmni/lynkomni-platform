@@ -96,6 +96,9 @@ class ExchangeOffice:
         s.settings.put(m, {"over": over_minor})
 
     def place(s, m, quote_id, by, payee=None, approver=None):
+        """`by` is who places it; {"person": id} is a person with a LynkOmni account, whose legal name the licensed partner needs. It leaves
+        only through the gate (REAL NAME UPDATE 103), told first and listed in Where your legal name went, and only for a real order."""
+        person, by = (by["person"], by["person"]) if isinstance(by, dict) else (None, by)
         q = s.quotes.get(quote_id)
         if not q or q["merchant"] != m:
             raise KeyError("no such quote")
@@ -116,6 +119,7 @@ class ExchangeOffice:
             payee_ref = pe["bank_ref"]
         for check in s.before_place:                          # a pause the person chose (services/exchange_cloud.py)
             check(m, q)
+        payer_ref = s.p.account.share_legal_name_ref(person, "exchange", getattr(s.partner, "partner_id", "exchange_partner")) if person and not q["practice"] else None   # before anything is made
         oid = uuid7()
         public = s.p.ids.assign("TXN", oid)
         s.orders.put(oid, {"merchant": m, "public_id": public, "kind": q["kind"], "from": q["from"], "to": q["to"], "amount": q["amount"], "to_amount_quoted": q["to_amount"],
@@ -126,7 +130,7 @@ class ExchangeOffice:
         s._emit(m, "ExchangeOrderPlaced", ev)
         if approver and not q["practice"]:
             s._say(m, "ExchangeApprovalGiven", {"order_id": oid, "approval": "approved", "step": 1})
-        s.partner.place(oid, q, "vault:" + s.p.vault.put(oid, "payer", by), payee_ref)
+        s.partner.place(oid, q, "vault:" + (payer_ref or s.p.vault.put(oid, "payer", by)), payee_ref)
         s.quotes.pop(quote_id)
         return {"order_id": oid, "public_id": public, "state": "placed"}
 
@@ -286,12 +290,15 @@ class ExchangeOffice:
             raise ValueError("a proof is issued only for a settled order")
         if o.get("proof"):
             return o["proof"]
+        known = s.p.business.db.execute("select 1 from biz where lynkoid=?", (m,)).fetchone()        # the code says who issued it, so it needs the business's own page
+        chk = known and s.p.check_codes.issue(m, "proof_of_exchange", {"number": o["public_id"], "total": o["to_amount"], "currency": o["to"]}, key=f"exchange:{oid}", now=int(s.now()))   # LynkCheck's own code: anyone checks the paper, also without internet
         text = (f"Proof of exchange {o['public_id']}\nPaid: {o['amount']} {o['from']} (minor units)\nReceived: {o['to_amount']} {o['to']} (minor units)\n"
                 f"Rate: {o['rate'][0]}/{o['rate'][1]}\nLynkOmni's part: {o['part']} {o['from']} (minor units)\nPartner reference: {o['ref']}\n"
-                f"Settled: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(o['settled_at']))}\n")
+                f"Settled: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(o['settled_at']))}\n"
+                + (f"Check this paper: {chk['page'].split('#')[0]}  Code: {chk['code']}\n" if chk else ""))
         did = s.p.files.store(m, "lynkexchange", "other", oid, "certificate", text.encode())
         code = s.p.files.issue_certificate(m, did, "lynkexchange")
         import hashlib
         s._emit(m, "ExchangeProofIssued", {"order_id": oid, "document_id": did, "code_sha256": hashlib.sha256(code.encode()).hexdigest()})
-        o["proof"] = {"document_id": did, "code": code}
+        o["proof"] = {"document_id": did, "code": code, "check": {"code": chk["code"], "page": chk["page"]} if chk else None}
         return o["proof"]
