@@ -12060,5 +12060,16 @@
  "tl_links_rule": "A till goes on selling without the internet. All it did joins by itself, once.",
  "tl_heard": "Last heard",
  "tl_quiet": "Sells by itself",
- "tl_s_apples": "Apples"
+ "tl_s_apples": "Apples",
+ "of_page_kp_credit": "Credit and money back",
+ "kp_c_none": "The card company has not offered you credit. Your cards spend your own money.",
+ "kp_c_rule": "The card company sets these terms, and its statement counts.",
+ "kp_c_least": "Least to pay",
+ "kp_c_back": "Money back",
+ "kp_c_plan": "If you pay a fixed amount each month",
+ "kp_c_never": "This never pays it off, because the interest is higher.",
+ "kp_c_close": "Work out the statement",
+ "kp_c_said": "Closing amount on the card company's statement",
+ "kp_c_interest": "Interest in all",
+ "kp_c_pay": "Pay the card company"
 }

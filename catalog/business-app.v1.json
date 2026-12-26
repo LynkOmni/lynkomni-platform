@@ -1536,6 +1536,7 @@
     "kp_pays",
     "kp_rules",
     "kp_plans",
+    "kp_credit",
     "kp_file"
    ],
    "path": "/cards/office"

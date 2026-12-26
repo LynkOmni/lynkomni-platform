@@ -6,12 +6,13 @@ import { ACC_PEOPLE } from "./accview.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 import { CARD_PROGRAM } from "./cardprogram.generated.js";
 import { LiveCards, type CdCard, type CdKind, type CdRes, type CdRules, type CdTook, type CdWay, type CdWhy } from "./cardlive.js";
+import { LiveCredit } from "./cardcredit.js";
 import { asciiDigits } from "./codefield.js";
 import { parseAmount } from "./enterprise.js";
 import { noticeHtml } from "./errorbox.js";
 import type { TlCtx } from "./tillview.js";
 
-export const KP_PAGES = ["kp_cards", "kp_asks", "kp_pays", "kp_rules", "kp_plans", "kp_file"] as const;
+export const KP_PAGES = ["kp_cards", "kp_asks", "kp_pays", "kp_rules", "kp_plans", "kp_credit", "kp_file"] as const;
 const kpEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const KP_DAY = 86_400, KP_KIND: Record<CdKind, string> = { general: "kp_k_general", team: "of_field_team", supplier: "of_kind_supplier", subscription: "iv_src_subscription", bill: "bu_f_bill", task: "kp_k_task" }, KP_WAY: Record<CdWay, string> = { online: "kp_w_online", shop: "kp_w_shop", wallet: "tl_wallet", cash: "kp_w_cash" };
 /** Every reason in words that already exist where they fit. */
@@ -22,14 +23,16 @@ const KP_RULE: Partial<Record<CdWhy, string>> = { merchant: "kp_shop", category:
 
 export class CardView {
   who = "u-owner"; sampleOn = false; note: { ok: boolean; text: string } | null = null; jump: string | null = null;
-  private E: LiveCards | null = null; private f: Record<string, string> = {}; private tried: ReturnType<LiveCards["tryRules"]> | null = null; private seen: ReturnType<LiveCards["check"]> | null = null; private n = 0;
+  private E: LiveCards | null = null; private K: LiveCredit | null = null; private f: Record<string, string> = {}; private tried: ReturnType<LiveCards["tryRules"]> | null = null; private seen: ReturnType<LiveCards["check"]> | null = null; private n = 0; private planned: number | null = null;
   constructor(private readonly c: TlCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private at = (): number => dayNumber(this.c.today) * KP_DAY + 10 * 3600;
   private get cur(): string { return this.c.currency(); }
   private get dec(): number { return new Intl.NumberFormat("en", { style: "currency", currency: this.cur }).resolvedOptions().maximumFractionDigits ?? 2; }
   get C(): LiveCards { return (this.E ??= new LiveCards({ offset_min: 0, dispute_days: 120, people: ACC_PEOPLE.map((p) => ({ id: p.id, name: this.t(p.name), role: p.role === "owner" ? "owner" : p.role === "manager" ? "manager" : p.role === "accountant" ? "finance" : "holder" })) }, this.at)); }
-  reset(): void { this.note = null; this.f = {}; this.tried = null; this.seen = null; }
+  /** The cards on credit, once the card company offers it (ts/src/cardcredit.ts). */
+  get credit(): LiveCredit { return (this.K ??= new LiveCredit(this.C, this.cur, this.at)); }
+  reset(): void { this.note = null; this.f = {}; this.tried = null; this.seen = null; this.planned = null; }
   takeJump(): string | null { const j = this.jump; this.jump = null; return j; }
 
   // ---- parts ------------------------------------------------------------------------------------------------------------------------
@@ -58,7 +61,7 @@ export class CardView {
     const n = this.note ? noticeHtml(this.t, this.note.ok ? { level: "success", text: this.note.text } : { level: "error", text: this.note.text, how: this.t("acl_fix_and_save") }) : "", C = this.C;
     const top = `<h1>${kpEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${kpEsc(this.t("tl_sample_on"))}</span></p>` : ""}<label class="of-field acl-who" for="kpWho"><span>${kpEsc(this.t("acl_working_as"))}</span><select id="kpWho" data-in="of:kp:who">${this.people().map(([a, b]) => `<option value="${a}"${a === this.who ? " selected" : ""}>${kpEsc(b)}</option>`).join("")}</select></label>${n}`;
     if (!C.budgets.length && page !== "kp_asks") return `${top}<div class="of-empty"><p>${kpEsc(this.t("kp_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"), this.btn("go:kp_asks", "kp_new_budget"))}</div>`;
-    return top + (page === "kp_cards" ? this.cardsPage() : page === "kp_asks" ? this.asksPage() : page === "kp_pays" ? this.paysPage() : page === "kp_rules" ? this.rulesPage() : page === "kp_plans" ? this.plansPage() : this.filePage());
+    return top + (page === "kp_cards" ? this.cardsPage() : page === "kp_asks" ? this.asksPage() : page === "kp_pays" ? this.paysPage() : page === "kp_rules" ? this.rulesPage() : page === "kp_plans" ? this.plansPage() : page === "kp_credit" ? this.creditPage() : this.filePage());
   }
 
   // ---- the cards --------------------------------------------------------------------------------------------------------------------
@@ -119,6 +122,20 @@ export class CardView {
     const C = this.C, S = new Set(this.mine().map((c) => c.id)), L = C.regular().filter((x) => S.has(x.card)), year = L.reduce((a, x) => a + (C.card(x.card)!.stopped.includes(x.merchant) ? 0 : x.a_year), 0);
     return `<p class="note">${kpEsc(this.t("kp_plans_rule"))}</p>${L.length ? `<div class="acl-cards"><div class="acl-card"><span>${kpEsc(this.t("kp_a_year"))}</span><strong>${this.m(year)}</strong></div></div>${this.table(["kp_shop", "acl_way_card", "of_col_amount", "bu_col_next", "kp_a_year", "of_col_action"], L.map((x) => { const off = C.card(x.card)!.stopped.includes(x.merchant); return [`<strong>${kpEsc(x.name)}</strong>${x.rose ? `<br><span class="note">${kpEsc(`${this.t("kp_rose")} + ${this.c.money(x.rose, this.cur)}`)}</span>` : ""}`, this.shown(x.card), this.m(x.amount), off ? "–" : kpEsc(this.date(x.next)), off ? "–" : this.m(x.a_year), off ? kpEsc(this.t("ag_state_stopped")) : this.btn(`stop:${x.card}:${x.merchant}`, "ag_stop", "link", x.name)]; }), [2, 4])}` : this.none()}`;
   }
+  /** What is owed, the statements beside the card company's own, paying it, and what an amount a month comes to. */
+  private creditPage(): string {
+    const L = this.credit, T = L.terms; if (this.role() === "holder") return noticeHtml(this.t, { level: "info", text: this.t("iv_why_role") });
+    if (!T) return `<div class="of-empty"><p>${kpEsc(this.t("kp_c_none"))}</p>${this.sampleOn ? "" : this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
+    const pct = (bp: number): string => new Intl.NumberFormat(this.c.lang?.() ?? "en", { style: "percent", maximumFractionDigits: 2 }).format(bp / 10_000), cell = (word: string, x: string): string => `<div class="acl-card"><span>${kpEsc(this.t(word))}</span><strong>${x}</strong></div>`, last = L.statements[L.statements.length - 1], late = last && L.stateOf(last) === "late", ST = { full: "prp_settled_full", least: "of_state_part_paid", open: "of_still_owed", late: "of_state_overdue" } as const, owed = L.owed(), P = this.planned === null ? null : L.plan(this.planned), eg = Math.max(1, last ? last.least * 4 : Math.ceil(owed / 4));
+    const PS = { asked: "of_filter_to_approve", sent: "bu_ok_sent", paid: "of_state_paid", failed: "bu_p_failed" } as const;
+    return `${late ? noticeHtml(this.t, { level: "warning", text: `${this.t("of_state_overdue")}: ${this.c.money(Math.max(0, last.least - L.paidOn(last)), this.cur)}`, how: `${this.t("iv_col_due")}: ${this.date(last.due)}` }) : ""}
+      <div class="acl-cards">${cell("so_f_limit", this.m(T.line))}${cell("of_still_owed", this.m(owed))}${cell("kp_left", this.m(L.free()))}</div>
+      ${this.part("pt_statements", `${L.statements.length ? this.table(["gl_f_until", "vr_side_purchase", "cf_s_interest", "kp_c_back", "fa_col_closing", "kp_c_least", "iv_col_due", "of_col_state"], [...L.statements].reverse().map((s) => [kpEsc(this.date(s.to - KP_DAY)), this.m(s.spent), this.m(s.interest), this.m(s.back), `${this.m(s.closing)}${s.said ? `<br><span class="note">${kpEsc(s.said.differs ? `${this.t("of_col_difference")}: ${this.c.money(s.said.differs, this.cur)}` : this.t("kp_agrees", { x: this.c.money(s.said.closing, this.cur) }))}</span>` : ""}`, this.m(s.least), kpEsc(this.date(s.due)), kpEsc(this.t(ST[L.stateOf(s)]))]), [1, 2, 3, 4, 5]) : this.none()}
+        <div class="acl-form">${last ? this.money("csaid", "kp_c_said", last.closing) : ""}</div>${this.acts(last ? this.btn(`csaid:${last.id}`, "kp_compare", "primary") : "", this.btn("cclose", "kp_c_close"))}`, "kp_c_rule")}
+      ${this.part("kp_c_pay", `<div class="acl-form">${this.money("cpay", "of_col_amount", last ? last.closing : owed)}</div>${this.acts(this.btn("cpay", "kp_c_pay", "primary"))}${L.pays.length ? this.table(["sc_f_day", "of_col_amount", "of_col_state", "of_col_action"], [...L.pays].reverse().map((p) => [kpEsc(this.date(p.done ?? p.at)), this.m(p.amount), kpEsc(this.t(PS[p.state])), p.state === "asked" ? this.btn(`cyes:${p.id}`, "of_do_approve", "link", this.c.money(p.amount, this.cur)) : p.state === "sent" && this.sampleOn ? `<span class="acl-acts">${this.btn(`cgot:${p.id}`, "bu_partner_confirmed", "link")}${this.btn(`cnot:${p.id}`, "bu_partner_failed", "link")}</span>` : ""]), [1]) : ""}${this.sampleOn && L.pays.some((p) => p.state === "sent") ? `<p class="note">${kpEsc(this.t("bu_partner_note"))}</p>` : ""}`)}
+      ${this.part("kp_c_plan", `<div class="acl-form">${this.money("cplan", "of_col_amount", eg)}</div>${this.acts(this.btn("cplan", "of_estimate"))}${this.planned === null ? "" : P ? `<div class="acl-cards">${cell("of_estimate", kpEsc(this.t("cs_months", { n: P.months })))}${cell("kp_c_interest", this.m(P.interest))}</div>` : noticeHtml(this.t, { level: "warning", text: this.t("kp_c_never") })}`)}
+      ${this.part("iv_f_terms", this.table(["acl_f_rate", "kp_c_least", "kp_c_back"], [[kpEsc(pct(T.apr_bp)), `${kpEsc(pct(T.least_bp))} · ${this.m(T.least)}`, kpEsc(pct(T.back_bp))]], [0, 1, 2]))}`;
+  }
   private filePage(): string {
     const C = this.C, days = [...new Set(C.took.map((x) => Math.floor(x.at / KP_DAY)))].sort((a, b) => b - a), D = days.map((d) => [String(d), this.date(d * KP_DAY)] as const), d = Number(this.f["jday"] ?? days[0] ?? 0) * KP_DAY, J = C.journal(d, KP_CLEARING, KP_FEES), s = this.seen;
     return `${this.part("acl_f_jno", days.length ? `<div class="acl-form">${this.select("jday", "sc_f_day", D)}</div>${J.lines.length ? this.table(["acl_f_account", "acl_col_debit", "acl_col_credit"], J.lines.map((l) => [`${l.account} · ${kpEsc(this.t(`of_acct_${l.account}`))}`, l.debit ? this.m(l.debit) : "", l.credit ? this.m(l.credit) : ""]), [1, 2]) : ""}${J.without.length ? `<p class="note">${kpEsc(this.t("kp_without", { n: J.without.length }))}</p>${this.acts(this.btn("go:kp_pays", "of_page_kp_pays"))}` : ""}` : this.none(), "kp_journal_rule")}
@@ -128,10 +145,11 @@ export class CardView {
 
   // ---- a labelled sample ------------------------------------------------------------------------------------------------------------
   loadSample(): void {
-    this.reset(); this.E = null; const C = this.C, u = 10 ** this.dec * (this.dec ? 1 : 500), now = this.at(), T = (k: string): string => this.t(k), day = (d: number): number => now + d * KP_DAY; this.sampleOn = true; C.money[this.cur] = 8_000 * u; C.budgets.push({ id: "b1", name: T("c3_area_marketing"), owner: "u-jean", month: 3_000 * u, rules: {}, extra: {} }, { id: "b2", name: T("of_dept_shop"), owner: "u-owner", month: 1_500 * u, rules: {}, extra: {} });
+    this.reset(); this.E = null; this.K = null; const C = this.C, u = 10 ** this.dec * (this.dec ? 1 : 500), now = this.at(), T = (k: string): string => this.t(k), day = (d: number): number => now + d * KP_DAY; this.sampleOn = true; C.money[this.cur] = 8_000 * u; C.budgets.push({ id: "b1", name: T("c3_area_marketing"), owner: "u-jean", month: 3_000 * u, rules: {}, extra: {} }, { id: "b2", name: T("of_dept_shop"), owner: "u-owner", month: 1_500 * u, rules: {}, extra: {} });
     const card = (id: string, last4: string, name: string, holder: string, kind: CdKind, budget: string, life: number, rules: CdRules = {}): void => { C.cards.push({ id, last4, name, holder, kind, budget, currency: this.cur, rules: { life, ...rules }, state: "active", tokens: [], made: day(-90), stopped: [], ...(kind === "subscription" ? { first_only: true } : {}) }); }; card("k1", "4821", T("ex_sample_card"), "u-amina", "team", "b1", 2_000 * u, { each: 400 * u }); card("k2", "7730", T("rv_sample_subscription"), "u-owner", "subscription", "b2", 1_200 * u); card("k3", "1067", T("c3_area_marketing"), "u-jean", "general", "b1", 2_500 * u);
     const pay = (c: string, d: number, n: number, name: string, mcc: string, way: CdWay = "online", took = n): string => { const id = `t${++this.n}`; C.decide({ id: `a${id}`, card: c, amount: n, merchant: name, name: T(name), mcc, country: "FR", way, at: day(d) }); C.clear({ id, ask: `a${id}`, card: c, amount: took, at: day(d), merchant: name, name: T(name), mcc }); return id; };
     for (const [d, n] of [[-61, 39], [-31, 39], [0, 45]] as const) pay("k2", d, n * u, "rv_sample_subscription", "5734"); const a = pay("k1", -1, 86 * u, "kp_eg_shop", "5812", "shop", 95 * u); pay("k1", 0, 24 * u, "kp_s_paper", "5943", "shop"); pay("k1", 0, 24 * u, "kp_s_paper", "5943", "shop"); pay("k3", 0, 310 * u, "kp_s_hotel", "7011"); C.receipt({ id: "r1", amount: 24 * u, at: now, name: T("kp_s_paper"), by: "u-amina" }); C.code(a, "6330", "u-owner"); C.decide({ id: "no1", card: "k1", amount: 520 * u, merchant: "x", name: T("kp_s_phone"), mcc: "5732", country: "FR", way: "online", at: now }); C.decide({ id: "q1", card: "k3", amount: 75 * u, merchant: "y", name: T("kp_s_phone"), mcc: "5732", country: "FR", way: "online", at: now, score: 700 });
+    const L = this.credit, D0 = dayNumber(this.c.today) * KP_DAY; L.offered({ line: 8_000 * u, apr_bp: 1_995, least_bp: 500, least: 5 * u, year_days: 365, due_days: 20, back_bp: 100, back_not: ["6051"] }, D0 - 61 * KP_DAY); L.close(D0 - 31 * KP_DAY); L.pays.push({ id: "c1", amount: L.statements[0]!.closing - L.statements[0]!.back, by: "u-jean", yes: "u-owner", at: day(-20), state: "paid", done: day(-20) }); L.close(D0 - KP_DAY);   // the last month was paid in full, this one is open
     C.wallet("k1", "w1", `${T("of_field_phone")} 1`); C.wallet("k1", "w2", `${T("of_field_phone")} 2`);
     C.ask({ by: "u-amina", holder: "u-amina", kind: "task", name: T("ex_sample_trip"), budget: "b1", life: 350 * u, why: T("ex_hint_title"), until: day(3), uses: 1, rules: { mccs: ["4511"] } }); C.askMore("b2", 400 * u, "u-amina", T("ex_hint_title"));
   }
@@ -152,6 +170,9 @@ export class CardView {
     else if (k === "way") F[`w_${v}`] = F[`w_${v}`] === "1" ? "" : "1";
     else if (k === "rules" || k === "try") { const r = this.rulesOf(); if (!r) this.note = { ok: false, text: this.t("kp_why_rules") }; else if (k === "try") this.tried = C.tryRules(F["rc"] ?? "", r, 30); else if (F["rc"]) this.said(C.change(F["rc"], r, by)); else if (this.role() === "manager" || this.role() === "owner") { C.rules = r; this.note = { ok: true, text: this.t("acl_ok_kept") }; } else this.note = { ok: false, text: this.t("iv_why_role") }; }
     else if (k === "walletoff") this.said(C.walletOff(v, x, by), "ag_ok_stopped");
+    else if (k === "cclose") this.said(this.credit.close(dayNumber(this.c.today) * KP_DAY)); else if (k === "csaid") { if (this.said(this.credit.said(v, this.amount(F["csaid"])))) wipe("csaid"); }
+    else if (k === "cpay") { if (this.said(this.credit.pay(this.amount(F["cpay"]), by), "acl_ok_waits")) wipe("cpay"); } else if (k === "cyes") this.said(this.credit.approve(v, by), "bu_ok_sent"); else if (k === "cgot" || k === "cnot") this.said(this.credit.partner(v, k === "cgot"));
+    else if (k === "cplan") { const n = this.amount(F["cplan"]); this.planned = n > 0 ? n : null; if (!(n > 0)) this.note = { ok: false, text: this.t("acl_why_amount") }; }
     else if (k === "stop") this.said(C.stop(v, a.split(":").slice(4).join(":"), by), "ag_ok_stopped");
     else if (k === "samplefile") { F["file"] = C.took.map((y, i) => `${y.id};${this.plain(i ? y.amount : y.amount + 1)};${this.plain(y.fee)}`).join("\n"); this.seen = null; }
     else if (k === "check") { const L = (F["file"] ?? "").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => l.split(/[;\t]/)), R = L.map((p) => ({ id: (p[0] ?? "").trim(), amount: this.amount(p[1]), fee: (p[2] ?? "").trim() ? this.amount(p[2]) : 0 })); if (!R.length || R.some((r) => !r.id || !Number.isSafeInteger(r.amount) || !Number.isSafeInteger(r.fee))) { this.note = { ok: false, text: this.t("kp_why_file") }; this.seen = null; } else this.seen = C.check(R, -Infinity, Infinity); }

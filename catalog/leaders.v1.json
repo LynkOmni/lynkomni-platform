@@ -1691,9 +1691,9 @@
      "id": "credit_and_rewards",
      "leader": "Credit programmes, statements and money back",
      "lynkomni": "The issuer's own terms, worked to the last coin",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-20); its screens are still to build"
+     "where": "ts/src/cardlive.ts (VCC-20) and ts/src/cardcredit.ts (ts/test/cardcredit.test.ts); page kp_credit in ts/src/cardview.ts"
     }
    ],
    "tasks_target": 20,
