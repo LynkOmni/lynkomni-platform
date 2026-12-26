@@ -544,5 +544,16 @@
  "mp_bz_stars": "{x} of 5, from {n} reviews",
  "mp_bz_few": "Fewer than 5 reviews",
  "mp_bz_none": "Nothing found near here.",
- "mp_bz_rule": "Only businesses that put themselves on the map. Reviews come only from people who bought or visited, and nobody can pay for a higher place."
+ "mp_bz_rule": "Only businesses that put themselves on the map. Reviews come only from people who bought or visited, and nobody can pay for a higher place.",
+ "mp_cp_h": "Try a change on past days",
+ "mp_cp_s": "Worked out on the stops of the last {n} days. Nothing real changes, and the figures are estimates.",
+ "mp_cp_more": "One van more",
+ "mp_cp_less": "One van fewer",
+ "mp_cp_early": "Start an hour earlier",
+ "mp_cp_long": "Work an hour longer",
+ "mp_cp_depot": "Depot in {place}",
+ "mp_cp_was": "As it was",
+ "mp_cp_now": "With the change",
+ "mp_cp_km": "Distance",
+ "mp_cp_time": "Time on the road"
 }

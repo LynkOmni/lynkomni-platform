@@ -297,6 +297,12 @@
   "offer_max": 40,
   "rule": "Only businesses that put themselves on the map, with the hours and words they gave. Stars only from stars_from reviews of people who bought or visited. The nearest open one comes first and nobody can pay for a higher place."
  },
+ "copy": {
+  "days_most": 31,
+  "vans_most": 20,
+  "hours_s": 14400,
+  "rule": "A change is tried on the stops of real past days. Both sides are planned the same way, nothing real changes, no person is named or judged, and every figure is an estimate."
+ },
  "exact": {
   "within_bp": 1000,
   "min_trips": 30,

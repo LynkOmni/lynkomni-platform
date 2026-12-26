@@ -622,6 +622,33 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_a_change_tried_on_past_days(self):
+        """MAP 56: one van less leaves stops out, one hour more reaches them again; nothing of the real day changes."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='copy']`).click()")
+            pg.wait_for_timeout(1500)
+            day = pg.inner_text(".mp-steps")
+
+            def left():
+                row = pg.locator("#mpCopy tbody tr").first.locator("td")
+                return int(row.nth(0).inner_text()), int(row.nth(1).inner_text())
+
+            was, now = left()
+            self.assertLess(now, was, "one van more leaves fewer stops out")
+            pg.evaluate("document.querySelector(`[data-act='map:w-copy:depot0']`).click()")
+            pg.wait_for_timeout(1200)
+            km = pg.locator("#mpCopy tbody tr").nth(1).locator("td")
+            self.assertNotEqual(km.nth(0).inner_text(), km.nth(1).inner_text())
+            self.assertEqual(day, pg.inner_text(".mp-steps"), "the real day stays as it was")
+            self.assertEqual(errs, [])
+            b.close()
+
     def test_shops_on_the_map(self):
         """MAP 21: businesses that put themselves on the map, found by what they offer, with hours and stars said honestly."""
         errs = []

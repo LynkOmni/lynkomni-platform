@@ -101,3 +101,4 @@
 .mp-plain { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .mp #mpPhoto > :is(.ph-pic, .bd-rules, .bd-marked) { margin-block: 8px 12px; }
 .mp details[open] { display: flow-root; } .mp .mp-sure { margin-block: 12px; }
+.mp .mp-table { inline-size: 100%; border-collapse: collapse; margin-block: 8px 10px; } .mp .mp-table :is(td, th) { padding: 8px 6px; text-align: start; border-block-end: 1px solid var(--border-subtle); font-weight: 400; overflow-wrap: anywhere; } .mp .mp-table thead th { color: var(--text-secondary); font-size: 14px; }
