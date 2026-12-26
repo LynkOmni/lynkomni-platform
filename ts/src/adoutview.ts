@@ -10,6 +10,8 @@ import { AD_AREAS, adNewcomer } from "./adareas.js";
 import type { AdArea, AdSent, AdSide } from "./adareas.js";
 import { AdButtonPage } from "./adbuttonview.js";
 import type { AdButtonSet } from "./adbuttonview.js";
+import { adMisses, adOffered } from "./adchoices.js";
+import { adChoiceNoteHtml } from "./adchoicesview.js";
 import { AdReadyPage } from "./adreadyview.js";
 import { mcHolidays } from "./mapcountry.js";
 import { AD_TEST, adGuess, adGuessCheck, adKnees, adKnown, adPairs, adVerdict } from "./adlearn.js";
@@ -97,7 +99,7 @@ export class AdOut {
   offers: Record<string, { id: string; cents: number; least: number; until: number }> = {}; took: Record<string, string> = {}; creators: AdCreatorsPage; private deal: AcpDeal | null = null;
   inbox: AdInboxPage; letters: AdLettersPage; /** what runs at a platform already, made there or with another tool */ found: Record<string, { name: string; limit: number; spent: number; results: number }[]> = {}; control: AdControlPage; together: AdTogether; button: AdButtonPage; private seenAt = 0; private runs1: AdButtonPage;
   constructor(private h: AdoHost, private cents: (v: string) => number) {
-    const ctx = { ctx: () => ({ plan: h.plan, live: adPlatforms().map((p) => p.id), mine: this.accounts, refused: [], on: true, locked: [], booked: this.priced(true), ask: this.priced(false) }), own: () => [...AD_OWN], paid: () => this.paidFree(), known: () => adKnown(this.runs(), h.today()) as unknown as Record<string, number[]>, owner: () => this.control.team.find((x) => x.id === "me")?.role !== "reader",
+    const ctx = { ctx: () => ({ plan: h.plan, live: adPlatforms().map((p) => p.id), mine: this.accounts, refused: [], on: true, locked: [], booked: this.priced(true), ask: this.priced(false), cannot: this.cannot() }), own: () => [...AD_OWN], paid: () => this.paidFree(), known: () => adKnown(this.runs(), h.today()) as unknown as Record<string, number[]>, owner: () => this.control.team.find((x) => x.id === "me")?.role !== "reader",
       guess: (cents: Record<string, number>, days: number) => adGuess(adKnown(this.runs(), h.today()), cents, days), knees: () => adKnees(this.runs(), h.today()), index: () => h.index?.(this.where) ?? 100, cents, one: () => this.quick || !(this.test || this.list || this.groups.length > 1 || (this.wave && this.waves.length)), kind: () => ADO_FAM[(AD_FORMATS.goals as unknown as Record<string, string[]>)[this.quick ? "visits" : this.goal]![0]!]!, preview: (): string => "", right: (): [number, number] => { const g = this.camps.filter((c) => c.known && this.is(c) === "off").map((c) => adGuessCheck(c.known!, Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.spent])), c.results)).filter((x) => x !== null); return [g.filter((x) => x!.low <= x!.got && x!.got <= x!.high).length, g.length]; } };
     const said = (): AdBrief => { const b = this.brief(); return this.text.trim() ? b : { ...b, words: { ...b.words, text: ["…"], headline: ["…"], description: ["…"], long_headline: ["…"] } }; };      // before the words are written the list shows what words will open
     this.button = new AdButtonPage({ ...ctx, brief: said, ready: () => { const b = said(); return this.places().flatMap((k) => this.fit(k, b).ready); }, goal: () => (this.quick ? "visits" : this.goal), preview: (_, a) => this.lookHtml(a) });
@@ -147,14 +149,26 @@ export class AdOut {
   /** Puts away the group on the screen and shows another. */
   private turnTo(n: number, away = true): void { if (away) this.groups[this.at] = this.held(); const g = this.groups[n]!; const { side, off, ...rest } = g; Object.assign(this, { list: "", ...rest, chosen: [...g.chosen], days: [...g.days] }); this.button.take({ side, off }); this.at = n; }
   /** What the form says now, as one campaign with its groups. */
+  /** Who sees a group's ad, by the fields of the register of choices. half: while a distance is still being typed, a middle one stands for it. */
+  private seenBy(g: AdoGroup, half = false): AdCampaign["groups"][number]["who"] {
+    const km = /^\d+$/.test(g.km.trim()) ? Number(g.km) : half ? 20 : 0;
+    return { countries: g.where ? [g.where] : [], ...(g.near.trim() || g.km.trim() ? { near: { place: g.near.trim(), km } } : {}), ...(g.adults ? { adults: true } : {}), ...(g.list ? { lists: [g.list] } : {}) };
+  }
+  private asked: AdoGroup | null = null;
+  /** The platforms that cannot keep to who was chosen; in a running ad, to what it was sent with. */
+  private cannot(): string[] {
+    const c = this.form ? null : this.camps.find((x) => x.id === this.open), goal = c ? c.c?.goal ?? "visits" : this.quick ? "visits" : this.goal, apart = (w: Record<string, unknown>): Record<string, unknown> => { const l = (w["lists"] as string[] | undefined) ?? [], out = l.filter((i) => this.lists.find((x) => x.id === i)?.kind === "leave"); return { ...w, lists: l.filter((i) => !out.includes(i)), lists_out: out }; };
+    const whos = c ? (c.c?.groups ?? []).map((g) => g.who) : [this.quick ? { countries: this.where ? [this.where] : [] } : this.seenBy(this.asked ?? this.held(), true)];
+    return whos.length ? adPlatforms().map((p) => p.id).filter((p) => whos.every((w) => adMisses(p, apart(w as unknown as Record<string, unknown>), goal).length)) : [];
+  }
   private made(): AdCampaign {
     const d = this.h.today(), ready = this.places().flatMap((k) => this.fit(k).ready), total = this.cents(this.total);
     if (!this.quick) this.groups[this.at] = this.held();
-    const fed = (g: AdoGroup): string[] => { this.button.take(g); return Object.entries(this.button.sent()).flatMap(([k, x]) => (k === "lynkomni" ? this.fit(k).ready.slice(0, 1) : x.formats)); }, mine = this.button.held();
+    const fed = (g: AdoGroup): string[] => { this.button.take(g); this.asked = g; const out = Object.entries(this.button.sent()).flatMap(([k, x]) => (k === "lynkomni" ? this.fit(k).ready.slice(0, 1) : x.formats)); this.asked = null; return out; }, mine = this.button.held();
     const groups = this.quick ? [{ formats: fed({ ...this.held(), ...mine }), weight: 1, hours: [] as AdHours, who: { countries: this.where ? [this.where] : [] } }] : this.groups.map((g) => ({
       formats: g.list ? ready.filter((f) => this.lists.find((l) => l.id === g.list)?.platform === adFormatRow(f).platform) : fed(g), weight: this.groups.length === 1 ? 1 : /^[1-9]\d?$|^100$/.test(g.share.trim()) ? Number(g.share) : 0,
       hours: (g.timed ? [[[...g.days].sort(), adoMinute(g.from), adoMinute(g.to)]] : []) as AdHours,
-      who: { countries: g.where ? [g.where] : [], ...(g.near.trim() || g.km.trim() ? { near: { place: g.near.trim(), km: /^\d+$/.test(g.km.trim()) ? Number(g.km) : 0 } } : {}), ...(g.adults ? { adults: true } : {}), ...(g.list ? { lists: [g.list] } : {}) } }));
+      who: this.seenBy(g) }));
     this.button.take(mine); const start = this.quick ? d : adoDay(this.first), end = this.quick ? d + (/^\d+$/.test(this.long.trim()) ? Number(this.long) : 0) - 1 : adoDay(this.last);
     return { name: this.quick ? [...this.text.trim()].slice(0, 40).join("") : this.name, goal: this.quick ? "visits" : this.goal, total, start, end, groups };
   }
@@ -385,6 +399,11 @@ export class AdOut {
     const all = Object.entries(c.reach.p).map(([key, x]) => ({ key, each: adEach(x.spent, c.results[key] ?? 0), live: x.state !== "failed" && x.state !== "stopped", n: c.results[key] ?? 0, spent: x.spent })), best = Math.min(...all.flatMap((x) => (x.n >= 5 && x.each !== null ? [x.each] : [])));
     return all.sort((a, b) => Number(b.live) - Number(a.live) || (a.each ?? Infinity) - (b.each ?? Infinity) || b.spent - a.spent).map(({ key, each, live, spent }) => ({ key, each, weak: live && Number.isFinite(best) && (each === null ? spent > 2 * best * 5 : each > 2 * best) }));
   }
+  /** The choices that may show for the platforms, the goal and the country of this ad (ts/src/adchoices.ts). */
+  private mayChoose(): ReturnType<typeof adOffered> { return adOffered(this.usable(), this.goal, this.where ? [this.where] : []); }
+  private choiceNote(L: AdoLook, c: string, on: boolean): string { return on ? adChoiceNoteHtml(L, this.mayChoose()[c] ?? {}, (k) => (k === "lynkomni" ? "LynkOmni" : this.name_(k))) : ""; }
+  /** The platforms this ad could go to, whatever was chosen about who sees it. */
+  private usable(): string[] { const ids = new Set(this.button.rows().filter((r) => (r.on || r.why === "choice") && (this.button.side === "all" || r.side === this.button.side)).map((r) => r.id)); return [...new Set(this.button.areas.filter((a) => ids.has(a.id)).map((a) => a.platform))]; }
   private no(c: AdoCamp): AfxNo[] { return Object.entries(c.reach.p).filter(([k, x]) => x.state === "failed" && !c.reach.off.has(k) && adPlatformOf(k) !== "lynkomni").map(([k, x]) => ({ key: k, name: this.name_(k), why: x.why, closed: x.why === "blocked" })); }
   /** The corrected ad to every platform that refused it, each with the part it began with; the budget never grows (services/ad_outside.py fix). */
   private fix(c: AdoCamp, t: AdoLook["t"]): void {
@@ -416,9 +435,10 @@ export class AdOut {
   private whoHtml(L: AdoLook): string {
     const { t, esc } = L, box = (id: string, word: string, k: string, v: string, hint: string, type = "text", mode = ""): string => `<label class="sv-field" for="${id}"><span>${esc(t(word))}${k === "loss" || k === "most" ? " ($)" : ""}</span><input class="text" type="${type}" id="${id}" data-in="adp:o_${k}"${mode ? ` inputmode="${mode}"` : ""} placeholder="${esc(hint)}" value="${esc(v)}" autocomplete="off"></label>`;
     const chip = (act: string, on: boolean, text: string): string => `<button type="button" class="${L.btn.secondary}" aria-pressed="${on}" data-act="adp:${act}">${esc(text)}</button>`;
+    const can = this.mayChoose(), note = (c: string, on: boolean): string => `<div id="adoCh_${c}" aria-live="polite">${this.choiceNote(L, c, on)}</div>`;
     return `<h3>${esc(t("adp_who"))}</h3><label class="sv-field" for="adoCountry"><span>${esc(t("adp_country"))}</span><select id="adoCountry" data-in="adp:o_where">${this.h.countries().map((c): [string, string] => [c, L.country(c)]).sort((a, b) => a[1].localeCompare(b[1], L.locale)).map(([c, n]) => `<option value="${c}"${c === this.where ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
       ${this.lists.some((l) => l.on >= ADO_PEOPLE) ? `<label class="sv-field" for="adoList"><span>${esc(t("adp_l_title"))}</span><select id="adoList" data-in="adp:o_list"><option value="">${esc(t("adp_l_all"))}</option>${this.lists.filter((l) => l.on >= ADO_PEOPLE).map((l) => `<option value="${esc(l.id)}"${l.id === this.list ? " selected" : ""}>${esc(`${l.name}: ${t(l.kind === "show" ? "adp_l_show" : "adp_l_leave")}`)}</option>`).join("")}</select></label>${this.list ? `<p class="sv-note">${esc(t("adp_l_only", { name: this.name_(this.lists.find((l) => l.id === this.list)!.platform) }))}</p>` : ""}` : ""}
-      ${box("adoNear", "adp_near", "near", this.near, t("adp_x_town"))}${box("adoKm", "adp_km", "km", this.km, "10", "text", "numeric")}<label class="ad-tick" for="adoAdults"><input type="checkbox" id="adoAdults" data-act="adp:o_adults"${this.adults ? " checked" : ""}><span class="sv-main"><span class="sv-nm">${esc(t("adp_adults"))}</span></span></label>
+      ${can["pin"] || this.near || this.km ? `${box("adoNear", "adp_near", "near", this.near, t("adp_x_town"))}${box("adoKm", "adp_km", "km", this.km, "10", "text", "numeric")}${note("pin", Boolean(this.near.trim() || this.km.trim()))}` : ""}${can["adults"] || this.adults ? `<label class="ad-tick" for="adoAdults"><input type="checkbox" id="adoAdults" data-act="adp:o_adults"${this.adults ? " checked" : ""}><span class="sv-main"><span class="sv-nm">${esc(t("adp_adults"))}</span></span></label>${note("adults", this.adults)}` : ""}
       <h3>${esc(t("adp_hours"))}</h3><div class="sv-chips" role="group" aria-label="${esc(t("adp_hours"))}">${chip("o_timed:0", !this.timed, t("adp_always"))}${chip("o_timed:1", this.timed, t("adp_some_hours"))}</div>${this.timed ? `<div class="sv-chips" id="adoDays" tabindex="-1" role="group" aria-label="${esc(t("adp_dates"))}">${[0, 1, 2, 3, 4, 5, 6].map((d) => chip(`o_day:${d}`, this.days.includes(d), this.dayName(L, d))).join("")}</div>${box("adoFrom", "adp_from", "from", this.from, "08:00", "time")}${box("adoTo", "adp_until", "to", this.to, "18:00", "time")}` : ""}
       ${box("adoFirst", "adp_first", "first", this.first, "", "date")}${box("adoLast", "adp_last", "last", this.last, "", "date")}${box("adoLoss", "adp_loss", "loss", this.loss, "10.00", "text", "decimal")}${box("adoMost", "adp_g_most", "most", this.most, "2.00", "text", "decimal")}${box("adoLabel", "adp_label", "label", this.label, t("adp_x_town"))}`;
   }
@@ -451,9 +471,9 @@ export class AdOut {
     if (w === "o_credit") { this.credit = v as AdCredit; this.h.log("adcredit.rule", { rule: v }); return "redraw"; }
     if (w === "o_fx_text") { this.fixText = v; return "typed"; } if (w === "o_fx_head") { this.fixHead = v; return "typed"; }
     if (w === "o_name") this.name = v; else if (w === "o_text") this.text = v; else if (w === "o_head") this.head = v; else if (w === "o_total") this.total = v; else if (w === "o_other") this.other = v; else if (w === "o_tdays") this.tdays = v; else if (w === "o_goal") this.goal = v; else if (w === "o_share") this.share = v; else if (w === "o_find") { this.find = v; return "redraw"; } else if (w === "o_near") this.near = v; else if (w === "o_km") this.km = v;
-    else if (w === "o_from") this.from = v; else if (w === "o_to") this.to = v; else if (w === "o_first") this.first = v; else if (w === "o_last") this.last = v; else if (w === "o_long") this.long = v; else if (w === "o_loss") this.loss = v; else if (w === "o_most") this.most = v; else if (w === "o_label") this.label = v; else if (w === "o_heads") this.heads = v; else if (w === "o_texts") this.texts = v; else if (w === "o_b1") this.b1 = v; else if (w === "o_b2") this.b2 = v; else if (w === "o_bx") this.bx = v; else if (w === "o_wc") this.wc = v; else if (w === "o_wa") this.wa = v; else if (w === "o_bring") this.bring = v; else if (w === "o_where") this.where = v;
+    else if (w === "o_from") this.from = v; else if (w === "o_to") this.to = v; else if (w === "o_first") this.first = v; else if (w === "o_last") this.last = v; else if (w === "o_long") this.long = v; else if (w === "o_loss") this.loss = v; else if (w === "o_most") this.most = v; else if (w === "o_label") this.label = v; else if (w === "o_heads") this.heads = v; else if (w === "o_texts") this.texts = v; else if (w === "o_b1") this.b1 = v; else if (w === "o_b2") this.b2 = v; else if (w === "o_bx") this.bx = v; else if (w === "o_wc") this.wc = v; else if (w === "o_wa") this.wa = v; else if (w === "o_bring") this.bring = v; else if (w === "o_where") { this.where = v; return "redraw"; }
     if (typeof document !== "undefined" && this.form && this.look) {                                 // the three estimates and the ticks follow the typing
-      const a = document.getElementById("adoSides"), b = w === "o_text" ? document.getElementById("adoAreas") : null; if (a) a.innerHTML = this.sidesHtml(this.look); if (b) b.innerHTML = this.button.html(this.look); const g = document.getElementById("adoSend"); if (g && (this.quick || this.groups.length < 2)) g.textContent = this.button.goWord(this.look);
+      const a = document.getElementById("adoSides"), b = w === "o_text" || w === "o_near" || w === "o_km" ? document.getElementById("adoAreas") : null; if (a) a.innerHTML = this.sidesHtml(this.look); if (b) b.innerHTML = this.button.html(this.look); const ch = document.getElementById("adoCh_pin"); if (ch) ch.innerHTML = this.choiceNote(this.look, "pin", Boolean(this.near.trim() || this.km.trim())); const g = document.getElementById("adoSend"); if (g && (this.quick || this.groups.length < 2)) g.textContent = this.button.goWord(this.look);
     }
     const box = typeof document === "undefined" || !this.form || this.quick ? null : document.getElementById("adoGuess"); if (box && this.look) box.innerHTML = this.guessHtml(this.look);   // the guess follows the typing, and no box is drawn again
     return "typed";
@@ -557,7 +577,7 @@ export class AdOut {
       for (const [f, code] of this.studio.kind === "words" ? [] : this.studio.problems()) this.wrong.push({ field: this.studio.box(f, code), text: this.studio.why(t, f, code) });
       const bad = adCampaignProblems(m, this.h.today()).filter(([, , code]) => say[code] && !(this.quick && code === "name") && !(code === "none" && !this.text.trim())), first_ = bad.find(([n]) => n >= 0)?.[0] ?? -1;
       if (!this.quick && first_ >= 0 && !bad.some(([n]) => n === this.at)) this.turnTo(first_);                          // the group with something wrong comes to the screen
-      for (const [n, f, code] of bad) if (n < 0 || this.quick || n === this.at) this.wrong.push({ field: at[f]!, text: say[code]!() });
+      for (const [n, f, code] of bad) if (n < 0 || this.quick || n === this.at) { const shut = code === "none" && !this.quick && this.cannot().length && Boolean(this.near || this.km || this.adults); this.wrong.push({ field: shut ? (this.near || this.km ? "adoNear" : "adoAdults") : at[f]!, text: shut ? t("adp_ch_none") : say[code]!() }); }
       if (this.deal) for (const x of AdCreatorsPage.wrong(this.deal, [this.text, ...(this.quick ? [] : this.more()["text"]!), ...(this.test ? [this.other] : [])], m.end)) this.wrong.push(x === "end" ? { field: this.quick ? "adoLong" : "adoLast", text: t("adp_cp_e_end", { n: this.look ? this.look.day(this.deal.last) : "" }) } : { field: "adoText", text: x === "yes" ? t("adp_st_waits", { name: this.deal.name }) : t("adp_cp_e_label", { n: this.deal.label }) });
       if (this.pace && !this.quick && m.end >= m.start && adBusyWrong(this.busy, m.start, m.end).length) this.wrong.push({ field: "adoLast", text: t("adp_e_outside") });
       if (this.loss.trim() && !this.quick && this.cents(this.loss) < 1) this.wrong.push({ field: "adoLoss", text: t("adp_e_least", { n: money(1) }) });

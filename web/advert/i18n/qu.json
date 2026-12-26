@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Qullqi pukllay",
   "adp_rd_adult": "Kuraqkunapaq",
   "adp_rd_politics": "Politica",
-  "adp_rd_alcohol": "Alcohol"
+  "adp_rd_alcohol": "Alcohol",
+  "adp_ch_hint": "{name} kayta yuyaychayllata hapin hinaspa aswan karuta rinman.",
+  "adp_ch_no": "{name} kayta mana hunt’ayta atinchu, chayrayku willakuyqa manam chaypi rikurinchu.",
+  "adp_b_choice": "Akllasqayki runakunata mana hunt’ayta atinchu",
+  "adp_ch_none": "Mana ima akllasqa kitipas kayta hunt’ayta atinchu. Qichuy utaq huk plataformata tinkichiy."
  }
 }

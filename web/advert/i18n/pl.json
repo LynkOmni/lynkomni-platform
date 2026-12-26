@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Hazard",
   "adp_rd_adult": "Treści dla dorosłych",
   "adp_rd_politics": "Polityka",
-  "adp_rd_alcohol": "Alkohol"
+  "adp_rd_alcohol": "Alkohol",
+  "adp_ch_hint": "{name} traktuje to tylko jako wskazówkę i może wyjść poza nią.",
+  "adp_ch_no": "{name} nie może tego dotrzymać, więc reklama się tam nie pokazuje.",
+  "adp_b_choice": "Nie może dotrzymać wyboru odbiorców",
+  "adp_ch_none": "Żadne wybrane miejsce nie może tego dotrzymać. Usuń to albo połącz inną platformę."
  }
 }

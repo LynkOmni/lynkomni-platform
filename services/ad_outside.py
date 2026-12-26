@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import secrets, time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_choices as CH, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_button import AdButton
@@ -120,13 +120,27 @@ class AdOutside:
             part = {}
             for k, n in K.shares(c["total"], c["groups"]).items(): part[K.platform_of(k)] = part.get(K.platform_of(k), 0) + n
             prices = {**self.prices.get(self._org(who), {}), **(prices or {})}; bad = [[-1, "price", k, why] for k, why in MEET.agreed(seen, prices or {}, time.time() if now is None else now)] or [[-1, "price", k, "least"] for k, x in seen.items() if part.get(k, 0) < x["least"]]
+        out = self.cannot(c); gone = {}
+        for n, g in enumerate(c["groups"]):
+            keep = [f for f in g["formats"] if K.platform_of(F.FORMAT[f]["platform"]) not in out.get(n, {})]
+            if g["formats"] and not keep and not any(b[0] == n and b[1] == "who" for b in bad): bad += [[n, "who", "choice", k, *x] for k, v in out[n].items() for x in v]
+            gone.update({f: [["who", *out[n][F.FORMAT[f]["platform"]][0]]] for f in g["formats"] if f not in keep})
         if bad: return None, bad, {}
+        c = {**c, "groups": [{**g, "formats": [f for f in g["formats"] if F.FORMAT[f]["platform"] not in out.get(n, {})]} for n, g in enumerate(c["groups"])]}; gone = {f: x for f, x in gone.items() if not any(f in g["formats"] for g in c["groups"])}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
         i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today)
         if i:
             x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
-        return i, [], left
+        return i, [], {**gone, **left}
+
+    def cannot(self, c):
+        """What a platform cannot keep to, by group: {group: {platform: [[choice, why]]}} (core/ad_choices.py). Such a platform never gets that group's ad."""
+        out = {}
+        for n, g in enumerate(c["groups"]):
+            for p in sorted({F.FORMAT[f]["platform"] for f in g["formats"]}):
+                if x := CH.misses(p, self.lists.as_choices(g["who"]), c["goal"]): out.setdefault(n, {})[p] = x
+        return out
 
     def offers(self, who, formats, countries, total):
         """The price of every booked place in it, before the yes: {platform: {id, cents, least, until}}."""

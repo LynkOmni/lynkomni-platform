@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Your ads",
   "adp_new": "New ad",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Gambling",
   "adp_rd_adult": "Adult content",
   "adp_rd_politics": "Politics",
-  "adp_rd_alcohol": "Alcohol"
+  "adp_rd_alcohol": "Alcohol",
+  "adp_ch_hint": "{name} takes this only as a hint and may go beyond it.",
+  "adp_ch_no": "{name} cannot keep to this, so the ad does not show there.",
+  "adp_b_choice": "Cannot keep to who you chose",
+  "adp_ch_none": "No place you chose can keep to this. Take it off or connect another platform."
  }
 }

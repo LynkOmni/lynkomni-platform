@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "I suoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Gioco d'azzardo",
   "adp_rd_adult": "Contenuti per adulti",
   "adp_rd_politics": "Politica",
-  "adp_rd_alcohol": "Alcolici"
+  "adp_rd_alcohol": "Alcolici",
+  "adp_ch_hint": "{name} lo prende solo come indicazione e può andare oltre.",
+  "adp_ch_no": "{name} non può rispettarlo, quindi l’annuncio non appare lì.",
+  "adp_b_choice": "Non può rispettare chi ha scelto",
+  "adp_ch_none": "Nessun posto scelto può rispettarlo. Lo tolga o colleghi un’altra piattaforma."
  }
 }

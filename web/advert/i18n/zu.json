@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Ukugembula",
   "adp_rd_adult": "Okuqukethwe kwabantu abadala",
   "adp_rd_politics": "Ezombusazwe",
-  "adp_rd_alcohol": "Utshwala"
+  "adp_rd_alcohol": "Utshwala",
+  "adp_ch_hint": "{name} ikuthatha lokhu njengesiphakamiso kuphela futhi ingadlula kukho.",
+  "adp_ch_no": "{name} ayikwazi ukugcina lokhu, ngakho isikhangiso asiveli lapho.",
+  "adp_b_choice": "Ayikwazi ukugcina obakhethile",
+  "adp_ch_none": "Ayikho indawo ekhethiwe engagcina lokhu. Kususe noma uxhume enye inkundla."
  }
 }

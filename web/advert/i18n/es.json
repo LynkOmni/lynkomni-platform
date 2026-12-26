@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Sus anuncios",
   "adp_new": "Nuevo anuncio",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Juegos de azar",
   "adp_rd_adult": "Contenido para adultos",
   "adp_rd_politics": "Política",
-  "adp_rd_alcohol": "Alcohol"
+  "adp_rd_alcohol": "Alcohol",
+  "adp_ch_hint": "{name} toma esto solo como una pista y puede ir más allá.",
+  "adp_ch_no": "{name} no puede respetar esto, así que el anuncio no aparece ahí.",
+  "adp_b_choice": "No puede respetar a quién eligió",
+  "adp_ch_none": "Ningún lugar elegido puede respetar esto. Quítelo o conecte otra plataforma."
  }
 }

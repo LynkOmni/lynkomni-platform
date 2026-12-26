@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "ستاسو اعلانونه",
   "adp_new": "نوی اعلان",
@@ -626,6 +626,10 @@
   "adp_rd_games": "قمار",
   "adp_rd_adult": "د لویانو منځپانګه",
   "adp_rd_politics": "سیاست",
-  "adp_rd_alcohol": "الکول"
+  "adp_rd_alcohol": "الکول",
+  "adp_ch_hint": "{name} دا یوازې د اشارې په توګه اخلي او ترې اوړېدای شي.",
+  "adp_ch_no": "{name} دا نه شي ساتلای، نو اعلان هلته نه ښکاري.",
+  "adp_b_choice": "ستاسو ټاکلي کسان نه شي ساتلای",
+  "adp_ch_none": "هېڅ ټاکلی ځای دا نه شي ساتلای. لرې یې کړئ یا بل پلتفارم ونښلوئ."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Caca",
   "adp_rd_adult": "Abubuwan manya",
   "adp_rd_politics": "Siyasa",
-  "adp_rd_alcohol": "Barasa"
+  "adp_rd_alcohol": "Barasa",
+  "adp_ch_hint": "{name} yana ɗaukar wannan a matsayin shawara kawai kuma yana iya wuce ta.",
+  "adp_ch_no": "{name} ba zai iya bin wannan ba, don haka tallan ba zai bayyana a can ba.",
+  "adp_b_choice": "Ba zai iya bin waɗanda ka zaɓa ba",
+  "adp_ch_none": "Babu wurin da ka zaɓa da zai iya bin wannan. Cire shi ko haɗa wani dandali."
  }
 }

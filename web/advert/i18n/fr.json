@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Jeux d'argent",
   "adp_rd_adult": "Contenu pour adultes",
   "adp_rd_politics": "Politique",
-  "adp_rd_alcohol": "Alcool"
+  "adp_rd_alcohol": "Alcool",
+  "adp_ch_hint": "{name} prend ceci seulement comme une indication et peut aller au-delà.",
+  "adp_ch_no": "{name} ne peut pas respecter ceci, donc la publicité n’y apparaît pas.",
+  "adp_b_choice": "Ne peut pas respecter les personnes choisies",
+  "adp_ch_none": "Aucun endroit choisi ne peut respecter ceci. Retirez-le ou connectez une autre plateforme."
  }
 }

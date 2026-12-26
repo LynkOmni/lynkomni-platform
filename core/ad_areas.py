@@ -37,14 +37,17 @@ def feeds(a):
 
 def why(a, brief, c):
     """Why an area cannot be used now, "" when it can. c: {plan, live, mine, refused, on (adverts are open in this country), locked}. What has to be
-    done first comes first: locked, own (it has its own kind of advert), country, coming, join, plan, law, booking, then what the advert misses."""
+    done first comes first: locked, own (it has its own kind of advert), country, coming, join, plan, law, booking, choice (it cannot keep to who the
+    business chose: cannot, the platforms of core/ad_choices.py), then what the advert misses."""
     if a["id"] in c["locked"] or f"group:{a['group']}" in c["locked"]: return "locked"
     if a["side"] == "in":
         if a["stream"] not in A["sold"]: return "own"
         if not c["on"]: return "country"
+        if a["platform"] in c.get("cannot", ()): return "choice"
         w = brief["words"].get("text") or []; return "" if any(0 < len(x.strip()) <= SALES["words"]["max"] for x in w) else "words"
     fs = feeds(a); st = {f: status(f, c["plan"], c["live"], c["mine"], c["refused"], c.get("booked", ()), c.get("ask", ())) for f in fs}; ok = [f for f in fs if st[f] == "open"]
     if not ok: return next((k for k in ("coming", "join", "plan", "law", "booking") if k in st.values()), "own")
+    if a["platform"] in c.get("cannot", ()): return "choice"
     left = [(f, misses(f, brief)) for f in ok]
     if not all(m for _, m in left): return ""
     few = min(len(m) for _, m in left); need = {_need(FORMAT[f]["family"], p) for f, m in left if len(m) == few for p, *_ in m}

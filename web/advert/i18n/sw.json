@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Kamari",
   "adp_rd_adult": "Maudhui ya watu wazima",
   "adp_rd_politics": "Siasa",
-  "adp_rd_alcohol": "Pombe"
+  "adp_rd_alcohol": "Pombe",
+  "adp_ch_hint": "{name} huchukulia hili kama dokezo tu na inaweza kulivuka.",
+  "adp_ch_no": "{name} haiwezi kuzingatia hili, kwa hiyo tangazo halionekani huko.",
+  "adp_b_choice": "Haiwezi kuzingatia uliowachagua",
+  "adp_ch_none": "Hakuna mahali palipochaguliwa panapoweza kuzingatia hili. Liondoe au unganisha jukwaa lingine."
  }
 }

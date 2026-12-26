@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Kockanje",
   "adp_rd_adult": "Sadržaj za odrasle",
   "adp_rd_politics": "Politika",
-  "adp_rd_alcohol": "Alkohol"
+  "adp_rd_alcohol": "Alkohol",
+  "adp_ch_hint": "{name} ovo uzima samo kao savjet i može ići dalje od toga.",
+  "adp_ch_no": "{name} se ne može držati ovoga, pa se oglas tamo ne prikazuje.",
+  "adp_b_choice": "Ne može se držati koga ste izabrali",
+  "adp_ch_none": "Nijedno izabrano mjesto ne može se držati ovoga. Uklonite to ili povežite drugu platformu."
  }
 }

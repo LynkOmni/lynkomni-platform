@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Cờ bạc",
   "adp_rd_adult": "Nội dung người lớn",
   "adp_rd_politics": "Chính trị",
-  "adp_rd_alcohol": "Rượu bia"
+  "adp_rd_alcohol": "Rượu bia",
+  "adp_ch_hint": "{name} chỉ coi điều này là gợi ý và có thể vượt ra ngoài.",
+  "adp_ch_no": "{name} không thể giữ đúng điều này nên quảng cáo không hiện ở đó.",
+  "adp_b_choice": "Không thể giữ đúng người bạn đã chọn",
+  "adp_ch_none": "Không nơi nào đã chọn giữ đúng được điều này. Hãy bỏ nó hoặc kết nối nền tảng khác."
  }
 }

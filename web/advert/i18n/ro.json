@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Anunțurile dvs.",
   "adp_new": "Anunț nou",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Jocuri de noroc",
   "adp_rd_adult": "Conținut pentru adulți",
   "adp_rd_politics": "Politică",
-  "adp_rd_alcohol": "Alcool"
+  "adp_rd_alcohol": "Alcool",
+  "adp_ch_hint": "{name} ia asta doar ca indicație și poate trece dincolo de ea.",
+  "adp_ch_no": "{name} nu poate respecta asta, așa că reclama nu apare acolo.",
+  "adp_b_choice": "Nu poate respecta pe cine ați ales",
+  "adp_ch_none": "Niciun loc ales nu poate respecta asta. Scoateți condiția sau conectați altă platformă."
  }
 }

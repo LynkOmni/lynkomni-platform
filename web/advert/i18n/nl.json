@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Uw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Gokken",
   "adp_rd_adult": "Inhoud voor volwassenen",
   "adp_rd_politics": "Politiek",
-  "adp_rd_alcohol": "Alcohol"
+  "adp_rd_alcohol": "Alcohol",
+  "adp_ch_hint": "{name} neemt dit alleen als hint en kan verder gaan.",
+  "adp_ch_no": "{name} kan zich hier niet aan houden, dus de advertentie verschijnt daar niet.",
+  "adp_b_choice": "Kan zich niet houden aan wie u koos",
+  "adp_ch_none": "Geen gekozen plek kan zich hieraan houden. Haal het weg of verbind een ander platform."
  }
 }

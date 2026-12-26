@@ -14,6 +14,7 @@ import { adInboxOrder } from "../src/adinboxview.js";
 import * as AA from "../src/adareas.js";
 import { AdLent } from "../src/adlent.js";
 import { adDiffers, adGuess, adGuessCheck, adKnees, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
+import { adHints, adMisses, adOffered, adWay } from "../src/adchoices.js";
 import { adAvoid, adDoctor, adSeasons, adSite } from "../src/adready.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { adCredit } from "../src/adcredit.js";
@@ -152,4 +153,9 @@ test("where more money brings little more is found the same way in both language
 test("days off, the product list and what an ad never stands beside are the same in both languages", () => {
   const v = load("ad-ready") as unknown as { goods: any[]; days: any[]; sites: any[]; avoid: any[] };
   for (const [g, out] of v.goods) assert.deepEqual(adDoctor(g), out); for (const [d, t, out] of v.days) assert.deepEqual(adSeasons(d, t), out); for (const [s, out] of v.sites) assert.equal(adSite(s), out, s); for (const [c, out] of v.avoid) assert.deepEqual(adAvoid(c), out);
+});
+test("what may be chosen at each platform is the same in both languages, and nothing about a person exists on LynkOmni", () => {
+  const v = load("ad-choices") as unknown as { ways: any[]; offered: any[]; who: any[] };
+  for (const [p, c, g, l, out] of v.ways) assert.deepEqual(adWay(p, c, g, l), out); for (const [a, out] of v.offered) assert.deepEqual(adOffered(a[0], a[1], a[2], a[3]), out); for (const [p, who, g, no, hint] of v.who) { assert.deepEqual(adMisses(p, who, g), no); assert.deepEqual(adHints(p, who, g), hint); }
+  assert.deepEqual(Object.keys(adOffered(["lynkomni"])), ["country"]);
 });

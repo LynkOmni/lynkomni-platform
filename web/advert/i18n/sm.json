@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Taʻaloga tupe",
   "adp_rd_adult": "Mea mo tagata matutua",
   "adp_rd_politics": "Faʻapolokiki",
-  "adp_rd_alcohol": "ʻAva malosi"
+  "adp_rd_alcohol": "ʻAva malosi",
+  "adp_ch_hint": "E naʻo se faʻailoga lenei iā {name} ma e mafai ona sili atu ai.",
+  "adp_ch_no": "E lē mafai e {name} ona tausia lenei mea, o lea e lē faʻaalia ai le faʻasalalauga iina.",
+  "adp_b_choice": "E lē mafai ona tausia lau filifiliga o tagata",
+  "adp_ch_none": "E leai se nofoaga filifilia e mafai ona tausia lenei mea. Aveese pe faʻafesoʻotaʻi se isi faʻavae."
  }
 }

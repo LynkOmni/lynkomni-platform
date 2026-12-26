@@ -96,6 +96,11 @@ class AdLists:
         for i in mine: del self.lists[i]
         return True
 
+    def as_choices(self, who):
+        """Who sees it, with the lists told apart: shown to these people, or these left out (catalog/ad-choices.v1.json)."""
+        l = who.get("lists") or []; leave = [i for i in l if self.lists.get(i, {}).get("kind") == "leave"]
+        return {**who, "lists": [i for i in l if i not in leave], "lists_out": leave}
+
     def ready(self, i): return len(self.lists[i]["people"]) >= L["least"]
 
     def wrong(self, who, c):

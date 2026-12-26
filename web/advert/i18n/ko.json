@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -626,6 +626,10 @@
   "adp_rd_games": "도박",
   "adp_rd_adult": "성인 콘텐츠",
   "adp_rd_politics": "정치",
-  "adp_rd_alcohol": "주류"
+  "adp_rd_alcohol": "주류",
+  "adp_ch_hint": "{name}은(는) 이것을 참고로만 여기며 범위를 넘을 수 있습니다.",
+  "adp_ch_no": "{name}은(는) 이것을 지킬 수 없어 광고가 그곳에 표시되지 않습니다.",
+  "adp_b_choice": "선택한 대상을 지킬 수 없음",
+  "adp_ch_none": "선택한 곳 중 이것을 지킬 수 있는 곳이 없습니다. 이 조건을 빼거나 다른 플랫폼을 연결하세요."
  }
 }

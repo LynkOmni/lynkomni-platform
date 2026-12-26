@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -626,6 +626,10 @@
   "adp_rd_games": "ギャンブル",
   "adp_rd_adult": "成人向けコンテンツ",
   "adp_rd_politics": "政治",
-  "adp_rd_alcohol": "お酒"
+  "adp_rd_alcohol": "お酒",
+  "adp_ch_hint": "{name}はこれを目安としてだけ扱い、範囲を超えることがあります。",
+  "adp_ch_no": "{name}はこれを守れないため、広告はそこに表示されません。",
+  "adp_b_choice": "選んだ相手の条件を守れません",
+  "adp_ch_none": "選んだ場所はどれもこれを守れません。外すか、別のプラットフォームをつないでください。"
  }
 }

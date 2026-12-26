@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Sugal",
   "adp_rd_adult": "Nilalamang pang-matanda",
   "adp_rd_politics": "Politika",
-  "adp_rd_alcohol": "Alak"
+  "adp_rd_alcohol": "Alak",
+  "adp_ch_hint": "Pahiwatig lang ang turing dito ng {name} at maaari itong lumampas.",
+  "adp_ch_no": "Hindi ito masusunod ng {name}, kaya hindi lalabas doon ang ad.",
+  "adp_b_choice": "Hindi masusunod kung sino ang pinili mo",
+  "adp_ch_none": "Walang napiling lugar na makakasunod dito. Alisin ito o magkonekta ng ibang platform."
  }
 }

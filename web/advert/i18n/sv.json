@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Spel om pengar",
   "adp_rd_adult": "Vuxeninnehåll",
   "adp_rd_politics": "Politik",
-  "adp_rd_alcohol": "Alkohol"
+  "adp_rd_alcohol": "Alkohol",
+  "adp_ch_hint": "{name} tar detta bara som en vink och kan gå längre.",
+  "adp_ch_no": "{name} kan inte hålla sig till detta, så annonsen visas inte där.",
+  "adp_b_choice": "Kan inte hålla sig till vilka du valt",
+  "adp_ch_none": "Ingen vald plats kan hålla sig till detta. Ta bort det eller anslut en annan plattform."
  }
 }

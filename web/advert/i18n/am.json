@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "ማስታወቂያዎችዎ",
   "adp_new": "አዲስ ማስታወቂያ",
@@ -626,6 +626,10 @@
   "adp_rd_games": "ቁማር",
   "adp_rd_adult": "የአዋቂዎች ይዘት",
   "adp_rd_politics": "ፖለቲካ",
-  "adp_rd_alcohol": "አልኮል"
+  "adp_rd_alcohol": "አልኮል",
+  "adp_ch_hint": "{name} ይህን እንደ ጥቆማ ብቻ ይወስዳል፣ ከዚያ በላይም ሊሄድ ይችላል።",
+  "adp_ch_no": "{name} ይህን ማክበር አይችልም፣ ስለዚህ ማስታወቂያው እዚያ አይታይም።",
+  "adp_b_choice": "የመረጡትን የሚያሳዩበት ቦታ ማክበር አይችልም",
+  "adp_ch_none": "ከመረጧቸው ቦታዎች አንዱም ይህን ማክበር አይችልም። ያጥፉት ወይም ሌላ መድረክ ያገናኙ።"
  }
 }

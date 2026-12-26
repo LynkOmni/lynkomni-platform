@@ -1268,7 +1268,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ad-pickgoods legend { padding: 0; font: 600 13px var(--font-body); color: var(--text-secondary); }
 .ad-pickgoods .ph-why { display: none; }
 .ad-pic .ad-shade { fill: var(--bg-surface); opacity: 0.6; } .ad-pic .ad-ground { fill: var(--bg-subtle); } .ad-mark { fill: none; stroke: var(--text-primary); stroke-dasharray: 24 16; } .ad-mark.on { stroke: var(--brand-primary); stroke-dasharray: none; }
-.ad-looks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; } .ad-looks > li { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; font-size: 13px; }
+.ad-looks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; } .ad-looks > li { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 10px 12px; box-sizing: border-box; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; font-size: 13px; }
+.sv-rows.ad-offs > li { flex-wrap: nowrap; } .sv-rows.ad-offs > li > button { flex: 0 0 auto; max-inline-size: 60%; }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }

@@ -619,5 +619,9 @@
  "adp_rd_games": "Gambling",
  "adp_rd_adult": "Adult content",
  "adp_rd_politics": "Politics",
- "adp_rd_alcohol": "Alcohol"
+ "adp_rd_alcohol": "Alcohol",
+ "adp_ch_hint": "{name} takes this only as a hint and may go beyond it.",
+ "adp_ch_no": "{name} cannot keep to this, so the ad does not show there.",
+ "adp_b_choice": "Cannot keep to who you chose",
+ "adp_ch_none": "No place you chose can keep to this. Take it off or connect another platform."
 }

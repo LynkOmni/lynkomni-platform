@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Glücksspiel",
   "adp_rd_adult": "Inhalte für Erwachsene",
   "adp_rd_politics": "Politik",
-  "adp_rd_alcohol": "Alkohol"
+  "adp_rd_alcohol": "Alkohol",
+  "adp_ch_hint": "{name} nimmt das nur als Hinweis und kann darüber hinausgehen.",
+  "adp_ch_no": "{name} kann sich daran nicht halten, deshalb erscheint die Anzeige dort nicht.",
+  "adp_b_choice": "Kann sich nicht an Ihre Auswahl halten",
+  "adp_ch_none": "Kein gewählter Ort kann sich daran halten. Entfernen Sie es oder verbinden Sie eine andere Plattform."
  }
 }

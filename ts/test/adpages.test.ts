@@ -116,7 +116,8 @@ test("a draft stays on the device with its groups, goes on without its photo, an
   assert.equal(o.drafts().length, 1); assert.doesNotMatch(JSON.stringify(o.drafts()), /4111|data:/); assert.match(p.html(L), /adp_d_go/);
   act("adp:o_new"); assert.equal(o.name, ""); act("adp:o_back"); act(`adp:o_go:${o.drafts()[0]!.id}`); assert.deepEqual([o.name, o.groups.length, o.groups[1]!.near, o.msg!.text], ["Bread", 2, "Huye", "adp_d_photo"]);
   p.input("adp:o_total", "20");                                                         // its headline is too long for Google, so all of it is for LynkOmni, where $27.56 are paid ahead
-  act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.msg!.text, "adp_o_sent"); assert.equal(o.drafts().length, 0);
+  act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => [x.field, x.text]), [["adoNear", "adp_ch_none"]]);           // LynkOmni follows nobody, so it cannot keep to 9 km around Huye: said, never widened in silence
+  p.input("adp:o_near", ""); p.input("adp:o_km", ""); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.msg!.text, "adp_o_sent"); assert.equal(o.drafts().length, 0);
 });
 test("one result page: platforms, campaigns and days add up to the same, and the files carry the same figures", () => {
   const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:results"); act("adp:o_span:14"); const h = p.html(L), d = (p.outside as any).doc; assert.match(h, /\$197\.90/);          // 84.50 + 51.20 + 49.80 + 12.40, all of it in 14 days
@@ -299,4 +300,10 @@ test("Get ready: a day off plans an ad that ends on it, subjects and sites are k
   act("adp:o_rd_subject:news"); act("adp:o_rd_subject:adult"); assert.deepEqual(o.getready.subjects, ["news"]);
   p.input("adp:o_rd_site", "https://www.Example.com/a"); act("adp:o_rd_site"); assert.deepEqual(o.getready.sites, ["example.com"]); p.input("adp:o_rd_site", "nothing"); act("adp:o_rd_site"); assert.match(p.html(L), /adp_rd_bad_site/); act("adp:o_rd_off:example.com"); assert.deepEqual(o.getready.sites, []);
   const m = /adp:o_rd_plan:(\d+)/.exec(p.html(L)); if (m) { act(`adp:o_rd_plan:${m[1]}`); assert.ok(o.form); assert.equal(Date.parse(o.last) / 86_400_000, Number(m[1])); assert.ok(o.first <= o.last); }
+});
+test("the page asks the register what may be chosen, says who cannot keep to it, and the budget follows", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_text", "Fresh bread"); p.input("adp:o_head", "Bread"); assert.match(p.html(L), /adoNear/); assert.doesNotMatch(p.html(L), /adp_ch_no\(/);
+  const own = (): boolean => o.button.rows().some((r) => r.side === "in" && r.on), all = Object.keys(o.button.sent()).length; assert.ok(own());
+  p.input("adp:o_near", "Huye"); p.input("adp:o_km", "9"); assert.ok(!own()); assert.match(p.html(L), /adp_ch_no\([^)]*LynkOmni/); assert.ok(Object.keys(o.button.sent()).length < all || !all);
+  p.input("adp:o_km", ""); p.input("adp:o_near", ""); assert.ok(own()); act("adp:o_b_side:in"); assert.doesNotMatch(p.html(L), /adoNear/); assert.doesNotMatch(p.html(L), /adoAdults/);      // nothing about people on LynkOmni
 });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "إعلاناتك",
   "adp_new": "إعلان جديد",
@@ -626,6 +626,10 @@
   "adp_rd_games": "القمار",
   "adp_rd_adult": "محتوى للبالغين",
   "adp_rd_politics": "السياسة",
-  "adp_rd_alcohol": "الكحول"
+  "adp_rd_alcohol": "الكحول",
+  "adp_ch_hint": "يأخذ {name} هذا كتلميح فقط وقد يتجاوزه.",
+  "adp_ch_no": "لا يستطيع {name} الالتزام بهذا، لذلك لا يظهر الإعلان هناك.",
+  "adp_b_choice": "لا يستطيع الالتزام بمن اخترت",
+  "adp_ch_none": "لا يستطيع أي مكان اخترته الالتزام بهذا. أزله أو اربط منصة أخرى."
  }
 }

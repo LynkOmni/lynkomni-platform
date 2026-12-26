@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Àwọn ìpolówó yín",
   "adp_new": "Ìpolówó tuntun",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Tẹ́tẹ́",
   "adp_rd_adult": "Ohun àgbàlagbà",
   "adp_rd_politics": "Ìṣèlú",
-  "adp_rd_alcohol": "Ọtí"
+  "adp_rd_alcohol": "Ọtí",
+  "adp_ch_hint": "{name} kàn gba èyí gẹ́gẹ́ bí àbá nìkan, ó sì lè kọjá rẹ̀.",
+  "adp_ch_no": "{name} kò lè tẹ̀lé èyí, nítorí náà ìpolówó náà kò ní hàn níbẹ̀.",
+  "adp_b_choice": "Kò lè tẹ̀lé àwọn tí ẹ yàn",
+  "adp_ch_none": "Kò sí ibi tí ẹ yàn tó lè tẹ̀lé èyí. Ẹ yọ ọ́ kúrò tàbí kí ẹ so pèpéle mìíràn pọ̀."
  }
 }

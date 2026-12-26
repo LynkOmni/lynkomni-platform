@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f295fcd6a8a6a468a653a931203c7f028da97c52a18a9f7dd32cd79aef2c46ee",
+ "source_sha256": "47638a6de0b4279f951b05353d09f5ea48786267e8d5301a2f99ac57412914d1",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -626,6 +626,10 @@
   "adp_rd_games": "Kumar",
   "adp_rd_adult": "Yetişkin içeriği",
   "adp_rd_politics": "Siyaset",
-  "adp_rd_alcohol": "Alkol"
+  "adp_rd_alcohol": "Alkol",
+  "adp_ch_hint": "{name} bunu yalnızca bir ipucu sayar ve ötesine geçebilir.",
+  "adp_ch_no": "{name} buna uyamaz, bu yüzden reklam orada görünmez.",
+  "adp_b_choice": "Seçtiğiniz kişilere uyamaz",
+  "adp_ch_none": "Seçilen hiçbir yer buna uyamaz. Bunu kaldırın veya başka bir platform bağlayın."
  }
 }
