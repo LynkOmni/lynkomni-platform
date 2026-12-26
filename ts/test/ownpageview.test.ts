@@ -31,6 +31,6 @@ test("help articles: only shown ones, found by the customer's words, each answer
   st.D.strict = ohStrict({ warn: true }); assert.ok(page(st).includes("ohx_warn_text"));
 });
 test("a time the helper promised is the time the customer reads, and never a later one than the desk's own", () => {
-  const st = start(); st.D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT }); const T = st.D.tickets[0]!; T.brand = st.brand; assert.equal(T.helper, "ama"); st.open = T.id; assert.ok(page(st).includes(`owp_by ${T.promise}`));
+  const st = start(); st.D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT }); const T = st.D.tickets[0]!; T.brand = st.brand; st.D.setOnline("ama", true, AT); st.D.assign(AT); assert.equal(T.helper, "ama"); st.open = T.id; assert.ok(page(st).includes(`owp_by ${T.promise}`));
   assert.ok(st.D.giveWord("ama", T.id, AT + 60, AT).ok); assert.ok(page(st).includes(`owp_by ${Math.min(AT + 60, T.promise)}`));
 });
