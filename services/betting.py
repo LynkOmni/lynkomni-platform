@@ -10,7 +10,7 @@ payouts and cancelling need someone other than the person serving; a payout, a r
 say Please check. No event carries a customer's name, contact, ID number or photo, and a customer's own limits stay with the operator."""
 import datetime, hashlib, secrets, time
 from contract.tools.validate_contract import uuid7
-from core import betting as B
+from core import betting as B, checks as CK
 
 DAY = 86400
 MANAGERS = ("owner", "manager")
@@ -171,7 +171,11 @@ class Betting:
         s.p.cloud.fact(m, "BetTicketChecked", {"ticket_ref": code if len(code) >= 3 else "unknown", "answer": best["answer"]}, now=t)
         n = s.scans[(m, code)] = s.scans.get((m, code), 0) + 1
         if n >= B.FLAGS["repeat_scans"]: s._flag(m, "repeat_scans", n, f"{code}:{_date(t)}", t)
-        return best
+        return {**best, "check": CK.result("ticket.bet", "scanned_again" if n >= B.FLAGS["repeat_scans"] and best["answer"] == "pay" else best["answer"])}
+
+    def please_check(s, m):
+        """Tickets of this shop that were scanned again and again: a person looks, and it is never an accusation."""
+        return [{"ticket": ref.rsplit(":", 1)[0], "sign": f, "check": CK.result("ticket.bet", "scanned_again")} for x, f, ref in sorted(s.flags_said) if x == m and f == "repeat_scans"]
 
     def pay(s, m, counter, staff, code, second=None, now=None):
         """Lock with the operator first, then cash. `second`: (person, role), someone other than the person serving, from the owner's amount up."""

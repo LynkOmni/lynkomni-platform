@@ -13,13 +13,16 @@ import hashlib
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import essential as E, regions
+from core import checks as CK, essential as E, regions
 
 ENDED = ("delivered", "payment_failed", "refunded", "stopped")
 
 
 def _now(n): return time.time() if n is None else n
 def _digest(service, detail): return hashlib.sha256(f"lynkessential|{service}|{detail}".encode()).hexdigest()[:32] if detail else ""
+
+
+NAMELESS = ("none", "device", "passengers", "plate", "phone")          # details for which a provider never holds a name
 
 
 class Essential:
@@ -64,9 +67,11 @@ class Essential:
 
     # ---- the details and the price
     def check(s, pid, service, detail):
-        """The provider's own answer about a number, a meter or an account. Asked before anything is paid."""
+        """The provider's own answer about a number, a meter or an account. Asked before anything is paid. "check" is what LynkCheck's engine says of it."""
         p = s.providers[pid]; kind = E.SERVICES[service]["detail"]; why = E.detail_problem(kind, detail, p["adapter"].rule(service))
-        return {"ok": False, "why": why} if why else p["adapter"].check(service, detail) if kind != "none" else {"ok": True, "holder": None}
+        c = {"ok": False, "why": why} if why else p["adapter"].check(service, detail) if kind != "none" else {"ok": True, "holder": None}
+        native = "badly_written" if why else "not_known" if not c["ok"] else "name_known" if c.get("holder") else "known" if kind in NAMELESS else "no_name"
+        return {**c, "check": CK.result("provider.detail", native)}
 
     def quote(s, person, pid, service, country, detail="", offer=None, amount=None, mine=None, now=None):
         """Everything the person sees before paying: the price, the holder's name, what to look at twice."""
@@ -86,7 +91,7 @@ class Essential:
         if not E.whole(amount) or amount <= 0 or (r.get("least") and amount < r["least"]) or (r.get("most") and amount > r["most"]): return {"refused": "amount"}
         cur = p["currency"]; pr = E.price(amount, cur, mine or cur, s._rate(cur, mine or cur, t), r.get("fee", 0), int(t))
         past = [{"service": b["service"], "detail": b["digest"], "total": b["total"], "currency": b["currency"], "at": b["at"], "state": b["state"]} for b in s._own(person)]
-        found = E.signs({"service": service, "detail": _digest(service, detail), "total": pr["total"], "currency": pr["currency"], "name_known": None if E.SERVICES[service]["detail"] in ("none", "device", "passengers", "plate", "phone") else bool(c.get("holder")), "moved": c.get("moved", False)}, past, int(t))
+        found = E.signs({"service": service, "detail": _digest(service, detail), "total": pr["total"], "currency": pr["currency"], "name_known": None if E.SERVICES[service]["detail"] in NAMELESS else bool(c.get("holder")), "moved": c.get("moved", False)}, past, int(t))
         i = uuid7()
         if t - s.pruned >= 60 or t < s.pruned: s.pruned = t; s.quotes = {k: v for k, v in s.quotes.items() if t - v["made"] < E.RULES["quote_keep_s"]}
         s.quotes[i] = {"id": i, "person": person, "made": int(t), "detail": detail, "mine": mine, "provider": pid, "service": service, "country": country, "offer": offer, "amount": amount, "amount_currency": cur, **pr, "holder": c.get("holder"), "signs": found, "must_confirm": E.must_confirm(found), "step_up": bool(E.SERVICES[service].get("step_up"))}

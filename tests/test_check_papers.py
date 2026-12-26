@@ -36,7 +36,7 @@ class Papers(Desk):
         for who in ("a", "a", "a", "b"): self.r.ask(n, who, 1, bad, T0)
         self.assertEqual((seen(), self.r.copies(self.m, "owner")), ([], []))
         for who in ("c", "d", "e"): self.assertEqual(self.r.ask(n, who, 1, bad, T0)["business"], None)
-        self.assertEqual((seen(), self.r.copies(self.m, "owner")), ([{"kind": "agent", "day": 1}], [n])); new = self.r.badges[self.r.badge(self.m, "owner", "kofi", "agent")]["number"]; self.assertEqual([self.r.ask(x, "f", 1, None, T0)["native"] for x in (n, new)], ["not_here", "number_only"])
+        self.assertEqual((seen(), self.r.copies(self.m, "owner")), ([{"kind": "agent", "day": 1}], [n])); self.assertEqual([(x["kind"], x["record"], x["check"]) for x in self.p.checks.please_check(self.m)], [("person.works_here", n, "please_check")]); new = self.r.badges[self.r.badge(self.m, "owner", "kofi", "agent")]["number"]; self.assertEqual([self.r.ask(x, "f", 1, None, T0)["native"] for x in (n, new)], ["not_here", "number_only"])
 
     def test_an_inspection(self):
         i = self.r.item(self.m, "owner", "Fryer", "equipment", [{"id": "clean"}, {"id": "gas", "picture": True}], 90, ["cook"], 10); do = lambda who="ivy", a=(True, True), pic=True, sign=True, day=10: self.r.inspect(i, who, {"clean": a[0], "gas": a[1]}, {"gas": "vault:1"} if pic else {}, sign, day)

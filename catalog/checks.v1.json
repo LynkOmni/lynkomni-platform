@@ -733,6 +733,52 @@
    "code": "services/check_watch.py CheckWatch.helper_may"
   },
   {
+   "id": "provider.detail",
+   "service": "lynkessential",
+   "group": "people",
+   "what": "Before a person pays a provider: the provider's own answer about a phone number, a meter or an account, with the name it holds",
+   "how": "partner",
+   "partner": "catalog_utility_bills",
+   "consent": "none",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "name_known": "passed",
+    "known": "passed",
+    "no_name": "please_check",
+    "not_known": "not_passed",
+    "badly_written": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/essential.py Essential.check"
+  },
+  {
+   "id": "ticket.bet",
+   "service": "lynkbet",
+   "group": "tickets",
+   "what": "A betting ticket at the counter: only what the licensed operator answers",
+   "how": "partner",
+   "partner": "betting_operators",
+   "consent": "none",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "pay": "passed",
+    "refer": "passed",
+    "short_of_cash": "passed",
+    "pending": "waiting",
+    "lost": "not_passed",
+    "expired": "not_passed",
+    "already_paid": "not_passed",
+    "not_valid": "not_passed",
+    "scanned_again": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/betting.py Betting.check"
+  },
+  {
    "id": "person.works_here",
    "service": "lynkcheck",
    "group": "people",

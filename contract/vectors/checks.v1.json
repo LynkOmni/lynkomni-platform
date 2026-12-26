@@ -146,6 +146,9 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkbet": [
+   "ticket.bet"
+  ],
   "lynkcheck": [
    "device.fit",
    "message.origin",
@@ -158,6 +161,9 @@
    "person.works_here",
    "person.present",
    "person.vouched"
+  ],
+  "lynkessential": [
+   "provider.detail"
   ],
   "lynkmarket": [
    "delivery.rider",
@@ -2093,6 +2099,202 @@
    },
    "kind": "helper.permission",
    "native": "over_limit"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "provider.detail",
+    "native": "name_known",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkessential"
+   },
+   "kind": "provider.detail",
+   "native": "name_known"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "provider.detail",
+    "native": "known",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkessential"
+   },
+   "kind": "provider.detail",
+   "native": "known"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "provider.detail",
+    "native": "no_name",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkessential"
+   },
+   "kind": "provider.detail",
+   "native": "no_name"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "provider.detail",
+    "native": "not_known",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkessential"
+   },
+   "kind": "provider.detail",
+   "native": "not_known"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "provider.detail",
+    "native": "badly_written",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkessential"
+   },
+   "kind": "provider.detail",
+   "native": "badly_written"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "pay",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "pay"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "refer",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "refer"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "short_of_cash",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "short_of_cash"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "pending",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "pending"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "lost",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "lost"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "expired",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "expired"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "already_paid",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "already_paid"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "not_valid",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "not_valid"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "ticket.bet",
+    "native": "scanned_again",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkbet"
+   },
+   "kind": "ticket.bet",
+   "native": "scanned_again"
   },
   {
    "expect": {

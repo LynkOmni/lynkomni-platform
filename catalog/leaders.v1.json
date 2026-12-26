@@ -3609,6 +3609,13 @@
      "where": "core/checkrounds.py, services/check_rounds.py, ts/src/checkrounds.ts, ts/src/checkroundsview.ts, ts/src/checkphone.ts"
     },
     {
+     "id": "agent_real",
+     "leader": "None found on its public pages",
+     "lynkomni": "Is this agent real? Anyone, with no account and on any phone, types the number on a badge and then the 6 numbers the person's own phone shows at that moment, and hears whether that person works for that business today. A number alone is never a yes, nobody's name is shown, and several wrong tries tell the business that a copy may be in use",
+     "built": true,
+     "where": "core/badges.py, services/check_papers.py, ts/src/badges.ts, ts/src/badgesview.ts, ts/src/checkphone.ts"
+    },
+    {
      "id": "agents",
      "leader": "Know Your Agent: checks for software helpers",
      "lynkomni": "Not yet: a helper's proof of who it acts for, its limits and its end",
