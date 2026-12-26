@@ -259,7 +259,7 @@
   "lb_subscribe": "Recevoir les nouveaux articles par e-mail",
   "lb_suggested": "Proposé par LynkAssist",
   "lb_sv_all_saved": "Tous les articles ici sont déjà enregistrés.",
-  "lb_sv_away": "Mettre de côté",
+  "lb_sv_away": "Masquer",
   "lb_sv_back": "Retour aux articles enregistrés",
   "lb_sv_count": "Enregistrés : {n} sur {most}",
   "lb_sv_e_full": "Cet appareil garde déjà le nombre maximal d'articles enregistrés.",
