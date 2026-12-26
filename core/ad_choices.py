@@ -114,6 +114,7 @@ def turn(platform, who, goal=""):
     chosen, [[choice, why]] when it cannot keep to it at all and gets nothing). Less is always narrower, never wider."""
     less, no = [], fair(platform, who); own = _where(platform, who, goal, less); lands = own["countries"]
     if not lands: return None, [], [x[:2] for x in less] or [["country", "platform"]]
+    no += [[c, "gone"] for c in used(who) if c in (who.get("gone") or ()) and not any(x[0] == c for x in no)]                                                  # the platform takes it away before this ad is over
     for c in used(who):
         if CHOICES[c]["kind"] == "where": continue
         f = CHOICES[c]["field"]; v = who[f]; w, why = way(platform, c, goal, lands); e = entry(platform, c)

@@ -11,7 +11,10 @@ from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatf
 from services.ad_button import AdButton
 from services.ad_creators import AdCreators
 from services.ad_control import AdControl
+from services.ad_better import AdBetter
+from services.ad_booked import AdBooked
 from services.ad_fair import AdFair
+from services.ad_watch import AdWatch
 from services.ad_inbox import AdInbox
 from services.ad_letters import AdLetters
 from services.ad_lists import AdLists
@@ -30,7 +33,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.watch = AdWatch(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -131,7 +134,7 @@ class AdOutside:
             part = {}
             for k, n in K.shares(c["total"], c["groups"]).items(): part[K.platform_of(k)] = part.get(K.platform_of(k), 0) + n
             prices = {**self.prices.get(self._org(who), {}), **(prices or {})}; bad = [[-1, "price", k, why] for k, why in MEET.agreed(seen, prices or {}, time.time() if now is None else now)] or [[-1, "price", k, "least"] for k, x in seen.items() if part.get(k, 0) < x["least"]]
-        out = self.cannot(c, self._org(who)); gone = {}
+        out = self.cannot(c, self._org(who)); gone = {}; seen = self.offers(who, [f for g in c["groups"] for f in g["formats"]], lands, c["total"]) if prices else {}
         for n, g in enumerate(c["groups"]):
             keep = [f for f in g["formats"] if K.platform_of(F.FORMAT[f]["platform"]) not in out.get(n, {})]
             if g["formats"] and not keep and not any(b[0] == n and b[1] == "who" for b in bad): bad += [[n, "who", "choice", k, *x] for k, v in out[n].items() for x in v]
@@ -141,7 +144,7 @@ class AdOutside:
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
         i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={**{f: c.get(f) for f in ("goal", "bid", "often", "about", "looks")}, "extras": extras})
         if i:
-            x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
+            x = self.camps[i]; self.booked.begin(i, seen if prices else {}); known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
         return i, [], {**gone, **left}
 
@@ -150,7 +153,7 @@ class AdOutside:
         out = {}
         for n, g in enumerate(c["groups"]):
             for p in sorted({F.FORMAT[f]["platform"] for f in g["formats"]}):
-                if x := self.lists.turned(org, p, {**g["who"], **CH.money(c), **({"run": [c["start"], c["end"]]} if "start" in c else {})}, c["goal"])[2]: out.setdefault(n, {})[p] = x
+                if x := self.lists.turned(org, p, {**g["who"], **CH.money(c), **({"run": [c["start"], c["end"]], "gone": self.watch.gone(p, c["end"])} if "start" in c else {})}, c["goal"])[2]: out.setdefault(n, {})[p] = x
         return out
 
     def offers(self, who, formats, countries, total):
@@ -534,7 +537,7 @@ class AdOutside:
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
         self.button.day(i); self.detail.follow(i); self.extras.follow(i, day)
         m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")}, {k: Q.lately(c["by_day"], k) for k in c["refs"] if any(k in v for v in c["by_day"].values())})
-        self._ended(i, int(time.time()) // 86400 if day is None else day)
+        today_ = int(time.time()) // 86400 if day is None else day; self._ended(i, today_); self.watch.ended(i, today_); self.better.note(i, today_)
         self.advance(c["org"], day, i)
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m

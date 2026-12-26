@@ -42,7 +42,7 @@ class AdPlatform:
         raise NotImplementedError
 
     def price(self, account_ref, formats, countries, limit):
-        """What booked places (TV, radio, street screens, cinema) cost before anybody says yes: {"id", "cents": for 1,000 times shown, "least": the smallest order, "until": seconds}. None
+        """What booked places (TV, radio, street screens, cinema) cost before anybody says yes: {"id", "cents": for 1,000 times shown, "least": the smallest order, "until": seconds}, and for a place on fixed days {"first", "last", "book_by", "cancel_by"}: days, the last ones to book and to cancel. None
         where the platform sells by its own auction."""
         return None
 
@@ -113,6 +113,14 @@ class AdPlatform:
     def events(self, account_ref, countries, first, last):
         """The events the platform itself lists there between these days: [{"id", "name", "start", "end"}], days counted since 1970."""
         return []
+
+    def offers_now(self):
+        """What the platform's connection lists today: {"choices": [LynkOmni's own names], "formats": [ids]}, each only where it lists them, or None. Asked once a week."""
+        return None
+
+    def unbook(self, ref, key):
+        """Cancel a booked place there: {"ok": True}, or {"refused": "late" or another code}."""
+        raise NotImplementedError
 
     def permit(self, account_ref, key):
         """Its own yes to ads about homes and loans, where it wants to give one: {"state": "yes"|"no"|"asked"}."""
@@ -329,7 +337,11 @@ class SandboxAdPlatform(AdPlatform):
     def crowd_like(self, account_ref, who): return self.alike(who) if self.alike else None
     def both(self, account_ref, a, b): return self.over(a, b) if self.over else None
 
-    lists_events, says_yes = (), "asked"
+    lists_events, says_yes, lists_now, can_unbook = (), "asked", None, True
+    def offers_now(self):
+        if self.down: raise AdPlatformDown(self.name)
+        return self.lists_now
+    def unbook(self, ref, key): return self._once(key, lambda: {"ok": True} if self.can_unbook else {"refused": "late"})
     def events(self, account_ref, countries, first, last): return [dict(e) for e in self.lists_events if e["end"] >= first and e["start"] <= last]
     def permit(self, account_ref, key): self.permit_asked = key; return {"state": self.says_yes}
 
