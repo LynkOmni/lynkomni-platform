@@ -1,9 +1,19 @@
 # What changed
 
+## 2026-12-26
+
+| New |
+|---|
+| cards:tracking.events |
+| cards:tracking.read |
+| essentials:tracking.events |
+| essentials:tracking.read |
+
 ## 2026-12-25
 
 | New |
 |---|
+| support |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
 | analytics:exports.read:id |
@@ -244,6 +254,10 @@
 | ops:records.write |
 | pos:orders.read |
 | stock:holds.read |
+| support:articles.read |
+| support:articles.write |
+| support:tickets.read |
+| support:tickets.write |
 
 ## 2026-12-24
 
