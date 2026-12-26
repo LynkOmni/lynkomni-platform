@@ -869,5 +869,78 @@
    ],
    "rule": "A school is compared only with averages of similar schools whose heads said yes, never with a named school, and a figure from fewer than five schools is not shown. The school's own totals leave it only after its head said yes."
   }
+ },
+ "wide": {
+  "shifts": {
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "minutes": [
+    20,
+    120
+   ],
+   "rest_min": 30,
+   "rule": "A school may run in shifts. Each shift has its classes, its first bell, how long a lesson and a pause last, and its own timetable. A teacher in two shifts keeps the rest the rule asks between them, and a room is never used by two shifts at once; whatever does not fit is said, never moved by itself."
+  },
+  "houses": {
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "least": 5,
+   "rule": "Learners are shared over the houses so that they stay even, and children of one household stay in one house. A house shows the sum of its points, never who brought or missed them, and a house with fewer than five learners shows none."
+  },
+  "leaders": {
+   "write": [
+    "owner",
+    "head",
+    "teacher"
+   ],
+   "rule": "A learner leads, as a prefect or in another role, only until a day, only when a head who did not name them agrees, and a guardian says yes for a child. A leader never sees marks, health, family or money."
+  },
+  "after": {
+   "kinds": [
+    "study",
+    "trade",
+    "work",
+    "own_business",
+    "other"
+   ],
+   "warn_days": 14,
+   "help": [
+    "owner",
+    "head",
+    "teacher"
+   ],
+   "rule": "What comes after school is the learner's own plan: where, by which day and with which papers. The school helps and reminds, and never ranks a learner or a place, chooses or says what the chances are. Only the learner, or a guardian for a child, says it was sent and takes a place. A word of recommendation is read by a head who did not write it before anybody gets it."
+  },
+  "entries": {
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "rule": "A list for a national exam names each learner once, with the subjects, and somebody who saw the name on the birth paper; the paper's number is never kept. A head who did not write the list approves it, and only when nothing is missing. An approved list never changes: a change is a new list. A candidate number and a result come only from the exam board and are never made up."
+  },
+  "letters": {
+   "kinds": [
+    "enrolled",
+    "visa",
+    "leaving"
+   ],
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "valid_days": 90,
+   "rule": "An official letter says only what the record holds, in one or two languages, and is asked for by the learner or a guardian. A head who did not write it approves it. Its code shows whether it is real and still valid, never a name. A letter is never refused because of money."
+  },
+  "teachers": {
+   "rule": "A group compares the lessons each school needs in a subject with the lessons its teachers can give, at the weekly number the group set itself. It shows how many teachers are missing or over and which schools could help, never a teacher's name, and moves nobody."
+  }
  }
 }

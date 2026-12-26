@@ -80,6 +80,13 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in r["better"][part]["rule"]]
     if r["better"]["compare"]["least"] < 5:
         out.append("averages never come from fewer than five schools")
+    w9 = r["wide"]
+    for part, words in (("shifts", ("never moved by itself",)), ("houses", ("never who brought or missed",)), ("leaders", ("a guardian says yes", "never sees marks, health, family or money")),
+                        ("after", ("never ranks a learner or a place", "did not write it")), ("entries", ("number is never kept", "never changes", "never made up")),
+                        ("letters", ("only what the record holds", "never a name", "never refused because of money")), ("teachers", ("never a teacher's name", "moves nobody"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in w9[part]["rule"]]
+    if w9["houses"]["least"] < 5 or "teacher" in w9["entries"]["write"] + w9["letters"]["write"]:
+        out.append("a house with fewer than five learners shows no points, and a teacher writes no exam list and no official letter")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out
