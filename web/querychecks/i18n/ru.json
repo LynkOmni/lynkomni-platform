@@ -293,7 +293,7 @@
   "qc_page_data_broken_f": "Исправьте это",
   "qc_page_data_broken_s": "Данные страницы не читаются",
   "qc_page_data_missing_f": "Добавьте это",
-  "qc_page_data_missing_s": "Нет данных страницы для поисковиков и помощников",
+  "qc_page_data_missing_s": "Нет данных страницы для поисковых систем и помощников",
   "qc_page_data_needs_script_f": "Отправляйте это вместе со страницей",
   "qc_page_data_needs_script_s": "Данные страницы появляются только после работы скриптов",
   "qc_page_data_unknown_f": "Назовите их вид",
