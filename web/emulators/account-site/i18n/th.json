@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "เซสชันที่ใช้งานอยู่",
   "ad_add": "เพิ่มที่อยู่",
@@ -363,6 +363,7 @@
   "pc_blocked": "ที่บล็อกไว้",
   "pc_blocked_note": "ข้อความแชตของธุรกิจนี้จะไม่ถึงคุณอีก ข้อความเกี่ยวกับคำสั่งซื้อที่คุณสั่งไปแล้วยังคงส่งถึงคุณ",
   "pc_card_photo": "รูปภาพ",
+  "pc_card_product": "สินค้า",
   "pc_card_voice_note": "ข้อความเสียง",
   "pc_card_vote_invitation": "คำเชิญให้ลงคะแนน",
   "pc_chats": "แชท",

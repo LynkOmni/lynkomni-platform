@@ -365,7 +365,7 @@
    "id": "booking-checkout",
    "from": "lynkbooking",
    "to": "lynkcheckout",
-   "what": "Deposits and prepaid bookings through the provider; cash bookings confirm or release",
+   "what": "Deposits and prepaid bookings through the provider; cash bookings confirm or release; one booking paid by several people or by someone else",
    "events": [
     "BookingPaid"
    ],
@@ -438,11 +438,11 @@
    "from": "lynkschool",
    "to": "lynkacademy",
    "what": "One list of learners and classes; quiz and exam results come back as proposed marks the teacher confirms",
-   "events": [],
-   "planned_events": [
+   "events": [
     "ClassSynced",
     "MarkProposed"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -451,10 +451,10 @@
    "from": "lynkschool",
    "to": "lynkinv",
    "what": "School fees become invoices paid through LynkCart or in cash",
-   "events": [],
-   "planned_events": [
+   "events": [
     "FeeInvoiced"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -463,10 +463,10 @@
    "from": "lynkschool",
    "to": "lynkattend",
    "what": "Class attendance, and joining a live class, recorded in the register",
-   "events": [],
-   "planned_events": [
+   "events": [
     "LessonAttended"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -1811,7 +1811,7 @@
    "id": "booking-map",
    "from": "lynkbooking",
    "to": "lynkmap",
-   "what": "Bookings nearby, the way there and the right entrance",
+   "what": "Bookings nearby, the way there and the right entrance, and when to leave to be on time",
    "events": [
     "PlaceNameChanged"
    ],
@@ -2030,6 +2030,55 @@
    ],
    "planned_events": [],
    "consent": "merchant",
+   "build_section": "7B"
+  },
+  {
+   "id": "supportdesk-chat",
+   "from": "lynkchat",
+   "to": "lynksupport",
+   "what": "A customer's conversation becomes a ticket of the business's own help desk when someone opens one, with its words staying in LynkChat",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "supportdesk-crm",
+   "from": "lynksupport",
+   "to": "lynkcrm",
+   "what": "Tickets on the customer's own timeline; both use one case engine, so nothing is kept twice",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "supportdesk-stat",
+   "from": "lynksupport",
+   "to": "lynkstat",
+   "what": "Tickets, answer times and ratings as totals only, nothing below 5",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "vote-sentry",
+   "from": "lynkvote",
+   "to": "lynksentry",
+   "what": "The people working at polling places and carrying election material say they are fine at set times; someone not heard from becomes an incident. Never where they are, and never anything about a voter or a ballot",
+   "events": [
+    "SentryIncidentOpened",
+    "SentryIncidentClosed"
+   ],
+   "planned_events": [],
+   "consent": "person",
    "build_section": "7B"
   }
  ],

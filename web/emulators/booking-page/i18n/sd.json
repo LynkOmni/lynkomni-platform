@@ -1,0 +1,14 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "توهان جي ٽڪيٽ جي ادائيگي ناهي ٿي. {address} تي ٻيهر ادا ڪريو",
+  "bc_m_hello": "ڀلي ڪري آيا! دروازا 14:00 تي کلن ٿا.",
+  "bc_m_thanks": "مهرباني، پوءِ ملنداسين.",
+  "title": "LynkBooking"
+ }
+}

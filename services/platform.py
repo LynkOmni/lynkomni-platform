@@ -187,6 +187,14 @@ class Platform(_Base):
         register_checkout_7(s.flow, s)
         from services.short_pay import ShortPay
         s.short_pay = ShortPay(s)                             # what the QR code on a printed receipt, invoice or quote opens (blueprint 110.9; section 9)
+        from services.booking_links import BookingLinks
+        s.booking_links = BookingLinks(s)                     # one held booking paid by several people or by someone else (LynkBooking with LynkCart, section 8)
+        from services.booking_automations import register as register_booking_8
+        register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
+        s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
+        from services.travel import Travel
+        s.travel = Travel(s)                                  # LynkBooking's flights in the cloud (blueprint 64.12, section 8); no supplier is signed
+        s.flow.on_tick.append(lambda kind, subjects, now: s.travel.tick(now) and [])  # paid with no ticket in time is owed back; a hold that ran out ends
         from services.cold_goods import ColdGoods, register as register_cold
         s.cold = ColdGoods(s)                                 # cold goods in LynkStock: limits, readings and the alert (67.3; section 7B)
         register_cold(s.flow, s)
@@ -256,6 +264,8 @@ class Platform(_Base):
         register_watch_7b(s.flow, s)                          # late flights and voyages, and the state LynkMotion reports (section 7B)
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
+        from services.school import register as register_school_9b
+        register_school_9b(s.flow, s)                         # LynkSchool: telling guardians of an absence, and draft comments (section 9B)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)

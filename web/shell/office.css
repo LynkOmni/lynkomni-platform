@@ -78,6 +78,8 @@
 .acl-form > .of-field:only-child { grid-column: 1 / -1; }   /* a field alone in its row takes the whole row, so its hint is never cut */
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
 .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-inline-size: 0; }
+.sch-who { display: inline-block; min-inline-size: 5.5em; }   /* a short name in a busy table never breaks inside a word */
+td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .pl-score + .pl-acts { margin-block-start: 8px; }
 .acl-acts > button, .acl-acts > a, .of-sample > button { max-inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; height: auto; }
 .acl-who { max-inline-size: 320px; }
@@ -118,7 +120,7 @@
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
 .dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 10em; }
-.dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 14em; }   /* the names of a return's totals, up to the longest language */
+.dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 17em; }   /* the names of a return's totals, up to the longest language */
 /* A grid with five or more columns, or four with two of them for long text, needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
 @container (max-width: 760px) {
   .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
@@ -279,3 +281,10 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
 .mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
 .vg-bar { display: block; min-inline-size: 72px; block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .vg-bar i { display: block; block-size: 100%; background: var(--brand-primary); }   /* LynkVote: a result beside its number, never the bar alone */
+/* LynkExchange for a business (ts/src/xcdesk.ts): a code that reads left to right, a second line under a name, and the card before a payment. */
+.of-sub { display: block; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; } .xd-code { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.xp { margin: 8px 0; display: grid; gap: 8px; } .xp div { display: grid; gap: 2px; } .xp dt { font-weight: 600; } .xp dd { margin: 0; overflow-wrap: anywhere; } .xp-note { display: block; color: var(--text-secondary); font-size: 13px; }
+.xd-step { max-inline-size: 440px; margin-inline: auto; } .xd-list { margin: 0; padding-inline-start: 20px; }
+/* LynkExchange: a money changer sees its own wall board as customers do (ts/src/xcboard.ts) */
+.xb { display: grid; gap: 6px; } .xb h2 { margin: 0; font: 700 16px/1.3 var(--font-heading); } .xb-top { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: space-between; } .xb-t { inline-size: 100%; border-collapse: collapse; } .xb-t th, .xb-t td { padding: 6px 4px; text-align: end; border-block-end: 1px solid var(--border-subtle); } .xb-t th:first-child { text-align: start; } .xb-t thead th { font-size: 12px; font-weight: 600; color: var(--text-secondary); } .xb-t td { font-feature-settings: var(--font-feature-tabular); white-space: nowrap; } .xb-foot { overflow-wrap: anywhere; } .xb .notice { display: flex; gap: 8px; align-items: center; margin: 0; }
+.xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }

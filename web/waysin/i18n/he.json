@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "פעילות אבטחה",
   "wy_add_contact": "הוספת אדם",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "להוריד את הנתונים שלכם",
   "wy_su_act_developer_key_new": "ליצור מפתח מפתחים חדש",
   "wy_su_act_elsewhere_sign_in": "להיכנס לאפליקציה אחרת",
+  "wy_su_act_exchange_money": "המרה או שליחה של כסף",
   "wy_su_act_large_payment": "לבצע תשלום גדול",
   "wy_su_act_link_outside_sign_in": "לקשר כניסה חיצונית",
   "wy_su_act_new_backup_codes": "ליצור קודי גיבוי חדשים",

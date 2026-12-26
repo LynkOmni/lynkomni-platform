@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "Hoạt động bảo mật",
   "wy_add_contact": "Thêm người",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "tải dữ liệu của bạn",
   "wy_su_act_developer_key_new": "tạo khóa nhà phát triển mới",
   "wy_su_act_elsewhere_sign_in": "đăng nhập vào ứng dụng khác",
+  "wy_su_act_exchange_money": "đổi hoặc gửi tiền",
   "wy_su_act_large_payment": "thực hiện một khoản thanh toán lớn",
   "wy_su_act_link_outside_sign_in": "liên kết một cách đăng nhập bên ngoài",
   "wy_su_act_new_backup_codes": "tạo mã dự phòng mới",

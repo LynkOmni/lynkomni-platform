@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "활성 세션",
   "ad_add": "주소 추가",
@@ -363,6 +363,7 @@
   "pc_blocked": "차단됨",
   "pc_blocked_note": "이 가게의 채팅 메시지가 더 이상 전달되지 않습니다. 이미 한 주문에 관한 메시지는 계속 도착합니다.",
   "pc_card_photo": "사진",
+  "pc_card_product": "상품",
   "pc_card_voice_note": "음성 메시지",
   "pc_card_vote_invitation": "투표 초대",
   "pc_chats": "채팅",

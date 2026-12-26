@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "ad_add": "Magdagdag ng address",
@@ -363,6 +363,7 @@
   "pc_blocked": "Mga naka-block",
   "pc_blocked_note": "Hindi na makakarating sa iyo ang mga chat nito. Darating pa rin ang mga mensahe tungkol sa mga order na nagawa mo na.",
   "pc_card_photo": "Larawan",
+  "pc_card_product": "Produkto",
   "pc_card_voice_note": "Voice note",
   "pc_card_vote_invitation": "Imbitasyon para bumoto",
   "pc_chats": "Chats",

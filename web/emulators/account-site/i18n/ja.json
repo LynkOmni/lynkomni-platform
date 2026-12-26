@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "有効なセッション",
   "ad_add": "住所を追加",
@@ -363,6 +363,7 @@
   "pc_blocked": "ブロック中",
   "pc_blocked_note": "このお店からのチャットは届かなくなります。すでに行った注文に関するメッセージは引き続き届きます。",
   "pc_card_photo": "写真",
+  "pc_card_product": "商品",
   "pc_card_voice_note": "ボイスメッセージ",
   "pc_card_vote_invitation": "投票への招待",
   "pc_chats": "チャット",

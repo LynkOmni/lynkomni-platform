@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ta",
+ "native": "தமிழ்",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "உங்கள் சீட்டுக்குப் பணம் செலுத்தப்படவில்லை. {address} இல் மீண்டும் செலுத்துங்கள்",
+  "bc_m_hello": "வரவேற்கிறோம்! கதவுகள் 14:00 மணிக்குத் திறக்கும்.",
+  "bc_m_thanks": "நன்றி, அப்போது சந்திப்போம்.",
+  "title": "LynkBooking"
+ }
+}

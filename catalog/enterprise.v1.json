@@ -1029,6 +1029,48 @@
      "received_on": "date"
     }
    },
+   "learners": {
+    "columns": [
+     "ref",
+     "name",
+     "class",
+     "start_on",
+     "adult",
+     "guardian_ref",
+     "household"
+    ],
+    "required": [
+     "ref",
+     "name",
+     "class",
+     "start_on"
+    ],
+    "ref": "ref",
+    "types": {
+     "start_on": "date"
+    }
+   },
+   "past_marks": {
+    "columns": [
+     "learner_ref",
+     "year",
+     "subject",
+     "mark"
+    ],
+    "required": [
+     "learner_ref",
+     "year",
+     "subject",
+     "mark"
+    ],
+    "ref": null,
+    "types": {
+     "mark": "whole"
+    },
+    "known": {
+     "learner_ref": "learners"
+    }
+   },
    "betting_shops": {
     "columns": [
      "ref",
@@ -1075,7 +1117,6 @@
   "lynkdev": "dev",
   "lynkbooking": "booking",
   "lynkessential": "essential",
-  "lynkbet": "betting",
   "lynkmotion_land": "motion",
   "lynkmotion_sea": "motion",
   "lynkmotion_air": "motion",
@@ -1099,6 +1140,8 @@
   "lynkops": "ops",
   "lynksuite": "suite",
   "lynkcheck": "check",
-  "lynkmap": "map"
+  "lynkmap": "map",
+  "lynksupport": "support",
+  "lynkbet": "betting"
  }
 }

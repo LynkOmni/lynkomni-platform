@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "ad_add": "新增地址",
@@ -363,6 +363,7 @@
   "pc_blocked": "已封鎖",
   "pc_blocked_note": "它的聊天訊息不會再傳給你。有關你已下訂單的訊息仍會送達。",
   "pc_card_photo": "照片",
+  "pc_card_product": "商品",
   "pc_card_voice_note": "語音訊息",
   "pc_card_vote_invitation": "投票邀請",
   "pc_chats": "聊天",

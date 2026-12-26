@@ -2987,7 +2987,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "support",
+    "service": "lynksupport",
     "side": "external",
     "asks": "person",
     "issue": "scam_message"
@@ -4349,7 +4349,7 @@
   {
    "ask": {
     "topic": "fraud",
-    "service": "support",
+    "service": "lynksupport",
     "side": "internal",
     "asks": "organisation",
     "issue": "scam_message"
@@ -7322,7 +7322,7 @@
   {
    "ask": {
     "topic": "access",
-    "service": "support",
+    "service": "lynksupport",
     "side": "internal",
     "asks": "business",
     "issue": "phone_lost"
@@ -8215,7 +8215,7 @@
   {
    "ask": {
     "topic": "ads",
-    "service": "support",
+    "service": "lynksupport",
     "side": "internal",
     "asks": "advertiser",
     "issue": "advert_wrong"
@@ -8325,7 +8325,7 @@
   {
    "ask": {
     "topic": "payments",
-    "service": "support",
+    "service": "lynksupport",
     "side": "internal",
     "asks": "organisation",
     "issue": "refund_waiting"

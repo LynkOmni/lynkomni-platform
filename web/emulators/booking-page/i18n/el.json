@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "el",
+ "native": "Ελληνικά",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "Το εισιτήριό σας δεν έχει πληρωθεί. Πληρώστε ξανά στο {address}",
+  "bc_m_hello": "Καλώς ήρθατε! Οι πόρτες ανοίγουν στις 14:00.",
+  "bc_m_thanks": "Ευχαριστώ, τα λέμε τότε.",
+  "title": "LynkBooking"
+ }
+}

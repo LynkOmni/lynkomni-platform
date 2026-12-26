@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "فعالیت امنیتی",
   "wy_add_contact": "افزودن یک نفر",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "داده‌های خود را دانلود کنید",
   "wy_su_act_developer_key_new": "کلید توسعه‌دهنده تازه بسازید",
   "wy_su_act_elsewhere_sign_in": "وارد برنامهٔ دیگری شوید",
+  "wy_su_act_exchange_money": "تبدیل یا ارسال پول",
   "wy_su_act_large_payment": "یک پرداخت بزرگ انجام دهید",
   "wy_su_act_link_outside_sign_in": "یک ورود بیرونی را پیوند دهید",
   "wy_su_act_new_backup_codes": "کدهای پشتیبان تازه بسازید",

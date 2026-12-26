@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "Aktive Sitzungen",
   "ad_add": "Adresse hinzufügen",
@@ -363,6 +363,7 @@
   "pc_blocked": "Blockiert",
   "pc_blocked_note": "Seine Chatnachrichten erreichen Sie nicht mehr. Nachrichten zu bereits aufgegebenen Bestellungen kommen weiterhin an.",
   "pc_card_photo": "Foto",
+  "pc_card_product": "Produkt",
   "pc_card_voice_note": "Sprachnachricht",
   "pc_card_vote_invitation": "Einladung zur Abstimmung",
   "pc_chats": "Chats",

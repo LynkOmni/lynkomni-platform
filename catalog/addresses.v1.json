@@ -202,6 +202,7 @@
   "/suite",
   "/suppliers",
   "/support",
+  "/support-desk",
   "/survey",
   "/tracking",
   "/trust",
@@ -570,7 +571,11 @@
   "/external/motion/checks",
   "/external/motion/checks/new",
   "/check",
+  "/search-research",
+  "/support-desk",
   "/external/check",
+  "/external/search-research",
+  "/external/support-desk",
   "/map",
   "/external/map",
   "/guard/rounds",
@@ -612,7 +617,24 @@
   "/business/settings/work-apps",
   "/external/business/settings/work-apps",
   "/business/settings/passes",
-  "/external/business/settings/passes"
+  "/external/business/settings/passes",
+  "/health/homes",
+  "/health/homes/today",
+  "/health/homes/home",
+  "/health/homes/person",
+  "/health/homes/box",
+  "/health/homes/team",
+  "/health/check-in",
+  "/health/board",
+  "/health/cover",
+  "/health/cover/claim",
+  "/health/cover/approvals",
+  "/health/cover/members",
+  "/health/cover/payments",
+  "/health/cover/report",
+  "/external/gate/desk",
+  "/gate/kiosk",
+  "/school/staff"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -662,13 +684,6 @@
   "/support",
   "/transactions",
   "/wallet",
-  "/shopping",
-  "/cards",
-  "/names",
-  "/ideas",
-  "/expenses",
-  "/device",
-  "/keep",
   "/trips",
   "/collect",
   "/messages",
@@ -697,7 +712,18 @@
   "/authorize",
   "/code",
   "/passes",
-  "/passes/show"
+  "/passes/show",
+  "/shopping",
+  "/cards",
+  "/names",
+  "/ideas",
+  "/expenses",
+  "/device",
+  "/keep",
+  "/health/cover",
+  "/school/cards",
+  "/school/plan",
+  "/school/fees"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -709,25 +735,6 @@
   "/fix",
   "/download"
  ],
- "short": {
-  "rule": "Short addresses for paper and QR codes on pay.lynkomni.com (blueprint 110.6 and 110.9). A printed QR code writes the whole address in capitals, which makes the code smaller and easier to scan; it is read in any case and its check digit catches a wrong number. The number never opens anything private: the page shows only the business, the amount, the state and the day, never who the customer is or what was bought. Wrong numbers slow the asker down and an unknown number gets the same answer as a private one. A pay link has no number of its own: /l opens the pay link page and its code stays after the #, as typed.",
-  "host": "pay.lynkomni.com",
-  "kinds": {
-   "r": { "id": "LORCP", "to": "/r/{LORCP}", "opens": "open" },
-   "i": { "id": "LOINV", "to": "/i/{LOINV}", "opens": "pay" },
-   "q": { "id": "LOQUO", "to": "/quotes/{LOQUO}", "opens": "pay" },
-   "s": { "id": "LOSUB", "to": "/standing/{LOSUB}", "opens": "open" },
-   "l": { "to": "/link", "code": true }
-  },
-  "shows": {
-   "r": ["shop", "amount", "day", "state"],
-   "i": ["shop", "number", "amount", "due", "due_on", "state"],
-   "q": ["shop", "amount", "state"],
-   "s": ["shop", "amount", "every", "state"]
-  },
-  "wrong_tries": 5,
-  "wait_minutes": 10
- },
  "shop_paths": [
   "/{username}",
   "/{username}/tables/{table}",
@@ -748,7 +755,8 @@
   "/track/shared",
   "/{username}/check",
   "/{username}/chat",
-  "/{username}/map"
+  "/{username}/map",
+  "/{username}/booking"
  ],
  "username_rule": {
   "format": "instagram",
@@ -893,9 +901,11 @@
    "/motion/checks",
    "/motion/checks/new",
    "/check",
+   "/support-desk",
    "/map",
    "/business/settings/work-apps",
-   "/business/settings/passes"
+   "/business/settings/passes",
+   "/search-research"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -915,7 +925,8 @@
    "/external/business/public-page",
    "/external/support",
    "/external/survey/panel",
-   "/external/queue/public-page"
+   "/external/queue/public-page",
+   "/external/gate/desk"
   ],
   "shared": [
    "/stock",
@@ -1025,7 +1036,23 @@
    "/health/ward/patient",
    "/health/ward/round",
    "/health/ward/dose",
-   "/health/ward/shift"
+   "/health/ward/shift",
+   "/health/homes",
+   "/health/homes/today",
+   "/health/homes/home",
+   "/health/homes/person",
+   "/health/homes/box",
+   "/health/homes/team",
+   "/health/check-in",
+   "/health/board",
+   "/health/cover",
+   "/health/cover/claim",
+   "/health/cover/approvals",
+   "/health/cover/members",
+   "/health/cover/payments",
+   "/health/cover/report",
+   "/gate/kiosk",
+   "/school/staff"
   ],
   "public": {
    "lists": [
@@ -1048,7 +1075,8 @@
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
     "shop.lynkomni.com/{username}/check",
-    "shop.lynkomni.com/{username}/chat"
+    "shop.lynkomni.com/{username}/chat",
+    "shop.lynkomni.com/{username}/booking"
    ]
   }
  },
@@ -1088,7 +1116,10 @@
    "shop-page",
    "health-my",
    "vote-page",
-   "support-own"
+   "support-own",
+   "exchange-phone",
+   "school-family",
+   "booking-page"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
@@ -1264,5 +1295,64 @@
     "/.well-known/change-password": "https://account.lynkomni.com/security"
    }
   }
+ },
+ "short": {
+  "rule": "Short addresses for paper and QR codes on pay.lynkomni.com (blueprint 110.6 and 110.9). A printed QR code writes the whole address in capitals, which makes the code smaller and easier to scan; it is read in any case and its check digit catches a wrong number. The number never opens anything private: the page shows only the business, the amount, the state and the day, never who the customer is or what was bought. Wrong numbers slow the asker down and an unknown number gets the same answer as a private one. A pay link has no number of its own: /l opens the pay link page and its code stays after the #, as typed.",
+  "host": "pay.lynkomni.com",
+  "kinds": {
+   "r": {
+    "id": "LORCP",
+    "to": "/r/{LORCP}",
+    "opens": "open"
+   },
+   "i": {
+    "id": "LOINV",
+    "to": "/i/{LOINV}",
+    "opens": "pay"
+   },
+   "q": {
+    "id": "LOQUO",
+    "to": "/quotes/{LOQUO}",
+    "opens": "pay"
+   },
+   "s": {
+    "id": "LOSUB",
+    "to": "/standing/{LOSUB}",
+    "opens": "open"
+   },
+   "l": {
+    "to": "/link",
+    "code": true
+   }
+  },
+  "shows": {
+   "r": [
+    "shop",
+    "amount",
+    "day",
+    "state"
+   ],
+   "i": [
+    "shop",
+    "number",
+    "amount",
+    "due",
+    "due_on",
+    "state"
+   ],
+   "q": [
+    "shop",
+    "amount",
+    "state"
+   ],
+   "s": [
+    "shop",
+    "amount",
+    "every",
+    "state"
+   ]
+  },
+  "wrong_tries": 5,
+  "wait_minutes": 10
  }
 }

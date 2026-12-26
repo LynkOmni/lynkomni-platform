@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "فعال ناستې",
   "ad_add": "پته ورزیاته کړئ",
@@ -363,6 +363,7 @@
   "pc_blocked": "بلاک شوي",
   "pc_blocked_note": "د دې د خبرو پیغامونه نور تاسو ته نه رسېږي. د هغو امرونو په اړه پیغامونه چې مخکې مو کړي بیا هم رارسېږي.",
   "pc_card_photo": "انځور",
+  "pc_card_product": "محصول",
   "pc_card_voice_note": "غږیز پیغام",
   "pc_card_vote_invitation": "رایې ته بلنه",
   "pc_chats": "خبرې",

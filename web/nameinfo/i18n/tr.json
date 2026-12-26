@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
  "texts": {
   "nma_academy": "Dersler ve sertifikalarla kurs oluşturun ve alın.",
   "nma_acc": "Defterlerinizi, giderlerinizi ve raporlarınızı düzenli tutun.",
@@ -64,7 +64,7 @@
   "nma_status": "Her hizmetin normal çalışıp çalışmadığını görün.",
   "nma_stock": "Elinizde ne olduğunu, neyin satıldığını ve neyi yeniden sipariş edeceğinizi bilin.",
   "nma_suite": "Tüm temel hizmetler tek planda, tek fiyatla.",
-  "nma_support": "LynkOmni destek ekibinden yardım alın.",
+  "nma_support": "LynkOmni'den yardım alın veya kendi müşterileriniz için bir yardım masası yönetin.",
   "nma_survey": "Soru sorun ve dürüst yanıtlar toplayın, çevrimiçi veya çevrimdışı.",
   "nma_trace": "Her siparişi, teslimatı ve talebi her adımında izleyin.",
   "nma_vcard": "Harcama kartları, lisanslı bir iş ortağı tarafından verilir.",

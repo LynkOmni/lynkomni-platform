@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "ad_add": "पता जोड़ें",
@@ -363,6 +363,7 @@
   "pc_blocked": "ब्लॉक किए गए",
   "pc_blocked_note": "इसके चैट संदेश अब आप तक नहीं पहुँचेंगे। पहले से दिए गए ऑर्डर के संदेश फिर भी आते रहेंगे।",
   "pc_card_photo": "फ़ोटो",
+  "pc_card_product": "उत्पाद",
   "pc_card_voice_note": "वॉइस नोट",
   "pc_card_vote_invitation": "वोट देने का न्योता",
   "pc_chats": "चैट",

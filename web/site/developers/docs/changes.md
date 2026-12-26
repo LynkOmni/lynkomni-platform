@@ -1,14 +1,5 @@
 # What changed
 
-## 2026-12-26
-
-| New |
-|---|
-| cards:tracking.events |
-| cards:tracking.read |
-| essentials:tracking.events |
-| essentials:tracking.read |
-
 ## 2026-12-25
 
 | New |

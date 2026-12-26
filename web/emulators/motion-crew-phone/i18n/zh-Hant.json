@@ -50,7 +50,7 @@
   "crw_mob_recovered": "已回到船上",
   "crw_mob_spot": "標記的位置",
   "crw_mob_told": "船上響起警報。一有連線就通知岸上辦公室。",
-  "crw_mob_who": "船長、經理或所有者登入後才能關閉。",
+  "crw_mob_who": "船長、經理或擁有者登入後才能關閉。",
   "crw_moving": "有意移動",
   "crw_next": "下一班：{day}，{a} 至 {b}",
   "crw_no_watch": "沒有為您安排值班。",

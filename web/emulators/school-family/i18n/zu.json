@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "U-{name} ubhalwe njengongekho namuhla.",
+  "fam_absent_how": "Shayela isikole uma lokhu kungalungile.",
+  "fam_agree": "Okuvumile",
+  "fam_best": "Isifundo esihle kakhulu: {subject}",
+  "fam_down": "{subject} kwehle ngo-{share}",
+  "fam_eve": "Usuku olwandulela isivivinyo",
+  "fam_fetch": "Ubani ongalanda u-{name}",
+  "fam_grow": "Lapho engakhula khona kakhulu: {subject}",
+  "fam_no_card": "Alikho ikhadi lombiko ongalibona okwamanje.",
+  "fam_no_exams": "Azikho izivivinyo ezihleliwe.",
+  "fam_no_place": "Isikole asikhombisi nanini ukuthi ingane ikuphi.",
+  "fam_nothing": "Akukho ongakubona lapha.",
+  "fam_pay_wait": "Silinde umhlinzeki wezinkokhelo. Kubalwa uma esekuqinisekisile.",
+  "fam_plan": "Uhlelo lokufunda",
+  "fam_plan_note": "Isiphakamiso esivela ezinsukwini zezivivinyo namamaki kuze kube manje. Hambisa izinsuku ngendlela othanda ngayo.",
+  "fam_rest": "Izinsuku ngaphandle kokufunda",
+  "fam_sample": "Umndeni oyisibonelo. Akukho okuyiqiniso lapha.",
+  "fam_stop": "Hoxisa",
+  "fam_title": "Izingane zami esikoleni",
+  "fam_up": "{subject} kukhuphuke ngo-{share}",
+  "fam_yes": "Ngiyavuma"
+ }
+}

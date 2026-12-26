@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "Ìṣẹ̀lẹ̀ ààbò",
   "wy_add_contact": "Fi ènìyàn kún un",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "ṣe ìgbàsílẹ̀ dátà yín",
   "wy_su_act_developer_key_new": "ṣẹ̀dá kọ́kọ́rọ́ olùgbéejáde tuntun",
   "wy_su_act_elsewhere_sign_in": "wọlé sí áàpù mìíràn",
+  "wy_su_act_exchange_money": "pààrọ̀ tàbí fi owó ránṣẹ́",
   "wy_su_act_large_payment": "ṣe ìsanwó ńlá",
   "wy_su_act_link_outside_sign_in": "so ìwọlé láti òde pọ̀",
   "wy_su_act_new_backup_codes": "ṣẹ̀dá kóòdù àfipamọ́ tuntun",

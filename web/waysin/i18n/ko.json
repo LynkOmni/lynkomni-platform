@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "보안 활동",
   "wy_add_contact": "사람 추가",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "데이터를 다운로드",
   "wy_su_act_developer_key_new": "새 개발자 키를 생성",
   "wy_su_act_elsewhere_sign_in": "다른 앱에 로그인",
+  "wy_su_act_exchange_money": "환전하거나 돈을 보내기",
   "wy_su_act_large_payment": "큰 금액을 결제",
   "wy_su_act_link_outside_sign_in": "외부 로그인을 연결",
   "wy_su_act_new_backup_codes": "새 백업 코드를 생성",

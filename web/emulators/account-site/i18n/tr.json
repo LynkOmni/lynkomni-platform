@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "Etkin oturumlar",
   "ad_add": "Adres ekle",
@@ -363,6 +363,7 @@
   "pc_blocked": "Engellenenler",
   "pc_blocked_note": "Sohbet mesajları artık size ulaşmaz. Daha önce verdiğiniz siparişlerle ilgili mesajlar gelmeye devam eder.",
   "pc_card_photo": "Fotoğraf",
+  "pc_card_product": "Ürün",
   "pc_card_voice_note": "Sesli mesaj",
   "pc_card_vote_invitation": "Oy verme daveti",
   "pc_chats": "Sohbetler",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "توپ يوللانغانلار",
   "agr_bulk": "نۇرغۇن كىشىگە يوللاش",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "مەسىلەن: Grace",
   "wk_hours": "{n} سائەت",
   "wk_joining": "ئىشقا كىرىش: {total} دىن {done} تامام",
-  "wk_late": "كېچىككەن",
   "wk_leave_annual": "يىللىق دەم ئېلىش",
   "wk_leave_approved_note": "دەم ئېلىش تەستىقلاندى. ئادەمگە ئۆز تىلىدا ئېيتىلىدۇ.",
   "wk_leave_compassionate": "ھازا دەم ئېلىشى",

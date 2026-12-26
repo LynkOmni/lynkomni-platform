@@ -43,7 +43,15 @@
   "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business.",
   "vote-page": "A voter's own page, opened from a private link on their own phone.",
   "health-ward": "The ward's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "support-own": "LynkSupport for a business's own customers: it joins the panel with its slots when LynkSupport's plans are registered."
+  "support-own": "LynkSupport as a business's own help desk, opened by its owner or a helper in their own browser; its plan counts helpers, never devices.",
+  "health-cover": "The desk of a health insurer; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-community": "The phone of a community health worker; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-checkin": "The check-in kiosk of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
+  "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
+  "school-family": "LynkSchool on a guardian's own phone, in their own account.",
+  "booking-page": "LynkBooking, opened by a person on their own phone."
  },
  "no_panel_services": [
   "lynkacc",
@@ -55,7 +63,8 @@
   "lynkrecover",
   "lynkassist",
   "lynkdev",
-  "lynkvcard"
+  "lynkvcard",
+  "lynksupport"
  ],
  "emulators": [
   {
@@ -869,9 +878,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "booking-front-desk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -885,7 +894,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -898,9 +909,9 @@
     "LynkKiosk",
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "booking-check-in-kiosk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -914,7 +925,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -926,9 +939,9 @@
    "devices": [
     "LynkMobile"
    ],
-   "built_in": null,
+   "built_in": "booking-ticket-checker",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -942,7 +955,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": [
@@ -956,9 +971,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "booking-arrivals-board",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -1772,13 +1787,137 @@
     "outputs": []
    },
    "contract_since": 28
+  },
+  {
+   "id": "gate.kiosk",
+   "service": "lynkgate",
+   "devices": [
+    "LynkKiosk",
+    "LynkTab"
+   ],
+   "built_in": "gate-kiosk",
+   "build_section": 9,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "scanner",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "gate.sign",
+   "service": "lynkgate",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": "gate-sign",
+   "build_section": 9,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 540,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "gate.operator_desk",
+   "service": "lynkgate",
+   "devices": [
+    "LynkPC",
+    "LynkTab"
+   ],
+   "built_in": "gate-desk",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "external"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "cash_drawer",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "school.staff_phone",
+   "service": "lynkschool",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "school-staff-phone",
+   "build_section": "9B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 27
   }
  ],
  "later_services": {
   "note": "These services gain their billing family in build section 4 and register their emulators in the section that builds them (blueprint 70.13 and 70.16).",
   "lynkvote": "13",
   "lynkexchange": "10",
-  "lynkschool": "9B",
   "lynkproperty": "9B",
   "lynkjobs": "8B"
  },

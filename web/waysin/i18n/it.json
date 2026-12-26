@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "Attività di sicurezza",
   "wy_add_contact": "Aggiungi una persona",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "scaricare i suoi dati",
   "wy_su_act_developer_key_new": "creare una nuova chiave sviluppatore",
   "wy_su_act_elsewhere_sign_in": "accedere a un'altra app",
+  "wy_su_act_exchange_money": "cambiare o inviare denaro",
   "wy_su_act_large_payment": "effettuare un pagamento importante",
   "wy_su_act_link_outside_sign_in": "collegare un accesso esterno",
   "wy_su_act_new_backup_codes": "creare nuovi codici di backup",

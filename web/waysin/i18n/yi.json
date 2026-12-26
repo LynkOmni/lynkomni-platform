@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "זיכערהייט אַקטיוויטעט",
   "wy_add_contact": "צולייגן אַ מענטש",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "אַראָפּלאָדן אײַערע דאַטן",
   "wy_su_act_developer_key_new": "מאַכן אַ נײַעם אַנטוויקלער־שליסל",
   "wy_su_act_elsewhere_sign_in": "אײַנלאָגירן אין אַן אַנדער אַפּ",
+  "wy_su_act_exchange_money": "בייטן אדער שיקן געלט",
   "wy_su_act_large_payment": "מאַכן אַ גרויסע צאָלונג",
   "wy_su_act_link_outside_sign_in": "פֿאַרבינדן אַ דרויסנדיקן אַרײַנגאַנג",
   "wy_su_act_new_backup_codes": "מאַכן נײַע רעזערוו־קאָדן",

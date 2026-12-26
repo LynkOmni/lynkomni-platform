@@ -83,7 +83,7 @@
   "ch_reason_least_busy": "此人目前開啟的對話最少。",
   "ch_reason_only_one_on_shift": "當班的只有你一人。",
   "ch_reason_out_of_hours": "它在營業時間之後到達，因此變成了有答覆時限的案件。",
-  "ch_reason_rule": "店主為此門市、商品或客戶設定的規則。",
+  "ch_reason_rule": "擁有者為此門市、商品或客戶設定的規則。",
   "ch_reason_same_helper": "上次也是同一個人幫你的。",
   "ch_reason_take_turns": "團隊輪流接待。",
   "ch_reason_topic": "此人負責這個主題。",

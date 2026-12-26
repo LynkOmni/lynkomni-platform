@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "Aktibidad sa seguridad",
   "wy_add_contact": "Magdagdag ng tao",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "i-download ang iyong data",
   "wy_su_act_developer_key_new": "gumawa ng bagong developer key",
   "wy_su_act_elsewhere_sign_in": "mag-sign in sa ibang app",
+  "wy_su_act_exchange_money": "magpalit o magpadala ng pera",
   "wy_su_act_large_payment": "gumawa ng malaking bayad",
   "wy_su_act_link_outside_sign_in": "mag-link ng outside sign-in",
   "wy_su_act_new_backup_codes": "gumawa ng mga bagong backup code",

@@ -1,0 +1,340 @@
+/** LynkBooking for customers (BOOKING UPDATE, blueprint 64; section 8): lynkomni.com/booking on a person's own phone, with no account
+ *  needed to look. The pages are ts/src/bookcust.ts on the engines ts/src/booklive.ts and ts/src/bookfind.ts; the payment is the one
+ *  shared pay focus frame (ts/src/personframe.ts payHtml) and counts only on the provider's answer, which the cloud writes; the sandbox
+ *  provider here answers after a moment. A ticket's code is on this device only and never in an event. */
+import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
+import { sha256, shaHex, shaUtf8 } from "../../../ts/src/sha256.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { Country, EventLog, Words, appShortFooter, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, randomBelow, stateButtons } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
+import { LiveBooking, bkAt, bkDate, bkDay } from "../../../ts/src/booklive.js";
+import type { BkAsk, BkService } from "../../../ts/src/booklive.js";
+import { LiveFind, bfAmount, bfDigits, bfService } from "../../../ts/src/bookfind.js";
+import type { BfListing, BfNeed, BfSvc } from "../../../ts/src/bookfind.js";
+import { BOOKFIND } from "../../../ts/src/bookfind.generated.js";
+import { bcAct, bcAddress, bcChat, bcDue, bcHtml, bcInput, bcListing, bcNumbers, bcPartPaid, bcPlaced, bcStart } from "../../../ts/src/bookcust.js";
+import type { BcAsked, BcLook, BcState, BcWorld } from "../../../ts/src/bookcust.js";
+import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
+import { payMove } from "../../../ts/src/personscan.js";
+import type { PayStep } from "../../../ts/src/personscan.js";
+import { paymentOptions } from "../../../ts/src/payments.js";
+import { hintFor } from "../../../ts/src/hints.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import type { BookWay } from "../../../ts/src/bookway.js";
+import type { bwOpen } from "../../../ts/src/bookwaypage.js";
+import type { fpOpen } from "../../../ts/src/flightpage.js";
+import type { FlightView } from "../../../ts/src/flightview.js";
+import type { FmHost } from "../../../ts/src/fleetmap.js";
+import { late, lateReady, whenLate } from "../../../ts/src/later.js";
+import { locDistanceM } from "../../../ts/src/location.js";
+import type { LocPlace } from "../../../ts/src/location.js";
+import { AccessGate } from "../../../ts/src/permissions.js";
+import type { AccessState } from "../../../ts/src/permissions.js";
+import { checkResult } from "../../../ts/src/checks.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+
+declare const DATA: Build;
+const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "map", "way", "way_booking", "way_none", "share_ask", "share", "share_part", "share_paid", "other_pays", "flights", "flight_problem", "flight_list", "flight_offer", "flight_risks", "flight_who", "flight_name", "flight_held", "flight_price", "flight_pay", "flight_making", "flight_ticket", "flight_moved", "flight_dropped", "flight_cancel", "flight_refund", "flight_late", "flight_back", "flight_fixed", "flight_less", "flight_help_ask", "flight_help", "flight_help_no", "flight_split", "flight_two", "message", "message_bad", "message_good"] as const;
+type Sample = (typeof SAMPLES)[number];
+const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
+let B: BcState = bcStart();
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, booking: "", notified: false, due: 0, flight: "" };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const TIERS = { tiers: ["free", "plus", "pro", "max"] } as const;                         // LynkBooking Pass
+const WAIT = new PageWait();
+const WHO = "me", BY = "o1";
+const cur = (): string => C.pack().currency;
+const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur() }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
+/** Sample amounts in the currency's own smallest unit. */
+const unit = (major: number): number => Math.round(major * 10 ** decimals());
+const SIGNS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";                                   // the Lynk Alphabet
+const ticketCode = (): string => Array.from({ length: 8 }, () => SIGNS[randomBelow(SIGNS.length)]).join("");
+const now = (): number => Math.floor(Date.now() / 1000);
+
+// ---- flights (ts/src/flightview.ts): a later part too, on the sample suppliers
+/** Words the flights part shows, named here so the page carries them (web/emulators/build_data.py reads this file). */
+export const FLIGHT_WORDS = ["bo_why_name", "bo_why_time", "bo_total", "bo_cancel_booking", "fd_type_again"] as const;
+/** The sample airline's answers on their way and whether the same flights cost less now. */
+const ANSWERS: ((ok: boolean) => void)[] = []; let LESS = false;
+let FV: FlightView | null = null, FLYING = false, DEARER = false, LATER_S = 0;
+const flights = (): FlightView | null => (FV ??= lateReady() ? late<typeof fpOpen>("fpOpen")({ look, online: () => S.online, today: () => bkDate(now(), C.pack().tz),
+  answer: (then) => { ANSWERS.push(then); window.setTimeout(() => { if (!ANSWERS.includes(then)) return; ANSWERS.splice(ANSWERS.indexOf(then), 1); then(true); draw(); }, 1500 + ANSWERS.length * 1000); },
+  again: (o) => { const s0 = o.offer.slices[0]!; return LESS ? { ...o.offer, id: `${o.offer.id}~`, ends: now() + LATER_S + 1800, hold: null, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: Math.round(s0.fare.adult.base * 0.7) } } }, ...o.offer.slices.slice(1)] } : null; },
+  doors: { now: () => now() + LATER_S, partner_pay: true, fee: () => unit(5), entry: (_p, place) => (place.country === "FR" ? "unknown" : "not_needed"),
+    reprice: (id) => { const o = FV!.F.offers.find((x) => x.id === id) ?? FV!.F.orders.find((x) => x.offer.id === id)?.offer ?? null; if (!o || !DEARER) return o; DEARER = false; const s0 = o.slices[0]!; return { ...o, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: s0.fare.adult.base + unit(31) } } }, ...o.slices.slice(1)] }; } } }, cur, () => unit(1)) : null);
+const flyOpen = (): boolean => !S.realUser || (C.pack().ready["travel_flights"]?.ok ?? false);
+/** The provider and the supplier answer here as a sandbox: the payment first, then the airline's ticket. */
+function fly(): void {
+  const V = flights(), o = V?.F.get(P.flight); if (P.step !== "review" || !S.online || !V || !o) return; P.step = payMove("review", "waiting"); P.id = newId(); const id = P.id, due = P.due;
+  LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: due, currency: o.price.currency }, "server");
+  window.setTimeout(() => {
+    if (S.fail) V.F.notPaid(o.id); else V.F.paid(o.id, due, id); LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server");
+    if (P.id === id && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); } draw();
+    if (!S.fail) window.setTimeout(() => { V.F.ticketed(o.id, ticketCode().slice(0, 6), o.people.map((who) => ({ who, number: `000-${String(1e9 + randomBelow(9e8))}` }))); draw(); }, 5000);
+  }, 1200);
+}
+
+// ---- LynkMap (ts/src/bookway.ts): it arrives after the first screen and is opened when a map is first shown
+let WAY: BookWay | null = null, HERE: LocPlace | null = null, SITE: AccessState = "ask";
+const mapHost: FmHost = { t: { in: () => t("bc_map_in"), out: () => t("bc_map_out"), all: () => t("bc_map_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches };
+const mapOpen = (): BookWay | null => (WAY ??= lateReady() ? late<typeof bwOpen>("bwOpen")(mapHost) : null);
+const needsMap = (): boolean => !P.step && (B.place.at === "map" || B.place.at === "way");
+/** The start the person chose, or null. Their position is only in HERE, on this page, and goes with it. */
+function start(): { name: string; at: LocPlace } | null {
+  const [k, v = ""] = [B.from.slice(0, 1), B.from.slice(2)];
+  if (B.from === "me") return HERE ? { name: t("bc_from_me"), at: HERE } : null;
+  if (k === "b") { const b = F.book.get(v), l = b && F.listings.find((x) => x.service === b.service); return l?.at ? { name: l.name, at: l.at } : null; }
+  const s = k === "s" ? mapOpen()?.streets().find((x) => x.name === v) : undefined; return s ?? null;
+}
+/** Where I am now: LynkOmni's own card first, then the phone's question. The sample phone answers yes and stands at a sample corner. */
+const GATE = new AccessGate({ root: () => $("#screen"), t: () => t, device: "own", icon: (id) => icon(id), state: async () => SITE, ask: async () => { SITE = "allowed"; return true; } });
+async function findMe(): Promise<void> { const r = await GATE.need("location"); if (r === "use") HERE = CORNER; else B.from = ""; draw(); }
+/** The map in its place on the page, with the same numbers as the list. */
+function drawMap(): void {
+  if (!needsMap()) return; const M = mapOpen(), el = document.querySelector<HTMLElement>("#screen [data-bookmap]"); if (!M || !el) return;
+  const from = start()?.at ?? null, num = look().num;
+  if (B.place.at === "way") { const p = B.place, l = F.listing(p.id)!, way = from ? M.way(from, l.at!, B.mode, now()) : null; M.show(el, { key: `${p.id}/${B.from}/${B.mode}`, label: `${t("bc_way")}: ${l.name}`, from, places: [{ id: "to", at: l.at!, text: num(1) }], route: way?.line ?? null }); return; }
+  const all = bcPlaced(B, view()), no = bcNumbers(all), rows = all.map((r, i) => ({ listing: r.listing, no: no[i]! })).filter((r, i) => no.indexOf(r.no) === i); M.show(el, { key: rows.map((r) => r.listing.id).join() + B.from, label: `${t("bc_map")}. ${rows.map((r) => `${num(r.no)}: ${r.listing.name}`).join(". ")}`, from, places: rows.map((r) => ({ id: r.listing.id, at: r.listing.at!, text: num(r.no) })) });
+}
+
+// ---- the sample town: names are as each business typed them, so they are never translated
+const CORNER: LocPlace = [-1_284_300, 36_821_500];
+/** Where each sample place is, and what its business wrote about the entrance. */
+const AT: Record<string, readonly [number, number, string?]> = { lakeview: [-1_279_200, 36_816_400, "Blue gate beside the bakery"], hilltop: [-1_297_500, 36_808_900], central: [-1_283_100, 36_826_300, "Second floor, above the bookshop"], garden: [-1_272_800, 36_812_700], coach: [-1_290_100, 36_829_000, "Bay 4"], rail: [-1_290_900, 36_828_000], wheels: [-1_287_400, 36_832_600], concert: [-1_276_300, 36_822_300, "North door"], cinema: [-1_281_800, 36_819_600], walk: [-1_286_900, 36_818_800], grill: [-1_278_100, 36_824_900, "Garden side"], clinic: [-1_299_200, 36_815_100, "Ramp on the left"], yoga: [-1_274_600, 36_819_100], meeting: [-1_288_200, 36_812_400] };
+let CODES = new Map<string, string>(), F: LiveFind, KEYS: Record<string, string> = {};
+function town(): void {
+  const zone = C.pack().tz, day = bkDate(now(), zone), E = new LiveBooking([{ id: BY, role: "owner" }], now, { code: ticketCode, digest: (x) => shaHex(sha256(shaUtf8(x))) });
+  const place = E.addPlace("Sample town", zone, BY).id!; F = new LiveFind(E); CODES = new Map(); KEYS = {};
+  const units = (kind: "person" | "room" | "table" | "vehicle" | "space" | "thing", fits: readonly number[], hours: readonly [number, number] | null = null): string[] => fits.map((n, i) => E.addUnit({ place, name: `${kind} ${i + 1}`, kind, fits: n, hours: hours ? Array.from({ length: 7 }, () => [[...hours] as [number, number]]) : null, by: BY }).id!);
+  const add = (key: string, svc: BfSvc, name: string, kind: BkService["kind"], price: number, x: Partial<BkService>, more: Partial<BfListing> = {}): string => {
+    const way = bfService(svc)!.way, id = E.addService({ place, name, way, kind, price: unit(price), currency: cur(), by: BY, ...x } as Parameters<LiveBooking["addService"]>[0]).id!;
+    F.listings.push({ id: key, svc, service: id, name, handle: key, metres: 900, stars: { n: 40, tenths: 45 }, source: "direct", checked: checkResult("booking.business", "verified") === "passed", needs: ["pay_there"], ...more }); KEYS[key] = id; return id;
+  };
+  const show = (service: string, times: readonly number[], x: { room?: number; seats?: readonly string[] }, days = 21): void => { for (let d = 0; d < days; d++) for (const m of times) { const from = bkAt(bkDay(day, d), m, zone); if (from > now()) E.addSession({ service, from, by: BY, ...x }); } };
+  const plan = (rows: number, letters: string): string[] => Array.from({ length: rows }, (_, r) => [...letters].map((l) => `${r + 1}${l}`)).flat();
+  const needs = (...n: BfNeed[]): { needs: BfNeed[] } => ({ needs: n });
+  add("lakeview", "hotel", "Lake View Hotel", "stay", 65, { needs: [units("room", [2, 2, 4])], rule: "flexible", late_bp: 5000, no_show_bp: 10000 }, { metres: 1200, stars: { n: 212, tenths: 47 }, ...needs("pay_there", "power", "wifi", "step_free", "parking") });
+  for (const [k, svc, kind, price, n] of [["lakeview-table", "table", "table", 0, [2, 4, 4]], ["lakeview-hall", "space", "space", 40, [60]]] as const) add(k, svc, "Lake View Hotel", kind, price, { needs: [units(kind, n, [720, 1380])], minutes: 90, step: 30, rule: "flexible" }, { handle: "lakeview", metres: 1200, stars: { n: 212, tenths: 47 }, ...needs("pay_there", "step_free", "toilet") });
+  add("hilltop", "hotel", "Hilltop Lodge", "stay", 42, { needs: [units("room", [2, 3])], rule: "standard", late_bp: 3000, no_show_bp: 10000 }, { metres: 4800, stars: { n: 96, tenths: 43 }, ...needs("pay_there", "wifi", "quiet", "family") });
+  add("central", "hotel", "Central Rooms", "stay", 38, { needs: [units("room", [2, 2])], rule: "flexible" }, { metres: 700, stars: { n: 3, tenths: 50 }, paid_place: true, ...needs("pay_there", "wifi") });
+  add("garden", "accommodation", "Garden Apartment", "stay", 55, { needs: [units("room", [4])], rule: "standard", late_bp: 5000 }, { metres: 2300, stars: { n: 58, tenths: 49 }, ...needs("wifi", "family", "power") });
+  show(add("skyline", "flight", "Sample Air 204", "transport", 145, { minutes: 95, rule: "fixed", cash: false }, { metres: 11000, source: "partner", stars: { n: 0, tenths: null }, needs: [] }), [9 * 60, 17 * 60 + 20], { seats: plan(6, "ABCDEF") });
+  show(add("coach", "bus", "Green Hills Coach", "transport", 9, { minutes: 150, rule: "flexible", late_bp: 2000 }, { metres: 1500, stars: { n: 340, tenths: 44 }, ...needs("pay_there", "wifi") }), [7 * 60, 10 * 60, 14 * 60, 18 * 60], { seats: plan(7, "ABCD") });
+  show(add("rail", "train", "City Rail 12", "transport", 14, { minutes: 110, rule: "standard" }, { metres: 2100, stars: { n: 88, tenths: 46 }, ...needs("step_free") }), [8 * 60 + 15, 16 * 60 + 40], { seats: plan(6, "ABCD") });
+  show(add("island", "ferry", "Island Boat", "transport", 7, { minutes: 45, rule: "flexible" }, { metres: 3400, stars: { n: 61, tenths: 45 }, ...needs("pay_there", "family") }), [9 * 60, 12 * 60, 15 * 60, 18 * 60], { seats: plan(5, "ABCD") });
+  add("wheels", "car", "Town Car Hire", "rental", 30, { needs: [units("vehicle", [4, 4, 7], [420, 1260])], minutes: 480, step: 60, rule: "flexible", late_bp: 3000, no_show_bp: 5000 }, { metres: 1900, stars: { n: 47, tenths: 42 } });
+  add("cab", "local", "Neighbour Taxi", "transfer", 4, { needs: [units("vehicle", [4, 4, 4])], minutes: 30, step: 30, rule: "flexible" }, { metres: 600, stars: { n: 510, tenths: 46 }, ...needs("pay_there", "women") });
+  add("airport", "transfer", "Airport Ride", "transfer", 16, { needs: [units("vehicle", [4, 7])], minutes: 60, step: 30, rule: "flexible" }, { metres: 2600, stars: { n: 175, tenths: 48 }, ...needs("pay_there", "step_free", "family") });
+  show(add("concert", "event", "Harbour Concert", "event", 18, { minutes: 150, rule: "fixed", cash: false, per_person: 6 }, { metres: 3100, stars: { n: 22, tenths: 47 }, needs: ["step_free"] }), [19 * 60 + 30], { room: 120 });
+  show(add("cinema", "cinema", "Star Cinema", "cinema", 5, { minutes: 120, rule: "flexible" }, { metres: 1100, stars: { n: 402, tenths: 45 }, ...needs("pay_there", "step_free", "family") }), [15 * 60, 18 * 60, 21 * 60], { seats: plan(8, "ABCDEF") });
+  show(add("walk", "tour", "Old Town Walk", "tour", 12, { minutes: 120, rule: "flexible" }, { metres: 800, stars: { n: 133, tenths: 49 }, ...needs("pay_there", "family") }), [10 * 60 + 30, 14 * 60 + 30, 16 * 60], { room: 14 });
+  add("grill", "table", "Riverside Grill", "table", 0, { needs: [units("table", [2, 2, 4, 6], [720, 1380])], minutes: 90, step: 30, rule: "flexible" }, { metres: 950, stars: { n: 268, tenths: 46 }, ...needs("pay_there", "step_free", "family") });
+  add("clinic", "appointment", "Family Clinic", "appointment", 20, { needs: [units("person", [1, 1], [480, 1080]), units("space", [1, 1])], minutes: 30, step: 30, rule: "flexible" }, { metres: 1400, stars: { n: 119, tenths: 48 }, ...needs("pay_there", "step_free", "women") });
+  show(add("yoga", "class", "Morning Yoga", "class", 6, { minutes: 60, rule: "flexible" }, { metres: 1000, stars: { n: 74, tenths: 49 }, ...needs("pay_there", "women", "quiet") }), [7 * 60, 17 * 60 + 30], { room: 12 });
+  add("meeting", "space", "Work Loft Meeting Room", "space", 15, { needs: [units("space", [8, 12], [420, 1320])], minutes: 60, step: 60, per: "hour", rule: "flexible" }, { metres: 1300, stars: { n: 36, tenths: 45 }, ...needs("pay_there", "power", "wifi", "step_free") });
+  for (const l of F.listings) { const p = AT[l.handle]; if (p) { l.at = [p[0], p[1]]; if (p[2]) l.door = p[2]; } }
+  F.book.service(KEYS["lakeview"]!)!.long_hold_s = 86400;                              // this hotel keeps a room for a day while friends pay
+  for (const [k, i, n] of [["coach", 0, 5], ["cinema", 1, 9], ["rail", 0, 3]] as const) { const x = E.sessions.filter((y) => y.service === KEYS[k] && y.from >= bkAt(bkDay(day, 1), 0, zone))[i]; if (x?.seats) E.book(E.hold(x.service, { session: x.id, seats: x.seats.slice(2, 2 + n), guests: n }, { customer: "other", source: "front_desk" }).id ?? ""); }
+}
+/** How far each place is, from where the person starts; until then from the middle of the sample town. */
+function far(): void { const from = start()?.at ?? CORNER; for (const l of F.listings) if (l.at) l.metres = locDistanceM(from, l.at); }
+const view = (): BcWorld => ({ F, trips: FV?.trips() ?? "", linkCode: () => shaHex(sha256(shaUtf8(newId()))).slice(0, 32), map: needsMap() && mapOpen() ? { from: start(), streets: () => mapOpen()!.streets().map((x) => x.name).filter(Boolean), way: (to, mode, at) => { const f = start(); return f ? mapOpen()!.way(f.at, to, mode, at) : null; } } : null, me: WHO, online: S.online, decimals: decimals(), currency: cur(), codes: CODES, alerts: S.tier !== "free", open: (svc) => { const p = bfService(svc)!; return !S.realUser || !p.partner || (C.pack().ready[p.partner]?.ok ?? false); } });
+const look = (): BcLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), locale: C.locale(), money: (n, c) => C.money(n, c), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), amountHint: hintFor("amount", t, W.htmlLang()), reg: CHAT, logo: (name) => avatarHtml({ name, shape: "square", size: "s" }),
+  chat: { t, icon, chip, clock: (at: number) => C.clock(at), ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? { reducedMotion: true } : {}) } });
+const amount = (s: string): number | null => bfAmount(bfDigits(s).replace(/٫/g, ".").replace(/٬/g, ","), decimals());
+const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
+const ways = () => paymentOptions(C.pack(), C.pack().sample).filter((m) => m.id !== "cash").map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
+const address = (): string => (P.step ? "/booking?step=pay" : FLYING && FV ? FV.address() : FLYING ? "/booking/flight" : bcAddress(B));
+const site = (): string => (B.place.at === "shop" && !P.step ? "shop.lynkomni.com" : "lynkomni.com");
+
+/** The event of a step, without a name, a contact or a code. */
+function wrote(a: Exclude<NonNullable<BcAsked>, { do: "copy" }>): void {
+  const b = F.book.get(a.booking)!, kind = F.book.service(b.service)!.kind;
+  if (a.do === "booked") LOG.emit("BookingConfirmed", { booking_id: b.id, kind, starts_at: new Date(b.from * 1000).toISOString(), guests: b.guests, source: b.source, total: b.quote.total, currency: b.quote.currency }, "server");
+  if (a.do === "came") LOG.emit("BookingCheckedIn", { booking_id: b.id }, "server");
+  if (a.do === "cancelled") {
+    LOG.emit("BookingCancelled", { booking_id: b.id, by: "customer", fee: b.fee, currency: b.quote.currency });
+    if (b.owed_back) window.setTimeout(() => { const n = b.owed_back; if (S.fail || !n) return; F.book.refunded(b.id, n, `back-${b.id}`); LOG.emit("BookingRefunded", { booking_id: b.id, amount: n, currency: b.quote.currency }, "server"); draw(); }, 6000);   // the provider's own answer
+  }
+  if (a.do === "changed") LOG.emit("BookingRescheduled", { booking_id: b.id, starts_at: new Date(b.from * 1000).toISOString() }, "server");
+}
+/** The others pay on their own phones: here the sandbox provider confirms one part after another. */
+function others(id: string): void {
+  window.setTimeout(() => {
+    const x = B.shares[id], p = x?.parts.find((y, i) => !y.ref && (i > 0 || x.kind === "pay_link")); if (!x || !p) return;
+    if (S.online && !S.fail) { const r = bcPartPaid(B, view(), id, p.who, `other-${p.who}`); if (r.code) CODES.set(id, r.code); if (F.book.get(id)?.state === "confirmed") wrote({ do: "booked", booking: id }); if (!(document.activeElement instanceof HTMLInputElement)) draw(); }
+    others(id);
+  }, 9000);
+}
+/** Asks the provider (the sandbox here): only its answer makes the booking paid. The place is held meanwhile. */
+function send(): void {
+  const b = F.book.get(P.booking); if (P.step !== "review" || !S.online || !b) return;
+  P.step = payMove("review", "waiting"); P.id = newId(); const id = P.id, due = bcDue(B, view(), b.id), part = B.shares[b.id]?.parts[0]?.who;
+  LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: due, currency: b.quote.currency }, "server");
+  window.setTimeout(() => {
+    if (!S.fail) { const r = part && B.shares[b.id]!.kind === "collect" ? bcPartPaid(B, view(), b.id, part, id) : F.book.paid(b.id, due, id); if (r.code) CODES.set(b.id, r.code); if (r.ok && b.state === "confirmed") wrote({ do: "booked", booking: b.id }); }
+    LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server");
+    if (P.id === id && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); }
+    draw();
+  }, 1200);
+}
+function body(): string {
+  const paying = P.step && P.flight ? flights()?.F.get(P.flight) : undefined;                 // a payment whose order is no longer here shows the person's flights
+  if (P.step && P.flight && !paying) return flights()?.html() ?? "";
+  if (P.step && paying) {
+    const o = paying, pl = { t, icon, lang: W.htmlLang() }, list = ways(), a = o.offer.slices[0]!.legs[0]!;
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: a.airline, handle: "lynkbooking", what: `${t("bc_s_flight")}, ${C.date(a.dep * 1000)}`, amount: C.money(P.due, o.price.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+  }
+  if (FLYING) return flyOpen() ? flights()?.html() ?? "" : bcHtml({ ...B, place: { at: "results" }, ask: { ...B.ask, svc: "flight" } }, view(), look());
+  if (P.step) {
+    const b = F.book.get(P.booking), l = b && bcListing(view(), b), pl = { t, icon, lang: W.htmlLang() }, list = ways();
+    if (!b || !l) { P.step = null; return bcHtml(B, view(), look()); }
+    if (!ready()) return P.notified ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: l.name, handle: l.handle, what: `${t(`bc_s_${l.svc}`)}, ${C.date(b.from * 1000)}`, amount: C.money(P.step === "done" ? P.due : (P.due = bcDue(B, view(), b.id)), b.quote.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+  }
+  return bcHtml(B, view(), look());
+}
+const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
+function page(): string {
+  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
+    <div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
+}
+type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null };
+let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
+function draw(): void {
+  const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  F.tick(); F.book.tick(); far(); el.innerHTML = page();
+  const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
+  applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
+  const a = address() + JSON.stringify(B.place) + (FV?.S.offer ?? "") + (FV?.S.order ?? ""), out = document.getElementById("address"); if (out) out.textContent = `${site()}${address()}`;
+  if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
+  shown = a; wireNotices(el); if (B.place.at === "chat") chatToEnd(el);
+  drawMap(); pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
+  TRAIL?.seen(); BAR?.();
+}
+function act(a: string): void {
+  const [k = "", ...rest] = a.split(":"), v = rest.join(":");
+  if (k === "notify") P.notified = true;
+  if (k === "fv") { const r = flights()?.act(v); if (r?.do === "pay") { P.flight = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r) { FLYING = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else FLYING = true; draw(); return; }
+  if (k === "bc" && v === "svc:flight" && flyOpen()) { FLYING = true; if (FV) FV.act("search"); draw(); return; }
+  if (k === "bc") { const r = bcAct(B, view(), v, look(), CODES, amount); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r?.do === "copy") void navigator.clipboard?.writeText(r.text).catch(() => undefined); else if (r) wrote(r); if (v.startsWith("share:")) others(v.slice(6)); }
+  if (k === "ch") {
+    bcChat(B, view(), look(), rest[0] ?? "", rest.slice(1).join(":")); const id = B.place.at === "chat" ? B.place.id : "";
+    window.setTimeout(() => { if (S.online && (B.chats[id] ?? []).some((m) => m.waits)) { for (const m of B.chats[id]!) m.waits = false; if (B.place.at === "chat" && !(document.activeElement instanceof HTMLInputElement)) draw(); } }, 1200);   // the cloud alone accepts
+  }
+  if (k === "pay" && P.flight) { if (v === "send") fly(); if (v === "again") { P.step = payMove("failed", "review"); FV!.F.pay(P.flight); } if (v === "close") { if (P.step === "review") FV!.F.notPaid(P.flight); P.step = null; FLYING = true; FV!.act(`order:${P.flight}`); P.flight = ""; } draw(); return; }
+  if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; B.place = { at: "ticket", id: P.booking }; } }
+  draw();
+}
+/** One booking of the person's own, made the way the page makes it. */
+function mine(key: string, d: number, paid: boolean, at?: number, guests = 2): string {
+  const zone = C.pack().tz, date = bkDay(bkDate(now(), zone), d), l = F.listing(key)!, x = F.times(l, date, { guests, nights: 2 }), hit = at === undefined ? x[0]! : x.find((y) => y.from >= bkAt(date, at, zone)) ?? x[0]!;
+  const h = F.book.hold(l.service, hit.ask as BkAsk, { customer: WHO, source: "lynkbooking" }), q = h.quote!, r = paid && q.total ? F.book.paid(h.id!, q.total, `prov-${h.id}`) : F.book.book(h.id!); if (r.code) CODES.set(h.id!, r.code); return h.id!;
+}
+/** A flight at each step, made with the page's own steps. */
+function sampleFlight(k: Sample): void {
+  const V = flights(); if (!V || k === "flights") return; const T = V.S, d = (n: number): string => bkDay(bkDate(now(), C.pack().tz), n), steps = (...a: string[]): void => { for (const x of a) V.act(x); };
+  if (k === "flight_problem") { Object.assign(T, { from: "NBO", to: "NBO" }); steps("find"); return; }
+  Object.assign(T, { from: "NBO", to: k === "flight_risks" ? "JFK" : "LHR", out: d(20), back: k === "flight_risks" ? "" : d(34), adults: 2, children: k === "flight_risks" ? 0 : 1, bags: 3 }); steps("find"); if (k === "flight_list") return;
+  const o = V.F.offers.find((x) => x.id.startsWith(k === "flight_risks" ? "s6" : k === "flight_name" ? "s4" : "s1"))!; steps(`offer:${o.id}`); if (k === "flight_offer" || k === "flight_risks") return;
+  steps("who"); if (k === "flight_who") return; const y = Number(d(0).slice(0, 4)); [["Amina", "Otieno", 34], ["Daniel", "Otieno", 36], ["Zuri", "Otieno", 8]].forEach(([given, family, n], i) => { if (T.who[i]) Object.assign(T.who[i]!, { given, family, y: String(y - Number(n)), m: "3", d: "14", line: "" }); });
+  if (k === "flight_name") { T.who.forEach((p) => { p.line = `P<KEN${`ODHIAMBO<<${p.given.toUpperCase()}`.padEnd(39, "<")}`; }); steps("make"); return; }
+  steps("make"); const x = V.F.get(T.order); if (!x || k === "flight_held") return; if (k === "flight_price") { DEARER = true; steps("pay"); return; }
+  const r = V.act("pay"); if (r?.do !== "pay") return; if (k === "flight_pay") { P.flight = r.order; P.due = r.amount; P.step = "review"; return; }
+  V.F.paid(x.id, r.amount, "prov"); if (k === "flight_making") return; if (k === "flight_late") { V.F.noTicket(x.id, "sold_out"); LATER_S = 9 * 86400; return; }
+  V.F.ticketed(x.id, "K7M2QX", x.people.map((who, i) => ({ who, number: `000-140022913${i}` }))); const l = x.offer.slices[0]!.legs[0]!; LATER_S = 2 * 86400;
+  if (k === "flight_moved") V.F.moved(x.id, 0, 0, l.dep + 225 * 60, l.arr + 225 * 60); if (k === "flight_dropped") V.F.moved(x.id, 0, 0, null, null);
+  const said = (): void => { for (const f of ANSWERS.splice(0)) f(true); };
+  if (k === "flight_fixed") { V.F.moved(x.id, 0, 0, null, null); steps("other:0:212"); said(); } if (k === "flight_less") LESS = true; if (k === "flight_help_ask") steps("care:help");
+  if (k === "flight_help" || k === "flight_help_no") { steps("care:help", "help:wheelchair"); if (k === "flight_help") said(); else { const f = ANSWERS.splice(0); f[0]!(true); f[1]!(false); } }
+  if (k === "flight_split" || k === "flight_two") { steps("care:split"); V.input("tick.traveller2", ""); if (k === "flight_two") { steps("split"); said(); } }
+  if (k === "flight_cancel" || k === "flight_refund" || k === "flight_back") steps("cancelling"); if (k === "flight_refund" || k === "flight_back") { steps(`cancel:${V.F.cancelling(x.id)!.back}`); if (k === "flight_back") V.F.refunded(x.id, x.owed!.card, "back"); }
+}
+function load(k: Sample): void {
+  FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  const L = look(), w = view(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
+  B.ask.guests = 2;
+  if (k === "home_next") mine("lakeview", 1, true);
+  if (k === "results" || k === "none" || k === "choices") { B.ask.date = tomorrow; if (k === "results") B.ask.svc = "hotel"; if (k === "none") { B.ask.svc = "hotel"; B.most = "1"; } if (k === "choices") { B.more = true; B.ask.needs = ["step_free"]; } step("say"); }
+  if (k === "typed") { B.text = t("bc_eg"); step("say"); }
+  if (k === "soon") { B.ask.svc = "flight"; step("say"); }
+  const open: Partial<Record<Sample, string>> = { nights: "lakeview", seats: "coach", table: "grill", class: "yoga", full: "garden" };
+  if (open[k]) { if (k === "full") F.book.block({ unit: F.book.service(KEYS["garden"]!)!.needs[0]![0]!, from: now(), to: now() + 9 * 86400, why: "full", by: BY }); step(`item:${open[k]}~${tomorrow}`); }
+  if (k.startsWith("pay_") || k === "held") { step(`item:lakeview~${tomorrow}`); const r = bcAct(B, w, "pay", L, CODES, amount); if (r?.do === "pay" && k !== "held") { P.booking = r.booking; P.step = k.slice(4) as PayStep; if (k === "pay_done") { const b = F.book.get(r.booking)!, x = F.book.paid(b.id, b.quote.total, "prov"); if (x.code) CODES.set(b.id, x.code); P.at = Date.now(); } } }
+  if (["ticket", "changing", "cancelling", "cancelled", "refunded", "cheaper"].includes(k)) {
+    const id = mine("lakeview", 4, true); step(`ticket:${id}`);
+    if (k === "changing") step("moving"); if (k === "cancelling") step("cancelling"); if (k === "cancelled" || k === "refunded") step(`cancel:${id}`);
+    if (k === "refunded") F.book.refunded(id, F.book.get(id)!.owed_back, "back"); if (k === "cheaper") F.book.service(KEYS["lakeview"]!)!.price = unit(52);
+  }
+  if (k === "ticket_place") step(`ticket:${mine("grill", 1, false, 19 * 60)}`);
+  if (k === "check_in" || k === "checked_in") { const id = mine("airport", 0, true, undefined, 1); step(`ticket:${id}`); if (k === "checked_in") step(`in:${id}`); }
+  if (k === "chat") { const id = mine("lakeview", 2, true); B.chats[id] = [{ from: "business", text: t("bc_m_hello"), t: now() - 1200 }, { from: "me", text: t("bc_m_thanks"), t: now() - 900 }, { from: "business", text: t("bc_m_bad", { address: "pay-tickets.example/pay" }), t: now() - 60 }]; step(`chat:${id}`); }
+  if (k === "own_page") { B.ask.date = tomorrow; step("shop:lakeview"); }
+  if (k === "mine") { mine("lakeview", 1, true); mine("walk", 2, false); mine("coach", 5, true); step(`cancel:${mine("concert", 6, true)}`); step("go:mine"); }
+  if (k === "mine_empty") step("go:mine");
+  if (k === "late" || k === "late_breaks" || k === "part_gone") { const id = mine("coach", 1, true, 10 * 60); mine("walk", 1, false, 14 * 60); mine("grill", 1, false, 19 * 60); if (k === "part_gone") F.book.cancel(id, "business", BY); step(`late:${id}`); if (k === "late_breaks") step("latemin:120"); }
+  if (FLYING) sampleFlight(k);
+  if (k === "map") { B.ask.date = tomorrow; step("say"); step("map"); }
+  if (k.startsWith("way")) { const id = mine("grill", 1, false, 19 * 60); if (k !== "way") { HERE = CORNER; SITE = "allowed"; B.from = "me"; } if (k === "way_none") F.listing("grill")!.at = [-1_100_000, 36_900_000]; step(k === "way" ? "way:grill~" : `way:grill~${id}`); }
+  if (k.startsWith("share") || k === "other_pays") {
+    step(`item:lakeview~${tomorrow}`); const r = bcAct(B, w, "pay", L, CODES, amount) as { booking: string }, id = r.booking; step("sharing"); B.shareN = k === "other_pays" ? 1 : 3;
+    if (k !== "share_ask") step(`share:${id}`);
+    if (k === "share_part" || k === "share_paid") for (const n of k === "share_part" ? ["1", "2"] : ["1", "2", "3"]) { const x = bcPartPaid(B, w, id, n, `prov-${n}`); if (x.code) CODES.set(id, x.code); }
+  }
+  if (k === "alerts" || k === "alert_told") { B.ask.date = bkDay(tomorrow, 8); F.follow(WHO, "lakeview", { ...B.ask }, unit(60)); if (k === "alert_told") { F.book.service(KEYS["lakeview"]!)!.price = unit(58); F.tick(); } step("go:alerts"); }
+  if (k === "alerts_empty") step("go:alerts");
+  if (k.startsWith("plan")) { B.ask.date = tomorrow; if (k === "plan_over") B.most = "10"; step("go:plan"); if (k !== "plan") step("suggest"); if (k === "plan_kept") step("keepall"); }
+  if (k.startsWith("message")) { step("go:message"); if (k !== "message") { B.msg = k === "message_bad" ? "lynkomni-pay.example/pay 4242 4242 4242 4242" : t("bc_msg_eg"); step("check"); } }
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "plan", "country", "dark", "lang", "turn"], S, W, C, TIERS) + anyDeviceHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); panel(); draw(); });
+}
+function main(): void {
+  setChatPictures(DATA.brand.identity);
+  setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
+  S.country = DATA.packOrder[0] ?? ""; load("home_next"); panel(); draw();
+  TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
+    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); FLYING = !!c.fly; const V = c.fly ? flights() : null; if (c.fly && V) V.S = { ...structuredClone(c.fly), who: V.S.who }; draw(); },   // Back changes the place, never a booking
+    view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
+    flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
+  }, { device: "phone", keys: true });
+  BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  whenLate(() => { if (needsMap() || FLYING) draw(); });
+  draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
+  $("#screen").addEventListener("change", (e) => {
+    const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
+    if (a.startsWith("toggle:payway:")) { P.way = ways().find((x) => x.id === a.slice(14))?.id ?? ""; draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("fv:") && el.tagName === "SELECT") { if (FV?.input(f.slice(3), el.value)) draw(); }
+    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, view(), f.slice(3), el.value)) { if (f === "bc:from" && el.value === "me" && !HERE) void findMe(); draw(); }
+  });
+  $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if (f.startsWith("fv:") && el.tagName !== "SELECT") FV?.input(f.slice(3), el.value); else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, view(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } else if (k.key === "Enter" && f === "chat") { e.preventDefault(); act("ch:send"); } });
+  $("#panel").addEventListener("change", (e) => { const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
+}
+main();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
+/** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */
+new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));

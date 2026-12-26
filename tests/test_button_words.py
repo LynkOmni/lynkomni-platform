@@ -19,6 +19,7 @@ NOT_A_COMMAND = {
     "Score": {"fr": {"Note"}, "de": {"Bewertung"}, "es": {"Puntuación"}},
     "Record": {"fr": {"Fiche"}, "de": {"Datensatz"}, "es": {"Ficha"}},
     "Void": {"fr": {"Annulée"}, "de": {"Storniert"}, "es": {"Anulada"}, "it": {"Annullata"}, "pl": {"Anulowana"}, "nl": {"Geannuleerd"}},
+    "Run": {"fr": {"Calcul"}, "de": {"Lauf"}, "es": {"Cálculo"}, "it": {"Calcolo"}, "ja": {"計算"}},
     "Draft": {"fr": {"Brouillon"}, "de": {"Entwurf"}, "es": {"Borrador"}},
 }
 SETS_A_STATE = {"ppl_counter_open", "draft"}   # a switch between two states (a counter, a shop) and a figure's name

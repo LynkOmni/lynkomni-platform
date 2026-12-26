@@ -2295,6 +2295,173 @@
    ],
    "note": "Drafts a check flow from the fixed templates and what the person ticked, with the reason for each step; nothing is kept until the person saves it",
    "offline": "device"
+  },
+  {
+   "id": "school_today",
+   "area": "school",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "9B",
+   "status": "built",
+   "note": "LynkSchool: what needs somebody at school today, a roll call and a waiting bus first, from the school's own records with each fact's source; never a health note, never who eats for free and never what a family owes",
+   "offline": "device"
+  },
+  {
+   "id": "school_comment_draft",
+   "area": "school",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "9B",
+   "status": "built",
+   "note": "LynkSchool: drafts a report comment for the class teacher from the marks and the register; the teacher changes it and keeps it; it never grades and never guesses a reason",
+   "offline": "device"
+  },
+  {
+   "id": "school_cover_draft",
+   "area": "school",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "9B",
+   "status": "built",
+   "note": "LynkSchool: proposes who can take the lessons of a teacher who is away; a head confirms each one",
+   "offline": "device"
+  },
+  {
+   "id": "school_card_explain",
+   "area": "school",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "9B",
+   "status": "built",
+   "note": "LynkSchool: explains a report card simply to a guardian who may see it: the best subject, the one with most room, what moved and how often the learner came; never compared with another learner and never why",
+   "offline": "device"
+  },
+  {
+   "id": "school_revision_plan",
+   "area": "school",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "9B",
+   "status": "built",
+   "note": "LynkSchool: a revision plan from the exam days and the marks so far; the learner moves days as they like and it promises no mark",
+   "offline": "device"
+  },
+  {
+   "id": "booking_find",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Finds what is really free in LynkBooking with the full price; nothing is held",
+   "offline": "never"
+  },
+  {
+   "id": "booking_plan",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Suggests a whole trip from what is free, inside the person's most to pay; nothing is held or booked",
+   "offline": "never"
+  },
+  {
+   "id": "booking_move",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Moves the person's own booking to a free time they picked; only while changing is free",
+   "offline": "never"
+  },
+  {
+   "id": "booking_cancel",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Cancels the person's own booking; what is kept and what comes back is shown with the question",
+   "offline": "never"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

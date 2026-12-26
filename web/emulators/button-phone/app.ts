@@ -25,6 +25,14 @@ import { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
 import type { EsQuote, EsRefusal } from "../../../ts/src/essentiallive.js";
 import { mfPage, mfStart, mfStep } from "../../../ts/src/mapphone.js";
 import type { MfCtx, MfState } from "../../../ts/src/mapphone.js";
+import { gbPage, gbStart, gbStep } from "../../../ts/src/gatephone.js";
+import type { GbCtx, GbState } from "../../../ts/src/gatephone.js";
+import { xqPage, xqStart, xqStep } from "../../../ts/src/exchangephone.js";
+import type { XqCtx, XqState } from "../../../ts/src/exchangephone.js";
+import { LiveRates } from "../../../ts/src/xcratelive.js";
+import { xcTyped, xcUnit } from "../../../ts/src/exchange.js";
+import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
+import { sampleRate } from "../../../ts/src/samplefx.js";
 import type { ChQAction, ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../../../ts/src/channels.js";
 import { ASK_INTENTS, nextCode, runningLate, ticketNumber, waitMinutes } from "../../../ts/src/queue.js";
 import { askAnswer } from "../../../ts/src/queueask.js";
@@ -56,7 +64,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "check" | "provider" | "vote", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "check" | "provider" | "vote" | "gate" | "rates", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -141,6 +149,23 @@ const bbCtx = (): VbCtx => ({ say: (w) => t(w),
 const bbTry = (): string | null => { const s = BB.st, x = BB_SHEETS[s.number]; return s.screen === "number" ? Object.keys(BB_SHEETS)[BB.n % 2]! : s.screen === "pin" ? x?.pin ?? null : s.screen === "code" && x ? x.codes[BB.code % x.codes.length]![0].replace(" ", "") : null; };
 const bbText = (): string => { const [n, x] = Object.entries(BB_SHEETS)[0]!; return `${VB.word} ${n} ${x.pin} ${x.codes[0]![0].replace(" ", "")}`; };
 function bbTook(number: string, way: string): void { BB_SHEETS[number]!.look.voted = true; LOG.emit("BallotCast", { vote_id: newId(), tracking_code: [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join(""), way }, "server"); }
+/** LynkGate by basic phone (GATE UPDATE; core/channels.py gate menu): open my gate, my balance, a visitor's code, pay by plate ("*" types the
+ *  sample plate). The menu only asks; the site's own engine answers. Sample estate, sample account. */
+const GB = { st: gbStart() as GbState, paid: false }, GB_PLATE = "LK 440 C";
+const gCtx = (): GbCtx => ({ place: "Palm Court", names: { open: t("ga_p_open"), balance: t("ga_b_balance"), visitor: t("ga_b_visitor"), plate: t("ga_b_pay_plate"), pay: t("ga_b_pay_phone") }, balance: C.money(1000), opened: S.link !== "none", code: ["40718265", C.clock(new Date().setHours(23, 59, 0, 0))],
+  owed: (p) => (!GB.paid && p.toUpperCase().replace(/\s/g, "") === GB_PLATE.replace(/\s/g, "") ? C.money(300) : null), pinOk: (x) => x === PIN, pinDuress: (x) => x === DURESS_PIN });
+/** LynkExchange by basic phone (EXCHANGE UPDATE; core/channels.py exchange menu): today's rate, tell me, my alerts; never a payment. The real
+ *  rate rules (LiveRates) on LynkOmni's one table of sample rates; "*" is the point in a number. */
+const XQ = { st: xqStart() as XqState, home: "", told: "", rates: new LiveRates(() => Math.floor(Date.now() / 1000)) };
+const xqDec = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2;
+const xqNum = (n: string): string => { const d = n.split(".")[1]?.length ?? 0; try { return new Intl.NumberFormat(C.locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n as unknown as number); } catch { return n; } };
+const xqUnit = (rate: readonly [number, number], cur: string): string => xqNum(xcUnit(rate, xqDec(cur), xqDec(XQ.home)));
+function xqSeed(): void {
+  const c = C.pack().currency, home = SAMPLE_USD_RATES[c] ? c : "USD"; if (home === XQ.home) return; XQ.home = home; XQ.st = xqStart(); XQ.rates = new LiveRates(() => Math.floor(Date.now() / 1000)); const at = Math.floor(Date.now() / 1000);
+  for (const cur of Object.keys(SAMPLE_USD_RATES).sort()) { const m = cur === home ? null : sampleRate(cur, home, xqDec); if (m) XQ.rates.put({ pair: `${cur}-${home}`, rate: m, t: at - (cur === "EUR" ? 7_200 : 600), source: "Sample" }); }
+}
+const xqCtx = (): XqCtx => { xqSeed(); const mine = XQ.rates.alerts.filter((a) => !a.ended); return { names: { rates: t("xc_t_rates"), tell: t("xc_alert_do"), alerts: t("xb_b_alerts"), remove: t("xc_remove") }, home: XQ.home, curs: Object.keys(SAMPLE_USD_RATES).filter((k) => k !== XQ.home).sort().map((k) => [k, k]),
+  rate: (cur) => { const r = XQ.rates.rate(cur, XQ.home); return r ? { n: xqUnit(r.rate as [number, number], cur), time: C.clock(r.t * 1000), old: r.old } : null; }, alerts: mine.map((a) => { const cur = a.pair.split("-")[0]!; return [a.id, cur, xqUnit(a.target as [number, number], cur)]; }), full: mine.length >= (XQ.rates.limit() ?? Infinity), told: XQ.told, number: (x) => xcTyped(x, 4) !== null }; };
 const ACCT_PIN = "4719";                 // the sample account's PIN
 const DURESS_PIN = "8642";               // the sample duress PIN (owner rule 2026-11-24): the same pages, and the cloud raises the alert silently
 const SAMPLE_USER = "ama.shop";          // "*" types it: a basic phone types letters by tapping a key several times
@@ -187,7 +212,7 @@ function channelBody(): string {
     const text = chRender(bpPage(PH.acct, acctCtx()), (k) => t(k));
     return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.acct.screen === "pin" || PH.acct.screen === "app_pin" || PH.acct.screen === "bill_pin" || PH.acct.screen === "new_pin" || PH.acct.screen === "pin_again" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>${acctTry() ? `<p class="bnote">${esc(t("bp_star_hint", { name: acctTry()! }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`;
   }
-  if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial"), t("mp_h_near"), t("kc_check"), t("bp_pay"), t("vb_dial")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
+  if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial"), t("mp_h_near"), t("kc_check"), t("bp_pay"), t("vb_dial"), t("ga_b_dial"), t("xc_t_rates")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
   if (PH.mode === "queue") {
     const text = chRender(chQPage(QQ.st, qCtx()), (k) => t(k));
     const said = PH.heard && PH.reply ? `<p class="bnote">“${esc(PH.heard)}”</p><p class="breply" role="status">${esc(PH.reply)}</p>` : "";
@@ -201,6 +226,8 @@ function channelBody(): string {
   if (PH.mode === "check") return `${head}<pre class="bussd" role="status">${esc(chRender(cyPage(CY.st, cyCtx), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "provider") { const hint = VP.st.screen === "detail" ? VP_TRY[VP.st.service ?? ""] : undefined; return `${head}<pre class="bussd" role="status">${esc(chRender(pvPage(VP.st, vpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${hint ? `<p class="bnote">${esc(t("bp_star_hint", { name: hint }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`; }
   if (PH.mode === "vote") { const hint = bbTry(); return `${head}<pre class="bussd" role="status">${esc(chRender(vbPage(BB.st, bbCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${hint ? `<p class="bnote">${esc(t("bp_star_hint", { name: hint }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`; }
+  if (PH.mode === "gate") return `${head}<pre class="bussd" role="status">${esc(chRender(gbPage(GB.st, gCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(GB.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "rates") return `${head}<pre class="bussd" role="status">${esc(chRender(xqPage(XQ.st, xqCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong><bdi dir="ltr">${esc(PH.input)}</bdi></strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "sms") return `${head}<p class="bt">${esc(t("ch_message_to"))}</p><p class="bsms">${esc(PH.sms)}_</p>${PH.reply ? `<p class="bsms in" role="status">${esc(PH.reply)}</p>` : ""}${PH.sms ? "" : `<p class="bnote">${esc(t("bp_star_hint", { name: bbText() }))}</p>`}${soft(t("ch_send"), t("back"))}`;
   const text = chRender(chPage(PH.st, chCtx()), (k) => t(k));
   const spoken = PH.mode === "voice" ? `<p class="bnote">${icon("ui-mic")} ${esc(t("ch_spoken"))}</p>` : "";
@@ -220,10 +247,10 @@ function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd, #screen .bsms.in") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { PH.mode = (["ussd", "sms", "voice", "acct", "queue", "survey", "map", "check", "provider", "vote"] as const)[i] ?? "ussd"; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); CY.st = cyStart(); VP.st = pvStart(); BB.st = vbStart(); BB.wrong = 0; PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
-    if (n) pickMode(n[1] === "0" ? 9 : Number(n[1]) - 1);               // the tenth line has the key 0
+    const pickMode = (i: number): void => { PH.mode = (["ussd", "sms", "voice", "acct", "queue", "survey", "map", "check", "provider", "vote", "gate", "rates"] as const)[i] ?? "ussd"; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); CY.st = cyStart(); VP.st = pvStart(); BB.st = vbStart(); BB.wrong = 0; GB.st = gbStart(); XQ.st = xqStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    if (n) pickMode(n[1] === "0" ? 9 : Number(n[1]) - 1);               // the tenth line has the key 0; the two below it are reached with the arrows and OK
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
-    else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(9, S.sel + 1);
+    else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(11, S.sel + 1);
     draw(); return;
   }
   if (a === "end" || a === "soft:right") { if (PH.mode === "sms" && PH.sms) PH.sms = PH.sms.slice(0, -1); else { PH.mode = "idle"; S.sel = 0; } draw(); return; }
@@ -286,6 +313,24 @@ function channelAct(a: string): void {
     else if (a === "call" || a === "soft:left") { const [st, ends, action] = vbStep(BB.st, PH.input, bbCtx()); PH.input = ""; BB.st = st; PH.ended = ends; if (action) bbTook(st.number, "basic_phone_menu"); }
     draw(); return;
   }
+  if (PH.mode === "gate") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 20); else if (a === "star" && GB.st.screen === "plate") PH.input = GB_PLATE;
+    else if (a === "call" || a === "soft:left") {
+      const [st, ends, action] = gbStep(GB.st, PH.input, gCtx()); PH.input = ""; GB.st = st; PH.ended = ends;
+      if (action?.pay) GB.paid = true;                                   // a sample answer: the provider's own approval pays it
+      if (action?.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "account", path: "text", at: Date.now() }, "server");
+    }
+    draw(); return;
+  }
+  if (PH.mode === "rates") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 12); else if (a === "star" && XQ.st.screen === "type" && PH.input && !PH.input.includes(".")) PH.input += ".";
+    else if (a === "call" || a === "soft:left") {
+      const [st, ends, action] = xqStep(XQ.st, PH.input, xqCtx()); PH.input = ""; XQ.st = st; PH.ended = ends;
+      if (action?.alert) { const [cur, typed] = action.alert, n4 = xcTyped(typed, 4)!; XQ.told = xqNum(typed.replace(/\.$/, "")); XQ.rates.alert("me", `${cur}-${XQ.home}`, [n4 * 10 ** xqDec(XQ.home), 10_000 * 10 ** xqDec(cur)]); }
+      if (action?.stop) XQ.rates.stopAlert(action.stop, "me");
+    }
+    draw(); return;
+  }
   if (PH.mode === "acct") {
     if (n) PH.input = (PH.input + n[1]).slice(0, 30);
     else if (a === "star" && acctTry()) PH.input = acctTry()!;
@@ -309,8 +354,7 @@ function channelAct(a: string): void {
   }
   if (n) PH.input = (PH.input + n[1]).slice(0, 4);
   else if (a === "call" || a === "soft:left") {
-    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx());   // a voice call: the spoken word back is 0
-    PH.input = "";
+    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx()); PH.input = "";   // a voice call: the spoken word back is 0
     if (action && "sos" in action) sosFromChannel();
     else if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
     PH.st = st; PH.ended = ends;

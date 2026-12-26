@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting Room Screen on LynkDScreen</title>
+<meta name="description" content="Interactive emulator of a clinic's waiting room screen: which number goes to which room, how many wait and about how long, read aloud in up to two languages.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Waiting Room Screen <span class="draft">Draft design</span></h1>
+  <p>Interactive emulator of a clinic's waiting room screen, on any TV with a browser. It shows which number goes to which room, and reads it aloud. The buttons beside it play the staff tablets. Numbers only: never a name, never why somebody comes, never how ill anybody is. Somebody in danger is never called by the screen, because staff go to them. It works with or without internet. Sample people only, not medical advice. Not reviewed by a designer or a clinician yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Waiting room screen" data-width="724">
+    <div class="fit"><div class="wall"><div class="tv"><div class="tvscreen light" id="screen"></div><div class="tvbar"><span class="tvspk" aria-hidden="true"></span><div class="mark" aria-hidden="true">/*@BODYMARK@*/</div><span class="tvspk" aria-hidden="true"></span></div></div>
+      <div class="tvpad" id="pad"></div></div><div class="fake-till" id="till"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

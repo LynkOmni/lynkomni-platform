@@ -85,7 +85,7 @@
   "pt_ok_autopay": "Le paiement automatique est activé.",
   "pt_ok_autopay_stopped": "Le paiement automatique est arrêté.",
   "pt_ok_cert": "Certificat envoyé pour décision.",
-  "pt_ok_disputed": "Contestation envoyée. Les relances s'arrêtent jusqu'à la réponse de l'entreprise.",
+  "pt_ok_disputed": "Contestation envoyée. Les rappels s'arrêtent jusqu'à la réponse de l'entreprise.",
   "pt_ok_downloaded": "{no} est prêt à télécharger.",
   "pt_ok_downloaded_sample": "Le document s'ouvre ici dès que l'enregistrement réel de l'entreprise est envoyé.",
   "pt_ok_plan_asked": "Échéancier demandé. Il ne commence qu'après l'accord de l'entreprise.",

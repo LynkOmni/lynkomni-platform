@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "ad_add": "முகவரியைச் சேர்",
@@ -363,6 +363,7 @@
   "pc_blocked": "தடுக்கப்பட்டவை",
   "pc_blocked_note": "இதன் அரட்டைச் செய்திகள் இனி உங்களை வந்தடையாது. ஏற்கனவே செய்த ஆர்டர்கள் பற்றிய செய்திகள் தொடர்ந்து வரும்.",
   "pc_card_photo": "புகைப்படம்",
+  "pc_card_product": "பொருள்",
   "pc_card_voice_note": "குரல் குறிப்பு",
   "pc_card_vote_invitation": "வாக்களிக்க அழைப்பு",
   "pc_chats": "அரட்டைகள்",

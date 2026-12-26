@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "ad_add": "Engeza ikheli",
@@ -363,6 +363,7 @@
   "pc_blocked": "Avinjiwe",
   "pc_blocked_note": "Imilayezo yalo yengxoxo ngeke isafika kuwe. Imilayezo emayelana nama-oda osuwenzile isazofika.",
   "pc_card_photo": "Isithombe",
+  "pc_card_product": "Umkhiqizo",
   "pc_card_voice_note": "Inothi lezwi",
   "pc_card_vote_invitation": "Isimemo sokuvota",
   "pc_chats": "Izingxoxo",

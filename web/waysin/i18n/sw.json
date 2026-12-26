@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "Shughuli za usalama",
   "wy_add_contact": "Ongeza mtu",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "kupakua data yako",
   "wy_su_act_developer_key_new": "kutengeneza ufunguo mpya wa msanidi",
   "wy_su_act_elsewhere_sign_in": "kuingia kwenye programu nyingine",
+  "wy_su_act_exchange_money": "kubadilisha au kutuma pesa",
   "wy_su_act_large_payment": "kufanya malipo makubwa",
   "wy_su_act_link_outside_sign_in": "kuunganisha kuingia kwa nje",
   "wy_su_act_new_backup_codes": "kutengeneza misimbo mipya ya akiba",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "ee7e8a49ec069ad4a08c096e4108df29f0b5c1856f41d2f14966453cdd862b77",
+ "source_sha256": "e98a98d7b62c98bf08018b2087198301f54cb0f24983c21a9ffc594a10765369",
  "texts": {
   "wy_activity_title": "سیکیورٹی سرگرمی",
   "wy_add_contact": "کسی شخص کو شامل کریں",
@@ -361,6 +361,7 @@
   "wy_su_act_data_download": "اپنا ڈیٹا ڈاؤن لوڈ کرنے",
   "wy_su_act_developer_key_new": "نئی ڈویلپر کی بنانے",
   "wy_su_act_elsewhere_sign_in": "کسی دوسری ایپ میں سائن ان کرنے",
+  "wy_su_act_exchange_money": "رقم تبدیل کرنا یا بھیجنا",
   "wy_su_act_large_payment": "بڑی ادائیگی کرنے",
   "wy_su_act_link_outside_sign_in": "بیرونی سائن ان جوڑنے",
   "wy_su_act_new_backup_codes": "نئے بیک اپ کوڈ بنانے",

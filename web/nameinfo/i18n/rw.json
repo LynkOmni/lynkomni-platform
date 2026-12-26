@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
  "texts": {
   "nma_academy": "Kora kandi wige amasomo, afite amasomo arambuye n'impamyabumenyi.",
   "nma_acc": "Gumana ibitabo, amafaranga wakoresheje na raporo bifite gahunda.",
@@ -64,7 +64,7 @@
   "nma_status": "Reba niba buri serivisi ikora neza.",
   "nma_stock": "Menya ibyo ufite, ibigurwa n'ibyo ugomba kongera gutumiza.",
   "nma_suite": "Serivisi zose z'ingenzi muri gahunda imwe ku giciro kimwe.",
-  "nma_support": "Bona ubufasha ku itsinda ry'ubufasha rya LynkOmni.",
+  "nma_support": "Habwa ubufasha na LynkOmni, cyangwa ushyireho ibiro by'ubufasha ku bakiriya bawe.",
   "nma_survey": "Baza ibibazo kandi ukusanye ibisubizo by'ukuri, kuri interineti cyangwa utayifite.",
   "nma_trace": "Kurikirana buri komande, ibyoherejwe n'ubusabe intambwe ku yindi.",
   "nma_vcard": "Amakarita yo gukoresha, atangwa n'umufatanyabikorwa ufite uruhushya.",

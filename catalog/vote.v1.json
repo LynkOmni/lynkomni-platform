@@ -328,7 +328,7 @@
  },
  "voter": {
   "agreed": "The voter's side in full (VOTE UPDATE 68.14, build section 7; compared with the leader under blueprint 112).",
-  "rule": "A voter opens a private link, chooses, reviews and casts, with no account needed. The choice is locked on their own device before anything leaves it. They keep a receipt that never shows the choice, and check on another device that the first one was honest. Nothing on a voter's page, a receipt, a list or a message says how a person voted, that a ballot was replaced, or that one was set aside. No advert, no suggestion and no advice on what to choose is ever on a voting screen.",
+  "rule": "A voter opens a private link, chooses, reviews and casts, with no account needed. The choice is locked on their own device before anything leaves it. They keep a receipt that never shows the choice, and check on another device that the first one was honest. Nothing on a voter's page, a receipt, a list or a message says how a person voted, that a ballot was replaced, or that one was set aside. No ad, no suggestion and no advice on what to choose is ever on a voting screen.",
   "address": {
    "host": "vote.lynkomni.com",
    "ballot": "/ballot",

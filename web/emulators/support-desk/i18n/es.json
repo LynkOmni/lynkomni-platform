@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3f93d2e85becd44f4dd1506acefa4726fa1115abcb08fa24ca236b6a9a66559f",
+ "source_sha256": "971b0db05a574f13bbf5d892d42d744b21664e09ec7cd4a75883051a512586d2",
  "texts": {
   "adk_asks": "El anunciante pide otra revisión",
   "adk_back": "Mostrarlo de nuevo",
@@ -67,6 +67,10 @@
   "sud_first": "Primera respuesta",
   "sud_first_person": "Resueltos por la primera persona",
   "sud_first_team": "Resueltos por el primer equipo",
+  "sud_fr": "Problemas nuevos o cambiados",
+  "sud_fr_give": "Dárselo al equipo",
+  "sud_fr_rule": "Una buena respuesta de práctica y recibe estos tickets.",
+  "sud_fr_write": "escriba un ticket de ejemplo",
   "sud_goal": "Objetivo: {n}",
   "sud_good": "Bien",
   "sud_h_back": "De vuelta en la fila",
@@ -297,10 +301,6 @@
   "sup_st_part": "Una parte no funciona",
   "sup_st_question": "Solo una pregunta",
   "sup_st_trouble": "Funciona con problemas",
-  "title": "Soporte",
-  "sud_fr": "Problemas nuevos o cambiados",
-  "sud_fr_give": "Dárselo al equipo",
-  "sud_fr_rule": "Una buena respuesta de práctica y recibe estos tickets.",
-  "sud_fr_write": "escriba un ticket de ejemplo"
+  "title": "Soporte"
  }
 }

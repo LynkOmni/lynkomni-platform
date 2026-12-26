@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "Активные сеансы",
   "ad_add": "Добавить адрес",
@@ -363,6 +363,7 @@
   "pc_blocked": "Заблокированные",
   "pc_blocked_note": "Её сообщения в чате больше до вас не доходят. Сообщения об уже сделанных заказах продолжат приходить.",
   "pc_card_photo": "Фото",
+  "pc_card_product": "Товар",
   "pc_card_voice_note": "Голосовое",
   "pc_card_vote_invitation": "Приглашение на голосование",
   "pc_chats": "Чаты",

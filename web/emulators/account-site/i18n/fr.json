@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "Sessions actives",
   "ad_add": "Ajouter une adresse",
@@ -363,6 +363,7 @@
   "pc_blocked": "Bloquées",
   "pc_blocked_note": "Ses messages de discussion ne vous parviennent plus. Les messages sur les commandes déjà passées continuent d'arriver.",
   "pc_card_photo": "Photo",
+  "pc_card_product": "Produit",
   "pc_card_voice_note": "Message vocal",
   "pc_card_vote_invitation": "Invitation à voter",
   "pc_chats": "Discussions",

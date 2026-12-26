@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
+ "source_sha256": "2f7af9e8ab82f87265c5e7a620551bd7da0344b4df99c671547bcb339ada0e91",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "ad_add": "ঠিকানা যোগ করুন",
@@ -363,6 +363,7 @@
   "pc_blocked": "ব্লক করা",
   "pc_blocked_note": "এর চ্যাট মেসেজ আর আপনার কাছে পৌঁছাবে না। আগে করা অর্ডার সংক্রান্ত মেসেজ তবুও আসবে।",
   "pc_card_photo": "ছবি",
+  "pc_card_product": "পণ্য",
   "pc_card_voice_note": "ভয়েস নোট",
   "pc_card_vote_invitation": "ভোট দেওয়ার আমন্ত্রণ",
   "pc_chats": "চ্যাট",

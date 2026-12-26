@@ -46,6 +46,11 @@
 .primary.small { min-block-size: var(--touch-target); padding: 0 12px; margin-block-start: 6px; font-size: var(--text-12); }
 .nbanner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); }
 .nbanner.p-critical { border-color: var(--status-danger-border); background: var(--status-danger-bg); color: var(--status-danger-text); }
+.nbanner.live { flex-wrap: wrap; border: 1px solid var(--border-strong); border-inline-start: 5px solid var(--status-warning-text); background: var(--bg-surface); color: var(--text-primary); }
+.nbanner.live.p-critical { border-inline-start-color: var(--status-danger-text); }
+.nalert { flex: none; max-inline-size: 100%; padding: 2px 9px; border-radius: var(--radius-pill); background: var(--status-warning-text); color: var(--status-warning-bg); font-size: var(--text-12); font-weight: 700; }
+.nmeta .nalert { margin-block-start: 4px; }
+.nalert.p-critical { background: var(--status-danger-text); color: var(--status-danger-bg); }
 .nbanner .nt { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
 .banners { position: absolute; inset-block-start: 64px; inset-inline: 12px; display: grid; gap: 8px; z-index: 30; max-inline-size: 560px; margin-inline: auto; }
 .mail { border: 1px solid var(--border-subtle); border-radius: var(--radius-control); padding: 16px; background: var(--bg-surface); }

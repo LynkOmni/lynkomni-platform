@@ -62,7 +62,7 @@
       "max": 100,
       "separate_from_display_name": true,
       "business_gives": "registered_name",
-      "rule": "Asked once as on the ID document (a business gives its registered name), kept only in the PII vault, never in an event, search, public page, list, export to others, API, webhook or advert, and read only through the gate for a use in legal_name_uses (REAL NAME UPDATE, blueprint 103).",
+      "rule": "Asked once as on the ID document (a business gives its registered name), kept only in the PII vault, never in an event, search, public page, list, export to others, API, webhook or ad, and read only through the gate for a use in legal_name_uses (REAL NAME UPDATE, blueprint 103).",
       "change": {
         "typo_fix_days": 7,
         "otherwise": "the licensed partner's ID check or the company registry check; never support or LynkAssist"
@@ -110,16 +110,7 @@
     "was_called_days": 14,
     "old_names_kept_days": 365
   },
-  "name_help": {
-  "rule": "Someone whose phone has no apps changes a name with help at a shop or agent point (REAL NAME UPDATE 103.9, build section 9). Their own phone gives a one-time code; the staff member types the code and the new name as on the ID document; nothing changes before the person says yes on their own phone with their PIN, and a legal name still changes only on the licensed partner's ID check. The staff member sees what others see and the new name they typed, never the legal name on file, and never helps themselves. Nothing is queued offline and no name is in an event or the log.",
-  "where": ["shop", "agent_point"],
-  "kinds": ["shown", "legal"],
-  "code_minutes": 15,
-  "answer_minutes": 15,
-  "wrong_codes": 5,
-  "wait_minutes": 10
- },
- "legal_name_uses": [
+  "legal_name_uses": [
     {
       "id": "phone_owner_check",
       "receiver": "mobile_network",
@@ -262,7 +253,11 @@
     "confirm": true,
     "paste_allowed": true,
     "autofill_allowed": true,
-    "change_address": {"well_known": "/.well-known/change-password", "opens": "https://account.lynkomni.com/security", "why": "Password managers open this standard address when a person wants to change a password."},
+    "change_address": {
+      "well_known": "/.well-known/change-password",
+      "opens": "https://account.lynkomni.com/security",
+      "why": "Password managers open this standard address when a person wants to change a password."
+    },
     "show_button": true,
     "refused": [
       "too_short",
@@ -389,10 +384,11 @@
       "account_merge",
       "assist_sensitive_action",
       "card_details",
-      "card_rules_loosen",
       "storefront_delete",
       "elsewhere_sign_in",
-      "work_apps"
+      "work_apps",
+      "card_rules_loosen",
+      "exchange_money"
     ]
   },
   "offline_sign_in": {
@@ -1086,5 +1082,20 @@
     "partner": "outside_sign_in",
     "who_pays": "none",
     "providers_note": "name is the provider's own name, shown as written in every language (names are never translated)."
+  },
+  "name_help": {
+    "rule": "Someone whose phone has no apps changes a name with help at a shop or agent point (REAL NAME UPDATE 103.9, build section 9). Their own phone gives a one-time code; the staff member types the code and the new name as on the ID document; nothing changes before the person says yes on their own phone with their PIN, and a legal name still changes only on the licensed partner's ID check. The staff member sees what others see and the new name they typed, never the legal name on file, and never helps themselves. Nothing is queued offline and no name is in an event or the log.",
+    "where": [
+      "shop",
+      "agent_point"
+    ],
+    "kinds": [
+      "shown",
+      "legal"
+    ],
+    "code_minutes": 15,
+    "answer_minutes": 15,
+    "wrong_codes": 5,
+    "wait_minutes": 10
   }
 }

@@ -112,6 +112,7 @@ function moHeadings(box: HTMLElement, items: HTMLElement[], lang: string): strin
   return letters;
 }
 function moLong(box: HTMLElement, items: HTMLElement[], lang: string, say: Say): void {
+  if (box.tagName === "SELECT") return;   // a drop-down has its own Find inside its list (ts/src/chooser.ts); a second one beside it would also uncover the select
   const id = box.dataset["menu"] ?? "";
   const doc = box.ownerDocument;
   const outer = box.parentElement;
