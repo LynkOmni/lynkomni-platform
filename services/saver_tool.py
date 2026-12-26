@@ -94,6 +94,24 @@ class SaverTool:
         if x["rule"]: s._emit(m, "SaverGiven", {"sale": sale, "rule": x["rule"]["id"], "area": area, "count": q["count"], "saved": x["saved"], "share": x["cut"], "taken_by": "bill" if cash else "partner"}, now)
         return x
 
+    # ---- what one customer has in a month (contracts, units, permits, sites): each is billed on its own day at the price of the whole set
+    def of_month(s, m, area, things, which, day):
+        """The price of one of a customer's things under the seller's rule, counted with all it has now: {price, off, count, percent, share, rate,
+        rule}, or None when nothing is taken off. The shares of all the things add up to the share of the set, under its one ceiling."""
+        q = s.quote(m, area, things, day)
+        if not q or not q["rule"]: return None
+        i = next(k for k, x in enumerate(things) if x["id"] == which); before, upto = sum(q["lines"][:i]), sum(q["lines"][: i + 1])
+        return {"price": q["lines"][i], "off": things[i]["price"] - q["lines"][i], "count": q["count"], "percent": q["percent"], "rate": q["rate"], "rule": q["rule"],
+                "share": q["cut"] * upto // q["pay"] - q["cut"] * before // q["pay"] if q["pay"] else 0}
+
+    def paid_of_month(s, m, ref, area, x, day, cash, now=None):
+        """That one thing was really paid: only now does it count for the seller's figures and LynkOmni's share, once."""
+        mine = s.sales.setdefault(m, {})
+        if ref in mine: return
+        r = s.rules.get(m, {}).get(x["rule"]) or {"id": x["rule"]}
+        mine[ref] = y = {"id": ref, "day": day, "area": area, "tier": s.tier(m, area), "rule": copy.deepcopy(r), "lines": [], "pay": x["price"], "saved": x["off"], "cut": x["share"], "rate": x["rate"], "cash": bool(cash), "alone": True}
+        s._share(m, y, y["cut"], day, now); s._emit(m, "SaverGiven", {"sale": ref, "rule": x["rule"], "area": area, "count": x["count"], "saved": x["off"], "share": x["share"], "taken_by": "bill" if cash else "partner"}, now)
+
     def price_of(s, m, sale, kept):
         """What the things that are kept cost by the rule of that day; nothing changes."""
         x = s.sales[m][sale]

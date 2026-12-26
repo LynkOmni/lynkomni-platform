@@ -4,7 +4,7 @@
  *  the same actions, labelled Sample. The provider's answer on a payment or a refund is a sandbox button, labelled Sample. Words
  *  live in web/office (prefixes iv_ and of_). Pages return HTML; the host binds data-act (of:iv:...) and data-in (of:iv:...). */
 import { LiveInvoices, INV_DECIMALS, IV_SOURCES } from "./invlive.js";
-import type { Invoice, IvCustomer, IvRes, IvWay, Rate } from "./invlive.js";
+import type { Invoice, IvCustomer, IvRes, IvWay, Rate, Subscription } from "./invlive.js";
 import type { LiveBooks } from "./acclive.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { INVOICES } from "./invoices.generated.js";
@@ -225,10 +225,12 @@ export class InvView {
   }
 
   // ---- Recurring and use -----------------------------------------------------------------------------------------------------------
+  /** What the subscription costs now beside the client's others, when the seller's own LynkSaver rule is on. */
+  private saverOf(s: Subscription, cur: string): string { const p = s.state === "active" ? this.L.subPrice(s) : null; return p && p.net < s.price ? `<span class="note" data-names="off">LynkSaver ${ivEsc(String(p.count))}: <span class="of-nowrap">${ivEsc(ivMoney(p.net, cur))}</span></span>` : ""; }
   private recurringPage(): string {
     if (!this.L.customers.length) return `${this.top("inv_recurring")}${this.empty()}`;
     const cs = this.custOpts();
-    const subs = `<h2>${ivEsc(this.t("iv_subs"))}</h2><p class="note">${ivEsc(this.t("iv_subs_rule"))}</p>${this.L.subs.length ? this.table(["of_customer", "of_item", "of_price", "iv_col_next", "of_col_state"], this.L.subs.map((s) => { const cur = this.cust(s.customer)!.currency; return [ivEsc(this.cust(s.customer)!.name), ivEsc(s.text), `<span class="of-nowrap">${ivEsc(ivMoney(s.price, cur))}</span>`, ivEsc(s.next),
+    const subs = `<h2>${ivEsc(this.t("iv_subs"))}</h2><p class="note">${ivEsc(this.t("iv_subs_rule"))}</p>${this.L.subs.length ? this.table(["of_customer", "of_item", "of_price", "iv_col_next", "of_col_state"], this.L.subs.map((s) => { const cur = this.cust(s.customer)!.currency; return [ivEsc(this.cust(s.customer)!.name), ivEsc(s.text), `<span class="of-nowrap">${ivEsc(ivMoney(s.price, cur))}</span>${this.saverOf(s, cur)}`, ivEsc(s.next),
       `${ivEsc(this.t(`iv_sub_${s.state}`))}<div class="acl-acts">${s.state === "active" ? `<button class="link" data-act="of:iv:pause:${s.id}:on">${ivEsc(this.t("iv_pause"))}</button><button class="link" data-act="of:iv:change:${s.id}">${ivEsc(this.t("iv_change_price"))}</button>` : s.state === "paused" ? `<button class="link" data-act="of:iv:pause:${s.id}:off">${ivEsc(this.t("iv_resume"))}</button>` : ""}</div>`]; })) : ""}
       <section class="of-form" aria-label="${ivEsc(this.t("iv_subs"))}">${this.select("ivSubC", "sub_customer", "of_customer", cs)}${this.field("ivSubT", "sub_text", "of_item", "iv_hint_sub")}${this.field("ivSubP", "sub_price", "of_price", "iv_hint_amount", "decimal")}
       ${this.field("ivSubTax", "sub_tax", "iv_f_tax", "iv_hint_tax", "decimal")}${this.field("ivSubStart", "sub_start", "iv_f_first", "of_hint_date", "numeric")}

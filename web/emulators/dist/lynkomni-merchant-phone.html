@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-sCvrAaiONDhkJdT4KIJiCQktZCMbL2MChm6VYN2owUw=' 'sha256-3brjwTtPrCb/VUAXn5vXefvEg/7ZZiuZ9M9uJcZ6oI4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5CLXOZQJqPnvvTdJV6XmBmaj41LCCyttILc+iwmRZxc=' 'sha256-lR1dWsGllGC/V9qwp67+6xB82pVRM0se2X+I7vJf1MM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -25549,10 +25549,11 @@ function sxt() {
     if (SX_MADE?.currency === cur)
         return SX_MADE;
     const g = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
-    SX_MADE = new (late("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "lynkinv.contracts"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+    SX_MADE = new (late("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+    OV.inv.L.saver = (day, things) => { const q = SX_MADE.E.quote(day, "", things); return q.rule ? q : null; }; // the same rules price a client's subscriptions in LynkInv
     return SX_MADE;
 }
-const sxLook = () => ({ t: (k, v) => t(k, v), money, locale: locale(), today: "2026-11-25", may: S.role === "owner" || S.role === "manager", label: (f) => forFamily(f) ?? f, esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary inline", ghost: "ghost inline" });
+const sxLook = () => ({ t: (k, v) => t(k, v), money, locale: locale(), today: "2026-11-25", may: S.role === "owner" || S.role === "manager", label: (f) => forFamily(f) ?? nameById(f) ?? f, esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary inline", ghost: "ghost inline" });
 function saverToolPhone() { if (!lateReady()) {
     whenLate(() => draw());
     return skeletonHtml("list", t("loading"));
@@ -28713,6 +28714,7 @@ class PlansPage {
 }
 
 // ---- ts/src/savertool.generated.js
+const SAVER_MARKET_GOODS = { "alcohol": "alcohol", "pharmacy": "medicines", "books_and_stationery": "books", "ebooks_and_guides": "books", "baby_and_kids": "infant_formula" };
 const SAVER_AREAS = { "lynkacademy.courses": { "group": "goods", "when": "month", "steps": [[2, 1000], [3, 1500]] }, "lynkbooking.visit": { "group": "goods", "when": "visit", "steps": [[2, 500], [3, 1000]] }, "lynkcctv.sites": { "group": "regular", "when": "month", "steps": [[3, 500], [10, 1000]] }, "lynkcheckout.basket": { "group": "goods", "when": "sale", "steps": [[3, 500], [5, 1000]] }, "lynkgate.permits": { "group": "regular", "when": "month", "steps": [[5, 500], [20, 1000]] }, "lynkguard.sites": { "group": "regular", "when": "month", "steps": [[3, 500], [10, 1000]] }, "lynkinv.contracts": { "group": "regular", "when": "month", "steps": [[2, 500], [3, 1000]] }, "lynkmotion_air.flights": { "group": "goods", "when": "month", "steps": [[3, 500], [10, 1000]] }, "lynkmotion_land.trips": { "group": "goods", "when": "month", "steps": [[10, 500], [20, 1000]] }, "lynkmotion_land.vehicles": { "group": "goods", "when": "month", "steps": [[3, 500], [10, 1000]] }, "lynkmotion_sea.trips": { "group": "goods", "when": "month", "steps": [[3, 500], [10, 1000]] }, "lynkpos.sale": { "group": "goods", "when": "sale", "steps": [[3, 500], [5, 1000]] }, "lynkproperty.units": { "group": "regular", "when": "month", "steps": [[2, 500], [3, 800]] }, "lynkschool.children": { "group": "regular", "when": "month", "steps": [[2, 500], [3, 1000]] }, "lynksentry.sites": { "group": "regular", "when": "month", "steps": [[3, 500], [10, 1000]] }, "lynkstock.orders": { "group": "goods", "when": "sale", "steps": [[3, 500]] }, "lynktrace.parcels": { "group": "goods", "when": "day", "steps": [[5, 500], [20, 1000]] }, "market.basket": { "group": "goods", "when": "sale", "steps": [[3, 500], [5, 1000]] } };
 const SAVER_NEVER_GOODS = ["alcohol", "betting", "books", "credit", "fuel", "infant_formula", "medicines", "official_fees", "tobacco", "top_ups"];
 const SAVER_LAW = {};
@@ -56804,6 +56806,7 @@ class LiveInvoices {
     credit = new Map();
     books = null;
     contracts = null;
+    saver = null;
     constructor(people, today) {
         this.people = people;
         this.today = today;
@@ -57223,14 +57226,19 @@ class LiveInvoices {
         this.subs.push(s);
         return { ok: true, id: s.id };
     }
+    subPrice(s, day = this.today()) {
+        const all = this.subs.filter((x) => x.customer === s.customer && x.start <= day && (x.id === s.id || (x.state === "active" && (!x.ends || day < x.ends)))), q = this.saver?.(day, all.map((x) => ({ id: x.id, price: x.price }))) ?? null;
+        return q && q.saved > 0 ? { net: q.lines[all.indexOf(s)], count: q.count, percent: q.percent } : { net: s.price, count: 0, percent: 0 };
+    }
     runSubscriptions(by, day = this.today(), rate) {
         const out = [];
         for (const s of this.subs.filter((x) => x.state === "active")) {
             while (s.next <= day && (!s.ends || s.next < s.ends)) {
-                const c = this.customer(s.customer), r = this.draft({ customer: c.id, lines: [{ text: `${s.text} ${s.next}`, qty: 1000, unit: s.price, tax_bp: s.tax_bp }], source: "subscription", ref: `${s.id}@${s.next}`, ...(rate ? { rate } : {}) }, by);
+                const c = this.customer(s.customer), p = this.subPrice(s, s.next), r = this.draft({ customer: c.id, lines: [{ text: `${s.text} ${s.next}${p.net < s.price ? ` · LynkSaver ${p.count} (${p.percent}%)` : ""}`, qty: 1000, unit: p.net, tax_bp: s.tax_bp }], source: "subscription", ref: `${s.id}@${s.next}`, ...(rate ? { rate } : {}) }, by);
                 if (!r.ok)
                     break;
                 const iss = this.issue(r.id, by);
+                s.net = p.net;
                 s.billed.push(s.next);
                 out.push(iss.id ?? "");
                 s.next = ivNextMonth(s.next);
@@ -57243,8 +57251,10 @@ class LiveInvoices {
         if (!s || s.state !== "active" || !s.billed.length || !ivWhole(price) || price <= 0 || price === s.price)
             return { ok: false, why: "iv_why_state" };
         const from = s.billed[s.billed.length - 1], period = dayNumber(s.next) - dayNumber(from), left = dayNumber(s.next) - dayNumber(this.today());
-        const diff = prorate(s.price, price, period, left), was = s.price;
+        const was = s.net ?? s.price;
         s.price = price;
+        s.net = this.subPrice(s, from).net;
+        const diff = prorate(was, s.net, period, left);
         if (diff === 0)
             return { ok: true, id: "" };
         if (diff > 0) {
@@ -57252,7 +57262,6 @@ class LiveInvoices {
             return r.ok ? this.issue(r.id, by) : r;
         }
         const last = this.invoices.find((i) => i.kind === "invoice" && i.ref === `${s.id}@${from}`), back = -diff + Math.round((-diff * s.tax_bp) / 10000);
-        void was;
         return this.creditNote(last.no, Math.min(back, this.open(last)), `${s.text}: ${left}/${period}`, by);
     }
     pause(id, on) {
@@ -57595,13 +57604,14 @@ class InvView {
             ...st.rows.map((r) => [ivEsc(r.day), ivEsc(this.t(`iv_st_${r.what}`)), ivEsc(r.ref), `<span class="of-nowrap">${ivEsc(ivMoney(r.amount, cur))}</span>`, `<span class="of-nowrap">${ivEsc(ivMoney(r.balance, cur))}</span>`])])}${this.out("inv_statement")}`;
         return `${this.top("inv_credit")}${queue}${statement}`;
     }
+    saverOf(s, cur) { const p = s.state === "active" ? this.L.subPrice(s) : null; return p && p.net < s.price ? `<span class="note" data-names="off">LynkSaver ${ivEsc(String(p.count))}: <span class="of-nowrap">${ivEsc(ivMoney(p.net, cur))}</span></span>` : ""; }
     recurringPage() {
         if (!this.L.customers.length)
             return `${this.top("inv_recurring")}${this.empty()}`;
         const cs = this.custOpts();
         const subs = `<h2>${ivEsc(this.t("iv_subs"))}</h2><p class="note">${ivEsc(this.t("iv_subs_rule"))}</p>${this.L.subs.length ? this.table(["of_customer", "of_item", "of_price", "iv_col_next", "of_col_state"], this.L.subs.map((s) => {
             const cur = this.cust(s.customer).currency;
-            return [ivEsc(this.cust(s.customer).name), ivEsc(s.text), `<span class="of-nowrap">${ivEsc(ivMoney(s.price, cur))}</span>`, ivEsc(s.next),
+            return [ivEsc(this.cust(s.customer).name), ivEsc(s.text), `<span class="of-nowrap">${ivEsc(ivMoney(s.price, cur))}</span>${this.saverOf(s, cur)}`, ivEsc(s.next),
                 `${ivEsc(this.t(`iv_sub_${s.state}`))}<div class="acl-acts">${s.state === "active" ? `<button class="link" data-act="of:iv:pause:${s.id}:on">${ivEsc(this.t("iv_pause"))}</button><button class="link" data-act="of:iv:change:${s.id}">${ivEsc(this.t("iv_change_price"))}</button>` : s.state === "paused" ? `<button class="link" data-act="of:iv:pause:${s.id}:off">${ivEsc(this.t("iv_resume"))}</button>` : ""}</div>`];
         })) : ""}
       <section class="of-form" aria-label="${ivEsc(this.t("iv_subs"))}">${this.select("ivSubC", "sub_customer", "of_customer", cs)}${this.field("ivSubT", "sub_text", "of_item", "iv_hint_sub")}${this.field("ivSubP", "sub_price", "of_price", "iv_hint_amount", "decimal")}
@@ -113753,9 +113763,9 @@ function mkDeliveryChoices(shop, goods, metres = null, area = null, offers = [],
 }
 function mkTotals(lines, way, choice = null) {
     const w = MARKET.ways[way];
-    if (!w || !lines.length || (choice !== null) !== w.fee || lines.some((x) => !mkWhole(x.price) || !mkWhole(x.qty_milli) || !x.qty_milli))
+    if (!w || !lines.length || (choice !== null) !== w.fee || lines.some((x) => !mkWhole(x.price) || !mkWhole(x.qty_milli) || !x.qty_milli || !mkWhole(x.off ?? 0) || mkLineValue(x) < 0))
         return null;
-    const goods = lines.reduce((s, x) => s + mkHalfUp(BigInt(x.price) * BigInt(x.qty_milli), 1000n), 0), delivery = choice?.buyer_pays ?? 0;
+    const goods = lines.reduce((s, x) => s + mkLineValue(x), 0), delivery = choice?.buyer_pays ?? 0;
     return { goods, delivery, total: goods + delivery, cash: w.cash };
 }
 function mkAlertDue(a, x, now) {
@@ -113784,7 +113794,7 @@ function mkMayMove(step, to, who) {
 const mkOwedBack = (paid, step) => (!STEPS[step].to.length && step !== "received" ? paid : 0);
 const mkShownState = (step) => STEPS[step].state;
 const CONTACT = /[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|(?:\p{Nd}[\s().-]*){7,}/u, MK_HOUR = 3600;
-const mkLineValue = (l) => mkHalfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n);
+const mkLineValue = (l) => mkHalfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n) - (l.off ?? 0);
 function mkProblemKinds(step, since, now) {
     if (step === "received" && now >= since + MARKET.problems.days * MK_DAY)
         return [];
@@ -113998,7 +114008,7 @@ class MarketDesk {
     }
     order(o) {
         const { t, esc } = o, x = this.d.orders.find((y) => y.id === this.open), next = mkShopNext(x.step, x.way), [good, bad] = next, reasons = bad === "refused" ? MARKET.orders.refuse_reasons : MARKET.orders.fail_reasons;
-        const rows = x.lines.map((l) => `<li class="kv"><span>${esc(`${l.name} × ${o.num(l.qty)}`)}</span><strong>${esc(o.money(l.price * l.qty, x.currency))}</strong></li>`).join("");
+        const rows = x.lines.map((l) => `<li class="kv"><span>${esc(`${l.name} × ${o.num(l.qty)}`)}</span><strong>${esc(o.money(l.price * l.qty - (l.off ?? 0), x.currency))}</strong></li>`).join("");
         const code = good === "hand_over" ? `<div class="card">${codeFieldHtml({ t, lang: o.lang }, { id: "msCode", label: t("mkd_code"), value: this.code, act: "ms:code" })}<p>${esc(t("mkd_code_note"))}</p>${this.tried && this.code.length < MARKET.orders.code.digits ? noticeHtml(t, { level: "error", text: t("mkd_code_short", { n: o.num(MARKET.orders.code.digits) }), field: "msCode", how: t("fd_type_again") }) : this.codeSaid(o)}</div>` : "";
         const does = !next.length ? "" : this.asking ? this.why(o, reasons, `do:${bad}`, MS_DO[bad]) : `${code}<div class="ms-acts">${this.btn(o, `do:${good}`, MS_DO[good], true)}${this.btn(o, "ask", MS_DO[bad])}</div>`;
         const refund = x.refund === "due" ? `<div class="card">${this.btn(o, `refund:${x.id}`, "mkd_give", true, { amount: o.money(x.total, x.currency) })}</div>` : x.refund === "asked" ? noticeHtml(t, { level: "info", text: t("mkd_give_sent", { amount: o.money(x.total, x.currency) }) }) : x.refund === "returned" ? noticeHtml(t, { level: "success", text: t("trk_refunded") }) : "";

@@ -129,6 +129,7 @@ class Invoicing:
         if payment_ref and any(p.get("ref") == payment_ref for p in v["payments"]): return {"state": v["state"], "duplicate": True}   # a retry never counts twice
         v["payments"] = v["payments"] + [{"method": method, "amount_minor": amount_minor, "ref": payment_ref}]; v["paid_minor"] += amount_minor
         v["state"] = "paid" if s.outstanding(iid) == 0 else "partially_paid"
+        if v["state"] == "paid": s._saver_paid(m, iid)
         s.p.c.store.append(m, "server", "invoice.payment", {"invoice": iid, "amount_minor": amount_minor, "method": method, "state": v["state"]})
         s._journal(m, [[s._money_in(method), amount_minor, 0], ["1100", 0, amount_minor]], "staff")
         return {"state": v["state"], "outstanding_minor": s.outstanding(iid)}
@@ -271,6 +272,7 @@ class Invoicing:
         amt = min(s.credit_balance(m, customer), s.outstanding(iid))
         if amt <= 0: return 0
         v = s.inv[iid]; v["paid_minor"] += amt; v["state"] = "paid" if s.outstanding(iid) == 0 else "partially_paid"
+        if v["state"] == "paid": s._saver_paid(m, iid)
         s._journal(m, [["2510", amt, 0], ["1100", 0, amt]], "staff"); s._credit(m, customer, -amt, "applied", iid)
         return amt
     def instalment_plan(s, m, iid, count, start, every="month"):
@@ -280,10 +282,10 @@ class Invoicing:
         s.inv[iid]["instalments"] = parts
         s.p.c.store.append(m, "server", "instalment_plan.agreed", {"invoice": iid, "count": count, "first_on": start, "every": every})
         return parts
-    def subscribe(s, m, customer, price_minor, period_days=30):
+    def subscribe(s, m, customer, price_minor, period_days=30, text="", start=None):
         if not s.ent(m).get("subscriptions"): raise PermissionError("subscriptions need LynkInv Pro")
         sid = s.p.ids.assign("SUB", uuid.uuid4().hex)
-        s.subs.put(sid, {"merchant": m, "customer": customer, "price": price_minor, "period_days": period_days, "state": "active"})
+        s.subs.put(sid, {"merchant": m, "customer": customer, "price": price_minor, "period_days": period_days, "state": "active", "text": text, "start": s.now() if start is None else start, "next_at": s.now() if start is None else start, "billed": [], "n": len(s.subs.items())})
         s.p.c.store.append(m, "server", "subscription.changed", {"subscription": sid, "change": "start"}); return sid
     def change_subscription(s, m, sid, change, new_price=None, days_left=0):
         """Upgrade or downgrade for the whole days left (charged or credited); pause, resume, cancel."""
@@ -296,6 +298,23 @@ class Invoicing:
         else: raise ValueError(f"cannot {change} a {sub['state']} subscription")
         s.p.c.store.append(m, "server", "subscription.changed", {"subscription": sid, "change": change, "amount_minor": amount})
         return {"state": sub["state"], "amount": amount}
+    def run_subscriptions(s, m):
+        """Bills every active subscription whose period has started, once per period. With the seller's own LynkSaver rule each one costs what it
+        costs beside all the client has now; one that ended or paused is not counted, so the next period is dearer again (SAVER everywhere)."""
+        out, S, now = [], s.p.saver_tool, s.now()
+        every = lambda: sorted(((k, v) for k, v in s.subs.items() if v["merchant"] == m and v["state"] == "active"), key=lambda x: x[1]["n"])          # always the same order, so the parts of the share add up
+        for sid, sub in every():
+            while sub["next_at"] <= now:
+                mine = [{"id": k, "price": v["price"]} for k, v in every() if v["customer"] == sub["customer"] and v["start"] <= sub["next_at"]]
+                x = S.of_month(m, "lynkinv.contracts", mine, sid, S.day(m, sub["next_at"]))
+                r = s.issue(m, sub["customer"], [{"name": sub["text"], "qty_milli": 1000, "unit_minor": sub["price"], **({"discount_minor": x["off"], "saver": {k: x[k] for k in ("count", "percent")}} if x else {})}])
+                if x: s.inv[r["id"]]["saver"] = x
+                sub["billed"] = sub["billed"] + [r["id"]]; sub["next_at"] += sub["period_days"] * 86400; out.append(r["id"])
+        return out
+    def _saver_paid(s, m, iid):
+        """LynkOmni's share counts when the invoice is really paid: all in cash joins the seller's bill, else the payment partner takes it."""
+        v = s.inv[iid]
+        if v.get("saver"): S = s.p.saver_tool; S.paid_of_month(m, iid, "lynkinv.contracts", v["saver"], S.day(m, s.now()), all(p["method"] == "cash" for p in v["payments"]), s.now())
     def usage_line(s, m, qty_thousandths, bands, mode="graduated"):
         """A line for billing by use from a meter (Max)."""
         if not s.ent(m).get("usage_billing"): raise PermissionError("billing by use needs LynkInv Max")

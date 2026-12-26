@@ -36,7 +36,7 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import { skeletonHtml } from "../../../ts/src/placeholder.js";
-import { watchNames, namePair, iconOf, nameLabel } from "../../../ts/src/names.js";
+import { nameById, watchNames, namePair, iconOf, nameLabel } from "../../../ts/src/names.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { Tracking } from "../../../ts/src/tracking.js";
@@ -345,9 +345,11 @@ let SX_MADE: SaverTool | null = null;
 function sxt(): SaverTool {
   const cur = C.pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
   const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
-  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "lynkinv.contracts"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint")); return SX_MADE;
+  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+  OV.inv.L.saver = (day, things) => { const q = SX_MADE!.E.quote(day, "", things); return q.rule ? q : null; };          // the same rules price a client's subscriptions in LynkInv
+  return SX_MADE;
 }
-const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money: (n) => C.money(n), locale: C.locale(), today: "2026-11-25", may: true, label: (f) => nameOf(f), esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary", ghost: "secondary" });
+const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money: (n) => C.money(n), locale: C.locale(), today: "2026-11-25", may: true, label: (f) => (f === "market" ? nameById(f)! : nameOf(f)), esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary", ghost: "secondary" });
 function saverToolOwner(): string { if (!lateReady()) { whenLate(() => draw()); return `<h1>${esc(t("sx_title"))}</h1>${skeletonHtml("list", t("loading"))}`; } return `<h1>${esc(t("sx_title"))}</h1>${sxt().page(sxLook())}`; }
 const LABEL: Record<Page, string> = { today: "home", sales: "sales", devices: "devices", staff: "staff_shifts", commissions: "agent_commissions", automations: "automations", sharing: "data_sharing", tracking: "trk_tower",
   calendar: "sv_calendar", contacts: "sv_contacts", recycle_bin: "sv_recycle_bin", audit: "sv_audit", consents: "sv_consents", test_copy: "sv_test_copy", plans: "sv_plans_limits",
