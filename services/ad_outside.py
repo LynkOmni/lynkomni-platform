@@ -16,6 +16,7 @@ from services.ad_inbox import AdInbox
 from services.ad_letters import AdLetters
 from services.ad_lists import AdLists
 from services.ad_steady import AdSteady
+from services.ad_site import AdSite
 from services.ad_share import AdLift, AdShare
 from services.ad_world import AdWorld
 from services.control import COMPANY
@@ -25,7 +26,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.site = AdSite(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):

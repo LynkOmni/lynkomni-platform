@@ -111,6 +111,11 @@ class AdLists:
             mine = [i for i in own[f] if i in self.lists and self.lists[i]["org"] == org and self.lists[i]["platform"] == p]
             if not mine: return None, [], [["left_out" if f == "lists_out" else f, "list"]]                 # another platform's list does not exist here: without it the ad would reach others
             own[f] = mine
+        k = own.get("knows")
+        if k and "website" in k["how"] and p not in self.x._row(org).get("tags", ()):                   # no tag of this platform on the business's website: it knows no visitors
+            how = [h for h in k["how"] if h != "website"]
+            if not how: return None, [], [["knows", "tag"]]
+            own["knows"] = {**k, "how": how}; less = [*less, ["knows", "tag", how]]
         for f in ("interests", "jobs", "ready", "topics"):
             if not own.get(f): continue
             a = self.x._row(org)["accounts"].get(p); has = self.x.world[p].has(a["ref"] if a else "", f, own[f]); keep = [x for x in own[f] if x in has]
