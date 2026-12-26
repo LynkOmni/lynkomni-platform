@@ -422,8 +422,8 @@
   "school-staff-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2035,
-   "file_kb_reason": "Raised from 2005 to 2035 KB on 25 December 2026 (MAP, one map everywhere (section 9B, lane M4): LynkSchool's bus way on the location core that the map uses.); first-screen and tap limits unchanged. Raised from 1985 to 2005 KB on 25 December 2026 (train 14, v0.434.0 to v0.446.0): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. New on 25 December 2026 (section 9B, lane M4): LynkSchool's staff phone with its register, gate, roll call, bus and meals engines and the 90 school words it names in all 51 language packs."
+   "file_kb": 2045,
+   "file_kb_reason": "Raised from 2035 to 2045 KB on 26 December 2026 (LynkSchool's register grew by the rules of shifts, houses, letters and exam lists (blueprint 80)); first-screen and tap limits unchanged. Raised from 2005 to 2035 KB on 25 December 2026 (MAP, one map everywhere (section 9B, lane M4): LynkSchool's bus way on the location core that the map uses.); first-screen and tap limits unchanged. Raised from 1985 to 2005 KB on 25 December 2026 (train 14, v0.434.0 to v0.446.0): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. New on 25 December 2026 (section 9B, lane M4): LynkSchool's staff phone with its register, gate, roll call, bus and meals engines and the 90 school words it names in all 51 language packs."
   },
   "booking-page": {
    "first_tap": "[data-act=\"bc:go:mine\"]",
