@@ -638,6 +638,17 @@
     ]
    }
   },
+  "lynksupport": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   },
+   "helpers": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "extra_units"
+   }
+  },
   "lynksurvey": {
    "use": {
     "several": false,
