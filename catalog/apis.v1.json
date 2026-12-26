@@ -344,9 +344,14 @@
    "build_section": 9,
    "scopes": [
     "purchases.request",
-    "purchases.read"
+    "purchases.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": false
+   "own_account": false,
+   "tracks": [
+    "essential_purchase"
+   ]
   },
   {
    "id": "motion-land",

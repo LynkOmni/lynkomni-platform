@@ -230,6 +230,15 @@ class Platform(_Base):
         register_ads_12(s.flow, s)                            # LynkAds' automations and its links with stock, the queue, orders and the books (build section 12)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
+        from services.essential import Essential
+        s.essential = Essential(s)                            # Pay a provider: everything a person buys from a provider (LynkEssential, blueprint 85)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.essential.tick(now), [])[1] if kind == "minutely" else [])
+        from services.essential_automations import register as register_essential_9
+        register_essential_9(s.flow, s)                       # LynkEssential's automations (build section 9)
+        from services.betting import Betting
+        s.betting = Betting(s)                                # LynkBet: the shop's side of a licensed operator's bets (BETTING UPDATE 86)
+        from services.betting_automations import register as register_betting_9
+        register_betting_9(s.flow, s)
         from services.found import Found
         s.found = Found(s)                                    # how people find a shop: totals only, for LynkGrow's report (97.6)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.found.tick(now), [])[1] if kind == "daily" else [])
@@ -241,6 +250,18 @@ class Platform(_Base):
         s.person_side = PersonSide(s)                         # a person's side of dealing with a business: hours, wallet, pre-orders, payslips told, payouts, cards (section 7)
         from services.rewards import Rewards
         s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
+        from services.mpay import MPay
+        s.mpay = MPay(s)                                      # LynkMPay in depth (blueprint 67.8; section 14)
+        from services.recovery import Recovery
+        s.recovery = Recovery(s)                              # LynkRecover in depth (blueprint 67.9; section 14)
+        from services.reward_offers import RewardOffers
+        s.reward_offers = RewardOffers(s)                     # offers, challenges, referrals, care, liability and trials (section 14)
+        from services.recovery_automations import register as register_recovery_14
+        register_recovery_14(s.flow, s)
+        from services.mpay_automations import register as register_mpay_14
+        register_mpay_14(s.flow, s)
+        from services.rewards_automations import register as register_rewards_14
+        register_rewards_14(s.flow, s)
         from services.wallet import Wallet
         s.wallet = Wallet(s)                                  # gift cards, store credit, scan and pay yourself, orders waiting (SERVICES UPDATE 67.2; section 7)
         from services.card_side import CardSide

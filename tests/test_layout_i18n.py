@@ -319,7 +319,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved", "names", "ideas", "cards", "expenses", "device", "work", "documents", "learning", "shopping"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved", "names", "ideas", "cards", "expenses", "essential", "bets", "device", "work", "documents", "learning", "shopping"]
 
     def walk(self, pg, lang="en"):
         found = {}
@@ -430,7 +430,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
-        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.fill("#ad-text", "4111 1111 1111 1111"); pg.click('[data-act="ad:save"]'); check("address refused"); pg.click('[data-act="ad:close"]'); pg.click('#stateButtons button[data-state="privacy"]')
+        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.fill("#ad-text", "4111 1111 1111 1111"); pg.click('[data-act="ad:save"]'); check("address refused"); pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="ad:close"]'); pg.click('#stateButtons button[data-state="privacy"]')
         pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")

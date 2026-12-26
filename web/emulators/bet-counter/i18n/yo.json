@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "04dca3b4fef0d51cec8ebf17c3c4d6cecf55220a18e0b4693d5f23c5b9c86b8c",
+ "source_sha256": "781fbe68b888b667dd9224e85a69e3766dcf0d76a95a23de00e5c46d973a2c08",
  "texts": {
   "bt_a_already_paid": "A ti san án. Ẹ má ṣe san án lẹ́ẹ̀kejì.",
   "bt_a_expired": "Ó ti kọjá àkókò. A kò gba owó tíkẹ́ẹ̀tì náà ní àkókò.",
@@ -143,6 +143,16 @@
   "bt_way": "Bí a ṣe ń san ẹni tó jẹ",
   "bt_way_bank": "Báńkì",
   "bt_way_cash_at_shop": "Owó ọwọ́ ní ṣọ́ọ̀bù yìí",
-  "bt_way_mobile_money": "Owó fóònù"
+  "bt_way_mobile_money": "Owó fóònù",
+  "bt_early_ask": "Oníbàárà ń béèrè ìsanwó ṣáájú àkókò",
+  "bt_early_none": "Olùṣiṣẹ́ kò ní ìfilọ̀ fún tíkẹ́ẹ̀tì yìí báyìí.",
+  "bt_early_offer": "Olùṣiṣẹ́ ń fúnni ní {amount} báyìí. Lẹ́yìn náà tíkẹ́ẹ̀tì yóò ti.",
+  "bt_early_yes": "Oníbàárà gbà",
+  "bt_kiosk": "Ṣí ojú ìwòye tẹ́tẹ́ oníbàárà",
+  "bt_kiosk_done": "Ojú ìwòye {number} ti ṣí.",
+  "bt_kiosk_how": "Ẹ kọ́kọ́ yẹ ọjọ́ orí ẹni náà wò. Lẹ́yìn náà ẹ tẹ nọ́ńbà tó wà lórí ojú ìwòye rẹ̀.",
+  "bt_kiosk_number": "Nọ́ńbà lórí ojú ìwòye",
+  "bt_kiosk_open": "A ti yẹ ọjọ́ orí wò: ṣí i",
+  "bt_kiosk_type": "Ẹ tẹ nọ́ńbà mẹ́ta tó wà lórí ojú ìwòye."
  }
 }

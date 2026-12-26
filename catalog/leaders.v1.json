@@ -892,12 +892,173 @@
    "name": "LynkRewards",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Capillary Loyalty+ (its maker reports the highest scores for product and strategy among the 11 companies in The Forrester Wave: Loyalty Platforms, Q4 2025), with Antavo compared for planning, challenges and wallet passes",
+   "sources": [
+    "https://www.capillarytech.com/forrester-wave-2025-loyalty-report/",
+    "https://www.forrester.com/blogs/key-takeaways-from-the-forrester-wave-loyalty-platforms-q4-2025",
+    "https://capillarytech.com/experience-plus",
+    "https://www.trustradius.com/products/antavo/details"
+   ],
+   "gaps": [
+    {
+     "id": "levels",
+     "leader": "Tiers that rise and fall by rules",
+     "lynkomni": "Up to five levels on the points of the last year; a level that was reached stays a year",
+     "built": true,
+     "where": "services/rewards.py _level"
+    },
+    {
+     "id": "bonus_rules",
+     "leader": "A rule engine for promotions, with filters by shop, channel and segment",
+     "lynkomni": "Offers by day, hour, item, place, level and first purchase, each with its own pot; a sale takes the one best offer, never several by accident",
+     "built": true,
+     "where": "services/reward_offers.py set_offer; core/reward_offers.py best_offer"
+    },
+    {
+     "id": "challenges",
+     "leader": "Milestones, multi-level streaks, games and badges",
+     "lynkomni": "Challenges and weekly streaks whose rules never change once a member joined, and never a prize by luck",
+     "built": true,
+     "where": "services/reward_offers.py set_challenge"
+    },
+    {
+     "id": "referrals",
+     "leader": "Referral programmes",
+     "lynkomni": "Both get their points only after the friend's purchase is past its days and was kept; many friends in a month are a please check",
+     "built": true,
+     "where": "services/reward_offers.py referrals_due"
+    },
+    {
+     "id": "other_actions",
+     "leader": "Rewards for check-ins, social shares, reviews and surveys",
+     "lynkomni": "Points only when the service that owns the action says it happened, and a review earns the same whatever its stars",
+     "built": true,
+     "where": "services/reward_offers.py happened"
+    },
+    {
+     "id": "receipts",
+     "leader": "Receipt scanning for purchases made without the card",
+     "lynkomni": "A forgotten purchase is claimed with the receipt's own code; the amount comes from the shop's record, so a changed picture earns nothing",
+     "built": true,
+     "where": "services/reward_offers.py claim"
+    },
+    {
+     "id": "catalogue",
+     "leader": "A rewards catalogue with limits and requirements",
+     "lynkomni": "Rewards with a stock, a level and a number for each member, refused before a point is taken",
+     "built": true,
+     "where": "services/reward_offers.py set_stock, redeem"
+    },
+    {
+     "id": "pooling",
+     "leader": "Clubs where members earn and spend together",
+     "lynkomni": "Families of up to six, each with their own yes, and points kept apart when somebody leaves",
+     "built": true,
+     "where": "services/rewards.py start_family"
+    },
+    {
+     "id": "coalition",
+     "leader": "Group, partner and coalition programmes",
+     "lynkomni": "Up to 50 shops share one programme when each of them says yes",
+     "built": true,
+     "where": "services/rewards.py share"
+    },
+    {
+     "id": "paid_club",
+     "leader": "Paid membership programmes",
+     "lynkomni": "A paid club that counts only from the provider's confirmation and is never cut short",
+     "built": true,
+     "where": "services/rewards.py provider_answer"
+    },
+    {
+     "id": "fraud",
+     "leader": "Fraud scores on behaviour",
+     "lynkomni": "Please check for own sales, many sales and many friends, never a score on a person and nothing taken away by itself",
+     "built": true,
+     "where": "services/rewards.py _check"
+    },
+    {
+     "id": "member_care",
+     "leader": "A screen where staff correct balances",
+     "lynkomni": "Corrections with a reason, a second person above the limit, never one's own membership",
+     "built": true,
+     "where": "services/reward_offers.py care"
+    },
+    {
+     "id": "liability",
+     "leader": "Reports of points outstanding and their cost",
+     "lynkomni": "The points outstanding at the shop's own value with the share history says is never used, and a draft for LynkAcc that a second person posts",
+     "built": true,
+     "where": "services/reward_offers.py liability, draft"
+    },
+    {
+     "id": "planner",
+     "leader": "A planner that helps design a programme before launch",
+     "lynkomni": "A changed programme is tried on the shop's own past sales, with its cost, and nothing is written",
+     "built": true,
+     "where": "services/reward_offers.py trial"
+    },
+    {
+     "id": "fair_test",
+     "leader": "Test and control groups",
+     "lynkomni": "A part chosen by chance goes without the offer and both groups are shown side by side as a view, never for fewer than five",
+     "built": true,
+     "where": "services/reward_offers.py proof"
+    },
+    {
+     "id": "nudges",
+     "leader": "Automated messages near a goal",
+     "lynkomni": "Only to a member who agreed, only when something is really close, once in thirty days",
+     "built": true,
+     "where": "services/reward_offers.py close_by"
+    },
+    {
+     "id": "causes",
+     "leader": "Points given to good causes",
+     "lynkomni": "Points for a cause the shop chose, with what they are worth said beforehand; LynkOmni holds nothing",
+     "built": true,
+     "where": "services/reward_offers.py give_to_cause"
+    },
+    {
+     "id": "wallet_pass",
+     "leader": "Membership passes in the phone's wallet",
+     "lynkomni": "Not yet: the wallet card for LynkRewards comes with the phone wallets' own programmes",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "connectors",
+     "leader": "Ready links to outside tills and online shops",
+     "lynkomni": "Not yet: LynkRewards' published API and its connectors",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "RWD-01",
+    "RWD-02",
+    "RWD-03",
+    "RWD-04",
+    "RWD-05",
+    "RWD-06",
+    "RWD-07",
+    "RWD-08",
+    "RWD-09",
+    "RWD-10",
+    "RWD-11",
+    "RWD-12",
+    "RWD-13",
+    "RWD-14",
+    "RWD-15",
+    "RWD-16",
+    "RWD-17",
+    "RWD-18",
+    "RWD-19",
+    "RWD-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkstat",
@@ -2827,12 +2988,167 @@
    "name": "LynkEssential",
    "kind": "product",
    "home_section": "9",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "PhonePe (the largest single app for bills and recharges found: 36 percent of bill payments on India's national bill system and 46 percent of online recharge volume), with Ding as the leader for topping up phones in other countries",
+   "sources": [
+    "https://www.thehansindia.com/business/the-moat-of-ubiquity-why-phonepes-scale-is-emerging-as-a-powerful-financial-engine-1045613",
+    "https://www.phonepe.com/payments/",
+    "https://www.phonepe.com/pressstatic/Phone_Pe_Brochure_0f18c92fa9.pdf",
+    "https://apps.apple.com/us/app/id425228767",
+    "https://www.trustpilot.com/review/www.ding.com?page=2"
+   ],
+   "gaps": [
+    {
+     "id": "one_flow",
+     "leader": "Recharges, utility bills, tolls, rent and vouchers, each with its own pages",
+     "lynkomni": "Twenty-two services on one flow: country, provider, real offers, price and fee, details checked, one yes, and a result only when the provider confirms",
+     "built": true,
+     "where": "core/essential.py, services/essential.py, ts/src/essentialview.ts"
+    },
+    {
+     "id": "provider_confirms",
+     "leader": "Instant confirmation; some buyers report top-ups that never arrived",
+     "lynkomni": "Paid and not delivered goes back in full by itself; a silent provider is asked again five times and never bought from twice, then a person at LynkOmni settles it",
+     "built": true,
+     "where": "services/essential.py"
+    },
+    {
+     "id": "other_countries",
+     "leader": "Ding: top-ups to over 150 countries",
+     "lynkomni": "Any country chosen on the same page, the price in the person's own currency with the rate held for ten minutes",
+     "built": true,
+     "where": "core/essential.py, ts/src/essentialview.ts"
+    },
+    {
+     "id": "four_weeks",
+     "leader": "Ding: automatic top-up every 7, 14, 28 or 30 days",
+     "lynkomni": "Every week, two weeks, four weeks or month, told three days before and never above what was told or the person's own limit",
+     "built": true,
+     "where": "core/essential.py next_day, regular_due"
+    },
+    {
+     "id": "low_balance",
+     "leader": "None found on their public pages",
+     "lynkomni": "Bought by itself when the supplier says it is nearly used up, inside a monthly limit",
+     "built": true,
+     "where": "services/essential.py watch, top_up"
+    },
+    {
+     "id": "bill_reminders",
+     "leader": "Bill reminders and automatic payments",
+     "lynkomni": "Bills due soon with the provider's own amount and day, three days before",
+     "built": true,
+     "where": "services/essential.py bills_due"
+    },
+    {
+     "id": "split",
+     "leader": "Groups that share expenses",
+     "lynkomni": "A bill split into whole shares, each asked for their own part only",
+     "built": true,
+     "where": "services/essential.py split"
+    },
+    {
+     "id": "best_value",
+     "leader": "Offers listed for one operator at a time",
+     "lynkomni": "Offers of every provider compared by what was asked for; what a provider pays LynkOmni never moves one",
+     "built": true,
+     "where": "core/essential.py best_value"
+    },
+    {
+     "id": "household",
+     "leader": "None found on their public pages",
+     "lynkomni": "A month's amount for each person at home; over it the payer is asked, nothing is cut off",
+     "built": true,
+     "where": "services/essential.py set_home, home_answer"
+    },
+    {
+     "id": "many_at_once",
+     "leader": "None found on their public pages",
+     "lynkomni": "Lists of up to 500 rows for a business: checked first, approved by someone else, in its books and its files",
+     "built": true,
+     "where": "services/essential.py bulk, ts/src/essentialbulk.ts"
+    },
+    {
+     "id": "second_look",
+     "leader": "Fraud teams behind the scenes",
+     "lynkomni": "Seven signs told before paying, in plain words: the same purchase twice, a slip of the finger, a caller who wants voucher codes",
+     "built": true,
+     "where": "core/essential.py signs"
+    },
+    {
+     "id": "any_phone",
+     "leader": "PhonePe has a separate way for simple phones in India",
+     "lynkomni": "The same purchases by USSD and voice on any phone, with the code read again later",
+     "built": true,
+     "where": "core/channels.py provider_step, services/essential_phone.py, ts/src/providerphone.ts"
+    },
+    {
+     "id": "in_person",
+     "leader": "Ding sells through shops",
+     "lynkomni": "The same flow on LynkPOS with cash and commission, and on LynkKiosk, the code printed",
+     "built": true,
+     "where": "web/emulators/pos-terminal, web/emulators/lynk-kiosk"
+    },
+    {
+     "id": "read_aloud",
+     "leader": "None found on their public pages",
+     "lynkomni": "What is bought, for how much and the code are read aloud in the person's language",
+     "built": true,
+     "where": "ts/src/essentialview.ts aloudText"
+    },
+    {
+     "id": "suggestions",
+     "leader": "Reminders to pay again",
+     "lynkomni": "LynkAssist notices what is bought again and again and only suggests; the person sets it up",
+     "built": true,
+     "where": "core/essential.py habit, services/assist_essential.py"
+    },
+    {
+     "id": "card_bills",
+     "leader": "Credit card bills",
+     "lynkomni": "Not built on purpose until a licensed partner can take the card's number itself: LynkOmni never asks for one",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "offers_api",
+     "leader": "A business interface for partners",
+     "lynkomni": "Not yet: the offers and purchase API for developers",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "provider_network",
+     "leader": "Over 600 mobile operators and thousands of billers",
+     "lynkomni": "Not yet: waits for signed providers in each country; never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "ESS-01",
+    "ESS-02",
+    "ESS-03",
+    "ESS-04",
+    "ESS-05",
+    "ESS-06",
+    "ESS-07",
+    "ESS-08",
+    "ESS-09",
+    "ESS-10",
+    "ESS-11",
+    "ESS-12",
+    "ESS-13",
+    "ESS-14",
+    "ESS-15",
+    "ESS-16",
+    "ESS-17",
+    "ESS-18",
+    "ESS-19",
+    "ESS-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkmap",
@@ -5969,12 +6285,166 @@
    "name": "LynkBet",
    "kind": "product",
    "home_section": "9",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Playtech BGT Sports (over 26,000 self-service betting terminals supplied to betting shops, by its own figure)",
+   "sources": [
+    "https://www.gamblinginsider.com/press/4257/downloads-double-for-playtech-bgt-sports-bettracker",
+    "https://igamingbusiness.com/tech-innovation/playtech-bgt-sports-extends-with-betfred/",
+    "https://europeangaming.eu/portal/latest-news/2018/03/21/17471/playtech-bgt-sports-unveils-retail-cash-out-improvements/",
+    "https://altenar.com/blog/from-ssbt-terminals-to-agent-networks-how-altenar-adapts-retail-betting-to-regional-markets/"
+   ],
+   "gaps": [
+    {
+     "id": "several_operators",
+     "leader": "One supplier's own betting system in a shop",
+     "lynkomni": "Several licensed operators on one counter, each with its own limits, tickets and statement",
+     "built": true,
+     "where": "services/betting.py shop_status, check"
+    },
+    {
+     "id": "paid_once",
+     "leader": "Tickets paid at the till or the terminal",
+     "lynkomni": "The operator locks a ticket before any cash moves, so copies and three counters at once still pay it one time",
+     "built": true,
+     "where": "services/betting.py pay"
+    },
+    {
+     "id": "early_payout",
+     "leader": "Cash out on terminals and in its phone app",
+     "lynkomni": "The operator's own early offer, shown only when the customer asks, paid only at exactly the amount they said yes to",
+     "built": true,
+     "where": "services/betting.py early, pay_early"
+    },
+    {
+     "id": "own_tickets",
+     "leader": "A phone app that follows a shop ticket",
+     "lynkomni": "The ticket in the customer's own account, its result told once when they asked, never an offer",
+     "built": true,
+     "where": "services/betting.py keep_ticket, results"
+    },
+    {
+     "id": "booking_codes",
+     "leader": "Bets prepared before the counter",
+     "lynkomni": "Picks prepared at home as a code, with no account, stake or odds in it",
+     "built": true,
+     "where": "services/betting.py booking_code"
+    },
+    {
+     "id": "bet_types",
+     "leader": "Accumulators, builders and pools",
+     "lynkomni": "Singles, multiples, systems, each way, builders and pools, with the number of lines and the full stake before the yes",
+     "built": true,
+     "where": "core/betting.py lines, system_win"
+    },
+    {
+     "id": "no_internet",
+     "leader": "None found on its public pages",
+     "lynkomni": "Queued slips where the operator allows them, inside its limits, never called a ticket and refunded in full when refused",
+     "built": true,
+     "where": "services/betting.py slip"
+    },
+    {
+     "id": "unclear_answers",
+     "leader": "None found on its public pages",
+     "lynkomni": "A bet with no clear answer is asked about again with its own number and never sent twice",
+     "built": true,
+     "where": "services/betting.py tick"
+    },
+    {
+     "id": "second_person",
+     "leader": "None found on its public pages",
+     "lynkomni": "Large payouts, cancelling and cash taken out need a manager who is not serving",
+     "built": true,
+     "where": "services/betting.py pay, cancel, bring_cash"
+    },
+    {
+     "id": "safer_betting",
+     "leader": "Tools of each operator",
+     "lynkomni": "Limits, breaks and self-exclusion passed to the operator at once and followed in every shop before any cash moves",
+     "built": true,
+     "where": "services/betting.py safer, bet"
+    },
+    {
+     "id": "please_check",
+     "leader": "None found on its public pages",
+     "lynkomni": "Split stakes, repeated scans and many large payouts are pointed out to the owner; never an accusation, never a block",
+     "built": true,
+     "where": "services/betting.py _watch"
+    },
+    {
+     "id": "statement_checked",
+     "leader": "None found on its public pages",
+     "lynkomni": "The operator's statement compared with the shop's own records, every difference said, and posted to the books once",
+     "built": true,
+     "where": "services/betting.py statement, to_books"
+    },
+    {
+     "id": "head_office",
+     "leader": "Tools for a whole estate",
+     "lynkomni": "Every shop of a network side by side, figures only",
+     "built": true,
+     "where": "services/betting.py head_office"
+    },
+    {
+     "id": "inspector",
+     "leader": "None found on its public pages",
+     "lynkomni": "A read-only look for an inspector that ends by itself, and the regulator's list without names",
+     "built": true,
+     "where": "services/betting.py let_inspector_in, export"
+    },
+    {
+     "id": "counter",
+     "leader": "Counter and terminal",
+     "lynkomni": "The betting counter with staff PINs, odds in four formats and every language",
+     "built": true,
+     "where": "web/emulators/bet-counter"
+    },
+    {
+     "id": "self_service",
+     "leader": "Self-service terminals",
+     "lynkomni": "The same slip on LynkKiosk, closed until staff checked the age, a printed code paid at the counter and a stop every 30 minutes",
+     "built": true,
+     "where": "ts/src/betself.ts, services/betting.py kiosk_ask, kiosk_open"
+    },
+    {
+     "id": "boards",
+     "leader": "Screens with odds and results",
+     "lynkomni": "The operator's odds and results on LynkDScreen, inside the shop only, always with the age and help lines",
+     "built": true,
+     "where": "ts/src/betself.ts bfBoardHtml"
+    },
+    {
+     "id": "operator_network",
+     "leader": "Contracts with large operators",
+     "lynkomni": "Not yet: waits for signed licensed operators and each country's law check; never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "BET-01",
+    "BET-02",
+    "BET-03",
+    "BET-04",
+    "BET-05",
+    "BET-06",
+    "BET-07",
+    "BET-08",
+    "BET-09",
+    "BET-10",
+    "BET-11",
+    "BET-12",
+    "BET-13",
+    "BET-14",
+    "BET-15",
+    "BET-16",
+    "BET-17",
+    "BET-18",
+    "BET-19",
+    "BET-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkops",
@@ -6172,12 +6642,182 @@
    "name": "LynkMPay",
    "kind": "engine",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe Payments (highest possible scores in more criteria than any other company in The Forrester Wave: Merchant Payment Providers, Q1 2026), with Adyen compared for routing and payments in person, and M-Pesa for mobile money and paying many people",
+   "sources": [
+    "https://stripe.com/blog/everything-we-announced-at-sessions-2026",
+    "https://stripe.com/de-sg/payments",
+    "https://stripe.com/roadmap.md",
+    "https://stripe.com/en-br/sessions/2024/product-roadmap-payments",
+    "https://www.adyen.com/en_gb/uplift/optimise",
+    "https://safaricom.co.ke/lipa-na-m-pesa"
+   ],
+   "gaps": [
+    {
+     "id": "one_way_to_ask",
+     "leader": "One interface for every way to pay",
+     "lynkomni": "One request for every service that takes money; the same reference is one payment, however often it is sent",
+     "built": true,
+     "where": "services/mpay.py pay"
+    },
+    {
+     "id": "no_double_charge",
+     "leader": "Idempotent requests",
+     "lynkomni": "One key for one payment at one provider; a request nobody knows about is never sent to anyone else, the same provider is asked what happened",
+     "built": true,
+     "where": "services/mpay.py answer, to_ask_again"
+    },
+    {
+     "id": "routing",
+     "leader": "The route with the best yes rate and the lowest cost (Adyen)",
+     "lynkomni": "Providers close to the best rate are equal and the cheapest is asked first, from the business's own answers",
+     "built": true,
+     "where": "core/mpay.py route"
+    },
+    {
+     "id": "fail_over",
+     "leader": "A failed request goes through another route",
+     "lynkomni": "The next provider is asked at once, only when the first surely never got the request",
+     "built": true,
+     "where": "services/mpay.py answer"
+    },
+    {
+     "id": "late_yes",
+     "leader": "None found",
+     "lynkomni": "A yes that comes after the payment was over is money owed back, in full and by itself",
+     "built": true,
+     "where": "services/mpay.py _owed"
+    },
+    {
+     "id": "holds",
+     "leader": "Holds, longer holds, several charges from one hold",
+     "lynkomni": "Hold now and charge later in as many pieces as the provider allows, with its own allowance for a tip",
+     "built": true,
+     "where": "services/mpay.py charge"
+    },
+    {
+     "id": "raise_hold",
+     "leader": "A hold can be raised (hotels, car rental)",
+     "lynkomni": "Raised only when the provider says yes",
+     "built": true,
+     "where": "services/mpay.py raise_hold"
+    },
+    {
+     "id": "hold_end",
+     "leader": "A hold that ends has to be watched by the business",
+     "lynkomni": "Told two days before; when its time is over the money goes back by itself and is never counted as earned",
+     "built": true,
+     "where": "services/mpay.py tick"
+    },
+    {
+     "id": "refunds",
+     "leader": "Full and partial refunds",
+     "lynkomni": "In pieces, never above what is left, and nothing is given back twice while a dispute is open",
+     "built": true,
+     "where": "services/mpay.py give_back"
+    },
+    {
+     "id": "refund_control",
+     "leader": "Roles for refunds",
+     "lynkomni": "A second person above the owner's own limit, never the one who asked",
+     "built": true,
+     "where": "services/mpay.py approve_back"
+    },
+    {
+     "id": "disputes",
+     "leader": "Evidence put together by the leader's AI",
+     "lynkomni": "The desk names each missing piece by the reason, the last day first, and says when giving in costs less than the provider's fee",
+     "built": true,
+     "where": "services/mpay.py desk"
+    },
+    {
+     "id": "risk",
+     "leader": "Risk scores trained on a very large network",
+     "lynkomni": "Plain signals from the business's own payments; never one signal alone, never on cash, never refused by itself; a person decides on the goods",
+     "built": true,
+     "where": "core/mpay.py risk"
+    },
+    {
+     "id": "extra_charges",
+     "leader": "Extra charges for a card where allowed",
+     "lynkomni": "Only where the country's rule is confirmed, never above the real cost",
+     "built": true,
+     "where": "core/mpay.py extra_charge"
+    },
+    {
+     "id": "day_check",
+     "leader": "Reports to compare by hand",
+     "lynkomni": "Each day against the provider's own list: agrees, differs, missing on one side, listed twice",
+     "built": true,
+     "where": "core/mpay.py compare"
+    },
+    {
+     "id": "payouts",
+     "leader": "Payout reports",
+     "lynkomni": "Each payout worked out again to the last minor unit; a difference is shown as it is",
+     "built": true,
+     "where": "core/mpay.py payout_expected"
+    },
+    {
+     "id": "pay_many",
+     "leader": "Payouts to many people at once (M-Pesa bulk payment)",
+     "lynkomni": "A whole list checked line by line, approved by a second person, and only surely failed lines sent again",
+     "built": true,
+     "where": "services/mpay.py prepare_list, approve_list"
+    },
+    {
+     "id": "costs",
+     "leader": "Cost of each payment shown",
+     "lynkomni": "The cost of every payment and what is left, per currency",
+     "built": true,
+     "where": "services/mpay.py figures"
+    },
+    {
+     "id": "screens",
+     "leader": "A dashboard for payments, holds, refunds, disputes and payouts",
+     "lynkomni": "The Money pages in LynkAcc and the Business app: payments and holds, disputed payments, payouts, and paying many people, in every language",
+     "built": true,
+     "where": "ts/src/moneyview.ts; ts/src/mpaylive.ts"
+    },
+    {
+     "id": "providers_live",
+     "leader": "More than 125 ways to pay in one contract",
+     "lynkomni": "The local ways of every country pack through licensed providers, each opened when its provider signs",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "scale_data",
+     "leader": "Rates and risk learned from trillions in payments",
+     "lynkomni": "Learned across businesses only as totals, never a customer's data, once there is real volume",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "MPY-01",
+    "MPY-02",
+    "MPY-03",
+    "MPY-04",
+    "MPY-05",
+    "MPY-06",
+    "MPY-07",
+    "MPY-08",
+    "MPY-09",
+    "MPY-10",
+    "MPY-11",
+    "MPY-12",
+    "MPY-13",
+    "MPY-14",
+    "MPY-15",
+    "MPY-16",
+    "MPY-17",
+    "MPY-18",
+    "MPY-19",
+    "MPY-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-26"
   },
   {
    "id": "lynkcheckout",
@@ -6336,12 +6976,168 @@
    "name": "LynkRecover",
    "kind": "engine",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe revenue recovery (Smart Retries, automatic card updates, customer emails, automations and recovery analytics), with Butter Payments, FlexPay and FlyCode compared for backup ways to pay and coordinated messages",
+   "sources": [
+    "https://docs.stripe.com/billing/revenue-recovery",
+    "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+    "https://docs.stripe.com/billing/revenue-recovery/customer-emails",
+    "https://support.stripe.com/questions/payments-recovered-by-stripe",
+    "https://www.chargebee.com/docs/payments/flexpay.html",
+    "https://www.flycode.com/flycode-vs-butter-payments"
+   ],
+   "gaps": [
+    {
+     "id": "retry_timing",
+     "leader": "Retries at the best time, learned from a very large number of payments",
+     "lynkomni": "The best hour and the best days of the month from the business's own answers, once there are enough; a safe ladder for each reason until then",
+     "built": true,
+     "where": "core/recovery.py best_hour, best_days, next_try"
+    },
+    {
+     "id": "hard_declines",
+     "leader": "No retry after a hard decline",
+     "lynkomni": "Each reason has its own path: wait, another way, ask the customer, or stop for good",
+     "built": true,
+     "where": "core/recovery.py does"
+    },
+    {
+     "id": "card_updates",
+     "leader": "Saved cards renewed by the card networks",
+     "lynkomni": "A card the provider reports as renewed is tried at once",
+     "built": true,
+     "where": "services/recovery.py way_updated"
+    },
+    {
+     "id": "backup_way",
+     "leader": "Another saved card is tried when the first fails (FlyCode)",
+     "lynkomni": "The customer's own second and third way, in their order, each inside its own cap",
+     "built": true,
+     "where": "services/recovery.py _plan"
+    },
+    {
+     "id": "emails",
+     "leader": "Emails when a payment fails, a card ends or the customer must confirm",
+     "lynkomni": "Messages on the days the business set, with what is tried next, what can be chosen and what happens at the end; never two within two days, none once paid",
+     "built": true,
+     "where": "services/recovery_automations.py tell; services/recovery.py tick"
+    },
+    {
+     "id": "before_expiry",
+     "leader": "An email a month before a card ends",
+     "lynkomni": "Told once, thirty days before any saved way ends",
+     "built": true,
+     "where": "services/recovery.py ends_soon"
+    },
+    {
+     "id": "policies",
+     "leader": "Different retry rules for different customers through automations",
+     "lynkomni": "Up to ten policies by amount and kind of payment, each with its window, days of grace and end",
+     "built": true,
+     "where": "services/recovery.py set_policy"
+    },
+    {
+     "id": "own_page",
+     "leader": "A hosted page to update the card",
+     "lynkomni": "Fix my payment: the plain reason, another way, a cash code or parts, without signing in",
+     "built": true,
+     "where": "services/checkout.py fix_link"
+    },
+    {
+     "id": "choices",
+     "leader": "Pause or cancel only through the business",
+     "lynkomni": "The customer chooses parts, another day, a pause of a renewal, a new way or no more tries, at no charge",
+     "built": true,
+     "where": "services/recovery.py choose"
+    },
+    {
+     "id": "analytics",
+     "leader": "Failure and recovery rates, recovered volume",
+     "lynkomni": "Rates by number and by amount, per currency, by reason and by what brought it back, counted only on the provider's confirmation",
+     "built": true,
+     "where": "services/recovery.py figures"
+    },
+    {
+     "id": "staff_list",
+     "leader": "Recent failed payments of the largest customers",
+     "lynkomni": "A call list with the largest first, only what machines did not bring back",
+     "built": true,
+     "where": "services/recovery.py call_list"
+    },
+    {
+     "id": "network_rules",
+     "leader": "Retries kept inside the card networks' limits (FlyCode)",
+     "lynkomni": "Never more than eight tries of one way in thirty days, over all of a customer's payments",
+     "built": true,
+     "where": "core/recovery.py way_open"
+    },
+    {
+     "id": "outage",
+     "leader": "None found",
+     "lynkomni": "While a provider itself has a fault every try waits and none counts; the owner hears once",
+     "built": true,
+     "where": "core/recovery.py outage"
+    },
+    {
+     "id": "double_pay",
+     "leader": "None found",
+     "lynkomni": "Paid by link while a try is on its way: the late yes is owed back at once, never a second payment",
+     "built": true,
+     "where": "services/recovery.py answer"
+    },
+    {
+     "id": "offline",
+     "leader": "None found",
+     "lynkomni": "Payments queued offline are followed until they are answered",
+     "built": true,
+     "where": "services/recovery.py left_waiting"
+    },
+    {
+     "id": "screens",
+     "leader": "A dashboard for retries, emails and analytics",
+     "lynkomni": "The shop's page (what waits, who to call, what came back, its own rules) in LynkInv, and the customer's own choices on Fix my payment, in every language",
+     "built": true,
+     "where": "ts/src/recoveryview.ts; ts/src/checkoutview.ts ckChoicesHtml"
+    },
+    {
+     "id": "routing",
+     "leader": "A failed payment is sent through another payment company (FlyCode, Chargebee)",
+     "lynkomni": "A second signed provider for the same way to pay",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "scale_data",
+     "leader": "Models trained on payments of millions of businesses",
+     "lynkomni": "Learned across businesses only as totals, never a customer's data, once there is real volume",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "REC-01",
+    "REC-02",
+    "REC-03",
+    "REC-04",
+    "REC-05",
+    "REC-06",
+    "REC-07",
+    "REC-08",
+    "REC-09",
+    "REC-10",
+    "REC-11",
+    "REC-12",
+    "REC-13",
+    "REC-14",
+    "REC-15",
+    "REC-16",
+    "REC-17",
+    "REC-18",
+    "REC-19",
+    "REC-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "hub",

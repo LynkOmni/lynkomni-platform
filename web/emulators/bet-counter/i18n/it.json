@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "04dca3b4fef0d51cec8ebf17c3c4d6cecf55220a18e0b4693d5f23c5b9c86b8c",
+ "source_sha256": "781fbe68b888b667dd9224e85a69e3766dcf0d76a95a23de00e5c46d973a2c08",
  "texts": {
   "bt_a_already_paid": "Già pagata. Non la paghi di nuovo.",
   "bt_a_expired": "Scaduta. La schedina non è stata incassata in tempo.",
@@ -143,6 +143,16 @@
   "bt_way": "Come viene pagato il vincitore",
   "bt_way_bank": "Banca",
   "bt_way_cash_at_shop": "In contanti in questa agenzia",
-  "bt_way_mobile_money": "Mobile money"
+  "bt_way_mobile_money": "Mobile money",
+  "bt_early_ask": "Il cliente chiede un pagamento anticipato",
+  "bt_early_none": "L'operatore non fa offerte per questa schedina adesso.",
+  "bt_early_offer": "L'operatore offre {amount} adesso. Poi la schedina si chiude.",
+  "bt_early_yes": "Il cliente dice di sì",
+  "bt_kiosk": "Apri lo schermo scommesse di un cliente",
+  "bt_kiosk_done": "Lo schermo {number} è aperto.",
+  "bt_kiosk_how": "Controlli prima l'età della persona. Poi scriva il numero sul suo schermo.",
+  "bt_kiosk_number": "Numero sullo schermo",
+  "bt_kiosk_open": "Età controllata: apri",
+  "bt_kiosk_type": "Scriva le tre cifre sullo schermo."
  }
 }

@@ -516,6 +516,12 @@
   },
   "adverts": {
    "template": "list"
+  },
+  "buy_many": {
+   "template": "list"
+  },
+  "betting": {
+   "template": "list"
   }
  },
  "places": {

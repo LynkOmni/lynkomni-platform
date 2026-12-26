@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "04dca3b4fef0d51cec8ebf17c3c4d6cecf55220a18e0b4693d5f23c5b9c86b8c",
+ "source_sha256": "781fbe68b888b667dd9224e85a69e3766dcf0d76a95a23de00e5c46d973a2c08",
  "texts": {
   "bt_a_already_paid": "已兌付。請勿再次兌付。",
   "bt_a_expired": "已過期。彩票未在期限內兌獎。",
@@ -143,6 +143,16 @@
   "bt_way": "如何向中獎者付款",
   "bt_way_bank": "銀行",
   "bt_way_cash_at_shop": "在本店領取現金",
-  "bt_way_mobile_money": "行動支付"
+  "bt_way_mobile_money": "行動支付",
+  "bt_early_ask": "顧客要求提前兌付",
+  "bt_early_none": "營運商目前對這張彩票沒有出價。",
+  "bt_early_offer": "營運商現在出價 {amount}。之後彩票關閉。",
+  "bt_early_yes": "顧客同意",
+  "bt_kiosk": "開啟顧客的投注螢幕",
+  "bt_kiosk_done": "螢幕 {number} 已開啟。",
+  "bt_kiosk_how": "請先核對此人的年齡。然後輸入其螢幕上的號碼。",
+  "bt_kiosk_number": "螢幕上的號碼",
+  "bt_kiosk_open": "年齡已核對：開啟",
+  "bt_kiosk_type": "請輸入螢幕上的三位數字。"
  }
 }

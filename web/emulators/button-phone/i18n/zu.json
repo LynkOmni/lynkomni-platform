@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Ngiyavuma",
   "bp_alert": "Kunesexwayiso sokuphepha esilindile. Vula Imilayezo usifunde.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Khetha i-PIN yezinombolo ezi-4 kuya kwezi-8:",
   "bp_new_sign_in": "Ukungena okusha ku-akhawunti yakho",
   "bp_no_messages": "Ayikho imilayezo emisha.",
+  "bp_pay": "Khokhela umhlinzeki",
   "bp_pin_again": "Faka i-PIN efanayo futhi:",
   "bp_pin_help": "I-PIN yomsebenzi isethwa kabusha ngumnikazi noma umphathi kudivayisi. Nge-PIN ye-akhawunti yakho, khetha Setha kabusha i-PIN yami.",
   "bp_pin_mismatch": "Ama-PIN abengafani.",

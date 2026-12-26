@@ -381,7 +381,11 @@
   "jobs:jobs.write": true,
   "jobs:applications.read": false,
   "jobs:offers.write": true,
-  "jobs:webhooks": false
+  "jobs:webhooks": false,
+  "cards:tracking.read": false,
+  "cards:tracking.events": false,
+  "essentials:tracking.read": false,
+  "essentials:tracking.events": false
  },
  "signature": {
   "secrets": [
@@ -798,7 +802,11 @@
    "jobs:jobs.write": "jobs.jobs",
    "jobs:applications.read": "jobs.applications",
    "jobs:offers.write": "jobs.offers",
-   "jobs:webhooks": null
+   "jobs:webhooks": null,
+   "cards:tracking.read": null,
+   "cards:tracking.events": null,
+   "essentials:tracking.read": null,
+   "essentials:tracking.events": null
   },
   "asked": [
    [

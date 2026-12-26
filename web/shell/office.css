@@ -310,3 +310,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .sch-slip .qr-bg { fill: var(--device-paper); }
 .sch-day { white-space: nowrap; }
 .sch-card { display: grid; gap: 6px; max-inline-size: 320px; padding: 16px; margin-block: 8px; border: 1px solid var(--brand-ink); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
+/* LynkMPay: the pieces of proof of a dispute, one per line with its own step beside it */
+.mq-proof { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
+.mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }

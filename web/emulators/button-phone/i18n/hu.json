@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Elfogadom",
   "bp_alert": "Biztonsági riasztás vár. Nyissa meg az Üzeneteket az elolvasásához.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Válasszon 4–8 számjegyű PIN-kódot:",
   "bp_new_sign_in": "Új bejelentkezés a fiókjába",
   "bp_no_messages": "Nincs új üzenet.",
+  "bp_pay": "Fizetés szolgáltatónak",
   "bp_pin_again": "Adja meg újra ugyanazt a PIN-kódot:",
   "bp_pin_help": "A munkatársi PIN-kódot a tulajdonos vagy egy vezető állítja vissza az eszközön. A saját fiókja PIN-kódjához válassza a PIN-kód visszaállítása pontot.",
   "bp_pin_mismatch": "A két PIN-kód nem egyezett.",

@@ -235,3 +235,4 @@ button.net { border: 0; background: transparent; color: inherit; padding: 0 6px;
 .rcpt-ways button svg { flex: none; } .rcpt-ways button:last-child { grid-column: 1 / -1; }
 
 .app > .tp-step .tp-head button { display: none; }   /* the terminal has its own Back: the arrow above and the Back key */
+.pv-room { padding: 8px 10px 14px; } .pv-room .es-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pv-room .rw-card { padding: 10px; }

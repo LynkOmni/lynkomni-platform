@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "04dca3b4fef0d51cec8ebf17c3c4d6cecf55220a18e0b4693d5f23c5b9c86b8c",
+ "source_sha256": "781fbe68b888b667dd9224e85a69e3766dcf0d76a95a23de00e5c46d973a2c08",
  "texts": {
   "bt_a_already_paid": "Već isplaćeno. Ne isplaćujte ponovno.",
   "bt_a_expired": "Isteklo. Listić nije unovčen na vrijeme.",
@@ -143,6 +143,16 @@
   "bt_way": "Kako se isplaćuje dobitnik",
   "bt_way_bank": "Banka",
   "bt_way_cash_at_shop": "Gotovina u ovoj trgovini",
-  "bt_way_mobile_money": "Mobilni novac"
+  "bt_way_mobile_money": "Mobilni novac",
+  "bt_early_ask": "Kupac traži prijevremenu isplatu",
+  "bt_early_none": "Priređivač sada nema ponudu za ovaj listić.",
+  "bt_early_offer": "Priređivač sada nudi {amount}. Listić se zatim zatvara.",
+  "bt_early_yes": "Kupac pristaje",
+  "bt_kiosk": "Otvori kupcu zaslon za klađenje",
+  "bt_kiosk_done": "Zaslon {number} je otvoren.",
+  "bt_kiosk_how": "Prvo provjerite dob osobe. Zatim upišite broj s njezina zaslona.",
+  "bt_kiosk_number": "Broj na zaslonu",
+  "bt_kiosk_open": "Dob provjerena: otvori",
+  "bt_kiosk_type": "Upišite tri znamenke sa zaslona."
  }
 }

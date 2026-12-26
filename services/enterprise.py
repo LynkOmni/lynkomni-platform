@@ -223,6 +223,11 @@ class MoveIn:
             for r in rows:
                 s.p.exchange_office.add_payee(m, by, str(get(r, "name")).strip(), str(get(r, "bank_details")).strip(), entity_kind=entity_kind)
             return {"applied": len(rows), "report": rep}
+        if kind == "betting_shops":
+            items = [{"ref": str(get(r, "ref")).strip(), "name": str(get(r, "name")).strip(), "country": str(get(r, "country")).strip().upper(),
+                      **{k: E.parse_amount(get(r, k), dec) if str(get(r, k)).strip() else None for k in ("owner_amount", "opening_cash")}} for r in rows]
+            Table(s.p.c.store.db, "movein_betting_shops").put(m, {"items": items})   # each shop opens in LynkBet only once its operator approves it
+            return {"applied": len(items), "report": rep}
         if kind == "bookings":
             items = [{"ref": str(get(r, "ref")).strip(), "customer_ref": str(get(r, "customer_ref")).strip() or None, "service": str(get(r, "service")).strip() or None,
                       "starts_on": E.parse_date(get(r, "starts_on"), date_format), "total": E.parse_amount(get(r, "total"), dec) if str(get(r, "total")).strip() else None} for r in rows]

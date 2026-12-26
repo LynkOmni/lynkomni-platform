@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "0f351118ad02742e8d7d76231350bcb2d535515be5a3805d20e1b573e93cf190",
  "texts": {
   "ck_a_add_money_or_other_way": "Adăugați bani sau alegeți alt mod de plată.",
   "ck_a_ask_bank_or_other_way": "Întrebați banca sau furnizorul dvs., sau alegeți alt mod de plată.",
@@ -167,6 +167,26 @@
   "ckd_t_start": "Începeți testul",
   "ckd_t_title": "Testați două aranjări",
   "ckd_t_win": "Aranjarea {x} merge mai bine.",
-  "ckd_uses": "Folosiri: {n}"
+  "ckd_uses": "Folosiri: {n}",
+  "ck_ch_again": "Alegeți altceva",
+  "ck_ch_choose": "Alege aceasta",
+  "ck_ch_day": "Plătiți în altă zi",
+  "ck_ch_days": "{n} zile",
+  "ck_ch_done_day": "Gata. Încercăm din nou pe {day}.",
+  "ck_ch_done_parts": "Plătiți în rate. Prima este datorată astăzi.",
+  "ck_ch_done_pause": "În pauză până pe {day}.",
+  "ck_ch_done_stop": "Oprit. Această plată nu mai este încercată.",
+  "ck_ch_free": "Alegerea nu costă nimic.",
+  "ck_ch_gap": "Timpul dintre două rate",
+  "ck_ch_long": "Pentru cât timp",
+  "ck_ch_n": "Număr de rate",
+  "ck_ch_parts": "Plătiți în rate",
+  "ck_ch_pause": "Puneți serviciul în pauză",
+  "ck_ch_pause_note": "Serviciul stă în pauză și până atunci nu vi se cere nimic.",
+  "ck_ch_stop": "Opriți această plată",
+  "ck_ch_stop_note": "Această plată nu mai este încercată. Firma poate apoi încheia serviciul.",
+  "ck_ch_title": "Sau alegeți ce vi se potrivește",
+  "ck_ch_way": "Alt mod de plată",
+  "ck_ch_when": "Ziua noii încercări"
  }
 }

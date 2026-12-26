@@ -43,6 +43,8 @@ import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { eyeOpen } from "../../../ts/src/eye.js";
 import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
+import { BetSelfView, bfSample } from "../../../ts/src/betself.js";
+import { betAdultAge } from "../../../ts/src/betting.js";
 import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpage.js";
 import type { KtLook } from "../../../ts/src/checkpage.js";
 import { CkScan } from "../../../ts/src/scanview.js";
@@ -51,12 +53,12 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
 /** `check`: LynkCheck's public pages (blueprint 117.8), a shop's check page or the list of checked issuers; null is the market. */
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | { shop: string }, find: "", kind: "", tell: false };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | "betting" | { shop: string }, find: "", kind: "", tell: false };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -124,7 +126,7 @@ function parse(text: string): number | null {
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
-const address = (): string => { if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
+const address = (): string => { if (P.check === "betting") return `/${BET_SHOP.handle}/betting`; if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
 
 /** A list's link: its code is made by the cloud and kept there only as a digest (services/market.py share_list). */
 const shareLink = (): string => `shop.lynkomni.com/?step=list#${newId()}`;
@@ -190,7 +192,11 @@ const TRUST: Record<string, Omit<KtPage, "business" | "handle">> = { kitchen: { 
 const ISSUERS = (): KtIssuer[] => [["Hill University", "university", 300], ["Lake Exam Board", "exam_board", 210], ["Blue Bird School", "school", 120], ["Riverside Health Council", "licensing_body", 95], [world().shops.find((x) => x.id === "music")!.name, "training_centre", 60]].map(([business, kind, d]) => ({ business: String(business), kind: String(kind), since: ktDay(-Number(d)) }));
 const CKS = new CkScan({ t, icon: (id) => icon(id), now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw() }, undefined, "ck:scan:", false);
 const ktLook = (): KtLook => ({ t, icon: (id) => icon(id), date: (iso) => new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)), prefix: "ck:", btn: { primary: "primary", secondary: "secondary" } });
+/** A betting shop's public page (blueprint 86), only where the law allows: a sample shop; the operator answers each ticket check. */
+const BET_SHOP = { name: "Sample Betting Shop", handle: "sample.betting", address: "Sample Street 1", hours: "08:00 – 20:00", phone: "+000 000 0000", operators: [{ name: "Sample Operator 1", licence: "SAMPLE-0001" }, { name: "Sample Operator 2", licence: "SAMPLE-0002" }] };
+const BETS = new BetSelfView(bfSample(() => Math.floor(Date.now() / 1000), 100, betAdultAge(null)), { t, icon: (id) => icon(id), lang: () => W.htmlLang(), prefix: "bf:", online: () => S.online, ready: () => !S.realUser, money: (n) => C.money(n), when: (x) => C.date(x * 1000), hour: (x) => C.clock(x * 1000), days: String, chip: () => "", draw: () => draw(), classes: { primary: "primary", secondary: "secondary" } }, false);
 function checkBody(): string {
+  if (P.check === "betting") return BETS.shopHtml(BET_SHOP);
   const l = ktLook(), told = P.tell ? ktReportHtml(l) : "";
   if (P.check === "issuers") return told + ktIssuersHtml(l, ISSUERS(), P.find, P.kind);
   const s = world().shops.find((x) => x.id === (P.check as { shop: string }).shop)!;
@@ -216,7 +222,7 @@ setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DA
 type Copy = { M: MkState; P: typeof P };
 const GUARD = new LeaveGuard(HISTORY_RULES, () => $("#screen"), (k) => t(k));
 /** What the Back arrow names: the place kept for that address (a payment step or a check has none of its own). */
-const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
+const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.check === "betting" ? BET_SHOP.name : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
 /** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
 const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
@@ -245,6 +251,7 @@ function act(a: string): void {
     if (w === "page") { P.check = { shop: id }; CKS.reset(); } else if (w === "issuers") P.check = "issuers"; else if (w === "scan") { CKS.act(v.slice(5)); }
     draw(); return;
   }
+  if (k === "bf") { BETS.doAct(a); draw(); return; }
   if (k === "mk") P.check = null;
   if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
@@ -283,6 +290,7 @@ function load(k: Sample): void {
   if (k === "category") go({ at: "category", id: "pantry" });
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
+  if (k.startsWith("betting")) { P.check = "betting"; BETS.typed = ""; BETS.got = null; BETS.bad = ""; if (k === "betting_answer") { BETS.typed = "SAMPLEWIN1"; BETS.doAct("bf:check"); } }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }
   if (k === "compare_full") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!, ID["chicken"]!]; mkAct(M, world(), `compare:${ID["book"]}`); }
@@ -366,7 +374,7 @@ function main(): void {
     else if (f === "ck:kind") { P.kind = el.value; draw(); }
     else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();
   });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f.startsWith("bf:")) BETS.input(f, el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

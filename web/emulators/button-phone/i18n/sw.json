@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Nakubali",
   "bp_alert": "Arifa ya usalama inasubiri. Fungua Ujumbe uisome.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Chagua PIN ya tarakimu 4 hadi 8:",
   "bp_new_sign_in": "Kuingia kupya kwenye akaunti yako",
   "bp_no_messages": "Hakuna ujumbe mpya.",
+  "bp_pay": "Lipa mtoa huduma",
   "bp_pin_again": "Weka PIN hiyo tena:",
   "bp_pin_help": "PIN ya mfanyakazi huwekwa upya na mmiliki au meneja kwenye kifaa. Kwa PIN ya akaunti yako, chagua Weka PIN mpya.",
   "bp_pin_mismatch": "PIN hazikufanana.",

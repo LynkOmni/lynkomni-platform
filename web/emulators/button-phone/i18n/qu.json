@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Arí nini",
   "bp_alert": "Amachay willapay suyachkan. Willakuykunata kichay ñawinchanaykipaq.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "4 nisqamanta 8 nisqakama yupayniyuq PIN nisqata akllay:",
   "bp_new_sign_in": "Cuentaykipi musuq yaykuy",
   "bp_no_messages": "Mana musuq willakuykuna kanchu.",
+  "bp_pay": "Quqman pagay",
   "bp_pin_again": "Kikin PIN nisqata hukmanta qillqay:",
   "bp_pin_help": "Llamk'aqpa PIN nisqantaqa dueño utaq kamachiq aparatopi musuqyachin. Kikin cuentaykipa PIN nisqanpaqqa PIN nisqayta musuqyachiy akllay.",
   "bp_pin_mismatch": "Iskaynin PIN mana kaqllachu karqan.",

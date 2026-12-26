@@ -22,7 +22,7 @@ def svg(path):
 
 
 # Shared word packs: an emulator that imports the module carries the folder's words too (one translation, used everywhere).
-SHARED_WORDS = (("ts/src/peopleview.js", os.path.join("web", "people")), ("ts/src/voteview.js", os.path.join("web", "vote")), ("ts/src/myvotes.js", os.path.join("web", "vote")), ("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/mychecks.js", os.path.join("web", "check")), ("ts/src/mychecks.js", os.path.join("web", "office")), ("ts/src/mychecks.js", os.path.join("web", "work")), ("ts/src/checkpage.js", os.path.join("web", "check")), ("ts/src/checkpage.js", os.path.join("web", "office")), ("ts/src/checkpage.js", os.path.join("web", "work")), ("ts/src/scanview.js", os.path.join("web", "check")), ("ts/src/checkphone.js", os.path.join("web", "check")), ("ts/src/scanview.js", os.path.join("web", "office")), ("ts/src/scanview.js", os.path.join("web", "work")), ("ts/src/scanview.js", os.path.join("web", "person")), ("ts/src/officeview.js", os.path.join("web", "check")), ("ts/src/officeview.js", os.path.join("web", "academy")), ("ts/src/academylearn.js", os.path.join("web", "academy")), ("ts/src/mycards.js", os.path.join("web", "cards")), ("ts/src/mywallet.js", os.path.join("web", "wallet")), ("ts/src/myrewards.js", os.path.join("web", "rewards")), ("ts/src/officeview.js", os.path.join("web", "rewards")), ("ts/src/officeview.js", os.path.join("web", "person")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/wrongview.js", os.path.join("web", "assist")), ("ts/src/qualityview.js", os.path.join("web", "assist")), ("ts/src/checkdeskview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/officeview.js", os.path.join("web", "alerts")), ("ts/src/deskdemo.js", os.path.join("web", "market")), ("ts/src/cartdemo.js", os.path.join("web", "checkout")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/officeview.js", os.path.join("web", "devdocs")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
+SHARED_WORDS = (("ts/src/essentialview.js", os.path.join("web", "essential")), ("ts/src/providerphone.js", os.path.join("web", "essential")), ("ts/src/officeview.js", os.path.join("web", "essential")), ("ts/src/officeview.js", os.path.join("web", "betting")), ("ts/src/betself.js", os.path.join("web", "betting")), ("ts/src/peopleview.js", os.path.join("web", "people")), ("ts/src/voteview.js", os.path.join("web", "vote")), ("ts/src/myvotes.js", os.path.join("web", "vote")), ("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/mychecks.js", os.path.join("web", "check")), ("ts/src/mychecks.js", os.path.join("web", "office")), ("ts/src/mychecks.js", os.path.join("web", "work")), ("ts/src/checkpage.js", os.path.join("web", "check")), ("ts/src/checkpage.js", os.path.join("web", "office")), ("ts/src/checkpage.js", os.path.join("web", "work")), ("ts/src/scanview.js", os.path.join("web", "check")), ("ts/src/checkphone.js", os.path.join("web", "check")), ("ts/src/scanview.js", os.path.join("web", "office")), ("ts/src/scanview.js", os.path.join("web", "work")), ("ts/src/scanview.js", os.path.join("web", "person")), ("ts/src/officeview.js", os.path.join("web", "check")), ("ts/src/officeview.js", os.path.join("web", "academy")), ("ts/src/academylearn.js", os.path.join("web", "academy")), ("ts/src/mycards.js", os.path.join("web", "cards")), ("ts/src/mywallet.js", os.path.join("web", "wallet")), ("ts/src/myrewards.js", os.path.join("web", "rewards")), ("ts/src/officeview.js", os.path.join("web", "rewards")), ("ts/src/officeview.js", os.path.join("web", "person")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/wrongview.js", os.path.join("web", "assist")), ("ts/src/qualityview.js", os.path.join("web", "assist")), ("ts/src/checkdeskview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/officeview.js", os.path.join("web", "alerts")), ("ts/src/deskdemo.js", os.path.join("web", "market")), ("ts/src/cartdemo.js", os.path.join("web", "checkout")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/officeview.js", os.path.join("web", "devdocs")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
 
 
 def uses_shell(emulator):
@@ -213,6 +213,34 @@ def market_words(emulator, texts):
     return {k for k in texts if k in named or k in desk or (buyer and not k.startswith("mkd_"))}
 
 
+def essential_words(emulator, words):
+    """The words of Pay a provider this page can show: at a counter or a kiosk nothing of anybody's own, in an account no cash, and in the
+    Business app only the list for many people (ts/src/essentialbulk.ts)."""
+    import re
+    if imports_part(emulator, "providerphone.ts"):                    # a basic phone: the menu's own words, no page words
+        with open(os.path.join(ROOT, "ts", "src", "providerphone.ts"), encoding="utf-8") as f: src = f.read()
+        return set(re.findall(r'"(es_[a-z_]+)"', src)) | imported_literals(emulator) | {k for k in words if k.startswith(("es_s_", "es_c_", "es_t_", "es_n_", "es_d_"))}
+    if not imports_part(emulator, "essentialview.ts"):
+        with open(os.path.join(ROOT, "ts", "src", "essentialbulk.ts"), encoding="utf-8") as f: return set(re.findall(r'"((?:es|of_page)_[a-z_]+)"', f.read())) | {"es_sample"}
+    till = ("es_home", "es_low", "es_b_", "es_save", "es_name", "es_remind", "es_make_regular", "es_regular", "es_how_often", "es_e_", "es_most", "es_start", "es_split", "es_people", "es_shared", "es_bills", "es_due", "es_pay_it", "es_waits", "es_mine",
+            "es_see", "es_remove", "es_find", "es_none", "es_show_all", "es_plan", "es_g_", "es_t_approval", "es_sample", "of_page")
+    return {k for k in words if not k.startswith(("es_b_", "es_cash", "es_commission", "of_page") if emulator == "account-site" else till)}
+
+
+def betting_words(emulator, words):
+    """LynkBet's words a page can show: the office has its own (bx_), the board of ts/src/betself.ts only what it names, and a kiosk or an
+    account the customer's screens."""
+    import re
+    if not imports_part(emulator, "betself.ts"): return {k for k in words if not k.startswith("bf_")}
+    with open(os.path.join(ROOT, "ts", "src", "betself.ts"), encoding="utf-8") as f: src = f.read()
+    board = set(re.findall(r'"(bf_[a-z_]+)"', src[src.index("export function bfBoardHtml"):])) | {"bf_home", "bf_draw", "bf_away"}
+    with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f: whole = "BetSelfView" in f.read()
+    if not whole: return board
+    if emulator == "shop-page": return {k for k in words if k.startswith(("bf_shop_", "bf_a_", "bf_typed", "bf_help")) or k in ("bf_licence", "bf_ahead", "bf_age", "bf_check", "bf_prepare", "bf_needs_net", "bf_coming")}
+    own = ("bf_keep", "bf_tell", "bf_paper", "bf_none", "bf_drop", "bf_until", "bf_limit", "bf_break", "bf_stop_betting", "bf_sure", "bf_operator_keeps", "bf_mine")
+    return {k for k in words if k.startswith("bf_") and k not in ("bf_starts", "bf_results", "bf_odds_move", "bf_board_offline") and not (emulator != "account-site" and k in own) and not k.startswith("bf_shop_") and k not in ("bf_licence", "bf_ahead")}
+
+
 def checkout_words(emulator, texts):
     """LynkCart's words a page can show: the pay page's are all but the seller's; the Business app's are those the seller's side (ts/src/cartdesk.ts) names."""
     import re
@@ -335,6 +363,12 @@ def language_packs(emulator):
                 for part in ("xcdesk", "xcboard", "xcpartner"):          # the business pages and the parts they draw
                     with open(os.path.join(ROOT, "ts", "src", f"{part}.ts"), encoding="utf-8") as f: keep |= set(re.findall(r'"([a-z][a-z0-9]*_[a-z0-9_]+)"', f.read()))
                 keep |= {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xd_p_", "xd_paper_", "of_page_xd_"))}
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith(os.path.join("web", "betting")):   # LynkBet: the office pages, the customer's own screens and the board each carry their own words
+            keep = betting_words(emulator, shared.get("en", {}).get("texts", {}))
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith(os.path.join("web", "essential")):   # Pay a provider: a person's page, a counter or kiosk, and a business's list each carry their own words
+            keep = essential_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("checkout"):
             keep = checkout_words(emulator, shared.get("en", {}).get("texts", {}))

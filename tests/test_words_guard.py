@@ -2,7 +2,7 @@
 two, because it borrowed LynkAttend's words and the page builder left LynkAttend's words out). For every emulator: every word
 name its own code, or any code it imports, writes out must be packed into that emulator's file, in English and in every
 language pack it carries. Runs without a browser, so it runs in every check."""
-import os, re, unittest
+import json, os, re, unittest
 from web.emulators import build_data as B
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +40,10 @@ def word_names(emulator):
     return names
 
 
+with open(os.path.join(B.ROOT, "web", "essential", "strings.en.json"), encoding="utf-8") as _f: ESSENTIAL = json.load(_f)
+with open(os.path.join(B.ROOT, "web", "betting", "strings.en.json"), encoding="utf-8") as _f: BETTING = json.load(_f)
+
+
 class WordsGuard(unittest.TestCase):
     def test_every_reason_the_exchange_phone_gives_has_its_words(self):
         """A reason is written as a pair of word names in a table, so it is checked by itself (owner's rule: no raw word name)."""
@@ -62,6 +66,8 @@ class WordsGuard(unittest.TestCase):
             if emu in B.ONE_TRACKER: used -= {w for w in used if w.startswith(("trk_", "tl_", "tw_")) and w not in B.tracker_words(B.ONE_TRACKER[emu])}          # the tower's words: this page never draws it
             if emu == "account-site": used -= {w for w in used if B.account_leaves(w)}   # the business's Brand look page and the public ideas board: this page never draws them
             packs = B.language_packs(emu)
+            if B.imports_part(emu, "essentialview.ts"): used -= {w for w in used if w.startswith("es_") and w not in B.essential_words(emu, ESSENTIAL)}      # Pay a provider: a counter and a kiosk never draw a person's own part, an account never the cash lines
+            if B.imports_part(emu, "betself.ts"): used -= {w for w in used if w in BETTING and w not in B.betting_words(emu, BETTING)}      # LynkBet: a kiosk never draws a person's own tickets, the board never a slip
             for lang, pack in packs.items():
                 gone = sorted(used - set(pack["texts"]))
                 if gone:

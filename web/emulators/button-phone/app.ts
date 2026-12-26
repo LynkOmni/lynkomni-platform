@@ -13,6 +13,12 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
 import { cyPage, cyStart, cyStep, cyTyped } from "../../../ts/src/checkphone.js";
 import type { CyState } from "../../../ts/src/checkphone.js";
+import { pvPage, pvStart, pvStep } from "../../../ts/src/providerphone.js";
+import type { PvCtx, PvState } from "../../../ts/src/providerphone.js";
+import { ES_SERVICES, esService } from "../../../ts/src/essential.js";
+import type { EsServiceId } from "../../../ts/src/essential.js";
+import { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
+import type { EsQuote, EsRefusal } from "../../../ts/src/essentiallive.js";
 import { mfPage, mfStart, mfStep } from "../../../ts/src/mapphone.js";
 import type { MfCtx, MfState } from "../../../ts/src/mapphone.js";
 import { gbPage, gbStart, gbStep } from "../../../ts/src/gatephone.js";
@@ -57,7 +63,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "seats" | "check" | "gate" | "rates" | "cctv" | "ads", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "seats" | "check" | "provider" | "gate" | "rates" | "cctv" | "ads" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -129,8 +135,33 @@ const AFH = { st: afStart() as AfState, tries: 0, ads: [] as { id: string; name:
 const afCtx = (): AfCtx => ({ names: { new: t("adp_new"), mine: t("adp_title"), stop: t("adp_o_stop") }, items: PRODUCTS.map((x): [string, string] => [x.name, t(x.name)]), ads: AFH.ads.map((x): [string, string] => [x.id, x.name]), money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(cents / 100),
   one: (id) => { const x = AFH.ads.find((y) => y.id === id)!; return { spent: x.spent, most: x.most, state: x.on ? "on" : "off" }; }, left: Math.max(0, 5 - AFH.tries), pin: (typed) => { if (typed === ACCT_PIN) { AFH.tries = 0; return "ok"; } return ++AFH.tries >= 5 ? "locked" : "wrong"; } });
 /** What this phone can do, in one list: eight on a page, and 9 is More (the same key as on every menu of a basic phone). */
-const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"]] as const;
+const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"]] as const;
 const MODE_PAGE = 8, modePage = (): number => Math.floor(S.sel / MODE_PAGE), modeMore = (): void => { const next = (modePage() + 1) * MODE_PAGE; S.sel = next < MODES.length ? next : 0; };
+/** Pay a provider by basic phone (blueprint 85; core/channels.py provider menu, services/essential_phone.py): sample providers whose names
+ *  say so; "*" types the sample number. The payment partner's request comes to the phone, and the code is read under My purchases. */
+const VP = { st: pvStart() as PvState, live: null as LiveEssential | null, seen: new Map<string, EsQuote>(), n: 0 };
+const VP_TRY: Partial<Record<string, string>> = { power_token: "79927398713", power_bill: "20260101", water: "30303030", tv: "1234567890", internet: "40404040", school_fees: "S-1042", tickets: "2", transport_card: "5555500000" };
+const VP_NO: Partial<Record<EsRefusal, string>> = { coming_soon: "coming_soon", partner_decides: "es_n_partner", provider_down: "es_n_down", offer_gone: "es_n_offer_gone", offer: "es_n_offer", amount: "es_n_amount", missing: "es_n_missing", only_digits: "es_n_digits", length: "es_n_length", check_digit: "es_n_check" };
+const vpUnit = (): number => 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2);
+const vpNow = (): number => Math.floor(Date.now() / 1000);
+const vpLive = (): LiveEssential => (VP.live ??= new LiveEssential(esSample(C.pack().code, C.pack().currency, vpUnit() * (vpUnit() > 1 ? 1 : 100), Math.floor(vpNow() / 86400)), "caller", vpNow, () => null, { ready: () => !S.realUser }));
+const vpMoney = (n: number): string => new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency }).format(n / vpUnit());
+function vpQuote(s: PvState): EsQuote | { refused: EsRefusal } {
+  const k = [s.service, s.provider, s.offer, s.amount, s.detail].join("|"), had = VP.seen.get(k); if (had) return had;
+  const q = vpLive().quote({ service: s.service as EsServiceId, provider: s.provider!, country: C.pack().code, detail: s.detail, offer: s.offer, amount: s.amount }); if (!("refused" in q)) VP.seen.set(k, q); return q;
+}
+const vpCtx = (): PvCtx => { const k = vpLive(), p = (id: string) => k.providers.find((x) => x.id === id)!, at = C.pack().code; return {
+  say: (w) => t(w), own: "5550101", services: () => ES_SERVICES.filter((x) => !("partner_decides" in x && x.partner_decides) && !("step_up" in x && x.step_up) && x.detail !== "device" && k.find(x.id, at).length).map((x): [string, string] => [x.id, t(`es_s_${x.id}`)]),
+  providers: (s) => k.find(s as EsServiceId, at).map((x): [string, string] => [x.id, x.name]), offers: (s, id) => p(id).offers(s as EsServiceId).map((o): [string, string] => [o.id, `${o.size ? new Intl.NumberFormat(C.locale(), { style: "unit", unit: "megabyte" }).format(o.size) : o.name ?? ""} ${vpMoney(o.amount)}`.trim()]),
+  kind: (s) => esService(s as EsServiceId).amount ?? "", detail: (s) => esService(s as EsServiceId).detail, limits: (s, id) => { const r = p(id).rule(s as EsServiceId); return { least: vpMoney(r.least ?? 1), most: vpMoney(r.most ?? 0) }; }, minor: (x) => (/^[0-9]{1,7}$/.test(x) && Number(x) > 0 ? Number(x) * vpUnit() : null),
+  quote: (s) => { const q = vpQuote(s); return "refused" in q ? { refused: VP_NO[q.refused] ?? "es_n_not_known" } : { provider: p(q.ask.provider).name, holder: q.holder, fee: vpMoney(q.fee), total: vpMoney(q.total), signs: q.signs }; }, asked: () => "waiting",
+  mine: () => k.mine().map((b) => ({ name: `${t(`es_s_${b.quote.ask.service}`)}, ${vpMoney(b.quote.total)}`, says: b.state === "waiting_payment" ? "waiting" : b.state === "payment_failed" ? "failed" : b.state === "refund_due" || b.state === "refund_asked" ? "refund" : b.state, code: b.state === "delivered" ? b.result?.text ?? null : null })) }; };
+/** After Yes: the purchase is made once, and the payment partner's answer comes a moment later. */
+function vpPay(): void {
+  const q = vpQuote(VP.st); if ("refused" in q) return; const k = vpLive(), b = k.buy(q.id, `call-${VP.n++}`, { confirmed: q.must }); if (!("purchase" in b)) return;
+  const say = (state: string): void => { LOG.emit("ProviderPurchaseMoved", { purchase_id: b.purchase, state, service: q.ask.service }, "server"); }; say("waiting_payment"); VP.seen.clear();
+  window.setTimeout(() => say(k.paid(b.purchase, !S.fail)), 1500);
+}
 const ACCT_PIN = "4719";                 // the sample account's PIN
 const DURESS_PIN = "8642";               // the sample duress PIN (owner rule 2026-11-24): the same pages, and the cloud raises the alert silently
 const SAMPLE_USER = "ama.shop";          // "*" types it: a basic phone types letters by tapping a key several times
@@ -186,6 +217,7 @@ function channelBody(): string {
   if (PH.mode === "check") return `${head}<pre class="bussd" role="status">${esc(chRender(cyPage(CY.st, cyCtx), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "seats") return `${head}<pre class="bussd" role="status">${esc(chRender(spPage(SP.st, spCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "ads") return `${head}<pre class="bussd" role="status">${esc(chRender(afPage(AFH.st, afCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(AFH.st.screen === "sure" || AFH.st.screen === "wrong" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "provider") { const hint = VP.st.screen === "detail" ? VP_TRY[VP.st.service ?? ""] : undefined; return `${head}<pre class="bussd" role="status">${esc(chRender(pvPage(VP.st, vpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${hint ? `<p class="bnote">${esc(t("bp_star_hint", { name: hint }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`; }
   if (PH.mode === "sms") return `${head}<p class="bt">${esc(t("ch_message_to"))}</p><p class="bsms">${esc(PH.sms)}_</p>${PH.reply ? `<p class="bsms in" role="status">${esc(PH.reply)}</p>` : ""}${soft(t("ch_send"), t("back"))}`;
   const text = chRender(chPage(PH.st, chCtx()), (k) => t(k));
   const spoken = PH.mode === "voice" ? `<p class="bnote">${icon("ui-mic")} ${esc(t("ch_spoken"))}</p>` : "";
@@ -205,7 +237,7 @@ function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
     if (n && n[1] === "9") modeMore(); else if (n && /^[1-8]$/.test(n[1]!)) pickMode(modePage() * MODE_PAGE + Number(n[1]) - 1);
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
     else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(MODES.length - 1, S.sel + 1);
@@ -296,6 +328,11 @@ function channelAct(a: string): void {
   }
   if (PH.mode === "seats") {
     if (n) PH.input = (PH.input + n[1]).slice(0, 2); else if (a === "call" || a === "soft:left") { const [st, ends] = spStep(SP.st, PH.input, spCtx()); PH.input = ""; SP.st = st; PH.ended = ends; }
+    draw(); return;
+  }
+  if (PH.mode === "provider") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 20); else if (a === "star" && VP.st.screen === "detail") PH.input = VP_TRY[VP.st.service ?? ""] ?? "1";
+    else if (a === "call" || a === "soft:left") { const [st, ends, action] = pvStep(VP.st, PH.input, vpCtx()); PH.input = ""; VP.st = st; PH.ended = ends; if (action) vpPay(); }
     draw(); return;
   }
   if (PH.mode === "acct") {

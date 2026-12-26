@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "04dca3b4fef0d51cec8ebf17c3c4d6cecf55220a18e0b4693d5f23c5b9c86b8c",
+ "source_sha256": "781fbe68b888b667dd9224e85a69e3766dcf0d76a95a23de00e5c46d973a2c08",
  "texts": {
   "bt_a_already_paid": "Ua uma ona totogi. Aua le toe totogia.",
   "bt_a_expired": "Ua uma lona aso. E leʻi totogiina le pepa i le taimi.",
@@ -143,6 +143,16 @@
   "bt_way": "Le auala e totogi ai le manumalo",
   "bt_way_bank": "Faletupe",
   "bt_way_cash_at_shop": "Tupe pepa i lenei faleoloa",
-  "bt_way_mobile_money": "Tupe telefoni"
+  "bt_way_mobile_money": "Tupe telefoni",
+  "bt_early_ask": "Ua talosaga le tagata fa'atau mo se totogi vave",
+  "bt_early_none": "E leai se ofo a le kamupani mo lenei pepa i le taimi nei.",
+  "bt_early_offer": "E ofoina mai e le kamupani le {amount} i le taimi nei. Ona tapuni lea o le pepa.",
+  "bt_early_yes": "Ua malie le tagata fa'atau",
+  "bt_kiosk": "Tatala le lau peti a se tagata fa'atau",
+  "bt_kiosk_done": "Ua tatala le lau {number}.",
+  "bt_kiosk_how": "Siaki muamua le matua o le tagata. Ona tusi lea o le numera o i luga o lana lau.",
+  "bt_kiosk_number": "Numera i luga o le lau",
+  "bt_kiosk_open": "Ua siaki le matua: tatala",
+  "bt_kiosk_type": "Tusi numera e tolu o i luga o le lau."
  }
 }

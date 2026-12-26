@@ -1456,6 +1456,32 @@
     "fields"
    ],
    "note": "Something the public may see changed (hours, address, phone, name or website): only which fields, never what they say."
+  },
+  "ProviderPurchaseMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "purchase_id",
+    "service"
+   ],
+   "note": "Pay a provider: a purchase took a step. Never the number, meter or account, the provider's answer or an amount."
+  },
+  "MoneyStepMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "what",
+    "step_id"
+   ],
+   "note": "LynkMPay: a payment, refund, dispute or list of people to pay took a step. Never the customer, the way to pay, a reason or an amount."
+  },
+  "RecoveryMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "case_id"
+   ],
+   "note": "LynkRecover: a payment that did not go through took a step. Never the customer, the way to pay, the reason or an amount."
   }
  }
 }

@@ -811,6 +811,8 @@
   "write_message": "Nachricht schreiben",
   "wrong_code": "Falscher Code. Bitte erneut versuchen.",
   "your_data_yours": "Ihre Daten gehören Ihnen. Sie können sie jederzeit exportieren.",
-  "your_phone": "Ihre Telefonnummer"
+  "your_phone": "Ihre Telefonnummer",
+  "it_betting": "Wetten",
+  "it_buy_many": "Für viele Personen kaufen"
  }
 }

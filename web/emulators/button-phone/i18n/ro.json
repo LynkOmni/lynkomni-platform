@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Sunt de acord",
   "bp_alert": "O alertă de securitate așteaptă. Deschideți Mesaje ca s-o citiți.",
@@ -94,6 +94,7 @@
   "ch_text": "Trimiteți un SMS",
   "ch_voice": "Sunați la meniul vocal",
   "ch_working": "O clipă, lucrez la asta.",
-  "title": "LynkPOS pe un telefon cu butoane"
+  "title": "LynkPOS pe un telefon cu butoane",
+  "bp_pay": "Plătiți un furnizor"
  }
 }

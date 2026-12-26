@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Ou te ioe",
   "bp_alert": "O loʻo faʻatali se lapataʻiga saogalemu. Tatala Feʻau e faitau ai.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Filifili se PIN e 4 i le 8 numera:",
   "bp_new_sign_in": "Ulufale fou i lau teugatupe",
   "bp_no_messages": "E leai ni feʻau fou.",
+  "bp_pay": "Totogi se tagata tuʻuina atu",
   "bp_pin_again": "Toe tusi le PIN lava lea:",
   "bp_pin_help": "O le PIN a le aufaigaluega e toe seti e le pule pe se pule faʻatonu i le masini. Mo le PIN o lau lava teugatupe, filifili Toe seti laʻu PIN.",
   "bp_pin_mismatch": "E le tutusa PIN e lua.",

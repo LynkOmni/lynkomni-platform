@@ -28,10 +28,18 @@ import { watchNames } from "../../../ts/src/names.js";
 import { AccessGate } from "../../../ts/src/permissions.js";
 import { ScanCam } from "../../../ts/src/scancam.js";
 import { CkScan } from "../../../ts/src/scanview.js";
+import { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
+import { ES_SERVICES } from "../../../ts/src/essential.js";
+import { EssentialView } from "../../../ts/src/essentialview.js";
+import { countryNamer, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
+import type { FieldCtx } from "../../../ts/src/fields.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
+import { betAdultAge } from "../../../ts/src/betting.js";
+import { BetSelfView, bfSample } from "../../../ts/src/betself.js";
+
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "door" | "tickets" | "answer" | "near" | "check";
+type Mode = "home" | "door" | "tickets" | "answer" | "near" | "check" | "provider" | "bet";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -59,6 +67,32 @@ function nearHtml(): string {
   const far = new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", unitDisplay: "short", maximumFractionDigits: 1 }), list: [string, number, boolean | null][] = need === "clinic" ? [["A", 1.2, true], ["C", 1.9, null], ["B", 0.8, false]] : need === "pharmacy" ? [["A", 0.4, true], ["B", 1.6, false]] : [["A", 2.2, true]];
   return `<div class="khome knear"><div class="kneeds">${MF_NEEDS.map((k) => `<button type="button" class="kchoice" data-act="near:${k}" aria-pressed="${k === need}"><span><strong>${esc(needWord(k))}</strong></span></button>`).join("")}</div>${list.map(([n, km, open]) => `<div class="kfound"><strong>Sample ${n}</strong><span>${esc(`${far.format(km)} · ${t(open === null ? "mp_h_unknown" : open ? "mp_v_open" : "mp_v_closed")}`)}</span></div>`).join("")}</div>`;
 }
+/** Pay a provider at the kiosk (blueprint 85): one person at a time, nothing kept for the next; loans, insurance, savings and sending
+ *  money are not sold here, because they need the person's own account. Sample providers whose names say so. */
+const PV_SOLD = ES_SERVICES.filter((s) => !("partner_decides" in s && s.partner_decides) && !("step_up" in s && s.step_up)).map((s) => s.id);
+let PV_DIGITS = "", PV_FULL = "", PV: EssentialView | null = null;
+const pvFields = (): FieldCtx => ({ t, lang: C.locale(), packs: DATA.packs as unknown as FieldCtx["packs"], packOrder: DATA.packOrder, countryName: countryNamer(C.locale(), DATA.packs as unknown as FieldCtx["packs"], C.pack().code), onPhone: (_id, v) => { PV_DIGITS = v.digits; PV_FULL = v.valid ? v.international : ""; } });
+function pvView(): EssentialView {
+  if (PV) return PV;
+  const cur = C.pack().currency, dec = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2, now = (): number => Math.floor(Date.now() / 1000), country = C.pack().code;
+  const k = new LiveEssential(esSample(country, cur, 10 ** dec * (dec ? 1 : 100), Math.floor(now() / 86400)), "visitor", now, () => null, { ready: () => !S.realUser });
+  return (PV = new EssentialView(k, { t, icon: (id) => icon(id), lang: () => (W.isTest() ? "en" : S.lang), prefix: "es:", online: () => S.online, country: () => country, now, money: (n, c) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: c }).format(n / 10 ** dec), decimals: () => dec,
+    phone: (id, label, land) => phoneFieldHtml(pvFields(), { id, label, country: land, digits: PV_DIGITS }), number: () => PV_FULL || null, chip, copy: () => { /* the kiosk prints the code */ }, classes: { secondary: "ghost", note: "es-note", field: "es-field" }, till: { only: () => PV_SOLD, cash: false },
+    pay: (_b, answer) => { window.setTimeout(() => answer(S.online && !S.fail), 1500); }, stepUp: (then) => then(), draw: () => draw() }));
+}
+const pvReset = (): void => { PV?.quiet(); PV = null; PV_DIGITS = ""; PV_FULL = ""; };
+/** Preparing a bet at the kiosk (blueprint 86), only in a betting shop: closed until staff at the counter checked the person's age; the slot
+ *  prints a code, the money is paid at the counter, and every 30 minutes the screen stops and asks. Sample games and tickets. */
+let BF_SHOP = false, BF: BetSelfView | null = null, BF_STAFF = 0;
+function bfView(): BetSelfView {
+  if (BF) return BF;
+  const cur = C.pack().currency, dec = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2, now = (): number => Math.floor(Date.now() / 1000);
+  return (BF = new BetSelfView(bfSample(now, 10 ** dec * (dec ? 1 : 100), betAdultAge(null)), { t, icon: (id) => icon(id), lang: () => (W.isTest() ? "en" : S.lang), prefix: "bf:", online: () => S.online, ready: () => !S.realUser, money: (n) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: cur }).format(n / 10 ** dec),
+    when: (x) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium" }).format(x * 1000), hour: (x) => clock(x * 1000), days: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "day", unitDisplay: "long" }).format(n), chip, draw: () => draw(), classes: { primary: "primary", secondary: "ghost" } }, false));
+}
+const bfReset = (): void => { window.clearTimeout(BF_STAFF); BF?.quiet(); BF = null; };
+/** The staff's answer from the counter (a sample: in use the betting counter sends it). */
+const bfStaff = (): void => { window.clearTimeout(BF_STAFF); BF_STAFF = window.setTimeout(() => { if (S.mode === "bet" && S.online) { bfView().staffOpened(); draw(); } }, 4000); };
 /** LynkCheck on the kiosk: anyone checks a paper, a ticket or a label, with no account; nobody is let in here and nothing is kept. */
 const CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { void CHECK.read(text); }, () => draw());
 const CHECK = new CkScan({ t, icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw(), camera: () => CAM.view(), signal: (good) => KIT.press(good ? "confirm" : "error") }, undefined, "ck:scan:", false);
@@ -68,6 +102,8 @@ function home(): string {
     <button type="button" class="kchoice" data-act="go:tickets">${icon("product-queue")}<span><strong>${esc(t("k_ticket"))}</strong><span>${esc(t("k_ticket_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:answer">${icon("product-survey")}<span><strong>${esc(t("k_answer"))}</strong><span>${esc(t("k_answer_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:check">${icon("product-check")}<span><strong>${esc(t("of_page_ck_scan"))}</strong><span>${esc(t("kc_code"))}</span></span></button>
+    <button type="button" class="kchoice" data-act="go:provider">${icon("product-essential")}<span><strong>${esc(t("k_pay"))}</strong><span>${esc(t("nm_essential"))}</span></span></button>
+    ${BF_SHOP ? `<button type="button" class="kchoice" data-act="go:bet">${icon("product-bet")}<span><strong>${esc(t("bf_prepare"))}</strong><span>${esc(t("nm_bet"))}</span></span></button>` : ""}
     <button type="button" class="kchoice" data-act="go:near">${icon("product-map")}<span><strong>${esc(t("mp_h_near"))}</strong><span>${esc(MF_NEEDS.map((k) => needWord(k)).join(" · "))}</span></span></button></div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
@@ -78,6 +114,8 @@ function screen(): string {
   }
   if (S.mode === "tickets") return bar(t("k_ticket")) + quKioskView(PH.q, quLook());
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
+  if (S.mode === "provider") return `${bar(t("k_pay"))}<div class="of-phone">${pvView().html()}</div>`;
+  if (S.mode === "bet") return `${bar(t("bf_prepare"))}<div class="of-phone">${bfView().html()}</div>`;
   if (S.mode === "check") return `${bar(t("of_page_ck_scan"))}<div class="of-phone">${CHECK.html()}</div>`;
   if (S.mode === "near") return bar(t("mp_h_near")) + nearHtml();
   return home();
@@ -99,13 +137,14 @@ function startTrail(): void {
   TRAIL = deviceTrail(HISTORY_RULES, { where: () => (S.mode === "door" ? { id: "door", path: "/attendance/door" } : { id: S.mode, path: "/queue/kiosk", step: S.mode === "home" ? undefined : S.mode }),
     state: S, keys: ["mode"], draw: () => draw(), device: "tablet" });
 }
-function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode !== "check") CAM.off(); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
+function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "provider") wireFields($("#screen"), pvFields()); if (S.mode !== "check") CAM.off(); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen();
   $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
-  paper.hidden = !tk; paper.innerHTML = tk ? quPaper(PH.q, tk, { ...quLook(), paper: true }) : "";
+  const slip = S.mode === "provider" ? pvView().slip() : S.mode === "bet" ? bfView().slip() : null;                                  // the code comes out of the slot once the provider has delivered
+  paper.hidden = !tk && !slip; paper.innerHTML = tk ? quPaper(PH.q, tk, { ...quLook(), paper: true }) : slip ? `<strong>${esc(slip[0]!)}</strong>${slip.slice(1).map((x) => `<div>${esc(x)}</div>`).join("")}` : "";
 }
 function act(a: string): void {
   if (a.startsWith("at:")) PH.att.act(a, { online: S.online, partner: !S.realUser });
@@ -116,8 +155,12 @@ function act(a: string): void {
   else if (a === "go:door") { S.mode = "door"; PH.att.doorReset(); }
   else if (a.startsWith("ck:scan:")) CHECK.act(a.slice(8));
   else if (a === "go:check") { S.mode = "check"; CHECK.reset(); }
+  else if (a.startsWith("es:")) pvView().doAct(a);
+  else if (a === "go:provider") { S.mode = "provider"; pvReset(); }
+  else if (a.startsWith("bf:")) { bfView().doAct(a); if (bfView().page === "wait") bfStaff(); }
+  else if (a === "go:bet") { S.mode = "bet"; bfReset(); bfStaff(); }
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
-  else if (a === "go:home") { S.mode = "home"; PH.att.doorReset(); CHECK.reset(); }
+  else if (a === "go:home") { S.mode = "home"; PH.att.doorReset(); CHECK.reset(); pvReset(); bfReset(); }
   draw();
 }
 function panel(): void {
@@ -126,11 +169,13 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "near"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near"], (k) => {
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
-    PH.q.kioskDone = null;
-    if (k === "home") S.mode = "home";
+    PH.q.kioskDone = null; BF_SHOP = /bet/.test(k);                          // only a betting shop's own kiosk offers it
+    if (k === "home" || k === "home-bet") S.mode = "home";
     else if (k === "near") S.mode = "near";
+    else if (k.startsWith("bet")) { act("go:bet"); if (k !== "bet") { const v = bfView(); v.staffOpened(); if (k === "bet-pause") v.k.waited(1800); else { v.doAct("bf:pick:g1:home"); v.doAct("bf:pick:g2:away"); if (k === "bet-code") v.doAct("bf:make"); } } draw(); return; }
+    else if (k.startsWith("provider")) { act("go:provider"); if (k === "provider-details") { act("es:service:power_token"); act("es:provider:sp"); } return; }
     else if (k === "check" || k === "check-answer") { act("go:check"); if (k === "check-answer") act("ck:scan:try:real"); return; }
     else if (k === "tickets") S.mode = "tickets";
     else if (k === "ticket-taken") { S.mode = "tickets"; act("qu:kiosk:SRV"); return; }
@@ -146,7 +191,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("bf:")) { bfView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("es:")) { pvView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });

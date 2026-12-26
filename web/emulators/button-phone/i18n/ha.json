@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Na yarda",
   "bp_alert": "Akwai faɗakarwar tsaro. Buɗe Saƙonni ka karanta.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Zaɓi PIN mai lambobi 4 zuwa 8:",
   "bp_new_sign_in": "Sabon shiga a asusunka",
   "bp_no_messages": "Babu sabon saƙo.",
+  "bp_pay": "Biya mai samarwa",
   "bp_pin_again": "Sake shigar da wannan PIN ɗin:",
   "bp_pin_help": "Mai kasuwanci ko manaja ne ke sake saita PIN na ma'aikaci a na'urar. Don PIN na asusunka, zaɓi Sake saita PIN ɗina.",
   "bp_pin_mismatch": "PIN ɗin ba su yi daidai ba.",

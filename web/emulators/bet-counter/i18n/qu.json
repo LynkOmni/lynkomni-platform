@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "04dca3b4fef0d51cec8ebf17c3c4d6cecf55220a18e0b4693d5f23c5b9c86b8c",
+ "source_sha256": "781fbe68b888b667dd9224e85a69e3766dcf0d76a95a23de00e5c46d973a2c08",
  "texts": {
   "bt_a_already_paid": "Ña qullqichasqa. Ama hukmanta qullqichaychu.",
   "bt_a_expired": "Pachan pasasqa. Papelqa mana pachanpi qullqichasqachu karqan.",
@@ -143,6 +143,16 @@
   "bt_way": "Imaynatam ganaqqa qullqichasqa kanqa",
   "bt_way_bank": "Banco",
   "bt_way_cash_at_shop": "Kay tiendapi efectivo",
-  "bt_way_mobile_money": "Celular qullqi"
+  "bt_way_mobile_money": "Celular qullqi",
+  "bt_early_ask": "Rantiq ñawpaqmanta pagayta mañakun",
+  "bt_early_none": "Operador kunan mana imatapas kay papelpaq qunchu.",
+  "bt_early_offer": "Operador kunan {amount} qun. Chaymanta papel wichqakun.",
+  "bt_early_yes": "Rantiq arí nin",
+  "bt_kiosk": "Rantiqpa apuesta pantallanta kichay",
+  "bt_kiosk_done": "{number} pantalla kichasqa kachkan.",
+  "bt_kiosk_how": "Ñawpaqta runapa watanta qhaway. Chaymanta pantallanpi kaq yupayta qillqay.",
+  "bt_kiosk_number": "Pantallapi yupay",
+  "bt_kiosk_open": "Wata qhawasqa: kichay",
+  "bt_kiosk_type": "Pantallapi kimsa yupaykunata qillqay."
  }
 }

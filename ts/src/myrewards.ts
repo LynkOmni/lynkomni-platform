@@ -6,14 +6,16 @@ import { asciiDigits } from "./codefield.js";
 import { noticeHtml } from "./errorbox.js";
 import { LiveRewards, RW, rwAddDays, rwBalance, rwBirthdayOk, rwEarned, rwExpiring } from "./rewardslive.js";
 import type { RwMember, RwProgramme, RwRes } from "./rewardslive.js";
+import { LiveOffers, roHeld, roWorth } from "./rewardoffers.js";
+import type { RoOffer } from "./rewardoffers.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface RwShop { id: string; name: string; R: LiveRewards }
-export interface RwLook { t: Tf; icon: (id: string) => string; today: () => string; lang: () => string; prefix: string; online: () => boolean; money: (minor: number) => string }
+export interface RwShop { id: string; name: string; R: LiveRewards; O?: LiveOffers }
+export interface RwLook { t: Tf; icon: (id: string) => string; today: () => string; lang: () => string; prefix: string; online: () => boolean; money: (minor: number) => string; /** In use the cloud makes the friend's code. */ code?: () => string }
 export const rwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A sample's text is a word name and reads in the reader's language; what people typed shows exactly as they typed it. */
 export const rwSay = (t: Tf, s: string): string => (/^rw_s_\w+$/.test(s) ? t(s) : s);
-const RW_WHY: Record<string, string> = { expire: "points", family: "family", to: "to", reward: "state", club: "state", stamps: "state", rewards: "state" };
+const RW_WHY: Record<string, string> = { expire: "points", family: "family", to: "to", reward: "state", reason: "state", club: "state", most: "state", stamps: "state", rewards: "state" };
 export const rwWhy = (why: string | undefined): string => `rw_why_${RW_WHY[why ?? ""] ?? why ?? "state"}`;
 export const rwLang = (l: string): string => (/^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en");
 export const rwDay = (lang: string, day: string): string => new Intl.DateTimeFormat(rwLang(lang), { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
@@ -22,15 +24,17 @@ export const rwDay = (lang: string, day: string): string => new Intl.DateTimeFor
 export function rwSample(day: string, unit: number): RwShop[] {
   const cafe: RwProgramme = { points: { every: unit, give: 1, months: 12 }, levels: [{ name: "rw_s_silver", from: 100, bonus_bp: 1000 }, { name: "rw_s_gold", from: 500, bonus_bp: 2500 }], stamps: [{ id: "coffee", need: 8, least: 3 * unit, reward: "rw_s_coffee" }],
     rewards: [{ id: "coffee", name: "rw_s_coffee", cost: 50 }, { id: "breakfast", name: "rw_s_breakfast", cost: 200 }, { id: "cake", name: "rw_s_cake", cost: 400 }], cashback_bp: 100, birthday_reward: "rw_s_cake", club: { month: 5 * unit, year: 50 * unit } };
-  const A = new LiveRewards(), B = new LiveRewards(), d = (n: number): string => rwAddDays(day, -n); A.setProgramme("owner", cafe); B.setProgramme("owner", { points: { every: unit, give: 2, months: 6 }, rewards: [{ id: "check", name: "rw_s_pressure", cost: 100 }] });
-  for (const [i, n] of ["Amina", "Ben", "Chloé", "Daniel", "Esther", "Farid"].entries()) { A.join(n.toLowerCase(), n, true, d(360)); if (!i) A.sale("R-0001", "amina", 100 * unit, d(357)); A.sale(`R-09${i}0`, n.toLowerCase(), (20 + 25 * i) * unit, d(200 - i)); }
-  A.sale("R-1101", "amina", 120 * unit, d(60)); A.sale("R-1102", "amina", 9 * unit, d(8)); A.sale("R-1103", "amina", 6 * unit, d(3)); A.redeem("amina", "coffee", d(3));
-  for (let i = 0; i <= RW.watch.sales_a_day; i++) A.sale(`R-12${String(i).padStart(2, "0")}`, "ben", 2 * unit, d(1)); A.sale("R-1300", "daniel", 30 * unit, d(1), "daniel"); A.startFamily("esther"); A.askFamily("esther", A.of("amina")!.id);
-  B.join("amina", "Amina", true, d(90)); B.sale("P-20", "amina", 31 * unit, d(30)); return [{ id: "cafe", name: "rw_s_shop", R: A }, { id: "pharmacy", name: "rw_s_pharmacy", R: B }];
+  const A = new LiveRewards(), B = new LiveRewards(), X = new LiveOffers(A), d = (n: number): string => rwAddDays(day, -n); A.setProgramme("owner", cafe); B.setProgramme("owner", { points: { every: unit, give: 2, months: 6 }, rewards: [{ id: "check", name: "rw_s_pressure", cost: 100 }] });
+  for (const [i, n] of ["Amina", "Ben", "Chloé", "Daniel", "Esther", "Farid"].entries()) { A.join(n.toLowerCase(), n, true, d(360)); if (!i) X.sale("R-0001", "amina", 100 * unit, d(357)); X.sale(`R-09${i}0`, n.toLowerCase(), (20 + 25 * i) * unit, d(200 - i)); }
+  X.sale("R-1101", "amina", 120 * unit, d(60)); X.sale("R-1102", "amina", 9 * unit, d(8)); X.sale("R-1103", "amina", 6 * unit, d(3)); A.redeem("amina", "coffee", d(3));
+  for (let i = 0; i <= RW.watch.sales_a_day; i++) X.sale(`R-12${String(i).padStart(2, "0")}`, "ben", 2 * unit, d(1)); X.sale("R-1300", "daniel", 30 * unit, d(1), { servedBy: "daniel" }); A.startFamily("esther"); A.askFamily("esther", A.of("amina")!.id);
+  X.setOffer("owner", { id: "double", name: "rw_s_tuesday", kind: "times", value: 2, from: d(20), to: d(-60), pot: 5000, hold_bp: 1000 }); X.setOffer("owner", { id: "o2", name: "rw_s_welcome", kind: "voucher", reward: "rw_s_cake", from: d(20), to: d(-60), first: true });
+  X.setChallenge("owner", { id: "c1", name: "rw_s_five", kind: "sales", need: 5, from: d(20), to: d(-40), points: 50 }); X.joinChallenge("amina", "c1", d(5)); X.setReferral("owner", 50, 25, 5 * unit); X.setActions("owner", { review: 10 }); X.setWorth("owner", unit); X.setCause("owner", "u1", "rw_s_trees", unit); X.toCause("esther", "u1", 20, d(2));
+  X.receipt("R-1290", "RC7KMNPQ", 14 * unit, d(2)); X.care("tom", "cashier", A.of("ben")!.id, RW.care.alone + 100, "missing_points", d(1)); B.join("amina", "Amina", true, d(90)); B.sale("P-20", "amina", 31 * unit, d(30)); return [{ id: "cafe", name: "rw_s_shop", R: A, O: X }, { id: "pharmacy", name: "rw_s_pharmacy", R: B }];
 }
 
 export class MyRewards {
-  note: { ok: boolean; text: string } | null = null; private at = ""; private sure = ""; private f: Record<string, string> = {};
+  note: { ok: boolean; text: string } | null = null; private at = ""; private sure = ""; private f: Record<string, string> = {}; private code: Record<string, string> = {};
   constructor(private readonly c: RwLook, public shops: RwShop[], readonly me: string) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private say = (s: string): string => rwSay(this.c.t, s);
@@ -65,7 +69,19 @@ export class MyRewards {
     const leave = this.sure === s.id ? `${noticeHtml(this.t, { level: "warning", text: this.t("rw_leave_sure", { shop }) })}<div class="actions">${this.btn(`leave:${s.id}`, "rw_leave", shop)}${this.btn(`stay:${s.id}`, "rw_stay", shop)}</div>` : `<div class="actions">${this.btn(`leave:${s.id}`, "rw_leave", shop)}</div>`;
     return `<section class="card rw-card"><h2 data-names="off">${rwEsc(shop)}</h2>${this.at === s.id ? this.told() : ""}<p class="rw-big">${rwEsc(this.t("rw_points_n", { n: have }))}</p>${level ? this.line("ui-check", this.t("rw_level", { level })) : ""}${next ? `<p class="note">${rwEsc(this.t("rw_to_next", { n: next.from - rwEarned(m.lots, d), level: this.say(next.name) }))}</p>` : ""}${out}${stamps}
       ${vs ? `<h3>${rwEsc(this.t("rw_vouchers"))}</h3><ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${vs}</ul>` : ""}${rw ? `<h3>${rwEsc(this.t("rw_rewards"))}</h3><ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rw}</ul>` : ""}
-      <p class="note">${rwEsc(this.t("rw_f_member"))} <bdi class="rw-code">${rwEsc(m.id)}</bdi></p>${clubHtml}${birthday}${family}${give}${leave}</section>`;
+      <p class="note">${rwEsc(this.t("rw_f_member"))} <bdi class="rw-code">${rwEsc(m.id)}</bdi></p>${this.extras(s, m, own)}${clubHtml}${birthday}${family}${give}${leave}</section>`;
+  }
+
+  /** What the shop adds: offers now, challenges, a friend, a forgotten receipt and causes. Nothing here is by luck. */
+  private extras(s: RwShop, m: RwMember, own: number): string {
+    const O = s.O, d = this.c.today(), e = rwEsc, t = this.t; if (!O) return ""; const gives = (o: RoOffer): string => (o.kind === "times" ? t("rw_o_times_n", { n: o.value! }) : o.kind === "extra" ? t("rw_o_extra_n", { n: o.value! }) : this.say(o.reward!)), fold = (word: string, body: string, open = false): string => `<details class="rw-more"${open ? " open" : ""}><summary>${e(t(word))}</summary>${body}</details>`;
+    const now = [...O.offers.values()].filter((o) => !o.ended && d >= o.from && d <= o.to && !roHeld(o, m.id) && !(o.first && [...O.sales.values()].some((x) => x.member === m.id)) && (!o.levels?.length || o.levels.includes(m.level)) && (!o.pot || o.kind === "voucher" || (O.given.get(o.id) ?? 0) < o.pot)), list = (rows: string[]): string => `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rows.join("")}</ul>`;
+    const offers = now.length ? `<h3>${e(t("rw_offers"))}</h3>${list(now.map((o) => `<li><strong>${e(this.say(o.name))}</strong><span class="note">${e(`${gives(o)} · ${t("rw_f_ends")}: ${this.day(o.to)}`)}</span></li>`))}` : "";
+    const goals = O.standing(this.me, d), challenges = goals.length ? `<h3>${e(t("rw_challenges"))}</h3>${list(goals.map((c) => `<li><strong>${e(this.say(c.name))}</strong><span class="note">${e(`${c.points ? t("rw_points_n", { n: c.points }) : this.say(c.reward)} · ${t("rw_f_ends")}: ${this.day(c.to)}`)}</span>${c.won ? `<span class="rw-line">${this.c.icon("ui-check")}<span>${e(t("rw_done"))}</span></span>` : c.in ? `<span class="rw-goal"><progress max="${c.need}" value="${c.have}" aria-label="${e(this.say(c.name))}"></progress><span>${e(c.kind === "spend" ? t("rw_of_all", { n: this.c.money(c.have), all: this.c.money(c.need) }) : t("rw_of_all", { n: c.have, all: c.need }))}</span></span>` : this.btn(`joinch:${s.id}:${c.id}`, "rw_take_part", this.say(c.name))}</li>`))}` : "";
+    const code = this.code[s.id], r = O.referral, friend = !r ? "" : fold("rw_friends", `<p>${e(t("rw_f_mine"))}: ${r.mine}. ${e(t("rw_f_friend"))}: ${r.friend}. ${e(t("rw_friends_wait", { n: RW.referral.wait_days }))}</p>${code ? `<p><strong>${e(t("rw_friend_code"))}</strong> <bdi class="rw-code">${e(code)}</bdi></p>` : `<div class="actions">${this.btn(`invite:${s.id}`, "rw_get_code", this.say(s.name))}</div>`}`, !!code);
+    const claim = fold("rw_claim", `<p>${e(t("rw_claim_why", { n: RW.claim.days }))}</p>${this.field(s, "receipt", "rw_f_receipt", "RC7KMNPQ")}<div class="actions">${this.btn(`claim:${s.id}`, "rw_get", this.say(s.name))}</div>`);
+    const causes = !O.causes.size || !own ? "" : fold("rw_causes", `${this.field(s, "causen", "rw_col_points", "20", "numeric")}${list([...O.causes].map(([k, c]) => `<li><strong>${e(this.say(c.name))}</strong><span class="note">${e(t("rw_cause_worth", { money: this.c.money(roWorth(100, c.per_100)) }))}</span>${this.btn(`cause:${s.id}:${k}`, "rw_give", this.say(c.name))}</li>`))}`);
+    return `${offers}${challenges}${friend}${claim}${causes}`;
   }
 
   private said(r: RwRes, word: string, v?: Record<string, string | number>): boolean { this.note = r.ok ? { ok: true, text: this.t(word, v) } : { ok: false, text: this.t(rwWhy(r.why)) }; return r.ok; }
@@ -73,7 +89,11 @@ export class MyRewards {
     if (!a.startsWith(this.c.prefix)) return false; const [k = "", id = "", x = ""] = a.slice(this.c.prefix.length).split(":"), s = this.shops.find((q) => q.id === id), sure = this.sure === id; this.note = null; this.sure = ""; this.at = id; if (!s || k === "stay") return true;
     const R = s.R, d = this.c.today(), me = this.me, f = (key: string): string => (this.f[`${id}:${key}`] ?? "").trim(); if (k === "leave" && !sure) { this.sure = id; return true; } if (!this.c.online()) { this.said({ ok: false, why: "offline" }, ""); return true; }
     switch (k) {
-      case "get": { const r = R.redeem(me, x, d); this.said(r, "rw_got"); break; } case "club": this.said(R.askClub(me, x as "month"), "rw_club_sent"); break;
+      case "get": { const r = (s.O ?? R).redeem(me, x, d); this.said(r, "rw_got"); break; }
+      case "joinch": this.said(s.O!.joinChallenge(me, x, d), "rw_saved"); break; case "invite": { const c = this.c.code?.() ?? "SMPL2345"; if (this.said(s.O!.invite(me, d, c), "rw_saved")) this.code[id] = c; break; }
+      case "claim": { const r = s.O!.claim(me, f("receipt"), d); if (this.said(r, "rw_sold", { n: r.n ?? 0 })) delete this.f[`${id}:receipt`]; break; }
+      case "cause": { const n = /^\d{1,9}$/.test(asciiDigits(f("causen"))) ? Number(asciiDigits(f("causen"))) : 0; if (!n) { this.said({ ok: false, why: "number" }, ""); break; } if (this.said(s.O!.toCause(me, x, n, d), "rw_saved", { n })) delete this.f[`${id}:causen`]; break; }
+      case "club": this.said(R.askClub(me, x as "month"), "rw_club_sent"); break;
       case "birthday": { const md = `${f("month")}-${f("day")}`; this.said(rwBirthdayOk(md) ? R.setBirthday(me, md, true, d) : { ok: false, why: "day" }, "rw_saved"); break; } case "nobirthday": this.said(R.setBirthday(me, "", false, d), "rw_saved"); break;
       case "startfam": this.said(R.startFamily(me), "rw_family_made"); break; case "ask": if (this.said(R.askFamily(me, f("ask").toUpperCase()), "rw_family_sent")) delete this.f[`${id}:ask`]; break; case "joinfam": this.said(R.joinFamily(me, true), "rw_saved"); break; case "nofam": R.joinFamily(me, false); this.note = { ok: true, text: this.t("rw_saved") }; break; case "leavefam": this.said({ ok: R.leaveFamily(me) }, "rw_saved"); break;
       case "give": { const n = /^\d{1,9}$/.test(asciiDigits(f("n"))) ? Number(asciiDigits(f("n"))) : 0; if (!n) { this.said({ ok: false, why: "number" }, ""); break; } if (this.said(R.give(me, f("to").toUpperCase(), n, d), "rw_sold", { n })) { delete this.f[`${id}:to`]; delete this.f[`${id}:n`]; } break; }

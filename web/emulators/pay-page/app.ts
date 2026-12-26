@@ -14,6 +14,7 @@ import { brandMark } from "../../../ts/src/brand.js";
 import { CHECKOUT } from "../../../ts/src/checkout.generated.js";
 import { CK_DAY, ckDownloadState, ckEqualShares, ckFixOpen, ckParseAmount, ckReceiptKind, ckState } from "../../../ts/src/checkout.js";
 import type { CkKind } from "../../../ts/src/checkout.js";
+import type { CkChoices } from "../../../ts/src/checkoutview.js";
 import { ckAmountOf, ckDownloadHtml, ckFixHtml, ckLinkHtml, ckProblem } from "../../../ts/src/checkoutview.js";
 import type { CkLinkView, CkLook } from "../../../ts/src/checkoutview.js";
 import { caCode, caCodeProblem, caOffers, caPlanOk, caQuote, caQuoteOpen, caSavedUse, caSplit, caSummary, caWays } from "../../../ts/src/cart.js";
@@ -24,6 +25,8 @@ import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
 import type { PayStep } from "../../../ts/src/personscan.js";
 import { payMove } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
+import { LiveRecovery, rcDay, rcMoveDay, rcParts } from "../../../ts/src/recoverylive.js";
+import { RECOVERY } from "../../../ts/src/recovery.generated.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -31,7 +34,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { taxBp: Record<string, number> };
-const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
+const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_parts", "fix_day", "fix_pause", "fix_stop", "fix_chosen", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "pay_link", ticks: 0 };
 /** One sample link, as the cloud would hold it; the page only ever shows what open() gives (never who made it or who paid). */
@@ -103,9 +106,34 @@ function basketAct(v: string, x: string): void {
   if (["add", "drop", "code", "nocode", "card", "nocard", "tip", "notip"].includes(v)) { B.quote = null; B.ended = false; }
 }
 
+/** Fix my payment, the customer's own choices: the failed renewal is a real case in LynkRecover's rules, so what is refused there is refused here. */
+let R = new LiveRecovery(), RCASE = "";
+const F = { open: "" as CkChoices["open"], n: 2, gap: 14, day: 0, pause: 30, done: null as CkChoices["done"] };
+const rDate = (day: string): string => C.date(Date.parse(`${day}T12:00:00Z`));
+function fixDays(): { day: number; label: string }[] {   // the days the shop still waits for, each one day of the month
+  const now = Math.floor(Date.now() / 1000), c = R.cases.get(RCASE)!, n = Math.min(27, Math.floor((c.opened - now) / CK_DAY) + c.policy.window_days - 1), out: { day: number; label: string }[] = [];
+  for (let i = 1; i <= n; i++) { const d = rcDay(now + i * CK_DAY), m = Number(d.slice(8)); if (rcMoveDay(rcDay(now), m) === d) out.push({ day: m, label: rDate(d) }); } return out;
+}
+function choices(): CkChoices {
+  const c = R.cases.get(RCASE)!, q = RECOVERY.choices, days = fixDays(); if (!days.some((d) => d.day === F.day)) F.day = days[0]?.day ?? 0;
+  const plan = c.plan ?? rcParts(c.amount, F.n, rcDay(Math.floor(Date.now() / 1000)), F.gap) ?? [];
+  return { open: F.open, parts: q.parts, n: F.n, gaps: q.parts_gap_days, gap: F.gap, plan: plan.map((p) => ({ day: rDate(p.day), amount: p.amount })), days, day: F.day, pauses: q.pause_days, pause: F.pause, canPause: c.kind === "renewal" && !c.pause, done: F.done };
+}
+function choose(v: string, x: string): void {
+  if (!S.online) return; const now = Math.floor(Date.now() / 1000), c = R.cases.get(RCASE)!;
+  if (v === "open") F.open = F.open === x ? "" : x as CkChoices["open"]; if (v === "n") F.n = Number(x); if (v === "gap") F.gap = Number(x); if (v === "pause") F.pause = Number(x);
+  if (v === "again") { F.done = null; F.open = ""; c.plan = null; }
+  if (v === "choose" && F.open && R.choose(RCASE, c.customer, F.open, now, F.open === "parts" ? { n: F.n, gap: F.gap } : F.open === "day" ? { day: F.day } : F.open === "pause" ? { days: F.pause } : {}) === null) {
+    F.done = { what: F.open, day: F.open === "day" ? rDate(rcMoveDay(rcDay(now), F.day)!) : F.open === "pause" ? C.date(c.pausedUntil! * 1000) : "" }; LOG.emit("RecoveryMoved", { case_id: LINK, state: c.state }, "server");
+  }
+}
+
 function load(sample: Sample): void {
   S.sample = sample;
   Object.assign(L, { kind: "pay_link", total: unit(120), paid: 0, stopped: false, endsIn: 30, minePaid: false, membersPaid: 1, amount: null, typed: "", tried: false, receipt: false, view: "link", step: "review", way: "", payId: "", tries: 1, fixUsed: false, used: 0, delivered: false, at: 0 });
+  const now = Math.floor(Date.now() / 1000); R = new LiveRecovery(); R.agree("me", "card", "sandbox"); RCASE = R.failed("me", "renewal", unit(120), C.pack().currency, "insufficient_funds", now, { way: "card", provider: "sandbox" });
+  Object.assign(F, { open: sample === "fix_parts" ? "parts" : sample === "fix_day" ? "day" : sample === "fix_pause" ? "pause" : sample === "fix_stop" ? "stop" : "", n: 2, gap: 14, day: 0, pause: 30, done: null });
+  if (sample === "fix_chosen") { F.open = "parts"; choose("choose", ""); }
   if (sample === "part_paid") L.paid = unit(45);
 Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards: [], cardTyped: "", cardBad: false, own: false, quote: null, ended: false, proved: false, asked: false, keep: false, saved: { most_paid: 0, last_used: 0 }, used: [], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" }); if (sample.startsWith("basket")) L.total = basketSum().total;
   if (sample.startsWith("basket")) L.kind = "basket";
@@ -162,7 +190,7 @@ function body(): string {
   const o = look();
   if (S.sample.startsWith("fix") && L.view === "link") {
     const made = Date.now() / 1000 - (S.sample === "fix_ended" ? CHECKOUT.fix.hours * 3600 : 600);
-    return ckFixHtml({ state: L.fixUsed ? "used" : ckFixOpen(made, L.tries, "insufficient_funds", Date.now() / 1000), reason: "insufficient_funds", shop: t("sample_shop"), amount: L.total ?? 0, triesLeft: Math.max(0, CHECKOUT.fix.most_tries - L.tries), online: S.online }, o);
+    return ckFixHtml({ state: L.fixUsed ? "used" : ckFixOpen(made, L.tries, "insufficient_funds", Date.now() / 1000), reason: "insufficient_funds", shop: t("sample_shop"), amount: L.total ?? 0, triesLeft: Math.max(0, CHECKOUT.fix.most_tries - L.tries), online: S.online, choices: choices() }, o);
   }
   if (S.sample.startsWith("download") && L.view === "link")
     return ckDownloadHtml({ state: ckDownloadState(Date.now() / 1000 - 3600, L.used, Date.now() / 1000), shop: t("sample_shop"), files: 2, left: CHECKOUT.digital.most_downloads - L.used, online: S.online }, o);
@@ -198,6 +226,9 @@ function act(a: string): void {
     if (v === "c") basketAct(x, a.split(":").slice(3).join(":"));
     if (v === "continue" && inBasket()) { L.way = ""; L.view = "pay"; L.step = "review"; if (!basketSplit().rest) { L.step = payMove("review", "waiting"); L.step = payMove("waiting", "done"); B.paid = true; L.at = Date.now(); LOG.emit("CartPaid", { link: LINK, total: basketSum().total, currency: C.pack().currency, by_cards: basketSum().total }, "server"); } }
     else if (v === "continue") { L.tried = true; if (ckProblem(linkView()) === null) { L.view = "pay"; L.step = "review"; } }
+    if (v === "ch") choose(x, a.split(":")[3] ?? "");
+    if (v === "other" && S.online) { L.view = "pay"; L.step = "review"; }
+    if (v === "part" && S.online) { L.amount = R.cases.get(RCASE)!.plan![0]!.amount; L.view = "pay"; L.step = "review"; }
     if (v === "retry" && S.online) { L.fixUsed = true; L.view = "pay"; L.step = "review"; send(); }
     if (v === "open" && S.online && L.used < CHECKOUT.digital.most_downloads) { L.used += 1; LOG.emit("DownloadOpened", { file: Number(x) + 1 }, "server"); }
     if (v === "files") { S.sample = "download"; L.view = "link"; L.used = 0; }
@@ -220,7 +251,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   load("pay_link"); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "ck:day") { F.day = Number(el.value); return; } if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   $("#screen").addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement;
     if (el.dataset["in"] === "ck:c:code") B.typed = el.value; if (el.dataset["in"] === "ck:c:card") B.cardTyped = el.value; if (el.dataset["in"] === "ck:c:tip") B.tipTyped = el.value;

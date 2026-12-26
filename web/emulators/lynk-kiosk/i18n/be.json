@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Выкажыце меркаванне",
   "k_answer_sub": "Апытанне",
@@ -13,6 +13,7 @@
   "k_camera": "Камера працуе",
   "k_choose": "Выберыце, што вам трэба.",
   "k_home": "Пачаць нанова",
+  "k_pay": "Аплаціць пастаўшчыку",
   "k_place": "Прыкладнае месца",
   "k_reader": "Сканер адбіткаў пальцаў падключаны",
   "k_ticket": "Узяць талон",

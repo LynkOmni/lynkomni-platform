@@ -4274,6 +4274,111 @@
     "sent_to_partner": 2880
    },
    "keep_days": 365
+  },
+  {
+   "id": "essential_purchase",
+   "contract_since": 29,
+   "record": "TXN",
+   "key": "purchase_id",
+   "family": "lynkessential",
+   "ui_section": 9,
+   "viewers": {
+    "merchant": "app.lynkomni.com/essential",
+    "person": "account.lynkomni.com/essential"
+   },
+   "note": "Pay a provider (services/essential.py): paid only on the payment partner's answer, delivered only on the provider's. When its answer is not clear it is asked again; paid and not delivered goes back in full by itself.",
+   "steps": [
+    {
+     "id": "approval_needed",
+     "optional": true,
+     "state": "queued",
+     "customer": true,
+     "on": [
+      {
+       "state": "approval"
+      }
+     ]
+    },
+    {
+     "id": "requested",
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "state": "waiting_payment"
+      }
+     ]
+    },
+    {
+     "id": "paid",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "paid"
+      }
+     ]
+    },
+    {
+     "id": "sent_to_provider",
+     "optional": true,
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "asking"
+      }
+     ]
+    },
+    {
+     "id": "delivered",
+     "state": "confirmed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "delivered"
+      }
+     ]
+    },
+    {
+     "id": "refunded",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "refunded"
+      }
+     ]
+    },
+    {
+     "id": "failed",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "payment_failed"
+      }
+     ]
+    },
+    {
+     "id": "cancelled",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "stopped"
+      }
+     ]
+    }
+   ],
+   "promise": {
+    "paid": 10
+   },
+   "keep_days": 365
   }
  ],
  "planned": [
@@ -4282,12 +4387,6 @@
    "record": "BK",
    "ui_section": 8,
    "note": "LynkBooking reservations and tickets: requested, confirmed by the provider, changed, used or refunded."
-  },
-  {
-   "id": "essential_purchase",
-   "record": "TXN",
-   "ui_section": 9,
-   "note": "Airtime, data, bills and vouchers: paid, sent to provider, delivered or refund_due."
   },
   {
    "id": "journey_leg",
@@ -4605,6 +4704,11 @@
     "event": "PreOrderMoved",
     "kind": "pre_order",
     "record": "pre_order"
+   },
+   {
+    "event": "ProviderPurchaseMoved",
+    "kind": "essential_purchase",
+    "record": "purchase_id"
    }
   ]
  },

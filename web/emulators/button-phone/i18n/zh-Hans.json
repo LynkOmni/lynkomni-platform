@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. 我同意",
   "bp_alert": "有一条安全提醒待读。打开消息查看。",
@@ -94,6 +94,7 @@
   "ch_text": "发送短信",
   "ch_voice": "拨打语音菜单",
   "ch_working": "请稍候，正在处理。",
-  "title": "按键手机上的 LynkPOS"
+  "title": "按键手机上的 LynkPOS",
+  "bp_pay": "向服务商付款"
  }
 }

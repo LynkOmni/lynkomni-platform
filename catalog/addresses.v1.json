@@ -743,7 +743,8 @@
   "/expenses",
   "/device",
   "/addresses",
-  "/keep"
+  "/keep",
+  "/essential"
  ],
  "pay_paths": [
   "/r/{LORCP}",

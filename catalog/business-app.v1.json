@@ -448,6 +448,8 @@
     "rw_programme",
     "rw_till",
     "rw_members",
+    "rw_offers",
+    "rw_results",
     "points",
     "coupons",
     "campaigns",
@@ -1723,6 +1725,28 @@
     "tl_try"
    ],
    "path": "/pos/office"
+  },
+  {
+   "id": "buy_many",
+   "blueprint": "85.4 (section 9, buying for many people)",
+   "service_section": 9,
+   "items": [
+    "es_many"
+   ],
+   "path": "/essential"
+  },
+  {
+   "id": "betting",
+   "blueprint": "86 (section 9, LynkBet for the shop)",
+   "service_section": 9,
+   "items": [
+    "bx_day",
+    "bx_list",
+    "bx_statements",
+    "bx_shops",
+    "bx_rules"
+   ],
+   "path": "/betting"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

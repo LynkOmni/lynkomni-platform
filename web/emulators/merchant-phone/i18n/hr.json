@@ -811,6 +811,8 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovno.",
   "your_data_yours": "Vaši su podaci vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona"
+  "your_phone": "Vaš broj telefona",
+  "it_betting": "Klađenje",
+  "it_buy_many": "Kupi za više osoba"
  }
 }

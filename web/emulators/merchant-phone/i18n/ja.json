@@ -811,6 +811,8 @@
   "write_message": "メッセージを書く",
   "wrong_code": "コードが違います。もう一度お試しください。",
   "your_data_yours": "データはあなたのものです。いつでもエクスポートできます。",
-  "your_phone": "あなたの電話番号"
+  "your_phone": "あなたの電話番号",
+  "it_betting": "ベッティング",
+  "it_buy_many": "大勢のために買う"
  }
 }
