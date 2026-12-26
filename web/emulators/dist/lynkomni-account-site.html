@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-u3NvmbR/r9WlsMzmUzKC5wbgFAb123+7YUF7k5FS8lE=' 'sha256-sdaj7MqO0VZE/VrbNPYi6SR6m1sRDFDWu9k3N1jf54U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-u3NvmbR/r9WlsMzmUzKC5wbgFAb123+7YUF7k5FS8lE=' 'sha256-dgNTP/qiwAvRGj2u7BhfPtjQCIssrR8JOoLK6xneibE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -25805,18 +25805,20 @@ function rhWhere(chat, i, records = []) {
     }
     return out.slice(0, RIAN_CHAT.where_max);
 }
+const RH_PART = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
+const rhAbout = (s, usual = new Set()) => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
 function rhAsked(chat, i, records = []) {
     const text = chat.turns[i].text, asked = [...chat.turns.slice(0, i)].reverse().find((t) => t.who === "person")?.text ?? "", stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
     if (!stands.length || !text)
         return [];
-    const lines = stands.flatMap((s) => s.text.split(RH_LINE).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), bare = !riNumbersIn(text).length, seen = new Set(), out = [];
+    const told = rzWords(text), lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), bare = !riNumbersIn(text).length, seen = new Set(), out = [];
     for (const v of riNumbersIn(asked)) {
         const value = riShown(v).text;
         if (seen.has(value) || v.n < BigInt(RIAN_CHAT.new_figures.least) * v.d)
             continue;
         seen.add(value);
         const found = lines.find((l) => l.has.some((x) => riSame(x, v)));
-        if (found && !bare)
+        if (found && !bare && [...rhAbout(found.line)].every((w) => told.some((x) => rzSame(w, x))))
             continue;
         out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : { value });
     }
@@ -25828,14 +25830,14 @@ function rhOtherDay(chat, i, yesterday, records = []) {
         d.add(-1); return d; }, own = names(t.text), days = own.size ? own : names(asked);
     if (days.size !== 1)
         return null;
-    const day = [...days][0], stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], cut = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
-    const lines = stands.flatMap((s) => s.text.split(cut).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l) }))), said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" ")), holds = (l) => said.some((v) => l.has.some((x) => riSame(x, v)));
+    const day = [...days][0], stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
+    const lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l) }))), said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" ")), holds = (l) => said.some((v) => l.has.some((x) => riSame(x, v)));
     const right = lines.filter((l) => l.has.length && names(l.line).has(day));
     if (right.some(holds))
         return null;
-    const usual = new Set(yesterday.split(", ").flatMap((p) => rzWords(p))), about = (s) => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
+    const usual = new Set(yesterday.split(", ").flatMap((p) => rzWords(p)));
     for (const wrong of lines.filter(holds)) {
-        const mine = about(wrong.line), points = right.map((l) => [...about(l.line)].filter((w) => mine.has(w)).length), most = Math.max(0, ...points);
+        const mine = rhAbout(wrong.line, usual), points = right.map((l) => [...rhAbout(l.line, usual)].filter((w) => mine.has(w)).length), most = Math.max(0, ...points);
         if (!most)
             continue;
         const near = right[points.indexOf(most)];
