@@ -825,7 +825,7 @@ def _settle(a):
     n = len(a["tries"])
     best = max(count, key=lambda k: count[k]) if count else None
     top = count[best] if best is not None else 0
-    both = all(any(t["key"] == best for t in part) for part in (a["tries"][:D["quick"]], [t for t, who in zip(a["tries"][D["quick"]:], D["careful_by"]) if who == "second"]))
+    both = all(any(t["key"] == best for t in part) for part in (a["tries"][:D["quick"]], [t for t, who in zip(a["tries"][D["quick"]:], D["careful_by"].split(", ")) if who == "second"]))
     hopeless = n >= D["quick"] and all(t["key"] in ("bad", "side") for t in a["tries"][:D["quick"]])
     agree = sum(t["key"] == best for t in a["tries"])                        # never fewer than three separate tries behind an answer
     left_weight = sum(1 if i < D["quick"] else D["careful_counts"] for i in range(n, D["quick"] + D["careful"]))

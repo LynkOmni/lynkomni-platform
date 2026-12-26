@@ -17,7 +17,7 @@ class Pair:
 
     def __call__(self, prompt):
         n = prompt["try"] - rian.D["quick"]
-        turn = prompt["kind"] in ("sum", "words") and 0 <= n < len(rian.D["careful_by"]) and rian.D["careful_by"][n] == "first"
+        turn = prompt["kind"] in ("sum", "words") and 0 <= n < len(rian.D["careful_by"].split(", ")) and rian.D["careful_by"].split(", ")[n] == "first"
         return (self.second if prompt.get("careful") and not turn else self.first)(prompt)
 
 

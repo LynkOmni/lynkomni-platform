@@ -370,7 +370,7 @@ function riLookAgain(job: RiJob, a: RiAsk): void {
   else if (a.outcome === "answered" && a.kind === "number" && riRest(job, a).length) { a.outcome = null; a.why = null; a.rest = []; }
 }
 function riSettle(a: RiAsk): void {
-  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, both = [a.tries.slice(0, RIR.quick), a.tries.slice(RIR.quick).filter((_, i) => RIR.careful_by[i] === "second")].every((p) => p.some((t) => t.key === b)), hopeless = n >= RIR.quick && a.tries.slice(0, RIR.quick).every((t) => t.key === "bad" || t.key === "side");
+  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, both = [a.tries.slice(0, RIR.quick), a.tries.slice(RIR.quick).filter((_, i) => RIR.careful_by.split(", ")[i] === "second")].every((p) => p.some((t) => t.key === b)), hopeless = n >= RIR.quick && a.tries.slice(0, RIR.quick).every((t) => t.key === "bad" || t.key === "side");
   let every = 0, left = 0; const agree = a.tries.filter((t) => t.key === b).length; for (let i = 0; i < RIR.quick + RIR.careful; i++) { if (i < n) every += a.tries[i]!.key === "side" || a.tries[i]!.key === "bad" ? 0 : riWeight(i); else left += riWeight(i); }
   if (both && 2 * top - every >= RIR.lead && agree >= RIR.agree_min) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
   else if (hopeless || !left || (2 * top - every + left < RIR.lead && 2 * left - (every + left) < RIR.lead)) { a.outcome = "unsure"; a.why = a.tries.some((t) => t.key === "side") ? "rate_side" : "tries_differ"; }

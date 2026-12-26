@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Crux: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or advert.",
+ "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Crux: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or ad.",
  "rule": "The model never gives a figure or a quote on its own word. It points at figures and writes the sum; LynkOmni checks that each figure stands in the document and works the sum out exactly. Two quick tries and at least one careful try, in which the model first goes through the passages sentence by sentence, must agree; neither kind decides alone. Where the computer has room, the careful tries are made by a second open model from another maker, because one model misreads a question the same way each time. When two things asked get the very same sum, the model answered one of them twice, and both are unsure. A percent figure multiplied without a 100 in the sum is refused. Where the documents hold one price for buying and one for selling, both models are first asked, apart from the sum, only what the customer gives and gets; LynkOmni then knows which price counts (whoever wrote the list buys what the customer gives and sells what the customer gets), tells them that price for the sum, and a sum that does not use it is unsure. A result below nothing is unsure too: how much is never a minus. What does not agree, or is not in the documents, is said to be unsure. A unit beside a number (RWF, days) is shown only when it stands word for word in the documents or the question and at least unit_tries of the agreeing tries name it and none names another. Crux never acts, sends, pays or approves anything.",
  "members": {
   "zap": {
@@ -60,7 +60,7 @@
   "asks_max": 6,
   "quick": 2,
   "careful": 3,
-  "careful_by": ["second", "first", "second"],
+  "careful_by": "second, first, second",
   "careful_counts": 2,
   "lead": 3,
   "calls_max": 70,
