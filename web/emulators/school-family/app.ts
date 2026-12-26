@@ -92,7 +92,7 @@ const weekday = (i: number): string => new Intl.DateTimeFormat(C.locale(), { wee
 const hour = (m: number): string => new Intl.DateTimeFormat(C.locale(), { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(Date.UTC(2026, 0, 1, 0, m));
 const name = (id: string): string => E.learner(id)?.name ?? "";
 const mine = (): string[] => KIDS.filter((l) => E.guardians.some((g) => g.learner === l && g.person === ME));
-const row = (a: string, b: string, more = ""): string => `<li class="mrow"><div><strong dir="auto">${esc(a)}</strong>${b ? `<span dir="auto">${esc(b)}</span>` : ""}</div>${more}</li>`;
+const row = (a: string, b: string, more = ""): string => `<li class="mrow"><div><strong><bdi>${esc(a)}</bdi></strong>${b ? `<span><bdi>${esc(b)}</bdi></span>` : ""}</div>${more}</li>`;
 const card = (id: string, title: string, body: string): string => `<section class="mcard" aria-labelledby="m_${id}"><h3 id="m_${id}">${esc(title)}</h3>${body}</section>`;
 const ul = (rows: string[], none = t("fam_nothing")): string => (rows.length ? `<ul data-order="fixed" data-why="time_size">${rows.join("")}</ul>` : `<p class="note">${esc(none)}</p>`);
 const says = (): string => (NOTE ? noticeHtml(t, NOTE.ok ? { level: "success", text: NOTE.text } : { level: "warning", text: NOTE.text, how: t("fd_check_retry") }) : "");
@@ -132,7 +132,7 @@ const minor = (text: string): number | null => { const d = new Intl.NumberFormat
 /** Money paid ahead for the child: held by the payment provider, counted once they confirm it, with a limit for each day. */
 function purse(): string {
   const w = LIFE.wallet(ME, S.child); if (!w) return ""; const wait = w.moves.some((m) => m.kind === "in" && m.state === "waiting"), box = (id: "add" | "limit", l: string, eg: number): string => `<label class="mfield" for="pu_${id}"><span>${esc(t(l))}</span><input id="pu_${id}" data-in="purse:${id}" inputmode="decimal" value="${esc(PURSE[id])}" placeholder="${esc(t("of_grid_eg", { x: String(eg) }))}" autocomplete="off"></label>`;
-  return card("purse", t("sch_w_title"), `<p class="big">${esc(C.money(w.left))}</p><p class="note">${esc(t("fam_purse_day", { amount: C.money(w.limit) }))}</p>${wait ? `<p>${esc(t("fam_pay_wait"))}</p>` : ""}${w.moves.length ? ul([...w.moves].reverse().slice(0, 5).map((m) => row(m.what || t(m.kind === "back" ? "fam_purse_back" : "fam_purse_in"), date(m.day), `<span class="tag"><bdi dir="ltr">${esc(`${m.kind === "in" ? "+" : "−"}${C.money(m.amount)}`)}</bdi></span>`))) : ""}
+  return card("purse", t("sch_w_title"), `<p class="big">${esc(C.money(w.left))}</p><p class="note">${esc(t("fam_purse_day", { amount: C.money(w.limit) }))}</p>${wait ? `<p>${esc(t("fam_pay_wait"))}</p>` : ""}${w.moves.length ? ul([...w.moves].reverse().slice(0, 5).map((m) => row(m.what || t(m.kind === "back" ? "fam_purse_back" : "prp_paid_ahead"), date(m.day), `<span class="tag"><bdi dir="ltr">${esc(`${m.kind === "in" ? "+" : "−"}${C.money(m.amount)}`)}</bdi></span>`))) : ""}
     ${box("add", "fam_purse_add", 500)}<button class="primary" data-act="payin"${wait ? " disabled" : offBtn()}>${esc(t("fam_purse_in"))}</button>${box("limit", "fam_purse_limit", 100)}<button class="secondary" data-act="limit"${offBtn()}>${esc(t("acl_save"))}</button>${later()}`);
 }
 function report(): string {
@@ -192,11 +192,11 @@ function plan(): string {
 }
 /** The family's own statement. Paying is a link the provider answers; until then nothing counts as paid, and nothing is paid offline. */
 function fees(): string {
-  const s = FEES.statement(ME); if (!s || !s.bills.length) return `<p class="note">${esc(t("fam_nothing"))}</p>`;
+  const s = FEES.statement(ME); if (!s || !s.bills.length) return `<p class="note">${esc(t("fam_nothing"))}</p>${purse()}`;
   const home = E.guardians.find((g) => g.person === ME)!.household, wait = FEES.pays.find((p) => p.family === home && p.state === "sent"), due = FEES.dues(home), first = due[0];
   return `${card("owe", t("sch_to_pay"), `<p class="big">${esc(C.money(s.owed))}</p>${wait ? `<p>${esc(t("fam_pay_wait"))}</p>` : first ? `<button class="primary" data-act="pay:${first.amount}"${S.online ? "" : " disabled"}>${esc(t("of_do_pay_all"))} · ${esc(C.money(first.amount))}</button>${S.online ? "" : `<p class="note">${esc(t("fd_go_online"))}</p>`}` : ""}`)}
     ${due.length ? card("due", t("cs_f_due"), ul(due.map((d) => row(name(d.learner), date(d.due), `<span class="tag">${esc(C.money(d.amount))}</span>`)))) : ""}
-    ${s.bills.map((b, i) => card(`b${i}`, name(b.learner), ul([...b.lines.map((x) => row(x.name, "", `<span class="tag">${esc(C.money(x.amount))}</span>`)), row(t("of_total"), "", `<span class="tag">${esc(C.money(b.total))}</span>`)]))).join("")}`;
+    ${s.bills.map((b, i) => card(`b${i}`, name(b.learner), ul([...b.lines.map((x) => row(x.name, "", `<span class="tag">${esc(C.money(x.amount))}</span>`)), row(t("of_total"), "", `<span class="tag">${esc(C.money(b.total))}</span>`)]))).join("")}${purse()}`;
 }
 const FAM_TABS: readonly [View, string, string][] = [["today", "of_page_sch_today", "ui-home"], ["card", "of_page_sch_cards", "ui-doc"], ["plan", "fam_plan", "ui-check"], ["fees", "of_page_sch_fees", "ui-user"]];
 const PATH: Record<View, string> = { today: "/school", card: "/school/cards", plan: "/school/plan", fees: "/school/fees" };

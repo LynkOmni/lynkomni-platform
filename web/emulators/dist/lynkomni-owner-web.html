@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-cabGytAAltd4cjGbzX3i9Mm4s2jFqQBNQuhjn3jdogA=' 'sha256-DpeRwfWzEGzHH73WYvOZt3cTPzRuvUr3EpJjr2Uf+DI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-cabGytAAltd4cjGbzX3i9Mm4s2jFqQBNQuhjn3jdogA=' 'sha256-Tc3wYCRQJFDY/xtlkR9kdIewnUvvQPzdowUKsl1UEdI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -73286,7 +73286,7 @@ class SchoolLifeView {
         const kind = (v.f["lkind"] || "meal");
         return `${v.top("sch_small")}${late.length ? noticeHtml(this.t, { level: "info", text: `${this.t("sch_l_still")} ${late.map((x) => `${v.name(x.learner)} (${this.t("sd_minutes", { n: x.late })})`).join(", ")}` }) : ""}<div class="acl-form">${pick}</div>
       ${v.section(this.t("bo_today"), d ? `${rows.length ? `${v.table(["dr_f_time", "acl_col_journal_kind", "of_col_what", "of_col_who"], rows)}<p><strong>${shEsc(this.t("sch_l_slept", { n: d.sleep }))}</strong></p>` : this.none()}<div class="acl-form">${v.select("slK", "lkind", "acl_col_journal_kind", Object.keys(SLV_KIND).map((k) => [k, this.t(SLV_KIND[k])]))}${v.field("slT", "lat", "dr_f_time", "12:15")}${kind === "sleep" ? v.field("slM", "lmin", "sn_f_minutes", "45", "numeric") : v.field("slX", "ltext", "of_col_what", this.t("sch_l_eg"))}</div><div class="acl-acts">${v.btn("lwrite", "acl_save", "primary")}</div>` : this.none())}
-      ${v.section(this.t("sch_l_hours"), `<ul class="rows"><li><span>${shEsc(this.t("sch_l_agreed"))}</span><span>${h ? `<bdi dir="ltr">${slvClock(h.from)}–${slvClock(h.to)}</bdi>` : "–"}</span></li><li><span>${shEsc(this.t("sch_l_here"))}</span><span>${s ? this.clock(s.in) : shEsc(this.t("acl_no"))}</span></li></ul><div class="acl-form">${v.field("slN", "lnow", "dr_f_time", "16:30")}${v.field("slW", "lwith", s ? "sch_fetched_by" : "sch_l_brought", "Nadia")}</div><div class="acl-acts">${s ? v.btn(`lfetch:${l}`, "sch_l_fetch") : v.btn(`lbring:${l}`, "sch_l_bring")}</div><div class="acl-form">${v.field("slF", "lfrom", "acl_f_from", "08:00")}${v.field("slO", "lto", "acl_f_to", "16:00")}</div><div class="acl-acts">${v.btn(`lhours:${l}`, "acl_save")}</div>`)}
+      ${v.section(this.t("sch_l_hours"), `<ul class="rows"><li><span>${shEsc(this.t("sch_l_agreed"))}</span><span>${h ? `<bdi dir="ltr">${slvClock(h.from)}–${slvClock(h.to)}</bdi>` : "–"}</span></li><li><span>${shEsc(this.t("sch_l_here"))}</span><span>${s ? this.clock(s.in) : shEsc(this.t("acl_no"))}</span></li></ul><div class="acl-form">${v.field("slN", "lnow", "dr_f_time", "16:30")}${v.field("slW", "lwith", s ? "sch_fetched_by" : "sch_l_brought", "Nadia")}</div><div class="acl-acts">${s ? v.btn(`lfetch:${l}`, "sch_l_fetch") : v.btn(`lbring:${l}`, "sch_l_bring")}</div><h3>${shEsc(this.t("sch_l_agreed"))}</h3><div class="acl-form">${v.field("slF", "lfrom", "acl_f_from", "08:00")}${v.field("slO", "lto", "acl_f_to", "16:00")}</div><div class="acl-acts">${v.btn(`lhours:${l}`, "acl_save")}</div>`)}
       ${v.section(this.t("sch_l_away"), away.length ? `${v.table(["sch_learner", "of_credit_reason"], away.map((x) => [`<strong dir="auto">${shEsc(v.name(x))}</strong>`, `<span dir="auto">${shEsc(L.whyAway(v.who, x, day) ?? "–")}</span>`]))}<div class="acl-acts">${v.btn(`lfill:${cls}`, "sch_l_fill")}</div>` : this.none())}`;
     }
     passRow(p) {
@@ -73304,7 +73304,7 @@ class SchoolLifeView {
       ${v.section(this.t("sch_b_night"), nightly)}
       ${v.section(this.t("sch_b_passes"), `${L.passes.length ? v.table(["sch_learner", "of_col_date", "of_col_state", "of_col_action"], [...L.passes].reverse().slice(0, 12).map((p) => this.passRow(p))) : this.none()}<div class="acl-form">${v.select("sbL", "blearner", "sch_learner", kids)}${v.field("sbA", "bfrom", "acl_f_from", shAdd(today, 2))}${v.field("sbB", "bto", "acl_f_to", shAdd(today, 4))}${v.field("sbW", "bwith", "sch_b_with", "Nadia")}</div><div class="acl-acts">${v.btn("bask", "sch_b_ask")}</div>`)}
       ${v.section(this.t("sch_b_beds"), `${beds.length ? v.table(["prp_bed", "sch_learner", "of_col_action"], beds) : this.none()}${free.length ? `<div class="acl-form">${v.select("sbD", "bbed", "prp_bed", free)}${v.select("sbE", "bwho", "sch_learner", kids)}</div><div class="acl-acts">${v.btn("bgive", "sch_b_give")}</div>` : ""}<div class="acl-form">${v.field("sbN", "bnew", "sch_b_house", this.t("sch_b_eg"))}${v.field("sbC", "bcount", "sch_b_count", "4", "numeric")}</div><div class="acl-acts">${v.btn("badd", "sch_b_add")}</div>`)}
-      ${v.section(this.t("sch_w_title"), `<p class="note">${shEsc(this.t("sch_w_rule"))}</p><div class="acl-form">${l}${v.field("swA", "wamount", "of_col_amount", "500", "decimal")}${v.field("swX", "wwhat", "of_col_what", this.t("ex_meal_lunch"))}</div><div class="acl-acts">${v.btn(`wspend:${wl}`, "sch_w_take", "primary")}</div>${sales.length ? v.table(["sch_learner", "of_col_what", "of_col_amount", "of_col_action"], sales.map((m) => [`<strong dir="auto">${shEsc(v.name(m.learner))}</strong>`, `<span dir="auto">${shEsc(m.what)}</span>`, v.c.money(m.amount), L.moves.some((x) => x.of === m.id) ? shEsc(this.t("bu_run_withdrawn")) : v.btn(`wundo:${m.id}`, "sch_w_undo")]), [2]) : ""}`)}`;
+      ${v.section(this.t("sch_w_title"), `<p class="note">${shEsc(this.t("sch_w_rule"))}</p><div class="acl-form">${l}${v.field("swA", "wamount", "of_col_amount", "5", "decimal")}${v.field("swX", "wwhat", "of_col_what", this.t("ex_meal_lunch"))}</div><div class="acl-acts">${v.btn(`wspend:${wl}`, "sch_w_take", "primary")}</div>${sales.length ? v.table(["sch_learner", "of_col_what", "of_col_amount", "of_col_action"], sales.map((m) => [`<strong dir="auto">${shEsc(v.name(m.learner))}</strong>`, `<span dir="auto">${shEsc(m.what)}</span>`, v.c.money(m.amount), L.moves.some((x) => x.of === m.id) ? shEsc(this.t("bu_run_withdrawn")) : v.btn(`wundo:${m.id}`, "sch_w_undo")]), [2]) : ""}`)}`;
     }
     draw(page) { return page === "sch_small" ? this.small() : this.house(); }
     act(rest) {
@@ -73348,9 +73348,9 @@ class SchoolLifeView {
         L.give("omar", t("sch_b_eg"), "2", s.kai);
         L.askPass("Nadia", s.zoe, shAdd(d, 1), shAdd(d, 3), "Nadia");
         L.askPass("omar", s.kai, shAdd(d, 1), shAdd(d, 3), "Peter");
-        L.answer(L.payIn("Nadia", s.zoe, 500_000).id, true);
-        L.setLimit("Nadia", s.zoe, 100_000);
-        L.spend("omar", s.zoe, 50_000, t("ex_meal_lunch"));
+        L.answer(L.payIn("Nadia", s.zoe, 5_000).id, true);
+        L.setLimit("Nadia", s.zoe, 1_000);
+        L.spend("omar", s.zoe, 500, t("ex_meal_lunch"));
     }
 }
 
