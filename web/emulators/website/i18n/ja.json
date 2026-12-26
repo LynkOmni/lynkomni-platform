@@ -1235,6 +1235,7 @@
   "ws_wo_title": "LynkOmniで使える機器",
   "ws_wo_used": "使うサービス",
   "ws_year": "年 {price}",
-  "ws_yearly": "年払い"
+  "ws_yearly": "年払い",
+  "ws_ck_ad_places": "広告用に保存した場所"
  }
 }

@@ -1235,6 +1235,7 @@
   "ws_wo_title": "Utstyr som fungerer med LynkOmni",
   "ws_wo_used": "Brukes av",
   "ws_year": "{price} i året",
-  "ws_yearly": "Årlig"
+  "ws_yearly": "Årlig",
+  "ws_ck_ad_places": "Stedene du har lagret for annonsene dine"
  }
 }

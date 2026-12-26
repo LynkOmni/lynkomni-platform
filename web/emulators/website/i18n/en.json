@@ -1235,6 +1235,7 @@
   "ws_wo_title": "Hardware that works with LynkOmni",
   "ws_wo_used": "Used by",
   "ws_year": "{price} a year",
-  "ws_yearly": "Yearly"
+  "ws_yearly": "Yearly",
+  "ws_ck_ad_places": "The places you saved for your ads"
  }
 }

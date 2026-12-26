@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Writes ts/src/adformats.generated.ts from catalog/ad-formats.v1.json, and the shared cases contract/vectors/ad-formats.v1.json
 (core/ad_formats.py), contract/vectors/ad-reach.v1.json (core/ad_reach.py), contract/vectors/ad-campaign.v1.json (core/ad_campaign.py) and contract/vectors/ad-results.v1.json (core/ad_results.py).   python3 tools/ad_formats_vectors.py [--check]"""
-import copy, json, os, random, sys
+import copy, json, os, random, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_areas as B, ad_credit as CR, ad_mix as MX, ad_letters as LE, ad_phone as PH, ad_cut as CT, ad_lent as E, ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_share as S, ad_lift as X, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_better as Z, ad_where as WH, ad_choices as CH, ad_detail as D, ad_extras as XT, ad_shopsum as SS, ad_facts as AF, ad_ready as Y, ad_areas as B, ad_credit as CR, ad_mix as MX, ad_letters as LE, ad_phone as PH, ad_cut as CT, ad_lent as E, ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_share as S, ad_lift as X, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -237,9 +237,9 @@ def areas():
     r2, r, out = random.Random(320), random.Random(151), {k: [] for k in ("rows", "turn", "sent", "payers", "order", "changed", "own", "advice")}; full = B.listed(); pl = ["meta", "google", "tiktok", "linkedin", "x"]; now = lambda: [a for a in full if a["platform"] in ("lynkomni", *pl)]  # noqa: E731
     out["listed"] = full; groups = sorted({a["group"] for a in full})
     for _ in range(60):
-        live = r.sample(pl, r.randrange(6)); c = {"plan": r.choice(F.R["tiers"]), "live": live, "mine": r.sample(live, r.randrange(len(live) + 1)), "refused": r.sample(["video", "search"], r.randrange(2)), "on": r.random() < 0.8, "locked": r.sample(["meta:threads", "group:screens", "tiktok"], r.randrange(2))}
-        c["ask"] = r2.sample(c["mine"], r2.randrange(len(c["mine"]) + 1)); c["booked"] = [k for k in c["mine"] if k not in c["ask"] and r2.random() < 0.5]
-        b = {"files": r.choice([[], [{"w": 1080, "h": 1080}], [{"w": 1080, "h": 1920, "ms": 9000}], [{"w": 200, "h": 200}]]), "words": r.choice([{}, {"text": ["Fresh bread"], "headline": ["Bread"], "description": ["At six"]}, {"text": ["x" * 91]}]), "products": r.choice([[], ["p1"]])}
+        live = r.sample(pl, r.randrange(6)); c = {"plan": r.choice(F.R["tiers"]), "live": live, "mine": r.sample(live, r.randrange(len(live) + 1)), "refused": r.sample(["video", "search"], r.randrange(2)), "on": r.random() < 0.8, "lands": r2.sample(["RW", "JP", "US", "KE"], r2.randrange(3)), "locked": r.sample(["meta:threads", "group:screens", "tiktok"], r.randrange(2))}
+        c["ask"] = r2.sample(c["mine"], r2.randrange(len(c["mine"]) + 1)); c["booked"] = [k for k in c["mine"] if k not in c["ask"] and r2.random() < 0.5]; c["cannot"] = r2.sample([*pl, "lynkomni"], r2.randrange(3))
+        b = {"files": r.choice([[], [{"w": 1080, "h": 1080}], [{"w": 1080, "h": 1920, "ms": 9000}], [{"w": 200, "h": 200}]]), "words": r.choice([{}, {"text": ["Fresh bread"], "headline": ["Bread"], "description": ["At six"]}, {"text": ["x" * 91]}]), "products": r.choice([[], ["p1"]]), **({"post": True} if r2.random() < 0.3 else {})}
         off = r.sample([a["id"] for a in now()], r.randrange(5)) + [f"group:{g}" for g in r.sample(groups, r.randrange(3))]
         x = B.rows(now(), b, c, off); side = r.choice(B.SIDES); ids = B.chosen(x, side); fs = r.sample(list(F.FORMAT), 60); out["rows"].append([b, c, off, x, side, ids]); out["sent"].append([ids, fs, B.sent(now(), ids, fs)])
         what, on = r.choice([a["id"] for a in now()] + [f"group:{g}" for g in groups]), r.random() < 0.5; out["turn"].append([off, what, on, B.turn(now(), off, what, on)])
@@ -326,12 +326,191 @@ def cut_out():
     return out
 
 
+
+def knee_cases():
+    r, out = random.Random(212), []
+    for q in range(60):
+        runs = []
+        for c in range(r.randrange(1, 3)):
+            days, now = {}, {}
+            for d in range(100, 160):
+                for k in ("meta", "google"):
+                    if r.random() < 0.85: s, n = now.get(k, [0, 0]); x = r.randrange(300, 6_000); full = x if q % 3 else min(x, 1_500); now[k] = [s + x, n + sum(r.random() < 0.25 for _ in range(full // 60))]
+                days[d] = copy.deepcopy(now)
+            runs.append({"id": f"c{c}", "days": days})
+        out.append([runs, 160, L.knees(runs, 160)])
+    return out
+
+
+def ready_cases():
+    r = random.Random(94); names = ["Bread", "bread", "  Milk  1 l ", "", None, "FRESH ORANGE JUICE", "x" * 151, "طازج", "Ñandú", "OK"]
+    goods = [[{"id": f"p{i}", "name": r.choice(names), "cents": r.choice([None, 0, 250]), "left": r.choice([None, 0, 4]), "photo": r.choice([None, False, True])} for i in range(r.randrange(1, 7))] for _ in range(60)]
+    days = [([[r.randrange(80, 260), r.random() < 0.3] for _ in range(r.randrange(0, 9))], r.randrange(90, 160)) for _ in range(60)]
+    sites = ["example.com", "https://www.Example.com/page?x=1", "shop.example.co.uk:8080", "news", "", "a..b", "-a.com", "a-.com", "http://", "exa mple.com", "xn--p1ai.xn--p1ai", "1.2.3.4", "WWW.a.b", "a.b"]
+    return {"goods": [[g, Y.doctor(g)] for g in goods], "days": [[d, t, Y.seasons(d, t)] for d, t in days], "sites": [[s, Y.site(s)] for s in sites], "avoid": [[c, Y.avoid(c)] for c in ([], ["news", "x"], ["religion", "alcohol", "adult"])]}
+
+
+
+def choice_cases():
+    r = random.Random(212); ps = [*CH.R["platforms"], "naver"]; goals = ["", *F.R["goals"]]; lands = ["US", "JP", "CM", "DE"]; out = {"ways": [], "offered": [], "who": []}
+    for _ in range(400): p, c, g, l = r.choice(ps), r.choice([*CH.CHOICES, "made up"]), r.choice(goals), r.sample(lands, r.randrange(0, 3)); out["ways"].append([p, c, g, l, CH.way(p, c, g, l)])
+    for _ in range(30): a = [r.sample(ps, r.randrange(1, 5)), r.choice(goals), r.sample(lands, r.randrange(0, 3)), r.choice(["", "where", "who"])]; out["offered"].append([a, CH.offered(*a)])
+    for _ in range(200):
+        who = {"countries": r.sample(lands, r.randrange(1, 3))}
+        for c in r.sample(CH.R["choices"], 4):
+            if c["field"] == "countries": continue
+            who[c["field"]] = r.choice([{"place": "Huye", "km": r.choice([1, 12, 81])}, [{"place": "Huye", "km": k} for k in r.sample([1, 12, 81], 2)]]) if c["id"] == "pin" else True if c["id"] == "adults" else [{"kind": k, "cc": "US", "name": "x"} for k in r.sample(["region", "city", "postcode", "pin", "country"], 2)] if c["id"] == "places_out" else ["x"] * r.choice([0, 1, 201, 251])
+        for f, v in (("age", [r.choice([18, 21, 25, 35]), r.choice([None, 34, 54, 64])]), ("devices", r.sample(CH.R["people"]["devices"], 2)), ("systems", ["ios"]), ("knows", {"how": ["video"], "days": 30}), ("channels", {"in": ["@a.b"]})):
+            if f in who: who[f] = v
+        p, g = r.choice(ps), r.choice(goals); out["who"].append([p, who, g, CH.misses(p, who, g), CH.hints(p, who, g)])
+    P = CH.R["people"]; out["turn"], out["wrong"] = [], []; out["channel"] = [[t, CH.channel(t)] for t in ("@bakery.tv", "https://www.youtube.com/@bakery.tv/", "youtu.be/dQw4w9WgXcQ?t=3", "https://m.youtube.com/watch?v=dQw4w9WgXcQ&x=1", "bakery", "@a", "https://evil.example/@bakery", "")]
+    some = lambda l, n=4: r.sample(l, r.randrange(1, min(n, len(l)) + 1))  # noqa: E731
+    for _ in range(500):
+        L = some(lands); row = lambda k: {"cc": r.choice(L), "name": f"n{r.randrange(99)}", **({"place": "p", "km": r.choice([1, 5, 20, 80]), "at": None} if k == "pin" else {})}  # noqa: E731
+        who = {"countries": L}
+        for k, f in (("region", "regions"), ("city", "cities"), ("postcode", "postcodes"), ("pin", "near")):
+            if r.random() < 0.3: who[f] = [row(k) for _ in range(r.randrange(1, 4))]
+        if r.random() < 0.4: who["places_out"] = [{"kind": (k := r.choice(["region", "city", "postcode", "pin"])), **row(k)} for _ in range(r.randrange(1, 3))]
+        for f, v in (("age", [r.randrange(18, 66), r.choice([None, 24, 40, 54, 64])]), ("gender", ["women"]), ("interests", some(P["interests"])), ("jobs", some(P["jobs"])), ("devices", some(P["devices"])), ("systems", some(P["systems"], 1)), ("words", ["bread", "cake"]), ("adults", True), ("hashtags", ["bread"]), ("acts", {"how": ["liked"], "days": 7}), ("alone", True), ("venues", ["beach"]), ("said", ["bread"]), ("words_out", ["free"] if r.random() < 0.7 else [f"w{n}" for n in range(201)]), ("fans", ["@kofare"]), ("events", [{"id": f"e{n}", "name": f"E{n}", "start": 100 + 30 * n, "end": 101 + 30 * n} for n in range(r.randrange(1, 4))])):
+            if r.random() < 0.25: who[f] = v
+        if r.random() < 0.5: who["run"] = [(a := r.randrange(60, 200)), a + r.randrange(20)]
+        if r.random() < 0.2: who.update(about=r.choice(["homes", "loans", "jobs"]), permits=r.choice([[], ["x"]]))
+        p, g = r.choice([*ps, "x", "x"]), r.choice(goals); out["turn"].append([p, who, g, *CH.turn(p, who, g)])
+        bad = dict(who)
+        for f, v in (("age", [r.choice([17, 18, 30, 66]), r.choice([None, 20, 65])]), ("gender", r.choice([["men"], ["women", "men"], []])), ("interests", ["food", r.choice(["food", "health", "travels"])]), ("words", [r.choice(["", "bread", "x" * 81])]), ("knows", r.choice([{"how": ["video"], "days": 30}, {"how": [], "days": 3}, {"how": ["form"], "days": 0}])), ("similar", r.choice([[], ["l1"]])), ("devices", ["fridge"]), ("channels", r.choice([{}, {"in": ["@abc"]}, {"out": ["abc"]}, {"in": ["@abc"], "x": []}])), ("topics", r.choice([["#bread"], [" "]])), ("acts", r.choice([{"how": ["liked"], "days": 7}, {"how": ["liked"], "about": ["food"], "days": 15}, {"how": [], "days": 7}, {"how": ["shared"], "days": 9}, {"how": ["liked"], "about": ["health"], "days": 7}])), ("venues", r.choice([["beach"], ["church"], ["mall", "gym"], []])), ("hashtags", r.choice([["bread"], ["ரொட்டி", "ሰላም"], ["#bread"], ["a b"], ["x" * 81]]))):
+            if r.random() < 0.3: bad[f] = v
+        out["wrong"].append([bad, CH.people_wrong(bad)])
+    for bad in ({"said": ["a"] * 2}, {"said": [f"w{n}" for n in range(201)]}, {"words_out": ["x" * 81]}, {"words_out": ["é" * 80]}, {"fans": ["kofare", "@a_b"]}, {"fans": ["a b"]}, {"events": []}, {"events": [{"id": "a", "name": "A", "start": 2, "end": 1}]}, {"events": [{"id": "a", "name": "A", "start": 1, "end": 1}]}): out["wrong"].append([bad, CH.people_wrong(bad)])
+    out["handle"] = [[t, CH.handle(t)] for t in ("@Kofare_1", " kofare ", "https://x.com/Kofare/", "https://twitter.com/@a", "http://x.com/a", "a b", "x" * 16, "", "é")]; out["beside"] = [[p, a, *CH.beside(p, a)] for p in ("x", "google", "tiktok", "reddit") for a in ({}, {"words": ["war"]}, {"accounts": ["@a"], "level": "strict"}, {"level": "usual"})]
+    out["open_days"] = [[e, a, b, CH.open_days("x", e, a, b)] for e in ([{"id": "a", "name": "A", "start": 130, "end": 132}], [{"id": "a", "name": "A", "start": 130, "end": 132}, {"id": "b", "name": "B", "start": 150, "end": 150}]) for a, b in ((100, 200), (120, 140), (100, 129))]
+    out["money"], out["learning"], out["send_at"], out["changes"] = [], [], [], []
+    bid = lambda: r.choice([None, {"how": "most"}, *({"how": h, "n": r.choice([0, 1, 90, 150, 400, 5_000, 200_000])} for h in ("each", "top", "back", "win"))]); often = lambda: r.choice([None, {"times": r.choice([0, 1, 3, 20, 21]), "days": r.choice([1, 7, 30])}])  # noqa: E731
+    for _ in range(300): c = {"goal": r.choice(goals), "bid": bid(), "often": often()}; out["money"].append([c, CH.money(c), CH.money_wrong(c, 5_000)])
+    for p in [*CH.R["platforms"], "naver"]:
+        for n, d_ in ((0, 0), (0, 6), (12, 3), (49, 7), (49, 13), (49, 14), (50, 2), (0, 7)): out["learning"].append([p, n, d_, CH.learning(p, n, d_)])
+    for n, last, now in ((0, 1_000, 1_100), (5, 1_000, 1_100), (5, 1_000, 87_399), (5, 1_000, 87_400), (5, 1_000, 200_000)): out["send_at"].append([n, last, now, CH.send_at(n, last, now)])
+    for _ in range(300):
+        a, b = ({"bid": bid(), "often": often()} for _ in range(2)); u, v = ({"countries": some(lands), **({"lists": some(["l1", "l2"])} if r.random() < 0.3 else {}), **({"places_out": [{"kind": "city", "cc": "US", "name": r.choice("ab")}]} if r.random() < 0.4 else {})} for _ in range(2))
+        out["changes"].append([a, b, CH.cheaper(a, b), u, v, CH.leaves(u, v)])
+    out["fair"], out["looks"] = [], []; words = [w for k in CH.FAIR["kinds"] for w in CH.FAIR["words"][k]]
+    for _ in range(400):
+        L = some([*lands, "GB", "GH"]); who = {"countries": L, **({"about": r.choice([*CH.FAIR["kinds"], "none"])} if r.random() < 0.9 else {})}
+        for f, v in (("age", [r.choice([18, 20]), r.choice([None, 40])]), ("gender", ["men"]), ("interests", some(["food", "wedding"])), ("postcodes", [{"cc": L[0], "name": "1"}]), ("places_out", [{"kind": "city", "cc": L[0], "name": "x"}]), ("similar", ["l1"]), ("lists", ["l1"]), ("lists_out", ["l2"]), ("near", r.choice([{"place": "p", "km": r.choice([5, 17, 25])}, [{"cc": r.choice(L), "place": "p", "km": r.choice([5, 17, 25])}]]))):
+            if r.random() < 0.25: who[f] = v
+        p, g = r.choice(ps), r.choice(goals); out["fair"].append([p, who, CH.shuts(who), CH.fair(p, who), g, *CH.turn(p, who, g)])
+    for n, w in enumerate(words):
+        t = [w, w.upper() if w.isascii() else w, "x" + w, f"Hello {w}."][n % 4]; out["looks"].append([[t], CH.looks([t])])
+    out["looks"] += [[["Fresh", "bread"], ""], [["Offre d\u2019emploi"], "jobs"], [[], ""]]
+    return out
+
+
+
+PLACES = [{"id": "l1", "kind": "city", "cc": "CM", "names": ["Douala", "دوالا", "Duala"], "at": [4_050_000, 9_700_000]}, {"id": "l2", "kind": "pin", "cc": "CM", "names": ["Bépanda Marché", "Bepanda market", "سوق بيباندا"], "at": [4_068_000, 9_726_000]},
+          {"id": "l3", "kind": "pin", "cc": "NG", "names": ["Kofare", "Koffaré", "Gofare"], "at": [9_280_000, 12_450_000]}, {"id": "l4", "kind": "pin", "cc": "CM", "names": ["Kofare"], "at": [9_310_000, 13_390_000]}, {"id": "l5", "kind": "region", "cc": "CM", "names": ["Littoral"], "at": [4_200_000, 9_900_000]}]
+
+
+
+def towns():
+    """LynkMap's own larger towns, four in each country, with the names they had before: what the page finds before the cloud's full search answers."""
+    s = open(os.path.join(ROOT, "ts/src/mapsample.generated.ts"), encoding="utf-8").read(); pick = lambda k: json.loads(json.loads(s.split(f"export const {k}", 1)[1].split("= ", 1)[1].split(";\n", 1)[0]))  # noqa: E731
+    old = {k: [x[0] for x in v] for k, v in pick("MS_NAMES")["t"]}; out, n = [], {}
+    for name, cc, lon, lat, *_ in pick("MS_TOWNS")["t"]:
+        n[cc] = n.get(cc, 0) + 1
+        if n[cc] <= 4: out.append([cc, lat, lon, name, *[x for x in old.get(f"{name}|{cc}", []) if x != name]])
+    return out
+
+
+def where_cases():
+    r = random.Random(161); out = {"index": PLACES, "find": [], "paste": [], "lists": [], "inside": [], "size": []}
+    for t in ["douala", "Duala", "دوالا", "bepanda", "Bepnada market", "kofare", "gofare", "Kofrae", "x", "", "litoral", "سوق بيباندا", "marche"]:
+        for c in ([], ["CM"]): out["find"].append([t, c, WH.find(PLACES, t, c)])
+    lines = ["Douala, 20 km", "Douala", "-Bepanda market", "DE 10115", "10115", "SW1A 1AA", "FR-75001", "Kofare", "Koffaré", "Douala 5 mi", "Douala, 90", "nowhere", "Dualla", "CM", "\u2212Littoral", "دوالا، ٢٠", "Duala, ٢٠ km", "Douala"]
+    for _ in range(40): t, c = "\n".join(r.sample(lines, r.randrange(1, 8))), r.sample(["CM", "DE", "NG"], r.randrange(0, 3)); out["paste"].append([t, c, *WH.pasted(t, PLACES, c, ["CM", "DE", "FR", "GB", "NG"])])
+    one = lambda: {"kind": (k := r.choice(["country", "region", "city", "postcode", "pin"])), "cc": (c := r.choice(["CM", "DE"])), "name": f"{c}{(n := r.randrange(3))}", "id": f"{k}{c}{n}", "at": [1_000_000, 2_000_000] if k == "pin" else None, "km": r.choice([0, 9, 81]) if k == "pin" else None, "out": r.random() < 0.3}  # noqa: E731
+    for _ in range(60):
+        l, steps = [], [one() for _ in range(r.randrange(1, 6))]
+        for x in steps: l = WH.put(l, x)
+        out["lists"].append([steps, l, WH.who(l), WH.wrong(l)])
+    for _ in range(12):
+        y, x = r.choice([0, 4_050_000, -35_000_000, 60_000_000]), r.choice([9_700_000, 179_950_000, -70_000_000]); d = r.choice([20_000, 120_000, 900_000])
+        pts = [[y + r.randrange(d // 2, d), x], [y, x + r.randrange(d // 2, d)], [y - r.randrange(d // 2, d), x], [y, x - r.randrange(d // 2, d)]]; pts = [[a, b - 360_000_000 if b > 180_000_000 else b] for a, b in pts]; out["inside"].append([pts, *WH.inside(pts)])
+    for _ in range(60): p = r.choice([None, [r.randrange(900), 999], [k := r.randrange(1000, 90_000), k * 2]]); s = r.choice([None, [k := r.choice([10, 900, 50_000, 4_000_000]), k * 3]]); out["size"].append([p, s, WH.verdict(p, s)])
+    return out
+
+
+
+def detail_cases():
+    r, out = random.Random(222), {k: [] for k in ("parts", "video", "judged", "days", "counted", "margin", "aim", "moves")}; keys = {"age": ["18-24", "25-34", "65+", "x"], "gender": ["women", "men", "unknown", "y"], "device": ["phone", "tv", "z"], "hour": ["0", "9", "10", "23", "24"]}
+    for k, ks in keys.items():
+        for _ in range(12): rows = {x: [r.randrange(9_000), r.choice([None, 0, 2, 5, 40, 80])] for x in r.sample(ks, r.randrange(1, len(ks) + 1))}; a = [k, rows, r.randrange(30_000), r.choice([0, 30, 150])]; out["parts"].append([a, D.parts(*a)])
+    for _ in range(20): v = sorted((r.randrange(900) for _ in range(5)), reverse=r.random() < 0.8); out["video"].append([v, D.video(v)]); a = [r.choice(["meta", "google", "tiktok"]), {x: r.randrange(5) for x in r.sample(["fit", "pull", "page"], r.randrange(4))}, r.choice([None, 499, 500])]; out["judged"].append([a, D.judged(*a)])
+    for p in ("meta", "google", "tiktok", "x"):
+        for a in ([7, 1], [1, 0], [28, 7], [90, 30], [14, 1], [91, 1]): out["days"].append([[p, *a], D.days_ok(p, *a)])
+    for _ in range(30): d, past = 100, []; [past.append([d := d + r.randrange(4), r.choice([1, 7]), r.randrange(2)]) for _ in range(r.randrange(1, 5))]; a = 96 + r.randrange(16); b = a + r.randrange(6); out["counted"].append([[past, a, b], D.counted(past, a, b)])
+    for _ in range(30): o = [{"state": r.choice(["confirmed"] * 5 + ["returned"]), "value": 4_000, "goods": r.choice([1_800, 2_600, 5_000]), "delivery": 300, "fees": 100, "tax": r.choice([200, 200, 200, None])} for _ in range(r.choice([5, 14, 40]))]; m = D.margin(o); out["margin"].append([o, m]); a = [m, r.choice([1, 50, 100]), r.randrange(30), r.randrange(40)]; out["aim"].append([a, D.aim(*a)])
+    for _ in range(20): a = [r.choice([None, 100, 105]), r.choice([None, 90, 94, 110, 111, 115, 116])]; out["moves"].append([a, D.moves(*a)])
+    return out
+
+
+
+def fact_cases():
+    r, out = random.Random(200), {"loose": [], "answer": []}; shelf = {"p1": "1,000 RWF", "p2": "$2.50"}
+    for t in ("Only 500 RWF", "$5 today", "20% off", "5 \u20ac each", "{price:p1} each", "Open since 1998", "Call 5 days a week", "500 frw", "RWF500", "frw500a", "\u20a65,000", "7 Uhr"): out["loose"].append([t, AF.loose_price(t), AF.priced(t)])
+    fs = ["We bake at six every morning.", "A white bread costs {price:p1}.", "Brown bread costs {price:p2}.", "We deliver in Huye on Sundays.", "\u30d1\u30f3\u306f\u6bce\u671d\u516d\u6642\u306b\u713c\u304d\u307e\u3059\u3002", "\u0baa\u0bc1\u0ba4\u0bbf\u0baf \u0bb0\u0bca\u0b9f\u0bcd\u0b9f\u0bbf \u0b95\u0bbe\u0bb2\u0bc8 \u0b86\u0bb1\u0bc1 \u0bae\u0ba3\u0bbf\u0b95\u0bcd\u0b95\u0bc1.", "Cake is {price:p9}.", "\u041c\u044b \u043f\u0435\u0447\u0451\u043c \u0445\u043b\u0435\u0431 \u0432 \u0448\u0435\u0441\u0442\u044c."]
+    qs = ["How much is white bread?", "How much is BROWN bread?", "Sunday in huye?", "\u6bce\u671d\u4f55\u6642\u306b\u713c\u304d\u307e\u3059\u304b", "\u0bb0\u0bca\u0b9f\u0bcd\u0b9f\u0bbf \u0b8e\u0baa\u0bcd\u0baa\u0bcb\u0ba4\u0bc1?", "\u0425\u043b\u0435\u0431?", "Is it halal?", "", "cake", "we at a"]
+    for _ in range(60): f = r.sample(fs, r.randrange(1, 8)); q = r.choice(qs); out["answer"].append([f, q, shelf, AF.answer(f, q, shelf.get)])
+    return out
+
+
+def shopsum_cases():
+    r, out = random.Random(192), []
+    for _ in range(80):
+        o = [{**{k: r.choice([None if k in SS.COSTS else 0, r.randrange(5_000)]) for k in ("paid", "tax", "help", "back", "coupon", *SS.COSTS)}, "own": r.random() < 0.3} for _ in range(r.randrange(6))]
+        if r.random() < 0.6: o = [{**x, **{k: x[k] or 0 for k in SS.COSTS}} for x in o]
+        a = [r.randrange(20_000), r.randrange(20_000), r.choice([0, r.randrange(1, 6_000)]), o]; out.append([a, SS.three(*a)])
+    return {"three": out}
+
+
+def better_cases():
+    r = random.Random(218); out = {k: [] for k in ("areas", "same", "times", "tired", "worked", "look", "tell")}; hours = lambda: r.choice([[], [[[0, 1], 60, 600]], [[[0, 2, 4], 0, 1440], [[6], 0, 720]], [[[1, 3, 5], 0, 1440], [[6], 720, 1440]]])  # noqa: E731
+    def who():
+        w = {"countries": r.sample(["RW", "KE", "UG"], r.randrange(1, 3))}
+        for f, v in (("age", r.choice([[18, 24], [25, 40], [35, None]])), ("gender", [r.choice(["women", "men"])]), ("interests", r.choice([["food"], ["cars"]])), ("cities", [{"cc": "RW", "name": r.choice(["Huye", "huye ", "Musanze"])}]), ("near", {"place": "Huye", "km": 5}), ("alone", True), ("devices", r.sample(["phone", "tablet"], 1))):
+            if r.random() < 0.3: w[f] = v
+        return w
+    for _ in range(60): a = [{f"p{n}": r.randrange(9) for n in range(r.randrange(12))}, [f"p{r.randrange(9)}"]]; out["areas"].append([a, Z.best_areas(*a)])
+    for _ in range(120):
+        ads = [{"id": f"a{n}", "start": (s := r.randrange(100, 120)), "end": s + r.randrange(12), "of": r.choice(["", "", "t"]), "groups": [{"who": who(), "hours": hours(), "platforms": [r.choice(["meta", "x", "tiktok"])]} for _ in range(r.randrange(1, 3))]} for n in range(r.randrange(1, 5))]; out["same"].append([ads, Z.same_people(ads)])
+        a = {p: [r.randrange(5_000), r.choice([None, 0, r.randrange(1, 900)])] for p in r.sample(["meta", "x", "tiktok", "lynkomni"], r.randrange(5))}; out["times"].append([a, *Z.times(a)])
+        a = [{g: [r.randrange(3_000), r.choice([None, r.randrange(12)])] for g in r.sample("abcd", r.randrange(5))} for _ in "xy"]; out["tired"].append([a, Z.tired(*a)])
+        a = [{"goal": r.choice(["visits", "sales"]), "who": r.choice([{"countries": ["RW"]}, {"countries": ["RW"], "age": [18, 24]}, {"age": [18, 24], "countries": ["RW"]}, {"countries": ["KE"]}, {}]), "spent": r.randrange(1, 900), "results": r.randrange(7)} for _ in range(r.randrange(9))]; out["worked"].append([a, "visits", Z.worked(a, "visits")])
+        a = [r.choice(["tiktok", "meta", "google", "x", "reddit"]), {"shapes": r.sample(["v", "sq", "w"], r.randrange(1, 3)), "ms": r.choice([None, 900, 6_000, 15_000, 15_001, 61_000]), **{k: r.choice([True, False, None]) for k in ("sound", "captions", "first")}}]; out["look"].append([a, Z.look(*a)])
+        a = [[{"id": f"b{n}", "cancel_by": 110, "told": r.sample(range(100, 111), r.randrange(4))} for n in range(3)], r.randrange(100, 113)]; out["tell"].append([a, Z.to_tell(*a)])
+    out["apart"] = Z.apart(); return out
+
+
+def extra_cases():
+    r, out = random.Random(177), {"offered": [], "wrong": [], "now": [], "host": []}; ids = list(F.FORMAT); ps = [f"p{n}" for n in range(6)]
+    for _ in range(40): a = [r.sample(ids, r.randrange(1, 30)), r.choice([*F.R["goals"], ""])]; out["offered"].append([a, XT.offered(*a), {i: XT.fits(i, *a) for i in XT.E}])
+    for u in ("https://www.A.example/x?y", "http://a.example", "https://a.example@b.example", "https://a.example", " https://a.example/ ", "https://a_b.example", "https://a.example:80/", "x", "https://a.example/a b"): out["host"].append([u, XT.host(u)])
+    def value(k): return r.sample(ps, r.randrange(7)) + (["p1"] if r.random() < 0.2 else []) if k == "products" else {"name": r.choice(["", "Sale", "x" * 61]), "at": r.choice([None, 143_000, 146_000, 151_500, 160_000]), "remind": r.choice(["15min", "1day", "2day"])} if k == "event" else r.choice(["o1", "o2", "o3"]) if k == "offer" else r.choice([["food"], ["cars"], [], ["food", "cars"], ["health"]]) if k == "pick" else r.choice([["b1"], ["b1", "b2"], ["b3"], ["b1", "b1"], [], ["b9"]]) if k == "places" else r.choice([["A.", "B.", "C {price:p1}."], ["A.", "B."], ["A.", "a.", "C.", "D."], ["A.", "B.", "5 RWF"], ["A.", "B.", "C.", "D {price:p9}."], ["A.", "B.", "x" * 301]]) if k == "facts" else r.choice([["bread", "[Bread]"], ["Bread", " bread "], ["x" * 81], ["[]"], [], ["\u201cfresh bread\u201d"]]) if k == "lines" else r.choice([{"own": True}, {"code": "#kq8Zp2LmV0aTt9sYw3Rb==", "last": r.choice([None, 101, 106, 130])}, {"code": "abc", "last": 120}, {}]) if k == "post" else {**{f: r.choice(["", "Sale", "#sale", "x" * 21, "x" * 60, "面" * 8, "面" * 11, "Yes", "yes "]) for f in ("ask", "one", "two", "head", "gift", "code")}, "offer": r.choice(["o1", "o2", "o3"])} if k == "texts" else [[r.choice(["Bread", "bread", "Cakes!", "Hours", "面" * 12, "面" * 13, "x" * 25]), r.choice(["https://a.example/1", "https://www.a.example", "https://b.example", "http://a.example"])] for _ in range(r.randrange(6))]  # noqa: E704
+    for _ in range(400):
+        i = r.choice(list(XT.E)); goods = {p: r.random() < 0.85 for p in ps}; offers = {"o1": {"name": "A", "off": [5, "percent"], "first": 95, "last": 103, "goods": []}, "o2": {"name": "B", "off": [5, "percent"], "first": 90, "last": 97, "goods": []}}; have = r.choice([[], ["yt_products"], ["tt_words"]])
+        c = {"goods": goods, "offers": offers, "first": 100, "last": 106, "now": 144_100, "link": "https://a.example/shop", "places": {"b1": "US", "b2": "SA", "b3": "RW"}}; v = value(XT.E[i]["kind"]) if not XT.E[i].get("handle") else r.choice([["@kofare"], ["@a", "@b"], [], ["two words"], ["@A", "@a"], ["@" + "a" * 16]]); out["wrong"].append([i, v, c, have, XT.wrong(i, v, c, have)])
+        e = {k: value(XT.E[k]["kind"]) for k in r.sample(list(XT.E), r.randrange(1, 5))}
+        for k in ("tt_post", "x_post"):
+            if k in e: e[k] = r.choice([{"own": True}, {"code": "x", "last": 101}])
+        if "ig_reminder" in e: e["ig_reminder"]["at"] = r.choice([143_000, 151_500])
+        d = r.randrange(96, 108); out["now"].append([e, goods, offers, d, XT.standing(e, goods, offers, d)])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
-    keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
+    keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}; keep["avoid"] = {k: v for k, v in keep["avoid"].items() if k != "rule"}
     keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["areas"] = {k: v for k, v in keep["areas"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["share"] = {k: v for k, v in keep["share"].items() if k != "rule"}; keep["lift"] = {k: v for k, v in keep["lift"].items() if k != "rule"}; keep["world"] = {k: v for k, v in keep["world"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-cut.v1.json": d(cut_out()), "contract/vectors/ad-phone.v1.json": d(phone()), "contract/vectors/ad-letters.v1.json": d(letters()), "contract/vectors/ad-credit.v1.json": d(credits()), "contract/vectors/ad-mix.v1.json": d(mixes()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "ts/src/adchoices.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-choices.v1.json; never edit by hand. */\nexport const AD_CHOICES = " + d({k: CH.R[k] for k in ("stale", "base", "choices", "sources", "platforms", "people", "money", "learning", "fair", "report", "beside")})[:-1] + " as const;\n", "ts/src/adtowns.generated.ts": "/** Made by tools/ad_formats_vectors.py from LynkMap's own towns; never edit by hand. [country, latitude, longitude (thousandths of a degree), names] */\nexport const AD_TOWNS: string = " + json.dumps(json.dumps(towns(), ensure_ascii=False, separators=(",", ":")), ensure_ascii=False) + ";\n", "contract/vectors/ad-choices.v1.json": d(choice_cases()), "ts/src/adbetter.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-better.v1.json; never edit by hand. */\nexport const AD_BETTER = " + d({k: Z.R[k] for k in ("areas", "tired", "worked", "cancel", "look", "starts")})[:-1] + " as const;\n", "contract/vectors/ad-better.v1.json": d(better_cases()), "contract/vectors/ad-detail.v1.json": d(detail_cases()), "ts/src/adextras.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-extras.v1.json; never edit by hand. */\nexport const AD_EXTRAS = " + d({k: XT.R[k] for k in ("name", "extras")})[:-1] + " as const;\n", "contract/vectors/ad-shopsum.v1.json": d(shopsum_cases()), "contract/vectors/ad-facts.v1.json": d(fact_cases()), "contract/vectors/ad-extras.v1.json": d(extra_cases()), "contract/vectors/ad-where.v1.json": d(where_cases()), "contract/vectors/ad-knees.v1.json": d(knee_cases()), "contract/vectors/ad-ready.v1.json": d(ready_cases()), "contract/vectors/ad-cut.v1.json": d(cut_out()), "contract/vectors/ad-phone.v1.json": d(phone()), "contract/vectors/ad-letters.v1.json": d(letters()), "contract/vectors/ad-credit.v1.json": d(credits()), "contract/vectors/ad-mix.v1.json": d(mixes()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

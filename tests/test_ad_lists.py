@@ -42,7 +42,7 @@ class Lists(Base):
     def test_a_campaign_uses_a_list_only_where_it_may(self):
         i, _ = self.make(); d = T0 // DAY
         go = lambda fm, lst, **k: self.x.campaign("una", {"name": "B", "goal": "visits", "total": 5000, "start": d, "end": d + 6, "groups": [{"formats": fm, "weight": 1, "hours": [], "who": {"countries": ["RW"], "lists": [lst]}}]}, {**BRIEF, "files": [{"w": 1600, "h": 1600}]}, today=d, **k)  # noqa: E731
-        self.assertEqual(go(["google_search"], i)[1], [[0, "who", "list_place"]]); self.assertEqual(go(["lynk_words"], i)[1], [[0, "who", "list_place"]]); self.assertEqual(go(["meta_feed"], "nope")[1], [[0, "who", "list"]])
+        self.assertEqual(go(["google_search"], i)[1], [[0, "who", "choice", "google", "lists", "list"]]); self.assertEqual(go(["lynk_words"], i)[1], [[0, "who", "choice", "lynkomni", "lists", "platform"]]); self.assertEqual(go(["meta_feed"], "nope")[1], [[0, "who", "list"]])
         few, _ = self.make(rids=self.people[:2]); self.assertEqual(go(["meta_feed"], few)[1], [[0, "who", "list_few"]])
         c, bad, left = go(["meta_feed"], i); self.assertEqual((bad, left), ([], {})); self.assertEqual(self.m.camps[self.x.camps[c]["refs"]["meta"]]["sent"][0]["who"]["lists"], [{"ref": "people-1", "kind": "show"}])
 

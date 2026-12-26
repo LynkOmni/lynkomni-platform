@@ -513,6 +513,21 @@
     "*"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "ad_places",
+   "place": "local_storage",
+   "key": "lynkomni.ads.places.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/adoutview.ts",
+   "keep": "until_cleared",
+   "max_bytes": 16384,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {

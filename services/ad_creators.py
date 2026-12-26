@@ -1,4 +1,4 @@
-"""Creators in ads (LynkAds, ADS-35; build section 12): nobody's face, voice or name is in an ad without their own yes to exactly these terms: where,
+"""Creators in ads (LynkAds, ADS-35 and improvement 190; build section 12): nobody's face, voice or name is in an ad without their own yes to exactly these terms: where,
 until when, for how much, and with the label that says it is paid. When the time ends the ad stops before it, by the clock of each country.
 LynkOmni pays nobody: the business pays the creator, and here stands only what is due."""
 import time
@@ -17,7 +17,7 @@ def last_minute(land, day):
 
 
 class AdCreators:
-    def __init__(self, outside): self.x, self.deals = outside, {}
+    def __init__(self, outside): self.x, self.deals, self.calls = outside, {}, {}
 
     def ask(self, who, creator, lands, last_day, fee_cents, label, words, brief):
         """The business writes the terms. creator: the creator's own LynkOmni account; label: the words that say it is paid; words: the version of the terms."""
@@ -53,6 +53,38 @@ class AdCreators:
             if not j: bad.append(wrong[0][2] if wrong else "formats"); continue
             self.x.camps[j]["watch"]["rights_at"] = last_minute(k, d["last"]); d["camps"].append(j); out[k] = j
         return out, bad
+
+    # ---- a call to creators (TikTok's Branded Mission and its like): the business writes what it wishes for, creators answer, a person chooses
+    def call(self, who, name, wish, lands, closes, last_day, fee_cents, label, words, most=10):
+        """closes: the last day to answer; last_day: until when a chosen video may be an ad; fee_cents: for each chosen one, seen before anybody answers; words: the version of the terms."""
+        org = self.x._org(who); self.x.control._may(who, "start")
+        if not name.strip() or not 1 <= len(wish.strip()) <= 1000 or not lands or not label.strip() or not words or type(fee_cents) is not int or fee_cents < 0 or closes > last_day or not 1 <= most <= 100: raise ValueError("terms")
+        i = uuid7(); self.calls[i] = {"org": org, "name": name.strip(), "wish": wish.strip(), "lands": sorted(set(lands)), "closes": closes, "last": last_day, "fee": fee_cents, "label": label.strip(), "words": words, "most": most, "sent": {}, "took": {}}
+        self.x._log("adcreator.called", call=i, countries=len(set(lands)), closes=closes, last=last_day); return i
+
+    def answer(self, creator, i, file_id, words, day):
+        """A creator's own video for a call. Sending it is the yes to the terms that were shown, no other version; until it is chosen it can be sent again or taken back (file_id None)."""
+        q = self.calls[i]
+        if words != q["words"]: return "ask_again"
+        if creator in q["took"]: return "taken"
+        if file_id is None: q["sent"].pop(creator, None); return ""
+        if day > q["closes"]: return "late"
+        q["sent"][creator] = file_id; self.x._log("adcreator.answered", call=i, answers=len(q["sent"])); return ""
+
+    def answers(self, who, i): q = self._call(who, i); return [{"creator": k, "file": f, "taken": k in q["took"]} for k, f in sorted(q["sent"].items())]
+
+    def take(self, who, i, creator):
+        """A person of the business chooses an answer. It becomes an agreement like every other: the creator's yes with its last day, its label and its fee, for this one video."""
+        q = self._call(who, i); self.x.control._may(who, "start")
+        if creator not in q["sent"]: raise ValueError("creator")
+        if creator in q["took"]: return q["took"][creator]
+        if len(q["took"]) >= q["most"]: raise ValueError("most")
+        d = self.ask(who, creator, q["lands"], q["last"], q["fee"], q["label"], q["words"], {"files": [{"id": q["sent"][creator]}]}); self.say(creator, d, True); q["took"][creator] = d; return d
+
+    def _call(self, who, i):
+        q = self.calls.get(i)
+        if not q or q["org"] != self.x._org(who): raise PermissionError("not_yours")
+        return q
 
     def due(self, who): org = self.x._org(who); return [{"deal": i, "creator": d["creator"], "cents": d["fee"]} for i, d in self.deals.items() if d["org"] == org and d["camps"] and not d["paid"]]
     def paid(self, who, i):

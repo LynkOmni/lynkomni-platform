@@ -8,7 +8,7 @@ import type { AdFile, AdMedia, AdShape } from "./admedia.js";
 export const STU_SHAPE: Readonly<Record<AdShape, string>> = { square: "adp_sh_square", card: "adp_sh_card", wide: "adp_sh_wide", tall: "adp_sh_tall", banner: "adp_sh_banner" };
 
 /** A product of the shop as an advert shows it: its name and price come from the shop, never typed again. left: null when it is not counted. */
-export interface AdGood { id: string; name: string; price: string; left: number | null }
+export interface AdGood { id: string; name: string; price: string; left: number | null; /** in cents, where the page knows it */ cents?: number; photo?: boolean }
 
 const STU_FORM: Readonly<Record<AdShape, string>> = { square: "sq", card: "p45", wide: "w", tall: "v", banner: "b31" };
 /** What a shape shows of a file: as its owner moved it, else around what must stay. */

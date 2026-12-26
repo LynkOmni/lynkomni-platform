@@ -68,6 +68,26 @@ def base(runs, today):
     return out
 
 
+def knees(runs, today):
+    """Where more money a day brought little more (BTN-12): {platform: US cents a day}. The business's own cheap days against its dear ones: a dear day has
+    at least half as much money again, brought less than half as much for each extra cent, and by more than luck alone would show (twice the usual error)."""
+    out = {}
+    for p in sorted({platform_of(k) for r in runs for v in r["days"].values() for k in v}):
+        rows = []
+        for d in range(today - G["back"], today):
+            s = n = 0
+            for r in runs:
+                for k in sorted({k for v in r["days"].values() for k in v if platform_of(k) == p}): a, b = day_of(r["days"], k, d); s += a; n += b
+            if s > 0: rows.append((s, max(0, n)))
+        rows.sort(); h = len(rows) // 2; low, top = rows[:h], rows[len(rows) - h:]
+        if len(rows) < 2 * G["days"]: continue
+        s1, n1, s2, n2 = sum(x[0] for x in low), sum(x[1] for x in low), sum(x[0] for x in top), sum(x[1] for x in top)
+        if n1 < G["results"] or 2 * s2 < 3 * s1 or 2 * (n2 - n1) * s1 > n1 * (s2 - s1): continue
+        want = Fr(n1 * s2, s1); error = Fr(n1 * s2 * s2, s1 * s1) + want                    # what the dear days should have brought, and how far luck moves it
+        if want > n2 and (want - n2) ** 2 >= 4 * error: out[p] = low[-1][0]
+    return out
+
+
 def guess(known, money, days=0):
     """money: {place: cents}. {low, likely, high, unknown: platforms without a guess, beyond: more a day than was ever tried}; None when nothing is known."""
     by = {}

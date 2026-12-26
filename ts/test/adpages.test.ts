@@ -16,6 +16,10 @@ const make = (tests = false): { p: ReturnType<typeof sampleAdverts>; log: string
   const h: AdpHost = { me: "una", org: "acme", at: () => AT, online: () => net.on, home: () => "RW", sample: true, countries: () => ({ RW: c, KE: { ...c, index: 50 }, FR: { ...c, on: false } }), later: (fn: () => void) => fn(), log: (t) => { log.push(t); } };
   const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); if (!tests && p.outside) { p.outside.tests = []; p.outside.camps = p.outside.camps.filter((c) => !/^(test|no)/.test(c.id)); p.outside.accounts = p.outside.accounts.filter((k) => !p.outside!.offers[k]); p.outside.offers = {}; p.outside.control.steps = []; (p.outside as any).h.plan = "pro"; } return { p, log, net, act: (a) => p.act(a, T, money, "en") };
 };
+/** Shows the ad around Kigali only; km: the distance typed in its row afterwards. */
+const town = (p: any, act: (a: string) => unknown, km: string): void => { p.input("adp:o_pl_text", "Kigali, 10 km"); act("adp:o_pl_put"); p.input("adp:o_pl_km_0", km); };
+/** Back to the whole country. */
+const land = (p: any, act: (a: string) => unknown): void => { act("adp:o_pl_off:0"); p.input("adp:o_pl_land", "RW"); };
 /** Presses the tick of every area of these platforms. */
 const press = (o: any, act: (a: string) => unknown, ...ks: string[]): void => { for (const a of o.button.areas) if (ks.includes(a.platform)) act(`adp:o_b_tick:${a.id}`); };
 
@@ -63,11 +67,11 @@ test("every platform: what fits, what is missing, one budget, stopped everywhere
 });
 test("a campaign: its goal, hours, area and days are said back, and what is wrong is named with its box", () => {
   const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning");
-  p.input("adp:o_goal", "place"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "81"); act("adp:o_timed:1"); for (const d of [0, 1, 2, 3, 4]) act(`adp:o_day:${d}`);
-  p.input("adp:o_last", "2020-01-01"); p.input("adp:o_loss", "x"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoLast", "adoFrom", "adoNear", "adoLoss"]);
-  p.input("adp:o_km", "12"); act("adp:o_day:5"); p.input("adp:o_from", "22:00"); p.input("adp:o_to", "02:00"); p.input("adp:o_last", o.first); p.input("adp:o_loss", "15"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
-  const c = o.camps[0]!; assert.deepEqual([c.c!.goal, c.c!.groups[0]!.hours, c.c!.groups[0]!.who.near, c.loss], ["place", [[[5], 1320, 120]], { place: "Huye", km: 12 }, 1500]);
-  assert.match(p.html(L), /Huye, 12/); assert.match(p.html(L), /22:00 – 02:00/);
+  p.input("adp:o_goal", "place"); town(p, act, "81"); act("adp:o_timed:1"); for (const d of [0, 1, 2, 3, 4]) act(`adp:o_day:${d}`);
+  p.input("adp:o_last", "2020-01-01"); p.input("adp:o_loss", "x"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoLast", "adoFrom", "adoPlace", "adoLoss"]);
+  p.input("adp:o_pl_km_0", "12"); act("adp:o_day:5"); p.input("adp:o_from", "22:00"); p.input("adp:o_to", "02:00"); p.input("adp:o_last", o.first); p.input("adp:o_loss", "15"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
+  const c = o.camps[0]!; assert.deepEqual([c.c!.goal, c.c!.groups[0]!.hours, c.c!.groups[0]!.who.near, c.loss], ["place", [[[5], 1320, 120]], [{ cc: "RW", name: "Kigali", place: "Kigali", km: 12, at: [-1950000, 30059000] }], 1500]);
+  assert.match(p.html(L), /Kigali, 12/); assert.match(p.html(L), /22:00 – 02:00/);
 });
 test("the quick advert begins where a result costs least, and a resting advert says why and goes on when its owner says so", () => {
   const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_quick"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoText"]);
@@ -93,10 +97,10 @@ test("products from the shop: 3 or 4 in stock, their own prices, a sold-out one 
 });
 test("several groups share one budget by their parts, and the group with something wrong comes to the screen", () => {
   const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning"); p.input("adp:o_total", "20");
-  press(o, act, "google"); act("adp:o_group:new"); press(o, act, "lynkomni", "google"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "99"); act("adp:o_group:0"); assert.equal(o.near, ""); p.input("adp:o_share", "3");
-  act("adp:o_send"); assert.equal(o.at, 1); assert.deepEqual(o.wrong.map((x) => x.field), ["adoNear"]); p.input("adp:o_km", "9"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
+  press(o, act, "google"); act("adp:o_group:new"); press(o, act, "lynkomni", "google"); town(p, act, "99"); act("adp:o_group:0"); assert.equal(o.spots[0]!.kind, "country"); p.input("adp:o_share", "3");
+  act("adp:o_send"); assert.equal(o.at, 1); assert.deepEqual(o.wrong.map((x) => x.field), ["adoPlace"]); p.input("adp:o_pl_km_0", "9"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
   const c = o.camps[0]!; assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.has])), { lynkomni: 1500, "google.2": 500 });    // 3 parts and 1 part of $20
-  assert.match(p.html(L), /adp_group\(2\)/); assert.match(p.html(L), /Huye, 9/);
+  assert.match(p.html(L), /adp_group\(2\)/); assert.match(p.html(L), /Kigali, 9/);
   act("adp:o_copy"); assert.deepEqual([o.groups.length, o.name, o.total, o.share], [2, "Bread", "20.00", "3"]); act("adp:o_send"); assert.equal(o.camps.length, 4); assert.deepEqual(Object.keys(o.camps[0]!.by), ["lynkomni", "google.2"]);
 });
 test("many campaigns: found by name, shown by state, paused, shown again and stopped together", () => {
@@ -111,12 +115,13 @@ test("money paid ahead: what is left, more of it, and back when nothing runs", (
   assert.match(p.html(L), /money_back/); act("adp:money_back"); assert.match(p.html(L), /adp_m_left\(\$0\.00\)/); assert.equal(Object.values(p.purse.backs)[0]![0], left + 500);
 });
 test("a draft stays on the device with its groups, goes on without its photo, and is gone once sent", () => {
-  const { p, act, net } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread, card 4111 1111 1111 1111"); act("adp:o_group:new"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "9");
+  const { p, act, net } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread, card 4111 1111 1111 1111"); act("adp:o_group:new"); town(p, act, "9");
   p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }]; net.on = false; act("adp:o_send"); assert.equal(p.outside!.msg!.how, "adp_o_kept"); act("adp:o_keep"); net.on = true;
   assert.equal(o.drafts().length, 1); assert.doesNotMatch(JSON.stringify(o.drafts()), /4111|data:/); assert.match(p.html(L), /adp_d_go/);
-  act("adp:o_new"); assert.equal(o.name, ""); act("adp:o_back"); act(`adp:o_go:${o.drafts()[0]!.id}`); assert.deepEqual([o.name, o.groups.length, o.groups[1]!.near, o.msg!.text], ["Bread", 2, "Huye", "adp_d_photo"]);
+  act("adp:o_new"); assert.equal(o.name, ""); act("adp:o_back"); act(`adp:o_go:${o.drafts()[0]!.id}`); assert.deepEqual([o.name, o.groups.length, o.groups[1]!.spots[0]!.name, o.msg!.text], ["Bread", 2, "Kigali", "adp_d_photo"]);
   p.input("adp:o_total", "20");                                                         // its headline is too long for Google, so all of it is for LynkOmni, where $27.56 are paid ahead
-  act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.msg!.text, "adp_o_sent"); assert.equal(o.drafts().length, 0);
+  act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => [x.field, x.text]), [["adoPlace", "adp_ch_none"]]);           // LynkOmni follows nobody, so it cannot keep to 9 km around Kigali: said, never widened in silence
+  land(p, act); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.msg!.text, "adp_o_sent"); assert.equal(o.drafts().length, 0);
 });
 test("one result page: platforms, campaigns and days add up to the same, and the files carry the same figures", () => {
   const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:results"); act("adp:o_span:14"); const h = p.html(L), d = (p.outside as any).doc; assert.match(h, /\$197\.90/);          // 84.50 + 51.20 + 49.80 + 12.40, all of it in 14 days
@@ -285,4 +290,50 @@ test("marks on a photo: every place fits around them by itself, a move that cuts
 test("the right kind of ad for what a business has, and a report link that ends", () => {
   const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_page:finder"); const few = p.html(L); act("adp:o_has:video"); assert.notEqual(p.html(L), few); assert.match(p.html(L), /adp_fam_short|adp_video/); p.input("adp:o_wish", "contacts"); act("adp:o_wished"); assert.equal(o.goal, "contacts"); assert.ok(o.form);
   act("adp:o_back"); act("adp:o_page:known"); assert.match(p.html(L), /adp_kn_who/); act("adp:o_page:list"); act("adp:o_page:results"); act("adp:o_rp"); assert.match(p.html(L), /adp_rp_on\(/); act("adp:o_rp_off:0"); assert.doesNotMatch(p.html(L), /adp_rp_on\(/);
+});
+test("usual places stay on the device, every look at once, weak places named, one stopped with one tap, and lessons kept", () => {
+  const { p, act } = make(true); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); o.button.off = ["google:maps"]; p.input("adp:o_b_name", "Usual"); act("adp:o_b_keep"); act("adp:o_back"); o.button.sets = []; act("adp:o_new"); assert.deepEqual(o.button.sets.map((s) => [s.name, s.off]), [["Usual", ["google:maps"]]]);
+  act("adp:o_looks"); assert.match(p.html(L), /class="ad-looks"/); act("adp:o_looks"); assert.doesNotMatch(p.html(L), /class="ad-looks"/); act("adp:o_back");
+  const c = o.camps.find((x) => x.areas && Object.values(x.reach.p).filter((y) => y.state !== "failed" && y.state !== "stopped").length > 1)!; assert.ok(c, "a running sample ad with places");
+  const ks = Object.keys(c.reach.p).filter((k) => c.reach.p[k]!.state !== "failed" && c.reach.p[k]!.state !== "stopped"); ks.forEach((k, i) => { c.reach.p[k]!.spent = 10_000; c.results[k] = i ? 10 : 100; });
+  act(`adp:o_open:${c.id}`); const h = p.html(L); assert.match(h, /adp_br_weak/); assert.ok(h.includes(`adp:o_b_off:${ks[1]}`)); const n = c.areas!.off.length; act(`adp:o_b_off:${ks[1]}`); assert.ok(c.areas!.off.length > n); act("adp:o_b_undo"); assert.equal(c.areas!.off.length, n); act("adp:o_back");
+  act("adp:o_page:results"); p.input("adp:o_ls", "Fridays"); act("adp:o_ls_add"); assert.match(p.html(L), /Fridays/); act("adp:o_ls_off:0"); assert.doesNotMatch(p.html(L), /Fridays/);
+});
+test("Get ready: a day off plans an ad that ends on it, subjects and sites are kept clean, and a wrong site says so", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_page:ready"); assert.match(p.html(L), /adp_rd_never/);
+  act("adp:o_rd_subject:news"); act("adp:o_rd_subject:adult"); assert.deepEqual(o.getready.subjects, ["news"]);
+  p.input("adp:o_rd_site", "https://www.Example.com/a"); act("adp:o_rd_site"); assert.deepEqual(o.getready.sites, ["example.com"]); p.input("adp:o_rd_site", "nothing"); act("adp:o_rd_site"); assert.match(p.html(L), /adp_rd_bad_site/); act("adp:o_rd_off:example.com"); assert.deepEqual(o.getready.sites, []);
+  const m = /adp:o_rd_plan:(\d+)/.exec(p.html(L)); if (m) { act(`adp:o_rd_plan:${m[1]}`); assert.ok(o.form); assert.equal(Date.parse(o.last) / 86_400_000, Number(m[1])); assert.ok(o.first <= o.last); }
+});
+test("the page asks the register what may be chosen, says who cannot keep to it, and the budget follows", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_text", "Fresh bread"); p.input("adp:o_head", "Bread"); assert.match(p.html(L), /adoPlace/); assert.doesNotMatch(p.html(L), /adp_ch_no\(/);
+  const own = (): boolean => o.button.rows().some((r) => r.side === "in" && r.on), all = Object.keys(o.button.sent()).length; assert.ok(own());
+  town(p, act, "9"); assert.ok(!own()); assert.match(p.html(L), /adp_ch_no\([^)]*LynkOmni/); assert.ok(Object.keys(o.button.sent()).length < all || !all);
+  land(p, act); assert.ok(own()); act("adp:o_b_side:in"); assert.doesNotMatch(p.html(L), /adoPlace/); assert.doesNotMatch(p.html(L), /adoAdults/);      // nothing about people on LynkOmni
+});
+test("where it shows: a pasted list, a place that is meant, one left out, the shop's own area, and the size after every choice", () => {
+  const { p, act, log } = make(), o = p.outside!, W = o.whereP, h = (o as any).h; act("adp:tab:out"); act("adp:o_new"); p.input("adp:o_text", "Fresh bread"); p.input("adp:o_head", "Bread"); act("adp:o_b_side:out"); assert.match(p.html(L), /adp_wh_none/);
+  const waits: [any, (x: any) => void][] = []; h.size = (who: any, ps: string[], done: any) => { waits.push([who, (n) => done(Object.fromEntries(ps.map((k) => [k, { people: k === "google" ? n : null }])))]); };
+  p.input("adp:o_pl_text", "Kigali, 5 km\nNairobbi\nمكان بعيد\n-Kigali"); act("adp:o_pl_put"); assert.deepEqual(o.spots.map((x) => [x.name, x.kind, x.km, x.out]), [["Kigali", "pin", 5, false], ["Kigali", "city", null, true]]); assert.deepEqual(o.wrong.map((x) => [x.field, x.text]), [["adoPlace", "adp_wh_e_none(Nairobbi)"], ["adoPlace", "adp_wh_e_none(مكان بعيد)"]]);
+  const pick = /adp:(o_pl_pick:KE[^"]*)"/.exec(p.html(L))![1]!; act(`adp:${pick}`); assert.deepEqual(o.spots.map((x) => x.name), ["Kigali", "Kigali", "Nairobi"]); assert.equal(W.text, "مكان بعيد"); act("adp:o_pl_off:1");
+  p.html(L); waits.pop()![1]([4_000, 5_000]); assert.match(p.html(L), /4,000 – 5,000/); assert.match(p.html(L), /adp_wh_good/); p.input("adp:o_pl_km_0", "1"); assert.doesNotMatch(p.html(L), /4,000/);      // the old figure is gone the moment the choice changes
+  const old = waits.pop()!; p.input("adp:o_pl_km_0", "2"); p.html(L); const last = waits.pop()!; last[1]([300, 900]); old[1]([70_000, 80_000]); assert.match(p.html(L), /300 – 900/); assert.match(p.html(L), /adp_wh_narrow/); assert.equal(last[0].near[0].km, 2);
+  act("adp:o_pl_turn:0"); assert.ok(o.spots[0]!.out); assert.match(p.html(L), /adp_ch_no\(|adp_wh_out/); h.area = () => ({ name: "Shop", cc: "RW", points: [[-1_900_000, 30_000_000], [-1_900_000, 30_300_000], [-2_100_000, 30_300_000], [-2_100_000, 30_000_000]] });
+  act("adp:o_pl_area"); assert.ok(o.spots.filter((x) => x.id.startsWith("area:")).length > 5); assert.match(p.html(L), /adp_wh_area_ok\((8|9)\d\)/); assert.ok(log.includes("adplaces.added"));
+});
+test("a saved audience: the running ads it touches are named first, and only they change", () => {
+  const { p, act, log } = make(), o = p.outside!; act("adp:tab:out"); const send = (name: string): void => { act("adp:o_new"); p.input("adp:o_name", name); p.input("adp:o_text", "Fresh bread"); p.input("adp:o_head", "Bread"); act("adp:o_b_side:out"); };
+  send("One"); town(p, act, "20"); act("adp:o_pl_new"); act("adp:o_pl_keep"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoAudName"]); p.input("adp:o_pl_name", "Town"); act("adp:o_pl_keep"); assert.equal(o.whereP.kept.length, 1); act("adp:o_send"); assert.deepEqual(o.wrong, []);
+  send("Two"); assert.equal(o.aud, ""); town(p, act, "20"); act("adp:o_send"); send("Three"); p.input("adp:o_pl_aud", "aud1"); assert.deepEqual(o.spots.map((x) => x.km), [20]); p.input("adp:o_pl_km_0", "30"); assert.match(p.html(L), /adp_wh_change/);
+  act("adp:o_pl_change"); assert.deepEqual(o.whereP.asks!.map((x) => x.name), ["One"]); const km = (n: string): unknown => (o.camps.find((c) => c.name === n)!.c!.groups[0]!.who as any).near[0].km; assert.equal(km("One"), 20);
+  act("adp:o_pl_yes"); assert.deepEqual([km("One"), km("Two"), o.whereP.kept[0]!.seen.spots[0]!.km, o.whereP.asks], [30, 20, 30, null]); assert.ok(log.includes("adaudience.changed"));
+  p.input("adp:o_pl_text", "-Kofare, 5 km"); act("adp:o_pl_put"); act("adp:o_pl_change"); assert.deepEqual(o.whereP.asks!.map((x) => x.stops.includes("google")), [true]); act("adp:o_pl_yes"); const one = o.camps.find((c) => c.name === "One")!; assert.ok(!one.reach.p["google"] || one.reach.off.has("google"));
+});
+test("who sees it outside LynkOmni: a part a platform takes is named, people left out need their list there, and nothing about a person on LynkOmni", () => {
+  const { p, act } = make(), o = p.outside!; act("adp:tab:out"); act("adp:o_new"); p.input("adp:o_name", "Shoes"); p.input("adp:o_text", "New shoes"); p.input("adp:o_head", "Shoes"); assert.match(p.html(L), /adp_se_only_out/); const h = (): string => p.html(L);
+  p.input("adp:o_se_from", "20"); p.input("adp:o_se_to", "40"); assert.match(h(), /adp_ch_no\([^)]*LynkOmni/); assert.match(h(), /adp_se_part\([^)]*adp_se_age 25 – 34\)/); act("adp:o_se_gender:women"); p.input("adp:o_se_more", "interests"); act("adp:o_se_tick:interests~fashion"); act("adp:o_se_tick:interests~shops_online");
+  act("adp:o_b_side:out"); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.deepEqual(o.camps[0]!.c!.groups[0]!.who, { countries: ["RW"], age: [20, 40], gender: ["women"], interests: ["fashion", "shops_online"] }); assert.ok(!Object.keys(o.camps[0]!.by).includes("lynkomni"));
+  act("adp:o_copy"); assert.deepEqual([o.crowd.from, o.crowd.gender], ["20", "women"]); act("adp:o_se_gender:"); p.input("adp:o_se_from", "50"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field)[0], "adoSeTo"); p.input("adp:o_se_to", ""); act("adp:o_se_off:interests"); assert.deepEqual(o.crowd.interests, []);
+  p.input("adp:o_se_from", "18"); p.input("adp:o_se_more", "channels"); p.input("adp:o_se_channels", "@bakery.tv\nnothing here"); act("adp:o_send"); assert.deepEqual(o.wrong[0], { field: "adoSeIn", text: "adp_se_e_channel(nothing here)" }); act("adp:o_se_off:channels");
+  p.input("adp:o_se_more", "left_out"); o.lists = [{ id: "l1", name: "Bought", platform: "google", kind: "leave", on: 240 }]; assert.match(h(), /adoSe|adp_se_leave/); act("adp:o_se_tick:left_out~l1"); const at = [...new Set(Object.keys(o.button.sent()))]; assert.ok(at.every((k) => k === "google"), String(at));      // without its list another platform would show it to them
 });

@@ -41,6 +41,19 @@ export function adVerdict(rows: Readonly<Record<string, AdPair>>, over: boolean)
   return gap > 0n ? "a" : "b";
 }
 
+/** Where more money a day brought little more, by platform (core/ad_learn.py knees): own cheap days against own dear ones, beyond luck. */
+export function adKnees(runs: readonly AdRun[], today: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const p of [...new Set(runs.flatMap((r) => adlKeys(r.days)).map(adPlatformOf))].sort()) {
+    const rows: [number, number][] = [];
+    for (let d = today - AD_GUESS.back; d < today; d++) { let s = 0, n = 0; for (const r of runs) for (const k of adlKeys(r.days)) if (adPlatformOf(k) === p) { const [a, b] = adlDay(r.days, k, d); s += a; n += b; } if (s > 0) rows.push([s, Math.max(0, n)]); }
+    rows.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const h = Math.floor(rows.length / 2), low = rows.slice(0, h), top = rows.slice(rows.length - h); if (rows.length < 2 * AD_GUESS.days) continue;
+    const sum = (x: [number, number][], i: 0 | 1): bigint => x.reduce((t, r) => t + BigInt(r[i]), 0n), s1 = sum(low, 0), n1 = sum(low, 1), s2 = sum(top, 0), n2 = sum(top, 1);
+    if (n1 < BigInt(AD_GUESS.results) || 2n * s2 < 3n * s1 || 2n * (n2 - n1) * s1 > n1 * (s2 - s1)) continue;
+    const gap = n1 * s2 - n2 * s1; if (gap > 0n && gap * gap >= 4n * (n1 * s2 * s2 + n1 * s2 * s1)) out[p] = low[h - 1]![0];
+  }
+  return out;
+}
 /** What the business's own last days say, by platform; one with too few days or results is not in it. */
 export function adKnown(runs: readonly AdRun[], today: number): AdKnown {
   const out: AdKnown = {};

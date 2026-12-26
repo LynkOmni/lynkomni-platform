@@ -1235,6 +1235,7 @@
   "ws_wo_title": "Le matériel compatible avec LynkOmni",
   "ws_wo_used": "Utilisé par",
   "ws_year": "{price} par an",
-  "ws_yearly": "Annuel"
+  "ws_yearly": "Annuel",
+  "ws_ck_ad_places": "Les endroits que vous avez enregistrés pour vos publicités"
  }
 }

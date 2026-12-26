@@ -6227,7 +6227,7 @@
   {
    "id": "ads-season-plan",
    "area": "Ads",
-   "build_section": 14,
+   "build_section": 12,
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:weekly",
@@ -6239,7 +6239,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 14, with LynkGrow's calendar of seasons"
+   "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
    "id": "ads-words-suggested",
@@ -8486,6 +8486,74 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/leaders_watch.py register"
+  },
+  {
+   "id": "ads-changes-together",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Send the changes a business made to a running ad together, at most once a day, so the platform does not start learning again each time; the person can send them at once",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
+   "id": "ads-profit-target",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Move the target of an ad that bids for profit with what a sale leaves after goods, delivery, fees, tax and returns; the budget is never touched, and an ad whose sales leave nothing rests until the owner or better costs wake it",
+   "level": "auto_undo",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
+   "id": "ads-platform-watch",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Once a week, compare what each platform offers with the register and keep what is new or gone as a draft for a person at LynkOmni; nothing changes by itself",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
+   "id": "ads-cancel-days",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell the owner in time of the last day to cancel a booked place, and at once when the event it was booked for moves",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
   }
  ],
  "careful": [

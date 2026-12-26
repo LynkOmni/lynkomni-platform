@@ -21,7 +21,8 @@
   "site_choices",
   "sound_files",
   "sound_picks",
-  "sounds"
+  "sounds",
+  "ad_places"
  ],
  "description": "Which register item a kept key belongs to (core/storage.py is the reference).",
  "item_for": [

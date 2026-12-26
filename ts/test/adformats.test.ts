@@ -13,7 +13,10 @@ import { adBestLeft, adCustomers, adLeft, adOfTenThousand, adPath, adWhy, adWhyS
 import { adInboxOrder } from "../src/adinboxview.js";
 import * as AA from "../src/adareas.js";
 import { AdLent } from "../src/adlent.js";
-import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
+import { adDiffers, adGuess, adGuessCheck, adKnees, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
+import { AdSizer, adFindPlace, adInside, adPasted, adPutPlace, adSizeSays, adWhereWho, adWhereWrong } from "../src/adwhere.js";
+import { adChannel, adCheaper, adFair, adLooks, adShuts, adLearning, adLeaves, adMoneyAsk, adMoneyWrong, adSendAt, adPeopleWrong, adTurn, adHandle, adBeside, adOpenDays, adHints, adMisses, adOffered, adWay } from "../src/adchoices.js";
+import { adAvoid, adDoctor, adSeasons, adSite } from "../src/adready.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { adCredit } from "../src/adcredit.js";
 import type { AdCredit } from "../src/adcredit.js";
@@ -145,4 +148,32 @@ test("ads from a phone with buttons: every key leads to the same place in both l
 test("a photo or video cut around what must stay is the same in both languages", () => {
   const v = load("ad-cut"); for (const [s, w, h, keep, p, seen] of v.place) { const x = adPlace(s, w, h, keep); assert.deepEqual(x, p); assert.deepEqual(keep.map((k: any) => adMarkSeen(x, k)), seen); }
   for (const [ms, a, b, lines, must, out] of v.shorter) assert.deepEqual(adShorter(ms, a, b, lines, must), out);
+});
+
+test("where more money brings little more is found the same way in both languages", () => { let n = 0; for (const [runs, today, out] of load("ad-knees")) { assert.deepEqual(adKnees(runs, today), out); n += Object.keys(out).length; } assert.ok(n > 10); });
+test("days off, the product list and what an ad never stands beside are the same in both languages", () => {
+  const v = load("ad-ready") as unknown as { goods: any[]; days: any[]; sites: any[]; avoid: any[] };
+  for (const [g, out] of v.goods) assert.deepEqual(adDoctor(g), out); for (const [d, t, out] of v.days) assert.deepEqual(adSeasons(d, t), out); for (const [s, out] of v.sites) assert.equal(adSite(s), out, s); for (const [c, out] of v.avoid) assert.deepEqual(adAvoid(c), out);
+});
+test("what may be chosen at each platform is the same in both languages, and nothing about a person exists on LynkOmni", () => {
+  const v = load("ad-choices") as unknown as { ways: any[]; offered: any[]; who: any[] };
+  for (const [p, c, g, l, out] of v.ways) assert.deepEqual(adWay(p, c, g, l), out); for (const [a, out] of v.offered) assert.deepEqual(adOffered(a[0], a[1], a[2], a[3]), out); for (const [p, who, g, no, hint] of v.who) { assert.deepEqual(adMisses(p, who, g), no); assert.deepEqual(adHints(p, who, g), hint); }
+  for (const [p, who, shut, no, g, own, less, miss] of (v as any).fair) { assert.deepEqual(adShuts(who), shut); assert.deepEqual(adFair(p, who), no, JSON.stringify([p, who])); assert.deepEqual(adTurn(p, who, g), [own, less, miss], JSON.stringify([p, who])); }
+  for (const [t, k] of (v as any).looks) assert.equal(adLooks(t), k, t[0]);
+  for (const [c, ask, wrong] of (v as any).money) { assert.deepEqual(adMoneyAsk(c), ask, JSON.stringify(c)); assert.deepEqual(adMoneyWrong(c, 5_000), wrong, JSON.stringify(c)); }
+  for (const [p, n, d, out] of (v as any).learning) assert.deepEqual(adLearning(p, n, d), out, `${p} ${n} ${d}`); for (const [n, last, now, out] of (v as any).send_at) assert.equal(adSendAt(n, last, now), out);
+  for (const [a, b, cheap, x, y, away] of (v as any).changes) { assert.equal(adCheaper(a, b), cheap, JSON.stringify([a, b])); assert.equal(adLeaves(x, y), away, JSON.stringify([x, y])); }
+  for (const [p, who, g, own, less, no] of (v as any).turn) assert.deepEqual(adTurn(p, who, g), [own, less, no], JSON.stringify([p, who])); for (const [who, out] of (v as any).wrong) assert.deepEqual(adPeopleWrong(who), out, JSON.stringify(who)); for (const [t, out] of (v as any).handle) assert.equal(adHandle(t), out, t); for (const [p, a, own, no] of (v as any).beside) assert.deepEqual(adBeside(p, a), [own, no]); for (const [e, a, b, out] of (v as any).open_days) assert.deepEqual(adOpenDays("x", e, a, b), out); for (const [t, out] of (v as any).channel) assert.equal(adChannel(t), out, t);
+  assert.deepEqual(Object.keys(adOffered(["lynkomni"])), ["country"]);
+});
+test("where an ad shows: finding, pasting, the list, an area and the size are the same in both languages", () => {
+  const v = load("ad-where") as unknown as Record<string, any[]>, ix = v["index"] as any;
+  for (const [t, c, out] of v["find"]!) assert.deepEqual(adFindPlace(ix, t, c), out, t); for (const [t, c, good, bad] of v["paste"]!) assert.deepEqual(adPasted(t, ix, c, ["CM", "DE", "FR", "GB", "NG"]), [good, bad], t);
+  for (const [steps, l, who, bad] of v["lists"]!) { let x: any[] = []; for (const s of steps) x = adPutPlace(x, s); assert.deepEqual(x, l); assert.deepEqual(adWhereWho(x), who); assert.deepEqual(adWhereWrong(x), bad); }
+  for (const [p, got, share] of v["inside"]!) assert.deepEqual(adInside(p), [got, share]); for (const [p, s, out] of v["size"]!) assert.equal(adSizeSays(p, s), out);
+});
+test("200 quick changes, answers in any order: only the last choice is ever shown", () => {
+  const open: [string, (x: any) => void][] = []; let drawn = 0; const z = new AdSizer((k, done) => open.push([k, done]), () => { drawn++; });
+  for (let i = 0; i < 200; i++) z.want(`c${i}`); for (let i = 0; i < 199; i++) open[(i * 83) % 199]![1]({ meta: { people: [1, 2] } }); assert.equal(z.now, null); assert.equal(drawn, 0);
+  open[199]![1]({ meta: { people: [5, 9] } }); assert.deepEqual(z.now, { meta: { people: [5, 9] } }); open[7]![1]({ meta: { people: [1, 2] } }); assert.deepEqual(z.now, { meta: { people: [5, 9] } }); assert.equal(drawn, 1); z.want("c199"); assert.equal(open.length, 200);
 });

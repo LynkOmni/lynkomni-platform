@@ -12,12 +12,14 @@ class AdButton:
     def __init__(self, outside): self.x, self.list, self.sets, self.locks, self.notes, self.said = outside, B.listed(), {}, {}, {}, {}
 
     # ---- the list
-    def _ctx(self, org, country):
-        o = self.x._row(org); booked, ask = self.x.agreed(org); return {"booked": booked, "ask": ask, "plan": o["plan"], "live": self.x.live(o["country"]), "mine": list(o["accounts"]), "refused": [], "on": enabled(country, "ads"), "locked": sorted(self.locks.get(org, set()))}
+    def _ctx(self, org, country, seen=None, goal=""):
+        """seen: who the business chose to see it; a platform that cannot keep to it is not used (core/ad_choices.py)."""
+        cannot = sorted(p for p in {a["platform"] for a in self.list} if self.x.lists.turned(org, p, seen, goal)[2]) if seen else []
+        o = self.x._row(org); booked, ask = self.x.agreed(org); return {"lands": list((seen or {}).get("countries") or [country]), "cannot": cannot, "booked": booked, "ask": ask, "plan": o["plan"], "live": self.x.live(o["country"]), "mine": list(o["accounts"]), "refused": [], "on": enabled(country, "ads"), "locked": sorted(self.locks.get(org, set()))}
 
-    def areas(self, who, brief, off=(), country=None):
+    def areas(self, who, brief, off=(), country=None, seen=None, goal=""):
         """Every area with its reason when it cannot be used, and whether it is ticked."""
-        org = self.x._org(who); return B.rows(self.list, brief, self._ctx(org, country or self.x._row(org)["country"]), off)
+        org = self.x._org(who); return B.rows(self.list, brief, self._ctx(org, country or self.x._row(org)["country"], seen, goal), off)
 
     def lock(self, who, what, on=True):
         """An area, or "group:...", that the owner or the head office closes for good; it stops in running adverts too."""
@@ -67,11 +69,11 @@ class AdButton:
             cents = B.capped(cents, t)
         return cents, later, sent, over
 
-    def estimate(self, who, brief, total, days, off=(), goal="visits", country=None, much=(), today=None, tops=()):
+    def estimate(self, who, brief, total, days, off=(), goal="visits", country=None, much=(), today=None, tops=(), seen=None):
         """What the budget may bring for each of the three choices, side by side: {side: {areas, cents, seen, clicks, results, silent (platforms that
         give no estimate), later, pay (what must be paid ahead first), least}} and the one recommendation."""
         org = self.x._org(who); country = country or self.x._row(org)["country"]; today = int(time.time()) // 86400 if today is None else today
-        rows = self.areas(who, brief, off, country); known = L.base(self.x._runs(org), today); out = {}
+        rows = self.areas(who, brief, off, country, seen, goal); known = L.base(self.x._runs(org), today); out = {}
         idx = [x["index"] for x in self.x.p.ad_sales.countries([country]).values()] or [100]; at = {a["id"]: a["stream"] for a in self.list}
         for side in B.SIDES:
             ids = B.chosen(rows, side); cents, later, sent, pay = self._share(org, ids, brief, goal, total, country, today, much, {k: v[:2] for k, v in known.items()}, tops=tops); parts, silent, crowd = [], [], []
@@ -89,18 +91,18 @@ class AdButton:
         return [sum(r), len(r)]
 
     # ---- sending
-    def send(self, who, brief, side, total, days, off=(), goal="visits", name="", category="other", media=None, lang="en", link="", country=None, much=(), tops=(), pace=False, today=None):
+    def send(self, who, brief, side, total, days, off=(), goal="visits", name="", category="other", media=None, lang="en", link="", country=None, much=(), tops=(), pace=False, today=None, seen=None, about=None):
         """One press. Returns (its id, what is wrong). A choice that needs money paid ahead first says how much; nothing is sent then."""
         org = self.x._org(who); country = country or self.x._row(org)["country"]; today = int(time.time()) // 86400 if today is None else today
         if side not in B.SIDES: raise ValueError("side")
-        rows = self.areas(who, brief, off, country); ids = B.chosen(rows, side)
+        seen = {**(seen or {}), "countries": [country]}; rows = self.areas(who, brief, off, country, seen, goal); ids = B.chosen(rows, side)
         if not ids: return None, [[-1, "areas", "none"]]
         if any(n < CAMP["least"] for n in dict(tops).values()): return None, [[-1, "most", "least"]]
         cents, later, sent, pay = self._share(org, ids, brief, goal, total, country, today, much, tops=tops)
         if not cents or pay or (sum(cents.values()) < total and not tops): return None, [[-1, "paid", pay or total]] if pay else [[-1, "total", "least"]]
         own = [f for f in self.x.plan(who, brief)["ready"] if f in CAMP["own"] and not self.x.plan(who, brief)["ready"][f]][:1]; formats = [f for k in cents for f in (own if k == "lynkomni" else sent[k]["formats"])]; text = brief["words"]["text"][0]
-        button = {"side": side, "off": sorted(off), "past": [], "list": [dict(a) for a in self.list], "sent": sent, "later": later, "goal": goal, "country": country, "much": dict(much), "had": {}, "small": [], "why": {}, "tops": dict(tops)}
-        i, bad, _ = self.x.campaign(who, {"name": name or text[:40], "goal": goal, "total": total, "start": today, "end": today + days - 1, "pace": pace, "groups": [{"formats": formats, "weight": 1, "hours": [], "who": {"countries": [country]}}]}, brief, link,
+        button = {"side": side, "off": sorted(off), "past": [], "list": [dict(a) for a in self.list], "sent": sent, "later": later, "goal": goal, "country": country, "much": dict(much), "had": {}, "small": [], "why": {}, "tops": dict(tops), "seen": seen}
+        i, bad, _ = self.x.campaign(who, {"name": name or text[:40], "about": about, "goal": goal, "total": total, "start": today, "end": today + days - 1, "pace": pace, "groups": [{"formats": formats, "weight": 1, "hours": [], "who": seen}]}, brief, link,
                                     inside={"category": category, "words": {lang: text}, "media": media}, today=today, shared=cents, button=button)
         if i:
             r = self.x.camps[i]["reach"]
@@ -143,7 +145,7 @@ class AdButton:
         if not c.get("button"): raise ValueError("button")
         return c
 
-    def _rows(self, c): return B.rows(self.list, c["brief"], self._ctx(c["org"], c["button"]["country"]), c["button"]["off"])
+    def _rows(self, c): return B.rows(self.list, c["brief"], self._ctx(c["org"], c["button"]["country"], c["button"].get("seen"), c["button"]["goal"]), c["button"]["off"])
 
     def _apply(self, i, fresh=()):
         """Brings a running campaign to its list of areas. fresh: areas that joined by themselves; they begin small."""
@@ -158,7 +160,7 @@ class AdButton:
         b["later"] = [k for k in b["later"] if k in new]
         for k, s in new.items():
             if k in r.p and k not in r.off:
-                if k in c["refs"] and s != old.get(k): c["by"][k] = s["formats"] or c["by"][k]; c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"
+                if k in c["refs"] and s != old.get(k): c["by"][k] = s["formats"] or c["by"][k]; self.x.steady.due(i, k, k in old and set(s["without"]) < set(old[k]["without"]))
             elif k in r.off: self._join(i, k, b["had"].pop(k, 0))
             elif k not in b["later"]: b["later"].append(k)
         for k in [k for k in b["later"] if k in {a["platform"] for a in self.list if a["id"] in fresh}]:
@@ -177,7 +179,7 @@ class AdButton:
             from services.ad_platforms import LynkOmniPlaces
             self.x.world.setdefault("lynkomni", LynkOmniPlaces(self.x.p.ad_sales))
         r.add(k, n)
-        if k in c["refs"]: c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"
+        if k in c["refs"]: self.x.steady.due(i, k)
         self.x._log("adbutton.joined", campaign=i, platform=k, cents=n); return True
 
     def _top(self, i):

@@ -25,7 +25,8 @@ class Rules(unittest.TestCase):
     def test_who_sees_it_is_never_about_a_person(self):
         ok = {"countries": ["RW"], "near": {"place": "Huye", "km": 12}, "languages": ["rw"], "adults": True}
         self.assertEqual(K.who_wrong(ok), [])
-        for bad in ("age", "gender", "interests", "phones", "health", "position"): self.assertEqual(K.who_wrong({**ok, bad: "x"}), [["who", "personal"]])
+        for bad in ("phones", "health", "position", "religion"): self.assertEqual(K.who_wrong({**ok, bad: "x"}), [["who", "personal"]])
+        for bad in ("age", "gender", "interests"): self.assertEqual(K.who_wrong({**ok, bad: "x"}), [["who", bad]])                    # only what the register knows (catalog/ad-choices.v1.json)
         self.assertEqual(K.who_wrong({"countries": ["RW", "KE"], "near": {"place": "Huye", "km": 81}}), [["who", "near"], ["who", "near_one"]])
 
     def test_the_budget_over_groups(self):
@@ -137,7 +138,7 @@ class World(unittest.TestCase):
 
     def test_nothing_starts_while_something_is_wrong(self):
         i, bad, _ = self.inside(99); self.assertIsNone(i); self.assertEqual(bad, [[-1, "total", "least"]]); self.assertEqual(self.x.camps, {})
-        i, bad, _ = self.inside(groups=[{"formats": ["google_search"], "weight": 1, "hours": [], "who": {"countries": ["RW"], "interests": ["babies"]}}]); self.assertEqual(bad, [[0, "who", "personal"]])
+        i, bad, _ = self.inside(groups=[{"formats": ["google_search"], "weight": 1, "hours": [], "who": {"countries": ["RW"], "interests": ["babies"]}}]); self.assertEqual(bad, [[0, "who", "interests"]])
 
     def test_spot_from_one_screen(self):
         i, bad, left = self.x.spot("una", WORDS, 1_500, 3, today=int(__import__("time").time()) // DAY, category="food"); self.assertEqual((bad, left), ([], {}))
