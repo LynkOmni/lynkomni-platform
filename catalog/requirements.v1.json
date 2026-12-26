@@ -5959,6 +5959,32 @@
    "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "TRC-21",
+   "title": "Six doors, 120 trucks, 24 of them late, no door ever holds two, and nobody is sent away",
+   "does": "Six doors, 120 trucks, 24 of them late, no door ever holds two, and nobody is sent away",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-22",
+   "title": "The same doors are also booked in LynkBooking, and no time is promised twice",
+   "does": "The same doors are also booked in LynkBooking, and no time is promised twice",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "GRD-01",
    "title": "A stolen motorbike: alarms, theft mode and a safe stop",
    "does": "One stray position wakes nobody; two in a row away from the spot do, once; Towed, after hours, out of its zone, jammed, opened and silent; Theft mode, and a recovery link that ends; A safe stop only standing still, by the owner and a second person, and looked at again; From the first alarm to the bike found",

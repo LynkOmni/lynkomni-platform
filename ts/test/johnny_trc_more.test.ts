@@ -3,6 +3,8 @@
  *  worked by hand beside it (TST-001). Hours are 3 600 s; temperatures are tenths of a degree. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { LiveYard } from "../src/traceyard.js";
+import { LiveBooking } from "../src/booklive.js";
 import { LiveTrace } from "../src/tracelive.js";
 import type { TrLeg } from "../src/tracelive.js";
 
@@ -250,4 +252,19 @@ test("TRC-20: three legs with waiting time between them: a late first leg is abs
   at(8);
   // Not left at hour 8: in the city at hour 14, two more hours by road: hour 16.
   assert.deepEqual([l.arrival(id)!.arrive, l.arrival(id)!.reasons], [T + 16 * H, ["left_late"]]);
+});
+
+test("TRC-21: six doors, 120 trucks, 24 of them late, no door ever holds two, and nobody is sent away", () => {
+  const day = Date.UTC(2026, 10, 23) / 1000, c = { t: day + 5 * 3_600 }, L = new LiveTrace([{ id: "own", role: "owner" }, { id: "hub", role: "hub" }], () => c.t), Y = new LiveYard(L), D = Array.from({ length: 6 }, (_, i) => Y.addDoor("own", { name: `Door ${i + 1}`, loads: i < 2 ? ["general", "cold"] : ["general"], from: 360, to: 1_320, days: [1, 2], gap: 0, base: 15, each: 1 }).id!);
+  // 15 + 25 = 40 minutes is 45; 960 minutes a door is 21 visits, so 126 places for 120 trucks; every fifth is late by 40 minutes
+  assert.equal(Y.minutes(Y.door(D[0]!)!, 25), 45); const V: { id: string; from: number; late: boolean }[] = []; for (let i = 0; i < 120; i++) { const load = i % 6 === 0 ? "cold" as const : "general" as const, door = D[i % 6]!, from = day + 21_600 + Math.floor(i / 6) * 2_700, r = Y.book("own", { ref: `T${i}`, way: i % 2 ? "in" : "out", load, pallets: 25, carrier: `C${i % 4}`, door, from }); assert.ok(r.ok, `${i} ${r.why}`); V.push({ id: r.id!, from, late: i % 5 === 4 }); }
+  assert.equal(Y.free(day, "general", 25).length, 12, "an hour is left at the end of each door: two starts for 45 minutes"); const come = new Map(V.map((v) => [v.id, v.from + (v.late ? 2_400 : -300)]));
+  let first = 0; for (c.t = day + 21_000; c.t < day + 2 * 86_400; c.t += 300) { if (c.t === day + 86_400) first = Y.visits.filter((v) => v.state === "left").length; Y.tick(); for (const v of V) if (come.get(v.id)! <= c.t && Y.get(v.id)!.came === null) assert.equal(Y.arrive("hub", v.id).late, v.late); for (const d of D) { const x = Y.at(d); if (x && c.t >= x.docked! + 2_700) Y.leave("hub", x.id); const n = Y.next(d); if (n) assert.ok(Y.dock("hub", n.visit, d).ok); } for (const d of D) assert.ok(Y.visits.filter((v) => v.door === d && v.state === "at_dock").length <= 1); }
+  const done = Y.visits.filter((v) => v.state === "left"); assert.equal(done.length, 120, "every truck, late ones too"); assert.equal(first, 102, "96 in time and one late one at each door in its last hour; a time given free after half an hour has only 15 minutes left, so 18 wait for Tuesday"); assert.equal(Y.visits.filter((v) => v.late).length, 24); for (const d of D) { const l = done.filter((v) => v.door === d).sort((a, b) => a.docked! - b.docked!); for (let i = 1; i < l.length; i++) assert.ok(l[i]!.docked! >= l[i - 1]!.left!); } for (const v of done.filter((x) => x.load === "cold")) assert.ok([D[0], D[1]].includes(v.door!), "cold goods only at a cold door"); assert.equal(Y.carriers("own")!.reduce((n, x) => n + x.visits, 0), 120); assert.deepEqual(Y.carriers("own")!.map((x) => x.on_time_bp), [8_000, 8_000, 8_000, 8_000], "24 of 30 for each");
+});
+
+test("TRC-22: the same doors are also booked in LynkBooking, and no time is promised twice", () => {
+  const day = Date.UTC(2026, 10, 23) / 1000, c = { t: day + 5 * 3_600 }, L = new LiveTrace([{ id: "own", role: "owner" }], () => c.t), B = new LiveBooking([{ id: "own", role: "owner" }], () => c.t, { digest: (x: string) => x, code: () => "C" }), pl = B.addPlace("Warehouse", "UTC", "own").id!, unit: Record<string, string> = {};
+  const Y = new LiveYard(L, () => 0, { free: (d, f, t) => B.unitFree(B.unit(unit[d]!)!, f, t), take: (d, f, t, v) => { B.block({ unit: unit[d]!, from: f, to: t, why: "yard", outside: v, by: "own" }); }, give: (v) => { B.busy = B.busy.filter((b) => b.outside !== v); } });
+  const d = Y.addDoor("own", { name: "Door 1", loads: ["general"], from: 480, to: 720, days: [1], gap: 0, base: 30, each: 0 }).id!; unit[d] = B.addUnit({ place: pl, name: "Door 1", kind: "room", by: "own" }).id!; assert.equal(Y.free(day, "general", 1).length, 15); B.block({ unit: unit[d]!, from: day + 9 * 3_600, to: day + 10 * 3_600, why: "A customer collects", by: "own" }); assert.equal(Y.free(day, "general", 1).length, 10, "five starts touch 09:00 to 10:00"); const x = { ref: "A", way: "in" as const, load: "general" as const, pallets: 1, carrier: "RoadCo", door: d }; assert.equal(Y.book("own", { ...x, from: day + 34_200 }).why, "taken"); const v = Y.book("own", { ...x, from: day + 28_800 }).id!; assert.equal(B.unitFree(B.unit(unit[d]!)!, day + 28_800, day + 30_600), false); Y.cancel("own", v); assert.equal(B.unitFree(B.unit(unit[d]!)!, day + 28_800, day + 30_600), true);
 });

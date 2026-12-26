@@ -1131,6 +1131,19 @@
    "session": "M4"
   },
   {
+   "id": "yard_cold_waiting",
+   "service": "lynktrace",
+   "what": "Cold goods wait too long in the yard before they reach a loading door",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone"
+   ],
+   "section": "8",
+   "session": "M4"
+  },
+  {
    "id": "school_may_not_fetch",
    "service": "lynkschool",
    "what": "Someone who may not fetch a learner asked for them at the gate",

@@ -40,6 +40,12 @@ def problems(r):
         out.append("only an owner or a manager decides on claims and holds, and a weight is off from a tenth at most")
     if not set(r["tender"]["book"]) <= {"owner", "manager"} or not set(r["network"]["join"]) <= {"owner", "manager"}:
         out.append("only an owner or a manager books a carrier or joins one")
+    y = r["yard"]
+    if not set(y["set_up"]) <= {"owner", "manager"} or not set(y["set_up"]) <= set(y["plan"]) <= set(y["floor"]) or y["min_history"] < 5 or y["length_min"][0] % y["step_min"]:
+        out.append("only an owner or a manager sets doors up, and nothing is averaged from fewer than five visits")
+    for w in ("one truck at a time", "never sent away", "never who else comes", "moves nobody by itself", "No number plate"):
+        if w not in y["rule"]:
+            out.append(f"yard says: {w}")
     for part, w in (("share", "never a price, a carrier, a place"), ("last_mile", "own hand-over code"), ("fixes", "never made up"), ("tender", "never compared or converted"), ("care", "accuses nobody"), ("care", "never says that customs"), ("care", "the numbers add up")):
         if w not in r[part]["rule"]:
             out.append(f"{part} says: {w}")

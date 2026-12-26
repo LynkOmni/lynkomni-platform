@@ -201,5 +201,51 @@
    ]
   },
   "rule": "What is packed is checked against the order: a thing nobody ordered or too many of one is refused, and a box goes short only with a manager's reason. A weight that is off says Please check and accuses nobody. A sealed box moves only when its seal is read; a seal that differs is kept and shown, because the box really moved. Goods that need two people move only with two different people. A border paper the business listed must be there before that part of the trip starts, or a manager says why not; LynkTrace never says that customs will let anything through. A claim asks at most what the claimed boxes were worth, each box once and in time, is approved by someone who did not write it, and only the insurer's or carrier's own answer closes it. A recall names every box that holds the lot: those still on the way are held, those delivered are to be told, and the numbers add up. A held box is let go only by an owner or a manager who did not hold it, with a reason."
+ },
+ "yard": {
+  "set_up": [
+   "owner",
+   "manager"
+  ],
+  "plan": [
+   "owner",
+   "manager",
+   "dispatcher"
+  ],
+  "floor": [
+   "owner",
+   "manager",
+   "dispatcher",
+   "hub"
+  ],
+  "loads": [
+   "general",
+   "cold",
+   "heavy",
+   "dangerous",
+   "bulk"
+  ],
+  "states": [
+   "booked",
+   "waiting",
+   "at_dock",
+   "done",
+   "left",
+   "missed",
+   "cancelled"
+  ],
+  "step_min": 15,
+  "length_min": [
+   15,
+   480
+  ],
+  "gap_max_min": 120,
+  "ahead_days": 60,
+  "late_s": 1800,
+  "free_wait_s": 7200,
+  "cold_wait_s": 1800,
+  "moves_max": 3,
+  "min_history": 5,
+  "rule": "A loading door takes one truck at a time, only loads it is made for, inside its hours, with time between two trucks. How long a visit takes comes from the business's own minutes for each door and pallet. A truck keeps its time for half an hour; after that the time is free for others, but the truck is never sent away: it waits for the next place that fits. Who is next is a suggestion; passing somebody by needs a reason. A carrier books and moves only its own visits and sees only free times, never who else comes. Waiting is counted from the later of the arrival and the booked time, because coming early is nobody's delay. A door that closes moves nobody by itself: the visits it hits are shown to a person. Cold goods that wait too long are an alert. No number plate and no driver's name is kept here."
  }
 }

@@ -2522,9 +2522,9 @@
     {
      "id": "yard",
      "leader": "Yard and dock appointments",
-     "lynkomni": "Not yet: dock times with LynkBooking",
-     "built": false,
-     "build_in": "8"
+     "lynkomni": "Doors with hours, loads and booked times, a suggested next truck, late trucks kept in line, cold goods first, waiting and carriers measured, and one calendar with LynkBooking",
+     "built": true,
+     "where": "ts/src/traceyard.ts, ts/src/traceyardview.ts (ts/test/traceyard.test.ts; TRC-21 and TRC-22)"
     },
     {
      "id": "api_first",
@@ -2555,7 +2555,9 @@
     "TRC-17",
     "TRC-18",
     "TRC-19",
-    "TRC-20"
+    "TRC-20",
+    "TRC-21",
+    "TRC-22"
    ],
    "status": "building",
    "compared": "2026-12-22"
