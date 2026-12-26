@@ -816,7 +816,7 @@ class NonTouchVersions(unittest.TestCase):
         import glob
         sel = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex='0']"
         usable = (f"[...document.querySelector('[data-touch=\"no\"]').querySelectorAll(\"{sel}\")].filter((e) => {{ const b = e.getBoundingClientRect();"
-                  " return b.width > 0 && b.height > 0 && !e.closest('[hidden]') && e.getAttribute('tabindex') !== '-1' && !e.closest('[aria-hidden=\"true\"]'); })")
+                  " return b.width > 0 && b.height > 0 && !e.closest('[hidden]') && e.getAttribute('tabindex') !== '-1' && !e.closest('[aria-hidden=\"true\"]') && e.checkVisibility(); })")
         name = "(e, i) => e.dataset.act || e.id || e.name || ('#' + i)"
         reach = f"() => {usable}.map({name})"
         who = f"() => {{ const all = {usable}, a = document.activeElement, i = all.indexOf(a); return i < 0 ? null : ({name})(a, i); }}"

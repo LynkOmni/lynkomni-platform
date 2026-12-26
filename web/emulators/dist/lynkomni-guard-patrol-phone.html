@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-C0yczZr85KOB3FC+JKIvkyZjKzhpDQbu4A6o4IAQmls='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+DW03D6ymzeMqly2JvExlnngr09lzKzMccHC69iTCCE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGuard Patrol App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a guard carries with LynkGuard: sign in with your own PIN, walk the round and scan each point, mark a point by hand with a reason when its code cannot be read, report a problem, take an alarm and call for help. The round works with no connection, and no position is kept.">
@@ -7531,7 +7531,7 @@ function current(root) {
 }
 const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
 function moveFocus(root, dir, rtl = false) {
-    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
+    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.checkVisibility() && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
     if (!items.length)
         return false;
     const cur = current(root);

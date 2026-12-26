@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oSxVFHtWqz3Ae+caBnC3SU58KdFYo/NfLTXpvNm9gDI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MS5spXT3ONyFnBB6BtZ/lQqilMDfHUvKT/mbImhRmWs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -1823,9 +1823,10 @@ nav.crumbs.compact.way-back { margin: 0 0 4px; padding: 0; }
 .mk-hand { display: grid; gap: 10px; justify-items: start; } .mk-hand p { margin: 0; } .mk-code { font: 700 32px/1.2 var(--font-body); letter-spacing: 6px; }
 .mk-shop button { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 8px; }
 .mk-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; } .mk-tick input { inline-size: 22px; block-size: 22px; flex: none; accent-color: var(--brand-ink); } .mk-card > .who { grid-column: 1 / -1; }
-.mk-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 4px 0 0; }
+.mk-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 4px 0 0; } button + .mk-links { margin-block-start: 8px; }
 .mk-links a { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
 .mk-to { display: grid; gap: 4px; margin-block: 12px; } .mk-to label { font-weight: 600; } .mk-to p { margin: 0; }
+.mk-link { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .yn-code, .mk-code) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .yn-code, .mk-code) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
@@ -2173,11 +2174,15 @@ function eySet(b, on) {
             return;
         const had = document.activeElement === f, a = f.selectionStart, z = f.selectionEnd;
         f.type = on ? "text" : "password";
-        if (had)
-            try {
-                f.setSelectionRange(a, z);
-            }
-            catch { /* this kind of box keeps no caret */ }
+        const keep = () => { try {
+            f.setSelectionRange(a, z);
+        }
+        catch { /* this kind of box keeps no caret */ } };
+        if (had) {
+            keep();
+            requestAnimationFrame(() => { if (document.activeElement === f && f.selectionStart === 0 && f.selectionEnd === 0)
+                keep(); });
+        }
     }
     else {
         const out = box?.querySelector("output");
@@ -8381,7 +8386,7 @@ function current(root) {
 }
 const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
 function moveFocus(root, dir, rtl = false) {
-    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
+    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.checkVisibility() && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
     if (!items.length)
         return false;
     const cur = current(root);

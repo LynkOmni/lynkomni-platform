@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4GUvsqukgXNPPUYI3NFwVpBomj1m3t9qoAMNfmf9oGE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-arY2iHH/4x2jRgBHMkt0XjFgtNY2OWOXWlHivTFlymo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Tracker App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a worker&#39;s phone used as a tracker with LynkMotion: the worker agrees first, the position is shared only during the shift and only with the owner and managers, sharing stops in one tap, the phone reports less often on a low battery, and positions made offline are kept and sent when a link exists.">
@@ -7522,7 +7522,7 @@ function current(root) {
 }
 const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
 function moveFocus(root, dir, rtl = false) {
-    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
+    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.checkVisibility() && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
     if (!items.length)
         return false;
     const cur = current(root);

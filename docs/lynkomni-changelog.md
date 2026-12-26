@@ -12,6 +12,8 @@ Repairs found by the watch and by the account page's own walk.
 - Pressing the eye keeps the caret where it was, also on a slow device, and LynkBooking's long Tamil buttons fit.
 - My receipts: the search box keeps the cursor while you type.
 - The test of the account page follows the addresses to their own page.
+- On a kiosk with buttons only, the arrows pass over what lies in a closed fold; on the shop page a link no longer touches the button above it.
+- The shop page: links such as Add an address are easy to read in the dark theme too.
 
 ## v0.461.1 (2026-12-25)
 Repairs found by the checks.

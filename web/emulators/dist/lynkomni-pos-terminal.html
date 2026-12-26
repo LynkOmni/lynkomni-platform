@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lpcTcF+FpqzgUYLepoSdXQdkJupOli5VCTjxw3wXItw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-eLuHhegrb+FEG6f6jvRlPFWNGdpDJ+FI4EbsU52jDCs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Terminal</title>
 <meta name="description" content="Interactive emulator of the LynkPOS handheld terminal: real sale rules, sandbox providers, sample products.">
@@ -2051,11 +2051,15 @@ function eySet(b, on) {
             return;
         const had = document.activeElement === f, a = f.selectionStart, z = f.selectionEnd;
         f.type = on ? "text" : "password";
-        if (had)
-            try {
-                f.setSelectionRange(a, z);
-            }
-            catch { /* this kind of box keeps no caret */ }
+        const keep = () => { try {
+            f.setSelectionRange(a, z);
+        }
+        catch { /* this kind of box keeps no caret */ } };
+        if (had) {
+            keep();
+            requestAnimationFrame(() => { if (document.activeElement === f && f.selectionStart === 0 && f.selectionEnd === 0)
+                keep(); });
+        }
     }
     else {
         const out = box?.querySelector("output");
@@ -8222,7 +8226,7 @@ function current(root) {
 }
 const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
 function moveFocus(root, dir, rtl = false) {
-    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
+    const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.checkVisibility() && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
     if (!items.length)
         return false;
     const cur = current(root);
