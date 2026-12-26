@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vpmiwT+paFoNOFjKYMzJGsFOQYbd8Y0yEFry+0IT388='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MMiS2y1UHJxZ0Dp3ChmhEUNgd2NbewCm3A+tooaNVuI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkExchange on Your Phone</title>
 <meta name="description" content="Interactive emulator of LynkExchange on a person's own phone: change money or send it abroad at one full price, see what the price is made of, add a person safely, follow a payment, set a rate alert and protect yourself.">
@@ -10738,6 +10738,7 @@ class LiveRates {
         }
         return null;
     }
+    on(from, to, day) { const near = (a, b) => (this.lastBy.get(`${a}-${b}`) ?? []).filter((x) => { const d = Math.floor(x.t / 86_400); return d <= day && d > day - 4; }).at(-1), x = near(from, to), y = near(to, from); return x && (!y || x.t >= y.t) ? { rate: x.rate, t: x.t, source: x.source } : y ? { rate: [y.rate[1], y.rate[0]], t: y.t, source: y.source } : null; }
     worth(amount, from, to) { const r = this.rate(from, to); return !r || r.old ? null : Number((BigInt(amount) * BigInt(r.rate[0])) / BigInt(r.rate[1])); }
     history(pair, days) { const D = 86_400, from = Math.floor(this.now() / D) - Math.min(days, XR.keep_days) + 1, out = new Map(); for (const p of this.lastBy.get(pair) ?? []) {
         const d = Math.floor(p.t / D);
