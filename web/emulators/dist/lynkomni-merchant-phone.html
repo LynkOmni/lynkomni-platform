@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Zj+GCu/MxsmgTM8ZobaFT94RmOoUchMnnztnG7FtX6o=' 'sha256-Yb6RxjE4aregZp0PVkGgBl7HqHIR/8+B/jLMIYb4RkI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Zj+GCu/MxsmgTM8ZobaFT94RmOoUchMnnztnG7FtX6o=' 'sha256-xbCkKg4J4RFLhR1Urpoy/deeHrZSLZtb4XZvPKwmgZk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -79814,6 +79814,7 @@ function rpEntry(question, pack, t, locale) {
 const RQ_LINES = 5, RQ_TAIL = 3, RQ_KINDS = ["price", "stock", "owes", "where"];
 const RQ_OF = { item: ["price", "stock"], customer: ["owes"], invoice: ["owes"], track: ["where"] };
 const RQ_OWNER = RIAN_ZAP.tasks.ready.find((x) => x.id === "week_summary").roles;
+const RQ_SOLD = RIAN_ZAP.tasks.ready.find((x) => x.id === "tomorrow_stock").roles;
 const RQ_MONEY = RIAN_ZAP.tasks.ready.find((x) => x.id === "chase_late").roles;
 const rqPlain = (x) => x.normalize("NFC").toLowerCase().trim().split(/\s+/u).join(" "), rqSize = (x) => Array.from(x).length;
 const rqFree = (near, edge) => !near || !/[\p{L}\p{M}\p{N}]/u.test(near) || rzUnspaced(near) || rzUnspaced(edge) || (near < "\u0250") !== (edge < "\u0250");
@@ -79870,7 +79871,7 @@ function rqSpan(when, today) {
     const spans = { yesterday: [back(1), back(1)], today: [today, today], this_week: [back(dow), today], last_week: [back(dow + 7), back(dow + 1)], this_month: [iso(Date.UTC(y, m, 1)), today], last_month: [iso(Date.UTC(y, m - 1, 1)), iso(Date.UTC(y, m, 0))] };
     return spans[when];
 }
-function rqDay(question, t, today) {
+function rqAsked(question, t, today) {
     const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text), small = new Set(rzWords(`${t("rn_rq_small")} ${t("rn_rq_did")}`)), own = (k) => rzWords(t(k)).filter((x) => !small.has(x));
     const phrases = { yesterday: t("rn_rq_yesterday"), today: t("rn_rq_today"), this_week: t("rn_rq_this_week"), last_week: t("rn_rq_last_week"), this_month: t("rn_rq_this_month"), last_month: t("rn_rq_last_month") };
     const all = RQ_TIMES.flatMap((k) => phrases[k].split(", ").map((p) => ({ k, p, ws: rzWords(p) }))).filter((x) => x.ws.length > 0 && x.ws.every((y) => said.includes(y))), most = Math.max(0, ...all.map((x) => x.ws.length)), times = all.filter((x) => x.ws.length === most); // the longest one: "kunan" alone is no "kunan punchaw"
@@ -79896,13 +79897,25 @@ function rqDay(question, t, today) {
     const like = (x, ys) => ys.some((y) => rpLike(x, y)), rest = said.filter((x) => !day.has(x)); // a phrase ("tau o le faʻatau") counts only whole
     const what = ["sales", "costs"].filter((k) => t(k === "sales" ? "rn_rq_sold" : "rn_rq_costs").split(", ").some((p) => { const ws = rzWords(p).filter((x) => !small.has(x)); return ws.length > 0 && ws.every((x) => like(x, rest)); }));
     const known = [...small, ...own("rn_rq_sold"), ...own("rn_rq_costs")], ok = new Set(said.filter((x) => day.has(x) || like(x, known))), beside = rpBeside(said, ok);
-    if (what.length !== 1 || said.some((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x))))
+    if (what.length !== 1)
         return null;
     const [from, to] = rqSpan(when, today);
-    return { what: what[0], from, to };
+    return { what: what[0], from, to, left: said.filter((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x))) };
+}
+function rqDay(question, t, today) { const r = rqAsked(question, t, today); return r && !r.left.length ? { what: r.what, from: r.from, to: r.to } : null; }
+function rqSold(question, t, today, items) {
+    const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), whole = items.flatMap(([id, n]) => { const name = rqPlain(n), cut = name && rzWords(name).length ? rqCut(text, name) : null; return cut === null ? [] : [{ size: rqSize(name), id, cut }]; });
+    const top = Math.max(0, ...whole.map((x) => x.size)), named = whole.filter((x) => x.size === top);
+    if (new Set(named.map((x) => x.cut)).size > 1)
+        return null;
+    const r = rqAsked(named[0]?.cut ?? question, t, today);
+    if (!r || r.what !== "sales" || r.left.length > 0 === named.length > 0 || (!named.length && r.left.every((x) => RZ_NUMBER.test(x))))
+        return null;
+    const found = named.length ? named.map((x) => x.id) : items.filter(([, n]) => { const ws = rzWords(n.normalize("NFC")); return r.left.every((x) => ws.some((y) => rpLike(x, y))); }).map(([id]) => id);
+    return found.length > 0 && found.length <= RQ_LINES ? { items: found, from: r.from, to: r.to } : null;
 }
 function rqTell(question, all, c) {
-    const t = c.t, may = (x) => c.canRead.includes(x), asked = rqDay(question, t, c.today);
+    const t = c.t, may = (x) => c.canRead.includes(x), span = (a) => (a.from === a.to ? c.day(a.from) : `${c.day(a.from)} – ${c.day(a.to)}`), asked = rqDay(question, t, c.today);
     if (asked) {
         const rows = all[asked.what] ?? [];
         if (!rows.length || !may(asked.what) || !RQ_OWNER.includes(c.role) || rows.every((r) => r.day > asked.to))
@@ -79910,7 +79923,14 @@ function rqTell(question, all, c) {
         const sums = new Map();
         for (const r of rows)
             sums.set(r.currency, (sums.get(r.currency) ?? 0) + (r.day >= asked.from && r.day <= asked.to ? r.amount : 0));
-        return { q: `${t(asked.what === "sales" ? "rn_tk_sales" : "rn_tk_costs")} · ${asked.from === asked.to ? c.day(asked.from) : `${c.day(asked.from)} – ${c.day(asked.to)}`}`, a: [...sums].map(([cur, n]) => c.money(n, cur)).join("\n") };
+        return { q: `${t(asked.what === "sales" ? "rn_tk_sales" : "rn_tk_costs")} · ${span(asked)}`, a: [...sums].map(([cur, n]) => c.money(n, cur)).join("\n") };
+    }
+    const sold = may("stock") && may("sales") && RQ_SOLD.includes(c.role) ? all.sold ?? [] : [], of = sold.length ? rqSold(question, t, c.today, (all.items ?? []).map((i) => [i.id, i.name])) : null;
+    if (of) {
+        if (sold.every((r) => r.day > of.to))
+            return null;
+        const many = (id) => c.count(sold.reduce((n, r) => n + (r.item === id && r.day >= of.from && r.day <= of.to ? r.quantity : 0), 0) / 1000), name = (id) => all.items.find((i) => i.id === id).name;
+        return of.items.length === 1 ? { q: `${name(of.items[0])} · ${t("rn_tk_sales")} · ${span(of)}`, a: many(of.items[0]) } : { q: `${t("rn_tk_sales")} · ${span(of)}`, a: of.items.map((id) => `${name(id)}: ${many(id)}`).join("\n") };
     }
     const prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && RQ_MONEY.includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [];
     const names = new Map([...prices, ...items].map((x) => [x.id, x.name])), f = rqFind(question, t, [...[...names].map(([id, n]) => ["item", id, n]), ...[...new Set(open.map((i) => i.customer))].filter((x) => x).map((n) => ["customer", n, n]), ...open.map((i) => ["invoice", i.id, i.id])]);
@@ -80096,7 +80116,7 @@ class RianView {
     async reply(unsure, skipZap, askedBack) {
         const h = this.h, q = this.question(), at = this.chat.turns.length - 1, b = this.side(at), n = h.now(), zap = this.plans(q, rzAsk(q, rzIndex(rzOwnEntries(h.own)), rzIndex(h.business()), this.pack, { ai: true, online: n.online, tasks: true }));
         Object.assign(b, { zap: null, why: null, next: zap.next, back: false, tried: unsure });
-        const subject = this.kind() === "document" || h.records(q).length || /\p{N}/u.test(q) ? "records" : "ideas";
+        const subject = this.kind() === "document" || h.records(q).length || /\p{N}/u.test(q) || rsTopic(q, h.lang) ? "records" : "ideas"; // a tax rate that stands nowhere is never shown
         if (!skipZap && !unsure.length && zap.kind !== "none") {
             b.zap = zap;
             const t = this.last();
