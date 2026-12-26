@@ -1082,7 +1082,7 @@
   "ppl_qu_put_back_help": "Går tillbaka in efter de nästa {n} personerna.",
   "ppl_qu_put_back_late": "Mer än {m} minuter har gått. En ny kölapp behövs.",
   "ppl_qu_qr_changes": "Den här koden ändras med några minuters mellanrum.",
-  "ppl_qu_r_left": "{n} kvar",
+  "ppl_qu_r_left": "Lämnade kön: {n}",
   "ppl_qu_r_missed": "{n} kom inte",
   "ppl_qu_r_not_served": "{n} inte betjänade i dag",
   "ppl_qu_r_served": "{n} betjänade",

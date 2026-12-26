@@ -28,6 +28,8 @@ PAIRS = [
     ("work:wk_page_hr_pay", "wallet:wl_pay", ()),      # wages / to pay
     ("emulators/health-ward:wd_leave", "work:wf_ch_end", ("nl",)),      # wages / to pay
     ("work:wk_col_left", "shell:ppl_at_vstate_left", ()),      # what remains / has gone
+    ("gate:ga_p_move", "pos:change", ()),      # change it / coins back
+    ("shell:ppl_qu_r_left", "office:bo_left_n", ()),      # left the line / still free
 ]
 
 

@@ -1082,7 +1082,7 @@
   "ppl_qu_put_back_help": "Revine după următoarele {n} persoane.",
   "ppl_qu_put_back_late": "Au trecut mai mult de {m} minute. Este nevoie de un bilet nou.",
   "ppl_qu_qr_changes": "Acest cod se schimbă la câteva minute.",
-  "ppl_qu_r_left": "{n} rămase",
+  "ppl_qu_r_left": "Au plecat: {n}",
   "ppl_qu_r_missed": "{n} nu au venit",
   "ppl_qu_r_not_served": "{n} neservite azi",
   "ppl_qu_r_served": "{n} servite",
