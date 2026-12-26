@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Ninawezaje kughairi nafasi niliyoweka?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua nafasi uliyoweka na uchague Ghairi. Unaona utakachorudishiwa kabla ya kukubali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Oda yangu haijafika. Nifanye nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua oda na uwaambie duka. Wasipojibu ndani ya saa 48, mtu wa LynkSupport ataamua."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, LynkOmni hushika pesa zangu ninapobadilisha?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hapana. Mshirika mwenye leseni ndiye huhamisha pesa, na jibu lake pekee ndilo hukamilisha ubadilishaji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, ramani hufanya kazi bila intaneti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Pakua eneo kwenye simu yako ukiwa bado una intaneti."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",
    "acceptedAnswer": {
     "@type": "Answer",

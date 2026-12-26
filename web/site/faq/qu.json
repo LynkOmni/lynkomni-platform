@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "¿Imaynatataq waqaychasqayta qullusaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Waqaychasqaykita kichay, hinaspa Qulluy nisqata akllay. Manaraq arí nichkaspa rikunki imatas kutichisunki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mañakusqay mana chayamunchu. ¿Imatataq ruwayman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mañakusqaykita kichay, hinaspa tiendaman willay. 48 pachapi mana kutichisuptiykiqa LynkSupportmanta runa akllanqa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿LynkOmni qullqiyta hapin rantinakuptiyku?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mana. Licenciayuq yanapakuqmi qullqita kuyuchin, paypa kutichiyllanmi rantinakuyta tukun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Mapa internet mana kaptin llamk'anchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arí. Internet kachkaptinraq chay k'itita telefonoykiman uraykachiy."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Imaynatam rantiqwan utaq rantikuqwan mana mancharikuspa tupasaq?",
    "acceptedAnswer": {
     "@type": "Answer",

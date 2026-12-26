@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Ta yaya zan soke wurin da na kama?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe wurin da ka kama ka zaɓi Soke. Za ka ga abin da za a mayar maka kafin ka ce eh."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Odar da na yi ba ta iso ba. Me zan iya yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe odar ka gaya wa shagon. Idan bai amsa ba cikin awa 48, wani mutum a LynkSupport zai yanke hukunci."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin LynkOmni yana riƙe kuɗina lokacin da nake canji?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ba haka ba. Abokin hulɗa mai lasisi ke tura kuɗin; amsarsa kaɗai ce ke kammala canji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin taswirar tana aiki ba tare da intanet ba?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Eh. Sauke yankin a wayarka tun kana da intanet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Yaya zan haɗu da mai saye ko mai sayarwa lafiya?",
    "acceptedAnswer": {
     "@type": "Answer",

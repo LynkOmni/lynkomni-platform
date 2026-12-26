@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Rezervasyonu nasıl iptal ederim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rezervasyonunuzu açın ve İptal et'i seçin. Onaylamadan önce neyin geri verileceğini görürsünüz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siparişim gelmedi. Ne yapabilirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Siparişi açın ve dükkana bildirin. 48 saat içinde yanıt vermezse LynkSupport'tan bir kişi karar verir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Döviz bozdururken LynkOmni paramı tutar mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Parayı lisanslı bir ortak taşır ve bir değişimi yalnızca ortağın kendi yanıtı tamamlar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Harita internet olmadan çalışır mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. İnternetiniz varken bölgeyi telefonunuza indirin."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bir alıcı veya satıcıyla nasıl güvenle buluşurum?",
    "acceptedAnswer": {
     "@type": "Answer",

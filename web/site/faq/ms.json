@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Bagaimana saya membatalkan tempahan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka tempahan anda dan pilih Batal. Anda nampak apa yang dikembalikan sebelum bersetuju."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pesanan saya belum sampai. Apa yang boleh saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka pesanan dan beritahu kedai. Jika kedai tidak menjawab dalam 48 jam, seorang petugas LynkSupport membuat keputusan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah LynkOmni memegang wang saya semasa saya menukarnya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Rakan kongsi berlesen menggerakkan wang itu, dan hanya jawapannya sendiri melengkapkan pertukaran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah peta berfungsi tanpa internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Muat turun kawasan itu ke telefon anda selagi ada internet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimana bertemu pembeli atau penjual dengan selamat?",
    "acceptedAnswer": {
     "@type": "Answer",

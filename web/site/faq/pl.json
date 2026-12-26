@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Jak odwołać rezerwację?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz rezerwację i wybierz Odwołaj. Zanim się zgodzisz, zobaczysz, co dostaniesz z powrotem."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Moje zamówienie nie dotarło. Co mogę zrobić?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz zamówienie i powiadom sklep. Jeśli nie odpowie w ciągu 48 godzin, decyduje osoba z LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy LynkOmni trzyma moje pieniądze przy wymianie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. Pieniądze przenosi licencjonowany partner i tylko jego odpowiedź kończy wymianę."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy mapa działa bez internetu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Pobierz obszar na telefon, póki masz internet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Jak bezpiecznie spotkać się z kupującym lub sprzedającym?",
    "acceptedAnswer": {
     "@type": "Answer",

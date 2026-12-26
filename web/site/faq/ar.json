@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "كيف ألغي حجزًا؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "افتح حجزك واختر إلغاء. سترى ما سيعود إليك قبل أن توافق."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "طلبي لم يصل. ماذا أفعل؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "افتح الطلب وأخبر المتجر. إذا لم يرد خلال 48 ساعة، يقرر شخص من LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل يحتفظ LynkOmni بمالي عند الصرف؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لا. شريك مرخص ينقل المال، ولا تكتمل عملية الصرف إلا بجواب الشريك نفسه."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل تعمل الخريطة بدون إنترنت؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم. نزّل المنطقة على هاتفك ما دام لديك إنترنت."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "كيف ألتقي بمشترٍ أو بائع بأمان؟",
    "acceptedAnswer": {
     "@type": "Answer",

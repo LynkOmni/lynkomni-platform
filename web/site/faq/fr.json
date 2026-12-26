@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Comment annuler une réservation ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvrez votre réservation et choisissez Annuler. Vous voyez ce qui vous est rendu avant de dire oui."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ma commande n'est pas arrivée. Que puis-je faire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvrez la commande et prévenez la boutique. Si elle ne répond pas en 48 heures, une personne de LynkSupport décide."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni garde-t-il mon argent quand je le change ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. Un partenaire agréé déplace l'argent, et seule sa propre réponse termine un change."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "La carte fonctionne-t-elle sans internet ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Téléchargez la zone sur votre téléphone tant que vous avez internet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",
    "acceptedAnswer": {
     "@type": "Answer",

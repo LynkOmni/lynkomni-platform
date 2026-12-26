@@ -41182,6 +41182,61 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-booking_cancel",
+    "topic": "how_to",
+    "q": "How do I cancel a booking?",
+    "also": [
+     "change my booking",
+     "refund for a booking",
+     "cancel my appointment",
+     "will I get my money back if I cancel",
+     "change booking time"
+    ],
+    "a": "Open your booking and choose Cancel. You see what you get back before you say yes. Each business picks its own rule for cancelling and shows it before you pay. If the business cancels, you get everything back.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-order_missing",
+    "topic": "how_to",
+    "q": "My order has not arrived. What can I do?",
+    "also": [
+     "where is my parcel",
+     "the shop does not answer me",
+     "my package never came",
+     "the seller is not replying",
+     "the shop took my money and sent nothing",
+     "order not delivered"
+    ],
+    "a": "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides. An order that was paid and never handed over is owed back to you in full, delivery included.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-exchange_money",
+    "topic": "how_to",
+    "q": "Does LynkOmni hold my money when I exchange it?",
+    "also": [
+     "is it safe to exchange money here",
+     "who has my money during an exchange",
+     "is exchanging currency safe",
+     "do you keep my dollars"
+    ],
+    "a": "No. A licensed partner moves the money, and only the partner's own answer completes an exchange. The first price you see is the full price. An exchange needs internet and is never saved to be sent later.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "Does the map work without internet?",
+    "also": [
+     "use the map offline",
+     "download a map",
+     "maps with no data",
+     "navigation without a signal"
+    ],
+    "a": "Yes. Download the area to your phone while you still have internet. The last area you looked at stays on the phone too. An older map still works and says how old it is.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "How do I meet a buyer or seller safely?",
@@ -42733,6 +42788,59 @@
      "أحتاج مساعدة من شخص"
     ],
     "a": "افتح سؤالًا هنا واختر ما زلت تحتاج إلى مساعدة. ما سألت عنه وما قرأته ينتقلان معك. يرى موظفو الدعم بياناتك فقط بموافقتك ولوقت محدود. لن يطلبوا أبدًا كلمة مرورك أو PIN أو رموزك.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-booking_cancel",
+    "topic": "how_to",
+    "q": "كيف ألغي حجزًا؟",
+    "also": [
+     "تغيير حجزي",
+     "استرداد مال الحجز",
+     "إلغاء موعدي",
+     "هل يعود مالي إذا ألغيت"
+    ],
+    "a": "افتح حجزك واختر إلغاء. سترى ما سيعود إليك قبل أن توافق. كل نشاط يختار قاعدة الإلغاء الخاصة به ويعرضها قبل أن تدفع. إذا ألغى النشاط الحجز، يعود إليك كل شيء.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-order_missing",
+    "topic": "how_to",
+    "q": "طلبي لم يصل. ماذا أفعل؟",
+    "also": [
+     "أين طردي",
+     "المتجر لا يرد علي",
+     "طردي لم يصل أبدًا",
+     "البائع لا يرد",
+     "المتجر أخذ مالي ولم يرسل شيئًا"
+    ],
+    "a": "افتح الطلب وأخبر المتجر. إذا لم يرد خلال 48 ساعة، يقرر شخص من LynkSupport. الطلب المدفوع الذي لم يُسلَّم يُرد لك كاملًا، مع أجرة التوصيل.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-exchange_money",
+    "topic": "how_to",
+    "q": "هل يحتفظ LynkOmni بمالي عند الصرف؟",
+    "also": [
+     "هل صرف العملة هنا آمن",
+     "من معه مالي أثناء الصرف",
+     "هل تحويل العملات آمن",
+     "هل تحتفظون بدولاراتي"
+    ],
+    "a": "لا. شريك مرخص ينقل المال، ولا تكتمل عملية الصرف إلا بجواب الشريك نفسه. أول سعر تراه هو السعر الكامل. الصرف يحتاج إلى إنترنت ولا يُحفظ أبدًا لإرساله لاحقًا.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "هل تعمل الخريطة بدون إنترنت؟",
+    "also": [
+     "استخدام الخريطة دون اتصال",
+     "تنزيل خريطة",
+     "الخريطة بدون بيانات",
+     "الملاحة دون إشارة"
+    ],
+    "a": "نعم. نزّل المنطقة على هاتفك ما دام لديك إنترنت. آخر منطقة نظرت إليها تبقى أيضًا على الهاتف. الخريطة الأقدم تعمل وتقول كم عمرها.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -44289,6 +44397,50 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-booking_cancel",
+    "topic": "how_to",
+    "q": "予約をキャンセルするにはどうすればよいですか？",
+    "also": [
+     "予約を変更したい",
+     "予約の返金"
+    ],
+    "a": "予約を開いて「キャンセル」を選びます。確定する前に、戻る金額が表示されます。 キャンセルの決まりはお店ごとに選び、支払いの前に表示されます。お店がキャンセルした場合は、全額が戻ります。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-order_missing",
+    "topic": "how_to",
+    "q": "注文した品が届きません。どうすればよいですか？",
+    "also": [
+     "荷物はどこですか",
+     "お店から返事がない"
+    ],
+    "a": "注文を開いてお店に知らせてください。48時間以内に返事がなければ、LynkSupportの担当者が判断します。 支払ったのに受け取っていない注文は、配送料も含めて全額が返金の対象です。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-exchange_money",
+    "topic": "how_to",
+    "q": "両替のとき、LynkOmniはお金を預かりますか？",
+    "also": [
+     "ここで両替しても安全ですか",
+     "両替中のお金は誰が持っていますか"
+    ],
+    "a": "いいえ。お金を動かすのは認可を受けた提携先で、両替はその提携先の回答があって初めて完了します。 最初に表示される価格が総額です。両替にはインターネットが必要で、あとで送るために保存されることはありません。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "地図はインターネットなしで使えますか？",
+    "also": [
+     "地図をオフラインで使う",
+     "地図をダウンロード"
+    ],
+    "a": "はい。インターネットがあるうちに、その地域をスマートフォンにダウンロードしてください。 最後に見た地域もスマートフォンに残ります。古い地図も使えて、どのくらい古いかが表示されます。",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "買い手や売り手と安全に会うには?",
@@ -45839,6 +45991,59 @@
      "j'ai besoin de l'aide d'une personne"
     ],
     "a": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu sont transmis avec vous. Le personnel d'assistance ne voit vos données qu'avec votre accord, pour une durée limitée. Il ne vous demandera jamais votre mot de passe, votre PIN ni vos codes.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-booking_cancel",
+    "topic": "how_to",
+    "q": "Comment annuler une réservation ?",
+    "also": [
+     "modifier ma réservation",
+     "remboursement d'une réservation",
+     "annuler mon rendez-vous",
+     "serai-je remboursé si j'annule"
+    ],
+    "a": "Ouvrez votre réservation et choisissez Annuler. Vous voyez ce qui vous est rendu avant de dire oui. Chaque entreprise choisit sa propre règle d'annulation et l'affiche avant le paiement. Si c'est l'entreprise qui annule, tout vous est rendu.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-order_missing",
+    "topic": "how_to",
+    "q": "Ma commande n'est pas arrivée. Que puis-je faire ?",
+    "also": [
+     "où est mon colis",
+     "la boutique ne me répond pas",
+     "mon colis n'est jamais arrivé",
+     "le vendeur ne répond pas",
+     "la boutique a pris mon argent"
+    ],
+    "a": "Ouvrez la commande et prévenez la boutique. Si elle ne répond pas en 48 heures, une personne de LynkSupport décide. Une commande payée et jamais remise doit vous être remboursée en entier, livraison comprise.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-exchange_money",
+    "topic": "how_to",
+    "q": "LynkOmni garde-t-il mon argent quand je le change ?",
+    "also": [
+     "est-ce sûr de changer de l'argent ici",
+     "qui a mon argent pendant le change",
+     "gardez-vous mes euros",
+     "le change de devises est-il sûr"
+    ],
+    "a": "Non. Un partenaire agréé déplace l'argent, et seule sa propre réponse termine un change. Le premier prix affiché est le prix complet. Un change demande internet et n'est jamais gardé pour être envoyé plus tard.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "La carte fonctionne-t-elle sans internet ?",
+    "also": [
+     "utiliser la carte hors ligne",
+     "télécharger une carte",
+     "navigation sans réseau",
+     "carte sans connexion"
+    ],
+    "a": "Oui. Téléchargez la zone sur votre téléphone tant que vous avez internet. La dernière zone regardée reste aussi sur le téléphone. Une carte plus ancienne marche toujours et indique son âge.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -47395,6 +47600,59 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-booking_cancel",
+    "topic": "how_to",
+    "q": "Ninawezaje kughairi nafasi niliyoweka?",
+    "also": [
+     "kubadilisha nafasi niliyoweka",
+     "kurudishiwa pesa za nafasi",
+     "kughairi miadi yangu",
+     "nitarudishiwa pesa nikighairi"
+    ],
+    "a": "Fungua nafasi uliyoweka na uchague Ghairi. Unaona utakachorudishiwa kabla ya kukubali. Kila biashara huchagua kanuni yake ya kughairi na kuionyesha kabla hujalipa. Biashara ikighairi, unarudishiwa kila kitu.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-order_missing",
+    "topic": "how_to",
+    "q": "Oda yangu haijafika. Nifanye nini?",
+    "also": [
+     "kifurushi changu kiko wapi",
+     "duka halinijibu",
+     "kifurushi changu hakijafika",
+     "muuzaji hajibu",
+     "duka limechukua pesa zangu"
+    ],
+    "a": "Fungua oda na uwaambie duka. Wasipojibu ndani ya saa 48, mtu wa LynkSupport ataamua. Oda iliyolipwa na haijakabidhiwa unapaswa kurudishiwa yote, pamoja na gharama ya kuletewa.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-exchange_money",
+    "topic": "how_to",
+    "q": "Je, LynkOmni hushika pesa zangu ninapobadilisha?",
+    "also": [
+     "je, ni salama kubadilisha pesa hapa",
+     "nani ana pesa zangu wakati wa kubadilisha",
+     "mnahifadhi dola zangu",
+     "kubadilisha fedha ni salama"
+    ],
+    "a": "Hapana. Mshirika mwenye leseni ndiye huhamisha pesa, na jibu lake pekee ndilo hukamilisha ubadilishaji. Bei ya kwanza unayoona ndiyo bei kamili. Ubadilishaji unahitaji intaneti na hauhifadhiwi kamwe ili kutumwa baadaye.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "Je, ramani hufanya kazi bila intaneti?",
+    "also": [
+     "kutumia ramani nje ya mtandao",
+     "kupakua ramani",
+     "kuelekezwa bila mtandao",
+     "ramani bila data"
+    ],
+    "a": "Ndiyo. Pakua eneo kwenye simu yako ukiwa bado una intaneti. Eneo la mwisho ulilotazama pia hubaki kwenye simu. Ramani ya zamani bado hufanya kazi na husema ina umri gani.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",
@@ -48948,6 +49206,59 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-booking_cancel",
+    "topic": "how_to",
+    "q": "怎么取消预订？",
+    "also": [
+     "更改我的预订",
+     "预订退款",
+     "取消我的预约",
+     "取消后能退钱吗"
+    ],
+    "a": "打开您的预订，选择“取消”。确认之前，您会看到能退回多少。 每个商家自己选择取消规则，并在您付款前显示。如果是商家取消，全部退还给您。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-order_missing",
+    "topic": "how_to",
+    "q": "我的订单没有送到，怎么办？",
+    "also": [
+     "我的包裹在哪里",
+     "店铺不回复我",
+     "包裹没收到",
+     "卖家不回复",
+     "店铺收了钱没发货"
+    ],
+    "a": "打开订单并告诉店铺。如果48小时内没有回复，由LynkSupport的工作人员决定。 已付款却从未交到您手上的订单，应全额退还给您，包括配送费。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-exchange_money",
+    "topic": "how_to",
+    "q": "兑换时LynkOmni会保管我的钱吗？",
+    "also": [
+     "在这里换钱安全吗",
+     "兑换期间我的钱在谁手里",
+     "换汇安全吗",
+     "你们会保管我的美元吗"
+    ],
+    "a": "不会。钱由持牌合作伙伴转移，只有该合作伙伴的答复才能完成兑换。 您看到的第一个价格就是全部价格。兑换需要网络，绝不会存起来以后再发送。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "没有网络时地图能用吗？",
+    "also": [
+     "离线使用地图",
+     "下载地图",
+     "没有流量看地图",
+     "没有信号导航"
+    ],
+    "a": "能。请在还有网络时把该区域下载到手机。 您最后看过的区域也会留在手机上。旧地图仍然能用，并会说明有多旧。",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "如何安全地与买家或卖家见面？",
@@ -50498,6 +50809,50 @@
      "मुझे किसी व्यक्ति की मदद चाहिए"
     ],
     "a": "यहाँ कोई प्रश्न खोलें और अब भी मदद चाहिए चुनें। आपने जो पूछा और जो पढ़ा, वह आपके साथ जाता है। सहायता कर्मचारी आपका डेटा केवल आपकी सहमति से, सीमित समय के लिए देखते हैं। वे आपका पासवर्ड, PIN या कोड कभी नहीं पूछेंगे।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-booking_cancel",
+    "topic": "how_to",
+    "q": "मैं बुकिंग कैसे रद्द करूँ?",
+    "also": [
+     "मेरी बुकिंग बदलना",
+     "बुकिंग का पैसा वापस"
+    ],
+    "a": "अपनी बुकिंग खोलें और रद्द करें चुनें। हाँ कहने से पहले आप देखेंगे कि आपको क्या वापस मिलेगा। हर व्यवसाय रद्द करने का अपना नियम चुनता है और भुगतान से पहले दिखाता है। अगर व्यवसाय रद्द करे, तो आपको सब कुछ वापस मिलता है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-order_missing",
+    "topic": "how_to",
+    "q": "मेरा ऑर्डर नहीं पहुँचा। मैं क्या कर सकता हूँ?",
+    "also": [
+     "मेरा पार्सल कहाँ है",
+     "दुकान जवाब नहीं देती"
+    ],
+    "a": "ऑर्डर खोलें और दुकान को बताएँ। अगर वह 48 घंटे में जवाब न दे, तो LynkSupport का एक व्यक्ति फैसला करता है। जिस ऑर्डर का भुगतान हो गया पर मिला नहीं, उसका पूरा पैसा डिलीवरी सहित आपको वापस मिलना है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-exchange_money",
+    "topic": "how_to",
+    "q": "क्या पैसा बदलते समय LynkOmni मेरा पैसा रखता है?",
+    "also": [
+     "क्या यहाँ पैसा बदलना सुरक्षित है",
+     "बदली के दौरान मेरा पैसा किसके पास है"
+    ],
+    "a": "नहीं। लाइसेंस वाला साझेदार पैसा भेजता है, और सिर्फ उसी के जवाब से बदली पूरी होती है। जो कीमत पहले दिखती है, वही पूरी कीमत है। बदली के लिए इंटरनेट चाहिए और इसे बाद में भेजने के लिए कभी नहीं रखा जाता।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "क्या नक्शा बिना इंटरनेट के चलता है?",
+    "also": [
+     "नक्शा ऑफ़लाइन चलाना",
+     "नक्शा डाउनलोड करना"
+    ],
+    "a": "हाँ। जब तक इंटरनेट है, इलाके को अपने फ़ोन पर डाउनलोड कर लें। आपने जो इलाका आखिर में देखा, वह भी फ़ोन पर रहता है। पुराना नक्शा भी चलता है और बताता है कि वह कितना पुराना है।",
     "source": "catalog/help.v1.json"
    },
    {

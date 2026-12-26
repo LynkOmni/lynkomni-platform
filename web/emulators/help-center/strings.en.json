@@ -262,5 +262,21 @@
  "ah_rian_private": "Your chats never train it unless you clearly say yes.",
  "ah_rian_score": "{lang}: {right} of {n} test questions right, {unsure} not sure, {wrong} wrong",
  "ah_rian_few": "{lang}: not enough test questions yet",
- "ah_rian_version": "Version {v}, tested {day}"
+ "ah_rian_version": "Version {v}, tested {day}",
+ "hp_a_booking_cancel_t": "How do I cancel a booking?",
+ "hp_a_booking_cancel_s": "Open your booking and choose Cancel. You see what you get back before you say yes.",
+ "hp_a_booking_cancel_b1": "Each business picks its own rule for cancelling and shows it before you pay. If the business cancels, you get everything back.",
+ "hp_a_booking_cancel_w": "change my booking / refund for a booking / cancel my appointment / will I get my money back if I cancel / change booking time",
+ "hp_a_order_missing_t": "My order has not arrived. What can I do?",
+ "hp_a_order_missing_s": "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides.",
+ "hp_a_order_missing_b1": "An order that was paid and never handed over is owed back to you in full, delivery included.",
+ "hp_a_order_missing_w": "where is my parcel / the shop does not answer me / my package never came / the seller is not replying / the shop took my money and sent nothing / order not delivered",
+ "hp_a_exchange_money_t": "Does LynkOmni hold my money when I exchange it?",
+ "hp_a_exchange_money_s": "No. A licensed partner moves the money, and only the partner's own answer completes an exchange.",
+ "hp_a_exchange_money_b1": "The first price you see is the full price. An exchange needs internet and is never saved to be sent later.",
+ "hp_a_exchange_money_w": "is it safe to exchange money here / who has my money during an exchange / is exchanging currency safe / do you keep my dollars",
+ "hp_a_map_offline_t": "Does the map work without internet?",
+ "hp_a_map_offline_s": "Yes. Download the area to your phone while you still have internet.",
+ "hp_a_map_offline_b1": "The last area you looked at stays on the phone too. An older map still works and says how old it is.",
+ "hp_a_map_offline_w": "use the map offline / download a map / maps with no data / navigation without a signal"
 }

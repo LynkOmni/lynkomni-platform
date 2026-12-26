@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Wie storniere ich eine Buchung?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öffnen Sie Ihre Buchung und wählen Sie „Stornieren“. Sie sehen, was Sie zurückbekommen, bevor Sie zustimmen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Meine Bestellung ist nicht angekommen. Was kann ich tun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öffnen Sie die Bestellung und sagen Sie es dem Laden. Antwortet er nicht in 48 Stunden, entscheidet ein Mensch bei LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hält LynkOmni mein Geld, wenn ich es umtausche?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Ein zugelassener Partner bewegt das Geld, und nur seine Antwort schließt einen Umtausch ab."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Funktioniert die Karte ohne Internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Laden Sie das Gebiet auf Ihr Telefon, solange Sie noch Internet haben."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Wie treffe ich Käufer oder Verkäufer sicher?",
    "acceptedAnswer": {
     "@type": "Answer",

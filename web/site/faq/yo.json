@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Báwo ni mo ṣe lè fagi lé ìfipamọ́?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ṣí ìfipamọ́ rẹ kí o sì yan Fagi lé. Wàá rí ohun tí wọ́n máa dá padà kí o tó gbà."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ohun tí mo rà kò tíì dé. Kí ni mo lè ṣe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ṣí ìbéèrè náà kí o sì sọ fún ṣọ́ọ̀bù. Tí wọn kò bá dáhùn láàárín wákàtí 48, ẹnì kan ní LynkSupport máa ṣe ìpinnu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé LynkOmni máa ń di owó mi mú nígbà tí mo bá ń ṣẹ́ owó?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rárá. Alábàáṣiṣẹ́ tó ní ìwé àṣẹ ló ń gbé owó náà, ìdáhùn rẹ̀ nìkan ló sì ń parí ìṣẹ́wó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé àwòrán ilẹ̀ máa ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bẹ́ẹ̀ ni. Gba agbègbè náà sórí fóònù rẹ nígbà tí íńtánẹ́ẹ̀tì ṣì wà."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Báwo ni mo ṣe lè pàdé olùrà tàbí olùtà láìléwu?",
    "acceptedAnswer": {
     "@type": "Answer",

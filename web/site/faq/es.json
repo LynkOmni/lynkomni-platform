@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "¿Cómo cancelo una reserva?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra su reserva y elija Cancelar. Verá lo que recupera antes de decir que sí."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mi pedido no ha llegado. ¿Qué puedo hacer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra el pedido y avise a la tienda. Si no responde en 48 horas, decide una persona de LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿LynkOmni retiene mi dinero cuando lo cambio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Un socio autorizado mueve el dinero, y solo su propia respuesta completa un cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿El mapa funciona sin internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Descargue la zona en su teléfono mientras todavía tenga internet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿Cómo quedo con un comprador o vendedor de forma segura?",
    "acceptedAnswer": {
     "@type": "Answer",

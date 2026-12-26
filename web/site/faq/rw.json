@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Nahagarika nte umwanya nafashe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura umwanya wafashe uhitemo Hagarika. Ubona icyo uzasubizwa mbere yo kuvuga yego."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ibyo natumije ntibyageze. Nakora iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura ibyo watumije ubimenyeshe iduka. Nibadasubiza mu masaha 48, umuntu wo muri LynkSupport arafata icyemezo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ese LynkOmni ibika amafaranga yanjye iyo mvunja?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oya. Umufatanyabikorwa ufite uruhushya ni we wimura amafaranga, kandi igisubizo cye ni cyo cyonyine kirangiza ivunjisha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ese ikarita ikora nta interineti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Manura agace muri telefone yawe ugifite interineti."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nahura nte n’umuguzi cyangwa umugurisha mu mutekano?",
    "acceptedAnswer": {
     "@type": "Answer",

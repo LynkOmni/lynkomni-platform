@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Hvordan avbestiller jeg?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Åpne bestillingen og velg Avbestill. Du ser hva du får tilbake før du sier ja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bestillingen min har ikke kommet. Hva kan jeg gjøre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Åpne bestillingen og si fra til butikken. Svarer den ikke innen 48 timer, avgjør en person hos LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Holder LynkOmni på pengene mine når jeg veksler?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nei. En godkjent partner flytter pengene, og bare partnerens eget svar fullfører en veksling."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Virker kartet uten internett?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Last ned området til telefonen mens du fortsatt har internett."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hvordan møter jeg en kjøper eller selger trygt?",
    "acceptedAnswer": {
     "@type": "Answer",

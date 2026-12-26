@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Bagaimana cara membatalkan pemesanan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka pemesanan Anda dan pilih Batalkan. Anda melihat apa yang kembali sebelum menyetujui."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pesanan saya belum tiba. Apa yang bisa saya lakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka pesanan dan beri tahu toko. Jika toko tidak menjawab dalam 48 jam, seseorang di LynkSupport memutuskan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah LynkOmni memegang uang saya saat saya menukarnya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Mitra berizin yang memindahkan uang, dan hanya jawaban mitra itu yang menyelesaikan penukaran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah peta berfungsi tanpa internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Unduh wilayahnya ke ponsel Anda selagi masih ada internet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimana bertemu pembeli atau penjual dengan aman?",
    "acceptedAnswer": {
     "@type": "Answer",

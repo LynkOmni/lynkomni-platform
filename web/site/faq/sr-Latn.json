@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "Kako da otkažem rezervaciju?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite rezervaciju i izaberite Otkaži. Vidite šta vam se vraća pre nego što potvrdite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Moja porudžbina nije stigla. Šta mogu da uradim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite porudžbinu i javite prodavnici. Ako ne odgovori za 48 sati, odlučuje osoba iz LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Da li LynkOmni drži moj novac pri razmeni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. Novac prenosi licencirani partner i samo njegov odgovor završava razmenu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Da li mapa radi bez interneta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Preuzmite oblast na telefon dok još imate internet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Kako da se bezbedno nađem sa kupcem ili prodavcem?",
    "acceptedAnswer": {
     "@type": "Answer",

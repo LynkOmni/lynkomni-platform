@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "How do I cancel a booking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open your booking and choose Cancel. You see what you get back before you say yes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "My order has not arrived. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does LynkOmni hold my money when I exchange it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A licensed partner moves the money, and only the partner's own answer completes an exchange."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the map work without internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Download the area to your phone while you still have internet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "How do I meet a buyer or seller safely?",
    "acceptedAnswer": {
     "@type": "Answer",

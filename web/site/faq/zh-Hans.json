@@ -109,6 +109,38 @@
   },
   {
    "@type": "Question",
+   "name": "怎么取消预订？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "打开您的预订，选择“取消”。确认之前，您会看到能退回多少。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我的订单没有送到，怎么办？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "打开订单并告诉店铺。如果48小时内没有回复，由LynkSupport的工作人员决定。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "兑换时LynkOmni会保管我的钱吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不会。钱由持牌合作伙伴转移，只有该合作伙伴的答复才能完成兑换。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "没有网络时地图能用吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "能。请在还有网络时把该区域下载到手机。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "如何安全地与买家或卖家见面？",
    "acceptedAnswer": {
     "@type": "Answer",
