@@ -17,6 +17,7 @@ from merchant.cloud import SIGNALS
 RULES, T, DAY = R.RULES, R.T, 86400
 WORD = re.compile(r"^[\w.:|-]{1,64}$")
 LEAD = ("owner", "clinical_lead")
+WAYS = {"push": "push", "chat": "push", "email": "email", "sms": "text"}   # a health message in LynkChat is only the app's own notice
 
 
 class HealthAutomations:
@@ -28,6 +29,7 @@ class HealthAutomations:
         create table if not exists ha_ways(ref text primary key, channel text, lang text, survey integer);
         create table if not exists ha_facts(place text, kind text, ref text, at integer, box blob, primary key(place, kind, ref));
         create table if not exists ha_tasks(id text primary key, place text, kind text, role text, ref text, due integer, made integer, ring integer, next integer, calls integer, box blob, done text, unique(place, kind, ref));
+        create table if not exists ha_out(id text primary key, m text, person text, what text, channel text, lang text, due integer, at integer);
         create table if not exists ha_once(k text primary key);""")
         s._memo = None
         platform.health.followers.append(s._follow)
@@ -79,6 +81,7 @@ class HealthAutomations:
                 elif p in (d.get("people") or []):
                     s.db.execute("update ha_tasks set box=? where id=?", (s._box(place, {**d, "people": [x for x in d["people"] if x != p]}), i))
             s.db.execute("delete from ha_ways where ref=?", (ref,))
+            s.db.execute("delete from ha_out where person=?", (ref,))
             s.db.execute("delete from ha_refs where ref=?", (ref,))
         s._memo = None
 
@@ -120,10 +123,22 @@ class HealthAutomations:
         if what not in RULES["says"]:
             raise ValueError("only the neutral words of the register")
         w = s.db.execute("select channel, lang from ha_ways where ref=?", (who,)).fetchone()
-        if not w:
-            return 0
-        s._signal(m, "HealthTold", {"what": what, "record": who, "channel": w[0], "lang": w[1], "held_until": s.p.tracking.quiet_until(now, _tz(s.p.business, m)), **more}, aid, now)
+        return s._put(m, m, who, what, aid, now, w[0], w[1], s.p.tracking.quiet_until(now, _tz(s.p.business, m)), **more) if w else 0
+
+    def _put(s, subject, business, who, what, aid, now, channel, lang, held, **more):
+        """The fact goes into the log, and the message waits in its own table until quiet hours end, also when the server stops meanwhile."""
+        s._signal(subject, "HealthTold", {"what": what, "record": who, "channel": channel, "lang": lang, "held_until": held, **more}, aid, now)
+        s.db.execute("insert into ha_out values(?,?,?,?,?,?,?,?)", (secrets.token_hex(8), business, who, what, channel, lang, held or now, more.get("late") or more.get("at")))
+        s._send(now)
         return 1
+
+    def _send(s, now):
+        """Through the one message engine, by the way the person chose and no other. What is past by then is not sent any more."""
+        for i, m, who, what, channel, lang, at in s.db.execute("select id, m, person, what, channel, lang, at from ha_out where due<=? order by due, rowid", (now,)).fetchall():
+            s.db.execute("delete from ha_out where id=?", (i,))
+            if at is not None and at <= now and what in RULES["past"]:
+                continue
+            s.p.notifier.notify(f"health_{what}", who, f"health:{i}", now, lang=lang or "en", business=m, consent=what == "survey", contacts=("bell", WAYS[channel]))
 
     # ---- tasks: what a person must do stays until somebody says it was done
     def task(s, place, kind, role, ref, aid, now, due=None, ring=None, **detail):
@@ -248,6 +263,7 @@ class HealthAutomations:
         if kind == "minutely":
             s.h.flush(now)
             s._ring(now)
+            s._send(now)
         if kind == "hourly":
             for m in subjects:
                 for place in s.places(m):
@@ -409,7 +425,7 @@ class HealthAutomations:
         n = 0
         for account, ends in s.db.execute("select account, ends from hc_shares where place=? and ends>? and ends<=?", (place, now, now + T["share_before_days"] * DAY)).fetchall():
             if s._once("share", place, account, ends):
-                s._signal(account, "HealthTold", {"what": "share_ending", "record": s.ref("account", account), "channel": "push", "lang": None, "held_until": None, "at": ends}, "health-share-ending", now)
+                s._put(account, None, account, "share_ending", "health-share-ending", now, "push", None, None, at=ends)
                 n += 1
         return {"told": n, "why": "a place's access to a record ends soon, by itself; the person renews it or lets it stop"} if n else None
 

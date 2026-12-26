@@ -174,6 +174,44 @@ class People(Case):
         self.assertEqual([(x["what"], x["record"]) for x in t], [("message_waiting", self.ref(self.ann))])
         self.assertGreater(t[0]["held_until"], self.now)
 
+    def sent(self):
+        return [(c, p, k, l) for c, p, k, l in self.p.notifier.sender.sent if k.startswith("health_")]
+
+    def test_every_neutral_word_is_a_real_message_in_every_language(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        kinds = {k["id"] for k in json.load(open(os.path.join(root, "catalog", "messages.v1.json"), encoding="utf-8"))["kinds"]}
+        folder = os.path.join(root, "web", "email", "i18n")
+        for what in R.RULES["says"]:
+            self.assertIn(f"health_{what}", kinds)
+        for f in os.listdir(folder):
+            words = json.load(open(os.path.join(folder, f), encoding="utf-8"))["texts"]
+            for what in R.RULES["says"]:
+                self.assertTrue(words.get(f"em_health_{what}"), f"{f} {what}")
+
+    def test_a_message_goes_only_by_the_way_the_person_chose_and_waits_for_the_morning(self):
+        self.a.hears(self.ref(self.ben), "email", "fr")
+        self.fact("OrderReady", "o1", who=self.ref(self.ann), way="collect")
+        self.fact("OrderReady", "o2", who=self.ref(self.ben), way="collect")
+        self.assertEqual(self.sent(), [("text", self.ref(self.ann), "health_order_ready", "rw"), ("email", self.ref(self.ben), "health_order_ready", "fr")])
+        self.now = at(9, 23)
+        self.fact("OrderReady", "o3", who=self.ref(self.ann), way="collect")
+        self.fact("HomeVisitOnWay", "h1", who=self.ref(self.ann), early=self.now + 600, late=self.now + 1800)
+        self.clock("minutely", self.now + 60)
+        self.assertEqual(len(self.sent()), 2, "nobody is woken")
+        held = self.told("order_ready")[-1]["held_until"]
+        self.clock("minutely", held - 1)
+        self.assertEqual(len(self.sent()), 2)
+        for x in (held, held + 60):
+            self.clock("minutely", x)
+        self.assertEqual([k for _, _, k, _ in self.sent()][2:], ["health_order_ready"], "once, and the visit of last night is not told in the morning")
+
+    def test_an_erased_person_hears_nothing_more(self):
+        self.now = at(9, 23)
+        self.fact("OrderReady", "o1", who=self.ref(self.ann), way="collect")
+        self.h.erase(self.place, self.ann, "own", "cleo", now=self.now)
+        self.clock("minutely", at(10, 12))
+        self.assertEqual(self.sent(), [])
+
     def test_a_survey_only_with_a_yes_and_never_after_a_sensitive_visit_or_a_death(self):
         self.f.set_on("m-clinic", "health-visit-survey")
         cat, dan, eve = self.person(), self.person(), self.person()

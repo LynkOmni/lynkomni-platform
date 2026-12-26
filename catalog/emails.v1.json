@@ -163,6 +163,24 @@
   "blog_review_due": "https://staff.lynkomni.com/blog",
   "blog_check_flagged": "https://staff.lynkomni.com/blog",
   "idea_status_changed": "https://lynkomni.com/feedback",
-  "idea_shipped_thanks": "https://lynkomni.com/feedback"
+  "idea_shipped_thanks": "https://lynkomni.com/feedback",
+  "health_appointment": "/health",
+  "health_appointment_time": "/health",
+  "health_appointment_missed": "/health",
+  "health_visit_due": "/health",
+  "health_place_offered": "/health",
+  "health_referral_date": "/health",
+  "health_follow_up": "/health",
+  "health_on_the_way": "/health",
+  "health_message_waiting": "/health",
+  "health_order_ready": "/health",
+  "health_order_delivered": "/health",
+  "health_cover_due": "/health/cover",
+  "health_cover_late": "/health/cover",
+  "health_cover_limit": "/health/cover",
+  "health_cover_renewal": "/health/cover",
+  "health_consent_asked": "/health/sharing",
+  "health_share_ending": "/health/sharing",
+  "health_survey": "/health"
  }
 }
