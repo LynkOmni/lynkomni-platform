@@ -8,11 +8,11 @@ import { PlanMine } from "../src/planmine.js";
 import type { PvKept } from "../src/planmine.js";
 
 interface Say { who: string; now: number; op: string; a: Record<string, unknown>; r: LcAnswer }
-const SAY = (JSON.parse(readFileSync(new URL("../../../contract/vectors/layout-door.v1.json", import.meta.url), "utf8")) as { say: Say[] }).say, T = SAY[0]!.now, D = 86400;
+const SAY = (JSON.parse(readFileSync(new URL("../../../contract/vectors/layout-door.v1.json", import.meta.url).pathname, "utf8")) as { say: Say[] }).say, T = SAY[0]!.now, D = 86400;
 const rest = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 function page() {
   let i = 0, now = T, net = true, n = 0, kept: string | null = null; const said: string[] = [], t = (k: string, v: Record<string, string | number> = {}): string => `${k}(${Object.values(v).join()})`;
-  const call = async (op: string, a: Record<string, unknown>): Promise<LcAnswer> => { if (!net) throw new Error("no connection"); const x = SAY[i++]; assert.ok(x, `asked too much: ${op}`); assert.equal(op, x.op); assert.deepEqual(JSON.parse(JSON.stringify(a)), x.a); return structuredClone(x.r); };
+  const call = async (op: string, a: Record<string, unknown>): Promise<LcAnswer> => { if (!net) throw new Error("no connection"); const x = SAY[i++]!; assert.ok(!!x, `asked too much: ${op}`); assert.equal(op, x.op); assert.deepEqual(JSON.parse(JSON.stringify(a)), x.a); return structuredClone(x.r); };
   const host = { now: () => now, after: () => {}, refused: (w: string, name: string) => { said.push(`${w}|${name}`); }, keep: (s: string | null) => { kept = s; }, kept: () => kept, key: () => `k${++n}` }, C = new LayoutCloud(call, host);
   const N = new PlanMine({ t, e: (s) => s, n: String, now: () => now, lang: () => "en", act: "x", btn: (a, w) => `<b data-act="${a}">${w}</b>`, raw: (a, w) => `<b data-act="${a}">${w}</b>`, field: (k) => `<i>${k}</i>`, select: (k) => `<i>${k}</i>`, mine: () => C.mine, tier: () => "free", usd: (c) => `$${c / 100}`, sample: () => false, tell: (_l, x) => { said.push(x); }, cloud: () => C }); N.gone = C.gone;
   return { C, N, said, at: (): number => i, go: (x: number): void => { now = x; }, off: (x: boolean): void => { net = !x; }, kept: () => kept, again: () => new LayoutCloud(call, host), skip: (k: number): void => { i = k; } };

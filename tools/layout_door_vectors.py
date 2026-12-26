@@ -28,7 +28,26 @@ def build():
     ask("restore", {"id": "L2"}, NOW + D); ask("list", {}, NOW + D); ask("open", {"id": "L2"}, NOW + D)
     # No Deletion: asked by a manager it is refused; by the owner it waits for the partner's answer, which no page can give
     ask("forever", {"yearly": True}, NOW + D, "man"); ask("forever", {"yearly": True}, NOW + D); ask("list", {}, NOW + D); p.saved_layouts.paid(M, True, NOW + D); ask("list", {}, NOW + D); ask("paid", {"ok": True}, NOW + D)
-    return {"$comment": "Made by tools/layout_door_vectors.py from services/layout_door.py; ts/test/layoutcloud.test.ts plays the page's side.", "say": say}
+    return {"$comment": "Made by tools/layout_door_vectors.py from services/layout_door.py; ts/test/layoutcloud.test.ts plays the page's side.", "say": say, **order(p)}
+
+
+def order(p):
+    """A host asks who can do it, sends one order to two sellers, pays what they agreed to, and cancels one part in time. The partner's answers come beside the page, never through it."""
+    H, S, O, n = p.layout_orders, p.supply, p.layout_door, iter(range(1, 99)); O.ref = lambda: f"o{next(n)}"; O.name = {"hall": "Lakeside Hall", "hire": "Bright Party Hire", "hire2": "City Event Things"}.get; day = NOW // D + 60; t = NOW; say = []
+    for m in ("hall", "hire", "hire2"): p.shared.set_role(m, "o", "owner", "x")
+    H.hall("hall", "o", "a", {"most": 260, "w": 3000, "h": 2600, "price": 100000, "free_days": 30, "keep_bp": 3000, "metres": 3200, "stars": 48})
+    for m, price in (("hire", 300), ("hire2", 280)): S.put(m, "o", {"id": "chair", "item": "chair", "name": "Chair", "have": 200, "price": price, "gap": 1}, t)
+    S.put("hire", "o", {"id": "round", "item": "round_table", "name": "Table", "have": 30, "price": 1000, "size": 8, "gap": 0}, t)
+
+    def ask(op, a, who="ama", m="ama"): a = json.loads(json.dumps(a)); say.append({"who": who, "now": t, "op": op, "a": a, "r": json.loads(json.dumps(O.call(who, m, op, a, t)))}); return say[-1]["r"]
+
+    sold, ask_as = [], lambda op, a: {"op": op, "a": a, "r": json.loads(json.dumps(O.call("o", "hire", op, a, t)))}
+    look = {"day": day, "need": {"people": 32, "w": 1200, "h": 900}, "needs": [{"item": "round_table", "size": 8, "n": 4}, {"item": "chair", "size": 0, "n": 32}], "people": {}, "quarters": 20, "cur": "USD"}; l = ask("offers", look)["offers"]
+    ask("make", {"key": "k1", "day": day, "need": look["need"], "area": "Lakeside", "cur": "USD", "parts": {"hall": {**l["hall"][0]["part"], "pay": "online"}, "hire": {**l["hire"][0]["part"], "pay": "cash"}}}); ask("send", {"ref": "o1"}); ask("see", {"ref": "o1"})
+    x = O.call("o", "hall", "asked", {}, t)["asked"][0]; O.call("o", "hall", "reply", {"ref": x["ref"], "share": x["terms"]["share"], "yes": True}, t)
+    sold.append(ask_as("asked", {})); x = sold[-1]["r"]["asked"][0]; sold.append(ask_as("reply", {"ref": x["ref"], "share": x["terms"]["share"], "yes": True})); sold.append(ask_as("asked", {}))
+    ask("see", {"ref": "o1"}); ask("pay", {"ref": "o1", "seen": 99, "parts": {}, "notice": False}); ask("see", {"ref": "o1"}); ask("pay", {"ref": "o1", "seen": 113600, "parts": {}, "notice": False}); H.paid("o1", "p1", 100000, t); ask("see", {"ref": "o1"})
+    ask("cancel", {"ref": "o1", "part": "hire"}); ask("see", {"ref": "o1"}); return {"order": say, "seller": sold}
 
 
 if __name__ == "__main__":

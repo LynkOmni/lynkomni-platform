@@ -1,5 +1,596 @@
 {
  "$comment": "Made by tools/layout_door_vectors.py from services/layout_door.py; ts/test/layoutcloud.test.ts plays the page's side.",
+ "order": [
+  {
+   "a": {
+    "cur": "USD",
+    "day": 20544,
+    "need": {
+     "h": 900,
+     "people": 32,
+     "w": 1200
+    },
+    "needs": [
+     {
+      "item": "round_table",
+      "n": 4,
+      "size": 8
+     },
+     {
+      "item": "chair",
+      "n": 32,
+      "size": 0
+     }
+    ],
+    "people": {},
+    "quarters": 20
+   },
+   "now": 1769817600,
+   "op": "offers",
+   "r": {
+    "offers": {
+     "crew": [],
+     "hall": [
+      {
+       "free_days": 30,
+       "id": "hall|a",
+       "keep_bp": 3000,
+       "metres": 3200,
+       "most": 260,
+       "name": "Lakeside Hall",
+       "part": {
+        "earning": "E2",
+        "hall": "hall|a",
+        "seller": "hall"
+       },
+       "parts": false,
+       "price": 100000,
+       "seller": "hall",
+       "stars": 48
+      }
+     ],
+     "hire": [
+      {
+       "free_days": 7,
+       "has": [
+        0,
+        1
+       ],
+       "id": "hire",
+       "keep_bp": 0,
+       "metres": 0,
+       "name": "Bright Party Hire",
+       "part": {
+        "earning": "E1h",
+        "seller": "hire",
+        "things": {
+         "hire|chair": 32,
+         "hire|round": 4
+        }
+       },
+       "parts": false,
+       "price": 13600,
+       "seller": "hire",
+       "stars": 0
+      },
+      {
+       "free_days": 7,
+       "has": [
+        1
+       ],
+       "id": "hire2",
+       "keep_bp": 0,
+       "metres": 0,
+       "name": "City Event Things",
+       "part": {
+        "earning": "E1h",
+        "seller": "hire2",
+        "things": {
+         "hire2|chair": 32
+        }
+       },
+       "parts": false,
+       "price": 8960,
+       "seller": "hire2",
+       "stars": 0
+      }
+     ],
+     "planner": []
+    },
+    "ok": true
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "area": "Lakeside",
+    "cur": "USD",
+    "day": 20544,
+    "key": "k1",
+    "need": {
+     "h": 900,
+     "people": 32,
+     "w": 1200
+    },
+    "parts": {
+     "hall": {
+      "earning": "E2",
+      "hall": "hall|a",
+      "pay": "online",
+      "seller": "hall"
+     },
+     "hire": {
+      "earning": "E1h",
+      "pay": "cash",
+      "seller": "hire",
+      "things": {
+       "hire|chair": 32,
+       "hire|round": 4
+      }
+     }
+    }
+   },
+   "now": 1769817600,
+   "op": "make",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "chosen",
+       "taken": 0
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "chosen",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    }
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "ref": "o1"
+   },
+   "now": 1769817600,
+   "op": "send",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "asked",
+       "taken": 0
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "asked",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    }
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "ref": "o1"
+   },
+   "now": 1769817600,
+   "op": "see",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "asked",
+       "taken": 0
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "asked",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    },
+    "takes": {},
+    "talks": {}
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "ref": "o1"
+   },
+   "now": 1769817600,
+   "op": "see",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "agreed",
+       "taken": 0
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "agreed",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    },
+    "takes": {},
+    "talks": {}
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "notice": false,
+    "parts": {},
+    "ref": "o1",
+    "seen": 99
+   },
+   "now": 1769817600,
+   "op": "pay",
+   "r": {
+    "ok": false,
+    "why": "changed"
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "ref": "o1"
+   },
+   "now": 1769817600,
+   "op": "see",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "agreed",
+       "taken": 0
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "agreed",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    },
+    "takes": {},
+    "talks": {}
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "notice": false,
+    "parts": {},
+    "ref": "o1",
+    "seen": 113600
+   },
+   "now": 1769817600,
+   "op": "pay",
+   "r": {
+    "due": 100000,
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 100000,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "waiting",
+       "taken": 0
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "booked",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    },
+    "takes": {},
+    "talks": {}
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "ref": "o1"
+   },
+   "now": 1769817600,
+   "op": "see",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "booked",
+       "taken": 100000
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "booked",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    },
+    "takes": {},
+    "talks": {}
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "part": "hire",
+    "ref": "o1"
+   },
+   "now": 1769817600,
+   "op": "cancel",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "booked",
+       "taken": 100000
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "cancelled",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    }
+   },
+   "who": "ama"
+  },
+  {
+   "a": {
+    "ref": "o1"
+   },
+   "now": 1769817600,
+   "op": "see",
+   "r": {
+    "ok": true,
+    "order": {
+     "cur": "USD",
+     "due": 0,
+     "parts": [
+      {
+       "amount": 100000,
+       "back": 0,
+       "earning": "E2",
+       "free_until": 20514,
+       "id": "hall",
+       "instead": "",
+       "keep_bp": 3000,
+       "of": "",
+       "owed": 0,
+       "pay": "online",
+       "seller": "hall",
+       "state": "booked",
+       "taken": 100000
+      },
+      {
+       "amount": 13600,
+       "back": 0,
+       "earning": "E1h",
+       "free_until": 20537,
+       "id": "hire",
+       "instead": "",
+       "keep_bp": 0,
+       "of": "",
+       "owed": 0,
+       "pay": "cash",
+       "seller": "hire",
+       "state": "cancelled",
+       "taken": 0
+      }
+     ],
+     "ref": "o1"
+    },
+    "takes": {},
+    "talks": {}
+   },
+   "who": "ama"
+  }
+ ],
  "say": [
   {
    "a": {},
@@ -1580,6 +2171,93 @@
     "why": "none"
    },
    "who": "own"
+  }
+ ],
+ "seller": [
+  {
+   "a": {},
+   "op": "asked",
+   "r": {
+    "asked": [
+     {
+      "area": "Lakeside",
+      "day": 20544,
+      "earning": "E1h",
+      "last": 20544,
+      "people": 32,
+      "ref": "o1|hire",
+      "state": "asked",
+      "talk": null,
+      "terms": {
+       "charge": 0,
+       "gets": 12784,
+       "price": 13600,
+       "share": 816
+      },
+      "things": [
+       {
+        "item": "chair",
+        "n": 32,
+        "size": 0
+       },
+       {
+        "item": "round_table",
+        "n": 4,
+        "size": 8
+       }
+      ]
+     }
+    ],
+    "ok": true
+   }
+  },
+  {
+   "a": {
+    "ref": "o1|hire",
+    "share": 816,
+    "yes": true
+   },
+   "op": "reply",
+   "r": {
+    "ok": true
+   }
+  },
+  {
+   "a": {},
+   "op": "asked",
+   "r": {
+    "asked": [
+     {
+      "area": "Lakeside",
+      "day": 20544,
+      "earning": "E1h",
+      "last": 20544,
+      "people": 32,
+      "ref": "o1|hire",
+      "state": "agreed",
+      "talk": null,
+      "terms": {
+       "charge": 0,
+       "gets": 12784,
+       "price": 13600,
+       "share": 816
+      },
+      "things": [
+       {
+        "item": "chair",
+        "n": 32,
+        "size": 0
+       },
+       {
+        "item": "round_table",
+        "n": 4,
+        "size": 8
+       }
+      ]
+     }
+    ],
+    "ok": true
+   }
   }
  ]
 }
