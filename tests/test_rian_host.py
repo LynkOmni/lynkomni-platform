@@ -167,7 +167,7 @@ class Own(unittest.TestCase):
             d = self.device("ama", send=H.over_wifi("127.0.0.1", s.server_port))
             self.assertEqual("no_reader", d.voice("ama", [1, 2], "en")["why"])
             self.h.speech = {"whisper-large-v3-turbo": "/models/speech.bin"}
-            self.assertEqual("language", d.voice("ama", [900, -900], "en")["why"])       # English has not passed its trial
+            self.assertEqual("language", d.voice("ama", [900, -900], "rw")["why"])       # Kinyarwanda has not passed its trial
             with mock.patch.object(rian_speech, "hear", hear):
                 self.assertEqual("Two bags", d.voice("ama", noise, "en")["text"])
                 self.assertEqual([(640_000, noise[0], noise[-1], "en", {"whisper-large-v3-turbo": "/models/speech.bin"})], got)
