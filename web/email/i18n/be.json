@@ -105,6 +105,24 @@
   "em_vote_results": "Вынікі галасавання апублікаваны",
   "em_vote_rules_changed": "Змянілася правіла галасавання",
   "em_word": "Ваша сакрэтнае слова: {word}",
-  "em_booking_place_free": "Зараз для вас ёсць вольнае месца"
+  "em_booking_place_free": "Зараз для вас ёсць вольнае месца",
+  "em_health_appointment": "У вас ёсць запіс",
+  "em_health_appointment_missed": "Мы не ўбачылі вас у прызначаны час",
+  "em_health_appointment_time": "У вашага запісу новы час",
+  "em_health_consent_asked": "Патрэбны ваш адказ: так ці не",
+  "em_health_cover_due": "Хутка тэрмін плацяжу",
+  "em_health_cover_late": "Плацеж пратэрмінаваны",
+  "em_health_cover_limit": "Вы выкарысталі амаль увесь ліміт гэтага года",
+  "em_health_cover_renewal": "Паглядзіце новую цану вашага плана",
+  "em_health_follow_up": "Нехта з сям'і падзяліўся з вамі навіной",
+  "em_health_message_waiting": "У вас ёсць паведамленне",
+  "em_health_on_the_way": "Ваш наведвальнік у дарозе",
+  "em_health_order_delivered": "Ваш заказ дастаўлены",
+  "em_health_order_ready": "Ваш заказ гатовы",
+  "em_health_place_offered": "Для вас ёсць больш ранняе вольнае месца",
+  "em_health_referral_date": "Для вас ёсць дата ў іншым месцы",
+  "em_health_share_ending": "Доступ, які вы далі, хутка скончыцца",
+  "em_health_survey": "Як прайшоў ваш візіт?",
+  "em_health_visit_due": "Час запланаваць візіт"
  }
 }

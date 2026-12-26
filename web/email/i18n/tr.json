@@ -105,6 +105,24 @@
   "em_vote_results": "Oylamanın sonuçları açıklandı",
   "em_vote_rules_changed": "Oylamanın bir kuralı değişti",
   "em_word": "Gizli sözcüğünüz: {word}",
-  "em_booking_place_free": "Şimdi sizin için boş bir yer var"
+  "em_booking_place_free": "Şimdi sizin için boş bir yer var",
+  "em_health_appointment": "Bir randevunuz var",
+  "em_health_appointment_missed": "Randevunuzda sizi göremedik",
+  "em_health_appointment_time": "Randevunuzun yeni bir saati var",
+  "em_health_consent_asked": "Evet veya hayır demeniz gerekiyor",
+  "em_health_cover_due": "Bir ödemenin günü yaklaşıyor",
+  "em_health_cover_late": "Bir ödeme gecikti",
+  "em_health_cover_limit": "Bu yılki sınırın çoğunu kullandınız",
+  "em_health_cover_renewal": "Lütfen planınızın yeni fiyatına bakın",
+  "em_health_follow_up": "Ailenizden biri sizinle bir haber paylaştı",
+  "em_health_message_waiting": "Bir mesajınız var",
+  "em_health_on_the_way": "Ziyaretçiniz yolda",
+  "em_health_order_delivered": "Siparişiniz teslim edildi",
+  "em_health_order_ready": "Siparişiniz hazır",
+  "em_health_place_offered": "Sizin için daha erken bir yer boşaldı",
+  "em_health_referral_date": "Başka bir yerde tarihiniz var",
+  "em_health_share_ending": "Verdiğiniz bir erişim yakında bitiyor",
+  "em_health_survey": "Ziyaretiniz nasıldı?",
+  "em_health_visit_due": "Bir ziyaret planlama zamanı"
  }
 }
