@@ -320,6 +320,13 @@
   "again_days": 7,
   "rule": "A tracker's own daily figures, never where it was. Three days in a row before anything is said. A weak link is the tracker's own only when others got through at the same places. An end of battery is an estimate; everything else is please check, never an accusation."
  },
+ "sources": {
+  "wait_ms": 8000,
+  "rest_s": 60,
+  "rest_most_s": 3600,
+  "keep": 200,
+  "rule": "Two sources for the same signed map. A piece whose fingerprint differs is thrown away. With neither source the kept piece shows with its day, and nothing is ever drawn that was not checked."
+ },
  "exact": {
   "within_bp": 1000,
   "min_trips": 30,
