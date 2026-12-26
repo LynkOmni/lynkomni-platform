@@ -14716,6 +14716,19 @@
    "report": "ts/test/johnny_ctv_more.test.ts"
   },
   {
+   "id": "CTV-38",
+   "title": "Their own video, from the sign at the door",
+   "does": "A visitor scans the sign, says where and when they were and what they wore, and the manager answers",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "The page never names a camera, a copy with other people clear, more time or another camera is refused, only the visitor's code opens the answer, and what they wrote is gone 30 days later",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_visitor.test.ts"
+  },
+  {
    "id": "CTV-39",
    "title": "200 alarms in one night, and nobody sent for a cat",
    "does": "A monitoring company with two operators handles 200 alarms of 20 clients in ten hours",

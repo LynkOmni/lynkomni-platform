@@ -1,0 +1,24 @@
+/* The page behind the sign of a filmed place (LynkCCTV; ts/src/camvisitview.ts). */
+.vz { display: grid; gap: 14px; inline-size: 100%; min-inline-size: 0; max-inline-size: 640px; margin-inline: auto; }
+.vz h1 { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 22px var(--font-heading); overflow-wrap: anywhere; }
+.vz h1 .ic { inline-size: 28px; block-size: 28px; flex: none; }
+.vz h1 svg { flex: none; inline-size: 28px; block-size: 28px; color: var(--brand-ink); }
+.vz p { margin: 0; overflow-wrap: anywhere; }
+.vz-note { color: var(--text-secondary); font-size: 14px; }
+.vz-facts { display: grid; gap: 10px; margin: 0; padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.vz-facts dt { color: var(--text-secondary); font-size: 14px; }
+.vz-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.vz-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.vz-acts > button { flex: 1 1 200px; min-block-size: 48px; }
+.vz-field { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-inline-size: 0; font-weight: 600; }
+.vz-field legend { padding: 0 0 6px; font-weight: 600; }
+.vz-field input:not([type="checkbox"]), .vz-field select, .vz-field textarea { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
+.vz-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.vz-places label { display: flex; align-items: center; gap: 10px; min-block-size: 48px; padding: 8px 12px; box-sizing: border-box; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); font-weight: 400; }
+.vz-places input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-primary); }
+.vz-when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; }
+.vz-code { display: block; padding: 14px; border: 2px solid var(--brand-ink); border-radius: var(--radius-card); background: var(--bg-surface); font: 700 22px var(--font-heading); letter-spacing: 1px; text-align: center; overflow-wrap: anywhere; user-select: all; }
+.vz-said { margin: 0; padding: 14px; border-inline-start: 4px solid var(--brand-ink); border-radius: var(--radius-small); background: var(--bg-surface); overflow-wrap: anywhere; }
+.vz-film { display: flex; align-items: flex-end; justify-content: space-evenly; block-size: 180px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
+.vz-film i { inline-size: 44px; block-size: 110px; border-radius: var(--radius-pill) var(--radius-pill) 0 0; background: var(--text-secondary); filter: blur(9px); }
+.vz-film i.me { block-size: 126px; background: var(--brand-primary); filter: none; }

@@ -44,18 +44,21 @@ import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
 import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpage.js";
 import type { KtLook } from "../../../ts/src/checkpage.js";
+import { VisitPage } from "../../../ts/src/camvisitview.js";
+import type { VzAt, VzLook } from "../../../ts/src/camvisitview.js";
+import { visitSample } from "../../../ts/src/camvisitsample.js";
 import { CkScan } from "../../../ts/src/scanview.js";
 import type { KtIssuer, KtPage } from "../../../ts/src/checktrustlive.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "cctv_sign", "cctv_ask", "cctv_code", "cctv_type", "cctv_waiting", "cctv_answer", "cctv_watch", "cctv_no", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
 /** `check`: LynkCheck's public pages (blueprint 117.8), a shop's check page or the list of checked issuers; null is the market. */
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | { shop: string }, find: "", kind: "", tell: false };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | { shop: string }, find: "", kind: "", tell: false, cctv: null as null | { at: VzAt; kind: "see" | "remove" } };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -123,7 +126,7 @@ function parse(text: string): number | null {
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
-const address = (): string => { if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
+const address = (): string => { if (P.cctv) return `/corner.shop/cctv${VZ.where().at === "sign" ? "" : `?step=${VZ.where().at}`}`; if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
 
 /** A list's link: its code is made by the cloud and kept there only as a digest (services/market.py share_list). */
 const shareLink = (): string => `shop.lynkomni.com/?step=list#${newId()}`;
@@ -189,6 +192,10 @@ const TRUST: Record<string, Omit<KtPage, "business" | "handle">> = { kitchen: { 
 const ISSUERS = (): KtIssuer[] => [["Hill University", "university", 300], ["Lake Exam Board", "exam_board", 210], ["Blue Bird School", "school", 120], ["Riverside Health Council", "licensing_body", 95], [world().shops.find((x) => x.id === "music")!.name, "training_centre", 60]].map(([business, kind, d]) => ({ business: String(business), kind: String(kind), since: ktDay(-Number(d)) }));
 const CKS = new CkScan({ t, icon: (id) => icon(id), now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw() }, undefined, "ck:scan:", false);
 const ktLook = (): KtLook => ({ t, icon: (id) => icon(id), date: (iso) => new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)), prefix: "ck:", btn: { primary: "primary", secondary: "secondary" } });
+/** The page behind the sign of a filmed place (LynkCCTV): the sample shop at the corner films its door and its counter. */
+let VZS = visitSample("Corner Shop", (k) => t(k)), VZ = new VisitPage(VZS.V, VZS.site, VZS.midnight, VZS.now);
+const vzFresh = (): void => { VZS = visitSample("Corner Shop", (k) => t(k)); VZ = new VisitPage(VZS.V, VZS.site, VZS.midnight, VZS.now); };
+const vzLook = (): VzLook => ({ t, icon: (id) => icon(id), day: (s) => new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium" }).format(new Date(s * 1000)), hour: (h) => new Intl.DateTimeFormat(W.htmlLang(), { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(new Date(h * 3_600_000)), span: (m) => new Intl.NumberFormat(W.htmlLang(), { style: "unit", unit: m < 60 ? "minute" : "hour", unitDisplay: "long" }).format(m < 60 ? m : m / 60), btn: { primary: "primary", secondary: "secondary" } });
 function checkBody(): string {
   const l = ktLook(), told = P.tell ? ktReportHtml(l) : "";
   if (P.check === "issuers") return told + ktIssuersHtml(l, ISSUERS(), P.find, P.kind);
@@ -196,6 +203,7 @@ function checkBody(): string {
   return `${told}${ckPageHtml(l, { business: s.name, handle: s.handle, ...(TRUST[s.id] ?? { marks: [], issuer: null }) }, CKS, s.avatarHtml)}<div class="kt-acts"><button type="button" class="secondary" data-act="mk:shop:${esc(s.id)}">${icon("ui-cart")}<span>${esc(s.name)}</span></button></div>`;
 }
 function body(): string {
+  if (P.cctv) return VZ.html(vzLook());
   if (P.check) return checkBody();
   const w = world();
   if (P.step) {
@@ -215,12 +223,12 @@ setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DA
 type Copy = { M: MkState; P: typeof P };
 const GUARD = new LeaveGuard(HISTORY_RULES, () => $("#screen"), (k) => t(k));
 /** What the Back arrow names: the place kept for that address (a payment step or a check has none of its own). */
-const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
+const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.cctv ? t("cv_o_sign") : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
 /** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
 const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
 function ownLook(el: HTMLElement): void {
-  const p = M.place, id = P.step || P.check ? "" : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
+  const p = M.place, id = P.step || P.check || P.cctv ? "" : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
   if (body && id) body.style.cssText = ownLookVars(p.at === "item" ? "product_page" : "storefront", { name: "", colour: COLOURS[id] ?? null }, S.dark ? "dark" : "light");
 }
 function draw(): void {
@@ -244,7 +252,8 @@ function act(a: string): void {
     if (w === "page") { P.check = { shop: id }; CKS.reset(); } else if (w === "issuers") P.check = "issuers"; else if (w === "scan") { CKS.act(v.slice(5)); }
     draw(); return;
   }
-  if (k === "mk") P.check = null;
+  if (k === "vz") { if (VZ.act(a)) P.cctv = VZ.where(); draw(); return; }
+  if (k === "mk") { P.check = null; P.cctv = null; }
   if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
   if (k === "mk") {
@@ -275,7 +284,8 @@ function act(a: string): void {
 /** While someone types a name only the list changes, so the box keeps what is typed. */
 function ktList(): void { const box = document.createElement("div"); box.innerHTML = checkBody(); const now = document.querySelector("#screen .kt-list, #screen .kt > p.kt-card"), next = box.querySelector(".kt-list, .kt > p.kt-card"); if (now && next) now.replaceWith(next); }
 function load(k: Sample): void {
-  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", none: k === "receive_no_address", check: null, find: "", kind: "", tell: false }); CKS.reset();
+  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", none: k === "receive_no_address", check: null, find: "", kind: "", tell: false, cctv: null }); CKS.reset();
+  if (k.startsWith("cctv")) { vzFresh(); const x = k.slice(5); P.cctv = { at: "sign", kind: "see" }; if (x === "ask") VZ.act("vz:see"); if (x === "type") VZ.act("vz:type"); if (["code", "waiting", "answer", "watch", "no"].includes(x)) VZ.open(VZS.done(x === "answer" || x === "watch" ? "yes" : x === "no" ? "no" : "wait"), x === "code" ? "code" : x === "watch" ? "watch" : "answer"); P.cctv = VZ.where(); }
   const go = (p: MkPlace): void => { M.place = p; }, put = (...ids: string[]): void => ids.forEach((i) => mkAct(M, world(), `add:${ID[i]}`));
   if (k === "search") M.query = t("p_rice").split(" ")[0] ?? "";
   if (k === "nothing_found") M.query = "zzzz";
@@ -349,7 +359,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   load("home"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare, lists, alerts, past, regulars, reported } = M; Object.assign(M, c.M, { baskets, compare, lists, alerts, past, regulars, reported, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
+    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare, lists, alerts, past, regulars, reported } = M; Object.assign(M, c.M, { baskets, compare, lists, alerts, past, regulars, reported, told: null }); Object.assign(P, c.P); if (P.cctv) VZ.goTo(P.cctv); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=(receive|pay)$/.test(a) ? "payment" : null),
     leaving: () => ({ screen: P.step && payLeaveAsks(P.step) ? "payment" : null, dirty: false }), ask: (q) => GUARD.ask(q, address()),   // a payment asks before it is left
@@ -362,10 +372,11 @@ function main(): void {
     if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (a.startsWith("vz:")) act(a); else if (f.startsWith("vz:")) VZ.input(f, el.value);
     else if (f === "ck:kind") { P.kind = el.value; draw(); }
     else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();
   });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f.startsWith("vz:")) VZ.input(f, el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

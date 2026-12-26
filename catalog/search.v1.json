@@ -2381,6 +2381,19 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/cctv",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-cctv",
+   "description_key": "seo_desc_shop-username-cctv",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/cctv"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/chat",
    "kind": "site",
    "title_key": "seo_title_shop-username-chat",

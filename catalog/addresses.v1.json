@@ -774,6 +774,7 @@
   "/{username}/betting",
   "/track/shared",
   "/{username}/check",
+  "/{username}/cctv",
   "/{username}/chat",
   "/{username}/map",
   "/{username}/booking"
@@ -1113,6 +1114,7 @@
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
     "shop.lynkomni.com/{username}/check",
+    "shop.lynkomni.com/{username}/cctv",
     "shop.lynkomni.com/{username}/chat",
     "shop.lynkomni.com/{username}/booking"
    ]

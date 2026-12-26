@@ -223,6 +223,13 @@
    "done",
    "refused"
   ],
+  "span_max_s": 14400,
+  "wear_least": 4,
+  "wear_most": 300,
+  "code_length": 16,
+  "link_hours": 168,
+  "after_days": 30,
+  "page_rule": "The sign's QR opens a page of the business that says who films, why and how long video is kept, never which camera sees a place or how many there are. Nobody needs an account. The copy a person gets shows only them; everybody else is blurred, a member of staff picks who stays clear, and it never holds more time or more cameras than was asked. The code is given once and kept only as its fingerprint; the link ends after 7 days; what the person wrote about themself is deleted 30 days after the answer, or at once when they take the request back.",
   "rule": "A person may ask to see video of themselves or to have it removed. The site answers inside the time its country gives, 30 days until that is confirmed. Video under an evidence lock is not removed, and the person is told that and why."
  },
  "faces": {
