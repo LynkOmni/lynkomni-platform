@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0ddf9614e638386d741886dd05b31e156bcda3889aa7e68c21743515c0cf4203",
+ "source_sha256": "502758fd8735063633ad5d95de394870b060897973ef30e85ad8c512c81379d0",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",

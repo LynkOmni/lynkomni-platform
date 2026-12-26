@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0ddf9614e638386d741886dd05b31e156bcda3889aa7e68c21743515c0cf4203",
+ "source_sha256": "502758fd8735063633ad5d95de394870b060897973ef30e85ad8c512c81379d0",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
