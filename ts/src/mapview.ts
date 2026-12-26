@@ -35,7 +35,7 @@ import { LiveTimes, mtDay, mtWay } from "./maptime.js";
 import type { MtDay } from "./maptime.js";
 import { MtfTeacher } from "./maptraffic.js";
 import { LiveDays } from "./mapday.js";
-import { mbFind } from "./mapshops.js";
+import { mbAsked, mbFind } from "./mapshops.js";
 import type { MbFound, MbShop } from "./mapshops.js";
 import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
 import { pfFix, pfRead } from "./picturefile.js";
@@ -277,7 +277,9 @@ export class MapView extends MapFrame<MvHost> {
   private toAnswer(part = "#mpAsk"): void { (document.activeElement as HTMLElement | null)?.blur(); this.el.querySelector(`${part} .mp-said`)?.scrollIntoView({ block: "nearest" }); }
   /** A typed question (catalog/assist.v1.json map_ask): answered from the map on the device, with the places it used named first. */
   private asked(text: string): void {
-    this.answer = null; if (!text.trim()) return; const { r, ends } = this.read(text), c = ends.length > 1 ? ends[1]! : ends[0] ?? this.chosen, a = ends.length > 1 ? ends[0]! : this.from; if (!c || (c.at[0] === a.at[0] && c.at[1] === a.at[1])) { this.answer = { q: "none", text: this.T("mp_ask_none") }; this.panel(); this.toAnswer(); return; }
+    this.answer = null; if (!text.trim()) return; const { r, ends } = this.read(text), sold = ends.length < 2 ? mbAsked(text, this.h.shops?.() ?? this.sampleShops(), ends[0]?.at ?? this.middle(), { at: this.h.now(), offset: (p) => mpOffsetMin(this.land.zones(p, this.h.now())[0]!, this.h.now()) }).slice(0, 3) : [];
+    if (sold.length) { this.answer = { q: "typed", text: sold.map((x) => `${x.shop.name}: ${this.shopLine(x)}`).join("\n") }; this.panel(); this.toAnswer(); this.around(sold.map((x) => x.shop.at)); return; }
+    const c = ends.length > 1 ? ends[1]! : ends[0] ?? this.chosen, a = ends.length > 1 ? ends[0]! : this.from; if (!c || (c.at[0] === a.at[0] && c.at[1] === a.at[1])) { this.answer = { q: "none", text: this.T("mp_ask_none") }; this.panel(); this.toAnswer(); return; }
     const mode = (r.mode ?? "car") as MpMode, w = this.wayTo(a, c, mode), old = ends.map((e) => (e.by ? `${e.name}: ${this.T("mp_once", { name: e.by })}` : "")).filter(Boolean);
     const says = [`${a.name} → ${c.name || mpDecimal(c.at, 4)}`, w ? this.T("mp_ask_by", { mode: this.T(`mp_m_${mode}`), km: this.km(w.m), time: this.long(w.s) }) : this.noWay(a, c), ...(w && r.clock_min !== null ? [this.leaveAt(a, c, w.s, r.clock_min)] : []), this.changes(a, c), ...old].filter(Boolean);
     this.answer = { q: "typed", text: says.join("\n") }; this.panel(); this.toAnswer(); this.around([a.at, c.at]);

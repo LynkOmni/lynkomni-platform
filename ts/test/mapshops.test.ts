@@ -1,7 +1,7 @@
 /** Shops on the map (MAP 21): hours by the place's clock, stars only from enough reviews, nearest and open first. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mbFind, mbOpen, mbStars } from "../src/mapshops.js";
+import { mbAsked, mbFind, mbOpen, mbStars } from "../src/mapshops.js";
 import type { MbShop } from "../src/mapshops.js";
 
 const MON = Date.parse("2027-03-01T00:00:00Z") / 1000, H = 3600, day = (d: number[], open: number, close: number) => d.map((x) => ({ day: x, open: open * 60, close: close * 60 })), week = [0, 1, 2, 3, 4, 5, 6];
@@ -17,4 +17,9 @@ test("stars only from five reviews; the nearest open ones first; a misspelling a
   const s = (id: string, name: string, lon: number, offers: string[], hours: MbShop["hours"], x: Partial<MbShop> = {}): MbShop => ({ id, name, at: [0, lon], offers, hours, ...x }), all = day(week, 0, 24), shops = [s("a", "Café Kilimo", 1_000, ["coffee", "bread"], day([2], 8, 9)), s("b", "Mama Bakery", 20_000, ["bread"], all, { reviews: 10, stars_sum: 45 }), s("c", "Tyre House", 5_000, ["tyres", "repair"], null), s("d", "Gone", 100, ["bread"], all, { ended: true }), s("e", "Far", 900_000, ["bread"], all)];
   const ids = (text?: string, open?: boolean): string[] => mbFind(shops, [0, 0], { ...(text ? { text } : {}), ...(open ? { open } : {}), at: MON + H, offset: () => 0 }).map((x) => x.shop.id);
   assert.deepEqual([ids(), ids("bread"), ids("bakry"), ids("cafe"), ids("tyre repair"), ids("bread", true), ids("shoes")], [["b", "c", "a"], ["b", "a"], ["b"], ["a"], ["c"], ["b"], []]); assert.equal(mbFind(shops, [0, 0], { text: "mama", at: MON, offset: () => 0 })[0]!.stars, 45);
+});
+test("a question names what is wanted: only the shops that offer it answer, also in a script without spaces", () => {
+  const all = day(week, 0, 24), s = (id: string, name: string, lon: number, offers: string[]): MbShop => ({ id, name, at: [0, lon], offers, hours: all }), shops = [s("a", "Mama Bakery", 20_000, ["bread"]), s("b", "Tyre House", 5_000, ["tyres", "wheel repair"]), s("c", "Lin", 9_000, ["面包"])];
+  const ids = (q: string): string[] => mbAsked(q, shops, [0, 0], { at: MON, offset: () => 0 }).map((x) => x.shop.id);
+  assert.deepEqual([ids("Where can I buy bread?"), ids("who sells a tyre"), ids("wheel"), ids("附近哪里有面包"), ids("how far is Karen"), ids("")], [["a"], ["b"], [], ["c"], [], []]);
 });

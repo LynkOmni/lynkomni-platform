@@ -37,3 +37,10 @@ export function mbFind(shops: readonly MbShop[], near: LocPlace, o: { text?: str
   const rank = (x: MbFound): number => (x.now.open ? 0 : x.now.open === null ? 1 : 2);
   return out.sort((a, b) => rank(a) - rank(b) || a.m - b.m || (a.shop.id < b.shop.id ? -1 : 1)).slice(0, MB.most);
 }
+
+/** "Where can I get bread near Karen?": the businesses whose name or one of whose offers is in the question, found the same way and in the same order. */
+export function mbAsked(question: string, shops: readonly MbShop[], near: LocPlace, o: { at: number; offset: (p: LocPlace) => number }): MbFound[] {
+  const q = mpFold(question), said = q.split(" ").filter((w) => w.length > 2);
+  const has = (x: string): boolean => { const f = mpFold(x); return f.length > 1 && (/[a-z0-9]/.test(f) ? f.split(" ").every((w) => said.some((a) => a === w || (w.length > 3 && a.length > 3 && (mbLike(w, [a]) || mbLike(a, [w]))))) : q.includes(f)); };
+  return mbFind(shops.filter((s) => has(s.name) || s.offers.some(has)), near, o);
+}

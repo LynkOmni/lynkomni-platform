@@ -645,6 +645,11 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.click('[data-act="map:shops"]')
             pg.wait_for_timeout(300)
             self.assertIn("Nothing found near here.", pg.inner_text("#mpShops"))
+            pg.evaluate("document.querySelector('#mpAsk').open=true")
+            pg.fill("#mp-ask", "Where can I buy bread now?")
+            pg.click('[data-act="map:asked"]')
+            pg.wait_for_timeout(400)
+            self.assertEqual(pg.locator("#mpAsk .mp-said p").count(), 2, "LynkAssist names the two that sell bread, with their hours")
             b.close()
         self.assertEqual(errs, [])
 
