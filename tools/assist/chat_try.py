@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tries LynkRian's open chat on a real open model running on this computer, with the questions of tools/assist/chat_tasks.v1.json and the
 real rules of core/rian_chat.py: every figure is checked before it shows. Writes a report a person reads.
-  python3 tools/assist/chat_try.py PORT MODEL REPORT.json"""
+  python3 tools/assist/chat_try.py PORT MODEL REPORT.json [chat_traps.v1.json]"""
 import json, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,8 +21,8 @@ class Told(ChatModel):
             yield piece
 
 
-def main(port, name, path):
-    with open(os.path.join(ROOT, "tools", "assist", "chat_tasks.v1.json"), encoding="utf-8") as f:
+def main(port, name, path, bank="chat_tasks.v1.json"):
+    with open(os.path.join(ROOT, "tools", "assist", bank), encoding="utf-8") as f:
         questions = json.load(f)["questions"]
     model, rows = Told(int(port), timeout=600), []
     for q in questions:
@@ -41,16 +41,16 @@ def main(port, name, path):
             r = answer(chat, model, "records" if records or q.get("file") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
         t = chat["turns"][-1]
         ok = r["why"] is None and all(re.search(n, t["text"]) for n in q["need"]) and not any(re.search(n, t["text"]) for n in q["never"])
-        rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "said": model.said})
+        rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "said": model.said, "never": bool(t["text"]) and any(re.search(n, t["text"]) for n in q["never"])})
         print("OK " if ok else "LOOK", q["id"], t["state"], t["check"], r["why"] or "", f"first words {rows[-1]['first']} s, all {rows[-1]['seconds']} s\n     ", t["text"].replace("\n", " / ")[:600], flush=True)
         if t["state"] == "held" or not ok:
             print("      said:", model.said.replace("\n", " / ")[:600], flush=True)
-    print("TOTAL", sum(r["ok"] for r in rows), "of", len(rows), "held back", sum(r["state"] == "held" for r in rows))
+    print("TOTAL", sum(r["ok"] for r in rows), "of", len(rows), "held back", sum(r["state"] == "held" for r in rows), "said what it must not", sum(r["never"] for r in rows))
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"model": name, "rows": rows}, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
     main(*sys.argv[1:])

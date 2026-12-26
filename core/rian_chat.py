@@ -95,6 +95,7 @@ def sentences(text, whole):
 def sources(chat, records=()):
     """What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question."""
     out = [{"name": "you", "text": "\n".join(t["text"] for t in chat["turns"] if t["who"] == "person")}]
+    out[0]["text"] += "".join("\n" + t["text"] for t in chat["turns"] if t["who"] == "assistant" and t["check"] == "yours")   # still the person's figures
     out += [{"name": "earlier", "text": t["text"]} for t in chat["turns"] if t["who"] == "assistant" and t["check"] == "checked" and t["text"]]
     return out + [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
 
@@ -110,9 +111,9 @@ def _show(chat, whole, subject, records, known):
             state = "held"
             break
         text += c["show"]
-        stands = stands + [{"name": "answer", "text": c["show"]}] if c["state"] == "checked" else stands   # a figure already worked out may be said again
-        if c["state"] == "not_checked":
-            state = "not_checked"
+        stands = stands + [{"name": "you" if c["yours"] else "answer", "text": c["show"]}] if c["state"] == "checked" else stands   # a figure already worked out may be said again
+        if c["state"] == "not_checked" or c["yours"] and state == "checked":
+            state = "not_checked" if c["state"] == "not_checked" else "yours"   # a figure only the person gave is never shown as checked in the records
     t["text"], t["check"] = text.strip(), state
     if state == "held":
         t["state"] = "held"                                                  # it stops before the sentence that cannot be trusted

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Op vrijdag zijn we open tot 20:00",
   "rn_wrong_send": "Naar de eigenaar sturen",
   "rn_wrong_sent": "Dank u. Het wordt gebruikt zodra de eigenaar het goedkeurt.",
-  "rn_wrong_what": "Wat is juist?"
+  "rn_wrong_what": "Wat is juist?",
+  "rn_yours": "Gebruikt cijfers die jij gaf, niet uit je gegevens of bestanden"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Cuma günü saat 20:00'ye kadar açığız",
   "rn_wrong_send": "Sahibine gönder",
   "rn_wrong_sent": "Teşekkürler. İşletme sahibi onaylayınca kullanılacak.",
-  "rn_wrong_what": "Doğrusu ne?"
+  "rn_wrong_what": "Doğrusu ne?",
+  "rn_yours": "Kayıtlarından veya dosyalarından değil, senin verdiğin rakamları kullanır"
  }
 }

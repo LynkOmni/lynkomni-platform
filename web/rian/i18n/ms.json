@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Tambah fail",
   "rn_agreed": "{n} percubaan berasingan bersetuju, satu daripadanya percubaan teliti.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Kami buka hingga 20:00 pada hari Jumaat",
   "rn_wrong_send": "Hantar kepada pemilik",
   "rn_wrong_sent": "Terima kasih. Ia digunakan selepas pemilik meluluskannya.",
-  "rn_wrong_what": "Apakah yang betul?"
+  "rn_wrong_what": "Apakah yang betul?",
+  "rn_yours": "Menggunakan angka yang anda beri, bukan daripada rekod atau fail anda"
  }
 }

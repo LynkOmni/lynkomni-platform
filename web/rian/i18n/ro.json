@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Adaugă un fișier",
   "rn_agreed": "{n} încercări separate au dat același rezultat, una dintre ele atentă.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Vinerea avem deschis până la 20:00",
   "rn_wrong_send": "Trimiteți proprietarului",
   "rn_wrong_sent": "Mulțumim. Va fi folosit după ce proprietarul îl aprobă.",
-  "rn_wrong_what": "Ce este corect?"
+  "rn_wrong_what": "Ce este corect?",
+  "rn_yours": "Folosește cifre date de tine, nu din datele sau fișierele tale"
  }
 }

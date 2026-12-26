@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Legg til en fil",
   "rn_agreed": "{n} separate forsøk ga samme svar, ett av dem grundig.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Vi har åpent til 20:00 på fredag",
   "rn_wrong_send": "Send til eieren",
   "rn_wrong_sent": "Takk. Det tas i bruk når eieren har godkjent det.",
-  "rn_wrong_what": "Hva er riktig?"
+  "rn_wrong_what": "Hva er riktig?",
+  "rn_yours": "Bruker tall du oppga, ikke fra dataene eller filene dine"
  }
 }

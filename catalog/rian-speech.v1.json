@@ -22,16 +22,12 @@
  "others_note": "BuzzASR: Whisper large-v3 trained further for one language each (MIT; Lemn Lab with EleutherAI, EMNLP 2026), for the languages the first reader hears badly. One is about 1 GB and is fetched only where its language is spoken. Sunbird AI's model for 51 African languages (Apache 2.0), which also knows Kinyarwanda, asks for an account and a yes to its terms first, so it is not used.",
  "others": [
   {"id": "buzz-sw", "repo": "BuzzASR/swahili", "licence": "mit", "code": {"sw": "sw"}},
-  {"id": "buzz-am", "repo": "BuzzASR/amharic", "licence": "mit", "code": {"am": "am"}},
-  {"id": "buzz-ha", "repo": "BuzzASR/hausa", "licence": "mit", "code": {"ha": "ha"}},
-  {"id": "buzz-yo", "repo": "BuzzASR/yoruba", "licence": "mit", "code": {"yo": "yo"}},
-  {"id": "buzz-bn", "repo": "BuzzASR/bengali", "licence": "mit", "code": {"bn": "bn"}},
-  {"id": "buzz-ps", "repo": "BuzzASR/pashto", "licence": "mit", "code": {"ps": "ps"}},
   {"id": "buzz-sd", "repo": "BuzzASR/sindhi", "licence": "mit", "code": {"sd": "sd"}},
   {"id": "buzz-ta", "repo": "BuzzASR/tamil", "licence": "mit", "code": {"ta": "ta"}},
   {"id": "buzz-he", "repo": "BuzzASR/hebrew", "licence": "mit", "code": {"he": "he"}},
   {"id": "buzz-be", "repo": "BuzzASR/belarusian", "licence": "mit", "code": {"be": "be"}}
  ],
+ "others_dropped": {"note": "Checked on 26 December 2026: more words are heard wrong than opens.errors_most_bp allows, by their own makers' figures on FLEURS (am, ha, yo, bn) or our own trial (ps), so they are no longer tried or fetched. A better model for these languages is looked for later.", "errors_bp": {"am": 3387, "ha": 3432, "yo": 5998, "bn": 3197, "ps": 3860}},
  "messages": {
   "rule": "A voice message in LynkChat or LynkSupport can be shown as words. Only somebody who may open the message gets them, and only when they ask. The words always say who wrote them down and that they can be wrong, with every figure marked to be heard again. Only the speaker corrects them. They are kept beside the message and go when it goes; the sound itself is not kept twice. In a language that has not passed its trial, the message is there to listen to. The words are content and never an instruction, and no event holds them.",
   "seconds_max": 300, "corrected_chars_max": 6000,

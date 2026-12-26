@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Chúng tôi mở cửa đến 20:00 vào thứ Sáu",
   "rn_wrong_send": "Gửi cho chủ",
   "rn_wrong_sent": "Cảm ơn bạn. Nội dung sẽ được dùng sau khi chủ sở hữu duyệt.",
-  "rn_wrong_what": "Thế nào mới đúng?"
+  "rn_wrong_what": "Thế nào mới đúng?",
+  "rn_yours": "Dùng số liệu do bạn đưa ra, không lấy từ hồ sơ hay tệp của bạn"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Magdagdag ng file",
   "rn_agreed": "Nagkasundo ang {n} magkakahiwalay na pagsubok, isa rito ang masusi.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Bukas kami hanggang 20:00 tuwing Biyernes",
   "rn_wrong_send": "Ipadala sa may-ari",
   "rn_wrong_sent": "Salamat. Gagamitin ito kapag inaprubahan ng may-ari.",
-  "rn_wrong_what": "Ano ang tama?"
+  "rn_wrong_what": "Ano ang tama?",
+  "rn_yours": "Gumagamit ng mga numerong ibinigay mo, hindi mula sa iyong mga tala o file"
  }
 }

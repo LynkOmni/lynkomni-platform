@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "ፋይል ጨምር",
   "rn_agreed": "{n} የተለያዩ ሙከራዎች ተስማምተዋል፣ ከእነሱ አንዱ በጥንቃቄ የተደረገ ነው።",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "ዓርብ እስከ 20:00 ክፍት ነን",
   "rn_wrong_send": "ለባለቤቱ ላክ",
   "rn_wrong_sent": "እናመሰግናለን። ባለቤቱ ሲያጸድቀው ጥቅም ላይ ይውላል።",
-  "rn_wrong_what": "ትክክሉ ምንድን ነው?"
+  "rn_wrong_what": "ትክክሉ ምንድን ነው?",
+  "rn_yours": "እርስዎ የሰጧቸውን ቁጥሮች ይጠቀማል፣ ከመዝገቦችዎ ወይም ከፋይሎችዎ አይደለም"
  }
 }

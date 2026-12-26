@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "新增檔案",
   "rn_agreed": "{n} 次獨立計算結果一致，其中一次為仔細計算。",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "我們星期五營業到 20:00",
   "rn_wrong_send": "傳送給擁有者",
   "rn_wrong_sent": "謝謝。擁有者核准後就會使用。",
-  "rn_wrong_what": "正確的是什麼？"
+  "rn_wrong_what": "正確的是什麼？",
+  "rn_yours": "使用了你提供的數字，並非來自你的記錄或檔案"
  }
 }

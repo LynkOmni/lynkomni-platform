@@ -61,12 +61,12 @@ class RianEars(unittest.TestCase):
 
     def test_a_model_with_its_own_word_list_is_a_folder_of_named_files_only(self):
         def also(lang):
-            return ("buzz-am", "am") if lang == "am" else rian_speech.reader(lang)
-        with mock.patch.dict(rian_speech.SPEECH, {"open": [*rian_speech.SPEECH["open"], "am"]}), mock.patch.object(E, "reader", also):
-            self.add(self.archive(["model.bin", "../../evil"]), "buzz-am"); e = self.ears(); self.assertEqual("failed_here", e.fetch("owner", "buzz-am", [self.parts.get])["why"]); self.assertEqual([], self.tried); self.assertEqual({}, e.files())
-            self.add(self.archive(["model.bin", "config.json"]), "buzz-am", 2); self.assertTrue(e.fetch("owner", "buzz-am", [self.parts.get])["ok"]); at = e.files()["buzz-am"]
-            self.assertEqual(["config.json", "model.bin"], sorted(os.listdir(at))); self.assertEqual([("buzz-am", at)], self.tried); self.assertEqual([["am"]], [r["languages"] for r in e.rows()])
-            self.add(self.archive(["model.bin"]), "buzz-am", 3); self.assertTrue(e.fetch("owner", "buzz-am", [self.parts.get])["ok"]); self.assertFalse(os.path.exists(at)); self.assertEqual(["model.bin"], os.listdir(e.files()["buzz-am"]))
+            return ("buzz-ta", "ta") if lang == "ta" else rian_speech.reader(lang)
+        with mock.patch.dict(rian_speech.SPEECH, {"open": [*rian_speech.SPEECH["open"], "ta"]}), mock.patch.object(E, "reader", also):
+            self.add(self.archive(["model.bin", "../../evil"]), "buzz-ta"); e = self.ears(); self.assertEqual("failed_here", e.fetch("owner", "buzz-ta", [self.parts.get])["why"]); self.assertEqual([], self.tried); self.assertEqual({}, e.files())
+            self.add(self.archive(["model.bin", "config.json"]), "buzz-ta", 2); self.assertTrue(e.fetch("owner", "buzz-ta", [self.parts.get])["ok"]); at = e.files()["buzz-ta"]
+            self.assertEqual(["config.json", "model.bin"], sorted(os.listdir(at))); self.assertEqual([("buzz-ta", at)], self.tried); self.assertEqual([["ta"]], [r["languages"] for r in e.rows()])
+            self.add(self.archive(["model.bin"]), "buzz-ta", 3); self.assertTrue(e.fetch("owner", "buzz-ta", [self.parts.get])["ok"]); self.assertFalse(os.path.exists(at)); self.assertEqual(["model.bin"], os.listdir(e.files()["buzz-ta"]))
 
 
 if __name__ == "__main__":

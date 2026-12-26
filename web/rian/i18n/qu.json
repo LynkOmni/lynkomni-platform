@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Qillqasqata yapay",
   "rn_agreed": "{n} sapaq yupaykuna kaqllata lluqsirqan, hukninqa allin qhawarisqa.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Viernes p'unchawqa 20:00 kama kichasqa kayku",
   "rn_wrong_send": "Duyñuman apachiy",
   "rn_wrong_sent": "Sulpayki. Dueño arí niptin llamk'achisqa kanqa.",
-  "rn_wrong_what": "¿Imataq allin kaqqa?"
+  "rn_wrong_what": "¿Imataq allin kaqqa?",
+  "rn_yours": "Qam qusqayki yupaykunawan llamk'an, manam qillqasqaykikunamantachu nitaq willañiqiykikunamantachu"
  }
 }

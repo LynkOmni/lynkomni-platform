@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "파일 추가",
   "rn_agreed": "독립된 계산 {n}회가 일치했으며, 그중 하나는 꼼꼼한 계산입니다.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "금요일에는 20:00까지 영업합니다",
   "rn_wrong_send": "소유자에게 보내기",
   "rn_wrong_sent": "감사합니다. 소유자가 승인하면 사용됩니다.",
-  "rn_wrong_what": "무엇이 맞나요?"
+  "rn_wrong_what": "무엇이 맞나요?",
+  "rn_yours": "기록이나 파일이 아니라 직접 알려 주신 숫자를 사용했습니다"
  }
 }

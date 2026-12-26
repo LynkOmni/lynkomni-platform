@@ -58,11 +58,11 @@ export function rhSentences(text: string, whole: boolean): [string[], string] {
 }
 /** What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question. */
 export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSource[] {
-  return [{ name: "you", text: chat.turns.filter((t) => t.who === "person").map((t) => t.text).join("\n") }, ...chat.turns.filter((t) => t.who === "assistant" && t.check === "checked" && t.text).map((t) => ({ name: "earlier", text: t.text })), ...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
+  return [{ name: "you", text: [...chat.turns.filter((t) => t.who === "person"), ...chat.turns.filter((t) => t.who === "assistant" && t.check === "yours")].map((t) => t.text).join("\n") }, ...chat.turns.filter((t) => t.who === "assistant" && t.check === "checked" && t.text).map((t) => ({ name: "earlier", text: t.text })), ...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
 }
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
   const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked";
-  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!)) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; else stands.push({ name: "answer", text: c.show! }); }
+  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!)) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
   t.text = text.trim(); t.check = state; if (state === "held") t.state = "held";
 }
 /** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */

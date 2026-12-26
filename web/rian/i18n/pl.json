@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Dodaj plik",
   "rn_agreed": "Liczba zgodnych osobnych prób: {n}, w tym jedna dokładna.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "W piątek mamy otwarte do 20:00",
   "rn_wrong_send": "Wyślij do właściciela",
   "rn_wrong_sent": "Dziękujemy. Będzie używane, gdy właściciel to zatwierdzi.",
-  "rn_wrong_what": "Jak jest poprawnie?"
+  "rn_wrong_what": "Jak jest poprawnie?",
+  "rn_yours": "Zawiera liczby podane przez Ciebie, a nie z Twoich danych lub plików"
  }
 }

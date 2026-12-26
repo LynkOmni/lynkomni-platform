@@ -88,10 +88,10 @@ class RianSpeech(unittest.TestCase):
             def transcribe(self, sound, language, **k): seen.append((len(sound), language)); return iter([types.SimpleNamespace(text=" ኪራይ 500 "), types.SimpleNamespace(text="ብር")]), None
         d = tempfile.mkdtemp()
         with mock.patch.dict(sys.modules, {"faster_whisper": types.SimpleNamespace(WhisperModel=Fake), "numpy": types.SimpleNamespace(float32="f", asarray=lambda x, dtype: Div(x))}):
-            for _ in range(2): r = H.hear(LOUD, "am", {"buzz-am": d}, trial=True)
-        self.assertEqual(("ኪራይ 500 ብር", [(d, True), (16000, "am"), (16000, "am")]), (r["text"], seen))   # loaded once, from this computer only
-        self.assertEqual("nothing", H.hear([0] * 16000, "am", {"buzz-am": d}, trial=True)["why"])
-        with mock.patch.dict(sys.modules, {"faster_whisper": None}): self.assertEqual("no_reader", H.hear(LOUD, "am", {"buzz-am": d}, trial=True)["why"])
+            for _ in range(2): r = H.hear(LOUD, "ta", {"buzz-ta": d}, trial=True)
+        self.assertEqual(("ኪራይ 500 ብር", [(d, True), (16000, "ta"), (16000, "ta")]), (r["text"], seen))   # loaded once, from this computer only
+        self.assertEqual("nothing", H.hear([0] * 16000, "ta", {"buzz-ta": d}, trial=True)["why"])
+        with mock.patch.dict(sys.modules, {"faster_whisper": None}): self.assertEqual("no_reader", H.hear(LOUD, "ta", {"buzz-ta": d}, trial=True)["why"])
 
     def test_the_sound_is_gone_afterwards(self):
         log = os.path.join(tempfile.mkdtemp(), "at")

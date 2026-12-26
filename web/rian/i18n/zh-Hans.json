@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "添加文件",
   "rn_agreed": "{n} 次独立计算结果一致，其中一次为仔细计算。",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "我们星期五营业到 20:00",
   "rn_wrong_send": "发送给所有者",
   "rn_wrong_sent": "谢谢。所有者批准后就会使用。",
-  "rn_wrong_what": "正确的是什么？"
+  "rn_wrong_what": "正确的是什么？",
+  "rn_yours": "使用了你提供的数字，并非来自你的记录或文件"
  }
 }

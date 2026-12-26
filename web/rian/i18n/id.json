@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Tambah berkas",
   "rn_agreed": "{n} percobaan terpisah sepakat, salah satunya percobaan teliti.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Kami buka sampai pukul 20:00 pada hari Jumat",
   "rn_wrong_send": "Kirim ke pemilik",
   "rn_wrong_sent": "Terima kasih. Ini dipakai setelah pemilik menyetujuinya.",
-  "rn_wrong_what": "Apa yang benar?"
+  "rn_wrong_what": "Apa yang benar?",
+  "rn_yours": "Memakai angka dari Anda, bukan dari catatan atau berkas Anda"
  }
 }

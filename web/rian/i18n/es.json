@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Abrimos hasta las 20:00 el viernes",
   "rn_wrong_send": "Enviar al propietario",
   "rn_wrong_sent": "Gracias. Se usará cuando el propietario lo apruebe.",
-  "rn_wrong_what": "¿Qué es lo correcto?"
+  "rn_wrong_what": "¿Qué es lo correcto?",
+  "rn_yours": "Usa cifras que diste tú, no de tus registros ni archivos"
  }
 }

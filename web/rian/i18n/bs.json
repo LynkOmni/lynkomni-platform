@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljit.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Petkom radimo do 20:00",
   "rn_wrong_send": "Pošalji vlasniku",
   "rn_wrong_sent": "Hvala. Koristit će se kada vlasnik odobri.",
-  "rn_wrong_what": "Šta je tačno?"
+  "rn_wrong_what": "Šta je tačno?",
+  "rn_yours": "Koristi brojke koje si ti naveo, a ne iz tvojih zapisa ili datoteka"
  }
 }

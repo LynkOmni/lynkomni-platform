@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Lägg till en fil",
   "rn_agreed": "{n} separata försök gav samma svar, varav ett noggrant.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Vi har öppet till 20:00 på fredag",
   "rn_wrong_send": "Skicka till ägaren",
   "rn_wrong_sent": "Tack. Det används när ägaren har godkänt det.",
-  "rn_wrong_what": "Vad är rätt?"
+  "rn_wrong_what": "Vad är rätt?",
+  "rn_yours": "Använder siffror som du gav, inte från dina uppgifter eller filer"
  }
 }

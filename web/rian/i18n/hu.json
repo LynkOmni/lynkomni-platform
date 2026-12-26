@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Fájl hozzáadása",
   "rn_agreed": "{n} külön próbálkozás egyezett, az egyik alapos volt.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Pénteken 20:00-ig vagyunk nyitva",
   "rn_wrong_send": "Küldés a tulajdonosnak",
   "rn_wrong_sent": "Köszönjük. A tulajdonos jóváhagyása után lép használatba.",
-  "rn_wrong_what": "Mi a helyes?"
+  "rn_wrong_what": "Mi a helyes?",
+  "rn_yours": "Általad megadott számokat használ, nem az adataidból vagy fájljaidból"
  }
 }

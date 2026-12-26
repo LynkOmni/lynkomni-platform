@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Matou te tatala seʻia oʻo i le 20:00 i le Aso Faraile",
   "rn_wrong_send": "Auina atu i le pule",
   "rn_wrong_sent": "Faafetai. O le a faaaogā pe a faamaonia e lē ona le pisinisi.",
-  "rn_wrong_what": "O le ā le mea saʻo?"
+  "rn_wrong_what": "O le ā le mea saʻo?",
+  "rn_yours": "O loʻo faʻaaogā numera na e tuʻuina mai, ae lē mai i au faʻamaumauga poʻo faila"
  }
 }

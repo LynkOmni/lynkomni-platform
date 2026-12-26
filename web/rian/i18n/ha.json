@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Ƙara fayil",
   "rn_agreed": "Gwaji {n} da aka yi a ware sun yarda, ɗaya daga cikinsu na tsanaki.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "Muna buɗe har 20:00 ranar Juma'a",
   "rn_wrong_send": "Aika wa mai shi",
   "rn_wrong_sent": "Na gode. Za a yi amfani da ita bayan mai shi ya amince.",
-  "rn_wrong_what": "Mene ne daidai?"
+  "rn_wrong_what": "Mene ne daidai?",
+  "rn_yours": "Yana amfani da lambobin da ka bayar, ba daga bayananka ko fayilolinka ba"
  }
 }

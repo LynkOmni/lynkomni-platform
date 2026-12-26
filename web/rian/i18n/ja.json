@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "ファイルを追加",
   "rn_agreed": "{n} 回の独立した計算が一致しました。うち 1 回は念入りな計算です。",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "金曜日は 20:00 まで営業しています",
   "rn_wrong_send": "オーナーに送る",
   "rn_wrong_sent": "ありがとうございます。オーナーの承認後に使われます。",
-  "rn_wrong_what": "正しい内容は何ですか？"
+  "rn_wrong_what": "正しい内容は何ですか？",
+  "rn_yours": "記録やファイルではなく、あなたが伝えた数字を使っています"
  }
 }

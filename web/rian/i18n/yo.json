@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Fi fáìlì kún un",
   "rn_agreed": "Ìgbìyànjú ọ̀tọ̀ọ̀tọ̀ {n} gbà, ọ̀kan nínú wọn jẹ́ ti ìṣọ́ra.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "A wà ní ṣíṣí títí di 20:00 ní ọjọ́ Ẹtì",
   "rn_wrong_send": "Fi ránṣẹ́ sí olówó",
   "rn_wrong_sent": "O ṣeun. A óò lò ó lẹ́yìn tí ẹni tó ni ín bá fọwọ́ sí i.",
-  "rn_wrong_what": "Kí ló tọ́?"
+  "rn_wrong_what": "Kí ló tọ́?",
+  "rn_yours": "Ó ń lo àwọn nọ́ńbà tí o fúnni, kì í ṣe láti inú àkọsílẹ̀ tàbí fáìlì rẹ"
  }
 }

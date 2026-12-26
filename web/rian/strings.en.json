@@ -327,5 +327,6 @@
  "rn_wrong_hint": "We are open until 20:00 on Friday",
  "rn_wrong_send": "Send to the owner",
  "rn_wrong_sent": "Thank you. It is used once the owner approves it.",
- "rn_wrong_what": "What is right?"
+ "rn_wrong_what": "What is right?",
+ "rn_yours": "Uses figures you gave, not from your records or files"
 }

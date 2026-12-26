@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "77ce57f56603ea3a92afdfd3fd02318271b87334e5919781b43ce1bc386f8a85",
+ "source_sha256": "ce6526f38e9fd357e6c6d8403212b8bac61b0b44661e71bbe9f825fef6d489ff",
  "texts": {
   "rn_add_file": "Add a file",
   "rn_agreed": "{n} separate tries agreed, one of them a careful one.",
@@ -334,6 +334,7 @@
   "rn_wrong_hint": "We are open until 20:00 on Friday",
   "rn_wrong_send": "Send to the owner",
   "rn_wrong_sent": "Thank you. It is used once the owner approves it.",
-  "rn_wrong_what": "What is right?"
+  "rn_wrong_what": "What is right?",
+  "rn_yours": "Uses figures you gave, not from your records or files"
  }
 }

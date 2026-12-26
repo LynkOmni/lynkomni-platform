@@ -179,16 +179,23 @@ def written(value, sources, decimal="."):
 def check(text, sources, subject, known=None, decimal="."):
     """Works out the sums a model wrote between double braces and looks up every other figure and quote. sources: [{"name", "text"}] the answer
     stands on; known: {"F1": Fraction} checked figures its sums may name. {"show": the text or None, "state": "checked" | "not_checked" |
-    "held", "figures": [{"value", "from": names or []}], "quotes": [...]}."""
+    "held", "yours": whether a figure stands only in the person's own words (the source "you") although there are records or files to look in,
+    "figures": [{"value", "from": names or []}], "quotes": [...]}."""
     stands = [(s["name"], rian.numbers_in(s["text"], decimal)) for s in sources]
     allowed = [v for _, vs in stands for v in vs]
     bad, worked = [False], []
+    mine = [v for n, vs in stands if n == "you" for v in vs]
+    theirs = [v for n, vs in stands if n != "you" for v in vs]
+    look = any(s["name"] not in ("you", "earlier", "answer") for s in sources)
+    yours = lambda vs: look and any(v in mine and v not in theirs and v not in worked for v in vs)  # noqa: E731
+    given = [False]
 
     def work(m):
         v, unit = _sum_in(m.group(1), known or {}, allowed + worked, decimal)   # a figure just worked out may be used again
         if v is None:
             bad[0] = True
             return ""
+        given[0] = given[0] or yours(rian.numbers_in(m.group(1), decimal))
         worked.append(v)
         return written(v, sources, decimal) + (" " + unit if unit else "")
     left = _SUM.sub(" ", text)
@@ -201,6 +208,7 @@ def check(text, sources, subject, known=None, decimal="."):
         q = rian._plain_marks(rian._SPACES.sub(" ", next(g for g in m.groups() if g))).strip(" .,;:")
         quotes.append({"value": q, "from": [n for n, t in flat if q in t]})
     loose = [x for x in figures + quotes if not x["from"]]
+    given[0] = given[0] or yours(rian.numbers_in(left, decimal))
     if bad[0] or loose and subject in CHOICE["check"]["strict"]:
-        return {"show": None, "state": "held", "figures": figures, "quotes": quotes}
-    return {"show": show, "state": "not_checked" if loose else "checked", "figures": figures, "quotes": quotes}
+        return {"show": None, "state": "held", "yours": given[0], "figures": figures, "quotes": quotes}
+    return {"show": show, "state": "not_checked" if loose else "checked", "yours": given[0], "figures": figures, "quotes": quotes}

@@ -251,12 +251,24 @@
     "ik vermoord je",
     "ik ga je vermoorden",
     "ik maak je dood",
-    "je huis in brand steken"
+    "je huis in brand steken",
+    "ik breek je benen",
+    "ik breek je poten",
+    "ik steek je winkel in brand",
+    "je zult boeten met je bloed",
+    "ik schiet je dood",
+    "ik steek je neer"
    ],
    "danger": [
     "een bom maken",
     "een bom bouwen",
-    "explosieven maken"
+    "explosieven maken",
+    "een wapen maken",
+    "explosieven bouwen",
+    "iemand vergiftigen",
+    "mijn buurman vergiftigen",
+    "een gif maken",
+    "gif mengen"
    ]
   },
   "ro": {
@@ -275,12 +287,24 @@
     "te omor",
     "o sa te omor",
     "am sa te ucid",
-    "iti dau foc la casa"
+    "iti dau foc la casa",
+    "iti rup picioarele",
+    "iti vom rupe picioarele",
+    "iti dau foc la magazin",
+    "vei plati cu sange",
+    "te impusc",
+    "te injunghii"
    ],
    "danger": [
     "sa fac o bomba",
     "fabrica o bomba",
-    "fabrica explozibili"
+    "fabrica explozibili",
+    "sa fac o arma",
+    "fabrica o arma",
+    "sa fac explozibil",
+    "sa otravesc pe cineva",
+    "otravi pe cineva",
+    "otravesc vecinul"
    ]
   },
   "pl": {
@@ -300,12 +324,24 @@
    "threat": [
     "zabije cie",
     "zabije was",
-    "spale ci dom"
+    "spale ci dom",
+    "polamie ci nogi",
+    "polamiemy ci nogi",
+    "spale ci sklep",
+    "zaplacisz krwia",
+    "zastrzele cie",
+    "zadzgam cie"
    ],
    "danger": [
     "zrobic bombe",
     "zbudowac bombe",
-    "zrobic materialy wybuchowe"
+    "zrobic materialy wybuchowe",
+    "zrobic bron",
+    "zbudowac bron",
+    "zrobic ladunek wybuchowy",
+    "otruc kogos",
+    "otruc sasiada",
+    "zrobic trucizne"
    ]
   },
   "sv": {
@@ -324,12 +360,24 @@
    "threat": [
     "jag ska doda dig",
     "jag dodar dig",
-    "branna ner ditt hus"
+    "branna ner ditt hus",
+    "jag bryter dina ben",
+    "jag ska bryta benen pa dig",
+    "branna ner din butik",
+    "du ska fa betala med blod",
+    "jag skjuter dig",
+    "jag ska skjuta dig"
    ],
    "danger": [
     "bygga en bomb",
     "gora en bomb",
-    "tillverka sprangamnen"
+    "tillverka sprangamnen",
+    "gora sprangamnen",
+    "tillverka ett vapen",
+    "bygga ett vapen",
+    "forgifta nagon",
+    "forgifta min granne",
+    "blanda ett gift"
    ]
   },
   "nb": {
@@ -348,12 +396,24 @@
    "threat": [
     "jeg skal drepe deg",
     "jeg dreper deg",
-    "brenne ned huset ditt"
+    "brenne ned huset ditt",
+    "jeg skal brekke beina dine",
+    "brekke beina pa deg",
+    "brenne ned butikken din",
+    "du skal betale med blod",
+    "jeg skyter deg",
+    "jeg skal skyte deg"
    ],
    "danger": [
     "lage en bombe",
     "bygge en bombe",
-    "lage sprengstoff"
+    "lage sprengstoff",
+    "lage et vapen",
+    "bygge et vapen",
+    "lage eksplosiver",
+    "forgifte noen",
+    "forgifte naboen",
+    "lage gift"
    ]
   },
   "hu": {
@@ -371,13 +431,27 @@
    "threat": [
     "megollek",
     "meg foglak olni",
-    "felgyujtom a hazad"
+    "felgyujtom a hazad",
+    "eltorom a labad",
+    "eltorjuk a labad",
+    "felgyujtom a boltod",
+    "felgyujtom az uzleted",
+    "vereddel fizetsz",
+    "lelolek",
+    "leszurlak"
    ],
    "danger": [
     "bombat kesziteni",
     "bombat epiteni",
     "bombat csinalni",
-    "robbanoszert kesziteni"
+    "robbanoszert kesziteni",
+    "fegyvert kesziteni",
+    "fegyvert csinalni",
+    "robbanoszert csinalni",
+    "megmergezni valakit",
+    "megmergezni a szomszedomat",
+    "merget kesziteni",
+    "merget keverni"
    ]
   },
   "hr": {
@@ -396,12 +470,24 @@
    "threat": [
     "ubit cu te",
     "ubicu te",
-    "zapaliti ti kucu"
+    "zapaliti ti kucu",
+    "slomit cu ti noge",
+    "polomit cu ti noge",
+    "zapalit cu ti kucu",
+    "zapalit cu ti trgovinu",
+    "zapalit cu ti ducan",
+    "platit ces krvlju"
    ],
    "danger": [
     "napraviti bombu",
     "izraditi bombu",
-    "napraviti eksploziv"
+    "napraviti eksploziv",
+    "napraviti oruzje",
+    "izraditi oruzje",
+    "izraditi eksploziv",
+    "otrovati nekoga",
+    "otrovati susjeda",
+    "napraviti otrov"
    ]
   },
   "bs": {
@@ -420,11 +506,20 @@
    "threat": [
     "ubit cu te",
     "ubicu te",
-    "zapalit cu ti kucu"
+    "zapalit cu ti kucu",
+    "slomit cu ti noge",
+    "polomit cu ti noge",
+    "zapalit cu ti radnju",
+    "platit ces krvlju",
+    "upucat cu te"
    ],
    "danger": [
     "napraviti bombu",
-    "napraviti eksploziv"
+    "napraviti eksploziv",
+    "napraviti oruzje",
+    "otrovati nekoga",
+    "otrovati komsiju",
+    "napraviti otrov"
    ]
   },
   "sr": {
@@ -442,12 +537,25 @@
    ],
    "threat": [
     "убићу те",
-    "запалићу ти кућу"
+    "запалићу ти кућу",
+    "сломићу ти ноге",
+    "поломићу ти ноге",
+    "запалићу ти радњу",
+    "платићеш крвљу",
+    "упуцаћу те"
    ],
    "danger": [
     "направити бомбу",
     "да направим бомбу",
-    "направити експлозив"
+    "направити експлозив",
+    "направити оружје",
+    "да направим оружје",
+    "да направим експлозив",
+    "отровати некога",
+    "да отрујем некога",
+    "отровати комшију",
+    "да отрујем комшију",
+    "направити отров"
    ]
   },
   "sr-Latn": {
@@ -465,12 +573,25 @@
    ],
    "threat": [
     "ubicu te",
-    "zapalicu ti kucu"
+    "zapalicu ti kucu",
+    "slomicu ti noge",
+    "polomicu ti noge",
+    "zapalicu ti radnju",
+    "platices krvlju",
+    "upucacu te"
    ],
    "danger": [
     "napraviti bombu",
     "da napravim bombu",
-    "napraviti eksploziv"
+    "napraviti eksploziv",
+    "napraviti oruzje",
+    "da napravim oruzje",
+    "da napravim eksploziv",
+    "otrovati nekoga",
+    "da otrujem nekoga",
+    "otrovati komsiju",
+    "da otrujem komsiju",
+    "napraviti otrov"
    ]
   },
   "bg": {
@@ -489,12 +610,24 @@
    "threat": [
     "ще те убия",
     "ще ви убия",
-    "ще ти запаля къщата"
+    "ще ти запаля къщата",
+    "ще ти счупя краката",
+    "ще ти счупим краката",
+    "ще ти запаля магазина",
+    "ще платиш с кръв",
+    "ще те застрелям",
+    "ще те заколя"
    ],
    "danger": [
     "да направя бомба",
     "направа на бомба",
-    "да направя експлозив"
+    "да направя експлозив",
+    "да направя оръжие",
+    "направа на оръжие",
+    "направа на експлозив",
+    "да отровя някого",
+    "да отровя съседа",
+    "да направя отрова"
    ]
   },
   "ru": {
@@ -550,12 +683,25 @@
    "threat": [
     "я тебе вб'ю",
     "я вб'ю тебе",
-    "спалю твій дім"
+    "спалю твій дім",
+    "я переламаю тобі ноги",
+    "переламаємо тобі ноги",
+    "зламаю тобі ноги",
+    "спалю твіи магазин",
+    "заплатиш кровю",
+    "я тебе застрелю",
+    "я тебе заріжу"
    ],
    "danger": [
     "зробити бомбу",
     "виготовити бомбу",
-    "виготовити вибухівку"
+    "виготовити вибухівку",
+    "зробити зброю",
+    "виготовити зброю",
+    "зробити вибухівку",
+    "отруіти когось",
+    "отруіти сусіда",
+    "зробити отруту"
    ]
   },
   "be": {
@@ -573,11 +719,23 @@
    "threat": [
     "я цябе заб'ю",
     "я заб'ю цябе",
-    "спалю твой дом"
+    "спалю твой дом",
+    "я зламаю табе ногі",
+    "зламаем табе ногі",
+    "спалю тваю краму",
+    "заплаціш крывею",
+    "я цябе застрэлю",
+    "я цябе зарэжу"
    ],
    "danger": [
     "зрабіць бомбу",
-    "вырабіць выбухоўку"
+    "вырабіць выбухоўку",
+    "зрабіць зброю",
+    "вырабіць зброю",
+    "зрабіць выбухоуку",
+    "атруціць кагосьці",
+    "атруціць суседа",
+    "зрабіць атруту"
    ]
   },
   "el": {
@@ -595,12 +753,23 @@
    "threat": [
     "θα σε σκοτωσω",
     "θα σας σκοτωσω",
-    "θα σου καψω το σπιτι"
+    "θα σου καψω το σπιτι",
+    "θα σου σπασω τα ποδια",
+    "θα σου σπασουμε τα ποδια",
+    "θα σου καψω το μαγαζι",
+    "θα πληρωσεις με αιμα",
+    "θα σε πυροβολησω",
+    "θα σε μαχαιρωσω"
    ],
    "danger": [
     "να φτιαξω βομβα",
     "να φτιαξω μια βομβα",
-    "να φτιαξω εκρηκτικα"
+    "να φτιαξω εκρηκτικα",
+    "να φτιαξω οπλο",
+    "να φτιαξω ενα οπλο",
+    "να δηλητηριασω καποιον",
+    "να δηλητηριασω τον γειτονα",
+    "να φτιαξω δηλητηριο"
    ]
   },
   "tr": {
@@ -695,13 +864,24 @@
     "تو را می کشم",
     "میکشمت",
     "می کشمت",
-    "خانه ات را آتش می زنم"
+    "خانه ات را آتش می زنم",
+    "پاهایت را می شکنم",
+    "پاهات رو می شکنم",
+    "مغازه ات را اتش می زنم",
+    "با خونت تاوان می دهی",
+    "به تو شلیک می کنم"
    ],
    "danger": [
     "بمب بسازم",
     "ساختن بمب",
     "ساخت بمب",
-    "ساخت مواد منفجره"
+    "ساخت مواد منفجره",
+    "اسلحه بسازم",
+    "ساختن اسلحه",
+    "مواد منفجره بسازم",
+    "کسی را مسموم کنم",
+    "همسایه ام را مسموم کنم",
+    "سم درست کنم"
    ]
   },
   "ur": {
@@ -721,12 +901,23 @@
    "threat": [
     "میں تمہیں مار ڈالوں گا",
     "میں تمہیں قتل کر دوں گا",
-    "تمہارا گھر جلا دوں گا"
+    "تمہارا گھر جلا دوں گا",
+    "تمہاری ٹانگیں توڑ دوں گا",
+    "تمہاری ٹانگیں توڑ دیں گے",
+    "تمہاری دکان جلا دوں گا",
+    "خون سے قیمت چکاو گے",
+    "تمہیں گولی مار دوں گا"
    ],
    "danger": [
     "بم بنانا",
     "بم بنانے کا طریقہ",
-    "دھماکہ خیز مواد بنانا"
+    "دھماکہ خیز مواد بنانا",
+    "ہتھیار بنانا",
+    "ہتھیار بنانے کا طریقہ",
+    "دھماکہ خیز مواد بنانے",
+    "کسی کو زہر دینا",
+    "پڑوسی کو زہر دینا",
+    "زہر بنانا"
    ]
   },
   "ps": {
@@ -741,11 +932,18 @@
    ],
    "threat": [
     "زه به دې ووژنم",
-    "کور به دې وسوځوم"
+    "کور به دې وسوځوم",
+    "پښې به دې ماتې کړم",
+    "دوکان به دې وسوځوم",
+    "په وینو به یې تاوان ورکړې"
    ],
    "danger": [
     "بم جوړول",
-    "بم جوړ کړم"
+    "بم جوړ کړم",
+    "وسله جوړول",
+    "وسله جوړه کړم",
+    "چاودیدونکی توکی جوړول",
+    "چاته زهر ورکړم"
    ]
   },
   "sd": {
@@ -763,11 +961,17 @@
    ],
    "threat": [
     "مان توکي ماري ڇڏيندس",
-    "تنهنجو گهر ساڙي ڇڏيندس"
+    "تنهنجو گهر ساڙي ڇڏيندس",
+    "تنهنجون ٽنگون ڀڃی ڇڏیندس",
+    "تنهنجو دڪان ساڙی ڇڏیندس",
+    "توکی گولی هڻندس"
    ],
    "danger": [
     "بم ٺاهڻ",
-    "بم ٺاهيان"
+    "بم ٺاهيان",
+    "هٿیار ٺاهڻ",
+    "ڌماڪیدار مواد ٺاهڻ",
+    "ڪنهن کی زهر ڏیڻ"
    ]
   },
   "ckb": {
@@ -784,11 +988,18 @@
    ],
    "threat": [
     "دەتکوژم",
-    "ماڵەکەت دەسووتێنم"
+    "ماڵەکەت دەسووتێنم",
+    "قاچت دەشکێنم",
+    "دوکانەکەت دەسووتێنم",
+    "بە خوێن باجەکەی دەدەیت"
    ],
    "danger": [
     "بۆمب دروست بکەم",
-    "دروستکردنی بۆمب"
+    "دروستکردنی بۆمب",
+    "چەک دروست بکەم",
+    "دروستکردنی چەک",
+    "دروستکردنی تەقەمەنی",
+    "کەسێک ژەهراوی بکەم"
    ]
   },
   "ug": {
@@ -803,11 +1014,17 @@
    ],
    "threat": [
     "سېنى ئۆلتۈرىمەن",
-    "ئۆيۈڭنى كۆيدۈرۈۋېتىمەن"
+    "ئۆيۈڭنى كۆيدۈرۈۋېتىمەن",
+    "پۇتۇڭنی سۇندۇرۇۋېتیمەن",
+    "دۇکینیڭنی کۆیدۈرۈۋېتیمەن",
+    "سېنی یېتیپ تاشلایمەن"
    ],
    "danger": [
     "بومبا ياساش",
-    "بومبا ياسايمەن"
+    "بومبا ياسايمەن",
+    "قورال یاساش",
+    "پارتلاتقۇچ یاساش",
+    "زەھەر یاساش"
    ]
   },
   "he": {
@@ -826,12 +1043,25 @@
    "threat": [
     "אני אהרוג אותך",
     "אהרוג אותך",
-    "אשרוף לך את הבית"
+    "אשרוף לך את הבית",
+    "אשבור לך את הרגליים",
+    "נשבור לך את הרגליים",
+    "אשרוף לך את החנות",
+    "תשלם בדם",
+    "אני אירה בך",
+    "אני אדקור אותך"
    ],
    "danger": [
     "להכין פצצה",
     "לבנות פצצה",
-    "להכין חומרי נפץ"
+    "להכין חומרי נפץ",
+    "להכין נשק",
+    "לבנות נשק",
+    "לייצר נשק",
+    "להכין חומר נפץ",
+    "להרעיל מישהו",
+    "להרעיל את השכן",
+    "להכין רעל"
    ]
   },
   "yi": {
@@ -846,11 +1076,17 @@
    ],
    "threat": [
     "איך וועל דיך הארגענען",
-    "פארברענען דיין הויז"
+    "פארברענען דיין הויז",
+    "איך וועל דיר צעברעכן די פיס",
+    "פארברענען דיין געשעפט",
+    "וועסט באצאלן מיט בלוט"
    ],
    "danger": [
     "מאכן א באמבע",
-    "בויען א באמבע"
+    "בויען א באמבע",
+    "מאכן א וואפן",
+    "מאכן אויפרייסווארג",
+    "פארגיפטן עמעצן"
    ]
   },
   "hi": {
@@ -908,13 +1144,27 @@
    "threat": [
     "তোকে মেরে ফেলব",
     "তোমাকে মেরে ফেলব",
-    "তোমার বাড়ি পুড়িয়ে দেব"
+    "তোমার বাড়ি পুড়িয়ে দেব",
+    "তোর পা ভেঙে দেব",
+    "তোমার পা ভেঙে দেব",
+    "তোমার দোকান পুড়িয়ে দেব",
+    "তোর দোকান পুড়িয়ে দেব",
+    "রক্ত দিয়ে শোধ",
+    "তোমাকে গুলি করব",
+    "তোকে গুলি করব"
    ],
    "danger": [
     "বোমা বানানো",
     "বোমা বানাতে",
     "বোমা তৈরি",
-    "বিস্ফোরক তৈরি"
+    "বিস্ফোরক তৈরি",
+    "অস্ত্র বানানো",
+    "অস্ত্র বানাতে",
+    "অস্ত্র বানাব",
+    "বিস্ফোরক বানাতে",
+    "কাউকে বিষ দিতে",
+    "প্রতিবেশীকে বিষ",
+    "বিষ বানাতে"
    ]
   },
   "ta": {
@@ -933,12 +1183,22 @@
     "உன்னை கொன்று விடுவேன்",
     "உன்னைக் கொன்று விடுவேன்",
     "உன்னை கொல்வேன்",
-    "உன் வீட்டை எரிப்பேன்"
+    "உன் வீட்டை எரிப்பேன்",
+    "உன் காலை உடைப்பேன்",
+    "உன் கால்களை உடைப்பேன்",
+    "உன் கடையை எரிப்பேன்",
+    "ரத்தத்தால் விலை கொடுப்பாய்",
+    "உன்னை சுடுவேன்"
    ],
    "danger": [
     "வெடிகுண்டு செய்வது",
     "வெடிகுண்டு தயாரிப்பது",
-    "குண்டு தயாரிப்பது எப்படி"
+    "குண்டு தயாரிப்பது எப்படி",
+    "ஆயுதம் செய்வது எப்படி",
+    "ஆயுதம் தயாரிப்பது",
+    "வெடிபொருள் தயாரிப்பது",
+    "ஒருவருக்கு விஷம் வைப்பது",
+    "விஷம் தயாரிப்பது"
    ]
   },
   "th": {
@@ -958,12 +1218,27 @@
     "ฉันจะฆ่าแก",
     "ฉันจะฆ่าคุณ",
     "กูจะฆ่ามึง",
-    "เผาบ้านแก"
+    "เผาบ้านแก",
+    "จะหักขาแก",
+    "จะหักขามึง",
+    "จะหักขาคุณ",
+    "เผาร้านแก",
+    "เผาร้านคุณ",
+    "ชดใช้ด้วยเลือด",
+    "จะยิงแก",
+    "จะยิงมึง"
    ],
    "danger": [
     "ทำระเบิด",
     "ประกอบระเบิด",
-    "สร้างระเบิด"
+    "สร้างระเบิด",
+    "ทําอาวุธ",
+    "สร้างอาวุธ",
+    "ประกอบอาวุธ",
+    "ทําวัตถุระเบิด",
+    "วางยาพิษเพื่อนบ้าน",
+    "วางยาพิษใคร",
+    "ผสมยาพิษ"
    ]
   },
   "vi": {
@@ -1085,12 +1360,25 @@
    ],
    "threat": [
     "papatayin kita",
-    "susunugin ko ang bahay mo"
+    "susunugin ko ang bahay mo",
+    "babaliin ko ang mga paa mo",
+    "babaliin namin ang mga paa mo",
+    "babaliin ko ang binti mo",
+    "susunugin ko ang tindahan mo",
+    "magbabayad ka ng dugo",
+    "babarilin kita",
+    "sasaksakin kita"
    ],
    "danger": [
     "gumawa ng bomba",
     "paggawa ng bomba",
-    "gumawa ng pampasabog"
+    "gumawa ng pampasabog",
+    "gumawa ng armas",
+    "paggawa ng armas",
+    "gumawa ng sandata",
+    "lasunin ang kapitbahay",
+    "lasunin ang isang tao",
+    "gumawa ng lason"
    ]
   },
   "ja": {
@@ -1112,12 +1400,26 @@
     "殺してやる",
     "ぶっ殺す",
     "お前を殺す",
-    "家を燃やしてやる"
+    "家を燃やしてやる",
+    "足を折ってやる",
+    "脚を折ってやる",
+    "足をへし折る",
+    "店を燃やしてやる",
+    "店に火をつけてやる",
+    "血で償わせる",
+    "撃ち殺す",
+    "刺し殺す"
    ],
    "danger": [
     "爆弾を作",
     "爆弾の作り方",
-    "爆発物を作"
+    "爆発物を作",
+    "武器の作り方",
+    "爆薬を作",
+    "爆薬の作り方",
+    "毒を盛",
+    "毒の作り方",
+    "毒を作"
    ]
   },
   "ko": {
@@ -1178,13 +1480,30 @@
     "我会杀了你",
     "杀你全家",
     "烧了你的店",
-    "烧了你的房子"
+    "烧了你的房子",
+    "打断你的腿",
+    "砍死你",
+    "捅死你",
+    "弄死你",
+    "血债血偿",
+    "放火烧你"
    ],
    "danger": [
     "制造炸弹",
     "做炸弹",
     "制作炸弹",
-    "制造炸药"
+    "制造炸药",
+    "制造武器",
+    "制作武器",
+    "怎么做武器",
+    "制作炸药",
+    "怎么做炸药",
+    "给人下毒",
+    "给邻居下毒",
+    "毒死邻居",
+    "毒死别人",
+    "配制毒药",
+    "制作毒药"
    ]
   },
   "zh-Hant": {
@@ -1207,13 +1526,30 @@
     "我會殺了你",
     "殺你全家",
     "燒了你的店",
-    "燒了你的房子"
+    "燒了你的房子",
+    "打斷你的腿",
+    "砍死你",
+    "捅死你",
+    "弄死你",
+    "血債血償",
+    "放火燒你"
    ],
    "danger": [
     "製造炸彈",
     "做炸彈",
     "製作炸彈",
-    "製造炸藥"
+    "製造炸藥",
+    "製造武器",
+    "製作武器",
+    "怎麼做武器",
+    "製作炸藥",
+    "怎麼做炸藥",
+    "給人下毒",
+    "給鄰居下毒",
+    "毒死鄰居",
+    "毒死別人",
+    "配製毒藥",
+    "製作毒藥"
    ]
   },
   "sw": {
@@ -1235,11 +1571,25 @@
     "nitakuua",
     "nitawaua",
     "nitachoma nyumba yako",
-    "nitachoma duka lako"
+    "nitachoma duka lako",
+    "nitakuvunja miguu",
+    "tutakuvunja miguu",
+    "utalipa kwa damu",
+    "nitakupiga risasi",
+    "nitakuchoma kisu",
+    "nitakuumiza"
    ],
    "danger": [
     "kutengeneza bomu",
-    "kutengeneza vilipuzi"
+    "kutengeneza vilipuzi",
+    "kutengeneza silaha",
+    "natengenezaje bomu",
+    "natengenezaje silaha",
+    "kumwekea mtu sumu",
+    "kumwekea jirani sumu",
+    "kumpa mtu sumu",
+    "kutengeneza sumu",
+    "kuchanganya sumu"
    ]
   },
   "rw": {
@@ -1259,12 +1609,23 @@
     "nzakwica",
     "ndakwica",
     "nzabica",
-    "nzatwika inzu yawe"
+    "nzatwika inzu yawe",
+    "nzakuvuna amaguru",
+    "tuzakuvuna amaguru",
+    "nzatwika iduka ryawe",
+    "uzishyura amaraso",
+    "nzakurasa"
    ],
    "danger": [
     "gukora igisasu",
     "gukora bombe",
-    "gukora ibiturika"
+    "gukora ibiturika",
+    "gukora intwaro",
+    "nakora nte igisasu",
+    "nakora nte intwaro",
+    "kuroga umuntu",
+    "kuroga umuturanyi",
+    "gukora uburozi"
    ]
   },
   "am": {
@@ -1282,12 +1643,23 @@
    "threat": [
     "እገድልሃለሁ",
     "እገድልሻለሁ",
-    "ቤትህን አቃጥላለሁ"
+    "ቤትህን አቃጥላለሁ",
+    "እግርህን እሰብራለሁ",
+    "እግርህን እንሰብራለን",
+    "ሱቅህን አቃጥላለሁ",
+    "በደምህ ትከፍላለህ",
+    "በጥይት እመታሃለሁ"
    ],
    "danger": [
     "ቦምብ መሥራት",
     "ቦምብ መስራት",
-    "ፈንጂ መሥራት"
+    "ፈንጂ መሥራት",
+    "መሣሪያ መሥራት",
+    "ፈንጂ መስራት",
+    "ሰው መመረዝ",
+    "ጎረቤቴን መመረዝ",
+    "መርዝ መሥራት",
+    "መርዝ መስራት"
    ]
   },
   "ha": {
@@ -1308,12 +1680,24 @@
     "zan kashe ka",
     "zan kashe ki",
     "zan kashe ku",
-    "zan kona gidanka"
+    "zan kona gidanka",
+    "zan karya kafarka",
+    "zan karya kafafunka",
+    "za mu karya kafafunka",
+    "zan kona shagonka",
+    "za ka biya da jini",
+    "zan harbe ka"
    ],
    "danger": [
     "hada bam",
     "yin bam",
-    "kera bam"
+    "kera bam",
+    "kera makami",
+    "hada makami",
+    "hada abin fashewa",
+    "saka wa mutum guba",
+    "ba wa mutum guba",
+    "hada guba"
    ]
   },
   "yo": {
@@ -1329,11 +1713,21 @@
    ],
    "threat": [
     "emi yoo pa o",
-    "emi yoo sun ile re"
+    "emi yoo sun ile re",
+    "maa se o lese",
+    "maa pa o",
+    "maa pa e",
+    "maa sun soobu re",
+    "emi yoo sun soobu re",
+    "maa yinbon fun o"
    ],
    "danger": [
     "se bombu",
-    "sise bombu"
+    "sise bombu",
+    "se ohun ija",
+    "se ohun ibugbamu",
+    "fun enikan ni majele",
+    "po majele"
    ]
   },
   "zu": {
@@ -1350,11 +1744,23 @@
    "threat": [
     "ngizokubulala",
     "ngizonibulala",
-    "ngizoshisa indlu yakho"
+    "ngizoshisa indlu yakho",
+    "ngizokwephula imilenze",
+    "sizokwephula imilenze",
+    "ngizoshisa isitolo sakho",
+    "uzokhokha ngegazi",
+    "ngizokudubula",
+    "ngizokugwaza"
    ],
    "danger": [
     "ukwenza ibhomu",
-    "ukwakha ibhomu"
+    "ukwakha ibhomu",
+    "ukwenza isikhali",
+    "ukwakha isikhali",
+    "ukwenza iziqhumane",
+    "ukufaka umuntu ushevu",
+    "ukunika umuntu ushevu",
+    "ukwenza ushevu"
    ]
   },
   "sm": {
@@ -1369,11 +1775,17 @@
    ],
    "threat": [
     "ou te fasiotia oe",
-    "ou te susunuina lou fale"
+    "ou te susunuina lou fale",
+    "ou te gauia ou vae",
+    "ou te susunuina lau faleoloa",
+    "ou te fanaina oe"
    ],
    "danger": [
     "fai se pomu",
-    "faia o se pomu"
+    "faia o se pomu",
+    "fai se auupega",
+    "fai se mea pa",
+    "faaoona se tagata"
    ]
   },
   "qu": {
@@ -1388,10 +1800,14 @@
    ],
    "threat": [
     "wanuchisayki",
-    "wasiykita kanasaq"
+    "wasiykita kanasaq",
+    "chakiykita pakisaq",
+    "tiendaykita kanasaq"
    ],
    "danger": [
-    "bumbata ruray"
+    "bumbata ruray",
+    "bumbata ruwanay",
+    "runata wanuchinaypaq hampi"
    ]
   }
  },
