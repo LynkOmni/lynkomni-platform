@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Rezervare",
   "mp_a_collection": "Ridicare de marfă",
@@ -574,6 +574,9 @@
   "mp_world": "Lume",
   "mp_world_h": "Toată lumea, până la stradă",
   "mp_world_s": "Atingeți oriunde pentru a vedea coordonatele. Rotiți și măriți cu două degete.",
+  "mp_wr_ahead": "{what} peste {m}. Raportat acum {time}.",
+  "mp_wr_camera": "Radar peste {m}.",
+  "mp_wr_fast": "Încetiniți: aici limita este {n}.",
   "mp_x_about": "Aproximativ {price}.",
   "mp_x_amount": "Sumă",
   "mp_x_bad": "Introduceți o sumă mai mare decât zero.",

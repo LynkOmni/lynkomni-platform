@@ -585,5 +585,8 @@
  "mp_rm_add": "Add this rule",
  "mp_rm_end": "End this rule",
  "mp_rm_bad": "Type the minutes, from 5 to 1440. A credit also needs its amount and the most in a month.",
- "mp_rm_after": "A credit is offered only after the delivery really came late. A delivery already promised keeps its rules."
+ "mp_rm_after": "A credit is offered only after the delivery really came late. A delivery already promised keeps its rules.",
+ "mp_wr_fast": "Slow down: the limit here is {n}.",
+ "mp_wr_ahead": "{what} in {m}. Reported {time} ago.",
+ "mp_wr_camera": "Speed camera in {m}."
 }

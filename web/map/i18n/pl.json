@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -574,6 +574,9 @@
   "mp_world": "Świat",
   "mp_world_h": "Cały świat, aż po ulicę",
   "mp_world_s": "Dotknij dowolnego miejsca, aby zobaczyć współrzędne. Obracaj i powiększaj dwoma palcami.",
+  "mp_wr_ahead": "{what} za {m}. Zgłoszono {time} temu.",
+  "mp_wr_camera": "Fotoradar za {m}.",
+  "mp_wr_fast": "Zwolnij: tu obowiązuje {n}.",
   "mp_x_about": "Około {price}.",
   "mp_x_amount": "Kwota",
   "mp_x_bad": "Wpisz kwotę większą od zera.",

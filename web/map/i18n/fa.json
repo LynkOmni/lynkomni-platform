@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "رزرو",
   "mp_a_collection": "گرفتن کالا",
@@ -574,6 +574,9 @@
   "mp_world": "جهان",
   "mp_world_h": "تمام جهان، تا خیابان",
   "mp_world_s": "هر جا را لمس کنید تا مختصاتش را ببینید. با دو انگشت بچرخانید و بزرگ و کوچک کنید.",
+  "mp_wr_ahead": "{what} در {m} جلوتر. {time} پیش گزارش شده.",
+  "mp_wr_camera": "دوربین سرعت در {m} جلوتر.",
+  "mp_wr_fast": "آهسته‌تر برانید: حد مجاز اینجا {n} است.",
   "mp_x_about": "حدود {price}.",
   "mp_x_amount": "مبلغ",
   "mp_x_bad": "مبلغی بیشتر از صفر بنویسید.",

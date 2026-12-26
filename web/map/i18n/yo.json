@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Ìfipamọ́ àyè",
   "mp_a_collection": "Gbígba ẹrù",
@@ -574,6 +574,9 @@
   "mp_world": "Agbáyé",
   "mp_world_h": "Gbogbo ayé, títí dé òpópónà",
   "mp_world_s": "Ẹ fọwọ́ kan ibikíbi láti rí àmì ibùdó rẹ̀. Ẹ yí i kí ẹ sì fẹ̀ ẹ́ pẹ̀lú ìka méjì.",
+  "mp_wr_ahead": "{what} ní iwájú {m}. A ròyìn rẹ̀ ní {time} sẹ́yìn.",
+  "mp_wr_camera": "Kámẹ́rà eré ní iwájú {m}.",
+  "mp_wr_fast": "Ẹ dín eré kù: òpin níbí jẹ́ {n}.",
   "mp_x_about": "Nǹkan bíi {price}.",
   "mp_x_amount": "Iye owó",
   "mp_x_bad": "Ẹ kọ iye tí ó ju òdo lọ.",

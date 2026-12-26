@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Резервация",
   "mp_a_collection": "Вземане на стока",
@@ -574,6 +574,9 @@
   "mp_world": "Свят",
   "mp_world_h": "Целият свят, чак до улицата",
   "mp_world_s": "Докоснете навсякъде, за да видите координатите. Въртете и увеличавайте с два пръста.",
+  "mp_wr_ahead": "{what} след {m}. Съобщено преди {time}.",
+  "mp_wr_camera": "Камера за скорост след {m}.",
+  "mp_wr_fast": "Намалете: ограничението тук е {n}.",
   "mp_x_about": "Около {price}.",
   "mp_x_amount": "Сума",
   "mp_x_bad": "Въведете сума над нула.",

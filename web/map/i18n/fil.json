@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Pagkuha ng paninda",
@@ -574,6 +574,9 @@
   "mp_world": "Mundo",
   "mp_world_h": "Ang buong mundo, hanggang sa kalye",
   "mp_world_s": "Mag-tap kahit saan para makita ang coordinates. Paikutin at palakihin gamit ang dalawang daliri.",
+  "mp_wr_ahead": "{what} sa loob ng {m}. Iniulat {time} na ang nakalipas.",
+  "mp_wr_camera": "Speed camera sa loob ng {m}.",
+  "mp_wr_fast": "Bagalan: {n} ang limit dito.",
   "mp_x_about": "Mga {price}.",
   "mp_x_amount": "Halaga",
   "mp_x_bad": "Mag-type ng halagang higit sa zero.",

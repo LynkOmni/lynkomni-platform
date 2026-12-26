@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Bokning",
   "mp_a_collection": "Hämta varor",
@@ -574,6 +574,9 @@
   "mp_world": "Världen",
   "mp_world_h": "Hela världen, ända ner till gatan",
   "mp_world_s": "Tryck var som helst för att se koordinaterna. Snurra och nyp med två fingrar.",
+  "mp_wr_ahead": "{what} om {m}. Rapporterat för {time} sedan.",
+  "mp_wr_camera": "Fartkamera om {m}.",
+  "mp_wr_fast": "Sakta ner: gränsen här är {n}.",
   "mp_x_about": "Ungefär {price}.",
   "mp_x_amount": "Belopp",
   "mp_x_bad": "Ange ett belopp över noll.",

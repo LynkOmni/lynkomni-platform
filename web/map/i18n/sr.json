@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Резервација",
   "mp_a_collection": "Преузимање робе",
@@ -574,6 +574,9 @@
   "mp_world": "Свет",
   "mp_world_h": "Цео свет, све до улице",
   "mp_world_s": "Додирните било где да видите координате. Окрећите и увећавајте са два прста.",
+  "mp_wr_ahead": "{what} за {m}. Пријављено пре {time}.",
+  "mp_wr_camera": "Камера за брзину за {m}.",
+  "mp_wr_fast": "Успорите: ограничење овде је {n}.",
   "mp_x_about": "Око {price}.",
   "mp_x_amount": "Износ",
   "mp_x_bad": "Укуцајте износ већи од нуле.",

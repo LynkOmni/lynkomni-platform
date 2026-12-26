@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "ቦታ ማስያዝ",
   "mp_a_collection": "ዕቃ መረከብ",
@@ -574,6 +574,9 @@
   "mp_world": "ዓለም",
   "mp_world_h": "መላው ዓለም፣ እስከ መንገዱ ድረስ",
   "mp_world_s": "መጋጠሚያውን ለማየት የትም ይንኩ። በሁለት ጣቶች ያሽከርክሩና ያጉሉ።",
+  "mp_wr_ahead": "{what} በ{m} ውስጥ። ከ{time} በፊት ተነግሯል።",
+  "mp_wr_camera": "የፍጥነት ካሜራ በ{m} ውስጥ።",
+  "mp_wr_fast": "ቀስ ይበሉ፦ የዚህ ቦታ ገደብ {n} ነው።",
   "mp_x_about": "ወደ {price} ገደማ።",
   "mp_x_amount": "መጠን",
   "mp_x_bad": "ከዜሮ በላይ የሆነ መጠን ይጻፉ።",

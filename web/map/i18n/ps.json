@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "بکینګ",
   "mp_a_collection": "د توکو اخیستل",
@@ -574,6 +574,9 @@
   "mp_world": "نړۍ",
   "mp_world_h": "ټوله نړۍ، تر کوڅې پورې",
   "mp_world_s": "هر ځای ټک کړئ چې مختصات یې ووینئ. په دوو ګوتو یې وڅرخوئ او غټ یا وړوکی یې کړئ.",
+  "mp_wr_ahead": "{what} په {m} کې. {time} مخکې خبر ورکړل شو.",
+  "mp_wr_camera": "د سرعت کمره په {m} کې.",
+  "mp_wr_fast": "ورو شئ: دلته حد {n} دی.",
   "mp_x_about": "شاوخوا {price}.",
   "mp_x_amount": "اندازه",
   "mp_x_bad": "له صفر څخه لوړه اندازه ولیکئ.",

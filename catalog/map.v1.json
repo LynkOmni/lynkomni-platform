@@ -443,6 +443,18 @@
   ],
   "rule": "What a customer gets when a delivery is late is written by the business beforehand and offered by itself, each once. A credit needs a second owner or manager, follows only a delivery that really came late, is given at most once for a delivery and never above the month's most. A promise keeps the rules of the day it was made. Nothing is owed when the customer changed the delivery or was not there."
  },
+ "warnings": {
+  "over_bp": 500,
+  "over_s": 5,
+  "again_s": 60,
+  "ahead_s": 30,
+  "ahead_m": [
+   200,
+   1000
+  ],
+  "cameras": [],
+  "rule": "The limit comes only from the map itself, and is said when the speed stays more than a twentieth above it for five seconds, at most once a minute. A danger on the way ahead comes from road news, is said once with its age, and never blames anyone. Speed cameras are shown only in the countries listed here, after the country's lawyer has confirmed that the law allows it; the list is empty until then."
+ },
  "screen": {
   "cell_px": 64,
   "max_marks": 2000,

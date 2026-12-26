@@ -540,6 +540,23 @@ class WhenLocationIsOff(unittest.TestCase):
                 self.assertEqual(pg.evaluate(over), [], lang)
             b.close()
 
+    def test_a_danger_ahead_is_said_once_with_its_age(self):
+        """MAP 60: potholes reported on the way ahead are told in good time, with when somebody reported them."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("()=>document.querySelector(`#stateButtons [data-state='guide']`).click()")
+            pg.wait_for_timeout(1000)
+            pg.evaluate("()=>document.querySelector('#mpTry [data-act=\"map:pothole\"]').click()")
+            pg.wait_for_function("()=>/Potholes in [\\d.,]+ (m|km)\\. Reported 1 min ago\\./.test(document.querySelector('#screen').innerText)", timeout=60000)
+            pg.wait_for_function("()=>!/Potholes in /.test(document.querySelector('#screen .mp-says').innerText)", timeout=20000)
+            b.close()
+        self.assertEqual(errs, [])
+
     def test_the_best_time_to_leave_and_the_usual_wait(self):
         """MAP 45, 46 and 58: learned from finished trips on the same way and kind of day, never from too few, and said to be a sample on this page."""
         errs = []

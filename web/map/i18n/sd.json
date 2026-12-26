@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "بڪنگ",
   "mp_a_collection": "سامان کڻڻ",
@@ -574,6 +574,9 @@
   "mp_world": "دنيا",
   "mp_world_h": "سڄي دنيا، گهٽي تائين",
   "mp_world_s": "ڪٿي به ڇهو ته ان جا ڪوآرڊينيٽ ڏسو. ٻن آڱرين سان گهمايو ۽ وڏو ننڍو ڪريو.",
+  "mp_wr_ahead": "{m} اڳيان {what}. {time} اڳ خبر ڏني وئي.",
+  "mp_wr_camera": "{m} اڳيان رفتار جي ڪيمرا.",
+  "mp_wr_fast": "رفتار گهٽايو: هتي حد {n} آهي.",
   "mp_x_about": "لڳ ڀڳ {price}.",
   "mp_x_amount": "رقم",
   "mp_x_bad": "ٻڙي کان وڌيڪ رقم لکو.",

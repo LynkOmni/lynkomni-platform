@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Ukubhukha",
   "mp_a_collection": "Ukulanda izimpahla",
@@ -574,6 +574,9 @@
   "mp_world": "Umhlaba",
   "mp_world_h": "Umhlaba wonke, kuze kufike emgwaqweni",
   "mp_world_s": "Thinta noma kuphi ukuze ubone izixhumanisi. Zungezisa futhi ukhulise ngeminwe emibili.",
+  "mp_wr_ahead": "{what} ngemva kuka-{m}. Kubikwe {time} edlule.",
+  "mp_wr_camera": "Ikhamera yejubane ngemva kuka-{m}.",
+  "mp_wr_fast": "Yehlisa ijubane: umkhawulo lapha ngu-{n}.",
   "mp_x_about": "Cishe {price}.",
   "mp_x_amount": "Inani",
   "mp_x_bad": "Bhala inani elingaphezu kweqanda.",

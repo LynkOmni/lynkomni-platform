@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "預約",
   "mp_a_collection": "取貨",
@@ -574,6 +574,9 @@
   "mp_world": "世界",
   "mp_world_h": "整個世界，直到街道",
   "mp_world_s": "點按任何位置查看座標。用兩指旋轉和縮放。",
+  "mp_wr_ahead": "前方 {m}：{what}。{time}前回報。",
+  "mp_wr_camera": "前方 {m} 有測速照相。",
+  "mp_wr_fast": "請減速：此處速限 {n}。",
   "mp_x_about": "約{price}。",
   "mp_x_amount": "金額",
   "mp_x_bad": "請輸入大於零的金額。",

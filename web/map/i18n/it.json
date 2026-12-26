@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Prenotazione",
   "mp_a_collection": "Ritiro merci",
@@ -574,6 +574,9 @@
   "mp_world": "Mondo",
   "mp_world_h": "Il mondo intero, fino alla via",
   "mp_world_s": "Tocchi un punto per vederne le coordinate. Faccia girare, pizzichi e ruoti con due dita.",
+  "mp_wr_ahead": "{what} tra {m}. Segnalato {time} fa.",
+  "mp_wr_camera": "Autovelox tra {m}.",
+  "mp_wr_fast": "Rallenti: qui il limite è {n}.",
   "mp_x_about": "Circa {price}.",
   "mp_x_amount": "Importo",
   "mp_x_bad": "Scriva un importo maggiore di zero.",

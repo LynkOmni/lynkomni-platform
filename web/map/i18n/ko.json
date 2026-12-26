@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -574,6 +574,9 @@
   "mp_world": "세계",
   "mp_world_h": "온 세상을 거리까지",
   "mp_world_s": "아무 곳이나 눌러 좌표를 확인하세요. 두 손가락으로 돌리고 확대하세요.",
+  "mp_wr_ahead": "{m} 앞: {what}. {time} 전에 신고되었습니다.",
+  "mp_wr_camera": "{m} 앞에 과속 단속 카메라.",
+  "mp_wr_fast": "속도를 줄이세요: 이곳의 제한은 {n}입니다.",
   "mp_x_about": "약 {price}.",
   "mp_x_amount": "금액",
   "mp_x_bad": "0보다 큰 금액을 입력하세요.",

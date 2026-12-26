@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "حجزکردن",
   "mp_a_collection": "وەرگرتنی کاڵا",
@@ -574,6 +574,9 @@
   "mp_world": "جیهان",
   "mp_world_h": "هەموو جیهان، تا شەقام",
   "mp_world_s": "دەست لە هەر شوێنێک بدە بۆ بینینی پۆتانەکەی. بە دوو پەنجە بیسوڕێنە و گەورە و بچووکی بکە.",
+  "mp_wr_ahead": "{what} دوای {m}. پێش {time} ڕاپۆرت کراوە.",
+  "mp_wr_camera": "کامێرای خێرایی دوای {m}.",
+  "mp_wr_fast": "هێواش بکەرەوە: سنووری ئێرە {n}ە.",
   "mp_x_about": "نزیکەی {price}.",
   "mp_x_amount": "بڕ",
   "mp_x_bad": "بڕێکی سەرووی سفر بنووسە.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Collecting goods",
@@ -574,6 +574,9 @@
   "mp_world": "World",
   "mp_world_h": "The whole world, down to the street",
   "mp_world_s": "Tap anywhere for its coordinates. Spin, pinch, and turn with two fingers.",
+  "mp_wr_ahead": "{what} in {m}. Reported {time} ago.",
+  "mp_wr_camera": "Speed camera in {m}.",
+  "mp_wr_fast": "Slow down: the limit here is {n}.",
   "mp_x_about": "About {price}.",
   "mp_x_amount": "Amount",
   "mp_x_bad": "Type an amount above zero.",

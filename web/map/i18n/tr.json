@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Rezervasyon",
   "mp_a_collection": "Mal teslim alma",
@@ -574,6 +574,9 @@
   "mp_world": "Dünya",
   "mp_world_h": "Tüm dünya, sokağa kadar",
   "mp_world_s": "Koordinatlarını görmek için bir yere dokunun. İki parmakla döndürün ve yakınlaştırın.",
+  "mp_wr_ahead": "{m} sonra: {what}. {time} önce bildirildi.",
+  "mp_wr_camera": "{m} sonra hız kamerası.",
+  "mp_wr_fast": "Yavaşlayın: buradaki sınır {n}.",
   "mp_x_about": "Yaklaşık {price}.",
   "mp_x_amount": "Tutar",
   "mp_x_bad": "Sıfırdan büyük bir tutar yazın.",

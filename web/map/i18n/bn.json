@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "বুকিং",
   "mp_a_collection": "মাল সংগ্রহ",
@@ -574,6 +574,9 @@
   "mp_world": "পৃথিবী",
   "mp_world_h": "গোটা পৃথিবী, রাস্তা পর্যন্ত",
   "mp_world_s": "স্থানাঙ্ক দেখতে যেকোনো জায়গায় ছোঁন। দুই আঙুলে ঘোরান আর বড়-ছোট করুন।",
+  "mp_wr_ahead": "{m} পরে {what}। {time} আগে জানানো হয়েছে।",
+  "mp_wr_camera": "{m} পরে গতি মাপার ক্যামেরা।",
+  "mp_wr_fast": "গতি কমান: এখানে সীমা {n}।",
   "mp_x_about": "প্রায় {price}।",
   "mp_x_amount": "পরিমাণ",
   "mp_x_bad": "শূন্যের বেশি একটি অঙ্ক লিখুন।",

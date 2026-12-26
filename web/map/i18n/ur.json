@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "بکنگ",
   "mp_a_collection": "سامان لینا",
@@ -574,6 +574,9 @@
   "mp_world": "دنیا",
   "mp_world_h": "پوری دنیا، سڑک تک",
   "mp_world_s": "کہیں بھی چھو کر اس کے کوآرڈینیٹس دیکھیں۔ دو انگلیوں سے گھمائیں اور چھوٹا بڑا کریں۔",
+  "mp_wr_ahead": "{m} آگے {what}۔ {time} پہلے اطلاع دی گئی۔",
+  "mp_wr_camera": "{m} آگے رفتار کا کیمرا۔",
+  "mp_wr_fast": "رفتار کم کریں: یہاں حد {n} ہے۔",
   "mp_x_about": "تقریباً {price}۔",
   "mp_x_amount": "رقم",
   "mp_x_bad": "صفر سے زیادہ رقم لکھیں۔",

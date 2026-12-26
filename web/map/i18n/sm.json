@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Tusi o le nofoaga",
   "mp_a_collection": "Aoina o oloa",
@@ -574,6 +574,9 @@
   "mp_world": "Lalolagi",
   "mp_world_h": "Le lalolagi atoa, e oo lava i le auala",
   "mp_world_s": "Paʻi i soo se mea e vaai ai ona faamaumauga. Faataamilo ma faatele i lou lima e lua.",
+  "mp_wr_ahead": "{what} i le {m}. Na lipotia i le {time} ua mavae.",
+  "mp_wr_camera": "Mea puʻeata o le saoasaoa i le {m}.",
+  "mp_wr_fast": "Faʻagesegese: o le tapulaʻa iinei e {n}.",
   "mp_x_about": "Pe tusa ma le {price}.",
   "mp_x_amount": "Aofaʻiga",
   "mp_x_bad": "Tusi se aofai e sili atu i le leai.",

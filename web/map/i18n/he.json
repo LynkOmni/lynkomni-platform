@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "הזמנת מקום",
   "mp_a_collection": "איסוף סחורה",
@@ -574,6 +574,9 @@
   "mp_world": "העולם",
   "mp_world_h": "כל העולם, עד הרחוב",
   "mp_world_s": "געו בכל מקום כדי לראות את הקואורדינטות שלו. סובבו וצבטו בשתי אצבעות.",
+  "mp_wr_ahead": "{what} בעוד {m}. דווח לפני {time}.",
+  "mp_wr_camera": "מצלמת מהירות בעוד {m}.",
+  "mp_wr_fast": "האטו: המגבלה כאן היא {n}.",
   "mp_x_about": "בערך {price}.",
   "mp_x_amount": "סכום",
   "mp_x_bad": "הקלידו סכום גדול מאפס.",

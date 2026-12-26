@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Foglalás",
   "mp_a_collection": "Áru átvétele",
@@ -574,6 +574,9 @@
   "mp_world": "Világ",
   "mp_world_h": "Az egész világ, egészen az utcáig",
   "mp_world_s": "Koppintson bárhová a koordinátákért. Forgassa és nagyítsa két ujjal.",
+  "mp_wr_ahead": "{what} {m} múlva. Bejelentve {time} ezelőtt.",
+  "mp_wr_camera": "Traffipax {m} múlva.",
+  "mp_wr_fast": "Lassítson: itt {n} a megengedett.",
   "mp_x_about": "Körülbelül {price}.",
   "mp_x_amount": "Összeg",
   "mp_x_bad": "Írjon be nullánál nagyobb összeget.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -574,6 +574,9 @@
   "mp_world": "世界",
   "mp_world_h": "世界全体を、通りまで",
   "mp_world_s": "どこでもタップすると座標が見られます。二本の指で回したり拡大したりできます。",
+  "mp_wr_ahead": "{m}先：{what}。{time}前に報告されました。",
+  "mp_wr_camera": "{m}先に速度取締カメラ。",
+  "mp_wr_fast": "速度を落としてください：ここの制限は{n}です。",
   "mp_x_about": "約{price}。",
   "mp_x_amount": "金額",
   "mp_x_bad": "ゼロより大きい金額を入力してください。",

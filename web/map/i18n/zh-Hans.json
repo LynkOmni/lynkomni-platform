@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "预订",
   "mp_a_collection": "取货",
@@ -574,6 +574,9 @@
   "mp_world": "世界",
   "mp_world_h": "整个世界，直到街道",
   "mp_world_s": "点按任意位置查看坐标。用两根手指旋转和缩放。",
+  "mp_wr_ahead": "前方 {m}：{what}。{time}前报告。",
+  "mp_wr_camera": "前方 {m} 有测速摄像头。",
+  "mp_wr_fast": "请减速：此处限速 {n}。",
   "mp_x_about": "约{price}。",
   "mp_x_amount": "金额",
   "mp_x_bad": "请输入大于零的金额。",

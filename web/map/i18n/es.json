@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Reserva",
   "mp_a_collection": "Recoger mercancía",
@@ -574,6 +574,9 @@
   "mp_world": "Mundo",
   "mp_world_h": "El mundo entero, hasta la calle",
   "mp_world_s": "Toque cualquier lugar para ver sus coordenadas. Gire, pellizque y rote con dos dedos.",
+  "mp_wr_ahead": "{what} en {m}. Avisado hace {time}.",
+  "mp_wr_camera": "Radar en {m}.",
+  "mp_wr_fast": "Reduzca la velocidad: aquí el límite es {n}.",
   "mp_x_about": "Unos {price}.",
   "mp_x_amount": "Importe",
   "mp_x_bad": "Escriba un importe mayor que cero.",

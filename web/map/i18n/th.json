@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "การจอง",
   "mp_a_collection": "รับสินค้า",
@@ -574,6 +574,9 @@
   "mp_world": "โลก",
   "mp_world_h": "ทั้งโลก ลงไปถึงถนน",
   "mp_world_s": "แตะที่ใดก็ได้เพื่อดูพิกัด หมุนและถ่างด้วยสองนิ้ว",
+  "mp_wr_ahead": "{what} ในอีก {m} มีผู้แจ้งเมื่อ {time} ที่แล้ว",
+  "mp_wr_camera": "กล้องจับความเร็วในอีก {m}",
+  "mp_wr_fast": "ลดความเร็ว: ที่นี่จำกัด {n}",
   "mp_x_about": "ประมาณ {price}",
   "mp_x_amount": "จำนวนเงิน",
   "mp_x_bad": "พิมพ์จำนวนเงินที่มากกว่าศูนย์",

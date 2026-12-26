@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "बुकिंग",
   "mp_a_collection": "सामान लेना",
@@ -574,6 +574,9 @@
   "mp_world": "विश्व",
   "mp_world_h": "पूरी दुनिया, सड़क तक",
   "mp_world_s": "निर्देशांक देखने के लिए कहीं भी छुएँ। दो उँगलियों से घुमाएँ और बड़ा-छोटा करें।",
+  "mp_wr_ahead": "{m} आगे {what}। {time} पहले सूचना मिली।",
+  "mp_wr_camera": "{m} आगे स्पीड कैमरा।",
+  "mp_wr_fast": "गति कम करें: यहाँ की सीमा {n} है।",
   "mp_x_about": "लगभग {price}।",
   "mp_x_amount": "राशि",
   "mp_x_bad": "शून्य से अधिक राशि लिखें।",

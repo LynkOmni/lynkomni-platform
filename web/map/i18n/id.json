@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f079a8c1a19a631d167464c57e55bed492ed2f1a39f7355fe45f7571085cbe0c",
+ "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
  "texts": {
   "mp_a_booking": "Reservasi",
   "mp_a_collection": "Mengambil barang",
@@ -574,6 +574,9 @@
   "mp_world": "Dunia",
   "mp_world_h": "Seluruh dunia, sampai ke jalan",
   "mp_world_s": "Ketuk di mana saja untuk melihat koordinatnya. Putar dan cubit dengan dua jari.",
+  "mp_wr_ahead": "{what} dalam {m}. Dilaporkan {time} lalu.",
+  "mp_wr_camera": "Kamera kecepatan dalam {m}.",
+  "mp_wr_fast": "Kurangi kecepatan: batas di sini {n}.",
   "mp_x_about": "Sekitar {price}.",
   "mp_x_amount": "Jumlah",
   "mp_x_bad": "Ketik jumlah di atas nol.",
