@@ -30,7 +30,8 @@ import type { EnterpriseRegister } from "./enterprise.js";
 import type { CrmRegister } from "./crm.js";
 import { STATS } from "./stats.generated.js";
 import { ACC_PAGES, AccView } from "./accview.js";
-import { chatPictureHtml, setChatPictures } from "./chatview.js";
+import { mask } from "./chat.js";
+import { chatPictureHtml, codeWords, setChatPictures } from "./chatview.js";
 import { CHAT } from "./chat.generated.js";
 import type { IdentityPictures } from "./brand.js";
 import { CRM_PAGES, CrmView } from "./crmview.js";
@@ -309,7 +310,7 @@ export class OfficeView {
     this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.fb = new FbView({ t: c.t, icon: c.icon, today: c.today });
-    this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today }); this.ro = c.chat ? new RianDemo({ t: c.t, icon: c.icon, day: c.today, picture: (place) => chatPictureHtml(CHAT, "assistant", place), records: () => this.chatRecords(), ...c.chat }) : null;
+    this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today }); this.ro = c.chat ? new RianDemo({ t: c.t, icon: c.icon, day: c.today, picture: (place) => chatPictureHtml(CHAT, "assistant", place), records: () => this.chatRecords(), memory: this.noted, ...c.chat }) : null;
     this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}), ...(c.contractModel ? { model: c.contractModel } : {}) });
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
@@ -363,6 +364,12 @@ export class OfficeView {
     const booked = this.bo.forTomorrow(); if (booked) out.bookings = booked;
     return out;
   }
+  private kept: string[] = []; private keeping = true;
+  /** What LynkAssist remembers on a page that has no list of its own; never a card number or a code (the rules of catalog/assist-trust.v1.json). */
+  private readonly noted: NonNullable<RoCtx["memory"]> = {
+    lines: () => (this.keeping ? this.kept : []), on: () => this.keeping, turn: (on) => { this.keeping = on; }, forget: (x) => { this.kept = this.kept.filter((l) => l !== x); },
+    keep: (text) => { const line = text.trim(); if (!this.keeping) return "rn_mem_off"; if (!line || this.kept.length >= 200) return "rn_mem_no"; if (mask(CHAT, line, codeWords(this.c.t)).found.length) return "rn_mem_secret"; if (!this.kept.includes(line)) this.kept.unshift(line); return "rn_mem_done"; },
+  };
   /** The Ask box of the page asks here first: figures that stand in this business's own records. */
   asked(q: string): { q: string; a: string } | null { return this.ro?.asked(q) ?? null; }
   takeJump(): string | null { const w = this.ow.jump; this.ow.jump = ""; if (w) return w; const g = this.glJump; this.glJump = null; const d = this.dp.jump; this.dp.jump = ""; return g ?? this.xd.takeJump() ?? (d || null) ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.dr.takeJump() ?? this.inv.takeJump() ?? this.sales.takeJump() ?? this.buy.takeJump() ?? this.sk.takeJump() ?? this.sn.takeJump() ?? this.cu.takeJump() ?? this.gv.takeJump() ?? this.vr.takeJump() ?? this.gp.takeJump() ?? this.mk.takeJump() ?? this.gc.takeJump() ?? this.bf.takeJump() ?? this.cd.takeJump() ?? this.ei.takeJump() ?? this.bn.takeJump() ?? this.wh.takeJump() ?? this.sc.takeJump() ?? this.exp.takeJump() ?? this.com.takeJump() ?? this.rev.takeJump() ?? this.cs.takeJump() ?? this.sd.takeJump() ?? this.fa.takeJump() ?? this.co.takeJump() ?? this.fc.takeJump() ?? this.pt.takeJump() ?? this.bd.takeJump() ?? this.cf.takeJump() ?? this.ts.takeJump(); }

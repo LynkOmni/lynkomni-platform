@@ -147,6 +147,8 @@ class Rian(unittest.TestCase):
         got = [V.job(*x) for x in V.FOUR[3:6]]
         self.assertIn("A: 7\nB: 108\n", got[0]["steps"][-1]["prompt"]["user"]); self.assertTrue(got[0]["steps"][-1]["prompt"]["careful"])
         self.assertEqual(["unsure", "unsure", "answered"], [g["answer"]["asks"][0]["outcome"] for g in got])
+        self.assertEqual([1, 2, 2], [sum(s["prompt"]["kind"] == "back" for s in g["steps"]) for g in got])                       # a reply that names no letter is asked for once more, and only once
+        self.assertEqual(["6048", "480"], [V.job(*x)["answer"]["asks"][0].get("value") for x in V.FOUR[-2:]])                    # 24 hours a day; a quarter more as 1.25 or 25%
         self.assertFalse(any(s["prompt"]["kind"] == "back" for s in V.job(*V.FOUR[2])["steps"]))        # no division, no extra question
 
     def test_a_number_said_as_a_word_is_read(self):

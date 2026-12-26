@@ -372,5 +372,9 @@
  "rn_mem_no": "Not kept.",
  "rn_mem_title": "What LynkAssist remembers",
  "rn_mem_keep": "Remember",
- "rn_mem_short": "Remember"
+ "rn_mem_short": "Remember",
+ "rn_mem_forget": "Forget",
+ "rn_mem_empty": "Nothing remembered yet.",
+ "rn_mem_note": "Kept for this business only. Never card numbers, PINs or codes. Never sold or shared.",
+ "rn_mem_on": "Memory on"
 }

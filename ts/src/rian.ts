@@ -173,7 +173,7 @@ export function riAskModel(job: RiJob): RiPrompt | null {
   const two = a.kind === "number" && riTwoPrices(job, a).length > 0, sided = a.sides?.length ?? 0;
   const same = (x: string[] | null, y: string[] | null): boolean => JSON.stringify(x) === JSON.stringify(y);
   if (two && (sided < RIR.sides || sided === RIR.sides && !same(a.sides![0]!, a.sides![1]!))) return { ...say(sided < RIR.sides ? "side" : "side_shop", sided, { ask: a.ask, passages: riShow(riNear(job, a)) }), careful: sided > 0 };
-  if (a.back) { const best = riBestTries(a), unit = riAgreedUnit(best); return { ...say("back", 0, { ask: a.ask, passages: riShow(riNear(job, a)), ways: riTurned(job, a).map((k, i) => `${"ABCD"[i]}: ${riShown(riParse(k)).text}${unit ? ` ${unit}` : ""}`).join("\n") }), careful: true }; }
+  if (a.back) { const best = riBestTries(a), unit = riAgreedUnit(best); return { ...say("back", a.back.length, { ask: a.ask, passages: riShow(riNear(job, a)), ways: riTurned(job, a).map((k, i) => `${"ABCD"[i]}: ${riShown(riParse(k)).text}${unit ? ` ${unit}` : ""}`).join("\n") }), careful: true }; }
   if (a.rest) return { ...say("rest", a.rest.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name})`).join("\n"), sum: riBestTries(a)[0]!.sum!, rest: riRest(job, a).map(([v, line]) => `${v} (${line})`).join("; ") }), careful: !a.rest.length };
   if (a.choose) {
     const two = riTwoSums(a)!, [one, other] = a.choose.length ? [two[1]!, two[0]!] : [two[0]!, two[1]!], u = riUsed(job, [one]), v = riUsed(job, [other]);
@@ -222,7 +222,7 @@ function riBarePercent(job: RiJob, s: string): boolean {
 /** What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95. */
 function riPercents(text: string, decimal: string): RiFrac[] {
   const t = riDigits(text).toLowerCase();
-  return [...t.matchAll(RN)].flatMap((m) => { const v = riNumber(m[0], decimal); if (!v || v.n > 100n * v.d) return []; const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""), d = v.d * 100n; return RIR.percent_words.some((w) => after.startsWith(w)) ? [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)] : []; });
+  return [...t.matchAll(RN)].flatMap((m) => { const v = riNumber(m[0], decimal); if (!v || v.n > 100n * v.d) return []; const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""), d = v.d * 100n; return RIR.percent_words.some((w) => after.startsWith(w)) ? [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)] : []; }).concat(RI_PARTS.flatMap(([n, re]) => (n !== 3 && re.test(riMarks(text.toLowerCase())) ? (n === 2 ? [riFrac(50n)] : [riFrac(25n), riFrac(75n), riFrac(1n, 4n), riFrac(3n, 4n), riFrac(5n, 4n)]) : [])));   // "a quarter more" may be written as 1.25 or 25%
 }
 /** 900 minus 15 percent written as 900 - 15/100: a share taken from a price as if it were money. Cents beside euros (5 + 50/100) stay. */
 function riPercentOffAPrice(job: RiJob, s: string): boolean {
@@ -507,7 +507,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
   } else { const a = job.asks!.find((x) => x.outcome === null)!; 
     if (want.kind === "side" || want.kind === "side_shop") riSide(job, a, r);
     else if (want.kind === "choose") riChoose(job, a, riOneSum(job, r));
-    else if (want.kind === "back") { const said = String(r.right ?? "").trim().toUpperCase(), fits = said.length === 1 && "ABCD".includes(said) && riTurned(job, a)["ABCD".indexOf(said)] === riTop(a); a.back!.push(fits); a.outcome = fits ? "answered" : "unsure"; a.why = fits ? null : "tries_differ"; }
+    else if (want.kind === "back") { const said = String(r.right ?? "").trim().toUpperCase(), read = /^[^A-Z]*([ABCD])(?![A-Z])/.exec(said), fits = !!read && riTurned(job, a)["ABCD".indexOf(read[1]!)] === riTop(a); a.back!.push(fits); if (read || a.back!.length > 1) { a.outcome = fits ? "answered" : "unsure"; a.why = fits ? null : "tries_differ"; } }
     else if (want.kind === "rest") { const key = riRoundedLike(riBestTries(a), riOneSum(job, r));
       a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
     else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } const step = riOnlyAStep(a, t); delete a.step; if (step) { a.step = t.sum!; a.stepped = true; } else { a.tries.push(t); riSameButRounded(a); riSettle(a); } riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }

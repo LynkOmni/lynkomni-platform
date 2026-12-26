@@ -365,7 +365,7 @@ def ask_model(job):
     if "back" in a:
         best = _best_tries(a)
         ways = "\n".join(f"{'ABCD'[i]}: " + " ".join(x for x in (shown(Fraction(k))[0], _agreed_unit(best)) if x) for i, k in enumerate(_turned(job, a)))
-        return dict(_say("back", 0, job, ask=a["ask"], passages=_show(_near(job, a)), ways=ways), careful=True)
+        return dict(_say("back", len(a["back"]), job, ask=a["ask"], passages=_show(_near(job, a)), ways=ways), careful=True)
     if "choose" in a:
         one, two_ = _two_sums(a) if not a["choose"] else _two_sums(a)[::-1]  # the second model sees them the other way round
         apart = sorted(_used(job, [one]) ^ _used(job, [two_]), key=lambda v: (Fraction(v), v))
@@ -425,8 +425,10 @@ def take(job, reply, ms=0):
             _choose(job, a, _one_sum(job, r))
         elif want["kind"] == "back":
             said = str(r.get("right", "")).strip().upper()
-            a["back"].append(len(said) == 1 and said in "ABCD" and _turned(job, a)["ABCD".index(said):][:1] == [_best(a)])
-            a.update(outcome="answered" if a["back"][0] else "unsure", why=None if a["back"][0] else "tries_differ")
+            read = re.match(r"[^A-Z]*([ABCD])(?![A-Z])", said)
+            a["back"].append(read is not None and _turned(job, a)["ABCD".index(read[1]):][:1] == [_best(a)])
+            if read is not None or len(a["back"]) > 1:                       # a reply that names no letter says nothing: it is asked for once more
+                a.update(outcome="answered" if a["back"][-1] else "unsure", why=None if a["back"][-1] else "tries_differ")
         elif want["kind"] == "rest":
             key = _rounded_like(_best_tries(a), _one_sum(job, r))
             a["rest"].append(key)
@@ -490,6 +492,9 @@ def _percents(text, decimal):
         v = number(m.group(), decimal)
         if v is not None and v <= 100 and t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
             out += [v / 100, 1 + v / 100, 1 - v / 100]
+    low = _plain_marks(text.lower())                                         # "a quarter more" may be written as 1.25 or 25%
+    for n, vs in ((2, (50,)), (4, (25, 75, Fraction(1, 4), Fraction(3, 4), Fraction(5, 4)))):
+        out += [Fraction(v) for v in vs] if _PARTS[n].search(low) else []
     return out
 
 

@@ -135,7 +135,7 @@ FOUR = [("Combien de loyer paie Marc de février à juillet ?", [{"name": "Bail"
          [_plan("What does the student pay for the copies?", "words"), "I cannot tell.", "{}", _read(("first pages", "50", 1), ("price", "100", 1), ("further price", "60", 1), ("pages", "80", 2), ("cover", "500", 2))] + _sums(*["F1 * F2 + (F4 - F1) * F3 + F5"] * 4)),
         # four stones for one square metre, divided by both models: the answer does not come back to the text, or a reply cannot be read
         *[("How many stones are needed?", [{"name": "Path", "text": "The path is 27 square metres. Four stones cover one square metre."}], "business_computer", None,
-           [_plan("How many stones are needed?", "number"), _read(("path", "27", 1))] + _sums(*["up(F1 / 4)"] * 3) + [back]) for back in ('@{"why":"4 stones for one, so more than 27","right":"B"}', "@I cannot say.", '@{"right":"a"}')],
+           [_plan("How many stones are needed?", "number"), _read(("path", "27", 1))] + _sums(*["up(F1 / 4)"] * 3) + back) for back in (['@{"why":"4 stones for one, so more than 27","right":"B"}'], ["@I cannot say.", "@No."], ["@I cannot say.", '@{"right":"a: 7"}'])],
         # a number said as a word is read as a figure, and one that stands nowhere is not
         ("How many stones are needed?", [{"name": "Path", "text": "The path is 27 square metres. Four stones cover one square metre."}], "business_computer", None,
          [_plan("How many stones are needed?", "number"), _read(("path", "27", 1), ("stones for one", "4", 1), ("nowhere", "5", 1))] + _sums(*["F1 * F2"] * 3)),
@@ -155,7 +155,12 @@ FOUR = [("Combien de loyer paie Marc de février à juillet ?", [{"name": "Bail"
             _read(("price", "2,900", 1), ("litres", "65", 2), ("delivery", "5,000", 2))] + _sums(*end)) for end in (["F1 * F2 + F3"] * 4, ["F1 * F2 + F3", "F1", "F2", "F3"])],
         # a rent that rises in the middle: the months on each side of the change are counted for the models
         ("How much rent is paid from March to October, both months included?", [{"name": "Lease", "text": "The rent is 240,000 RWF a month. From August it rises by 5 percent."}], "business_computer", None,
-         [_plan("How much rent is paid from March to October, both months included?", "number"), _read(("rent", "240,000", 1), ("rise", "5", 1))] + _sums(*["5 * F1 + 3 * F1 * (1 + F2/100)"] * 4))]
+         [_plan("How much rent is paid from March to October, both months included?", "number"), _read(("rent", "240,000", 1), ("rise", "5", 1))] + _sums(*["5 * F1 + 3 * F1 * (1 + F2/100)"] * 4)),
+        # the 24 hours of a day count, and "a quarter more" may be written as 1.25 or 25%
+        ("How many litres are lost in a week?", [{"name": "Leak", "text": "The pipe loses 3 litres every 5 minutes, day and night."}], "business_computer", None,
+         [_plan("How many litres are lost in a week?", "number"), _read(("litres", "3", 1))] + _sums("3 * (7 * 24 * 60) / 5", "3 * (60 * 24 * 7 / 5)", "F1 * 24 * 7 * 60 / 5")),
+        ("Combien gagne-t-il cette semaine ?", [{"name": "Contrat", "text": "Il gagne 12 euros de l'heure. Au-delà de 35 heures, chaque heure est payée un quart de plus."}, {"name": "Semaine", "text": "Il a travaillé 39 heures."}], "business_computer", None,
+         [_plan("Combien gagne-t-il cette semaine ?", "number"), _read(("taux", "12", 1), ("seuil", "35", 1), ("heures", "39", 2))] + _sums("(F2 * F1) + (4 * F1 * 1.25)", "(F3 - F2) * F1 * (1 + 25%) + F2 * F1", "F2 * F1 + (F3 - F2) * (F1 + F1 / 4)"))]
 
 
 def play(j, replies, each=1):

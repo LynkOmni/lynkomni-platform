@@ -47,7 +47,7 @@ export interface RnHost {
   /** The business's own records for the one-tap tasks; without them a task is asked like any question. */
   tasks?: RkHost["tasks"];
   /** What the person asked LynkAssist to remember, on the page What LynkAssist remembers. keep gives the word that says what happened. */
-  memory?: { lines: () => readonly string[]; keep: (text: string) => "rn_mem_done" | "rn_mem_off" | "rn_mem_secret" | "rn_mem_no" };
+  memory?: { lines: () => readonly string[]; keep: (text: string) => "rn_mem_done" | "rn_mem_off" | "rn_mem_secret" | "rn_mem_no"; forget: (line: string) => void; on: () => boolean; turn: (on: boolean) => void };
   /** The voice that reads aloud; the device's own when not given. */
   voice?: RaVoice;
   /** Speaking instead of typing: listen asks the person first (the shared card) and gives null when there is no microphone; hear turns the sound into words
@@ -121,7 +121,7 @@ export class RianView {
     const pick = rcChoose({ zap: "none", kind: this.kind(), pages: this.chat.files.reduce((s, f) => s + Math.ceil(f.passages.join("").length / 3000), 0), lang: h.lang, country: h.country, clear: rzWords(q).length > 1, asked_back: askedBack || this.chat.turns.length > 2, unsure, crux: false }, this.nowOf());
     const model = pick.model === "flex" || pick.model === "volt" ? h.models[pick.model] : undefined;
     if ((pick.do === "stop" || pick.do === "answer" && !model) && this.mem(q).length) {                                  // no model answers now: what the person asked to remember still does
-      b.zap = { ...zap, kind: "sure", from: "memory", id: "memory", q: h.t("rn_mem_title"), a: this.mem(q).join("\n"), source: "memory", options: [] }; const t = this.last(); t.text = b.zap.a!; t.state = "done"; t.model = "zap"; t.place = "device"; t.check = "checked"; h.change(); return;
+      b.zap = { ...zap, kind: "sure", from: "remembered", id: "remembered", q: h.t("rn_mem_title"), a: this.mem(q).join("\n"), source: "remembered", options: [] }; const t = this.last(); t.text = b.zap.a!; t.state = "done"; t.model = "zap"; t.place = "device"; t.check = "checked"; h.change(); return;
     }
     if (pick.do !== "answer" || !model) { const t = this.last(); t.state = "done"; t.check = "checked"; b.back = pick.do === "ask_back"; b.why = pick.do === "stop" ? pick.why : pick.do === "answer" ? "busy" : null; h.change(); return; }
     this.halt = false; const records = this.recordsOf(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();
@@ -207,6 +207,8 @@ export class RianView {
     else if (k === "easy") easyAct("ra-easy");
     else if (k === "save") { const l = this.chat.turns[Number(x)]; if (l?.who === "person") { this.ask = "save"; this.keeping = Number(x); this.typed = Array.from(l.text.replace(/\s+/g, " ")).slice(0, 40).join("").trim(); this.share = false; this.note = ""; } }
     else if (k === "share") this.share = !this.share;
+    else if (k === "memoff") { const l = h.memory?.lines()[Number(x)]; if (l !== undefined) h.memory!.forget(l); }
+    else if (k === "memon") h.memory?.turn(!h.memory.on());
     else if (k === "mem") { const l = this.chat.turns[Number(x)]; if (h.memory && l?.who === "person") { this.remember(l.text.slice(0, 200)); return true; } }
     else if (k === "saveit") { const l = this.chat.turns[this.keeping], r = l?.who === "person" ? rzTaskSave(this.saved(), h.plan, h.me.id, this.typed, l.text, this.share && !this.alone) : null; if (r?.ok) { this.ask = ""; this.note = t("rn_file_added", { name: this.typed.trim() }); } else if (r) this.note = t(r.why === "plan_full" ? "rn_ts_full" : r.why === "same_title" ? "rn_ts_same" : "rn_why_empty", { n: String(RIAN_ZAP.tasks.saved[h.plan] ?? "") }); }
     else if (k === "mine") { const s = this.saved()[Number(x)]; if (s && (s.shared || s.by === h.me.id)) void this.send(s.ask); }
@@ -301,7 +303,7 @@ export class RianView {
   }
   private meHtml(text: string, i: number, busy: boolean): string {
     const t = this.h.t, card = this.ask === "save" && this.keeping === i ? `<div class="rn-card">${this.field("typed", t("rn_ts_save"), t("rn_title_hint"), this.typed)}${this.alone ? "" : `<label class="rn-tick" for="rn-share"><input type="checkbox" id="rn-share" data-act="rn:share"${this.share ? " checked" : ""}><span>${esc(t("rn_ts_share"))}</span></label>`}<div class="rn-row">${this.b("saveit", "rn_ts_save", { cls: "rn-go" })}${this.b("ask:save", "rn_back", { cls: "rn-plain" })}</div></div>` : "";
-    return `<div class="rn-me">${busy ? "" : this.iconB(`save:${i}`, "ui-bolt", "rn_ts_save") + (this.h.memory ? this.iconB(`mem:${i}`, "ui-checklist", "rn_mem_keep") : "") + this.iconB(`change:${i}`, "ui-edit", "rn_change")}<p dir="auto">${esc(text)}</p></div>${card}`;
+    return `<div class="rn-me">${busy ? "" : this.iconB(`save:${i}`, "ui-bolt", "rn_ts_save") + (this.h.memory ? this.iconB(`mem:${i}`, "ui-doc", "rn_mem_keep") : "") + this.iconB(`change:${i}`, "ui-edit", "rn_change")}<p dir="auto">${esc(text)}</p></div>${card}`;
   }
   /** What this person saved, and what the team shares: one tap asks it again. */
   private savedHtml(): string {
@@ -321,7 +323,7 @@ export class RianView {
     if (last && !z && x.state === "done" && !old) for (const f of rhAsked(this.chat, i, this.recordsOf(this.chat.turns[i - 1]?.text ?? ""))) out.push(this.say(t(f.line === undefined ? "rn_asked_none" : "rn_asked_here", { figure: f.value }) + (f.line === undefined ? "" : ` ${f.line}`), "", "ui-info")); if (x.state === "stopped" && !b.why) out.push(this.say(t("rn_stopped"))); if (b.why) out.push(this.say(t(`rn_why_${b.why}`), "", "ui-info"));
     if (b.why && last) out.push(`<div class="rn-chips">${b.next.includes("keep") ? this.b("keep", "rn_keep") : ""}${b.next.includes("person") ? this.b("person", "rn_person") : ""}</div>`);
     if (x.state !== "writing" && versions[v] && !b.why) {
-      const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : z.from === "memory" ? "rn_mem_title" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
+      const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : z.from === "remembered" ? "rn_mem_title" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
       out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? this.figures(i, "ui-check", "rn_checked", "rn-ok") : !old && fig && x.check === "not_checked" ? this.figures(i, "ui-warning", "rn_not_checked", "") : !old && fig && x.check === "yours" ? this.figures(i, "ui-info", "rn_yours", "") : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
     }
     if (this.looked === i && !z && !old && x.state !== "writing") out.push(this.whereHtml(i));
@@ -342,10 +344,15 @@ export class RianView {
     const t = this.h.t, d = this.draft!, need = Object.keys(d.fields).filter((f) => !d.fields[f]!.trim());
     return `<section class="rn-card"><h3>${esc(t("rn_draft"))}: ${esc(t(`rn_into_${d.kind}`))}</h3>${d.saved ? this.say(t("rn_confirmed"), "good", "ui-check") : `<p class="rn-dim">${esc(t("rn_draft_note"))}</p><div class="rn-grid">${Object.entries(RIAN_ZAP.forms.kinds[d.kind]).map(([f, of]) => this.field(`f:${f}`, t(`rn_f_${f}`), of === "day" ? "2027-01-31" : of === "time" ? "09:30" : of === "number" ? "20" : t(RN_HINT[f] ?? "rn_h_item"), d.fields[f]!, { need: need.includes(f), mode: of === "number" ? "decimal" : "text" })).join("")}</div>${need.length ? `<p class="rn-dim">${esc(t("rn_missing", { what: need.map((f) => t(`rn_f_${f}`)).join(", ") }))}</p>` : ""}<div class="rn-row">${this.b("confirm", "rn_confirm", { cls: "rn-go" })}${this.b("nodraft", "rn_back", { cls: "rn-plain" })}</div>`}</section>`;
   }
+  /** Everything it remembers, with Forget beside each line and the switch. */
+  private memHtml(): string {
+    const m = this.h.memory, t = this.h.t; if (!m) return ""; const lines = m.lines();
+    return `<section class="rn-card" aria-label="${esc(t("rn_mem_title"))}"><p class="rn-lab">${esc(t("rn_mem_title"))}</p><label class="rn-tick" for="rn-memon"><input type="checkbox" id="rn-memon" data-act="rn:memon"${m.on() ? " checked" : ""}><span>${esc(t("rn_mem_on"))}</span></label>${m.on() ? (lines.length ? `<ul class="rn-mem">${lines.map((l, i) => `<li><span dir="auto">${esc(l)}</span>${this.b(`memoff:${i}`, "rn_mem_forget", { cls: "rn-plain" })}</li>`).join("")}</ul>` : `<p class="rn-dim">${esc(t("rn_mem_empty"))}</p>`) : ""}${this.alone ? "" : `<p class="rn-dim">${esc(t("rn_mem_note"))}</p>`}</section>`;
+  }
   private useHtml(): string {
     const t = this.h.t, n = this.h.number, word = { volt: "rn_model_volt", crux: "rn_model_crux", crux_extra: "rn_model_extra" } as const;
     return `<section class="rn-card"><h3>${esc(t("rn_use"))}</h3>${rcMeter(this.h.meter, this.h.plan, this.h.day()).map((r) => `<div class="rn-use"><div><span>${esc(t(word[r.what]))}</span><span>${esc(t("rn_left", { n: n(String(r.left)) }))}</span></div>${r.limit ? `<div class="rn-bar" aria-hidden="true"><i style="inline-size:${Math.min(100, Math.round(100 * r.used! / r.limit))}%"></i></div><p class="rn-dim">${esc(t("rn_used_of", { used: n(String(r.used)), limit: n(String(r.limit)) }))} · ${esc(t(r.renews === "day" ? "rn_renews_day" : "rn_renews_month"))}</p>` : ""}</div>`).join("")}</section>
-      <section class="rn-card"><label class="rn-tick" for="rn-here"><input type="checkbox" id="rn-here" data-act="rn:here"${this.onlyHere ? " checked" : ""}><span><strong>${esc(t("rn_only_here"))}</strong><span class="rn-dim">${esc(t("rn_only_here_note"))}</span></span></label></section>${this.alone ? "" : this.b("go:controls", "rn_controls", { icon: "ui-settings" })}${this.h.shop && this.h.me.role === "owner" && RIAN_CHOICE.plans[this.h.plan].own_computers !== 0 ? `<button type="button" data-act="rn:go:own">${this.ic("ui-settings")}<span>${esc(this.h.shop.title)}</span></button>` : ""}`;
+      <section class="rn-card"><label class="rn-tick" for="rn-here"><input type="checkbox" id="rn-here" data-act="rn:here"${this.onlyHere ? " checked" : ""}><span><strong>${esc(t("rn_only_here"))}</strong><span class="rn-dim">${esc(t("rn_only_here_note"))}</span></span></label></section>${this.memHtml()}${this.alone ? "" : this.b("go:controls", "rn_controls", { icon: "ui-settings" })}${this.h.shop && this.h.me.role === "owner" && RIAN_CHOICE.plans[this.h.plan].own_computers !== 0 ? `<button type="button" data-act="rn:go:own">${this.ic("ui-settings")}<span>${esc(this.h.shop.title)}</span></button>` : ""}`;
   }
   private ownHtml(): string {
     const o = this.h.shop, limit = RIAN_CHOICE.plans[this.h.plan].own_computers as number | null; if (!o || this.h.me.role !== "owner") return this.say(this.h.t("rn_team_only_owner"), "", "ui-lock");

@@ -40,9 +40,10 @@ test("a figure of the question that stands nowhere is said so, and a bare yes sh
   const three = make("Your profit is {{186500 - 31000}} RWF.", { records }); await three.v.send("What profit did we make?"); assert.match(three.v.html(), /No costs stand in these records/); assert.doesNotMatch(three.v.html(), /155,500/);
 });
 test("the chat remembers when asked, uses it with its place shown, and answers from it when no model works", async () => {
-  const kept: string[] = [], memory = { lines: () => kept, keep: (x: string) => (/[0-9]{12}/.test(x) ? "rn_mem_secret" as const : (kept.push(x), "rn_mem_done" as const)) };
+  const kept: string[] = [], memory = { lines: () => kept, keep: (x: string) => (/[0-9]{12}/.test(x) ? "rn_mem_secret" as const : (kept.push(x), "rn_mem_done" as const)), forget: (x: string) => void kept.splice(kept.indexOf(x), 1), on: () => true, turn: () => undefined };
   const asked: string[] = [], model: RnModel = async function* (p) { asked.push(JSON.stringify(p.messages)); yield "On Tuesdays."; }, { v } = make("", { memory, models: { flex: model, volt: model } }); await v.send("Remember that our supplier delivers on Tuesdays"); assert.deepEqual(kept, ["our supplier delivers on Tuesdays"]); assert.match(v.html(), /Remembered\. our supplier/); assert.equal(asked.length, 0);
   await v.send("Remember 4111111111111111"); assert.equal(kept.length, 1); assert.match(v.html(), /Not kept/);
   await v.send("When does the supplier deliver the goods?"); assert.equal(asked.length, 1); assert.match(asked[0]!, /What LynkAssist remembers\) our supplier delivers on Tuesdays/);
+  v.act("rn:go:use"); assert.match(v.html(), /What LynkAssist remembers[^]*our supplier delivers[^]*rn:memoff:0/); v.act("rn:memoff:0"); assert.equal(kept.length, 0); assert.match(v.html(), /Nothing remembered yet/); kept.push("our supplier delivers on Tuesdays");
   const off = make("", { memory, models: {} }); await off.v.send("When does the supplier deliver the goods?"); assert.match(off.v.html(), /our supplier delivers on Tuesdays/);
 });
