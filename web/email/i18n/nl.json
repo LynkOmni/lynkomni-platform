@@ -90,6 +90,11 @@
   "em_word": "Uw geheime woord: {word}",
   "em_booking_place_gone": "Kies een andere plaats",
   "em_layout_deletes_soon": "Een opgeslagen plattegrond wordt binnenkort verwijderd",
-  "em_side_question": "Een vraag voor u: beantwoord gewoon deze e-mail"
+  "em_side_question": "Een vraag voor u: beantwoord gewoon deze e-mail",
+  "em_own_help_answered": "{name} heeft uw verzoek beantwoord",
+  "em_own_help_asked": "{name} vraagt om uw advies",
+  "em_own_help_received": "We hebben uw verzoek",
+  "em_own_help_report": "Een gepland rapport van uw helpdesk is klaar",
+  "em_own_help_solved": "Uw verzoek is opgelost"
  }
 }

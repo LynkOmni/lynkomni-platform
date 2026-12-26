@@ -90,6 +90,11 @@
   "em_word": "Вашата тайна дума: {word}",
   "em_booking_place_gone": "Моля, изберете друго място",
   "em_layout_deletes_soon": "Запазена схема скоро ще бъде изтрита",
-  "em_side_question": "Въпрос към Вас: просто отговорете на този имейл"
+  "em_side_question": "Въпрос към Вас: просто отговорете на този имейл",
+  "em_own_help_answered": "{name} отговори на заявката ви",
+  "em_own_help_asked": "{name} иска вашия съвет",
+  "em_own_help_received": "Получихме заявката ви",
+  "em_own_help_report": "Планираният отчет за помощта е готов",
+  "em_own_help_solved": "Заявката ви е решена"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Beantwortet",
   "ch_assist_first": "LynkAssist antwortet zuerst. Ein Mensch ist nur einen Tipp entfernt.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Teamleitung",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Verifiziert",
+  "ch_line_business_joined": "{name} ist dem Chat beigetreten",
   "ch_line_joined": "{name} von LynkSupport ist dem Chat beigetreten",
   "ch_line_left": "{name} hat den Chat verlassen. LynkAssist ist wieder da.",
   "ch_line_passed": "{from} hat Sie an {to} im Team {team} übergeben. {to} hat das ganze Gespräch, Sie müssen also nichts wiederholen.",

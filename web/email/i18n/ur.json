@@ -90,6 +90,11 @@
   "em_word": "آپ کا خفیہ لفظ: {word}",
   "em_booking_place_gone": "براہ کرم کوئی دوسری جگہ منتخب کریں",
   "em_layout_deletes_soon": "ایک محفوظ نقشہ جلد مٹا دیا جائے گا",
-  "em_side_question": "آپ کے لیے ایک سوال: بس اس ای میل کا جواب دیں"
+  "em_side_question": "آپ کے لیے ایک سوال: بس اس ای میل کا جواب دیں",
+  "em_own_help_answered": "{name} نے آپ کی درخواست کا جواب دیا",
+  "em_own_help_asked": "{name} آپ کا مشورہ چاہتا ہے",
+  "em_own_help_received": "ہمیں آپ کی درخواست مل گئی",
+  "em_own_help_report": "آپ کے مدد ڈیسک کی طے شدہ رپورٹ تیار ہے",
+  "em_own_help_solved": "آپ کی درخواست حل ہو گئی"
  }
 }

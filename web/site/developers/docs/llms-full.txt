@@ -617,6 +617,40 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | storefront:reviews.read:listing |
 | storefront:reviews.read:stars |
 | storefront:reviews.read:text |
+| support:articles.read:did_not_help |
+| support:articles.read:helped |
+| support:articles.read:id |
+| support:articles.read:live |
+| support:articles.read:text |
+| support:articles.read:title |
+| support:articles.write:live |
+| support:articles.write:text |
+| support:articles.write:title |
+| support:tickets.read messages:at |
+| support:tickets.read messages:by |
+| support:tickets.read messages:text |
+| support:tickets.read:answered_at |
+| support:tickets.read:asked_at |
+| support:tickets.read:channel |
+| support:tickets.read:customer |
+| support:tickets.read:id |
+| support:tickets.read:in_time |
+| support:tickets.read:kind |
+| support:tickets.read:lang |
+| support:tickets.read:messages |
+| support:tickets.read:passed |
+| support:tickets.read:promised_at |
+| support:tickets.read:solved_at |
+| support:tickets.read:stars |
+| support:tickets.read:state |
+| support:tickets.read:team |
+| support:tickets.read:urgent |
+| support:tickets.read:with_person |
+| support:tickets.write:customer |
+| support:tickets.write:kind |
+| support:tickets.write:lang |
+| support:tickets.write:ref |
+| support:tickets.write:text |
 | survey:answers.read answers:choice |
 | survey:answers.read answers:number |
 | survey:answers.read answers:question |
@@ -1530,6 +1564,65 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/support/tickets" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"customer":"sample-4","text":"Where is my order?"}'
+```
+
+## support:tickets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| kind | text | Yes |
+| team | text | No |
+| channel | text | No |
+| lang | text | No |
+| customer | text | Yes |
+| urgent | yesno | No |
+| with_person | yesno | No |
+| asked_at | time | No |
+| promised_at | time | No |
+| answered_at | time | Yes |
+| solved_at | time | Yes |
+| in_time | yesno | Yes |
+| passed | whole | No |
+| stars | whole | Yes |
+| messages | list | Yes |
+
+## support:tickets.write
+
+| Field | Type | Optional |
+|---|---|---|
+| customer | text | No |
+| text | text | No |
+| lang | text | Yes |
+| kind | text | Yes |
+| ref | text | Yes |
+
+## support:articles.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| title | object | No |
+| text | object | No |
+| live | yesno | No |
+| helped | whole | No |
+| did_not_help | whole | No |
+
+## support:articles.write
+
+| Field | Type | Optional |
+|---|---|---|
+| title | object | No |
+| text | object | No |
+| live | yesno | Yes |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 

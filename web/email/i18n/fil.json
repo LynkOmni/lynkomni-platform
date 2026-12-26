@@ -90,6 +90,11 @@
   "em_word": "Ang iyong lihim na salita: {word}",
   "em_booking_place_gone": "Pumili po ng ibang puwesto",
   "em_layout_deletes_soon": "Malapit nang burahin ang isang naka-save na ayos",
-  "em_side_question": "May tanong para sa iyo: sagutin lang ang email na ito"
+  "em_side_question": "May tanong para sa iyo: sagutin lang ang email na ito",
+  "em_own_help_answered": "Sinagot ni {name} ang hiling mo",
+  "em_own_help_asked": "Humihingi ng payo mo ang {name}",
+  "em_own_help_received": "Natanggap namin ang hiling mo",
+  "em_own_help_report": "Handa na ang nakaplanong ulat ng iyong help desk",
+  "em_own_help_solved": "Nalutas na ang hiling mo"
  }
 }

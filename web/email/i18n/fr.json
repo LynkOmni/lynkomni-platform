@@ -90,6 +90,11 @@
   "em_word": "Votre mot secret : {word}",
   "em_booking_place_gone": "Veuillez choisir une autre place",
   "em_layout_deletes_soon": "Une disposition enregistrée sera bientôt supprimée",
-  "em_side_question": "Une question pour vous : répondez simplement à cet e-mail"
+  "em_side_question": "Une question pour vous : répondez simplement à cet e-mail",
+  "em_own_help_answered": "{name} a répondu à votre demande",
+  "em_own_help_asked": "{name} demande votre avis",
+  "em_own_help_received": "Nous avons reçu votre demande",
+  "em_own_help_report": "Un rapport prévu de votre service d'aide est prêt",
+  "em_own_help_solved": "Votre demande est résolue"
  }
 }

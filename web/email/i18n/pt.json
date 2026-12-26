@@ -90,6 +90,11 @@
   "em_word": "A sua palavra secreta: {word}",
   "em_booking_place_gone": "Escolha outro lugar",
   "em_layout_deletes_soon": "Uma planta guardada será eliminada em breve",
-  "em_side_question": "Uma pergunta para si: basta responder a este email"
+  "em_side_question": "Uma pergunta para si: basta responder a este email",
+  "em_own_help_answered": "{name} respondeu ao seu pedido",
+  "em_own_help_asked": "{name} pede seu conselho",
+  "em_own_help_received": "Recebemos o seu pedido",
+  "em_own_help_report": "Um relatório planeado do seu serviço de ajuda está pronto",
+  "em_own_help_solved": "O seu pedido está resolvido"
  }
 }

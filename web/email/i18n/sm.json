@@ -90,6 +90,11 @@
   "em_word": "Lau upu faalilolilo: {word}",
   "em_booking_place_gone": "Faamolemole filifili se isi nofoaga",
   "em_layout_deletes_soon": "O le a lata ona tapeina se ata na teuina",
-  "em_side_question": "O se fesili mo oe: na o le tali mai i lenei imeli"
+  "em_side_question": "O se fesili mo oe: na o le tali mai i lenei imeli",
+  "em_own_help_answered": "Ua tali {name} i lau talosaga",
+  "em_own_help_asked": "Ua talosaga {name} mo sau fautuaga",
+  "em_own_help_received": "Ua matou maua lau talosaga",
+  "em_own_help_report": "Ua saunia le lipoti fuafuaina a lau laulau fesoasoani",
+  "em_own_help_solved": "Ua foʻia lau talosaga"
  }
 }

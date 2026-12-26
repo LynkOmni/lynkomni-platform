@@ -30,7 +30,7 @@ import { mkRegularMost, mkSpreadBack } from "../../../ts/src/market.js";
 import { MC_LINES } from "../../../ts/src/marketcare.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
-import { ownLookVars } from "../../../ts/src/ownlook.js";
+import { ownLookVars } from "../../../ts/src/ownhead.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { wayArrive, wayBackHtml, wayBackTo } from "../../../ts/src/wayback.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";

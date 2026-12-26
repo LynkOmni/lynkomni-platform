@@ -90,6 +90,11 @@
   "em_word": "Kalmar sirrinka: {word}",
   "em_booking_place_gone": "Da fatan za a zaɓi wani wuri",
   "em_layout_deletes_soon": "Za a goge wani tsari da aka adana nan ba da daɗewa ba",
-  "em_side_question": "Akwai tambaya zuwa gare ku, amsa wannan imel kawai"
+  "em_side_question": "Akwai tambaya zuwa gare ku, amsa wannan imel kawai",
+  "em_own_help_answered": "{name} ya amsa buƙatarka",
+  "em_own_help_asked": "{name} na neman shawararka",
+  "em_own_help_received": "Mun karɓi buƙatarka",
+  "em_own_help_report": "Rahoton teburin taimako da ka tsara ya shirya",
+  "em_own_help_solved": "An warware buƙatarka"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Beantwoord",
   "ch_assist_first": "LynkAssist antwoordt eerst. Een mens is één tik verwijderd.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Teamleider",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Geverifieerd",
+  "ch_line_business_joined": "{name} neemt nu deel aan de chat",
   "ch_line_joined": "{name} van LynkSupport doet mee aan de chat",
   "ch_line_left": "{name} heeft de chat verlaten. LynkAssist is terug.",
   "ch_line_passed": "{from} heeft u doorgezet naar {to} bij {team}. {to} heeft het hele gesprek, dus u hoeft niets te herhalen.",

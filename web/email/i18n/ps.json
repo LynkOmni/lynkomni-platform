@@ -90,6 +90,11 @@
   "em_word": "ستاسو پټه کلمه: {word}",
   "em_booking_place_gone": "مهرباني وکړئ بل ځای وټاکئ",
   "em_layout_deletes_soon": "یو خوندي شوی جوړښت به ژر ړنګ شي",
-  "em_side_question": "تاسو ته یوه پوښتنه: یوازې دې برېښنالیک ته ځواب ورکړئ"
+  "em_side_question": "تاسو ته یوه پوښتنه: یوازې دې برېښنالیک ته ځواب ورکړئ",
+  "em_own_help_answered": "{name} ستاسو غوښتنې ته ځواب ورکړ",
+  "em_own_help_asked": "{name} ستاسو مشوره غواړي",
+  "em_own_help_received": "ستاسو غوښتنه مو ترلاسه کړه",
+  "em_own_help_report": "د مرستې د مېز پلان شوی راپور چمتو دی",
+  "em_own_help_solved": "ستاسو غوښتنه حل شوه"
  }
 }

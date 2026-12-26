@@ -53,7 +53,8 @@
   "school-family": "LynkSchool on a guardian's own phone, in their own account.",
   "booking-page": "LynkBooking, opened by a person on their own phone.",
   "health-supply": "The desk of a medicine supplier; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account."
+  "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account.",
+  "help-page": "A business's help page, opened by its customers on their own phone, tablet or computer."
  },
  "no_panel_services": [
   "lynkacc",

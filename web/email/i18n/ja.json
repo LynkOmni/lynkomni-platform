@@ -90,6 +90,11 @@
   "em_word": "あなたの合言葉: {word}",
   "em_booking_place_gone": "別の席をお選びください",
   "em_layout_deletes_soon": "保存した配置図がまもなく削除されます",
-  "em_side_question": "ご質問があります。このメールにそのままご返信ください"
+  "em_side_question": "ご質問があります。このメールにそのままご返信ください",
+  "em_own_help_answered": "{name} がお問い合わせに回答しました",
+  "em_own_help_asked": "{name} があなたの意見を求めています",
+  "em_own_help_received": "お問い合わせを受け付けました",
+  "em_own_help_report": "予定していたヘルプデスクのレポートができました",
+  "em_own_help_solved": "お問い合わせは解決しました"
  }
 }

@@ -90,6 +90,11 @@
   "em_word": "Igama lakho eliyimfihlo: {word}",
   "em_booking_place_gone": "Sicela ukhethe enye indawo",
   "em_layout_deletes_soon": "Uhlelo olugciniwe luzosulwa maduze",
-  "em_side_question": "Umbuzo oya kuwe: phendula nje le imeyili"
+  "em_side_question": "Umbuzo oya kuwe: phendula nje le imeyili",
+  "em_own_help_answered": "U-{name} usiphendulile isicelo sakho",
+  "em_own_help_asked": "{name} icela iseluleko sakho",
+  "em_own_help_received": "Sisitholile isicelo sakho",
+  "em_own_help_report": "Umbiko ohleliwe wedeski losizo usulungile",
+  "em_own_help_solved": "Isicelo sakho sixazululiwe"
  }
 }

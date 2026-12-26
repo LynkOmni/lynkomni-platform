@@ -90,6 +90,11 @@
   "em_word": "Ditt hemmelige ord: {word}",
   "em_booking_place_gone": "Velg en annen plass",
   "em_layout_deletes_soon": "Et lagret oppsett blir snart slettet",
-  "em_side_question": "Et spørsmål til deg: bare svar på denne e-posten"
+  "em_side_question": "Et spørsmål til deg: bare svar på denne e-posten",
+  "em_own_help_answered": "{name} har svart på forespørselen din",
+  "em_own_help_asked": "{name} ber om rådet ditt",
+  "em_own_help_received": "Vi har fått forespørselen din",
+  "em_own_help_report": "En planlagt rapport fra kundestøtten din er klar",
+  "em_own_help_solved": "Forespørselen din er løst"
  }
 }

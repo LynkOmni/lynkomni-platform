@@ -90,6 +90,11 @@
   "em_word": "Cuvântul dvs. secret: {word}",
   "em_booking_place_gone": "Vă rugăm să alegeți alt loc",
   "em_layout_deletes_soon": "O așezare salvată va fi ștearsă în curând",
-  "em_side_question": "O întrebare pentru dumneavoastră: răspundeți la acest e-mail"
+  "em_side_question": "O întrebare pentru dumneavoastră: răspundeți la acest e-mail",
+  "em_own_help_answered": "{name} a răspuns la cererea dumneavoastră",
+  "em_own_help_asked": "{name} vă cere sfatul",
+  "em_own_help_received": "Am primit cererea dumneavoastră",
+  "em_own_help_report": "Un raport planificat al serviciului de ajutor este gata",
+  "em_own_help_solved": "Cererea dumneavoastră este rezolvată"
  }
 }

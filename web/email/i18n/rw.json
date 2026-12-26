@@ -90,6 +90,11 @@
   "em_word": "Ijambo ryawe ry'ibanga: {word}",
   "em_booking_place_gone": "Hitamo undi mwanya",
   "em_layout_deletes_soon": "Igishushanyo cyabitswe kigiye gusibwa vuba",
-  "em_side_question": "Ikibazo cyawe: subiza gusa iyi imeyili"
+  "em_side_question": "Ikibazo cyawe: subiza gusa iyi imeyili",
+  "em_own_help_answered": "{name} yasubije ubusabe bwawe",
+  "em_own_help_asked": "{name} irasaba inama yawe",
+  "em_own_help_received": "Twakiriye ubusabe bwawe",
+  "em_own_help_report": "Raporo wateganyije y'ibiro by'ubufasha iriteguye",
+  "em_own_help_solved": "Ubusabe bwawe bwakemutse"
  }
 }

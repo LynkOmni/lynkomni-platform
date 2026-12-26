@@ -90,6 +90,11 @@
   "em_word": "Ọ̀rọ̀ àṣírí yín: {word}",
   "em_booking_place_gone": "Jọ̀wọ́ yan àyè mìíràn",
   "em_layout_deletes_soon": "A ó pa ètò kan tí a fi pamọ́ rẹ́ láìpẹ́",
-  "em_side_question": "Ìbéèrè kan wà fún yín: ẹ kàn dáhùn ímeèlì yìí"
+  "em_side_question": "Ìbéèrè kan wà fún yín: ẹ kàn dáhùn ímeèlì yìí",
+  "em_own_help_answered": "{name} ti dáhùn ìbéèrè yín",
+  "em_own_help_asked": "{name} ń béèrè ìmọ̀ràn rẹ",
+  "em_own_help_received": "A ti gba ìbéèrè yín",
+  "em_own_help_report": "Ìròyìn tábìlì ìrànlọ́wọ́ tí o ṣètò ti ṣetán",
+  "em_own_help_solved": "A ti yanjú ìbéèrè yín"
  }
 }

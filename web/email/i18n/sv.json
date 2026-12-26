@@ -90,6 +90,11 @@
   "em_word": "Ditt hemliga ord: {word}",
   "em_booking_place_gone": "Välj en annan plats",
   "em_layout_deletes_soon": "En sparad layout tas snart bort",
-  "em_side_question": "En fråga till dig: svara bara på det här mejlet"
+  "em_side_question": "En fråga till dig: svara bara på det här mejlet",
+  "em_own_help_answered": "{name} har svarat på ditt ärende",
+  "em_own_help_asked": "{name} ber om ditt råd",
+  "em_own_help_received": "Vi har fått ditt ärende",
+  "em_own_help_report": "En planerad rapport från din kundtjänst är klar",
+  "em_own_help_solved": "Ditt ärende är löst"
  }
 }

@@ -90,6 +90,11 @@
   "em_word": "您的暗语：{word}",
   "em_booking_place_gone": "请选择其他座位",
   "em_layout_deletes_soon": "一份已保存的布局图即将被删除",
-  "em_side_question": "有一个问题想请教您：直接回复此邮件即可"
+  "em_side_question": "有一个问题想请教您：直接回复此邮件即可",
+  "em_own_help_answered": "{name} 答复了您的请求",
+  "em_own_help_asked": "{name} 想听取您的建议",
+  "em_own_help_received": "我们已收到您的请求",
+  "em_own_help_report": "您计划的服务台报告已准备好",
+  "em_own_help_solved": "您的请求已解决"
  }
 }

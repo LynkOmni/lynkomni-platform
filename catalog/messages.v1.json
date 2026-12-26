@@ -4898,6 +4898,105 @@
    "actions": [],
    "build_section": 9,
    "note": "LynkCCTV: new software did not work, so the earlier one was put back"
+  },
+  {
+   "id": "own_help_report",
+   "area": "office",
+   "trigger": "OwnHelpReportDue",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open"
+   ],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: a report the business planned is ready, once for each full week or month and only when there were tickets; a link, never the figures"
+  },
+  {
+   "id": "own_help_received",
+   "area": "support",
+   "trigger": "OwnTicketMoved",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: a customer's ticket is there, in the business's name, with its number and never a word of it"
+  },
+  {
+   "id": "own_help_answered",
+   "area": "support",
+   "trigger": "OwnTicketMoved",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: the business answered; once until the customer writes again, a link and never the answer"
+  },
+  {
+   "id": "own_help_solved",
+   "area": "support",
+   "trigger": "OwnTicketMoved",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: the ticket is solved, with the way to rate it or open it again"
+  },
+  {
+   "id": "own_help_asked",
+   "area": "support",
+   "trigger": "OwnTicketMoved",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "LynkSupport as a business's own help desk: a partner outside the business is asked for advice; never the question or whose it is"
   }
  ],
  "system": {

@@ -90,6 +90,11 @@
   "em_word": "Neno lako la siri: {word}",
   "em_booking_place_gone": "Tafadhali chagua nafasi nyingine",
   "em_layout_deletes_soon": "Mpangilio uliohifadhiwa utafutwa hivi karibuni",
-  "em_side_question": "Swali kwako: jibu tu barua pepe hii"
+  "em_side_question": "Swali kwako: jibu tu barua pepe hii",
+  "em_own_help_answered": "{name} amejibu ombi lako",
+  "em_own_help_asked": "{name} inaomba ushauri wako",
+  "em_own_help_received": "Tumepokea ombi lako",
+  "em_own_help_report": "Ripoti uliyopanga ya dawati la msaada iko tayari",
+  "em_own_help_solved": "Ombi lako limetatuliwa"
  }
 }

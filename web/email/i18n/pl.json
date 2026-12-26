@@ -90,6 +90,11 @@
   "em_word": "Twoje tajne słowo: {word}",
   "em_booking_place_gone": "Prosimy wybrać inne miejsce",
   "em_layout_deletes_soon": "Zapisany układ wkrótce zostanie usunięty",
-  "em_side_question": "Pytanie do Pana/Pani: wystarczy odpowiedzieć na ten e-mail"
+  "em_side_question": "Pytanie do Pana/Pani: wystarczy odpowiedzieć na ten e-mail",
+  "em_own_help_answered": "{name}: jest odpowiedź na Twoje zgłoszenie",
+  "em_own_help_asked": "{name} prosi o Twoją radę",
+  "em_own_help_received": "Mamy Twoje zgłoszenie",
+  "em_own_help_report": "Zaplanowany raport działu pomocy jest gotowy",
+  "em_own_help_solved": "Twoje zgłoszenie jest rozwiązane"
  }
 }

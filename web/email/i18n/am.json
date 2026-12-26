@@ -90,6 +90,11 @@
   "em_word": "ሚስጥራዊ ቃልዎ፦ {word}",
   "em_booking_place_gone": "እባክዎ ሌላ ቦታ ይምረጡ",
   "em_layout_deletes_soon": "የተቀመጠ አቀማመጥ በቅርቡ ይሰረዛል",
-  "em_side_question": "ለእርስዎ ጥያቄ አለ፤ ለዚህ ኢሜይል መልስ ይስጡ"
+  "em_side_question": "ለእርስዎ ጥያቄ አለ፤ ለዚህ ኢሜይል መልስ ይስጡ",
+  "em_own_help_answered": "{name} ለጥያቄዎ መልስ ሰጥተዋል",
+  "em_own_help_asked": "{name} ምክርዎን ይጠይቃል",
+  "em_own_help_received": "ጥያቄዎ ደርሶናል",
+  "em_own_help_report": "ያቀዱት የእገዛ ዴስክ ሪፖርት ዝግጁ ነው",
+  "em_own_help_solved": "ጥያቄዎ ተፈትቷል"
  }
 }

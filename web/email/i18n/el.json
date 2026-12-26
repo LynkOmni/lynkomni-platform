@@ -90,6 +90,11 @@
   "em_word": "Η μυστική σας λέξη: {word}",
   "em_booking_place_gone": "Επιλέξτε μια άλλη θέση",
   "em_layout_deletes_soon": "Μια αποθηκευμένη διάταξη θα διαγραφεί σύντομα",
-  "em_side_question": "Μια ερώτηση για εσάς: απλώς απαντήστε σε αυτό το email"
+  "em_side_question": "Μια ερώτηση για εσάς: απλώς απαντήστε σε αυτό το email",
+  "em_own_help_answered": "Απάντηση στο αίτημά σας από: {name}",
+  "em_own_help_asked": "{name}: ζητά τη συμβουλή σας",
+  "em_own_help_received": "Λάβαμε το αίτημά σας",
+  "em_own_help_report": "Η προγραμματισμένη αναφορά βοήθειας είναι έτοιμη",
+  "em_own_help_solved": "Το αίτημά σας λύθηκε"
  }
 }

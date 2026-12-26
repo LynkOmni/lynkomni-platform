@@ -90,6 +90,11 @@
   "em_word": "كلمتك السرية: {word}",
   "em_booking_place_gone": "يرجى اختيار مكان آخر",
   "em_layout_deletes_soon": "سيُحذف مخطط محفوظ قريبًا",
-  "em_side_question": "لديك سؤال: يكفي الرد على هذه الرسالة"
+  "em_side_question": "لديك سؤال: يكفي الرد على هذه الرسالة",
+  "em_own_help_answered": "رد {name} على طلبك",
+  "em_own_help_asked": "{name}: طلب لمشورتك",
+  "em_own_help_received": "وصلنا طلبك",
+  "em_own_help_report": "تقرير مكتب المساعدة الذي خططت له جاهز",
+  "em_own_help_solved": "حُلّ طلبك"
  }
 }

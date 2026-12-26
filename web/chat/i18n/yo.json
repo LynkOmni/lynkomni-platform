@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "A ti dáhùn",
   "ch_assist_first": "LynkAssist ló ń dáhùn kọ́kọ́. Ènìyàn wà ní ìfọwọ́kàn kan.",
@@ -123,6 +123,7 @@
   "ch_what_order": "ọjà tí ẹ béèrè",
   "ch_who_helps": "Ta ló ń ràn mí lọ́wọ́?",
   "ch_why_got_chat": "Kí ló dé tí ìjíròrò yìí fi wá sọ́dọ̀ mi?",
-  "ch_write": "Ìfiránṣẹ́"
+  "ch_write": "Ìfiránṣẹ́",
+  "ch_line_business_joined": "{name} dara pọ̀ mọ́ ìjíròrò náà"
  }
 }

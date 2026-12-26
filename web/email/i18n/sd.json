@@ -90,6 +90,11 @@
   "em_word": "توهان جو ڳجهو لفظ: {word}",
   "em_booking_place_gone": "مهرباني ڪري ٻي جاءِ چونڊيو",
   "em_layout_deletes_soon": "هڪ محفوظ ٿيل نقشو جلد ڊليٽ ٿيندو",
-  "em_side_question": "توهان لاءِ هڪ سوال: بس هن اي ميل جو جواب ڏيو"
+  "em_side_question": "توهان لاءِ هڪ سوال: بس هن اي ميل جو جواب ڏيو",
+  "em_own_help_answered": "{name} توهان جي درخواست جو جواب ڏنو",
+  "em_own_help_asked": "{name} توهان جي صلاح گهري ٿو",
+  "em_own_help_received": "توهان جي درخواست اسان کي ملي",
+  "em_own_help_report": "توهان جي مدد ڊيسڪ جي رٿيل رپورٽ تيار آهي",
+  "em_own_help_solved": "توهان جي درخواست حل ٿي وئي"
  }
 }

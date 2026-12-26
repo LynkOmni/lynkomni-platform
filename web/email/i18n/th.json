@@ -90,6 +90,11 @@
   "em_word": "คำลับของคุณ: {word}",
   "em_booking_place_gone": "โปรดเลือกที่นั่งอื่น",
   "em_layout_deletes_soon": "ผังที่บันทึกไว้จะถูกลบเร็ว ๆ นี้",
-  "em_side_question": "มีคำถามถึงคุณ เพียงตอบกลับอีเมลนี้"
+  "em_side_question": "มีคำถามถึงคุณ เพียงตอบกลับอีเมลนี้",
+  "em_own_help_answered": "{name} ตอบคำขอของคุณแล้ว",
+  "em_own_help_asked": "{name} ขอคำแนะนำจากคุณ",
+  "em_own_help_received": "เราได้รับคำขอของคุณแล้ว",
+  "em_own_help_report": "รายงานศูนย์ช่วยเหลือที่คุณวางแผนไว้พร้อมแล้ว",
+  "em_own_help_solved": "คำขอของคุณได้รับการแก้ไขแล้ว"
  }
 }

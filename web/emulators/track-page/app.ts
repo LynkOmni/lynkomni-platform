@@ -4,7 +4,7 @@
  *  as the shop's phone and the rider's. Only customer steps show: never an address, a phone number, the rider's identity or a
  *  position; live progress is a share of the trip. "Tell me each step" records how the customer wants to hear (by text message or
  *  in chat), in their language; offline, the page keeps the last known step and says so. */
-import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownlook.js";
+import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownhead.js";
 import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import type { UserState } from "../../../ts/src/pos.js";

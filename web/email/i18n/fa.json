@@ -90,6 +90,11 @@
   "em_word": "واژه محرمانه شما: {word}",
   "em_booking_place_gone": "لطفاً جای دیگری انتخاب کنید",
   "em_layout_deletes_soon": "یک چیدمان ذخیره‌شده به‌زودی حذف می‌شود",
-  "em_side_question": "پرسشی برای شما: کافی است به این ایمیل پاسخ دهید"
+  "em_side_question": "پرسشی برای شما: کافی است به این ایمیل پاسخ دهید",
+  "em_own_help_answered": "{name} به درخواستتان پاسخ داد",
+  "em_own_help_asked": "{name} نظر شما را می‌خواهد",
+  "em_own_help_received": "درخواستتان به ما رسید",
+  "em_own_help_report": "گزارش برنامه‌ریزی‌شدهٔ میز کمک شما آماده است",
+  "em_own_help_solved": "درخواستتان حل شد"
  }
 }

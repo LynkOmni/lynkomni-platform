@@ -90,6 +90,11 @@
   "em_word": "Gizli sözcüğünüz: {word}",
   "em_booking_place_gone": "Lütfen başka bir yer seçin",
   "em_layout_deletes_soon": "Kayıtlı bir yerleşim yakında silinecek",
-  "em_side_question": "Size bir soru var: bu e-postayı yanıtlamanız yeterli"
+  "em_side_question": "Size bir soru var: bu e-postayı yanıtlamanız yeterli",
+  "em_own_help_answered": "{name} talebinizi yanıtladı",
+  "em_own_help_asked": "{name} görüşünüzü istiyor",
+  "em_own_help_received": "Talebiniz bize ulaştı",
+  "em_own_help_report": "Planladığınız yardım masası raporu hazır",
+  "em_own_help_solved": "Talebiniz çözüldü"
  }
 }

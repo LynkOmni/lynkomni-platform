@@ -90,6 +90,11 @@
   "em_word": "Ihr geheimes Wort: {word}",
   "em_booking_place_gone": "Bitte wählen Sie einen anderen Platz",
   "em_layout_deletes_soon": "Ein gespeichertes Layout wird bald gelöscht",
-  "em_side_question": "Eine Frage an Sie: Antworten Sie einfach auf diese E-Mail"
+  "em_side_question": "Eine Frage an Sie: Antworten Sie einfach auf diese E-Mail",
+  "em_own_help_answered": "{name} hat Ihre Anfrage beantwortet",
+  "em_own_help_asked": "{name} bittet um Ihren Rat",
+  "em_own_help_received": "Wir haben Ihre Anfrage",
+  "em_own_help_report": "Ein geplanter Bericht Ihres Helpdesks ist bereit",
+  "em_own_help_solved": "Ihre Anfrage ist gelöst"
  }
 }

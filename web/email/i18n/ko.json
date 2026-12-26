@@ -90,6 +90,11 @@
   "em_word": "나의 비밀 단어: {word}",
   "em_booking_place_gone": "다른 자리를 선택해 주세요",
   "em_layout_deletes_soon": "저장한 배치도가 곧 삭제됩니다",
-  "em_side_question": "문의가 있습니다. 이 이메일에 바로 답장해 주세요"
+  "em_side_question": "문의가 있습니다. 이 이메일에 바로 답장해 주세요",
+  "em_own_help_answered": "{name} 님이 요청에 답변했습니다",
+  "em_own_help_asked": "{name}에서 조언을 구합니다",
+  "em_own_help_received": "요청을 접수했습니다",
+  "em_own_help_report": "계획한 헬프 데스크 보고서가 준비되었습니다",
+  "em_own_help_solved": "요청이 해결되었습니다"
  }
 }

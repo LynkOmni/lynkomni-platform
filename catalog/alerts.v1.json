@@ -999,7 +999,8 @@
    "private": false,
    "shown_in": [
     "support-page",
-    "support-own"
+    "support-own",
+    "help-page"
    ],
    "section": "6",
    "session": "SUPPORT"

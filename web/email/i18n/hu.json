@@ -90,6 +90,11 @@
   "em_word": "Az Ön titkos szava: {word}",
   "em_booking_place_gone": "Kérjük, válasszon másik helyet",
   "em_layout_deletes_soon": "Egy mentett elrendezés hamarosan törlődik",
-  "em_side_question": "Egy kérdés Önhöz: csak válaszoljon erre az e-mailre"
+  "em_side_question": "Egy kérdés Önhöz: csak válaszoljon erre az e-mailre",
+  "em_own_help_answered": "{name} válaszolt a kérésére",
+  "em_own_help_asked": "{name} a tanácsát kéri",
+  "em_own_help_received": "Megkaptuk a kérését",
+  "em_own_help_report": "Az ügyfélszolgálat tervezett jelentése elkészült",
+  "em_own_help_solved": "A kérése megoldódott"
  }
 }

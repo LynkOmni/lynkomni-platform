@@ -90,6 +90,11 @@
   "em_word": "מילת הסוד שלך: {word}",
   "em_booking_place_gone": "נא לבחור מקום אחר",
   "em_layout_deletes_soon": "פריסה שמורה תימחק בקרוב",
-  "em_side_question": "שאלה אליך: פשוט יש להשיב לאימייל הזה"
+  "em_side_question": "שאלה אליך: פשוט יש להשיב לאימייל הזה",
+  "em_own_help_answered": "התקבלה תשובה לבקשה שלכם מאת {name}",
+  "em_own_help_asked": "{name}: בקשה לעצה שלך",
+  "em_own_help_received": "קיבלנו את הבקשה שלכם",
+  "em_own_help_report": "הדוח המתוכנן של מוקד העזרה שלך מוכן",
+  "em_own_help_solved": "הבקשה שלכם נפתרה"
  }
 }

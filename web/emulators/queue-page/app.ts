@@ -2,7 +2,7 @@
  *  no app and no account. See the wait before taking a ticket, join (the link, LynkChat or a basic phone, as the place's
  *  plan and the country's partner allow), follow the place in the queue, Running late once, Leave queue, "Please come now", and the
  *  place's public queue page. The buttons beside it play reception and the counters. Never a name; the phone number is never shown. */
-import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownlook.js";
+import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownhead.js";
 import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { markFor } from "../../../ts/src/brand.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";

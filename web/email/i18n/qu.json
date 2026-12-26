@@ -90,6 +90,11 @@
   "em_word": "Pakasqa simiyki: {word}",
   "em_booking_place_gone": "Ama hina kaychu, huk tiyanata akllay",
   "em_layout_deletes_soon": "Waqaychasqa plano qayllallapi chinkachisqa kanqa",
-  "em_side_question": "Huk tapukuy qampaq: kay emaillata kutichiy"
+  "em_side_question": "Huk tapukuy qampaq: kay emaillata kutichiy",
+  "em_own_help_answered": "{name} mañakuyniykita kutichin",
+  "em_own_help_asked": "{name} yuyayniykita mañasunki",
+  "em_own_help_received": "Mañakuyniykita chaskiyku",
+  "em_own_help_report": "Yanapay mesapa kamachisqa willakuynin listom",
+  "em_own_help_solved": "Mañakuyniyki allichasqaña"
  }
 }

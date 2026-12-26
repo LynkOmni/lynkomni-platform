@@ -90,6 +90,11 @@
   "em_word": "Ваша тајна реч: {word}",
   "em_booking_place_gone": "Изаберите друго место",
   "em_layout_deletes_soon": "Сачувани распоред ускоро ће бити избрисан",
-  "em_side_question": "Питање за Вас: само одговорите на овај имејл"
+  "em_side_question": "Питање за Вас: само одговорите на овај имејл",
+  "em_own_help_answered": "{name}: стигао је одговор на ваш захтев",
+  "em_own_help_asked": "{name} тражи ваш савет",
+  "em_own_help_received": "Примили смо ваш захтев",
+  "em_own_help_report": "Планирани извештај службе за помоћ је спреман",
+  "em_own_help_solved": "Ваш захтев је решен"
  }
 }

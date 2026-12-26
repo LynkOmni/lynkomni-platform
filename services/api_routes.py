@@ -256,6 +256,11 @@ def register(p):
         return passing(p.track_passes.add, m, i, b["step"], at=b.get("at"), **{k: b.get(k) for k in ("country", "place", "to")})
     d.route("trace:passes.read", passes); writes("trace:passes.write", make_pass, grow_pass)
 
+    # ---- LynkSupport: a business's own help desk by its tickets' public numbers; never a name, a contact or a note
+    desk = p.own_help
+    reads("support:tickets.read", lambda m, q: desk.app_tickets(m, q.get("state"), q.get("customer"), q.get("with") == "messages")); reads("support:articles.read", lambda m, q: desk.app_articles(m))
+    writes("support:tickets.write", lambda m, b: desk.app_open(m, b["customer"], b["text"], b.get("lang") or "en", b.get("kind"), b.get("ref")), lambda m, i, b: desk.app_write(m, i, b.get("text"), b.get("note"), b.get("ref")))
+    writes("support:articles.write", lambda m, b: desk.app_article(m, None, b["title"], b["text"], b.get("live")), lambda m, i, b: desk.app_article(m, i, b.get("title"), b.get("text"), b.get("live")))
     # ---- LynkChat: conversations, queues, people's statuses and reply times; never a note, a contact or a card number
     def said(fn, *a, **k):
         try: return fn(*a, **k)

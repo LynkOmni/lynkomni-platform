@@ -90,6 +90,11 @@
   "em_word": "Your secret word: {word}",
   "em_booking_place_gone": "Please choose another place",
   "em_layout_deletes_soon": "A saved layout will be deleted soon",
-  "em_side_question": "A question for you: just reply to this email"
+  "em_side_question": "A question for you: just reply to this email",
+  "em_own_help_answered": "{name} answered your request",
+  "em_own_help_asked": "{name} asks for your advice",
+  "em_own_help_received": "We have your request",
+  "em_own_help_report": "A help desk report you planned is ready",
+  "em_own_help_solved": "Your request is solved"
  }
 }

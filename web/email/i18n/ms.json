@@ -90,6 +90,11 @@
   "em_word": "Kata rahsia anda: {word}",
   "em_booking_place_gone": "Sila pilih tempat lain",
   "em_layout_deletes_soon": "Pelan yang disimpan akan dipadam tidak lama lagi",
-  "em_side_question": "Soalan untuk anda: hanya balas e-mel ini"
+  "em_side_question": "Soalan untuk anda: hanya balas e-mel ini",
+  "em_own_help_answered": "{name} menjawab permintaan anda",
+  "em_own_help_asked": "{name} meminta nasihat anda",
+  "em_own_help_received": "Kami menerima permintaan anda",
+  "em_own_help_report": "Laporan terancang meja bantuan anda sudah sedia",
+  "em_own_help_solved": "Permintaan anda telah selesai"
  }
 }
