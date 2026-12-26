@@ -222,7 +222,7 @@ class BusinessesAndMoney(unittest.TestCase):
             for i, o in zip(items, olds): i["status"] = o; i.pop("real_adapter", None)
 
     def test_quiet_business_watch_drafts_a_check_in_and_payslips_are_read_only(self):
-        self.p.c.store.append(self.org, "d1", "SaleRecorded", {"total": 1}, ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 20 * DAY)))
+        self.p.c.store.append(self.org, "d1", "SaleRecorded", {"sale_id": "s1", "lines": [], "total": 1}, ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 20 * DAY)))
         ran = self.p.flow.tick("weekly", [self.org], time.time())
         ran = [r for r in ran if r["automation"] == "churn-watch"]
         self.assertEqual(ran[0]["automation"], "churn-watch"); self.assertEqual(ran[0]["level"], "draft")
