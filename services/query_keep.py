@@ -5,6 +5,7 @@ A device may work offline. It sends its changes in order, each with its own numb
 or failed with the reason, and a change sent twice counts once. When two devices changed the same goal, the later change stays, and a
 device's clock can never be ahead of the cloud's. Figures of a business's own files and of its own connected account serve that business
 only: nothing here is ever read for anybody else."""
+import calendar
 import datetime as dt
 import json
 import re
@@ -345,6 +346,15 @@ class QueryKeep:
                     if x and month in x["prepare"]: out.append({"word": w, "peak": x["peaks"][x["prepare"].index(month)]}); break
         return out
 
+    def month_figures(s, owner, site, month):
+        """A month as it ended, kept in its report so it says the same whenever a person opens it. visits: None when nothing was counted in it."""
+        q = lambda sql, *a: s.db.execute(sql, (owner, site, *a)).fetchall(); of = "from qy_visit where owner=? and site=? and substr(day,1,7)=?"
+        n = q(f"select sum(visits), count(*) {of}", month)[0]; end = month + "-31"
+        run = s.db.execute("select health from qy_run where owner=? and site=? and health is not null and ended<? order by ended desc limit 1", (owner, site, calendar.timegm((int(month[:4]) + (month[5:] == "12"), int(month[5:]) % 12 + 1, 1, 0, 0, 0)))).fetchone()
+        shown = dict(q("select word, sum(shows) from qy_place where owner=? and site=? and substr(day,1,7)=? group by word", month)); words = sorted((w for x, w in s.followed(owner) if x == site), key=lambda w: (-(shown.get(w) or 0), w))[:10]
+        return {"visits": n[0] if n[1] else None, "sources": q(f"select source, sum(visits) {of} group by source having sum(visits)>0 order by 2 desc, 1", month), "pages": q(f"select page, sum(visits) {of} group by page having sum(visits)>0 order by 2 desc, 1 limit 5", month),
+                "places": [[w, s._place(owner, site, w, end)] for w in words], "health": run[0] if run else None}
+
     def client_reports(s, owner, now=None):
         """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""
         today = dt.date.fromisoformat(_today(Q._now(now)))
@@ -353,7 +363,7 @@ class QueryKeep:
         for c in s.clients(owner):
             if not c["send"] or not c["websites"] or (c["id"], month) in have: continue
             sites = {w: {"visits": s.db.execute("select coalesce(sum(visits),0) from qy_visit where owner=? and site=? and substr(day,1,7)=?", (owner, w, month)).fetchone()[0], "words": s.db.execute("select count(*) from qy_word where owner=? and site=?", (owner, w)).fetchone()[0]} for w in c["websites"]}
-            out.append(s.q.draft(owner, "client_report", {"client": c["id"], "month": month, "websites": sites}, now))
+            out.append(s.q.draft(owner, "client_report", {"client": c["id"], "month": month, "websites": sites, "figs": {w: s.month_figures(owner, w, month) for w in sites}}, now))
         return out
 
     def _drafts(s, owner): return [json.loads(a) for a, in s.db.execute("select about from qy_draft where owner=? and kind='client_report'", (owner,))]

@@ -72,11 +72,11 @@ class QueryWrite:
     def sheets(s, owner, site=None): return [{"site": a, "name": b, "note": c, "parts": json.loads(p), "monthly": bool(m)} for a, b, c, p, m in s.db.execute("select site, name, note, parts, monthly from qy_sheet where owner=? and (? is null or site=?) order by site, name", (owner, site, site))]
 
     def month(s, owner, now=None):
-        """On the 1st, each monthly report once, as a draft for a person to open, read and send."""
-        month, out = _today(Q._now(now))[:7], []
+        """On the 1st, each monthly report of the month that ended, once, as a draft for a person to open, read and send."""
+        month, out = _today(Q._now(now) - int(_today(Q._now(now))[8:]) * Q.DAY)[:7], []
         have = {(a["website"], a["name"], a["month"]) for a, in ((json.loads(x),) for x, in s.db.execute("select about from qy_draft where owner=? and kind='own_report'", (owner,)))}
         for x in s.sheets(owner):
-            if x["monthly"] and (x["site"], x["name"], month) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": month, "parts": x["parts"]}, now))
+            if x["monthly"] and (x["site"], x["name"], month) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": month, "parts": x["parts"], "figs": {x["site"]: s.q.keep.month_figures(owner, x["site"], month)}}, now))
         return out
 
     def forget(s, owner):

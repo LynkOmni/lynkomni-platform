@@ -545,6 +545,7 @@ class QueryCloud:
             elif k == "redirects": rows = [[r["from"], r["to"]] for r in d["redirects"]] + [[r if isinstance(r, str) else r["address"], None] for r in d["ask"]]
             elif k == "free_and_paid": rows = [[w["word"], w["spend"]] for w in d["words"]]
             else: continue
+            if d.get("figs"): x["figs"] = d["figs"]
             out.append({**x, "rows": rows[:10], "all": len(rows)})
         return out
 

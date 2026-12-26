@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-N27D+eIBd+cfLgehJA07xCBUwCSaJqVvaE/VMxWKmMk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NJHRBInEEKtz4YXCMPEztieYQPNGZeT8+gdqNwRuLHk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -11602,9 +11602,9 @@ class LiveQuery {
         this.wayList.set(k, (this.wayList.get(k) ?? 0) + 1);
         return { ok: true };
     } const k = [site, v.day, page, v.kind_of_source, v.kind_of_device].join("\n"); this.visits.set(k, (this.visits.get(k) ?? 0) + 1); return { ok: true }; }
-    visitsOf(site, by) { const at = { day: 1, page: 2, source: 3, device: 4 }[by], o = {}; for (const [k, n] of this.visits) {
+    visitsOf(site, by, month = "") { const at = { day: 1, page: 2, source: 3, device: 4 }[by], o = {}; for (const [k, n] of this.visits) {
         const p = k.split("\n");
-        if (p[0] === site)
+        if (p[0] === site && p[1].startsWith(month))
             o[p[at]] = (o[p[at]] ?? 0) + n;
     } return o; }
     searched(site, typed, found) { const w = qyNorm(typed); if (!w || /@|\d{6,}/.test(typed.replace(/[\s().-]/g, "")) || w.split(" ").length > QUERY_REG.keywords.max_words)
@@ -11832,7 +11832,8 @@ function qsWorld(now) {
     const at = (kind, within) => ({ within, level: qySpeedLevel(kind, within) }), speeds = [{ page: "", visits: 2_140, shown: at("shown", 2_500), answered: at("answered", 150), jumped: at("jumped", 50) }, { page: "/", visits: 1_180, shown: at("shown", 2_000), answered: at("answered", 100), jumped: at("jumped", 25) }, { page: "/cakes", visits: 610, shown: at("shown", 5_000), answered: at("answered", 300), jumped: at("jumped", 200) }, { page: "/order", visits: 96, shown: at("shown", 3_000), answered: null, jumped: at("jumped", 10) }];
     const til = new Date((now + 61 * 86_400) * 1000).toISOString().slice(0, 10), moves = [["/old/fair", "/cakes/wedding", "broken"], ["/old/loaves", "/rye", "long_way"], ["/old/start", "/", "right"]].map(([a, b, state]) => ({ old: QS_SITE + a, new: QS_SITE + b, state: state, day: rday(2), until: til }));
     const listed = [{ address: "food-map.example/amas-bread", state: "read", missing: [], day: rday(2) }, { address: "city-guide.example/kigali/bakeries", state: "read", missing: ["Opening hours"], day: rday(2) }, { address: "map-book.example/p/441", state: "not_read", missing: [], day: rday(2) }].map((x) => ({ ...x, address: ["https", x.address].join("://") }));
-    return { invited: { from: "Ama's Bread", client: "Hill Tea" }, drafts: [{ id: 2, kind: "redirects", site, name: "", month: null, rows: [[`${QS_SITE}/old-cakes`, `${QS_SITE}/cakes`], [`${QS_SITE}/fair`, null]], all: 2 }, { id: 1, kind: "own_report", site, name: "Hill Tea", month: rday(0).slice(0, 7), rows: [], all: 0 }], speeds, moves, listed, checked: 34, lands: [{ word: "roll", country: "GB", waiting: 0, results: ["Soft bread rolls recipe", "Bake rolls with flour", "Sushi roll"].map((heads, i) => ({ address: ["https:", "", `uk${i}.example/roll`].join("/"), heads })) }, { word: "roll", country: "US", waiting: 0, results: ["Sushi roll menu", "Tuna roll with rice", "Dinner rolls"].map((heads, i) => ({ address: ["https:", "", `us${i}.example/roll`].join("/"), heads })) }], proofs: [{ part: "description", day: "2026-12-24", answer: "worked", low: 8, high: 21, pages: 14 }, { part: "title", day: "2026-12-24", answer: "not_sure", low: -4, high: 9, pages: 11 }], shop: { reviews: QS_REVIEWS.length, out: ["Birthday cake"] }, near: { branches: 3, words: [qsNear("bread", rday(1))] }, harm: { since: "2026-12-18", until: "2026-12-24", bad: 1_140, all: 1_260, sites: [{ site: "best-pills.example", signs: ["same_words", "no_topic"] }, { site: "win-cash.example", signs: ["same_words", "no_topic", "hidden_link"] }, { site: "link-farm.example", signs: ["links_everywhere", "copied_site"] }], left_out: ["city-forum.example"], read: 38, of: 41 }, linkFacts: [{ site: "city-news.example", popular: true, topic: false, counts: true }, { site: "food-map.example", popular: false, topic: true, counts: true }, { site: "link-list.example", popular: false, topic: false, counts: true }, { site: "forum.example", popular: true, topic: true, counts: false }], drafted, serverLog: [{ name: "Googlebot", real: 412, fake: 38, unchecked: 0, wasted: 27 }, { name: "GPTBot", real: 96, fake: 0, unchecked: 0, wasted: 4 }, { name: "ClaudeBot", real: 0, fake: 0, unchecked: 51, wasted: 2 }], all: [{ site, health: qyHealth(r), visits: 1_260, before: 1_410, up: 1, down: 1 }, { site: "amas-cafe.example", health: 72, visits: 480, before: 395, up: 3, down: 0 }], robots: { Googlebot: ["192.0.2.0/27"], bingbot: ["198.51.100.0/28"], GPTBot: ["203.0.113.0/28"] }, tell: { key: "5a6d706c652d6b65792d6e6f742d7265", state: "" }, open, rising: [{ word: "sourdough price", day: rday(2), sources: [{ source: "search_box", ratio_pct: 240 }, { source: "wikipedia", ratio_pct: 280 }] }], inside: [{ from: `${QS_SITE}/`, to: `${QS_SITE}/cakes`, words: "birthday cakes" }, { from: `${QS_SITE}/order`, to: `${QS_SITE}/rye`, words: "rye bread" }], today: new Date(now * 1000).toISOString().slice(0, 10), live, site, pages, health: qyHealth(r), findings, asked: r.reduce((n, x) => n + x.asked, 0), things, words, drop, told, report, old, ai, rivals, band: 500_000, gone: ["/old/rye", "/old/cakes.html", "/summer-fair"].map((p) => QS_SITE + p), voice: [{ word: "bread kigali", mine: 300, all: 1_000 }, { word: "birthday cake kigali", mine: 200, all: 2_000 }, { word: "rye bread", mine: 0, all: 500 }], outlines, texts: [{ address: `${QS_SITE}/rye`, text: "Rye bread \"price\":\"3000\" Our rye costs 3,500." }] };
+    const past = new Date(Date.UTC(Number(rday(0).slice(0, 4)), Number(rday(0).slice(5, 7)) - 1, 0)).toISOString().slice(0, 7), top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, 5);
+    return { invited: { from: "Ama's Bread", client: "Hill Tea" }, drafts: [{ id: 2, kind: "redirects", site, name: "", month: null, rows: [[`${QS_SITE}/old-cakes`, `${QS_SITE}/cakes`], [`${QS_SITE}/fair`, null]], all: 2 }, { id: 1, kind: "own_report", site, name: "Hill Tea", month: past, rows: [], all: 0, figs: { [site]: { visits: Object.values(live.visitsOf(site, "day", past)).reduce((n, x) => n + x, 0) || null, sources: top(live.visitsOf(site, "source", past)), pages: top(live.visitsOf(site, "page", past)), places: words.slice(0, 5).map((x) => [x.word, x.before || null]), health: 58 } } }], speeds, moves, listed, checked: 34, lands: [{ word: "roll", country: "GB", waiting: 0, results: ["Soft bread rolls recipe", "Bake rolls with flour", "Sushi roll"].map((heads, i) => ({ address: ["https:", "", `uk${i}.example/roll`].join("/"), heads })) }, { word: "roll", country: "US", waiting: 0, results: ["Sushi roll menu", "Tuna roll with rice", "Dinner rolls"].map((heads, i) => ({ address: ["https:", "", `us${i}.example/roll`].join("/"), heads })) }], proofs: [{ part: "description", day: "2026-12-24", answer: "worked", low: 8, high: 21, pages: 14 }, { part: "title", day: "2026-12-24", answer: "not_sure", low: -4, high: 9, pages: 11 }], shop: { reviews: QS_REVIEWS.length, out: ["Birthday cake"] }, near: { branches: 3, words: [qsNear("bread", rday(1))] }, harm: { since: "2026-12-18", until: "2026-12-24", bad: 1_140, all: 1_260, sites: [{ site: "best-pills.example", signs: ["same_words", "no_topic"] }, { site: "win-cash.example", signs: ["same_words", "no_topic", "hidden_link"] }, { site: "link-farm.example", signs: ["links_everywhere", "copied_site"] }], left_out: ["city-forum.example"], read: 38, of: 41 }, linkFacts: [{ site: "city-news.example", popular: true, topic: false, counts: true }, { site: "food-map.example", popular: false, topic: true, counts: true }, { site: "link-list.example", popular: false, topic: false, counts: true }, { site: "forum.example", popular: true, topic: true, counts: false }], drafted, serverLog: [{ name: "Googlebot", real: 412, fake: 38, unchecked: 0, wasted: 27 }, { name: "GPTBot", real: 96, fake: 0, unchecked: 0, wasted: 4 }, { name: "ClaudeBot", real: 0, fake: 0, unchecked: 51, wasted: 2 }], all: [{ site, health: qyHealth(r), visits: 1_260, before: 1_410, up: 1, down: 1 }, { site: "amas-cafe.example", health: 72, visits: 480, before: 395, up: 3, down: 0 }], robots: { Googlebot: ["192.0.2.0/27"], bingbot: ["198.51.100.0/28"], GPTBot: ["203.0.113.0/28"] }, tell: { key: "5a6d706c652d6b65792d6e6f742d7265", state: "" }, open, rising: [{ word: "sourdough price", day: rday(2), sources: [{ source: "search_box", ratio_pct: 240 }, { source: "wikipedia", ratio_pct: 280 }] }], inside: [{ from: `${QS_SITE}/`, to: `${QS_SITE}/cakes`, words: "birthday cakes" }, { from: `${QS_SITE}/order`, to: `${QS_SITE}/rye`, words: "rye bread" }], today: new Date(now * 1000).toISOString().slice(0, 10), live, site, pages, health: qyHealth(r), findings, asked: r.reduce((n, x) => n + x.asked, 0), things, words, drop, told, report, old, ai, rivals, band: 500_000, gone: ["/old/rye", "/old/cakes.html", "/summer-fair"].map((p) => QS_SITE + p), voice: [{ word: "bread kigali", mine: 300, all: 1_000 }, { word: "birthday cake kigali", mine: 200, all: 2_000 }, { word: "rye bread", mine: 0, all: 500 }], outlines, texts: [{ address: `${QS_SITE}/rye`, text: "Rye bread \"price\":\"3000\" Our rye costs 3,500." }] };
 }
 
 // ---- ts/src/outputs.js
@@ -13223,7 +13224,7 @@ class QueryView {
         if (this.page === "report")
             S.push(...this.reportSections(dir === "rtl"));
         const who = this.page === "report" ? (this.f["rpfor"] ?? "").trim() : "", title = `${who || String(QV_NAMES["me"])}: ${t(`qy_p_${this.page}`)}`;
-        return S.length ? { title, about: [w.site, this.c.day(w.today), ...(this.page === "report" && (this.f["rpnote"] ?? "").trim() ? [this.f["rpnote"].trim()] : [])], sections: S, lang, dir, file: `lynkquery-${w.site}-${this.page}` } : null;
+        return S.length ? { title, about: [w.site, this.page === "report" ? this.when() : this.c.day(w.today), ...(this.page === "report" && (this.f["rpnote"] ?? "").trim() ? [this.f["rpnote"].trim()] : [])], sections: S, lang, dir, file: `lynkquery-${w.site}-${this.page}${this.page === "report" && this.period ? `-${this.period.month}` : ""}` } : null;
     }
     out(a, lang, dir) { if (a === "save:facts") {
         const q = this.w.live, site = q.sites.get(this.w.site);
@@ -13251,6 +13252,7 @@ class QueryView {
         if (k !== "gsdo")
             this.invite = null;
         if (k === "go") {
+            this.period = null;
             this.page = x;
             this.all = this.sending = false;
             this.opened.clear();
@@ -13633,6 +13635,7 @@ class QueryView {
                 this.f["rpfor"] = y.name;
                 this.f["rpnote"] = y.note;
                 this.parts = [...y.parts];
+                this.period = null;
                 this.page = "report";
                 this.all = this.sending = false;
             }
@@ -13720,6 +13723,7 @@ class QueryView {
                     this.f["rpnote"] = s.note;
                     this.parts = [...s.parts];
                 }
+                this.period = d.month && d.figs ? { month: d.month, figs: d.figs } : null;
                 this.page = "report";
                 this.all = this.sending = false;
                 if (d.site && d.site !== this.w.site)
@@ -14023,7 +14027,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
         const lines = {
             first: () => [this.three().map((x) => `${x.what}. ${x.more}`), "approve"],
             fell: () => [this.fellBars().map((x) => `${x.name}: ${x.text}`), "ranks"],
-            visits: () => { const g = this.monthVisits(); return [g === null ? [] : [`${t("qy_goal_visits")}: ${this.c.num(g)}`, ...this.visitBars("source").map((x) => `${x.name}: ${x.text}`)], "visitors"]; },
+            visits: () => { const g = this.monthVisits(); return [g === null ? [] : [`${t("qy_goal_visits")}: ${this.c.num(g)}`, ...this.visitBars("source", this.w.today.slice(0, 7)).map((x) => `${x.name}: ${x.text}`)], "visitors"]; },
             places: () => [this.tracked().map((x) => `${x.word}: ${at(x.now)}`), "ranks"],
             missing: () => [q.searches(w.site, false).map((x) => `${x.word}: ${this.c.num(x.n)}`), "visitors"],
             goals: () => [this.goals().map((g) => `${g.name}: ${t(g.state === "no_data" ? "qy_no_data" : `qy_goal_${g.state}`)}. ${t("qy_goal_now", { a: g.now, b: g.to, c: g.by })}`), "setup"],
@@ -14042,7 +14046,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
     }
     shop() {
         const t = this.c.t, w = this.w, seen = this.monthVisits(), miss = w.live.searches(w.site, false).slice(0, 5), th = this.three().slice(0, 1);
-        return `<div class="qv"><h2>${qvEsc(t("qy_sf"))}</h2><p class="qv-sub">${qvEsc(t("qy_sf_sub"))}</p><div class="qv-cols">${this.card(t("qy_came"), `<p><b>${qvEsc(t("qy_goal_visits"))}: ${seen === null ? qvEsc(t("qy_no_data")) : this.c.num(seen)}</b></p>${this.bars(this.visitBars("source"))}`)}${this.card(t("qy_places"), `<ul class="qv-list">${this.tracked().slice(0, 5).map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.word)}</b></span><strong>${x.now ? this.c.num(x.now / 10) : qvEsc(t("qy_no_data"))}</strong></li>`).join("")}</ul>`)}${miss.length ? this.card(t("qy_nothing_found"), `<ul class="qv-list">${miss.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.word)}</b></span><strong>${this.c.num(x.n)}</strong></li>`).join("")}</ul>`, t("qy_nothing_found_sub")) : ""}${th.map((x) => this.card(t("qy_ask_first"), `<p><b>${qvEsc(x.what)}</b></p><p class="qv-sub">${qvEsc(x.more)}</p>`)).join("")}</div>${this.btn("go:home", t("qy_open"))} </div>`;
+        return `<div class="qv"><h2>${qvEsc(t("qy_sf"))}</h2><p class="qv-sub">${qvEsc(t("qy_sf_sub"))}</p><div class="qv-cols">${this.card(t("qy_came"), `<p><b>${qvEsc(t("qy_goal_visits"))}: ${seen === null ? qvEsc(t("qy_no_data")) : this.c.num(seen)}</b></p>${this.bars(this.visitBars("source", w.today.slice(0, 7)))}`)}${this.card(t("qy_places"), `<ul class="qv-list">${this.tracked().slice(0, 5).map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.word)}</b></span><strong>${x.now ? this.c.num(x.now / 10) : qvEsc(t("qy_no_data"))}</strong></li>`).join("")}</ul>`)}${miss.length ? this.card(t("qy_nothing_found"), `<ul class="qv-list">${miss.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.word)}</b></span><strong>${this.c.num(x.n)}</strong></li>`).join("")}</ul>`, t("qy_nothing_found_sub")) : ""}${th.map((x) => this.card(t("qy_ask_first"), `<p><b>${qvEsc(x.what)}</b></p><p class="qv-sub">${qvEsc(x.more)}</p>`)).join("")}</div>${this.btn("go:home", t("qy_open"))} </div>`;
     }
     news() {
         const t = this.c.t, w = this.w, q = w.live, L = w.report.last, at = (n) => this.c.num(n / 10), sites = q.rivals(w.site);
@@ -14152,13 +14156,18 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
     }
     part(a, b) { return b > a ? `<p class="qv-sub">${qvEsc(this.c.t("qy_shown_of", { a: this.c.num(a), b: this.c.num(b) }))}</p>` : ""; }
     partName(p) { return this.c.t({ health: "qy_health", visits: "qy_goal_visits", places: "qy_places", goals: "qy_goals", pages: "qy_tp", news: "qy_nw", todo: "qy_three", labels: "qy_lo", ways: "qy_wy", parts: "qy_tp_parts", rivals: "qy_rv", links: "qy_lk", named: "qy_named", tone: "qy_tn", facts: "qy_fc" }[p]); }
+    period = null;
+    when() { const m = this.period && this.period.figs[this.w.site] ? this.period.month : ""; if (!m)
+        return this.c.day(this.w.today); const e = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)), 0)).toISOString().slice(0, 10); return `${this.c.day(`${m}-01`)} – ${this.c.day(e)}`; }
     reportSections(marks = true) {
-        const t = this.c.t, w = this.w, seen = this.monthVisits(), top = qyTopPages(w.live.visitsOf(w.site, "page")), said = (l) => l.map((x) => `${x.name}: ${x.text}`), all = {
-            health: [w.health === null ? t("qy_no_data") : `${this.c.num(w.health)}/${this.c.num(100)}`], visits: [seen === null ? t("qy_no_data") : this.c.num(seen), ...this.visitBars("source").map((x) => `${x.name}: ${x.text}`)], places: this.tracked().slice(0, 10).map((x) => `${qvApart(x.word)}: ${x.now ? this.c.num(x.now / 10) : t("qy_no_data")}`),
+        const t = this.c.t, w = this.w, M = this.period?.figs[w.site], now = w.today.slice(0, 7), seen = M ? M.visits : this.monthVisits(), health = M ? M.health : w.health, top = qyTopPages(M ? Object.fromEntries(M.pages) : w.live.visitsOf(w.site, "page", now)), at = (x) => (x ? this.c.num(x / 10) : t("qy_no_data")), count = (n) => (n === null ? t("qy_no_data") : this.c.num(n)), said = (l) => l.map((x) => `${x.name}: ${x.text}`), all = {
+            health: [health === null ? t("qy_no_data") : `${this.c.num(health)}/${this.c.num(100)}`], visits: [count(seen), ...this.visitBars("source", now, M ? Object.fromEntries(M.sources) : undefined).map((x) => `${x.name}: ${x.text}`)], places: (M ? M.places : this.tracked().slice(0, 10).map((x) => [x.word, x.now])).map(([x, y]) => `${qvApart(x)}: ${at(y)}`),
             goals: this.goals().map((g) => `${g.name}: ${t("qy_goal_now", { a: g.now, b: g.to, c: g.by })}`), pages: top.pages.slice(0, 5).map((x) => `${qvApart(x.path)}: ${this.c.num(x.visits)}`), news: [...this.news().slice(0, 6).map((x) => `${x.day}: ${x.text}`), ...w.live.marks(w.site).slice(0, 3).map((m) => `${this.c.day(m.day)}: ${m.text}`)],
             todo: this.three().map((x) => x.what), labels: said(this.labelRows()), ways: said(this.wayRows()), parts: said(this.partRows().map((x) => ({ ...x, name: qvApart(x.name) }))), rivals: w.rivals.filter((x) => w.live.rivals(w.site).includes(x.rival)).map((x) => `${qvApart(x.rival)}: ${x.visits ? t("qy_rv_visits", { a: x.visits.low, b: x.visits.high }) : t("qy_no_data")}`), links: this.linkFigures().sites.slice(0, 10).map((x) => `${qvApart(x.site)}: ${this.c.num(x.links)}`), named: said(this.namedBars()), tone: said(this.toneBars()), facts: w.live.facts(w.site).map((x) => `${x.name}: ${x.value}`)
         };
-        return this.parts.filter((p) => all[p]?.length).map((p) => ({ heading: this.partName(p), lines: marks ? all[p] : all[p].map((x) => x.replace(/[\u2066\u2069]/g, "")) }));
+        const clean = (l) => (marks ? l : l.map((x) => x.replace(/[\u2066\u2069]/g, "")));
+        const more = Object.entries(this.period?.figs ?? {}).filter(([s]) => s !== w.site && w.live.mySites(this.who).includes(s)).map(([s, m]) => ({ heading: marks ? qvApart(s) : s, lines: clean([`${t("qy_goal_visits")}: ${count(m.visits)}`, ...(m.health === null ? [] : [`${t("qy_health")}: ${this.c.num(m.health)}/${this.c.num(100)}`]), ...m.places.slice(0, 5).map(([x, y]) => `${qvApart(x)}: ${at(y)}`)]) }));
+        return [...this.parts.filter((p) => all[p]?.length).map((p) => ({ heading: this.partName(p), lines: clean(all[p]) })), ...more];
     }
     reportCard() {
         const t = this.c.t, q = this.w.live, may = q.role(this.who) !== "viewer", rest = QUERY_REG.reports.parts.filter((p) => !this.parts.includes(p)).map((p) => ({ p, name: this.partName(p) })), mine = q.sheets(this.w.site), say = (act, word, about) => this.btn(act, t(word), "soft", ` aria-label="${qvEsc(`${t(word)}: ${about}`)}"`);
@@ -14166,7 +14175,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
     }
     report() {
         const t = this.c.t, l = this.reportSections(), who = (this.f["rpfor"] ?? "").trim(), note = (this.f["rpnote"] ?? "").trim();
-        return `${this.btn("go:home", t("qy_rp_back"))}<article class="qv-card"><h2>${qvEsc(who || this.w.site)}</h2><p class="qv-sub">${who ? `${qvEsc(qvApart(this.w.site))} · ` : ""}${qvEsc(this.c.day(this.w.today))}</p>${note ? `<p dir="auto">${qvEsc(note).replace(/\n/g, "<br>")}</p>` : ""}${l.length ? l.map((x) => `<h3>${qvEsc(x.heading)}</h3><ul class="qv-list">${("lines" in x ? x.lines ?? [] : []).map((y) => `<li class="qv-row"><span>${qvEsc(y)}</span></li>`).join("")}</ul>`).join("") : `<p>${qvEsc(t("qy_nothing"))}</p>`}</article>`;
+        return `${this.btn("go:home", t("qy_rp_back"))}<article class="qv-card"><h2>${qvEsc(who || this.w.site)}</h2><p class="qv-sub">${who ? `${qvEsc(qvApart(this.w.site))} · ` : ""}${qvEsc(this.when())}</p>${note ? `<p dir="auto">${qvEsc(note).replace(/\n/g, "<br>")}</p>` : ""}${l.length ? l.map((x) => `<h3>${qvEsc(x.heading)}</h3><ul class="qv-list">${("lines" in x ? x.lines ?? [] : []).map((y) => `<li class="qv-row"><span>${qvEsc(y)}</span></li>`).join("")}</ul>`).join("") : `<p>${qvEsc(t("qy_nothing"))}</p>`}</article>`;
     }
     startCard() {
         const t = this.c.t, w = this.w, q = w.live, s = q.sites.get(w.site);
@@ -14521,7 +14530,7 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
         const t = this.c.t, l = this.oldRows();
         return this.card(t("qy_old"), l.length ? this.long("qy_old", l.map((x) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(x.path)}: ${qvEsc(x.what)}</b><span>${qvEsc(x.figures)}</span></span><button type="button" class="qv-btn soft" data-qy="law:${qvEsc(x.address)}" aria-pressed="${x.law}" aria-label="${qvEsc(`${t("qy_old_law")}: ${x.path}`)}">${x.law ? `<span aria-hidden="true">✓ </span>` : ""}${qvEsc(t("qy_old_law"))}</button></li>`), this.many("old")) : `<p>${qvEsc(t("qy_no_data"))}</p>`, t("qy_old_sub"));
     }
-    visitBars(by) { const t = this.c.t, q = this.w.live, s = this.w.site; const l = Object.entries(q.visitsOf(s, by)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), all = l.reduce((n, x) => n + x[1], 0), p = qyParts100(l.map((x) => x[1])); return all ? l.map(([k, n], i) => ({ name: t(`qy_v_${k}`), bp: p[i], text: `${this.pct(p[i])} · ${this.c.num(n)}` })) : []; }
+    visitBars(by, month = "", given = this.w.live.visitsOf(this.w.site, by, month)) { const t = this.c.t; const l = Object.entries(given).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), all = l.reduce((n, x) => n + x[1], 0), p = qyParts100(l.map((x) => x[1])); return all ? l.map(([k, n], i) => ({ name: t(`qy_v_${k}`), bp: p[i], text: `${this.pct(p[i])} · ${this.c.num(n)}` })) : []; }
     speedRows() {
         const t = this.c.t, sec = (ms) => this.c.num(ms / 1_000);
         return this.w.speeds.map((r) => ({ name: r.page ? qvApart(r.page) : t("qy_sp_all"), text: [r.shown && t("qy_sp_shown", { a: sec(r.shown.within), b: t(`qy_sp_${r.shown.level}`) }), r.answered && t("qy_sp_answered", { a: sec(r.answered.within), b: t(`qy_sp_${r.answered.level}`) }), r.jumped && t(r.jumped.level === "good" ? "qy_sp_still" : "qy_sp_moves"), t("qy_sp_n", { n: r.visits })].filter(Boolean).join(" · ") }));
