@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QVJI9FT27A6XzumaHq62wUm1t89FObUinnmvW3OjhMY=' 'sha256-Nq3AavzzYi9FRvxpfKkGNxe/1889I4s4PVXIOTyRcCU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0fju7CxRknpSPTZAxMU0/Ayrlg/iJHT/tQ5B9jEJNpc=' 'sha256-Nq3AavzzYi9FRvxpfKkGNxe/1889I4s4PVXIOTyRcCU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -16437,10 +16437,15 @@ function init() {
             return;
         }
         if (el.dataset["in"] === "rp:q") {
+            const at = el.selectionStart;
             RPV.input("rp:q", el.value);
             draw();
+            const box = document.querySelector("#rp-q");
+            box?.focus();
+            if (at !== null)
+                box?.setSelectionRange(at, at);
             return;
-        }
+        } // the box is drawn again while somebody types in it
         if (el.dataset["in"]?.startsWith("ds:")) {
             MDS.input(el.dataset["in"], el.value);
             return;

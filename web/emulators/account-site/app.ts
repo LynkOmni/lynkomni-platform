@@ -1436,7 +1436,7 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"]?.startsWith("wl:")) { MW.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("ad:")) { if (MAD.input(el.dataset["in"], el.value)) draw(); return; }
-    if (el.dataset["in"] === "rp:q") { RPV.input("rp:q", el.value); draw(); return; }
+    if (el.dataset["in"] === "rp:q") { const at = el.selectionStart; RPV.input("rp:q", el.value); draw(); const box = document.querySelector<HTMLInputElement>("#rp-q"); box?.focus(); if (at !== null) box?.setSelectionRange(at, at); return; }   // the box is drawn again while somebody types in it
     if (el.dataset["in"]?.startsWith("ds:")) { MDS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("xp:")) { XP.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }
