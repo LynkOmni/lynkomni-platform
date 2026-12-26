@@ -159,6 +159,8 @@ class Platform(_Base):
         from services.saved_layouts import SavedLayouts
         s.saved_layouts = SavedLayouts(s)                     # layouts somebody saved: as many as they want, each with the day it goes (LL, section 8)
         from services.supply_calendar import SupplyCalendar
+        from services.layout_money import LayoutMoney
+        s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
         s.supply = SupplyCalendar(s)                          # what suppliers hire out and how many are free on each day (LL, E16)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.supply.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])
