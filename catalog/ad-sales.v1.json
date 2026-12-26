@@ -7,10 +7,10 @@
   "receipts": {"how": ["cpm"], "places": ["receipt_footer", "parking_receipt_footer"]},
   "till": {"how": ["cpm"], "places": ["pos_idle", "pos_after_sale"]},
   "dashboard": {"how": ["cpm"], "places": ["dashboard_card"]},
-  "screens": {"how": ["cpm"], "places": ["customer_display_idle", "dscreen_signage", "station_price_sign", "gate_lane_idle", "stop_board", "public_camera_page"]},
-  "listings": {"how": ["cpc"], "places": ["discover_listing", "shop_search_sponsored", "station_listing", "cctv_installer_listing", "route_services"]},
+  "screens": {"how": ["cpm"], "places": ["customer_display_idle", "dscreen_signage", "station_price_sign", "gate_lane_idle", "stop_board", "public_camera_page", "layout_entrance"]},
+  "listings": {"how": ["cpc"], "places": ["discover_listing", "shop_search_sponsored", "station_listing", "cctv_installer_listing", "route_services", "layout_suppliers"]},
   "suppliers": {"how": ["cpc", "share"], "places": ["reorder_promoted", "cctv_installer_listing"]},
-  "offers": {"how": ["share"], "places": ["loyalty_offer", "gate_pass_offer"]},
+  "offers": {"how": ["share"], "places": ["loyalty_offer", "gate_pass_offer", "layout_brand_offer"]},
   "sponsor": {"how": ["month"], "places": ["category_sponsor"]},
   "bookings": {"how": ["share"], "places": ["booking_listing"]}
  },

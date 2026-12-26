@@ -179,7 +179,7 @@
   "lynktrace": "M4",
   "lynkguard": "M4",
   "lynksentry": "M4",
-  "lynkbooking": "BOOK",
+  "lynkbooking": "BOOK", "layout": "BOOK",
   "lynkschool": "M4",
   "lynkproperty": "M4",
   "mesh": "M4",
