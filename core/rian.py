@@ -360,7 +360,9 @@ def ask_model(job):
         one, two_ = _two_sums(a) if not a["choose"] else _two_sums(a)[::-1]  # the second model sees them the other way round
         apart = sorted(_used(job, [one]) ^ _used(job, [two_]), key=lambda v: (Fraction(v), v))
         named = [next((f"{v} ({f['name']})" for f in job["facts"] if f["value"] == v), v) for v in apart if v not in ("1", "100")]
-        return dict(_say("choose", len(a["choose"]), job, ask=a["ask"], passages=_show(_near(job, a)), facts="\n".join(f"F{i + 1} = {f['value']} ({f['name']})" for i, f in enumerate(job["facts"])), a=one["sum"], b=two_["sum"], differ="; ".join(named) or "nothing: they put the same figures together in another way"), careful=bool(a["choose"]))
+        p = dict(_say("choose", len(a["choose"]) + (2 if "again" in a else 0), job, ask=a["ask"], passages=_show(_near(job, a)), facts="\n".join(f"F{i + 1} = {f['value']} ({f['name']})" for i, f in enumerate(job["facts"])), a=one["sum"], b=two_["sum"], differ="; ".join(named) or "nothing: they put the same figures together in another way"), careful=bool(a["choose"]))
+        p["user"] += _months_note(job, a)
+        return p
     if a["kind"] == "number":
         facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"]) if not _other_price(job, a, f)) or "(none)"
         p = _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
@@ -413,7 +415,7 @@ def take(job, reply, ms=0):
             a["back"].append(r.get("fits") is True)
             a.update(outcome="answered" if a["back"][0] else "unsure", why=None if a["back"][0] else "tries_differ")
         elif want["kind"] == "rest":
-            key = _one_sum(job, r)
+            key = _rounded_like(_best_tries(a), _one_sum(job, r))
             a["rest"].append(key)
             if key == _best_tries(a)[0]["key"]:
                 a.update(outcome="answered", why=None)
@@ -489,6 +491,12 @@ _MONTHS = {w: i for i, words in enumerate(D["month_words"]) for w in words}
 _MONTH = re.compile("|".join(_start(w) + ("" if _UNSPACED.search(w) else r"(?![0-9])" if len(w) > 5 else r"(?!\w)") for w in sorted(_MONTHS, key=lambda w: (-len(w), w))))
 
 
+def _months_in(text):
+    """[(the match, number of the month)] for every month a text names, letter for letter in its own places."""
+    low = "".join(c.lower() if len(c.lower()) == 1 else c for c in text)
+    return [(m, _MONTHS[m.group()]) for m in _MONTH.finditer(low) if not (m.group() in D["month_capital"] and text[m.start()].islower())]
+
+
 def months_between(text):
     """[(first name, last name, numbers of the months)] for each two months named one after the other in a sentence, both included ("février à juillet").
     Not when days or two different years stand beside them: then whole months are not what is meant."""
@@ -514,6 +522,12 @@ def _months_note(job, a):
     for x, y, m in list(seen.values())[:2]:
         v = {"from": x, "to": y, "n": str(len(m)), "list": ", ".join(D["months"][k] for k in m)}
         out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["months"])  # noqa: B023
+        change = {k: t[at.start():at.end()] for t in [p["text"] for p in _near(job, a)] for at, k in _months_in(t) if k in m[1:-1]}
+        if len(change) == 1:                                                  # "from May it rises": how many months lie on each side of it
+            k, name = next(iter(change.items()))
+            n = m.index(k)
+            v = {"from": x, "change": name, "before": str(n), "after": str(len(m) - n), "first": ", ".join(D["months"][q] for q in m[:n]), "then": ", ".join(D["months"][q] for q in m[n:])}
+            out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["months_split"])  # noqa: B023
     return out
 
 
@@ -688,9 +702,25 @@ def _two_sums(a):
     return [next(t for t in a["tries"] if t["key"] == k) for k in sorted(count, key=lambda k: -count[k])[:2]]
 
 
+def _rounded_like(tries, key):
+    """12.5 crates and 13 full crates are one answer: a check that forgot to round means the rounded result, when the sum it looks at rounds that way."""
+    v = Fraction(key) if "/" in key else None
+    if v is None or v.denominator == 1:
+        return key
+    for t in tries:
+        for way, n in ((r"up\(|ceil\(", v.__ceil__()), (r"down\(|floor\(", v.__floor__())):
+            if t["key"] == f"{n}/1" and re.search(way, t.get("sum", "")):
+                return t["key"]
+    return key
+
+
 def _choose(job, a, key):
     """Two sums stood against each other and both models were asked what sets them apart: only when both now write the same one of the two, and it was
     reached at least choose_min times before, is it the answer."""
+    if key == "bad" and "again" not in a:                                    # a reply that cannot be read says nothing: that model is asked once more
+        a["again"] = True
+        return
+    key = _rounded_like(_two_sums(a), key)
     a["choose"].append(key)
     if len(a["choose"]) < 2 and any(t["key"] == key for t in _two_sums(a)):
         return
@@ -891,12 +921,13 @@ def _rule_first(job, a):
         if not job["facts"]:
             job.update(state="reading", read_to=0)
         return
-    if a["kind"] != "words" or a["outcome"] != "answered" or "first" in a:
+    apart = a["outcome"] == "unsure" and a["why"] == "tries_differ" and [int(t["key"][1:]) for t in a["tries"] if t["key"][0] == "p"]
+    if a["kind"] != "words" or a["outcome"] != "answered" and not apart or "first" in a:
         return
-    best = _best(a)
-    p = next(p for p in job["passages"] if p["n"] == int(best[1:]))
-    if len(set(numbers_in(p["text"], job["decimal"]))) < D["rule_numbers"]:
+    if not any(len(set(numbers_in(p["text"], job["decimal"]))) >= D["rule_numbers"] for p in job["passages"] if p["n"] in (apart or [int(_best(a)[1:])])):
         return
+    if apart:
+        a["apart"] = True                                                    # the passages found differ: without an agreed sum it stays unsure
     a["first"] = a["tries"]
     a.update(kind="number", tries=[], outcome=None, why=None)
     if not job["facts"]:
@@ -909,7 +940,7 @@ def _words_back(job, a):
         return
     if a["outcome"] == "answered" and all(re.search(r"[-+*/]", s) and len(_used(job, [{"sum": s}])) >= 2 for s in (re.sub(r"\((F[0-9]+) \+ [0-9]+/60\)", r"\1", t["sum"]) for t in _best_tries(a))):
         return
-    a.update(kind="words", tries=a["first"], outcome="answered", why=None)
+    a.update(kind="words", tries=a["first"], outcome="unsure" if "apart" in a else "answered", why="tries_differ" if "apart" in a else None)
     a.pop("rest", None)
     a.pop("sides", None)
 

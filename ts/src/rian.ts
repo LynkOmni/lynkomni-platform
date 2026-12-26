@@ -10,7 +10,7 @@ const RIR = RIAN.crux, RN = /[0-9](?:[0-9.,\u0027’\u00a0\u202f ]*[0-9])?/g;
 export interface RiFrac { n: bigint; d: bigint }
 export interface RiPassage { n: number; doc: string; text: string }
 export interface RiTry { key: string; sum?: string; unit?: string; quote?: string; say?: string }
-export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; chosen?: string; back?: boolean[] }
+export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; again?: boolean; apart?: boolean; chosen?: string; back?: boolean[] }
 export interface RiFact { name: string; value: string; passage: number }
 export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
 export interface RiKept { print: string; facts: RiFact[] }
@@ -177,7 +177,7 @@ export function riAskModel(job: RiJob): RiPrompt | null {
   if (a.choose) {
     const two = riTwoSums(a)!, [one, other] = a.choose.length ? [two[1]!, two[0]!] : [two[0]!, two[1]!], u = riUsed(job, [one]), v = riUsed(job, [other]);
     const apart = [...u].filter((x) => !v.has(x)).concat([...v].filter((x) => !u.has(x))).sort((x, y) => { const p = riParse(x), q = riParse(y), d = p.n * q.d - q.n * p.d; return d < 0n ? -1 : d > 0n ? 1 : x < y ? -1 : 1; }).filter((x) => x !== "1" && x !== "100").map((x) => { const f = job.facts.find((y) => y.value === x); return f ? `${x} (${f.name})` : x; });
-    return { ...say("choose", a.choose.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name})`).join("\n"), a: one.sum!, b: other.sum!, differ: apart.join("; ") || "nothing: they put the same figures together in another way" }), careful: a.choose.length > 0 };
+    const p = say("choose", a.choose.length + (a.again ? 2 : 0), { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name})`).join("\n"), a: one.sum!, b: other.sum!, differ: apart.join("; ") || "nothing: they put the same figures together in another way" }); return { ...p, user: p.user + riMonthsNote(job, a), careful: a.choose.length > 0 };
   }
   if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return { ...p, user: p.user + (!two ? "" : known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) + riMonthsNote(job, a) }; }
   return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
@@ -262,7 +262,17 @@ export function riMonthsBetween(text: string): [string, string, number[]][] {
 }
 function riMonthsNote(job: RiJob, a: RiAsk): string {
   const seen = new Map<string, [string, string, number[]]>(); for (const t of [job.question, ...riNear(job, a).map((p) => p.text)]) for (const r of riMonthsBetween(t)) { const k = `${r[2][0]}-${r[2][r[2].length - 1]}`; if (!seen.has(k)) seen.set(k, r); }
-  return [...seen.values()].slice(0, 2).map(([x, y, m]) => riFill(RIAN.prompts.months, { from: x, to: y, n: m.length, list: m.map((k) => RIR.months[k]!).join(", ") })).join("");
+  const list = (m: readonly number[]): string => m.map((k) => RIR.months[k]!).join(", ");
+  return [...seen.values()].slice(0, 2).map(([x, y, m]) => {
+    const change = new Map<number, string>(); for (const p of riNear(job, a)) for (const [at, k, end] of riMonthsIn(p.text)) if (m.slice(1, -1).includes(k)) change.set(k, p.text.slice(at, end));
+    const [one] = change, n = one ? m.indexOf(one[0]) : 0;                                                          // "from May it rises": how many months lie on each side of it
+    return riFill(RIAN.prompts.months, { from: x, to: y, n: m.length, list: list(m) }) + (change.size === 1 ? riFill(RIAN.prompts.months_split, { from: x, change: one![1], before: n, after: m.length - n, first: list(m.slice(0, n)), then: list(m.slice(n)) }) : "");
+  }).join("");
+}
+/** [start, number of the month, end] for every month a text names, letter for letter in its own places. */
+export function riMonthsIn(text: string): [number, number, number][] {
+  const low = Array.from(text).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join("");
+  return [...low.matchAll(RI_MONTH)].filter((m) => !((RIR.month_capital as readonly string[]).includes(m[0]) && text[m.index] !== text[m.index]!.toUpperCase())).map((m) => [m.index, RI_MONTHS.get(m[0])!, m.index + m[0].length]);
 }
 /** Hours to minutes for each time written as hours and minutes, when that number of hours stands only once in the text. */
 export function riMinutesBeside(text: string): Map<string, number> {
@@ -310,8 +320,14 @@ function riTwoSums(a: RiAsk): RiTry[] | null {
   return c.sort((x, y) => y[1] - x[1]).slice(0, 2).map(([k]) => a.tries.find((t) => t.key === k)!);
 }
 /** Both models were asked what sets two sums apart: only when both now write the same one of the two, reached at least choose_min times before, is it the answer. */
+/** 12.5 crates and 13 full crates are one answer: a check that forgot to round means the rounded result, when the sum it looks at rounds that way. */
+function riRoundedLike(tries: readonly RiTry[], key: string): string {
+  if (!key.includes("/")) return key; const [n, d] = key.split("/").map(BigInt) as [bigint, bigint]; if (d === 1n) return key; const low = n / d;
+  return tries.find((t) => t.key === `${low + 1n}/1` && /up\(|ceil\(/.test(t.sum ?? "") || t.key === `${low}/1` && /down\(|floor\(/.test(t.sum ?? ""))?.key ?? key;
+}
 function riChoose(job: RiJob, a: RiAsk, key: string): void {
-  a.choose!.push(key); if (a.choose!.length < 2 && riTwoSums(a)!.some((t) => t.key === key)) return;
+  if (key === "bad" && !a.again) { a.again = true; return; }                                                         // a reply that cannot be read says nothing: that model is asked once more
+  key = riRoundedLike(riTwoSums(a)!, key); a.choose!.push(key); if (a.choose!.length < 2 && riTwoSums(a)!.some((t) => t.key === key)) return;
   if (a.choose!.length === 2 && a.choose![0] === key && a.tries.filter((t) => t.key === key).length >= RIR.choose_min) { a.outcome = "answered"; a.why = null; a.chosen = key; riLookAgain(job, a); } else { a.outcome = "unsure"; a.why = "tries_differ"; }
 }
 /** The result of a reply that may give its sum under a name of its own; two different ones say nothing. */
@@ -406,15 +422,17 @@ function riRuleFirst(job: RiJob, a: RiAsk): void {
   if (a.kind === "words" && a.outcome === "unsure" && !a.first && a.tries.every((t) => t.key === "bad") && new Set(riNear(job, a).flatMap((p) => riNumbersIn(p.text, job.decimal).map((v) => `${v.n}/${v.d}`))).size >= RIR.rule_numbers) {
     a.kind = "number"; a.tries = []; a.outcome = null; a.why = null; if (!job.facts.length) { job.state = "reading"; job.read_to = 0; } return;   // no words could be found for it, and the passages hold numbers: perhaps a sum after all
   }
-  if (a.kind !== "words" || a.outcome !== "answered" || a.first) return; const best = riTop(a)!, p = job.passages.find((x) => x.n === Number(best.slice(1)))!;
-  if (new Set(riNumbersIn(p.text, job.decimal).map((v) => `${v.n}/${v.d}`)).size < RIR.rule_numbers) return;
+  const apart = a.outcome === "unsure" && a.why === "tries_differ" ? a.tries.filter((t) => t.key[0] === "p").map((t) => Number(t.key.slice(1))) : [];
+  if (a.kind !== "words" || a.outcome !== "answered" && !apart.length || a.first) return; const which = apart.length ? apart : [Number(riTop(a)!.slice(1))];
+  if (!job.passages.some((p) => which.includes(p.n) && new Set(riNumbersIn(p.text, job.decimal).map((v) => `${v.n}/${v.d}`)).size >= RIR.rule_numbers)) return;
+  if (apart.length) a.apart = true;                                                                                  // the passages found differ: without an agreed sum it stays unsure
   a.first = a.tries; a.kind = "number"; a.tries = []; a.outcome = null; a.why = null; if (!job.facts.length) { job.state = "reading"; job.read_to = 0; }
 }
 /** The words again, when the sum was not agreed or works nothing out. */
 function riWordsBack(job: RiJob, a: RiAsk): void {
   if (!a.first || a.kind !== "number" || a.outcome === null) return;
   if (a.outcome === "answered" && riBestTries(a).every((t) => { const s = (t.sum ?? "").replace(/\((F[0-9]+) \+ [0-9]+\/60\)/g, "$1"); return /[-+*/]/.test(s) && riUsed(job, [{ key: "", sum: s }]).size >= 2; })) return;
-  a.kind = "words"; a.tries = a.first; a.outcome = "answered"; a.why = null; delete a.rest; delete a.sides;
+  a.kind = "words"; a.tries = a.first; a.outcome = a.apart ? "unsure" : "answered"; a.why = a.apart ? "tries_differ" : null; delete a.rest; delete a.sides;
 }
 export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
   const want = riAskModel(job); if (!want) return job; job.calls++; job.ms += ms; const r = riJson(reply);
@@ -437,7 +455,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     if (want.kind === "side" || want.kind === "side_shop") riSide(job, a, r);
     else if (want.kind === "choose") riChoose(job, a, riOneSum(job, r));
     else if (want.kind === "back") { const fits = r.fits === true; a.back!.push(fits); a.outcome = fits ? "answered" : "unsure"; a.why = fits ? null : "tries_differ"; }
-    else if (want.kind === "rest") { const key = riOneSum(job, r);
+    else if (want.kind === "rest") { const key = riRoundedLike(riBestTries(a), riOneSum(job, r));
       a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
     else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } a.tries.push(t); riSameButRounded(a); riSettle(a); riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
     riPutBack(job, a); riRuleFirst(job, a); riWordsBack(job, a); riTwice(job, a);

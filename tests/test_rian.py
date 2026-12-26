@@ -102,13 +102,23 @@ class Rian(unittest.TestCase):
 
     def test_two_sums_against_each_other_are_settled_only_by_both_models(self):
         from tools import rian_vectors as V
-        yes, differ, third = [V.job(*x) for x in V.FOUR[7:]]
+        yes, differ, third = [V.job(*x) for x in V.FOUR[7:10]]
         asked = [s["prompt"] for s in yes["steps"] if s["prompt"]["kind"] == "choose"]
         self.assertEqual([False, True], [p["careful"] for p in asked])                                 # the first model, then the second
         self.assertIn("Only one of them uses: 5 (days); 800 (bus)", asked[0]["user"])
         self.assertTrue("A: F1 * F3\n" in asked[1]["user"] or "A: F1 * F3\n" in asked[0]["user"]); self.assertNotEqual(asked[0]["user"], asked[1]["user"])
         self.assertEqual(("98000", 5), tuple(yes["answer"]["asks"][0][k] for k in ("value", "agreed")))
         for j in (differ, third): self.assertEqual("unsure", j["answer"]["asks"][0]["outcome"])
+
+    def test_a_check_that_forgot_to_round_or_cannot_be_read_costs_no_answer(self):
+        from tools import rian_vectors as V
+        rest, crates, silent, oil, still, rent = [V.job(*x) for x in V.FOUR[10:16]]
+        self.assertEqual([("answered", "193500"), ("unsure", None)], [(j["answer"]["asks"][0]["outcome"], j["answer"]["asks"][0].get("value")) for j in (oil, still)])
+        self.assertEqual(["7", "13"], [j["answer"]["asks"][0]["value"] for j in (rest, crates)])
+        self.assertEqual([0, 2, 3], [s["prompt"]["try"] for s in crates["steps"] if s["prompt"]["kind"] == "choose"])              # the unreadable reply is asked for once more, and only once
+        self.assertEqual("unsure", silent["answer"]["asks"][0]["outcome"])
+        self.assertIn("5 of these months come before August", rent["steps"][-1]["prompt"]["user"]); self.assertEqual("1956000", rent["answer"]["asks"][0]["value"])
+        self.assertEqual("25/2", R._rounded_like([{"key": "12/1", "sum": "F1 / F2"}], "25/2"))                                    # nothing rounded there: 12.5 stays another answer
 
     def test_an_answer_that_divides_is_put_back_into_the_text(self):
         from tools import rian_vectors as V

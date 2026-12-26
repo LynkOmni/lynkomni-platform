@@ -127,7 +127,20 @@ FOUR = [("Combien de loyer paie Marc de février à juillet ?", [{"name": "Bail"
         # two sums against each other: both models choose the same one; they do not; one writes a third
         *[("How much does Nadia earn?", [{"name": "Contract", "text": "Nadia earns 3,500 RWF an hour. The bus costs her 800 RWF a day."}, {"name": "Week", "text": "She worked 28 hours on 5 days."}], "business_computer", None,
            [_plan("How much does Nadia earn?", "number"), _read(("rate", "3,500", 1), ("bus", "800", 1), ("hours", "28", 2), ("days", "5", 2))]
-           + _sums("F1 * F3", "F1 * F3", "F1 * F3 - F2 * F4", "F1 * F3 - F2 * F4", *end)) for end in (("F1 * F3", "F1 * F3", "F1 * F3", "F1 * F3"), ("F1 * F3", "F1 * F3 - F2 * F4"), ("F1 * F3 - F2",))]]
+           + _sums("F1 * F3", "F1 * F3", "F1 * F3 - F2 * F4", "F1 * F3 - F2 * F4", *end)) for end in (("F1 * F3", "F1 * F3", "F1 * F3", "F1 * F3"), ("F1 * F3", "F1 * F3 - F2 * F4"), ("F1 * F3 - F2",))],
+        # a last check or a choice that forgot to round means the rounded answer; an unreadable choice is asked once more
+        ("Pour combien de jours complets la farine suffit-elle ?", [{"name": "Stock", "text": "Le boulanger a 12 sacs de 50 kg de farine. Un sac coûte 32 000 FCFA."}, {"name": "Usage", "text": "Il utilise 85 kg de farine par jour."}], "business_computer", None,
+         [_plan("Pour combien de jours complets la farine suffit-elle ?", "number"), _read(("sacs", "12", 1), ("kg", "50", 1), ("kg par jour", "85", 2))] + _sums(*["down((F1 * F2) / F3)"] * 3) + ['@{"sum":"(F1 * F2) / F3"}']),
+        *[("How many crates are needed?", [{"name": "Stock", "text": "There are 220 jars of honey and 95 jars of jam. 15 jars of honey are broken and are not packed."}, {"name": "Crate", "text": "A crate holds 24 jars."}], "business_computer", None,
+           [_plan("How many crates are needed?", "number"), _read(("honey", "220", 1), ("jam", "95", 1), ("broken", "15", 1), ("crate", "24", 2))] + _sums("up((F1 - F3 + F2) / F4)", "up((F1 - F3 + F2) / F4)", "up((F1 - F3) / F4)", "up((F1 - F3) / F4)", "up((F1 - F3) / F4)") + end)
+          for end in (["no sum", *_sums("up((F1 - F3 + F2) / F4)", "(F1 - F3 + F2) / F4")], ["no", "none"])],
+        # different passages found for a question that is a sum after all; without an agreed sum it stays unsure
+        *[("What does the restaurant pay for the oil?", [{"name": "Prices", "text": "Cooking oil costs 3,200 RWF a litre. From 50 litres the price is 2,900 RWF a litre."}, {"name": "Order", "text": "The restaurant orders 65 litres and pays 5,000 RWF for the delivery. Last month it ordered 40 litres."}], "business_computer", None,
+           [_plan("What does the restaurant pay for the oil?", "words"), *(json.dumps({"passage": n, "quote": q, "say": ""}) for n, q in ((1, "From 50 litres the price is 2,900 RWF a litre"), (1, "Cooking oil costs 3,200 RWF a litre"), (1, "words that are not there"), (2, "The restaurant orders 65 litres"))),
+            _read(("price", "2,900", 1), ("litres", "65", 2), ("delivery", "5,000", 2))] + _sums(*end)) for end in (["F1 * F2 + F3"] * 4, ["F1 * F2 + F3", "F1", "F2", "F3"])],
+        # a rent that rises in the middle: the months on each side of the change are counted for the models
+        ("How much rent is paid from March to October, both months included?", [{"name": "Lease", "text": "The rent is 240,000 RWF a month. From August it rises by 5 percent."}], "business_computer", None,
+         [_plan("How much rent is paid from March to October, both months included?", "number"), _read(("rent", "240,000", 1), ("rise", "5", 1))] + _sums(*["5 * F1 + 3 * F1 * (1 + F2/100)"] * 4))]
 
 
 def play(j, replies, each=1):
