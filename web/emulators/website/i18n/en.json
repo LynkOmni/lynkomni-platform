@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
+ "source_sha256": "de2bfeca9509b8d41bbb29964606758916ecedb1c833eee02d8d3011ae0c7f6c",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-about-facts": "Every figure here comes from our own records. You may quote this page.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Clear my settings",
   "ws_ck_clear_keeps": "Your sign-in, unsent typing and records waiting to be sent stay.",
   "ws_ck_cleared": "Settings cleared on this device: {n}.",
+  "ws_ck_desk_waiting": "Bookings made at your desk, kept on this device until the cloud has them",
   "ws_ck_device_only": "Only on this device",
   "ws_ck_draft": "Keeps what you typed and have not sent yet",
   "ws_ck_easy_reading": "Whether help shows one sentence at a time",

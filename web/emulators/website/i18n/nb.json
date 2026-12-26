@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
+ "source_sha256": "de2bfeca9509b8d41bbb29964606758916ecedb1c833eee02d8d3011ae0c7f6c",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Fjern innstillingene mine",
   "ws_ck_clear_keeps": "Innloggingen, usendt tekst og poster som venter på å bli sendt, blir værende.",
   "ws_ck_cleared": "Innstillinger fjernet på denne enheten: {n}.",
+  "ws_ck_desk_waiting": "Bestillinger gjort ved skranken din, lagret på denne enheten til skyen har dem",
   "ws_ck_device_only": "Bare på denne enheten",
   "ws_ck_draft": "Tar vare på det du skrev og ikke har sendt ennå",
   "ws_ck_easy_reading": "Om hjelpen vises én setning om gangen",

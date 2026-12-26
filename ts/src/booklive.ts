@@ -95,6 +95,11 @@ export class LiveBooking {
     this.busy = [...this.busy.filter((b) => other(b.unit)), ...x.busy]; this.bookings = [...this.bookings.filter((b) => !theirs.has(b.service) && other(b.service)), ...x.bookings]; this.unitAt.clear(); this.bookAt.clear(); this.byUnit.clear(); for (const u of this.units) this.unitAt.set(u.id, u); for (const b of this.bookings) this.index(b);
   }
 
+  /** A desk's whole copy of its own business (ts/src/deskcloud.ts): it goes on by itself without internet. What this desk is selling at this moment stays. */
+  whole(x: { n: number; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: BkSession[]; busy: BkBusy[]; bookings: Bk[]; waits: BkWait[]; old: string[] }, stay: readonly string[] = []): void {
+    const mine = this.bookings.filter((b) => stay.includes(b.id)); this.mirror("", { ...x, bookings: [...x.bookings, ...mine] }); this.waits = x.waits; this.old = new Set(x.old); this.n = Math.max(this.n, x.n); this.news = [];
+  }
+
   // ---- setting up
   addPlace(name: string, zone: string, by: string): BkRes {
     if (!this.may(by, "set_up")) return bkRefuse("not_allowed");
@@ -478,6 +483,11 @@ export class LiveBooking {
   door(code: string, place: string, by: string): { answer: BkDoor; booking?: string; guests?: number; to_pay?: number } {
     if (!this.may(by, "desk")) return { answer: "not_valid" };
     const d = this.doors.digest(code), b = this.old.has(d) ? undefined : this.bookings.find((x) => x.digest === d);
+    return this.look(b, place, by);
+  }
+  /** The desk knows the guest: the same look, without the code. */
+  arrive(id: string, place: string, by: string): { answer: BkDoor; booking?: string; guests?: number; to_pay?: number } { return this.may(by, "desk") ? this.look(this.get(id), place, by) : { answer: "not_valid" }; }
+  private look(b: Bk | undefined, place: string, by: string): { answer: BkDoor; booking?: string; guests?: number; to_pay?: number } {
     if (!b) return { answer: "not_valid" };
     if (this.service(b.service)!.place !== place) return { answer: "elsewhere" };
     if (b.state === "checked_in") return { answer: "used", booking: b.id };

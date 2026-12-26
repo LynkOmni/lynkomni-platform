@@ -129,6 +129,24 @@ class Shown(Base):
         self.assertEqual(self.ok("cu1", "look")["busy"], [{"unit": self.ann, "from": T0 + 31 * H, "to": T0 + 32 * H}], "the person's own time comes with their own bookings"); self.assertNotIn("cu1", json.dumps(self.ok("cu1", "mine")))
 
 
+class AtTheDesk(unittest.TestCase):
+    def test_a_morning_without_internet_joins_the_cloud_once_and_no_name_leaves_the_vault(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools")); import desk_door_vectors as V
+        def look(p, b, l, x):
+            ev = [(e["type"], e["payload"]) for e in p.c.store.since(V.M, 0) if e["type"].startswith("Booking")]; n = [k for k, _ in ev]
+            self.assertEqual((n.count("BookingConfirmed"), n.count("BookingCheckedIn"), n.count("BookingPaid")), (4, 2, 0), "two phones, two at the desk; cash is the device's own record")
+            for no in ("Rosa", "Bo Li", "cu1", "pii_"): self.assertNotIn(no, json.dumps(ev))
+            self.assertNotIn("Rosa", json.dumps([dict(r) for _, r in b.rows.items()])); self.assertEqual([y["customer"] for y in b.call("dee", V.M, "desk", {}, V.T + 4 * H)["bookings"]], ["cu1", "cu2", "Rosa Diaz", "Bo Li"])
+            again = b.call("dee", V.M, "acts", {"list": l}, V.T + 5 * H); self.assertEqual([y["id"] for y in again["done"]][0], x["sold"]); self.assertEqual(len([1 for e in p.c.store.since(V.M, 0) if e["type"] == "BookingConfirmed"]), 4, "sent again after a bad connection: nothing twice")
+            self.assertEqual(b.call("cu1", V.M, "desk", {}, V.T + 5 * H)["why"], "not_allowed"); self.assertEqual(b.call("cu1", V.M, "acts", {"list": l}, V.T + 5 * H)["why"], "not_allowed")
+            r = b.call("dee", V.M, "acts", {"list": [{"key": "z1", "t": V.T, "by": "dee", "op": "clash", "a": {"id": x["phone"], "how": "cancel"}}, {"key": "z2", "t": V.T, "by": "nobody", "op": "cancel", "a": {"id": x["phone"]}}, {"key": "z3", "t": V.T, "by": "dee", "op": "paid", "a": {}}]}, V.T + 5 * H)
+            self.assertEqual([y["why"] for y in r["done"]], ["not_allowed", "not_allowed", "none"], "the role of each person is asked in the cloud again"); d = next(y["digest"] for y in b.call("dee", V.M, "desk", {}, V.T + 5 * H)["bookings"] if y["customer"] == "Bo Li")
+            self.assertEqual(b.call("dee", V.M, "door", {"code": "\0" + d, "place": "pl1"}, V.T + 5 * H)["answer"], "not_valid", "what is kept of a ticket opens no door")
+        V.build(look)
+
+    def test_the_desk_and_the_cloud_still_agree(self): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "desk_door_vectors.py"), "--check"], capture_output=True, text=True).returncode, 0); self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "booking_door_vectors.py"), "--check"], capture_output=True, text=True).returncode, 0)
+
+
 class Clock(Base):
     def test_a_country_with_one_clock_needs_no_question_and_one_with_several_asks(self):
         m2 = uuid4(); self.p.business.create(m2, "Umuganda", "shop", "RW", "RWF", now=T0); self.ok(m2, "place", m2, name="Kigali"); self.assertEqual(self.ok(m2, "setup", m2)["places"][0]["zone"], "Africa/Kigali"); self.assertEqual(self.do(self.m, "place", name="Second")["why"], "zone")

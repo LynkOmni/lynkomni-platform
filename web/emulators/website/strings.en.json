@@ -1221,5 +1221,6 @@
  "ws_mv_traffic": "Live traffic",
  "seo_title_www-map-coverage": "What the map covers",
  "seo_desc_www-map-coverage": "See what is ready in your country.",
- "ws_ck_layout_films": "That you have seen the short films about layouts"
+ "ws_ck_layout_films": "That you have seen the short films about layouts",
+ "ws_ck_desk_waiting": "Bookings made at your desk, kept on this device until the cloud has them"
 }

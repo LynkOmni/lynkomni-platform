@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
+ "source_sha256": "de2bfeca9509b8d41bbb29964606758916ecedb1c833eee02d8d3011ae0c7f6c",
  "texts": {
   "seo_desc_www-about": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao. Imetengenezwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Kila takwimu kwenye ukurasa huu inatoka katika kumbukumbu zetu wenyewe. Unaweza kunukuu ukurasa huu.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Futa mipangilio yangu",
   "ws_ck_clear_keeps": "Kuingia kwako, maandishi ambayo hayajatumwa na rekodi zinazosubiri kutumwa hubaki.",
   "ws_ck_cleared": "Mipangilio iliyofutwa kwenye kifaa hiki: {n}.",
+  "ws_ck_desk_waiting": "Nafasi zilizowekwa kwenye dawati lako, zimehifadhiwa kwenye kifaa hiki hadi wingu lizipate",
   "ws_ck_device_only": "Kwenye kifaa hiki tu",
   "ws_ck_draft": "Kinahifadhi ulichoandika na bado hujatuma",
   "ws_ck_easy_reading": "Kama msaada unaonyesha sentensi moja kwa wakati",

@@ -3,6 +3,7 @@
  *  here, from LynkBooking's engines (ts/src/booklive.ts and ts/src/bookplus.ts), which work on their own with no other LynkOmni
  *  product. Words live in web/office (prefix bo_). The host binds data-act (of:bo:...) and data-in (of:bo:...). */
 import { BOOKINGS } from "./bookings.generated.js";
+import type { DeskCloud } from "./deskcloud.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
 import { LiveBookingPlus } from "./bookplus.js";
@@ -31,7 +32,9 @@ import { HOMES } from "./homes.generated.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 type Bf = (k: string, v?: Record<string, string | number>) => string;
-export interface BoCtx { t: Bf; icon: (id: string) => string; today: string; /** The reader's language. */ locale: () => string; /** The time zone of the business's own country. */ zone: () => string; /** False while there is no internet. */ online?: () => boolean; /** The door to the cloud for the layouts of a real business (ts/src/layoutcloud.ts). */ layouts?: { call: LcCall; who: string }; /** The whole page once more, after the cloud answered. */ redraw?: () => void; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
+/** A real business: its live bookings (ts/src/deskcloud.ts) and who is signed in here. */
+export interface BoDesk { cloud: DeskCloud; who: string; name: string; people: readonly { id: string; role: string }[]; now: () => number }
+export interface BoCtx { desk?: BoDesk; /** One of the five states, with its word (ts/src/officeview.ts). */ chip?: (state: "queued") => string; t: Bf; icon: (id: string) => string; today: string; /** The reader's language. */ locale: () => string; /** The time zone of the business's own country. */ zone: () => string; /** False while there is no internet. */ online?: () => boolean; /** The door to the cloud for the layouts of a real business (ts/src/layoutcloud.ts). */ layouts?: { call: LcCall; who: string }; /** The whole page once more, after the cloud answered. */ redraw?: () => void; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
 export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES, ...HIRE_PAGES, "bk_plan", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"] as const;
 const boEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BO_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
@@ -48,10 +51,12 @@ export class BookView {
   f: Record<string, string> = {}; day: string; now: number;
   private people: { id: string; role: string }[] = BO_STAFF.map((p) => ({ id: p.id, role: p.role }));
   private B!: LiveBooking; private lu!: LayoutUse; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
-  constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.make(); }
+  constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.real(); this.make(); }
+  /** On a real business the clock and the person are never a choice of the page. */
+  private real(): void { const d = this.c.desk; if (!d) return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; }
   private make(): void {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
-    this.B = new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
+    this.B = this.c.desk?.cloud.book ?? new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
     this.X = new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
     this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
     this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
@@ -88,7 +93,7 @@ export class BookView {
   when(t: number): string { return `${bkDate(t, this.zone())} ${this.hm(t)}`; }
   span(b: { from: number; to: number }): string { return bkDate(b.from, this.zone()) === bkDate(b.to, this.zone()) ? `${this.hm(b.from)} – ${this.hm(b.to)}` : `${this.when(b.from)} – ${this.when(b.to)}`; }
   cur(): string { return this.c.currency(); }
-  btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:bo:${boEsc(act)}">${boEsc(this.t(word))}</button>`; }
+  btn(act: string, word: string, cls = "secondary"): string { if (this.c.desk && act === "sample") return ""; return `<button class="${cls}" data-act="of:bo:${boEsc(act)}">${boEsc(this.t(word))}</button>`; }
   acts(...b: string[]): string { return `<div class="acl-acts">${b.join("")}</div>`; }
   field(key: string, label: string, eg: string, more = ""): string {
     return `<label class="of-field" for="bo_${key}"><span>${boEsc(this.t(label))}</span><input id="bo_${key}" data-in="of:bo:f:${key}" autocomplete="off" value="${boEsc(this.f[key] ?? "")}" placeholder="${boEsc(this.t("of_grid_eg", { x: eg }))}"${more}></label>`;
@@ -107,7 +112,7 @@ export class BookView {
   section(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${boEsc(title)}</h2>${rule ? `<p class="note">${boEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
   top(page: string): string {
     const n = !this.note ? "" : this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.note.how ?? this.t("wf_fix") });
-    const who = `<label class="of-field acl-who" for="boWho"><span>${boEsc(this.t("acl_working_as"))}</span><select id="boWho" data-in="of:bo:who">${BO_STAFF.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${boEsc(`${this.t(p.word)} · ${this.t(p.role_word)}`)}</option>`).join("")}</select></label>`;
+    this.real(); const who = this.c.desk ? `<p class="note">${boEsc(this.t("acl_working_as"))}: <strong data-names="off">${boEsc(this.c.desk.name)}</strong></p>` : `<label class="of-field acl-who" for="boWho"><span>${boEsc(this.t("acl_working_as"))}</span><select id="boWho" data-in="of:bo:who">${BO_STAFF.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${boEsc(`${this.t(p.word)} · ${this.t(p.role_word)}`)}</option>`).join("")}</select></label>`;
     const clock = this.sampleOn ? `<p class="note">${boEsc(this.when(this.now))}</p>${this.acts(this.btn("tick:3600", "sd_hour_later"), this.btn("tick:86400", "sd_day_later"))}` : "";
     return `<h1>${boEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${boEsc(this.t("bo_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${clock}${n}<p class="note">${boEsc(this.t(`bo_rule_${page.slice(3)}`))}</p>`;
   }
@@ -119,6 +124,8 @@ export class BookView {
   uName(ids: readonly string[]): string { return ids.map((u) => this.B.unit(u)?.name ?? "").join(", "); }
   private due(b: Bk): number { return Math.max(0, b.quote.total - this.B.paidIn(b)); }
   st(b: Bk): string { return this.t(`bo_s_${b.state}`); }
+  /** Whether the cloud still has to hear of something about this booking. */
+  private yet(b: Bk): string { return this.c.desk?.cloud.waiting(b.id) ? ` ${this.c.chip?.("queued") ?? ""}` : ""; }
   svcs(ways?: readonly BkWay[]): [string, string][] { return this.B.services.filter((s) => !ways || ways.includes(s.way)).map((s) => [s.id, s.name]); }
 
   // ---- pages -------------------------------------------------------------------------------------------------------------------
@@ -146,7 +153,7 @@ export class BookView {
     const back = !b.owed_back ? "" : cash ? this.btn(`back:${id}`, "bo_give_back") : "";
     const wait = b.owed_back && !cash ? `<p class="note">${boEsc(this.t("bo_back_provider"))}</p>` : "";
     const move = live && b.session === null && this.B.service(b.service)!.way !== "nights" ? `<div class="acl-form">${this.field("mv", "bo_new_time", this.when(b.from + 3600))}</div>` : "";
-    return this.section(`${b.customer} · ${this.sName(b.service)}`, `<p>${boEsc(this.span(b))} · ${boEsc(this.st(b))}${b.units.length ? ` · ${boEsc(this.uName(b.units))}` : ""}</p>${this.price(b)}${free}${asks}${wait}${move}${this.acts(live && due ? this.btn(`cash:${id}`, "bo_got_cash", "primary") : "", back, move ? this.btn(`change:${id}`, "bo_change_time") : "", live && this.now >= b.from ? this.btn(`absent:${id}`, "bo_did_not_come") : "", live ? this.btn(`cancel:${id}`, "bo_cancel_booking") : "", this.btn("close", "gr_close", "link"))}`);
+    return this.section(`${b.customer} · ${this.sName(b.service)}`, `<p>${boEsc(this.span(b))} · ${boEsc(this.st(b))}${this.yet(b)}${b.units.length ? ` · ${boEsc(this.uName(b.units))}` : ""}</p>${this.price(b)}${free}${asks}${wait}${move}${this.acts(live && due ? this.btn(`cash:${id}`, "bo_got_cash", "primary") : "", back, move ? this.btn(`change:${id}`, "bo_change_time") : "", live && this.now >= b.from ? this.btn(`absent:${id}`, "bo_did_not_come") : "", live ? this.btn(`cancel:${id}`, "bo_cancel_booking") : "", this.btn("close", "gr_close", "link"))}`);
   }
   private dayPage(): string {
     const list = this.B.places.flatMap((p) => this.B.day(p.id, this.day, this.who) ?? []).filter((x) => x.state !== "cancelled");
@@ -292,6 +299,7 @@ export class BookView {
   act(x: string): boolean {
     if (!x.startsWith("of:bo:")) return false;
     const p = x.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, B = this.B, X = this.X, clear = (...ks: string[]): void => { for (const y of ks) f[y] = ""; };
+    this.real(); if (this.c.desk && ["sample", "tick"].includes(k)) return true;
     this.note = null; if (!["open", "go", "move"].includes(k)) this.fresh = "";
     const got = (id: string, code: string | undefined): void => { if (code) { this.fresh = code; this.codes.set(id, code); } };
     if (k === "sample") this.loadSample();
@@ -355,7 +363,7 @@ export class BookView {
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:bo:")) return false;
     const k = key.slice(6);
-    if (k === "who") { this.who = value; this.note = null; return true; }
+    if (k === "who" && this.c.desk) return false; if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
     if (k.startsWith("pp:")) return this.pp.input(k.slice(3), value);
     if (this.hp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.sy.input(k, value) || this.vm.input(k, value)) return false;

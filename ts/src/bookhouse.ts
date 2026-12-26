@@ -18,17 +18,18 @@ export interface BhEvent { type: string; payload: Record<string, unknown>; origi
 export interface BhOffer { key: string; service: string; word: string; ask: Omit<BkAsk, "guests">; from: number; left: number | null; each: number }
 
 export class BookHouse {
-  readonly B: LiveBooking; readonly place: string; private other: string; private wrong = 0; private until = 0; private told: BhEvent[] = [];
+  readonly B: LiveBooking; private home = ""; private other = ""; private wrong = 0; private until = 0; private told: BhEvent[] = [];
   /** The labelled sample tickets an emulator offers in place of a real one: each goes through the real check. */
   samples: { code: string; word: string; guests: number }[] = [];
   private codes = new Map<string, string>(); private at: number | null = null;
-  constructor(private clock: () => number, zone: string, public currency: string, doors: { code: () => string; digest: (x: string) => string }, people: readonly { id: string; role: string }[], private emit: (e: BhEvent) => void, sample = true) {
-    this.B = new LiveBooking(people, () => this.now(), doors);
-    this.place = this.B.addPlace("House", zone, "o1").id!; this.other = this.B.addPlace("Second house", zone, "o1").id!;
+  constructor(private clock: () => number, zone: string, public currency: string, doors: { code: () => string; digest: (x: string) => string }, people: readonly { id: string; role: string }[], private emit: (e: BhEvent) => void, sample = true, /** On a real device: the desk's engine on the live bookings (ts/src/deskcloud.ts), and which of the business's places this device stands in. */ private real?: { B: LiveBooking; place: string }) {
+    this.B = real?.B ?? new LiveBooking(people, () => this.now(), doors); if (real) return;
+    this.home = this.B.addPlace("House", zone, "o1").id!; this.other = this.B.addPlace("Second house", zone, "o1").id!;
     if (sample) this.fill();
   }
+  get place(): string { return this.real?.place ?? this.home; }
   now(): number { return this.at ?? this.clock(); }
-  private zone(): string { return this.B.place(this.place)!.zone; }
+  private zone(): string { return this.B.place(this.place)?.zone ?? "UTC"; }
   today(): string { return bkDate(this.now(), this.zone()); }
   private kept(id: string, code: string | undefined, sample = true): void { const b = this.B.get(id)!; if (code) { this.codes.set(id, code); if (sample) this.samples.push({ code, word: this.B.service(b.service)!.name, guests: b.guests }); } }
   /** One day at 14:00: a full morning behind, a show about to start, and guests for rooms and appointments. */
@@ -69,7 +70,7 @@ export class BookHouse {
   }
   waits(): number { return Math.max(0, this.until - this.now()); }
   /** The desk knows the guest: the same check, without the code. */
-  arrive(id: string, by: string, online: boolean): BhLook { const c = this.codes.get(id); return c ? this.check(c, by, online, "by_hand") : { answer: "not_valid" }; }
+  arrive(id: string, by: string, online: boolean): BhLook { const c = this.codes.get(id); if (c) return this.check(c, by, online, "by_hand"); return this.real ? this.B.arrive(id, this.place, by) : { answer: "not_valid" }; }
   /** Guests inside and guests booked, for what is about to start: a late guest still counts for ten minutes. */
   inside(): { session: string; word: string; from: number; in: number; of: number } | null {
     const x = this.B.sessions.filter((s) => this.B.service(s.service)!.place === this.place && !s.stopped && s.to > this.now()).sort((a, b) => a.from - b.from).find((s) => s.from > this.now() - 600) ?? null;
@@ -125,7 +126,7 @@ export class BookHouse {
 
   // ---- without internet
   /** What the device writes goes to its own log at once; what only the cloud writes waits here until it is back. */
-  private say(e: BhEvent, online: boolean): void { if (e.origin === "server" && !online) this.told.push(e); else this.emit(e); }
+  private say(e: BhEvent, online: boolean): void { if (this.real && e.type.startsWith("Booking")) return;     /* the cloud writes these itself, once it has the act */ if (e.origin === "server" && !online) this.told.push(e); else this.emit(e); }
   waiting(id: string): boolean { return this.told.some((e) => e.payload["booking_id"] === id); }
   back(): void { for (const e of this.told.splice(0)) this.emit(e); }
 }

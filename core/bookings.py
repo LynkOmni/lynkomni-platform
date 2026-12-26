@@ -497,6 +497,29 @@ class Bookings:
         if any(u not in U or not (u in b["units"] or s.unit_free(U[u], max(b["from"], s.now()), b["to"], i)) for u in units): return no("full")
         b["units"] = list(units); s._index(b); s._log(b, "moved_room", by); return {"ok": True, "id": i}
 
+    def ends_at(s, i, end, quote, by):
+        """A stay that ends sooner: the rest of the room is free at once, and the price becomes what the rules shown at booking say."""
+        b = s.get(i)
+        if not s.may(by, "desk"): return no("not_allowed")
+        if not b or b["state"] != "checked_in" or end >= b["to"] or end <= b["from"]: return no("state")
+        b["to"], b["quote"] = end, quote; s._log(b, "leaves_early", by); s._owe(b, s.paid_in(b) - s.given_back(b) - quote["total"]); s._freed(); return {"ok": True, "id": i, "owed_back": b["owed_back"]}
+
+    def less(s, i, amount, tag, by):
+        """Part of the price given back while the booking goes on. It shows as its own line."""
+        b = s.get(i)
+        if not s.may(by, "desk"): return no("not_allowed")
+        if not b or b["state"] not in ("confirmed", "checked_in"): return no("state")
+        q = b["quote"]
+        if not whole(amount) or amount < 1 or amount > q["total"]: return no("not_whole")
+        b["quote"] = {**q, "lines": [*q["lines"], {"what": "offer", "n": 1, "each": -amount, "amount": -amount, "tag": tag}], "total": q["total"] - amount}; s._owe(b, s.paid_in(b) - s.given_back(b) - b["quote"]["total"]); s.touched.add(i); return {"ok": True, "id": i, "owed_back": b["owed_back"]}
+
+    def price_kept(s, i, quote, by):
+        """A booking from another system keeps the price it was made at."""
+        b = s.get(i)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not b: return no("no_booking")
+        b["quote"] = quote; s.touched.add(i); return {"ok": True, "id": i}
+
     # ---- without a network
     def join(s, l):
         """Bookings another device made while it was offline, in the order they were made. A clash is kept and waits for a manager."""

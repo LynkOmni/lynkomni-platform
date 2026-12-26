@@ -26,6 +26,9 @@ ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
 CART = "cart:"                                                       # paid through LynkCart by several people: services/booking_links.py writes those parts
 SETUP = ("n", "places", "units", "services", "sessions", "busy", "old")
 LOOK_DAYS = 120                                                      # how far ahead a page is told what is taken; the cloud itself looks as far as asked
+BACK_DAYS = 7                                                        # how long an act of a desk without internet may wait
+CASH = "cash:"                                                       # taken in person: the device's own PaymentRecorded is its record
+GIVEN = "\0"                                                         # a ticket's digest made on a desk: only an act carries one, never a typed code
 FIND_DAYS = 3                                                        # how far ahead another time is looked for
 
 
@@ -43,12 +46,19 @@ class LiveBookings:
         s.p, db = platform, platform.c.store.db
         s.setup, s.rows, s.waits, s.pub = Table(db, "bk_setup"), Table(db, "bk_rows"), Table(db, "bk_waits"), Table(db, "bk_public")
         s.live, s.t = {}, 0
+        s.name = lambda person: (platform.account.display_name(person) or {}).get("name") or person                            # the name a person chose to be shown by
         s.code = lambda: "".join(secrets.choice(ALPHABET) for _ in range(10))
         a, l = platform.booking_auto, platform.booking_links
         a.quote, a.options, a.fee, a.mover, l.paid_in_full = s._price_of, s._options, s._fee, s._move, s._all_paid
         platform.message_desk.on_yes["booking_reminder"] = s._yes
         s.ops = {"look": s._look, "find": s._find, "price": s._price, "hold": s._hold, "book": s._book, "mine": s._mine, "cancel": s._cancel, "change": s._change, "times": s._times, "coming": s._coming, "self_in": s._self_in, "wait": s._wait, "leave_wait": s._leave_wait, "waits": s._waits, "dispute": s._dispute,
-                 "pass_on": s._pass_on, "pay": s._pay, "share": s._share, "day": s._day, "door": s._door, "answer": s._answer, "no_show": s._no_show, "settle": s._settle, "clash": s._clash, "back": s._back, "join": s._join, "units": s._units, "setup": s._setup, "place": s._place, "unit": s._unit, "service": s._service, "session": s._session, "block": s._block, "offer": s._offer}
+                 "pass_on": s._pass_on, "pay": s._pay, "share": s._share, "day": s._day, "door": s._door, "answer": s._answer, "no_show": s._no_show, "settle": s._settle, "clash": s._clash, "back": s._back, "join": s._join, "units": s._units, "setup": s._setup, "place": s._place, "unit": s._unit, "service": s._service, "session": s._session, "block": s._block, "offer": s._offer, "desk": s._desk, "acts": s._acts}
+        s.done = Table(db, "bk_acts")
+        s.does = {"add_place": s._a_place, "add_unit": lambda e, m, by, a: e.add_unit(a["place"], a["name"], a["kind"], by, a.get("fits", 1), a.get("hours")), "add_service": lambda e, m, by, a: e.add_service(by, **a), "add_session": lambda e, m, by, a: e.add_session(by, a["service"], a["from"], a.get("minutes"), a.get("room", 0), a.get("seats")),
+                  "block": lambda e, m, by, a: e.block(by, a["unit"], a["from"], a["to"], a.get("why") or "", a.get("outside")), "sell": s._a_sell, "book": lambda e, m, by, a: e.book(a["id"]), "cash": lambda e, m, by, a: e.paid(a["id"], a["amount"], CASH + a["ref"]), "cash_back": lambda e, m, by, a: e.refunded(a["id"], a["amount"], CASH + a["ref"]),
+                  "answer": s._a_answer, "price_kept": lambda e, m, by, a: e.price_kept(a["id"], a["quote"], by), "cancel": lambda e, m, by, a: e.cancel(a["id"], "business", by), "change": lambda e, m, by, a: e.change(a["id"], a["ask"], by), "no_show": lambda e, m, by, a: e.no_show(a["id"], by), "settle": lambda e, m, by, a: e.settle(a["id"], a["keep"], by), "clash": lambda e, m, by, a: e.settle_clash(a["id"], a["how"], by),
+                  "units": lambda e, m, by, a: e.to_units(a["id"], a["units"], by), "ends_at": lambda e, m, by, a: e.ends_at(a["id"], a["to"], a["quote"], by), "less": lambda e, m, by, a: e.less(a["id"], a["amount"], a["tag"], by), "wait": lambda e, m, by, a: e.wait(a["service"], s._ask(a), s._named(e, m, a["customer"])), "leave_wait": lambda e, m, by, a: e.leave_wait(a["id"], e.s["waits"][a["id"]]["customer"]),
+                  "in": lambda e, m, by, a: e.self_in(a["id"], e.get(a["id"])["customer"]), "door": s._a_door}
 
     # ---- kept and written
     def engine(s, m):
@@ -58,7 +68,7 @@ class LiveBookings:
             key = lambda r: int(r["id"][2:])
             state["bookings"] = {r["id"]: r for r in sorted((dict(r) for k, r in s.rows.items() if k.startswith(m + "|")), key=key)}
             state["waits"] = {r["id"]: r for r in sorted((dict(r) for k, r in s.waits.items() if k.startswith(m + "|")), key=key)}
-            e = s.live[m] = B.Bookings(People(s.p, m), lambda: s.t, s.code, lambda c: hashlib.sha256(f"{m}|{c}".encode()).hexdigest(), state)
+            e = s.live[m] = B.Bookings(People(s.p, m), lambda: s.t, s.code, lambda c: c[1:] if c.startswith(GIVEN) else hashlib.sha256(f"{m}|{c}".encode()).hexdigest(), state)
         return e
 
     def _done(s, m, e, news=()):
@@ -82,7 +92,7 @@ class LiveBookings:
         if not told["state"]: return                                 # nothing was booked: what was paid is owed back in full, and the books never knew a booking
         for x in b["paid"][told["paid"]:]:
             told["paid"] += 1; had = sum(p["amount"] for p in b["paid"][:told["paid"]])
-            if not x["ref"].startswith(CART): ev("BookingPaid", part="full" if had >= q["total"] and told["paid"] == 1 else "balance" if had >= q["total"] else "deposit", amount=x["amount"], currency=q["currency"], provider_reference=x["ref"])
+            if not x["ref"].startswith((CART, CASH)): ev("BookingPaid", part="full" if had >= q["total"] and told["paid"] == 1 else "balance" if had >= q["total"] else "deposit", amount=x["amount"], currency=q["currency"], provider_reference=x["ref"])
         if told["start"] != b["from"] and b["state"] == "confirmed":
             told["start"] = b["from"]
             if "BookingRescheduled" in REGISTRY["events"]: ev("BookingRescheduled", starts_at=_ts(b["from"]), minutes=max(1, (b["to"] - b["from"]) // 60), by="customer" if b["log"][-1]["by"] == b["customer"] else "business")
@@ -91,7 +101,9 @@ class LiveBookings:
             elif b["state"] == "no_show": ev("BookingNoShow", fee=b["fee"], currency=q["currency"])
             elif b["state"] in ("cancelled", "released"): ev("BookingCancelled", by="customer" if b["log"][-1]["by"] == b["customer"] else "business", fee=b["fee"], currency=q["currency"])
             told["state"] = b["state"]
-        for x in b["back"][told["back"]:]: told["back"] += 1; ev("BookingRefunded", amount=x["amount"], currency=q["currency"], provider_reference=x["ref"])
+        for x in b["back"][told["back"]:]:
+            told["back"] += 1
+            if not x["ref"].startswith(CASH): ev("BookingRefunded", amount=x["amount"], currency=q["currency"], provider_reference=x["ref"])
 
     # ---- the ways in
     def call(s, person, m, op, a=None, now=None):
@@ -181,7 +193,7 @@ class LiveBookings:
         """key: the page's own word for this try, so that a press sent twice after a bad connection holds one place."""
         key = str(a.get("key") or "")[:60]; had = next((b for b in e.s["bookings"].values() if key and b.get("key") == key and b["customer"] == who), None)
         if had is not None: return s._out(e, {"ok": True, "id": had["id"], "quote": had["quote"]})
-        desk = e.may(who, "desk"); customer = str(a["customer"]) if desk and a.get("customer") else who
+        desk = e.may(who, "desk"); customer = s._named(e, m, str(a["customer"])) if desk and a.get("customer") else who
         r = e.hold(a["service"], s._ask(a), customer, a.get("source") if a.get("source") in ("own_link", "qr", "lynkbooking") else "front_desk" if desk else "lynkbooking", False, a.get("for_s"))
         if r["ok"]:
             b = e.get(r["id"]); b["key"] = key
@@ -241,7 +253,7 @@ class LiveBookings:
         return B.no("not_allowed") if l is None else {"ok": True, "day": [{**x, "booking": e.get(x["booking"])["told"]["id"], "name": e.service(x["service"])["name"]} for x in l if e.get(x["booking"]).get("told")]}
 
     def _door(s, e, m, who, a):
-        r = e.door(str(a["code"]), a["place"], who); return {"ok": r["answer"] == "ok", **r, **({"booking": e.get(r["booking"])["told"]["id"]} if r.get("booking") else {})}
+        r = e.door("".join(ch for ch in str(a["code"]).upper() if ch.isalnum()), a["place"], who); return {"ok": r["answer"] == "ok", **r, **({"booking": e.get(r["booking"])["told"]["id"]} if r.get("booking") else {})}
 
     def _answer(s, e, m, who, a): return s._out(e, e.answer(s._own(e, m, a), a["yes"] is True, who))
     def _no_show(s, e, m, who, a): return e.no_show(s._own(e, m, a), who)
@@ -273,6 +285,72 @@ class LiveBookings:
 
     def _block(s, e, m, who, a):
         r = e.block(who, a["unit"], a["from"], a["to"], str(a.get("why") or ""), a.get("outside")); return {**r, "clash": [e.get(i)["told"]["id"] for i in r["clash"]]} if r.get("clash") else r
+
+    # ---- a desk of the business: the same engine runs on the device, also without internet (ts/src/deskcloud.ts)
+    def _desk(s, e, m, who, a):
+        """All a desk needs to go on by itself: what there is, the bookings of yesterday and later, and the digests of their tickets. A customer is only the reference the business knows."""
+        if not e.may(who, "desk"): return B.no("not_allowed")
+        keep = [b for b in e.s["bookings"].values() if b.get("told") and (b["to"] > s.t - B.DAY or b["owed_back"] or b["clash"]) and (b["state"] != "released" or b["owed_back"])]
+        bare = lambda b: {k: v for k, v in b.items() if k not in ("told", "key", "record")} | {"id": b["told"]["id"], "customer": s._shown(b["customer"]), "log": [{**x, "by": "" if x["by"] == b["customer"] else x["by"]} for x in b["log"]]}
+        ids = {b["id"] for b in keep}; w = [{**x, "customer": s._shown(x["customer"]), "offer": {**x["offer"], "booking": e.get(x["offer"]["booking"])["told"]["id"]} if x["offer"] and x["offer"]["booking"] in ids else None} for x in e.s["waits"].values() if not x["ended"]]
+        return {"ok": True, "n": e.s["n"], "now": s.t, "places": list(e.s["places"].values()), "units": list(e.s["units"].values()), "services": list(e.s["services"].values()), "sessions": [x for x in e.s["sessions"].values() if x["to"] > s.t - B.DAY],
+                "busy": [x for x in e.s["busy"] if x["to"] > s.t - B.DAY], "bookings": [bare(b) for b in keep], "waits": w, "old": e.s["old"][-5000:]}
+
+    def _acts(s, e, m, who, a):
+        """What a desk did, perhaps without internet, in its order and at its own times. Each act counts once, however often it is sent; the role of the person who did it is asked here
+        again. What cannot stand any more is refused with its reason, and a sale that met another one is kept and waits for a manager."""
+        if not e.may(who, "desk"): return B.no("not_allowed")
+        out, now = [], s.t
+        for x in a["list"][:200]:
+            key = f"{m}|{str(x['key'])[:60]}"; had = s.done.get(key)
+            if had is None:
+                s.t = max(now - BACK_DAYS * B.DAY, min(now, int(x["t"]))); given = str(x.get("digest") or ""); was = e._code
+                if len(given) == 64: e._code = lambda: GIVEN + given
+                try: r = s.does[x["op"]](e, m, str(x["by"]), {**s._real(e, m, x["a"]), **({"key": str(x["key"])[:60]} if x["op"] == "sell" else {})}) if e.may(str(x["by"]), "desk") else B.no("not_allowed")
+                except (KeyError, TypeError, ValueError, AttributeError, IndexError): r = B.no("none")
+                finally: e._code = was
+                s._done(m, e); i = r.get("id") if r.get("ok") else None; b = e.get(i) if i else None
+                had = {"ok": r.get("ok") is True, "why": r.get("why") or r.get("answer"), "id": i, "out": b["told"]["id"] if b else i, "clash": bool(b and b["clash"])}; s.done.put(key, had)
+            out.append({"key": x["key"], **{k: had[k] for k in ("ok", "why", "clash")}, "id": had["out"]})
+        s.t = now; return {"ok": True, "done": out}
+
+    def _real(s, e, m, a):
+        """Ids as the engine knows them: a booking's long id, or "key:" and the act that made the thing while the desk had no internet."""
+        if isinstance(a, dict): return {k: s._real(e, m, v) for k, v in a.items()}
+        if isinstance(a, list): return [s._real(e, m, v) for v in a]
+        if isinstance(a, str) and a.startswith("key:"):
+            r = s.done.get(f"{m}|{a[4:]}")
+            if not r or not r["id"]: raise KeyError("what this belongs to was refused")
+            return r["id"]
+        if isinstance(a, str) and len(a) == 36:
+            r = s.pub.get(a)
+            if r is not None and r["m"] == m: return r["id"]
+        return a
+
+    def _named(s, e, m, name):
+        """A name typed at the desk goes to the vault; the booking keeps only its reference. Somebody who booked here before with an account stays that person."""
+        name = str(name).strip()
+        if not name or any(b["customer"] == name for b in e.s["bookings"].values()): return name
+        return s.p.vault.put(f"booking|{m}", "customer_name", name[:120])
+
+    def _shown(s, ref): return s.p.vault.get(ref) or "" if ref.startswith("pii_") else s.name(ref)
+
+    def _a_answer(s, e, m, by, a):
+        b = e.get(a["id"])                                           # sold at the desk: booked already, so yes changes nothing and no takes it back
+        if b and b["state"] == "confirmed" and e.may(by, "desk"): return {"ok": True, "id": b["id"]} if a["yes"] else e.cancel(b["id"], "business", by)
+        return e.answer(a["id"], a["yes"], by)
+
+    def _a_place(s, e, m, by, a):
+        r = e.add_place(a["name"], a["zone"], by)
+        if r["ok"]: e.s["places"][r["id"]]["public"] = uuid4()
+        return r
+
+    def _a_sell(s, e, m, by, a):
+        if not e.may(by, "desk"): return B.no("not_allowed")
+        d = e._digest(e._code()); r = e.join([{"key": a["key"], "service": a["service"], "ask": s._ask(a), "customer": s._named(e, m, a["customer"]), "source": "front_desk", "t": s.t, "digest": d}]); i = [*r["added"], *r["clashes"]]
+        return {"ok": True, "id": i[0]} if i else B.no("no_service")
+
+    def _a_door(s, e, m, by, a): r = e.door(GIVEN + str(a["digest"]), a["place"], by); return {**r, "ok": r["answer"] == "ok", "id": r.get("booking")}
 
     def _offer(s, e, m, who, a):
         """A manager puts a service on LynkBooking, under the kind people look for, or takes it off again."""
