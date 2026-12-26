@@ -321,6 +321,14 @@ class AdAutomations:
             did = x.steady.run([i for i, c in x.camps.items() if x._row(c["org"])["shop"] == shop])
             return {"campaigns": did, "why": "changes that make a platform learn again are sent together, at most once a day; yours have waited long enough"} if did else None
 
+        def profit(f, shop, pl, now):
+            out = []
+            for i, c in self.running(shop):
+                was = "no_profit" in c["why"]; m = x.detail.follow(i); off = "no_profit" in c["why"]
+                if m and not c["over"]: x.turn(i)
+                if m or was != off: out.append({"campaign": i, "targets": {k: v[1] for k, v in m.items()}, "rests": off})
+            return {"campaigns": out, "why": "what a sale leaves has changed, so what one sale may cost here has changed with it; your budget is the same"} if out else None
+
         def report(f, shop, pl, now):
             out = [{"client": k, "campaigns": sum(c["org"] == k for c in x.camps.values())} for o in self.orgs(shop) for k in x._row(o)["clients"] if any(c["org"] == k for c in x.camps.values())]
             return {"drafts": out, "why": "each client's month as a report, ready to look at; nothing is sent before your yes"} if out else None
@@ -329,7 +337,7 @@ class AdAutomations:
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
                 "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-next-countries": waves, "ads-areas-changed": areas, "ads-shared-costs": shared, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
-                "ads-morning-summary": morning, "ads-client-report": report, "ads-changes-together": together}
+                "ads-morning-summary": morning, "ads-client-report": report, "ads-changes-together": together, "ads-profit-target": profit}
 
 
 def register(flow, platform):

@@ -40,19 +40,19 @@ export function adAges(platform: string, age: readonly [number, number | null]):
   if (e?.bands) { const x = e.bands.filter(([f, t]) => f >= a && (t ?? 999) <= (b ?? 999)); return x.length ? [x[0]![0], x[x.length - 1]![1]] : null; }
   const top = e?.top ?? 65; if (b !== null && b >= top) b = top - 1; return a <= top && (b === null || b >= a) ? [a, b] : null;
 }
-export interface AdBid { how: "most" | "each" | "top" | "back"; n?: number }
+export interface AdBid { how: "most" | "each" | "top" | "back" | "profit"; n?: number }
 export interface AdOften { times: number; days: number }
-export interface AdAsk { goal?: string; /** what it is about: a special kind, "none", or nothing said; looks: what the words look like while nothing or none was said */ about?: string | null; looks?: string; bid?: AdBid | null; often?: AdOften | null }
-const ACM = (AD_CHOICES as unknown as { money: { bids: readonly string[]; back: readonly [number, number]; times: readonly [number, number]; days: readonly number[] } }).money;
+export interface AdAsk { goal?: string; /** what it is about: a special kind, "none", or nothing said; looks: what the words look like while nothing or none was said */ about?: string | null; looks?: string; bid?: AdBid | null; often?: AdOften | null; /** the target of each platform when the ad bids for profit */ aims?: Readonly<Record<string, number>> }
+const ACM = (AD_CHOICES as unknown as { money: { bids: readonly string[]; profit: { goals: readonly string[]; orders: number; least: number; move_pct: number }; back: readonly [number, number]; times: readonly [number, number]; days: readonly number[] } }).money;
 const ACL = (AD_CHOICES as unknown as { learning: { budget_pct: number; gather_hours: number; platforms: Readonly<Record<string, { results?: number; days?: number }>> } }).learning;
 export const AD_MONEY = ACM, AD_LEARN = ACL;
 /** The goal, the bid and how often one person sees it, as fields of the register (core/ad_choices.py money). */
-export function adMoneyAsk(c: AdAsk): Record<string, unknown> {
-  const g = `goal_${c.goal ?? ""}`, b = c.bid, a = c.about && ACF.kinds.includes(c.about) ? c.about : c.looks; return { ...(a ? { about: a } : {}), ...(ACH.choices.some((x) => x.id === g) ? { [g]: true } : {}), ...(b && b.how !== "most" ? { [`bid_${b.how}`]: b.n } : {}), ...(c.often ? { often: c.often } : {}) };
+export function adMoneyAsk(c: AdAsk, k = ""): Record<string, unknown> {
+  const g = `goal_${c.goal ?? ""}`, b = c.bid, a = c.about && ACF.kinds.includes(c.about) ? c.about : c.looks; return { ...(a ? { about: a } : {}), ...(ACH.choices.some((x) => x.id === g) ? { [g]: true } : {}), ...(b?.how === "profit" ? { bid_each: c.aims?.[k] || 1 } : b && b.how !== "most" ? { [`bid_${b.how}`]: b.n } : {}), ...(c.often ? { often: c.often } : {}) };
 }
 export function adMoneyWrong(c: AdAsk, total: number): string[] {
   const b = c.bid, o = c.often, out: string[] = [], n = b?.n;
-  if (b && (!ACM.bids.includes(b.how) || (b.how !== "most" && !(Number.isInteger(n) && (b.how === "back" ? n! >= ACM.back[0] && n! <= ACM.back[1] : n! >= 1 && n! <= total))))) out.push("bid");
+  if (b && (!ACM.bids.includes(b.how) || (b.how !== "most" && !(Number.isInteger(n) && (b.how === "back" ? n! >= ACM.back[0] && n! <= ACM.back[1] : n! >= 1 && n! <= (b.how === "profit" ? 100 : total)))))) out.push("bid"); else if (b?.how === "profit" && c.goal !== undefined && !ACM.profit.goals.includes(c.goal)) out.push("bid");
   if (o && !(Number.isInteger(o.times) && o.times >= ACM.times[0] && o.times <= ACM.times[1] && ACM.days.includes(o.days))) out.push("often"); return out;
 }
 /** Where an ad stands in its learning: [state, results still missing or null]; "" where the platform says nothing about it. */

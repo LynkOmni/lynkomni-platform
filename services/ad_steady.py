@@ -92,12 +92,13 @@ class AdSteady:
         x = self.x; c = x.control._here(who, i); new = {"bid": bid, "often": often}
         if x.control._may(who, "budget") != "yes": raise PermissionError("role")
         if c["over"] or c["reach"].stopping: return "over"
-        if bad := CH.money_wrong(new, c["whole"]): raise ValueError(bad[0])
+        if bad := CH.money_wrong({**new, "goal": c.get("goal")}, c["whole"]): raise ValueError(bad[0])
         old = {"bid": c.get("bid"), "often": c.get("often")}
         if new == old: return "same"
         stops = self.touches(who, i, new)
         if set(yes) != set(stops): return stops
-        c.update(new); wait = not CH.cheaper(old, new)
+        c.update(new); wait = not CH.cheaper(old, new); c.pop("aims", None)
+        if bid and bid["how"] == "profit": x.detail.follow(i)
         for k in stops: c["reach"].drop(k)
         for k in c["refs"]:
             if k not in stops and c["reach"]._live(k) and platform_of(k) != "lynkomni": self.due(i, k, wait)

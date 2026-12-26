@@ -76,6 +76,16 @@ class AdPlatform:
         "without", "limited" (true when it spends a little in left-out places) and "areas": {area: {"seen", "clicks", "results", "spent"}} where the platform says them."""
         raise NotImplementedError
 
+    def detail(self, ref):
+        """What the platform says about this campaign beyond look(), each part only where it gives it: {"age"|"gender"|"device"|"hour": {key: [spent,
+        results or None]}, "video": [started, a quarter, half, three quarters, the end], "judged": {"fit"|"pull"|"page": 1, 2 or 3}}, or None."""
+        return None
+
+    def counts(self, ref, key, click, view):
+        """For how many days after a click or a view a sale still counts there, from now on. {"ok", "was": [results, claimed], "now": [results, claimed]}: the
+        same moment counted the old and the new way, so that older reports keep their figures; or {"refused": code}."""
+        raise NotImplementedError
+
     # ---- what people write under the adverts; a platform without this simply has nothing to say
     def comments(self, ref):
         """Everything written under these adverts so far: [{"id", "kind": "comment"|"message", "who", "text", "at"}]."""
@@ -288,6 +298,27 @@ class SandboxAdPlatform(AdPlatform):
     def look(self, ref):
         if self.down: raise AdPlatformDown(self.name)
         return {k: v for k, v in self.camps[ref].items() if k not in ("sent", "talk")}
+
+    more = None                                                                       # a test may give it the parts of its answer: a function of the campaign's own name there
+    def detail(self, ref):
+        if self.down: raise AdPlatformDown(self.name)
+        return self.more(ref) if self.more else None
+
+    def sells(self, ref, sales):
+        """People buy some days after they clicked or saw the ad; only those inside the days this campaign counts are in its figures."""
+        c = self.camps[ref]; c.setdefault("sales", []).extend(sales); c["results"] = c["claimed"] = self._inside(c, *c.get("counts", (7, 1)))
+
+    @staticmethod
+    def _inside(c, click, view): return sum((a is not None and a <= click) or (b is not None and view > 0 and b <= view) for a, b in c.get("sales", []))
+
+    def counts(self, ref, key, click, view):
+        def do():
+            c = self.camps[ref]; was = self._inside(c, *c.get("counts", (7, 1))); now = self._inside(c, click, view)
+            if c["state"] == "blocked": return {"refused": "blocked"}
+            c["counts"] = (click, view)
+            if "sales" in c: c["results"] = c["claimed"] = now
+            return {"ok": True, "was": [was, was], "now": [now, now]}
+        return self._once(key, do)
 
     def comments(self, ref):
         if self.down: raise AdPlatformDown(self.name)

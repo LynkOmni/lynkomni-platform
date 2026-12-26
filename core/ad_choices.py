@@ -4,7 +4,7 @@ import json, os, re, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "ad-choices.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
-CHOICES = {c["id"]: c for c in R["choices"]}; M, LEARN, FAIR = R["money"], R["learning"], R["fair"]
+CHOICES = {c["id"]: c for c in R["choices"]}; M, LEARN, FAIR, REPORT = R["money"], R["learning"], R["fair"], R["report"]
 
 
 def entry(platform, choice):
@@ -137,17 +137,19 @@ def misses(platform, who, goal=""):
     return turn(platform, who, goal)[2]
 
 
-def money(c):
-    """The goal, the bid and how often one person sees it, as fields of the register: what a campaign asks of every platform beside who sees it."""
+def money(c, k=None):
+    """The goal, the bid and how often one person sees it, as fields of the register: what a campaign asks of every platform beside who sees it.
+    k: the platform whose target is wanted when the ad bids for profit; without a target yet it is 1, so that only the possibility is asked."""
     b = c.get("bid") or {}; g = f"goal_{c.get('goal', '')}"
     a = c.get("about") if c.get("about") in FAIR["kinds"] else c.get("looks")
-    return {**({"about": a} if a else {}), **({g: True} if g in CHOICES else {}), **({f"bid_{b['how']}": b["n"]} if b and b["how"] != "most" else {}), **({"often": c["often"]} if c.get("often") else {})}
+    return {**({"about": a} if a else {}), **({g: True} if g in CHOICES else {}), **({"bid_each": (c.get("aims") or {}).get(k) or 1} if b and b["how"] == "profit" else {f"bid_{b['how']}": b["n"]} if b and b["how"] != "most" else {}), **({"often": c["often"]} if c.get("often") else {})}
 
 
 def money_wrong(c, total):
     """What is wrong with the bid and with how often: "bid" and "often", each once. n: cents for one result, or per cent for back."""
     b, o, out = c.get("bid"), c.get("often"), []
-    if b and (b.get("how") not in M["bids"] or (b["how"] != "most" and (type(b.get("n")) is not int or not ((M["back"][0] <= b["n"] <= M["back"][1]) if b["how"] == "back" else 1 <= b["n"] <= total)))): out.append("bid")
+    if b and (b.get("how") not in M["bids"] or (b["how"] != "most" and (type(b.get("n")) is not int or not ((M["back"][0] <= b["n"] <= M["back"][1]) if b["how"] == "back" else 1 <= b["n"] <= (100 if b["how"] == "profit" else total))))): out.append("bid")
+    elif b and b["how"] == "profit" and c.get("goal") is not None and c["goal"] not in M["profit"]["goals"]: out.append("bid")
     if o and (type(o.get("times")) is not int or not M["times"][0] <= o["times"] <= M["times"][1] or o.get("days") not in M["days"]): out.append("often")
     return out
 
@@ -235,5 +237,6 @@ def problems():
     out += [[p, "fair", "source"] for p, es in [*FAIR["platforms"].items(), *((p, [e]) for p, e in FAIR["politics"].items())] for e in es if e.get("source") not in R["sources"] or p not in R["platforms"]]
     out += [["", c, "fair"] for c in FAIR["shut"] if c not in CHOICES] + [["", w, "words"] for k in FAIR["kinds"] for w in FAIR["words"][k] if w != w.lower() or len(w) < 2]
     out += [[p, "learning", "source"] for p, e in LEARN["platforms"].items() if e.get("source") not in R["sources"] or p not in R["platforms"]]
+    out += [[p, "report", "source"] for p, e in REPORT["platforms"].items() if {e.get("source"), e.get("parts"), *([e["judge"].get("source")] if "judge" in e else [])} - set(R["sources"]) or p not in R["platforms"] or e["start"][0] not in range(e["click"][0], e["click"][-1] + 1)]
     if set(R["platforms"]["lynkomni"]) != set(CHOICES): out.append(["lynkomni", "", "all"])
     return out
