@@ -2,6 +2,20 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.448.2 (2026-12-25)
+Small faults GitHub's screen checks found.
+- LynkExchange on a phone: the box for a new receiver shows Name, not the word's code, and a money changer's name no longer touches the line under it.
+- Tamil: the Business app's bottom bar, LynkBooking's times and the names in LynkAcc's tax return fit; no word is cut.
+- A click is never lost: when a message went away by itself just while a mouse button was down, the button did nothing. Fixed on every page.
+- The screen checks run in 28 parts instead of 20, because two parts ran out of time; the time limit is unchanged.
+- For the build: one page can be built by itself in seconds (LYNK_ONLY), and a stopped check run no longer holds the next one up.
+
+## v0.448.1 (2026-12-25)
+LynkSchool's pages open in the Business app.
+- A tap on a LynkSchool page in the Business app now opens it; before, nothing happened. A test finds any section whose pages do not open.
+- What a chooser on the booking page and the clinic tablet says is checked before it is used, so nothing slipped into it can reach the page (GitHub security scan).
+- My Health's row of buttons fits a small phone in every language, also when the phone uses a wider letter type.
+
 ## v0.448.0 (2026-12-25)
 Ads, never adverts.
 - Every screen, message and register now says ad or ads, as in LynkAds. A test refuses the old word from now on.

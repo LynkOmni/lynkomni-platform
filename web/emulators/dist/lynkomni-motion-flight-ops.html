@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ZjI9R3FYCh5VQ41REIvmOo0JqEWp3nobb/K+zu8UVsA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nj1KY4kEnhTPwPSrKuL5GDDQlLpIfjPOjRiMcepLfpg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Flight Operations on LynkPC</title>
 <meta name="description" content="Interactive emulator of the flight operations computer with LynkMotion Air: sign in with your own PIN and see every flight, the ones that need you first. A flight that is late, silent or may not leave comes to the top with what to do next. Keep who you called, set a new time with a reason, plan flights, check pilots and read or print the flight logs. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -701,7 +701,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
 .dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 10em; }
-.dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 14em; }   /* the names of a return's totals, up to the longest language */
+.dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 17em; }   /* the names of a return's totals, up to the longest language */
 /* A grid with five or more columns, or four with two of them for long text, needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
 @container (max-width: 760px) {
   .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
@@ -1856,8 +1856,38 @@ function keepLinksInPage(doc) {
             e.preventDefault();
     }, true);
 }
-if (typeof document !== "undefined")
+function keepPresses(doc) {
+    let el = null, owed = null;
+    const act = (n) => n?.closest?.("[data-act]") ?? null;
+    doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target) : null; owed = null; }, true);
+    doc.addEventListener("pointercancel", () => { el = null; }, true);
+    doc.addEventListener("pointerup", (e) => {
+        const was = el;
+        el = null;
+        if (!was || was.isConnected)
+            return;
+        const now = act(doc.elementFromPoint(e.clientX, e.clientY));
+        if (!now || now.tagName !== was.tagName || now.dataset["act"] !== was.dataset["act"])
+            return; // something else stands there now: nothing is pressed for the person
+        owed = now;
+        setTimeout(() => { const b = owed; owed = null; if (b?.isConnected)
+            b.click(); });
+    }, true);
+    doc.addEventListener("click", (e) => {
+        if (!owed)
+            return;
+        if (owed.contains(e.target))
+            owed = null;
+        else {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+        }
+    }, true);
+}
+if (typeof document !== "undefined") {
+    keepPresses(document);
     keepLinksInPage(document);
+}
 
 // ---- ts/src/storage.generated.js
 const STORAGE = { "budgets": { "local_storage_bytes": 65536, "write_after_idle_ms": 400, "write_latest_ms": 2000 }, "items": [{ "id": "signin", "key": "__Host-lynk_s", "kind": "essential", "max_bytes": 200, "place": "cookie", "status": "planned" }, { "id": "draft", "key": "lynk.draft.*", "kind": "essential", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "queue", "key": "lynkomni-queue", "kind": "essential", "max_bytes": 52428800, "place": "indexed_db", "status": "planned" }, { "id": "app_files", "key": "lynkomni-app-*", "kind": "essential", "max_bytes": 31457280, "place": "cache", "status": "planned" }, { "id": "recent_searches", "key": "lynk.recent.*", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_first", "key": "lynkomni.names.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_device", "key": "lynkomni.names.device.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_brackets", "key": "lynkomni.names.keep.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "names_seen", "key": "lynkomni.names.seen.v1", "kind": "your_choice", "max_bytes": 4096, "place": "local_storage", "status": "in_use" }, { "id": "names_welcomed", "key": "lynkomni.names.welcomed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_renamed", "key": "lynkomni.names.renamed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "sounds", "key": "lynkomni.sounds.v1", "kind": "your_choice", "max_bytes": 512, "place": "local_storage", "status": "in_use" }, { "id": "map", "key": "lynkomni.map.v1", "kind": "your_choice", "max_bytes": 256, "place": "local_storage", "status": "in_use" }, { "id": "map_mine", "key": "lynkomni.map.mine.v1", "kind": "your_choice", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "map_areas", "key": "lynkomni.map.areas.v1", "kind": "your_choice", "max_bytes": 32768, "place": "local_storage", "status": "in_use" }, { "id": "books", "key": "lynkomni.books.v1*", "kind": "essential", "max_bytes": 2097152, "place": "local_storage", "status": "in_use" }, { "id": "menu_pins", "key": "lynkomni.menu.pins.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "menu_seen", "key": "lynkomni.menu.seen.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "menu_recent", "key": "lynkomni.menu.recent.v1", "kind": "your_choice", "max_bytes": 8, "place": "local_storage", "status": "in_use" }, { "id": "saved_posts", "key": "lynkomni.blog.saved.v1", "kind": "your_choice", "max_bytes": 40960, "place": "local_storage", "status": "in_use" }, { "id": "easy_reading", "key": "lynkomni.reading.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "site_choices", "key": "lynkomni.site.v1", "kind": "your_choice", "max_bytes": 160, "place": "local_storage", "status": "in_use" }], "kinds": ["essential", "your_choice", "optional"], "never": ["third_party_cookies", "tracking_pixels", "fingerprinting", "cross_site_tracking", "advertising_cookies", "selling_data"] };

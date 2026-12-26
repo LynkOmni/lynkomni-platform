@@ -322,7 +322,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
-    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    if (a.startsWith("toggle:payway:")) { P.way = ways().find((x) => x.id === a.slice(14))?.id ?? ""; draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
     else if (f.startsWith("fv:") && el.tagName === "SELECT") { if (FV?.input(f.slice(3), el.value)) draw(); }
     else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, view(), f.slice(3), el.value)) { if (f === "bc:from" && el.value === "me" && !HERE) void findMe(); draw(); }
   });

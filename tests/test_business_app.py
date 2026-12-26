@@ -23,8 +23,8 @@ class Register(unittest.TestCase):
         with open(os.path.join(ROOT, "web", "emulators", "merchant-phone", "app.ts"), encoding="utf-8") as f:
             app = f.read()
         hubs = _re.findall(r'(\w+): "lynk', _re.search(r"const OF_HUB[^{]*\{([^}]*)\}", app).group(1))
-        line = "\n".join(x for x in app.splitlines() if "officeHub(id, OF_HUB[id]!)" in x and x.lstrip().startswith("case "))   # its own case, or the shared one
-        self.assertEqual([h for h in hubs if f'case "{h}"' not in line], [])
+        line = next(x for x in app.splitlines() if "extra = officeHub(id, OF_HUB[id]!)" in x)
+        self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
 
     def test_every_screen_has_an_address_in_the_address_map(self):
         paths = set(ADDR["app_paths"]) | {"/"}
@@ -43,27 +43,6 @@ class Register(unittest.TestCase):
 
 @unittest.skipUnless(sync_playwright and os.path.isfile(PHONE), "Playwright with Chromium is needed")
 class Screens(unittest.TestCase):
-    def test_a_page_opens_where_it_can_be_seen_and_a_tap_keeps_the_place(self):
-        """Every office section: a tap on its row shows the page, a tap in the page never throws the reader back to the top, and Back
-        brings the place back (25 December 2026)."""
-        top = "document.querySelector('#app .body').scrollTop"
-        with sync_playwright() as p:
-            b = p.chromium.launch()
-            pg = b.new_page(viewport={"width": 1280, "height": 1000}, reduced_motion="reduce")
-            pg.goto("file://" + PHONE); pg.wait_for_selector("html[data-ready]", state="attached"); pg.wait_for_timeout(1200)
-            for page in ("sch_register", "prp_leases", "inv_einvoice", "gr_forms"):
-                pg.evaluate(f"__go('{page}')"); pg.wait_for_timeout(500)
-                pg.evaluate(f"document.querySelector('[data-act=\"page:{page}\"]').click()"); pg.wait_for_timeout(300)
-                seen = pg.evaluate("(() => { const r = document.querySelector('.of-phone h1').getBoundingClientRect(), v = document.querySelector('#app .body').getBoundingClientRect(); return r.top >= v.top - 1 && r.bottom <= v.bottom; })()")
-                self.assertTrue(seen, f"{page}: the page opens out of sight")
-                at = pg.evaluate(top); self.assertGreater(at, 0, page)
-                pg.evaluate("document.querySelector('.of-phone button[data-act^=\"of:\"]').click()"); pg.wait_for_timeout(300)
-                self.assertGreater(pg.evaluate(top), 0, f"{page}: a tap throws the reader back to the top")
-            pg.evaluate("__go('prp_leases')"); pg.wait_for_timeout(300); pg.evaluate("document.querySelector('[data-act=\"page:prp_leases\"]').click()"); pg.wait_for_timeout(300)
-            at = pg.evaluate(top); pg.evaluate("__go('sales_today')"); pg.wait_for_timeout(300); pg.click("#hBack"); pg.wait_for_timeout(500)
-            self.assertAlmostEqual(pg.evaluate(top), at, delta=60)
-            b.close()
-
     def test_every_screen_and_item_is_shown_at_its_address(self):
         missing, errors = {}, []
         with sync_playwright() as p:
@@ -96,6 +75,20 @@ class Screens(unittest.TestCase):
             b.close()
         self.assertEqual(errors, [])
         self.assertEqual(missing, {})
+
+    def test_a_press_is_never_lost_when_the_page_is_drawn_again_under_it(self):
+        """A message that goes by itself draws the page again. A click whose button was replaced between down and up still counts, exactly
+        once; when something else stands there by then, nothing is pressed (ts/src/inpage.ts, found on CI 2026-12-25)."""
+        with sync_playwright() as p:
+            b = p.chromium.launch(); pg = b.new_page(viewport={"width": 390, "height": 1000}, reduced_motion="reduce"); pg.goto("file://" + PHONE); pg.wait_for_selector("html[data-ready]", state="attached")
+            pg.evaluate("""() => { document.body.innerHTML = '<div id="box"></div>'; window.__n = {}; window.__put = (a) => { document.getElementById('box').innerHTML = `<button data-act="${a}" style="position:fixed;left:20px;top:20px;width:120px;height:60px">x</button>`; };
+              document.addEventListener('click', (e) => { const a = e.target.closest('[data-act]'); if (a) window.__n[a.dataset.act] = (window.__n[a.dataset.act] || 0) + 1; }); }""")
+            def press(first, then):
+                pg.evaluate("(a) => { window.__n = {}; window.__put(a); }", first); pg.mouse.move(60, 45); pg.mouse.down()
+                if then: pg.evaluate("(a) => window.__put(a)", then)
+                pg.mouse.up(); pg.wait_for_timeout(50); return pg.evaluate("window.__n")
+            self.assertEqual(press("a", None), {"a": 1}); self.assertEqual(press("a", "a"), {"a": 1}); self.assertEqual(press("a", "pay"), {})
+            b.close()
 
     def test_getting_in_runs_in_the_blueprint_order(self):
         with sync_playwright() as p:

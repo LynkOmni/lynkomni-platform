@@ -38,8 +38,8 @@
 .days { display: flex; flex-wrap: wrap; gap: 8px; }
 .qr { align-self: center; width: 200px; max-width: 100%; } .qr svg { width: 100%; height: auto; display: block; }
 .mdl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; } .mdl dt { font-weight: 700; } .mdl dd { margin: 0; }
-.mtabs { display: grid; grid-template-columns: repeat(4, minmax(min-content, 1fr)); gap: 2px; padding: 6px 4px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
-.mtabs button { min-height: 52px; min-width: 0; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: 600 12px/1.2 var(--font-body); cursor: pointer; }
+.mtabs { display: flex; gap: 0; padding: 6px 2px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
+.mtabs button { flex: 1 1 min-content; min-height: 52px; min-width: 0; padding: 4px 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: 600 12px/1.2 var(--font-body); cursor: pointer; }
 .mtabs button[aria-current="page"], .mtabs button[aria-current="true"] { background: var(--brand-subtle); color: var(--brand-ink); } .mtabs .ic { width: 20px; height: 20px; }
 .pscreen :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 .phone[data-turn="sideways"] { width: 780px; height: 380px; } .phone[data-turn="sideways"] .rtop { padding-top: 14px; } .phone[data-turn="sideways"] .notch { display: none; }
