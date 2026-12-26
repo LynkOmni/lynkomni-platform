@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Tiyatro",
   "pp_r_ward": "Hastane servisi",
   "pp_r_wedding": "Düğün",
+  "pp_rd_go": "Bu resimden yerleşim taslağı çıkar",
+  "pp_rd_none": "Hiçbir şey okunamadı. En iyisi yukarıdan görünen net bir çizimdir.",
+  "pp_rd_ok": "Taslak: {a} masa ve {b} yer. Bakın ve yanlış olanı değiştirin.",
   "pp_redo": "Yinele",
   "pp_rename": "Yeniden adlandır",
   "pp_round_table": "Yuvarlak masa",

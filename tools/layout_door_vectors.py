@@ -46,7 +46,7 @@ def order(p):
     ask("make", {"key": "k1", "day": day, "need": look["need"], "area": "Lakeside", "cur": "USD", "parts": {"hall": {**l["hall"][0]["part"], "pay": "online"}, "hire": {**l["hire"][0]["part"], "pay": "cash"}}}); ask("send", {"ref": "o1"}); ask("see", {"ref": "o1"})
     x = O.call("o", "hall", "asked", {}, t)["asked"][0]; O.call("o", "hall", "reply", {"ref": x["ref"], "share": x["terms"]["share"], "yes": True}, t)
     sold.append(ask_as("asked", {})); x = sold[-1]["r"]["asked"][0]; sold.append(ask_as("reply", {"ref": x["ref"], "share": x["terms"]["share"], "yes": True})); sold.append(ask_as("asked", {}))
-    ask("see", {"ref": "o1"}); ask("pay", {"ref": "o1", "seen": 99, "parts": {}, "notice": False}); ask("see", {"ref": "o1"}); ask("pay", {"ref": "o1", "seen": 113600, "parts": {}, "notice": False}); H.paid("o1", "p1", 100000, t); ask("see", {"ref": "o1"})
+    ask("see", {"ref": "o1"}); ask("plans", {"ref": "o1", "parts": {}}); ask("pay", {"ref": "o1", "seen": 99, "parts": {}, "notice": False}); ask("see", {"ref": "o1"}); ask("pay", {"ref": "o1", "seen": 113600, "parts": {}, "notice": False}); H.paid("o1", "p1", 10000, t); ask("see", {"ref": "o1"})
     ask("cancel", {"ref": "o1", "part": "hire"}); ask("see", {"ref": "o1"}); return {"order": say, "seller": sold}
 
 

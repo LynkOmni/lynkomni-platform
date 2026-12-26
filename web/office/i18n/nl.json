@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Theater",
   "pp_r_ward": "Ziekenhuisafdeling",
   "pp_r_wedding": "Bruiloft",
+  "pp_rd_go": "Plattegrond schetsen van deze afbeelding",
+  "pp_rd_none": "Er kon niets worden gelezen. Een duidelijke tekening van bovenaf werkt het best.",
+  "pp_rd_ok": "Een schets: {a} tafels en {b} plaatsen. Bekijk hem en verander wat niet klopt.",
   "pp_redo": "Opnieuw",
   "pp_rename": "Naam wijzigen",
   "pp_round_table": "Ronde tafel",

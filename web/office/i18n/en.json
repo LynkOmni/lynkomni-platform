@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Theatre",
   "pp_r_ward": "Hospital ward",
   "pp_r_wedding": "Wedding",
+  "pp_rd_go": "Draft the layout from this picture",
+  "pp_rd_none": "Nothing could be read. A clear drawing seen from above works best.",
+  "pp_rd_ok": "A draft: {a} tables and {b} places. Look at it and change what is wrong.",
   "pp_redo": "Redo",
   "pp_rename": "Rename",
   "pp_round_table": "Round table",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Ilé eré ìtàgé",
   "pp_r_ward": "Yàrá ilé ìwòsàn",
   "pp_r_wedding": "Ìgbéyàwó",
+  "pp_rd_go": "Ṣe àkọ́kọ́ ètò láti inú àwòrán yìí",
+  "pp_rd_none": "A kò lè ka nǹkan kan. Àwòrán tó hàn kedere láti òkè ló dára jù.",
+  "pp_rd_ok": "Àkọ́kọ́ ètò: tábìlì {a} àti àyè {b}. Wò ó kí o sì yí ohun tí kò tọ́ padà.",
   "pp_redo": "Tún ṣe",
   "pp_rename": "Yí orúkọ padà",
   "pp_round_table": "Tábìlì róbótó",

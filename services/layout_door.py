@@ -142,7 +142,7 @@ class LayoutDoor:
         return {"asked": out}
 
     def _reply(s, who, m, a, t): s.p.layout_orders.reply(m, who, a["ref"], a.get("share"), a.get("yes") is True, t)
-    def _pay(s, who, m, a, t): return {"due": s.p.layout_orders.pay(a["ref"], who, a["seen"], t, s.country(who, m), a.get("parts"), a.get("notice") is True), **s._see(who, m, a, t)}
+    def _pay(s, who, m, a, t): return {"due": s.p.layout_orders.pay(a["ref"], who, a["seen"], t, s.country(who, m) or "", a.get("parts"), a.get("notice") is True), **s._see(who, m, a, t)}
     def _plans(s, who, m, a, t): s.p.layout_orders._host(a["ref"], who); return {"plans": s.p.layout_orders.plans(a["ref"], s.country(who, m), a.get("parts"), t)}
     def _by_hand(s, who, m, a, t): s.p.layout_orders._host(a["ref"], who); s.p.layout_ways.stop(f"{a['ref']}|{a['part']}", who)
     def _replace(s, who, m, a, t):

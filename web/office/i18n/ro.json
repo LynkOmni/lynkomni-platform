@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teatru",
   "pp_r_ward": "Secție de spital",
   "pp_r_wedding": "Nuntă",
+  "pp_rd_go": "Fă o schiță a așezării din această imagine",
+  "pp_rd_none": "Nu s-a putut citi nimic. Cel mai bine merge un desen clar văzut de sus.",
+  "pp_rd_ok": "O schiță: {a} mese și {b} locuri. Priviți-o și schimbați ce este greșit.",
   "pp_redo": "Refă",
   "pp_rename": "Redenumește",
   "pp_round_table": "Masă rotundă",

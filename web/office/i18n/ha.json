@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Gidan wasan kwaikwayo",
   "pp_r_ward": "Ɗakin marasa lafiya",
   "pp_r_wedding": "Aure",
+  "pp_rd_go": "Yi daftarin tsari daga wannan hoto",
+  "pp_rd_none": "Ba a iya karanta komai ba. Zane mai kyau daga sama ya fi dacewa.",
+  "pp_rd_ok": "Daftari: tebura {a} da wurare {b}. Duba shi ka gyara abin da ba daidai ba.",
   "pp_redo": "Maimaita",
   "pp_rename": "Canja suna",
   "pp_round_table": "Tebur mai zagaye",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Kazalište",
   "pp_r_ward": "Bolnički odjel",
   "pp_r_wedding": "Vjenčanje",
+  "pp_rd_go": "Napravi nacrt rasporeda iz ove slike",
+  "pp_rd_none": "Ništa se nije moglo pročitati. Najbolji je jasan crtež odozgo.",
+  "pp_rd_ok": "Nacrt: stolova {a}, mjesta {b}. Pogledajte ga i ispravite pogrešno.",
   "pp_redo": "Ponovi",
   "pp_rename": "Preimenuj",
   "pp_round_table": "Okrugli stol",

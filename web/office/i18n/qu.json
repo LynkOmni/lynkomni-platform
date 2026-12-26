@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teatro",
   "pp_r_ward": "Hampina wasi raki",
   "pp_r_wedding": "Casarakuy",
+  "pp_rd_go": "Kay siqimanta planota qallariy",
+  "pp_rd_none": "Manam imapas ñawinchakurqanchu. Hawamanta qawasqa sutilla siqim aswan allin.",
+  "pp_rd_ok": "Qallariy plano: {a} mesa, {b} tiyana. Qaway hinaspa pantasqata allichay.",
   "pp_redo": "Yapamanta ruway",
   "pp_rename": "Sutinta tikray",
   "pp_round_table": "Muyu mesa",

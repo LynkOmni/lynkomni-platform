@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Théâtre",
   "pp_r_ward": "Service d’hôpital",
   "pp_r_wedding": "Mariage",
+  "pp_rd_go": "Ébaucher la disposition à partir de cette image",
+  "pp_rd_none": "Rien n’a pu être lu. Un dessin net vu d’en haut convient le mieux.",
+  "pp_rd_ok": "Une ébauche : {a} tables et {b} places. Regardez-la et changez ce qui est faux.",
   "pp_redo": "Rétablir",
   "pp_rename": "Renommer",
   "pp_round_table": "Table ronde",

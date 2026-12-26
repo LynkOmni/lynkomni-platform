@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Theater",
   "pp_r_ward": "Krankenhausstation",
   "pp_r_wedding": "Hochzeit",
+  "pp_rd_go": "Layout aus diesem Bild entwerfen",
+  "pp_rd_none": "Es konnte nichts gelesen werden. Am besten geht eine klare Zeichnung von oben.",
+  "pp_rd_ok": "Ein Entwurf: {a} Tische und {b} Plätze. Sehen Sie ihn an und ändern Sie, was falsch ist.",
   "pp_redo": "Wiederholen",
   "pp_rename": "Umbenennen",
   "pp_round_table": "Runder Tisch",

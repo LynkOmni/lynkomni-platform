@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teater",
   "pp_r_ward": "Wad hospital",
   "pp_r_wedding": "Perkahwinan",
+  "pp_rd_go": "Buat draf pelan daripada gambar ini",
+  "pp_rd_none": "Tiada apa yang dapat dibaca. Lukisan jelas dari atas paling sesuai.",
+  "pp_rd_ok": "Draf: {a} meja dan {b} tempat. Semak dan ubah yang salah.",
   "pp_redo": "Buat semula",
   "pp_rename": "Namakan semula",
   "pp_round_table": "Meja bulat",

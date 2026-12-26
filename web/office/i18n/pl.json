@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teatr",
   "pp_r_ward": "Oddział szpitalny",
   "pp_r_wedding": "Wesele",
+  "pp_rd_go": "Przygotuj szkic układu z tego obrazu",
+  "pp_rd_none": "Nic nie udało się odczytać. Najlepszy jest wyraźny rysunek z góry.",
+  "pp_rd_ok": "Szkic: stoły {a}, miejsca {b}. Obejrzyj go i popraw błędy.",
   "pp_redo": "Ponów",
   "pp_rename": "Zmień nazwę",
   "pp_round_table": "Okrągły stół",

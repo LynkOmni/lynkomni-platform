@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teatro",
   "pp_r_ward": "Reparto d’ospedale",
   "pp_r_wedding": "Matrimonio",
+  "pp_rd_go": "Fare una bozza della pianta da questa immagine",
+  "pp_rd_none": "Non si è potuto leggere nulla. L’ideale è un disegno chiaro visto dall’alto.",
+  "pp_rd_ok": "Una bozza: {a} tavoli e {b} posti. La guardi e cambi ciò che è sbagliato.",
   "pp_redo": "Ripeti",
   "pp_rename": "Rinomina",
   "pp_round_table": "Tavolo rotondo",

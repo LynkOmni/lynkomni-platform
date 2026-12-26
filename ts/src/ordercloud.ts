@@ -4,7 +4,7 @@
 import type { LcAnswer, LcCall } from "./layoutcloud.js";
 import type { LmTerms } from "./layoutmoney.js";
 import type { LoOrder, LoPart, LoState } from "./layoutorder.js";
-import type { LwTake } from "./layoutways.js";
+import type { LwSetting, LwTake } from "./layoutways.js";
 import type { PcNeed } from "./plancount.js";
 import type { PtTalk } from "./plantalk.js";
 
@@ -13,7 +13,7 @@ export interface OcOffer { id: string; seller: string; name: string; price: numb
 export interface OcAsk { day: number; need: { people: number; w: number; h: number }; needs: readonly PcNeed[]; people: Record<string, number>; quarters: number }
 /** What came to this business as a seller: counts, date and area, and nobody's name. */
 export interface OcIn { ref: string; earning: string; day: number; area: string; people: number; things: PcNeed[]; state: LoState; terms: LmTerms; talk: PtTalk | null }
-export interface OcTakes { takes: (LwTake & { state?: string })[]; stopped: boolean }
+export interface OcTakes { takes: (LwTake & { state?: string })[]; stopped: boolean; /** How both countries together let it be paid, as far as somebody checked it. */ setting?: LwSetting }
 export interface OcHost { cur: () => string; after: () => void; refused: (why: string) => void; key?: () => string }
 
 const ocKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -50,8 +50,11 @@ export class OrderCloud {
   async other(part: string, offer: OcOffer): Promise<string> { const o = this.order; if (!o || this.busy) return ""; const r = await this.ask("replace", { ref: o.ref, part, new: offer.part }); return this.took(r) ? String(r!["id"]) : ""; }
   again(): Promise<boolean> { return this.mine("send"); }
   /** What is taken on which day, by the ways of both countries. */
-  async plan(parts: Record<string, number>): Promise<void> { const o = this.order; if (!o || this.busy) return; const r = await this.ask("plans", { ref: o.ref, parts }); if (r) this.plans = Object.fromEntries(Object.entries(r["plans"] as Record<string, { takes: LwTake[] }>).map(([i, x]) => [i, { takes: x.takes, stopped: false }])); this.h.after(); }
+  async plan(parts: Record<string, number>): Promise<void> { const o = this.order; if (!o || this.busy) return; const r = await this.ask("plans", { ref: o.ref, parts }); if (r) this.plans = Object.fromEntries(Object.entries(r["plans"] as Record<string, { takes: LwTake[]; setting: LwSetting }>).map(([i, x]) => [i, { takes: x.takes, stopped: false, setting: x.setting }])); this.h.after(); }
   /** seen: the total that stood on the screen; notice: the country's own words were read. */
+  private planned = "";
+  /** The plans of what is agreed, asked once for each order as it stands. */
+  ready(): void { const o = this.order, k = o ? `${o.ref}|${o.parts.map((p) => `${p.id}${p.state}`).join()}` : ""; if (!o || this.busy || this.planned === k || !o.parts.some((p) => p.state === "agreed" && p.pay === "online")) return; this.planned = k; void this.plan({}); }
   pay(seen: number, parts: Record<string, number>, notice: boolean): Promise<boolean> { return this.mine("pay", { seen, parts, notice }); }
   cancel(part: string): Promise<boolean> { return this.mine("cancel", { part }); }
   good(part: string): Promise<boolean> { return this.mine("good", { part }); }

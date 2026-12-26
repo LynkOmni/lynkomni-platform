@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teatro",
   "pp_r_ward": "Enfermaria de hospital",
   "pp_r_wedding": "Casamento",
+  "pp_rd_go": "Fazer um rascunho da planta a partir desta imagem",
+  "pp_rd_none": "Não foi possível ler nada. O melhor é um desenho claro visto de cima.",
+  "pp_rd_ok": "Um rascunho: {a} mesas e {b} lugares. Veja-o e mude o que estiver errado.",
   "pp_redo": "Refazer",
   "pp_rename": "Mudar o nome",
   "pp_round_table": "Mesa redonda",

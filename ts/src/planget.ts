@@ -58,7 +58,7 @@ export class PlanGet {
   private get X(): OrderCloud | null { return this.h.orders?.() ?? null; }
   /** What the cloud says of the order, onto this page. */
   private sync(): void {
-    const X = this.X; if (!X) return; this.o = X.order; for (const [i, w] of Object.entries(X.plans)) { this.takes.set(i, w.takes); this.had.set(i, w.takes.filter((x) => x.state === "taken").length || 1); if (w.stopped) this.stopped.add(i); } this.talk.talks.clear(); for (const [i, x] of Object.entries(X.talks)) this.talk.talks.set(i, x); for (const x of X.inbox) if (x.talk) this.talk.talks.set(x.ref, x.talk);
+    const X = this.X; if (!X) return; this.o = X.order; if (X.order && loReady(X.order) && this.online) X.ready(); for (const [i, w] of Object.entries(X.plans)) { this.takes.set(i, w.takes); this.had.set(i, w.takes.filter((x) => x.state === "taken").length || 1); if (w.stopped) this.stopped.add(i); } this.talk.talks.clear(); for (const [i, x] of Object.entries(X.talks)) this.talk.talks.set(i, x); for (const x of X.inbox) if (x.talk) this.talk.talks.set(x.ref, x.talk);
     if (X.order?.parts.some((p) => p.state === "booked") && !this.told) { this.told = true; const d = this.on; if (d !== null) this.h.kept(d); }
   }
   private told = false;
@@ -67,7 +67,7 @@ export class PlanGet {
   private ask(): OcAsk { return { day: this.on!, need: this.size(), needs: this.needs(), people: this.team(), quarters: this.hours * 4 }; }
   private real(g: GtGroup): GtSeller[] { const l = this.X?.offers[g as "hall"] ?? []; return l.map((o) => ({ id: o.id, group: g, name: o.name || this.h.t(GT_WORD[g]), metres: o.metres, stars: o.stars, free: o.free_days, keep: o.keep_bp, price: o.price, parts: o.parts, real: o, ...(o.most ? { hall: { most: o.most, w: 0, h: 0 } } : {}) })); }
   /** This country's own way, or the last one of each while nobody confirmed it. */
-  private get way(): LwSetting { const w = lwSetting(this.h.way?.() ?? LW_LAST); return this.tryF || this.tryP ? gtWay(this.tryF || w.fails.way, this.tryP || w.parts.way) : w; }
+  private get way(): LwSetting { if (this.X) return lwSetting(Object.values(this.X.plans).find((x) => x.setting)?.setting ?? LW_LAST); const w = lwSetting(this.h.way?.() ?? LW_LAST); return this.tryF || this.tryP ? gtWay(this.tryF || w.fails.way, this.tryP || w.parts.way) : w; }
   private plan(p: LoPart): LwTake[] { if (this.X) return this.takes.get(p.id) ?? [{ day: Math.floor(this.h.now() / 86400), amount: p.amount, how: "online", keep: 0 }]; const t = Math.floor(this.h.now() / 86400), d = Math.max(t, this.on ?? t), n = this.split.get(p.id) ?? 0; return (n && this.seller(p).parts ? lwInParts(this.way, p.amount, t, d, n) : null) ?? lwOnce(this.way, p.amount, t, d); }
   private get limits(): boolean { return this.way.parts.way === "B" && !!this.o?.parts.some((p) => p.state === "agreed" && p.pay === "online" && (this.split.get(p.id) ?? 0) > 1 && this.seller(p).parts); }
   private get unit(): number { return this.X ? 1 : this.h.unit() ?? 0; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teater",
   "pp_r_ward": "Sykehusavdeling",
   "pp_r_wedding": "Bryllup",
+  "pp_rd_go": "Lag et utkast til oppsett fra dette bildet",
+  "pp_rd_none": "Ingenting kunne leses. En tydelig tegning sett ovenfra fungerer best.",
+  "pp_rd_ok": "Et utkast: {a} bord og {b} plasser. Se på det og endre det som er feil.",
   "pp_redo": "Gjør om",
   "pp_rename": "Gi nytt navn",
   "pp_round_table": "Rundt bord",

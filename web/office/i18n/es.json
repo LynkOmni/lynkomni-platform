@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teatro",
   "pp_r_ward": "Planta de hospital",
   "pp_r_wedding": "Boda",
+  "pp_rd_go": "Hacer un borrador del plano con esta imagen",
+  "pp_rd_none": "No se pudo leer nada. Lo mejor es un dibujo claro visto desde arriba.",
+  "pp_rd_ok": "Un borrador: {a} mesas y {b} lugares. Mírelo y cambie lo que esté mal.",
   "pp_redo": "Rehacer",
   "pp_rename": "Cambiar nombre",
   "pp_round_table": "Mesa redonda",

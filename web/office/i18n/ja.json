@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "劇場",
   "pp_r_ward": "病棟",
   "pp_r_wedding": "結婚式",
+  "pp_rd_go": "この画像から配置図の下書きを作る",
+  "pp_rd_none": "何も読み取れませんでした。上から見たはっきりした図面が最適です。",
+  "pp_rd_ok": "下書き：テーブル{a}台、席{b}席。確認して、違うところを直してください。",
   "pp_redo": "やり直す",
   "pp_rename": "名前を変更",
   "pp_round_table": "丸テーブル",

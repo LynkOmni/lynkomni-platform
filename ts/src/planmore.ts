@@ -4,6 +4,8 @@
 import { LAYOUTS } from "./layouts.generated.js";
 import { deliverOutput, outputsHtml } from "./outputs.js";
 import type { DocSection, OutDoc, OutputKind } from "./outputs.js";
+import { prDraft, prGrey, prShapes } from "./planread.js";
+import type { PrDraft } from "./planread.js";
 import type { SoBring } from "./seatorder.js";
 import type { PlacePlan, PpDone, PpGuest } from "./placeplan.js";
 import { pdName } from "./plandraw.js";
@@ -13,6 +15,7 @@ export interface PmHost {
   t: (k: string, v?: Record<string, string | number>) => string; e: (s: string) => string; n: (x: number) => string; money: (n: number) => string; lang: () => string; act: string;
   btn: (act: string, word: string, cls?: string, more?: string) => string; raw: (act: string, text: string, cls?: string, more?: string) => string; field: (k: string, word: string, v: string, eg?: string, more?: string) => string; select: (k: string, word: string, l: readonly (readonly [string, string])[], v: string) => string;
   P: () => PlacePlan; /** Who has a place already: sold, or a sample's. */ taken: () => Set<string>; said: (r: PpDone, good?: string) => boolean; tell: (level: "success" | "warning" | "info", text: string) => void; draw: () => void;
+  /** A first draft out of the picture, for the person to look at. */ draft?: (d: PrDraft | null) => void;
   /** What guests ordered to their places, for who brings it; null when nothing is sold there. */ bring?: () => { list: readonly SoBring[]; name: (item: string) => string; step: (id: string, to: "making" | "given" | "back") => void } | null;
 }
 export const PM_DOCS = ["door", "tables", "names", "kitchen"] as const;
@@ -37,7 +40,7 @@ export class PlanMore {
     const P = this.P, l = P.floors, s = P.span(), i = P.floor, kept = P.parts.some((p) => Object.values(p.marks).includes("kept"));
     return `${this.card("pp_floors", `${l.length > 1 ? `${this.h.field("floor", "pp_floor_name", this.floorName(i), this.h.t("pp_name_eg"), "")}` : this.note("pp_floors_how")}<div class="acl-acts">${this.h.btn("floor:+", "pp_floor_add")}${l.length > 1 ? this.h.btn("floor:-", "pp_floor_drop") : ""}</div>${s.w ? `<p>${this.h.e(this.h.t("pp_span", { wide: this.length(s.w), deep: this.length(s.h) }))}</p>${this.h.select("feet", "pp_show_in", [["m", this.h.t("pp_metres")], ["ft", this.h.t("pp_feet")]], P.b.feet ? "ft" : "m")}${this.note("pp_span_note")}` : ""}`)}${kept ? this.card("pp_m_kept", `${this.h.field("kept_who", "pp_kept_who", P.b.kept?.who ?? "", this.h.t("pp_kept_eg"), "")}<label class="of-field" for="pv_kept_until"><span>${this.h.e(this.h.t("pp_kept_until"))}</span><input type="date" id="pv_kept_until" data-pv-set="kept_until" placeholder="2027-01-31" value="${this.h.e(P.b.kept?.until ?? "")}"></label>`) : ""}${this.photo()}`;
   }
-  private photo(): string { const u = this.under, r = (k: "size" | "clear", w: string, a: number, z: number): string => `<label class="of-field" for="pv_u${k}"><span>${this.h.e(this.h.t(w))}</span><input type="range" id="pv_u${k}" data-pv-set="under_${k}" min="${a}" max="${z}" step="5" value="${u![k]}"></label>`; return this.card("pp_under", `${this.note("pp_under_how")}${u ? `${r("size", "pp_under_size", 20, 300)}${r("clear", "pp_under_fade", 10, 100)}<div class="acl-acts">${this.h.btn("under:off", "pp_under_off")}</div>` : `<label class="of-field" for="pv_photo"><span>${this.h.e(this.h.t("pp_under_file"))}</span><input type="file" id="pv_photo" data-pv-file="under" accept="image/png,image/jpeg,image/webp"></label>`}`); }
+  private photo(): string { const u = this.under, r = (k: "size" | "clear", w: string, a: number, z: number): string => `<label class="of-field" for="pv_u${k}"><span>${this.h.e(this.h.t(w))}</span><input type="range" id="pv_u${k}" data-pv-set="under_${k}" min="${a}" max="${z}" step="5" value="${u![k]}"></label>`; return this.card("pp_under", `${this.note("pp_under_how")}${u ? `${r("size", "pp_under_size", 20, 300)}${r("clear", "pp_under_fade", 10, 100)}<div class="acl-acts">${this.h.draft ? this.h.btn("under:read", "pp_rd_go", "primary") : ""}${this.h.btn("under:off", "pp_under_off")}</div>` : `<label class="of-field" for="pv_photo"><span>${this.h.e(this.h.t("pp_under_file"))}</span><input type="file" id="pv_photo" data-pv-file="under" accept="image/png,image/jpeg,image/webp"></label>`}`); }
 
   // ---- guests
   /** What the host knows of one guest. Who sits with whom is never shown to a guest. */
@@ -86,7 +89,7 @@ export class PlanMore {
     if (k === "floor") { if (v === "+") this.h.said(P.add_floor(this.h.t("pp_floor_n", { n: this.h.n(1) }), this.h.t("pp_floor_n", { n: this.h.n(Math.max(1, P.floors.length) + 1) }))); else if (v === "-") { const x = P.drop_floor(P.floor); if (x === "full") this.h.tell("warning", this.h.t("pp_floor_full")); else this.h.said(x); } else P.floor = Number(v); return true; }
     if (k === "to_floor") { const x = P.to_floor([a], Number(b)); if (this.h.said(x)) P.floor = Number(b); return true; }
     if (k === "fmake" || k === "fgive" || k === "fback") { this.h.bring?.()?.step(v, k === "fmake" ? "making" : k === "fgive" ? "given" : "back"); return true; }
-    if (k === "under") { this.under = null; return true; } if (k === "about") { this.who = v; return true; } if (k === "pair") { this.h.said(P.pair(this.who, b, a as "near" | "apart")); return true; }
+    if (k === "under" && v === "read") { this.read(); return true; } if (k === "under") { this.under = null; return true; } if (k === "about") { this.who = v; return true; } if (k === "pair") { this.h.said(P.pair(this.who, b, a as "near" | "apart")); return true; }
     if (k === "doc") { deliverOutput(this.paper(), v as OutputKind); return true; }
     if (k === "companions") { const n = P.companions(); if (n) this.h.tell("success", this.h.t("pp_companions_n", { n: this.h.n(n) })); else this.h.said("none"); return true; }
     if (k === "day") { if (this.from) { this.shift(v); return true; } this.day = this.day === v ? "" : v; return true; }
@@ -103,6 +106,8 @@ export class PlanMore {
     return false;
   }
   /** A file that was chosen: a photo to draw on, or a list of guests, one on each line. */
+  /** Read on this device and thrown away; the picture itself stays under the draft. */
+  private read(): void { const u = this.under; if (!u || !this.h.draft) return; const im = new Image(); im.onload = (): void => { const p = prGrey(im); this.h.draft!(p ? prDraft(prShapes(p.g, p.w, p.h)) : null); this.h.draw(); }; im.src = u.src; }
   file(k: string, f: File, list: (text: string) => void): void {
     if (k === "guests") { void f.text().then((x) => { list(x); this.h.draw(); }); return; }
     if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { this.h.tell("warning", this.h.t("pp_under_bad")); this.h.draw(); return; } const R = new FileReader(); R.onload = (): void => { const src = String(R.result), im = new Image(); im.onload = (): void => { this.under = { src, k: im.height / im.width, size: 100, clear: 45 }; this.h.draw(); }; im.onerror = (): void => { this.h.tell("warning", this.h.t("pp_under_bad")); this.h.draw(); }; im.src = src; }; R.readAsDataURL(f);

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "劇院",
   "pp_r_ward": "醫院病房",
   "pp_r_wedding": "婚禮",
+  "pp_rd_go": "根據這張圖片起草配置圖",
+  "pp_rd_none": "沒有讀出任何內容。最好使用從上方看的清晰圖紙。",
+  "pp_rd_ok": "草稿：{a}張桌子，{b}個位置。請查看並修改不對的地方。",
   "pp_redo": "重做",
   "pp_rename": "重新命名",
   "pp_round_table": "圓桌",

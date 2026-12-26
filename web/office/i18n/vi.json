@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Nhà hát",
   "pp_r_ward": "Khoa bệnh viện",
   "pp_r_wedding": "Đám cưới",
+  "pp_rd_go": "Phác thảo sơ đồ từ hình này",
+  "pp_rd_none": "Không đọc được gì. Bản vẽ rõ ràng nhìn từ trên xuống là tốt nhất.",
+  "pp_rd_ok": "Bản nháp: {a} bàn và {b} chỗ. Hãy xem lại và sửa chỗ sai.",
   "pp_redo": "Làm lại",
   "pp_rename": "Đổi tên",
   "pp_round_table": "Bàn tròn",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "ቲያትር",
   "pp_r_ward": "የሆስፒታል ክፍል",
   "pp_r_wedding": "ሠርግ",
+  "pp_rd_go": "ከዚህ ሥዕል አቀማመጡን ያርቅቁ",
+  "pp_rd_none": "ምንም ማንበብ አልተቻለም። ከላይ የታየ ግልጽ ሥዕል የተሻለ ነው።",
+  "pp_rd_ok": "ረቂቅ፦ {a} ጠረጴዛዎችና {b} ቦታዎች። ይመልከቱትና የተሳሳተውን ያርሙ።",
   "pp_redo": "ድገም",
   "pp_rename": "ስም ቀይር",
   "pp_round_table": "ክብ ጠረጴዛ",

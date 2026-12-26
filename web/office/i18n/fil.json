@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teatro",
   "pp_r_ward": "Ward ng ospital",
   "pp_r_wedding": "Kasal",
+  "pp_rd_go": "Gumawa ng burador ng ayos mula sa larawang ito",
+  "pp_rd_none": "Walang nabasa. Pinakamainam ang malinaw na guhit na mula sa itaas.",
+  "pp_rd_ok": "Burador: {a} mesa at {b} puwesto. Tingnan ito at palitan ang mali.",
   "pp_redo": "Gawin muli",
   "pp_rename": "Palitan ang pangalan",
   "pp_round_table": "Bilog na mesa",

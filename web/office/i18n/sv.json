@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teater",
   "pp_r_ward": "Sjukhusavdelning",
   "pp_r_wedding": "Bröllop",
+  "pp_rd_go": "Gör ett utkast till layout från bilden",
+  "pp_rd_none": "Inget gick att läsa. En tydlig ritning sedd uppifrån fungerar bäst.",
+  "pp_rd_ok": "Ett utkast: {a} bord och {b} platser. Titta på det och ändra det som är fel.",
   "pp_redo": "Gör om",
   "pp_rename": "Byt namn",
   "pp_round_table": "Runt bord",

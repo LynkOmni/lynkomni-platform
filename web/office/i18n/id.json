@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Teater",
   "pp_r_ward": "Bangsal rumah sakit",
   "pp_r_wedding": "Pernikahan",
+  "pp_rd_go": "Buat rancangan denah dari gambar ini",
+  "pp_rd_none": "Tidak ada yang bisa dibaca. Gambar jelas dari atas paling baik.",
+  "pp_rd_ok": "Rancangan: {a} meja dan {b} tempat. Periksa dan ubah yang salah.",
   "pp_redo": "Ulangi",
   "pp_rename": "Ganti nama",
   "pp_round_table": "Meja bundar",

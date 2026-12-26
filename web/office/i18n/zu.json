@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a5c3993a578aa716a13b416addfce1d695e68ed3297701f1a48f91123b266b24",
+ "source_sha256": "0f77a54060007e811df8de360187ca31de2fcc763cd348a8cebb42462745ee95",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -8926,6 +8926,9 @@
   "pp_r_theatre": "Ithiyetha",
   "pp_r_ward": "Iwadi yesibhedlela",
   "pp_r_wedding": "Umshado",
+  "pp_rd_go": "Yenza uhlaka lohlelo ngalesi sithombe",
+  "pp_rd_none": "Akukho okufundekile. Umdwebo ocacile obonwa phezulu usebenza kangcono.",
+  "pp_rd_ok": "Uhlaka: amatafula angu-{a} nezindawo ezingu-{b}. Lubheke bese ushintsha okungalungile.",
   "pp_redo": "Yenza futhi",
   "pp_rename": "Shintsha igama",
   "pp_round_table": "Itafula eliyindilinga",
