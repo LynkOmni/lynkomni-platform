@@ -6,6 +6,7 @@ import { InstallHost, ncEsc, ncNow } from "./noticeinstall.js";
 import { askOutside, browserHere, browserKind, firstFix, healthOf, inQuiet, matterOf, outsideHere, outsideLine, ringsNow, showOutside } from "./noticeout.js";
 import type { Allowed, Check, CheckState, HowMuch } from "./noticeout.js";
 import { NOTICE_OUT, NOTICE_PERSON } from "./notice.generated.js";
+import { wordsLang } from "./sounds.js";
 import type { T } from "./shell.js";
 
 const ncMin = (v: string): number | null => { const m = /^(\d\d):(\d\d)$/.exec(v); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
@@ -50,7 +51,7 @@ export function allowSteps(kind: string, t: T): string {
 /** Do notifications reach this device? Each check in words, the first thing to fix with its way, and Send me a test. */
 export function healthCardHtml(h: NoticeHost, t: T, o: { sound?: CheckState; allowed?: Allowed; kind?: string; lang?: string } = {}): string {
   const here = outsideHere(), allowed = o.allowed === undefined ? here.allowed : o.allowed, kind = o.kind ?? browserKind(browserHere()), checks = h.health(o.sound), fix = firstFix(checks);
-  const words: Record<Check, string> = { can: t("nx_h_can"), installed: t("nx_h_installed"), allowed: t("nx_h_allowed"), sound: t("nx_h_sound"), arrives: t("nx_h_arrives", { n: new Intl.NumberFormat(o.lang ?? "en").format(NOTICE_OUT.health.quiet_after_days) }) };
+  const words: Record<Check, string> = { can: t("nx_h_can"), installed: t("nx_h_installed"), allowed: t("nx_h_allowed"), sound: t("nx_h_sound"), arrives: t("nx_h_arrives", { n: new Intl.NumberFormat(wordsLang(o.lang)).format(NOTICE_OUT.health.quiet_after_days) }) };
   const state: Record<CheckState, string> = { ok: t("nx_h_ok"), fix: t("nx_h_fix"), unsure: t("nx_h_unsure") };
   const way = fix === "can" ? `<p>${ncEsc(t("nx_h_without"))}</p>` : fix === "installed" ? `<ol class="nx-steps"><li>${ncEsc(t("nx_i_share_1"))}</li><li>${ncEsc(t("nx_i_share_2"))}</li></ol>`
     : fix === "allowed" ? (allowed === "denied" ? `<p>${ncEsc(t("nx_h_blocked"))}</p><p>${ncEsc(allowSteps(kind, t))}</p>` : `<div class="nx-row"><button type="button" class="nx-btn primary" data-act="nc:allow">${ncEsc(t("nx_h_allow"))}</button></div>`) : "";
@@ -66,7 +67,7 @@ export function muchCardHtml(h: NoticeHost, t: T, week: readonly { kind: string;
   const list = h.c.quiet.map((q, i) => `<li><span>${ncEsc(why[q.why] ?? q.why)} · ${ncTime(q.from)}–${ncTime(q.to)}</span><button type="button" class="nx-btn" data-act="nc:quietdel:${i}">${ncEsc(t("nx_q_remove"))}</button></li>`).join("");
   const form = h.quietOpen ? `<div class="nx-row"><label class="nx-field"><span>${ncEsc(t("nx_q_title"))}</span><select data-nc="why" data-order="fixed" data-why="most_used">${NOTICE_PERSON.quiet_reasons.map((r) => `<option value="${r}"${h.draftQuiet.why === r ? " selected" : ""}>${ncEsc(why[r] ?? r)}</option>`).join("")}</select></label>
       <label class="nx-field"><span>${ncEsc(t("nx_q_from"))}</span><input type="time" placeholder="${ncTime(1320)}" data-nc="from" aria-label="${ncEsc(t("nx_q_from"))}" value="${h.draftQuiet.from}"></label><label class="nx-field"><span>${ncEsc(t("nx_q_to"))}</span><input type="time" placeholder="${ncTime(360)}" data-nc="to" aria-label="${ncEsc(t("nx_q_to"))}" value="${h.draftQuiet.to}"></label><button type="button" class="nx-btn primary" data-act="nc:quietadd">${ncEsc(t("nx_q_add"))}</button></div>` : `<div class="nx-row"><button type="button" class="nx-btn" data-act="nc:quiet">${ncEsc(t("nx_q_add"))}</button></div>`;
-  return `<section class="nx-card" aria-label="${ncEsc(t("nx_m_title"))}"><h2>${ncEsc(t("nx_m_title"))}</h2><div class="nx-row" role="group">${NOTICE_PERSON.how_much.map((m) => pick(`nc:much:${m}`, h.c.much === m, much[m])).join("")}</div><p>${ncEsc(t("nx_m_always"))}</p>${week.length ? `<p role="status">${ncEsc(t("nx_f_last_week", { n: new Intl.NumberFormat(lang).format(would) }))}</p>` : ""}
+  return `<section class="nx-card" aria-label="${ncEsc(t("nx_m_title"))}"><h2>${ncEsc(t("nx_m_title"))}</h2><div class="nx-row" role="group">${NOTICE_PERSON.how_much.map((m) => pick(`nc:much:${m}`, h.c.much === m, much[m])).join("")}</div><p>${ncEsc(t("nx_m_always"))}</p>${week.length ? `<p role="status">${ncEsc(t("nx_f_last_week", { n: new Intl.NumberFormat(wordsLang(lang)).format(would) }))}</p>` : ""}
     <h3>${ncEsc(t("nx_q_title"))}</h3>${list ? `<ul class="nx-checks">${list}</ul>` : ""}${form}
     <div class="nx-row">${pick("nc:discreet", h.c.discreet, t("nx_f_discreet"))}${pick("nc:simple", h.c.simple, t("nx_f_simple"))}</div><p>${ncEsc(t("nx_f_discreet_note"))}</p><p>${ncEsc(t("nx_f_simple_note"))}</p></section>`;
 }

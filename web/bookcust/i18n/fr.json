@@ -590,7 +590,7 @@
   "bc_v_floor": "Étage {n}",
   "bc_v_fly": "Je prends l’avion après la plongée",
   "bc_v_fly_no": "Je ne prends pas l’avion",
-  "bc_v_found": "Il faut plus de travail. Il coûte {amount} de plus et dure {n} minutes de plus.",
+  "bc_v_found": "Il faut plus de travail. Cela coûte {amount} de plus et prend {n} minutes de plus.",
   "bc_v_found_asked": "Nous demandons au client suivant d’attendre.",
   "bc_v_found_first": "Seul le premier travail est fait. Le prix ne change pas.",
   "bc_v_found_goes": "Le client suivant est d’accord. Le travail continue.",
