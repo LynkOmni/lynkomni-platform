@@ -7,13 +7,13 @@ export type AtPolicyStep = "allow" | "warn" | "hold" | "refuse";
 export type AtResult = "safe" | "warned" | "held" | "refused";
 export type AtPlace = "business" | "storefront" | "support";
 export type AtRole = "person" | "staff";
-export interface AtItem { id: string; group: string; icon: string; sends: string; places: AtPlace[]; roles: AtRole[]; build_section: string; offline: "queued" | "works" | "waits" | "not_offered"; needs?: string; many?: boolean; consent?: boolean; partner?: boolean }
+export interface AtItem { id: string; group: string; sends: string; places: AtPlace[]; roles: AtRole[]; build_section: string; offline: "queued" | "works" | "waits" | "not_offered"; needs?: string; many?: boolean; consent?: boolean; partner?: boolean }
 export interface AttachmentRegister {
   bar: { left: string[]; right: string[]; small: string[] }; groups: string[]; places: Record<AtPlace, string>; roles: AtRole[]; items: AtItem[];
   families: { id: string; band: string; ext: string[] }[]; signatures: [string, string, number][]; programs: string[]; holds: Record<string, string[]>;
   risky: { macros: string[]; active: string[]; archive: string[] }; policy: { macros: AtPolicyStep; active: AtPolicyStep; archive: AtPolicyStep; rule: string };
   limits_mb: { person: number; staff: Record<string, number> }; upload: { piece_kb: number; parallel: number; tries: number; wait_s: number[]; quality: string[]; wifi_only_over_mb: number };
-  album_max: number; badges: Record<string, string>; ends_soon_days: number; requests: { max_items: number; remind_days: number[]; templates: Record<string, string[]>; link_days: number };
+  album_max: number; badges: string[]; ends_soon_days: number; requests: { max_items: number; remind_days: number[]; templates: Record<string, string[]>; link_days: number };
   context: { device_details: string[]; this_screen: string[]; pick_payment: string[]; max_letters: number; max_errors: number }; secrets: { refuse: string[]; ask: string[]; read_mb: number };
 }
 const AT_STRICT: readonly AtPolicyStep[] = ["allow", "warn", "hold", "refuse"];
@@ -84,7 +84,7 @@ export interface AtFile { uploading?: boolean; result?: AtResult; scan?: string;
 export function fileBadges(R: AttachmentRegister, f: AtFile, today: number): string[] {
   const on: Record<string, boolean | undefined> = { uploading: f.uploading, held: f.result === "held", safe: (f.result === "safe" || f.result === "warned") && !f.uploading && f.scan !== "not_scanned", view_only: f.view_only, no_download: f.no_download,
     ends_soon: f.until !== undefined && f.until - today >= 0 && f.until - today <= R.ends_soon_days, signed: f.signed, sealed: f.sealed, kept_offline: f.kept_offline, new_version: (f.version ?? 1) > 1 && !f.replaced, replaced: f.replaced };
-  return Object.keys(R.badges).filter((b) => on[b]);
+  return R.badges.filter((b) => on[b]);
 }
 /** The newest earlier sending of the very same file in this conversation, or null. */
 export function sentBefore(sha256: string, sent: readonly { sha256: string; at: number }[]): number | null {
