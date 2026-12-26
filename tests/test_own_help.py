@@ -137,6 +137,20 @@ class OwnHelpTest(unittest.TestCase):
         self.k.tier = lambda b: "pro"; self.assertEqual(do("try_start", ok=False)["why"], "plan"); do("try_stop"); [self.assertNotIn(w, self.log()) for w in ("Refund", "refund", "Night", "Money")]; self.assertEqual(k[0], "k")
 
 
+class Moves(unittest.TestCase):
+    """OwnTicketMoved (contract version 29): what an app hears of a ticket, its number and the step, never who or a word."""
+    setUp, do, ask = OwnHelpTest.setUp, OwnHelpTest.do, OwnHelpTest.ask
+    def heard(self): return [(e["payload"]["ticket"], e["payload"]["step"]) for e in self.p.c.store.of("kivu", "OwnTicketMoved")]
+    def test_each_step_is_told_once_in_its_order(self):
+        self.k.tier = lambda b: "max"; self.k.on_shift("kivu", "ama", True, MON); r = self.ask(); t = self.k.of("kivu").find(r["id"]); say = lambda text, at: self.k.say("kivu", "ama", t["id"], text, 9999, now=at)
+        self.assertRegex(t["ref"], "^LOCASE-[0-9]{4}-[0-9]{4}-[0-9]{4}$"); self.assertTrue(say("It is on its way", MON + 60)["ok"]); self.do("ama", "wait_for", t["id"], at=MON + 120)
+        self.k.write("kivu", "jean", t["id"], "Thank you", now=MON + 180); self.do("ama", "solve", t["id"], at=MON + 240); self.k.rate("kivu", "jean", t["id"], 5, now=MON + 300)
+        self.assertEqual(self.heard(), [(t["ref"], x) for x in ("opened", "answered", "waiting_for_customer", "solved", "rated")])
+        self.k.desks.clear(); self.k.of("kivu"); self.k.on_shift("kivu", "ama", False, MON + 360); self.assertEqual(len(self.heard()), 5)                 # read again from what is kept, nothing is told twice
+        self.k.write("kivu", "jean", t["id"], "It broke again", now=MON + 420); self.assertIn("reopened", [x for _, x in self.heard()[5:]] or ["none"])
+        text = json.dumps([e["payload"] for e in self.p.c.store.of("kivu", "OwnTicketMoved")]); self.assertNotIn("jean", text.lower()); self.assertNotIn("way", text)
+
+
 class PlanLines(unittest.TestCase):
     """The lines of the locked plan that were added on 25 December 2026: views, times for a customer or a country, an expert, history and the days to try."""
     setUp, do, ask, log = OwnHelpTest.setUp, OwnHelpTest.do, OwnHelpTest.ask, OwnHelpTest.log

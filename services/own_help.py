@@ -24,7 +24,7 @@ MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "
 
 class OwnHelpDesks:
     def __init__(s, p, code_words=()):
-        s.p, s.db, s.words, s.signed, s.desks, s.last, s.about = p, p.c.store.db, tuple(code_words), (), {}, {}, {}
+        s.p, s.db, s.words, s.signed, s.desks, s.last, s.about, s.told = p, p.c.store.db, tuple(code_words), (), {}, {}, {}, {}
         s.clock = time.time
         s.db.execute("create table if not exists own_help(business text primary key, ref text)"); s.db.execute("create table if not exists own_help_trial(business text primary key, until real)")
         s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_in(business text, person text, until real, primary key(business, person))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
@@ -62,9 +62,18 @@ class OwnHelpDesks:
             if not r: return None
             rows = [json.loads(s.p.vault.get(ref)) for (ref,) in s.db.execute("select ref from own_help_tickets where business=? order by n", (business,))]
             d = s.desks[business] = OwnHelp.opened({**json.loads(s.p.vault.get(r[0])), "tickets": rows, "seen": [m["origin"] for t in rows for m in t["messages"]]}, s._clean, s._ref(business))
-            s.last[business] = {t["id"] for t in rows if d._is_open(t)}
+            s.last[business] = {t["id"] for t in rows if d._is_open(t)}; s.told[business] = {t["id"]: s._where(t) for t in rows}
         d.tier = s.tier(business); return d
 
+    @staticmethod
+    def _where(t): return {"step": t["step"], "answers": sum(m["from"] == "helper" for m in t["messages"]), "passed": t["passed"], "rated": t["stars"] is not None}
+    @staticmethod
+    def moved(was, t):
+        """What an app is told about a ticket since the last time (contract version 29, OwnTicketMoved), in the order it happened."""
+        if not was: return ["opened", *(["answered"] if t["answers"] else []), *(["solved"] if t["step"] == "solved" else [])]
+        done, new = ("solved", "closed"), t["step"] != was["step"]
+        return [*(["reopened"] if new and was["step"] in done and t["step"] not in done else []), *(["passed"] if t["passed"] > was["passed"] else []), *(["answered"] if t["answers"] > was["answers"] else []),
+                *(["waiting_for_customer"] if new and t["step"] == "for_customer" else []), *([t["step"]] if new and t["step"] in done else []), *(["rated"] if t["rated"] and not was["rated"] else [])]
     def _keep(s, business, what, ticket, now=None, every=False):
         """Kept after every step: the set-up, and the tickets that can have changed (open now, open before, or the one named). The log hears which
         ticket and which step, never a name or a word."""
@@ -73,6 +82,12 @@ class OwnHelpDesks:
         for n, t in enumerate(d.tickets):
             if every or d._is_open(t) or t["id"] in before or t["ref"] == ticket: s.db.execute("insert or ignore into own_help_refs values(?,?)", (t["ref"], business)); s.db.execute("insert or replace into own_help_tickets values(?,?,?,?)", (business, t["id"], n, put(f"own_help:{business}:{t['id']}", t)))
         s.db.commit(); s.last[business] = {t["id"] for t in d.tickets if d._is_open(t)}
+        told = s.told.setdefault(business, {})
+        for t in [t for t in d.tickets if every or d._is_open(t) or t["id"] in before or t["ref"] == ticket]:
+            is_ = s._where(t); was = told.get(t["id"])
+            if is_ != was:
+                told[t["id"]] = is_
+                for step in s.moved(was, is_): s.p.cloud.fact(business, "OwnTicketMoved", {"ticket": t["ref"], "step": step}, now)
         s.p.c.store.append(STREAM, "server", "own_help.step", {"business": business, "what": what, "ticket": ticket, "at": time.time() if now is None else now})
 
     def _desk(s, business):

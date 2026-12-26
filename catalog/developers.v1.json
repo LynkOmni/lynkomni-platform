@@ -837,6 +837,12 @@
    "api": "devices",
    "scope": "connections.read",
    "record": "device_id"
+  },
+  {
+   "type": "OwnTicketMoved",
+   "api": "support",
+   "scope": "tickets.read",
+   "record": "ticket"
   }
  ]
 }
