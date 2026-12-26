@@ -153,6 +153,8 @@ export class OfflineDesk {
     }
     this.waiting.sort((x, y) => x.at - y.at || (x.ref < y.ref ? -1 : 1)); return n;
   }
+  /** The cloud's own word on an answer that travelled through nearby devices: it is in, or it is held for its writer. Never twice. */
+  arrived(ref: string, ok: boolean): void { const a = this.waiting.find((x) => x.ref === ref); if (!a) return; this.waiting = this.waiting.filter((x) => x !== a); this.sent.add(ref); if (!ok) this.held.push({ ...a, why: "answered_meanwhile" }); }
   /** The writer read the colleague's answer and sends theirs anyway, or throws it away. */
   release(I: LiveInbox, ref: string, send: boolean, at: number): { ok: boolean; why?: string } {
     const a = this.held.find((x) => x.ref === ref); if (!a) return { ok: false, why: "missing" };

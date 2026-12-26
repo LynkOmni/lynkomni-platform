@@ -11898,5 +11898,9 @@
  "cw_sc_over": "The visit is over and nothing of it stays here.",
  "cw_sc_tablet": "Tablet",
  "cw_sc_s1": "Are you open on Sunday?",
- "cw_sc_s2": "Can I pay for my order now?"
+ "cw_sc_s2": "Can I pay for my order now?",
+ "cw_nb_give": "Hand them to a nearby device",
+ "cw_nb_with": "With a nearby device",
+ "cw_nb_note": "A nearby device can carry these answers to the internet. It cannot read them.",
+ "cw_nb_ok": "Handed over: {n}. They count as sent only when LynkOmni has them."
 }

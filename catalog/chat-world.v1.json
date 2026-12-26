@@ -691,8 +691,8 @@
    "n": 5,
    "name": "No internet",
    "group": "reach",
-   "state": "engine",
-   "where": "chatreach.ts OfflineDesk; nearby relay waits for LynkMesh (14)"
+   "state": "screen",
+   "where": "chatreach.ts OfflineDesk and chatmesh.ts through LynkMesh, services/chat_world.py from_mesh; page cht_offline. The radios come with the phone apps (14)"
   },
   {
    "n": 6,

@@ -162,6 +162,19 @@ class ChatWorld:
             s.db.execute("delete from cw_held where business=? and ref=?", (business, ref))
         return {"ok": True, "answered": len(answers)}
 
+    def from_mesh(s, business, _device, text):
+        """What a device wrote without internet, brought by another device nearby (services/mesh.py MeshCloud hands it over once its seal and
+        its writer's signature are checked; ts/src/chatmesh.ts made it). True when it is in, False when the answer is held for its writer.
+        A packet stands alone and may come twice. The customer's own messages count only in a conversation this business already has."""
+        try: p = json.loads(text)
+        except ValueError: return False
+        good = lambda x, *keys: isinstance(x, dict) and all(isinstance(x.get(k), str) and 0 < len(x[k]) <= 4000 for k in ("ref", "conv", "text", *keys)) and type(x.get("at")) is int
+        if not isinstance(p, dict) or p.get("v") != 1 or not isinstance(p.get("heard"), list) or not all(good(h) for h in p["heard"]) or not isinstance(p.get("answers"), list) or not all(good(a, "person") for a in p["answers"]): return False
+        for h in sorted(p["heard"], key=lambda h: h["at"]):
+            if s._thread(business, h["conv"]) and not s._one("select 1 from cw_msg where business=? and ref=?", business, h["ref"]): s._keep(business, h["conv"], h["ref"], h["conv"], True, h["text"], h["at"])
+        done = [s.answer(business, a["conv"], a["ref"], a["person"], a["text"], a["at"], a.get("seen"))["ok"] for a in p["answers"]]   # in the order they were written; the last is the one this packet is for
+        return done[-1] if done else True
+
     def release(s, business, ref, person, send, at):
         """The writer sends the held answer anyway, or throws it away; nobody else can."""
         h = s._one("select conv, words from cw_held where business=? and ref=? and by_whom=?", business, ref, person)
