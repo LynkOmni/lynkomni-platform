@@ -42,5 +42,18 @@ class Subs(unittest.TestCase):
         self.pay(three[0]); self.pay(three[1], "mobile_money"); self.assertEqual([x["taken_by"] for x in said()], ["bill", "partner"]); m = self.s.month("m1", self.s.day("m1", self.t)[:7])
         self.assertEqual((m["bill"] + m["partner"]), sum(self.iv.inv[i]["saver"]["share"] for i in three[:2])); self.assertNotIn("fab", str(said()))
 
+    def test_parts_taken_one_after_another(self):
+        """A visit at 100.00 each, 2 = 5%, 3 = 10%: 100.00, 90.00, 80.00. Pro, goods and visits 1%: the share is 0, then 0.95 (of 95.00), then 0.85 more
+        (1.80 of 180.00). The first goes back: two that stay may cost 0.95; the next: nothing."""
+        A = "lynkbooking.visit"
+        with mock.patch.dict(saver_areas.REGISTER["law_checked"], {self.p.c.profile("m1")["country"]: [A]}):
+            self.p.billing.set_plan("m1", "lynkbooking", "pro"); S = self.s; S.keep("m1", "ana", {**R.start(A, "v1", "Whole visit")}, T0); S.effect("m1", "ana", "v1", []); f = R.full_rate(A, S.tier("m1", A)); self.assertEqual(S.switch_on("m1", "ana", "v1", f, S.day("m1", T0), T0), "")
+            t = T0 + 40 * D; day, had, got = S.day("m1", t), [], []; self.assertEqual(f, 100)
+            for i in range(3):
+                x = S.added("m1", A, had, {"id": f"b{i}", "price": 10000}, day); got.append((x["price"], x["share"]) if x else (10000, 0)); had.append({"id": f"b{i}", "price": 10000})
+                S.paid_of_month("m1", f"b{i}", A, x or {"rule": "v1", "price": 10000, "off": 0, "share": 0, "rate": 100, "count": 1, "row": had[-1]}, day, True, t)
+            self.assertEqual(got, [(10000, 0), (9000, 95), (8000, 85)]); self.assertEqual(S.month("m1", day[:7])["bill"], 180)
+            self.assertEqual(S.back_of("m1", "b0", ["b1", "b2"], t), 85); self.assertEqual(S.back_of("m1", "b0", ["b1", "b2"], t), 0); self.assertEqual(S.back_of("m1", "b1", ["b2"], t), 95); self.assertEqual(S.month("m1", day[:7])["bill"], 0)
+
 
 if __name__ == "__main__": unittest.main()
