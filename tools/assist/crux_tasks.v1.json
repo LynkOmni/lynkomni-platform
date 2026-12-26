@@ -2787,6 +2787,196 @@
    ],
    "working": "160 / 25 x 100 = 640 km; 640 / 170 = 3.8, so 3",
    "set": "fifteenth"
+  },
+  {
+   "id": "paint_sixteen",
+   "question": "How many tins of paint must they buy?",
+   "docs": [
+    {
+     "name": "House",
+     "text": "The house has four outside walls of 24 square metres each. Doors and windows take up 11 square metres and are not painted. Every wall gets two coats."
+    },
+    {
+     "name": "Tin",
+     "text": "One tin covers 30 square metres once. There is already one full tin in the store."
+    }
+   ],
+   "expect": [
+    "5"
+   ],
+   "working": "4 x 24 = 96, less 11 = 85; x 2 = 170; 170 / 30 = 5.67, so 6; one is there: 5",
+   "set": "sixteenth"
+  },
+  {
+   "id": "bakkerij_korting",
+   "question": "Hoeveel betaalt het café voor de bestelling?",
+   "docs": [
+    {
+     "name": "Prijzen",
+     "text": "Een brood kost 3,20 euro. Wie meer dan 50 broden bestelt, krijgt op de hele bestelling 10 procent korting."
+    },
+    {
+     "name": "Bestelling",
+     "text": "Het café bestelt 60 broden. Bezorgen kost 7,50 euro, zonder korting."
+    }
+   ],
+   "expect": [
+    "180.30"
+   ],
+   "working": "60 x 3.20 = 192; less 10% = 172.80; + 7.50",
+   "set": "sixteenth"
+  },
+  {
+   "id": "heures_sup_16",
+   "question": "Combien l'employé gagne-t-il pour cette semaine ?",
+   "docs": [
+    {
+     "name": "Contrat",
+     "text": "L'employé gagne 12 euros de l'heure. Au-delà de 35 heures, chaque heure est payée un quart de plus."
+    },
+    {
+     "name": "Semaine",
+     "text": "Il a travaillé 41 heures, dont 2 heures de formation qui ne sont pas payées."
+    }
+   ],
+   "expect": [
+    "480"
+   ],
+   "working": "41 - 2 = 39 paid; 35 x 12 = 420; 4 x 15 = 60",
+   "set": "sixteenth"
+  },
+  {
+   "id": "water_leak",
+   "question": "How many litres are lost in a week?",
+   "docs": [
+    {
+     "name": "Leak",
+     "text": "The pipe loses 3 litres every 5 minutes, day and night."
+    },
+    {
+     "name": "Repair",
+     "text": "The plumber charges 25,000 RWF."
+    }
+   ],
+   "expect": [
+    "6048"
+   ],
+   "working": "12 x 3 = 36 an hour; x 24 x 7",
+   "set": "sixteenth"
+  },
+  {
+   "id": "miete_teilen",
+   "question": "Wie viel zahlt Petra im Monat?",
+   "docs": [
+    {
+     "name": "Mietvertrag",
+     "text": "Die Wohnung kostet 1.260 Euro im Monat, dazu kommen 180 Euro Nebenkosten."
+    },
+    {
+     "name": "Absprache",
+     "text": "Petra hat das größte Zimmer und zahlt die Hälfte von allem. Die beiden anderen teilen sich den Rest zu gleichen Teilen."
+    }
+   ],
+   "expect": [
+    "720"
+   ],
+   "working": "(1,260 + 180) / 2",
+   "set": "sixteenth"
+  },
+  {
+   "id": "cosecha_socios",
+   "question": "¿Cuánto recibe cada socio?",
+   "docs": [
+    {
+     "name": "Venta",
+     "text": "Vendieron 1.800 kilos de café a 4 euros el kilo. El transporte costó 600 euros."
+    },
+    {
+     "name": "Acuerdo",
+     "text": "Primero se guarda un tercio de lo que queda para la próxima siembra. El resto se reparte entre los cinco socios por igual."
+    }
+   ],
+   "expect": [
+    "880"
+   ],
+   "working": "7,200 - 600 = 6,600; two thirds = 4,400; / 5",
+   "set": "sixteenth"
+  },
+  {
+   "id": "bus_seats",
+   "question": "How many buses does the school need?",
+   "docs": [
+    {
+     "name": "Trip",
+     "text": "134 pupils and 9 teachers go on the trip. 6 pupils are ill and stay at home."
+    },
+    {
+     "name": "Bus",
+     "text": "A bus has 48 seats. The two seats beside the driver must stay empty."
+    }
+   ],
+   "expect": [
+    "3"
+   ],
+   "working": "134 + 9 - 6 = 137; 46 a bus; 2.98, so 3",
+   "set": "sixteenth"
+  },
+  {
+   "id": "simu_salio",
+   "question": "Amebaki na shilingi ngapi?",
+   "docs": [
+    {
+     "name": "Salio",
+     "text": "Amina alikuwa na shilingi 5,000 kwenye simu."
+    },
+    {
+     "name": "Matumizi",
+     "text": "Alipiga simu dakika 14, kila dakika shilingi 60. Kisha alituma ujumbe 25, kila ujumbe shilingi 20."
+    }
+   ],
+   "expect": [
+    "3660"
+   ],
+   "working": "5,000 - 14 x 60 - 25 x 20 = 5,000 - 840 - 500",
+   "set": "sixteenth"
+  },
+  {
+   "id": "price_rise_twice",
+   "question": "What does the bag cost after both changes?",
+   "docs": [
+    {
+     "name": "January",
+     "text": "A bag of cement costs 12,000 RWF. In March the price rises by 10 percent."
+    },
+    {
+     "name": "June",
+     "text": "In June the shop takes 10 percent off the new price."
+    }
+   ],
+   "expect": [
+    "11880"
+   ],
+   "working": "12,000 x 1.1 = 13,200; x 0.9",
+   "set": "sixteenth"
+  },
+  {
+   "id": "festa_bolo",
+   "question": "Quantos bolos é preciso encomendar?",
+   "docs": [
+    {
+     "name": "Festa",
+     "text": "Vêm 75 convidados. Um terço deles não come bolo. Cada um dos outros come duas fatias."
+    },
+    {
+     "name": "Bolo",
+     "text": "Um bolo dá 16 fatias."
+    }
+   ],
+   "expect": [
+    "7"
+   ],
+   "working": "75 x 2/3 = 50; x 2 = 100; / 16 = 6.25, so 7",
+   "set": "sixteenth"
   }
  ]
 }

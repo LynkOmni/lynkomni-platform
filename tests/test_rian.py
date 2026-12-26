@@ -110,6 +110,15 @@ class Rian(unittest.TestCase):
         self.assertEqual(("98000", 5), tuple(yes["answer"]["asks"][0][k] for k in ("value", "agreed")))
         for j in (differ, third): self.assertEqual("unsure", j["answer"]["asks"][0]["outcome"])
 
+    def test_half_said_as_a_word_is_never_lost(self):
+        from tools import rian_vectors as V
+        off, half, sale = [V.job(*x) for x in V.PARTS]
+        self.assertIn('"la mitad" in the passages is a part of an amount: that amount / 2', next(s["prompt"]["user"] for s in half["steps"] if s["prompt"]["kind"] == "sum").replace('"mitad"', '"la mitad"'))
+        self.assertTrue(any("mitad (" in s["prompt"]["user"] for s in off["steps"] if s["prompt"]["kind"] == "rest"))          # 18 - 2 is not half of 18
+        self.assertEqual(["unsure", "answered"], [j["answer"]["asks"][0]["outcome"] for j in (off, half)]); self.assertEqual("223", half["answer"]["asks"][0]["value"])   # 25 + 2 x 9 + 10 x 18
+        self.assertEqual("900", sale["answer"]["asks"][0]["value"])                                                              # 700 + 4% of 5,000: refused before as a percent taken for money
+        self.assertTrue(all(R._takes_part({"facts": []}, s, n) for s, n in (("9 * 50/100", 2), ("90 / 3 * 2", 3), ("80 * 0.75", 4)))); self.assertFalse(R._takes_part({"facts": []}, "9/25 - 2", 2))
+
     def test_a_careful_sum_that_is_only_one_step_is_asked_for_once_more(self):
         from tools import rian_vectors as V
         whole, same, no_step = [V.job(*x) for x in V.STEP]

@@ -58,6 +58,66 @@ zh-Hant|二,兩|三|四|五|六|七|八|九|十|十一|十二
 zu|bili,ezimbili,ababili,amabili|thathu,ezintathu,abathathu,amathathu|ne,ezine,abane,amane|hlanu,ezinhlanu,abahlanu,amahlanu|isithupha,eziyisithupha|isikhombisa,eziyisikhombisa|isishiyagalombili|isishiyagalolunye|ishumi,eziyishumi|ishumi nanye|ishumi nambili
 """
 
+# half, a third, a quarter: said as words, they are never seen among the figures, so they are named to the model and to the last check
+PARTS = """
+am|ግማሽ|ሲሶ,አንድ ሦስተኛ|ሩብ
+ar|نصف,النصف|ثلث,الثلث|ربع,الربع,أرباع
+be|палова,палову,паловы,палове|траціна,траціну,траціны|чвэрць,чвэрці
+bg|половина,половината|една трета,две трети|четвърт,четвъртина,три четвърти
+bn|অর্ধেক|এক-তৃতীয়াংশ,এক তৃতীয়াংশ|এক-চতুর্থাংশ,এক চতুর্থাংশ
+bs|polovina,polovinu,polovine,pola|trećina,trećinu,trećine|četvrtina,četvrtinu,četvrtine
+ckb|نیوە,نیوەی|سێیەک|چارەک,چواریەک
+de|hälfte,halbe,halber,halben,halbes,halb|drittel|viertel,dreiviertel
+el|μισό,μισή,μισά,μισού,μισής|ένα τρίτο,δύο τρίτα|τέταρτο,τέταρτα
+en|half|one third,a third,two thirds|quarter,quarters
+es|mitad|un tercio,dos tercios,tercera parte|cuarta parte,un cuarto,tres cuartos,tres cuartas
+fa|نصف,نیم|یک سوم,ثلث|یک چهارم,ربع
+fil|kalahati|ikatlong bahagi|ikaapat na bahagi,sangkapat
+fr|moitié,demi-tarif,demi-prix|un tiers,deux tiers|un quart,trois quarts
+ha|rabi,rabin|sulusi,kashi ɗaya cikin uku|rubu'i,kwata
+he|חצי,מחצית|שליש|רבע
+hi|आधा,आधी,आधे|एक तिहाई,तिहाई|चौथाई
+hr|polovina,polovinu,polovice,polovicu,pola|trećina,trećinu,trećine|četvrtina,četvrtinu,četvrtine
+hu|fele,felét,felébe,félár,féláron|harmada,harmadát|negyede,negyedét,háromnegyed
+id|setengah,separuh,setengahnya|sepertiga|seperempat,tiga perempat
+it|metà|un terzo,due terzi|un quarto,tre quarti
+ja|半分,半額,半値|三分の一,3分の1|四分の一,4分の1,四分の三,4分の3
+ko|절반,반값|삼분의 일,3분의 1|사분의 일,4분의 1,4분의 3
+ms|separuh,setengah|sepertiga,satu pertiga|suku,tiga suku
+nb|halvparten,halv,halve,halvt|en tredjedel,tredjedel|en fjerdedel,fjerdedel,trekvart
+nl|helft,halve,half|een derde,twee derde|een kwart,kwart,driekwart
+pl|połowa,połowę,połowy,połowie,pół|jedna trzecia,jedną trzecią,trzecią część|ćwierć,jedna czwarta,trzy czwarte
+ps|نیمایي,نیم|دریمه برخه|څلورمه برخه
+pt|metade|um terço,dois terços|um quarto,três quartos,quarta parte
+qu|chawpi,chawpin|kimsa ñiqin|tawa ñiqin
+ro|jumătate|o treime,treime,două treimi|un sfert,sfert,trei sferturi
+ru|половина,половину,половины,половине,полцены|треть,трети|четверть,четверти
+rw|kimwe cya kabiri,igice cya kabiri,icya kabiri|kimwe cya gatatu|kimwe cya kane
+sd|اڌ|ٽيون حصو|چوٿون حصو
+sm|afa,ʻafa|vaetolu|vaefa,kuata
+sr|половина,половину,половине,пола|трећина,трећину,трећине|четвртина,четвртину,четвртине
+sv|hälften,halva,halv,halvt|en tredjedel,tredjedel|en fjärdedel,fjärdedel,trefjärdedelar
+sw|nusu|theluthi|robo
+ta|பாதி,அரை|மூன்றில் ஒரு|கால் பங்கு,நான்கில் ஒரு
+th|ครึ่ง|หนึ่งในสาม|หนึ่งในสี่,เศษสามส่วนสี่
+tr|yarı,yarısı,yarısını,yarım|üçte bir,üçte biri,üçte iki|çeyrek,dörtte bir,dörtte biri,dörtte üç
+ug|يېرىم,يېرىمى|ئۈچتىن بىر|تۆتتىن بىر,چارەك
+uk|половина,половину,половини,половині|третина,третину,третини|чверть,чверті
+ur|آدھا,آدھی,آدھے|ایک تہائی,تہائی|چوتھائی
+vi|một nửa,nửa|một phần ba,hai phần ba|một phần tư,ba phần tư
+yi|העלפֿט,האַלב,האַלבע|דריטל|פֿערטל
+yo|ìdajì,àbọ̀,ìlàjì|ìdá mẹ́ta|ìdá mẹ́rin
+zh-Hans|一半,半价|三分之一,三分之二|四分之一,四分之三
+zh-Hant|一半,半價|三分之一,三分之二|四分之一,四分之三
+zu|uhhafu,ingxenye,isigamu|okukodwa kokuthathu|ikota,okukodwa kwesine
+"""
+
+
+def parts():
+    rows = [r.split("|") for r in PARTS.strip().split("\n")]
+    assert all(len(r) == 4 for r in rows) and len({r[0] for r in rows}) == len(rows), [r[0] for r in rows if len(r) != 4]
+    return {str(n): sorted({w for r in rows for w in r[n - 1].split(",")}, key=lambda w: (-len(w), w)) for n in (2, 3, 4)}
+
 
 def table():
     rows = [r.split("|") for r in WORDS.strip().split("\n")]
@@ -71,6 +131,8 @@ if __name__ == "__main__":
         s = f.read()
     line = '  "number_words": ' + json.dumps(table(), ensure_ascii=False) + ",\n"
     s = re.sub(r'  "number_words": .*\n', lambda _: line, s) if '"number_words"' in s else s.replace('  "hour_words": ', line + '  "hour_words": ', 1)
+    line2 = '  "part_words": ' + json.dumps(parts(), ensure_ascii=False) + ",\n"
+    s = re.sub(r'  "part_words": .*\n', lambda _: line2, s) if '"part_words"' in s else s.replace('  "number_words": ', line2 + '  "number_words": ', 1)
     with open(path, "w", encoding="utf-8") as f:
         f.write(s)
     print(sum(map(len, table())), "words")

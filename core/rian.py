@@ -336,6 +336,9 @@ def _plain_marks(t):
     return t.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
 
 
+_PARTS = {int(n): re.compile("|".join(_start(_plain_marks(w.lower())) + ("" if _UNSPACED.search(w) else r"(?!\w)") for w in ws)) for n, ws in D["part_words"].items()}
+
+
 def ask_model(job):
     """The next prompt as {"kind", "system", "user", "try"}, or None when the job is finished."""
     if job["state"] in ("done", "stopped"):
@@ -491,7 +494,7 @@ def _percent_off_a_price(job, s):
         t = digits(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).lower()
         ends = [t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])) for m in _NUM.finditer(t) if (v := number(m.group().rstrip(".,'\u2019"), job["decimal"])) is not None and _plain(v) == f["value"]]
         return bool(ends) and all(ends)
-    return any(share(int(m[2])) and not share(int(m[1])) for m in re.finditer(r"(?<!/)F([0-9]+)[-+]\(?F([0-9]+)/100(?![0-9.*])", re.sub(r"\s", "", s)))
+    return any(share(int(m[2])) and not share(int(m[1])) for m in re.finditer(r"(?<!/)F([0-9]+)[-+]\(?F([0-9]+)/100(?![0-9.]|\)*\*)", re.sub(r"\s", "", s)))
 
 
 _MONTHS = {w: i for i, words in enumerate(D["month_words"]) for w in words}
@@ -535,7 +538,30 @@ def _months_note(job, a):
             n = m.index(k)
             v = {"from": x, "change": name, "before": str(n), "after": str(len(m) - n), "first": ", ".join(D["months"][q] for q in m[:n]), "then": ", ".join(D["months"][q] for q in m[n:])}
             out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["months_split"])  # noqa: B023
+    for word, n, _ in _parts(job, a)[:2]:
+        out += RIAN["prompts"]["parts"].replace("{{word}}", word).replace("{{how}}", "/ 2" if n == 2 else f"/ {n}, times how many of these parts are meant")
     return out
+
+
+def _parts(job, a):
+    """Half, a third, a quarter said as words in the passages nearest to what is asked: [(the word as it stands there, 2, 3 or 4, its line)]."""
+    out = []
+    for p in _near(job, a):
+        for line in p["text"].split("\n"):
+            low = _plain_marks(line.lower())
+            for n in (2, 3, 4):
+                m = _PARTS[n].search(low)
+                if m and all(k != n for _, k, _ in out):
+                    out.append((line[m.start():m.end()] if len(low) == len(line) else m.group(), n, line.strip()[:120]))
+    return out
+
+
+def _takes_part(job, s, n):
+    """Whether a sum takes a half, a third or a quarter of something, whatever way it is written."""
+    s = re.sub(r"\s", "", s)
+    s = re.sub(r"F([0-9]+)", lambda m: job["facts"][int(m[1]) - 1]["value"] if 0 < int(m[1]) <= len(job["facts"]) else m.group(), s)
+    ways = {2: r"/2(?![0-9.])|(?<![0-9.])0?\.50?(?![0-9])|(?<![0-9.])50(?:\.0+)?/100", 3: r"/3(?![0-9.])|\.33|\.66|\.67|(?<![0-9.])(?:33|66|67)", 4: r"/4(?![0-9.])|\.25|\.75|(?<![0-9.])(?:25|75)/100"}
+    return re.search(ways[n], s) is not None
 
 
 def _is_sum(s):
@@ -918,6 +944,7 @@ def _rest(job, a):
                 if v not in used and v not in seen and not _told_twice(v, held) and not _other_price(job, a, {"value": v, "passage": p["n"]}):
                     seen.add(v)
                     out.append((v, line.strip()[:120]))
+    out += [(word, line) for word, n, line in _parts(job, a) if not all(_takes_part(job, t["sum"], n) for t in tries)]
     return out[:D["rest_max"]]
 
 

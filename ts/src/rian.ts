@@ -230,7 +230,7 @@ function riPercentOffAPrice(job: RiJob, s: string): boolean {
     const ends = [...t.matchAll(RN)].filter((m) => { const v = riNumber(m[0].replace(/[.,'’]+$/, ""), job.decimal); return v && riPlain(v) === f.value; }).map((m) => { const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""); return RIR.percent_words.some((w) => after.startsWith(w)); });
     return ends.length > 0 && ends.every(Boolean);
   };
-  return [...s.replace(/\s/g, "").matchAll(/(?<!\/)F([0-9]+)[-+]\(?F([0-9]+)\/100(?![0-9.*])/g)].some((m) => share(Number(m[2])) && !share(Number(m[1])));
+  return [...s.replace(/\s/g, "").matchAll(/(?<!\/)F([0-9]+)[-+]\(?F([0-9]+)\/100(?![0-9.]|\)*\*)/g)].some((m) => share(Number(m[2])) && !share(Number(m[1])));
 }
 /** A sum as models often write it: thousands marked with commas, a percent sign, printed signs, and its own result after an equals sign. */
 function riIsSum(s: string): boolean { return /^[F0-9+*/().,%\s\u00d7\u00f7\u2212\u2013-]+(?:(?:up|down)[F0-9+*/().,%\s\u00d7\u00f7\u2212\u2013-]*)*$/.test(s) && s.includes("F"); }
@@ -267,7 +267,19 @@ function riMonthsNote(job: RiJob, a: RiAsk): string {
     const change = new Map<number, string>(); for (const p of riNear(job, a)) for (const [at, k, end] of riMonthsIn(p.text)) if (m.slice(1, -1).includes(k)) change.set(k, p.text.slice(at, end));
     const [one] = change, n = one ? m.indexOf(one[0]) : 0;                                                          // "from May it rises": how many months lie on each side of it
     return riFill(RIAN.prompts.months, { from: x, to: y, n: m.length, list: list(m) }) + (change.size === 1 ? riFill(RIAN.prompts.months_split, { from: x, change: one![1], before: n, after: m.length - n, first: list(m.slice(0, n)), then: list(m.slice(n)) }) : "");
-  }).join("");
+  }).join("") + riParts(job, a).slice(0, 2).map(([w, n]) => RIAN.prompts.parts.replace("{{word}}", () => w).replace("{{how}}", n === 2 ? "/ 2" : `/ ${n}, times how many of these parts are meant`)).join("");
+}
+const RI_PARTS = ([2, 3, 4] as const).map((n) => [n, new RegExp(RIR.part_words[String(n) as "2" | "3" | "4"].map((w) => riWordAt(riMarks(w.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])")).join("|"), "u")] as const);
+/** Half, a third, a quarter said as words in the passages nearest to what is asked: the word as it stands there, 2, 3 or 4, and its line. */
+function riParts(job: RiJob, a: RiAsk): [string, number, string][] {
+  const out: [string, number, string][] = [];
+  for (const p of riNear(job, a)) for (const line of p.text.split("\n")) { const low = riMarks(line.toLowerCase()); for (const [n, re] of RI_PARTS) { const m = re.exec(low); if (m && !out.some((x) => x[1] === n)) out.push([low.length === line.length ? line.slice(m.index, m.index + m[0].length) : m[0], n, Array.from(line.trim()).slice(0, 120).join("")]); } }
+  return out;
+}
+/** Whether a sum takes a half, a third or a quarter of something, whatever way it is written. */
+function riTakesPart(job: RiJob, sum: string, n: number): boolean {
+  const s = sum.replace(/\s/g, "").replace(/F([0-9]+)/g, (m, x: string) => job.facts[Number(x) - 1]?.value ?? m);
+  return (n === 2 ? /\/2(?![0-9.])|(?<![0-9.])0?\.50?(?![0-9])|(?<![0-9.])50(?:\.0+)?\/100/ : n === 3 ? /\/3(?![0-9.])|\.33|\.66|\.67|(?<![0-9.])(?:33|66|67)/ : /\/4(?![0-9.])|\.25|\.75|(?<![0-9.])(?:25|75)\/100/).test(s);
 }
 /** [start, number of the month, end] for every month a text names, letter for letter in its own places. */
 export function riMonthsIn(text: string): [number, number, number][] {
@@ -415,6 +427,7 @@ function riRest(job: RiJob, a: RiAsk): [string, string][] {
   const tries = riBestTries(a); if (tries[0]!.key === "missing") return []; const sets = tries.map((t) => riUsed(job, [t])), out: [string, string][] = [], seen = new Set<string>();
   for (const p of riNear(job, a)) { const held = riNumbersIn(p.text, job.decimal).map(riPlain).filter((v) => sets.every((s) => s.has(v)));
     for (const line of p.text.split("\n")) for (const v of riNumbersIn(line, job.decimal).map(riPlain)) if (!sets.every((s) => s.has(v)) && !seen.has(v) && !riToldTwice(v, held) && !riOtherPrice(job, a, { name: "", value: v, passage: p.n })) { seen.add(v); out.push([v, Array.from(line.trim()).slice(0, 120).join("")]); } }
+  for (const [w, n, line] of riParts(job, a)) if (!tries.every((t) => riTakesPart(job, t.sum!, n))) out.push([w, line]);
   return out.slice(0, RIR.rest_max);
 }
 function riRightPrices(job: RiJob, a: RiAsk): boolean {
