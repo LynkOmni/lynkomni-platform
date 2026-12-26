@@ -823,7 +823,7 @@
    "verify": "read_back",
    "undo": null,
    "build_section": 10,
-   "status": "planned",
+   "status": "built",
    "offline": "never"
   },
   {
