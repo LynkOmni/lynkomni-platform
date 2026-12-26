@@ -403,7 +403,7 @@ def language_packs(emulator):
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ctr_")}, **own[lang]["texts"]}} for lang in own}
     if imports_part(emulator, "supportownview.ts"):                   # a business's own help desk chooses its logo with the shared picture rules (SUPPORT)
-        shell = _packs(os.path.join(ROOT, "web", "shell")); logo = ("bd_logo", "bd_add", "bd_change", "bd_remove", "bd_rules", "bd_rule_best", "bd_rule_min", "bd_rule_max", "bd_rule_file", "bd_rule_types", "bd_rule_logo_shape", "bd_rule_clean_logo", "bd_ask_check", "bd_how_ask", "bd_marked", "bd_me_wait")
+        shell = _packs(os.path.join(ROOT, "web", "shell")); logo = ("bd_logo", "bd_add", "bd_change", "bd_remove", "bd_rules", "bd_rule_best", "bd_rule_min", "bd_rule_max", "bd_rule_file", "bd_rule_types", "bd_rule_logo_shape", "bd_rule_clean_logo", "bd_ask_check", "bd_how_ask", "bd_marked", "bd_me_wait", "bd_from_logo")
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in logo or k.startswith(("bd_why_", "bd_fix_"))}, **own[lang]["texts"]}} for lang in own}
     typed = [m for m in ("datagrid.ts", "outputs.ts") if imports_part(emulator, m)]
     if typed and os.path.join("web", "office") not in shared_folders(emulator):          # the editable table and the outputs row bring only their own words
