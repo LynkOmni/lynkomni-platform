@@ -16,6 +16,7 @@ import time
 
 from contract.tools.validate_contract import uuid4, uuid7
 from core import bookings as B
+from core.regions import countries_list
 from merchant.cloud import REGISTRY
 from services.booking_automations import FIND
 from services.improvements import Table
@@ -256,13 +257,18 @@ class LiveBookings:
 
     def _setup(s, e, m, who, a): return {"ok": True, **{k: list(e.s[k].values()) for k in ("places", "units", "services", "sessions")}} if e.may(who, "see") else B.no("not_allowed")
 
+    def _home(s, m):
+        """The business's own country and currency."""
+        r = s.p.business.db.execute("select country, currency from biz where lynkoid=?", (m,)).fetchone(); x = s.p.c.profile(m); return (r[0], r[1]) if r else (x.get("country"), x["currency"])
+
     def _place(s, e, m, who, a):
-        r = e.add_place(str(a["name"]), a.get("zone") or s.p.c.profile(m).get("timezone") or "UTC", who)
+        zones = (countries_list().get(s._home(m)[0] or "") or {}).get("tz") or []          # a country with one clock needs no question; with several, the person says which
+        r = e.add_place(str(a["name"]), a.get("zone") or (zones[0] if len(zones) == 1 else ""), who)
         if r["ok"]: e.s["places"][r["id"]]["public"] = uuid4()
         return r
 
     def _unit(s, e, m, who, a): return e.add_unit(a["place"], str(a["name"]), a["kind"], who, a.get("fits", 1), a.get("hours"))
-    def _service(s, e, m, who, a): return e.add_service(who, a["place"], str(a["name"]), a["way"], a["kind"], a["price"], a.get("currency") or s.p.c.profile(m)["currency"], **(a.get("more") or {}))
+    def _service(s, e, m, who, a): return e.add_service(who, a["place"], str(a["name"]), a["way"], a["kind"], a["price"], a.get("currency") or s._home(m)[1], **(a.get("more") or {}))
     def _session(s, e, m, who, a): return e.add_session(who, a["service"], a["from"], a.get("minutes"), a.get("room", 0), a.get("seats"))
 
     def _block(s, e, m, who, a):

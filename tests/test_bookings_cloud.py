@@ -129,6 +129,11 @@ class Shown(Base):
         self.assertEqual(self.ok("cu1", "look")["busy"], [{"unit": self.ann, "from": T0 + 31 * H, "to": T0 + 32 * H}], "the person's own time comes with their own bookings"); self.assertNotIn("cu1", json.dumps(self.ok("cu1", "mine")))
 
 
+class Clock(Base):
+    def test_a_country_with_one_clock_needs_no_question_and_one_with_several_asks(self):
+        m2 = uuid4(); self.p.business.create(m2, "Umuganda", "shop", "RW", "RWF", now=T0); self.ok(m2, "place", m2, name="Kigali"); self.assertEqual(self.ok(m2, "setup", m2)["places"][0]["zone"], "Africa/Kigali"); self.assertEqual(self.do(self.m, "place", name="Second")["why"], "zone")
+
+
 class Closed(Base):
     def test_a_role_that_was_taken_away_stops_at_once_and_nonsense_changes_nothing(self):
         self.ok("dee", "day", place=self.place, date="2026-12-09"); self.p.shared.set_role(self.m, "dee", "auditor", self.m); self.assertEqual(self.do("dee", "block", unit=self.ann, **{"from": T0, "to": T0 + H})["why"], "not_allowed")

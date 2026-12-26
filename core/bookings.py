@@ -72,6 +72,7 @@ class Bookings:
     def add_place(s, name, zone, by):
         if not s.may(by, "set_up"): return no("not_allowed")
         if not name.strip(): return no("name")
+        if not zone: return no("zone")
         try: ZoneInfo(zone)
         except Exception: return no("zone")
         i = s._id("pl"); s.s["places"][i] = {"id": i, "name": name.strip(), "zone": zone}; return {"ok": True, "id": i}
