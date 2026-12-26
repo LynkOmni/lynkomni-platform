@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Vraag het aan de persoon aan de balie.",
+  "qs_failed": "De betaling is niet gelukt. Er is niets afgeschreven. Scan de code opnieuw.",
+  "qs_left": "Resterende tijd: {t}",
+  "qs_offline": "Voor betalen met de telefoon is internet nodig. Betaal aan de balie, alstublieft.",
+  "qs_paid": "Betaald. Dank u wel.",
+  "qs_paying": "Iemand betaalt nu met deze code. Even wachten, alstublieft.",
+  "qs_scan": "Scan deze code met uw telefoon. Het bedrag staat er al in.",
+  "qs_shop_pay": "Betaal met uw telefoon",
+  "qs_show": "Mijn code tonen",
+  "qs_try": "Voorbeeldtelefoon: scan de code",
+  "qs_type": "Typ het bedrag",
+  "qs_why_amount": "Typ een bedrag boven nul.",
+  "title": "LynkPOS · Betaal met uw telefoon"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Proszę zapytać osobę przy ladzie.",
+  "qs_failed": "Płatność się nie udała. Nic nie pobrano. Zeskanuj kod ponownie.",
+  "qs_left": "Pozostały czas: {t}",
+  "qs_offline": "Do płacenia telefonem potrzebny jest internet. Proszę zapłacić przy ladzie.",
+  "qs_paid": "Zapłacono. Dziękujemy.",
+  "qs_paying": "Ktoś płaci tym kodem. Proszę czekać.",
+  "qs_scan": "Zeskanuj ten kod telefonem. Kwota już w nim jest.",
+  "qs_shop_pay": "Zapłać telefonem",
+  "qs_show": "Pokaż mój kod",
+  "qs_try": "Przykładowy telefon: zeskanuj kod",
+  "qs_type": "Wpisz kwotę",
+  "qs_why_amount": "Wpisz kwotę większą od zera.",
+  "title": "LynkPOS · Zapłać telefonem"
+ }
+}

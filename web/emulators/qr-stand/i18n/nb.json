@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Spør personen ved disken.",
+  "qs_failed": "Betalingen gikk ikke gjennom. Ingenting ble trukket. Skann koden igjen.",
+  "qs_left": "Tid igjen: {t}",
+  "qs_offline": "Du trenger internett for å betale med telefonen. Vennligst betal ved disken.",
+  "qs_paid": "Betalt. Takk.",
+  "qs_paying": "Noen betaler med denne koden. Vennligst vent.",
+  "qs_scan": "Skann denne koden med telefonen din. Beløpet ligger allerede i den.",
+  "qs_shop_pay": "Betal med telefonen",
+  "qs_show": "Vis koden min",
+  "qs_try": "Eksempeltelefon: skann koden",
+  "qs_type": "Skriv beløpet",
+  "qs_why_amount": "Skriv et beløp over null.",
+  "title": "LynkPOS · Betal med telefonen"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Lütfen tezgâhtaki kişiye sorun.",
+  "qs_failed": "Ödeme gerçekleşmedi. Hiçbir şey çekilmedi. Kodu tekrar tarayın.",
+  "qs_left": "Kalan süre: {t}",
+  "qs_offline": "Telefonla ödeme için internet gerekir. Lütfen tezgâhta ödeyin.",
+  "qs_paid": "Ödendi. Teşekkürler.",
+  "qs_paying": "Biri bu kodla ödeme yapıyor. Lütfen bekleyin.",
+  "qs_scan": "Bu kodu telefonunuzla tarayın. Tutar zaten içinde.",
+  "qs_shop_pay": "Telefonunuzla ödeyin",
+  "qs_show": "Kodumu göster",
+  "qs_try": "Örnek telefon: kodu tara",
+  "qs_type": "Tutarı yazın",
+  "qs_why_amount": "Sıfırdan büyük bir tutar yazın.",
+  "title": "LynkPOS · Telefonunuzla ödeyin"
+ }
+}

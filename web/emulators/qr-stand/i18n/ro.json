@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Vă rugăm să întrebați persoana de la tejghea.",
+  "qs_failed": "Plata nu a reușit. Nu s-a luat nimic. Scanați codul din nou.",
+  "qs_left": "Timp rămas: {t}",
+  "qs_offline": "Pentru plata cu telefonul este nevoie de internet. Vă rugăm să plătiți la tejghea.",
+  "qs_paid": "Plătit. Vă mulțumim.",
+  "qs_paying": "Cineva plătește cu acest cod. Vă rugăm să așteptați.",
+  "qs_scan": "Scanați acest cod cu telefonul. Suma este deja în el.",
+  "qs_shop_pay": "Plătiți cu telefonul",
+  "qs_show": "Arată codul meu",
+  "qs_try": "Telefon de probă: scanați codul",
+  "qs_type": "Scrieți suma",
+  "qs_why_amount": "Scrieți o sumă mai mare decât zero.",
+  "title": "LynkPOS · Plătiți cu telefonul"
+ }
+}

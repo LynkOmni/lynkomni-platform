@@ -469,6 +469,7 @@ DEVICES = {
     "counter-tablet": (["#screen", "#cscreen"], "#cLang", "#cDark"),
     "kitchen-screen": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "bet-counter": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),        # BETTING UPDATE (blueprint 86)
+    "qr-stand": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "customer-display": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-driver-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

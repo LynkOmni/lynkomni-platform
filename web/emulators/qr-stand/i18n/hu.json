@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Kérjük, forduljon a pultnál lévő személyhez.",
+  "qs_failed": "A fizetés nem sikerült. Semmit sem vontunk le. Olvassa be újra a kódot.",
+  "qs_left": "Hátralévő idő: {t}",
+  "qs_offline": "A telefonos fizetéshez internet kell. Kérjük, fizessen a pultnál.",
+  "qs_paid": "Kifizetve. Köszönjük.",
+  "qs_paying": "Valaki éppen ezzel a kóddal fizet. Kérjük, várjon.",
+  "qs_scan": "Olvassa be ezt a kódot a telefonjával. Az összeg már benne van.",
+  "qs_shop_pay": "Fizessen a telefonjával",
+  "qs_show": "Kódom megjelenítése",
+  "qs_try": "Mintatelefon: a kód beolvasása",
+  "qs_type": "Írja be az összeget",
+  "qs_why_amount": "Írjon be egy nullánál nagyobb összeget.",
+  "title": "LynkPOS · Fizessen a telefonjával"
+ }
+}

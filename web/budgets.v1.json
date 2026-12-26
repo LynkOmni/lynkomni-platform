@@ -532,6 +532,12 @@
    "root": "#screen",
    "file_kb": 1965,
    "file_kb_reason": "Raised from 600 to 1965 KB on 26 December 2026 (lane M5): LynkStock's new receiving station: the staff device's shell, the receiving engine and every word in every language."
+  },
+  "qr-stand": {
+   "first_tap": "#screen [data-act=\"type\"]",
+   "root": "#screen",
+   "file_kb": 1690,
+   "file_kb_reason": "Raised from 600 to 1690 KB on 26 December 2026 (lane M5): the new payment stand: the device kit, the stand's rules and its words in every language."
   }
  }
 }

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Mohon tanyakan kepada petugas di konter.",
+  "qs_failed": "Pembayaran tidak berhasil. Tidak ada yang ditagih. Pindai kodenya lagi.",
+  "qs_left": "Sisa waktu: {t}",
+  "qs_offline": "Membayar lewat ponsel memerlukan internet. Mohon bayar di konter.",
+  "qs_paid": "Lunas. Terima kasih.",
+  "qs_paying": "Seseorang sedang membayar dengan kode ini. Mohon tunggu.",
+  "qs_scan": "Pindai kode ini dengan ponsel Anda. Jumlahnya sudah ada di dalamnya.",
+  "qs_shop_pay": "Bayar dengan ponsel Anda",
+  "qs_show": "Tampilkan kode saya",
+  "qs_try": "Ponsel contoh: pindai kode",
+  "qs_type": "Ketik jumlahnya",
+  "qs_why_amount": "Ketik jumlah di atas nol.",
+  "title": "LynkPOS · Bayar dengan ponsel Anda"
+ }
+}

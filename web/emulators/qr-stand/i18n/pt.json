@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Fale com a pessoa no balcão, por favor.",
+  "qs_failed": "O pagamento não foi concluído. Nada foi cobrado. Leia o código de novo.",
+  "qs_left": "Tempo restante: {t}",
+  "qs_offline": "Para pagar pelo telefone é preciso internet. Pague no balcão, por favor.",
+  "qs_paid": "Pago. Obrigado.",
+  "qs_paying": "Alguém está pagando com este código. Aguarde, por favor.",
+  "qs_scan": "Leia este código com o seu telefone. O valor já está nele.",
+  "qs_shop_pay": "Pague com o seu telefone",
+  "qs_show": "Mostrar meu código",
+  "qs_try": "Telefone de exemplo: ler o código",
+  "qs_type": "Digite o valor",
+  "qs_why_amount": "Digite um valor maior que zero.",
+  "title": "LynkPOS · Pague com o seu telefone"
+ }
+}

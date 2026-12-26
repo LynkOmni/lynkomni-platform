@@ -74,6 +74,13 @@ export const TILL_RULES = {
   "quiet_s": 600,
   "rule": "A till that nobody heard from for this long is shown as working without a connection. It goes on selling, and all it did joins by itself, once, in any order."
  },
+ "stand": {
+  "ask_s": 300,
+  "done_s": 12,
+  "tries": 3,
+  "digits": 9,
+  "rule": "The payment code stand on the counter. The till sends an amount, or the customer types it; the code then stands for exactly that payment, for a few minutes and once. Only the provider's answer says paid, and only when its amount is the one asked; anything else is for a person at the counter. Nobody is named on the screen, a failed payment took nothing and may be tried again on the same code, and without the internet no code is shown."
+ },
  "self": {
   "check_bp": 500,
   "new_bp": 2000,

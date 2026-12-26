@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Don Allah a tambayi mutumin da ke kanta.",
+  "qs_failed": "Biyan bai yi nasara ba. An bar kuɗinka yadda suke. Sake duba lambar.",
+  "qs_left": "Lokacin da ya rage: {t}",
+  "qs_offline": "Biya da waya yana buƙatar intanet. Don Allah a biya a kanta.",
+  "qs_paid": "An biya. Mun gode.",
+  "qs_paying": "Wani yana biya da wannan lamba. Don Allah a jira.",
+  "qs_scan": "Duba wannan lamba da wayarka. Adadin kuɗin yana ciki tuni.",
+  "qs_shop_pay": "Biya da wayarka",
+  "qs_show": "Nuna lambata",
+  "qs_try": "Wayar misali: duba lambar",
+  "qs_type": "Rubuta adadin kuɗi",
+  "qs_why_amount": "Rubuta adadi sama da sifili.",
+  "title": "LynkPOS · Biya da wayarka"
+ }
+}

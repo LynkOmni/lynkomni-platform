@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "계산대 직원에게 문의해 주세요.",
+  "qs_failed": "결제가 되지 않았습니다. 빠져나간 금액은 없습니다. 코드를 다시 스캔하세요.",
+  "qs_left": "남은 시간: {t}",
+  "qs_offline": "휴대폰 결제에는 인터넷이 필요합니다. 계산대에서 결제해 주세요.",
+  "qs_paid": "결제되었습니다. 감사합니다.",
+  "qs_paying": "이 코드로 결제 중입니다. 잠시 기다려 주세요.",
+  "qs_scan": "휴대폰으로 이 코드를 스캔하세요. 금액은 이미 들어 있습니다.",
+  "qs_shop_pay": "휴대폰으로 결제하세요",
+  "qs_show": "내 코드 보기",
+  "qs_try": "샘플 휴대폰: 코드 스캔",
+  "qs_type": "금액 입력",
+  "qs_why_amount": "0보다 큰 금액을 입력하세요.",
+  "title": "LynkPOS · 휴대폰으로 결제하세요"
+ }
+}

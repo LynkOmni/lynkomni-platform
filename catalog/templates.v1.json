@@ -530,6 +530,7 @@
   "kitchen-screen": "device",
   "bet-counter": "device",
   "customer-display": "device",
+  "qr-stand": "device",
   "button-phone": "device",
   "lynk-kiosk": "device",
   "lynk-dscreen": "device",

@@ -482,9 +482,9 @@
     "LynkTab",
     "LynkCDisplay"
    ],
-   "built_in": null,
+   "built_in": "qr-stand",
    "build_section": 14,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",

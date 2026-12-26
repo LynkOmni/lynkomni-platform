@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Adressez-vous à la personne au comptoir.",
+  "qs_failed": "Le paiement n’a pas abouti. Rien n’a été prélevé. Scannez à nouveau le code.",
+  "qs_left": "Temps restant : {t}",
+  "qs_offline": "Payer par téléphone nécessite Internet. Veuillez payer au comptoir.",
+  "qs_paid": "Payé. Merci.",
+  "qs_paying": "Quelqu’un paie avec ce code. Veuillez patienter.",
+  "qs_scan": "Scannez ce code avec votre téléphone. Le montant y est déjà.",
+  "qs_shop_pay": "Payez avec votre téléphone",
+  "qs_show": "Afficher mon code",
+  "qs_try": "Téléphone d’exemple : scanner le code",
+  "qs_type": "Saisissez le montant",
+  "qs_why_amount": "Saisissez un montant supérieur à zéro.",
+  "title": "LynkPOS · Payez avec votre téléphone"
+ }
+}

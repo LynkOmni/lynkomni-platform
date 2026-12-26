@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Please ask the person at the counter.",
+  "qs_failed": "The payment did not go through. Nothing was taken. Scan the code again.",
+  "qs_left": "Time left: {t}",
+  "qs_offline": "Paying by phone needs the internet. Please pay at the counter.",
+  "qs_paid": "Paid. Thank you.",
+  "qs_paying": "Somebody is paying with this code. Please wait.",
+  "qs_scan": "Scan this code with your phone. The amount is already in it.",
+  "qs_shop_pay": "Pay with your phone",
+  "qs_show": "Show my code",
+  "qs_try": "Sample phone: scan the code",
+  "qs_type": "Type the amount",
+  "qs_why_amount": "Type an amount above zero.",
+  "title": "LynkPOS Payment Stand"
+ }
+}

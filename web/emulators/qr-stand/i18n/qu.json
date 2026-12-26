@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Ama hina kaspa qullqi chaskiqta tapuy.",
+  "qs_failed": "Qullqichayqa manam aypakurqanchu. Manam imapas qichusqachu. Kudiguta huktawan iskaniay.",
+  "qs_left": "Puchuq pacha: {t}",
+  "qs_offline": "Telefonuwan qullqichanapaq intirnit munakun. Ama hina kaspa chaskinapi qullqichay.",
+  "qs_paid": "Qullqichasqa. Añay.",
+  "qs_paying": "Pipas kay kudiguwan qullqichachkan. Ama hina kaspa suyay.",
+  "qs_scan": "Kay kudiguta telefonuykiwan iskaniay. Qullqip yupayninqa ñam ukupi kachkan.",
+  "qs_shop_pay": "Telefonuykiwan qullqichay",
+  "qs_show": "Kudiguyta rikuchiy",
+  "qs_try": "Malliy telefonu: kudiguta iskaniay",
+  "qs_type": "Hayk’a kasqanta qillqay",
+  "qs_why_amount": "Ch’usaqmanta aswan hatun yupayta qillqay.",
+  "title": "LynkPOS · Telefonuykiwan qullqichay"
+ }
+}

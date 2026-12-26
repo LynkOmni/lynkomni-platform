@@ -1,0 +1,24 @@
+/* The LynkPOS payment stand: a small tablet on a foot beside the till. An original LynkOmni design; every colour is a design token. */
+.rig .fit { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.pole { display: flex; flex-direction: column; align-items: center; gap: 0; max-inline-size: 100%; }
+.qsbody { inline-size: 400px; max-inline-size: 100%; box-sizing: border-box; padding: 16px 16px 26px; border-radius: 22px /* hardware shape */; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 40%, var(--device-glass)); position: relative; }
+.qsbody .mark { position: absolute; inset-block-end: 7px; inset-inline-start: 50%; inline-size: 14px; margin-inline-start: -7px; color: var(--on-device-key); opacity: .6; } .mark svg { inline-size: 100%; block-size: auto; display: block; }
+.qsscreen { block-size: 560px; box-sizing: border-box; overflow-y: auto; padding: 14px; border-radius: var(--radius-small); background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); display: flex; flex-direction: column; gap: 12px; overflow-wrap: anywhere; }
+.qsscreen.dark { color-scheme: dark; }
+.base { inline-size: 200px; block-size: 18px; border-radius: 0 0 var(--radius-control) var(--radius-control); background: var(--device-shell); }
+.qs { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.qs h2 { margin: 0; font: 700 22px/1.3 var(--font-heading); } .qs p { margin: 0; line-height: 1.5; } .qs .sub { color: var(--text-secondary); font-size: 14px; }
+.qs .qsum { font: 700 34px/1.2 var(--font-heading); font-feature-settings: var(--font-feature-tabular); }
+.qs .qsqr { inline-size: min(230px, 80%); padding: 10px; background: var(--device-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); color: var(--on-device-paper); } .qs .qsqr svg { inline-size: 100%; block-size: auto; display: block; } .qs .qr-bg { fill: var(--device-paper); }
+.qs .qkeys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: min(280px, 100%); }
+.qs button { min-block-size: 48px; padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 17px var(--font-body); cursor: pointer; }
+.qs button.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .qs button:disabled { opacity: .5; cursor: not-allowed; }
+.qsscreen :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.qs .bigcheck { inline-size: 72px; block-size: 72px; padding: 16px; box-sizing: border-box; border-radius: 50%; background: var(--status-success-bg); color: var(--status-success-text); } .qs .bigmark { inline-size: 56px; block-size: 56px; color: var(--brand-ink); }
+.ic { display: inline-flex; inline-size: 20px; block-size: 20px; flex: none; } .ic svg { inline-size: 100%; block-size: 100%; display: block; } .bigcheck .ic, .bigmark .ic { inline-size: 100%; block-size: 100%; } .chip .ic { inline-size: 12px; block-size: 12px; }
+.qslang { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-size: 14px; } .qslang select { min-block-size: 44px; }
+.cmark { inline-size: 130px; display: block; } .cmark svg { inline-size: 100%; block-size: auto; display: block; }
+.fake-till { inline-size: 260px; max-inline-size: 100%; box-sizing: border-box; padding: 14px; border-radius: var(--radius-control); border: 1px dashed var(--border-strong); background: var(--bg-surface); font-size: 14px; display: grid; gap: 8px; }
+.fake-till button { min-block-size: 44px; padding: 8px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; } .fake-till button:disabled { opacity: .5; cursor: not-allowed; }
+/* Turned sideways from the panel: the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
+.qsbody[data-turn="sideways"] { inline-size: 640px; } .qsbody[data-turn="sideways"] .qsscreen { block-size: 400px; }

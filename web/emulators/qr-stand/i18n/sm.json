@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Faʻamolemole fesili i le tagata i le laulau totogi.",
+  "qs_failed": "E leʻi manuia le totogi. E leai se mea na ave. Toe sikani le code.",
+  "qs_left": "Taimi o totoe: {t}",
+  "qs_offline": "E manaʻomia le initaneti e totogi ai i le telefoni. Faʻamolemole totogi i le laulau.",
+  "qs_paid": "Ua totogi. Faʻafetai.",
+  "qs_paying": "O loʻo totogi se tasi i lenei code. Faʻamolemole faʻatali.",
+  "qs_scan": "Sikani lenei code i lau telefoni. Ua i ai muamua le aofaʻi.",
+  "qs_shop_pay": "Totogi i lau telefoni",
+  "qs_show": "Faʻaali laʻu code",
+  "qs_try": "Telefoni faʻataʻitaʻi: sikani le code",
+  "qs_type": "Taina le aofaʻi",
+  "qs_why_amount": "Taina se aofaʻi e sili atu i le selo.",
+  "title": "LynkPOS · Totogi i lau telefoni"
+ }
+}

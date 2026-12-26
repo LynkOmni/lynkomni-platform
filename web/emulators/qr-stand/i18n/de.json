@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Bitte fragen Sie die Person an der Kasse.",
+  "qs_failed": "Die Zahlung hat nicht geklappt. Es wurde nichts abgebucht. Scannen Sie den Code noch einmal.",
+  "qs_left": "Verbleibende Zeit: {t}",
+  "qs_offline": "Zum Bezahlen mit dem Telefon wird Internet gebraucht. Bitte bezahlen Sie an der Kasse.",
+  "qs_paid": "Bezahlt. Danke.",
+  "qs_paying": "Jemand bezahlt gerade mit diesem Code. Bitte warten Sie.",
+  "qs_scan": "Scannen Sie diesen Code mit Ihrem Telefon. Der Betrag steht schon darin.",
+  "qs_shop_pay": "Mit dem Telefon bezahlen",
+  "qs_show": "Meinen Code zeigen",
+  "qs_try": "Beispieltelefon: Code scannen",
+  "qs_type": "Betrag eingeben",
+  "qs_why_amount": "Geben Sie einen Betrag über null ein.",
+  "title": "LynkPOS · Mit dem Telefon bezahlen"
+ }
+}

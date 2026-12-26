@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Tafadhali muulize mtu aliye kaunta.",
+  "qs_failed": "Malipo hayakufanikiwa. Hakuna kilichokatwa. Changanua msimbo tena.",
+  "qs_left": "Muda uliobaki: {t}",
+  "qs_offline": "Kulipa kwa simu kunahitaji intaneti. Tafadhali lipa kaunta.",
+  "qs_paid": "Imelipwa. Asante.",
+  "qs_paying": "Mtu analipa kwa msimbo huu. Tafadhali subiri.",
+  "qs_scan": "Changanua msimbo huu kwa simu yako. Kiasi tayari kimo ndani yake.",
+  "qs_shop_pay": "Lipa kwa simu yako",
+  "qs_show": "Onyesha msimbo wangu",
+  "qs_try": "Simu ya mfano: changanua msimbo",
+  "qs_type": "Andika kiasi",
+  "qs_why_amount": "Andika kiasi kilicho juu ya sifuri.",
+  "title": "LynkPOS · Lipa kwa simu yako"
+ }
+}

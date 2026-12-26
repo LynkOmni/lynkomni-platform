@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hr",
+ "native": "Hrvatski",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Molimo, obratite se osobi na blagajni.",
+  "qs_failed": "Plaćanje nije prošlo. Ništa nije naplaćeno. Skenirajte kôd ponovno.",
+  "qs_left": "Preostalo vrijeme: {t}",
+  "qs_offline": "Za plaćanje telefonom potreban je internet. Molimo, platite na blagajni.",
+  "qs_paid": "Plaćeno. Hvala.",
+  "qs_paying": "Netko plaća ovim kôdom. Molimo, pričekajte.",
+  "qs_scan": "Skenirajte ovaj kôd telefonom. Iznos je već u njemu.",
+  "qs_shop_pay": "Platite telefonom",
+  "qs_show": "Prikaži moj kôd",
+  "qs_try": "Primjer telefona: skenirajte kôd",
+  "qs_type": "Upišite iznos",
+  "qs_why_amount": "Upišite iznos veći od nule.",
+  "title": "LynkPOS · Platite telefonom"
+ }
+}

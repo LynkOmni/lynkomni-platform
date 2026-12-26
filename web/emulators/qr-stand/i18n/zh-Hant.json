@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "請詢問櫃台工作人員。",
+  "qs_failed": "付款未成功。沒有扣款。請重新掃描此碼。",
+  "qs_left": "剩餘時間：{t}",
+  "qs_offline": "手機付款需要網路。請在櫃台付款。",
+  "qs_paid": "已付款。謝謝。",
+  "qs_paying": "有人正在用此碼付款。請稍候。",
+  "qs_scan": "請用手機掃描此碼。金額已包含在內。",
+  "qs_shop_pay": "用手機付款",
+  "qs_show": "顯示我的付款碼",
+  "qs_try": "範例手機：掃描此碼",
+  "qs_type": "輸入金額",
+  "qs_why_amount": "請輸入大於零的金額。",
+  "title": "LynkPOS · 用手機付款"
+ }
+}

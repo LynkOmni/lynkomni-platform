@@ -30,7 +30,7 @@ CONTROLS = {
     "touch or buttons": '[data-ctl="version"], [data-ctl="version-only"], .vonly',
     "hardware": '[data-ctl="hardware"], [data-ctl="hardware-none"]',
 }
-TURNS = ["customer-display", "kitchen-screen", "lynk-cdisplay", "lynk-dscreen", "order-board", "lynk-kiosk", "files-signing", "goods-in", "motion-bridge", "guard-monitoring-wall", "guard-gate-post", "booking-front-desk", "booking-check-in-kiosk", "booking-arrivals-board", "gate-desk", "gate-control", "cctv-room", "cctv-monitor", "cctv-recorder", "gate-lane-booth", "gate-kiosk", "gate-sign", "cctv-wall", "motion-map", "health-clinic", "health-pharmacy", "health-cover", "health-supply", "health-ward", "health-checkin", "health-board", "health-laboratory", "sentry-control-room", "motion-dispatch-desk", "motion-hangar", "motion-cockpit"]
+TURNS = ["customer-display", "qr-stand", "kitchen-screen", "lynk-cdisplay", "lynk-dscreen", "order-board", "lynk-kiosk", "files-signing", "goods-in", "motion-bridge", "guard-monitoring-wall", "guard-gate-post", "booking-front-desk", "booking-check-in-kiosk", "booking-arrivals-board", "gate-desk", "gate-control", "cctv-room", "cctv-monitor", "cctv-recorder", "gate-lane-booth", "gate-kiosk", "gate-sign", "cctv-wall", "motion-map", "health-clinic", "health-pharmacy", "health-cover", "health-supply", "health-ward", "health-checkin", "health-board", "health-laboratory", "sentry-control-room", "motion-dispatch-desk", "motion-hangar", "motion-cockpit"]
 
 
 def open_page(b, name, width=1280):

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Ẹ jọ̀wọ́ ẹ béèrè lọ́wọ́ ẹni tó wà ní ibi ìsanwó.",
+  "qs_failed": "Ìsanwó náà kò kọjá. A kò gba nǹkan kan. Ẹ tún kóòdù náà ṣàyẹ̀wò.",
+  "qs_left": "Àkókò tó kù: {t}",
+  "qs_offline": "Sísanwó pẹ̀lú fóònù nílò íńtánẹ́ẹ̀tì. Ẹ jọ̀wọ́ ẹ sanwó ní ibi ìsanwó.",
+  "qs_paid": "A ti sanwó. Ẹ ṣeun.",
+  "qs_paying": "Ẹnìkan ń fi kóòdù yìí sanwó. Ẹ jọ̀wọ́ ẹ dúró.",
+  "qs_scan": "Ẹ fi fóònù yín ṣàyẹ̀wò kóòdù yìí. Iye owó ti wà nínú rẹ̀.",
+  "qs_shop_pay": "Ẹ fi fóònù yín sanwó",
+  "qs_show": "Fi kóòdù mi hàn",
+  "qs_try": "Fóònù àpẹẹrẹ: ẹ ṣàyẹ̀wò kóòdù náà",
+  "qs_type": "Ẹ tẹ iye owó",
+  "qs_why_amount": "Ẹ tẹ iye owó tó ju òdo lọ.",
+  "title": "LynkPOS · Ẹ fi fóònù yín sanwó"
+ }
+}

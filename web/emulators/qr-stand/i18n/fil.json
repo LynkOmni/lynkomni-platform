@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Pakitanong ang tao sa counter.",
+  "qs_failed": "Hindi natuloy ang bayad. Walang nakaltas. I-scan muli ang code.",
+  "qs_left": "Natitirang oras: {t}",
+  "qs_offline": "Kailangan ng internet para magbayad sa telepono. Pakibayaran sa counter.",
+  "qs_paid": "Bayad na. Salamat.",
+  "qs_paying": "May nagbabayad gamit ang code na ito. Pakihintay.",
+  "qs_scan": "I-scan ang code na ito gamit ang telepono mo. Nasa loob na ang halaga.",
+  "qs_shop_pay": "Magbayad gamit ang telepono mo",
+  "qs_show": "Ipakita ang code ko",
+  "qs_try": "Halimbawang telepono: i-scan ang code",
+  "qs_type": "I-type ang halaga",
+  "qs_why_amount": "Mag-type ng halagang higit sa zero.",
+  "title": "LynkPOS · Magbayad gamit ang telepono mo"
+ }
+}

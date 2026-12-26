@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Sicela ubuze umuntu osekhawunteni.",
+  "qs_failed": "Inkokhelo ayiphumelelanga. Akukho okudonsiwe. Skena ikhodi futhi.",
+  "qs_left": "Isikhathi esisele: {t}",
+  "qs_offline": "Ukukhokha ngefoni kudinga i-inthanethi. Sicela ukhokhe ekhawunteni.",
+  "qs_paid": "Kukhokhiwe. Siyabonga.",
+  "qs_paying": "Othile ukhokha ngale khodi. Sicela ulinde.",
+  "qs_scan": "Skena le khodi ngefoni yakho. Inani selikhona kakade kuyo.",
+  "qs_shop_pay": "Khokha ngefoni yakho",
+  "qs_show": "Bonisa ikhodi yami",
+  "qs_try": "Ifoni eyisampula: skena ikhodi",
+  "qs_type": "Thayipha inani",
+  "qs_why_amount": "Thayipha inani elingaphezu kukaziro.",
+  "title": "LynkPOS · Khokha ngefoni yakho"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Vui lòng hỏi người ở quầy.",
+  "qs_failed": "Thanh toán không thành công. Không có khoản nào bị trừ. Hãy quét lại mã.",
+  "qs_left": "Thời gian còn lại: {t}",
+  "qs_offline": "Cần có internet để thanh toán bằng điện thoại. Vui lòng thanh toán tại quầy.",
+  "qs_paid": "Đã thanh toán. Cảm ơn bạn.",
+  "qs_paying": "Có người đang thanh toán bằng mã này. Vui lòng chờ.",
+  "qs_scan": "Quét mã này bằng điện thoại của bạn. Số tiền đã có trong mã.",
+  "qs_shop_pay": "Thanh toán bằng điện thoại",
+  "qs_show": "Hiện mã của tôi",
+  "qs_try": "Điện thoại mẫu: quét mã",
+  "qs_type": "Nhập số tiền",
+  "qs_why_amount": "Nhập số tiền lớn hơn không.",
+  "title": "LynkPOS · Thanh toán bằng điện thoại"
+ }
+}

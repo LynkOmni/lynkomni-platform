@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "00772e3abebe4599519384fc82f2640f4ab920e7c924fef04d9c03bdd8a95776",
+ "texts": {
+  "qs_check": "Sila tanya orang di kaunter.",
+  "qs_failed": "Bayaran tidak berjaya. Wang anda tidak diambil. Imbas kod sekali lagi.",
+  "qs_left": "Masa berbaki: {t}",
+  "qs_offline": "Membayar dengan telefon memerlukan internet. Sila bayar di kaunter.",
+  "qs_paid": "Sudah dibayar. Terima kasih.",
+  "qs_paying": "Seseorang sedang membayar dengan kod ini. Sila tunggu.",
+  "qs_scan": "Imbas kod ini dengan telefon anda. Jumlahnya sudah ada di dalamnya.",
+  "qs_shop_pay": "Bayar dengan telefon anda",
+  "qs_show": "Tunjukkan kod saya",
+  "qs_try": "Telefon contoh: imbas kod",
+  "qs_type": "Taip jumlahnya",
+  "qs_why_amount": "Taip jumlah melebihi sifar.",
+  "title": "LynkPOS · Bayar dengan telefon anda"
+ }
+}
