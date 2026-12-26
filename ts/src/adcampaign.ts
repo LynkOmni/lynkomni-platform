@@ -1,6 +1,7 @@
 /** Campaign, group, advert and LynkAds Spot (build section 12): the TypeScript twin of core/ad_campaign.py, checked against
  *  contract/vectors/ad-campaign.v1.json. Who sees an advert is never about a person. Money is whole US cents. */
-import { adPeopleWrong } from "./adchoices.js";
+import { adMoneyWrong, adPeopleWrong } from "./adchoices.js";
+import type { AdBid, AdOften } from "./adchoices.js";
 import type { AdWhereRow } from "./adwhere.js";
 import { adFormatFind, adFormatRow } from "./adformats.js";
 import { AD_FORMATS } from "./adformats.generated.js";
@@ -9,7 +10,7 @@ import { adSplit } from "./adreach.js";
 export type AdHours = [number[], number, number][];
 export interface AdWho { countries: string[]; near?: { place: string; km: number } | AdWhereRow[] | null; regions?: AdWhereRow[]; cities?: AdWhereRow[]; postcodes?: AdWhereRow[]; places_out?: AdWhereRow[]; age?: [number, number | null]; gender?: string[]; interests?: string[]; jobs?: string[]; ready?: string[]; words?: string[]; knows?: { how: string[]; days: number }; similar?: string[]; devices?: string[]; systems?: string[]; channels?: { in?: string[]; out?: string[] }; topics?: string[]; languages?: string[]; adults?: boolean; lists?: string[] }
 export interface AdGroup { name?: string; formats: string[]; weight: number; hours: AdHours; who: AdWho }
-export interface AdCampaign { name: string; goal: string; total: number; start: number; end: number; groups: AdGroup[] }
+export interface AdCampaign { name: string; goal: string; bid?: AdBid | null; often?: AdOften | null; total: number; start: number; end: number; groups: AdGroup[] }
 const ADC = AD_FORMATS.campaign as unknown as { who: string[]; km: [number, number]; least: number; spot_each: number; longest: number; groups: number; own_first: string[]; own: Record<string, string> };
 export const AD_OWN: readonly string[] = Object.keys(ADC.own);
 export const AD_LEAST = ADC.least, AD_KM = ADC.km, AD_GOALS: readonly string[] = Object.keys(AD_FORMATS.goals);
@@ -47,6 +48,7 @@ export function adCampaignProblems(c: AdCampaign, today: number): [number, strin
   if (!c.name.trim()) out.push([-1, "name", "name"]);
   if (!AD_GOALS.includes(c.goal)) out.push([-1, "goal", "goal"]);
   if (c.total < ADC.least) out.push([-1, "total", "least"]);
+  for (const x of adMoneyWrong(c, c.total)) out.push([-1, x, x]);
   if (c.start < today) out.push([-1, "start", "past"]);
   if (c.end < c.start) out.push([-1, "end", "order"]); else if (c.end - c.start >= ADC.longest) out.push([-1, "end", "longest"]);
   if (!c.groups.length) out.push([-1, "groups", "none"]);

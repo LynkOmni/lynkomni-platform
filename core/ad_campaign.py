@@ -2,7 +2,7 @@
 top, groups of places with their own hours and their own idea of who sees it, and LynkAds Spot, the whole thing from one screen. Who sees it
 is about places everywhere; a choice about people goes only to an outside platform that takes it (core/ad_choices.py), never to LynkOmni's own places. Python reference;
 ts/src/adcampaign.ts must agree on contract/vectors/ad-campaign.v1.json. Money is whole US cents."""
-from core.ad_choices import people_wrong
+from core.ad_choices import money_wrong, people_wrong
 from core.ad_formats import FORMAT, R, find
 from core.ad_reach import split
 
@@ -57,6 +57,7 @@ def problems(c, today):
     if not c["name"].strip(): out.append([-1, "name", "name"])
     if c["goal"] not in R["goals"]: out.append([-1, "goal", "goal"])
     if c["total"] < C["least"]: out.append([-1, "total", "least"])
+    out += [[-1, x, x] for x in money_wrong(c, c["total"])]
     if c["start"] < today: out.append([-1, "start", "past"])
     if c["end"] < c["start"]: out.append([-1, "end", "order"])
     elif c["end"] - c["start"] >= C["longest"]: out.append([-1, "end", "longest"])

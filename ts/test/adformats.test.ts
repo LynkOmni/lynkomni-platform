@@ -15,7 +15,7 @@ import * as AA from "../src/adareas.js";
 import { AdLent } from "../src/adlent.js";
 import { adDiffers, adGuess, adGuessCheck, adKnees, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { AdSizer, adFindPlace, adInside, adPasted, adPutPlace, adSizeSays, adWhereWho, adWhereWrong } from "../src/adwhere.js";
-import { adChannel, adPeopleWrong, adTurn, adHints, adMisses, adOffered, adWay } from "../src/adchoices.js";
+import { adChannel, adCheaper, adLearning, adLeaves, adMoneyAsk, adMoneyWrong, adSendAt, adPeopleWrong, adTurn, adHints, adMisses, adOffered, adWay } from "../src/adchoices.js";
 import { adAvoid, adDoctor, adSeasons, adSite } from "../src/adready.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { adCredit } from "../src/adcredit.js";
@@ -158,6 +158,9 @@ test("days off, the product list and what an ad never stands beside are the same
 test("what may be chosen at each platform is the same in both languages, and nothing about a person exists on LynkOmni", () => {
   const v = load("ad-choices") as unknown as { ways: any[]; offered: any[]; who: any[] };
   for (const [p, c, g, l, out] of v.ways) assert.deepEqual(adWay(p, c, g, l), out); for (const [a, out] of v.offered) assert.deepEqual(adOffered(a[0], a[1], a[2], a[3]), out); for (const [p, who, g, no, hint] of v.who) { assert.deepEqual(adMisses(p, who, g), no); assert.deepEqual(adHints(p, who, g), hint); }
+  for (const [c, ask, wrong] of (v as any).money) { assert.deepEqual(adMoneyAsk(c), ask, JSON.stringify(c)); assert.deepEqual(adMoneyWrong(c, 5_000), wrong, JSON.stringify(c)); }
+  for (const [p, n, d, out] of (v as any).learning) assert.deepEqual(adLearning(p, n, d), out, `${p} ${n} ${d}`); for (const [n, last, now, out] of (v as any).send_at) assert.equal(adSendAt(n, last, now), out);
+  for (const [a, b, cheap, x, y, away] of (v as any).changes) { assert.equal(adCheaper(a, b), cheap, JSON.stringify([a, b])); assert.equal(adLeaves(x, y), away, JSON.stringify([x, y])); }
   for (const [p, who, g, own, less, no] of (v as any).turn) assert.deepEqual(adTurn(p, who, g), [own, less, no], JSON.stringify([p, who])); for (const [who, out] of (v as any).wrong) assert.deepEqual(adPeopleWrong(who), out, JSON.stringify(who)); for (const [t, out] of (v as any).channel) assert.equal(adChannel(t), out, t);
   assert.deepEqual(Object.keys(adOffered(["lynkomni"])), ["country"]);
 });

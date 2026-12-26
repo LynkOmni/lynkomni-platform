@@ -160,7 +160,7 @@ class AdButton:
         b["later"] = [k for k in b["later"] if k in new]
         for k, s in new.items():
             if k in r.p and k not in r.off:
-                if k in c["refs"] and s != old.get(k): c["by"][k] = s["formats"] or c["by"][k]; c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"
+                if k in c["refs"] and s != old.get(k): c["by"][k] = s["formats"] or c["by"][k]; self.x.steady.due(i, k, k in old and set(s["without"]) < set(old[k]["without"]))
             elif k in r.off: self._join(i, k, b["had"].pop(k, 0))
             elif k not in b["later"]: b["later"].append(k)
         for k in [k for k in b["later"] if k in {a["platform"] for a in self.list if a["id"] in fresh}]:
@@ -179,7 +179,7 @@ class AdButton:
             from services.ad_platforms import LynkOmniPlaces
             self.x.world.setdefault("lynkomni", LynkOmniPlaces(self.x.p.ad_sales))
         r.add(k, n)
-        if k in c["refs"]: c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"
+        if k in c["refs"]: self.x.steady.due(i, k)
         self.x._log("adbutton.joined", campaign=i, platform=k, cents=n); return True
 
     def _top(self, i):

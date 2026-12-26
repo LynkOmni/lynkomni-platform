@@ -317,6 +317,10 @@ class AdAutomations:
             rows = [{"campaign": i, "spent": sum(r["spent"] for r in c["reach"].p.values()), "orders": x.truth_of(i)["orders"], "why": list(c["why"])} for i, c in self.running(shop)]
             return {"campaigns": rows, "why": "the summary you asked for each morning"} if rows else None
 
+        def together(f, shop, pl, now):
+            did = x.steady.run([i for i, c in x.camps.items() if x._row(c["org"])["shop"] == shop])
+            return {"campaigns": did, "why": "changes that make a platform learn again are sent together, at most once a day; yours have waited long enough"} if did else None
+
         def report(f, shop, pl, now):
             out = [{"client": k, "campaigns": sum(c["org"] == k for c in x.camps.values())} for o in self.orgs(shop) for k in x._row(o)["clients"] if any(c["org"] == k for c in x.camps.values())]
             return {"drafts": out, "why": "each client's month as a report, ready to look at; nothing is sent before your yes"} if out else None
@@ -325,7 +329,7 @@ class AdAutomations:
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
                 "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-next-countries": waves, "ads-areas-changed": areas, "ads-shared-costs": shared, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
-                "ads-morning-summary": morning, "ads-client-report": report}
+                "ads-morning-summary": morning, "ads-client-report": report, "ads-changes-together": together}
 
 
 def register(flow, platform):

@@ -6666,6 +6666,23 @@
    "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
+   "id": "ads-changes-together",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Send the changes a business made to a running ad together, at most once a day, so the platform does not start learning again each time; the person can send them at once",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
    "id": "ads-orders-matched",
    "area": "Ads",
    "build_section": 12,

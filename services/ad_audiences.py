@@ -3,7 +3,7 @@
 does nothing before the yes; a platform that cannot keep to the new one stops there, so nothing widens in silence."""
 import copy
 
-from core import ad_campaign as K, ad_where as W
+from core import ad_campaign as K, ad_choices as CH, ad_where as W
 
 
 class AdAudiences:
@@ -38,7 +38,7 @@ class AdAudiences:
         """The running ads a change would touch, before anything happens: [{campaign, name, stops: {platform: [[choice, why]]}}]."""
         org = self._mine(who, i)["org"]; out = []
         for c in self.used(i):
-            v = self.x.camps[c]; stops = {K.platform_of(k): m for k, o in v["of"].items() if o.get("aud") == i and v["reach"]._live(k) and (m := self.x.lists.turned(org, K.platform_of(k), new, v.get("goal", ""))[2])}
+            v = self.x.camps[c]; stops = {K.platform_of(k): m for k, o in v["of"].items() if o.get("aud") == i and v["reach"]._live(k) and (m := self.x.lists.turned(org, K.platform_of(k), {**new, **CH.money(v)}, v.get("goal", ""))[2])}
             out.append({"campaign": c, "name": v["name"], "stops": stops})
         return out
 
@@ -48,7 +48,7 @@ class AdAudiences:
         if self.x.control._may(who, "budget") != "yes": raise PermissionError("role")
         now = self.touches(who, i, new)
         if sorted(yes) != sorted(t["campaign"] for t in now): return now
-        a["who"] = copy.deepcopy(new)
+        wait = not CH.leaves(a["who"], new); a["who"] = copy.deepcopy(new)
         for t in now:
             c = self.x.camps[t["campaign"]]; r = c["reach"]
             for k, o in c["of"].items():
@@ -56,7 +56,7 @@ class AdAudiences:
                 if K.platform_of(k) in t["stops"]:
                     r.drop(k); continue
                 c["of"][k] = {**o, "who": copy.deepcopy(new)}
-                if k in c["refs"]: c["n"] += 1; c["due"][k] = f"{t['campaign']}:{c['n']}"
+                if k in c["refs"]: self.x.steady.due(t["campaign"], k, wait)
             if c.get("button"): c["button"]["seen"] = copy.deepcopy(new)
             if not any(r._live(k) for k in r.p): self.x.rest(t["campaign"], "no_area")
             for _ in range(2): self.x.turn(t["campaign"])                                # what one platform lets go is asked for at the others right after

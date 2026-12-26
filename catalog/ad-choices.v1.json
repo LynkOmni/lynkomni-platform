@@ -26,9 +26,47 @@
   {"id": "devices", "kind": "who", "field": "devices", "person": true},
   {"id": "systems", "kind": "who", "field": "systems", "person": true},
   {"id": "channels", "kind": "who", "field": "channels", "person": true},
-  {"id": "topics", "kind": "who", "field": "topics", "person": true}
- ],
+  {"id": "topics", "kind": "who", "field": "topics", "person": true},
+  {"id": "goal_watch", "kind": "goal", "field": "goal_watch"},
+  {"id": "goal_follow", "kind": "goal", "field": "goal_follow"},
+  {"id": "goal_profile", "kind": "goal", "field": "goal_profile"},
+  {"id": "goal_calls", "kind": "goal", "field": "goal_calls"},
+  {"id": "goal_event", "kind": "goal", "field": "goal_event"},
+  {"id": "goal_app_back", "kind": "goal", "field": "goal_app_back"},
+  {"id": "bid_each", "kind": "money", "field": "bid_each"},
+  {"id": "bid_top", "kind": "money", "field": "bid_top"},
+  {"id": "bid_back", "kind": "money", "field": "bid_back"},
+  {"id": "often", "kind": "money", "field": "often"}],
  "sources": {
+  "meta_bid": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/bid-strategy",
+  "meta_goals": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview",
+  "meta_sets": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/adsets",
+  "meta_often": "https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-frequency-control-specs",
+  "meta_learn": "https://smartlyiosupport.zendesk.com/hc/en-us/articles/360003603833-Meta-learning-phase-and-Smartly-optimization-features",
+  "google_bid": "https://support.google.com/google-ads/answer/17061251",
+  "google_smart": "https://support.google.com/google-ads/answer/7065882",
+  "google_basics": "https://support.google.com/google-ads/faq/10286469",
+  "google_calls": "https://support.google.com/google-ads/answer/6095882",
+  "google_often": "https://support.google.com/google-ads/answer/6034106",
+  "google_learn": "https://support.google.com/google-ads/answer/14693848",
+  "google_wait": "https://support.google.com/google-ads/answer/12563349",
+  "tiktok_bid": "https://ads.tiktok.com/help/article/bidding-strategies",
+  "tiktok_bid_page": "https://ads.tiktok.com/help/article/bidding-interface",
+  "tiktok_often": "https://ads.tiktok.com/help/article/about-frequency-control-features",
+  "tiktok_learn": "https://ads.tiktok.com/resources/help/article/bidding-budget-solutions-drive-tiktok-auction-ad-performance",
+  "snapchat_bid": "https://developers.snap.com/marketing-api/Ads-API/ad-squads",
+  "snapchat_goals": "https://developers.snap.com/marketing-api/Ads-API/campaigns",
+  "x_goals": "https://docs.x.com/x-ads-api/campaign-management",
+  "x_kinds": "https://help.x.com/business-and-advertising/campaigns-101",
+  "x_bid": "https://business.x.com/en/help/troubleshooting/bidding-and-auctions-faqs",
+  "x_reach": "https://business.x.com/en/help/campaign-setup/create-a-reach-campaign.html",
+  "linkedin_bid": "https://www.linkedin.com/help/lms/answer/a421112",
+  "linkedin_watch": "https://www.linkedin.com/help/lms/answer/104427",
+  "linkedin_kinds": "https://www.linkedin.com/help/lms/answer/104426",
+  "microsoft_bid": "https://learn.microsoft.com/en-us/advertising/guides/budget-bid-strategies",
+  "microsoft_top": "https://learn.microsoft.com/en-gb/advertising/campaign-management-service/targetcpabiddingscheme",
+  "pinterest_goals": "https://developers.pinterest.com/docs/api-features/managing-campaigns/",
+  "pinterest_bid": "https://cdn.cdata.com/help/UPN/py/pg_table-adgroups.htm",
   "meta_basic": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/basic-targeting.md",
   "meta_more": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/advanced-targeting",
   "meta_spec": "https://developers.facebook.com/docs/marketing-api/reference/targeting/",
@@ -61,6 +99,8 @@
   "own": "catalog/ads.v1.json"
  },
  "people": {"rule": "What a business may choose about people, only outside LynkOmni. The subjects are LynkOmni's own plain names; each platform's connection says which of its own fit, and one it does not know is left out and said. Nothing about health, belief, politics, origin, love life, money trouble, betting or children is ever a subject. An age is 18 or more. most is how many of one kind.", "age": [18, 65], "genders": ["women", "men"], "interests": ["food", "fashion", "beauty", "home", "electronics", "games", "sport", "music", "films", "travel", "cars", "books", "pets", "business"], "habits": ["shops_online", "travels", "moved", "wedding", "new_job"], "jobs": ["management", "sales", "marketing", "finance", "it", "engineering", "construction", "manufacturing", "transport", "farming", "legal"], "knows": ["video", "follows", "form", "website", "wrote"], "days": [1, 180], "words": 200, "letters": 80, "channels": 50, "topics": 50, "devices": ["phone", "tablet", "computer", "tv"], "systems": ["android", "ios"]},
+ "money": {"rule": "How to bid, in plain words. most: the most results for the money, the start for everybody. each: a cost for one result the platform aims at; on average, never promised. top: the highest bid, never passed. back: what every dollar should bring back, in per cent (400 is $4 for $1). often: how many times one person may see it in a day or a week; LynkOmni follows nobody and cannot count that. Working values.", "bids": ["most", "each", "top", "back"], "back": [10, 100000], "times": [1, 20], "days": [1, 7]},
+ "learning": {"rule": "A new ad is learning until the platform has enough results since the start or the last big change; until then a result costs more and goes up and down. results and days are what the platform itself names, where it does. A change of who sees it, of the bid or of how often starts it again, and so does a budget changed by more than budget_pct. LynkAds keeps such changes together and sends them at most once in gather_hours, unless the person says now or nothing has been learned yet. What stops, leaves a place or makes an ad cheaper to run never waits. Working values.", "budget_pct": 20, "gather_hours": 24, "platforms": {"meta": {"results": 50, "days": 7, "source": "meta_learn", "day": "2026-12-26", "other": true}, "google": {"results": 50, "days": 14, "source": "google_learn", "day": "2026-12-26"}, "tiktok": {"results": 50, "days": 7, "source": "tiktok_learn", "day": "2026-12-26", "unsure": true}, "linkedin": {"source": "linkedin_bid", "day": "2026-12-26"}}},
  "platforms": {
   "lynkomni": {
    "country": {"how": "exact", "source": "own", "day": "2026-12-26"},
@@ -83,7 +123,17 @@
    "left_out": {"how": "no", "source": "own", "day": "2026-12-26"},
    "devices": {"how": "no", "source": "own", "day": "2026-12-26"}, "systems": {"how": "no", "source": "own", "day": "2026-12-26"},
    "channels": {"how": "no", "source": "own", "day": "2026-12-26"},
-   "topics": {"how": "no", "source": "own", "day": "2026-12-26"}
+   "topics": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "goal_watch": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "goal_follow": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "goal_profile": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "goal_calls": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "goal_event": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "goal_app_back": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "bid_each": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "bid_top": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "bid_back": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "often": {"how": "no", "source": "own", "day": "2026-12-26"}
   },
   "meta": {
    "country": {"how": "exact", "source": "meta_basic", "day": "2026-12-26"},
@@ -100,7 +150,17 @@
    "knows": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
    "similar": {"how": "hint", "source": "meta_auto", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "meta_spec", "day": "2026-12-26", "kinds": [["phone", "tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "meta_spec", "day": "2026-12-26", "kinds": [["phone", "tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
+   "goal_watch": {"how": "exact", "source": "meta_bid", "day": "2026-12-26"},
+   "goal_follow": {"how": "exact", "source": "meta_bid", "day": "2026-12-26"},
+   "goal_profile": {"how": "exact", "source": "meta_sets", "day": "2026-12-26", "unsure": true},
+   "goal_calls": {"how": "exact", "source": "meta_goals", "day": "2026-12-26"},
+   "goal_event": {"how": "exact", "source": "meta_bid", "day": "2026-12-26"},
+   "goal_app_back": {"how": "exact", "source": "meta_sets", "day": "2026-12-26", "unsure": true},
+   "bid_each": {"how": "hint", "source": "meta_bid", "day": "2026-12-26"},
+   "bid_top": {"how": "exact", "source": "meta_bid", "day": "2026-12-26"},
+   "bid_back": {"how": "hint", "source": "meta_bid", "day": "2026-12-26", "goals_no": ["seen", "visits", "messages", "contacts", "place", "watch", "follow", "profile", "calls", "event"]},
+   "often": {"how": "exact", "source": "meta_often", "day": "2026-12-26", "goals_no": ["visits", "messages", "contacts", "sales", "bookings", "place", "apps", "watch", "follow", "profile", "calls", "event", "app_back"], "unsure": true}
   },
   "google": {
    "country": {"how": "exact", "source": "google", "day": "2026-12-26"},
@@ -122,7 +182,13 @@
    "left_out": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "devices": {"how": "exact", "source": "google", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"], ["tv"]]}, "systems": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "channels": {"how": "exact", "source": "google_video", "day": "2026-12-26", "goals_no": ["sales", "contacts", "bookings"]},
-   "topics": {"how": "exact", "source": "google_video", "day": "2026-12-26", "goals_no": ["sales", "contacts", "bookings"]}
+   "topics": {"how": "exact", "source": "google_video", "day": "2026-12-26", "goals_no": ["sales", "contacts", "bookings"]},
+   "goal_watch": {"how": "exact", "source": "google_bid", "day": "2026-12-26"},
+   "goal_calls": {"how": "exact", "source": "google_calls", "day": "2026-12-26"},
+   "bid_each": {"how": "hint", "source": "google_smart", "day": "2026-12-26"},
+   "bid_top": {"how": "exact", "source": "google_basics", "day": "2026-12-26", "goals_no": ["seen", "messages", "contacts", "sales", "bookings", "apps", "watch", "calls"]},
+   "bid_back": {"how": "hint", "source": "google_smart", "day": "2026-12-26", "goals_no": ["seen", "visits", "messages", "contacts", "place", "watch", "follow", "profile", "calls", "event"]},
+   "often": {"how": "exact", "source": "google_often", "day": "2026-12-26", "goals_no": ["visits", "messages", "contacts", "sales", "bookings", "place", "apps", "calls"]}
   },
   "tiktok": {
    "country": {"how": "exact", "source": "tiktok_place", "day": "2026-12-26"},
@@ -138,7 +204,13 @@
    "similar": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"},
    "devices": {"how": "exact", "source": "tiktok", "day": "2026-12-26", "kinds": [["phone", "tablet"]]}, "systems": {"how": "exact", "source": "tiktok", "day": "2026-12-26"},
-   "topics": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"}
+   "topics": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"},
+   "goal_watch": {"how": "exact", "source": "tiktok_bid", "day": "2026-12-26"},
+   "goal_follow": {"how": "exact", "source": "tiktok_bid_page", "day": "2026-12-26"},
+   "goal_profile": {"how": "exact", "source": "tiktok_bid_page", "day": "2026-12-26", "unsure": true},
+   "bid_each": {"how": "hint", "source": "tiktok_bid", "day": "2026-12-26"},
+   "bid_top": {"how": "no", "source": "tiktok_bid", "day": "2026-12-26"},
+   "often": {"how": "exact", "source": "tiktok_often", "day": "2026-12-26", "goals_no": ["visits", "messages", "contacts", "sales", "bookings", "place", "apps", "watch", "follow", "profile", "calls", "event", "app_back"]}
   },
   "snapchat": {
    "country": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
@@ -153,7 +225,13 @@
    "interests": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
    "left_out": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "snapchat", "day": "2026-12-26", "kinds": [["phone", "tablet"]]}, "systems": {"how": "exact", "source": "snapchat", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "snapchat", "day": "2026-12-26", "kinds": [["phone", "tablet"]]}, "systems": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
+   "goal_watch": {"how": "exact", "source": "snapchat_goals", "day": "2026-12-26"},
+   "goal_calls": {"how": "exact", "source": "snapchat_bid", "day": "2026-12-26"},
+   "bid_each": {"how": "hint", "source": "snapchat_bid", "day": "2026-12-26"},
+   "bid_top": {"how": "exact", "source": "snapchat_bid", "day": "2026-12-26"},
+   "bid_back": {"how": "hint", "source": "snapchat_bid", "day": "2026-12-26", "goals_no": ["seen", "visits", "messages", "contacts", "place", "watch", "follow", "profile", "calls", "event"]},
+   "often": {"how": "exact", "source": "snapchat_bid", "day": "2026-12-26"}
   },
   "x": {
    "country": {"how": "exact", "source": "x_place", "day": "2026-12-26"},
@@ -171,7 +249,14 @@
    "similar": {"how": "exact", "source": "x_like", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "x", "day": "2026-12-26"},
    "devices": {"how": "exact", "source": "x", "day": "2026-12-26", "kinds": [["phone", "tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "x", "day": "2026-12-26"},
-   "topics": {"how": "exact", "source": "x_talk", "day": "2026-12-26"}
+   "topics": {"how": "exact", "source": "x_talk", "day": "2026-12-26"},
+   "goal_watch": {"how": "exact", "source": "x_goals", "day": "2026-12-26"},
+   "goal_follow": {"how": "exact", "source": "x_goals", "day": "2026-12-26"},
+   "goal_profile": {"how": "hint", "source": "x_kinds", "day": "2026-12-26"},
+   "goal_app_back": {"how": "exact", "source": "x_goals", "day": "2026-12-26"},
+   "bid_each": {"how": "hint", "source": "x_bid", "day": "2026-12-26", "goals_no": ["messages", "contacts", "sales", "bookings", "place", "watch", "follow", "profile"]},
+   "bid_top": {"how": "exact", "source": "x_bid", "day": "2026-12-26"},
+   "often": {"how": "exact", "source": "x_reach", "day": "2026-12-26", "goals_no": ["visits", "messages", "contacts", "sales", "bookings", "place", "apps", "watch", "follow", "profile", "calls", "event", "app_back"]}
   },
   "linkedin": {
    "country": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
@@ -181,7 +266,11 @@
    "gender": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
    "interests": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
    "jobs": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
-   "lists": {"how": "exact", "source": "linkedin_lists", "day": "2026-12-26", "asks": true}
+   "lists": {"how": "exact", "source": "linkedin_lists", "day": "2026-12-26", "asks": true},
+   "goal_watch": {"how": "exact", "source": "linkedin_watch", "day": "2026-12-26"},
+   "goal_follow": {"how": "exact", "source": "linkedin_kinds", "day": "2026-12-26"},
+   "bid_each": {"how": "hint", "source": "linkedin_bid", "day": "2026-12-26"},
+   "bid_top": {"how": "exact", "source": "linkedin_bid", "day": "2026-12-26"}
   },
   "microsoft": {
    "country": {"how": "exact", "source": "microsoft_place", "day": "2026-12-26"},
@@ -197,7 +286,10 @@
    "ready": {"how": "exact", "source": "microsoft_kinds", "day": "2026-12-26"},
    "knows": {"how": "exact", "source": "microsoft_kinds", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "microsoft_kinds", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "microsoft", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "microsoft", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "microsoft", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "microsoft", "day": "2026-12-26"},
+   "bid_each": {"how": "hint", "source": "microsoft_bid", "day": "2026-12-26"},
+   "bid_top": {"how": "exact", "source": "microsoft_top", "day": "2026-12-26"},
+   "bid_back": {"how": "hint", "source": "microsoft_bid", "day": "2026-12-26", "goals_no": ["seen", "visits", "messages", "contacts", "place", "watch", "follow", "profile", "calls", "event"]}
   },
   "pinterest": {
    "country": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
@@ -212,7 +304,9 @@
    "similar": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
    "left_out": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26"},
+   "goal_watch": {"how": "exact", "source": "pinterest_goals", "day": "2026-12-26", "unsure": true},
+   "bid_top": {"how": "exact", "source": "pinterest_bid", "day": "2026-12-26", "other": true}
   },
   "reddit": {
    "country": {"how": "exact", "source": "reddit", "day": "2026-12-26", "other": true},

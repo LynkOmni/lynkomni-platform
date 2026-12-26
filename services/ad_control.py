@@ -177,17 +177,19 @@ class AdControl:
         return "", r
 
     def _goal(self, i): return self.x.camps[i]["whole"]
-    def _budget(self, who, i, total, second=None):
+    def _budget(self, who, i, total, second=None, now=False):
         c, was = self.x.camps[i], self._goal(i); o = self.x._row(c["org"])
         if c["over"]: return "over"
+        if total == was: self.x.steady.raises.pop(i, None); return ""                      # the higher budget that waited is not wanted any more
         if o["limit"] is not None and total > was and sum(self.x._whole(k) for k in self.x.camps.values() if k["org"] == c["org"]) + total - was > o["limit"]: return "ceiling"
+        if not now and self.x.steady.raise_later(who, i, was, total, second): return ""
         r = self.x.rebudget(i, total)
         if r: return r
         self._keep(c["org"], who, "budget", i, was, total, **({"second": second} if second else {})); return ""
 
     def budget(self, who, i, total):
         c = self._here(who, i); self._may(who, "budget"); was = self._goal(i)
-        if total < CAMP["least"] or total == was: return "least" if total < CAMP["least"] else "same"
+        if total < CAMP["least"] or (total == was and i not in self.x.steady.raises): return "least" if total < CAMP["least"] else "same"
         if C.needs(self.role(who), total - was, self.lines.get(c["org"])) or (total > was and self._steps(c["org"], total)): return self._ask(c["org"], who, "budget", i, was, total)
         return self._budget(who, i, total)
 

@@ -4,7 +4,7 @@ import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "ad-choices.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
-CHOICES = {c["id"]: c for c in R["choices"]}
+CHOICES = {c["id"]: c for c in R["choices"]}; M, LEARN = R["money"], R["learning"]
 
 
 def entry(platform, choice):
@@ -106,6 +106,48 @@ def misses(platform, who, goal=""):
     return turn(platform, who, goal)[2]
 
 
+def money(c):
+    """The goal, the bid and how often one person sees it, as fields of the register: what a campaign asks of every platform beside who sees it."""
+    b = c.get("bid") or {}; g = f"goal_{c.get('goal', '')}"
+    return {**({g: True} if g in CHOICES else {}), **({f"bid_{b['how']}": b["n"]} if b and b["how"] != "most" else {}), **({"often": c["often"]} if c.get("often") else {})}
+
+
+def money_wrong(c, total):
+    """What is wrong with the bid and with how often: "bid" and "often", each once. n: cents for one result, or per cent for back."""
+    b, o, out = c.get("bid"), c.get("often"), []
+    if b and (b.get("how") not in M["bids"] or (b["how"] != "most" and (type(b.get("n")) is not int or not ((M["back"][0] <= b["n"] <= M["back"][1]) if b["how"] == "back" else 1 <= b["n"] <= total)))): out.append("bid")
+    if o and (type(o.get("times")) is not int or not M["times"][0] <= o["times"] <= M["times"][1] or o.get("days") not in M["days"]): out.append("often")
+    return out
+
+
+def learning(platform, results, days):
+    """Where an ad stands in its learning since its start or last big change: ["learning", results still missing or None], ["few", missing] when the
+    platform's days are over without enough, ["done", 0], or ["", 0] where the platform says nothing about it."""
+    e = LEARN["platforms"].get(platform)
+    if not e: return ["", 0]
+    if "results" not in e: return ["learning", None] if days < 7 else ["", 0]
+    left = max(0, e["results"] - results)
+    return ["done", 0] if not left else ["learning" if days < e["days"] else "few", left]
+
+
+def send_at(results, last, now):
+    """When a change that starts the learning again goes out: now, or together with the others at the end of the day since the last one. last, now: seconds."""
+    return now if not results or now - last >= LEARN["gather_hours"] * 3600 else last + LEARN["gather_hours"] * 3600
+
+
+def leaves(old, new):
+    """Whether the new audience leaves a place the old one had: such a change goes at once."""
+    out = lambda w: {(r.get("kind"), r.get("cc"), r.get("name") or r.get("place"), r.get("km")) for r in w.get("places_out") or []}  # noqa: E731
+    return bool(set(old.get("countries") or []) - set(new.get("countries") or []) or out(new) - out(old) or set(new.get("lists") or []) - set(old.get("lists") or []))
+
+
+def cheaper(old, new):
+    """Whether the new bid, or the new number of times, can only make the ad spend less for each result or show less often."""
+    a, b = old.get("bid") or {"how": "most"}, new.get("bid") or {"how": "most"}; x, y = old.get("often"), new.get("often")
+    bid = a == b or (a["how"] == b["how"] != "most" and (b["n"] > a["n"] if b["how"] == "back" else b["n"] < a["n"])) or (a["how"] == "most" and b["how"] != "most")
+    return bid and (x == y or (bool(y) and (not x or (x["days"] == y["days"] and y["times"] < x["times"]))))
+
+
 def people_wrong(who):
     """What is wrong with the choices about people: the choice's name, each once. Nobody under 18, and only the subjects of the register."""
     P = R["people"]; out = []; some = lambda f, known, most=99: f not in who or (isinstance(who[f], list) and 0 < len(who[f]) <= most and len(set(who[f])) == len(who[f]) and (known is None or not set(who[f]) - set(known)))  # noqa: E731
@@ -158,5 +200,6 @@ def problems():
             if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure", "in_only", "bands", "top", "kinds"}: out.append([p, c, "field"])
             if p == "lynkomni" and CHOICES[c].get("person") and e["how"] != "no": out.append([p, c, "person"])
         out += [[p, c, "base"] for c in R["base"] if x.get(c, {}).get("how") != "exact"]
+    out += [[p, "learning", "source"] for p, e in LEARN["platforms"].items() if e.get("source") not in R["sources"] or p not in R["platforms"]]
     if set(R["platforms"]["lynkomni"]) != set(CHOICES): out.append(["lynkomni", "", "all"])
     return out

@@ -40,6 +40,39 @@ export function adAges(platform: string, age: readonly [number, number | null]):
   if (e?.bands) { const x = e.bands.filter(([f, t]) => f >= a && (t ?? 999) <= (b ?? 999)); return x.length ? [x[0]![0], x[x.length - 1]![1]] : null; }
   const top = e?.top ?? 65; if (b !== null && b >= top) b = top - 1; return a <= top && (b === null || b >= a) ? [a, b] : null;
 }
+export interface AdBid { how: "most" | "each" | "top" | "back"; n?: number }
+export interface AdOften { times: number; days: number }
+export interface AdAsk { goal?: string; bid?: AdBid | null; often?: AdOften | null }
+const ACM = (AD_CHOICES as unknown as { money: { bids: readonly string[]; back: readonly [number, number]; times: readonly [number, number]; days: readonly number[] } }).money;
+const ACL = (AD_CHOICES as unknown as { learning: { budget_pct: number; gather_hours: number; platforms: Readonly<Record<string, { results?: number; days?: number }>> } }).learning;
+export const AD_MONEY = ACM, AD_LEARN = ACL;
+/** The goal, the bid and how often one person sees it, as fields of the register (core/ad_choices.py money). */
+export function adMoneyAsk(c: AdAsk): Record<string, unknown> {
+  const g = `goal_${c.goal ?? ""}`, b = c.bid; return { ...(ACH.choices.some((x) => x.id === g) ? { [g]: true } : {}), ...(b && b.how !== "most" ? { [`bid_${b.how}`]: b.n } : {}), ...(c.often ? { often: c.often } : {}) };
+}
+export function adMoneyWrong(c: AdAsk, total: number): string[] {
+  const b = c.bid, o = c.often, out: string[] = [], n = b?.n;
+  if (b && (!ACM.bids.includes(b.how) || (b.how !== "most" && !(Number.isInteger(n) && (b.how === "back" ? n! >= ACM.back[0] && n! <= ACM.back[1] : n! >= 1 && n! <= total))))) out.push("bid");
+  if (o && !(Number.isInteger(o.times) && o.times >= ACM.times[0] && o.times <= ACM.times[1] && ACM.days.includes(o.days))) out.push("often"); return out;
+}
+/** Where an ad stands in its learning: [state, results still missing or null]; "" where the platform says nothing about it. */
+export function adLearning(platform: string, results: number, days: number): ["" | "learning" | "few" | "done", number | null] {
+  const e = Object.hasOwn(ACL.platforms, platform) ? ACL.platforms[platform]! : null; if (!e) return ["", 0]; if (e.results === undefined) return days < 7 ? ["learning", null] : ["", 0];
+  const left = Math.max(0, e.results - results); return left ? [days < e.days! ? "learning" : "few", left] : ["done", 0];
+}
+/** When a change that starts the learning again goes out (seconds): now, or with the others a day after the last one. */
+export const adSendAt = (results: number, last: number, now: number): number => (!results || now - last >= ACL.gather_hours * 3600 ? now : last + ACL.gather_hours * 3600);
+/** Whether the new audience leaves a place the old one had: such a change goes at once. */
+export function adLeaves(old: AdWho, now: AdWho): boolean {
+  const l = (w: AdWho, f: string): string[] => (w[f] as string[] | undefined) ?? [], out = (w: AdWho): string[] => ((w["places_out"] as { kind?: string; cc?: string; name?: string; place?: string; km?: number | null }[] | undefined) ?? []).map((r) => JSON.stringify([r.kind ?? null, r.cc ?? null, r.name || r.place || null, r.km ?? null])), had = out(old);
+  return l(old, "countries").some((c) => !l(now, "countries").includes(c)) || out(now).some((x) => !had.includes(x)) || l(now, "lists").some((x) => !l(old, "lists").includes(x));
+}
+/** Whether the new bid, or the new number of times, can only make the ad spend less for each result or show less often. */
+export function adCheaper(old: AdAsk, now: AdAsk): boolean {
+  const a = old.bid ?? { how: "most" as const }, b = now.bid ?? { how: "most" as const }, x = old.often, y = now.often;
+  const bid = (a.how === b.how && a.n === b.n) || (a.how === b.how && a.how !== "most" && (b.how === "back" ? b.n! > a.n! : b.n! < a.n!)) || (a.how === "most" && b.how !== "most");
+  return bid && ((!x && !y) || (Boolean(y) && (!x || (x.days === y!.days && y!.times <= x.times))));
+}
 interface AchRow { cc?: string; kind?: string; km?: number | null }
 function achWhere(platform: string, who: AdWho, goal: string, less: AdLess[]): Record<string, unknown> & { countries: string[] } {
   const lands = achLands(who), own: Record<string, unknown> = {}, had = new Set<string>(), got = new Set<string>(), shut = new Map<string, string>(), out = (who["places_out"] as (AchRow & { cc: string; kind: string })[] | undefined) ?? [], of = (r: AchRow | string): string => (typeof r === "object" ? r.cc : undefined) || (lands[0] ?? "");
