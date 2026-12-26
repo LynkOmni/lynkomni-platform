@@ -90,7 +90,7 @@ class SaverSum(unittest.TestCase):
                          [16000, 18000, 18000, 18000, 22500, 18500, 26000])
 
     def test_generated_files_are_current(self):
-        files = ["ts/src/saver.generated.ts", "contract/vectors/saver.v1.json", "contract/vectors/plan-clock.v1.json"]
+        files = ["ts/src/saver.generated.ts", "contract/vectors/saver.v1.json", "contract/vectors/plan-clock.v1.json", "ts/src/savertool.generated.ts"]
         old = [open(os.path.join(ROOT, f), encoding="utf-8").read() for f in files]
         subprocess.run([sys.executable, os.path.join(ROOT, "tools", "saver_vectors.py")], check=True, capture_output=True)
         self.assertEqual(old, [open(os.path.join(ROOT, f), encoding="utf-8").read() for f in files], "run python3 tools/saver_vectors.py")

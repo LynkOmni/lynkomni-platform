@@ -119,15 +119,24 @@ def clocks():
 def main():
     reg = {k: v for k, v in s.REGISTER.items() if k not in ("about", "if_costs_above_bps")}
     reg["cut"] = {k: v for k, v in reg["cut"].items() if k != "rule"}
+    reg["tool"] = {k: v for k, v in reg["tool"].items() if k != "rule"}
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(ROOT, "ts", "src", "saver.generated.ts"), "w", encoding="utf-8") as f:
         f.write("// Written by tools/saver_vectors.py from catalog/saver.v1.json and services/billing.py. Do not edit.\n"
                 'import type { SvIncludes, SvRule, SvSteps } from "./saver.js";\n'
                 'type OwnKind = "plans" | "ads_places" | "dev_apis" | "extra_units" | "jobs_featured";\n'
                 'type Rates = { free: number; plus: number; pro: number; max: number };\n'
-                "export const SAVER_REGISTER: { name: string; least_share_bps: number; largest_together_bps: number; own: Record<OwnKind, { kind: string; counts: string; steps: SvSteps; open: boolean; waits?: string }>; cut: { rates_bps: { goods: Rates; regular: Rates }; ceiling_usd_cents: number; free_days: number } } = " + j(reg) + ";\n"
+                "export const SAVER_REGISTER: { name: string; least_share_bps: number; largest_together_bps: number; own: Record<OwnKind, { kind: string; counts: string; steps: SvSteps; open: boolean; waits?: string }>; cut: { rates_bps: { goods: Rates; regular: Rates }; ceiling_usd_cents: number; free_days: number }; tool: { tiers: Record<keyof Rates, { rules: number | null; branches: boolean; trials: boolean; joint: boolean; api: boolean }>; may: readonly string[]; most_steps: number; warn_after_days: number; trial_days: number } } = " + j(reg) + ";\n"
                 "/** The other deals between LynkOmni's plans, from billing. */\nexport const SAVER_PLAN_DEALS: readonly SvRule[] = " + j(rules()) + ";\n"
                 "/** What a plan carries inside it, from billing. */\nexport const SAVER_INCLUDES: SvIncludes = " + j(includes()) + ";\n")
+    from core import saver_areas as areas
+    tools = {k: {x: v[x] for x in ("group", "when", "steps")} for k, v in areas.areas().items() if v["state"] == "tool"}
+    with open(os.path.join(ROOT, "ts", "src", "savertool.generated.ts"), "w", encoding="utf-8") as f:
+        f.write("// Written by tools/saver_vectors.py from catalog/saver-areas.v1.json. Do not edit.\n"
+                'import type { SvGroup, SvSteps } from "./saver.js";\n'
+                'export const SAVER_AREAS: Readonly<Record<string, { group: SvGroup; when: "sale" | "day" | "visit" | "month"; steps: SvSteps }>> = ' + j(tools) + ";\n"
+                "/** Goods that never take part, in any country. */\nexport const SAVER_NEVER_GOODS: readonly string[] = " + j(sorted(areas.NEVER_GOODS)) + ";\n"
+                "/** The lawyer's list: country to the areas checked there. A country that is not here stays off. */\nexport const SAVER_LAW: Readonly<Record<string, readonly string[]>> = " + j(areas.REGISTER["law_checked"]) + ";\n")
     with open(os.path.join(ROOT, "contract", "vectors", "saver.v1.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(cases(), ensure_ascii=False, separators=(",", ":")) + "\n")
     with open(os.path.join(ROOT, "contract", "vectors", "plan-clock.v1.json"), "w", encoding="utf-8") as f:
