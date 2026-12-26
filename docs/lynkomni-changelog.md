@@ -20,8 +20,7 @@ LynkQuery: how each page works, by keys alone and by listening, and its texts re
 LynkRian: a shop's own computers share hard questions and pass a signed model to its other devices; speaking instead of typing where a language passed its trial; a second look at harmful words.
 
 ## v0.472.0 (2026-12-26)
-Own devices, printing, screens and LynkSaver's sum (lane M1).
-- LynkSaver's calculator: one register and one exact sum in the cloud and on the device. The plans themselves come with the next pieces.
+Own devices, printing and fixed screens (lane M1).
 - LynkDriver for whole organisations: private papers wait for their owner, limits, costs, staged updates that go back by themselves; its 20 tasks. Makers' device profiles are checked and signed before a business gets one.
 - Own roles for large organisations, which only ever do less.
 - Fixed screens: what they show, when they rest, map walls, a notice board, Is it real? on a kiosk, sending a file from the phone to the counter.

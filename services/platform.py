@@ -5,7 +5,6 @@ from services.control import ControlCenter
 from services.catalog import ServiceCatalog
 from services.ads import Ads
 from services.vcard import VCard
-from services.plans import PlanDesk
 from services.billing import Billing
 from services.emulator_panel import EmulatorPanel
 from services.identity import StepUp
@@ -36,7 +35,6 @@ class Platform(_Base):
         s.ads = Ads(s.c, s.control)
         s.billing = Billing(s.c, s.control)
         s.ads.billing = s.billing
-        s.plans = PlanDesk(s.c, s.billing, lambda account, person: s.shared.role(account, person))   # what an entity holds, day by day (SAVER)
         s.identity = StepUp()
         s.services.identity = s.identity
         from services.ad_sales import AdSales

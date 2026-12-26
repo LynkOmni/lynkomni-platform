@@ -44,8 +44,8 @@ class Bill(unittest.TestCase):
         self.b.set_plan("a", "lynkpos", "plus"); self.b.set_storefront_plan("a", "pro")
         lines = self.b.bill("a")["lines"]
         self.assertEqual([(l["family"], l["side"]) for l in lines], [("lynkpos", "internal"), ("storefront", "external")])
-        self.assertEqual([l["normal_minor"] for l in lines], [self.rwf(15), self.rwf(29)])   # each at its own price
-        self.assertEqual(sum(l["amount_minor"] for l in lines), round((self.rwf(15) + self.rwf(29)) * .9))   # two paid plans: LynkSaver, 10% off
+        self.assertEqual(lines[1]["amount_minor"], self.rwf(29))
+        self.assertEqual(lines[0]["amount_minor"], self.rwf(15))               # the workspace price never changes
 
     def test_free_and_enterprise_add_no_line_and_suite_never_covers_storefront(self):
         self.b.set_plan("a", "lynksuite", "max")

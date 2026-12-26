@@ -10,7 +10,7 @@ from core.money import to_minor
 # Every standard price in FAMILIES is in US dollars (the price list's own currency, never a guess about the customer).
 PRICE_CURRENCY = "USD"
 from core.regions import country
-from core import names, saver
+from core import names
 from services.control import COMPANY
 
 MT = ("free", "plus", "pro", "max")
@@ -883,22 +883,7 @@ class Billing:
             pr = s.c.profile(account)
             usd = STOREFRONT_PRICES[STOREFRONT_TIERS.index(sf)] * country(pr["country"]).get("price_index", 1.0)
             lines.append({"family": "storefront", "tier": sf, "side": "external", "amount_minor": s.c.fx.convert(to_minor(usd, PRICE_CURRENCY), PRICE_CURRENCY, s.bill_currency(account))})
-        # LynkSaver (SAVER): the whole set is priced by the one sum of core/saver.py; each line keeps its own part of the saving, so
-        # refunds and books are exact. A plan by agreement is not counted. While a bundle is still held, the bundle is the only discount.
-        r = saver.plans([], saver.REGISTER["own"]["plans"]["steps"])
-        if not any(held.get(b, "free") != "free" for b in BUNDLES):
-            things = []
-            for l in lines:
-                own = {l["tier"]: l["amount_minor"]}
-                if l["family"] in FAMILIES:
-                    own = {t: s._money(account, l["family"], usd) for t, usd in zip(FAMILIES[l["family"]][2], FAMILIES[l["family"]][3])}
-                things.append({"id": l["family"], "tier": l["tier"], "tiers": own})
-            deal = [i for i, l in enumerate(lines) if l["tier"] != "enterprise"]
-            r = saver.plans([things[i] for i in deal], saver.REGISTER["own"]["plans"]["steps"], rules=PLAN_DEALS, includes=INCLUDES)
-            for k, i in enumerate(deal):
-                lines[i].update(amount_minor=r["lines"][k], normal_minor=r["prices"][k], saved_minor=r["prices"][k] - r["lines"][k])
-        return {"currency": s.bill_currency(account), "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines),
-                "saver": {"count": r["count"], "normal_minor": r["normal"], "saved_minor": r["saved"], "percent": saver.shown_percent(r), "next": r["next"]}}
+        return {"currency": s.bill_currency(account), "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines)}
     def invoice(s, account, period):
         """One invoice per account per period. Revenue is recorded once per paid line, by family."""
         if any(e["payload"]["period"] == period for e in s.c.store.of(account, "billing.invoiced")):

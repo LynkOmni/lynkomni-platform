@@ -86,27 +86,6 @@ export function svPrice(items: readonly SvItem[], steps: SvSteps, least: number 
   return { count: n, normal, without_saver: before, pay: done, lines, saved: normal - done, saved_bps: normal ? Math.floor(((normal - done) * SV_U) / normal) : 0, by_saver: before - done, beyond_dearest: topAt < 0 ? 0 : sum - lines[topAt]!, next: nx ? { more: nx[0] - n, up_to_bps: nx[1] } : null };
 }
 
-export interface SvPlan { id: string; tier: string; tiers: Readonly<Record<string, number>>; deal?: number }
-export type SvIncludes = readonly { plan: string; tier: string; gives: Readonly<Record<string, string>> }[];
-/** What a set of plans costs when one plan carries another inside it: a plan fully inside costs nothing and is not counted, one held
- *  above that tier pays only what is above it, and the set never costs more than its own prices. */
-export function svPlans(asked: readonly SvPlan[], steps: SvSteps, least: number = SAVER_REGISTER.least_share_bps, rules: readonly SvRule[] = [], includes: SvIncludes = [], coin = 1): SvPrice & { prices: number[] } {
-  const held = asked.slice().sort((a, b) => svText(a.id, b.id)), own = (x: SvPlan): number => x.tiers[x.tier] ?? 0, inside: Record<string, number> = {}, carried: string[] = [];
-  for (const x of held) for (const [q, t] of Object.entries(includes.find((i) => i.plan === x.id && i.tier === x.tier)?.gives ?? {})) {
-    const y = held.find((h) => h.id === q); if (!y) continue;
-    const part = Math.min(own(y), y.tiers[t] ?? 0); inside[q] = Math.max(inside[q] ?? 0, part); if (part < own(y) && !carried.includes(x.id)) carried.push(x.id);
-  }
-  const items = held.map((x) => ({ id: x.id, price: own(x) - (inside[x.id] ?? 0), deal: x.deal ?? 0 })), r = svPrice(items, steps, least, rules, coin);
-  for (const p of carried.sort(svText)) {
-    const me = held.find((x) => x.id === p)!, rest = svPlans(held.filter((x) => x.id !== p), steps, least, rules, includes, coin).pay;
-    const want = Math.min(r.normal, rest + Math.floor((own(me) * least) / (SV_U * coin)) * coin);
-    const order = items.map((_, i) => i).sort((a, b) => Number(items[a]!.id !== p) - Number(items[b]!.id !== p) || a - b);
-    for (const i of order) { const up = Math.min(Math.max(0, want - r.pay), items[i]!.price - r.lines[i]!); r.lines[i]! += up; r.pay += up; }
-  }
-  const at = (id: string): number => items.findIndex((x) => x.id === id), saved = r.normal - r.pay;
-  return { ...r, saved, saved_bps: r.normal ? Math.floor((saved * SV_U) / r.normal) : 0, by_saver: Math.max(0, r.without_saver - r.pay), without_saver: Math.max(r.without_saver, r.pay), lines: asked.map((x) => r.lines[at(x.id)]!), prices: asked.map((x) => items[at(x.id)]!.price) };
-}
-
 /** Extra units of one kind: each unit from a line on gets that line's discount, the units below keep theirs. */
 export function svUnits(n: number, each: number, steps: SvSteps, coin = 1): { count: number; normal: number; pay: number; saved: number } {
   if (!Number.isInteger(n) || !Number.isInteger(each) || n < 0 || each < 0 || n * each > SV_MOST) throw new Error("too large to work out exactly");

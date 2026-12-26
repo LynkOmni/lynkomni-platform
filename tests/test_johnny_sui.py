@@ -17,9 +17,9 @@ NINE = ("lynkpos", "lynkacc", "lynkinv", "lynkcrm", "lynkstock", "lynkrewards", 
 class Company(Base):
     def test_sui_12_the_bill_of_nine_products_and_of_the_suite(self):
         """Plus: 15 + 6 + 7 + 6 + 3 + 3 + 12 + 4 + 4 = 60. Pro: 35 + 19 + 19 + 19 + 9 + 9 + 29 + 12 + 11 = 162, less 3 because LynkPOS Pro brings LynkRewards Plus = 159.
-        Max: 89 + 49 + 48 + 49 + 22 + 22 + 79 + 32 + 27 = 417, less 9 because LynkPOS Max brings LynkRewards Pro = 408. With LynkSaver, 25% off nine plans: 45, 119.25 and 306. LynkSuite: 32, 81, 205."""
+        Max: 89 + 49 + 48 + 49 + 22 + 22 + 79 + 32 + 27 = 417, less 9 because LynkPOS Max brings LynkRewards Pro = 408. LynkSuite: 32, 81, 205."""
         self.p.register("us", "US"); plan = lambda f, t: self.p.billing.set_plan("us", f, t); bill = lambda: self.p.billing.bill("us")["total_minor"]; self.assertEqual(sorted(NINE), sorted(B.SUITE_MEMBERS))
-        for tier, alone, suite in (("plus", 4500, 3200), ("pro", 11925, 8100), ("max", 30600, 20500)):
+        for tier, alone, suite in (("plus", 6000, 3200), ("pro", 15900, 8100), ("max", 40800, 20500)):
             plan("lynksuite", "free"); [plan(f, tier) for f in NINE]; self.assertEqual(bill(), alone); plan("lynksuite", tier); self.assertEqual(bill(), suite); self.assertEqual({self.p.billing.tier("us", f) for f in NINE}, {tier})
         plan("lynkfiles", "plus"); self.assertEqual(bill(), 20900); plan("lynksuite", "pro"); self.assertEqual(bill(), 8100 + 400 + 5400 + 3000 + 2900 + 3000 + 1300 + 1300 + 5000 + 2000 + 1600)          # each product kept at Max costs only what Max adds to Pro
 

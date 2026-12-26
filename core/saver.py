@@ -154,38 +154,6 @@ def price(items, steps, least=LEAST, rules=(), coin=1):
             "next": next(({"more": at - len(E), "up_to_bps": bps} for at, bps in steps if at > len(E)), None)}
 
 
-def plans(held, steps, least=LEAST, rules=(), includes=None, coin=1):
-    """What a set of plans costs when one plan carries another inside it. Each: id, tier, tiers ({tier: price}), and deal where it has
-    one. A plan fully inside another costs nothing and is not counted; one held above that tier pays only what is above it. A plan that
-    carries another still costs at least its least share when it is added, and the set never costs more than its own prices."""
-    asked, held = [x["id"] for x in held], sorted(held, key=lambda x: x["id"])   # one order for every screen, so each line is the same everywhere
-    includes, carried, inside = includes or {}, set(), {}
-    by = {x["id"]: x for x in held}
-    for x in held:
-        for q, t in includes.get((x["id"], x["tier"]), {}).items():
-            if q in by:
-                part = min(by[q]["tiers"][by[q]["tier"]], by[q]["tiers"].get(t, 0))
-                inside[q] = max(inside.get(q, 0), part)
-                if part < by[q]["tiers"][by[q]["tier"]]:
-                    carried.add(x["id"])
-    items = [{"id": x["id"], "price": x["tiers"][x["tier"]] - inside.get(x["id"], 0), "deal": x.get("deal", 0)} for x in held]
-    r = price(items, steps, least, rules, coin)
-    for p in sorted(carried):
-        rest = plans([x for x in held if x["id"] != p], steps, least, rules, includes, coin)["pay"]
-        want = min(r["normal"], rest + by[p]["tiers"][by[p]["tier"]] * least // (U * coin) * coin)
-        for i in sorted(range(len(items)), key=lambda i: (held[i]["id"] != p, i)):
-            up = min(max(0, want - r["pay"]), items[i]["price"] - r["lines"][i])
-            r["lines"][i] += up
-            r["pay"] += up
-    r["saved"] = r["normal"] - r["pay"]
-    r["saved_bps"] = r["saved"] * U // r["normal"] if r["normal"] else 0
-    r["by_saver"] = max(0, r["without_saver"] - r["pay"])
-    r["without_saver"] = max(r["without_saver"], r["pay"])
-    at = {x["id"]: i for i, x in enumerate(items)}
-    r["prices"], r["lines"] = [items[at[i]]["price"] for i in asked], [r["lines"][at[i]] for i in asked]
-    return r
-
-
 def units(n, each, steps, coin=1):
     """Extra units of one kind: each unit from a line on gets that line's discount, the units below keep theirs."""
     if n < 0 or each < 0 or n * each > MOST:
@@ -211,13 +179,6 @@ def cut(result, group, tier, ceiling, before=None):
     else:
         c = min(result["beyond_dearest"] * REGISTER["cut"]["rates_bps"][group][tier] // U, ceiling)
     return c if before is None else min(before, c)
-
-
-def with_tax(amount, rate_bp, inside=False, coin=1):
-    """Tax comes last, on the price after LynkSaver, rounded once to the smallest coin: added to the price, or already inside it."""
-    unit = coin * ((U + rate_bp) if inside else U)
-    tax = (2 * amount * rate_bp + unit) // (2 * unit) * coin
-    return {"net": amount - tax, "tax": tax, "total": amount} if inside else {"net": amount, "tax": tax, "total": amount + tax}
 
 
 def shown_percent(result):
