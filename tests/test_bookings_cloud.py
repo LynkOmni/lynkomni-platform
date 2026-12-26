@@ -120,6 +120,16 @@ class PassesGiftsAndReviews(Base):
         self.assertEqual(self.ok("cu9", "look")["more"]["stars"][self.cut], {"n": 2, "tenths": 45}); self.assertEqual(self.do("cu1", "reviews")["why"], "not_allowed"); l = self.ok("dee", "reviews")["reviews"]; self.assertEqual((l[0]["words"], l[0]["reply"], l[1]["words"]), ("Very kind, call me on 555", None, None)); self.assertNotIn("555", json.dumps(self.do("cu9", "look")))
         self.ok("dee", "reply", booking=l[0]["booking"], words="Thank you"); self.assertEqual(self.ok("dee", "reviews")["reviews"][0]["reply"], "Thank you"); self.assertNotIn("Very kind", json.dumps([dict(v) for _, v in self.b.more.items()]))
 
+    def bal(self, account): return sum(l[1] - l[2] for e in self.p.c.store.since(self.m, 0) if e["type"] == "journal.posted" for l in e["payload"]["lines"] if l[0] == account)
+
+    def test_the_books_know_a_pass_a_gift_and_cash_once(self):
+        """A pass of three visits for 100.00 is 33.33 of income after one visit, 66.66 after two and 100.00 when it ends. A gift of 80.00 for cash is owed until used; 50.00 of it becomes income at the visit."""
+        came = lambda i, h: (setattr(self, "t", T0 + h * H), self.ok("dee", "acts", list=[{"key": f"in{h}", "t": self.t, "by": "dee", "op": "in", "a": {"id": i}}]))
+        p = self.ok("dee", "pass_sell", name="Three", services=[self.cut], uses=3, days=30, price=10000, customer="cu1")["id"]; self.b.engine(self.m).s["plus"]["passes"][p]["customer"] = "cu1"; self.b.pass_paid(self.m, p, 10000, "PAY-1", self.t); self.assertEqual((self.bal("1010"), self.bal("2500"), self.bal("4000")), (10000, -10000, 0))
+        g = self.ok("dee", "gift_sell", amount=8000, days=365); self.ok("dee", "gift_cash", gift=g["id"], amount=8000, ref="1"); self.assertEqual((self.bal("1000"), self.bal("2200")), (8000, -8000))
+        a, b, c = self.went(24), self.went(26), self.went(28, "cu2"); self.ok("cu1", "use_pass", booking=a, **{"pass": p}); self.ok("cu1", "use_pass", booking=b, **{"pass": p}); self.ok("cu2", "use_gift", booking=c, code=g["gift_code"]); self.assertEqual((self.bal("2200"), self.bal("2500"), self.bal("4000")), (-3000, -15000, 0))
+        came(a, 24); self.assertEqual(self.bal("4000"), -3333); came(b, 26); self.assertEqual(self.bal("4000"), -6666); came(c, 28); self.assertEqual((self.bal("4000"), self.bal("2500")), (-11666, -3334)); self.t = T0 + 31 * D; self.b.tick(self.t); self.b.tick(self.t + 60); self.assertEqual((self.bal("4000"), self.bal("2500"), self.bal("2200")), (-15000, 0, -3000))
+
     def test_another_sites_calendar_takes_the_time_here_and_gives_it_back(self):
         """Ann is taken on the other site from 10:00 to 12:00 UTC on 10 December, 49 hours from now."""
         f = lambda *l: "BEGIN:VCALENDAR\r\n" + "".join(f"BEGIN:VEVENT\r\nUID:{u}\r\nDTSTART:{a}\r\nDTEND:{z}\r\nSUMMARY:Jane\r\nEND:VEVENT\r\n" for u, a, z in l) + "END:VCALENDAR"

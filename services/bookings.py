@@ -87,9 +87,23 @@ class LiveBookings:
             b = e.get(i); told = b.setdefault("told", {"id": uuid7(), "state": "", "paid": 0, "back": 0, "start": None})
             if not b["told"].get("known"): s.pub.put(b["told"]["id"], {"m": m, "id": i}); told["known"] = True
             s._tell(m, e, b, told); s.rows.put(f"{m}|{i}", b)
-        e.touched.clear(); s.setup.put(m, {k: e.s[k] for k in SETUP})
+        s._books(m, e, {e.get(i)["pass"] for i in e.touched if i.startswith("bk")} - {None}); e.touched.clear(); s.setup.put(m, {k: e.s[k] for k in SETUP})
         for o in [*news, *e.offers()]:
             s.p.notifier.notify("booking_place_free", o["customer"], f"free:{m}:{o['wait']}:{o['until']}", s.t, business=m, record=e.get(o["booking"])["told"]["id"])
+
+    def _books(s, m, e, passes=()):
+        """What passes and gifts bring into the books (services/booking_office.py): the money once, when it was taken; a pass is income visit by visit, and what was never used when it ends."""
+        x, O, kept, box = e.s["plus"], s.p.booking_office, False, lambda ref: "1000" if ref.startswith(CASH) else "1010"
+        for g in x["gifts"].values():
+            if g["paid"] and not g.get("posted") and not g["paid"].startswith(INNER): O.gift_sold(m, g["amount"], box(g["paid"])); g["posted"] = kept = True
+        for i, p in x["passes"].items():
+            if not p["paid"] or (p.get("posted") and i not in passes and s.t < p["paid"]["t"] + p["days"] * B.DAY) or p.get("over"): continue
+            if not p.get("posted"): O.pass_money(m, sold=p["price"], account=box(p["paid"]["ref"])); p["posted"], p["earned"], kept = True, 0, True
+            n = sum(1 for b in e.s["bookings"].values() if b["pass"] == i and (b["state"] == "checked_in" or (b["state"] in ("cancelled", "no_show") and b["fee"] > 0)))
+            p["over"] = s.t >= p["paid"]["t"] + p["days"] * B.DAY and not any(b["pass"] == i and b["state"] in ("held", "asked", "confirmed") for b in e.s["bookings"].values()); now = p["price"] if p["over"] else p["price"] * n // p["uses"]
+            if now != p["earned"]: O.pass_money(m, earned=now - p["earned"]); p["earned"] = now
+            kept = True
+        if kept: s.more.put(m, x)
 
     def _tell(s, m, e, b, told):
         v, q, pub, ev = e.service(b["service"]), b["quote"], told["id"], lambda type_, **x: s.p.cloud.event(m, type_, {"booking_id": told["id"], **x}, now=s.t)
@@ -101,6 +115,7 @@ class LiveBookings:
         if not told["state"]: return                                 # nothing was booked: what was paid is owed back in full, and the books never knew a booking
         for x in b["paid"][told["paid"]:]:
             told["paid"] += 1; had = sum(p["amount"] for p in b["paid"][:told["paid"]])
+            if x["ref"].startswith((CASH, "gift:")): s.p.booking_office.taken(m, pub, x["amount"], "1000" if x["ref"].startswith(CASH) else "2200")
             if not x["ref"].startswith((CART, CASH, *INNER)): ev("BookingPaid", part="full" if had >= q["total"] and told["paid"] == 1 else "balance" if had >= q["total"] else "deposit", amount=x["amount"], currency=q["currency"], provider_reference=x["ref"])
         if told["start"] != b["from"] and b["state"] == "confirmed":
             told["start"] = b["from"]
@@ -112,6 +127,7 @@ class LiveBookings:
             told["state"] = b["state"]
         for x in b["back"][told["back"]:]:
             told["back"] += 1
+            if x["ref"].startswith((CASH, "back:")): s.p.booking_office.back(m, pub, x["amount"], "1000" if x["ref"].startswith(CASH) else "2200")
             if not x["ref"].startswith((CASH, *INNER)): ev("BookingRefunded", amount=x["amount"], currency=q["currency"], provider_reference=x["ref"])
 
     # ---- the ways in
@@ -132,7 +148,7 @@ class LiveBookings:
 
     def pass_paid(s, m, i, amount, reference, now=None): return s._cloud_more(m, now, lambda e: e.plus.pass_paid(i, amount, reference))
     def gift_paid(s, m, i, amount, reference, now=None): return s._cloud_more(m, now, lambda e: e.plus.gift_paid(i, amount, reference))
-    def _cloud_more(s, m, now, f): s.t = int(time.time() if now is None else now); e = s.engine(m); r = f(e); s.more.put(m, e.s["plus"]); return r
+    def _cloud_more(s, m, now, f): s.t = int(time.time() if now is None else now); e = s.engine(m); r = f(e); s.more.put(m, e.s["plus"]); s._done(m, e); return r
 
     def refunded(s, booking, amount, reference, now=None): return s._cloud(booking, now, lambda e, i, b: e.refunded(i, amount, reference))
 
@@ -376,7 +392,7 @@ class LiveBookings:
     def _desk_plus(s, e, long):
         """Passes, gifts, questions and reviews for a desk: a gift is only its digest, and nothing points at a booking the desk does not have."""
         x, ref = e.s["plus"], lambda r: f"back:{long.get(r[5:], '')}" if r and r.startswith("back:") else r; words = lambda r: s.p.vault.get(r) if r else None
-        return {"n": x["n"], **{k: x[k] for k in ("rules", "last", "forms")}, "passes": [{**p, "customer": s._shown(p["customer"]), "left": e.plus.uses_left(p["id"])} for p in x["passes"].values()], "gifts": [{**g, "paid": ref(g["paid"]), "used": long.get(g["used"], "") if g["used"] else None} for g in x["gifts"].values()],
+        return {"n": x["n"], **{k: x[k] for k in ("rules", "last", "forms")}, "passes": [{**{k: v for k, v in p.items() if k not in ("posted", "earned", "over")}, "customer": s._shown(p["customer"]), "left": e.plus.uses_left(p["id"])} for p in x["passes"].values()], "gifts": [{**{k: v for k, v in g.items() if k != "posted"}, "paid": ref(g["paid"]), "used": long.get(g["used"], "") if g["used"] else None} for g in x["gifts"].values()],
                 "answers": {long[i]: {n: words(r) for n, r in a.items()} for i, a in x["answers"].items() if i in long}, "stars": {v: e.plus.stars(v) for v in e.s["services"]},
                 "reviews": [{**r, "booking": e.get(r["booking"])["told"]["id"], "words": words(r["words"]), "reply": words(r["reply"]), "service": e.get(r["booking"])["service"], "customer": s._shown(e.get(r["booking"])["customer"])} for r in list(x["reviews"].values())[-200:]]}
 
