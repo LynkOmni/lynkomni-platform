@@ -13,12 +13,12 @@ from services.query_near import good
 
 MINE = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "query-api.v1.json"), encoding="utf-8"))
 MOST = MINE["limits"]
-SAYS = {"bad_address": "this is not a public website's address", "plan_limit": "the plan holds no more websites"}
+SAYS = {"bad_address": "this is not a public website's address", "plan_limit": "the plan holds no more websites", "waits": "this website waits, because the plan holds no more websites"}
 PARTS = ("day", "page", "source", "device")
 
 
 def _days(q, now):
-    """The days asked for, the last 30 when none are named; both ends count."""
+    """The days asked for, the last 28 when none are named, as on the screens; both ends count."""
     try:
         last = dt.date.fromisoformat(q["to"]) if q.get("to") else dt.datetime.fromtimestamp(now(), dt.timezone.utc).date()
         first = dt.date.fromisoformat(q["from"]) if q.get("from") else last - dt.timedelta(days=MOST["days_usual"] - 1)
@@ -96,6 +96,8 @@ def register(p, now=time.time):
             want = body["pages"]
             if one not in c.sites(m):
                 raise KeyError("there is no such record")
+            if one not in c.within(m):
+                raise ValueError(SAYS["waits"])
             if not 0 < len(want) <= MOST["pages_at_once"] or not all(isinstance(x, str) and c.host_of(x) == one for x in want):
                 raise ValueError(f"pages are 1 to {MOST['pages_at_once']} addresses of this website")
             c.ask(m, want, "api", now())

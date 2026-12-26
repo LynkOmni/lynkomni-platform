@@ -194,6 +194,6 @@
  "limits": {
   "pages_at_once": 100,
   "days_most": 400,
-  "days_usual": 30
+  "days_usual": 28
  }
 }

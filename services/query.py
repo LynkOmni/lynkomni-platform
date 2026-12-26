@@ -569,7 +569,12 @@ class QueryCloud:
         return out
 
     def draft_rows(s, owner):
-        return [{"id": str(i), "kind": k, "state": st, "made_at": t, "page": None, "was": json.loads(a).get("from"), "becomes": json.loads(a).get("to")} for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? order by id", (owner,))] + s.site.fix_rows(owner)
+        """Fixes that wait or were decided. A report or a hint the cloud prepared is no fix, so it is not among them."""
+        out = []
+        for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? and kind in ('redirect','redirects') order by id", (owner,)):
+            d = json.loads(a); l = [d] if k == "redirect" else d["redirects"]
+            out += [{"id": str(i) if k == "redirect" else f"{i} {n}", "kind": "redirect", "state": st, "made_at": t, "page": None, "was": x["from"], "becomes": x["to"]} for n, x in enumerate(l, 1)]
+        return out + s.site.fix_rows(owner)
 
     def forget(s, owner):
         """Everything of a business that leaves, in every table that has an owner."""

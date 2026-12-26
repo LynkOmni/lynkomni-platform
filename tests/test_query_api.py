@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import api_fields as F, developers as D  # noqa: E402
 from services import query as Q, query_api as QA  # noqa: E402
+from services.query_screen import screen  # noqa: E402
 from tests.test_api_routes import Base, T  # noqa: E402
 
 CARRIED = "query" in D.APIS                     # Lynk Build M has moved the row and the fields into the shared lists
@@ -172,6 +173,32 @@ class Fields(QueryBase):
                 v = r[0][k]
                 self.assertTrue(v is None and kind.endswith("?") or type(v) is {"text": str, "yesno": bool, "list": list}.get(kind.rstrip("?"), int), (scope, k, v))
         self.assertEqual(F.problems(), [])
+
+
+class SameAsTheScreens(QueryBase):
+    def test_the_app_and_the_screens_say_the_same_for_the_same_days(self):
+        site, q = self.add(), self.p.query; put = q.db.execute; days = {"2026-12-18": 900, "2026-12-19": 7, "2027-01-15": 5}          # by hand: 28 days from 19 December to 15 January, 7 + 5 = 12
+        for d, n in days.items(): put("insert into qy_visit values('m1',?,?,'/rye','search','phone',?,?)", (site, d, n, n)); put("insert into qy_find values('m1',?,?,'rye',0,?)", (site, d, n))
+        put("insert into qy_word values('m1',?,'rye',1)", (site,)); put("insert into qy_place values('m1',?,'rye','phone','2027-01-10',31,40,4)", (site,)); put("insert into qy_place values('m1',?,'rye','computer','2027-01-10',58,10,4)", (site,)); put("insert into qy_goal values('m1',?,'visits','',20,'2027-02-01',1,'',0)", (site,))
+        w = screen(q, "m1", "Ama", "owner", site, [("Ama", "owner")], None, T); all_ = lambda scope, tail="": self.ok(scope, tail=tail)["records"]
+        since = "2026-12-19"; seen = {by: sum(r[4] for r in w["kept"]["visits"] if r[0] >= since) for by in "x"}["x"]; self.assertEqual(seen, 12); self.assertEqual(w["world"]["all"][0]["visits"], 12)
+        for by in QA.PARTS: self.assertEqual(sum(r["visits"] for r in all_("query:visits.read", f"?by={by}")), 12, by)
+        self.assertEqual([(r["word"], r["times"]) for r in all_("query:searches.read")], [(x, n) for x, _, n in w["kept"]["finds"]]); self.assertEqual(all_("query:searches.read")[0]["times"], 12)
+        self.assertEqual(all_("query:words.read")[0]["place_x10"], 36, "(31 x 40 + 58 x 10) / 50 = 36.4"); self.assertEqual(w["world"]["words"][0]["now"], 36); self.assertEqual(all_("query:goals.read")[0]["now_x10"], 50, "January only: 5 visits")
+
+    def test_a_smaller_plan_reaches_the_same_words_and_websites_in_both(self):
+        a, b = self.add("https://zebra.example/"), self.add("https://apple.example/"); q = self.p.query
+        q.db.executemany("insert into qy_word values('m1',?,?,?)", [(a, f"w{i:03}", 200 - i) for i in range(120)] + [(b, "late", 1)]); tier = self.p.billing.tier; self.p.billing.tier = lambda who, fam, *x, **k: "free" if fam == "lynkquery" else tier(who, fam, *x, **k)
+        got, after = [], None
+        while True:
+            r = self.ok("query:words.read", tail="?after=" + quote(after) if after else ""); got += [x["word"] for x in r["records"]]; after = r["next"]
+            if not after: break
+        self.assertEqual(got, sorted(w for x, w in q.keep.followed("m1"))); self.assertEqual((len(got), got[0]), (99, "w021"), "the 100 oldest are late and w021 to w119; late stands on a website that waits")
+        self.assertEqual(Refusals.why(self, "query:websites.write", "PATCH", f"/{b}", {"pages": ["https://apple.example/x"]}), (422, QA.SAYS["waits"]))
+
+    def test_a_prepared_report_is_no_fix(self):
+        site, q = self.add(), self.p.query; q.draft("m1", "own_report", {"website": site, "name": "x", "month": "2026-12"}, T); i = q.draft("m1", "redirects", {"website": site, "redirects": [{"from": "/a", "to": "/b"}, {"from": "/c", "to": "/d"}], "ask": ["/e"]}, T)
+        self.assertEqual([(r["id"], r["kind"], r["was"], r["becomes"]) for r in self.ok("query:fixes.read")["records"]], [(f"{i} 1", "redirect", "/a", "/b"), (f"{i} 2", "redirect", "/c", "/d")])
 
 
 if __name__ == "__main__":

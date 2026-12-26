@@ -294,7 +294,9 @@ class QueryKeep:
     # ---- reading
     def words(s, owner, site=None, one=None, after=None, most=-1):
         a, b = (one or after or " ").split(" ", 1); where = "and site=? and word=?" if one else "and (site, word)>(?, ?)" if after else ""
-        return [{"id": f"{x} {w}", "website": x, "word": w, "followed_since": at, "place_x10": s._place(owner, x, w)} for x, w, at in s.db.execute(f"select site, word, at from qy_word where owner=? and (? is null or site=?) {where} order by site, word limit ?", (owner, site, site, *((a, b) if where else ()), most))]
+        ok = s.q.within(owner)                                      # the same words as on the screens: what the plan reaches
+        reach = f"and site in ({','.join('?' * len(ok))}) and rowid in (select rowid from qy_word where owner=? order by at, rowid limit ?)"
+        return [{"id": f"{x} {w}", "website": x, "word": w, "followed_since": at, "place_x10": s._place(owner, x, w)} for x, w, at in s.db.execute(f"select site, word, at from qy_word where owner=? and (? is null or site=?) {where} {reach} order by site, word limit ?", (owner, site, site, *((a, b) if where else ()), *ok, owner, REG["plans"][s.q.tier(owner)]["keywords"], most))]
 
     def figures(s, owner, word):
         """The latest figure of each source with its day; sources that disagree are both shown."""

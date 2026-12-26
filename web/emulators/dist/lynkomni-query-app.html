@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-y+EhLsCM0ABx6IIgO/1e1PZbRcLbGw3/vOiAcjNhBwo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QByYRGfpF5NAbLinH0z9LbFZzTLRMfZIgXsBlxJpmug='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -14633,7 +14633,7 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
     }
     clientRow(c, may) {
         const t = this.c.t, b = (act, w, about = c.name) => this.btn(act, t(w), "soft", ` aria-label="${qvEsc(`${t(w)}: ${about}`)}"`), got = this.invite?.client === c.id ? this.invite.code : "";
-        return `<li class="qv-fix"><b>${qvEsc(c.name)}</b>${[...c.people].sort().map((p, i) => `<div class="qv-row"><span>${qvEsc(p)}</span>${may ? b(`gsout:${c.id}:${i}`, "qy_old_remove", p) : ""}</div>`).join("")}<div class="qv-row"><span class="qv-sub">${qvEsc(`${t("qy_gs_month")}: ${t(c.send ? "qy_te_is" : "qy_te_not")}`)}</span>${may ? b(`clsend:${c.id}`, c.send ? "qy_te_off" : "qy_te_on", `${t("qy_gs_month")}, ${c.name}`) : ""}</div>${got ? `<div role="status">${this.code(`https://${QUERY_REG.guests.address}${got}`, t("qy_gs_do"))}<p>${qvEsc(t("qy_gs_sub", { n: QUERY_REG.guests.days }))}</p></div>` : ""}${may ? `<div class="qv-acts">${b(`gsdo:${c.id}`, "qy_gs_do")}${this.btn(`clout:${c.id}`, `${t("qy_old_remove")}: ${c.name}`)}</div>` : ""}</li>`;
+        return `<li class="qv-fix"><b>${qvEsc(c.name)}</b>${[...c.people].sort().map((p, i) => `<div class="qv-row"><span>${qvEsc(p)}</span>${may ? b(`gsout:${c.id}:${i}`, "qy_old_remove", p) : ""}</div>`).join("")}<div class="qv-row"><span class="qv-sub">${qvEsc(`${t("qy_gs_month")}: ${t(c.send ? "qy_te_is" : "qy_te_not")}`)}</span>${may ? b(`clsend:${c.id}`, c.send ? "qy_te_off" : "qy_te_on", `${t("qy_gs_month")}, ${c.name}`) : ""}</div>${got ? `<div role="status">${this.code(["https:", "", `${QUERY_REG.guests.address}${got}`].join("/"), t("qy_gs_do"))}<p>${qvEsc(t("qy_gs_sub", { n: QUERY_REG.guests.days }))}</p></div>` : ""}${may ? `<div class="qv-acts">${b(`gsdo:${c.id}`, "qy_gs_do")}${this.btn(`clout:${c.id}`, `${t("qy_old_remove")}: ${c.name}`)}</div>` : ""}</li>`;
     }
     approve() {
         const t = this.c.t, q = this.w.live;
