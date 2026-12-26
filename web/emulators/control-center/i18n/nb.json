@@ -459,6 +459,13 @@
   "si_x_stop": "Tre personer sier at de ble lurt",
   "si_x_why": "Så bestillingene dine er klare når du kommer",
   "si_yes": "Ja, alle kan bruke den",
-  "title": "Kontrollsenter"
+  "title": "Kontrollsenter",
+  "asv_link": "Lenker som er endret",
+  "asv_link_rule": "Lenken i denne annonsen åpner nå en annen side. Annonsen hviler til du bestemmer deg.",
+  "asv_was": "Åpnet før",
+  "asv_now": "Åpner nå",
+  "asv_link_ok": "La den vises igjen",
+  "asv_link_stop": "Stopp annonsen",
+  "asv_link_hint": "Den nye siden selger noe annet"
  }
 }

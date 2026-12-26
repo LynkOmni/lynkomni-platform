@@ -459,6 +459,13 @@
   "si_x_stop": "Trois personnes disent avoir été trompées",
   "si_x_why": "Pour que vos commandes soient prêtes à votre arrivée",
   "si_yes": "Oui, tout le monde peut l'utiliser",
-  "title": "Centre de contrôle"
+  "title": "Centre de contrôle",
+  "asv_link": "Liens qui ont changé",
+  "asv_link_rule": "Le lien de cette annonce ouvre maintenant une autre page. L’annonce est en pause jusqu’à votre décision.",
+  "asv_was": "Ouvrait avant",
+  "asv_now": "Ouvre maintenant",
+  "asv_link_ok": "La laisser s’afficher de nouveau",
+  "asv_link_stop": "Arrêter l’annonce",
+  "asv_link_hint": "La nouvelle page vend autre chose"
  }
 }

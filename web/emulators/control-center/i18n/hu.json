@@ -459,6 +459,13 @@
   "si_x_stop": "Hárman mondták, hogy becsapta őket",
   "si_x_why": "Hogy a rendelései készen várják",
   "si_yes": "Igen, mindenki használhatja",
-  "title": "Irányítóközpont"
+  "title": "Irányítóközpont",
+  "asv_link": "Megváltozott hivatkozások",
+  "asv_link_rule": "Ennek a hirdetésnek a hivatkozása most másik oldalt nyit meg. A hirdetés szünetel, amíg Ön nem dönt.",
+  "asv_was": "Korábban ezt nyitotta meg",
+  "asv_now": "Most ezt nyitja meg",
+  "asv_link_ok": "Engedje újra megjelenni",
+  "asv_link_stop": "Állítsa le a hirdetést",
+  "asv_link_hint": "Az új oldal mást árul"
  }
 }

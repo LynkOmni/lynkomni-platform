@@ -20,7 +20,7 @@ def mark(kind, value):
 
 
 class AdLists:
-    def __init__(self, outside): self.x, self.yes, self.lists, self.asks, self.accounts, self.off, self.n, self.at = outside, {}, {}, {}, {}, [], 0, {}
+    def __init__(self, outside): self.x, self.yes, self.lists, self.asks, self.accounts, self.off, self.n, self.at = outside, {}, {}, {}, {}, [], 0, {}; self.wait = []
 
     # ---- the person's own word
     def say(self, m, rid, platforms, given=True, words="", account=None, now=None):
@@ -38,12 +38,16 @@ class AdLists:
         if not given: self.take_off(m, rid, platforms, now)
 
     def take_off(self, m, rid, platforms=None, now=None):
-        """Off every list of this business at these platforms (None: all of them, with the yes itself)."""
-        now = time.time() if now is None else now
-        if platforms is None: self.yes.pop((m, rid), None); self.accounts = {a: r for a, r in self.accounts.items() if a[0] != m or r != rid}
+        """Off every list of this business at these platforms (None: all of them, with the yes itself). rid: one person, or many at once, who then
+        leave each list with one request."""
+        now = time.time() if now is None else now; rids = [rid] if isinstance(rid, str) else list(dict.fromkeys(rid)); all_ = set(rids)
+        if platforms is None:
+            for r in rids: self.yes.pop((m, r), None)
+            self.accounts = {a: r for a, r in self.accounts.items() if a[0] != m or r not in all_}
         n = 0
         for i, l in self.lists.items():
-            if l["shop"] == m and rid in l["people"] and (platforms is None or l["platform"] in platforms): self._move(i, [], [rid]); n += 1; self.off.append({"list": i, "platform": l["platform"], "asked": now, "done": None, "rid": rid})
+            gone = [r for r in rids if r in l["people"]] if l["shop"] == m and (platforms is None or l["platform"] in platforms) else []
+            if gone: self._move(i, [], gone); n += len(gone); new = [{"list": i, "platform": l["platform"], "asked": now, "done": None, "rid": r} for r in gone]; self.off += new; self.wait += new
         self.flush(now); return n
 
     # ---- the business's lists
@@ -79,8 +83,9 @@ class AdLists:
             except AdPlatformDown: stuck.add(i); continue
             l["ref"] = r.get("ref") or l["ref"]; del self.asks[key]
         waiting = {i for i, _, gone in self.asks.values() if gone}
-        for o in self.off:
-            if o["done"] is None and o["list"] not in waiting: o["done"] = now; self.x._log("adlist.off", platform=o["platform"], minutes=int(now - o["asked"]) // 60); o.pop("rid", None)
+        done = [o for o in self.wait if o["list"] not in waiting]; self.wait = [o for o in self.wait if o["list"] in waiting]
+        for o in done: o["done"] = now; o.pop("rid", None)
+        for i, asked in dict.fromkeys((o["list"], o["asked"]) for o in done): self.x._log("adlist.off", platform=self.lists[i]["platform"], people=sum(o["list"] == i and o["asked"] == asked for o in done), minutes=int(now - asked) // 60)
 
     def empty(self, org, platform):
         """Takes everybody off this platform's lists before the business leaves it; True once the platform has confirmed it all."""
@@ -107,11 +112,12 @@ class AdLists:
     # ---- what happens elsewhere
     def follow(self, m, now):
         """LynkCRM's own events since the last look: a no on any channel there is a no here too. Returns how many people came off."""
-        n = 0
+        out = {}
         for e in self.x.p.c.store.since(m, self.at.get(m, 0)):
             self.at[m] = e["seq"]
-            if e["type"] == "crm.consent" and not e["payload"]["given"] and (m, e["payload"]["record"]) in self.yes: self.take_off(m, e["payload"]["record"], None, now); n += 1
-        self.flush(now); return n
+            if e["type"] == "crm.consent" and not e["payload"]["given"] and (m, e["payload"]["record"]) in self.yes: out[e["payload"]["record"]] = 1
+        if out: self.take_off(m, list(out), None, now)
+        self.flush(now); return len(out)
 
     def bought(self, m, account, about):
         """Somebody on a list for this product just bought it: from "shown" to "left out", only where they said yes. Returns the lists they moved from."""

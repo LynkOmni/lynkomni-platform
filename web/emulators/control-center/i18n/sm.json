@@ -459,6 +459,13 @@
   "si_x_stop": "Fai mai tagata e toʻatolu na faʻaseseina i latou",
   "si_x_why": "Ina ia sauni au oka pe a e taunuʻu",
   "si_yes": "Ioe, e mafai ona faʻaaogā e tagata uma",
-  "title": "Nofoaga autu o le pulea"
+  "title": "Nofoaga autu o le pulea",
+  "asv_link": "Soʻotaga ua suia",
+  "asv_link_rule": "Ua tatala nei e le soʻotaga o lenei faʻasalalauga se isi itulau. E malolo le faʻasalalauga seʻia e filifili.",
+  "asv_was": "Sa tatala muamua",
+  "asv_now": "Tatala nei",
+  "asv_link_ok": "Tuʻu e toe faʻaalia",
+  "asv_link_stop": "Taofi le faʻasalalauga",
+  "asv_link_hint": "O loʻo faʻatau atu e le itulau fou se isi mea"
  }
 }

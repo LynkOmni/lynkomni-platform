@@ -459,6 +459,13 @@
   "si_x_stop": "Kimsa runa nirqa: llullakuwarqa",
   "si_x_why": "Chayamuptiyki mañakusqaykikuna listo kananpaq",
   "si_yes": "Arí, llapan llamkachiyta atin",
-  "title": "Kamachina wasi"
+  "title": "Kamachina wasi",
+  "asv_link": "Tikrakusqa tinkikuna",
+  "asv_link_rule": "Kay willakuypa tinkiqa kunan huk pankata kichan. Willakuyqa samachkan akllanaykikama.",
+  "asv_was": "Ñawpaq kichasqan",
+  "asv_now": "Kunan kichasqan",
+  "asv_link_ok": "Hukmanta rikuchikuchun",
+  "asv_link_stop": "Willakuyta sayachiy",
+  "asv_link_hint": "Musuq pankaqa hukta rantikun"
  }
 }

@@ -459,6 +459,13 @@
   "si_x_stop": "Abantu batatu bavuze ko yababeshye",
   "si_x_why": "Kugira ngo ibyo watumije bibe byiteguye uhageze",
   "si_yes": "Yego, bose bashobora kuyikoresha",
-  "title": "Ikigo cy’igenzura"
+  "title": "Ikigo cy’igenzura",
+  "asv_link": "Imirongo yahindutse",
+  "asv_link_rule": "Umurongo w’iri tangazo ubu ufungura urundi rupapuro. Itangazo riraruhuka kugeza ufashe icyemezo.",
+  "asv_was": "Mbere wafunguraga",
+  "asv_now": "Ubu ufungura",
+  "asv_link_ok": "Reka ryongere kugaragara",
+  "asv_link_stop": "Hagarika itangazo",
+  "asv_link_hint": "Urupapuro rushya rugurisha ikindi kintu"
  }
 }

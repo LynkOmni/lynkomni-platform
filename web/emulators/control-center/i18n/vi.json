@@ -459,6 +459,13 @@
   "si_x_stop": "Ba người nói họ đã bị lừa",
   "si_x_why": "Để đơn hàng sẵn sàng khi bạn đến",
   "si_yes": "Có, mọi người đều dùng được",
-  "title": "Trung tâm điều khiển"
+  "title": "Trung tâm điều khiển",
+  "asv_link": "Liên kết đã thay đổi",
+  "asv_link_rule": "Liên kết của quảng cáo này nay mở một trang khác. Quảng cáo tạm nghỉ cho đến khi bạn quyết định.",
+  "asv_was": "Trước đây mở",
+  "asv_now": "Bây giờ mở",
+  "asv_link_ok": "Cho hiển thị lại",
+  "asv_link_stop": "Dừng quảng cáo",
+  "asv_link_hint": "Trang mới bán thứ khác"
  }
 }

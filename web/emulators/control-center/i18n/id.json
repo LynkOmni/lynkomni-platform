@@ -459,6 +459,13 @@
   "si_x_stop": "Tiga orang berkata aplikasi ini menipu mereka",
   "si_x_why": "Agar pesanan Anda siap saat Anda tiba",
   "si_yes": "Ya, semua orang boleh memakainya",
-  "title": "Pusat kendali"
+  "title": "Pusat kendali",
+  "asv_link": "Tautan yang berubah",
+  "asv_link_rule": "Tautan iklan ini sekarang membuka halaman lain. Iklan beristirahat sampai Anda memutuskan.",
+  "asv_was": "Dulu membuka",
+  "asv_now": "Sekarang membuka",
+  "asv_link_ok": "Biarkan tampil lagi",
+  "asv_link_stop": "Hentikan iklan",
+  "asv_link_hint": "Halaman baru menjual barang lain"
  }
 }

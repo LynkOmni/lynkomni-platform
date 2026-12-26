@@ -459,6 +459,13 @@
   "si_x_stop": "Abantu abathathu bathi lubakhohlisile",
   "si_x_why": "Ukuze ama-oda akho alunge uma ufika",
   "si_yes": "Yebo, wonke umuntu angalusebenzisa",
-  "title": "Isikhungo sokulawula"
+  "title": "Isikhungo sokulawula",
+  "asv_link": "Izixhumanisi ezishintshile",
+  "asv_link_rule": "Isixhumanisi salesi sikhangiso manje sivula elinye ikhasi. Isikhangiso siphumule uze unqume.",
+  "asv_was": "Besivula ngaphambili",
+  "asv_now": "Sivula manje",
+  "asv_link_ok": "Vumela sivele futhi",
+  "asv_link_stop": "Misa isikhangiso",
+  "asv_link_hint": "Ikhasi elisha lithengisa okunye"
  }
 }

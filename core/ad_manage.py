@@ -10,8 +10,8 @@ ROWS = 200
 
 
 def state(c, today, minute):
-    """c: {start, end, total, spent, stopping, why: [reasons to rest], rows: [{state, hours}]}; minute of the week. The first true reason:
-    stopped, ended, later, used, rests, refused, waits, hours, shows."""
+    """c: {start, end, total, spent, out (the money let go so far, when its days or a ceiling hold the rest), stopping, why: [reasons to rest], rows: [{state, hours}]}; minute of the week. The first true reason:
+    stopped, ended, later, used, rests, refused, now (the money for now is used), waits, hours, shows."""
     live = [r for r in c["rows"] if r["state"] == "confirmed"]
     if c["stopping"]: return "stopped"
     if today > c["end"]: return "ended"
@@ -19,6 +19,7 @@ def state(c, today, minute):
     if c["spent"] >= c["total"]: return "used"
     if c["why"]: return "rests"
     if all(r["state"] in ("failed", "stopped") for r in c["rows"]): return "refused"
+    if live and c["spent"] >= c.get("out", c["total"]): return "now"
     if not live: return "waits"
     return "shows" if any(on_now(r["hours"], minute) for r in live) else "hours"
 

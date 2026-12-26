@@ -32,8 +32,32 @@ class World(unittest.TestCase):
 
     def test_every_registered_one_has_its_code_and_every_handler_is_registered(self):
         built = {a["id"] for a in REG if a["implemented_by"].endswith("AdAutomations")}
-        self.assertEqual(built, set(self.a.handlers())); self.assertEqual(len(REG), 46)                       # 44 here, with the two that were there before
+        self.assertEqual(built, set(self.a.handlers())); self.assertEqual(len(REG), 49)                       # 44 here, with the two that were there before
         self.assertFalse([a["id"] for a in REG if a["implemented_by"].startswith("planned") and bs.status(a["build_section"]) == "locked"])
+
+    def test_a_link_that_leads_elsewhere_waits_for_a_person(self):
+        there = {"a": "https://www.bakery.example/bread/?visit=1"}; self.a.lands = lambda link: there["a"]; self.tick(); self.assertEqual(self.why(), [])
+        there["a"] = "https://bakery.example/bread?visit=2#top"; self.tick(at=T0 + 3600); self.assertEqual(self.why(), [])                                  # the same page: only what follows "?" changed
+        there["a"] = None; self.tick(at=T0 + 7200); self.assertEqual(self.why(), [])                                                                           # it could not be read: nobody is accused
+        there["a"] = "https://prizes.example/win"; r = ran(self.tick(at=T0 + 10800), "ads-page-broken"); self.assertEqual((r["rested"], self.why()), ([self.i], ["link"]))
+        there["a"] = "https://bakery.example/bread"; self.tick(at=T0 + 14400); self.assertEqual(self.why(), ["link"]); self.assertEqual(self.x.run_anyway("una", self.i, "link"), "link")       # changed back, and still a person looks
+        self.assertEqual(self.x.link_waiting(), [{"campaign": self.i, "was": "bakery.example/bread", "now": "prizes.example/win"}]); self.assertEqual(self.x.link_look("una", self.i, True), "role")
+        self.assertEqual(self.x.link_look("nia", self.i, False), "why"); self.assertEqual(self.x.link_look("nia", self.i, False, "a prize page"), ""); self.assertTrue(self.x.camps[self.i]["reach"].stopping); self.assertEqual(self.x.not_stopped(self.i), [])
+
+    def test_a_new_page_that_is_fine_goes_on(self):
+        there = ["https://bakery.example/a"]; self.a.lands = lambda link: there[0]; self.tick(); there[0] = "https://bakery.example/b"; self.tick(at=T0 + 3600); self.assertEqual(self.why(), ["link"])
+        self.assertEqual(self.x.link_look("nia", self.i, True), ""); self.tick(at=T0 + 7200); self.assertEqual(self.why(), []); self.assertEqual(self.x.link_look("nia", self.i, True), "nothing")
+
+    def test_new_customers_apart_from_old_ones_and_never_a_small_group(self):
+        m = self.p.market.orders
+        def buys(n, who, at): m[n] = {"pay": "cash", "buyer": who, "merchant": "m1", "at": at, "placed_at": at, "step": "received"}; return m[n]
+        from services.ad_automations import _first
+        for k in range(6): buys(f"old{k}", f"b{k}", 10)
+        for k in range(11): self.x.from_advert("m1", f"o{k}", f"{self.i}.google"); self.assertEqual(_first(m, buys(f"o{k}", f"b{k}", 20)), k >= 6)
+        m["old0"]["step"] = "cancelled"; self.assertTrue(_first(m, m["o0"])); m["old0"]["step"] = "received"; self.assertIsNone(_first(m, {"pay": "cash"}))
+        for k in range(10): self.x.order("m1", f"o{k}", f"{self.i}.google", first=k >= 6)
+        self.assertIsNone(self.x.customers("una")); self.x.order("m1", "o10", f"{self.i}.google", first=True); self.assertEqual(self.x.customers("una"), [5, 6, 0])      # 4 new customers were too few to show
+        self.x.order("m1", "o10", f"{self.i}.google", "returned"); self.assertIsNone(self.x.customers("una"))
 
     def test_sold_out_and_back(self):
         l = self.item(); self.tick(); self.assertEqual(self.why(), [])
@@ -51,7 +75,7 @@ class World(unittest.TestCase):
 
     def test_gone_rights_loss_and_the_page(self):
         l = self.item(); l["live"] = False; self.tick(); self.assertIn("gone", self.why()); l["live"] = True; self.tick(at=T0 + 3600); self.assertEqual(self.why(), [])
-        self.x.watch("una", self.i, rights=T0 // DAY + 1); self.tick("daily"); self.assertNotIn("rights", self.why()); self.tick("daily", T0 + DAY); self.assertIn("rights", self.why())
+        self.x.watch("una", self.i, rights=T0 // DAY + 1); self.tick("hourly"); self.assertNotIn("rights", self.why()); self.tick("hourly", T0 + DAY); self.assertIn("rights", self.why())
         self.x.run_anyway("una", self.i, "rights"); self.x.watch("una", self.i, loss=300, page=True); self.a.page = lambda link: False
         self.x.camps[self.i]["reach"].spent("google", 299); self.tick(at=T0 + 2 * DAY); self.assertEqual(self.why(), ["page"]); self.a.page = lambda link: True
         self.x.camps[self.i]["reach"].spent("google", 300); self.tick(at=T0 + 3 * DAY); self.assertEqual(self.why(), ["loss"])

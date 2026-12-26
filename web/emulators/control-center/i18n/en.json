@@ -459,6 +459,13 @@
   "si_x_stop": "Three people said it tricked them",
   "si_x_why": "So your orders are ready when you arrive",
   "si_yes": "Yes, everyone may use it",
-  "title": "Control Center"
+  "title": "Control Center",
+  "asv_link": "Links that changed",
+  "asv_link_rule": "The link of this ad now opens another page. The ad rests until you decide.",
+  "asv_was": "Opened before",
+  "asv_now": "Opens now",
+  "asv_link_ok": "Let it show again",
+  "asv_link_stop": "Stop the ad",
+  "asv_link_hint": "The new page sells something else"
  }
 }

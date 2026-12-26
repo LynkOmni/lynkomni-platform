@@ -459,6 +459,13 @@
   "si_x_stop": "Ènìyàn mẹ́ta sọ pé ó tan àwọn jẹ",
   "si_x_why": "Kí àwọn ọjà tí ẹ béèrè lè wà ní sẹpẹ́ nígbà tí ẹ bá dé",
   "si_yes": "Bẹ́ẹ̀ni, gbogbo ènìyàn lè lò ó",
-  "title": "Ibùdó ìṣàkóso"
+  "title": "Ibùdó ìṣàkóso",
+  "asv_link": "Àwọn ìjápọ̀ tó ti yí padà",
+  "asv_link_rule": "Ìjápọ̀ ìpolówó yìí ń ṣí ojú ìwé mìíràn báyìí. Ìpolówó náà ń sinmi títí ẹ óò fi pinnu.",
+  "asv_was": "Èyí tó ń ṣí tẹ́lẹ̀",
+  "asv_now": "Èyí tó ń ṣí báyìí",
+  "asv_link_ok": "Ẹ jẹ́ kí ó tún hàn",
+  "asv_link_stop": "Ẹ dá ìpolówó náà dúró",
+  "asv_link_hint": "Ojú ìwé tuntun náà ń ta ohun mìíràn"
  }
 }

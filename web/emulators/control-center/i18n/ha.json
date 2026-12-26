@@ -459,6 +459,13 @@
   "si_x_stop": "Mutane uku sun ce ta yaudare su",
   "si_x_why": "Don odarka ta kasance a shirye idan ka iso",
   "si_yes": "I, kowa zai iya amfani da ita",
-  "title": "Cibiyar sarrafawa"
+  "title": "Cibiyar sarrafawa",
+  "asv_link": "Hanyoyin haɗi da suka canja",
+  "asv_link_rule": "Hanyar haɗin wannan talla yanzu tana buɗe wani shafi. Tallar tana hutawa har sai ka yanke shawara.",
+  "asv_was": "Tana buɗewa a da",
+  "asv_now": "Tana buɗewa yanzu",
+  "asv_link_ok": "Bari ta sake fitowa",
+  "asv_link_stop": "Dakatar da tallar",
+  "asv_link_hint": "Sabon shafin yana sayar da wani abu dabam"
  }
 }

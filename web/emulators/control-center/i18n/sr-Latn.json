@@ -459,6 +459,13 @@
   "si_x_stop": "Tri osobe kažu da ih je prevarila",
   "si_x_why": "Da vaše porudžbine budu spremne kad stignete",
   "si_yes": "Da, svi mogu da je koriste",
-  "title": "Kontrolni centar"
+  "title": "Kontrolni centar",
+  "asv_link": "Promenjene veze",
+  "asv_link_rule": "Veza ovog oglasa sada otvara drugu stranicu. Oglas miruje dok ne odlučite.",
+  "asv_was": "Ranije je otvarala",
+  "asv_now": "Sada otvara",
+  "asv_link_ok": "Dozvolite da se opet prikazuje",
+  "asv_link_stop": "Zaustavite oglas",
+  "asv_link_hint": "Nova stranica prodaje nešto drugo"
  }
 }

@@ -459,6 +459,13 @@
   "si_x_stop": "Trzy osoby mówią, że je oszukano",
   "si_x_why": "Aby zamówienia czekały gotowe, gdy przyjdziesz",
   "si_yes": "Tak, wszyscy mogą jej używać",
-  "title": "Centrum sterowania"
+  "title": "Centrum sterowania",
+  "asv_link": "Zmienione linki",
+  "asv_link_rule": "Link tej reklamy otwiera teraz inną stronę. Reklama jest wstrzymana do Twojej decyzji.",
+  "asv_was": "Wcześniej otwierał",
+  "asv_now": "Teraz otwiera",
+  "asv_link_ok": "Pozwól pokazywać ją znowu",
+  "asv_link_stop": "Zatrzymaj reklamę",
+  "asv_link_hint": "Nowa strona sprzedaje coś innego"
  }
 }

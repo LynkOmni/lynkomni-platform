@@ -459,6 +459,13 @@
   "si_x_stop": "Watu watatu walisema iliwadanganya",
   "si_x_why": "Ili oda zako ziwe tayari unapofika",
   "si_yes": "Ndiyo, kila mtu anaweza kuitumia",
-  "title": "Kituo cha udhibiti"
+  "title": "Kituo cha udhibiti",
+  "asv_link": "Viungo vilivyobadilika",
+  "asv_link_rule": "Kiungo cha tangazo hili sasa kinafungua ukurasa mwingine. Tangazo linapumzika hadi uamue.",
+  "asv_was": "Kilifungua awali",
+  "asv_now": "Kinafungua sasa",
+  "asv_link_ok": "Ruhusu lionekane tena",
+  "asv_link_stop": "Simamisha tangazo",
+  "asv_link_hint": "Ukurasa mpya unauza kitu kingine"
  }
 }

@@ -459,6 +459,13 @@
   "si_x_stop": "Tatlong tao ang nagsabing nilinlang sila nito",
   "si_x_why": "Para handa na ang mga order mo pagdating mo",
   "si_yes": "Oo, puwedeng gamitin ng lahat",
-  "title": "Sentro ng kontrol"
+  "title": "Sentro ng kontrol",
+  "asv_link": "Mga link na nagbago",
+  "asv_link_rule": "Ibang pahina na ang binubuksan ng link ng patalastas na ito. Nagpapahinga ito hanggang magpasya ka.",
+  "asv_was": "Binubuksan dati",
+  "asv_now": "Binubuksan ngayon",
+  "asv_link_ok": "Hayaang lumabas ulit",
+  "asv_link_stop": "Itigil ang patalastas",
+  "asv_link_hint": "Iba ang ibinebenta ng bagong pahina"
  }
 }

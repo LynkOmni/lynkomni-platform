@@ -459,6 +459,13 @@
   "si_x_stop": "Drie mensen zeiden dat ze zijn misleid",
   "si_x_why": "Zodat uw bestellingen klaarstaan als u aankomt",
   "si_yes": "Ja, iedereen mag de app gebruiken",
-  "title": "Controlecentrum"
+  "title": "Controlecentrum",
+  "asv_link": "Gewijzigde links",
+  "asv_link_rule": "De link van deze advertentie opent nu een andere pagina. De advertentie rust tot u beslist.",
+  "asv_was": "Opende eerst",
+  "asv_now": "Opent nu",
+  "asv_link_ok": "Weer laten tonen",
+  "asv_link_stop": "Advertentie stoppen",
+  "asv_link_hint": "De nieuwe pagina verkoopt iets anders"
  }
 }

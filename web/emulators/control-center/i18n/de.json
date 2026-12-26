@@ -459,6 +459,13 @@
   "si_x_stop": "Drei Personen sagten, sie seien getäuscht worden",
   "si_x_why": "Damit Ihre Bestellungen bei Ankunft bereit sind",
   "si_yes": "Ja, alle dürfen sie nutzen",
-  "title": "Kontrollzentrum"
+  "title": "Kontrollzentrum",
+  "asv_link": "Geänderte Links",
+  "asv_link_rule": "Der Link dieser Anzeige öffnet jetzt eine andere Seite. Die Anzeige ruht, bis Sie entscheiden.",
+  "asv_was": "Öffnete vorher",
+  "asv_now": "Öffnet jetzt",
+  "asv_link_ok": "Wieder zeigen lassen",
+  "asv_link_stop": "Anzeige stoppen",
+  "asv_link_hint": "Die neue Seite verkauft etwas anderes"
  }
 }

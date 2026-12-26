@@ -40,7 +40,7 @@ import { ticketNumber } from "../../../ts/src/queue.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
-import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
+import { AdHold, mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
@@ -99,10 +99,15 @@ const STAFF = new StaffLock([
 
 // ADS UPDATE 79 (section 4 row 79.10): the idle screen and after a sale on LynkPOS Free; the receipt line only once the shop hosts it
 const AD = { on: false, host: false, why: false, reported: false };
+/** Without internet the till shows only what it was lent: a sample of 5 showings here, for 12 hours (ts/src/ads.ts AdHold). */
+let HOLD: AdHold | null = null;
+const adHeld = (): AdHold | null => { if (S.online) HOLD = null; else HOLD ??= new AdHold(5, Math.floor(Date.now() / 60_000) + 720); return HOLD; };
 const SAMPLE_AD = (): Ad => ({ id: "sample-ad", text: t("ad_sample_text"), sample: true });
 const adLook = (): AdLook => ({ t, esc, icon: (id) => icon(id) });
 function adBlock(place: string, screen: string): string {
-  if (!mayShow(place, { screen, country_on: AD.on, hosting: AD.host })) return "";
+  const at = Math.floor(Date.now() / 60_000), held = adHeld(), where = `${place}:${screen}`;
+  if (!mayShow(place, { screen, country_on: AD.on, hosting: AD.host, held: held?.for(where, at) ?? null, at })) return "";
+  held?.show(where, at);
   return slotHtml(place, SAMPLE_AD(), adLook()) + (AD.why ? whyHtml(adLook()) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
 }
 const receiptAd = (): { label: string; text: string } | null =>
