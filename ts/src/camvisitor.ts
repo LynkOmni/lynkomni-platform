@@ -7,7 +7,7 @@ import type { CmRes, LiveCameras } from "./camlive.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 const CV_V = CCTV_RULES.requests, vNo = (why: string): CmRes => ({ ok: false, why });
-export interface CvAsk { request: string; code: string; wear: string; places: string[]; pack: string | null; until: number; opened: number[]; asked: number; over: number | null; gone: boolean }
+export interface CvAsk { request: string; code: string; wear: string; /** The language they wrote in. */ lang: string; places: string[]; pack: string | null; until: number; opened: number[]; asked: number; over: number | null; gone: boolean }
 export interface CvState { kind: "see" | "remove"; state: "asked" | "done" | "refused" | "taken_back"; due: number; answer: string; left: number; video: boolean; until: number }
 /** What a site tells everybody it films: never a camera, a place of one or a number of them. */
 export interface CvSign { who: string; why: string; contact: string; keep_days: number; answer_days: number; places: { id: string; name: string }[] }
@@ -26,12 +26,12 @@ export class LiveVisitor {
   sign(site: string): CvSign | null { const s = this.signs[site]; return s ? { who: s.who, why: s.why, contact: s.contact, keep_days: this.cams.keepDays(site), answer_days: this.cams.law.request_days ?? CV_V.days_default, places: s.places.map((p) => ({ id: p.id, name: p.name })) } : null; }
 
   /** Asking: where, when, and what helps to find them. The code is given once and kept only as its fingerprint. */
-  ask(site: string, x: { kind: "see" | "remove"; places: readonly string[]; start: number; end: number; wear: string }): CmRes & { code?: string } {
+  ask(site: string, x: { kind: "see" | "remove"; places: readonly string[]; start: number; end: number; wear: string; lang?: string }): CmRes & { code?: string } {
     const s = this.signs[site], T = this.now(), wear = x.wear.trim(); if (!s) return vNo("no_site"); const L = s.places.filter((p) => x.places.includes(p.id)); if (!L.length || L.length !== x.places.length) return vNo("no_camera");
     if (![x.start, x.end].every((n) => Number.isSafeInteger(n) && n > 0) || x.end <= x.start || x.start > T || x.end - x.start > CV_V.span_max_s) return vNo("times"); if (wear.length < CV_V.wear_least || wear.length > CV_V.wear_most) return vNo("wear");
     if (x.start < T - this.cams.keepDays(site) * 86_400) return vNo("deleted"); const code = this.code().replace(/[\s-]/g, "").toUpperCase(); if (code.length < CV_V.code_length || this.asks.some((a) => a.code === this.key(code))) return vNo("code");
     const r = this.cams.ask({ site, kind: x.kind, cameras: [...new Set(L.flatMap((p) => p.cameras))], start: x.start, end: Math.min(x.end, T) }); if (!r.ok) return r;
-    this.asks.push({ request: r.id!, code: this.key(code), wear, places: [...x.places], pack: null, until: 0, opened: [], asked: T, over: null, gone: false }); return { ok: true, id: r.id!, code };
+    this.asks.push({ request: r.id!, code: this.key(code), wear, lang: x.lang ?? "en", places: [...x.places], pack: null, until: 0, opened: [], asked: T, over: null, gone: false }); return { ok: true, id: r.id!, code };
   }
   /** What the person sees with their code. */
   look(code: string): CvState | null {

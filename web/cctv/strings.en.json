@@ -516,5 +516,8 @@
  "cv_v_only_eg": "The person in the yellow raincoat",
  "cv_v_e_only": "Say which person stays clear.",
  "cv_v_door": "The sign at the door",
- "cv_v_door_how": "People who scan it can ask for their own video."
+ "cv_v_door_how": "People who scan it can ask for their own video.",
+ "cv_t_today": "LynkAssist: what else needs you",
+ "cv_t_late": "The answer is late",
+ "cv_v_maybe": "LynkAssist: look here first"
 }

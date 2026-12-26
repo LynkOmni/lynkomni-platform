@@ -12,7 +12,7 @@ const vzEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").rep
 export class VisitPage {
   at: VzAt = "sign"; kind: "see" | "remove" = "see"; code = ""; private f: Record<string, string> = {}; private places = new Set<string>(); private bad: { text: string; how: string; field: string } | null = null; private info = "";
   /** `midnight` is the start of today where the place is. */
-  constructor(private readonly V: LiveVisitor, private readonly site: string, private readonly midnight: () => number, private readonly now: () => number) {}
+  constructor(private readonly V: LiveVisitor, private readonly site: string, private readonly midnight: () => number, private readonly now: () => number, private readonly lang: () => string = () => "en") {}
   reset(): void { this.at = "sign"; this.code = ""; this.f = {}; this.places.clear(); this.bad = null; this.info = ""; }
   /** What the trail may keep of this page: where it is, never a code or what was typed. */
   where(): { at: VzAt; kind: "see" | "remove" } { return { at: this.at === "code" ? "answer" : this.at, kind: this.kind }; }
@@ -59,7 +59,7 @@ export class VisitPage {
     if (k === "see" || k === "remove") { this.kind = k; this.at = "ask"; } else if (k === "type") this.at = "type"; else if (k === "wrote") { this.at = "answer"; }
     else if (k === "place") { if (!this.places.delete(v)) this.places.add(v); }
     else if (k === "send") {
-      const start = this.midnight() - Number(this.f["day"] ?? 0) * 86_400 + Number(this.f["hour"] ?? 0) * 3600, r = this.V.ask(this.site, { kind: this.kind, places: [...this.places], start, end: start + Number(this.f["span"] ?? 30) * 60, wear: this.f["wear"] ?? "" });
+      const start = this.midnight() - Number(this.f["day"] ?? 0) * 86_400 + Number(this.f["hour"] ?? 0) * 3600, r = this.V.ask(this.site, { kind: this.kind, places: [...this.places], start, end: start + Number(this.f["span"] ?? 30) * 60, wear: this.f["wear"] ?? "", lang: this.lang() });
       if (r.ok) { this.code = r.code!; this.at = "code"; this.f = {}; this.places.clear(); }
       else this.bad = r.why === "wear" ? { text: "cv_v_e_wear", how: "cv_v_wear_why", field: "vzWear" } : r.why === "no_camera" ? { text: "cv_v_e_place", how: "cv_v_where", field: "" } : r.why === "deleted" ? { text: "cv_v_e_deleted", how: "cv_no_video_how", field: "vzDay" } : { text: "cv_v_e_time", how: "cv_no_video_how", field: "vzHour" };
     } else if (k === "look") { const c = this.f["code"] ?? ""; if (this.V.look(c)) { this.code = c; this.f["code"] = ""; this.at = "answer"; } else this.bad = { text: "cv_v_e_code", how: "fd_type_again", field: "vzCode" }; }

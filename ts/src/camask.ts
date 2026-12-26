@@ -46,6 +46,9 @@ function tokens(text: string, lang: string): Tok[] {
   return out;
 }
 
+/** The colours in what a person wrote about their own clothes: "a yellow raincoat and a red bag" is yellow and red. */
+export const ckColours = (text: string, lang: string): string[] => [...new Set(tokens(text, lang).map((x) => x.k as string).filter((k) => COLOURS.includes(k)))];
+
 export function ckRead(text: string, lang: string): CkQuery {
   const T = tokens(text, lang), Q: CkQuery = { any: [], not: [], after: null, before: null, day: null, night: false, cannot: [] }, after = (CAMERA_WORDS.not_after as readonly string[]).includes(lang), isThing = (t: Tok): boolean => SUBS.includes(t.k) || KINDS.includes(t.k) || COLOURS.includes(t.k) || (CAMERA_WORDS.cannot as readonly string[]).includes(t.k);
   Q.night = T.some((t) => t.k === "night"); if (T.some((t) => t.k === "yesterday")) Q.day = "yesterday"; else if (T.some((t) => t.k === "today")) Q.day = "today";

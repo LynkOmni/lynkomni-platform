@@ -193,8 +193,8 @@ const ISSUERS = (): KtIssuer[] => [["Hill University", "university", 300], ["Lak
 const CKS = new CkScan({ t, icon: (id) => icon(id), now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw() }, undefined, "ck:scan:", false);
 const ktLook = (): KtLook => ({ t, icon: (id) => icon(id), date: (iso) => new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)), prefix: "ck:", btn: { primary: "primary", secondary: "secondary" } });
 /** The page behind the sign of a filmed place (LynkCCTV): the sample shop at the corner films its door and its counter. */
-let VZS = visitSample("Corner Shop", (k) => t(k)), VZ = new VisitPage(VZS.V, VZS.site, VZS.midnight, VZS.now);
-const vzFresh = (): void => { VZS = visitSample("Corner Shop", (k) => t(k)); VZ = new VisitPage(VZS.V, VZS.site, VZS.midnight, VZS.now); };
+let VZS = visitSample("Corner Shop", (k) => t(k)), VZ = new VisitPage(VZS.V, VZS.site, VZS.midnight, VZS.now, () => S.lang);
+const vzFresh = (): void => { VZS = visitSample("Corner Shop", (k) => t(k)); VZ = new VisitPage(VZS.V, VZS.site, VZS.midnight, VZS.now, () => S.lang); };
 const vzLook = (): VzLook => ({ t, icon: (id) => icon(id), day: (s) => new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium" }).format(new Date(s * 1000)), hour: (h) => new Intl.DateTimeFormat(W.htmlLang(), { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(new Date(h * 3_600_000)), span: (m) => new Intl.NumberFormat(W.htmlLang(), { style: "unit", unit: m < 60 ? "minute" : "hour", unitDisplay: "long" }).format(m < 60 ? m : m / 60), btn: { primary: "primary", secondary: "secondary" } });
 function checkBody(): string {
   const l = ktLook(), told = P.tell ? ktReportHtml(l) : "";

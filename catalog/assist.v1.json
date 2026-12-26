@@ -2482,6 +2482,44 @@
    "status": "built",
    "note": "LynkGate: puts the facts of a charge a driver says is wrong beside a draft answer (ts/src/gateassist.ts); never says who is right and never gives money back; a person who did not make the charge decides",
    "offline": "device"
+  },
+  {
+   "id": "cctv_today",
+   "area": "cameras",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "LynkCCTV: what needs a person at the site besides the open alarms, worst first, from its own records (ts/src/camassist.ts); never says who somebody is, never accuses and never changes a camera",
+   "offline": "device"
+  },
+  {
+   "id": "cctv_find_asker",
+   "area": "cameras",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "LynkCCTV: where somebody who asked for their own video may be, by the time, the place and the colours they wrote about (ts/src/camassist.ts); never by a face, only somewhere to look first; a member of staff looks, picks who stays clear and answers",
+   "offline": "device"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

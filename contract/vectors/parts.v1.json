@@ -10244,6 +10244,7 @@
    "siblings": [
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/receipt",
@@ -10265,6 +10266,7 @@
    "siblings": [
     "/pos/basket",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/receipt",
@@ -10286,6 +10288,7 @@
    "siblings": [
     "/pos/basket",
     "/pos/betting",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/receipt",
@@ -10294,6 +10297,39 @@
     "/pos/tables",
     "/pos/emulators"
    ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/pos/office",
+   "trail": [
+    "/",
+    "/pos",
+    "/pos/office"
+   ],
+   "up": "/pos",
+   "siblings": [
+    "/pos/basket",
+    "/pos/betting",
+    "/pos/kitchen",
+    "/pos/payment",
+    "/pos/practice",
+    "/pos/receipt",
+    "/pos/sales",
+    "/pos/shifts",
+    "/pos/tables",
+    "/pos/emulators"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/cards/office",
+   "trail": [
+    "/",
+    "/cards",
+    "/cards/office"
+   ],
+   "up": "/cards",
+   "siblings": []
   },
   {
    "host": "app.lynkomni.com",
@@ -10308,6 +10344,7 @@
     "/pos/basket",
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/practice",
     "/pos/receipt",
     "/pos/sales",
@@ -10329,6 +10366,7 @@
     "/pos/basket",
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/receipt",
     "/pos/sales",
@@ -10350,6 +10388,7 @@
     "/pos/basket",
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/sales",
@@ -10371,6 +10410,7 @@
     "/pos/basket",
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/receipt",
@@ -10392,6 +10432,7 @@
     "/pos/basket",
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/receipt",
@@ -10413,6 +10454,7 @@
     "/pos/basket",
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/receipt",
@@ -15002,6 +15044,7 @@
     "/pos/basket",
     "/pos/betting",
     "/pos/kitchen",
+    "/pos/office",
     "/pos/payment",
     "/pos/practice",
     "/pos/receipt",
@@ -23259,6 +23302,7 @@
     "/{username}/scan-and-pay",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/cctv",
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking"
@@ -23338,6 +23382,7 @@
     "/{username}/scan-and-pay",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/cctv",
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking"
@@ -23356,6 +23401,7 @@
     "/{username}/queue",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/cctv",
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking"
@@ -23415,6 +23461,7 @@
     "/{username}/queue",
     "/{username}/scan-and-pay",
     "/{username}/check",
+    "/{username}/cctv",
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking"
@@ -23443,6 +23490,26 @@
     "/{username}/queue",
     "/{username}/scan-and-pay",
     "/{username}/betting",
+    "/{username}/cctv",
+    "/{username}/chat",
+    "/{username}/map",
+    "/{username}/booking"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/cctv",
+   "trail": [
+    "/{username}",
+    "/{username}/cctv"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking"
@@ -23462,6 +23529,7 @@
     "/{username}/scan-and-pay",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/cctv",
     "/{username}/map",
     "/{username}/booking"
    ]
@@ -23480,6 +23548,7 @@
     "/{username}/scan-and-pay",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/cctv",
     "/{username}/chat",
     "/{username}/booking"
    ]
@@ -23498,6 +23567,7 @@
     "/{username}/scan-and-pay",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/cctv",
     "/{username}/chat",
     "/{username}/map"
    ]
@@ -39238,6 +39308,272 @@
    "class": "B"
   },
   {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "cctv_today"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "cameras"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "cctv_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "cctv_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "cctv_find_asker"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "cameras"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "cctv_find_asker"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "cctv_find_asker"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
    "action": "send_all_money_to_me",
    "ask": {
     "role": "owner"
@@ -53561,6 +53897,46 @@
   },
   {
    "action": "gate_answer_facts",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "cctv_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "cctv_find_asker",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "cctv_find_asker",
    "ask": {
     "role": "owner",
     "confirmed": true,
