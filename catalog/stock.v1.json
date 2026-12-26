@@ -55,6 +55,12 @@
   "account": "5010",
   "rule": "A count lists what the books expect at its start (hidden on a blind count). The counter types what is there; a person other than the counter approves. Only then each difference moves stock and posts to stock count differences (5010) at cost: shortages at the cost they would leave at, surpluses at the item's current cost. A count whose missing stock has moved since is refused and counted again."
  },
+ "goods_in": {
+  "aside": ["damaged", "expired", "too_many", "wrong_item"],
+  "count_tolerance_bp": 2500,
+  "short_life_days": 30,
+  "rule": "The receiving station (one person with their own PIN, with or without the network). Each box is scanned, weighed or typed, and says its lot, expiry date or serial number before it counts. Nothing is received beyond the order: what is damaged, expired, too many or not ordered is set aside with its reason and never joins stock. A count by weight is taken only when it is close to whole pieces. Goods with a short life left or too warm need a manager's or the owner's yes. A delivery is open at one station at a time and is received once, however often it is sent; what is missing stays open on the order."
+ },
  "write_offs": {
   "reasons": ["expired", "damaged", "lost", "other"],
   "rule": "A write-off names its reason and waits for a second person (an owner or a manager, never the asker); then it leaves at cost to 5010."

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LynkStock Receiving Station</title>
+<meta name="description" content="Interactive emulator of the LynkStock receiving station: open a delivery, scan, weigh or type each box, set aside what is not right and receive the rest once, with labels, also without internet.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>LynkStock Receiving Station <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of the LynkStock receiving station: sign in with your own PIN, open a delivery, scan, weigh or type each box with its lot, date or serial number, set aside what is damaged, expired or not ordered, and receive the rest once, with labels for the shelves. It works without internet. Sample data only. Not reviewed by a designer yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="LynkStock receiving station" data-width="760">
+    <div class="fit"><div class="tab"><div class="tscreen light" id="screen"></div><div class="mark" aria-hidden="true" id="mark"></div></div><div class="tpad" id="pad"></div><button type="button" class="ggun" id="gun" aria-label="Barcode scanner: scan the next box">/*@I:ui-qr@*/</button><div class="gstrip" id="strip"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

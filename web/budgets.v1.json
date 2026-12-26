@@ -526,6 +526,12 @@
    "root": "#screen",
    "file_kb": 2090,
    "file_kb_reason": "Raised from 2075 to 2090 KB on 25 December 2026 (lane M5 joined with train 15): this page carries the shared words and message list of both, LynkCCTV's, LynkGate's and LynkExchange's new messages among them, each piece within its own stated rise; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2060 to 2075 KB on 25 December 2026 (LynkGate's control room): the words of the control room in every language and its page; first-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate control room carries the shared device parts, LIVE ALERTS and four LynkGate engines with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "goods-in": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1965,
+   "file_kb_reason": "Raised from 600 to 1965 KB on 26 December 2026 (lane M5): LynkStock's new receiving station: the staff device's shell, the receiving engine and every word in every language."
   }
  }
 }

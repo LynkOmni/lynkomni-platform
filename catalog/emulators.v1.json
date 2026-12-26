@@ -362,9 +362,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "goods-in",
    "build_section": 14,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",

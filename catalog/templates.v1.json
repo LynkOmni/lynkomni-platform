@@ -536,6 +536,7 @@
   "lynk-cdisplay": "device",
   "files-signing": "device",
   "stock-scanner": "device",
+  "goods-in": "device",
   "rider-phone": "device",
   "mesh-relay": "device",
   "vcard-card": "device",

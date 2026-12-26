@@ -521,6 +521,7 @@ DEVICES = {
     "motion-cockpit": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-shore-office": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "stock-scanner": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "goods-in": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "button-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "vcard-card": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "mesh-relay": (["#screenA", "#screenB"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
