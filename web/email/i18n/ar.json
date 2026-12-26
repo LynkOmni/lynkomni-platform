@@ -87,6 +87,8 @@
   "em_vote_reminder": "التصويت يُغلق قريبًا",
   "em_vote_results": "صدرت نتائج التصويت",
   "em_vote_rules_changed": "تغيّرت قاعدة في التصويت",
-  "em_word": "كلمتك السرية: {word}"
+  "em_word": "كلمتك السرية: {word}",
+  "em_booking_place_gone": "يرجى اختيار مكان آخر",
+  "em_layout_deletes_soon": "سيُحذف مخطط محفوظ قريبًا"
  }
 }

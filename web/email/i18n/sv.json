@@ -87,6 +87,8 @@
   "em_vote_reminder": "Omröstningen stänger snart",
   "em_vote_results": "Resultatet av omröstningen är klart",
   "em_vote_rules_changed": "En regel i omröstningen har ändrats",
-  "em_word": "Ditt hemliga ord: {word}"
+  "em_word": "Ditt hemliga ord: {word}",
+  "em_booking_place_gone": "Välj en annan plats",
+  "em_layout_deletes_soon": "En sparad layout tas snart bort"
  }
 }

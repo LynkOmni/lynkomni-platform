@@ -38,7 +38,7 @@ module LynkOmni
     "assistant" => { "assist" => "m", "drafts" => "m" }.freeze,
     "cards" => { "cards" => "mc", "limits" => "mc", "statements" => "lg" }.freeze,
     "developer" => { "apps" => "lgmc" }.freeze,
-    "bookings" => { "availability" => "lg", "bookings" => "mc" }.freeze,
+    "bookings" => { "availability" => "lg", "bookings" => "mc", "layouts" => "lg" }.freeze,
     "essentials" => { "purchases" => "lgmc" }.freeze,
     "motion-land" => { "units" => "lg", "trips" => "lg", "places" => "lg", "routes" => "lg", "maps" => "lg" }.freeze,
     "motion-sea" => { "units" => "lg", "voyages" => "lg", "places" => "lg", "maps" => "lg" }.freeze,

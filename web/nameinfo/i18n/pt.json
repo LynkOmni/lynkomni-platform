@@ -70,6 +70,7 @@
   "nma_vcard": "Cartões para gastar, emitidos por um parceiro licenciado.",
   "nma_vote": "Realize votações e eleições seguras para qualquer grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "O que é {name}?"
+  "nmi_what_q": "O que é {name}?",
+  "nma_layout": "Disponha lugares, mesas, camas, bancas e estacionamento à sua maneira."
  }
 }

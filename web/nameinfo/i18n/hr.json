@@ -70,6 +70,7 @@
   "nma_vcard": "Kartice za potrošnju koje izdaje licencirani partner.",
   "nma_vote": "Provodite sigurna glasanja i izbore za bilo koju skupinu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Što je {name}?"
+  "nmi_what_q": "Što je {name}?",
+  "nma_layout": "Rasporedite sjedala, stolove, krevete, štandove i parkiralište kako želite."
  }
 }

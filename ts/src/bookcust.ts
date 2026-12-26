@@ -83,6 +83,11 @@ function homeHtml(S: BcState, w: BcWorld, L: BcLook): string {
     <ul class="bc-tools" data-order="alpha" data-menu="booking-tools">${menuOrder(tools.map(([id, icon, label]) => ({ id, label, icon })), L.lang).map((x) => `<li><button type="button" data-act="bc:go:${x.id}">${L.icon(x.icon)}<span>${esc(x.label)}</span></button></li>`).join("")}</ul>
     ${BOOKFIND.groups.map((g) => `<section><h2 class="bc-g">${esc(t(`bc_g_${g}`))}</h2><ul class="bc-svcs" data-order="alpha" data-menu="booking-${g}">${menuOrder(BOOKFIND.services.filter((s) => s.group === g).map((s) => ({ id: s.id as string, label: t(`bc_s_${s.id}`), icon: s.icon as string })), L.lang).map((s) => `<li><button type="button" data-act="bc:svc:${s.id}"><span class="bc-ic">${L.icon(s.icon)}</span><span>${esc(s.label)}</span></button></li>`).join("")}</ul></section>`).join("")}`;
 }
+/** The words of every service in the reader's own language, for reading a typed sentence. */
+export function bcWords(L: Pick<BcLook, "t" | "lang">, today: string, currency: string, decimals: number): Parameters<typeof bfRead>[1] {
+  const l = (key: string): string[] => L.t(key).split(/[,،、，፣]/).map((x) => x.trim()).filter(Boolean);
+  return { names: Object.fromEntries(BOOKFIND.services.map((s) => [s.id, [...l(`bc_w_${s.id}`), L.t(`bc_s_${s.id}`)]])), lang: L.lang, today, currency, decimals, nights: l("bc_w_nights"), tomorrow: [L.t("bc_w_tomorrow")] };
+}
 /** What the typed sentence was read as, so the person sees it before the list. */
 const readBack = (S: BcState, L: BcLook): string => [S.ask.svc ? L.t(`bc_s_${S.ask.svc}`) : L.t("bc_everything"), S.ask.date ? day(L, S.ask.date) : L.t("bc_any_day"), `${L.t("bc_people")}: ${L.num(S.ask.guests)}`, ...(!S.ask.svc || bfService(S.ask.svc)!.way === "nights" ? [`${L.t("bc_nights")}: ${L.num(S.ask.nights)}`] : []), ...(S.ask.max === null ? [] : [`${L.t("bc_most")}: ${L.money(S.ask.max)}`])].join(", ");
 function resultsHtml(S: BcState, w: BcWorld, L: BcLook): string {
@@ -317,8 +322,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   if (k === "say") {
     S.ask.max = S.most.trim() ? amount(S.most) : null;
     if (S.text.trim()) {
-      const names = Object.fromEntries(BOOKFIND.services.map((s) => [s.id, [...L.t(`bc_w_${s.id}`).split(/[,،、，፣]/).map((x) => x.trim()).filter(Boolean), L.t(`bc_s_${s.id}`)]]));
-      const r = bfRead(S.text, { names, lang: L.lang, today: today(w), currency: w.currency, decimals: w.decimals, nights: L.t("bc_w_nights").split(/[,،、，፣]/).map((x) => x.trim()).filter(Boolean), tomorrow: [L.t("bc_w_tomorrow")] });
+      const r = bfRead(S.text, bcWords(L, today(w), w.currency, w.decimals));
       S.ask = { ...S.ask, svc: r.svc || S.ask.svc, date: r.date || S.ask.date, guests: r.guests ?? S.ask.guests, nights: r.nights ?? S.ask.nights, max: r.max ?? S.ask.max };
     }
     S.again = false; return go({ at: "results" });

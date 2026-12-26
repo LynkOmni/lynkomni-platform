@@ -87,6 +87,8 @@
   "em_vote_reminder": "ভোট শিগগির বন্ধ হবে",
   "em_vote_results": "ভোটের ফল প্রকাশ হয়েছে",
   "em_vote_rules_changed": "ভোটের একটি নিয়ম বদলেছে",
-  "em_word": "আপনার গোপন শব্দ: {word}"
+  "em_word": "আপনার গোপন শব্দ: {word}",
+  "em_booking_place_gone": "অনুগ্রহ করে অন্য একটি আসন বেছে নিন",
+  "em_layout_deletes_soon": "একটি সংরক্ষিত নকশা শীঘ্রই মুছে যাবে"
  }
 }

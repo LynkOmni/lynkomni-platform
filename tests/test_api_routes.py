@@ -4,6 +4,7 @@ from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from core import developers as D
+from tools.layouts_vectors import BOOKS as LAYOUTS  # noqa: E402
 from services.platform import Platform
 
 T = 1_800_000_000
@@ -175,6 +176,7 @@ class Shape(Base):
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
         t.everything()
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
+        t.p.shared.set_role("m1", "own", "owner", "x"); t.p.layouts.use("m1", "event", "e1", LAYOUTS[0], "own", now=1_800_000_000)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:

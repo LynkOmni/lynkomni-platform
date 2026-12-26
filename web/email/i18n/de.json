@@ -87,6 +87,8 @@
   "em_vote_reminder": "Die Abstimmung endet bald",
   "em_vote_results": "Die Ergebnisse der Abstimmung sind da",
   "em_vote_rules_changed": "Eine Regel der Abstimmung wurde geändert",
-  "em_word": "Ihr geheimes Wort: {word}"
+  "em_word": "Ihr geheimes Wort: {word}",
+  "em_booking_place_gone": "Bitte wählen Sie einen anderen Platz",
+  "em_layout_deletes_soon": "Ein gespeichertes Layout wird bald gelöscht"
  }
 }

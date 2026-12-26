@@ -70,6 +70,7 @@
   "nma_vcard": "Harcama kartları, lisanslı bir iş ortağı tarafından verilir.",
   "nma_vote": "Her grup için güvenli oylama ve seçimler yapın.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} nedir?"
+  "nmi_what_q": "{name} nedir?",
+  "nma_layout": "Koltukları, masaları, yatakları, tezgâhları ve otoparkı istediğiniz gibi yerleştirin."
  }
 }

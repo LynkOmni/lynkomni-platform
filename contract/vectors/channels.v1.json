@@ -8912,5 +8912,686 @@
    "text": "backs",
    "digits": "backs"
   }
- ]
+ ],
+ "seats": {
+  "ctx": {
+   "name": "Garden Concert",
+   "sections": [
+    [
+     "Front",
+     "$30.00",
+     5
+    ],
+    [
+     "Balcony",
+     "$15.00",
+     0
+    ]
+   ]
+  },
+  "offers": {
+   "1": [
+    [
+     "A1",
+     "$30.00"
+    ]
+   ],
+   "2": [
+    [
+     "A1, A2",
+     "$60.00"
+    ],
+    [
+     "B3, B4",
+     "$60.00"
+    ]
+   ],
+   "3": []
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_b_title",
+       {
+        "name": "Garden Concert"
+       }
+      ],
+      [
+       "ch_b_section",
+       {
+        "n": 1,
+        "name": "Front",
+        "price": "$30.00",
+        "left": 5
+       }
+      ],
+      [
+       "ch_b_full",
+       {
+        "n": 2,
+        "name": "Balcony",
+        "price": "$15.00",
+        "left": 0
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_b_title",
+       {
+        "name": "Garden Concert"
+       }
+      ],
+      [
+       "ch_b_section",
+       {
+        "n": 1,
+        "name": "Front",
+        "price": "$30.00",
+        "left": 5
+       }
+      ],
+      [
+       "ch_b_full",
+       {
+        "n": 2,
+        "name": "Balcony",
+        "price": "$15.00",
+        "left": 0
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "page": [
+      [
+       "ch_b_title",
+       {
+        "name": "Garden Concert"
+       }
+      ],
+      [
+       "ch_b_section",
+       {
+        "n": 1,
+        "name": "Front",
+        "price": "$30.00",
+        "left": 5
+       }
+      ],
+      [
+       "ch_b_full",
+       {
+        "n": 2,
+        "name": "Balcony",
+        "price": "$15.00",
+        "left": 0
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_b_many",
+       {
+        "max": 6
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "ch_b_many",
+       {
+        "max": 6
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_b_offer",
+       {
+        "places": "A1, A2",
+        "total": "$60.00"
+       }
+      ],
+      [
+       "ch_b_take",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_b_other",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_b_offer",
+       {
+        "places": "B3, B4",
+        "total": "$60.00"
+       }
+      ],
+      [
+       "ch_b_take",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_b_offer",
+       {
+        "places": "B3, B4",
+        "total": "$60.00"
+       }
+      ],
+      [
+       "ch_b_take",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_b_asked",
+       {
+        "places": "B3, B4"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "ask": [
+       0,
+       2,
+       1
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_b_title",
+       {
+        "name": "Garden Concert"
+       }
+      ],
+      [
+       "ch_b_section",
+       {
+        "n": 1,
+        "name": "Front",
+        "price": "$30.00",
+        "left": 5
+       }
+      ],
+      [
+       "ch_b_full",
+       {
+        "n": 2,
+        "name": "Balcony",
+        "price": "$15.00",
+        "left": 0
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_b_many",
+       {
+        "max": 6
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ch_b_none",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_b_none",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_b_many",
+       {
+        "max": 6
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_b_offer",
+       {
+        "places": "A1",
+        "total": "$30.00"
+       }
+      ],
+      [
+       "ch_b_take",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_b_offer",
+       {
+        "places": "A1",
+        "total": "$30.00"
+       }
+      ],
+      [
+       "ch_b_take",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "ch_b_title",
+       {
+        "name": "Garden Concert"
+       }
+      ],
+      [
+       "ch_b_section",
+       {
+        "n": 1,
+        "name": "Front",
+        "price": "$30.00",
+        "left": 5
+       }
+      ],
+      [
+       "ch_b_full",
+       {
+        "n": 2,
+        "name": "Balcony",
+        "price": "$15.00",
+        "left": 0
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_b_title",
+       {
+        "name": "Garden Concert"
+       }
+      ],
+      [
+       "ch_b_section",
+       {
+        "n": 1,
+        "name": "Front",
+        "price": "$30.00",
+        "left": 5
+       }
+      ],
+      [
+       "ch_b_full",
+       {
+        "n": 2,
+        "name": "Balcony",
+        "price": "$15.00",
+        "left": 0
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_b_many",
+       {
+        "max": 6
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_b_title",
+       {
+        "name": "Garden Concert"
+       }
+      ],
+      [
+       "ch_b_section",
+       {
+        "n": 1,
+        "name": "Front",
+        "price": "$30.00",
+        "left": 5
+       }
+      ],
+      [
+       "ch_b_full",
+       {
+        "n": 2,
+        "name": "Balcony",
+        "price": "$15.00",
+        "left": 0
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ]
+  ]
+ }
 }

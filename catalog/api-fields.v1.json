@@ -3,6 +3,7 @@
  "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
  "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or anyone's position; the places and corners of LynkMap are the business's own shop, gate or area, put there by it.",
  "gives": {
+  "bookings:layouts.read": {"id": "text", "service": "text", "name": "text", "set_by": "text?", "version": "whole", "places": "whole", "layout": "object"},
   "pos:sales.read": {"id": "text", "made_at": "time", "currency": "text", "total_minor": "money", "tax_minor": "money", "discount_minor": "money", "returned_minor": "money", "voided": "yesno", "lines": "list"},
   "pos:catalog.read": {"id": "text", "name": "text", "unit": "text", "price_minor": "money", "currency": "text", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno", "archived": "yesno", "waiting": "yesno", "changed_at": "time"},
   "stock:holds.read": {"id": "text", "product": "text", "quantity_thousandths": "whole", "order": "text", "state": "text", "ends_at": "time"},

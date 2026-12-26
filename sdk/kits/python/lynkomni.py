@@ -36,7 +36,7 @@ APIS = {
     "assistant": {"assist": "m", "drafts": "m"},
     "cards": {"cards": "mc", "limits": "mc", "statements": "lg"},
     "developer": {"apps": "lgmc"},
-    "bookings": {"availability": "lg", "bookings": "mc"},
+    "bookings": {"availability": "lg", "bookings": "mc", "layouts": "lg"},
     "essentials": {"purchases": "lgmc"},
     "motion-land": {"units": "lg", "trips": "lg", "places": "lg", "routes": "lg", "maps": "lg"},
     "motion-sea": {"units": "lg", "voyages": "lg", "places": "lg", "maps": "lg"},

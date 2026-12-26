@@ -87,6 +87,8 @@
   "em_vote_reminder": "การลงคะแนนใกล้ปิดแล้ว",
   "em_vote_results": "ผลการลงคะแนนออกแล้ว",
   "em_vote_rules_changed": "กฎข้อหนึ่งของการลงคะแนนเปลี่ยนไป",
-  "em_word": "คำลับของคุณ: {word}"
+  "em_word": "คำลับของคุณ: {word}",
+  "em_booking_place_gone": "โปรดเลือกที่นั่งอื่น",
+  "em_layout_deletes_soon": "ผังที่บันทึกไว้จะถูกลบเร็ว ๆ นี้"
  }
 }

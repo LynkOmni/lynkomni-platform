@@ -164,6 +164,7 @@ type DeveloperAPI struct{ Apps Records }
 type BookingsAPI struct {
 	Availability Records
 	Bookings     Records
+	Layouts      Records
 }
 type EssentialsAPI struct{ Purchases Records }
 type MotionLandAPI struct {
@@ -324,7 +325,7 @@ func apis(c *Client) Apis {
 		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "m"), Drafts: r("assistant", "drafts", "m")},
 		Cards:       CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
 		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
-		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc")},
+		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc"), Layouts: r("bookings", "layouts", "lg")},
 		Essentials:  EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
 		MotionLand:  MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
 		MotionSea:   MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
@@ -432,6 +433,15 @@ type SurveyAnswersAnswers struct {
 	Number   *int64  `json:"number,omitempty"`
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
+}
+type BookingsLayouts struct {
+	Id      string         `json:"id"`
+	Service string         `json:"service"`
+	Name    string         `json:"name"`
+	SetBy   *string        `json:"set_by,omitempty"`
+	Version int64          `json:"version"`
+	Places  int64          `json:"places"`
+	Layout  map[string]any `json:"layout"`
 }
 type PosSales struct {
 	Id            string          `json:"id"`

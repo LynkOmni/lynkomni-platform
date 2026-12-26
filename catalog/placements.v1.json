@@ -3910,6 +3910,17 @@
     "sitemap"
    ],
    "section": 7
+  },
+  {
+   "id": "lynklayout",
+   "kind": "service",
+   "what": "LynkLayout, the maker of seat, table, desk, bed, stall and parking layouts used by every service that needs one (its public page, picture mark and any advert wait for the name check)",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 9
   }
  ]
 }

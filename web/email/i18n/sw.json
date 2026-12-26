@@ -87,6 +87,8 @@
   "em_vote_reminder": "Kura itafungwa hivi karibuni",
   "em_vote_results": "Matokeo ya kura yametoka",
   "em_vote_rules_changed": "Kanuni moja ya kura imebadilika",
-  "em_word": "Neno lako la siri: {word}"
+  "em_word": "Neno lako la siri: {word}",
+  "em_booking_place_gone": "Tafadhali chagua nafasi nyingine",
+  "em_layout_deletes_soon": "Mpangilio uliohifadhiwa utafutwa hivi karibuni"
  }
 }

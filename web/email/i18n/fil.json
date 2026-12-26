@@ -87,6 +87,8 @@
   "em_vote_reminder": "Malapit nang magsara ang botohan",
   "em_vote_results": "Lumabas na ang resulta ng botohan",
   "em_vote_rules_changed": "Nagbago ang isang tuntunin ng botohan",
-  "em_word": "Ang iyong lihim na salita: {word}"
+  "em_word": "Ang iyong lihim na salita: {word}",
+  "em_booking_place_gone": "Pumili po ng ibang puwesto",
+  "em_layout_deletes_soon": "Malapit nang burahin ang isang naka-save na ayos"
  }
 }

@@ -87,6 +87,8 @@
   "em_vote_reminder": "ووٽنگ جلد بند ٿيندي",
   "em_vote_results": "ووٽنگ جا نتيجا اچي ويا",
   "em_vote_rules_changed": "ووٽنگ جو هڪ اصول بدلجي ويو",
-  "em_word": "توهان جو ڳجهو لفظ: {word}"
+  "em_word": "توهان جو ڳجهو لفظ: {word}",
+  "em_booking_place_gone": "مهرباني ڪري ٻي جاءِ چونڊيو",
+  "em_layout_deletes_soon": "هڪ محفوظ ٿيل نقشو جلد ڊليٽ ٿيندو"
  }
 }

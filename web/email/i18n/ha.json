@@ -87,6 +87,8 @@
   "em_vote_reminder": "Zaɓen zai rufe nan ba da daɗewa ba",
   "em_vote_results": "Sakamakon zaɓen ya fito",
   "em_vote_rules_changed": "Wata dokar zaɓen ta canja",
-  "em_word": "Kalmar sirrinka: {word}"
+  "em_word": "Kalmar sirrinka: {word}",
+  "em_booking_place_gone": "Da fatan za a zaɓi wani wuri",
+  "em_layout_deletes_soon": "Za a goge wani tsari da aka adana nan ba da daɗewa ba"
  }
 }

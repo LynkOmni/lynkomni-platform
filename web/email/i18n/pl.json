@@ -87,6 +87,8 @@
   "em_vote_reminder": "Głosowanie wkrótce się kończy",
   "em_vote_results": "Są już wyniki głosowania",
   "em_vote_rules_changed": "Zmieniła się zasada głosowania",
-  "em_word": "Twoje tajne słowo: {word}"
+  "em_word": "Twoje tajne słowo: {word}",
+  "em_booking_place_gone": "Prosimy wybrać inne miejsce",
+  "em_layout_deletes_soon": "Zapisany układ wkrótce zostanie usunięty"
  }
 }

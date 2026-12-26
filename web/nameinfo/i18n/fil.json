@@ -70,6 +70,7 @@
   "nma_vcard": "Mga card na panggastos, inilalabas ng lisensyadong partner.",
   "nma_vote": "Magpatakbo ng ligtas na botohan at halalan para sa anumang grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Ano ang {name}?"
+  "nmi_what_q": "Ano ang {name}?",
+  "nma_layout": "Ayusin ang mga upuan, mesa, kama, puwesto ng tinda at paradahan sa gusto mong paraan."
  }
 }

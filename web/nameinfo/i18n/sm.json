@@ -70,6 +70,7 @@
   "nma_vcard": "Kata mo le faʻaaluina o tupe, tuʻuina mai e se paaga e iai le laisene.",
   "nma_vote": "Faʻatautaia palota saogalemu mo soʻo se vaega.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "O le a le {name}?"
+  "nmi_what_q": "O le a le {name}?",
+  "nma_layout": "Faatulaga nofoa, laulau, moega, fale faʻatau ma paka i lau faiga."
  }
 }

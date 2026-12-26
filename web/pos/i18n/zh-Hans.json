@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
+ "source_sha256": "846d4221b4d4a08ac37d7421bc91a1c67c8c0c810dcfc1d79e95747e769c3fa2",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -526,6 +526,19 @@
   "why_sync_retry": "网络已恢复；先发送了销售和付款，图片最后发送。",
   "wrong_code": "代码错误",
   "wrong_pin": "密码错误",
-  "your_total": "您的合计"
+  "your_total": "您的合计",
+  "ch_b_asked": "我们已申请 {places}。短信会告诉您如何付款。付款确认后即预订成功。",
+  "ch_b_dial": "预订座位",
+  "ch_b_full": "{n}. {name}：已满",
+  "ch_b_many": "要几个座位？1 到 {max}",
+  "ch_b_none": "没有更多相连的座位。请减少数量。",
+  "ch_b_offer": "{places}。总计：{total}",
+  "ch_b_other": "{n}. 其他座位",
+  "ch_b_sample": "示例音乐会",
+  "ch_b_sec_1": "前排区",
+  "ch_b_sec_2": "楼座",
+  "ch_b_section": "{n}. {name}：{price}，剩余 {left}",
+  "ch_b_take": "{n}. 预订这些",
+  "ch_b_title": "{name}：请选择区域"
  }
 }

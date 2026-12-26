@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
  "texts": {
   "nm_academy": "ኮርሶች እና ስልጠና",
   "nm_acc": "ሂሳብ አያያዝ",
@@ -49,6 +49,7 @@
   "nm_inv": "ደረሰኞች",
   "nm_jobs": "ሥራዎች እና ቅጥር",
   "nm_kiosk": "የራስ አገልግሎት ኪዮስክ",
+  "nm_layout": "የመቀመጫና የጠረጴዛ አቀማመጥ",
   "nm_letter": "ጋዜጣ",
   "nm_map": "ካርታዎች እና አቅጣጫዎች",
   "nm_market": "የገበያ ቦታ",

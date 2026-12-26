@@ -70,6 +70,7 @@
   "nma_vcard": "Thẻ để chi tiêu, do đối tác được cấp phép phát hành.",
   "nma_vote": "Tổ chức bỏ phiếu và bầu cử an toàn cho mọi nhóm.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} là gì?"
+  "nmi_what_q": "{name} là gì?",
+  "nma_layout": "Sắp xếp ghế, bàn, giường, quầy và bãi đỗ xe theo ý bạn."
  }
 }

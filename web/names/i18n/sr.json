@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
  "texts": {
   "nm_academy": "Курсеви и обука",
   "nm_acc": "Рачуноводство",
@@ -49,6 +49,7 @@
   "nm_inv": "Фактурисање",
   "nm_jobs": "Послови и запошљавање",
   "nm_kiosk": "Киоск за самоуслугу",
+  "nm_layout": "Распоред седишта и столова",
   "nm_letter": "Билтен",
   "nm_map": "Мапе и путање",
   "nm_market": "Пијаца",

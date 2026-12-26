@@ -87,6 +87,8 @@
   "em_vote_reminder": "投票即将截止",
   "em_vote_results": "投票结果已公布",
   "em_vote_rules_changed": "投票的一条规则已更改",
-  "em_word": "您的暗语：{word}"
+  "em_word": "您的暗语：{word}",
+  "em_booking_place_gone": "请选择其他座位",
+  "em_layout_deletes_soon": "一份已保存的布局图即将被删除"
  }
 }

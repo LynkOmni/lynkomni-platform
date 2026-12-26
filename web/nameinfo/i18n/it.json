@@ -70,6 +70,7 @@
   "nma_vcard": "Carte per spendere, emesse da un partner autorizzato.",
   "nma_vote": "Organizzi votazioni ed elezioni sicure per qualsiasi gruppo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Che cos'è {name}?"
+  "nmi_what_q": "Che cos'è {name}?",
+  "nma_layout": "Disponga posti, tavoli, letti, banchi e parcheggi come vuole lei."
  }
 }

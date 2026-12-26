@@ -87,6 +87,8 @@
   "em_vote_reminder": "ምርጫው በቅርቡ ይዘጋል",
   "em_vote_results": "የምርጫው ውጤት ወጥቷል",
   "em_vote_rules_changed": "አንድ የምርጫ ደንብ ተቀይሯል",
-  "em_word": "ሚስጥራዊ ቃልዎ፦ {word}"
+  "em_word": "ሚስጥራዊ ቃልዎ፦ {word}",
+  "em_booking_place_gone": "እባክዎ ሌላ ቦታ ይምረጡ",
+  "em_layout_deletes_soon": "የተቀመጠ አቀማመጥ በቅርቡ ይሰረዛል"
  }
 }

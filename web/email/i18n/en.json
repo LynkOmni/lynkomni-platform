@@ -87,6 +87,8 @@
   "em_vote_reminder": "The vote closes soon",
   "em_vote_results": "The results of the vote are out",
   "em_vote_rules_changed": "A rule of the vote has changed",
-  "em_word": "Your secret word: {word}"
+  "em_word": "Your secret word: {word}",
+  "em_booking_place_gone": "Please choose another place",
+  "em_layout_deletes_soon": "A saved layout will be deleted soon"
  }
 }

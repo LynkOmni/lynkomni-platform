@@ -87,6 +87,8 @@
   "em_vote_reminder": "La votación termina pronto",
   "em_vote_results": "Ya están los resultados de la votación",
   "em_vote_rules_changed": "Cambió una regla de la votación",
-  "em_word": "Su palabra secreta: {word}"
+  "em_word": "Su palabra secreta: {word}",
+  "em_booking_place_gone": "Elija otro asiento",
+  "em_layout_deletes_soon": "Un plano guardado se eliminará pronto"
  }
 }

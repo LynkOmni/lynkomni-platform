@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
  "texts": {
   "nm_academy": "Amasomo n'amahugurwa",
   "nm_acc": "Ibaruramari",
@@ -49,6 +49,7 @@
   "nm_inv": "Fagitire",
   "nm_jobs": "Akazi no gutanga akazi",
   "nm_kiosk": "Aho kwikorera serivisi",
+  "nm_layout": "Ibishushanyo by'intebe n'ameza",
   "nm_letter": "Ibaruwa y'amakuru",
   "nm_map": "Amakarita n’inzira",
   "nm_market": "Isoko ryo kuri murandasi",

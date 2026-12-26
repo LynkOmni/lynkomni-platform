@@ -87,6 +87,8 @@
   "em_vote_reminder": "Cuộc bỏ phiếu sắp đóng",
   "em_vote_results": "Đã có kết quả bỏ phiếu",
   "em_vote_rules_changed": "Một quy tắc bỏ phiếu đã thay đổi",
-  "em_word": "Từ bí mật của bạn: {word}"
+  "em_word": "Từ bí mật của bạn: {word}",
+  "em_booking_place_gone": "Vui lòng chọn chỗ khác",
+  "em_layout_deletes_soon": "Một sơ đồ đã lưu sắp bị xóa"
  }
 }

@@ -70,6 +70,7 @@
   "nma_vcard": "由持牌合作伙伴发行的消费卡。",
   "nma_vote": "为任何团体举行安全的投票和选举。",
   "nmi_what_a": "{name}（{plain}）：{about}",
-  "nmi_what_q": "{name}是什么？"
+  "nmi_what_q": "{name}是什么？",
+  "nma_layout": "按您的想法布置座位、桌子、床位、摊位和停车位。"
  }
 }

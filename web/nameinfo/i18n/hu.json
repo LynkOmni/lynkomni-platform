@@ -70,6 +70,7 @@
   "nma_vcard": "Költésre szolgáló kártyák, amelyeket egy engedélyes partner bocsát ki.",
   "nma_vote": "Biztonságos szavazások és választások bármilyen csoportnak.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Mi az a {name}?"
+  "nmi_what_q": "Mi az a {name}?",
+  "nma_layout": "Rendezze el az üléseket, asztalokat, ágyakat, standokat és parkolókat, ahogyan szeretné."
  }
 }

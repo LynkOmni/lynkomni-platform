@@ -70,6 +70,7 @@
   "nma_vcard": "Tarjetas para gastar, emitidas por un socio autorizado.",
   "nma_vote": "Organice votaciones y elecciones seguras para cualquier grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "¿Qué es {name}?"
+  "nmi_what_q": "¿Qué es {name}?",
+  "nma_layout": "Coloque asientos, mesas, camas, puestos y aparcamiento a su manera."
  }
 }

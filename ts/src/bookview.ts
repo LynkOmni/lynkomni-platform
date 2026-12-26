@@ -14,6 +14,14 @@ import { LiveHotel } from "./hotellive.js";
 import { HM_PAGES, HomePages } from "./homeview.js";
 import { LiveHomes } from "./homelive.js";
 import { CB_PAGES, CabPages } from "./cabview.js";
+import { SHOWDESK_PAGES, ShowPages } from "./showview.js";
+import { DeskExtra } from "./visitextra.js";
+import { PL_KINDS, plKind } from "./placekinds.js";
+import { LayoutUse } from "./layoutuse.js";
+import { LiveLayouts } from "./layoutlive.js";
+import { PlanView } from "./planview.js";
+import { VISITDESK_PAGES, VisitPages } from "./visitview.js";
+import { HIRE_PAGES, HirePages } from "./hireview.js";
 import { CV_PAGES, CarPages } from "./carview.js";
 import { LN_PAGES, LinePages } from "./lineview.js";
 import { LiveLine } from "./linelive.js";
@@ -22,8 +30,8 @@ import { HOMES } from "./homes.generated.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 type Bf = (k: string, v?: Record<string, string | number>) => string;
-export interface BoCtx { t: Bf; icon: (id: string) => string; today: string; /** The time zone of the business's own country. */ zone: () => string; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
-export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, "bk_prices", "bk_passes", "bk_reviews", "bk_setup"] as const;
+export interface BoCtx { t: Bf; icon: (id: string) => string; today: string; /** The reader's language. */ locale: () => string; /** The time zone of the business's own country. */ zone: () => string; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
+export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES, ...HIRE_PAGES, "bk_plan", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"] as const;
 const boEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BO_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
 const BO_WHY: Record<string, string> = { too_much: "bo_why_number", parts: "bo_why_number", changed: "sd_why_state", full: "bo_why_full", past: "bo_why_past", guests: "bo_why_guests", not_whole: "bo_why_number", rules: "bo_why_number", share: "bo_why_number", times: "bo_why_number", limit: "bo_why_number", fits: "bo_why_number", name: "bo_why_name", customer: "bo_why_name", units: "bo_why_units", no_service: "bo_why_service", time: "bo_why_time", nights: "bo_why_time", hours: "bo_why_hours", season: "bo_why_time",
@@ -38,22 +46,30 @@ export class BookView {
   who = "grace"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = "";
   f: Record<string, string> = {}; day: string; now: number;
   private people: { id: string; role: string }[] = BO_STAFF.map((p) => ({ id: p.id, role: p.role }));
-  private B!: LiveBooking; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
+  private B!: LiveBooking; private lu!: LayoutUse; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.make(); }
   private make(): void {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
     this.B = new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
     this.X = new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
     this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
-    this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this);
+    this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
+    this.ly = new LiveLayouts(this.people, () => this.now);
+    this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn ? this.c.unit(this.cur()) : null), price: (x) => this.sy.price(x), places: () => this.B.places.map((p) => p.name) });
+    this.lu = new LayoutUse({ t: this.t, e: boEsc, n: (n) => this.digits(n), f: () => this.f, now: () => this.now, who: () => this.who, people: () => this.people.map((p) => [p.id, this.t(BO_STAFF.find((q) => q.id === p.id)?.word ?? "")] as const).filter(([, w]) => w), manages: () => this.manages(), btn: (a, w, c) => this.btn(a, w, c), field: (k, l, e, m) => this.field(k, l, e, m), select: (k, l, o) => this.select(k, l, o), sel: (k, o) => this.sel(k, o), when: (x) => this.when(x), stamp: (x) => this.stamp(x), day: () => this.day, tell: (ok, text) => { this.note = { ok, text }; } }, this.ly, this.pp);
   }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  /** What this business hires out. */
+  readonly sy = new HirePages(this);
   get booking(): LiveBooking { return this.B; }
   get more(): LiveBookingPlus { return this.X; }
   get hotel(): LiveHotel { return this.H; }
   get homes(): LiveHomes { return this.L; }
   get rent(): CarPages { return this.cv; }
   get cabs(): CabPages { return this.cb; }
+  get showDesk(): ShowPages { return this.sv; } get visitDesk(): VisitPages { return this.vt; } get extra(): DeskExtra { return this.vm; } get planner(): PlanView { return this.pp; } get layouts(): LiveLayouts { return this.ly; }
+  locale(): string { return this.c.locale(); }
+  digits(n: number): string { return new Intl.NumberFormat(this.c.locale()).format(n); }
   get line(): LiveLine { return this.N; }
   get lineOps(): LineOps { return this.NO; }
   unit(): number { return this.c.unit(this.cur()); }
@@ -106,8 +122,9 @@ export class BookView {
 
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
-    if (!this.B.services.length && page !== "bk_setup" && page !== "bk_homes" && !([...LN_PAGES, ...CV_PAGES, ...CB_PAGES] as readonly string[]).includes(page)) return `${this.top(page)}<div class="of-empty"><p>${boEsc(this.t("sd_none"))}</p><p class="note">${boEsc(this.t("bo_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
-    return page === "bk_day" ? this.dayPage() : page === "bk_calendar" ? this.calendarPage() : page === "bk_waiting" ? this.waitingPage() : page === "bk_prices" ? this.pricesPage() : page === "bk_passes" ? this.passesPage() : page === "bk_reviews" ? this.reviewsPage() : page === "bk_setup" ? this.setupPage() : (HO_PAGES as readonly string[]).includes(page) ? this.hp.draw(page) : (HM_PAGES as readonly string[]).includes(page) ? this.mp.draw(page) : (LN_PAGES as readonly string[]).includes(page) ? this.lp.draw(page) : (CV_PAGES as readonly string[]).includes(page) ? this.cv.draw(page) : (CB_PAGES as readonly string[]).includes(page) ? this.cb.draw(page) : "";
+    if (!this.B.services.length && page !== "bk_setup" && page !== "bk_plan" && page !== "bk_hire" && page !== "bk_homes" && !([...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES] as readonly string[]).includes(page)) return `${this.top(page)}<div class="of-empty"><p>${boEsc(this.t("sd_none"))}</p><p class="note">${boEsc(this.t("bo_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
+    if (page === "bk_hire") return this.sy.draw();
+    return page === "bk_day" ? this.dayPage() : page === "bk_calendar" ? this.calendarPage() : page === "bk_waiting" ? this.waitingPage() : page === "bk_prices" ? this.pricesPage() : page === "bk_passes" ? this.passesPage() : page === "bk_reviews" ? this.reviewsPage() : page === "bk_setup" ? this.setupPage() : page === "bk_plan" ? this.top(page) + (this.sampleOn || this.pp.P.parts.length ? "" : this.acts(this.btn("sample", "so_load_sample"))) + this.pp.html() + this.lu.html() : (HO_PAGES as readonly string[]).includes(page) ? this.hp.draw(page) : (HM_PAGES as readonly string[]).includes(page) ? this.mp.draw(page) : (LN_PAGES as readonly string[]).includes(page) ? this.lp.draw(page) : (CV_PAGES as readonly string[]).includes(page) ? this.cv.draw(page) : (CB_PAGES as readonly string[]).includes(page) ? this.cb.draw(page) + this.vm.html(page) : (SHOWDESK_PAGES as readonly string[]).includes(page) ? this.sv.draw(page) + this.vm.html(page) : (VISITDESK_PAGES as readonly string[]).includes(page) ? this.vt.draw(page) + this.vm.html(page) : "";
   }
   private dayBar(step: number): string {
     return `<div class="acl-form">${this.field("day", "of_col_date", this.day)}</div>${this.acts(this.btn("go", "bo_show", "primary"), this.btn(`move:${-step}`, "bo_before"), this.btn("move:0", "bo_today"), this.btn(`move:${step}`, "bo_after"))}`;
@@ -245,7 +262,7 @@ export class BookView {
 
   // ---- the sample --------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
-    this.make(); this.codes.clear(); this.sampleOn = true; this.open = ""; this.fresh = "";
+    this.make(); this.sampleOn = true; this.pp.sampleOf(["Ama Osei", "Leo Park", "Nia Costa", "Kofi Osei", "Mia Park", "Sam Costa", "Ada Osei", "Jin Park", "Eva Costa", "Tom Reed", "Zoe Reed", "Ben Cole"], ["pp_g_side1", "pp_g_side2"].map((k) => this.t(k)) as [string, string]); this.codes.clear(); this.sampleOn = true; this.open = ""; this.fresh = "";
     const z = this.c.zone(), d = this.c.today, cur = this.cur(), u1 = this.c.unit(cur), B = this.B, X = this.X, by = "grace"; this.now = bkAt(bkDay(d, -2), 480, z); this.day = d;
     const pl = B.addPlace(this.t("of_sample_business"), z, by).id!, open = [0, 1, 2, 3, 4, 5, 6].map(() => [[540, 1320] as const]);
     const unit = (kind: BkUnit["kind"], n: number, fits: number, h: BkUnit["hours"] = null): string => B.addUnit({ place: pl, name: `${this.t(`bo_u_${kind}`)} ${n}`, kind, fits, hours: h, by }).id!;
@@ -262,11 +279,11 @@ export class BookView {
     make(tour, { session: s1, guests: 2 }, c(2), "cash"); B.wait(tour, { session: s1, guests: 1 }, c(3));
     X.setLast(app, 86400, 2000, by); B.block({ unit: a, from: at(0, 780), to: at(0, 840), why: "break", by });
     const p = X.sellPass({ name: `10 × ${this.t("bo_k_appointment")}`, services: [app], uses: 10, days: 90, price: 240 * u1, currency: cur, customer: c(2), by }).id!; X.passPaid(p, 240 * u1, "sample:pass"); const g = X.gift({ amount: 50 * u1, currency: cur, days: 365, code: this.code(10) }).id!; X.giftPaid(g, 50 * u1, "sample:gift");
-    make(app, { start: at(0, 540), guests: 1 }, c(3), "cash");
+    make(app, { start: at(0, 540), guests: 1 }, c(3), "cash"); this.sy.sample();
     // the hotel side: six more rooms, a tax, a guest since yesterday, a small group and an agent's rooms
     const H = this.H, more = [3, 4, 5, 6, 7, 8].map((n) => unit("room", n, 2)); H.setTaxes(pl, [{ name: this.t("ho_eg_tax"), how: "guest_night", amount: 2 * u1, from: bkDay(d, -30), to: null, free_under: 12, most_nights: 7, counts: "night" }], by); H.setEarly(pl, 5000, by); this.now = at(-1, 480);
     const room = svc("stay", "nights", 60, { name: `${this.t("bo_k_stay")} 2`, needs: [more], rule: "flexible" }), guest = make(room, { date: bkDay(d, -1), nights: 3, guests: 2 }, c(2), "cash"); this.now = at(-1, 960); B.selfIn(guest, c(2)); H.open(guest, by); H.add({ key: "s1", booking: guest, kind: "food", name: this.t("ho_eg_item"), n: 2, each: 9 * u1, by }); this.now = bkAt(d, 480, z);
-    H.group({ name: c(3), company: "Acme Ltd", rooms: [{ service: room, ask: { date: bkDay(d, 7), nights: 2, guests: 1 }, count: 3 }], route: { room: "company", tax: "company", food: "company" }, source: "front_desk", by }); H.agent({ agent: "Sun Travel", service: room, rooms: 2, from: bkDay(d, 30), to: bkDay(d, 90), release_days: 14, by }); H.setLimits(room, 50 * u1, 90 * u1, by); for (const u of [more[0]!, more[1]!, r2]) H.room(u, "dirty", by); H.room(more[2]!, "clean", "eric"); this.mp.sample(pl, d, z, by, u1); this.lp.sample(d, z, by); this.cv.sample(d, z, by); this.cb.sample(d, z, by);
+    H.group({ name: c(3), company: "Acme Ltd", rooms: [{ service: room, ask: { date: bkDay(d, 7), nights: 2, guests: 1 }, count: 3 }], route: { room: "company", tax: "company", food: "company" }, source: "front_desk", by }); H.agent({ agent: "Sun Travel", service: room, rooms: 2, from: bkDay(d, 30), to: bkDay(d, 90), release_days: 14, by }); H.setLimits(room, 50 * u1, 90 * u1, by); for (const u of [more[0]!, more[1]!, r2]) H.room(u, "dirty", by); H.room(more[2]!, "clean", "eric"); this.mp.sample(pl, d, z, by, u1); this.lp.sample(d, z, by); this.cv.sample(d, z, by); this.cb.sample(d, z, by); this.sv.sample(d, z); this.vt.sample(d, z); this.vm.sample();
   }
 
   // ---- actions -----------------------------------------------------------------------------------------------------------------
@@ -277,6 +294,8 @@ export class BookView {
     this.note = null; if (!["open", "go", "move"].includes(k)) this.fresh = "";
     const got = (id: string, code: string | undefined): void => { if (code) { this.fresh = code; this.codes.set(id, code); } };
     if (k === "sample") this.loadSample();
+    else if (k === "lu") { const [w = "", ...r] = p.slice(3).join(":").split(":"); this.lu.act(w, r.join(":")); }
+    else if (k === "pp") { if (this.manages() || /^(tab|see|zoom|tall|tip|pick|look|hide|none|find|drawn|day|come|help|shift|out|gone|floor|about)$/.test(v)) this.pp.act(p.slice(3).join(":")); else this.said({ ok: false, why: "not_allowed" }); }
     else if (k === "tick") { this.now += Number(v); B.tick(); if (this.day < bkDate(this.now, this.zone())) this.day = bkDate(this.now, this.zone()); }
     else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "go") { const d = boDate(f["day"]); if (d) { this.day = d; clear("day"); } else this.said({ ok: false, why: "time" }); }
@@ -327,7 +346,7 @@ export class BookView {
       if (this.said(r)) clear("sn", "sp", "sm", "sd", "sl");
     }
     else if (k === "session") { const t = this.stamp(f["xt"]); if (this.said(Number.isNaN(t) ? { ok: false, why: "time" } : B.addSession({ service: this.sel("xs", this.svcs(["class", "tickets", "seats"]).map((y) => y[0])), from: t, room: boInt(f["xr"]), by: this.who }))) clear("xt", "xr"); }
-    else return this.hp.act(k, p.slice(3)) || this.mp.act(k, p.slice(3)) || this.lp.act(k, p.slice(3)) || this.cv.act(k, p.slice(3)) || this.cb.act(k, p.slice(3));
+    else return this.hp.act(k, p.slice(3)) || this.mp.act(k, p.slice(3)) || this.lp.act(k, p.slice(3)) || this.cv.act(k, p.slice(3)) || this.cb.act(k, p.slice(3)) || this.sv.act(k, p.slice(3)) || this.vt.act(k, p.slice(3)) || this.sy.act(k, p.slice(3)) || this.vm.act(k, p.slice(3));
     return true;
   }
   /** A code of letters and digits that cannot be mixed up, each picked evenly at random. */
@@ -337,8 +356,9 @@ export class BookView {
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
-    if (this.hp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value)) return false;
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd"].includes(k.slice(2)); }
+    if (k.startsWith("pp:")) return this.pp.input(k.slice(3), value);
+    if (this.hp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.sy.input(k, value) || this.vm.input(k, value)) return false;
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd", "bl", "cl2", "sy", "sw"].includes(k.slice(2)); }
     return false;
   }
 }

@@ -70,6 +70,7 @@
   "nma_vcard": "Amakarita yo gukoresha, atangwa n'umufatanyabikorwa ufite uruhushya.",
   "nma_vote": "Kora amatora atekanye ku itsinda iryo ari ryo ryose.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} ni iki?"
+  "nmi_what_q": "{name} ni iki?",
+  "nma_layout": "Tegura intebe, ameza, ibitanda, ibibanza na parikingi uko ubishaka."
  }
 }

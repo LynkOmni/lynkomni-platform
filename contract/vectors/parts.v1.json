@@ -42333,6 +42333,13 @@
     "q": "Why was my ad stopped?",
     "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "What is LynkLayout?",
+    "a": "LynkLayout (Seat & table layouts): Lay out seats, tables, beds, stalls and parking your way.",
+    "source": "catalog/names.v1.json"
    }
   ],
   "ar": [
@@ -43721,6 +43728,13 @@
     "q": "لماذا أُوقف إعلاني؟",
     "a": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا. يمكنك أن تطلب نظرة أخرى مرة واحدة، ويجيبك شخص مختلف. إذا طلبنا تغييرًا، فأرسل النص الجديد وسننظر فيه من جديد.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "ما هو LynkLayout؟",
+    "a": "LynkLayout (مخططات المقاعد والطاولات): رتّب المقاعد والطاولات والأسرّة والأكشاك ومواقف السيارات كما تريد.",
+    "source": "catalog/names.v1.json"
    }
   ],
   "ja": [
@@ -45109,6 +45123,13 @@
     "q": "私の広告はなぜ停止されたのですか？",
     "a": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。 再確認は1回求めることができ、別の担当者が答えます。変更をお願いした場合は、新しい文面を送ってください。もう一度確認します。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayoutとは何ですか？",
+    "a": "LynkLayout（座席とテーブルの配置図）：座席、テーブル、ベッド、屋台、駐車場を思いどおりに配置できます。",
+    "source": "catalog/names.v1.json"
    }
   ],
   "fr": [
@@ -46497,6 +46518,13 @@
     "q": "Pourquoi ma publicité a-t-elle été arrêtée ?",
     "a": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi. Vous pouvez demander une fois un nouvel examen, et une autre personne répond. Si nous avons demandé une modification, envoyez le nouveau texte et nous l’examinons à nouveau.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkLayout ?",
+    "a": "LynkLayout (Dispositions de sièges et tables) : Disposez sièges, tables, lits, stands et parking à votre façon.",
+    "source": "catalog/names.v1.json"
    }
   ],
   "sw": [
@@ -47885,6 +47913,13 @@
     "q": "Kwa nini tangazo langu lilisimamishwa?",
     "a": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini. Unaweza kuomba mara moja liangaliwe tena, na mtu mwingine atajibu. Kama tuliomba mabadiliko, tuma maneno mapya nasi tutaangalia tena.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayout ni nini?",
+    "a": "LynkLayout (Mpangilio wa viti na meza): Panga viti, meza, vitanda, vibanda na maegesho utakavyo.",
+    "source": "catalog/names.v1.json"
    }
   ],
   "zh-Hans": [
@@ -49273,6 +49308,13 @@
     "q": "我的广告为什么被停止？",
     "a": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。 您可以请求再次审核一次，由另一位工作人员答复。如果我们要求修改，请发送新文案，我们会再看一次。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayout是什么？",
+    "a": "LynkLayout（座位与桌子布局图）：按您的想法布置座位、桌子、床位、摊位和停车位。",
+    "source": "catalog/names.v1.json"
    }
   ],
   "hi": [
@@ -50661,6 +50703,13 @@
     "q": "मेरा विज्ञापन क्यों बंद हुआ?",
     "a": "एक व्यक्ति ने पाया कि इसने एक नियम तोड़ा। हम बताते हैं कि कौन सा और क्यों। आप एक बार दोबारा जाँच माँग सकते हैं, और कोई दूसरा व्यक्ति जवाब देता है। अगर हमने बदलाव माँगा हो, तो नया पाठ भेजें और हम फिर से देखेंगे।",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayout क्या है?",
+    "a": "LynkLayout (सीटों और मेज़ों का नक्शा): सीटें, मेज़ें, बिस्तर, दुकानें और पार्किंग अपने ढंग से लगाएँ।",
+    "source": "catalog/names.v1.json"
    }
   ]
  },

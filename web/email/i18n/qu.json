@@ -87,6 +87,8 @@
   "em_vote_reminder": "Akllay pisi p'unchawllapi wichqakunqa",
   "em_vote_results": "Akllaypa tukuynin lluqsimurqaña",
   "em_vote_rules_changed": "Akllaypa huk kamachiynin tikrakurqa",
-  "em_word": "Pakasqa simiyki: {word}"
+  "em_word": "Pakasqa simiyki: {word}",
+  "em_booking_place_gone": "Ama hina kaychu, huk tiyanata akllay",
+  "em_layout_deletes_soon": "Waqaychasqa plano qayllallapi chinkachisqa kanqa"
  }
 }

@@ -29456,6 +29456,236 @@
      }
     }
    }
+  },
+  "/v1/bookings/layouts": {
+   "get": {
+    "operationId": "bookings_layouts_list",
+    "tags": [
+     "LynkBooking"
+    ],
+    "security": [
+     {
+      "key": [
+       "bookings:layouts.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "service": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "set_by": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "version": {
+              "type": "integer"
+             },
+             "places": {
+              "type": "integer"
+             },
+             "layout": {
+              "type": "object"
+             }
+            },
+            "required": [
+             "id",
+             "service",
+             "name",
+             "set_by",
+             "version",
+             "places",
+             "layout"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/bookings/layouts/{record}": {
+   "get": {
+    "operationId": "bookings_layouts_get",
+    "tags": [
+     "LynkBooking"
+    ],
+    "security": [
+     {
+      "key": [
+       "bookings:layouts.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "service": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "set_by": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "version": {
+           "type": "integer"
+          },
+          "places": {
+           "type": "integer"
+          },
+          "layout": {
+           "type": "object"
+          }
+         },
+         "required": [
+          "id",
+          "service",
+          "name",
+          "set_by",
+          "version",
+          "places",
+          "layout"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
   }
  },
  "components": {

@@ -87,6 +87,8 @@
   "em_vote_reminder": "मतदान जल्द बंद होगा",
   "em_vote_results": "मतदान के नतीजे आ गए",
   "em_vote_rules_changed": "मतदान का एक नियम बदला",
-  "em_word": "आपका गुप्त शब्द: {word}"
+  "em_word": "आपका गुप्त शब्द: {word}",
+  "em_booking_place_gone": "कृपया कोई दूसरी सीट चुनें",
+  "em_layout_deletes_soon": "एक सहेजा गया नक्शा जल्द मिट जाएगा"
  }
 }

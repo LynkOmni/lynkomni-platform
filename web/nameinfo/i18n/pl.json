@@ -70,6 +70,7 @@
   "nma_vcard": "Karty do płacenia, wydawane przez licencjonowanego partnera.",
   "nma_vote": "Przeprowadzaj bezpieczne głosowania i wybory dla każdej grupy.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Czym jest {name}?"
+  "nmi_what_q": "Czym jest {name}?",
+  "nma_layout": "Ułóż miejsca, stoły, łóżka, stragany i parking tak, jak chcesz."
  }
 }

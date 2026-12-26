@@ -87,6 +87,8 @@
   "em_vote_reminder": "رایه ورکول ژر تړل کېږي",
   "em_vote_results": "د رایې پایلې خپرې شوې",
   "em_vote_rules_changed": "د رایې یو اصول بدل شو",
-  "em_word": "ستاسو پټه کلمه: {word}"
+  "em_word": "ستاسو پټه کلمه: {word}",
+  "em_booking_place_gone": "مهرباني وکړئ بل ځای وټاکئ",
+  "em_layout_deletes_soon": "یو خوندي شوی جوړښت به ژر ړنګ شي"
  }
 }

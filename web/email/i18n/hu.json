@@ -87,6 +87,8 @@
   "em_vote_reminder": "A szavazás hamarosan zárul",
   "em_vote_results": "Megvan a szavazás eredménye",
   "em_vote_rules_changed": "Megváltozott a szavazás egyik szabálya",
-  "em_word": "Az Ön titkos szava: {word}"
+  "em_word": "Az Ön titkos szava: {word}",
+  "em_booking_place_gone": "Kérjük, válasszon másik helyet",
+  "em_layout_deletes_soon": "Egy mentett elrendezés hamarosan törlődik"
  }
 }

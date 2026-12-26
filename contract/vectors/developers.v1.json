@@ -386,7 +386,8 @@
   "jobs:jobs.write": true,
   "jobs:applications.read": false,
   "jobs:offers.write": true,
-  "jobs:webhooks": false
+  "jobs:webhooks": false,
+  "bookings:layouts.read": false
  },
  "signature": {
   "secrets": [
@@ -808,7 +809,8 @@
    "jobs:jobs.write": "jobs.jobs",
    "jobs:applications.read": "jobs.applications",
    "jobs:offers.write": "jobs.offers",
-   "jobs:webhooks": null
+   "jobs:webhooks": null,
+   "bookings:layouts.read": "bookings.layouts"
   },
   "asked": [
    [

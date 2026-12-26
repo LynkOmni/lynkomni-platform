@@ -87,6 +87,8 @@
   "em_vote_reminder": "O le a lata ona tapunia le palota",
   "em_vote_results": "Ua oʻo mai iʻuga o le palota",
   "em_vote_rules_changed": "Ua suia se tulafono o le palota",
-  "em_word": "Lau upu faalilolilo: {word}"
+  "em_word": "Lau upu faalilolilo: {word}",
+  "em_booking_place_gone": "Faamolemole filifili se isi nofoaga",
+  "em_layout_deletes_soon": "O le a lata ona tapeina se ata na teuina"
  }
 }

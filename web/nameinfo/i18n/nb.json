@@ -70,6 +70,7 @@
   "nma_vcard": "Kort for kjøp, utstedt av en lisensiert partner.",
   "nma_vote": "Gjennomfør sikre avstemninger og valg for enhver gruppe.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Hva er {name}?"
+  "nmi_what_q": "Hva er {name}?",
+  "nma_layout": "Sett opp seter, bord, senger, boder og parkering slik du vil."
  }
 }
