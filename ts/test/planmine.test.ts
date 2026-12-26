@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PL_KINDS, plKind, plPut } from "../src/placekinds.js";
 import { PlacePlan } from "../src/placeplan.js";
-import { pfRead } from "../src/planfile.js";
+import { plfRead } from "../src/planfile.js";
 import { PlanMine } from "../src/planmine.js";
 import type { PvKept } from "../src/planmine.js";
 import type { PsTier } from "../src/plansaved.js";
@@ -29,6 +29,6 @@ test("next time has no guests, and folders and search find among many", () => {
   const { N, l } = make(); N.act("snext", "0"); assert.equal(l[0]!.name, "pp_s_copy(Hall)"); assert.ok(!l[0]!.book.includes("Ama") && l[1]!.book.includes("Ama")); N.act("snext", "1"); assert.equal(l[0]!.name, "pp_s_copy(Hall) 2"); N.act("smore", "2"); N.set("s_folder", " Weddings "); assert.equal(l[2]!.folder, "Weddings"); N.set("s_in", "Weddings"); assert.ok(N.list().includes("Hall<") || N.list().includes(l[2]!.name)); assert.ok(!N.list().includes("Garden")); N.set("s_in", ""); N.set("s_find", "GARD"); assert.ok(N.list().includes("Garden") && !N.list().includes(">Hall<"));
 });
 test("a file: every kind comes back as it was, and nothing strange gets in", () => {
-  for (const k of PL_KINDS) { const K = plKind(k); if (!K.templates.length) continue; const P = new PlacePlan(() => T, (n) => `Table ${n}`); plPut(P, k, K.templates[0]!.answers, "My layout", (w) => w); const b = pfRead(P.book); if (!b) throw new Error(k); assert.deepEqual(b.parts.length, P.parts.length); const Q = PlacePlan.from(JSON.stringify(b)); assert.deepEqual([...Q.names()], [...P.names()], k); assert.equal(b.ok, false); }
-  const { l } = make(), good = JSON.parse(l[0]!.book) as { parts: Record<string, unknown>[] }; for (const [k, v] of [["x", "0\" onload=\"alert(1)"], ["id", "p1\"><script>"], ["chairs", 1e9], ["kind", "script"], ["marks", { "1\"": "closed" }], ["section", "zz"]] as const) assert.equal(pfRead(JSON.stringify({ ...good, parts: [{ ...good.parts[0], [k]: v }] })), null, k); for (const x of ["", "{}", "[]", "null", "not json"]) assert.equal(pfRead(x), null);
+  for (const k of PL_KINDS) { const K = plKind(k); if (!K.templates.length) continue; const P = new PlacePlan(() => T, (n) => `Table ${n}`); plPut(P, k, K.templates[0]!.answers, "My layout", (w) => w); const b = plfRead(P.book); if (!b) throw new Error(k); assert.deepEqual(b.parts.length, P.parts.length); const Q = PlacePlan.from(JSON.stringify(b)); assert.deepEqual([...Q.names()], [...P.names()], k); assert.equal(b.ok, false); }
+  const { l } = make(), good = JSON.parse(l[0]!.book) as { parts: Record<string, unknown>[] }; for (const [k, v] of [["x", "0\" onload=\"alert(1)"], ["id", "p1\"><script>"], ["chairs", 1e9], ["kind", "script"], ["marks", { "1\"": "closed" }], ["section", "zz"]] as const) assert.equal(plfRead(JSON.stringify({ ...good, parts: [{ ...good.parts[0], [k]: v }] })), null, k); for (const x of ["", "{}", "[]", "null", "not json"]) assert.equal(plfRead(x), null);
 });
