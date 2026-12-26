@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Odobrite plaćanje na ovom telefonu.",
   "ga_b_balance": "Stanje",
@@ -135,6 +135,9 @@
   "ga_listed": "Ova odrasla osoba je danas na spisku roditelja.",
   "ga_look": "Proverite pre otvaranja.",
   "ga_lost": "Karta je izgubljena",
+  "ga_mp_all": "Prikaži sve",
+  "ga_mp_gates": "Kapije i parkinzi",
+  "ga_mp_t": "Putevi, kapije i parkinzi na mapi",
   "ga_need_drawer": "Prvo prebrojte gotovinu u kasi.",
   "ga_need_how": "Popunite polje, pa pokušajte ponovo.",
   "ga_need_manager": "Sada može da otvori samo menadžer ili vlasnik.",

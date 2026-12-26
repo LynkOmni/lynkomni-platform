@@ -323,5 +323,8 @@
  "ga_o_wait": "Drives waiting for the internet: {n}",
  "ga_o_only": "Only you see each drive. After {n} days only the total is kept.",
  "ga_o_pl_drive": "Drive a toll road",
- "ga_o_pl_weak": "Drive with a weak signal"
+ "ga_o_pl_weak": "Drive with a weak signal",
+ "ga_mp_t": "Roads, gates and parking on the map",
+ "ga_mp_gates": "Gates and car parks",
+ "ga_mp_all": "Show all"
 }

@@ -524,5 +524,16 @@
  "cv_dr_how": "An app or AI tool you allowed sees only the cameras you choose here: how they are and their alarms. Never the video.",
  "cv_dr_off": "Switch all off",
  "cv_dr_none": "Sees no camera",
- "cv_dr_last": "Last look {time}"
+ "cv_dr_last": "Last look {time}",
+ "cv_mp_t": "Sites on the map",
+ "cv_mp_how": "Press a site or a camera to open it. The coloured slices show what each camera sees.",
+ "cv_mp_open": "Open alarms: {n}",
+ "cv_mp_sight": "What cameras see",
+ "cv_mp_put": "Put a camera on the map",
+ "cv_mp_nums": "The place, as two numbers from any map app",
+ "cv_mp_dir": "Looks towards",
+ "cv_mp_far": "Sees up to",
+ "cv_mp_off": "This camera is too far from its site.",
+ "cv_mp_bad": "Paste two numbers, north or south first, then east or west.",
+ "cv_mp_all": "Show all"
 }

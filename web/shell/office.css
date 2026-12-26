@@ -299,3 +299,4 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .kp-ways { border: 0; margin: 0; padding: 0; }
 .kp-ways label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin: 0; }
 .kp-ways input { margin: 0; }
+.of-stack button[aria-pressed="true"], .rows button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }   /* chosen for the round, or shown on the map */

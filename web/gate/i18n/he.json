@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "אשרו את התשלום בטלפון הזה.",
   "ga_b_balance": "יתרה",
@@ -135,6 +135,9 @@
   "ga_listed": "המבוגר הזה נמצא היום ברשימת ההורים.",
   "ga_look": "יש לבדוק לפני הפתיחה.",
   "ga_lost": "הכרטיס אבד",
+  "ga_mp_all": "להציג הכול",
+  "ga_mp_gates": "שערים וחניונים",
+  "ga_mp_t": "כבישים, שערים וחניה על המפה",
   "ga_need_drawer": "קודם יש לספור את המזומן במגירה.",
   "ga_need_how": "יש למלא את התיבה ולנסות שוב.",
   "ga_need_manager": "כעת רק מנהל או הבעלים יכולים לפתוח.",

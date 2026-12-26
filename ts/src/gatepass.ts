@@ -16,6 +16,8 @@ export interface GpLook {
   online: boolean; ways: readonly { way: string; label: string; icon: string }[]; home: { account: string; lane: string; site: string } | null; area: string | null; siteName: (id: string) => string;
   /** Toll roads by phone: the vehicle, its names of roads, a length in words, the drives that still wait on the phone, and the phone's own start. */
   road: { r: LiveRoadCharge; vehicle: string; name: (stretch: string) => string; km: (metres: number) => string; waiting: number; start: () => { ok: boolean; why?: string } } | null;
+  /** The page shows the toll roads and the person's gates on LynkMap in the place left for it (ts/src/gatemap.ts). */
+  map?: boolean;
 }
 const TAB_WORD: Record<GpTab, string> = { passes: "ga_p_passes", car: "ga_p_car", road: "ga_o_road", trips: "ga_p_trips" };
 const TAB_ICON: Record<GpTab, string> = { passes: "ui-qr", car: "ui-locate", road: "ui-route", trips: "ui-receipt" };
@@ -73,7 +75,7 @@ function roadTab(M: LiveMyGates, S: GpState, L: GpLook): string {
     const a = l.asked, state = a ? a.state === "open" ? t("ga_p_looks") : a.state === "refused" ? t("ga_p_stays", { reason: a.reason }) : a.back && l.state === "counted" ? t("ga_p_back", { amount: L.money(a.back) }) : t("ga_o_free") : l.state === "left_out" ? t("ga_o_free") : l.bill ? t("ga_o_bill") : "";
     return `<div class="gp-row"><div><strong>${L.esc(R.name(l.stretch))}</strong><span class="sub">${L.esc(when(l.t))} · ${L.esc(R.km(R.r.stretches.find((s) => s.id === l.stretch)!.metres))}</span>${state ? `<span class="sub" role="status">${L.esc(state)}</span>` : ""}</div><div class="gp-end">${l.state === "counted" ? `<strong>${L.esc(L.money(l.price))}</strong>${a ? "" : btn(L, `wrong:${l.id}`, "ga_p_wrong")}` : ""}</div></div>
       ${S.open === l.id && !a ? `<label class="gp-f" for="gpText"><span>${L.esc(t("ga_p_wrong_why"))}</span><input id="gpText" data-in="gp:text" value="${L.esc(S.text)}" placeholder="${L.esc(t("ga_p_wrong_hint"))}" autocomplete="off" maxlength="200"></label><div class="gp-acts">${btn(L, "sendroad", "send", true, !L.online)}${btn(L, "stop", "cancel")}</div>` : ""}`; }).join("") || `<p>${L.esc(t("ga_o_none"))}</p>`}<p class="sub">${L.esc(t("ga_o_only", { n: GATE_RULES.road_phone.keep_days }))}</p></section>` : "";
-  return told(S, L, S.msg ? "gpText" : "") + ask + mine + list;
+  return told(S, L, S.msg ? "gpText" : "") + ask + mine + (L.map ? `<section class="gp-card"><h3>${L.esc(t("ga_mp_t"))}</h3><div data-gatemap></div></section>` : "") + list;
 }
 export function gpHtml(M: LiveMyGates, S: GpState, L: GpLook): string {
   return `<div class="gp-tabs" role="tablist" data-order="fixed" data-why="most_used">${GP_TABS.filter((k) => k !== "road" || L.road).map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="gp:tab:${k}">${L.icon(TAB_ICON[k])}<span>${L.esc(L.t(TAB_WORD[k]))}</span></button>`).join("")}</div><div class="gp-body gp-${S.tab}" role="tabpanel" data-wait-area data-shape="list">${S.tab === "passes" ? passesTab(M, S, L) : S.tab === "car" ? carTab(M, S, L) : S.tab === "road" && L.road ? roadTab(M, S, L) : tripsTab(M, S, L)}</div>`;

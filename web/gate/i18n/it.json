@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Approvi il pagamento su questo telefono.",
   "ga_b_balance": "Saldo",
@@ -135,6 +135,9 @@
   "ga_listed": "Questo adulto è nell'elenco dei genitori per oggi.",
   "ga_look": "Controlli prima di aprire.",
   "ga_lost": "Il biglietto è perso",
+  "ga_mp_all": "Mostra tutto",
+  "ga_mp_gates": "Cancelli e parcheggi",
+  "ga_mp_t": "Strade, cancelli e parcheggi sulla mappa",
   "ga_need_drawer": "Conti prima i contanti in cassa.",
   "ga_need_how": "Compili la casella, poi riprovi.",
   "ga_need_manager": "Ora può aprire solo un responsabile o il proprietario.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "请在此电话上批准付款。",
   "ga_b_balance": "余额",
@@ -135,6 +135,9 @@
   "ga_listed": "这位成年人在家长今天的名单上。",
   "ga_look": "开门前请先核对。",
   "ga_lost": "停车票丢失",
+  "ga_mp_all": "显示全部",
+  "ga_mp_gates": "闸口和停车场",
+  "ga_mp_t": "地图上的道路、闸口和停车场",
   "ga_need_drawer": "请先清点钱箱内的现金。",
   "ga_need_how": "填写此框，然后重试。",
   "ga_need_manager": "现在只有经理或业主可以打开。",

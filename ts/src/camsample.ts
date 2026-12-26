@@ -1,5 +1,6 @@
 /** The sample shop and warehouse every LynkCCTV screen shows until real cameras are joined (build section 9): two sites, seven cameras, a
  *  person in the yard now, a camera that lost its line, and what was seen earlier. Names and places are samples; nothing here is real. */
+import type { LocPlace } from "./location.js";
 import { CameraDoor } from "./camdoor.js";
 import { LiveCameras } from "./camlive.js";
 import { LiveCameraAlarms, type CaSeen } from "./camalarmlive.js";
@@ -24,6 +25,8 @@ export function camSample(plateNote: string, wore = ""): CamSample {
   for (const [i, name] of ["Corner Shop", "Warehouse"].entries()) {
     const s = CAMS.addSite({ name, keep_days: 30 }, "o1").id!; if (!i) first = s; A.answers[s] = ["g1", "m1", "o1"]; const r = CAMS.addRecorder({ site: s, disk: 4_000_000_000_000, room: 16 }, "o1").id!; CAMS.recorders.at(-1)!.used = i ? 1_100_000_000_000 : 3_000_000_000_000;
     for (const [key, word, scene, ptz] of (i ? [["dock", "cv_s_gate", "gate", false], ["hall2", "cv_s_hall", "hall", false]] : [["door", "cv_s_door", "hall", false], ["floor", "cv_s_floor", "shop", false], ["till", "cv_s_till", "till", false], ["yard", "cv_s_yard", "yard", true], ["cars", "cv_s_parking", "parking", false]]) as [string, string, CvScene, boolean][]) { const c = CAMS.addCamera({ site: s, name: word, place: "public", kbps: 2000, share_bp: 4000, ptz, recorder: r, tools: key === "yard" ? ["talk", "siren", "light"] : key === "door" ? ["talk"] : [] }, "o1").id!; CAM[key] = c; SCENE[c] = scene; }
+    const spot: LocPlace = i ? [-1_303_900, 36_851_600] : [-1_283_300, 36_823_500]; CAMS.placeSite(s, spot, "o1");
+    CAMS.cameras.filter((c) => c.site === s).forEach((c, k) => { CAMS.placeCamera(c.id, { at: [spot[0] + [90, -60, -110, 200, 130][k]!, spot[1] + [-120, 60, -90, 150, -220][k]!], dir: [225, 45, 180, 45, 315][k]!, reach_m: [20, 20, 10, 50, 50][k]! }, "o1"); });
     CAMS.setMode(s, i ? "away" : "closed", "o1");
   }
   for (const who of ["g1", "m1"]) CAMS.give({ who, live: true, recorded: true, export: who === "m1" }, "o1");

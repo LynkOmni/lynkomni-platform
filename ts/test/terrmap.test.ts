@@ -1,7 +1,8 @@
 /** LynkCRM's customer map (section 7B; ts/src/terrmap.ts). Every figure is worked by hand: one degree north is about 111.2 km. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LiveTerrMap, tmPlace } from "../src/terrmap.js";
+import { tmPlace } from "../src/placetext.js";
+import { LiveTerrMap } from "../src/terrmap.js";
 import { LiveCRM } from "../src/crmlive.js";
 import { LiveDeals } from "../src/deallive.js";
 import { FcStaffList, LiveForecast } from "../src/forecastlive.js";

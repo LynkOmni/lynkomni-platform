@@ -24,6 +24,8 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camDesk, CAM_DESK_VIEWS, CAM_DESK_WORD } from "../../../ts/src/camdesk.js";
 import { CAM_CASE_STATES } from "../../../ts/src/camcasedesk.js";
 import { qrSvg } from "../../../ts/src/qr.js";
+import { FleetMap } from "../../../ts/src/fleetmap.js";
+import { cmpShow } from "../../../ts/src/cammap.js";
 import { camSample } from "../../../ts/src/camsample.js";
 import { cnWord } from "../../../ts/src/camanswer.js";
 
@@ -54,10 +56,13 @@ const PATH = "/cctv/control", num = (n: number): string => new Intl.NumberFormat
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
 /** This device's microphone, for the owner's own words of the spoken warning (ts/src/permissions.ts). */
 const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#screen"), t: () => t, device: "shared", where: "android", screen: () => null, icon: (id) => icon(id), deviceOn: () => KIT.access, state: async () => "ask" });
-const D = camDesk({ qr: (x, l) => qrSvg(x, l, esc), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
+const D = camDesk({ map: true, qr: (x, l) => qrSvg(x, l, esc), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
+/** The business's own sites on LynkMap; its marks are put together again after every move. */
+const MAP: FleetMap = new FleetMap({ t: (k, v) => t(k, v), all: () => t("cv_mp_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }), moved: () => onMap() });
+function onMap(): void { const slot = document.querySelector<HTMLElement>("#screen [data-cammap]"), h = { t: (k: string, v?: Record<string, string | number>) => t(k, v), name: D.camName, num, me }, open = N.open(null); if (!slot) return; const spots = cmpShow(CAMS, open, h, MAP); if (spots && MAP.ready(slot, spots.key, spots.fit)) MAP.show(slot, cmpShow(CAMS, open, h, MAP)!); }
 function seed(): void { W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg")); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
 const BELL = new AlertBell();
-function ring(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
+function alarmRing(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
 const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
 const DSH = panelShell({
@@ -96,7 +101,7 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-cctv")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures);
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${body()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${body()}</div>${DSH.overlay()}`; onMap(); }
   $("#mark").innerHTML = DATA.brand.body;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
@@ -113,7 +118,7 @@ function act(a: string): void {
   D.act(a); draw();
 }
 /** The sample recorders speak by themselves, as real ones do. */
-function alive(): boolean { if (S.ticks % 25 === 0) for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); W0.own.tick(); W0.own.warn(); ring(); return D.live() !== SHOWN; }
+function alive(): boolean { if (S.ticks % 25 === 0) for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); W0.own.tick(); W0.own.warn(); alarmRing(); return D.live() !== SHOWN; }
 let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();

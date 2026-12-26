@@ -13,11 +13,13 @@ import type { PlShow } from "./placemap.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface AamCtx { t: Tf; icon: (id: string) => string; today: () => string; lang: () => string; places: PlaceBook; known: () => readonly { name: string; at: LocPlace }[]; stopped: () => boolean }
+/** The sample's places: names anybody can read, never a real shop. */
+const AAM_SAMPLE: readonly [string, LocPlace][] = [["Kivu Depot", [-1_283_300, 36_823_500]], ["Karen Store", [-1_319_500, 36_707_000]], ["Umoja Store", [-1_281_000, 36_894_000]]];
 export const AAM_PAGES = ["ag_map"] as const;
 const aamEsc = (s: unknown): string => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export class AskMapView {
-  readonly X: LiveAskMap; q = ""; name = ""; answer: AmAnswer | null = null; note: { ok: boolean; text: string } | null = null; private map: PlaceMap; private saw = "";
+  readonly X: LiveAskMap; q = ""; name = ""; answer: AmAnswer | null = null; sampleOn = false; note: { ok: boolean; text: string } | null = null; private map: PlaceMap; private saw = "";
   constructor(private c: AamCtx) { this.X = new LiveAskMap(mwLand, () => c.known(), mwTown); this.map = new PlaceMap((k, v) => c.t(k, v), "of:aam", "aamMap", () => c.places, () => this.show()); }
   private T = (k: string, v?: Record<string, string | number>): string => aamEsc(this.c.t(k, v));
   private show(): PlShow | null {
@@ -37,7 +39,7 @@ export class AskMapView {
   }
   draw(): string {
     const say = mrSays(this.c.lang()), stop = this.c.stopped(), saved = this.X.saved.length ? `<section class="of-form"><h2>${this.T("aam_saved")}</h2><ul class="rows">${this.X.saved.map((x) => `<li><p><strong>${aamEsc(x.name)}</strong> <span class="note">${aamEsc(say.km(x.m))}</span></p><div class="acl-acts"><button class="secondary" data-act="of:aam:see:${x.id}" aria-pressed="${this.saw === x.id}">${this.T("mp_v_show")}</button><button class="secondary" data-act="of:aam:drop:${x.id}">${this.T("of_grid_remove_short")}</button></div></li>`).join("")}</ul></section>` : "";
-    return `<h1>${this.T("of_page_ag_map")}</h1><p class="note">${this.T("aam_intro")}</p>${this.note ? noticeHtml(this.c.t, this.note.ok ? { level: "success", text: this.note.text } : { level: "error", text: this.note.text, how: this.c.t("acl_fix_and_save") }) : ""}${stop ? noticeHtml(this.c.t, { level: "info", text: this.c.t("ag_why_stopped") }) : `<section class="of-form"><label class="of-field" for="aamQ"><span>${this.T("bd_ask_title")}</span><input id="aamQ" data-in="of:aam:q" maxlength="300" autocomplete="off" value="${aamEsc(this.q)}" placeholder="${aamEsc(this.c.t("of_grid_eg", { x: this.c.t("aam_eg") }))}"></label><div class="acl-acts"><button class="primary" data-act="of:aam:ask">${this.T("bd_ask")}</button></div></section>`}${stop ? "" : this.told()}${stop && !this.saw ? "" : this.map.html()}${saved}`;
+    return `<h1>${this.T("of_page_ag_map")}</h1><p class="note">${this.T("aam_intro")}</p>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${this.T("so_sample_on")}</span></p>` : ""}${this.note ? noticeHtml(this.c.t, this.note.ok ? { level: "success", text: this.note.text } : { level: "error", text: this.note.text, how: this.c.t("acl_fix_and_save") }) : ""}${stop ? noticeHtml(this.c.t, { level: "info", text: this.c.t("ag_why_stopped") }) : `<section class="of-form"><label class="of-field" for="aamQ"><span>${this.T("bd_ask_title")}</span><input id="aamQ" data-in="of:aam:q" maxlength="300" autocomplete="off" value="${aamEsc(this.q)}" placeholder="${aamEsc(this.c.t("of_grid_eg", { x: this.c.t("aam_eg") }))}"></label><div class="acl-acts"><button class="primary" data-act="of:aam:ask">${this.T("bd_ask")}</button></div></section>`}${stop ? "" : this.told()}${stop && !this.saw ? "" : this.map.html()}${saved}`;
   }
   act(a: string, who = "u-owner"): boolean {
     if (!a.startsWith("of:aam:")) return false; const [k = "", v = ""] = a.slice(7).split(":"); this.note = null; const m = this.map.act(a, who); if (m) { this.note = m.note; return true; }
@@ -46,5 +48,7 @@ export class AskMapView {
     else if (k === "see") { this.saw = this.saw === v ? "" : v; this.map.chosen = ""; } else if (k === "drop") { this.X.drop(v); if (this.saw === v) this.saw = ""; } return true;
   }
   input(key: string, v: string): boolean { if (!key.startsWith("of:aam:")) return false; if (this.map.input(key, v)) return true; if (key === "of:aam:q") this.q = v; else if (key === "of:aam:name") this.name = v; return true; }
+  /** Two invented places and a question, so the answer can be seen before the business has places of its own. */
+  sample(): void { this.sampleOn = true; for (const [n, at] of AAM_SAMPLE) if (!this.c.places.get(n)) this.c.places.set(n, at, "u-owner"); this.q = AAM_SAMPLE.map(([n]) => n).join(", "); this.act("of:aam:ask"); }
   reset(): void { this.note = null; }
 }

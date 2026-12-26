@@ -312,7 +312,10 @@
     "zones",
     "layers"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "web/emulators/cctv-room/app.ts"
+   ]
   },
   "gate-map": {
    "service": "lynkgate",
@@ -323,7 +326,10 @@
     "groups",
     "layers"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "web/emulators/gate-pass/app.ts"
+   ]
   },
   "school-map": {
    "service": "lynkschool",

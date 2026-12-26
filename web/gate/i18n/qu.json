@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Kay telefonopi pagayta uyakuy.",
   "ga_b_balance": "Saldo",
@@ -135,6 +135,9 @@
   "ga_listed": "Kay kuraq runaqa kunan punchaw tayta mamakunap listanpim kachkan.",
   "ga_look": "Kichanaykipaq ñawpaqta qhaway.",
   "ga_lost": "Bulituqa chinkarun",
+  "ga_mp_all": "Llapanta rikuchiy",
+  "ga_mp_gates": "Punkukuna carro sayanakunapas",
+  "ga_mp_t": "Ñankuna, punkukuna, carro sayanakunapas mapapi",
   "ga_need_drawer": "Ñawpaqta kahunpi qullqita yupay.",
   "ga_need_how": "Cajata hunt'achiy, chaymanta kaqmanta kallpachakuy.",
   "ga_need_manager": "Kunanqa kamachiqlla utaq dueñulla kichayta atin.",

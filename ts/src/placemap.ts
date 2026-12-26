@@ -6,7 +6,7 @@ import { PageMap } from "./pagemap.js";
 import type { PmShow } from "./pagemap.js";
 import type { PlaceBook } from "./placebook.js";
 import type { LocPlace } from "./location.js";
-import { tmPlace } from "./terrmap.js";
+import { tmPlace } from "./placetext.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 /** place: the name people use for it; text: what stands on the mark; name: what the mark says to someone who cannot see it. */

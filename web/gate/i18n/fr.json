@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Approuvez le paiement sur ce téléphone.",
   "ga_b_balance": "Solde",
@@ -135,6 +135,9 @@
   "ga_listed": "Cet adulte est sur la liste des parents pour aujourd'hui.",
   "ga_look": "Vérifiez avant d'ouvrir.",
   "ga_lost": "Le ticket est perdu",
+  "ga_mp_all": "Tout afficher",
+  "ga_mp_gates": "Portails et parkings",
+  "ga_mp_t": "Routes, portails et parkings sur la carte",
   "ga_need_drawer": "Comptez d'abord les espèces du tiroir.",
   "ga_need_how": "Remplissez la case, puis réessayez.",
   "ga_need_manager": "Seul un responsable ou le propriétaire peut ouvrir maintenant.",

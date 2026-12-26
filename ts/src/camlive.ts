@@ -1,6 +1,8 @@
 /** LynkCCTV's working engine (CCTV UPDATE, master blueprint section 89; catalog/cctv.v1.json): cameras and sites, who may look,
  *  recording and what is missing in it, how long it is kept, evidence and requests from people. It works alone and with no
  *  connection. It never holds a picture: a piece of video is named by its own fingerprint and stays on the site. */
+import { locDistanceM } from "./location.js";
+import type { LocPlace } from "./location.js";
 import { CCTV_RULES } from "./cctv.generated.js";
 import { cvBytesADay, cvDaysOnDisk, cvGaps, cvInside, cvKeepDays, cvScore, cvSeal, cvShapeProblem } from "./cctv.js";
 import type { CvPoint, CvProblem } from "./cctv.js";
@@ -15,10 +17,10 @@ export type CmHealth = (typeof CCTV_RULES.health.states)[number];
 export interface CmRes { ok: boolean; why?: string; id?: string }
 /** What a country's confirmed law allows; null means nobody confirmed it yet, and the safe answer applies. */
 export interface CmLaw { keep_days: number | null; request_days: number | null; sound: boolean | null; faces: boolean | null }
-export interface CmSite { id: string; name: string; keep_days: number; two: boolean; closed: GtHours[]; mode: CmMode | null; staff_why: string; signs: boolean }
+export interface CmSite { id: string; name: string; keep_days: number; two: boolean; closed: GtHours[]; mode: CmMode | null; staff_why: string; signs: boolean; /** Where it is on the map, as somebody of the business put it. */ spot?: LocPlace }
 /** What a camera can do besides seeing: speak, sound a siren, switch on lights. */
 export type CmTool = (typeof CCTV_RULES.tools.kinds)[number];
-export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean; tools: CmTool[]; blur: boolean; signer: CmSigner | null; trusts: string | null }
+export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean; tools: CmTool[]; blur: boolean; signer: CmSigner | null; trusts: string | null; /** Where it hangs, which way it looks (degrees from north) and how far it sees. */ spot?: { at: LocPlace; dir: number; reach_m: number } }
 /** Who signs a camera's own video: what the camera says about itself, the fingerprint of its certificate, and whether a maker the site trusts stands behind it. */
 export interface CmSigner { maker: string; serial: string; certificate: string; known: boolean }
 export type CmSigned = "right" | "changed" | "missing" | null;
@@ -32,7 +34,8 @@ export interface CmRequest { id: string; site: string; kind: (typeof CCTV_RULES.
 
 export const cmNo = (why: string): CmRes => ({ ok: false, why });
 export const cmOk = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
-const CM_DAY = 86_400, CM_SAFE: CmLaw = { keep_days: null, request_days: null, sound: null, faces: null };
+/** The farthest a camera is from its site and the farthest one sees, in metres (working values). */
+const CM_NEAR_M = 5_000, CM_REACH_M = 500, CM_DAY = 86_400, CM_SAFE: CmLaw = { keep_days: null, request_days: null, sound: null, faces: null };
 
 export class LiveCameras {
   sites: CmSite[] = [];
@@ -74,6 +77,12 @@ export class LiveCameras {
     if (!cmOk(x.kbps) || !cmOk(x.share_bp ?? 10_000) || (x.share_bp ?? 0) > 10_000) return cmNo("not_whole"); if (this.cameras.length >= this.limit("cameras")! + extra) return cmNo("higher_plan"); if (x.sound && this.law.sound !== true) return cmNo("sound_not_allowed");
     const r = x.recorder ? this.recorders.find((q) => q.id === x.recorder) : undefined; if (x.recorder && (!r || r.site !== x.site)) return cmNo("no_recorder"); if (r && this.on(r.id) >= r.room) return cmNo("recorder_full");
     const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false, tools: [...(x.tools ?? [])], blur: false, signer: null, trusts: null }); this.note("camera_added", by, id); return { ok: true, id };
+  }
+  /** Puts a site on the map, or a camera of it: only by who may set cameras up, and a camera only near its own site. */
+  placeSite(site: string, at: LocPlace | null, by: string): CmRes { const s = this.site(site); if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (!s) return cmNo("no_site"); if (!at) return cmNo("place"); s.spot = [...at]; this.note("placed", by, site); return { ok: true, id: site }; }
+  placeCamera(camera: string, x: { at: LocPlace | null; dir: number; reach_m: number }, by: string): CmRes {
+    const c = this.camera(camera); if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (!c) return cmNo("no_camera"); if (!x.at) return cmNo("place"); if (!cmOk(x.dir) || x.dir >= 360 || !cmOk(x.reach_m) || !x.reach_m || x.reach_m > CM_REACH_M) return cmNo("not_whole");
+    const s = this.site(c.site)!; if (s.spot && locDistanceM(s.spot, x.at) > CM_NEAR_M) return cmNo("far"); s.spot ??= [...x.at]; c.spot = { at: [...x.at], dir: x.dir, reach_m: x.reach_m }; this.note("placed", by, camera); return { ok: true, id: camera };
   }
   /** One change to many cameras: all of them or none, so nothing is left half done. */
   change(ids: readonly string[], x: Partial<Pick<CmCamera, "kbps" | "share_bp" | "off">>, by: string): CmRes {

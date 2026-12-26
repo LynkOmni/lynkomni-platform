@@ -4023,8 +4023,8 @@
      "id": "screens",
      "leader": "One operator desk, web and mobile apps, dynamic maps",
      "lynkomni": "The eight LynkCCTV screens, with maps of the site and alarms through LIVE ALERTS",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/camdesk.ts, ts/src/cammap.ts on LynkMap (ts/test/sitemaps.test.ts); web/emulators/cctv-room and the other LynkCCTV screens"
     },
     {
      "id": "cloud",

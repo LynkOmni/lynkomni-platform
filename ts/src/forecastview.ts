@@ -4,7 +4,8 @@
  *  LynkStat's forecast report and LynkHR's quotas and ramp. Pages are drawn only here from LynkCRM's forecast engine
  *  (ts/src/forecastlive.ts). Words live in web/office (prefix fc_). The host binds data-act (of:fc:...) and data-in (of:fc:...). */
 import { LiveForecast, FcStaffList, fcQuotaDoor, fcPartnersFrom, fcQuarterOf, fcQuarterStart, fcSubtree, FC_OPEN_CATEGORIES, FC_KINDS, FC_REASONS, FC_SCENARIOS } from "./forecastlive.js";
-import { LiveTerrMap, tmPlace } from "./terrmap.js";
+import { LiveTerrMap } from "./terrmap.js";
+import { tmPlace } from "./placetext.js";
 import { pbKey } from "./placebook.js";
 import type { LocPlace } from "./location.js";
 import { PageMap } from "./pagemap.js";

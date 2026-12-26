@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "이 전화에서 결제를 승인하세요.",
   "ga_b_balance": "잔액",
@@ -135,6 +135,9 @@
   "ga_listed": "이 어른은 오늘 부모의 명단에 있습니다.",
   "ga_look": "열기 전에 확인하세요.",
   "ga_lost": "주차권을 잃어버렸습니다",
+  "ga_mp_all": "모두 보기",
+  "ga_mp_gates": "게이트와 주차장",
+  "ga_mp_t": "지도에서 보는 도로, 게이트, 주차장",
   "ga_need_drawer": "먼저 현금함의 현금을 세세요.",
   "ga_need_how": "칸을 채운 뒤 다시 시도하세요.",
   "ga_need_manager": "지금은 관리자나 소유자만 열 수 있습니다.",

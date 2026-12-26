@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Hagyja jóvá a fizetést ezen a telefonon.",
   "ga_b_balance": "Egyenleg",
@@ -135,6 +135,9 @@
   "ga_listed": "Ez a felnőtt ma szerepel a szülők listáján.",
   "ga_look": "Nyitás előtt ellenőrizze.",
   "ga_lost": "A jegy elveszett",
+  "ga_mp_all": "Összes megjelenítése",
+  "ga_mp_gates": "Kapuk és parkolók",
+  "ga_mp_t": "Utak, kapuk és parkolók a térképen",
   "ga_need_drawer": "Előbb számolja meg a kassza készpénzét.",
   "ga_need_how": "Töltse ki a mezőt, majd próbálja újra.",
   "ga_need_manager": "Most csak vezető vagy a tulajdonos nyithat.",

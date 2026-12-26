@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Vuma inkokhelo kule foni.",
   "ga_b_balance": "Ibhalansi",
@@ -135,6 +135,9 @@
   "ga_listed": "Lo muntu omdala usohlwini lwabazali lwanamuhla.",
   "ga_look": "Sicela uhlole ngaphambi kokuvula.",
   "ga_lost": "Ithikithi lilahlekile",
+  "ga_mp_all": "Bonisa konke",
+  "ga_mp_gates": "Amasango nezindawo zokupaka",
+  "ga_mp_t": "Imigwaqo, amasango nokupaka emephini",
   "ga_need_drawer": "Bala imali esedroweni kuqala.",
   "ga_need_how": "Gcwalisa ibhokisi, bese uzama futhi.",
   "ga_need_manager": "Manje kuphela umphathi noma umnikazi ongavula.",

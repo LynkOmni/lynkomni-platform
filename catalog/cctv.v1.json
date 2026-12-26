@@ -513,6 +513,7 @@
  },
  "log": [
   "site_added",
+  "placed",
   "camera_added",
   "camera_changed",
   "mask_set",

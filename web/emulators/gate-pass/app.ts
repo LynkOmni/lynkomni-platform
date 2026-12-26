@@ -20,6 +20,11 @@ import { LiveMyGates } from "../../../ts/src/gatemine.js";
 import { LiveRoadCharge } from "../../../ts/src/gateroadlive.js";
 import { gpAct, gpFresh, gpHtml } from "../../../ts/src/gatepass.js";
 import type { GpLook, GpTab } from "../../../ts/src/gatepass.js";
+import { FleetMap } from "../../../ts/src/fleetmap.js";
+import { gmShow } from "../../../ts/src/gatemap.js";
+import { mrWay } from "../../../ts/src/maproad.js";
+import { mwLand } from "../../../ts/src/mapworld.js";
+import type { LocPlace } from "../../../ts/src/location.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
@@ -62,7 +67,15 @@ function seed(): void {
   SEQ = 0; QUEUE = []; RD = new LiveRoadCharge(ROADS, { classes: { car: 0 }, per_km: { car: 12 } }, who, now);
   AREA = PL.addArea({ site: park, name: "A", permits: 1, days: 30, price: 3000 }, "m1").id!; OTHER = PL.ask(AREA, "x", "LK 880 X").id!;
 }
-const look = (): GpLook => ({ t, esc, icon: (id) => icon(id), money: (n) => C.money(n), clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), online: S.online, home: HOME, area: AREA, siteName: (id) => SITES[id] ?? "",
+/** Where the sample's places are, and the ends of its toll roads; the line between them is the map's own road. */
+const SPOTS: Record<string, LocPlace> = { "Palm Court": [-1_262_000, 36_803_000], "City Car Park": [-1_285_500, 36_821_500] }, ENDS: Record<string, readonly [LocPlace, LocPlace]> = { r1: [[-1_264_500, 36_806_500], [-1_300_500, 36_786_000]], r2: [[-1_292_000, 36_832_000], [-1_309_000, 36_846_000]], r3: [[-1_272_000, 36_836_000], [-1_247_000, 36_868_000]] };
+let LINES: Record<string, LocPlace[]> | null = null;
+const MAP: FleetMap = new FleetMap({ t: (k, v) => t(k, v), all: () => t("ga_mp_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }) });
+function onMap(el: HTMLElement): void {
+  const slot = el.querySelector<HTMLElement>("[data-gatemap]"); if (!slot) return; LINES ??= Object.fromEntries(ROADS.map((r) => [r.id, mrWay(mwLand(), ...ENDS[r.id]!, now()).line]));
+  const show = gmShow(ROADS.map((r) => ({ id: r.id, name: r.name, line: LINES![r.id]! })), Object.values(SITES).map((n) => ({ id: n, name: n, at: SPOTS[n]! })), t); if (show) MAP.show(slot, show);
+}
+const look = (): GpLook => ({ map: true, t, esc, icon: (id) => icon(id), money: (n) => C.money(n), clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), online: S.online, home: HOME, area: AREA, siteName: (id) => SITES[id] ?? "",
   road: { r: RD, vehicle: PLATE, name: (id) => ROADS.find((x) => x.id === id)?.name ?? "", km: (m) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000), waiting: QUEUE.length, start: startRoad },
   ways: ([["contactless", "method_card", "card", "ui-pay-card"], ["mobile_money", "method_mobile_money", "mobile_money", "ui-pay-mobile-money"]] as const).filter(([, , m]) => C.methodOk(m, S.realUser)).map(([way, label, , i]) => ({ way, label, icon: i })) });
 
@@ -75,7 +88,7 @@ function draw(): void {
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   el.innerHTML = `<p class="qp-addr" dir="ltr">account.lynkomni.com/passes</p>${S.online ? "" : `<p class="notice" role="status">${esc(t("ga_p_offline"))}</p>`}${gpHtml(M, F, look())}`;
-  el.scrollTop = top; wireNotices(el);
+  onMap(el); el.scrollTop = top; wireNotices(el);
   const car = M.car(), open = M.trips().some((p) => M.dispute(p.id)?.state === "open") || !!roadAsked(), joined = RD.vehicles.some((v) => v.id === PLATE && v.stopped === null), tl = $("#till"); applyRoot(tl, W);
   const b = (a: string, k: string, off: boolean): string => `<button type="button" data-act="site:${a}"${off ? " disabled" : ""}>${esc(t(k))}</button>`;
   tl.innerHTML = `<h3>${esc(t("ga_p_play"))}</h3><div class="tbtns">${b("car", "ga_p_pl_car", car?.state !== "asked")}${b("permit", "ga_p_pl_permit", !PL.permits.some((p) => p.id === OTHER && p.state !== "ended"))}${b("drive", "ga_o_pl_drive", !joined)}${b("weak", "ga_o_pl_weak", !joined)}${b("back", "ga_p_pl_back", !open)}${b("keep", "ga_p_pl_keep", !open)}</div>`;

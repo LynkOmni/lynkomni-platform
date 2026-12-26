@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Bestätigen Sie die Zahlung auf diesem Telefon.",
   "ga_b_balance": "Saldo",
@@ -135,6 +135,9 @@
   "ga_listed": "Diese erwachsene Person steht heute auf der Liste der Eltern.",
   "ga_look": "Bitte vor dem Öffnen prüfen.",
   "ga_lost": "Das Ticket ist verloren",
+  "ga_mp_all": "Alle anzeigen",
+  "ga_mp_gates": "Tore und Parkplätze",
+  "ga_mp_t": "Straßen, Tore und Parkplätze auf der Karte",
   "ga_need_drawer": "Zählen Sie zuerst das Bargeld in der Kasse.",
   "ga_need_how": "Füllen Sie das Feld aus und versuchen Sie es erneut.",
   "ga_need_manager": "Jetzt darf nur die Leitung oder der Inhaber öffnen.",

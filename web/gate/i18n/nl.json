@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Keur de betaling goed op deze telefoon.",
   "ga_b_balance": "Saldo",
@@ -135,6 +135,9 @@
   "ga_listed": "Deze volwassene staat vandaag op de lijst van de ouders.",
   "ga_look": "Controleer voordat u opent.",
   "ga_lost": "Het kaartje is kwijt",
+  "ga_mp_all": "Alles tonen",
+  "ga_mp_gates": "Poorten en parkeerplaatsen",
+  "ga_mp_t": "Wegen, poorten en parkeren op de kaart",
   "ga_need_drawer": "Tel eerst het geld in de lade.",
   "ga_need_how": "Vul het vak in en probeer het opnieuw.",
   "ga_need_manager": "Nu kan alleen een manager of de eigenaar openen.",

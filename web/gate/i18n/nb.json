@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "Godkjenn betalingen på denne telefonen.",
   "ga_b_balance": "Saldo",
@@ -135,6 +135,9 @@
   "ga_listed": "Denne voksne står på foreldrenes liste for i dag.",
   "ga_look": "Sjekk før du åpner.",
   "ga_lost": "Billetten er mistet",
+  "ga_mp_all": "Vis alle",
+  "ga_mp_gates": "Porter og parkeringsplasser",
+  "ga_mp_t": "Veier, porter og parkering på kartet",
   "ga_need_drawer": "Tell kontantene i skuffen først.",
   "ga_need_how": "Fyll ut feltet og prøv igjen.",
   "ga_need_manager": "Nå kan bare en leder eller eieren åpne.",

@@ -11,6 +11,8 @@ import { mwCountry, mwKept } from "./mapworld.js";
 export interface MrLeg { m: number; /** Seconds by road; null for a straight line. */ s: number | null; line: LocPlace[]; road: boolean }
 /** The farthest a place may be from the first road: in a town, and out in the country. */
 const MR_NEAR_M = 2_000, MR_FAR_M = 60_000;
+/** How fast the stretch between a place and the first road known goes, in metres a second (about 30 km an hour; a working value). */
+const MR_LAST_MS = 8;
 const mrStraight = (a: LocPlace, b: LocPlace): MrLeg => ({ m: locDistanceM(a, b), s: null, line: [a, b], road: false });
 
 export function mrWay(land: MapLand, a: LocPlace, b: LocPlace, at: number): MrLeg {
@@ -19,7 +21,7 @@ export function mrWay(land: MapLand, a: LocPlace, b: LocPlace, at: number): MrLe
   if (from.node < 0 || to.node < 0 || from.node === to.node || from.m > most || to.m > most || locDistanceM(a, b) < from.m + to.m) return mrStraight(a, b);      // the road begins farther away than the other place: it would say more than is known
   const r = R.net.route({ from: from.node, to: to.node, mode: "car", choice: "fastest", at }); if (!r.ok) return mrStraight(a, b);
   const line: LocPlace[] = [a]; for (const l of r.legs) line.push(...R.net.line(l)); line.push(b);
-  return { m: r.m + from.m + to.m, s: r.s, line, road: true };
+  return { m: r.m + from.m + to.m, s: r.s + Math.round((from.m + to.m) / MR_LAST_MS), line, road: true };
 }
 
 /** The order that keeps a round short, by straight distance: the first place stays first; the nearest next, then crossings are taken out. */

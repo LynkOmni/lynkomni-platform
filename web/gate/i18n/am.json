@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "640f2a37cd2f2086462594d6abfc8739eba34acad7a57125e6b6c7f2a0d4f2c5",
+ "source_sha256": "d6a972138c42882a333748ef41e5f290a66b11469e989eddb0bda08dec8ad5eb",
  "texts": {
   "ga_b_approve": "ክፍያውን በዚህ ስልክ ያጽድቁ።",
   "ga_b_balance": "ቀሪ ሂሳብ",
@@ -135,6 +135,9 @@
   "ga_listed": "ይህ አዋቂ በዛሬው የወላጆች ዝርዝር ውስጥ አለ።",
   "ga_look": "ከመክፈትዎ በፊት ያረጋግጡ።",
   "ga_lost": "ቲኬቱ ጠፍቷል",
+  "ga_mp_all": "ሁሉንም አሳይ",
+  "ga_mp_gates": "በሮችና የመኪና ማቆሚያዎች",
+  "ga_mp_t": "መንገዶች፣ በሮችና ማቆሚያዎች በካርታ ላይ",
   "ga_need_drawer": "መጀመሪያ በመሳቢያው ያለውን ገንዘብ ይቁጠሩ።",
   "ga_need_how": "ሳጥኑን ይሙሉ፣ ከዚያ እንደገና ይሞክሩ።",
   "ga_need_manager": "አሁን ሥራ አስኪያጅ ወይም ባለቤቱ ብቻ መክፈት ይችላሉ።",
