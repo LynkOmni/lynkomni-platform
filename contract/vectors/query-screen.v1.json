@@ -1695,7 +1695,7 @@
      {
       "site": "ama-cafe.example",
       "health": 81,
-      "visits": 14,
+      "visits": 21,
       "before": 18,
       "up": 1,
       "down": 0
@@ -3008,7 +3008,7 @@
      {
       "site": "ama-cafe.example",
       "health": 81,
-      "visits": 14,
+      "visits": 21,
       "before": 18,
       "up": 1,
       "down": 0

@@ -27,14 +27,19 @@ test("a report opened in January tells of December only, and says so", () => {
     [W["qy_health"], ["74/100"]], [W["qy_goal_visits"], ["1,600", ...d.sections[1]!.lines!.slice(1)]],
     [W["qy_places"], ["rye bread: 3.1", `bun: ${W["qy_no_data"]}`]], [W["qy_tp"], ["/rye: 1,100", "/: 500"]], ["hill.example", [`${W["qy_goal_visits"]}: ${W["qy_no_data"]}`, "tea: 12.5"]]]);
   assert.match(d.sections[1]!.lines![1]!, /^.+: 6[89](\.\d+)? ?% · 1,100$/); assert.match(d.sections[1]!.lines![2]!, /^.+: 31(\.\d+)? ?% · 500$/);
-  assert.ok(v.draw().includes("December 1, 2026 – December 31, 2026")); v.act("go:home"); v.act("go:report"); assert.deepEqual(v.doc("en", "ltr")!.about, ["amas-bread.example", "January 5, 2027"], "a report of now is of now");
+  assert.ok(v.draw().includes("December 1, 2026 – December 31, 2026")); v.act("go:home"); v.act("go:report"); assert.deepEqual(v.doc("en", "ltr")!.about, ["amas-bread.example", "December 9, 2026 – January 5, 2027"], "a report of now is of the last 28 days");
 });
 test("in a report of now the sources add up to the visits above them", () => {
   const { v, w } = open("en", Date.UTC(2026, 11, 25)); show(v, "visits"); v.act("go:report"); const [all, ...by] = v.doc("en", "ltr")!.sections[0]!.lines!, n = (s: string) => Number(s.split("·").at(-1)!.replace(/\D/g, ""));
-  const month = Object.entries(w.live.visitsOf(w.site, "day", "2026-12")).reduce((s, [, x]) => s + x, 0); assert.ok(month > 0); assert.equal(n(all!), month); assert.equal(by.reduce((s, x) => s + n(x), 0), month);
+  const month = Object.entries(w.live.visitsOf(w.site, "day", "2026-11-28")).reduce((s, [, x]) => s + x, 0); assert.ok(month > 0); assert.equal(n(all!), month); assert.equal(by.reduce((s, x) => s + n(x), 0), month);
 });
 for (const [lang, dir] of [["de", "ltr"], ["ar", "rtl"], ["he", "rtl"]] as const) test(`the client's files in ${lang}`, () => {
   const { v, W, num } = open(lang); v.act("dropen:7"); show(v, "visits", "places"); const d = v.doc(lang, dir)!, all = bare(JSON.stringify(d)); assert.deepEqual([d.lang, d.dir], [lang, dir]);
   assert.ok(all.includes(bare(num(1600))) && all.includes(bare(num(3.1))) && all.includes(W["qy_places"]!), all); assert.ok(!/undefined|\{\w+\}|qy_/.test(all)); const page = toPrintHtml(d); assert.ok(page.includes(`dir="${dir}"`) && page.includes(`lang="${lang}"`));
   for (const k of SEND_FILES) if (k !== "pdf") { const f = outputFile(d, k as "csv"); assert.ok(f.data.length > 200, k); assert.ok(f.name.startsWith("lynkquery-amas-bread-example-report-2026-12"), f.name); }
+});
+test("every card of visits covers the same 28 days, says so, and adds up", () => {
+  const { v, w, W } = open("en", Date.UTC(2026, 11, 25)), days = W["qy_ls_got"]!, visits = (w.live as unknown as { visits: Map<string, number> }).visits, add = (o: Record<string, number>) => Object.values(o).reduce((n, x) => n + x, 0); visits.set([w.site, "2026-11-27", "/", "search", "phone"].join("\n"), 5000); visits.set([w.site, "2026-11-28", "/", "search", "phone"].join("\n"), 3);
+  const of = (by: "source" | "device" | "page" | "day") => add(w.live.visitsOf(w.site, by, "2026-11-28")); assert.equal(new Set((["source", "device", "page", "day"] as const).map(of)).size, 1); v.act("go:visitors"); const h = v.draw(); assert.ok(h.split(days).length > 6, "sources, devices, words, pages and ways each name their days"); assert.ok(!h.includes("5,0") && !h.includes("6,2"), "a visit of 29 days ago is in no card");
+  v.page = "shop"; assert.ok(v.draw().includes(`${days}: ${new Intl.NumberFormat("en").format(of("day"))}`)); 
 });
