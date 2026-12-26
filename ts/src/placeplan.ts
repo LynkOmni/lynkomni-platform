@@ -6,7 +6,7 @@ import { LAYOUTS } from "./layouts.generated.js";
 export type PpKind = "rows" | "table" | "area" | "thing";
 /** kept: put aside for somebody until a day; companion: for who comes with a wheelchair; poor: a poor view, told before paying; women: for women only. */
 export type PpMark = "wheelchair" | "sofa" | "closed" | "gone" | "kept" | "companion" | "poor" | "women";
-export type PpThing = "stage" | "screen" | "dance" | "field" | "bar" | "food" | "cake" | "music" | "door" | "exit" | "toilet" | "walkway" | "wall" | "front" | "stairs" | "lift";
+export type PpThing = "stage" | "screen" | "dance" | "field" | "bar" | "food" | "cake" | "music" | "door" | "exit" | "toilet" | "walkway" | "wall" | "front" | "stairs" | "lift" | "object";
 export type PpReady = keyof typeof LAYOUTS.kinds;
 export type PpAnswers = Record<string, number | string | boolean>;
 export interface PpSection { id: string; name: string; colour: number; price: number; /** The most people this part of the place may hold. */ most?: number }
@@ -17,7 +17,7 @@ export interface PpPart {
   /** Tables: how many chairs (an open area: how many of its places are for wheelchairs), which shape, and its own size in percent. */
   chairs: number; shape: "round" | "long" | "bar"; size: number; /** Sold as one table, never by the chair. */ whole: boolean;
   /** Open areas: only a number of places. Things and areas have a width and a depth. */
-  room: number; w: number; h: number; what: PpThing | "";
+  room: number; w: number; h: number; what: PpThing | ""; /** Which of the further objects it is (catalog/layouts.v1.json objects). */ obj?: string;
   marks: Record<string, PpMark>; /** The floor it stands on; the first is 0. */ floor?: number; /** Names that places here were given before the layout changed, and keep. */ called?: Record<string, string>;
 }
 export interface PpPlace { id: string; part: string; label: string; x: number; y: number; section: string; price: number; mark: PpMark | ""; row: string; no: number }

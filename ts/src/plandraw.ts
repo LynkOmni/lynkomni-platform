@@ -16,7 +16,7 @@ export interface PdLook {
 }
 export const PD_THINGS: readonly PpThing[] = ["stage", "screen", "dance", "field", "bar", "food", "cake", "music", "door", "exit", "toilet", "walkway", "wall", "stairs", "lift"];
 /** The words a layout builds from its parts, for the pages that carry only the words they name. */
-export const PD_WORDS = ["pp_stage", "pp_screen", "pp_dance", "pp_field", "pp_bar", "pp_food", "pp_cake", "pp_music", "pp_door", "pp_exit", "pp_toilet", "pp_walkway", "pp_wall", "pp_front", "pp_stairs", "pp_lift"] as const;
+export const PD_WORDS = ["pp_stage", "pp_screen", "pp_dance", "pp_field", "pp_bar", "pp_food", "pp_cake", "pp_music", "pp_door", "pp_exit", "pp_toilet", "pp_walkway", "pp_wall", "pp_front", "pp_stairs", "pp_lift", "pp_ob_arch", "pp_ob_balloons", "pp_ob_candles", "pp_ob_flowers", "pp_ob_fountain", "pp_ob_mirror", "pp_ob_photo_corner", "pp_ob_red_carpet", "pp_ob_statue", "pp_ob_tree", "pp_ob_cloakroom", "pp_ob_coffee", "pp_ob_desserts", "pp_ob_fridge", "pp_ob_gifts", "pp_ob_grill", "pp_ob_hand_wash", "pp_ob_ice_cream", "pp_ob_reception", "pp_ob_water", "pp_ob_camera", "pp_ob_lectern", "pp_ob_lights", "pp_ob_loudspeaker", "pp_ob_piano", "pp_ob_projector", "pp_ob_sound_desk", "pp_ob_bin", "pp_ob_extinguisher", "pp_ob_fan", "pp_ob_fence", "pp_ob_first_aid", "pp_ob_generator", "pp_ob_heater", "pp_ob_pillar", "pp_ob_canopy", "pp_ob_changing", "pp_ob_play", "pp_ob_prayer", "pp_ob_shoes", "pp_ob_smoking", "pp_ob_tent", "pp_ob_vehicles", "pp_ob_other"] as const;
 export const pdColour = (n: number): string => LAYOUTS.colours[n % LAYOUTS.colours.length]!;
 export function pdEdge(P: PlacePlan): PdBox { const l = P.seen.map(ppAround); if (!l.length) return { x: -300, y: -200, w: 600, h: 400 }; const x = Math.min(...l.map((b) => b.x0)), y = Math.min(...l.map((b) => b.y0)); return { x, y, w: Math.max(...l.map((b) => b.x1)) - x, h: Math.max(...l.map((b) => b.y1)) - y }; }
 export function pdBox(P: PlacePlan, m = 50): PdBox { const e = pdEdge(P); return { x: e.x - m, y: e.y - m, w: e.w + 2 * m, h: e.h + 2 * m }; }
@@ -25,7 +25,7 @@ const PD_ICON: Record<string, string> = { rows: "M3 3h5v5H3zM10 3h5v5h-5zM17 3h5
 export const pdIcon = (k: string): string => `<svg class="pp-ic" width="25" height="21" viewBox="0 0 25 21" aria-hidden="true"><path d="${PD_ICON[k] ?? PD_ICON["other"]!}"/></svg>`;
 export const pdWheel = (cls = ""): string => `<g class="pp-wc${cls}"><circle cx="-1" cy="-8" r="1.6"/><path d="M-1-4V2H5L7 7M-1-1H4M-4-1A5.5 5.5 0 1 0 4 6"/></g>`;
 /** What a thing is called: its own name, or what it is. */
-export const pdName = (P: PlacePlan, p: PpPart, t: PdLook["t"]): string => P.title(p) || t(p.kind === "thing" ? `pp_${p.what}` : p.kind === "rows" ? "pp_rows" : p.kind === "area" ? "pp_area" : "pp_round_table");
+export const pdName = (P: PlacePlan, p: PpPart, t: PdLook["t"]): string => P.title(p) || t(p.kind === "thing" ? (p.what === "object" ? `pp_ob_${p.obj ?? "other"}` : `pp_${p.what}`) : p.kind === "rows" ? "pp_rows" : p.kind === "area" ? "pp_area" : "pp_round_table");
 
 /** Marks only the maker sees as signs; a customer reads them in words. */
 const PD_SIGN: Partial<Record<string, string>> = { kept: "★", companion: "+", poor: "◐", women: "♀" };
@@ -33,7 +33,7 @@ function pdPart(P: PlacePlan, p: PpPart, L: PdLook, tiny: boolean, places: reado
   const b = ppBox(p), sec = P.sec(p), c = pdColour(sec?.colour ?? 0), up = -p.turn, on = !!L.on?.has(p.id), e = L.esc, name = pdName(P, p, L.t), attrs = L.part?.(p) ?? ""; let h = "";
   const word = (x: number, y: number, s: string, size = 13, cls = ""): string => `<text transform="translate(${x} ${y}) rotate(${up})" font-size="${size}"${cls ? ` class="${cls}"` : ""}>${e(s)}</text>`;
   if (p.kind === "thing") {
-    const cls = p.what === "stage" || p.what === "screen" ? "pp-dark" : p.what === "field" ? "pp-grass" : p.what === "dance" || p.what === "walkway" ? "pp-soft" : p.what === "exit" ? "pp-exit" : p.what === "wall" ? "pp-wall" : "pp-obj", ink = cls === "pp-dark" ? " pp-on-dark" : cls === "pp-exit" || cls === "pp-grass" ? " pp-on-exit" : "";
+    const cls = p.what === "stage" || p.what === "screen" ? "pp-dark" : p.what === "field" ? "pp-grass" : p.what === "dance" || p.what === "walkway" || p.obj === "red_carpet" ? "pp-soft" : p.what === "exit" ? "pp-exit" : p.what === "wall" ? "pp-wall" : "pp-obj", ink = cls === "pp-dark" ? " pp-on-dark" : cls === "pp-exit" || cls === "pp-grass" ? " pp-on-exit" : "";
     h = p.what === "cake" ? `<circle r="${p.w / 2}" class="pp-cake"/><circle r="${Math.max(2, p.w / 2 - 5)}" class="pp-cake-in"/>` : `<rect x="${b.x0}" y="${b.y0}" width="${p.w}" height="${p.h}" rx="${p.what === "wall" ? 2 : p.what === "door" || p.what === "exit" ? 5 : 12}" class="${cls}"/>`;
     const tall = p.w < name.length * 8 && p.h > p.w, room = (tall ? p.h : p.w) - 10, size = Math.min(p.what === "exit" ? 13 : 15, Math.max(7, (room / Math.max(1, name.length)) * 1.7)); h += p.what === "wall" ? word(0, 18, name) : `<text transform="rotate(${tall ? -90 : up})" font-size="${size.toFixed(1)}" class="pp-b${ink}">${e(name)}</text>`;
   } else if (p.kind === "area") h = `<rect x="${b.x0}" y="${b.y0}" width="${p.w}" height="${p.h}" rx="16" class="pp-area" style="fill:${c};stroke:${c}"/>${word(0, -12, name, 20, "pp-b")}${word(0, 14, L.area?.(p) ?? L.t("pp_n_places", { n: L.num(p.room) }), 15)}`;

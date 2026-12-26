@@ -10,13 +10,15 @@ type P3 = readonly [number, number, number];
 /** One flat face: its corners, its class, and how dark it is (0 to 2). */
 interface PwFace { c: P3[]; cls: string; far: number }
 const PW_M = LAYOUTS.unit_cm / 100, PW_EYE = 1.6, PW_W = 640, PW_H = 360, PW_LENS = 330, PW_NEAR = 0.2, PW_WALL = 3.2, PW_MOST = 420, PW_STEP = 0.7, PW_TURN = Math.PI / 12, PW_BODY = 0.25;
+/** Open to walk under or into: drawn on the floor. */
+const PW_OPEN: readonly string[] = ["red_carpet", "tent", "canopy", "play", "prayer", "smoking", "photo_corner", "arch"], PW_TALL: readonly string[] = ["tree", "pillar", "cloakroom", "changing", "first_aid", "fridge", "statue", "mirror"], pwFlat = (p: PpPart): boolean => PW_FLAT.includes(p.what) || PW_OPEN.includes(p.obj ?? ""), pwHigh = (p: PpPart): number => (PW_TALL.includes(p.obj ?? "") ? 2.2 : PW_HIGH[p.what] ?? 1);
 const PW_HIGH: Record<string, number> = { stage: 0.9, bar: 1.1, food: 0.9, cake: 0.9, music: 1, screen: 3, door: 2.1, exit: 2.1, toilet: 2.4, wall: 2.6 }, PW_FLAT: readonly string[] = ["dance", "walkway", "field"];
 export class PlanWalk {
   open = false; x = 0; y = 0; /** Where the person looks: 0 is towards the front of the layout, on by the clock. */ a = 0; /** The last step was into something. */ stopped = false; private at = "";
   constructor(private P: () => PlacePlan) {}
   /** The hall around everything, with room to walk along its walls. */
   private room(): { x: number; y: number; w: number; h: number } { const B = pdBox(this.P(), 0), o = 1.4 / PW_M; return { x: B.x - o, y: B.y - o, w: B.w + 2 * o, h: B.h + 2 * o }; }
-  private solid(): PpPart[] { const P = this.P(); return P.parts.filter((p) => (p.floor ?? 0) === P.floor && (p.kind === "table" || (p.kind === "thing" && !PW_FLAT.includes(p.what) && p.what !== "door" && p.what !== "exit"))); }
+  private solid(): PpPart[] { const P = this.P(); return P.parts.filter((p) => (p.floor ?? 0) === P.floor && (p.kind === "table" || (p.kind === "thing" && !pwFlat(p) && p.what !== "door" && p.what !== "exit"))); }
   private half(p: PpPart): [number, number] { if (p.kind === "table") { const t = ppTable(p); return [t.w / 2, t.h / 2]; } return [p.w / 2, p.h / 2]; }
   /** Whether somebody can stand there. */
   free(x: number, y: number): boolean {
@@ -52,7 +54,7 @@ export class PlanWalk {
   private corners(p: PpPart, w: number, h: number, dx = 0, dy = 0, turn = p.turn): [number, number][] { const t = (p.turn * Math.PI) / 180, u = (turn * Math.PI) / 180, X = p.x + dx * Math.cos(t) - dy * Math.sin(t), Y = p.y + dx * Math.sin(t) + dy * Math.cos(t); return ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([a, b]) => [X + (a * w * Math.cos(u) - b * h * Math.sin(u)) / 2, Y + (a * w * Math.sin(u) + b * h * Math.cos(u)) / 2]); }
   private faces(): PwFace[] {
     const P = this.P(), out: PwFace[] = [], flat: PwFace[] = [], on = (p: PpPart): boolean => (p.floor ?? 0) === P.floor;
-    for (const p of P.parts) { if (!on(p)) continue; if (p.kind === "thing") { if (PW_FLAT.includes(p.what)) { flat.push({ c: this.corners(p, p.w, p.h).map(([x, y]): P3 => [x, y, 0]), cls: "pw-flat", far: 0 }); continue; } this.block(this.corners(p, p.w, Math.max(p.what === "wall" || p.what === "door" || p.what === "exit" || p.what === "screen" ? 8 : p.h, Math.min(p.h, 24))), p.what === "screen" ? 1 : 0, PW_HIGH[p.what] ?? 1, `pw-${["stage", "screen", "door", "exit", "wall"].includes(p.what) ? p.what : "thing"}`, out); }
+    for (const p of P.parts) { if (!on(p)) continue; if (p.kind === "thing") { if (pwFlat(p)) { flat.push({ c: this.corners(p, p.w, p.h).map(([x, y]): P3 => [x, y, 0]), cls: "pw-flat", far: 0 }); continue; } this.block(this.corners(p, p.w, Math.max(p.what === "wall" || p.what === "door" || p.what === "exit" || p.what === "screen" ? 8 : p.h, Math.min(p.h, 24))), p.what === "screen" ? 1 : 0, pwHigh(p), `pw-${["stage", "screen", "door", "exit", "wall"].includes(p.what) ? p.what : "thing"}`, out); }
       if (p.kind === "table") { const T = ppTable(p), n = 14; this.block(p.shape === "round" ? Array.from({ length: n }, (_, i): [number, number] => [p.x + (T.w / 2) * Math.cos((2 * Math.PI * i) / n), p.y + (T.w / 2) * Math.sin((2 * Math.PI * i) / n)]) : this.corners(p, T.w, T.h), 0, 0.75, "pw-table", out); }
       if (p.kind === "area") flat.push({ c: this.corners(p, p.w, p.h).map(([x, y]): P3 => [x, y, 0]), cls: "pw-area", far: 0 }); }
     // chairs, the nearest ones: a seat and its back, turned to their table or to the front
