@@ -507,6 +507,12 @@
   },
   "bookings": {
    "template": "list"
+  },
+  "property": {
+   "template": "list"
+  },
+  "adverts": {
+   "template": "list"
   }
  },
  "places": {
@@ -579,7 +585,12 @@
   "booking-ticket-checker": "device",
   "booking-check-in-kiosk": "device",
   "booking-arrivals-board": "device",
-  "booking-page": "page"
+  "booking-page": "page",
+  "health-supply": "device",
+  "property-care-phone": "device",
+  "property-home": "page",
+  "order-board": "device",
+  "check-phone": "device"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

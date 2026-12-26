@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -325,6 +325,7 @@
   "it_profit": "سود",
   "it_profit_loss": "سود و زیان",
   "it_projects": "پروژه‌ها",
+  "it_property": "املاک",
   "it_protect": "محافظت از وسایلم",
   "it_protection": "حفاظت",
   "it_qr": "QR فروشگاه",

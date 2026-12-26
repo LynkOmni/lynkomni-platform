@@ -1,0 +1,65 @@
+/** LynkProperty's joined parts on its pages (build section 9B), drawn for ts/src/propertyview.ts from ts/src/propertylinks.ts: rent
+ *  sent to LynkInv, signing through LynkFiles, a check code, the place on the map, adverts and cover for unpaid rent. In the labelled
+ *  sample every other service is a sample too, so a business's own records are never touched. */
+import { LiveInvoices } from "./invlive.js";
+import { LivePropertyLinks, LkSandboxInsurer, LkSandboxSites, lkInvoicerFor } from "./propertylinks.js";
+import { letAdd, letMonths } from "./propertylive.js";
+import type { LetLease } from "./propertylive.js";
+import { pqEsc } from "./propertyview.js";
+import type { PropertyView } from "./propertyview.js";
+import { LiveSign } from "./signlive.js";
+
+const PJ_CODE: Record<string, string> = { running: "prp_code_real", not_yet: "prp_code_over", over: "prp_code_over", not_real: "prp_code_none" };
+const PJ_SITE: Record<string, string> = { asked: "pt_ls_offered", live: "fb_state_live", refused: "sc_f_refused", down: "ct_st_terminated" };
+const PJ_COVER: Record<string, string> = { asked: "pt_ls_offered", taken: "pt_ls_offered", refused: "sc_f_refused", ended: "ct_st_terminated" };
+
+export class PropertyJoin {
+  L: LivePropertyLinks; S: LiveSign; I: LiveInvoices | null = null; private code = ""; private seen: { answer: string; from?: string; to?: string | null } | null = null;
+  constructor(private v: PropertyView) { this.S = new LiveSign(() => v.H.today()); this.L = this.fresh(); }
+  private t(k: string, x?: Record<string, string | number>): string { return this.v.t(k, x); }
+  private fresh(): LivePropertyLinks {
+    const v = this.v, smp = v.sampleOn; this.S = new LiveSign(() => v.H.today()); this.I = smp ? new LiveInvoices(v.H.staff.map((s) => ({ id: s.id, name: s.name, role: s.role === "accountant" ? "accountant" : "owner" })) as never, () => v.H.today()) : null;
+    if (this.I) this.I.base = v.H.places[0]?.currency ?? v.c.currency(); const own = smp ? lkInvoicerFor(this.I!) : v.c.invoicer?.() ?? undefined;
+    return new LivePropertyLinks(v.H, v.A, { ...(own ? { inv: own } : {}), sign: this.S, sites: new LkSandboxSites(), insurer: new LkSandboxInsurer(), sitesOn: () => smp, insurerOn: () => smp, now: () => v.now() });
+  }
+  reset(): void { this.code = ""; this.seen = null; this.L = this.fresh(); }
+  private smp(act: string, word: string): string { return this.v.btn(act, word); }
+
+  invBox(): string { const v = this.v, n = Object.keys(this.L.sent).length; return v.section(this.t("c3_src_lynkinv"), `<p class="note">${pqEsc(this.t(this.v.sampleOn || v.c.invoicer ? "prp_sent_inv" : "cs_why_no_billing", { n }))}</p>${v.sampleOn || v.c.invoicer ? `<div class="acl-acts">${v.btn("jinv", "prp_send_inv")}</div>` : ""}`); }
+  signBox(l: LetLease): string {
+    const v = this.v, H = v.H; if (!l.ok) return ""; if (H.signedAll(l)) return `<h3>${pqEsc(this.t("sch_code_f"))}</h3><p class="note">${pqEsc(this.t("prp_code_rule"))}</p>${this.code && v.open === l.id ? `<p><strong>${pqEsc(this.t("sch_code_once", { code: this.code }))}</strong></p>` : ""}<div class="acl-acts">${v.btn(`jcode:${l.id}`, "prp_make_code")}</div>`;
+    const q = this.S.req(this.L.signing[l.id] ?? ""), open = q && this.S.open(q) && q.hash === H.hash(l); return `<div class="acl-acts">${open ? `<p class="note">${pqEsc(this.t("sg_s_sent"))}</p>${v.sampleOn ? this.S.next(q).map((x) => `<button class="secondary" data-act="of:prp:jsign:${l.id}:${pqEsc(x)}">${pqEsc(this.t("sg_sign_as", { name: x }))}</button>`).join("") : ""}` : v.btn(`jask:${l.id}`, "prp_ask_sign")}</div>`;
+  }
+  codeBox(): string { const v = this.v, a = this.seen; return v.section(this.t("sch_code_f"), `${v.form(v.field("jcode", "sch_code_f", "K7QM-2XWP-9DRT"), v.btn("jlook", "sc_f_check"))}${a ? `<p role="status"><strong>${pqEsc(this.t(PJ_CODE[a.answer]!))}</strong>${a.from ? ` <bdi>${pqEsc(`${a.from} – ${a.to ?? ""}`)}</bdi>` : ""}</p>` : ""}`); }
+  mapBox(): string { const v = this.v, s = this.L.spots[v.P.id]; return v.section(this.t("prp_on_map"), `<p class="note">${pqEsc(this.t("prp_advert_rule"))}</p>${s ? `<p><bdi>${pqEsc(`${(s.lat / 1e6).toFixed(5)}, ${(s.lon / 1e6).toFixed(5)}`)}</bdi></p>` : ""}${v.form(v.field("jspot", "prp_on_map", "48.85660, 2.35220", "text"), v.btn("jmap", "acl_save"))}`); }
+  advertBox(): string {
+    const v = this.v, H = v.H, L = this.L; L.tidy(); const u = v.f["aunit"] ?? "", mine = L.adverts.filter((a) => a.state === "up" && H.unit(a.unit)?.place === v.P.id), d = H.today();
+    const list = mine.map((a) => { const s = L.shown(a.id)!; return `<h3>${pqEsc(H.unit(a.unit)!.name)}</h3>${v.facts([["bu_hint_prefix", v.m(a.rent)], ["acl_f_from", a.from], ["prp_floor_area", `${s.area / 100} m²`], ["prp_on_map", s.near ? `≈ ${(s.near.lat / 1e6).toFixed(4)}, ${(s.near.lon / 1e6).toFixed(4)}` : "–"]])}<p dir="auto">${pqEsc(a.words)}</p>
+      ${L.sitesOn() ? `<div class="acl-acts">${L.siteNames().map((n) => { const x = a.sites[n]; return !x || x.version < a.version || x.state === "refused" ? `<button class="secondary" data-act="of:prp:jsite:${a.id}:${pqEsc(n)}">${pqEsc(this.t("prp_send_site", { name: n }))}</button>` : `<span class="note">${pqEsc(`${n}: ${this.t(PJ_SITE[x.state]!)}`)}</span>${x.state === "asked" ? this.smp(`jlive:${a.id}:${n}`, "pa_provider_yes") : ""}`; }).join("")}</div>` : `<p class="note">${pqEsc(this.t("dp_x_coming_soon"))}</p>`}<div class="acl-acts">${v.btn(`jdown:${a.id}`, "prp_take_down")}</div>`; }).join("");
+    return v.section(this.t("prp_adverts"), `<p class="note">${pqEsc(this.t("prp_advert_rule"))}</p>${list}${u ? `<h3>${pqEsc(H.unit(u)!.name)}</h3>${v.form(v.field("jrent", "prp_rent_each_month", "1000.00", "decimal") + v.field("jfrom", "acl_f_from", letAdd(d, 14), "numeric") + v.field("jwords", "prp_advert_words", this.t("prp_garden")), v.btn("jup", "prp_put_up"))}` : ""}`);
+  }
+  coverBox(l: LetLease): string {
+    const v = this.v, L = this.L, c = L.covers.filter((x) => x.kind === "rent" && x.lease === l.id).at(-1), head = `<h3>${pqEsc(this.t("prp_rent_cover"))}</h3><p class="note">${pqEsc(this.t("prp_cover_rule"))}</p>`; if (!L.coverOn()) return `${head}<p class="note">${pqEsc(this.t("dp_x_coming_soon"))}</p>`;
+    const again = !c || c.state === "refused" || c.state === "ended" || (c.to !== null && v.H.today() > c.to), yes = c && !again ? c : null; if (!yes) return `${head}<div class="acl-acts">${v.btn(`jcov:${l.id}`, "prp_ask_price")}</div>`;
+    const offer = yes.offer ? v.facts([["fa_f_insurer", yes.offer.insurer], ["gl_ev_month", v.m(yes.offer.price)], ["of_col_what", yes.offer.covers]]) : "", late = v.H.bills.filter((b) => b.lease === l.id && b.kind === "rent" && b.due < v.H.today() && yes.from && b.due >= yes.from).reduce((n, b) => n + v.H.open(b), 0) - yes.claims.filter((x) => x.state === "paid").reduce((n, x) => n + x.amount, 0), asked = yes.claims.some((x) => x.state === "sent");
+    return `${head}${offer}${yes.state === "covered" ? `<p>${pqEsc(this.t("prp_covered", { from: yes.from!, to: yes.to! }))}</p>` : `<p class="note">${pqEsc(this.t(yes.state === "offered" ? "prp_cover_rule" : PJ_COVER[yes.state]!))}</p>`}<div class="acl-acts">${yes.state === "offered" ? v.btn(`jtake:${yes.id}`, "prp_take_cover") : yes.state === "asked" || yes.state === "taken" || asked ? this.smp(`jsays:${yes.id}`, "pa_provider_yes") : late > 0 ? v.btn(`jclaim:${yes.id}:${late}`, "prp_send_claim") : ""}</div>`;
+  }
+
+  act(rest: string): boolean {
+    const [k = "", id = "", x = ""] = rest.split(":"), v = this.v, L = this.L, f = v.f, w = v.who; if (!k.startsWith("j") || !["jinv", "jask", "jsign", "jcode", "jlook", "jmap", "jup", "jsite", "jlive", "jdown", "jcov", "jtake", "jsays", "jclaim"].includes(k)) return false; v.note = null;
+    if (k === "jinv") { const r = L.toInv(w); v.said(r, "prp_sent_inv", { n: r.bills + r.pays }); }
+    else if (k === "jask") v.said(L.askSign(w, id));
+    else if (k === "jsign") { const q = this.S.req(L.signing[id] ?? ""); if (q) { this.S.see(q.id, x, q.hash); this.S.sign(q.id, x, q.hash); } v.said(L.takeSigned(id) ? { ok: true } : { ok: false, why: "changed" }, "sg_ok_signed", { name: x }); }
+    else if (k === "jcode") { const r = L.code(w, id); this.code = r.code ?? ""; v.said(r); }
+    else if (k === "jlook") { this.seen = L.look(f["jcode"] ?? ""); }
+    else if (k === "jmap") { const m = /^\s*(-?\d{1,2}(?:\.\d{1,8})?)\s*[,;،\s]\s*(-?\d{1,3}(?:\.\d{1,8})?)\s*$/.exec(f["jspot"] ?? ""); if (v.said(m ? L.setSpot(w, v.P.id, { lat: Math.round(Number(m[1]) * 1e6), lon: Math.round(Number(m[2]) * 1e6) }) : { ok: false, why: "where" })) v.clear("jspot"); }
+    else if (k === "jup") { if (v.said(L.advert(w, { unit: f["aunit"] ?? "", rent: v.amount("jrent"), from: (f["jfrom"] ?? "").trim() || v.H.today(), words: f["jwords"] ?? "" }))) v.clear("jrent", "jfrom", "jwords"); }
+    else if (k === "jsite") v.said(L.toSite(w, id, x)); else if (k === "jlive") { if (v.sampleOn) v.said(L.siteSays(id, x, L.adverts.find((a) => a.id === id)!.version, true)); } else if (k === "jdown") v.said(L.down(w, id));
+    else if (k === "jcov") v.said(L.askCover(w, "rent", id)); else if (k === "jtake") v.said(L.takeCover(w, id, L.print(id))); else if (k === "jclaim") v.said(L.claim(w, id, Number(x)));
+    else if (k === "jsays" && v.sampleOn) {
+      const c = L.covers.find((y) => y.id === id), d = v.H.today(); if (c?.state === "asked") v.said(L.offered(id, { price: Math.round(v.H.lease(c.lease)!.rent / 25), every: "month", covers: this.t("prp_late_rent"), insurer: `${this.t("fa_f_insurer")} A`, until: letAdd(d, 14) }));
+      else if (c?.state === "taken") v.said(L.confirmed(id, letMonths(`${d.slice(0, 7)}-01`, -1), letAdd(letMonths(`${d.slice(0, 7)}-01`, 11), -1))); else v.said(L.claimSays(id, true));
+    }
+    return true;
+  }
+}

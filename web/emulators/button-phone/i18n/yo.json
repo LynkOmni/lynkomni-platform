@@ -8,6 +8,13 @@
  "texts": {
   "bp_agree": "{n}. Mo gbà",
   "bp_alert": "Ìkìlọ̀ ààbò ń dúró. Ẹ ṣí Àwọn ìfiránṣẹ́ láti kà á.",
+  "bp_app_asks": "{app} ń béèrè láti mú yín wọlé.",
+  "bp_app_done": "Ẹ wo ojú ẹ̀rọ kejì. Tí kò bá ṣí, ẹ bẹ̀rẹ̀ lẹ́ẹ̀kan sí i níbẹ̀.",
+  "bp_app_gets": "Ó ń gba: {facts}",
+  "bp_app_line": "{n}. Ìwọlé sí áàpù ({count})",
+  "bp_app_no": "{n}. Rárá, èmi kọ́",
+  "bp_app_number": "Tẹ nọ́mbà tó wà lórí ojú ẹ̀rọ yẹn: {numbers}",
+  "bp_app_x_fact": "Orúkọ ìfihàn yín",
   "bp_birth_confirm": "Ọjọ́ {d}, oṣù {m}, ọdún {y}. Ṣé ó tọ́?",
   "bp_birth_day": "Ẹ tẹ ọjọ́ tí a bí yín (1 sí 31):",
   "bp_birth_forget": "A ń ṣàyẹ̀wò ọjọ́ orí yín, lẹ́yìn náà a gbàgbé ọjọ́ náà.",
@@ -87,13 +94,6 @@
   "ch_text": "Fi àtẹ̀jíṣẹ́ ránṣẹ́",
   "ch_voice": "Pe àkójọ ohùn",
   "ch_working": "Ẹ dúró díẹ̀, à ń ṣiṣẹ́ lé e lórí.",
-  "title": "LynkPOS lórí fóònù oníbọ́tìnnì",
-  "bp_app_asks": "{app} ń béèrè láti mú ọ wọlé.",
-  "bp_app_done": "Wo ojú ẹ̀rọ kejì. Tí kò bá ṣí, bẹ̀rẹ̀ lẹ́ẹ̀kan sí i níbẹ̀.",
-  "bp_app_gets": "Ó ń gba: {facts}",
-  "bp_app_line": "{n}. Ìwọlé sí áàpù ({count})",
-  "bp_app_no": "{n}. Rárá, èmi kọ́",
-  "bp_app_number": "Tẹ nọ́mbà tó wà lórí ojú ẹ̀rọ yẹn: {numbers}",
-  "bp_app_x_fact": "Orúkọ ìfihàn rẹ"
+  "title": "LynkPOS lórí fóònù oníbọ́tìnnì"
  }
 }

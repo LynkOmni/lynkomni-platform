@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -316,6 +316,8 @@
   "ws_ck_clear": "清除我的設定",
   "ws_ck_clear_keeps": "你的登入、未送出的輸入以及等待送出的紀錄會保留。",
   "ws_ck_cleared": "已在這台裝置上清除的設定：{n}。",
+  "ws_ck_data_meter": "您本月的行動數據和您的限額",
+  "ws_ck_device_key": "一把鎖住您待發回答的鑰匙，讓別人無法讀取",
   "ws_ck_device_only": "僅在這台裝置上",
   "ws_ck_draft": "保存你已輸入但尚未送出的內容",
   "ws_ck_easy_reading": "說明是否一次顯示一句話",

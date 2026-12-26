@@ -69,7 +69,11 @@
         "booking-front-desk",
         "booking-ticket-checker",
         "booking-check-in-kiosk",
-        "booking-arrivals-board"
+        "booking-arrivals-board",
+        "health-supply",
+        "property-care-phone",
+        "order-board",
+        "check-phone"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
       "controls": "manager for the device; the signed-in person's own choice where the manager allows it; customer-facing screens follow the manager",
@@ -114,7 +118,10 @@
         "gate-sign",
         "school-staff-phone",
         "booking-front-desk",
-        "booking-ticket-checker"
+        "booking-ticket-checker",
+        "health-supply",
+        "property-care-phone",
+        "check-phone"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
       "controls": "manager; the person's choice where allowed",
@@ -162,10 +169,11 @@
     },
     {
       "id": "queue_calling",
-      "what": "The chime and spoken call on the LynkQueue calling screen",
+      "what": "The chime and spoken call on the LynkQueue calling screen and the order board",
       "emulators": [
         "lynk-dscreen",
-        "health-board"
+        "health-board",
+        "order-board"
       ],
       "switch": "The screen's sound switch (off until switched on) and Device settings",
       "controls": "manager",

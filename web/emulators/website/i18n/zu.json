@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
  "texts": {
   "seo_desc_www-about": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe. Yenziwe yi-CruxOmni Group.",
   "seo_desc_www-about-facts": "Sonke isibalo kuleli khasi sivela emarekhodini ethu. Ungalicaphuna leli khasi.",
@@ -316,6 +316,8 @@
   "ws_ck_clear": "Sula izilungiselelo zami",
   "ws_ck_clear_keeps": "Ukungena kwakho, okuthayiphile okungathunyelwanga namarekhodi alinde ukuthunyelwa kuyahlala.",
   "ws_ck_cleared": "Izilungiselelo ezisuliwe kule divayisi: {n}.",
+  "ws_ck_data_meter": "Idatha yakho yeselula yale nyanga nomkhawulo wakho",
+  "ws_ck_device_key": "Ukhiye okhiya izimpendulo zakho ezilindile, ukuze kungabi khona omunye ozifundayo",
   "ws_ck_device_only": "Kule divayisi kuphela",
   "ws_ck_draft": "Kugcina lokho okuthayiphile ongakakuthumeli",
   "ws_ck_easy_reading": "Ukuthi usizo lubonisa umusho owodwa ngesikhathi yini",
