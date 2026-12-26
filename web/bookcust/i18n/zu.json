@@ -877,6 +877,27 @@
   "bc_z_water": "Ingane yami iyakwazi ukubhukuda futhi ingangena emanzini",
   "bc_z_which": "Yiluphi uhlelo?",
   "bc_z_yes": "Yebo, u-{name} uyahamba",
-  "bc_z_your_days": "Izinsuku zakho"
+  "bc_z_your_days": "Izinsuku zakho",
+  "bc_extra_no": "Akuphumelelanga. Akukho okushintshile.",
+  "bc_g_f_back": "Akukwazi ukulethwa. U-{amount} uyabuyela kuwe.",
+  "bc_g_f_cash": "Khokha uma kufika",
+  "bc_g_f_given": "Kulethiwe kuwe. Ukudla okumnandi!",
+  "bc_g_f_making": "Kuyenziwa manje. Kuza ku-{seat}.",
+  "bc_g_f_none": "Akukwazi ukulethwa. Awukhokhi lutho.",
+  "bc_g_f_take": "Yiba no-{amount} olungile uma kufika.",
+  "bc_g_food": "Ukudla endaweni yami",
+  "bc_g_gone": "I-{name} ishintshe uhlelo lwezindawo zayo. Lezi zindawo azisekho: {seats}",
+  "bc_g_how": "Khetha ezinye izindawo ezingu-{n} ezivulekile. Awukhokhi lutho olwengeziwe. Noma ubuyiselwe imali yakho.",
+  "bc_g_new": "Izindawo zakho ezintsha: {seats}",
+  "bc_g_w_chair": "Indawo yesihlalo esinamasondo ingeyalowo obenayo kuphela.",
+  "bc_gift_no": "Le khodi yesipho ayisebenzi lapha. Hlola ikhodi nosuku lwayo lokugcina.",
+  "bc_gift_over": "U-{amount} uhlala kukhodi entsha yesipho. Yibhale phansi: iboniswa kanye kuphela.",
+  "bc_gift_paid": "Isipho sikhokhe u-{amount}.",
+  "bc_pass_left": "Ukuvakasha okusele: {n}",
+  "bc_rate": "Bekunjani?",
+  "bc_rate_eg": "Igumbi belihlanzekile futhi lithule.",
+  "bc_rate_more": "Tshela ibhizinisi okwengeziwe, uma uthanda",
+  "bc_rate_send": "Thumela izinkanyezi zami",
+  "bc_rate_thanks": "Siyabonga. Izinkanyezi zakho zifikile."
  }
 }

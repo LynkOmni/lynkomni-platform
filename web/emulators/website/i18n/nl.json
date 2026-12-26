@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Gebruikt door",
   "ws_year": "{price} per jaar",
   "ws_yearly": "Jaarlijks",
-  "ws_ck_ad_places": "De plekken die u voor uw advertenties hebt bewaard"
+  "ws_ck_ad_places": "De plekken die u voor uw advertenties hebt bewaard",
+  "ws_ck_desk_waiting": "Boekingen die aan uw balie zijn gemaakt, bewaard op dit apparaat tot de cloud ze heeft",
+  "ws_ck_layout_films": "Dat u de korte filmpjes over plattegronden hebt gezien",
+  "ws_ck_layouts_waiting": "Plattegronden die u hebt gemaakt, bewaard op dit apparaat tot de cloud ze heeft"
  }
 }

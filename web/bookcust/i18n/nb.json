@@ -877,6 +877,27 @@
   "bc_z_water": "Barnet mitt kan svømme og får gå i vannet",
   "bc_z_which": "Hvilken plan?",
   "bc_z_yes": "Ja, {name} blir med",
-  "bc_z_your_days": "Dagene dine"
+  "bc_z_your_days": "Dagene dine",
+  "bc_extra_no": "Det gikk ikke. Ingenting ble endret.",
+  "bc_g_f_back": "Den kan ikke bringes. Du får {amount} tilbake.",
+  "bc_g_f_cash": "Betal når den kommer",
+  "bc_g_f_given": "Brakt til deg. God appetitt!",
+  "bc_g_f_making": "Lages nå. Den kommer til {seat}.",
+  "bc_g_f_none": "Den kan ikke bringes. Du betaler ingenting.",
+  "bc_g_f_take": "Ha {amount} klart når den kommer.",
+  "bc_g_food": "Mat til plassen min",
+  "bc_g_gone": "{name} har endret plasseringen. Disse plassene finnes ikke lenger: {seats}",
+  "bc_g_how": "Velg {n} andre ledige plasser. Du betaler ikke noe mer. Eller ta pengene tilbake.",
+  "bc_g_new": "De nye plassene dine: {seats}",
+  "bc_g_w_chair": "En rullestolplass er bare for den som hadde en.",
+  "bc_gift_no": "Denne gavekoden virker ikke her. Sjekk koden og den siste dagen.",
+  "bc_gift_over": "{amount} blir stående på en ny gavekode. Skriv den ned: den vises bare én gang.",
+  "bc_gift_paid": "Gaven betalte {amount}.",
+  "bc_pass_left": "Besøk igjen: {n}",
+  "bc_rate": "Hvordan var det?",
+  "bc_rate_eg": "Rommet var rent og stille.",
+  "bc_rate_more": "Fortell bedriften mer, hvis du vil",
+  "bc_rate_send": "Send stjernene mine",
+  "bc_rate_thanks": "Takk. Stjernene dine er mottatt."
  }
 }

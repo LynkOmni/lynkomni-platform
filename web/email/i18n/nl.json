@@ -104,6 +104,7 @@
   "em_vote_reminder": "De stemming sluit binnenkort",
   "em_vote_results": "De uitslag van de stemming is bekend",
   "em_vote_rules_changed": "Een regel van de stemming is veranderd",
-  "em_word": "Uw geheime woord: {word}"
+  "em_word": "Uw geheime woord: {word}",
+  "em_booking_place_free": "Er is nu een plaats vrij voor u"
  }
 }

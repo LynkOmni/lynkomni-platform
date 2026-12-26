@@ -104,6 +104,7 @@
   "em_vote_reminder": "ভোট শিগগির বন্ধ হবে",
   "em_vote_results": "ভোটের ফল প্রকাশ হয়েছে",
   "em_vote_rules_changed": "ভোটের একটি নিয়ম বদলেছে",
-  "em_word": "আপনার গোপন শব্দ: {word}"
+  "em_word": "আপনার গোপন শব্দ: {word}",
+  "em_booking_place_free": "এখন আপনার জন্য একটি জায়গা খালি আছে"
  }
 }

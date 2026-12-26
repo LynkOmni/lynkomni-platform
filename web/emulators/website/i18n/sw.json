@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Hutumiwa na",
   "ws_year": "{price} kwa mwaka",
   "ws_yearly": "Kila mwaka",
-  "ws_ck_ad_places": "Mahali ulipohifadhi kwa matangazo yako"
+  "ws_ck_ad_places": "Mahali ulipohifadhi kwa matangazo yako",
+  "ws_ck_desk_waiting": "Nafasi zilizowekwa kwenye dawati lako, zimehifadhiwa kwenye kifaa hiki hadi wingu lizipate",
+  "ws_ck_layout_films": "Kwamba umeona filamu fupi kuhusu mipangilio",
+  "ws_ck_layouts_waiting": "Mipangilio uliyotengeneza, imehifadhiwa kwenye kifaa hiki hadi wingu liipate"
  }
 }

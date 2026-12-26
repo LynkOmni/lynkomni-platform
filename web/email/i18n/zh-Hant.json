@@ -104,6 +104,7 @@
   "em_vote_reminder": "投票即將截止",
   "em_vote_results": "投票結果已公佈",
   "em_vote_rules_changed": "投票的一條規則已更改",
-  "em_word": "您的暗語：{word}"
+  "em_word": "您的暗語：{word}",
+  "em_booking_place_free": "現在有空位留給您"
  }
 }

@@ -877,6 +877,27 @@
   "bc_z_water": "我的孩子會游泳，可以下水",
   "bc_z_which": "選哪個方案？",
   "bc_z_yes": "可以，{name} 參加",
-  "bc_z_your_days": "您的日程"
+  "bc_z_your_days": "您的日程",
+  "bc_extra_no": "沒有成功，沒有任何變化。",
+  "bc_g_f_back": "無法送達。{amount}將退還給您。",
+  "bc_g_f_cash": "送到時付款",
+  "bc_g_f_given": "已送到。請慢用！",
+  "bc_g_f_making": "正在製作，將送到{seat}。",
+  "bc_g_f_none": "無法送達。您無需付款。",
+  "bc_g_f_take": "送到時請準備好{amount}。",
+  "bc_g_food": "送餐到我的座位",
+  "bc_g_gone": "{name}更改了座位配置。以下位置已不存在：{seats}",
+  "bc_g_how": "請另選{n}個空位。您無需多付。您也可以拿回您的錢。",
+  "bc_g_new": "您的新位置：{seats}",
+  "bc_g_w_chair": "輪椅位只供原本就有輪椅位的人選擇。",
+  "bc_gift_no": "這個禮品碼在這裡不能用。請核對禮品碼和最後有效日。",
+  "bc_gift_over": "{amount} 留在新的禮品碼上。請記下來，它只顯示一次。",
+  "bc_gift_paid": "禮品支付了 {amount}。",
+  "bc_pass_left": "剩餘次數：{n}",
+  "bc_rate": "體驗如何？",
+  "bc_rate_eg": "房間乾淨又安靜。",
+  "bc_rate_more": "願意的話，多告訴商家一些",
+  "bc_rate_send": "傳送我的星級",
+  "bc_rate_thanks": "謝謝，您的星級已收到。"
  }
 }

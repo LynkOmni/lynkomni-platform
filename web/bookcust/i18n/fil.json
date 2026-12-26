@@ -877,6 +877,27 @@
   "bc_z_water": "Marunong lumangoy ang anak ko at puwedeng lumusong sa tubig",
   "bc_z_which": "Aling plan?",
   "bc_z_yes": "Oo, sasama si {name}",
-  "bc_z_your_days": "Mga araw ninyo"
+  "bc_z_your_days": "Mga araw ninyo",
+  "bc_extra_no": "Hindi ito natuloy. Walang nabago.",
+  "bc_g_f_back": "Hindi ito maihahatid. Babalik sa inyo ang {amount}.",
+  "bc_g_f_cash": "Magbayad pagdating",
+  "bc_g_f_given": "Naihatid na sa inyo. Kain na!",
+  "bc_g_f_making": "Ginagawa na ngayon. Darating sa {seat}.",
+  "bc_g_f_none": "Hindi ito maihahatid. Wala kayong babayaran.",
+  "bc_g_f_take": "Ihanda ang {amount} pagdating nito.",
+  "bc_g_food": "Pagkain sa puwesto ko",
+  "bc_g_gone": "Binago ng {name} ang ayos nito. Wala na ang mga puwestong ito: {seats}",
+  "bc_g_how": "Pumili ng {n} pang bakanteng puwesto. Wala kayong dagdag na babayaran. O bawiin ang inyong pera.",
+  "bc_g_new": "Ang mga bago ninyong puwesto: {seats}",
+  "bc_g_w_chair": "Ang puwesto para sa wheelchair ay para lang sa may ganito na dati.",
+  "bc_gift_no": "Hindi gumagana rito ang gift code na ito. Tingnan ang code at ang huling araw nito.",
+  "bc_gift_over": "Mananatili ang {amount} sa bagong gift code. Isulat ito: isang beses lang itong ipinapakita.",
+  "bc_gift_paid": "Binayaran ng regalo ang {amount}.",
+  "bc_pass_left": "Natitirang pagbisita: {n}",
+  "bc_rate": "Kumusta ito?",
+  "bc_rate_eg": "Malinis at tahimik ang kuwarto.",
+  "bc_rate_more": "Magsabi pa sa negosyo, kung gusto mo",
+  "bc_rate_send": "Ipadala ang aking mga bituin",
+  "bc_rate_thanks": "Salamat. Natanggap na ang iyong mga bituin."
  }
 }

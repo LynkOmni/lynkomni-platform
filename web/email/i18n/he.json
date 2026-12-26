@@ -104,6 +104,7 @@
   "em_vote_reminder": "ההצבעה נסגרת בקרוב",
   "em_vote_results": "תוצאות ההצבעה פורסמו",
   "em_vote_rules_changed": "כלל בהצבעה השתנה",
-  "em_word": "מילת הסוד שלך: {word}"
+  "em_word": "מילת הסוד שלך: {word}",
+  "em_booking_place_free": "יש עכשיו מקום פנוי בשבילך"
  }
 }

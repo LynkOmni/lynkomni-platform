@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Genutzt von",
   "ws_year": "{price} pro Jahr",
   "ws_yearly": "Jährlich",
-  "ws_ck_ad_places": "Die Orte, die Sie für Ihre Anzeigen gespeichert haben"
+  "ws_ck_ad_places": "Die Orte, die Sie für Ihre Anzeigen gespeichert haben",
+  "ws_ck_desk_waiting": "Buchungen, die an Ihrem Tresen gemacht wurden, auf diesem Gerät gespeichert, bis die Cloud sie hat",
+  "ws_ck_layout_films": "Dass Sie die kurzen Filme über Layouts gesehen haben",
+  "ws_ck_layouts_waiting": "Layouts, die Sie erstellt haben, auf diesem Gerät gespeichert, bis die Cloud sie hat"
  }
 }

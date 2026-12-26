@@ -26,6 +26,7 @@ export interface BkService {
   rule: BkRule; /** Shares of the price, shown before booking. */ late_bp: number; no_show_bp: number; deposit_bp: number;
   cash: boolean; approve: boolean; long_hold_s: number; per_person: number | null; groups: Partial<Record<BkGroup, number>>; seasons: readonly BkSeason[]; codes: Readonly<Record<string, number>>;
   /** For nights: when a room can be entered and must be left, in minutes of the day. */ enter: number; leave: number;
+  /** Where customers find it on LynkBooking (catalog/booking-find.v1.json services and needs); without it, it is found nowhere. */ listed?: { svc: string; needs: string[] };
 }
 export interface BkSession { id: string; service: string; from: number; to: number; room: number; seats: readonly string[] | null; stopped: boolean }
 export interface BkAsk { start?: number; date?: string; nights?: number; minutes?: number; session?: string; seats?: readonly string[]; guests: number; groups?: Partial<Record<BkGroup, number>>; prefer?: string; code?: string; /** The ages of the children among the guests, for taxes that leave them out. */ young?: readonly number[]; /** The agent who holds rooms here. */ agent?: string }
@@ -87,6 +88,19 @@ export class LiveBooking {
   get(id: string): Bk | undefined { return this.bookAt.get(id); }
   zone(s: BkService): string { return this.place(s.place)!.zone; }
 
+  // ---- a page's copy of what the cloud said (ts/src/bookcloud.ts): for showing free times and prices with the same rules; the cloud alone decides
+  /** Puts one business's part in the place of what was here from it. `mark` stands before each of its ids, so that several businesses stay apart. */
+  mirror(mark: string, x: { places: readonly BkPlace[]; units: readonly BkUnit[]; services: readonly BkService[]; sessions: readonly BkSession[]; busy: readonly BkBusy[]; bookings: readonly Bk[] }): void {
+    const other = (id: string): boolean => !id.startsWith(mark), theirs = new Set(this.services.filter((s) => !other(s.id)).map((s) => s.id));
+    this.places = [...this.places.filter((p) => other(p.id)), ...x.places]; this.units = [...this.units.filter((u) => other(u.id)), ...x.units]; this.services = [...this.services.filter((s) => other(s.id)), ...x.services]; this.sessions = [...this.sessions.filter((s) => other(s.id)), ...x.sessions];
+    this.busy = [...this.busy.filter((b) => other(b.unit)), ...x.busy]; this.bookings = [...this.bookings.filter((b) => !theirs.has(b.service) && other(b.service)), ...x.bookings]; this.unitAt.clear(); this.bookAt.clear(); this.byUnit.clear(); for (const u of this.units) this.unitAt.set(u.id, u); for (const b of this.bookings) this.index(b);
+  }
+
+  /** A desk's whole copy of its own business (ts/src/deskcloud.ts): it goes on by itself without internet. What this desk is selling at this moment stays. */
+  whole(x: { n: number; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: BkSession[]; busy: BkBusy[]; bookings: Bk[]; waits: BkWait[]; old: string[] }, stay: readonly string[] = []): void {
+    const mine = this.bookings.filter((b) => stay.includes(b.id)); this.mirror("", { ...x, bookings: [...x.bookings, ...mine] }); this.waits = x.waits; this.old = new Set(x.old); this.n = Math.max(this.n, x.n); this.news = [];
+  }
+
   // ---- setting up
   addPlace(name: string, zone: string, by: string): BkRes {
     if (!this.may(by, "set_up")) return bkRefuse("not_allowed");
@@ -119,6 +133,11 @@ export class LiveBooking {
     if (s.needs.some((n) => !n.length || n.some((u) => this.unit(u)?.place !== s.place)) || s.joins.some((j) => j.length < 2 || j.some((u) => !s.needs.some((n) => n.includes(u))))) return bkRefuse("units");
     if (["time", "nights", "table", "thing"].includes(s.way) && !s.needs.length) return bkRefuse("units");
     s.id = this.id("sv"); this.services.push(s); return { ok: true, id: s.id };
+  }
+  /** Puts a service where customers look for it, or takes it off again; bookings already made stay. */
+  offer(service: string, svc: string | null, needs: readonly string[], by: string): BkRes {
+    const s = this.service(service); if (!this.may(by, "set_up")) return bkRefuse("not_allowed"); if (!s) return bkRefuse("no_service");
+    if (svc === null) delete s.listed; else s.listed = { svc, needs: [...needs] }; return { ok: true };
   }
   /** One departure, showing or class: a set number of places, or named seats. */
   addSession(x: { service: string; from: number; minutes?: number; room?: number; seats?: readonly string[]; by: string }): BkRes {
@@ -470,6 +489,11 @@ export class LiveBooking {
   door(code: string, place: string, by: string): { answer: BkDoor; booking?: string; guests?: number; to_pay?: number } {
     if (!this.may(by, "desk")) return { answer: "not_valid" };
     const d = this.doors.digest(code), b = this.old.has(d) ? undefined : this.bookings.find((x) => x.digest === d);
+    return this.look(b, place, by);
+  }
+  /** The desk knows the guest: the same look, without the code. */
+  arrive(id: string, place: string, by: string): { answer: BkDoor; booking?: string; guests?: number; to_pay?: number } { return this.may(by, "desk") ? this.look(this.get(id), place, by) : { answer: "not_valid" }; }
+  private look(b: Bk | undefined, place: string, by: string): { answer: BkDoor; booking?: string; guests?: number; to_pay?: number } {
     if (!b) return { answer: "not_valid" };
     if (this.service(b.service)!.place !== place) return { answer: "elsewhere" };
     if (b.state === "checked_in") return { answer: "used", booking: b.id };

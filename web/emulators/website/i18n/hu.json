@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Ki használja",
   "ws_year": "{price} évente",
   "ws_yearly": "Éves",
-  "ws_ck_ad_places": "A hirdetéseihez mentett helyek"
+  "ws_ck_ad_places": "A hirdetéseihez mentett helyek",
+  "ws_ck_desk_waiting": "Az Ön pultjánál készült foglalások, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket",
+  "ws_ck_layout_films": "Hogy látta-e a rövid filmeket az elrendezésekről",
+  "ws_ck_layouts_waiting": "Az általad készített elrendezések, ezen az eszközön tárolva, amíg a felhő meg nem kapja őket"
  }
 }

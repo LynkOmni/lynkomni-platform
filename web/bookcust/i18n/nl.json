@@ -877,6 +877,27 @@
   "bc_z_water": "Mijn kind kan zwemmen en mag het water in",
   "bc_z_which": "Welk plan?",
   "bc_z_yes": "Ja, {name} gaat mee",
-  "bc_z_your_days": "Uw dagen"
+  "bc_z_your_days": "Uw dagen",
+  "bc_extra_no": "Dat lukte niet. Er is niets veranderd.",
+  "bc_g_f_back": "Het kan niet worden gebracht. U krijgt {amount} terug.",
+  "bc_g_f_cash": "Betalen als het komt",
+  "bc_g_f_given": "Bij u gebracht. Eet smakelijk!",
+  "bc_g_f_making": "Wordt nu gemaakt. Het komt naar {seat}.",
+  "bc_g_f_none": "Het kan niet worden gebracht. U betaalt niets.",
+  "bc_g_f_take": "Houd {amount} klaar als het komt.",
+  "bc_g_food": "Eten naar mijn plaats",
+  "bc_g_gone": "{name} heeft de indeling veranderd. Deze plaatsen zijn er niet meer: {seats}",
+  "bc_g_how": "Kies {n} andere vrije plaatsen. U betaalt niets extra. Of neem uw geld terug.",
+  "bc_g_new": "Uw nieuwe plaatsen: {seats}",
+  "bc_g_w_chair": "Een rolstoelplaats is alleen voor wie er een had.",
+  "bc_gift_no": "Deze cadeaucode werkt hier niet. Controleer de code en de laatste dag.",
+  "bc_gift_over": "{amount} blijft op een nieuwe cadeaucode staan. Schrijf hem op: hij is maar één keer te zien.",
+  "bc_gift_paid": "Het cadeau betaalde {amount}.",
+  "bc_pass_left": "Bezoeken over: {n}",
+  "bc_rate": "Hoe was het?",
+  "bc_rate_eg": "De kamer was schoon en rustig.",
+  "bc_rate_more": "Vertel het bedrijf meer, als u wilt",
+  "bc_rate_send": "Mijn sterren sturen",
+  "bc_rate_thanks": "Bedankt. Uw sterren zijn binnen."
  }
 }

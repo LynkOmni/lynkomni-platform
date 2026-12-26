@@ -50,6 +50,14 @@ def merges():
     return [{"base": b, "mine": m, "theirs": t, "keep": k, "out": LY.merge(b, m, t, k)} for b, m, t, k in l]
 
 
+def staying():
+    """A section beside others comes or goes: who stays keeps the name on the ticket; a renamed section and a moved row are other places."""
+    two = BOOKS[2] | {"sections": [{"id": "s1", "name": "West", "colour": 0, "price": 500}, {"id": "s2", "name": "East", "colour": 0, "price": 500}]}
+    two = changed(two, parts=[{**two["parts"][0], "seats": [6, 6]}, {**two["parts"][1], "section": "s2", "seats": [8, 8]}]); one = changed(two, parts=two["parts"][1:]); other = changed(two, parts=[{**two["parts"][1], "id": "p9"}])
+    named = changed(two, sections=[two["sections"][0], {**two["sections"][1], "name": "North"}]); alone = changed(two, parts=two["parts"][:1]); l = [(two, one), (two, other), (alone, two), (two, named), (two, two), (None, two), (LY.keep_names(two, one), two)]
+    return [{"was": a, "next": b, "called": {p["id"]: p.get("called") for p in LY.keep_names(a, b)["parts"]}, "names": LY.names(LY.keep_names(a, b), NOW)} for a, b in l]
+
+
 def saving():
     """Every rule of a saved layout: each tier, the end of a month, still needed, told in time and late, No Deletion on and stopped, a lower tier, deleted and put back."""
     D, t = 86400, 1769817600                                         # 31 January 2026
@@ -62,7 +70,7 @@ def saving():
 
 
 def build():
-    return {"$comment": "Made by tools/layouts_vectors.py from core/layouts.py; ts/test/layoutvectors.test.ts holds ts/src/placeplan.ts against it.", "now": NOW, "cases": [
+    return {"$comment": "Made by tools/layouts_vectors.py from core/layouts.py; ts/test/layoutvectors.test.ts holds ts/src/placeplan.ts against it.", "now": NOW, "staying": staying(), "cases": [
         {"book": b, "names": LY.names(b, NOW), "sellable": sorted(x["id"] for x in LY.places(b, NOW) if x["mark"] != "closed"), "capacity": LY.capacity(b, NOW), "gone": LY.gone(b, ["A1", "Stalls A1", "Nowhere 9"], NOW)} for b in BOOKS], "merges": merges(), "saving": saving()}
 
 

@@ -34,6 +34,13 @@ class BookingLinks:
         s.t.put(f"{merchant}|{booking}", {"m": merchant, "booking": booking, "link": got["link"], "amount": amount, "until": until, "paid": 0, "parts": [], "told": False, "over": False, "back": 0})
         return got
 
+    def drop(s, merchant, booking, by, now=None):
+        """Another way of paying was chosen: the link stops, only while nobody paid a part of it."""
+        r = s.t.get(f"{merchant}|{booking}")
+        if r is None or r["over"]: return True
+        if r["paid"]: return False
+        s.p.checkout.stop(merchant, r["link"], by, now=_now(now)); r["over"] = True; s.t.put(f"{merchant}|{booking}", r); return True
+
     def state(s, merchant, booking):
         r = s.t.get(f"{merchant}|{booking}")
         return None if r is None else {k: r[k] for k in ("link", "amount", "paid", "until", "over", "back")}

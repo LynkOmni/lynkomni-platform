@@ -104,6 +104,7 @@
   "em_vote_reminder": "Avstemningen stenger snart",
   "em_vote_results": "Resultatet av avstemningen er klart",
   "em_vote_rules_changed": "En regel i avstemningen er endret",
-  "em_word": "Ditt hemmelige ord: {word}"
+  "em_word": "Ditt hemmelige ord: {word}",
+  "em_booking_place_free": "Nå er det en ledig plass til deg"
  }
 }

@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Dipakai oleh",
   "ws_year": "{price} per tahun",
   "ws_yearly": "Tahunan",
-  "ws_ck_ad_places": "Tempat yang Anda simpan untuk iklan Anda"
+  "ws_ck_ad_places": "Tempat yang Anda simpan untuk iklan Anda",
+  "ws_ck_desk_waiting": "Pemesanan yang dibuat di meja Anda, disimpan di perangkat ini sampai cloud menerimanya",
+  "ws_ck_layout_films": "Bahwa Anda sudah melihat film pendek tentang denah",
+  "ws_ck_layouts_waiting": "Denah yang Anda buat, disimpan di perangkat ini sampai cloud menerimanya"
  }
 }

@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Ginagamit ng",
   "ws_year": "{price} bawat taon",
   "ws_yearly": "Taunan",
-  "ws_ck_ad_places": "Ang mga lugar na inimbak mo para sa iyong ads"
+  "ws_ck_ad_places": "Ang mga lugar na inimbak mo para sa iyong ads",
+  "ws_ck_desk_waiting": "Mga booking na ginawa sa iyong mesa, nakatago sa device na ito hanggang makuha ng cloud",
+  "ws_ck_layout_films": "Na napanood mo na ang maiikling pelikula tungkol sa mga ayos",
+  "ws_ck_layouts_waiting": "Mga ayos na ginawa mo, nakatago sa device na ito hanggang makuha ng cloud"
  }
 }

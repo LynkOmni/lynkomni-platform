@@ -104,6 +104,7 @@
   "em_vote_reminder": "Pemungutan suara segera ditutup",
   "em_vote_results": "Hasil pemungutan suara sudah keluar",
   "em_vote_rules_changed": "Satu aturan pemungutan suara berubah",
-  "em_word": "Kata rahasia Anda: {word}"
+  "em_word": "Kata rahasia Anda: {word}",
+  "em_booking_place_free": "Sekarang ada tempat kosong untuk Anda"
  }
 }

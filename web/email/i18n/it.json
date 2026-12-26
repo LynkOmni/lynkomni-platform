@@ -104,6 +104,7 @@
   "em_vote_reminder": "La votazione chiude presto",
   "em_vote_results": "Sono usciti i risultati del voto",
   "em_vote_rules_changed": "Una regola del voto è cambiata",
-  "em_word": "La sua parola segreta: {word}"
+  "em_word": "La sua parola segreta: {word}",
+  "em_booking_place_free": "Ora c’è un posto libero per te"
  }
 }

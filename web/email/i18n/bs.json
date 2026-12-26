@@ -104,6 +104,7 @@
   "em_vote_reminder": "Glasanje se uskoro zatvara",
   "em_vote_results": "Objavljeni su rezultati glasanja",
   "em_vote_rules_changed": "Promijenjeno je pravilo glasanja",
-  "em_word": "Vaša tajna riječ: {word}"
+  "em_word": "Vaša tajna riječ: {word}",
+  "em_booking_place_free": "Sada ima slobodno mjesto za vas"
  }
 }

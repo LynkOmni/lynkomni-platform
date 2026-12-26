@@ -877,6 +877,27 @@
   "bc_z_water": "Copilul meu știe să înoate și poate intra în apă",
   "bc_z_which": "Ce plan?",
   "bc_z_yes": "Da, {name} merge",
-  "bc_z_your_days": "Zilele dumneavoastră"
+  "bc_z_your_days": "Zilele dumneavoastră",
+  "bc_extra_no": "Nu a mers. Nu s-a schimbat nimic.",
+  "bc_g_f_back": "Nu poate fi adus. Primiți înapoi {amount}.",
+  "bc_g_f_cash": "Plată la sosire",
+  "bc_g_f_given": "V-a fost adus. Poftă bună!",
+  "bc_g_f_making": "Se prepară acum. Vine la {seat}.",
+  "bc_g_f_none": "Nu poate fi adus. Nu plătiți nimic.",
+  "bc_g_f_take": "Pregătiți {amount} pentru când sosește.",
+  "bc_g_food": "Mâncare la locul meu",
+  "bc_g_gone": "{name} a schimbat așezarea. Aceste locuri nu mai există: {seats}",
+  "bc_g_how": "Alegeți alte {n} locuri libere. Nu plătiți nimic în plus. Sau luați-vă banii înapoi.",
+  "bc_g_new": "Noile dumneavoastră locuri: {seats}",
+  "bc_g_w_chair": "Un loc pentru scaun rulant este doar pentru cine a avut unul.",
+  "bc_gift_no": "Acest cod cadou nu merge aici. Verificați codul și ultima lui zi.",
+  "bc_gift_over": "{amount} rămân pe un cod cadou nou. Notați-l: apare o singură dată.",
+  "bc_gift_paid": "Cadoul a plătit {amount}.",
+  "bc_pass_left": "Vizite rămase: {n}",
+  "bc_rate": "Cum a fost?",
+  "bc_rate_eg": "Camera era curată și liniștită.",
+  "bc_rate_more": "Spuneți firmei mai multe, dacă doriți",
+  "bc_rate_send": "Trimite stelele mele",
+  "bc_rate_thanks": "Mulțumim. Stelele dumneavoastră au ajuns."
  }
 }

@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Folosit de",
   "ws_year": "{price} pe an",
   "ws_yearly": "Anual",
-  "ws_ck_ad_places": "Locurile salvate pentru reclamele dumneavoastră"
+  "ws_ck_ad_places": "Locurile salvate pentru reclamele dumneavoastră",
+  "ws_ck_desk_waiting": "Rezervările făcute la ghișeul dvs., păstrate pe acest dispozitiv până le are cloudul",
+  "ws_ck_layout_films": "Că ați văzut filmele scurte despre așezări",
+  "ws_ck_layouts_waiting": "Așezările făcute de tine, păstrate pe acest dispozitiv până le are cloudul"
  }
 }

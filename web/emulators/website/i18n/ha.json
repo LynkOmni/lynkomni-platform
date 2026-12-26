@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Masu amfani da shi",
   "ws_year": "{price} a shekara",
   "ws_yearly": "Kowace shekara",
-  "ws_ck_ad_places": "Wuraren da ka adana don tallanka"
+  "ws_ck_ad_places": "Wuraren da ka adana don tallanka",
+  "ws_ck_desk_waiting": "Ajiyar da aka yi a teburinka, an adana ta a wannan na'ura har sai gajimare ya karɓe ta",
+  "ws_ck_layout_films": "Cewa ka kalli gajerun bidiyo a kan tsaruka",
+  "ws_ck_layouts_waiting": "Tsarukan da ka yi, an ajiye su a wannan na'ura har sai gajimare ya karɓe su"
  }
 }

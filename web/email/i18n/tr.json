@@ -104,6 +104,7 @@
   "em_vote_reminder": "Oylama yakında kapanıyor",
   "em_vote_results": "Oylamanın sonuçları açıklandı",
   "em_vote_rules_changed": "Oylamanın bir kuralı değişti",
-  "em_word": "Gizli sözcüğünüz: {word}"
+  "em_word": "Gizli sözcüğünüz: {word}",
+  "em_booking_place_free": "Şimdi sizin için boş bir yer var"
  }
 }

@@ -877,6 +877,27 @@
   "bc_z_water": "Ɗana ya iya iyo kuma zai iya shiga ruwa",
   "bc_z_which": "Wane tsari?",
   "bc_z_yes": "Eh, {name} zai tafi",
-  "bc_z_your_days": "Kwanakinka"
+  "bc_z_your_days": "Kwanakinka",
+  "bc_extra_no": "Hakan bai yiwu ba. Komai yana nan yadda yake.",
+  "bc_g_f_back": "Ba za a iya kawowa ba. {amount} za su dawo muku.",
+  "bc_g_f_cash": "Biya idan ya zo",
+  "bc_g_f_given": "An kawo muku. A ci lafiya!",
+  "bc_g_f_making": "Ana shiryawa yanzu. Zai zo {seat}.",
+  "bc_g_f_none": "Ba za a iya kawowa ba. Babu abin da za ku biya.",
+  "bc_g_f_take": "Ku shirya {amount} idan ya zo.",
+  "bc_g_food": "Abinci zuwa wurina",
+  "bc_g_gone": "{name} ya canja tsarin wurarensa. Waɗannan wurare ba su nan yanzu: {seats}",
+  "bc_g_how": "Zaɓi wasu wurare {n} da ba kowa. Ba za ku ƙara biyan komai ba. Ko ku karɓi kuɗinku.",
+  "bc_g_new": "Sabbin wurarenku: {seats}",
+  "bc_g_w_chair": "Wurin keken guragu na wanda yake da shi ne kawai.",
+  "bc_gift_no": "Wannan lambar kyauta ba ta aiki a nan. Duba lambar da ranarta ta ƙarshe.",
+  "bc_gift_over": "{amount} yana kan sabuwar lambar kyauta. Rubuta ta: sau ɗaya kawai ake nuna ta.",
+  "bc_gift_paid": "Kyautar ta biya {amount}.",
+  "bc_pass_left": "Ziyarar da suka rage: {n}",
+  "bc_rate": "Yaya ya kasance?",
+  "bc_rate_eg": "Ɗakin yana da tsabta kuma shiru.",
+  "bc_rate_more": "Faɗa wa kasuwancin ƙari, idan kana so",
+  "bc_rate_send": "Aika taurarina",
+  "bc_rate_thanks": "Mun gode. Taurarinka sun iso."
  }
 }

@@ -877,6 +877,27 @@
   "bc_z_water": "Çocuğum yüzebilir ve suya girebilir",
   "bc_z_which": "Hangi plan?",
   "bc_z_yes": "Evet, {name} gidiyor",
-  "bc_z_your_days": "Günleriniz"
+  "bc_z_your_days": "Günleriniz",
+  "bc_extra_no": "Olmadı. Hiçbir şey değişmedi.",
+  "bc_g_f_back": "Getirilemiyor. {amount} size geri dönüyor.",
+  "bc_g_f_cash": "Gelince ödeyin",
+  "bc_g_f_given": "Size getirildi. Afiyet olsun!",
+  "bc_g_f_making": "Şimdi hazırlanıyor. {seat} yerine gelecek.",
+  "bc_g_f_none": "Getirilemiyor. Hiçbir şey ödemezsiniz.",
+  "bc_g_f_take": "Geldiğinde {amount} hazır bulundurun.",
+  "bc_g_food": "Yerime yemek",
+  "bc_g_gone": "{name} yerleşim düzenini değiştirdi. Bu yerler artık yok: {seats}",
+  "bc_g_how": "Başka {n} boş yer seçin. Fazladan bir şey ödemezsiniz. Ya da paranızı geri alın.",
+  "bc_g_new": "Yeni yerleriniz: {seats}",
+  "bc_g_w_chair": "Tekerlekli sandalye yeri yalnızca böyle bir yeri olan kişi içindir.",
+  "bc_gift_no": "Bu hediye kodu burada geçmiyor. Kodu ve son gününü kontrol edin.",
+  "bc_gift_over": "{amount} yeni bir hediye kodunda kalıyor. Not alın: yalnızca bir kez gösterilir.",
+  "bc_gift_paid": "Hediye {amount} ödedi.",
+  "bc_pass_left": "Kalan ziyaret: {n}",
+  "bc_rate": "Nasıldı?",
+  "bc_rate_eg": "Oda temiz ve sessizdi.",
+  "bc_rate_more": "İsterseniz işletmeye daha fazlasını anlatın",
+  "bc_rate_send": "Yıldızlarımı gönder",
+  "bc_rate_thanks": "Teşekkürler. Yıldızlarınız ulaştı."
  }
 }

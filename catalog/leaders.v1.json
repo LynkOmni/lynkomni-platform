@@ -9747,21 +9747,21 @@
     {
      "id": "walk_3d",
      "leader": "Photo-realistic 3D and a walk through the hall",
-     "lynkomni": "Not yet: a walk through the hall and the view from any seat (H15)",
-     "built": false,
-     "build_in": "8"
+     "lynkomni": "A walk through the hall step by step and the view from any seat, drawn on the device from the layout itself, with no internet; shapes, not photographs",
+     "built": true,
+     "where": "ts/src/planwalk.ts"
     },
     {
      "id": "from_a_file",
      "leader": "Details read out of an uploaded event order",
-     "lynkomni": "Not yet: a draft from a photo, a drawing or a PDF, corrected by a person (22)",
-     "built": false,
+     "lynkomni": "A first draft of tables, chairs, rows and stage out of a drawing seen from above, read on the device alone and corrected by a person (ts/src/planread.ts), also from the first page of a PDF (ts/src/planpdf.ts) and from a photo taken at an angle (ts/src/planstraight.ts). What a customer wrote, or a whole event order, is pasted and read for the kind, guests, tables, wheelchair places and things to stand there (ts/src/planorder.ts), in every language",
+     "built": true,
      "build_in": "8"
     },
     {
      "id": "objects",
      "leader": "More than 700 objects to place",
-     "lynkomni": "Not yet: far fewer kinds of object; more of them for each country's customs",
+     "lynkomni": "Partly: the kinds of table and place plus 59 kinds of thing with real sizes, and anything else the person names; more of them for each country's customs still to add",
      "built": false,
      "build_in": "8"
     }

@@ -877,6 +877,27 @@
   "bc_z_water": "Wawayqa wayt’ayta yachan, unuman haykunman",
   "bc_z_which": "¿Mayqin plan?",
   "bc_z_yes": "Arí, {name} rinqa",
-  "bc_z_your_days": "P’unchawniykikuna"
+  "bc_z_your_days": "P’unchawniykikuna",
+  "bc_extra_no": "Mana atikunchu. Mana imapas tikrakunchu.",
+  "bc_g_f_back": "Mana apamuy atikunchu. {amount} kutimusunki.",
+  "bc_g_f_cash": "Chayamuptin qullqita quy",
+  "bc_g_f_given": "Apamusqaña. Allin mikuy!",
+  "bc_g_f_making": "Kunan ruwakuchkan. {seat} sutiman chayanqa.",
+  "bc_g_f_none": "Mana apamuy atikunchu. Mana imatapas qunkichu.",
+  "bc_g_f_take": "Chayamuptin {amount} wakichisqa kachun.",
+  "bc_g_food": "Mikuyta tiyanayman",
+  "bc_g_gone": "{name} tiyanakunap churasqanta tikrarqun. Kay tiyanakunaqa manañam kanchu: {seats}",
+  "bc_g_how": "Huk {n} chusaq tiyanata akllay. Manam aswan qullqita quwaqchu. Utaq qullqiykita kutichikuy.",
+  "bc_g_new": "Musuq tiyanaykikuna: {seats}",
+  "bc_g_w_chair": "Muyuyuq tiyanapaq sitiyuqa ñawpaq kapuqllapaqmi.",
+  "bc_gift_no": "Kay suñay kodigo kaypi mana llamkanchu. Kodigota qhipa punchawnintapas qaway.",
+  "bc_gift_over": "{amount} musuq suñay kodigopi qhipan. Qillqakuy: huk kutillam rikurin.",
+  "bc_gift_paid": "Suñayqa {amount} qullqita paguran.",
+  "bc_pass_left": "Puchuq watukuykuna: {n}",
+  "bc_rate": "Imaynam karqa?",
+  "bc_rate_eg": "Cuartoqa chuya, chin karqa.",
+  "bc_rate_more": "Munaspaykiqa negociomanta astawan willay",
+  "bc_rate_send": "Quyllurniykunata apachiy",
+  "bc_rate_thanks": "Añay. Quyllurniykikuna chayamunña."
  }
 }

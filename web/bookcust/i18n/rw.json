@@ -877,6 +877,27 @@
   "bc_z_water": "Umwana wanjye azi koga kandi ashobora kujya mu mazi",
   "bc_z_which": "Iyihe gahunda?",
   "bc_z_yes": "Yego, {name} aragenda",
-  "bc_z_your_days": "Iminsi yawe"
+  "bc_z_your_days": "Iminsi yawe",
+  "bc_extra_no": "Ntibyakunze. Nta cyahindutse.",
+  "bc_g_f_back": "Ntibishobora kuzanwa. {amount} arakugarukira.",
+  "bc_g_f_cash": "Ishyura bigeze",
+  "bc_g_f_given": "Byakugejejweho. Uryoherwe!",
+  "bc_g_f_making": "Birimo gutegurwa ubu. Biza kuri {seat}.",
+  "bc_g_f_none": "Ntibishobora kuzanwa. Nta cyo wishyura.",
+  "bc_g_f_take": "Tegura {amount} igihe bigeze.",
+  "bc_g_food": "Ibyo kurya ku mwanya wanjye",
+  "bc_g_gone": "{name} yahinduye uko imyanya iteye. Iyi myanya ntikiriho: {seats}",
+  "bc_g_how": "Hitamo indi myanya {n} irimo ubusa. Nta yandi mafaranga wishyura. Cyangwa usubizwe amafaranga yawe.",
+  "bc_g_new": "Imyanya yawe mishya: {seats}",
+  "bc_g_w_chair": "Umwanya w’igare ry’abafite ubumuga ni uw’uwari uwufite gusa.",
+  "bc_gift_no": "Iyi kode y’impano ntikora hano. Reba kode n’umunsi wayo wa nyuma.",
+  "bc_gift_over": "{amount} asigara kuri kode nshya y’impano. Yandike: igaragara rimwe gusa.",
+  "bc_gift_paid": "Impano yishyuye {amount}.",
+  "bc_pass_left": "Inshuro zisigaye: {n}",
+  "bc_rate": "Byagenze bite?",
+  "bc_rate_eg": "Icyumba cyari gisukuye kandi gituje.",
+  "bc_rate_more": "Bwira ubucuruzi ibindi, niba ubishaka",
+  "bc_rate_send": "Ohereza inyenyeri zanjye",
+  "bc_rate_thanks": "Murakoze. Inyenyeri zanyu zageze."
  }
 }

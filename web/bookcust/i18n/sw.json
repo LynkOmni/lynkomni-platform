@@ -877,6 +877,27 @@
   "bc_z_water": "Mtoto wangu anajua kuogelea na anaweza kuingia majini",
   "bc_z_which": "Mpango upi?",
   "bc_z_yes": "Ndiyo, {name} anaenda",
-  "bc_z_your_days": "Siku zako"
+  "bc_z_your_days": "Siku zako",
+  "bc_extra_no": "Haikufaulu. Hakuna kilichobadilika.",
+  "bc_g_f_back": "Hakiwezi kuletwa. {amount} zinakurudia.",
+  "bc_g_f_cash": "Lipa kikifika",
+  "bc_g_f_given": "Umeletewa. Furahia chakula!",
+  "bc_g_f_making": "Kinaandaliwa sasa. Kitakuja {seat}.",
+  "bc_g_f_none": "Hakiwezi kuletwa. Hulipi chochote.",
+  "bc_g_f_take": "Andaa {amount} kikifika.",
+  "bc_g_food": "Chakula hadi nafasi yangu",
+  "bc_g_gone": "{name} imebadilisha mpangilio wake. Nafasi hizi hazipo tena: {seats}",
+  "bc_g_how": "Chagua nafasi nyingine {n} zilizo wazi. Hulipi chochote zaidi. Au urudishiwe pesa zako.",
+  "bc_g_new": "Nafasi zako mpya: {seats}",
+  "bc_g_w_chair": "Nafasi ya kiti cha magurudumu ni kwa aliyekuwa nayo tu.",
+  "bc_gift_no": "Msimbo huu wa zawadi haufanyi kazi hapa. Angalia msimbo na siku yake ya mwisho.",
+  "bc_gift_over": "{amount} inabaki kwenye msimbo mpya wa zawadi. Uandike: unaonyeshwa mara moja tu.",
+  "bc_gift_paid": "Zawadi imelipa {amount}.",
+  "bc_pass_left": "Ziara zilizobaki: {n}",
+  "bc_rate": "Ilikuwaje?",
+  "bc_rate_eg": "Chumba kilikuwa safi na kimya.",
+  "bc_rate_more": "Iambie biashara zaidi, ukipenda",
+  "bc_rate_send": "Tuma nyota zangu",
+  "bc_rate_thanks": "Asante. Nyota zako zimefika."
  }
 }

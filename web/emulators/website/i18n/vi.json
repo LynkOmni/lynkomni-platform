@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Được dùng bởi",
   "ws_year": "{price} mỗi năm",
   "ws_yearly": "Hằng năm",
-  "ws_ck_ad_places": "Những nơi bạn đã lưu cho quảng cáo của mình"
+  "ws_ck_ad_places": "Những nơi bạn đã lưu cho quảng cáo của mình",
+  "ws_ck_desk_waiting": "Các lượt đặt chỗ tại quầy của bạn, lưu trên thiết bị này cho đến khi đám mây nhận được",
+  "ws_ck_layout_films": "Rằng bạn đã xem các phim ngắn về sơ đồ",
+  "ws_ck_layouts_waiting": "Các sơ đồ bạn đã làm, lưu trên thiết bị này cho đến khi đám mây nhận được"
  }
 }

@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Usato da",
   "ws_year": "{price} all'anno",
   "ws_yearly": "Annuale",
-  "ws_ck_ad_places": "I posti che ha salvato per i suoi annunci"
+  "ws_ck_ad_places": "I posti che ha salvato per i suoi annunci",
+  "ws_ck_desk_waiting": "Le prenotazioni fatte al tuo banco, tenute su questo dispositivo finché il cloud non le riceve",
+  "ws_ck_layout_films": "Che hai visto i brevi filmati sulle piante",
+  "ws_ck_layouts_waiting": "Le piante che hai fatto, tenute su questo dispositivo finché il cloud non le riceve"
  }
 }

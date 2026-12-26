@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Koristi ga",
   "ws_year": "{price} godišnje",
   "ws_yearly": "Godišnje",
-  "ws_ck_ad_places": "Mjesta koja ste sačuvali za svoje oglase"
+  "ws_ck_ad_places": "Mjesta koja ste sačuvali za svoje oglase",
+  "ws_ck_desk_waiting": "Rezervacije napravljene na vašem pultu, čuvane na ovom uređaju dok ih oblak ne dobije",
+  "ws_ck_layout_films": "Da ste vidjeli kratke filmove o rasporedima",
+  "ws_ck_layouts_waiting": "Rasporedi koje ste napravili, čuvani na ovom uređaju dok ih oblak ne dobije"
  }
 }

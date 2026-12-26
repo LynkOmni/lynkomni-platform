@@ -877,6 +877,27 @@
   "bc_z_water": "A gyermekem tud úszni, és bemehet a vízbe",
   "bc_z_which": "Melyik csomag?",
   "bc_z_yes": "Igen, {name} megy",
-  "bc_z_your_days": "Az Ön napjai"
+  "bc_z_your_days": "Az Ön napjai",
+  "bc_extra_no": "Nem sikerült. Semmi sem változott.",
+  "bc_g_f_back": "Nem lehet kihozni. {amount} visszajár Önnek.",
+  "bc_g_f_cash": "Fizetés, amikor megérkezik",
+  "bc_g_f_given": "Kihozták Önnek. Jó étvágyat!",
+  "bc_g_f_making": "Most készül. Ide érkezik: {seat}.",
+  "bc_g_f_none": "Nem lehet kihozni. Nem fizet semmit.",
+  "bc_g_f_take": "Készítsen elő {amount} összeget, mire megérkezik.",
+  "bc_g_food": "Étel a helyemre",
+  "bc_g_gone": "{name} megváltoztatta az elrendezését. Ezek a helyek már nincsenek meg: {seats}",
+  "bc_g_how": "Válasszon {n} másik szabad helyet. Nem fizet semmivel többet. Vagy kérje vissza a pénzét.",
+  "bc_g_new": "Az Ön új helyei: {seats}",
+  "bc_g_w_chair": "Kerekesszékes hely csak annak jár, akinek volt ilyen helye.",
+  "bc_gift_no": "Ez az ajándékkód itt nem használható. Ellenőrizze a kódot és az utolsó napját.",
+  "bc_gift_over": "{amount} egy új ajándékkódon marad. Írja fel: csak egyszer látható.",
+  "bc_gift_paid": "Az ajándék {amount} összeget fizetett.",
+  "bc_pass_left": "Hátralévő látogatások: {n}",
+  "bc_rate": "Milyen volt?",
+  "bc_rate_eg": "A szoba tiszta és csendes volt.",
+  "bc_rate_more": "Írjon többet a cégnek, ha szeretne",
+  "bc_rate_send": "Csillagaim elküldése",
+  "bc_rate_thanks": "Köszönjük. A csillagai megérkeztek."
  }
 }

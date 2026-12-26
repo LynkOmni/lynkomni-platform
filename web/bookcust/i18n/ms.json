@@ -877,6 +877,27 @@
   "bc_z_water": "Anak saya pandai berenang dan boleh masuk ke air",
   "bc_z_which": "Pelan yang mana?",
   "bc_z_yes": "Ya, {name} pergi",
-  "bc_z_your_days": "Hari anda"
+  "bc_z_your_days": "Hari anda",
+  "bc_extra_no": "Tidak berjaya. Tiada apa yang berubah.",
+  "bc_g_f_back": "Tidak dapat dihantar. {amount} dikembalikan kepada anda.",
+  "bc_g_f_cash": "Bayar apabila tiba",
+  "bc_g_f_given": "Sudah dihantar kepada anda. Selamat menjamu selera!",
+  "bc_g_f_making": "Sedang disediakan. Akan tiba di {seat}.",
+  "bc_g_f_none": "Tidak dapat dihantar. Tiada bayaran untuk anda.",
+  "bc_g_f_take": "Sediakan {amount} apabila tiba.",
+  "bc_g_food": "Makanan ke tempat saya",
+  "bc_g_gone": "{name} menukar susun aturnya. Tempat ini sudah tiada: {seats}",
+  "bc_g_how": "Pilih {n} tempat kosong yang lain. Anda tidak membayar lebih. Atau ambil semula wang anda.",
+  "bc_g_new": "Tempat baharu anda: {seats}",
+  "bc_g_w_chair": "Tempat kerusi roda hanya untuk orang yang sudah mempunyainya.",
+  "bc_gift_no": "Kod hadiah ini tidak boleh digunakan di sini. Semak kod dan hari terakhirnya.",
+  "bc_gift_over": "{amount} kekal pada kod hadiah baharu. Catatkannya: ia dipaparkan sekali sahaja.",
+  "bc_gift_paid": "Hadiah membayar {amount}.",
+  "bc_pass_left": "Baki lawatan: {n}",
+  "bc_rate": "Bagaimana pengalaman anda?",
+  "bc_rate_eg": "Bilik itu bersih dan tenang.",
+  "bc_rate_more": "Beritahu perniagaan lebih lanjut, jika mahu",
+  "bc_rate_send": "Hantar bintang saya",
+  "bc_rate_thanks": "Terima kasih. Bintang anda sudah diterima."
  }
 }

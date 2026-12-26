@@ -1229,5 +1229,8 @@
  "ws_ck_sound_files": "Sounds you chose or recorded for your notifications",
  "ws_ck_sound_picks": "Which sound each group of notifications plays",
  "ws_wo_model": "Model",
- "ws_ck_ad_places": "The places you saved for your ads"
+ "ws_ck_ad_places": "The places you saved for your ads",
+ "ws_ck_layouts_waiting": "Layouts you made, kept on this device until the cloud has them",
+ "ws_ck_layout_films": "That you have seen the short films about layouts",
+ "ws_ck_desk_waiting": "Bookings made at your desk, kept on this device until the cloud has them"
 }

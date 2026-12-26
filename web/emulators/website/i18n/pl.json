@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Używane przez",
   "ws_year": "{price} rocznie",
   "ws_yearly": "Rocznie",
-  "ws_ck_ad_places": "Miejsca zapisane dla Twoich reklam"
+  "ws_ck_ad_places": "Miejsca zapisane dla Twoich reklam",
+  "ws_ck_desk_waiting": "Rezerwacje zrobione przy Twojej ladzie, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma",
+  "ws_ck_layout_films": "Że krótkie filmy o układach zostały już obejrzane",
+  "ws_ck_layouts_waiting": "Twoje układy, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma"
  }
 }

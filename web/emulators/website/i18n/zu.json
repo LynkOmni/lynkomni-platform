@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Kusetshenziswa yi",
   "ws_year": "{price} ngonyaka",
   "ws_yearly": "Ngonyaka",
-  "ws_ck_ad_places": "Izindawo ozigcinele izikhangiso zakho"
+  "ws_ck_ad_places": "Izindawo ozigcinele izikhangiso zakho",
+  "ws_ck_desk_waiting": "Ukubhukha okwenziwe edeskini lakho, kugcinwe kule divayisi kuze kube yilapho ifu likuthola",
+  "ws_ck_layout_films": "Ukuthi usuwabonile amafilimu amafushane ngezinhlelo",
+  "ws_ck_layouts_waiting": "Izinhlelo ozenzile, zigcinwe kule divayisi kuze kube yilapho ifu lizithola"
  }
 }

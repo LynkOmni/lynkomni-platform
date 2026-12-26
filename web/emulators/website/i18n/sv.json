@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Används av",
   "ws_year": "{price} om året",
   "ws_yearly": "Årsvis",
-  "ws_ck_ad_places": "Platserna du har sparat för dina annonser"
+  "ws_ck_ad_places": "Platserna du har sparat för dina annonser",
+  "ws_ck_desk_waiting": "Bokningar gjorda vid din disk, sparade på den här enheten tills molnet har dem",
+  "ws_ck_layout_films": "Att du har sett de korta filmerna om layouter",
+  "ws_ck_layouts_waiting": "Layouter som du har gjort, sparade på den här enheten tills molnet har dem"
  }
 }

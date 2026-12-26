@@ -877,6 +877,27 @@
   "bc_z_water": "E iloa e laʻu tama ona aʻau ma e mafai ona alu i le vai",
   "bc_z_which": "O le fea fuafuaga?",
   "bc_z_yes": "Ioe, e alu {name}",
-  "bc_z_your_days": "O ou aso"
+  "bc_z_your_days": "O ou aso",
+  "bc_extra_no": "E leʻi manuia. E leai se mea na suia.",
+  "bc_g_f_back": "E le mafai ona aumai. E toe foʻi atu le {amount} ia te oe.",
+  "bc_g_f_cash": "Totogi pe a oo mai",
+  "bc_g_f_given": "Ua aumai ia te oe. Ia manuia le taumafataga!",
+  "bc_g_f_making": "O loo saunia nei. E sau i le {seat}.",
+  "bc_g_f_none": "E le mafai ona aumai. E leai se mea e te totogiina.",
+  "bc_g_f_take": "Saunia le {amount} pe a oo mai.",
+  "bc_g_food": "Meaai i loʻu nofoaga",
+  "bc_g_gone": "Ua suia e {name} le faatulagaga. Ua leai nei nofoaga: {seats}",
+  "bc_g_how": "Filifili isi nofoaga avanoa se {n}. E leai se totogi faaopoopo. Pe toe ave lau tupe.",
+  "bc_g_new": "Ou nofoaga fou: {seats}",
+  "bc_g_w_chair": "O le nofoaga mo le nofoa faataavale e na o se tagata sa i ai sona nofoaga faapena.",
+  "bc_gift_no": "E le aoga iinei lenei kode meaalofa. Siaki le kode ma lona aso mulimuli.",
+  "bc_gift_over": "O le {amount} e tumau i se kode meaalofa fou. Tusi i lalo: e faʻaali faʻatasi lava.",
+  "bc_gift_paid": "Na totogi e le meaalofa le {amount}.",
+  "bc_pass_left": "Asiasiga o totoe: {n}",
+  "bc_rate": "Na faʻapefea?",
+  "bc_rate_eg": "Sa mama ma filemu le potu.",
+  "bc_rate_more": "Taʻu atili i le pisinisi, pe a e manaʻo",
+  "bc_rate_send": "Lafo aʻu fetu",
+  "bc_rate_thanks": "Faʻafetai. Ua maua au fetu."
  }
 }

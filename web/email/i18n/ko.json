@@ -104,6 +104,7 @@
   "em_vote_reminder": "투표가 곧 마감됩니다",
   "em_vote_results": "투표 결과가 나왔습니다",
   "em_vote_rules_changed": "투표 규칙이 바뀌었습니다",
-  "em_word": "나의 비밀 단어: {word}"
+  "em_word": "나의 비밀 단어: {word}",
+  "em_booking_place_free": "이제 자리가 났습니다"
  }
 }

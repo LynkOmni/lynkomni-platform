@@ -42,3 +42,14 @@ test("friends choose their own places on the hall's layout; the best place is be
   H.act(`pk:place:${ama}`); assert.equal(T.picks.get("me"), undefined); assert.ok(H.html().includes("pp_k_friend")); H.act("pk:best"); const mine = T.picks.get("me")!; assert.ok(mine && mine !== ama); assert.equal(mine.split("-")[0], ama.split("-")[0]);
   H.act("together"); const o = H.order(P.friends!.order)!; assert.equal(o.what.split(", ").length, 4); assert.equal(o.total, 2800);
 });
+test("the hall takes away a guest's places: others at the same price or the money back, once, and the same code", () => {
+  const { H, P } = make(); H.start("event"); P.sample("show_gone"); const o = H.order(P.S.id)!, was = o.codes.map((c) => c.code), x = H.html(); assert.ok(x.includes("bc_g_gone(") && x.includes("bc_g_how(2)") && !x.includes("choose:seats") && !x.includes("$28")); const lost = [...P.E.tickets.values()].filter((t) => t.state === "lost"); assert.equal(lost.length, 2);
+  assert.equal(P.E.scan(was[0]!, "garden").why, "no_place"); H.act("choose:seats"); assert.equal(P.S.why, "bc_e_w_limit"); H.act("pk:best"); assert.ok(H.html().includes("choose:seats")); H.act("choose:seats"); assert.ok(H.html().includes("bc_g_new(")); assert.deepEqual(o.codes.map((c) => c.code), was); assert.ok(lost.every((t) => t.state === "sold" && t.paid === 2800 && o.codes.some((c) => c.name === t.seat)));
+  assert.equal(P.E.scan(was[0]!, "garden").ok, true);
+  const w = make(); w.H.start("event"); assert.deepEqual(w.P.sample("show_gone_back"), { do: "back", order: w.P.S.id, amount: 5600 }); assert.equal(w.P.E.events.get("garden")!.sections.reduce((n, s) => n + w.P.E.taken("garden", s.id), 0), 0);
+});
+test("food to the guest's own place: paid now or when it comes, it follows a moved guest, and what cannot be brought comes back", () => {
+  const { H, P } = make(); H.start("event"); P.sample("show_food"); const o = H.order(P.S.id)!; H.input("popcorn", "1"); H.input("water", "2"); assert.ok(H.html().includes("bc_g_food")); assert.deepEqual(H.act("snacks"), { do: "pay", order: o.id, amount: 500 }); assert.ok(P.paid(o.id, 500, "f1"));   // 3.00 and 2 x 1.00
+  assert.equal(P.food[0]!.place, "West Wing E5"); assert.ok(H.html().includes("bc_m_brought(West Wing E5)")); H.act("open:snacks"); H.input("popcorn", "0"); H.input("water", "1"); H.act("snackscash"); assert.equal(o.paid, 6100); assert.ok(H.html().includes("bc_g_f_take($1.00)")); assert.equal(P.snacks.stock.get("water"), 57);
+  P.brings("f1", "making"); assert.ok(H.html().includes("bc_g_f_making")); P.brings("f1", "given"); P.brings("f2", "back"); assert.ok(H.html().includes("bc_g_f_none") && H.html().includes("bc_g_f_given")); assert.equal(P.snacks.stock.get("water"), 58);
+});

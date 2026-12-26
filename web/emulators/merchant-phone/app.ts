@@ -513,6 +513,13 @@ function recordSale(): Sale {
   S.current = s;
   return s;
 }
+/** Food and drinks brought to somebody's place (LynkLayout): an ordinary sale of this till, with its own receipt number. The same one twice is one. */
+function broughtSale(x: { sale: Omit<SalePayload, "receipt_number_local">; payment: PaymentPayload }): void {
+  if (S.events.some((e) => e.type === "SaleRecorded" && (e.payload as SalePayload).sale_id === x.sale.sale_id)) return;
+  S.receiptNo += 1; const sale: SalePayload = { ...x.sale, receipt_number_local: `${DEVICE}-${S.receiptNo}` };
+  emit("SaleRecorded", sale); emit("PaymentRecorded", x.payment); S.levels = afterSale(S.levels, sale);
+  S.sales.unshift({ sale, payments: [{ ...x.payment }], voided: false, at: Date.now(), returned: 0 }); draw();
+}
 /** Record one payment (or one part of a split). Cash and credit settle on the device; every other way waits for its provider. */
 function payPart(wayId: string, amount: number, tendered?: number): PaymentPayload | null {
   const w = payWay(wayId); if (!w) return null;
@@ -1792,7 +1799,7 @@ function shvPlans(): string {
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
 const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", till_office: "lynkpos", card_office: "lynkvcard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", property: "lynkproperty", exchange: "lynkexchange", own_apps: "lynkops", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards", buy_many: "lynkessential", betting: "lynkbet" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
-const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ lang: () => S.lang, out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => { const h = Object.keys(OF_HUB).find((x) => OF_HUB[x] === f) ?? Object.keys(WK_HUB).find((x) => WK_HUB[x] === f); return h ? `hub:${h}` : ""; }, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online(),
+const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ sold: broughtSale, lang: () => S.lang, out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => { const h = Object.keys(OF_HUB).find((x) => OF_HUB[x] === f) ?? Object.keys(WK_HUB).find((x) => WK_HUB[x] === f); return h ? `hub:${h}` : ""; }, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online(),
   chat: { number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang, country: () => S.country, online: () => online(), redraw: () => rnDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledgeFor(PACKS, S.lang), currency: () => pack().currency, locale: () => locale(), trade: () => (S.btype === "restaurant" ? "food" : S.btype === "no_till" ? "services" : "shop") }, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
 let OFP = "";                                       // the office page open inside its hub
 const ofPages = (svc: OfficeService): readonly { id: string; slot: string }[] => OFFICE_PAGES[svc].filter((p) => p.id !== "ag_chat");   // the chat has its own screen on a phone (assistantChat)
@@ -2261,10 +2268,17 @@ let LAST_PLACE = "";
 /** What the page's message says; a new message is always brought into view, so nobody misses that something was saved or went wrong. */
 const pageSays = (): string => document.querySelector(".of-phone .ebx")?.textContent ?? "";
 const placeKey = (): string => JSON.stringify([PLACE_KEYS.map((k) => S[k]), OFP, WKP]);
+/** A press on a page redraws it: it stays where it was, unless it went to another page or has something new to say at the top (as on the owner's computer). */
+let stoodAt = "";
+const newsOf = (el: Element | null): string => [...(el?.querySelectorAll(".lf-msg") ?? [])].filter((x) => !x.closest(".pp-toast")).map((x) => x.textContent ?? "").join("\n");
+function standsAt(): () => void {
+  const was = document.querySelector<HTMLElement>("#app .body"), top = was?.scrollTop ?? 0, said = newsOf(was);
+  return () => { const now = document.querySelector<HTMLElement>("#app .body"), here = `${address()}|${JSON.stringify(PLACE_KEYS.map((k) => S[k] ?? null))}`, say = newsOf(now); if (now && top && here === stoodAt && (!say || say === said)) { now.scrollTop = top; now.style.overflowAnchor = "none"; /* drop-downs and names above grow a moment later; the place stays, not the pixel count */ window.setTimeout(() => { now.style.overflowAnchor = ""; }, 300); } stoodAt = here; };
+}
 function draw(): void {
   if (AT_TABLE && !PART.view) { if (S.tab !== "sell") { AT_TABLE = false; if (TABLES.busy()) { TABLES.drop(); PART.took(); } } else if (!["pay", "cash", "momo", "credit", "waiting", "receipt", "done"].includes(S.view)) toTable(); }   // the payment of a table's bill was left
   if (!AT_TABLE && S.tab !== "tables" && TABLES.view) TABLES.shut();
-  const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+  const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const stay = standsAt(); const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); stay(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */

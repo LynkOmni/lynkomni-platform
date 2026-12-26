@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Brukes av",
   "ws_year": "{price} i året",
   "ws_yearly": "Årlig",
-  "ws_ck_ad_places": "Stedene du har lagret for annonsene dine"
+  "ws_ck_ad_places": "Stedene du har lagret for annonsene dine",
+  "ws_ck_desk_waiting": "Bestillinger gjort ved skranken din, lagret på denne enheten til skyen har dem",
+  "ws_ck_layout_films": "At du har sett de korte filmene om oppsett",
+  "ws_ck_layouts_waiting": "Oppsett du har laget, lagret på denne enheten til skyen har dem"
  }
 }

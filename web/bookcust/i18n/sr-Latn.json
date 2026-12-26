@@ -877,6 +877,27 @@
   "bc_z_water": "Moje dete ume da pliva i sme u vodu",
   "bc_z_which": "Koji plan?",
   "bc_z_yes": "Da, {name} ide",
-  "bc_z_your_days": "Vaši dani"
+  "bc_z_your_days": "Vaši dani",
+  "bc_extra_no": "Nije uspelo. Ništa se nije promenilo.",
+  "bc_g_f_back": "Ne može da se donese. {amount} vam se vraća.",
+  "bc_g_f_cash": "Platite kad stigne",
+  "bc_g_f_given": "Doneto vam je. Prijatno!",
+  "bc_g_f_making": "Upravo se priprema. Stiže na {seat}.",
+  "bc_g_f_none": "Ne može da se donese. Ne plaćate ništa.",
+  "bc_g_f_take": "Pripremite {amount} kad stigne.",
+  "bc_g_food": "Hrana do mog mesta",
+  "bc_g_gone": "{name} menja raspored. Ovih mesta više nema: {seats}",
+  "bc_g_how": "Izaberite druga slobodna mesta: {n}. Ne plaćate ništa više. Ili uzmite svoj novac nazad.",
+  "bc_g_new": "Vaša nova mesta: {seats}",
+  "bc_g_w_chair": "Mesto za invalidska kolica je samo za osobu koja ga je imala.",
+  "bc_gift_no": "Ovaj poklon kod ovde ne važi. Proverite kod i njegov poslednji dan.",
+  "bc_gift_over": "{amount} ostaje na novom poklon kodu. Zapišite ga: prikazuje se samo jednom.",
+  "bc_gift_paid": "Poklon je platio {amount}.",
+  "bc_pass_left": "Preostale posete: {n}",
+  "bc_rate": "Kako je bilo?",
+  "bc_rate_eg": "Soba je bila čista i tiha.",
+  "bc_rate_more": "Recite firmi više, ako želite",
+  "bc_rate_send": "Pošalji moje zvezdice",
+  "bc_rate_thanks": "Hvala. Vaše zvezdice su stigle."
  }
 }

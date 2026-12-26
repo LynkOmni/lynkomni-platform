@@ -6,7 +6,7 @@ import { LAYOUTS } from "./layouts.generated.js";
 export type PpKind = "rows" | "table" | "area" | "thing";
 /** kept: put aside for somebody until a day; companion: for who comes with a wheelchair; poor: a poor view, told before paying; women: for women only. */
 export type PpMark = "wheelchair" | "sofa" | "closed" | "gone" | "kept" | "companion" | "poor" | "women";
-export type PpThing = "stage" | "screen" | "dance" | "field" | "bar" | "food" | "cake" | "music" | "door" | "exit" | "toilet" | "walkway" | "wall" | "front" | "stairs" | "lift";
+export type PpThing = "stage" | "screen" | "dance" | "field" | "bar" | "food" | "cake" | "music" | "door" | "exit" | "toilet" | "walkway" | "wall" | "front" | "stairs" | "lift" | "object";
 export type PpReady = keyof typeof LAYOUTS.kinds;
 export type PpAnswers = Record<string, number | string | boolean>;
 export interface PpSection { id: string; name: string; colour: number; price: number; /** The most people this part of the place may hold. */ most?: number }
@@ -17,8 +17,8 @@ export interface PpPart {
   /** Tables: how many chairs (an open area: how many of its places are for wheelchairs), which shape, and its own size in percent. */
   chairs: number; shape: "round" | "long" | "bar"; size: number; /** Sold as one table, never by the chair. */ whole: boolean;
   /** Open areas: only a number of places. Things and areas have a width and a depth. */
-  room: number; w: number; h: number; what: PpThing | "";
-  marks: Record<string, PpMark>; /** The floor it stands on; the first is 0. */ floor?: number;
+  room: number; w: number; h: number; what: PpThing | ""; /** Which of the further objects it is (catalog/layouts.v1.json objects). */ obj?: string;
+  marks: Record<string, PpMark>; /** The floor it stands on; the first is 0. */ floor?: number; /** Names that places here were given before the layout changed, and keep. */ called?: Record<string, string>;
 }
 export interface PpPlace { id: string; part: string; label: string; x: number; y: number; section: string; price: number; mark: PpMark | ""; row: string; no: number }
 export interface PpGuest { id: string; name: string; group: string; need: string; /** What the guest answered, what they eat, and with whom they sit or never sit; the last two are for the host alone. */ reply?: "yes" | "no" | ""; food?: string; near?: string[]; apart?: string[] }
@@ -204,7 +204,17 @@ export class PlacePlan {
   near(x: number, y: number, floor = this.floor): { part: PpPart; m: number } | null { const l = this.front().filter((p) => (p.floor ?? 0) === floor).map((p) => ({ part: p, m: Math.hypot(Math.max(0, Math.abs(p.x - x) - p.w / 2), Math.max(0, Math.abs(p.y - y) - p.h / 2)) })).sort((a, b) => a.m - b.m)[0]; return l ? { part: l.part, m: Math.max(1, Math.round((l.m * LAYOUTS.unit_cm) / 100)) } : null; }
   far(place: string): number | null { const x = this.places().find((q) => q.id === place); return x ? this.near(x.x, x.y, this.part(x.part)!.floor ?? 0)?.m ?? null : null; }
   /** The name that belongs to one place alone. Where two sections both have an A1, their own name comes first: Balcony A1. */
-  names(): Map<string, string> { const l = this.places(), n = new Map<string, number>(), out = new Map<string, string>(), used = new Set<string>(); for (const x of l) n.set(x.label, (n.get(x.label) ?? 0) + 1); for (const x of l) { const p = this.part(x.part)!; let w = n.get(x.label) === 1 ? x.label : `${this.title(p)} ${x.label}`.trim(); for (let i = 2; used.has(w); i++) w = `${this.title(p)} ${i} ${x.label}`.trim(); used.add(w); out.set(x.id, w); } return out; }
+  names(): Map<string, string> {
+    const l = this.places(), n = new Map<string, number>(), out = new Map<string, string>(), used = new Set<string>(), row = (x: PpPlace): string => (this.part(x.part)!.kind === "rows" ? `${x.part}|${x.row}` : x.id); for (const x of l) n.set(x.label, (n.get(x.label) ?? 0) + 1);
+    const long = new Set(l.filter((x) => n.get(x.label)! > 1).map(row)); for (const x of l) { const w = this.part(x.part)!.called?.[x.id.split(":")[1]!]; if (w && !used.has(w)) { used.add(w); out.set(x.id, w); } }
+    for (const x of l) { if (out.has(x.id)) continue; const p = this.part(x.part)!; let w = long.has(row(x)) ? `${this.title(p)} ${x.label}`.trim() : x.label; for (let i = 2; used.has(w); i++) w = `${this.title(p)} ${i} ${x.label}`.trim(); used.add(w); out.set(x.id, w); } return new Map(l.map((x) => [x.id, out.get(x.id)!]));
+  }
+  /** The next version of a layout in use: every place that stays keeps its name, also when a section beside it came or went, so that nobody's ticket names another place. */
+  keep_names(was: PlacePlan | null): void {
+    for (const p of this.b.parts) delete p.called; if (!was) return; const old = was.names(), lab = new Map(was.places().map((x) => [x.id, x.label])), key = (P: PlacePlan, p: PpPart): string => `${p.kind}|${P.title(p)}`, now = this.names(), used = new Set<string>(), pair = new Map<string, string>(), all = this.places();
+    for (const p of this.b.parts) { const o = was.part(p.id); if (o && key(was, o) === key(this, p)) { pair.set(p.id, p.id); used.add(p.id); } } for (const p of this.b.parts) { if (pair.has(p.id)) continue; const l = was.parts.filter((o) => !used.has(o.id) && key(was, o) === key(this, p)); if (l.length === 1) { pair.set(p.id, l[0]!.id); used.add(l[0]!.id); } }
+    for (const x of all) { const o = `${pair.get(x.part) ?? ""}:${x.id.split(":")[1]!}`; if (lab.get(o) === x.label && old.get(o) !== now.get(x.id)) (this.part(x.part)!.called ??= {})[x.id.split(":")[1]!] = old.get(o)!; }
+  }
   /** The best free places together: one row or one table, nearest to the stage and to its middle, and none that leaves one seat alone when others are as good. */
   best(n: number, taken: ReadonlySet<string>, section = ""): string[] | null {
     if (!ppWhole(n, 1, 200)) return null; const s = this.front()[0], all = this.places().filter((x) => (!section || x.section === section) && !["closed", "wheelchair", "companion", "women"].includes(x.mark) && !this.sold.has(x.id) && !taken.has(x.id)), rows = new Map<string, PpPlace[]>(); for (const x of all) { const k = `${x.part}|${x.row}`; (rows.get(k) ?? rows.set(k, []).get(k)!).push(x); }

@@ -877,6 +877,27 @@
   "bc_z_water": "Mein Kind kann schwimmen und darf ins Wasser",
   "bc_z_which": "Welcher Plan?",
   "bc_z_yes": "Ja, {name} geht mit",
-  "bc_z_your_days": "Ihre Tage"
+  "bc_z_your_days": "Ihre Tage",
+  "bc_extra_no": "Das hat nicht geklappt. Es wurde nichts geändert.",
+  "bc_g_f_back": "Es kann nicht gebracht werden. Sie bekommen {amount} zurück.",
+  "bc_g_f_cash": "Bezahlen, wenn es kommt",
+  "bc_g_f_given": "Wurde Ihnen gebracht. Guten Appetit!",
+  "bc_g_f_making": "Wird gerade zubereitet. Es kommt zu {seat}.",
+  "bc_g_f_none": "Es kann nicht gebracht werden. Sie zahlen nichts.",
+  "bc_g_f_take": "Halten Sie {amount} bereit, wenn es kommt.",
+  "bc_g_food": "Essen an meinen Platz",
+  "bc_g_gone": "{name} hat den Sitzplan geändert. Diese Plätze gibt es nicht mehr: {seats}",
+  "bc_g_how": "Wählen Sie {n} andere freie Plätze. Sie zahlen nichts zusätzlich. Oder nehmen Sie Ihr Geld zurück.",
+  "bc_g_new": "Ihre neuen Plätze: {seats}",
+  "bc_g_w_chair": "Ein Rollstuhlplatz ist nur für jemanden, der einen hatte.",
+  "bc_gift_no": "Dieser Geschenkcode gilt hier nicht. Prüfen Sie den Code und seinen letzten Tag.",
+  "bc_gift_over": "{amount} bleiben auf einem neuen Geschenkcode. Notieren Sie ihn: Er wird nur einmal gezeigt.",
+  "bc_gift_paid": "Das Geschenk hat {amount} bezahlt.",
+  "bc_pass_left": "Verbleibende Besuche: {n}",
+  "bc_rate": "Wie war es?",
+  "bc_rate_eg": "Das Zimmer war sauber und ruhig.",
+  "bc_rate_more": "Sagen Sie dem Betrieb mehr, wenn Sie möchten",
+  "bc_rate_send": "Meine Sterne senden",
+  "bc_rate_thanks": "Danke. Ihre Sterne sind angekommen."
  }
 }

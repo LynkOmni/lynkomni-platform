@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Kullanan ürünler",
   "ws_year": "Yılda {price}",
   "ws_yearly": "Yıllık",
-  "ws_ck_ad_places": "Reklamlarınız için kaydettiğiniz yerler"
+  "ws_ck_ad_places": "Reklamlarınız için kaydettiğiniz yerler",
+  "ws_ck_desk_waiting": "Masanızda yapılan rezervasyonlar, bulut alana kadar bu cihazda tutulur",
+  "ws_ck_layout_films": "Yerleşimlerle ilgili kısa filmleri izlediğiniz",
+  "ws_ck_layouts_waiting": "Hazırladığınız yerleşimler, bulut alana kadar bu cihazda tutulur"
  }
 }

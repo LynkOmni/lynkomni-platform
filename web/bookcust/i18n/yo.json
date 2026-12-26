@@ -877,6 +877,27 @@
   "bc_z_water": "Ọmọ mi mọ ìwẹ̀, ó sì lè wọ inú omi",
   "bc_z_which": "Ètò wo?",
   "bc_z_yes": "Bẹ́ẹ̀ ni, {name} yóò lọ",
-  "bc_z_your_days": "Àwọn ọjọ́ yín"
+  "bc_z_your_days": "Àwọn ọjọ́ yín",
+  "bc_extra_no": "Kò ṣeé ṣe. Kò sí ohun tó yí padà.",
+  "bc_g_f_back": "A kò lè gbé e wá. {amount} yóò padà sọ́dọ̀ yín.",
+  "bc_g_f_cash": "San owó nígbà tó bá dé",
+  "bc_g_f_given": "A ti gbé e dé ọ̀dọ̀ yín. Ẹ gbádùn rẹ̀!",
+  "bc_g_f_making": "A ń ṣe é báyìí. Ó ń bọ̀ sí {seat}.",
+  "bc_g_f_none": "A kò lè gbé e wá. Ẹ kò ní san nǹkan kan.",
+  "bc_g_f_take": "Ẹ ní {amount} lọ́wọ́ nígbà tó bá dé.",
+  "bc_g_food": "Oúnjẹ sí àyè mi",
+  "bc_g_gone": "{name} ti yí ètò àyè rẹ̀ padà. Àwọn àyè yìí kò sí mọ́: {seats}",
+  "bc_g_how": "Yan àyè {n} mìíràn tó ṣófo. Ẹ kò ní san owó kankan sí i. Tàbí ẹ gba owó yín padà.",
+  "bc_g_new": "Àwọn àyè tuntun yín: {seats}",
+  "bc_g_w_chair": "Àyè kẹ̀kẹ́ arọ wà fún ẹni tó ti ní i tẹ́lẹ̀ nìkan.",
+  "bc_gift_no": "Kóòdù ẹ̀bùn yìí kò ṣiṣẹ́ níbí. Yẹ kóòdù náà àti ọjọ́ ìkẹyìn rẹ̀ wò.",
+  "bc_gift_over": "{amount} wà lórí kóòdù ẹ̀bùn tuntun. Kọ ọ́ sílẹ̀: ẹ̀ẹ̀kan ṣoṣo ni a ń fi hàn.",
+  "bc_gift_paid": "Ẹ̀bùn náà san {amount}.",
+  "bc_pass_left": "Ìbẹ̀wò tó kù: {n}",
+  "bc_rate": "Báwo ló ṣe rí?",
+  "bc_rate_eg": "Yàrá náà mọ́, ó sì dákẹ́.",
+  "bc_rate_more": "Sọ síi fún ilé iṣẹ́ náà, bí o bá fẹ́",
+  "bc_rate_send": "Fi àwọn ìràwọ̀ mi ránṣẹ́",
+  "bc_rate_thanks": "A dúpẹ́. Àwọn ìràwọ̀ rẹ ti dé."
  }
 }

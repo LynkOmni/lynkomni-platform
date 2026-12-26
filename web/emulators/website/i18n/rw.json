@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Gikoreshwa na",
   "ws_year": "{price} ku mwaka",
   "ws_yearly": "Buri mwaka",
-  "ws_ck_ad_places": "Ahantu wabitse h’amatangazo yawe"
+  "ws_ck_ad_places": "Ahantu wabitse h’amatangazo yawe",
+  "ws_ck_desk_waiting": "Ibyabikiwe ku meza yawe, bibitswe kuri iki gikoresho kugeza igicu kibibonye",
+  "ws_ck_layout_films": "Ko mwabonye filime ngufi zerekeye ibishushanyo",
+  "ws_ck_layouts_waiting": "Ibishushanyo wakoze, bibitswe kuri iki gikoresho kugeza igicu kibibonye"
  }
 }

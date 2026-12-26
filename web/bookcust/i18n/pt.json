@@ -877,6 +877,27 @@
   "bc_z_water": "O meu filho sabe nadar e pode entrar na água",
   "bc_z_which": "Qual plano?",
   "bc_z_yes": "Sim, {name} vai",
-  "bc_z_your_days": "Os seus dias"
+  "bc_z_your_days": "Os seus dias",
+  "bc_extra_no": "Não funcionou. Nada foi alterado.",
+  "bc_g_f_back": "Não é possível levar. Recebe {amount} de volta.",
+  "bc_g_f_cash": "Pagar quando chegar",
+  "bc_g_f_given": "Já lhe foi levado. Bom apetite!",
+  "bc_g_f_making": "Está a ser preparado. Chega a {seat}.",
+  "bc_g_f_none": "Não é possível levar. Não paga nada.",
+  "bc_g_f_take": "Tenha {amount} pronto quando chegar.",
+  "bc_g_food": "Comida no meu lugar",
+  "bc_g_gone": "{name} mudou a disposição dos lugares. Estes lugares já não existem: {seats}",
+  "bc_g_how": "Escolha outros {n} lugares livres. Não paga nada a mais. Ou receba o seu dinheiro de volta.",
+  "bc_g_new": "Os seus novos lugares: {seats}",
+  "bc_g_w_chair": "Um lugar para cadeira de rodas é só para quem já tinha um.",
+  "bc_gift_no": "Este código de oferta não funciona aqui. Verifique o código e o último dia.",
+  "bc_gift_over": "{amount} ficam num novo código de oferta. Anote-o: só é mostrado uma vez.",
+  "bc_gift_paid": "A oferta pagou {amount}.",
+  "bc_pass_left": "Visitas restantes: {n}",
+  "bc_rate": "Como correu?",
+  "bc_rate_eg": "O quarto estava limpo e sossegado.",
+  "bc_rate_more": "Conte mais à empresa, se quiser",
+  "bc_rate_send": "Enviar as minhas estrelas",
+  "bc_rate_thanks": "Obrigado. As suas estrelas chegaram."
  }
 }

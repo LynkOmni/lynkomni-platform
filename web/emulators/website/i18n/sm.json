@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Faʻaaogaina e",
   "ws_year": "{price} i le tausaga",
   "ws_yearly": "Tausaga taʻitasi",
-  "ws_ck_ad_places": "O nofoaga na e sefeina mo au faʻasalalauga"
+  "ws_ck_ad_places": "O nofoaga na e sefeina mo au faʻasalalauga",
+  "ws_ck_desk_waiting": "Faʻapolopolo na fai i lau laulau, teuina i lenei masini seʻia maua e le ao",
+  "ws_ck_layout_films": "Ua e matamata i ata tifaga puʻupuʻu e uiga i ata tusi",
+  "ws_ck_layouts_waiting": "Ata na e faia, teuina i lenei masini seʻia maua e le ao"
  }
 }

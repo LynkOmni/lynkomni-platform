@@ -320,3 +320,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .kp-ways { border: 0; margin: 0; padding: 0; }
 .kp-ways label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin: 0; }
 .kp-ways input { margin: 0; }
+/* A plain list of rows on a page that has no list style of its own (the Business app on a phone); a page's own .rows always wins. */
+:where(ul.rows) { list-style: none; margin: 0; padding: 0; }
+:where(ul.rows > li) { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding-block: 10px; border-bottom: 1px solid var(--border-subtle); }
+.bo-needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; }

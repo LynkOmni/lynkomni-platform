@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Kaykuna llamk'achin",
   "ws_year": "Watapi {price}",
   "ws_yearly": "Watanpa",
-  "ws_ck_ad_places": "Willakuyniykikunapaq waqaychasqayki kitikuna"
+  "ws_ck_ad_places": "Willakuyniykikunapaq waqaychasqayki kitikuna",
+  "ws_ck_desk_waiting": "Mesaykipi ruwasqa reservakuna, kay aparatopi waqaychasqa phuyu chaskinankama",
+  "ws_ck_layout_films": "Planokunamanta huch'uy pilikulakunata rikusqaykita",
+  "ws_ck_layouts_waiting": "Rurasqayki planokuna, kay aparatopi waqaychasqa phuyu chaskinankama"
  }
 }

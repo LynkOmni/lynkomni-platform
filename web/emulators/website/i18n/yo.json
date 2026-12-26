@@ -1236,6 +1236,9 @@
   "ws_wo_used": "Àwọn tó ń lò ó",
   "ws_year": "{price} lọ́dún",
   "ws_yearly": "Ọdọọdún",
-  "ws_ck_ad_places": "Àwọn ibi tí ẹ fi pamọ́ fún àwọn ìpolówó yín"
+  "ws_ck_ad_places": "Àwọn ibi tí ẹ fi pamọ́ fún àwọn ìpolówó yín",
+  "ws_ck_desk_waiting": "Àwọn ìfipamọ́ tí a ṣe ní tábìlì rẹ, tí a tọ́jú sórí ẹ̀rọ yìí títí ìkùukùu yóò fi gbà wọ́n",
+  "ws_ck_layout_films": "Pé o ti wo àwọn fíìmù kúkúrú nípa àwọn ètò",
+  "ws_ck_layouts_waiting": "Àwọn ètò tí o ṣe, tí a tọ́jú sórí ẹ̀rọ yìí títí ìkùukùu yóò fi gbà wọ́n"
  }
 }

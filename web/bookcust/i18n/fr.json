@@ -877,6 +877,27 @@
   "bc_z_water": "Mon enfant sait nager et peut aller dans l’eau",
   "bc_z_which": "Quelle formule ?",
   "bc_z_yes": "Oui, {name} y va",
-  "bc_z_your_days": "Vos journées"
+  "bc_z_your_days": "Vos journées",
+  "bc_extra_no": "Cela n’a pas marché. Rien n’a changé.",
+  "bc_g_f_back": "Impossible à apporter. {amount} vous sont rendus.",
+  "bc_g_f_cash": "Payer à l’arrivée",
+  "bc_g_f_given": "Vous êtes servi. Bon appétit !",
+  "bc_g_f_making": "En préparation. Cela arrive à {seat}.",
+  "bc_g_f_none": "Impossible à apporter. Vous ne payez rien.",
+  "bc_g_f_take": "Préparez {amount} pour l’arrivée.",
+  "bc_g_food": "À manger à ma place",
+  "bc_g_gone": "{name} a changé sa disposition. Ces places n’existent plus : {seats}",
+  "bc_g_how": "Choisissez {n} autres places libres. Vous ne payez rien de plus. Ou reprenez votre argent.",
+  "bc_g_new": "Vos nouvelles places : {seats}",
+  "bc_g_w_chair": "Une place pour fauteuil roulant est réservée à qui en avait une.",
+  "bc_gift_no": "Ce code cadeau ne fonctionne pas ici. Vérifiez le code et son dernier jour.",
+  "bc_gift_over": "{amount} restent sur un nouveau code cadeau. Notez-le : il ne s’affiche qu’une fois.",
+  "bc_gift_paid": "Le cadeau a payé {amount}.",
+  "bc_pass_left": "Visites restantes : {n}",
+  "bc_rate": "Comment était-ce ?",
+  "bc_rate_eg": "La chambre était propre et calme.",
+  "bc_rate_more": "Dites-en plus à l’entreprise, si vous voulez",
+  "bc_rate_send": "Envoyer mes étoiles",
+  "bc_rate_thanks": "Merci. Vos étoiles sont bien arrivées."
  }
 }
