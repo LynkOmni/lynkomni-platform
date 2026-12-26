@@ -108,6 +108,16 @@ class AdPlatform:
         """The platform's own code to print for this link (a Snapcode): {"picture": the address of its picture}, or None where it makes none."""
         return None
 
+    gives = ()                                                                        # kinds of ad its connection offers beyond what every business has (Grok's answers at X)
+
+    def events(self, account_ref, countries, first, last):
+        """The events the platform itself lists there between these days: [{"id", "name", "start", "end"}], days counted since 1970."""
+        return []
+
+    def permit(self, account_ref, key):
+        """Its own yes to ads about homes and loans, where it wants to give one: {"state": "yes"|"no"|"asked"}."""
+        raise NotImplementedError
+
     # ---- what people write under the adverts; a platform without this simply has nothing to say
     def comments(self, ref):
         """Everything written under these adverts so far: [{"id", "kind": "comment"|"message", "who", "text", "at"}]."""
@@ -318,6 +328,10 @@ class SandboxAdPlatform(AdPlatform):
         return self.sums(ref) if self.sums else None
     def crowd_like(self, account_ref, who): return self.alike(who) if self.alike else None
     def both(self, account_ref, a, b): return self.over(a, b) if self.over else None
+
+    lists_events, says_yes = (), "asked"
+    def events(self, account_ref, countries, first, last): return [dict(e) for e in self.lists_events if e["end"] >= first and e["start"] <= last]
+    def permit(self, account_ref, key): self.permit_asked = key; return {"state": self.says_yes}
 
     each = None
     def result_costs(self, account_ref, who, goal): return self.each(who) if self.each else None

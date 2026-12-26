@@ -3,7 +3,7 @@
 import { AD_FORMATS } from "./adformats.generated.js";
 import { cropBox } from "./branding.js";
 
-export interface AdFormatRow { id: string; platform: string; family: string; shapes: string[]; words: Record<string, [number, number]>; buy: "self" | "booked"; opens: string[]; seconds?: [number, number]; cards?: [number, number]; tier?: string; shows_offline?: boolean; still?: boolean; post?: boolean; exact?: number[][] }
+export interface AdFormatRow { id: string; platform: string; family: string; shapes: string[]; words: Record<string, [number, number]>; buy: "self" | "booked"; opens: string[]; seconds?: [number, number]; cards?: [number, number]; tier?: string; shows_offline?: boolean; still?: boolean; post?: boolean; once?: boolean; goals?: string[]; exact?: number[][] }
 export interface AdBrief { more?: Record<string, string[]>; files: { w: number; h: number; ms?: number; ai?: boolean; crop?: Record<string, [number, number, number]> }[]; words: Record<string, string[]>; products: string[]; /** a post that is there already goes with it */ post?: boolean }
 export type AdFormatStatus = "open" | "booking" | "plan" | "law" | "coming" | "join";
 const ADF = AD_FORMATS as unknown as { tiers: string[]; plans: Record<string, number[]>; ratios: Record<string, [number, number]>; min: Record<string, [number, number]>; families: { id: string; tier: string; needs: string[] }[]; platforms: { id: string; name: string; order: number }[]; goals: Record<string, string[]>; formats: AdFormatRow[] };
@@ -21,7 +21,7 @@ export function adFormatStatus(f: string, plan: string, live: readonly string[],
   const x = adFormatRow(f);
   if (refused.includes(x.family)) return "law";
   if (adFormatTier(f) > ADF.tiers.indexOf(plan)) return "plan";
-  if (x.platform !== "lynkomni") { if (!live.includes(x.platform)) return "coming"; if (!chosen.includes(x.platform)) return "join"; }
+  if (x.platform !== "lynkomni") { if (!live.includes(x.platform) || (x.once && !live.includes(f))) return "coming"; if (!chosen.includes(x.platform)) return "join"; }
   return ask.includes(x.platform) || (x.buy === "booked" && !booked.includes(x.platform)) ? "booking" : "open";
 }
 export function adMayJoin(plan: string, chosen: readonly string[]): boolean { const n = adPlanLimit(plan, "platforms"); return n < 0 || chosen.length < n; }
@@ -70,8 +70,8 @@ export function adSpread(brief: AdBrief, plan: string, live: readonly string[], 
 export function adFormatFind(goal: string, have: readonly string[], plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = []): string[] {
   const fam = ADF.goals[goal]!, hard = ["photo", "video", "products", "sound"];
   return ADF.formats.map((x, n) => ({ x, n })).filter(({ x }) => {
-    if (!fam.includes(x.family) || adFormatStatus(x.id, plan, live, chosen, refused) !== "open" || (x.post && !have.includes("post"))) return false;
+    if (!fam.includes(x.family) || adFormatStatus(x.id, plan, live, chosen, refused) !== "open" || (x.post && !have.includes("post")) || !(x.goals ?? [goal]).includes(goal)) return false;
     const need = [...ADF_FAM.get(x.family)!.needs, ...(x.seconds && x.family !== "sound" && !x.still ? ["video"] : [])];
     return !need.some((k) => hard.includes(k) && !have.includes(k));
-  }).sort((a, b) => fam.indexOf(a.x.family) - fam.indexOf(b.x.family) || ADF_PL.get(a.x.platform)!.order - ADF_PL.get(b.x.platform)!.order || a.n - b.n).map(({ x }) => x.id);
+  }).sort((a, b) => (a.x.goals ? -1 : fam.indexOf(a.x.family)) - (b.x.goals ? -1 : fam.indexOf(b.x.family)) || ADF_PL.get(a.x.platform)!.order - ADF_PL.get(b.x.platform)!.order || a.n - b.n).map(({ x }) => x.id);
 }

@@ -3,8 +3,8 @@
 import { AD_CHOICES } from "./adchoices.generated.js";
 
 export type AdWay = "exact" | "hint" | "no";
-export type AdWhyNot = "" | "unknown" | "platform" | "goal" | "country" | "most" | "km" | "bands" | "kinds" | "list" | "subject" | "fair";
-export interface AdChoiceEntry { how: AdWay; source?: string; day?: string; km?: readonly [number, number]; most?: number; only?: readonly string[]; some?: boolean; goals_no?: readonly string[]; asks?: boolean; other?: boolean; unsure?: boolean; in_only?: boolean; bands?: readonly (readonly [number, number | null])[]; top?: number; kinds?: readonly (readonly string[])[]; base?: boolean }
+export type AdWhyNot = "" | "unknown" | "platform" | "goal" | "country" | "most" | "km" | "bands" | "kinds" | "list" | "subject" | "fair" | "closed" | "ask";
+export interface AdChoiceEntry { how: AdWay; source?: string; day?: string; km?: readonly [number, number]; most?: number; only?: readonly string[]; some?: boolean; goals_no?: readonly string[]; asks?: boolean; other?: boolean; unsure?: boolean; good?: number; opens?: number; closes?: number; in_only?: boolean; bands?: readonly (readonly [number, number | null])[]; top?: number; kinds?: readonly (readonly string[])[]; base?: boolean }
 export interface AdChoice { id: string; kind: string; field: string; person?: boolean; /** only an offer to look further */ asks?: boolean }
 /** Who sees an ad, by the fields of the register; every value is a list, a distance, or yes. */
 export type AdWho = Readonly<Record<string, unknown>>;
@@ -30,7 +30,7 @@ export const adChoicesUsed = (who: AdWho): string[] => [...ACH.choices.filter((c
 /** A home, a job or a loan: everybody sees it, and no platform looks further by itself. */
 const achAll = (who: AdWho): boolean => ((AD_CHOICES as unknown as { fair: { everybody: readonly string[] } }).fair.everybody).includes(who["about"] as string);
 const achLands = (who: AdWho): readonly string[] => (who["countries"] as readonly string[] | undefined) ?? [];
-export interface AdPeople { age: readonly [number, number]; genders: readonly string[]; interests: readonly string[]; habits: readonly string[]; jobs: readonly string[]; knows: readonly string[]; days: readonly [number, number]; words: number; letters: number; channels: number; topics: number; venues: readonly string[]; acts: readonly string[]; acts_days: readonly number[]; hashtags: number; alone: readonly string[]; devices: readonly string[]; systems: readonly string[] }
+export interface AdPeople { age: readonly [number, number]; genders: readonly string[]; interests: readonly string[]; habits: readonly string[]; jobs: readonly string[]; knows: readonly string[]; days: readonly [number, number]; words: number; letters: number; channels: number; topics: number; venues: readonly string[]; acts: readonly string[]; acts_days: readonly number[]; hashtags: number; said: number; words_out: number; fans: number; events: number; alone: readonly string[]; devices: readonly string[]; systems: readonly string[] }
 /** The subjects a business may choose from, only outside LynkOmni; each platform's connection says which it has. */
 export const AD_PEOPLE = (AD_CHOICES as unknown as { people: AdPeople }).people;
 export type AdAge = [number, number | null];
@@ -90,7 +90,7 @@ function achWhere(platform: string, who: AdWho, goal: string, less: AdLess[]): R
   }
   const on = lands.filter((c) => !shut.has(c) && (!had.has(c) || got.has(c)) && adWay(platform, "country", goal, [c])[0] !== "no"), rest = out.filter((r) => on.includes(r.cc)); if (rest.length) own["places_out"] = rest; return { ...own, countries: on };
 }
-interface AcfRule { lands: readonly string[]; no: readonly string[]; km?: number }
+interface AcfRule { lands: readonly string[]; no: readonly string[]; km?: number; about?: readonly string[]; asks?: boolean }
 interface AcfAll { kinds: readonly string[]; everybody: readonly string[]; shut: readonly string[]; subjects: readonly string[]; platforms: Readonly<Record<string, readonly AcfRule[]>>; politics: Readonly<Record<string, { off: readonly string[] }>>; words: Readonly<Record<string, readonly string[]>> }
 const ACF = (AD_CHOICES as unknown as { fair: AcfAll }).fair;
 /** The special kinds of ads, and those that must be open to everybody (catalog/ad-choices.v1.json fair). */
@@ -107,7 +107,7 @@ export function adFair(platform: string, who: AdWho): [string, AdWhyNot][] {
   if (!ACF.everybody.includes(a)) return [];
   const shut = adShuts(who), out: [string, AdWhyNot][] = shut.map((c) => [c, "fair"]), v = who["near"] as AchRow | AchRow[] | undefined, near = Array.isArray(v) ? v : v ? [v] : [], on = adChoicesUsed(who);
   for (const e of Object.hasOwn(ACF.platforms, platform) ? ACF.platforms[platform]! : []) {
-    if (!lands.some((l) => e.lands.includes(l))) continue;
+    if (!lands.some((l) => e.lands.includes(l)) || !(e.about ?? ACF.everybody).includes(a)) continue; if (e.asks && !((who["permits"] as string[] | undefined) ?? []).includes(platform)) out.push(["about", "ask"]);
     for (const c of e.no) if (on.includes(c) && !shut.includes(c)) out.push([c, "platform"]);
     if (near.some((r) => e.lands.includes(r.cc || (lands[0] ?? "")) && (r.km || 0) < (e.km ?? 0))) out.push(["pin", "km"]);
   }
@@ -126,10 +126,32 @@ export function adTurn(platform: string, who: AdWho, goal = ""): [(Record<string
     const x = ACH.choices.find((y) => y.id === c)!; if (x.kind === "where") continue; let v = who[x.field]; const [w, why] = adWay(platform, c, goal, lands), e = adChoiceEntry(platform, c); if (x.asks && (w === "no" || achAll(who))) continue; if (w === "no") { no.push([c, why]); continue; }
     if (c === "age") { const a = v as AdAge, y = adAges(platform, a); if (!y) { no.push([c, "bands"]); continue; } if (y[0] !== a[0] || y[1] !== a[1]) less.push([c, "bands", y]); v = y; }
     else if (c === "devices" && e?.kinds) { const d = v as string[], y = e.kinds.filter((g) => g.some((k) => d.includes(k))).flatMap((g) => g.filter((k) => d.includes(k))); if (!y.length) { no.push([c, "kinds"]); continue; } if (y.length < d.length) less.push([c, "kinds", y]); v = y; }
+    else if (c === "events") {
+      const all = v as AdEventRow[], run = who["run"] as [number, number] | undefined, y = all.filter((z) => !run || (run[0] <= z.end + e!.closes! && run[1] >= z.start - e!.opens!)); if (!y.length) { no.push([c, "closed"]); continue; } if (y.length < all.length) less.push([c, "closed", y.map((z) => z.name)]); v = y;
+    } else if (c === "words_out" && (v as string[]).length > (e?.most ?? Infinity)) { no.push([c, "most"]); continue; }
     else if (Array.isArray(v) && v.length > (e?.most ?? Infinity)) { v = v.slice(0, e!.most); less.push([c, "most", (v as unknown[]).length]); }
     own[x.field] = v;
   }
   return no.length ? [null, [], no] : [own, less, []];
+}
+/** An event the platform itself lists; days counted since 1970. */
+export interface AdEventRow { id: string; name: string; start: number; end: number }
+/** The days an ad for these events may run at this platform inside its own days. */
+export function adOpenDays(platform: string, events: readonly AdEventRow[], first: number, last: number): [number, number] {
+  const e = adChoiceEntry(platform, "events")!; return [Math.max(first, Math.min(...events.map((x) => x.start)) - e.opens!), Math.min(last, Math.max(...events.map((x) => x.end)) + e.closes!)];
+}
+/** Whether a platform wants to say yes itself to such an ad, and has not. */
+export const adAsksFirst = (platform: string, who: AdWho): boolean => adFair(platform, who).some(([c, w]) => c === "about" && w === "ask");
+/** An account name on a platform, tidied to @name, or "" when it is none. */
+export function adHandle(text: string): string { const m = /^(?:https:\/\/(?:www\.)?(?:x|twitter)\.com\/)?@?([A-Za-z0-9_]{1,15})\/?$/.exec(text.trim()); return m ? `@${m[1]!}` : ""; }
+export interface AdAvoid { words?: readonly string[]; accounts?: readonly string[]; level?: string }
+/** Words, accounts and how strict: the working limits, and what each platform keeps to. */
+export const AD_BESIDE = (AD_CHOICES as unknown as { beside: { words: number; accounts: number; letters: number; platforms: Readonly<Record<string, { keeps: readonly string[] }>> } }).beside;
+/** What an ad stands next to at one platform: what goes there, and the names of what it cannot keep to. */
+export function adBeside(platform: string, a: AdAvoid): [Record<string, unknown>, string[]] {
+  const keeps = Object.hasOwn(AD_BESIDE.platforms, platform) ? AD_BESIDE.platforms[platform]!.keeps : [], own: Record<string, unknown> = {}, no: string[] = [];
+  for (const [k, v] of [["words", a.words ?? []], ["accounts", a.accounts ?? []], ["level", a.level === "strict" ? "strict" : ""]] as const) if (v.length) { if (keeps.includes(k)) own[k] = v; else no.push(k); }
+  return [own, no];
 }
 /** What this platform cannot keep to at all. A platform with a miss never gets the ad: nothing widens in silence. */
 export const adMisses = (platform: string, who: AdWho, goal = ""): [string, AdWhyNot][] => adTurn(platform, who, goal)[2];
@@ -154,5 +176,8 @@ export function adPeopleWrong(who: AdWho): string[] {
   if (!some("topics", null, P.topics) || text("topics")) out.push("topics");
   const a = who["acts"] as { how?: string[]; about?: string[]; days?: number } | undefined; if (a !== undefined && !(a?.how?.length && a.how.every((x) => P.acts.includes(x)) && (a.about ?? []).every((x) => P.interests.includes(x)) && P.acts_days.includes(a.days!))) out.push("acts");
   if (!some("venues", P.venues)) out.push("venues");
+  for (const f of ["said", "words_out"] as const) if (!some(f, null, P[f]) || text(f)) out.push(f);
+  if (!some("fans", null, P.fans) || ((who["fans"] as string[] | undefined) ?? []).some((w) => !adHandle(w))) out.push("fans");
+  const ev = who["events"] as AdEventRow[] | undefined; if (ev !== undefined && !(Array.isArray(ev) && ev.length > 0 && ev.length <= P.events && new Set(ev.map((x) => x.id)).size === ev.length && ev.every((x) => x.id && (x.name ?? "").trim() && Number.isInteger(x.start) && Number.isInteger(x.end) && x.start <= x.end))) out.push("events");
   if (!some("hashtags", null, P.hashtags) || ((who["hashtags"] as string[] | undefined) ?? []).some((w) => !/^[\p{L}\p{N}\p{M}_]{1,80}$/u.test(w))) out.push("hashtags"); return out;
 }

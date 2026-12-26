@@ -92,10 +92,10 @@ export function adBestFirst(platforms: readonly string[], known: AdKnownCost, fi
 export function adBegin(total: number, order: readonly string[]): [string[], string[]] { const n = Math.max(1, Math.floor(total / AD_AREAS.each)); return [order.slice(0, n), order.slice(n)]; }
 /** The best ready format for each ticked area outside, and how well the goal fits each platform; LynkOmni is judged the same way. */
 export function adBest(areas: readonly AdArea[], ids: readonly string[], ready: readonly string[], own: readonly string[], goal: string): [string[], Record<string, number>] {
-  const fam = (AD_FORMATS.goals as unknown as Record<string, string[]>)[goal]!, out: string[] = [], fit: Record<string, number> = {}, rank = (f: string): number => { const n = fam.indexOf(adFormatRow(f).family); return n < 0 ? fam.length : n; };
+  const fam = (AD_FORMATS.goals as unknown as Record<string, string[]>)[goal]!, out: string[] = [], fit: Record<string, number> = {}, rank = (f: string): number => { if (adFormatRow(f).goals) return -1; const n = fam.indexOf(adFormatRow(f).family); return n < 0 ? fam.length : n; };
   for (const a of areas) {
     if (!ids.includes(a.id)) continue;
-    const fed = a.side === "in" ? own : adFeeds(a), mine = ready.filter((f) => fed.includes(f)), alone = a.side === "in" ? [] : mine.filter((f) => !AD_AREAS.itself.includes(f)), fs = alone.length ? alone : mine; if (!fs.length) continue;
+    const fed = a.side === "in" ? own : adFeeds(a), mine = ready.filter((f) => fed.includes(f) && (a.side === "in" || (adFormatRow(f).goals ?? [goal]).includes(goal))), alone = a.side === "in" ? [] : mine.filter((f) => !AD_AREAS.itself.includes(f)), fs = alone.length ? alone : mine; if (!fs.length) continue;
     const f = fs.reduce((b, x) => (rank(x) < rank(b) ? x : b)); fit[a.platform] = Math.min(fit[a.platform] ?? 99, rank(f)); if (a.side === "out" && !out.includes(f)) out.push(f);
   }
   return [out, fit];

@@ -32,6 +32,15 @@ class AdFair:
             for n, g in enumerate(c["groups"]): bad += [[n, "who", "fair", x] for x in CH.shuts(self.x.lists.as_choices(g["who"]))]
         return c, bad
 
+    def permit(self, who, platform):
+        """Ask a platform that wants to say yes itself before it shows ads about a home or a loan, or hear how far it is: "yes", "no", "asked", or "" where none is needed."""
+        org = self.x._org(who); self.x.control._may(who, "settings"); row = self.x._row(org); a = row["accounts"].get(platform)
+        if not a or not any(e.get("asks") for e in CH.FAIR["platforms"].get(platform, [])): return ""
+        s = self.x.world[platform].permit(a["ref"], f"permit:{org}:{platform}")["state"]; was = row.setdefault("permits", {}).get(platform)
+        if s not in ("yes", "no", "asked"): raise ValueError("state")
+        if s != was: row["permits"][platform] = s; self.x._log("adfair.permit", platform=platform, state=s)
+        return s
+
     def ask(self, who, brief):
         """The maker says that the words are about something else: a person at LynkOmni looks. Returns the number, or None when nothing looks like it."""
         org = self.x._org(who); self.x.control._may(who, "draft"); seems = self.seems(org, brief)

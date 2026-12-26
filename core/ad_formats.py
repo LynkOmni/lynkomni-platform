@@ -26,7 +26,7 @@ def status(f, plan, live, chosen, refused=(), booked=(), ask=()):
     if x["family"] in refused: return "law"
     if tier(f) > R["tiers"].index(plan): return "plan"
     if x["platform"] != "lynkomni":
-        if x["platform"] not in live: return "coming"
+        if x["platform"] not in live or (x.get("once") and f not in live): return "coming"                     # once: only when the platform's connection itself offers it
         if x["platform"] not in chosen: return "join"
     return "booking" if x["platform"] in ask or (x["buy"] == "booked" and x["platform"] not in booked) else "open"
 
@@ -94,10 +94,10 @@ def find(goal, have, plan, live, chosen, refused=()):
     """The formats that suit this goal with what the business has (words, photo, video, products, sound), the best first."""
     fam, out = R["goals"][goal], []
     for n, (f, x) in enumerate(FORMAT.items()):
-        if x["family"] not in fam or status(f, plan, live, chosen, refused) != "open" or (x.get("post") and "post" not in have): continue
+        if x["family"] not in fam or status(f, plan, live, chosen, refused) != "open" or (x.get("post") and "post" not in have) or goal not in x.get("goals", [goal]): continue
         need = set(FAMILY[x["family"]]["needs"]) | ({"video"} if "seconds" in x and x["family"] != "sound" and not x.get("still") else set())
         if need & {"photo", "video", "products", "sound"} - set(have): continue
-        out.append((fam.index(x["family"]), PLATFORM[x["platform"]]["order"], n, f))
+        out.append((-1 if "goals" in x else fam.index(x["family"]), PLATFORM[x["platform"]]["order"], n, f))
     return [x[3] for x in sorted(out)]
 
 

@@ -104,7 +104,7 @@ class AdLists:
     def turned(self, org, p, who, goal=""):
         """One audience for one platform (core/ad_choices.py turn), with what only this business's own connection knows: which of its lists live there,
         and which subjects that platform has. Returns (what it gets or None, what is less, what it cannot keep to). LynkOmni's own places follow nobody."""
-        own, less, no = CH.turn(p, self.as_choices(who), goal)
+        own, less, no = CH.turn(p, {**self.as_choices(who), "permits": [k for k, v in self.x._row(org).get("permits", {}).items() if v == "yes"]}, goal)
         if no: return own, less, no
         for f in ("lists", "lists_out", "similar"):
             if not own.get(f): own.pop(f, None); continue

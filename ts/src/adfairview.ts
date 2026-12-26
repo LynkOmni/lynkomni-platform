@@ -1,12 +1,12 @@
 /** What an ad is about, said before it is sent (ADS piece 5; improvements 184 and 223): a home, a job, a loan or politics, and nobody shut out of the
  *  first three. Rules: ts/src/adchoices.ts on catalog/ad-choices.v1.json fair; in the cloud services/ad_fair.py. Words adp_fa_. */
 import type { AdoLook } from "./adoutview.js";
-import { AD_EVERYBODY, AD_KINDS, adFair, adLooks, adShuts } from "./adchoices.js";
+import { AD_EVERYBODY, AD_KINDS, adAsksFirst, adFair, adLooks, adShuts } from "./adchoices.js";
 import { noticeHtml } from "./errorbox.js";
 
-export interface AdFairHost { about: () => string; texts: () => string[]; who: () => Record<string, unknown>; lands: () => string[]; platforms: () => string[]; name: (platform: string) => string }
+export interface AdFairHost { about: () => string; texts: () => string[]; who: () => Record<string, unknown>; lands: () => string[]; platforms: () => string[]; name: (platform: string) => string; /** what a platform said about homes and loans (services/ad_fair.py permit) */ permit?: (platform: string) => string }
 export const AF_KIND: Readonly<Record<string, string>> = { homes: "adp_fa_homes", jobs: "adp_fa_jobs", loans: "adp_fa_loans", politics: "adp_fa_politics" };
-const AF_WHAT: Readonly<Record<string, string>> = { age: "adp_se_age", gender: "adp_fa_gender", postcode: "adp_fa_postcode", places_out: "adp_fa_places", similar: "adp_se_similar", left_out: "adp_se_leave", interests: "adp_su_wedding" };
+const AF_WHAT: Readonly<Record<string, string>> = { age: "adp_se_age", gender: "adp_fa_gender", postcode: "adp_fa_postcode", places_out: "adp_fa_places", similar: "adp_se_similar", left_out: "adp_se_leave", fans: "adp_se_fans", interests: "adp_su_wedding" };
 
 export class AdFairPage {
   /** The words a person at LynkOmni was asked to look at. */
@@ -25,10 +25,10 @@ export class AdFairPage {
   private waits(): boolean { return this.asked.has(this.h.texts().join("\n")); }
   private notes(L: AdoLook): string {
     const { t, esc } = L, btn = (act: string, word: string): string => `<button type="button" class="${L.btn.secondary}" data-act="adp:${act}">${esc(t(word))}</button>`, seems = this.looks(), about = this.h.about(), shut = this.shut(), kind = this.kind(), note = (s: string): string => `<p class="sv-note">${esc(s)}</p>`;
-    const who = { ...this.h.who(), about: kind }, far = kind ? this.h.platforms().filter((p) => adFair(p, who).some(([, w]) => w === "km")) : [];
+    const who = { ...this.h.who(), about: kind }, far = kind ? this.h.platforms().filter((p) => adFair(p, who).some(([, w]) => w === "km")) : [], asks = kind ? this.h.platforms().filter((p) => adAsksFirst(p, who)) : [];
     return `${this.open() ? `${noticeHtml(t, { level: "warning", text: t("adp_fa_looks", { n: t(AF_KIND[seems]!) }) })}<p class="sv-btns">${btn(`o_fa_yes:${seems}`, "adp_fa_yes")}${btn("o_fa_no", "adp_fa_no")}</p>` : ""}
       ${shut.length ? `${noticeHtml(t, { level: "warning", text: t("adp_fa_all", { n: this.names(L) }) })}<p class="sv-btns">${btn("o_fa_off", "adp_fa_off")}${about === "none" && !this.waits() ? btn("o_fa_person", "adp_fa_person") : ""}</p>${about === "none" && this.waits() ? noticeHtml(t, { level: "info", text: t("adp_fa_asked") }) : ""}` : this.closed() && about !== "none" && about ? note(t("adp_fa_open")) : ""}
-      ${about === "politics" ? noticeHtml(t, { level: "info", text: t("adp_fa_law", { n: this.list(L, this.h.lands().map(L.country)) }) }) : ""}${far.length ? note(t("adp_fa_km", { name: this.list(L, far.map(this.h.name)) })) : ""}`;
+      ${about === "politics" ? noticeHtml(t, { level: "info", text: t("adp_fa_law", { n: this.list(L, this.h.lands().map(L.country)) }) }) : ""}${far.length ? note(t("adp_fa_km", { name: this.list(L, far.map(this.h.name)) })) : ""}${asks.map((p) => (this.h.permit?.(p) === "asked" ? noticeHtml(t, { level: "info", text: t("adp_fa_ask_sent", { name: this.h.name(p) }) }) : `${note(t("adp_fa_ask", { name: this.h.name(p) }))}<p class="sv-btns"><button type="button" class="${L.btn.secondary}" data-act="adp:o_fa_permit:${p}">${esc(t("adp_fa_ask_btn", { name: this.h.name(p) }))}</button></p>`)).join("")}`;
   }
   html(L: AdoLook, always = true): string {
     const { t, esc } = L, a = this.h.about(), pick = always || AD_KINDS.includes(a) ? `<label class="sv-field" for="adoAbout"><span>${esc(t("adp_fa_title"))}</span><select id="adoAbout" data-in="adp:o_about"><option value="none">${esc(t("adp_fa_none"))}</option>${AD_KINDS.map((k) => `<option value="${k}"${k === a ? " selected" : ""}>${esc(t(AF_KIND[k]!))}</option>`).join("")}</select></label>` : "";

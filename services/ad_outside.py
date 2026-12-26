@@ -46,12 +46,12 @@ class AdOutside:
 
     def live(self, country):
         """The platforms open in this country now."""
-        return [k for k in self.world if k != "lynkomni" and enabled(country, "ads_outside")]
+        return [x for k, w in self.world.items() if k != "lynkomni" and enabled(country, "ads_outside") for x in (k, *w.gives)]
 
     # ---- connecting
     def connect(self, who, k, account_ref):
         o = self._row(self._org(who))
-        if k not in self.live(o["country"]): return "coming"
+        if k not in self.world or k not in self.live(o["country"]): return "coming"
         if k not in o["accounts"] and not F.may_join(o["plan"], o["accounts"]): return "plan"
         try: r = self.world[k].join(who, account_ref)
         except AdPlatformDown: return "down"
@@ -150,7 +150,7 @@ class AdOutside:
         out = {}
         for n, g in enumerate(c["groups"]):
             for p in sorted({F.FORMAT[f]["platform"] for f in g["formats"]}):
-                if x := self.lists.turned(org, p, {**g["who"], **CH.money(c)}, c["goal"])[2]: out.setdefault(n, {})[p] = x
+                if x := self.lists.turned(org, p, {**g["who"], **CH.money(c), **({"run": [c["start"], c["end"]]} if "start" in c else {})}, c["goal"])[2]: out.setdefault(n, {})[p] = x
         return out
 
     def offers(self, who, formats, countries, total):
@@ -301,22 +301,32 @@ class AdOutside:
             days = next(iter(c["of"].values()))["days"]; days = days or [first, first + n - 1]
             rows.append({"id": i, "start": days[0], "end": days[1], "of": c.get("test", ""), "total": c["whole"], "busy": c["busy"],
                          "groups": [{"places": [K.platform_of(k)], "countries": g["who"].get("countries", []), "near": P.one_place(g["who"]), "hours": g["hours"]} for k, g in c["of"].items()]})
-        return {"days": P.ahead(rows, first, n), "clashes": P.clashes(rows)}
+        events = sorted({(K.platform_of(k), e["name"], *CH.open_days(K.platform_of(k), [e], -10 ** 9, 10 ** 9)) for c in self.camps.values() if c["org"] == org and not c["over"] for k, g in c["of"].items() if K.platform_of(k) != "lynkomni" and "opens" in CH.entry(K.platform_of(k), "events") for e in g["who"].get("events") or []}, key=lambda x: (x[2], x[0], x[1]))
+        return {"days": P.ahead(rows, first, n), "clashes": P.clashes(rows), **({"events": e} if (e := [list(x) for x in events if x[2] < first + n and x[3] >= first]) else {})}
+
+    def events(self, who, lands, first, last):
+        """What each connected platform itself lists as events in these countries that may be chosen for these days: {platform: [{id, name, start, end, "open": [first, last day]}]}."""
+        o, out = self._row(self._org(who)), {}
+        for p, a in o["accounts"].items():
+            e = CH.entry(p, "events")
+            if "opens" not in e: continue
+            out[p] = [{**x, "open": w} for x in self.world[p].events(a["ref"], lands, first - e["closes"], last + e["opens"]) if (w := CH.open_days(p, [x], -10 ** 9, 10 ** 9))[0] <= last and w[1] >= first]
+        return out
 
     def _adverts(self, i, k):
         c = self.camps[i]
-        g = c["of"][k]; own = self.lists.turned(c["org"], K.platform_of(k), {**g["who"], **CH.money(c, k)}, c.get("goal", ""))[0] or {"countries": []}; ask = {x["field"]: own.pop(x["field"]) for x in CH.R["choices"] if x["kind"] in ("goal", "money") and x["field"] in own and not (x["field"] == "bid_each" and (c.get("bid") or {}).get("how") == "profit" and k not in c.get("aims", {}) and own.pop("bid_each"))}; named = [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in [*own.pop("lists", []), *own.pop("lists_out", [])]]
-        when = {"hours": g["hours"], "who": {**own, **({"lists": named} if named else {}), **({"similar": [self.lists.lists[n]["ref"] for n in own["similar"]]} if own.get("similar") else {})}, "days": g["days"]}
+        g = c["of"][k]; own = self.lists.turned(c["org"], K.platform_of(k), {**g["who"], **CH.money(c, k), **({"run": list(g["days"])} if g["days"] else {})}, c.get("goal", ""))[0] or {"countries": []}; ask = {x["field"]: own.pop(x["field"]) for x in CH.R["choices"] if x["kind"] in ("goal", "money") and x["field"] in own and not (x["field"] == "bid_each" and (c.get("bid") or {}).get("how") == "profit" and k not in c.get("aims", {}) and own.pop("bid_each"))}; named = [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in [*own.pop("lists", []), *own.pop("lists_out", [])]]
+        when = {"hours": g["hours"], "who": {**own, **({"lists": named} if named else {}), **({"similar": [self.lists.lists[n]["ref"] for n in own["similar"]]} if own.get("similar") else {})}, "days": CH.open_days(K.platform_of(k), own["events"], *g["days"]) if own.get("events") and g["days"] else g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": own["countries"]} if own["countries"] else {}), "hours": g["hours"]}} for f in c["by"][k]]
         post = lambda f: F.FORMAT[f].get("post"); ai = any(a.get("ai") for a in c["brief"]["files"])  # noqa: E731
-        return [{"format": f, "words": {} if post(f) else F.words(f, c["brief"]), "files": [] if post(f) else [a.get("id") for a in c["brief"]["files"]], "cuts": [] if post(f) else [self._cut(f, a) for a in c["brief"]["files"]], **({"ai": True} if ai and not post(f) else {}), "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **self._wants(c, k, ask), **when, "avoid": self._avoid(c["org"]), **({"extras": e} if (e := self.extras.of(c, f)) else {}), **self.button.asks(c, k)} for f in c["by"][k]]
+        return [{"format": f, "words": {} if post(f) else F.words(f, c["brief"]), "files": [] if post(f) else [a.get("id") for a in c["brief"]["files"]], "cuts": [] if post(f) else [self._cut(f, a) for a in c["brief"]["files"]], **({"ai": True} if ai and not post(f) else {}), "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **self._wants(c, k, ask), **when, "avoid": self._avoid(c["org"], K.platform_of(k)), **({"extras": e} if (e := self.extras.of(c, f)) else {}), **self.button.asks(c, k)} for f in c["by"][k]]
 
     def _wants(self, c, k, ask):
         """The goal, and the bid in the account's own money: rounded down, so it never asks for more than the business said."""
         a, b = self._rate(c, k); bid = next(({"how": h, "n": ask[f"bid_{h}"] if h == "back" else max(1, ask[f"bid_{h}"] * a // b)} for h in ("each", "top", "back") if f"bid_{h}" in ask), None)
         return {**({"about": c["about"]} if c.get("about") in CH.FAIR["kinds"] else {}), **({"goal": c["goal"]} if c.get("goal") else {}), **({"bid": bid} if bid else {}), **({"often": ask["often"]} if "often" in ask else {})}
 
-    def _avoid(self, org): x = self._row(org).get("avoid", {"subjects": [], "sites": []}); return {"subjects": READY.avoid(x["subjects"]), "sites": list(x["sites"])}
+    def _avoid(self, org, platform): x = self._row(org).get("avoid", {"subjects": [], "sites": []}); return {"subjects": READY.avoid(x["subjects"]), "sites": list(x["sites"]), **CH.beside(platform, x)[0]}
 
     def _cut(self, f, a):
         """What each shape of this format shows of a file: as the business moved it, else around what it marked (core/ad_cut.py)."""
@@ -336,14 +346,21 @@ class AdOutside:
             else: bad += wrong
         self._log("adlaw.split", campaigns=len(out), held=len(r["held"])); return out, r["held"], bad
 
-    def avoid(self, who, subjects=None, sites=None):
-        """The subjects and sites this business's ads never stand beside (core/ad_ready.py): kept for the business, sent with every ad, and said again at once
-        for what already runs. Without anything new it only reads them."""
-        org = self._org(who); o = self._row(org); now = o.setdefault("avoid", {"subjects": [], "sites": []})
-        if subjects is None and sites is None: return {"subjects": READY.avoid(now["subjects"]), "sites": list(now["sites"])}
+    def avoid(self, who, subjects=None, sites=None, words=None, accounts=None, level=None):
+        """The subjects, sites, words and accounts this business's ads never stand beside, and how strict a platform is about it (core/ad_ready.py, core/ad_choices.py
+        beside): kept for the business, sent with every ad to each platform that can keep to it, and said again at once for what already runs. cannot: what a
+        connected platform does not keep to. Without anything new it only reads them."""
+        org = self._org(who); o = self._row(org); now = o.setdefault("avoid", {"subjects": [], "sites": []}); R_ = CH.R["beside"]
+        if all(x is None for x in (subjects, sites, words, accounts, level)):
+            return {"subjects": READY.avoid(now["subjects"]), "sites": list(now["sites"]), **{k: list(now[k]) for k in ("words", "accounts") if now.get(k)}, **({"level": "strict"} if now.get("level") == "strict" else {}), **({"cannot": no} if (no := {p: x for p in o["accounts"] if (x := CH.beside(p, now)[1])}) else {})}
         self.control._may(who, "settings"); clean = [READY.site(x) for x in (now["sites"] if sites is None else sites)]
         if not all(clean): raise ValueError("site")
-        clean = list(dict.fromkeys(clean)); new = {"subjects": [k for k in READY.A["choose"] if k in (now["subjects"] if subjects is None else subjects)], "sites": clean}
+        said = list(dict.fromkeys(" ".join(str(w).split()) for w in (now.get("words", []) if words is None else words))); names = list(dict.fromkeys(CH.handle(a) for a in (now.get("accounts", []) if accounts is None else accounts)))
+        if any(not 0 < len(w) <= R_["letters"] for w in said): raise ValueError("words")
+        if not all(names): raise ValueError("account")
+        if len(said) > R_["words"] or len(names) > R_["accounts"]: raise ValueError("too_many")
+        if level is not None and level not in R_["levels"]: raise ValueError("level")
+        strict = (now.get("level") if level is None else level) == "strict"; clean = list(dict.fromkeys(clean)); new = {**({"words": said} if said else {}), **({"accounts": names} if names else {}), **({"level": "strict"} if strict else {}), "subjects": [k for k in READY.A["choose"] if k in (now["subjects"] if subjects is None else subjects)], "sites": clean}
         if len(clean) > READY.A["sites"]: raise ValueError("too_many")
         if new != now:
             o["avoid"] = new; self._log("ads.avoid", org=org, subjects=len(new["subjects"]), sites=len(clean))

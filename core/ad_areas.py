@@ -130,10 +130,10 @@ def best(areas, ids, ready, own, goal):
     """The best ready format for each ticked area outside, and how well the goal fits each platform (small is good); LynkOmni is judged the same
     way, by its own formats (own). A format where the platform chooses its places alone comes only when nothing else fits."""
     fam, out, fit = R["goals"][goal], [], {}
-    def rank(f): x = FORMAT[f]["family"]; return fam.index(x) if x in fam else len(fam)
+    def rank(f): x = FORMAT[f]["family"]; return -1 if "goals" in FORMAT[f] else fam.index(x) if x in fam else len(fam)
     for a in areas:
         if a["id"] not in ids: continue
-        fs = [f for f in ready if f in own] if a["side"] == "in" else (mine := [f for f in ready if f in feeds(a)]) and ([f for f in mine if f not in A["itself"]] or mine)
+        fs = [f for f in ready if f in own] if a["side"] == "in" else (mine := [f for f in ready if f in feeds(a) and goal in FORMAT[f].get("goals", [goal])]) and ([f for f in mine if f not in A["itself"]] or mine)
         if not fs: continue
         f = min(fs, key=lambda f: (rank(f), ready.index(f))); fit[a["platform"]] = min(fit.get(a["platform"], 99), rank(f))
         if a["side"] == "out" and f not in out: out.append(f)

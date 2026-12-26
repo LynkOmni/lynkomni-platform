@@ -90,7 +90,8 @@ def fair(platform, who):
     if a not in FAIR["everybody"]: return []
     out = [[c, "fair"] for c in shuts(who)]; near = who.get("near") or []; near = [near] if isinstance(near, dict) else near; on = used(who)
     for e in FAIR["platforms"].get(platform, []):
-        if not lands & set(e["lands"]): continue
+        if not lands & set(e["lands"]) or a not in e.get("about", FAIR["everybody"]): continue
+        if e.get("asks") and platform not in (who.get("permits") or ()): out.append(["about", "ask"])
         out += [[c, "platform"] for c in e["no"] if c in on and [c, "fair"] not in out]
         if any((r.get("cc") or next(iter(who.get("countries") or [""]))) in e["lands"] and (r.get("km") or 0) < e.get("km", 0) for r in near): out.append(["pin", "km"])
     return out
@@ -128,9 +129,20 @@ def turn(platform, who, goal=""):
             if not x: no.append([c, "kinds"]); continue
             if len(x) < len(v): less.append([c, "kinds", x])
             v = x
+        elif c == "events":
+            x = [y for y in v if "run" not in who or (who["run"][0] <= y["end"] + e["closes"] and who["run"][1] >= y["start"] - e["opens"])]
+            if not x: no.append([c, "closed"]); continue
+            if len(x) < len(v): less.append([c, "closed", [y["name"] for y in x]])
+            v = x
+        elif c == "words_out" and len(v) > e.get("most", len(v)): no.append([c, "most"]); continue                             # a word that is not left out would show the ad to more people
         elif isinstance(v, list) and len(v) > e.get("most", len(v)): v = v[:e["most"]]; less.append([c, "most", len(v)])
         own[f] = v
     return (None, [], no) if no else (own, less, [])
+
+
+def open_days(platform, events, first, last):
+    """The days an ad for these events may run at this platform inside its own days: from the first that opens to the last that closes."""
+    e = entry(platform, "events"); return [max(first, min(x["start"] for x in events) - e["opens"]), min(last, max(x["end"] for x in events) + e["closes"])]
 
 
 def misses(platform, who, goal=""):
@@ -204,8 +216,26 @@ def people_wrong(who):
     a = who.get("acts")
     if a is not None and not (isinstance(a, dict) and a.get("how") and not set(a["how"]) - set(P["acts"]) and not set(a.get("about") or []) - set(P["interests"]) and a.get("days") in P["acts_days"]): out.append("acts")
     if not some("venues", P["venues"]): out.append("venues")
+    for f in ("said", "words_out"):
+        if not some(f, None, P[f]) or any(not str(w).strip() or len(str(w)) > P["letters"] for w in who.get(f, [])): out.append(f)
+    if not some("fans", None, P["fans"]) or any(not handle(str(w)) for w in who.get("fans", [])): out.append("fans")
+    v = who.get("events")
+    if v is not None and not (isinstance(v, list) and 0 < len(v) <= P["events"] and len({x.get("id") for x in v}) == len(v) and all(x.get("id") and str(x.get("name", "")).strip() and type(x.get("start")) is int and type(x.get("end")) is int and x["start"] <= x["end"] for x in v)): out.append("events")
     if not some("hashtags", None, P["hashtags"]) or any(not 0 < len(str(w)) <= 80 or any(c != "_" and unicodedata.category(c)[0] not in "LNM" for c in str(w)) for w in who.get("hashtags", [])): out.append("hashtags")
     return out
+
+
+def handle(text):
+    """An account name on a platform, tidied to @name, or "" when it is none."""
+    m = re.fullmatch(r"(?:https://(?:www\.)?(?:x|twitter)\.com/)?@?([A-Za-z0-9_]{1,15})/?", str(text).strip()); return "@" + m[1] if m else ""
+
+
+def beside(platform, avoid):
+    """What an ad stands next to at one platform: (what goes there of words, accounts and level, the names of what it cannot keep to)."""
+    e = R["beside"]["platforms"].get(platform, {"keeps": []}); own, no = {}, []
+    for k, v in (("words", avoid.get("words") or []), ("accounts", avoid.get("accounts") or []), ("level", "strict" if avoid.get("level") == "strict" else "")):
+        if v: own.update({k: v}) if k in e["keeps"] else no.append(k)
+    return own, no
 
 
 def channel(text):
@@ -237,10 +267,11 @@ def problems():
             if c not in CHOICES: out.append([p, c, "choice"]); continue
             if e.get("how") not in R["ways"]: out.append([p, c, "way"])
             if e.get("source") not in R["sources"] or len(e.get("day", "")) != 10: out.append([p, c, "source"])
-            if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure", "in_only", "bands", "top", "kinds"}: out.append([p, c, "field"])
+            if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure", "in_only", "bands", "top", "kinds", "good", "opens", "closes"}: out.append([p, c, "field"])
             if p == "lynkomni" and CHOICES[c].get("person") and e["how"] != "no": out.append([p, c, "person"])
         out += [[p, c, "base"] for c in R["base"] if x.get(c, {}).get("how") != "exact"]
     out += [[p, "fair", "source"] for p, es in [*FAIR["platforms"].items(), *((p, [e]) for p, e in FAIR["politics"].items())] for e in es if e.get("source") not in R["sources"] or p not in R["platforms"]]
+    out += [[p, "beside", "source"] for p, e in R["beside"]["platforms"].items() if e.get("source") not in R["sources"] or p not in R["platforms"] or set(e["keeps"]) - {"level", "words", "accounts"}]
     out += [["", c, "fair"] for c in FAIR["shut"] if c not in CHOICES] + [["", w, "words"] for k in FAIR["kinds"] for w in FAIR["words"][k] if w != w.lower() or len(w) < 2]
     out += [[p, "learning", "source"] for p, e in LEARN["platforms"].items() if e.get("source") not in R["sources"] or p not in R["platforms"]]
     out += [[p, "report", "source"] for p, e in REPORT["platforms"].items() if {e.get("source"), e.get("parts"), *([e["judge"].get("source")] if "judge" in e else [])} - set(R["sources"]) or p not in R["platforms"] or e["start"][0] not in range(e["click"][0], e["click"][-1] + 1)]

@@ -26,7 +26,7 @@ class Tasks(World):
     def test_t1_200_areas_60_unticked_30_days(self):
         # by hand: 23 places of LynkOmni and 51 outside today; 126 more make 200. 10 + 50 are unticked. $900 in 30 days, $300 paid ahead: nothing may
         # be asked for, spent or shown in the 60, and the platforms may spend 90,000 cents at most together
-        self.b.refresh(platforms=self.registers(80, 45)); self.assertEqual(len(self.b.list), 200); self.pay(30_000); self.p.ad_sales.team("lea", "staff"); r = random.Random(1)
+        self.b.refresh(platforms=self.registers(80, 43)); self.assertEqual(len(self.b.list), 200); self.pay(30_000); self.p.ad_sales.team("lea", "staff"); r = random.Random(1)
         rows = self.b.areas("una", PHOTO); usable = {s: [x["id"] for x in rows if x["on"] and x["side"] == s] for s in ("in", "out")}; off = r.sample(usable["in"], 10) + r.sample(usable["out"], 50)
         i, bad = self.send("all", 90_000, 30, off); self.assertEqual(bad, []); self.looked(); used = {}; self.p.register("shop", "RW")
         for d in range(30):

@@ -3,6 +3,7 @@ catalog/ad-extras.v1.json. The page's twin is ts/src/adextras.ts (contract/vecto
 import json, os, re, unicodedata
 
 from core import ad_facts as AF
+from core.ad_choices import handle
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "ad-extras.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
 E = {x["id"]: x for x in R["extras"]}
@@ -58,7 +59,7 @@ def wrong(i, v, c, have=()):
         w = [line(a) for a in v]
         if len(v) < x["least"]: out.append("few")
         if len(v) > x["most"] or len(set(w)) < len(w): out.append("many")
-        if any(not 1 <= len(a[0]) <= x["letters"] for a in w): out.append("lines")
+        if any(not 1 <= len(a[0].lstrip("@") if x.get("handle") else a[0]) <= x["letters"] or (x.get("handle") and not handle(a[0])) for a in w): out.append("lines")
     elif x["kind"] == "facts":
         if len(v) < x["least"]: out.append("few")
         if len(v) > x["most"] or len({a.strip().casefold() for a in v}) < len(v): out.append("many")
@@ -71,7 +72,8 @@ def wrong(i, v, c, have=()):
         if len(v) > x["most"] or len(set(v)) < len(v): out.append("many")
         if set(v) - set(mine): out.append("place")
     elif x["kind"] == "post":
-        if not v.get("own"):
+        if not v.get("own") and x.get("own_only"): out.append("code")
+        elif not v.get("own"):
             if not re.fullmatch(r"#?[A-Za-z0-9+/_-]{16,200}={0,2}", v.get("code", "").strip()): out.append("code")
             if type(v.get("last")) is not int or v["last"] < c["last"]: out.append("ends")
     elif not _runs(c, v): out.append("offer")
