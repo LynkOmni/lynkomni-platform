@@ -368,4 +368,4 @@ class Platform(_Base):
     def mesh_cloud(s, deliver=None, **kw):
         """LynkMesh's cloud side: passes, keys and what other devices carry here (section 14)."""
         from services.mesh import MeshCloud
-        return MeshCloud(s, deliver, **kw)
+        return MeshCloud(s, deliver or s.chat_world.from_mesh, **kw)          # a chat answer another device carried goes to LynkChat (#505)

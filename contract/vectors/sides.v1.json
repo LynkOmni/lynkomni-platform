@@ -1559,6 +1559,10 @@
    "side": "internal"
   },
   {
+   "address": "/health/for-you",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1636,10 +1640,6 @@
   },
   {
    "address": "app.lynkomni.com/business",
-   "side": "internal"
-  },
-  {
-   "address": "/health/for-you",
    "side": "internal"
   }
  ],
