@@ -1,5 +1,5 @@
 """The office services in a customer conversation (CHAT UPDATE 74.5; section 4 step D4c), on the rules of core/chat.py and the
-links of catalog/connections.v1.json (inv-chat, acc-chat, crm-chat, stat-chat; motion-chat and sentry-chat joined in build section 7B).
+links of catalog/connections.v1.json (inv-chat, acc-chat, crm-chat, stat-chat; motion-chat and sentry-chat joined in build section 7B, exchange-chat in section 10).
 
 Into the chat: LynkInv's invoice, quote and credit-note cards, LynkAcc's statement and reminder cards, and LynkStat's report card
 with the chat figures. From the chat: make a quote or an invoice, note a payment promise, add a new customer, a note or a
@@ -15,7 +15,7 @@ from core import chat as CH, track_links as TL
 from core.vote_voter import RULES as VOTER
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry", "lynkbooking") or k == "product"}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B, LynkBooking's in 8
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry", "lynkbooking", "lynkexchange") or k == "product"}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B, LynkBooking's in 8
 ALERT_KINDS = ("theft", "tamper", "custody")   # an alert card is only ever about a thing: a crash or a call for help is about a person
 SHIPMENT_ASKS = {"reschedule": "new_time", "leave_with": "place"}   # a card's action -> the request the tracker takes (catalog/track-links.v1.json)
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
@@ -105,7 +105,17 @@ class OfficeChat:
             if not x or x["merchant"] != m or not x["live"]:
                 raise ValueError("no listed product with that id")
             return {"name": x["name"], "price_minor": x["price"], "currency": x["currency"], "can_order": x["on_hand_milli"] is None or x["on_hand_milli"] > 0}
+        if kind == "exchange":                                          # a payment from abroad: how it stands and the two amounts; never a rate to deal on, a bank detail or LynkOmni's part
+            o = s._from_abroad(m, rec)
+            return {"state": o["state"], "sends_minor": o["amount"], "sends_currency": o["from"], "arrives_minor": o["to_amount_quoted"], "arrives_currency": o["to"], "invoice_number": s.p.invoicing.inv[o["for_id"]]["number"]}
         raise ValueError("not an office card")
+
+    def _from_abroad(s, m, rec):
+        """An order with which a customer abroad pays one of this business's invoices. Any other exchange is nobody's business in a chat."""
+        o = s.p.exchange_office.orders.get(rec)
+        if not o or o["merchant"] != m or o["practice"] or o["kind"] != "invoice_in" or o["for_id"] not in s.p.invoicing.inv:
+            raise ValueError("no payment from abroad with that id")
+        return o
 
     def _incident(s, m, rec):
         """LynkSentry's incident as its own events tell it; only one about a thing can be a card."""
@@ -149,6 +159,11 @@ class OfficeChat:
                 raise PermissionError("a booking card is only for the customer who booked")
             if body["state"] != "confirmed":
                 actions = []                                          # a booking that is over or cancelled is only shown
+        if kind == "exchange":
+            if not c["customer"] or s.p.invoicing.inv[s._from_abroad(m, record)["for_id"]].get("customer") != c["customer"]:
+                raise PermissionError("this card is only for the customer who pays")
+            if body["state"] != "placed":
+                actions = []                                          # once the partner has the money there is nothing left to press
         if kind == "shipment":
             actions = [a for a in actions if online and a in s._asks(m, record)]   # the parcel may have moved on, so never offline
         c["cards"] = c["cards"] + [{"kind": kind, "record": record}]
@@ -177,6 +192,10 @@ class OfficeChat:
             if s._body(m, kind, record)["state"] != "confirmed":
                 raise PermissionError("this booking is over or cancelled")
             return {"opens": "lynkbooking", "booking": record, "step": action}
+        if kind == "exchange":                                          # the partner's own secure step, opened from the chat and never done in it
+            if s._from_abroad(m, record)["state"] != "placed":
+                raise PermissionError("this payment is already with the partner, or over")
+            return {"opens": "lynkexchange", "order": record, "step": "pay"}
         if action == "accept" and kind == "project_update":
             return {"opens": "lynkproject", "project": record}
         if action == "accept":

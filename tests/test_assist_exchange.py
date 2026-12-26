@@ -35,3 +35,29 @@ class Helper(X.Cloud):
 
 
 for _n in [n for n in dir(X.Cloud) if n.startswith("test_") and n not in vars(Helper)]: setattr(Helper, _n, None)          # they run in tests/test_exchange_cloud.py
+
+
+class Card(X.Cloud):
+    """The exchange card in a conversation (services/office_chat.py): only for the customer who pays, and the step is the partner's."""
+    def setUp(self):
+        super().setUp(); p = self.p; p.billing.set_plan(X.M, "lynkinv", "pro"); p.billing.set_plan(X.M, "lynkcrm", "pro")
+        self.ana, self.ben = (p.crm.create(X.M, "u1", "customer", name=n) for n in ("Ana", "Ben")); self.inv = p.invoicing.issue(X.M, self.ana, [{"text": "Design", "qty_milli": 1000, "unit_minor": 92000}])["id"]
+        with mock.patch("providers.availability", return_value=ON): q = self.o.invoice_from_abroad(X.M, self.inv, "EUR")
+        self.oid = self.o.place(X.M, q["quote_id"], "ana")["order_id"]; self.chat = p.office_chat; self.conv = self.chat.open(X.M, self.ana)
+
+    def test_the_card_says_how_it_stands_and_the_step_opens_outside_the_chat(self):
+        c = self.chat.card(X.M, self.conv, "exchange", self.oid); self.assertEqual((c["service"], c["actions"], c["body"]["state"]), ("lynkexchange", ["open_secure_step"], "placed"))
+        self.assertEqual(set(c["body"]), {"state", "sends_minor", "sends_currency", "arrives_minor", "arrives_currency", "invoice_number"}); self.assertEqual(c["body"]["sends_currency"], "EUR")
+        self.assertEqual(self.chat.act(X.M, self.conv, "exchange", self.oid, "open_secure_step"), {"opens": "lynkexchange", "order": self.oid, "step": "pay"})
+        self.assertEqual(self.chat.card(X.M, self.conv, "exchange", self.oid, online=False)["actions"], [])
+        self.o.partner_paid(self.oid, "p1"); self.assertEqual(self.chat.card(X.M, self.conv, "exchange", self.oid)["actions"], [])
+        with self.assertRaises(PermissionError): self.chat.act(X.M, self.conv, "exchange", self.oid, "open_secure_step")
+
+    def test_nobody_else_sees_it_and_no_other_exchange_is_a_card(self):
+        for conv in (self.chat.open(X.M, self.ben), self.chat.open(X.M)):
+            with self.assertRaises(PermissionError): self.chat.card(X.M, conv, "exchange", self.oid)
+        with self.assertRaises(ValueError): self.chat.card(X.M, self.conv, "exchange", self.order())
+        with self.assertRaises(ValueError): self.chat.card(X.M, self.conv, "exchange", "nothing")
+
+
+for _n in [n for n in dir(X.Cloud) if n.startswith("test_") and n not in vars(Card)]: setattr(Card, _n, None)
