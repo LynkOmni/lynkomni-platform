@@ -12598,6 +12598,97 @@
    "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
+   "id": "VOT-29",
+   "title": "A union vote with five things wrong",
+   "does": "A union asks 14 days of notice and half of its members. The vote opens in 10 days with no least turnout, the choice Ama is also a trustee, and the sheets are made and given by one person: 2 errors stop it, 3 warnings (notice 14, quorum 5,000, not tested) are told. Put right one by one: half of 6 is 3 voters; 5, 4, 3, 2, 1, 0 left; then it opens on its day.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-30",
+   "title": "The test before the vote",
+   "does": "3 choices: 4 test ballots, 2 + 1 + 1. A name corrected afterwards makes the test old. A machine that adds one too many shows 3, 2, 2 and is not right. Nothing of a test is on the vote's own list or in the log.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-31",
+   "title": "A storm on the last day",
+   "does": "The vote closes at hour 48. At hour 47 Olga asks for 24 hours more. Her own yes does not count, a wrong hour is refused, Paul's yes does: it closes at hour 72. M1 votes at hour 60. At hour 72 M2 is too late. Counted: 1.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-32",
+   "title": "Live turnout points at nobody",
+   "does": "North 12, South 8, Office 3: 23 voters. 6, 4 and 2 vote: 12 of 23 = 52.17%. Office is under 5; hidden alone it could be worked out, so South hides with it. Shown: North 6 of 12. Reminders go to 23 - 12 = 11.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-33",
+   "title": "Who may say the result is official",
+   "does": "Olga set the vote up: her own yes is refused, a cashier's too; Paul's makes it official. 2 of 3 for Ama. Certified once.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-34",
+   "title": "A roll from an old file",
+   "does": "9 members: M8 and M9 have no way to be reached, M2 and M3 share an email, and two shareholders are the only ones with 7 and 12 shares. Told: 2, 1 and 2; nothing stops the vote. The log names nobody.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-35",
+   "title": "More than half of all members",
+   "does": "A by-law change needs more than half of all 6 members, not of those who came. 3 yes, 0 no: 3 is half, not more, so it fails. 4 yes, 1 no: passes. An outsider's own check of the record says the same.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
    "id": "ACA-01",
    "title": "Safety training for 3,000 workers on 40 sites",
    "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",
