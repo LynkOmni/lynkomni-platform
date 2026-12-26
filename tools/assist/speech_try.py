@@ -75,6 +75,25 @@ def recordings(lang, clips):
     return [], 0
 
 
+def why(model, code, said, sound):
+    """For a model with its own word list that hears nothing: what it writes for one recording, mark by mark, in a few ways of asking."""
+    import numpy
+    from faster_whisper import WhisperModel
+    from faster_whisper.audio import pad_or_trim
+    m = WhisperModel(model, device="cpu", compute_type="int8", local_files_only=True)
+    words = m.hf_tokenizer
+    marks = ["<|startoftranscript|>", f"<|{code}|>", "<|en|>", "<|transcribe|>", "<|notimestamps|>", "<|nospeech|>", "<|nocaptions|>", "<|endoftext|>", "<|0.00|>"]
+    print("   said:", said[:120], "\n   marks:", {x: words.token_to_id(x) for x in marks}, "words", words.get_vocab_size(), flush=True)
+    seen = m.encode(pad_or_trim(m.feature_extractor(numpy.asarray(sound, dtype=numpy.float32) / 32768)))
+    for ask in ([marks[0], marks[1], marks[3], marks[4]], [marks[0], marks[2], marks[3], marks[4]], [marks[0], marks[1], marks[3]], [marks[0], marks[4]], [marks[0]]):
+        ids = [words.token_to_id(x) for x in ask]
+        if None in ids:
+            print("   ", ask, "a mark is missing", flush=True)
+            continue
+        r = m.model.generate(seen, [ids], beam_size=5, max_length=120, suppress_blank=False, suppress_tokens=[], return_no_speech_prob=True)[0]
+        print("   ", ask, "no speech", round(r.no_speech_prob, 3), r.sequences_ids[0][:12], repr(words.decode(r.sequences_ids[0])[:160]), flush=True)
+
+
 def main(model, clips, langs):
     for lang in langs.split(","):
         got, skipped = recordings(lang, clips)
@@ -85,6 +104,8 @@ def main(model, clips, langs):
         nothing = sum(not b for _, b in pairs)
         if nothing:
             print("   nothing heard in", nothing, flush=True)
+        if got and nothing == len(pairs) and os.path.isdir(model):
+            why(model, S.reader(lang)[1], *got[0])
         for a, b in pairs[:2]:
             print("   said :", a[:200], "\n   heard:", b[:200], flush=True)
 
