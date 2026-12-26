@@ -25,6 +25,7 @@
    {"kind": "open_ballot", "host": "vote.lynkomni.com", "path": "/ballot", "private": true, "offline": false},
    {"kind": "open_ballot", "host": "vote.lynkomni.com", "path": "/check", "private": true, "offline": false},
    {"kind": "open", "host": "pay.lynkomni.com", "path": "/r/{LORCP}", "offline": false},
+   {"kind": "pay", "host": "pay.lynkomni.com", "path": "/i/{LOINV}", "offline": false},
    {"kind": "open", "host": "pay.lynkomni.com", "path": "/standing/{LOSUB}", "offline": false},
    {"kind": "open", "host": "shop.lynkomni.com", "path": "/track/{LOORD}", "offline": false},
    {"kind": "open", "host": "shop.lynkomni.com", "path": "/track/{LODLV}", "offline": false},
