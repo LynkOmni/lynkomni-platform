@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Xhuy2oGoNFdJs5RvQss2BMYEcrE5klHImUtUfI/VfSk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HbPCdRJP1D66nXwlWkskMgQiIW3YJnl6gkXIGlMnQC8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Terminal</title>
 <meta name="description" content="Interactive emulator of the LynkPOS handheld terminal: real sale rules, sandbox providers, sample products.">
@@ -540,7 +540,7 @@ html { font-size: 100%; }
 .tp-head button, .tp-head button.ghost, .tp-head button.link { flex: none; inline-size: auto; min-block-size: 44px; padding: 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-list { list-style: none; margin: 0; padding: 0; }
 .tp-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
-.tp-list li > button { flex: 0 1 auto; min-inline-size: 72px; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-list li > button { flex: none; max-inline-size: 45%; overflow-wrap: normal; min-inline-size: 72px; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-list small { color: var(--text-secondary); }
 .tp-label { margin: 8px 0 0; font: 600 14px var(--font-body); }
 .tp-field { display: flex; flex-direction: column; gap: 4px; font: 600 14px var(--font-body); }
@@ -8557,7 +8557,7 @@ class LiveTill {
     hold(id) { const s = this.at(id); if (!s || !s.lines.length)
         return tlNo("tl_why_state"); s.state = "held"; s.held_at = this.now(); return TL_OK; }
     held() { return this.sales.filter((s) => s.state === "held" && this.now() - s.held_at < TL_LIM.hold_hours * 3600); }
-    fetch(id, by) { const s = this.sale(id); if (!s || s.state !== "held")
+    pickUp(id, by) { const s = this.sale(id); if (!s || s.state !== "held")
         return tlNo("tl_why_state"); if (!this.person(by))
         return tlNo("tl_why_person"); if (this.now() - s.held_at >= TL_LIM.hold_hours * 3600)
         return tlNo("tl_why_late"); s.state = "open"; s.by = by; s.till = this.till; for (const l of s.lines) {
@@ -8566,7 +8566,7 @@ class LiveTill {
             l.unit = p;
     } return TL_OK; }
     bring(from, id, by) { const s = from.sale(id); if (!s || s.state !== "held" || from === this)
-        return tlNo("tl_why_state"); from.sales = from.sales.filter((x) => x !== s); this.sales.push(s); const r = this.fetch(id, by); if (!r.ok) {
+        return tlNo("tl_why_state"); from.sales = from.sales.filter((x) => x !== s); this.sales.push(s); const r = this.pickUp(id, by); if (!r.ok) {
         this.sales = this.sales.filter((x) => x !== s);
         from.sales.push(s);
     } return r; }
@@ -8996,8 +8996,8 @@ class TillCart extends Cart {
     shut(counted, why = "-") { this.till.count(counted, this.who(), why); }
     hold() { const s = this.sale(), r = this.till.hold(s?.id ?? ""); this.why = r.why ?? ""; if (r.ok)
         this.id = ""; return r.ok; }
-    fetch(id) { if (this.sale()?.lines.length && !this.hold())
-        return false; const r = this.till.fetch(id, this.who()); this.why = r.why ?? ""; if (r.ok)
+    pickUp(id) { if (this.sale()?.lines.length && !this.hold())
+        return false; const r = this.till.pickUp(id, this.who()); this.why = r.why ?? ""; if (r.ok)
         this.id = id; return r.ok; }
     due() { const s = this.sale(); return s?.lines.length ? this.till.due(s.id) : 0; }
     took(p, given) {
@@ -9420,7 +9420,7 @@ class TillPart {
             this.pin = "";
         }
         else if (k === "fetch") {
-            if (C.fetch(v))
+            if (C.pickUp(v))
                 this.view = "";
             else
                 this.note = { ok: false, text: this.refused() };

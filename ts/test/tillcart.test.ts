@@ -58,6 +58,9 @@ test("the cash drawer: to the safe by the cashier alone, out only with a second 
   const { C, P, T } = kit2(); C.float(5000); P.act("tp:open:drawer"); P.input("sum", "5001"); P.act("tp:moveit"); assert.ok(P.html().includes(W["tp_why_drawer"]!)); P.input("sum", "3000"); P.act("tp:moveit"); assert.deepEqual(log.at(-1), ["moved", "safe", 3000, "tp_d_safe"]); P.act("tp:move:out"); P.input("sum", "500"); P.act("tp:moveit"); assert.ok(P.html().includes(W["tp_why_reason"]!)); P.act("tp:why:buy"); P.act("tp:moveit"); assert.equal(P.view, "yes"); P.act("staff:pick:m1"); pin(P, "2580"); assert.deepEqual(log.at(-1), ["moved", "out", 500, "tp_r_buy"]);
   assert.deepEqual(T.count(1500, "c1"), { ok: true, id: T.shifts[0]!.id, expected: 1500, diff: 0 }); /* 5000 - 3000 - 500 */
 });
+test("closing the drawer: a small difference closes at once, a larger one waits for its reason", () => {
+  const { P } = kit2(), out: string[] = []; assert.equal(P.counted(-500, (w) => { out.push(w); }), true); assert.deepEqual(out, ["-"]); assert.equal(P.counted(-501, (w) => { out.push(w); }), false); assert.equal(P.view, "diff"); P.act("tp:closeit"); assert.equal(out.length, 1); assert.ok(P.html().includes(W["tp_why_reason"]!)); P.act("tp:why:miscount"); P.act("tp:closeit"); assert.deepEqual(out, ["-", W["tp_r_miscount"]]); assert.equal(P.view, "");
+});
 const log: unknown[][] = [];
 /** The same kit with everything a full till offers. */
 function kit2(): ReturnType<typeof kit> {

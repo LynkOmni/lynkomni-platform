@@ -82,9 +82,9 @@
      "id": "returns",
      "leader": "Full and part refunds and exchanges",
      "lynkomni": "What each piece really cost, back the way it was paid; store credit without a receipt",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-07, POS-08); its screens are still to build"
+     "where": "ts/src/tilllive.ts (POS-07, POS-08); ts/src/tillpart.ts on the counter tablet, the terminal and the phone: with a receipt, without one for store credit, and store credit as a way to pay"
     },
     {
      "id": "hold_and_layby",
@@ -92,15 +92,15 @@
      "lynkomni": "A held basket moves once; lay-by is handed over only when all is confirmed",
      "built": false,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-09, POS-10); its screens are still to build"
+     "where": "Held baskets and paying in parts are on the counter tablet, the terminal and the phone (ts/src/tillpart.ts; POS-09, POS-10); left: a basket held at another till on the screens"
     },
     {
      "id": "cash_control",
      "leader": "Drawer sessions and cash management",
      "lynkomni": "A blind count, safe drops, a second person for cash out, a reason for a large difference",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-11); its screens are still to build"
+     "where": "ts/src/tilllive.ts (POS-11); ts/src/tillpart.ts on the counter tablet, the terminal and the phone: to the safe, out, in, a blind count, and a reason for a large difference"
     },
     {
      "id": "age_and_recall",

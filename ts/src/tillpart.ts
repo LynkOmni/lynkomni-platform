@@ -72,7 +72,7 @@ export class TillPart {
   // ---- without a receipt, store credit, paying in parts, and the cash drawer ----------------------------------------------------------
   /** An amount typed on this step: the device's own number keys, or a field. */
   private sumHtml(word: string, eg: number): string {
-    const d = this.h.decimals(), w = tpEsc(this.t(word)); if (this.h.keys) return this.shown(w, this.h.money(Number(this.sum || "0")));
+    const d = this.h.decimals(), w = tpEsc(this.t(word)); if (this.h.keys) return this.shown(w, this.h.money(this.sum ? Number(this.sum) : this.view === "pays" ? eg : 0));
     return `<label class="tp-field"><span>${w}</span><input id="tpSum" data-tp="sum" inputmode="decimal" autocomplete="off" value="${tpEsc(this.sum)}" aria-label="${w}" placeholder="${tpEsc(d ? (eg / 10 ** d).toFixed(d) : String(eg))}"></label>`;
   }
   private shown(word: string, x: string): string { return `<div class="tp-pay"><div class="tp-field"><span>${word}</span><output aria-live="polite">${tpEsc(x)}</output></div></div>`; }
