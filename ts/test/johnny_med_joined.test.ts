@@ -9,7 +9,7 @@ import type { MedRole, MedStaff } from "../src/medcare.js";
 import { LiveJourneys, LiveListening, LiveVoicePlan, medAsk } from "../src/medjourney.js";
 import type { MedAsked, MedDoor, MedJourneyName, MedPack } from "../src/medjourney.js";
 
-const T0 = 29_000_000, ROLES = Object.keys(HEALTH_REG.roles) as MedRole[], TEAM: MedStaff[] = ROLES.map((r) => ({ id: r, role: r }));
+const T0 = 29_000_000, ROLES = (Object.keys(HEALTH_REG.roles) as MedRole[]).filter((r) => r !== "kiosk") /* a machine, not a person: it asks nothing */, TEAM: MedStaff[] = ROLES.map((r) => ({ id: r, role: r }));
 const ok = <X extends { ok: boolean }>(x: X): Extract<X, { ok: true }> => { assert.ok(x.ok, JSON.stringify(x)); return x as Extract<X, { ok: true }>; };
 const why = (x: { ok: boolean; why?: string }): string | undefined => { assert.equal(x.ok, false); return x.why; };
 const role = (p: string) => (ROLES as string[]).includes(p) ? (p as MedRole) : null;
@@ -100,4 +100,10 @@ test("MED-31, engine part: a plan by keys only: three medicines understood befor
   let taken = 0; for (let day = 1; day <= 7; day++) for (const [a, b] of [[0, 600], [600, 1_000], [1_000, 1_440]] as const) for (const k of v.due(day, a, b)) { const yes = k !== "B/3/480"; assert.ok(v.said(k, yes)); if (yes) { taken++; assert.equal(v.said(k, true), false, "said twice counts once"); } }
   assert.equal(taken, 41); assert.deepEqual(v.missed(), ["B/3/480"]);     // 6 doses a day x 7 = 42, one missed
   assert.deepEqual(v.due(4, 0, 600).length, 0); assert.equal(v.said("B/4/999", true), false); const w = new LiveVoicePlan(plan); w.press(9); w.press(9); assert.equal(w.state, "call_a_person"); assert.equal(w.press(2), false); assert.deepEqual(w.due(1, 0, 1_440), []);
+});
+
+test("the emergency code: plain words for anybody, the last line for a clinic's reader; and a prescription says how to take it", () => {
+  const m = new LiveMed("x", TEAM, () => T0), p = ok(m.register("reception", { ref: "v" })).p; m.setField("reception", p, "blood_group", "O+"); ok(m.allergy("nurse", p, "sample-pollen"));
+  const line = m.card(p), long = ok(LiveMed.readCard(`Emergency card\nBlood group: O+\n${line}\n`)), short = ok(LiveMed.readCard(line)); assert.deepEqual(long, short); assert.deepEqual([long.blood_group, long.allergies], ["O+", ["sample-pollen"]]); assert.equal(why(LiveMed.readCard("Blood group: O+")), "not_a_card");
+  const r = m.prescribe("doctor", p, "sample-x", 6, "no list here", " 1 a day "); assert.ok(r.ok); assert.equal(m.rx(p)[0]!.how, "1 a day"); assert.ok(m.prescribe("doctor", p, "sample-y", 1, "no list here").ok); assert.equal(m.rx(p)[1]!.how, null);
 });

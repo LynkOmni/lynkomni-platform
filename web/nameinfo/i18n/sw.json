@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
+ "source_sha256": "c76539a9b21d7a9372670c525508a3e0f5fe648262804eda0a890be7b983c6d5",
  "texts": {
   "nma_academy": "Unda na soma kozi, zenye masomo na vyeti.",
   "nma_acc": "Weka hesabu, matumizi na ripoti zako katika mpangilio.",
@@ -65,7 +65,7 @@
   "nma_status": "Ona kama kila huduma inafanya kazi kawaida.",
   "nma_stock": "Jua ulicho nacho, kinachouzika na cha kuagiza tena.",
   "nma_suite": "Huduma zote kuu katika mpango mmoja kwa bei moja.",
-  "nma_support": "Pata msaada kutoka kwa timu ya usaidizi ya LynkOmni.",
+  "nma_support": "Pata msaada kutoka LynkOmni, au endesha dawati la msaada kwa wateja wako mwenyewe.",
   "nma_survey": "Uliza maswali na kusanya majibu ya kweli, mtandaoni au nje ya mtandao.",
   "nma_trace": "Fuatilia kila oda, usafirishaji na ombi hatua kwa hatua.",
   "nma_vcard": "Kadi za matumizi, zinazotolewa na mshirika mwenye leseni.",

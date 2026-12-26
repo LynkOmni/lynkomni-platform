@@ -60,6 +60,21 @@ def place_says(state, error=0, acc_m=None, precise=True, background=False, scope
     return "only_while_open" if background and scope == "while_using" else "here"
 
 
+def work_says(device_on, consent, on_shift, scope="always", app_open=True):
+    """Whether a position may be kept while someone works, or the first thing that is missing (catalog at_work).
+    device_on: the owner or a manager switched location on for this phone; scope: what the phone itself allows (always, while_using
+    or none); app_open: the app is on the screen now."""
+    if not device_on:
+        return "device_off"
+    if not consent:
+        return "no_consent"
+    if not on_shift:
+        return "off_shift"
+    if scope == "while_using":
+        return "only_while_open" if app_open else "phone_refused"
+    return "yes" if scope == "always" else "phone_refused"
+
+
 def other_way(kind):
     return KINDS[kind]["instead"]
 

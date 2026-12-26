@@ -62,7 +62,7 @@
   "nm_pc": "电脑",
   "nm_pos": "收银",
   "nm_pref_brand": "Lynk名称加通俗说明",
-  "nm_pref_device": "此设备遵循店主的选择。",
+  "nm_pref_device": "此设备遵循所有者的选择。",
   "nm_pref_note": "通俗说明优先会在每个Lynk名称前显示通俗说明。适合还在熟悉名称的人。",
   "nm_pref_plain": "通俗说明优先",
   "nm_pref_title": "产品名称",

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ACCESS_KINDS, AccessGate, deviceAccessHtml, permissionsPageHtml, pmDecide, pmRights, pmOwnProblems, pmOwnRights, pmRoleChange, teamRolesHtml } from "../src/permissions.js";
+import { ACCESS_KINDS, AccessGate, deviceAccessHtml, permissionsPageHtml, pmDecide, pmRights, pmOwnProblems, pmOwnRights, pmRoleChange, pmWorkSays, teamRolesHtml } from "../src/permissions.js";
 import type { Access, AccessState, DeviceKind, Where } from "../src/permissions.js";
 
 const root = `${process.cwd()}/..`;
@@ -52,4 +52,15 @@ test("a shared device the manager has not switched on asks nothing and sends the
   assert.equal(await g.need("camera"), "manager");
   const on = new AccessGate({ root: () => null, t: () => t, device: "shared", state: async () => "ask", deviceOn: () => ({ camera: true }) });
   assert.equal(await on.need("camera"), "use");
+});
+
+test("a position at work: every case agrees with the Python reference, and nothing is kept unless all four things are true", () => {
+  const V = vec as unknown as { work: string[] };
+  assert.equal(V.work.length, 48); let kept = 0;
+  for (const l of V.work) {
+    const [d, c, o, scope, open, out] = l.split("|") as [string, string, string, "always" | "while_using" | "none", string, string];
+    assert.equal(pmWorkSays(d === "1", c === "1", o === "1", scope, open === "1"), out, l);
+    if (["yes", "only_while_open"].includes(out)) { kept++; assert.ok(d === "1" && c === "1" && o === "1" && scope !== "none", l); }
+  }
+  assert.equal(kept, 3);
 });

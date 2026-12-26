@@ -470,6 +470,10 @@
    "chat-line-rule": [
     "#B9A6FF",
     "added"
+   ],
+   "chat-ring": [
+    "#7C4DFF",
+    "added"
    ]
   },
   "dark": {
@@ -704,6 +708,10 @@
    "chat-line-rule": [
     "#6A5CA8",
     "added"
+   ],
+   "chat-ring": [
+    "#C4B5FD",
+    "added"
    ]
   },
   "contrast-light": {
@@ -776,6 +784,10 @@
     "added"
    ],
    "chat-line-rule": [
+    "#4C1D95",
+    "added"
+   ],
+   "chat-ring": [
     "#4C1D95",
     "added"
    ]
@@ -854,6 +866,10 @@
     "added"
    ],
    "chat-line-rule": [
+    "#C4B5FD",
+    "added"
+   ],
+   "chat-ring": [
     "#C4B5FD",
     "added"
    ]

@@ -25,6 +25,7 @@ FAMILIES = {
  "lynkstat":     ("LynkOmni Analytics", "LynkStat", MT, (0, 12, 29, 79), "merchant", True),      # took over LynkDash (2026-11-08)
  "lynkgrow":     ("LynkOmni Growth Engine", "LynkGrow", MT, (0, 4, 12, 32), "merchant", True),
  "lynkchat":     ("LynkOmni Chat", "LynkChat", MT, (0, 4, 11, 27), "merchant", True),
+ "lynksupport":  ("LynkOmni Support", "LynkSupport", MT, (0, 15, 49, 149), "merchant", False),    # SUPPORT (owner locked 2026-12-25): a business's own help desk, per organisation with its helpers, outside LynkSuite; LynkOmni's own help stays free for everyone
  "lynkassist":   ("LynkOmni Assistant", "LynkAssist", MT, (0, 6, 15, 35), "merchant", False),
  "lynkvcard":    ("LynkOmni Virtual Card", "LynkVCard", MT, (0, 4, 12, 30), "merchant", False),   # add-on family, never inside LynkSuite
  "lynkdev":      ("LynkOmni Developer Infrastructure", "LynkDev", ("free", "starter", "business", "enterprise"), (0, 500, 2500, 15000), "developer", False),
@@ -86,8 +87,29 @@ BUNDLES = {"lynkops": OPS_MEMBERS, "lynksuite": SUITE_MEMBERS + ["lynkops"]}    
 # each LynkSchool tier includes the same LynkAcademy tier for that school's own enrolled learners and staff (blueprint 78.17).
 INCLUDES = {("lynkpos", "pro"): {"lynkrewards": "plus"}, ("lynkpos", "max"): {"lynkrewards": "pro"},
             ("lynkschool", "plus"): {"lynkacademy": "plus"}, ("lynkschool", "pro"): {"lynkacademy": "pro"},
-            ("lynkschool", "max"): {"lynkacademy": "max"}}
+            ("lynkschool", "max"): {"lynkacademy": "max"},
+            # SUPPORT (owner locked 2026-12-25): each LynkSupport plan includes the same LynkChat plan, never billed twice.
+            ("lynksupport", "plus"): {"lynkchat": "plus"}, ("lynksupport", "pro"): {"lynkchat": "pro"}, ("lynksupport", "max"): {"lynkchat": "max"}}
 
+
+# LynkChat's plan (CHAT, owner locked 2026-12-25; project doc claude/lynkomni-support-chat-plans.md 3 and 4). Prices do not change.
+# At a limit nothing is cut off: customers can always write and are always answered, the owner is told at 80 of 100 and nothing is
+# charged without a yes. None is no limit. The conversation and assistant numbers are working values until the real server cost is
+# known; a change needs the owner's yes. "extra_1000_cents" is the price of 1,000 more conversations (None: move up instead).
+CHAT_LIMITS = {
+    "free": dict(staff=1, conversations=500, extra_1000_cents=None, assistant_solved=20, history_months=6, links=1, file_mb=100, saved_replies=10, queues=1, paths=0,
+                 shared_open=3, offer_people=100, side_threads=False, suppliers=False, calls=("voice_note",), ask_requests=5, basket=False, paid_advice=False, brands=1, api=False,
+                 look=dict(colours=1, any_colour=False, ready=3, welcome=1, footers=3, own_footer="contact", powered_by="required", buttons=3, own_addresses=0, before=1)),
+    "plus": dict(staff=2, conversations=3000, extra_1000_cents=300, assistant_solved=100, history_months=24, links=5, file_mb=500, saved_replies=None, queues=3, paths=1,
+                 shared_open=20, offer_people=2000, side_threads=False, suppliers=False, calls=("voice_note", "call"), ask_requests=50, basket=True, paid_advice=True, brands=1, api=False,
+                 look=dict(colours=1, any_colour=True, ready=12, welcome=3, footers=10, own_footer="links", powered_by="removable", buttons=10, own_addresses=0, before=3)),
+    "pro": dict(staff=5, conversations=15000, extra_1000_cents=200, assistant_solved=300, history_months=60, links=50, file_mb=2048, saved_replies=None, queues=None, paths=20,
+                shared_open=200, offer_people=20000, side_threads=True, suppliers=False, calls=("voice_note", "call", "video"), ask_requests=500, basket=True, paid_advice=True, brands=5, api=False,
+                look=dict(colours=4, any_colour=True, ready=30, welcome=20, footers=25, own_footer="columns", powered_by="removable", buttons=None, own_addresses=1, before=10)),
+    "max": dict(staff=None, conversations=100000, extra_1000_cents=100, assistant_solved=1000, history_months=None, links=None, file_mb=5120, saved_replies=None, queues=None, paths=None,
+                shared_open=None, offer_people=200000, side_threads=True, suppliers=True, calls=("voice_note", "call", "video", "call_desk"), ask_requests=None, basket=True, paid_advice=True, brands=None, api=True,
+                look=dict(colours=None, any_colour=True, ready=None, welcome=None, footers=None, own_footer="free", powered_by="removable", buttons=None, own_addresses=None, before=None)),
+}
 
 def bundle_price(bundle, tier):
     """What a bundle's members cost at this tier when bought separately (LynkOps counted at its own price inside LynkSuite)."""
@@ -131,7 +153,30 @@ FEATURES = {
               dict(businesses=None, viewers=None, imported_records_per_month=1000000, outside_sources=None, history_months=None, predictions=True,
                    custom_ai_reports=True, consolidation=True, white_label=True, api=True, webhooks=True, custom_reports=True, scheduled_reports=True)],   # LynkStat (took over LynkDash); LynkOmni's own data is never counted
  "lynkgrow": [dict(daily_insight=True), dict(weekly_insights=True), dict(full_intelligence=True, marketplace_tools=True, financing_access=True), dict(business_protection=True, priority_financing=True)],
- "lynkchat": [dict(seats=1, customer_messaging=True), dict(seats=1, shared_inbox=True, saved_replies=True), dict(seats=5, team_inbox=True, automation=True), dict(seats=None, api=True, priority_messaging=True)],
+ # LynkChat's month and history are CHAT_LIMITS above, shown on the plan cards from here (owner locked 2026-12-25; prices unchanged).
+ "lynkchat": [dict(seats=1, customer_messaging=True, conversations_per_month=CHAT_LIMITS["free"]["conversations"], extra_1000_conversations_cents=None,
+                   assistant_solved_per_month=CHAT_LIMITS["free"]["assistant_solved"], chat_history_months=CHAT_LIMITS["free"]["history_months"]),
+              dict(seats=2, shared_inbox=True, saved_replies=True, conversations_per_month=CHAT_LIMITS["plus"]["conversations"], extra_1000_conversations_cents=CHAT_LIMITS["plus"]["extra_1000_cents"],
+                   assistant_solved_per_month=CHAT_LIMITS["plus"]["assistant_solved"], chat_history_months=CHAT_LIMITS["plus"]["history_months"]),
+              dict(seats=5, team_inbox=True, automation=True, conversations_per_month=CHAT_LIMITS["pro"]["conversations"], extra_1000_conversations_cents=CHAT_LIMITS["pro"]["extra_1000_cents"],
+                   assistant_solved_per_month=CHAT_LIMITS["pro"]["assistant_solved"], chat_history_months=CHAT_LIMITS["pro"]["history_months"]),
+              dict(seats=None, api=True, priority_messaging=True, conversations_per_month=CHAT_LIMITS["max"]["conversations"], extra_1000_conversations_cents=CHAT_LIMITS["max"]["extra_1000_cents"],
+                   assistant_solved_per_month=CHAT_LIMITS["max"]["assistant_solved"], chat_history_months=CHAT_LIMITS["max"]["history_months"])],
+ # LynkSupport (owner locked 2026-12-25, claude/lynkomni-support-chat-plans.md; LOCKED by tests/test_price_lock.py): per organisation.
+ # The same limits as catalog/support-plans.v1.json, which the screens read (tests/test_price_lock.py compares the two). Nobody is ever
+ # cut off at a limit. The same LynkChat plan is inside for support conversations, never billed twice.
+ "lynksupport": [dict(chat_included="free", helpers_included=2, extra_helper_cents=None, tickets_per_month=100, assistant_solved_per_month=25, ticket_history_months=6, help_pages=1,
+                      help_articles=20, teams=1, opening_calendars=1, ready_answers=20, automation_rules=3, brands=1, own_addresses=0, promised_times=True, own_logo=True, powered_by="required",
+                      linked_tickets=False, side_tasks=False, ask_an_expert=False, conversation_reviews=False, custom_reports=False, forecasting=False, change_history=False, api=False,
+                      company_login=False, custom_roles=False, approval=False, routing_advice=False, try_changes=False, stricter_rules=False),
+                 dict(chat_included="plus", helpers_included=5, extra_helper_cents=400, tickets_per_month=2000, assistant_solved_per_month=100, ticket_history_months=24,
+                      help_articles=200, teams=5, opening_calendars=3, ready_answers=200, automation_rules=20, powered_by="removable", linked_tickets=True, side_tasks=True),
+                 dict(chat_included="pro", helpers_included=20, extra_helper_cents=300, tickets_per_month=20000, assistant_solved_per_month=500, ticket_history_months=60, help_pages=5,
+                      help_articles=None, teams=25, opening_calendars=None, ready_answers=None, automation_rules=200, brands=5, own_addresses=1, ask_an_expert=True, conversation_reviews=True,
+                      custom_reports=True, forecasting=True, change_history=True, api="read"),
+                 dict(chat_included="max", helpers_included=75, extra_helper_cents=200, tickets_per_month=None, assistant_solved_per_month=2500, ticket_history_months=None, help_pages=None,
+                      teams=None, automation_rules=None, brands=None, own_addresses=None, api=True, company_login=True, custom_roles=True, approval=True, routing_advice=True,
+                      try_changes=True, stricter_rules=True)],
  "lynkmpay": [dict(providers=1, proof_packs_per_month=3, proof_fee_cents=500, split_max_legs=0, split_discount_pct=0),
               dict(providers=2, higher_limits=True, proof_packs_per_month=20, split_max_legs=2),
               dict(providers=None, auto_routing=True, fast_reconciliation=True, proof_packs_per_month=100, proof_fee_cents=400, split_max_legs=5),
@@ -415,12 +460,12 @@ FEATURES["lynkbet"] = [
 # never counts (core/emulators.py). Extra devices on Plus and Pro: EMULATOR_EXTRA_CENTS; a day pass for events: SERVICE_FEES.
 EMULATOR_LADDER = (1, 2, 5, None)
 EMULATOR_FAMILIES = ("lynkpos", "lynkstock", "lynkrewards", "lynkessential", "lynkbooking", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry",
-                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles")   # build section 4B: no new limit, their own locked units
+                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkschool", "lynkgate")   # build sections 4B and 9B (LynkSchool: its learners) and LynkGate: no new limit, their own locked units
 for _f in EMULATOR_FAMILIES:
     for _i in range(len(MT)):
         if _f == "lynkpos":
             _v = [d["devices"] for d in FEATURES[_f][: _i + 1] if "devices" in d][-1]     # the locked device numbers
-        elif _f in ("lynkattend", "lynkqueue", "lynksurvey", "lynkbooking", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynksentry"):    # own locked units (places, counters, creators, booking places, betting counters, staff, members, storage, alarm desk seats)
+        elif _f in ("lynkattend", "lynkqueue", "lynksurvey", "lynkbooking", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkschool", "lynksentry", "lynkgate"):    # own locked units (lanes, places, counters, creators, booking places, betting counters, staff, members, storage, learners, alarm desk seats)
             _v = "own_units"
         else:
             _v = EMULATOR_LADDER[_i]
@@ -534,6 +579,17 @@ API_PRICES = {
 API_FREE_MONTHLY = {"tracked_shipments": 100, "geocoding": 100000, "routing": 100000, "map_tiles": 100000}   # on a LynkDev production plan
 API_BUSINESS_DISCOUNT_BPS = 2000                  # LynkDev Business; Enterprise is by contract
 API_OWN_ACCOUNT = {"pro": ("read", "webhooks"), "max": ("read", "write", "webhooks")}   # a business's own apps on its own data
+
+# Prices the owner approved for services that may not be shown yet (LynkAds 2026-12-25 02:04, LynkQuery 2026-12-25 02:30): no name,
+# mark, page or advert before the lawyer clears each name (ledger item in "waits_for"). They are LOCKED here by tests/test_price_lock.py
+# and nothing sells or shows them; when the ledger item is done they move into FAMILIES with their features. None = no limit.
+APPROVED_PLANS = {
+ "lynkads":   dict(name="LynkAds", prices=(0, 19, 59, 199), home_section="12", waits_for="lynkads_name_clearance", spend_share_bps=0,
+                   limits=dict(outside_platforms=(3, 5, 15, None), running_campaigns=(3, 20, 200, None), clients=(1, 1, 10, None), team=(1, 3, 15, None),
+                               languages_in_one_advert=(2, 5, 20, None), catalogue_products=(50, 1000, 50000, None), assist_ideas_per_month=(20, 200, 1000, 5000))),
+ "lynkquery": dict(name="LynkQuery", prices=(0, 29, 89, 249), home_section="12", waits_for="lynkquery_name_clearance", spend_share_bps=0,
+                   limits=dict(keywords_followed=(100, 1000, 10000, 50000), reports_per_month=(10, 500, 2500, 10000), pages_checked_per_month=(500, 50000, 250000, 1000000), websites=(1, 3, 15, 40))),
+}
 
 # Support level per tier (review P3, 2026-11-07): every family's Free is help center and chat, Plus priority, Pro higher
 # priority and Max a dedicated manager. A business with several plans gets its highest level; LynkSuite and LynkOps

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Tahadhari",
+  "gwl_k_crash": "Ajali",
+  "gwl_k_custody": "Lakiri imevunjwa",
+  "gwl_k_other": "Tahadhari",
+  "gwl_k_tamper": "Kuchezewa",
+  "gwl_k_theft": "Huenda ni wizi",
+  "gwl_k_urgent": "Dharura: chumba cha udhibiti kinahitajika",
+  "gwl_more": "Tahadhari zaidi: {n}",
+  "gwl_n_taken": "Inashughulikiwa: {n}",
+  "gwl_n_waiting": "Zinasubiri: {n}",
+  "gwl_nobody": "Bado hakuna aliyelichukua",
+  "gwl_old": "Si ya sasa. Habari za mwisho saa {time}.",
+  "gwl_quiet": "Hakuna tahadhari iliyo wazi",
+  "gwl_rule": "Tahadhari kamwe si tuhuma.",
+  "gwl_since": "Tangu {time}",
+  "gwl_taken": "Inashughulikiwa",
+  "gwl_truck": "Lori {n}",
+  "gwl_van": "Gari dogo la mizigo {n}",
+  "title": "Ukuta wa ufuatiliaji wa LynkSentry"
+ }
+}

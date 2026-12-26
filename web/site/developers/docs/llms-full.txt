@@ -156,6 +156,34 @@ Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/dev
 
 ---
 
+# Continue with LynkOmni
+
+1. Save your app's addresses in LynkDev and practise one sign-in.
+
+2. Any OpenID Connect library works. It finds everything at https://account.lynkomni.com/.well-known/openid-configuration.
+
+3. Make a new state, nonce and code challenge for every sign-in. Refuse an answer with another state.
+
+4. Swap the code for the answer on your own server.
+
+```
+curl "https://account.lynkomni.com/token" \
+  --data-urlencode "grant_type=authorization_code" \
+  --data-urlencode "redirect_uri=https://app.example.com/back" \
+  --data-urlencode "code=$CODE" \
+  --data-urlencode "code_verifier=$CODE_VERIFIER" \
+  --data-urlencode "client_id=$LYNKOMNI_APP" \
+  --data-urlencode "client_secret=$LYNKOMNI_APP_SECRET"
+```
+
+5. Keep the number called sub with your account. An email address can change, sub never does.
+
+Already have accounts? Let people sign in the old way first, then add LynkOmni. The same email address is never enough.
+
+Read next: https://lynkomni.com/developers/docs/keys.md https://lynkomni.com/developers/docs/notices.md https://lynkomni.com/developers/docs/practice.md
+
+---
+
 # Notices
 
 LynkOmni tells your server when a record is new or has changed. A notice carries the record's number only.
@@ -475,6 +503,7 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | New |
 |---|
 | devices |
+| support |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
 | analytics:exports.read:id |
@@ -730,6 +759,10 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | ops:records.write |
 | pos:orders.read |
 | stock:holds.read |
+| support:articles.read |
+| support:articles.write |
+| support:tickets.read |
+| support:tickets.write |
 
 ## 2026-12-24
 
@@ -1562,6 +1595,39 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 ---
 
+# LynkSupport
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| support:tickets.read | Reads only |
+| support:tickets.write | Makes changes |
+| support:articles.read | Reads only |
+| support:articles.write | Makes changes |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/support/tickets | support:tickets.read |
+| GET /v1/support/tickets/{record} | support:tickets.read |
+| POST /v1/support/tickets | support:tickets.write |
+| PATCH /v1/support/tickets/{record} | support:tickets.write |
+| GET /v1/support/articles | support:articles.read |
+| GET /v1/support/articles/{record} | support:articles.read |
+| POST /v1/support/articles | support:articles.write |
+| PATCH /v1/support/articles/{record} | support:articles.write |
+
+```
+curl "https://api.lynkomni.com/v1/support/tickets" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+
+---
+
 # LynkMPay
 
 This API answers in practice today. Real businesses follow when the APIs open.
@@ -1877,6 +1943,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-land:routes.read | Reads only |
 | motion-land:maps.read | Reads only |
 | motion-land:zones.events | Reads only |
+| motion-land:tracking.read | Reads only |
+| motion-land:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1915,6 +1983,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-sea:places.read | Reads only |
 | motion-sea:maps.read | Reads only |
 | motion-sea:zones.events | Reads only |
+| motion-sea:tracking.read | Reads only |
+| motion-sea:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1951,6 +2021,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-air:places.read | Reads only |
 | motion-air:maps.read | Reads only |
 | motion-air:zones.events | Reads only |
+| motion-air:tracking.read | Reads only |
+| motion-air:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -2087,6 +2159,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | trace:shipments.read | Reads only |
 | trace:shipments.write | Makes changes |
 | trace:proof.read | Reads only |
+| trace:tracking.read | Reads only |
+| trace:tracking.events | Reads only |
 | trace:passes.read | Reads only |
 | trace:passes.write | Makes changes |
 
@@ -2164,6 +2238,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | guard:assets.read | Reads only |
 | guard:rules.read | Reads only |
 | guard:zones.events | Reads only |
+| guard:tracking.read | Reads only |
+| guard:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -2194,6 +2270,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | sentry:alerts.read | Reads only |
 | sentry:alerts.events | Reads only |
 | sentry:incidents.read | Reads only |
+| sentry:tracking.read | Reads only |
+| sentry:tracking.events | Reads only |
 
 ## What you can ask
 

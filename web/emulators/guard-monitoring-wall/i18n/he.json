@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "אזעקות",
+  "gwl_k_crash": "התנגשות",
+  "gwl_k_custody": "חותם שבור",
+  "gwl_k_other": "אזעקה",
+  "gwl_k_tamper": "חבלה",
+  "gwl_k_theft": "חשד לגניבה",
+  "gwl_k_urgent": "דחוף: נדרש חדר הבקרה",
+  "gwl_more": "עוד אזעקות: {n}",
+  "gwl_n_taken": "בטיפול: {n}",
+  "gwl_n_waiting": "ממתינות: {n}",
+  "gwl_nobody": "עדיין אף אחד לא לקח את זה",
+  "gwl_old": "לא מעודכן. חדשות אחרונות בשעה {time}.",
+  "gwl_quiet": "אין אזעקות פתוחות",
+  "gwl_rule": "אזעקה אינה האשמה, אף פעם.",
+  "gwl_since": "מאז {time}",
+  "gwl_taken": "בטיפול",
+  "gwl_truck": "משאית {n}",
+  "gwl_van": "מסחרית {n}",
+  "title": "קיר ניטור LynkSentry"
+ }
+}

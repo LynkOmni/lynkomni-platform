@@ -86,7 +86,8 @@ class ChatIdentity(unittest.TestCase):
         self.assertIn("var(--chat-line-rule)", CSS)
         icons = brand.manifest()["icons"]
         self.assertEqual({k: v["icon"] for k, v in C.ID_LINES.items()},
-                         {"joined": "ui-user-plus", "supervisor_joined": "ui-user-plus", "passed": "ui-transfer", "waiting": "ui-clock", "shift_end": "ui-signout", "left": "ui-signout"})
+                         {"joined": "ui-user-plus", "supervisor_joined": "ui-user-plus", "passed": "ui-transfer", "waiting": "ui-clock", "shift_end": "ui-signout", "left": "ui-signout",
+                          "solved": "ui-check", "reopened": "ui-undo", "supervisor_left": "ui-signout"})
         for kind, ln in C.ID_LINES.items():
             self.assertIn(ln["icon"], icons, kind)
             self.assertIn(ln["words"], WORDS, kind)
@@ -135,7 +136,7 @@ class ChatIdentity(unittest.TestCase):
         self.assertGreaterEqual(len(pages), 3)
         for e in pages:
             src = read("web", "emulators", e, "app.ts")
-            self.assertIn("setChatPictures(DATA.brand.identity)", src, e)
+            self.assertRegex(src, r"setChatPictures\(DATA\.brand\.identity\)|pictures: DATA\.brand\.identity", e)   # itself, or handed to the office pages of its later part
             self.assertNotIn("lynkomni-picture-", src, e)                 # a place, never a file
         for name in os.listdir(os.path.join(ROOT, "ts", "src")):
             if name.endswith(".ts") and name not in ("chatview.ts", "brand.ts", "identitymark.ts"):

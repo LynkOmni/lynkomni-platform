@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
+ "source_sha256": "c76539a9b21d7a9372670c525508a3e0f5fe648262804eda0a890be7b983c6d5",
  "texts": {
   "nma_academy": "Dala futhi uthathe izifundo, ezinezifundo ezincane nezitifiketi.",
   "nma_acc": "Gcina amabhuku akho, izindleko nemibiko kuhlelekile.",
@@ -65,7 +65,7 @@
   "nma_status": "Bona ukuthi yonke insizakalo isebenza kahle yini.",
   "nma_stock": "Yazi ukuthi unani, yini ethengiswayo nokuthi yini okufanele uyi-ode futhi.",
   "nma_suite": "Zonke izinsizakalo eziyinhloko ohlelweni olulodwa ngentengo eyodwa.",
-  "nma_support": "Thola usizo kuthimba losizo le-LynkOmni.",
+  "nma_support": "Thola usizo ku-LynkOmni, noma uqhube ideski losizo lwamakhasimende akho.",
   "nma_survey": "Buza imibuzo futhi uqoqe izimpendulo eziqotho, ku-inthanethi noma ngaphandle kwayo.",
   "nma_trace": "Landelela i-oda ngalinye, ukulethwa nesicelo isinyathelo ngesinyathelo.",
   "nma_vcard": "Amakhadi okusebenzisa imali, akhishwa ngumlingani onelayisensi.",

@@ -160,5 +160,12 @@
  "dc_g_website": "On your own website",
  "dc_own_1": "Paying or checking a code opens in LynkOmni's own window over your page.",
  "dc_own_2": "A tracker shows on your page itself, in your own look. Your server asks the API and passes the answer on.",
- "dc_own_3": "Neither one sets a cookie or keeps anything."
+ "dc_own_3": "Neither one sets a cookie or keeps anything.",
+ "dc_g_signin": "Continue with LynkOmni",
+ "dc_si_1": "Save your app's addresses in LynkDev and practise one sign-in.",
+ "dc_si_2": "Any OpenID Connect library works. It finds everything at {url}.",
+ "dc_si_3": "Make a new state, nonce and code challenge for every sign-in. Refuse an answer with another state.",
+ "dc_si_4": "Swap the code for the answer on your own server.",
+ "dc_si_5": "Keep the number called sub with your account. An email address can change, sub never does.",
+ "dc_si_6": "Already have accounts? Let people sign in the old way first, then add LynkOmni. The same email address is never enough."
 }

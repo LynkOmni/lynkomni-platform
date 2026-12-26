@@ -53,6 +53,8 @@ public final class LynkOmni {
   public final GrowthApi growth = new GrowthApi();
   public final class ChatApi { public final Records conversations = new Records("chat", "conversations", "lgmc"); public final Records messages = new Records("chat", "messages", "m"); public final Records queues = new Records("chat", "queues", "lg"); public final Records statuses = new Records("chat", "statuses", "lgm"); }
   public final ChatApi chat = new ChatApi();
+  public final class SupportApi { public final Records tickets = new Records("support", "tickets", "lgmc"); public final Records articles = new Records("support", "articles", "lgmc"); }
+  public final SupportApi support = new SupportApi();
   public final class PaymentsApi { public final Records payments = new Records("payments", "payments", "lgmc"); public final Records refunds = new Records("payments", "refunds", "mc"); }
   public final PaymentsApi payments = new PaymentsApi();
   public final class RecoveryApi { public final Records retries = new Records("recovery", "retries", "lgmc"); }

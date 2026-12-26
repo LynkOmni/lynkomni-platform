@@ -32,6 +32,7 @@ module.exports = {
         'chat-other-border': 'var(--chat-other-border)',
         'chat-own-bg': 'var(--chat-own-bg)',
         'chat-own-text': 'var(--chat-own-text)',
+        'chat-ring': 'var(--chat-ring)',
         'device-glass': 'var(--device-glass)',
         'device-key': 'var(--device-key)',
         'device-key-cancel': 'var(--device-key-cancel)',

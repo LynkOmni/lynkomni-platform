@@ -34,7 +34,7 @@
   "nm_essential": "Számlák és kapcsolat",
   "nm_exchange": "Pénzváltás",
   "nm_familiar": "Egyszerű szavak megtartása zárójelben",
-  "nm_familiar_note": "Ha gyakran használsz egy szolgáltatást, a zárójel háttérbe lép. A magyarázat megmarad.",
+  "nm_familiar_note": "Ha gyakran használ egy szolgáltatást, a zárójel háttérbe lép. A magyarázat megmarad.",
   "nm_faq": "Kérdések és válaszok",
   "nm_feedback": "Visszajelzés a termékről",
   "nm_files": "Dokumentumok és aláírás",
@@ -76,7 +76,7 @@
   "nm_rewards": "Hűségprogram",
   "nm_safety": "Biztonság és bejelentés",
   "nm_saver": "Kedvezmény több csomagra",
-  "nm_say": "Mondd így: {spoken}",
+  "nm_say": "Mondja így: {spoken}",
   "nm_school": "Iskolaigazgatás",
   "nm_sdk": "Szoftvercsomagok",
   "nm_sentry": "Lopás- és eseményriasztások",
@@ -91,7 +91,7 @@
   "nm_trace": "Rendelés- és szállításkövetés",
   "nm_vcard": "Virtuális kártyák",
   "nm_vote": "Szavazás",
-  "nm_welcome_start": "Kezdd itt",
+  "nm_welcome_start": "Kezdje itt",
   "nm_welcome_title": "Üdvözöl a(z) {name}"
  }
 }

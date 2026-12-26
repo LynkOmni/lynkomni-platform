@@ -150,6 +150,33 @@
    "status": "planned"
   },
   {
+   "id": "land_trip_in_person",
+   "what": "A ride or transport trip sold in the business's Storefront, paid to the driver or at the desk",
+   "service": "lynkmotion_land",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "id": "sea_trip_in_person",
+   "what": "A crossing or boat trip sold in the business's Storefront, paid on boarding or at the desk",
+   "service": "lynkmotion_sea",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
+   "id": "air_trip_in_person",
+   "what": "A flight, lesson or drone job sold in the business's Storefront, paid at the desk",
+   "service": "lynkmotion_air",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 8,
+   "status": "planned"
+  },
+  {
    "id": "booking_at_venue",
    "what": "A booking paid at the venue, on arrival or after the service",
    "service": "lynkbooking",
@@ -192,6 +219,42 @@
    "whose_cash": "held_for_seller",
    "offline": true,
    "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "id": "scan_and_pay_till",
+   "what": "A bag scanned with the shopper's own phone and paid in cash at the till (services/wallet.py paid_cash); the sale is the till's own record",
+   "service": "lynkpos",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 14,
+   "status": "planned"
+  },
+  {
+   "id": "gate_lane",
+   "what": "Parking or a toll paid in cash at a lane's booth or a pay kiosk, into the drawer of the person serving",
+   "service": "lynkgate",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 9,
+   "status": "planned"
+  },
+  {
+   "id": "gate_desk",
+   "what": "A pass, a season permit or valet parking sold for cash at an operator's desk, and cash given back from a manager's own drawer",
+   "service": "lynkgate",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 9,
+   "status": "planned"
+  },
+  {
+   "id": "school_fees_in_person",
+   "what": "School fees paid at the school office",
+   "service": "lynkschool",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": "9B",
    "status": "planned"
   }
  ],

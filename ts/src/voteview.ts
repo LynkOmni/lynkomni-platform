@@ -1,0 +1,122 @@
+/** Every page a voter sees (VOTE UPDATE 68.14, build section 7): the ballot, its review, the device test, the receipt, the code sheet, a
+ *  lost code, reasons for and against, a problem at a polling place, petitions, contests and results. The rules are ts/src/votevoter.ts and
+ *  services/vote_voter.py. No page here shows an advert, a suggestion or advice on what to choose, and none says that a ballot was replaced
+ *  or set aside. Words: web/vote (prefix vt_); acts and inputs start with vt:. */
+import { fieldMsgHtml, noticeHtml } from "./errorbox.js";
+import { qrSvg } from "./qr.js";
+import { VOTER } from "./votevoter.js";
+import type { VvBallot, VvLook } from "./votevoter.js";
+
+type Tf = (k: string, v?: Record<string, string | number>) => string;
+export interface VtLook { t: Tf; esc: (s: string) => string; icon: (id: string) => string; when: (at: number) => string; num: (n: number) => string; pct: (bp: number) => string; online: boolean }
+export interface VtChoice { name: string; about?: string }
+export interface VtBallotView { title: string; from: string; ballot: VvBallot; choices: readonly VtChoice[]; order: readonly number[]; picked: readonly number[]; given: Readonly<Record<number, number>>; top: number; points: number; look: VvLook; tried: boolean; large: boolean }
+
+const vtBtn = (o: VtLook, act: string, word: string, main = false, more = ""): string => `<button type="button" class="${main ? "primary" : "secondary"}" data-act="vt:${act}"${more}><span>${o.esc(word)}</span></button>`;
+const vtHead = (o: VtLook, from: string, title: string): string => `<header class="vt-head"><p class="vt-from" data-names="off">${o.esc(from)}</p><h1 data-names="off">${o.esc(title)}</h1></header>`;
+const vtOff = (o: VtLook): string => (o.online ? "" : ` disabled data-why="${o.esc(o.t("fd_go_online"))}"`);
+const vtCard = (inner: string, cls = ""): string => `<section class="vt-card${cls ? ` ${cls}` : ""}">${inner}</section>`;
+const vtField = (o: VtLook, id: string, label: string, value: string, hint: string, extra = "", err: { text: string } | null = null): string =>
+  `<div class="vt-field"><label for="${id}">${o.esc(label)}</label><input id="${id}" class="text" data-in="vt:${id}" value="${o.esc(value)}" placeholder="${o.esc(hint)}" autocomplete="off"${err ? ` aria-invalid="true" aria-describedby="${id}-msg"` : ""}${extra}>${err ? fieldMsgHtml(o.t, id, "error", err.text) : ""}</div>`;
+const vtSay = (o: VtLook, level: "info" | "success" | "warning", text: string): string => noticeHtml(o.t, { level, text });
+
+// ---- the first page of a private link ------------------------------------------------------------------------------------------------
+export interface VtDoor { title: string; from: string; when: "soon" | "early" | "open" | "closed"; opens: number | null; closes: number | null; voted: boolean; again: boolean; sheet: boolean; pressure: boolean; passing: boolean; pass: "" | "asked"; badCode: boolean; second: string }
+export function vtDoorHtml(v: VtDoor, o: VtLook): string {
+  const { t } = o, may = !v.badCode && (v.when === "open" || v.when === "early") && (!v.voted || v.again);
+  const state = v.badCode ? noticeHtml(t, { level: "error", text: t("vt_bad_code"), fix: { label: t("vt_lost"), act: "vt:go:lost" } }) : v.voted ? vtSay(o, "success", t("vt_voted")) : v.when === "closed" ? vtSay(o, "info", t("vt_closed")) : v.when === "soon" && v.opens !== null ? vtSay(o, "info", t("vt_opens", { when: o.when(v.opens) })) : v.when === "early" ? vtSay(o, "info", t("vt_early")) : "";
+  const links = [["check", "vt_check"], ["talk", "vt_talk"], ["results", "vt_results"], ["problem", "vt_problem"], ...(v.badCode ? [] : [["lost", "vt_lost"]])] as [string, string][];
+  return vtCard(`${vtHead(o, v.from, v.title)}${state}${may && v.closes !== null ? `<p class="vt-note">${o.icon("ui-info")}<span>${o.esc(t("vt_closes", { when: o.when(v.closes) }))}</span></p>` : ""}${may && v.again ? `<p class="vt-note"><span>${o.esc(t("vt_again"))}</span></p>` : ""}
+    ${may ? `<div class="vt-acts">${vtBtn(o, "go:ballot", t("vt_begin"), true)}${v.sheet ? vtBtn(o, "go:sheet", t("vt_sheet")) : ""}</div>` : ""}<p class="vt-note">${o.icon("ui-lock")}<span>${o.esc(t("vt_secret"))}</span></p>`)
+    + (may && v.passing ? vtCard(`<h2>${o.esc(t("vt_pass"))}</h2>${v.pass ? `${vtSay(o, "info", t("vt_pass_asked"))}<div class="vt-acts">${vtBtn(o, "unpass", t("vt_pass_back"), false, vtOff(o))}</div>` : `${vtField(o, "vtPass", t("vt_ref"), "", "M-0412")}<div class="vt-acts">${vtBtn(o, "pass", t("vt_pass_ask"), false, vtOff(o))}</div>`}`) : "")
+    + (may && v.pressure ? vtCard(`<details class="vt-press"${v.second ? " open" : ""}><summary>${o.esc(t("vt_press"))}</summary><p>${o.esc(t("vt_press_note"))}</p>${v.second ? `<p class="vt-code" dir="ltr">${o.esc(v.second)}</p>${vtSay(o, "warning", t("vt_press_once"))}` : `<div class="vt-acts">${vtBtn(o, "second", t("vt_press_make"), false, vtOff(o))}</div>`}</details>`) : "")
+    + `<nav class="vt-links" aria-label="${o.esc(v.title)}"><ul role="list" data-order="fixed" data-why="most_used">${links.map(([go, w]) => `<li><button type="button" class="vt-link" data-act="vt:go:${go}">${o.esc(t(w))}</button></li>`).join("")}</ul></nav>`;
+}
+
+// ---- the ballot ----------------------------------------------------------------------------------------------------------------------
+const vtLead = (v: VtBallotView, o: VtLook): string => { const used = Object.values(v.given).reduce((a, b) => a + b, 0); return v.ballot === "choose" ? o.t("vt_pick_one") : v.ballot === "approve" ? o.t("vt_pick_many") : v.ballot === "rank" ? o.t("vt_pick_rank") : v.ballot === "points" ? o.t("vt_pick_points", { n: v.points, left: v.points - used }) : o.t("vt_pick_scores", { n: v.top }); };
+function vtStop(v: VtBallotView, o: VtLook): string {
+  const s = v.look.stop; return !s ? "" : s === "too_many" || s === "not_allowed" ? o.t("vt_e_too_many") : s === "too_few" ? o.t("vt_e_too_few") : o.t("vt_e_points", { n: v.points });
+}
+export function vtBallotHtml(v: VtBallotView, o: VtLook): string {
+  const { t, esc } = o, name = (i: number): string => `<span class="vt-name" data-names="off">${esc(v.choices[i]!.name)}</span>${v.choices[i]!.about ? `<span class="vt-about" data-names="off">${esc(v.choices[i]!.about!)}</span>` : ""}`;
+  const row = (i: number): string => {
+    if (v.ballot === "choose" || v.ballot === "approve") return `<li><label class="vt-row${v.picked.includes(i) ? " on" : ""}">${v.ballot === "choose" ? `<input type="radio"` : `<input type="checkbox"`} name="vtPick" data-act="vt:pick:${i}"${v.picked.includes(i) ? " checked" : ""}><span class="vt-who">${name(i)}</span></label></li>`;
+    if (v.ballot === "rank") { const at = v.picked.indexOf(i); return `<li><button type="button" class="vt-row${at >= 0 ? " on" : ""}" data-act="vt:pick:${i}" aria-pressed="${at >= 0}"><span class="vt-place">${at >= 0 ? esc(o.num(at + 1)) : ""}</span><span class="vt-who">${name(i)}</span></button></li>`; }
+    const n = v.given[i], most = v.ballot === "points" ? v.points : v.top;
+    return `<li><div class="vt-row${n ? " on" : ""}" role="group" aria-label="${esc(v.choices[i]!.name)}"><span class="vt-who">${name(i)}</span><span class="vt-step"><button type="button" class="secondary" data-act="vt:less:${i}" aria-label="${esc(v.choices[i]!.name)} −"${!n ? " disabled" : ""}>−</button><output aria-live="polite">${n === undefined ? "–" : esc(o.num(n))}</output><button type="button" class="secondary" data-act="vt:more:${i}" aria-label="${esc(v.choices[i]!.name)} +"${(n ?? 0) >= most ? " disabled" : ""}>+</button></span></div></li>`;
+  };
+  return vtCard(`${vtHead(o, v.from, v.title)}<div class="vt-tools">${vtBtn(o, "read", t("vt_read"))}<label class="vt-large"><input type="checkbox" data-act="vt:large"${v.large ? " checked" : ""}><span>${esc(t("vt_large"))}</span></label></div><p class="vt-lead" id="vtLead" role="status">${esc(vtLead(v, o))}</p>
+    <ul class="vt-list" role="list" aria-labelledby="vtLead" data-order="fixed" data-why="law">${v.order.map(row).join("")}</ul><p class="vt-note"><span>${esc(t("vt_order"))}</span></p>
+    ${v.tried && v.look.stop ? noticeHtml(t, { level: "error", text: vtStop(v, o), how: vtLead(v, o) }) : ""}<div class="vt-acts">${vtBtn(o, "go:review", t("vt_next"), true)}</div>`, v.large ? "vt-big" : "");
+}
+/** What the voter chose, in words, once more before anything is locked. */
+export function vtPickedHtml(v: Pick<VtBallotView, "ballot" | "choices">, values: readonly number[], o: VtLook): string {
+  const rows = values.map((n, i) => ({ n, i })).filter((x) => x.n > 0 || !["choose", "approve", "rank"].includes(v.ballot)).sort((a, b) => (v.ballot === "rank" ? a.n - b.n : b.n - a.n) || a.i - b.i);
+  return rows.length && values.some((n) => n > 0) ? `<ul class="vt-picked" role="list" data-order="fixed" data-why="numbered">${rows.map(({ n, i }) => `<li><span class="vt-name" data-names="off">${o.esc(v.choices[i]!.name)}</span>${v.ballot === "choose" || v.ballot === "approve" ? o.icon("ui-check") : `<span class="vt-place">${o.esc(o.num(n))}</span>`}</li>`).join("")}</ul>` : "";
+}
+export function vtReviewHtml(v: VtBallotView, o: VtLook, busy: boolean): string {
+  const { t } = o, warn = v.look.warn === "blank" ? vtSay(o, "warning", t("vt_w_blank")) : v.look.warn ? vtSay(o, "info", t("vt_w_some")) : "";
+  return vtCard(`${vtHead(o, v.title, t("vt_review"))}${vtPickedHtml(v, v.look.values ?? [], o)}${warn}${busy ? `<p class="vt-note" role="status">${o.icon("ui-lock")}<span>${o.esc(t("vt_locking"))}</span></p>` : `<div class="vt-acts">${vtBtn(o, "cast", t("vt_cast"), true)}${vtBtn(o, "go:ballot", t("change"))}${vtBtn(o, "test", t("vt_test"), false, vtOff(o))}</div>`}<p class="vt-note">${o.icon("ui-lock")}<span>${o.esc(t("vt_secret"))}</span></p>`, v.large ? "vt-big" : "");
+}
+
+// ---- the test on a second device, and the receipt ------------------------------------------------------------------------------------
+export const vtTestAddress = (id: string, seed: string): string => `https://vote.lynkomni.com${VOTER.address.check}#${id}.${seed}`;
+export function vtTestHtml(address: string, o: VtLook): string {
+  return vtCard(`<h1>${o.esc(o.t("vt_test"))}</h1><p>${o.esc(o.t("vt_test_note"))}</p><div class="vt-qr">${qrSvg(address, o.t("vt_test"), o.esc)}</div><div class="vt-acts">${vtBtn(o, "go:second", VOTER.address.host + VOTER.address.check)}${vtBtn(o, "fresh", o.t("vt_test_fresh"), true)}</div>`);
+}
+export function vtSecondHtml(v: Pick<VtBallotView, "ballot" | "choices"> & { title: string; read: readonly number[] | null }, o: VtLook): string {
+  return vtCard(`${vtHead(o, v.title, o.t("vt_test_read"))}${v.read ? vtPickedHtml(v, v.read, o) : ""}${v.read ? vtSay(o, "info", o.t("vt_test_same")) : noticeHtml(o.t, { level: "error", text: o.t("vt_bad_code"), how: o.t("vt_test_same") })}<div class="vt-acts">${vtBtn(o, "fresh", o.t("vt_test_fresh"), true)}</div>`);
+}
+export function vtDoneHtml(v: { title: string; receipt: string; queued: boolean; copied: boolean; kept: boolean; again: boolean; check: string; signedIn: boolean }, o: VtLook): string {
+  const { t } = o; if (v.queued) return vtCard(`${vtHead(o, v.title, t("st_queued"))}${vtSay(o, "info", t("vt_saved"))}`);
+  return vtCard(`${vtHead(o, v.title, t("vt_voted"))}${v.check ? vtSay(o, "success", t("vt_sheet_ok", { n: v.check })) : vtSay(o, "success", t("vt_done"))}<h2>${o.esc(t("vt_receipt"))}</h2><p class="vt-code" dir="ltr">${o.esc(v.receipt.replace(/(.{8})/g, "$1 ").trim())}</p><p class="vt-note"><span>${o.esc(t("vt_receipt_note"))}</span></p>${v.again ? `<p class="vt-note"><span>${o.esc(t("vt_again"))}</span></p>` : ""}
+    <div class="vt-acts">${vtBtn(o, "copy", t(v.copied ? "copied" : "vt_copy"), true)}${v.signedIn ? (v.kept ? `<p class="vt-note" role="status">${o.icon("ui-check")}<span>${o.esc(t("vt_kept"))}</span></p>` : vtBtn(o, "keep", t("vt_keep"), false, vtOff(o))) : ""}${vtBtn(o, "badge", t("vt_badge"))}${vtBtn(o, "go:check", t("vt_check"))}</div>`);
+}
+/** The badge is drawn on the device: two words and a tick, never a choice, a receipt or a time. */
+export const vtBadgeSvg = (words: string, colours: { bg: string; ink: string }, esc: (s: string) => string): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="${esc(words)}"><circle cx="240" cy="240" r="228" fill="${colours.bg}"/><path d="M150 190l62 62 118-118" fill="none" stroke="${colours.ink}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><text x="240" y="352" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="${Math.min(64, Math.floor(620 / Math.max(6, words.length)))}" fill="${colours.ink}">${esc(words)}</text></svg>`;
+export function vtCheckHtml(v: { typed: string; found: null | boolean; tried: boolean }, o: VtLook): string {
+  const err = v.tried && v.found === false ? { text: `${o.t("vt_check_no")} ${o.t("fd_check_retry")}` } : null;
+  return vtCard(`<h1>${o.esc(o.t("vt_check"))}</h1>${vtField(o, "vtReceipt", o.t("vt_receipt"), v.typed, "3f9a0c2e 81bd…", ' dir="ltr" spellcheck="false" autocapitalize="none"', err)}${v.found ? vtSay(o, "success", o.t("vt_done")) : ""}<p class="vt-note"><span>${o.esc(o.t("vt_receipt_note"))}</span></p><div class="vt-acts">${vtBtn(o, "check", o.t("vt_check"), true, vtOff(o))}</div>`);
+}
+
+// ---- a lost code and the code sheet --------------------------------------------------------------------------------------------------
+export function vtLostHtml(v: { ref: string; contact: string; sent: boolean }, o: VtLook): string {
+  return vtCard(`<h1>${o.esc(o.t("vt_lost"))}</h1>${v.sent ? vtSay(o, "info", o.t("vt_lost_done")) : `${vtField(o, "vtRef", o.t("vt_ref"), v.ref, "M-0412")}${vtField(o, "vtContact", o.t("vt_contact"), v.contact, "name@example.com", ' data-sensitive')}<div class="vt-acts">${vtBtn(o, "lost", o.t("vt_lost_ask"), true, vtOff(o))}</div>`}`);
+}
+export function vtSheetHtml(v: { title: string; typed: string; bad: boolean }, o: VtLook): string {
+  return vtCard(`${vtHead(o, v.title, o.t("vt_sheet"))}${vtField(o, "vtSheet", o.t("vt_sheet_label"), v.typed, "", ' dir="ltr" data-sensitive data-secret autocapitalize="characters" spellcheck="false"', v.bad ? { text: `${o.t("vt_sheet_bad")} ${o.t("fd_type_again")}` } : null)}<div class="vt-acts">${vtBtn(o, "sheet", o.t("vt_cast"), true, vtOff(o))}</div>`);
+}
+
+// ---- for and against -------------------------------------------------------------------------------------------------------------------
+export interface VtReason { id: string; text: string; helped: boolean }
+export function vtTalkHtml(v: { title: string; sides: Record<"for" | "against", readonly VtReason[]>; side: "for" | "against"; typed: string; bad: boolean; sent: boolean; may: boolean }, o: VtLook): string {
+  const { t, esc } = o, side = (d: "for" | "against"): string => `<div class="vt-side"><h2>${esc(t(`vt_${d}`))}</h2><ul role="list" data-order="fixed" data-why="law">${v.sides[d].map((r) => `<li><p data-names="off">${esc(r.text)}</p><button type="button" class="vt-link" data-act="vt:helped:${esc(r.id)}" aria-pressed="${r.helped}">${r.helped ? o.icon("ui-check") : ""}<span>${esc(t("vt_helped"))}</span></button></li>`).join("")}</ul></div>`;
+  return vtCard(`${vtHead(o, v.title, t("vt_talk"))}<div class="vt-sides">${side("for")}${side("against")}</div>`)
+    + (v.may ? vtCard(`<h2>${esc(t("vt_talk_add"))}</h2>${v.sent ? vtSay(o, "success", t("vt_talk_sent")) : `<div class="vt-seg" role="group" aria-label="${esc(t("vt_talk"))}">${(["for", "against"] as const).map((d) => `<button type="button" class="secondary" data-act="vt:side:${d}" aria-pressed="${v.side === d}">${esc(t(`vt_${d}`))}</button>`).join("")}</div>${vtField(o, "vtReason", t("vt_talk_text"), v.typed, v.sides[v.side][0]?.text ?? "", ` maxlength="${VOTER.talk.most_letters}" data-draft`, v.bad ? { text: t("vt_talk_bad") } : null)}<div class="vt-acts">${vtBtn(o, "argue", t("vt_send"), true, vtOff(o))}</div>`}`) : "");
+}
+
+// ---- a problem at a polling place --------------------------------------------------------------------------------------------------------
+export function vtProblemHtml(v: { kind: string; place: string; sent: boolean; hint: string }, o: VtLook): string {
+  const { t, esc } = o; return vtCard(`<h1>${esc(t("vt_problem"))}</h1>${vtSay(o, "warning", t("vt_pr_danger"))}${v.sent ? vtSay(o, "success", t("vt_pr_sent")) : `<div class="vt-field"><label for="vtKind">${esc(t("vt_pr_what"))}</label><select id="vtKind" data-in="vt:vtKind">${VOTER.problem.kinds.map((k) => `<option value="${k}"${k === v.kind ? " selected" : ""}>${esc(t(`vt_pr_${k}`))}</option>`).join("")}</select></div>${vtField(o, "vtPlace", t("vt_pr_where"), v.place, v.hint)}<div class="vt-acts">${vtBtn(o, "report", t("vt_send"), true, vtOff(o))}</div>`}`);
+}
+
+// ---- results, petitions and contests ------------------------------------------------------------------------------------------------------
+export interface VtResults { title: string; from: string; ready: boolean; certified: boolean; rows: readonly { name: string; votes: number; share_bp: number; won: boolean }[]; blank: number | null; turnout_bp: number; not_counted: number; groups: readonly { name: string; turnout_bp: number }[]; hidden: number }
+const vtBar = (o: VtLook, bp: number): string => `<span class="vt-bar" aria-hidden="true"><i style="inline-size:${(bp / 100).toFixed(2)}%"></i></span>`;
+export function vtResultsHtml(v: VtResults, o: VtLook): string {
+  const { t, esc } = o; if (!v.ready) return vtCard(`${vtHead(o, v.from, v.title)}${vtSay(o, "info", t("vt_wait"))}`);
+  return vtCard(`${vtHead(o, v.from, v.title)}${v.certified ? `<p class="vt-note">${o.icon("ui-check")}<span>${esc(t("vt_certified"))}</span></p>` : ""}<ul class="vt-res" role="list" data-order="fixed" data-why="numbered">${v.rows.map((r) => `<li><span class="vt-name" data-names="off">${esc(r.name)}</span><span class="vt-n">${esc(o.num(r.votes))} · ${esc(o.pct(r.share_bp))}${r.won ? ` · <strong>${esc(t("vt_won"))}</strong>` : ""}</span>${vtBar(o, r.share_bp)}</li>`).join("")}</ul>
+    <dl class="vt-facts"><div><dt>${esc(t("vt_turnout"))}</dt><dd>${esc(o.pct(v.turnout_bp))}</dd></div>${v.blank === null ? "" : `<div><dt>${esc(t("vt_blank"))}</dt><dd>${esc(o.num(v.blank))}</dd></div>`}</dl><p class="vt-note"><span>${esc(t("vt_not_counted", { n: o.num(v.not_counted) }))}</span></p>`)
+    + (v.groups.length || v.hidden ? vtCard(`<h2>${esc(t("vt_by_group"))} · ${esc(t("vt_turnout"))}</h2><ul class="vt-res" role="list" data-order="fixed" data-why="numbered">${v.groups.map((g) => `<li><span class="vt-name" data-names="off">${esc(g.name)}</span><span class="vt-n">${esc(o.pct(g.turnout_bp))}</span>${vtBar(o, g.turnout_bp)}</li>`).join("")}</ul>${v.hidden ? `<p class="vt-note"><span>${esc(t("vt_hidden"))}</span></p>` : ""}`) : "");
+}
+export function vtPetitionHtml(v: { title: string; text: string; signed: number; goal: number; mine: boolean; name: boolean; open: boolean }, o: VtLook): string {
+  const { t, esc } = o; return vtCard(`${vtHead(o, t("vt_petition"), v.title)}<p data-names="off">${esc(v.text)}</p><p class="vt-lead">${esc(t("vt_signed", { n: o.num(v.signed), goal: o.num(v.goal) }))}</p>${vtBar(o, Math.min(10000, Math.floor(v.signed * 10000 / v.goal)))}${v.signed >= v.goal ? vtSay(o, "success", t("vt_reached")) : ""}
+    ${!v.open ? vtSay(o, "info", t("vt_closed")) : v.mine ? `${vtSay(o, "success", t("vt_you_signed"))}<div class="vt-acts">${vtBtn(o, "unsign", t("vt_unsign"), false, vtOff(o))}</div>` : `<label class="vt-large"><input type="checkbox" data-act="vt:name"${v.name ? " checked" : ""}><span>${esc(t("vt_show_name"))}</span></label><div class="vt-acts">${vtBtn(o, "sign", t("vt_sign"), true, vtOff(o))}</div>`}`);
+}
+export function vtContestHtml(v: { title: string; choices: readonly VtChoice[]; picked: number; free: boolean; count: number; price: string; pay: "" | "sent" | "confirmed" | "failed"; soon: string }, o: VtLook): string {
+  const { t, esc } = o; return vtCard(`${vtHead(o, t("vt_contest"), v.title)}<ul class="vt-list" role="list" data-order="fixed" data-why="law">${v.choices.map((c, i) => `<li><label class="vt-row${v.picked === i ? " on" : ""}"><input type="radio" name="vtStall" data-act="vt:stall:${i}"${v.picked === i ? " checked" : ""}><span class="vt-who"><span class="vt-name" data-names="off">${esc(c.name)}</span></span></label></li>`).join("")}</ul>
+    ${v.free ? `<div class="vt-acts">${vtBtn(o, "free", t("vt_free"), true, v.picked < 0 ? ` disabled data-why="${esc(t("vt_e_too_few"))}"` : vtOff(o))}</div>` : vtSay(o, "success", t("vt_free_done"))}`)
+    + vtCard(`<h2>${esc(t("vt_buy", { n: v.count }))}</h2>${v.soon || `<p class="vt-lead">${esc(v.price)}</p>${v.pay ? `<p class="vt-note" role="status">${o.icon(`status-${v.pay}`)}<span>${esc(t(`st_${v.pay}`))}</span></p>` : ""}${v.pay === "sent" ? "" : `<div class="vt-acts">${vtBtn(o, "buy", t("vt_buy", { n: v.count }), false, v.picked < 0 ? ` disabled data-why="${esc(t("vt_e_too_few"))}"` : vtOff(o))}</div>`}`}<p class="vt-note"><span>${esc(t("vt_paid_note"))}</span></p>`);
+}

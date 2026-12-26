@@ -126,6 +126,23 @@
    ]
   },
   {
+   "id": "signin",
+   "lines": [
+    {"kind": "step", "id": "dc_si_1"},
+    {"kind": "step", "id": "dc_si_2"},
+    {"kind": "step", "id": "dc_si_3"},
+    {"kind": "step", "id": "dc_si_4"},
+    {"kind": "code", "id": "signin"},
+    {"kind": "step", "id": "dc_si_5"},
+    {"kind": "line", "id": "dc_si_6"}
+   ],
+   "see": [
+    "keys",
+    "notices",
+    "practice"
+   ]
+  },
+  {
    "id": "notices",
    "lines": [
     {"kind": "line", "id": "dc_c_rule_dev_notices"},

@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Danas je upisan izostanak: {name}.",
+  "fam_absent_how": "Pozovite školu ako to nije tačno.",
+  "fam_agree": "Na šta ste pristali",
+  "fam_best": "Najbolji predmet: {subject}",
+  "fam_down": "{subject}: niže za {share}",
+  "fam_eve": "Dan prije ispita",
+  "fam_fetch": "Ko smije preuzeti: {name}",
+  "fam_grow": "Najviše prostora za napredak: {subject}",
+  "fam_no_card": "Još nema svjedočanstva za prikaz.",
+  "fam_no_exams": "Nema planiranih ispita.",
+  "fam_no_place": "Škola nikada ne prikazuje gdje je dijete.",
+  "fam_nothing": "Ovdje nema ništa za prikaz.",
+  "fam_pay_wait": "Čekamo pružaoca plaćanja. Računa se kada on potvrdi.",
+  "fam_plan": "Plan učenja",
+  "fam_plan_note": "Prijedlog prema danima ispita i dosadašnjim ocjenama. Pomjerajte dane kako želite.",
+  "fam_rest": "Dani bez učenja",
+  "fam_sample": "Primjer porodice. Ništa ovdje nije stvarno.",
+  "fam_stop": "Povuci",
+  "fam_title": "Moja djeca u školi",
+  "fam_up": "{subject}: više za {share}",
+  "fam_yes": "Slažem se"
+ }
+}

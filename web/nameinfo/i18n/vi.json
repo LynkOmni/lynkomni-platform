@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
+ "source_sha256": "c76539a9b21d7a9372670c525508a3e0f5fe648262804eda0a890be7b983c6d5",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -65,7 +65,7 @@
   "nma_status": "Xem mọi dịch vụ có đang hoạt động bình thường không.",
   "nma_stock": "Biết mình có gì, cái gì bán chạy và cần đặt thêm gì.",
   "nma_suite": "Mọi dịch vụ cốt lõi trong một gói với một mức giá.",
-  "nma_support": "Nhận trợ giúp từ đội ngũ hỗ trợ LynkOmni.",
+  "nma_support": "Nhận trợ giúp từ LynkOmni, hoặc vận hành bàn trợ giúp cho khách hàng của chính bạn.",
   "nma_survey": "Đặt câu hỏi và thu thập câu trả lời trung thực, trực tuyến hay ngoại tuyến.",
   "nma_trace": "Theo dõi từng đơn hàng, giao hàng và yêu cầu theo từng bước.",
   "nma_vcard": "Thẻ để chi tiêu, do đối tác được cấp phép phát hành.",

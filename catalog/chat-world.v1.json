@@ -1,0 +1,1156 @@
+{
+ "version": 1,
+ "agreed": "Owner, 25 December 2026, 02:59 and 03:10: locked as CHAT (project docs claude/lynkomni-lynkchat-world.md and claude/lynkomni-support-chat-plans.md). It adds to CHAT UPDATE (74), ATTACH UPDATE (94) and CHAT IDENTITY (119) and replaces nothing. Prices stay $0, $4, $11 and $27 a month.",
+ "rule": "LynkChat works alone, with no other LynkOmni service, and joined; inside the workspace, outside it, online and offline. Other services, partners and stock are doors handed in. Nobody is shown another customer's or supplier's words. Money is whole minor units and is called paid or returned only when the payment partner has confirmed it. Business and shared chats are protected on the way and when stored and are never called end-to-end encrypted. Shared chats are about one thing, hold at most 20 people and end with it; staff never chat with each other here. No fee for a message inside LynkOmni.",
+ "reach": {
+  "link_places": [
+   "window",
+   "receipt",
+   "parcel",
+   "menu",
+   "vehicle",
+   "website",
+   "stand"
+  ],
+  "guest_writes_per_minute": 20,
+  "guest_days": 30,
+  "phone_steps": [
+   "hello",
+   "item",
+   "quantity",
+   "place",
+   "confirm"
+  ],
+  "phone_quote_minutes": 1440,
+  "find_radius_m": 20000,
+  "light_max_kb": 0,
+  "ways": [
+   "app",
+   "rich_text",
+   "text"
+  ]
+ },
+ "deal": {
+  "ask_shops_max": 5,
+  "ask_minutes": 1440,
+  "counter_rounds": 10,
+  "hold_minutes": 15,
+  "plan_steps_max": 10,
+  "plan_minutes": 15,
+  "split_people_max": 20,
+  "refund_steps": [
+   "asked",
+   "sent_to_partner",
+   "partner_working",
+   "returned",
+   "refused"
+  ],
+  "aftercare": [
+   "return",
+   "repair",
+   "guarantee"
+  ]
+ },
+ "shared": {
+  "max_people": 20,
+  "about": [
+   "order",
+   "booking",
+   "trip",
+   "repair",
+   "school_trip",
+   "bill"
+  ],
+  "invite_days": 7,
+  "options_max": 6,
+  "ended_read_days": 30
+ },
+ "trust": {
+  "scam": {
+   "warn_at": 100,
+   "weights": {
+    "claims_paid": 60,
+    "no_payment": 60,
+    "pay_outside": 100,
+    "asks_secret": 100,
+    "copied_name": 60,
+    "rush": 40,
+    "new_sender": 10,
+    "link_outside": 20
+   },
+   "words": {
+    "en": {
+     "paid": [
+      "i have paid",
+      "i already paid",
+      "payment sent",
+      "here is the receipt",
+      "proof of payment",
+      "transfer done"
+     ],
+     "out": [
+      "pay outside",
+      "send the money to",
+      "pay me directly",
+      "my personal account",
+      "gift card",
+      "not through the app",
+      "pay by crypto"
+     ],
+     "rush": [
+      "right now or",
+      "last chance",
+      "in 10 minutes or",
+      "immediately or",
+      "your account will be closed"
+     ],
+     "secret": [
+      "send me the code",
+      "tell me your pin",
+      "your password",
+      "the code you received"
+     ]
+    },
+    "fr": {
+     "paid": [
+      "j'ai payé",
+      "j'ai déjà payé",
+      "paiement envoyé",
+      "voici le reçu",
+      "preuve de paiement",
+      "virement fait"
+     ],
+     "out": [
+      "payer en dehors",
+      "envoyez l'argent à",
+      "payez-moi directement",
+      "mon compte personnel",
+      "carte cadeau",
+      "pas par l'application"
+     ],
+     "rush": [
+      "tout de suite ou",
+      "dernière chance",
+      "dans 10 minutes ou",
+      "immédiatement ou",
+      "votre compte sera fermé"
+     ],
+     "secret": [
+      "envoyez-moi le code",
+      "votre code pin",
+      "votre mot de passe",
+      "le code reçu"
+     ]
+    },
+    "es": {
+     "paid": [
+      "ya pagué",
+      "he pagado",
+      "pago enviado",
+      "aquí está el recibo",
+      "comprobante de pago",
+      "transferencia hecha"
+     ],
+     "out": [
+      "pagar fuera",
+      "envíe el dinero a",
+      "págueme directamente",
+      "mi cuenta personal",
+      "tarjeta de regalo",
+      "no por la aplicación"
+     ],
+     "rush": [
+      "ahora mismo o",
+      "última oportunidad",
+      "en 10 minutos o",
+      "inmediatamente o",
+      "su cuenta será cerrada"
+     ],
+     "secret": [
+      "envíeme el código",
+      "dígame su pin",
+      "su contraseña",
+      "el código que recibió"
+     ]
+    },
+    "pt": {
+     "paid": [
+      "já paguei",
+      "eu paguei",
+      "pagamento enviado",
+      "aqui está o recibo",
+      "comprovante de pagamento",
+      "transferência feita"
+     ],
+     "out": [
+      "pagar por fora",
+      "envie o dinheiro para",
+      "pague-me diretamente",
+      "minha conta pessoal",
+      "cartão-presente",
+      "não pelo aplicativo"
+     ],
+     "rush": [
+      "agora mesmo ou",
+      "última chance",
+      "em 10 minutos ou",
+      "imediatamente ou",
+      "sua conta será fechada"
+     ],
+     "secret": [
+      "envie-me o código",
+      "diga-me o seu pin",
+      "sua senha",
+      "o código que recebeu"
+     ]
+    },
+    "de": {
+     "paid": [
+      "ich habe bezahlt",
+      "schon bezahlt",
+      "zahlung gesendet",
+      "hier ist der beleg",
+      "zahlungsnachweis",
+      "überweisung erledigt"
+     ],
+     "out": [
+      "außerhalb bezahlen",
+      "schicken sie das geld an",
+      "zahlen sie direkt an mich",
+      "mein privates konto",
+      "geschenkkarte",
+      "nicht über die app"
+     ],
+     "rush": [
+      "sofort oder",
+      "letzte chance",
+      "in 10 minuten oder",
+      "ihr konto wird geschlossen"
+     ],
+     "secret": [
+      "schicken sie mir den code",
+      "ihre pin",
+      "ihr passwort",
+      "den code, den sie bekommen haben"
+     ]
+    },
+    "it": {
+     "paid": [
+      "ho già pagato",
+      "ho pagato",
+      "pagamento inviato",
+      "ecco la ricevuta",
+      "prova di pagamento",
+      "bonifico fatto"
+     ],
+     "out": [
+      "pagare fuori",
+      "invia i soldi a",
+      "pagami direttamente",
+      "il mio conto personale",
+      "carta regalo",
+      "non tramite l'app"
+     ],
+     "rush": [
+      "subito o",
+      "ultima possibilità",
+      "entro 10 minuti o",
+      "il tuo conto sarà chiuso"
+     ],
+     "secret": [
+      "mandami il codice",
+      "dimmi il tuo pin",
+      "la tua password",
+      "il codice che hai ricevuto"
+     ]
+    },
+    "sw": {
+     "paid": [
+      "nimeshalipa",
+      "nimelipa",
+      "malipo yametumwa",
+      "hii hapa risiti",
+      "uthibitisho wa malipo"
+     ],
+     "out": [
+      "lipa nje",
+      "tuma pesa kwa",
+      "nilipe moja kwa moja",
+      "akaunti yangu binafsi",
+      "kadi ya zawadi",
+      "si kupitia programu"
+     ],
+     "rush": [
+      "sasa hivi au",
+      "nafasi ya mwisho",
+      "ndani ya dakika 10 au",
+      "akaunti yako itafungwa"
+     ],
+     "secret": [
+      "nitumie msimbo",
+      "niambie pin yako",
+      "nenosiri lako",
+      "msimbo uliopokea"
+     ]
+    },
+    "ar": {
+     "paid": [
+      "لقد دفعت",
+      "دفعت بالفعل",
+      "تم إرسال الدفع",
+      "هذا هو الإيصال",
+      "إثبات الدفع"
+     ],
+     "out": [
+      "ادفع خارج",
+      "أرسل المال إلى",
+      "ادفع لي مباشرة",
+      "حسابي الشخصي",
+      "بطاقة هدايا",
+      "ليس عبر التطبيق"
+     ],
+     "rush": [
+      "الآن أو",
+      "آخر فرصة",
+      "خلال 10 دقائق أو",
+      "سيتم إغلاق حسابك"
+     ],
+     "secret": [
+      "أرسل لي الرمز",
+      "رقمك السري",
+      "كلمة المرور الخاصة بك",
+      "الرمز الذي استلمته"
+     ]
+    },
+    "hi": {
+     "paid": [
+      "मैंने भुगतान कर दिया",
+      "पहले ही भुगतान",
+      "भुगतान भेज दिया",
+      "यह रसीद है",
+      "भुगतान का प्रमाण"
+     ],
+     "out": [
+      "बाहर भुगतान",
+      "पैसे भेजें",
+      "मुझे सीधे भुगतान",
+      "मेरा निजी खाता",
+      "गिफ्ट कार्ड",
+      "ऐप से नहीं"
+     ],
+     "rush": [
+      "अभी या",
+      "आखिरी मौका",
+      "10 मिनट में या",
+      "आपका खाता बंद"
+     ],
+     "secret": [
+      "मुझे कोड भेजें",
+      "अपना पिन बताएं",
+      "आपका पासवर्ड",
+      "जो कोड मिला"
+     ]
+    },
+    "ru": {
+     "paid": [
+      "я уже оплатил",
+      "я оплатил",
+      "платёж отправлен",
+      "вот чек",
+      "подтверждение оплаты"
+     ],
+     "out": [
+      "оплатить вне",
+      "отправьте деньги на",
+      "заплатите мне напрямую",
+      "мой личный счёт",
+      "подарочная карта",
+      "не через приложение"
+     ],
+     "rush": [
+      "прямо сейчас или",
+      "последний шанс",
+      "в течение 10 минут или",
+      "ваш счёт будет закрыт"
+     ],
+     "secret": [
+      "пришлите мне код",
+      "скажите ваш пин",
+      "ваш пароль",
+      "код, который вы получили"
+     ]
+    },
+    "am": {
+     "paid": [
+      "ከፍያለሁ",
+      "ክፍያ ተልኳል",
+      "ደረሰኙ ይኸውና",
+      "የክፍያ ማረጋገጫ"
+     ],
+     "out": [
+      "ከውጭ ክፈል",
+      "ገንዘቡን ላክ ወደ",
+      "በቀጥታ ክፈለኝ",
+      "የግል ሂሳቤ",
+      "የስጦታ ካርድ",
+      "በመተግበሪያው አይደለም"
+     ],
+     "rush": [
+      "አሁኑኑ ወይም",
+      "የመጨረሻ ዕድል",
+      "በ10 ደቂቃ ውስጥ ወይም",
+      "ሂሳብህ ይዘጋል"
+     ],
+     "secret": [
+      "ኮዱን ላክልኝ",
+      "ፒንህን ንገረኝ",
+      "የይለፍ ቃልህ",
+      "የደረሰህን ኮድ"
+     ]
+    },
+    "id": {
+     "paid": [
+      "saya sudah bayar",
+      "sudah saya bayar",
+      "pembayaran terkirim",
+      "ini struknya",
+      "bukti pembayaran"
+     ],
+     "out": [
+      "bayar di luar",
+      "kirim uangnya ke",
+      "bayar langsung ke saya",
+      "rekening pribadi saya",
+      "kartu hadiah",
+      "bukan lewat aplikasi"
+     ],
+     "rush": [
+      "sekarang juga atau",
+      "kesempatan terakhir",
+      "dalam 10 menit atau",
+      "akun anda akan ditutup"
+     ],
+     "secret": [
+      "kirimkan saya kodenya",
+      "beri tahu pin anda",
+      "kata sandi anda",
+      "kode yang anda terima"
+     ]
+    }
+   }
+  },
+  "sender_levels": [
+   {
+    "after_days": 0,
+    "new_people_a_day": 50
+   },
+   {
+    "after_days": 7,
+    "new_people_a_day": 250
+   },
+   {
+    "after_days": 30,
+    "new_people_a_day": 2000
+   },
+   {
+    "after_days": 90,
+    "new_people_a_day": null
+   }
+  ],
+  "bad_share_bp": 200,
+  "bad_min": 10,
+  "offers_per_week": 2,
+  "quiet_from": 1260,
+  "quiet_to": 480,
+  "take_back_minutes": 15,
+  "never_taken_back": [
+   "price",
+   "agreement",
+   "payment"
+  ],
+  "place_minutes": [
+   15,
+   60,
+   480
+  ],
+  "place_reasons": [
+   "delivery",
+   "meeting",
+   "shared_trip"
+  ],
+  "helper_a_day": 100,
+  "helper_never": [
+   "agree",
+   "pay",
+   "sign",
+   "share_contact"
+  ],
+  "outside_per_minute": 600,
+  "signature_minutes": 5,
+  "strict": {
+   "clinic": {
+    "readers": [
+     "care_team"
+    ],
+    "keep_days": null,
+    "never": [
+     "diagnosis_by_assistant",
+     "offer"
+    ]
+   },
+   "bank": {
+    "readers": [
+     "assigned",
+     "lead"
+    ],
+    "keep_days": null,
+    "never": [
+     "card_number",
+     "account_change",
+     "offer_without_yes"
+    ]
+   },
+   "school": {
+    "readers": [
+     "class_team",
+     "lead"
+    ],
+    "keep_days": null,
+    "never": [
+     "learner_photo_without_yes",
+     "offer"
+    ]
+   },
+   "betting": {
+    "readers": [
+     "assigned",
+     "lead"
+    ],
+    "keep_days": null,
+    "never": [
+     "odds",
+     "offer",
+     "credit"
+    ]
+   }
+  },
+  "children_never": [
+   "offer",
+   "unknown_business",
+   "news",
+   "outside_helper"
+  ],
+  "keep_reasons": [
+   "law",
+   "open_order",
+   "disagreement"
+  ]
+ },
+ "team": {
+  "call_break_minutes": 30,
+  "voicemail_seconds": 180,
+  "path_steps_max": 60,
+  "path_kinds": [
+   "say",
+   "choose",
+   "ask",
+   "person",
+   "end"
+  ],
+  "practice_min": 100,
+  "calls_never_recorded_without": "a yes from everyone on the call",
+  "week_top": 10
+ },
+ "look": {
+  "text_contrast_x100": 450,
+  "reserved": [
+   "lynkomni",
+   "lynksupport",
+   "lynkassist",
+   "lynkchat"
+  ],
+  "never_changed": [
+   "not_a_person",
+   "block_report_stop",
+   "know_about_me",
+   "five_states",
+   "scam_warnings",
+   "business_behind"
+  ],
+  "keep_look_months": 12,
+  "warn_at_pct": 80
+ },
+ "exact": {
+  "unit_groups": [
+   [
+    "mg",
+    "milligram",
+    "milligrams",
+    "milligrammes",
+    "miligramas",
+    "ሚግ",
+    "ملغ",
+    "ملغم"
+   ],
+   [
+    "ml",
+    "millilitre",
+    "millilitres",
+    "mililitros",
+    "ሚሊ",
+    "مل"
+   ],
+   [
+    "g",
+    "gram",
+    "grams",
+    "grammes",
+    "gramas",
+    "ግራም",
+    "غرام"
+   ],
+   [
+    "kg",
+    "ኪግ",
+    "كغ"
+   ],
+   [
+    "%",
+    "٪"
+   ]
+  ]
+ },
+ "states": {
+  "screen": "Works on a LynkChat screen",
+  "engine": "The engine works and is tested; its screen is still to come",
+  "partner": "Built up to the partner's part, which runs on a test version until a partner is signed",
+  "later": "Not built yet; where says who builds it"
+ },
+ "improvements": [
+  {
+   "n": 1,
+   "name": "One link and one code to chat",
+   "group": "reach",
+   "state": "screen",
+   "where": "chatreach.ts addLink, link"
+  },
+  {
+   "n": 2,
+   "name": "Guest chat",
+   "group": "reach",
+   "state": "screen",
+   "where": "chatreach.ts scan, guestWrite, leaveContact"
+  },
+  {
+   "n": 3,
+   "name": "Basic phones",
+   "group": "reach",
+   "state": "partner",
+   "where": "chatreach.ts phone (text and voice partner on a test version)"
+  },
+  {
+   "n": 4,
+   "name": "Very little data",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts light"
+  },
+  {
+   "n": 5,
+   "name": "No internet",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts OfflineDesk; nearby relay waits for LynkMesh (14)"
+  },
+  {
+   "n": 6,
+   "name": "The phone's own messages",
+   "group": "reach",
+   "state": "partner",
+   "where": "chatreach.ts wayTo (rich text partner on a test version)"
+  },
+  {
+   "n": 7,
+   "name": "Easy move",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts bring"
+  },
+  {
+   "n": 8,
+   "name": "Find a business by need",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts findBusiness"
+  },
+  {
+   "n": 9,
+   "name": "Say it and it is done",
+   "group": "deal",
+   "state": "partner",
+   "where": "chatdeal.ts Plan (the assistant model's partner writes the plan; until then a plan is given)"
+  },
+  {
+   "n": 10,
+   "name": "Small apps inside the chat",
+   "group": "deal",
+   "state": "later",
+   "where": "LynkHub (11, M1)"
+  },
+  {
+   "n": 11,
+   "name": "One basket, two hands",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts basket"
+  },
+  {
+   "n": 12,
+   "name": "Living cards",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts card"
+  },
+  {
+   "n": 13,
+   "name": "What we agreed",
+   "group": "deal",
+   "state": "screen",
+   "where": "chatdeal.ts propose, sayYes"
+  },
+  {
+   "n": 14,
+   "name": "Fair offers",
+   "group": "deal",
+   "state": "screen",
+   "where": "chatdeal.ts counter"
+  },
+  {
+   "n": 15,
+   "name": "Ask several shops at once",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts ask, offer, choose"
+  },
+  {
+   "n": 16,
+   "name": "Pay, share the bill, get money back",
+   "group": "deal",
+   "state": "partner",
+   "where": "chatdeal.ts splitBill, RefundMirror (payment partner on a test version)"
+  },
+  {
+   "n": 17,
+   "name": "Order again",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts again"
+  },
+  {
+   "n": 18,
+   "name": "Returns, repairs and guarantees",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts aftercare"
+  },
+  {
+   "n": 19,
+   "name": "Remind me",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts remind"
+  },
+  {
+   "n": 20,
+   "name": "Gifts",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts gift"
+  },
+  {
+   "n": 21,
+   "name": "Call from the chat",
+   "group": "team",
+   "state": "partner",
+   "where": "chatteam.ts call (call partner on a test version)"
+  },
+  {
+   "n": 22,
+   "name": "Voicemail in writing",
+   "group": "team",
+   "state": "partner",
+   "where": "chatteam.ts voicemail (speech partner on a test version)"
+  },
+  {
+   "n": 23,
+   "name": "Show it live",
+   "group": "team",
+   "state": "partner",
+   "where": "chatteam.ts draw, record"
+  },
+  {
+   "n": 24,
+   "name": "Speak your language, hear theirs",
+   "group": "team",
+   "state": "partner",
+   "where": "speech partner"
+  },
+  {
+   "n": 25,
+   "name": "For people who do not read",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts phone picture steps, every step has a picture, a colour and a number"
+  },
+  {
+   "n": 26,
+   "name": "Live captions",
+   "group": "team",
+   "state": "partner",
+   "where": "speech partner"
+  },
+  {
+   "n": 27,
+   "name": "Both sides write in their own language",
+   "group": "team",
+   "state": "engine",
+   "where": "services/translation.py with chatexact.ts"
+  },
+  {
+   "n": 28,
+   "name": "The business's own words",
+   "group": "team",
+   "state": "engine",
+   "where": "chatexact.ts keepWords"
+  },
+  {
+   "n": 29,
+   "name": "Checked meaning",
+   "group": "team",
+   "state": "engine",
+   "where": "chatexact.ts checkMeaning"
+  },
+  {
+   "n": 30,
+   "name": "Money, dates and units",
+   "group": "team",
+   "state": "engine",
+   "where": "chatexact.ts moneyFor"
+  },
+  {
+   "n": 31,
+   "name": "Search by meaning",
+   "group": "deal",
+   "state": "later",
+   "where": "the search engine in the cloud (14)"
+  },
+  {
+   "n": 32,
+   "name": "Catch me up",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts catchUp"
+  },
+  {
+   "n": 33,
+   "name": "Reactions and stickers",
+   "group": "deal",
+   "state": "later",
+   "where": "the drawings need the designer (7)"
+  },
+  {
+   "n": 34,
+   "name": "Right person, first time",
+   "group": "team",
+   "state": "later",
+   "where": "SUPPORT's routing, built in the SUPPORT session"
+  },
+  {
+   "n": 35,
+   "name": "The ring and Online",
+   "group": "team",
+   "state": "later",
+   "where": "SUPPORT's ring, built in the SUPPORT session"
+  },
+  {
+   "n": 36,
+   "name": "Side threads",
+   "group": "team",
+   "state": "screen",
+   "where": "chatteam.ts side"
+  },
+  {
+   "n": 37,
+   "name": "The call desk",
+   "group": "team",
+   "state": "partner",
+   "where": "chatteam.ts call, voicemail"
+  },
+  {
+   "n": 38,
+   "name": "Answer offline",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts OfflineDesk"
+  },
+  {
+   "n": 39,
+   "name": "The customer at a glance",
+   "group": "team",
+   "state": "engine",
+   "where": "chatteam.ts glance"
+  },
+  {
+   "n": 40,
+   "name": "From chat to sale",
+   "group": "team",
+   "state": "later",
+   "where": "LynkCRM and LynkInv doors (14)"
+  },
+  {
+   "n": 41,
+   "name": "Build a chat path without code",
+   "group": "team",
+   "state": "screen",
+   "where": "chatteam.ts path"
+  },
+  {
+   "n": 42,
+   "name": "The assistant finishes work",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts Plan with the owner's limits"
+  },
+  {
+   "n": 43,
+   "name": "Practice conversations",
+   "group": "team",
+   "state": "engine",
+   "where": "chatteam.ts practise"
+  },
+  {
+   "n": 44,
+   "name": "News from a business",
+   "group": "trust",
+   "state": "screen",
+   "where": "chattrust.ts follow, post, newsFor"
+  },
+  {
+   "n": 45,
+   "name": "Offers people want",
+   "group": "trust",
+   "state": "screen",
+   "where": "chattrust.ts offer"
+  },
+  {
+   "n": 46,
+   "name": "Coaching",
+   "group": "team",
+   "state": "engine",
+   "where": "chatteam.ts week"
+  },
+  {
+   "n": 47,
+   "name": "Branches and brands",
+   "group": "team",
+   "state": "engine",
+   "where": "chatteam.ts branchFor, totals"
+  },
+  {
+   "n": 48,
+   "name": "Open to other tools",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts OutsideDoor; its public API pages are M1's (11)"
+  },
+  {
+   "n": 49,
+   "name": "Scam shield",
+   "group": "trust",
+   "state": "screen",
+   "where": "chattrust.ts scam"
+  },
+  {
+   "n": 50,
+   "name": "Your number stays yours",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts seenBy"
+  },
+  {
+   "n": 51,
+   "name": "What does this business know about me",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts know, forget"
+  },
+  {
+   "n": 52,
+   "name": "Fair limits for new senders",
+   "group": "trust",
+   "state": "screen",
+   "where": "chattrust.ts mayStart, bringList"
+  },
+  {
+   "n": 53,
+   "name": "Children",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts childMay"
+  },
+  {
+   "n": 54,
+   "name": "Private when needed",
+   "group": "trust",
+   "state": "later",
+   "where": "the person's app (7)"
+  },
+  {
+   "n": 55,
+   "name": "Honest words about security",
+   "group": "trust",
+   "state": "screen",
+   "where": "rule, checked by tests/test_chat_world.py"
+  },
+  {
+   "n": 56,
+   "name": "Every chat ends well",
+   "group": "team",
+   "state": "screen",
+   "where": "chatteam.ts openAtClose"
+  },
+  {
+   "n": 57,
+   "name": "The right hour",
+   "group": "trust",
+   "state": "screen",
+   "where": "chattrust.ts fairHour"
+  },
+  {
+   "n": 58,
+   "name": "Holidays and busy days",
+   "group": "team",
+   "state": "screen",
+   "where": "chatteam.ts answerBy"
+  },
+  {
+   "n": 59,
+   "name": "When a business closes for good",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts closeBusiness"
+  },
+  {
+   "n": 60,
+   "name": "Business to business",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts with a business as the customer"
+  },
+  {
+   "n": 61,
+   "name": "Paid advice",
+   "group": "deal",
+   "state": "later",
+   "where": "LynkBooking (8, M4)"
+  },
+  {
+   "n": 62,
+   "name": "Your own assistant may write for you",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts Helpers"
+  },
+  {
+   "n": 63,
+   "name": "Share where you are, for a set time",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts place"
+  },
+  {
+   "n": 64,
+   "name": "Shared chats that finish the job",
+   "group": "shared",
+   "state": "screen",
+   "where": "chatgroup.ts vote, owe, bring, summary"
+  },
+  {
+   "n": 65,
+   "name": "On every screen",
+   "group": "reach",
+   "state": "later",
+   "where": "watch and car apps (14)"
+  },
+  {
+   "n": 66,
+   "name": "Stricter rules where they are needed",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts strict"
+  },
+  {
+   "n": 67,
+   "name": "Take a message back",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts takeBack"
+  },
+  {
+   "n": 68,
+   "name": "A lost or stolen phone",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts lostPhone"
+  },
+  {
+   "n": 69,
+   "name": "Is this person really from the shop",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts isStaff"
+  },
+  {
+   "n": 70,
+   "name": "Help with a disagreement",
+   "group": "deal",
+   "state": "engine",
+   "where": "chatdeal.ts history"
+  },
+  {
+   "n": 71,
+   "name": "Safe pictures",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts picture"
+  },
+  {
+   "n": 72,
+   "name": "Fair search",
+   "group": "reach",
+   "state": "engine",
+   "where": "chatreach.ts findBusiness"
+  },
+  {
+   "n": 73,
+   "name": "What customers ask",
+   "group": "team",
+   "state": "screen",
+   "where": "chatteam.ts week"
+  },
+  {
+   "n": 74,
+   "name": "Keep it tidy",
+   "group": "trust",
+   "state": "engine",
+   "where": "chattrust.ts tidy"
+  },
+  {
+   "n": 75,
+   "name": "The leaders are checked every quarter",
+   "group": "team",
+   "state": "engine",
+   "where": "catalog/leaders.v1.json next_check"
+  }
+ ]
+}

@@ -5,6 +5,7 @@
 | New |
 |---|
 | devices |
+| support |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
 | analytics:exports.read:id |
@@ -260,6 +261,10 @@
 | ops:records.write |
 | pos:orders.read |
 | stock:holds.read |
+| support:articles.read |
+| support:articles.write |
+| support:tickets.read |
+| support:tickets.write |
 
 ## 2026-12-24
 

@@ -793,5 +793,14 @@
  "auto_paper_low_reorder": "Draft a paper order when a printer runs low",
  "why_paper_low_reorder": "A printer is running low on paper, so an order was drafted. Nothing is sent until you confirm.",
  "it_developers": "Apps and developers",
- "it_own_apps": "Own apps"
+ "it_protect": "Protect my things",
+ "it_shipments": "Shipments",
+ "it_driving": "Vehicles",
+ "it_sailing": "Voyages",
+ "it_flying": "Flights",
+ "it_checks": "Checks",
+ "it_own_apps": "Own apps",
+ "it_exchange": "Pay abroad",
+ "it_school": "School",
+ "it_bookings": "Bookings"
 }

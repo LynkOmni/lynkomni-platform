@@ -1,0 +1,12 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ur",
+ "native": "اردو",
+ "source_sha256": "c7a1eed505fedc42ac74bb4aeb727641a160a6a7812029be234c66bf877b5b4c",
+ "texts": {
+  "role_staff": "عملہ",
+  "title": "LynkBooking استقبالیہ"
+ }
+}

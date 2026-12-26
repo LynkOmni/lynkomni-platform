@@ -1,0 +1,26 @@
+/* the label keeps its own look inside any row, list or button, so its class is repeated */
+/* LIVE ALERTS (ts/src/alertcard.ts; owner 24 December 2026). A normal card with a coloured edge and label; red only for "now".
+   Tokens only; logical properties so right-to-left mirrors; nothing flashes. */
+.al { display: block; margin: 0; padding: 12px 14px; border: 1px solid var(--border-strong); border-inline-start-width: 5px; border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); overflow-wrap: anywhere; font-size: 15px; line-height: 1.4; }
+.al p { margin: 0; }
+.al-l-urgent { border-inline-start-color: var(--status-danger-text); }
+.al-l-due { border-inline-start-color: var(--status-warning-text); }
+.al-l-care { border-inline-start-color: var(--status-warning-border); }
+.al-l-note, .al-l-calm { border-inline-start-color: var(--status-neutral-border); }
+.al-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.al-line strong { min-inline-size: 0; }
+.al .al-sub { margin-block-start: 6px; color: var(--text-secondary); font-size: 14px; }
+.al .al-need { color: var(--text-primary); font-weight: 600; }
+.al-tag.al-tag.al-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid transparent; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; line-height: 1.3; max-inline-size: 100%; inline-size: fit-content; align-self: flex-start; justify-self: start; margin: 0; }
+.al-tag.al-tag.al-tag > span { min-inline-size: 0; display: inline; color: inherit; font: inherit; }
+.al-tag.al-tag.al-tag > .al-mark { inline-size: 14px; block-size: 14px; }
+.al-mark { inline-size: 14px; block-size: 14px; flex: none; }
+.al-tag.al-tag.al-tag.al-urgent { background: var(--status-danger-text); color: var(--status-danger-bg); border-color: var(--status-danger-text); }
+.al-tag.al-tag.al-tag.al-due { background: var(--status-warning-text); color: var(--status-warning-bg); border-color: var(--status-warning-text); }
+.al-tag.al-tag.al-tag.al-care { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+.al-tag.al-tag.al-tag.al-note { background: var(--status-neutral-bg); color: var(--status-neutral-text); border-color: var(--status-neutral-border); }
+.al-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
+.al-acts .al-act { min-block-size: 44px; white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+.al-field { margin-block-start: 10px; }
+.al-list { display: flex; flex-direction: column; gap: 10px; }
+.al-list .al-count { margin: 0; font-weight: 700; }

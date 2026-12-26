@@ -84,7 +84,11 @@ class Checker(Base):
         with open(TOOL, encoding="utf-8") as f: src = f.read()
         self.assertEqual(sorted(set(re.findall(r'from "([^"]+)"', src))), ["node:crypto", "node:fs", "node:readline"]); self.assertEqual(re.findall(r"\bfetch\(|WebSocket|XMLHttpRequest|\bimport\(|\brequire\(|child_process|\beval\(", src), [])
 
+    @unittest.skipUnless(os.path.isdir(os.path.join(ROOT, "ts", "dist", "src")), "the compiled TypeScript is needed; the TypeScript job of ci.yml runs this check")
+    @unittest.skipUnless(os.path.isdir(os.path.join(ROOT, "ts", "dist", "src")), "made from the compiled TypeScript: ts/test/tools.test.ts checks it where that is built")
     def test_the_published_file_is_the_present_one(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f: ci = f.read()
+        for tool in ("vote-check", "track-pass"): self.assertIn(f"node sdk/{tool}/build.mjs --check", ci)
         self.assertEqual(subprocess.run(["node", os.path.join(ROOT, "sdk", "vote-check", "build.mjs"), "--check"], capture_output=True).returncode, 0)
 
 

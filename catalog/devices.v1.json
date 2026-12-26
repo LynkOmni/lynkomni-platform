@@ -578,7 +578,22 @@
    "pay-page": "LynkMobile",
    "support-desk": "LynkPC",
    "shop-page": "LynkMobile",
-   "control-center": "LynkPC"
+   "health-my": "LynkMobile",
+   "health-clinic": "LynkTab",
+   "health-pharmacy": "LynkTab",
+   "health-laboratory": "LynkTab",
+   "control-center": "LynkPC",
+   "vote-page": "LynkMobile",
+   "health-ward": "LynkTab",
+   "support-own": "LynkMobile",
+   "health-cover": "LynkTab",
+   "health-community": "LynkMobile",
+   "health-checkin": "LynkKiosk",
+   "health-board": "LynkDScreen",
+   "gate-pass": "LynkMobile",
+   "exchange-phone": "LynkMobile",
+   "school-family": "LynkMobile",
+   "booking-page": "LynkMobile"
   }
  },
  "shapes": {

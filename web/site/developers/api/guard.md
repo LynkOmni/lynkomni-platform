@@ -7,6 +7,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | guard:assets.read | Reads only |
 | guard:rules.read | Reads only |
 | guard:zones.events | Reads only |
+| guard:tracking.read | Reads only |
+| guard:tracking.events | Reads only |
 
 ## What you can ask
 

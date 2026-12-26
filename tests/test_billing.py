@@ -14,7 +14,7 @@ class T(unittest.TestCase):
     def rwf(self, usd): return self.p.c.fx.convert(to_minor(usd * .35, "USD"), "USD", "RWF")   # Rwanda price index 0.35
 
     def test_families_names_and_tiers(self):
-        self.assertEqual(len(FAMILIES), 39); self.assertEqual(len(ENGINES), 3);   # PAYMENTS INTERNAL (2026-11-29): LynkMPay, LynkCart and LynkRecover became internal engines
+        self.assertEqual(len(FAMILIES), 40); self.assertEqual(len(ENGINES), 3);   # PAYMENTS INTERNAL (2026-11-29): LynkMPay, LynkCart and LynkRecover became internal engines
         self.assertEqual(len(SUITE_MEMBERS), 9)   # 24 + the eight of section 4 part 1b + LynkAcademy (2026-11-19) + LynkBet (2026-11-24) + the LOCATION, CCTV and GATE UPDATES (2026-11-26: LynkMotion three ladders for one, LynkTrace, LynkSentry, LynkCCTV, LynkGate); self.assertEqual(OPS_MEMBERS, ["lynkacc", "lynkinv", "lynkcrm", "lynkstat"])
         self.assertEqual(ENGINES["lynkmpay"][:2], ("LynkOmni Merchant Payments", "LynkMPay")); self.assertNotIn("lynkmpay", FAMILIES)
         self.assertEqual(FAMILIES["lynksuite"][2:4], (("free", "plus", "pro", "max"), (0, 32, 81, 205)))

@@ -34,6 +34,11 @@ def problems(r):
     s = r["safe_stop"]
     if s["ask"] != ["owner"] or not {"vessel", "aircraft", "drone"}.isdisjoint(s["kinds"]):
         out.append("only the owner asks for a safe stop, and never for anything on water or in the air")
+    if "sos" not in r["wall"]["private"]:
+        out.append("the wall never shows that someone called for help")
+    for w in ("never a person's name, a place or a note", "duress alert is never on it", "must never look calm", "never silenced"):
+        if w not in r["wall"]["rule"]:
+            out.append(f"the wall rule says: {w}")
     ga = r["gate"]
     if not set(ga["plan"]) | set(ga["allow"]) <= {"owner", "manager"} or not set(ga["never"]) <= set(ga["problems"]) or "theft_mode" not in ga["never"]:
         out.append("only the owner or a manager gives or overrides a pass, and nobody overrides theft mode at the gate")
@@ -52,6 +57,29 @@ def problems(r):
     for w in ("standing still", "never queued offline", "never by voice", "never through the API", "never by LynkAssist"):
         if w not in s["rule"]:
             out.append(f"the safe stop rule says: {w}")
+    for part, words in (("playbooks", ("other than its writer approves", "never changes", "skipped with a reason")),
+                        ("safe_check", ("never where they are", "never as safe", "free on every plan")),
+                        ("after_review", ("cannot be typed", "did not write it", "never who to blame")),
+                        ("sos", ("free on every plan", "the same press counts once", "still raised", "warned not to call", "the duress PIN looks the same", "no place is kept")),
+                        ("hazards", ("only from official warning services", "never says a place is safe", "never shown as no danger", "A person decides"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    kinds = load(os.path.join(ROOT, "catalog", "location.v1.json"))["kinds"]
+    for k, v in r["things"]["types"].items():
+        if v["kind"] not in kinds or v["kind"] == "person" or (v["moved_m"] is None) != (v["kind"] == "animal"):
+            out.append(f"{k} is a kind of the location core, never a person, and only an animal has no spot")
+        if v["moved_m"] and not r["guard"]["moved_m_range"][0] <= v["moved_m"] <= r["guard"]["moved_m_range"][1]:
+            out.append(f"{k} starts inside the distances an owner may set")
+    for part, words in (("things", ("never a thing to protect",)), ("loans", ("before they agree", "never stolen", "never an accusation")),
+                        ("backup", ("never where",)), ("evidence", ("never sends it", "never a position of a person"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    te = r["teams"]
+    if not set(te["two_people"]) <= set(te["carry"]) or "ballots" not in te["two_people"] or not te["every_s"][0] <= te["alone_every_s"] <= te["every_s"][1] or not te["remind_s"] < te["late_s"] < te["urgent_s"]:
+        out.append("ballots need two people, and a missed time goes from a reminder to an incident to an urgent one")
+    for w in ("never an accusation", "never where they are", "never ends a call for help", "Nobody is forgotten", "free on every plan"):
+        if w not in te["rule"]:
+            out.append(f"the teams rule says: {w}")
+    if r["evidence"]["give"] != ["owner"]:
+        out.append("only the owner gives an evidence pack")
     return out
 
 

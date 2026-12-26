@@ -4,7 +4,7 @@
  *  sheet, the first-run language and region card with one-tap English, and the screen's own address (deep link). The device
  *  supplies what only it knows (its screens, search entries, articles, account and sync state) through DsHost. */
 import { explainFind, explainHtml, explainRead, explainShow } from "./explain.js";
-import { lnAct, lnHtml, lnLesson, lnPoint, lnShow } from "./learn.js";
+import { lnAct, lnClear, lnHtml, lnLesson, lnPoint, lnShow } from "./learn.js";
 import type { LnLesson } from "./learn.js";
 import type { ExLine } from "./explain.js";
 import * as SH from "./shell.js";
@@ -96,6 +96,7 @@ export class DeviceShell {
   searchField(): string { return `<button class="dsh-field" data-act="dsh:search" title="${SH.esc(this.h.t("find_or_do_hint"))}">${this.h.icon("ui-search")}<span>${SH.esc(this.h.t("find_or_do"))}</span></button>`; }
 
   overlay(): string {
+    lnClear();
     const { t, icon } = this.h;
     const p = this.firstRun ? "locale" : this.panel;
     if (!p) return "";

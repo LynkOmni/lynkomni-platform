@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Ua faʻamauina o {name} e toesea i le aso.",
+  "fam_absent_how": "Valaau i le aʻoga pe a sese lenei mea.",
+  "fam_agree": "Mea na e malie iai",
+  "fam_best": "Mataupu sili: {subject}",
+  "fam_down": "Ua paʻu {subject} i le {share}",
+  "fam_eve": "Le aso aʻo leʻi faia le suʻega",
+  "fam_fetch": "O ai e mafai ona ave {name}",
+  "fam_grow": "Avanoa tele e tuputupu aʻe ai: {subject}",
+  "fam_no_card": "E leʻi iai se pepa o taunuʻuga e vaʻai iai.",
+  "fam_no_exams": "E leai ni suʻega ua fuafuaina.",
+  "fam_no_place": "E lē faʻaalia lava e le aʻoga le mea o iai se tamaitiiti.",
+  "fam_nothing": "E leai se mea e vaʻai iai iinei.",
+  "fam_pay_wait": "O loʻo faʻatali le kamupani o totogi. E faitauina pe a latou faʻamaonia.",
+  "fam_plan": "Fuafuaga o suʻesuʻega",
+  "fam_plan_note": "O se fautuaga mai aso o suʻega ma togi e oʻo mai nei. Suia aso e pei ona e manaʻo ai.",
+  "fam_rest": "Aso e leai se suʻesuʻega",
+  "fam_sample": "Aiga faʻataʻitaʻi. E leai se mea moni iinei.",
+  "fam_stop": "Toe ave",
+  "fam_title": "Oʻu tamaiti i le aʻoga",
+  "fam_up": "Ua siʻitia {subject} i le {share}",
+  "fam_yes": "Ou te malie"
+ }
+}

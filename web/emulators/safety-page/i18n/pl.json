@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Decyzje dotyczące Ciebie",
   "sfr_again": "Zgłoś coś innego",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Dlaczego mamy ją zmienić?",
   "sfr_ask_online": "Możesz to wysłać, gdy znów będziesz online.",
   "sfr_attached": "Zgłaszasz: {what}",
+  "sfr_call": "Zadzwoń pod {number}",
+  "sfr_call_in": "Numer alarmowy ({country}):",
   "sfr_check": "Śledź zgłoszenie",
   "sfr_check_go": "Pokaż",
   "sfr_check_hint": "Numer, który Ci podaliśmy",
@@ -88,6 +90,7 @@
   "sfr_send": "Wyślij zgłoszenie",
   "sfr_sent": "Dziękujemy. Numer Twojego zgłoszenia to {id}.",
   "sfr_sent_next": "Zachowaj ten numer, aby zapytać o zgłoszenie.",
+  "sfr_stay": "Jak dbać o bezpieczeństwo",
   "sfr_text": "Napisz więcej, jeśli chcesz",
   "sfr_text_hint": "Poproszono mnie o zapłatę kartą podarunkową",
   "sfr_thing": "Co chcesz zgłosić?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Producent powiedział nam, że ta torba to podróbka.",
   "sfr_x_item": "Skórzana torba",
   "sfr_x_restored": "Paragon pokazuje, że torba jest oryginalna.",
-  "title": "Strona bezpieczeństwa",
-  "sfr_call": "Zadzwoń pod {number}",
-  "sfr_call_in": "Numer alarmowy ({country}):",
-  "sfr_stay": "Jak dbać o bezpieczeństwo"
+  "title": "Strona bezpieczeństwa"
  }
 }

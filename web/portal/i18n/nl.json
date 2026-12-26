@@ -282,7 +282,7 @@
   "su_grid_last": "Een tabel houdt minstens één rij.",
   "su_grid_paste": "Rijen plakken uit een spreadsheet",
   "su_grid_paste_hint": "DOCK-1, Dockingstation, stuk, 120.00, 5, 1",
-  "su_grid_paste_how": "Kopieer de rijen in je spreadsheet en plak ze hier, één rij per regel, in de volgorde van de kolommen.",
+  "su_grid_paste_how": "Kopieer de rijen in uw spreadsheet en plak ze hier, één rij per regel, in de volgorde van de kolommen.",
   "su_grid_remove": "Rij {n} verwijderen",
   "su_grid_remove_short": "Verwijderen",
   "su_grid_row": "Rij {n}",

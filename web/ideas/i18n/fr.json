@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Sans mon nom",
   "fk_back": "Revenir à mon idée",
@@ -79,7 +79,7 @@
   "fk_suggest": "Proposer une amélioration",
   "fk_talk": "Parler à l'assistance",
   "fk_tell": "Dites-nous ce qui n'a pas marché",
-  "fk_text": "Dites-nous en plus (facultatif)",
+  "fk_text": "Dites-nous-en plus (facultatif)",
   "fk_text_hint": "Qu'est-ce que cela vous aiderait à faire ?",
   "fk_title": "En quelques mots",
   "fk_title_hint": "Permettre à une table de partager l'addition",
@@ -89,6 +89,24 @@
   "fk_votes": "Votes : {n}",
   "fk_what": "De quoi s'agit-il ?",
   "fk_wrong": "Quelque chose ne va pas ?",
-  "fk_wrong_note": "Une panne ouvre un dossier d'assistance, pour qu'elle ne se perde jamais parmi les idées. Un problème de sécurité va dans un signalement de sécurité."
+  "fk_wrong_note": "Une panne ouvre un dossier d'assistance, pour qu'elle ne se perde jamais parmi les idées. Un problème de sécurité va dans un signalement de sécurité.",
+  "fk_early": "Nouveautés en avance",
+  "fk_early_note": "Certaines nouveautés vous arrivent avant tout le monde, et vous nous dites quoi corriger. Arrêtez quand vous voulez.",
+  "fk_early_on": "Me laisser essayer les nouveautés en premier",
+  "fk_leave_cost": "C'est trop cher",
+  "fk_leave_missing": "Il me manque quelque chose d'important",
+  "fk_leave_not_needed": "Je n'en ai plus besoin",
+  "fk_leave_note": "Votre réponse ne retarde jamais la fermeture.",
+  "fk_leave_other": "Une autre raison",
+  "fk_leave_q": "Pourquoi partez-vous ? (facultatif)",
+  "fk_leave_something_else": "J'utilise autre chose",
+  "fk_leave_thanks": "Merci. L'équipe de LynkOmni ne voit qu'un total, jamais qui a répondu.",
+  "fk_menus": "Menus",
+  "fk_menus_note": "Vos éléments épinglés et ce choix vous suivent sur chaque appareil.",
+  "fk_menus_recent": "Afficher ce que j'ai ouvert récemment",
+  "fk_my_none": "Vous n'avez pas encore envoyé d'idée.",
+  "fk_my_ratings": "Mes notes",
+  "fk_my_sure": "Supprimer cette idée pour de bon",
+  "fk_my_unrated": "Vous n'avez encore noté aucun service."
  }
 }

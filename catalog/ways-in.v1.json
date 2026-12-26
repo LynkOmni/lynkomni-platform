@@ -62,7 +62,7 @@
       "max": 100,
       "separate_from_display_name": true,
       "business_gives": "registered_name",
-      "rule": "Asked once as on the ID document (a business gives its registered name), kept only in the PII vault, never in an event, search, public page, list, export to others, API, webhook or advert, and read only through the gate for a use in legal_name_uses (REAL NAME UPDATE, blueprint 103).",
+      "rule": "Asked once as on the ID document (a business gives its registered name), kept only in the PII vault, never in an event, search, public page, list, export to others, API, webhook or ad, and read only through the gate for a use in legal_name_uses (REAL NAME UPDATE, blueprint 103).",
       "change": {
         "typo_fix_days": 7,
         "otherwise": "the licensed partner's ID check or the company registry check; never support or LynkAssist"
@@ -199,6 +199,12 @@
       "id": "legal_request",
       "receiver": "authority",
       "reason": "law",
+      "section": "12"
+    },
+    {
+      "id": "support_case",
+      "receiver": "support",
+      "reason": "consent",
       "section": "12"
     }
   ],
@@ -368,12 +374,16 @@
       "owner_role_change",
       "staff_role_change",
       "developer_key_new",
-      "elsewhere_sign_in",
       "unlock_everything",
       "advanced_protection_change",
       "account_merge",
       "assist_sensitive_action",
-      "card_details"
+      "card_details",
+      "storefront_delete",
+      "elsewhere_sign_in",
+      "work_apps",
+      "card_rules_loosen",
+      "exchange_money"
     ]
   },
   "offline_sign_in": {

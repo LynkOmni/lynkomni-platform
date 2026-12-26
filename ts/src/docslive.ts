@@ -3,6 +3,7 @@
  *  the same ones. The assistant answers only with lines of these pages and says which page; when they do not answer, it says so. */
 import { DEVDOCS } from "./devdocs.generated.js";
 import { DEVELOPERS } from "./developers.generated.js";
+import { ELSEWHERE } from "./elsewhere.generated.js";
 import { devWrites } from "./devrules.js";
 import type { DevCode } from "./devrules.js";
 import { DP_R, devKind, devKindRule, devPlaceNew, devReset, devShown } from "./devplaces.js";
@@ -77,7 +78,21 @@ const DOC_ON_SITE: Record<string, string> = {
   tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
 };
 const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
-export const docCodeOf = (id: string, lang: string): string => (id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
+/** The one step of Continue with LynkOmni an app does on its own server: the code is swapped for the signed answer. The library most apps use does the same. */
+export function docSignin(lang: string, host: string = ELSEWHERE.issuer): string {
+  const F = [["grant_type", "authorization_code"], ["redirect_uri", "https://app.example.com/back"]] as const, E = [["code", "CODE"], ["code_verifier", "CODE_VERIFIER"], ["client_id", "LYNKOMNI_APP"], ["client_secret", "LYNKOMNI_APP_SECRET"]] as const, url = `${host}/token`, each = (fixed: (k: string, v: string) => string, env: (k: string, v: string) => string, by: string): string => [...F.map(([k, v]) => fixed(k, v)), ...E.map(([k, v]) => env(k, v))].join(by);
+  switch (lang) {
+    case "C#": return `using var http = new HttpClient();\nvar form = new FormUrlEncodedContent(new Dictionary<string, string> {\n${each((k, v) => `  ["${k}"] = "${v}",`, (k, v) => `  ["${k}"] = Environment.GetEnvironmentVariable("${v}")!,`, "\n")}\n});\nvar res = await http.PostAsync("${url}", form);\nConsole.WriteLine($"{(int)res.StatusCode} {await res.Content.ReadAsStringAsync()}");`;
+    case "Go": return `package main\n\nimport (\n\t"fmt"\n\t"io"\n\t"net/http"\n\t"net/url"\n\t"os"\n)\n\nfunc main() {\n\tres, err := http.PostForm("${url}", url.Values{\n${each((k, v) => `\t\t"${k}": {"${v}"},`, (k, v) => `\t\t"${k}": {os.Getenv("${v}")},`, "\n")}\n\t})\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tdefer res.Body.Close()\n\tout, _ := io.ReadAll(res.Body)\n\tfmt.Println(res.StatusCode, string(out))\n}`;
+    case "Java": return `import java.net.URI;\nimport java.net.URLEncoder;\nimport java.net.http.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Map;\nimport java.util.stream.Collectors;\n\nclass Example {\n  static String enc(String s) { return URLEncoder.encode(s, StandardCharsets.UTF_8); }\n  public static void main(String[] args) throws Exception {\n    var form = Map.of(\n${each((k, v) => `        "${k}", "${v}"`, (k, v) => `        "${k}", System.getenv("${v}")`, ",\n")});\n    var body = form.entrySet().stream().map((e) -> enc(e.getKey()) + "=" + enc(e.getValue())).collect(Collectors.joining("&"));\n    var req = HttpRequest.newBuilder(URI.create("${url}")).header("Content-Type", "application/x-www-form-urlencoded")\n        .POST(HttpRequest.BodyPublishers.ofString(body)).build();\n    var res = HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString());\n    System.out.println(res.statusCode() + " " + res.body());\n  }\n}`;
+    case "JavaScript": return `const res = await ${FET}("${url}", {\n  method: "POST",\n  body: new URLSearchParams({\n${each((k, v) => `    ${k}: "${v}",`, (k, v) => `    ${k}: process.env.${v},`, "\n")}\n  }),\n});\nconsole.log(res.status, await res.json());`;
+    case "PHP": return `<?php\n$c = curl_init("${url}");\ncurl_setopt_array($c, [\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_POSTFIELDS => http_build_query([\n${each((k, v) => `    "${k}" => "${v}",`, (k, v) => `    "${k}" => getenv("${v}"),`, "\n")}\n  ]),\n]);\n$out = curl_exec($c);\necho curl_getinfo($c, CURLINFO_RESPONSE_CODE), " ", $out, "\\n";`;
+    case "Python": return `import os, urllib.parse, urllib.request\n\nform = urllib.parse.urlencode({\n${each((k, v) => `    "${k}": "${v}",`, (k, v) => `    "${k}": os.environ["${v}"],`, "\n")}\n}).encode()\nwith urllib.request.urlopen("${url}", form) as res:\n    print(res.status, res.read().decode())`;
+    case "Ruby": return `require "net/http"\n\nres = Net::HTTP.post_form(URI("${url}"), {\n${each((k, v) => `  "${k}" => "${v}",`, (k, v) => `  "${k}" => ENV["${v}"],`, "\n")}\n})\nputs "#{res.code} #{res.body}"`;
+    default: return `curl "${url}" \\\n${each((k, v) => `  --data-urlencode "${k}=${v}"`, (k, v) => `  --data-urlencode "${k}=$${v}"`, " \\\n")}`;
+  }
+}
+export const docCodeOf = (id: string, lang: string): string => (id === "signin" ? docSignin(lang) : id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
 
 // ---- the pages
 /** The fields a permission gives or takes, and whether each may be left empty; null when they are not decided yet. */
@@ -91,7 +106,7 @@ export function docRequests(api: string): { method: "GET" | "POST" | "PATCH"; pa
 }
 export const docError = (code: string, t: DocT): string => t(`dc_x_${code}`);
 export const docSince = (fact: string): string => (DEVDOCS.since as Record<string, string>)[fact] ?? DEVDOCS.first;
-const docVars = (): Record<string, number> => ({ days: DEVELOPERS.idempotency.keep_days, minutes: DEVELOPERS.webhooks.tolerance_s / 60, hours: DEVELOPERS.webhooks.give_up_hours, page: DP_R.page });
+const docVars = (): Record<string, string | number> => ({ url: `${ELSEWHERE.issuer}/.well-known/openid-configuration`, days: DEVELOPERS.idempotency.keep_days, minutes: DEVELOPERS.webhooks.tolerance_s / 60, hours: DEVELOPERS.webhooks.give_up_hours, page: DP_R.page });
 export function docChanges(day = (x: string): string => x): { day: string; facts: string[] }[] {
   const by = new Map<string, string[]>(); for (const [k, v] of Object.entries(DEVDOCS.since as Record<string, string>)) by.set(v, [...(by.get(v) ?? []), k]);
   return [...by.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([d, f]) => ({ day: day(d), facts: f.sort() }));

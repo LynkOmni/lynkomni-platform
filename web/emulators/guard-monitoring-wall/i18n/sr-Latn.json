@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmi",
+  "gwl_k_crash": "Sudar",
+  "gwl_k_custody": "Pokidan pečat",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Neovlašćeno diranje",
+  "gwl_k_theft": "Moguća krađa",
+  "gwl_k_urgent": "Hitno: potrebna kontrolna soba",
+  "gwl_more": "Još alarma: {n}",
+  "gwl_n_taken": "U obradi: {n}",
+  "gwl_n_waiting": "Na čekanju: {n}",
+  "gwl_nobody": "Još niko nije preuzeo",
+  "gwl_old": "Nije ažurno. Poslednje vesti u {time}.",
+  "gwl_quiet": "Nema otvorenih alarma",
+  "gwl_rule": "Alarm nikada nije optužba.",
+  "gwl_since": "Od {time}",
+  "gwl_taken": "U obradi",
+  "gwl_truck": "Kamion {n}",
+  "gwl_van": "Kombi {n}",
+  "title": "Zid za nadzor LynkSentry"
+ }
+}

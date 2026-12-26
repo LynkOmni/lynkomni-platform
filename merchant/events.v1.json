@@ -1083,6 +1083,225 @@
    ],
    "note": "A visitor signed the business's paper at the kiosk: its fingerprint, never who signed."
   },
+  "MoveTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "record",
+    "channel",
+    "lang",
+    "held_until",
+    "next_steps",
+    "early",
+    "late",
+    "sure",
+    "by_automation"
+   ],
+   "note": "A receiver, renter or person was told something about their own parcel, rental, share or an unknown tag, by the way they chose, in their language; held until quiet hours end. Never a name, a contact, a code, a position or who carries it."
+  },
+  "ArrivalWindowChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "shipment_id",
+    "early",
+    "late",
+    "sure"
+   ],
+   "note": "LynkTrace's estimate for a shipment moved (times only). Triggers arrival-window-update."
+  },
+  "StockInTransit": {
+   "written_by": "automation",
+   "payload": [
+    "shipment_id",
+    "on",
+    "by_automation"
+   ],
+   "note": "A shipment left its depot, so its stock is on the way; on false: the step was undone."
+  },
+  "UnknownTrackerSeen": {
+   "written_by": "cloud",
+   "payload": [
+    "tag",
+    "places",
+    "minutes"
+   ],
+   "note": "A person's own phone saw a tag that is not theirs travelling with them: a scrambled number, how many places and how long. Never a place."
+  },
+  "FireListFiled": {
+   "written_by": "automation",
+   "payload": [
+    "incident",
+    "place_id",
+    "inside",
+    "by_automation"
+   ],
+   "note": "The fire list of a place joined a LynkSentry incident: how many people were inside, never who or where."
+  },
+  "VoyageLate": {
+   "written_by": "cloud",
+   "payload": [
+    "voyage_id",
+    "step",
+    "late_s"
+   ],
+   "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
+  },
+  "ShopPublicSet": {
+   "written_by": "cloud",
+   "payload": [
+    "choice",
+    "on",
+    "role"
+   ],
+   "note": "The owner or a manager switched one of the Storefront's public choices: search, the product feed or AI readers. Never who by name."
+  },
+  "StorefrontDeleted": {
+   "written_by": "cloud",
+   "payload": [
+    "role"
+   ],
+   "note": "The owner deleted the Storefront after the step-up card; its addresses answer gone from then on."
+  },
+  "CheckCodesArrived": {
+   "written_by": "cloud",
+   "payload": [
+    "scans",
+    "first",
+    "again"
+   ],
+   "note": "The scans a gate made with no internet reached the cloud: counts only."
+  },
+  "CheckDetailUpdated": {
+   "written_by": "cloud",
+   "payload": [
+    "update",
+    "detail"
+   ],
+   "note": "A person changed one of their own details: which kind, never the detail. On the person's own stream, so it is never a contract event of a business."
+  },
+  "ShopChatOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "topic",
+    "lang"
+   ],
+   "note": "A person asked a shop something before anyone answered. Never what they wrote."
+  },
+  "ShopQuestionAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "topic",
+    "answer",
+    "listings"
+   ],
+   "note": "LynkAssist answered from the shop's own records, or handed the question to its staff."
+  },
+  "ChatAwaySent": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "opens_day",
+    "opens_minute",
+    "lang"
+   ],
+   "note": "The shop is closed: the person was told once, with the time it opens when that is known."
+  },
+  "ReviewAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "sale_id",
+    "lang"
+   ],
+   "note": "A person who said yes was asked once for a review. Never who."
+  },
+  "WalletFiled": {
+   "written_by": "cloud",
+   "payload": [
+    "sale_id",
+    "filed"
+   ],
+   "note": "A receipt and its warranties joined the buyer's own wallet. Never whose."
+  },
+  "MessageSent": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "message_id",
+    "from_lang",
+    "to_lang"
+   ],
+   "note": "A chat message was accepted; its two readers' languages decide whether it is translated. Never the words."
+  },
+  "StorefrontPayoutSent": {
+   "written_by": "cloud",
+   "payload": [
+    "payout",
+    "sales",
+    "paid",
+    "currency"
+   ],
+   "note": "The provider paid a seller out; the figures add up to the sales in it."
+  },
+  "PayslipIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "payslip",
+    "period"
+   ],
+   "note": "LynkAcc's payroll made a payslip. Never whose, and never a figure."
+  },
+  "PreOrderArrived": {
+   "written_by": "cloud",
+   "payload": [
+    "pre_order",
+    "product_id"
+   ],
+   "note": "All the goods of a waiting order are here. Never who waits."
+  },
+  "CardRenewalSoon": {
+   "written_by": "cloud",
+   "payload": [
+    "card",
+    "day",
+    "period"
+   ],
+   "note": "A subscription on a card is likely to take money soon (an estimate)."
+  },
+  "CardSpendOutsideRules": {
+   "written_by": "cloud",
+   "payload": [
+    "txn",
+    "card",
+    "rules"
+   ],
+   "note": "A card payment is outside the organisation's own rules: a reason is asked. The payment is not stopped."
+  },
+  "CardReasonAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "txn",
+    "card"
+   ],
+   "note": "The person who holds the card was asked for a reason."
+  },
+  "RewardLevelChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "member",
+    "level",
+    "up"
+   ],
+   "note": "A member's level changed. The member is a number of this programme only, never a person."
+  },
+  "BirthdayRewardIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "member"
+   ],
+   "note": "A member who chose it got this year's birthday reward. Never the birthday or who."
+  },
   "OutsideOrderPlaced": {
    "written_by": "cloud",
    "payload": [
@@ -1149,6 +1368,39 @@
     "outcome"
    ],
    "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
+  },
+  "CardSideChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "card",
+    "what",
+    "state"
+   ],
+   "note": "A cardholder changed their own spending rules, stopped a shop from taking money or told the issuer of a trip (services/card_side.py). Never the shop, the countries or an amount."
+  },
+  "LearnerAbsent": {
+   "written_by": "cloud",
+   "payload": [
+    "class",
+    "day",
+    "part",
+    "learners"
+   ],
+   "note": "LynkSchool: one class's register for one session says who is away without a reason (learners as references, never a name or a reason). Triggers school-absence-to-guardian."
+  },
+  "GuardianTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "learner",
+    "day",
+    "part",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkSchool: a guardian the school and a court allow was told that a learner was marked absent, or that the mark was put right. Never a name, a contact, a reason or that a limit exists."
   }
  }
 }

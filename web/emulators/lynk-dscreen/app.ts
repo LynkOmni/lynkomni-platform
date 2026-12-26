@@ -1,7 +1,8 @@
 /** LynkDScreen: the main calling screen of LynkQueue (NEW UPDATE 4; build section 3B), on any TV with a browser, display board or
  *  monitor. It only follows the queue keeper: the tickets being called and their counters, "back soon", how many wait in each
  *  section and the QR code to join (changing every few minutes when people may join only at the place). A chime plays and a voice
- *  reads each call in up to two languages. The buttons beside it play reception and the counters. Ticket numbers only, never a name. */
+ *  reads each call in up to two languages. The same screen can show a licensed money changer's own rates (LynkExchange's rate
+ *  board, ts/src/xcboard.ts). The buttons beside it play reception and the counters. Ticket numbers only, never a name. */
 import { Country, EventLog, Words, applyRoot, esc, fitRig, newId, panelChange, panelHtml, reducedMotion, stateButtons } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
@@ -28,11 +29,16 @@ import type { LocPlace } from "../../../ts/src/location.js";
 import { LiveMapWall, MapWallCanvas, mwPlaceHtml, mwPrivateHtml, mwUnitsHtml } from "../../../ts/src/mapwall.js";
 import type { MwLook, MwUnit } from "../../../ts/src/mapwall.js";
 import { MAP_WALL_SAMPLE } from "../../../ts/src/mapwallsample.generated.js";
+import { LiveRates } from "../../../ts/src/xcratelive.js";
+import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
+import { sampleRate } from "../../../ts/src/samplefx.js";
+import { xbBoardView, xbPages, xbRows } from "../../../ts/src/xcboard.js";
+import type { XbLook } from "../../../ts/src/xcboard.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
 const TIERS = ["free", "plus", "pro", "max"] as const;
-const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "check"; calls: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
+const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "check" | "rates" | "old"; calls: string; page?: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -47,6 +53,24 @@ const clock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-$
 const look = (): QuLook => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: t("ds_place"), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>` });
 /** The voice reads in the place's languages (only the words change; the number is read character by character in every one). */
 const speakIn = (lang: string): T => (k, vars = {}) => (W.isTest() ? t(k, vars) : (DATA.i18n[lang]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k).replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m)));
+/** LynkExchange's rate board: a sample seller with its own prices, worked from LynkOmni's one table of sample rates. */
+const now = (): number => Math.floor(Date.now() / 1000);
+const locale = (): string => (S.lang.startsWith("xx") ? "en" : W.htmlLang());
+const decimals = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2;
+const bdNum = (n: string): string => { const d = n.split(".")[1]?.length ?? 0; try { return new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n as unknown as number); } catch { return n; } };
+const curName = (cur: string): string => { try { return new Intl.DisplayNames([locale()], { type: "currency", fallback: "none" }).of(cur) ?? ""; } catch { return ""; } };
+const boardLook = (): XbLook => ({ t, esc, icon, num: bdNum, money: (n, cur) => C.money(n, cur), clock: (x) => clock(x * 1000), name: curName, decimals });
+const boardHome = (): string => { const c = C.pack().currency; return SAMPLE_USD_RATES[c] ? c : "USD"; };
+function boardRates(): LiveRates {
+  const R = new LiveRates(now), home = boardHome(), at = now() - (S.board === "old" ? 86_400 : 900), sells: LiveRates["sellers"][number]["sells"] = {};
+  for (const cur of Object.keys(SAMPLE_USD_RATES).filter((c) => c !== home).sort((a, b) => (a < b ? -1 : 1))) {
+    const m = sampleRate(cur, home, decimals); if (!m) continue; const one = { fee: 0, least: 1, most: 10 ** 12, t: at };
+    sells[`${cur}-${home}`] = { ...one, rate: [m[0] * 99, m[1] * 100] }; sells[`${home}-${cur}`] = { ...one, rate: [m[1] * 100, m[0] * 101] };
+  }
+  R.sellers.push({ id: "s1", name: "Old Market Change", country: C.pack().code, home, licence: "S-s1", regulator: "", until: now() + 90 * 86_400, counter: true, sells }); return R;
+}
+const boardLines = (): number => (S.turn === "sideways" ? 7 : 6);
+const boardCount = (): number => xbPages(xbRows(boardRates(), "s1", boardHome(), decimals).length, boardLines());
 const DM = new DeviceMode(DEVICES, "queue-display");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 
@@ -150,7 +174,11 @@ function drawScreen(): void {
   if (S.board === "notices") { notices(); return; }
   if (S.board === "check") { checkWall(); return; }
   if (S.board === "map" || S.board === "vehicles") { wall(S.board); return; }
-  if (S.board) { arrivals(S.board); return; }
+  if (S.board && S.board !== "rates" && S.board !== "old") { arrivals(S.board); return; }
+  if (S.board) {
+    el.innerHTML = xbBoardView(boardRates(), "s1", boardHome(), boardLook(), S.page ?? 0, boardLines()) + (boardCount() > 1 && S.board === "rates" ? `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:page">${esc(t("ppl_sv_next"))}</button></div>` : "");
+    const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<p class="tname">${esc(t("xc_play"))}</p><div class="tbtns"><button type="button" data-act="ds:fresh">${esc(t("xc_b_rate"))}</button><button type="button" data-act="ds:old">${esc(t("xc_b_day"))}</button></div>`; return;
+  }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
   el.innerHTML = quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
     + (signHtml(SIGN, !top) || band(top?.calledAt ?? null)) + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:again" ${top ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
@@ -166,6 +194,8 @@ function act(a: string): void {
   else if (a.startsWith("ab:")) abAct(a, AR, Date.now(), newId);
   else if (a === "ds:arsay") S.calls = "";
   else if (a === "ds:again") S.said = "";
+  else if (a === "ds:page") S.page = (S.page ?? 0) + 1;
+  else if (a === "ds:fresh" || a === "ds:old") { S.board = a === "ds:old" ? "old" : "rates"; S.page = 0; }
   else if (a.startsWith("ds:vote:")) { const c = SV.sv(); if (c) SV.answer(c.id, "smartphone", { visit: { number: Number(a.slice(8)) } }, { online: S.online }); }
   draw();
 }
@@ -175,8 +205,9 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "rate-board", "rates-old", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check"], (k) => {
     PLAN = spNew(); if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
+    S.page = 0; if (k === "rate-board" || k === "rates-old") { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "rates-old" ? "old" : "rates"; draw(); return; }
     if (k === "check") { ADV.on = false; S.poll = false; S.board = "check"; draw(); return; }
     if (k === "map" || k.startsWith("vehicles")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "map" ? "map" : "vehicles"; wallSample(k); draw(); return; }
     ADV.on = k.endsWith("advert"); SIGN.stop(); STOP.stop(); if (ADV.on) { S.tier = "free"; SIGN.show(); STOP.show(); panel(); }
@@ -207,7 +238,7 @@ function main(): void {
   });
   $("#till").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] !== "mw:private") return; if (el.checked) wallSample("vehicles"); else WALL.setPrivate(false, "owner"); draw(); });
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash") || S.ticks % (S.board ? 10 : 30) === 0 && !S.poll && !document.activeElement?.closest("#screen, #till")) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash") || S.ticks % (S.board ? 10 : 30) === 0 && !S.poll && !document.activeElement?.closest("#screen, #till")) draw(); if (S.board === "rates" && S.ticks % 25 === 0 && boardCount() > 1) { S.page = (S.page ?? 0) + 1; draw(); } }, 400);
   REFIT = fitRig($("#rig"), 724); turnNow();
 }
 main();

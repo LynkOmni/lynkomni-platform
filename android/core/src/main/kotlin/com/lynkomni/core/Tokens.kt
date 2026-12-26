@@ -104,7 +104,8 @@ object Tokens {
         "chat-other-bg" to 0xFFFFFFFFL,
         "chat-other-border" to 0xFFE4E4E7L,
         "chat-line" to 0xFF5B33D6L,
-        "chat-line-rule" to 0xFFB9A6FFL
+        "chat-line-rule" to 0xFFB9A6FFL,
+        "chat-ring" to 0xFF7C4DFFL
     )
     val dark: Map<String, Long> = mapOf(
         "vcard-hub-bg" to 0xFF0C2470L,
@@ -207,7 +208,8 @@ object Tokens {
         "chat-other-bg" to 0xFF27272AL,
         "chat-other-border" to 0xFF3F3F46L,
         "chat-line" to 0xFFC4B5FDL,
-        "chat-line-rule" to 0xFF6A5CA8L
+        "chat-line-rule" to 0xFF6A5CA8L,
+        "chat-ring" to 0xFFC4B5FDL
     )
     val contrastLight: Map<String, Long> = mapOf(
         "vcard-hub-bg" to 0xFF0C2470L,
@@ -310,7 +312,8 @@ object Tokens {
         "chat-other-bg" to 0xFFFFFFFFL,
         "chat-other-border" to 0xFF000000L,
         "chat-line" to 0xFF4C1D95L,
-        "chat-line-rule" to 0xFF4C1D95L
+        "chat-line-rule" to 0xFF4C1D95L,
+        "chat-ring" to 0xFF4C1D95L
     )
     val contrastDark: Map<String, Long> = mapOf(
         "vcard-hub-bg" to 0xFF0C2470L,
@@ -413,7 +416,8 @@ object Tokens {
         "chat-other-bg" to 0xFF000000L,
         "chat-other-border" to 0xFFFFFFFFL,
         "chat-line" to 0xFFC4B5FDL,
-        "chat-line-rule" to 0xFFC4B5FDL
+        "chat-line-rule" to 0xFFC4B5FDL,
+        "chat-ring" to 0xFFC4B5FDL
     )
     val states: Map<String, Triple<String, String, String>> = mapOf(
         "queued" to Triple("Queued", "clock", "neutral"),

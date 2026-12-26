@@ -89,5 +89,12 @@
  "bp_pl_on": "LynkSaver {n}: you save {amount} ({pct})",
  "bp_pl_one": "LynkSaver 1: one more to save",
  "bp_pl_zero": "LynkSaver: save up to {pct}",
- "bp_pl_next": "Next payment on {date}: {price}"
+ "bp_pl_next": "Next payment on {date}: {price}",
+ "bp_app_line": "{n}. App sign-in ({count})",
+ "bp_app_asks": "{app} asks to sign you in.",
+ "bp_app_number": "Type the number on that screen: {numbers}",
+ "bp_app_no": "{n}. No, not me",
+ "bp_app_done": "Look at the other screen. If it did not open, start again there.",
+ "bp_app_gets": "It gets: {facts}",
+ "bp_app_x_fact": "Your display name"
 }

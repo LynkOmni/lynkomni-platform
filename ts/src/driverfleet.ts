@@ -26,7 +26,7 @@ export const fltCost = (p: FltPrinter, j: { pages: number; copies: number; color
 export const fltMonth = (at: number): string => new Date(at * 1000).toISOString().slice(0, 7);
 
 /** Every printer and every paper of one organisation. The names of sites, teams and people are the organisation's own references. */
-export class LiveFleet {
+export class LiveDriverFleet {
   printers: FltPrinter[] = []; jobs: FltJob[] = []; log: FltLine[] = []; limits: { team: string; pages: number }[] = []; private data = new Map<number, Uint8Array>(); private sources = new Set<string>(["lynkomni"]); private wrong = new Map<string, { n: number; until: number }>(); private n = 0;
   constructor(private now: () => number) {}
   private note(what: string, by: string, about: string): void { this.log.push({ at: this.now(), what, by, about }); }

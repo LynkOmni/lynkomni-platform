@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "关于您的决定",
   "sfr_again": "举报其他内容",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "为什么我们应该更改决定？",
   "sfr_ask_online": "您重新联网后可以发送。",
   "sfr_attached": "您正在举报：{what}",
+  "sfr_call": "拨打 {number}",
+  "sfr_call_in": "{country}的紧急电话：",
   "sfr_check": "查询举报",
   "sfr_check_go": "显示",
   "sfr_check_hint": "我们给您的编号",
@@ -88,6 +90,7 @@
   "sfr_send": "发送举报",
   "sfr_sent": "谢谢。您的举报编号是 {id}。",
   "sfr_sent_next": "请保留此编号，以便查询您的举报。",
+  "sfr_stay": "保持安全",
   "sfr_text": "如果愿意，请多说一些",
   "sfr_text_hint": "对方让我用礼品卡付款",
   "sfr_thing": "您要举报什么？",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "制造商告诉我们这个包是仿冒品。",
   "sfr_x_item": "皮包",
   "sfr_x_restored": "收据表明这个包是正品。",
-  "title": "安全页面",
-  "sfr_call": "拨打 {number}",
-  "sfr_call_in": "{country}的紧急电话：",
-  "sfr_stay": "保持安全"
+  "title": "安全页面"
  }
 }

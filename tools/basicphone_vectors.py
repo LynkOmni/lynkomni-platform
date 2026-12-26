@@ -15,6 +15,7 @@ OUT = os.path.join(ROOT, "contract", "vectors", "basicphone.v1.json")
 CTX = {"age": 18, "today": [2026, 11, 26], "age_blocked": False, "lines": [["n1", "New sign-in on your account"], ["n2", "Low stock: Rice 1 kg"], ["n3", "Your day is closed"]], "recovery": "7F3K-9Q2M-X81B-4TZC", "case": "LOCASE-2101-7710-0042", "security_unread": True}
 CTX["articles"] = [[a["id"], a["q"], a["short"]] for a in KP.articles("en")]   # the real public help articles
 PIN = "4719"
+APP = {"signins": [["r1", "Rota Board", "Hall screen", "your display name", ["27", "48", "91"]], ["r0", "Book Club", "", "", ["11", "35", "62"]]]}
 DURESS = "8642"
 TAKEN = ["mamas.kitchen"]
 SESSIONS = [
@@ -38,8 +39,9 @@ SESSIONS = [
     ["3", "00", "3", "1", "00", "0"],
 ]
 PLANS = {"count": 3, "saves": True, "saved": "$49.05", "pct": "15%", "up_to": "25%", "next": ["30 January", "$277.95"]}
-PLAN_SESSIONS = [(["1", "4719", "3", "x", "0", "3", "00", "0"], PLANS), (["1", "8642", "3", "0"], PLANS), (["1", "4719", "3"], dict(PLANS, count=1, saves=False)), (["1", "4719", "3"], dict(PLANS, count=0, saves=False, next=None))]
+PLAN_SESSIONS = [(["1", "4719", "4", "x", "0", "4", "00", "0"], PLANS), (["1", "8642", "4", "0"], PLANS), (["1", "4719", "4"], dict(PLANS, count=1, saves=False)), (["1", "4719", "4"], dict(PLANS, count=0, saves=False, next=None))]
 WAIT_SESSIONS = [["2"], ["1", "4719"]]   # a number that came out under age: Create is blocked until an ID check, sign-in still works
+APP_SESSIONS = [["1", "4719", "3", "5", "48", "1111", "4719"], ["1", "4719", "3", "1"], ["1", "4719", "3", "0", "3", "00", "3", "27", "8642"], ["1", "8642", "3", "0"], ["1", "4719", "3", "91", "LOCKED"]]   # a yes to an app on another screen
 TEXTS = [["New sign-in on your account", None], ["Low stock: Rice 1 kg", "LOSTK-1100-2200-3302"]]
 
 
@@ -56,7 +58,7 @@ def username_check(u):
 
 def build():
     sessions = []
-    for inputs, extra in [(x, {}) for x in SESSIONS] + [(x, {"age_blocked": True}) for x in WAIT_SESSIONS] + [(x, {"plans": p}) for x, p in PLAN_SESSIONS]:
+    for inputs, extra in [(x, {}) for x in SESSIONS] + [(x, {"age_blocked": True}) for x in WAIT_SESSIONS] + [(x, {"plans": p}) for x, p in PLAN_SESSIONS] + [(["1", "4719", "3", "0", "4"], {**APP, "plans": PLANS})] + [(x, APP) for x in APP_SESSIONS]:
         page_ctx = dict(CTX, **extra)
         ctx = dict(page_ctx, pin_check=pin_check, username_check=username_check, taken=lambda u: u in TAKEN)
         st, steps = B.start(), []

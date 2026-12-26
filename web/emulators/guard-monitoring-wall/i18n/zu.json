@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Ama-alamu",
+  "gwl_k_crash": "Ukushayisa",
+  "gwl_k_custody": "Uphawu lokuvala oluphukile",
+  "gwl_k_other": "I-alamu",
+  "gwl_k_tamper": "Ukuphazanyiswa",
+  "gwl_k_theft": "Kungenzeka ukuthi ukwebiwa",
+  "gwl_k_urgent": "Kuyaphuthuma: kudingeka igumbi lokulawula",
+  "gwl_more": "Amanye ama-alamu: {n}",
+  "gwl_n_taken": "Kuyasingathwa: {n}",
+  "gwl_n_waiting": "Kulindile: {n}",
+  "gwl_nobody": "Akekho osekuthathile okwamanje",
+  "gwl_old": "Akusikho okwakamuva. Izindaba zokugcina ngo-{time}.",
+  "gwl_quiet": "Ayikho i-alamu evuliwe",
+  "gwl_rule": "I-alamu ayilona neze icala.",
+  "gwl_since": "Kusukela ngo-{time}",
+  "gwl_taken": "Kuyasingathwa",
+  "gwl_truck": "Iloli {n}",
+  "gwl_van": "Iveni {n}",
+  "title": "Udonga lokuqapha lwe-LynkSentry"
+ }
+}

@@ -59,7 +59,7 @@
 .mcard p{margin:2px 0}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-block:8px}
 .mgrid button{min-height:48px;min-inline-size:0;padding-inline:8px;overflow-wrap:anywhere;text-align:center}
-.mgrid button:only-child{grid-column:1 / -1}   /* a lone button takes the whole row, so a long word (Tamil) never spills */
+.mgrid button:only-child,.mgrid button.wide{grid-column:1 / -1}   /* a lone button takes the whole row, so a long word (Tamil) never spills */
 .mcheck{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .mcheck li{border:1px solid var(--border-subtle);border-radius:var(--radius-small);padding:8px}
 .mcheck strong{display:block;margin-block-end:6px}
@@ -71,3 +71,5 @@
 .pscreen .big { font: 700 18px/1.35 var(--font-heading); margin: 0; }
 .pscreen .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .pscreen .facts li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+.danger{min-height:48px;border-radius:var(--radius-control);border:1px solid var(--status-danger-border);background:var(--status-danger-bg);color:var(--status-danger-text);font:700 15px var(--font-body);cursor:pointer}
+.ask{overflow-wrap:anywhere} .ask h2{margin:0 0 4px}

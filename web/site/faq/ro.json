@@ -104,7 +104,7 @@
    "name": "Cum ajung la o persoană?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Deschideți aici o întrebare și alegeți Încă am nevoie de ajutor. Ce ați întrebat și ce ați citit merg împreună cu dumneavoastră."
+    "text": "Deschideți aici o întrebare și alegeți Încă aveți nevoie de ajutor. Ce ați întrebat și ce ați citit merg împreună cu dumneavoastră."
    }
   },
   {
@@ -240,7 +240,7 @@
    "name": "Cum raportez o reclamă?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Alege „Raportează această reclamă” sub reclamă și spune de ce."
+    "text": "Alegeți „Raportați această reclamă” sub reclamă și spuneți de ce."
    }
   },
   {
@@ -248,7 +248,7 @@
    "name": "De ce a fost oprită reclama mea?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "O persoană a constatat că încalcă o regulă. Îți spunem care și de ce."
+    "text": "O persoană a constatat că încalcă o regulă. Vă spunem care și de ce."
    }
   }
  ]

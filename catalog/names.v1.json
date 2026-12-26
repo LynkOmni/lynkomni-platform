@@ -407,7 +407,8 @@
   {
    "id": "support",
    "name": "LynkSupport",
-   "kind": "service",
+   "kind": "product",
+   "family": "lynksupport",
    "icon": "product-support",
    "spoken": "Link Support"
   },

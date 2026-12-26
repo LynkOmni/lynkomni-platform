@@ -11,6 +11,7 @@ def register(flow, platform):
         def run(f, m, p, now):
             due = k.alerts_due(m, kind, now); told = 0
             for a in due:
+                if kind == "back_in_stock" and platform.person_side.waits(m, k.listings[a["listing"]].get("product"), a["buyer"]): continue      # their own waiting order tells them
                 ref = f"{a['listing']}:{a['price']}:{a['asked']}"
                 r = platform.notifier.notify(message, a["buyer"], ref, now, facts={"item": a["name"], "price": a["price"], "currency": a["currency"]}, record=a["listing"], lang=a["lang"], consent=True)
                 told += r["state"] not in ("refused", "suppressed", "duplicate")

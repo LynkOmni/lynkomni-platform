@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Faʻaiʻuga e uiga ia te oe",
   "sfr_again": "Lipoti se isi mea",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Aisea e tatau ai ona matou suia?",
   "sfr_ask_online": "E mafai ona e lafoina pe a e toe i luga o le initaneti.",
   "sfr_attached": "O loʻo e lipotia: {what}",
+  "sfr_call": "Vili le {number}",
+  "sfr_call_in": "Numera mo faalavelave faafuasei i {country}:",
   "sfr_check": "Mulimuli i se lipoti",
   "sfr_check_go": "Faʻaali",
   "sfr_check_hint": "Le numera na matou avatu",
@@ -88,6 +90,7 @@
   "sfr_send": "Lafo le lipoti",
   "sfr_sent": "Faʻafetai. O le numera o lau lipoti o le {id}.",
   "sfr_sent_next": "Teu lenei numera e fesili ai e uiga i lau lipoti.",
+  "sfr_stay": "Ia saogalemu",
   "sfr_text": "Taʻu mai nisi faʻamatalaga, pe a e manaʻo ai",
   "sfr_text_hint": "Na latou fai mai e totogi i se pepa meaalofa",
   "sfr_thing": "O le a le mea e te manaʻo e lipoti?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Na taʻu mai e le na faia le ato e faʻataʻitaʻi lenei ato.",
   "sfr_x_item": "Ato paʻu",
   "sfr_x_restored": "O loʻo faʻaalia i le lisiti e moni le ato.",
-  "title": "Itulau o le Saogalemu",
-  "sfr_call": "Vili le {number}",
-  "sfr_call_in": "Numera mo faalavelave faafuasei i {country}:",
-  "sfr_stay": "Ia saogalemu"
+  "title": "Itulau o le Saogalemu"
  }
 }

@@ -1,0 +1,10 @@
+{
+ "note": "LynkQuery's robots file cases: ts/src/queryweb.ts and services/query.py must answer the same (rules: RFC 9309 and catalog/query.v1.json).",
+ "robots": [
+  {"text": "User-agent: *\nDisallow: /private\nCrawl-delay: 4\n\nUser-agent: lynkquerybot\nDisallow: /shop/*.pdf$\nAllow: /shop/open.pdf\nDisallow: /cart\nSitemap: https://a.example/pages.xml", "delay": 0, "open": ["/private", "/shop/open.pdf", "/shop/x.pdf?a", "/robots.txt"], "closed": ["/shop/x.pdf", "/shop/a/b.pdf", "/cart/1", "/cart"]},
+  {"text": "User-agent: *\r\nDisallow:\r\n", "delay": 0, "open": ["/", "/x"], "closed": []},
+  {"text": "User-agent: *\nDisallow: /\nAllow: /$\nCrawl-delay: 2.5", "delay": 3, "open": ["/"], "closed": ["/a", "/?q=1"]},
+  {"text": "User-agent: other\nUser-agent: *\nDisallow: /a # not here\nAllow: /a\n\nUser-agent: other\nDisallow: /b", "delay": 0, "open": ["/a", "/b"], "closed": []},
+  {"text": "Disallow: /early\nUser-agent: *\nDisallow: *secret\nCrawl-delay: soon", "delay": 0, "open": ["/early", "/x"], "closed": ["/secret", "/a/secret/b"]}
+ ]
+}

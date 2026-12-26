@@ -12,11 +12,12 @@ action carries duress so the cloud raises the silent alert; owner rule 2026-11-2
 import re
 
 USSD_MAX = 182
-MENU = ("sell", "today", "stock", "help", "suggest")   # suggest: an idea for LynkOmni in a few words (FEEDBACK UPDATE 115.2)
+MENU = ("sell", "today", "stock", "help", "sos", "suggest")   # suggest: an idea for LynkOmni in a few words (FEEDBACK UPDATE 115.2); a new line goes at the end: a number never changes its meaning
+SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "sos", "sos_sent", "suggest", "suggested", "bye")
 IDEA_MIN, IDEA_MAX = 3, 160
-SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "suggest", "suggested", "bye")
 MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
-SUB_MENUS = ("product", "today", "stock", "help", "suggest")   # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+SUB_MENUS = ("product", "today", "stock", "help", "sos", "suggest")   # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+SOS_WORD = "sos"                                      # LynkSentry (catalog/protection.v1.json sos): the same word everywhere, typed or said, from any page
 VOICE_BACK = "back"                                  # the voice gateway's word for back (its recogniser gives the meaning, not the language)
 # MENU ORDER (owner 2026-12-18, catalog/navigation.v1.json menu_order basic_phone): a numbered menu keeps its numbers in every
 # language; a long list shows PER_PAGE lines and "9 More" for the next page (0 goes back a page, then to the menu).
@@ -40,6 +41,12 @@ def heard(text, names=()):
             if _fold(n) == _fold(t):
                 return str(i + 1)
     return t
+
+
+def asks_sos(text):
+    """The word SOS, in any case, with or without full stops, spaces or wide letters; never a longer word."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKC", str(text or "")).lower() if unicodedata.category(c).startswith("L")) == SOS_WORD and not any(c.isdigit() for c in str(text))
 
 
 def start():
@@ -83,6 +90,10 @@ def page(state, ctx):
         return [("ch_sg_write", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "suggested":
         return [("ch_sg_saved", {})]
+    if s == "sos":
+        return [("ch_sos", {}), ("ch_sos_yes", {"n": 1}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "sos_sent":
+        return [("ch_sos_sent", {})]
     return [("ch_bye", {})]
 
 
@@ -91,11 +102,14 @@ def step(state, text, ctx):
     returned only after a correct PIN (ctx["pin_ok"](text))."""
     s, t = dict(state), (text or "").strip()
     scr = s["screen"]
+    if asks_sos(t) and scr not in ("bye", "done"):               # help is never behind a menu or a PIN
+        s["screen"] = "sos_sent"
+        return s, True, {"sos": True}
     if t == MAIN_MENU and scr in SUB_MENUS: return start(), False, None
     if scr == "menu":
         if t == "0": s["screen"] = "bye"; return s, True, None
         if t.isdigit() and 1 <= int(t) <= len(MENU):
-            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help", "suggest": "suggest"}[MENU[int(t) - 1]]
+            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help", "sos": "sos", "suggest": "suggest"}[MENU[int(t) - 1]]
         return s, False, None
     if scr in ("product", "stock") and t == MORE and _window(s, ctx["products"])[1]:
         s["off"] = s.get("off", 0) + PER_PAGE
@@ -124,6 +138,11 @@ def step(state, text, ctx):
         i = idea(t)
         if i: s["screen"] = "suggested"; return s, True, {"suggest": i}
         return s, False, None                                    # a digit or an empty line is not an idea: the page asks again
+    if scr == "sos":
+        if t == "1":
+            s["screen"] = "sos_sent"
+            return s, True, {"sos": True}
+        return (start(), False, None) if t == "0" else (s, False, None)
     if scr in ("today", "stock", "help"):
         return (start(), False, None) if t == "0" else (s, False, None)
     return s, True, None
@@ -137,7 +156,9 @@ def idea(text):
 
 def parse_sms(text):
     """A text-message command, the same numbers as the menu so it works in every language: "1 <product> <quantity> <PIN>" sells,
-    "2" today's sales, "3" stock, "4" help, "5 <words>" an idea. None when the message is not a command."""
+    "2" today's sales, "3" stock, "4" help, "6 <words>" an idea, "5" asks whether to send an SOS and "5 1" sends it, like the word SOS. None when the message is not a command."""
+    if asks_sos(text):
+        return {"command": "sos_sent"}
     parts = re.split(r"\s+", (text or "").strip())
     if not parts or not parts[0].isdigit() or not 1 <= int(parts[0]) <= len(MENU):
         return None
@@ -149,6 +170,8 @@ def parse_sms(text):
     if what == "suggest":
         i = idea(" ".join(parts[1:]))
         return {"command": "suggest", "text": i} if i else {"command": "suggest"}
+    if what == "sos" and parts[1:] == ["1"]:
+        return {"command": "sos_sent"}
     return {"command": what}
 
 
@@ -313,6 +336,123 @@ def map_step(state, text, ctx):
         elif t == str(MORE) and s["off"] + MAP_PAGE < len(ctx["find"](s["place"], s["need"])): s["off"] += MAP_PAGE
         return s, False
     return s, True
+
+
+# ---- LynkGate for a person with a basic phone (GATE UPDATE, blueprint 90): open my gate, my balance, a code for a visitor, pay by plate.
+# Opening and making a code need the person's PIN every time (a duress PIN looks the same and the action carries duress); a charge is
+# paid only when the mobile money provider says so, so the menu only asks the person to approve it on this phone.
+GATE_MENU = ("open", "balance", "visitor", "plate")
+
+
+def gate_start():
+    return {"screen": "menu", "want": "", "plate": ""}
+
+
+def gate_page(state, ctx):
+    """ctx: place (text), balance (text or None), opened (bool), code (code, until) or None, owed(plate) -> text or None."""
+    s = state["screen"]
+    if s == "menu":
+        return [("ga_b_title", {"place": ctx["place"]})] + [("ch_s_choice", {"n": i + 1, "name": ctx["names"][k]}) for i, k in enumerate(GATE_MENU)] + [("ch_end", {"n": 0})]
+    if s == "pin": return [("ppl_door_pin", {})]
+    if s == "open": return [("ga_opened", {})] if ctx.get("opened") else [("ga_b_not_open", {})]
+    if s == "balance": return [("ga_p_balance", {"amount": ctx["balance"]}) if ctx.get("balance") is not None else ("ga_k_no_account", {}), ("ch_back", {"n": 0})]
+    if s == "visitor": return [("ga_b_code", {"code": ctx["code"][0], "time": ctx["code"][1]})] if ctx.get("code") else [("ga_b_no_code", {})]
+    if s == "plate": return [("ga_b_plate", {}), ("ch_back", {"n": 0})]
+    if s == "owed":
+        due = ctx["owed"](state["plate"])
+        return [("ga_to_pay", {"amount": due}), ("ch_s_choice", {"n": 1, "name": ctx["names"]["pay"]}), ("ch_back", {"n": 0})] if due else [("ga_k_no_charge", {}), ("ch_back", {"n": 0})]
+    if s == "asked": return [("ga_b_approve", {})]
+    return [("ch_bye", {})]
+
+
+def gate_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None). Actions: {"open": True}, {"visitor": True}, {"pay": plate}."""
+    s, t = dict(state), (text or "").strip()
+    scr = s["screen"]
+    if scr == "menu":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t.isdigit() and 1 <= int(t) <= len(GATE_MENU):
+            want = GATE_MENU[int(t) - 1]
+            s.update(want=want, screen="pin" if want in ("open", "visitor") else want)
+        return s, False, None
+    if scr == "pin":
+        duress = ctx.get("pin_duress", lambda _t: False)(t)
+        if not duress and not ctx["pin_ok"](t): return gate_start(), False, None      # a wrong PIN opens nothing and goes back to the menu
+        s["screen"] = s["want"]
+        return s, True, dict({s["want"]: True}, **({"duress": True} if duress else {}))
+    if scr == "plate":
+        if t == "0": return gate_start(), False, None
+        if t: s.update(plate=t[:20], screen="owed")
+        return s, False, None
+    if scr == "owed":
+        if t == "0": return gate_start(), False, None
+        if t == "1" and ctx["owed"](s["plate"]): s["screen"] = "asked"; return s, True, {"pay": s["plate"]}
+        return s, False, None
+    if scr == "balance": return (gate_start(), False, None) if t == "0" else (s, False, None)
+    return s, True, None
+
+
+# ---- LynkExchange for a person with a basic phone (EXCHANGE UPDATE, blueprint 65): today's rate, tell me when a rate is reached, my
+# alerts. No money is sent from this menu. A rate always shows its time and says when it is old; an alert is told once and waits in the
+# phone's own messages, so it costs nobody a text. A star is the point in a number, because a keypad has no other.
+XC_MENU = ("rates", "tell", "alerts")
+
+
+def xc_start():
+    return {"screen": "menu", "want": "", "cur": "", "id": "", "off": 0}
+
+
+def xc_page(state, ctx):
+    """ctx: names (rates, tell, alerts, remove), home (code), curs [(code, name)], rate(code) -> {n, time, old} or None,
+    alerts [(id, code, number)], full (bool), told (number) for the alert just made."""
+    s, back = state["screen"], ("ch_back", {"n": 0})
+    pick = lambda rows: [("ch_s_choice", {"n": i + 1, "name": x}) for i, x in enumerate(rows[state["off"]:state["off"] + PER_PAGE])] + ([("ch_more", {"n": MORE})] if len(rows) > state["off"] + PER_PAGE else []) + [back]
+    if s == "menu": return [("xc_t_rates", {})] + [("ch_s_choice", {"n": i + 1, "name": ctx["names"][k]}) for i, k in enumerate(XC_MENU)] + [("ch_end", {"n": 0})]
+    if s == "cur": return pick([n for _, n in ctx["curs"]])
+    if s == "rate":
+        r = ctx["rate"](state["cur"])
+        return ([("xb_b_rate", {"a": state["cur"], "n": r["n"], "b": ctx["home"]}), ("xb_changed", {"time": r["time"]})] + ([("xc_old", {})] if r["old"] else []) if r else [("xc_none", {})]) + [back]
+    if s == "type": return [("xc_alert", {"a": state["cur"], "b": ctx["home"]}), back]
+    if s == "told": return [("xc_alert_on", {"a": state["cur"], "n": ctx["told"], "b": ctx["home"]}), ("xb_b_where", {})]
+    if s == "full": return [("xc_full", {}), ("xc_full_how", {}), back]
+    if s == "alerts": return pick([f"{c} 1 = {ctx['home']} {n}" for _, c, n in ctx["alerts"]]) if ctx["alerts"] else [("xb_b_none", {}), back]
+    if s == "one": return [("xb_b_rate", {"a": c, "n": n, "b": ctx["home"]}) for i, c, n in ctx["alerts"] if i == state["id"]] + [("ch_s_choice", {"n": 1, "name": ctx["names"]["remove"]}), back]
+    return [("ch_bye", {})]
+
+
+def xc_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None). Actions: {"alert": [code, number typed]}, {"stop": alert id}."""
+    s, t = dict(state), (text or "").strip()
+    scr = s["screen"]
+    if scr == "menu":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t.isdigit() and 1 <= int(t) <= len(XC_MENU):
+            want = XC_MENU[int(t) - 1]
+            s.update(want=want, off=0, screen="alerts" if want == "alerts" else "full" if want == "tell" and ctx["full"] else "cur")
+        return s, False, None
+    if t == MAIN_MENU and scr != "told": return xc_start(), False, None
+    if scr in ("cur", "alerts"):
+        rows = ctx["curs"] if scr == "cur" else ctx["alerts"]
+        if t == "0":
+            if s["off"]: s["off"] -= PER_PAGE; return s, False, None
+            return xc_start(), False, None
+        if t == MORE and len(rows) > s["off"] + PER_PAGE: s["off"] += PER_PAGE; return s, False, None
+        if t.isdigit() and 1 <= int(t) <= PER_PAGE and s["off"] + int(t) <= len(rows):
+            row = rows[s["off"] + int(t) - 1]
+            s.update(cur=row[0], screen="type" if s["want"] == "tell" else "rate") if scr == "cur" else s.update(id=row[0], screen="one")
+        return s, False, None
+    if scr in ("rate", "full"): return (xc_start(), False, None) if t == "0" else (s, False, None)
+    if scr == "type":
+        if t == "0": s["screen"] = "cur"; return s, False, None
+        n = t.replace("*", ".")
+        if not ctx["number"](n): return s, False, None          # not a number above nothing: the same question again
+        s["screen"] = "told"
+        return s, True, {"alert": [s["cur"], n]}
+    if scr == "one":
+        if t == "1": s.update(screen="alerts", off=0); return s, False, {"stop": s["id"]}
+        if t == "0": s.update(screen="alerts", off=0)
+        return s, False, None
+    return s, True, None
 
 
 def render(lines, words):

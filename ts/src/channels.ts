@@ -5,18 +5,18 @@
 import { askIntent } from "./queue.js";
 import type { AskIntent } from "./queue.js";
 export const USSD_MAX = 182;
-export const CH_MENU = ["sell", "today", "stock", "help", "suggest"] as const;
+export const CH_MENU = ["sell", "today", "stock", "help", "sos", "suggest"] as const;
 const CH_IDEA_MIN = 3, CH_IDEA_MAX = 160;
 /** The words of an idea as sent, or null: it needs at least three letters. */
 export function chIdea(text: string): string | null { const t = [...(text ?? "").trim().replace(/\s+/g, " ")].slice(0, CH_IDEA_MAX).join("").trim(); return (t.match(/\p{L}/gu)?.length ?? 0) >= CH_IDEA_MIN ? t : null; }
-export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "suggest" | "suggested" | "bye";
+export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "sos" | "sos_sent" | "suggest" | "suggested" | "bye";
 export interface ChState { screen: ChScreen; prod: number | null; qty: number | null; off?: number }
 export type ChLine = [string, Record<string, string | number>];
 export interface ChCtx { products: [string, string, string][]; today: [number, string]; receipt?: string; pinOk: (t: string) => boolean; pinDuress?: (t: string) => boolean }
 
 /** NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu with a Back line; 0 stays Back; the voice word back is 0. */
 export const CH_MAIN_MENU = "00";
-export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help", "suggest"];
+export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help", "sos", "suggest"];
 export const CH_VOICE_BACK = "back";
 // MENU ORDER (owner 2026-12-18): numbered menus keep their numbers in every language; a long list shows CH_PER_PAGE lines and
 // "9 More" for the next page (0 goes back a page, then to the menu); on a voice call an item may be said by its name.
@@ -33,6 +33,8 @@ const chWindow = <T>(s: ChState, items: readonly T[]): [T[], boolean] => { const
 /** The names on the page the person is on, in order, for chHeard. */
 export const chShownNames = (s: ChState, ctx: Pick<ChCtx, "products">): string[] => (s.screen === "product" || s.screen === "stock" ? chWindow(s, ctx.products)[0].map((p) => p[0]) : []);
 const MM: ChLine = ["ch_main_menu", { n: CH_MAIN_MENU }];
+/** The word SOS (catalog/protection.v1.json sos), typed or said, in any case, with or without full stops or wide letters. */
+export const chAsksSos = (text: string): boolean => !/\p{Nd}/u.test(text ?? "") && (text ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}]/gu, "") === "sos";
 export const chStart = (): ChState => ({ screen: "menu", prod: null, qty: null, off: 0 });
 
 export function chPage(s: ChState, ctx: Omit<ChCtx, "pinOk">): ChLine[] {
@@ -48,20 +50,23 @@ export function chPage(s: ChState, ctx: Omit<ChCtx, "pinOk">): ChLine[] {
     case "help": return [["ch_help", {}], ["ch_back", { n: 0 }], MM];
     case "suggest": return [["ch_sg_write", {}], ["ch_back", { n: 0 }], MM];
     case "suggested": return [["ch_sg_saved", {}]];
+    case "sos": return [["ch_sos", {}], ["ch_sos_yes", { n: 1 }], ["ch_back", { n: 0 }], MM];
+    case "sos_sent": return [["ch_sos_sent", {}]];
     default: return [["ch_bye", {}]];
   }
 }
 
 const digit = (t: string): boolean => /^\d+$/.test(t);
-export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, boolean, { sale: number; qty_milli: number; duress?: true } | { suggest: string } | null] {
+export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, boolean, { sale: number; qty_milli: number; duress?: true } | { suggest: string } | { sos: true } | null] {
   const s: ChState = { ...state }, t = (text ?? "").trim();
+  if (chAsksSos(t) && s.screen !== "bye" && s.screen !== "done") { s.screen = "sos_sent"; return [s, true, { sos: true }]; }   // help is never behind a menu or a PIN
   if (t === CH_MAIN_MENU && CH_SUB_MENUS.includes(s.screen)) return [chStart(), false, null];
   if ((s.screen === "product" || s.screen === "stock") && t === CH_MORE && chWindow(s, ctx.products)[1]) { s.off = (s.off ?? 0) + CH_PER_PAGE; return [s, false, null]; }
   if ((s.screen === "product" || s.screen === "stock") && t === "0" && (s.off ?? 0) > 0) { s.off = Math.max(0, (s.off ?? 0) - CH_PER_PAGE); return [s, false, null]; }
   switch (s.screen) {
     case "menu":
       if (t === "0") { s.screen = "bye"; return [s, true, null]; }
-      if (digit(t) && Number(t) >= 1 && Number(t) <= CH_MENU.length) s.screen = ({ sell: "product", today: "today", stock: "stock", help: "help", suggest: "suggest" } as const)[CH_MENU[Number(t) - 1]!];
+      if (digit(t) && Number(t) >= 1 && Number(t) <= CH_MENU.length) s.screen = ({ sell: "product", today: "today", stock: "stock", help: "help", sos: "sos", suggest: "suggest" } as const)[CH_MENU[Number(t) - 1]!];
       return [s, false, null];
     case "product":
       if (t === "0") return [chStart(), false, null];
@@ -75,14 +80,18 @@ export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, bool
       if (ctx.pinDuress?.(t)) { s.screen = "done"; return [s, true, { sale: s.prod ?? 0, qty_milli: (s.qty ?? 0) * 1000, duress: true }]; }   // the same page; the cloud raises the alert silently
       return [chStart(), false, null];
     case "suggest": { if (t === "0") return [chStart(), false, null]; const i = chIdea(t); if (!i) return [s, false, null]; s.screen = "suggested"; return [s, true, { suggest: i }]; }
+    case "sos":
+      if (t === "1") { s.screen = "sos_sent"; return [s, true, { sos: true }]; }
+      return t === "0" ? [chStart(), false, null] : [s, false, null];
     case "today": case "stock": case "help":
       return t === "0" ? [chStart(), false, null] : [s, false, null];
     default: return [s, true, null];
   }
 }
 
-export type SmsCommand = { command: "sell"; product: number; qty_milli: number; pin: string } | { command: "today" | "stock" | "help" } | { command: "suggest"; text?: string };
+export type SmsCommand = { command: "sell"; product: number; qty_milli: number; pin: string } | { command: "today" | "stock" | "help" | "sos" | "sos_sent" } | { command: "suggest"; text?: string };
 export function parseSms(text: string): SmsCommand | null {
+  if (chAsksSos(text)) return { command: "sos_sent" };
   const parts = (text ?? "").trim().split(/\s+/);
   const first = parts[0] ?? "";
   if (!digit(first) || Number(first) < 1 || Number(first) > CH_MENU.length) return null;
@@ -92,6 +101,7 @@ export function parseSms(text: string): SmsCommand | null {
     return { command: "sell", product: Number(parts[1]) - 1, qty_milli: Number(parts[2]) * 1000, pin: parts[3]! };
   }
   if (what === "suggest") { const i = chIdea(parts.slice(1).join(" ")); return i ? { command: "suggest", text: i } : { command: "suggest" }; }
+  if (what === "sos" && parts.length === 2 && parts[1] === "1") return { command: "sos_sent" };
   return { command: what };
 }
 

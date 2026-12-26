@@ -1504,26 +1504,26 @@
     {
      "theme": "light",
      "file": "charts/chart-pricing-ladder.light.svg",
-     "sha256": "2e721aee03308a1162c5c0ee94315769f1b237d03aa27fc2e81e715784dda0ef",
-     "bytes": 44631
+     "sha256": "bdfc00e34aa04517e261c2dbef99c5c8378616ab80a2cfdb4a6068dbc9f4883a",
+     "bytes": 45755
     },
     {
      "theme": "dark",
      "file": "charts/chart-pricing-ladder.dark.svg",
-     "sha256": "25c69902fdc58b53f4d8469fc02f1ddc66ab2de5f28d8dd99f7ae524f2bda89e",
-     "bytes": 44631
+     "sha256": "1a311e8e0d5ce32543ace793440b9266f72588f5280923994b4b2410f2cd6191",
+     "bytes": 45755
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-pricing-ladder.contrast-light.svg",
-     "sha256": "9597880a79957274f7cb0813f0333cad76d89fc44062c0d668b8225781fecf27",
-     "bytes": 44631
+     "sha256": "3872a0dacdf7fa8b4fe918b0eb0ba8957a39631ab5db7353ef421b787bc642b7",
+     "bytes": 45755
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-pricing-ladder.contrast-dark.svg",
-     "sha256": "27897806cb803999bf629314956078f2d7653377fb8b6a5c28ecf1aeee8c7f23",
-     "bytes": 44631
+     "sha256": "c52b630749b2ebdf4ef00e3b010b35d36e4be0d33e7b6dd6fb724a7ac7dc672a",
+     "bytes": 45755
     }
    ]
   },
@@ -2654,6 +2654,43 @@
      "file": "illustrations/product-check.contrast-dark.svg",
      "sha256": "aac3565f93e255b30a4a2c5c7cfb83c97aea4c7dc85d16180a33478f981369ba",
      "bytes": 2087
+    }
+   ]
+  },
+  "product-support": {
+   "kind": "illustration",
+   "alt": "A help ticket with one step done and one under way, beside a headset around an answer bubble",
+   "purpose": "Empty state, feature header and onboarding for LynkSupport",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/product-support.light.svg",
+     "sha256": "34de2640da04176509f07231198b6639def457c36d08f38c37bb4d120bdbb6ba",
+     "bytes": 1866
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/product-support.dark.svg",
+     "sha256": "8cf0807159f49ab3199be017a496439da42dd449fa56cc0a6a1ab08697dd3aa3",
+     "bytes": 1866
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/product-support.contrast-light.svg",
+     "sha256": "24770165a5102251d7c1fdec061d7cb687dd582477874a06b0d41a2dfe351b81",
+     "bytes": 1866
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/product-support.contrast-dark.svg",
+     "sha256": "0836c1d170a327135faeabcbb6524cf8d23e25bb15361721fa5e06eb3173d42f",
+     "bytes": 1866
     }
    ]
   },

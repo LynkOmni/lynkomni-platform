@@ -17,20 +17,51 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkbooking": [
+   "booking.business",
+   "booking.ticket",
+   "booking.message"
+  ],
   "lynkcheck": [
    "device.fit",
-   "message.origin"
+   "message.origin",
+   "document.code",
+   "ticket.used_once",
+   "thing.label",
+   "child.pick_up",
+   "thing.inspection",
+   "helper.permission"
+  ],
+  "lynkmarket": [
+   "delivery.rider",
+   "delivery.company"
+  ],
+  "lynkmotion_land": [
+   "motion.paper",
+   "motion.walk_round",
+   "motion.start_work",
+   "motion.vehicle_register"
   ],
   "lynkqueue": [
    "queue.ticket",
    "queue.staff_pattern"
+  ],
+  "lynkschool": [
+   "school.fetch",
+   "school.roll_call",
+   "school.meal"
   ],
   "lynksurvey": [
    "survey.answer",
    "survey.results"
   ],
   "lynktrace": [
+   "trace.hand_over",
+   "trace.custody",
    "trace.pass"
+  ],
+  "partner_hub": [
+   "partner.paper"
   ],
   "support": [
    "support.caller"
@@ -867,6 +898,482 @@
    "expect": {
     "acts_alone": true,
     "billed": false,
+    "kind": "motion.paper",
+    "native": "ok",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "ok"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.paper",
+    "native": "ends_soon",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "ends_soon"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.paper",
+    "native": "ended",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "ended"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.paper",
+    "native": "missing",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "missing"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "clean",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "clean"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "minor",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "minor"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "unsafe",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "unsafe"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "not_done",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "not_done"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "ready",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "ready"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "blocked",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "blocked"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "look",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "look"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "matches",
+    "person_decides": false,
+    "record": "LOVER",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "matches"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "differs",
+    "person_decides": true,
+    "record": "LOVER",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "differs"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "reported_stolen",
+    "person_decides": true,
+    "record": "LOVER",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "reported_stolen"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "not_known",
+    "person_decides": true,
+    "record": "LOVER",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "not_known"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "sent",
+    "person_decides": false,
+    "record": "LOVER",
+    "result": "waiting",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "sent"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.hand_over",
+    "native": "sealed",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.hand_over",
+   "native": "sealed"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "trace.hand_over",
+    "native": "gap",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynktrace"
+   },
+   "kind": "trace.hand_over",
+   "native": "gap"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.hand_over",
+    "native": "no_proof",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.hand_over",
+   "native": "no_proof"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "whole",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "whole"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "gap",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "gap"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "changed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "changed"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "none",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "none"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "delivery.rider",
+    "native": "verified",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.rider",
+   "native": "verified"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "delivery.rider",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.rider",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "delivery.rider",
+    "native": "paused",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.rider",
+   "native": "paused"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "delivery.rider",
+    "native": "please_check",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.rider",
+   "native": "please_check"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "delivery.rider",
+    "native": "removed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.rider",
+   "native": "removed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "delivery.company",
+    "native": "verified",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.company",
+   "native": "verified"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "delivery.company",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.company",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "delivery.company",
+    "native": "paused",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.company",
+   "native": "paused"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "delivery.company",
+    "native": "please_check",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.company",
+   "native": "please_check"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "delivery.company",
+    "native": "removed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmarket"
+   },
+   "kind": "delivery.company",
+   "native": "removed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
     "kind": "trace.pass",
     "native": "intact",
     "person_decides": false,
@@ -904,9 +1411,2806 @@
    },
    "kind": "trace.pass",
    "native": "broken"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "partner.paper",
+    "native": "fine",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "partner_hub"
+   },
+   "kind": "partner.paper",
+   "native": "fine"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "partner.paper",
+    "native": "ending",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "partner_hub"
+   },
+   "kind": "partner.paper",
+   "native": "ending"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "partner.paper",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "partner_hub"
+   },
+   "kind": "partner.paper",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "partner.paper",
+    "native": "ended",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "partner_hub"
+   },
+   "kind": "partner.paper",
+   "native": "ended"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "partner.paper",
+    "native": "missing",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "partner_hub"
+   },
+   "kind": "partner.paper",
+   "native": "missing"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "real",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "altered",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "altered"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "replaced",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "replaced"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "cancelled",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "cancelled"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "expired",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "expired"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "not_real",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "not_real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "not_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "not_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "document.code",
+    "native": "needs_internet",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "needs_internet"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "first_use",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "first_use"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "used",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "used"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "wrong_place",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "wrong_place"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "wrong_day",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "wrong_day"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "cancelled",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "cancelled"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "not_real",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "not_real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "not_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "not_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "needs_internet",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "needs_internet"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "genuine",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "genuine"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "scanned_too_often",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "scanned_too_often"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "recalled",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "recalled"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "expired",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "expired"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "not_real",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "not_real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "not_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "not_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "needs_internet",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "needs_internet"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "child.pick_up",
+    "native": "named",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "child.pick_up",
+   "native": "named"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "child.pick_up",
+    "native": "ask_parent",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "child.pick_up",
+   "native": "ask_parent"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.inspection",
+    "native": "passed",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.inspection",
+   "native": "passed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.inspection",
+    "native": "not_passed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.inspection",
+   "native": "not_passed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.inspection",
+    "native": "overdue",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.inspection",
+   "native": "overdue"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "thing.inspection",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.inspection",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.permission",
+    "native": "allowed",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.permission",
+   "native": "allowed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.permission",
+    "native": "unknown",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.permission",
+   "native": "unknown"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.permission",
+    "native": "stopped",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.permission",
+   "native": "stopped"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.permission",
+    "native": "ended",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.permission",
+   "native": "ended"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.permission",
+    "native": "not_allowed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.permission",
+   "native": "not_allowed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.permission",
+    "native": "over_limit",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.permission",
+   "native": "over_limit"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.fetch",
+    "native": "named",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.fetch",
+   "native": "named"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.fetch",
+    "native": "not_named",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.fetch",
+   "native": "not_named"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.roll_call",
+    "native": "all_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.roll_call",
+   "native": "all_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "school.roll_call",
+    "native": "looking",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkschool"
+   },
+   "kind": "school.roll_call",
+   "native": "looking"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "school.roll_call",
+    "native": "ended_missing",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkschool"
+   },
+   "kind": "school.roll_call",
+   "native": "ended_missing"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.meal",
+    "native": "fine",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.meal",
+   "native": "fine"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.meal",
+    "native": "must_not_eat",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.meal",
+   "native": "must_not_eat"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "verified",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "verified"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "refused",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "refused"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "look",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "look"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "ok",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "ok"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "used",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "used"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "early",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "early"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "over",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "over"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "elsewhere",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "elsewhere"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "not_valid",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "not_valid"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.message",
+    "native": "no_sign",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.message",
+   "native": "no_sign"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "booking.message",
+    "native": "signs",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.message",
+   "native": "signs"
   }
  ],
  "description": "Shared cases for LynkCheck's one check engine (catalog/checks.v1.json): every built kind with each of its own outcomes and the result the Python reference gives. Generated by tools/checks_vectors.py.",
+ "flows": {
+  "flow": {
+   "countries": {
+    "KE": [
+     "background",
+     "identity"
+    ]
+   },
+   "keep_months": 12,
+   "more": {
+    "high": [
+     "background"
+    ],
+    "medium": [
+     "address",
+     "identity"
+    ]
+   },
+   "name": "Staff",
+   "payer": "business",
+   "steps": [
+    "identity",
+    "reference"
+   ]
+  },
+  "practice": [
+   {
+    "country": "RW",
+    "expect": {
+     "law": [],
+     "level": "low",
+     "result": "passed",
+     "steps": [
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      }
+     ]
+    },
+    "person": "clear",
+    "signs": []
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [],
+     "level": "low",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      }
+     ]
+    },
+    "person": "unclear",
+    "signs": []
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [],
+     "level": "low",
+     "result": "not_passed",
+     "steps": [
+      {
+       "result": "not_passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      }
+     ]
+    },
+    "person": "wrong",
+    "signs": []
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [],
+     "level": "medium",
+     "result": "passed",
+     "steps": [
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "clear",
+    "signs": [
+     "many_tries"
+    ]
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [],
+     "level": "medium",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "unclear",
+    "signs": [
+     "many_tries"
+    ]
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [],
+     "level": "medium",
+     "result": "not_passed",
+     "steps": [
+      {
+       "result": "not_passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "wrong",
+    "signs": [
+     "many_tries"
+    ]
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "high",
+     "result": "passed",
+     "steps": [
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      },
+      {
+       "result": "passed",
+       "step": "background"
+      }
+     ]
+    },
+    "person": "clear",
+    "signs": [
+     "many_tries",
+     "shared_face"
+    ]
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "high",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      },
+      {
+       "result": "passed",
+       "step": "background"
+      }
+     ]
+    },
+    "person": "unclear",
+    "signs": [
+     "many_tries",
+     "shared_face"
+    ]
+   },
+   {
+    "country": "RW",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "high",
+     "result": "not_passed",
+     "steps": [
+      {
+       "result": "not_passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "reference"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      },
+      {
+       "result": "passed",
+       "step": "background"
+      }
+     ]
+    },
+    "person": "wrong",
+    "signs": [
+     "many_tries",
+     "shared_face"
+    ]
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "low",
+     "result": "passed",
+     "steps": [
+      {
+       "result": "passed",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      }
+     ]
+    },
+    "person": "clear",
+    "signs": []
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "low",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      }
+     ]
+    },
+    "person": "unclear",
+    "signs": []
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "low",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      }
+     ]
+    },
+    "person": "wrong",
+    "signs": []
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "medium",
+     "result": "passed",
+     "steps": [
+      {
+       "result": "passed",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "clear",
+    "signs": [
+     "many_tries"
+    ]
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "medium",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "unclear",
+    "signs": [
+     "many_tries"
+    ]
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "medium",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "wrong",
+    "signs": [
+     "many_tries"
+    ]
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "high",
+     "result": "passed",
+     "steps": [
+      {
+       "result": "passed",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "clear",
+    "signs": [
+     "many_tries",
+     "shared_face"
+    ]
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "high",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "unclear",
+    "signs": [
+     "many_tries",
+     "shared_face"
+    ]
+   },
+   {
+    "country": "KE",
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "level": "high",
+     "result": "please_check",
+     "steps": [
+      {
+       "result": "please_check",
+       "step": "background"
+      },
+      {
+       "result": "passed",
+       "step": "identity"
+      },
+      {
+       "result": "passed",
+       "step": "address"
+      }
+     ]
+    },
+    "person": "wrong",
+    "signs": [
+     "many_tries",
+     "shared_face"
+    ]
+   }
+  ],
+  "problems": [
+   {
+    "expect": null,
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": "name",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": " ",
+     "payer": "business",
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": "steps",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "steps": []
+    }
+   },
+   {
+    "expect": "steps",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "steps": [
+      "identity",
+      "identity"
+     ]
+    }
+   },
+   {
+    "expect": "steps",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "steps": [
+      "face"
+     ]
+    }
+   },
+   {
+    "expect": "level",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "low": [
+       "address"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": "country",
+    "flow": {
+     "countries": {
+      "ke": [
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": "keep",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 0,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": "quiet",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "quiet_days": 6,
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": "quiet",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "quiet_days": 181,
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": null,
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "business",
+     "quiet_days": 7,
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   },
+   {
+    "expect": "payer",
+    "flow": {
+     "countries": {
+      "KE": [
+       "background",
+       "identity"
+      ]
+     },
+     "keep_months": 12,
+     "more": {
+      "high": [
+       "background"
+      ],
+      "medium": [
+       "address",
+       "identity"
+      ]
+     },
+     "name": "Staff",
+     "payer": "nobody",
+     "steps": [
+      "identity",
+      "reference"
+     ]
+    }
+   }
+  ]
+ },
+ "helper": {
+  "drafts": [
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {
+      "background": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "child_clearance": "children",
+      "insurance": "drives",
+      "licence": "drives",
+      "qualification": "children"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "background": "money",
+      "child_clearance": "children",
+      "insurance": "drives",
+      "licence": "drives",
+      "qualification": "children"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference"
+     ],
+     "why": {
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference"
+     ],
+     "why": {
+      "background": "money",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "child_clearance": "children",
+      "qualification": "children",
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "background": "money",
+      "child_clearance": "children",
+      "qualification": "children",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_tenant"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_tenant"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "registry",
+      "owners",
+      "tax_number",
+      "bank_account",
+      "screening"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_supplier"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "registry",
+      "owners",
+      "tax_number",
+      "bank_account",
+      "screening"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_supplier"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "registry"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_seller"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "registry"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_seller"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference"
+     ],
+     "why": {
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference"
+     ],
+     "why": {
+      "background": "money",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "insurance": "drives",
+      "licence": "drives",
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "background": "money",
+      "insurance": "drives",
+      "licence": "drives",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "event_entry"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "event_entry"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "customer"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "customer"
+   }
+  ],
+  "explain": [
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [
+      "licence"
+     ],
+     "disputed": false,
+     "left": 1,
+     "level": "medium",
+     "open": [
+      {
+       "look": "paper",
+       "step": "identity",
+       "why": "unclear"
+      }
+     ],
+     "people": 1,
+     "signs": [
+      "shared_number"
+     ]
+    },
+    "have": 0,
+    "signs": [
+     "shared_number"
+    ],
+    "steps": [
+     [
+      "identity",
+      "please_check"
+     ],
+     [
+      "licence",
+      "passed"
+     ]
+    ]
+   },
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": false,
+     "left": 1,
+     "level": "high",
+     "open": [
+      {
+       "look": "law",
+       "step": "child_clearance",
+       "why": "sensitive"
+      }
+     ],
+     "people": 2,
+     "signs": [
+      "shared_device",
+      "many_tries"
+     ]
+    },
+    "have": 1,
+    "signs": [
+     "many_tries",
+     "shared_device"
+    ],
+    "steps": [
+     [
+      "identity",
+      "passed"
+     ],
+     [
+      "child_clearance",
+      "please_check"
+     ]
+    ]
+   },
+   {
+    "disputed": true,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": true,
+     "left": 1,
+     "level": "low",
+     "open": [
+      {
+       "look": "paper",
+       "step": "address",
+       "why": "said_no"
+      }
+     ],
+     "people": 1,
+     "signs": []
+    },
+    "have": 0,
+    "signs": [],
+    "steps": [
+     [
+      "identity",
+      "passed"
+     ],
+     [
+      "address",
+      "not_passed"
+     ]
+    ]
+   },
+   {
+    "disputed": true,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": true,
+     "left": 1,
+     "level": "low",
+     "open": [
+      {
+       "look": "law",
+       "step": "right_to_work",
+       "why": "said_no"
+      }
+     ],
+     "people": 2,
+     "signs": []
+    },
+    "have": 1,
+    "signs": [],
+    "steps": [
+     [
+      "right_to_work",
+      "not_passed"
+     ],
+     [
+      "identity",
+      "passed"
+     ]
+    ]
+   },
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [],
+     "disputed": false,
+     "left": 0,
+     "level": "medium",
+     "open": [
+      {
+       "look": "ask",
+       "step": "reference",
+       "why": "waiting"
+      },
+      {
+       "look": "list",
+       "step": "screening",
+       "why": "sensitive"
+      },
+      {
+       "look": "code",
+       "step": "email_code",
+       "why": "said_no"
+      }
+     ],
+     "people": 2,
+     "signs": [
+      "recent_sim_change"
+     ]
+    },
+    "have": 2,
+    "signs": [
+     "recent_sim_change"
+    ],
+    "steps": [
+     [
+      "reference",
+      "waiting"
+     ],
+     [
+      "screening",
+      "please_check"
+     ],
+     [
+      "email_code",
+      "not_passed"
+     ]
+    ]
+   },
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": false,
+     "left": 1,
+     "level": "low",
+     "open": [],
+     "people": 1,
+     "signs": []
+    },
+    "have": 0,
+    "signs": [],
+    "steps": [
+     [
+      "identity",
+      "passed"
+     ]
+    ]
+   }
+  ]
+ },
+ "insight": {
+  "figures": [
+   {
+    "expect": {
+     "before_yes": 0,
+     "cases": 0,
+     "fee_cents": 0,
+     "flows": [],
+     "minutes": null,
+     "passed_bp": null,
+     "states": {
+      "asked": 0,
+      "closed": 0,
+      "not_passed": 0,
+      "passed": 0,
+      "refused": 0,
+      "review": 0,
+      "running": 0,
+      "stopped": 0,
+      "withdrawn": 0
+     },
+     "stops": {}
+    },
+    "rows": []
+   },
+   {
+    "expect": {
+     "before_yes": 2,
+     "cases": 10,
+     "fee_cents": 528,
+     "flows": [
+      {
+       "cases": 6,
+       "flow": "A",
+       "minutes": 4,
+       "passed_bp": 8000,
+       "shown": true
+      },
+      {
+       "cases": 4,
+       "flow": "B",
+       "minutes": null,
+       "passed_bp": null,
+       "shown": false
+      }
+     ],
+     "minutes": 7,
+     "passed_bp": 8333,
+     "states": {
+      "asked": 0,
+      "closed": 1,
+      "not_passed": 1,
+      "passed": 5,
+      "refused": 1,
+      "review": 1,
+      "running": 0,
+      "stopped": 0,
+      "withdrawn": 1
+     },
+     "stops": {
+      "address": 1
+     }
+    },
+    "rows": [
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 1240,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 1540,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 1120,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 2800,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "A",
+      "moved": 1300,
+      "state": "not_passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1420,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1180,
+      "state": "withdrawn",
+      "waiting": [
+       "address",
+       "reference"
+      ]
+     },
+     {
+      "agreed": false,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1540,
+      "state": "closed",
+      "waiting": [
+       "identity"
+      ]
+     },
+     {
+      "agreed": false,
+      "at": 1000,
+      "fee": 0,
+      "flow": "A",
+      "moved": 1060,
+      "state": "refused",
+      "waiting": [
+       "identity"
+      ]
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1120,
+      "state": "review",
+      "waiting": []
+     }
+    ]
+   }
+  ],
+  "owners": [
+   {
+    "expect": [
+     {
+      "share_bp": 4200,
+      "who": "Ben",
+      "why": "share"
+     },
+     {
+      "share_bp": 4000,
+      "who": "Ana",
+      "why": "share"
+     }
+    ],
+    "holdings": {
+     "Hill Ltd": [
+      [
+       "Ben",
+       7000
+      ],
+      [
+       "Cat",
+       3000
+      ]
+     ],
+     "top": [
+      [
+       "Hill Ltd",
+       6000
+      ],
+      [
+       "Ana",
+       4000
+      ]
+     ]
+    },
+    "top": "top"
+   },
+   {
+    "expect": [
+     {
+      "share_bp": 1326,
+      "who": "p",
+      "why": "control"
+     }
+    ],
+    "holdings": {
+     "t": [
+      [
+       "u",
+       5100
+      ]
+     ],
+     "u": [
+      [
+       "v",
+       5100
+      ]
+     ],
+     "v": [
+      [
+       "p",
+       5100
+      ],
+      [
+       "q",
+       4900
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": [],
+    "holdings": {
+     "t": [
+      [
+       "u",
+       9000
+      ],
+      [
+       "p",
+       1000
+      ]
+     ],
+     "u": [
+      [
+       "t",
+       9000
+      ],
+      [
+       "q",
+       1000
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": [
+     {
+      "share_bp": 4444,
+      "who": "a",
+      "why": "share"
+     },
+     {
+      "share_bp": 3333,
+      "who": "b",
+      "why": "share"
+     }
+    ],
+    "holdings": {
+     "t": [
+      [
+       "a",
+       3333
+      ],
+      [
+       "b",
+       3333
+      ],
+      [
+       "u",
+       3334
+      ]
+     ],
+     "u": [
+      [
+       "a",
+       3333
+      ],
+      [
+       "c",
+       6667
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": null,
+    "holdings": {
+     "t": [
+      [
+       "a",
+       6000
+      ],
+      [
+       "b",
+       5000
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": [],
+    "holdings": {
+     "t": [
+      [
+       "a",
+       6000
+      ]
+     ]
+    },
+    "top": "none"
+   }
+  ],
+  "together": {
+   "expect": [
+    {
+     "cases": [
+      "1",
+      "2",
+      "3"
+     ],
+     "shared": [
+      "device",
+      "face"
+     ]
+    }
+   ],
+   "marks": {
+    "1": {
+     "device": "d"
+    },
+    "2": {
+     "device": "d",
+     "face": "f"
+    },
+    "3": {
+     "face": "f"
+    },
+    "4": {
+     "device": "e"
+    },
+    "5": {
+     "device": "e"
+    },
+    "6": {},
+    "7": {
+     "number": "n"
+    }
+   }
+  }
+ },
  "results": [
   "passed",
   "not_passed",

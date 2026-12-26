@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Oylama sayfası",
+  "vp_chair": "Yeni başkanı seçin",
+  "vp_con": "En iyi pazar tezgâhı",
+  "vp_motion": "Pazar günleri açık",
+  "vp_no": "Hayır",
+  "vp_order": "Önce hangi proje?",
+  "vp_pet": "Okulun yanında güvenli geçit",
+  "vp_pet_text": "Çocuklar her sabah kalabalık bir yoldan geçiyor.",
+  "vp_r_against": "Çalışanların dinlenme gününe ihtiyacı var.",
+  "vp_r_for": "Aileler o gün boş.",
+  "vp_s1": "Daha çok akşam dersi",
+  "vp_s2": "Daha düşük yıllık aidat",
+  "vp_s3": "Yeni bir oyun alanı",
+  "vp_yes": "Evet"
+ }
+}

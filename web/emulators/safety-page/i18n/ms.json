@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Keputusan tentang anda",
   "sfr_again": "Laporkan perkara lain",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Mengapa kami perlu mengubahnya?",
   "sfr_ask_online": "Anda boleh menghantarnya apabila kembali dalam talian.",
   "sfr_attached": "Anda melaporkan: {what}",
+  "sfr_call": "Telefon {number}",
+  "sfr_call_in": "Nombor kecemasan di {country}:",
   "sfr_check": "Ikuti laporan",
   "sfr_check_go": "Tunjukkan",
   "sfr_check_hint": "Nombor yang kami berikan",
@@ -88,6 +90,7 @@
   "sfr_send": "Hantar laporan",
   "sfr_sent": "Terima kasih. Nombor laporan anda ialah {id}.",
   "sfr_sent_next": "Simpan nombor ini untuk bertanya tentang laporan anda.",
+  "sfr_stay": "Kekal selamat",
   "sfr_text": "Beritahu kami lagi, jika anda mahu",
   "sfr_text_hint": "Saya diminta membayar dengan kad hadiah",
   "sfr_thing": "Apakah yang ingin anda laporkan?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Pembuatnya memberitahu kami bahawa beg ini tiruan.",
   "sfr_x_item": "Beg kulit",
   "sfr_x_restored": "Resit menunjukkan bahawa beg ini tulen.",
-  "title": "Halaman Keselamatan",
-  "sfr_call": "Telefon {number}",
-  "sfr_call_in": "Nombor kecemasan di {country}:",
-  "sfr_stay": "Kekal selamat"
+  "title": "Halaman Keselamatan"
  }
 }

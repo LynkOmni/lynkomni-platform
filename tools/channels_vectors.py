@@ -12,10 +12,10 @@ OUT = os.path.join(ROOT, "contract", "vectors", "channels.v1.json")
 CTX = {"products": [["Rice 1 kg", "1,500", "24"], ["Sugar 1 kg", "1,400", "6"], ["Bread", "1,000", "12"]], "today": [3, "4,200"], "receipt": "R-7"}
 PIN = "1234"
 DURESS = "8642"
-SESSIONS = [["1", "2", "3", "1234"], ["1", "2", "3", "9999"], ["1", "2", "3", "8642"], ["1", "9", "0"], ["2", "0", "3", "0", "4", "0", "0"], ["1", "1", "0", "abc", "12", "1234"], ["5", "12", "ab", "  Bigger   letters please "], ["5", "0", "5", "00", "0"], ["5", "文字を大きく"], ["7", "x", "0"], ["1", "00", "2", "00", "3", "00", "4", "00", "0"], ["1", "1", "00", "1"]]
+SESSIONS = [["1", "2", "3", "1234"], ["1", "2", "3", "9999"], ["1", "2", "3", "8642"], ["1", "9", "0"], ["2", "0", "3", "0", "4", "0", "0"], ["1", "1", "0", "abc", "12", "1234"], ["6", "12", "ab", "  Bigger   letters please "], ["6", "0", "6", "00", "0"], ["6", "文字を大きく"], ["7", "x", "0"], ["1", "00", "2", "00", "3", "00", "4", "00", "0"], ["1", "1", "00", "1"], ["5", "1"], ["5", "x", "0", "5", "00", "0"], ["1", "2", "3", "SOS"], ["s.o.s!"], ["sosa", "ＳＯＳ"]]
 LONG = {"products": [[f"Item {i}", f"{i},000", str(i)] for i in range(1, 13)], "today": [0, "0"], "receipt": "R-8"}
 LONG_SESSIONS = [["1", "9", "2", "3", "1234"], ["1", "9", "0", "0"], ["3", "9", "0", "0"], ["1", "9", "9", "5"], ["3", "9", "00"]]
-SMS = ["1 2 3 1234", "1 2 3", "1 0 3 1234", "2", "3", "4", "5", "5 Bigger  letters", "5 1 2", "6", "", "hello", "1 2 1000 1234", " 3 "]
+SMS = ["SOS", " Sos! ", "5 1", "5 2", "sos 5", "1 2 3 1234", "1 2 3", "1 0 3 1234", "2", "3", "4", "5", "6 Bigger  letters", "6 1 2", "6", "7", "", "hello", "1 2 1000 1234", " 3 "]
 
 
 Q_CTX = {"place": "Sample place", "sections": [["Service desk", 4, 20, True], ["Payments", 0, 4, True], ["Collections", 2, 12, False]], "ticket": None}
@@ -81,6 +81,46 @@ def build_map():
     return {"names": ctx["names"], "places": M_PLACES, "found": M_FOUND, "sessions": out}
 
 
+G_NAMES = {"open": "Open my gate", "balance": "Balance", "visitor": "Code for a visitor", "plate": "Pay by plate", "pay": "Pay by mobile money"}
+G_OWED = {"LK 440 C": "3.00"}
+G_SESSIONS = [["1", "1234"], ["1", "9999", "2", "0", "0"], ["3", "8642"], ["4", "LK 000", "1", "0", "4", "LK 440 C", "1"], ["4", "0", "7", "x", "0"], ["3", "1234"]]
+
+
+def build_gate():
+    """Scripted LynkGate sessions on a basic phone: a PIN before anything opens, and a charge is only ever asked for."""
+    ctx = {"place": "Sample estate", "names": G_NAMES, "balance": "10.00", "opened": True, "code": ["12345678", "18:00"], "owed": G_OWED.get, "pin_ok": lambda t: t == PIN, "pin_duress": lambda t: t == DURESS}
+    out = []
+    for inputs in G_SESSIONS:
+        st = C.gate_start(); steps = [{"input": None, "page": C.gate_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.gate_step(st, x, ctx); steps.append({"input": x, "page": C.gate_page(st, ctx), "ends": ends, "action": action})
+            if ends: break
+        out.append(steps)
+    refused = dict(ctx, opened=False, code=None, balance=None)
+    return {"names": G_NAMES, "owed": G_OWED, "sessions": out, "refused": [C.gate_page(dict(C.gate_start(), screen=x), refused) for x in ("open", "visitor", "balance")]}
+
+
+
+X_CTX = {"names": {"rates": "Rates", "tell": "Tell me", "alerts": "My rate alerts", "remove": "Remove"}, "home": "GHS", "curs": [[c, c] for c in ("AED", "EUR", "INR", "KES", "NGN", "RWF", "TZS", "UGX", "USD")],
+         "alerts": [["a1", "USD", "13.5"]], "full": False, "told": "13.5"}
+X_RATES = {"USD": {"n": "12.0", "time": "09:00", "old": False}, "EUR": {"n": "13.04", "time": "06:00", "old": True}}
+X_SESSIONS = [["1", "9", "1", "0", "1", "2", "0", "0"], ["2", "9", "1", "0", "1", "abc", "0*0", "13*5"], ["3", "1", "0", "1", "1", "0", "7"], ["1", "1", "00", "x", "0"], ["1", "9", "2", "9", "0", "0"]]
+
+
+def build_exchange():
+    """Scripted LynkExchange sessions on a basic phone: rates and alerts only, never a payment."""
+    number = lambda t: t.replace(".", "", 1).isdigit() and float(t) > 0          # a test's stand-in for the page's own reader
+    ctx = dict(X_CTX, rate=X_RATES.get, number=number)
+    out = []
+    for inputs in X_SESSIONS:
+        st = C.xc_start(); steps = [{"input": None, "page": C.xc_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.xc_step(st, x, ctx); steps.append({"input": x, "page": C.xc_page(st, ctx), "ends": ends, "action": action})
+            if ends: break
+        out.append(steps)
+    return {"ctx": X_CTX, "rates": X_RATES, "sessions": out, "full": C.xc_page(C.xc_step(C.xc_start(), "2", dict(ctx, full=True))[0], ctx), "no_alerts": C.xc_page(dict(C.xc_start(), screen="alerts"), dict(ctx, alerts=[]))}
+
+
 def build():
     ctx = dict(CTX, pin_ok=lambda t: t == PIN, pin_duress=lambda t: t == DURESS)
     sessions = []
@@ -105,7 +145,7 @@ def build():
     return {"long_ctx": LONG, "long_sessions": long_sessions, "said": said, "per_page": C.PER_PAGE, "more": C.MORE,
             "description": "Text, USSD and voice channel vectors (core/channels.py is the reference; ts/src/channels.ts must agree). Generated by tools/channels_vectors.py.",
             "ussd_max": C.USSD_MAX, "menu": list(C.MENU), "ctx": CTX, "pin": PIN, "duress": DURESS, "sessions": sessions,
-            "sms": [{"text": t, "parsed": C.parse_sms(t)} for t in SMS], "queue": build_queue(), "survey": build_survey(), "map": build_map(),
+            "sms": [{"text": t, "parsed": C.parse_sms(t)} for t in SMS], "queue": build_queue(), "survey": build_survey(), "map": build_map(), "gate": build_gate(), "exchange": build_exchange(),
             "main_menu": C.MAIN_MENU, "heard": [{"text": t, "digits": C.heard(t)} for t in ("back", " Back ", "BACK", "1", "00", "backs")]}
 
 

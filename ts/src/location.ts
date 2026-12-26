@@ -6,7 +6,7 @@ import { LOCATION } from "./location.generated.js";
 
 export type LocKind = Exclude<keyof typeof LOCATION.kinds, "rule">;
 export type LocPlace = readonly [lat: number, lon: number];
-export interface LocFix { device: string; seq: number; t: number; lat: number; lon: number; acc_m: number; speed_mms?: number | null; suspect?: boolean; engine_on?: boolean }
+export interface LocFix { device: string; seq: number; t: number; lat: number; lon: number; acc_m: number; speed_mms?: number | null; suspect?: boolean; engine_on?: boolean; via?: string }
 export type LocState = "ok" | (typeof LOCATION.fix.uncertain)[number];
 export interface LocKept extends LocFix { state: LocState }
 export interface LocRefused { device: string | null; seq: number | null; why: (typeof LOCATION.fix.refused)[number] }
@@ -26,8 +26,8 @@ const E2 = 6_694_379_990_141n;
 const R_MM = 6_371_008_771n;
 const NEAR = 1_000_000;
 
-const whole = (...v: unknown[]): boolean => v.every((x) => typeof x === "number" && Number.isSafeInteger(x));
-const halfUp = (mm: number): number => Math.floor((mm + 500) / 1000);
+const locWhole = (...v: unknown[]): boolean => v.every((x) => typeof x === "number" && Number.isSafeInteger(x));
+const locHalfUp = (mm: number): number => Math.floor((mm + 500) / 1000);
 
 function locRoot(n: bigint): bigint {
   if (n < 2n) return n;
@@ -79,7 +79,7 @@ export function locDistanceMm(a: LocPlace, b: LocPlace): number {
   const h = (sy * sy) / ONE + (((cosLat(a[0]) * cosLat(b[0])) / ONE) * ((sx * sx) / ONE)) / ONE;
   return Number((2n * R_MM * locAsin(locRoot((h < ONE ? h : ONE) * ONE))) / ONE);
 }
-export const locDistanceM = (a: LocPlace, b: LocPlace): number => halfUp(locDistanceMm(a, b));
+export const locDistanceM = (a: LocPlace, b: LocPlace): number => locHalfUp(locDistanceMm(a, b));
 
 // ---- what may be kept and who may see it
 export function locMayStore(subject: string, f: { owned?: boolean; consent?: boolean; on_shift?: boolean; share_on?: boolean } = {}): string {
@@ -99,10 +99,10 @@ export function locMaySee(viewer: string, subject: string, f: { serving?: boolea
 export const locKeepDays = (planDays: number, countryDays: number | null = null): number => countryDays === null ? planDays : Math.min(planDays, countryDays);
 
 // ---- positions as they arrive
-const placeOk = (lat: unknown, lon: unknown): boolean => whole(lat, lon) && Math.abs(lat as number) <= 90_000_000 && Math.abs(lon as number) <= 180_000_000;
+const placeOk = (lat: unknown, lon: unknown): boolean => locWhole(lat, lon) && Math.abs(lat as number) <= 90_000_000 && Math.abs(lon as number) <= 180_000_000;
 
 export function locRefuse(x: Partial<LocFix>, now: number, keepS: number): LocRefused["why"] | null {
-  if (!whole(x.t, x.seq, x.lat, x.lon, x.acc_m) || !(x.speed_mms === undefined || x.speed_mms === null || whole(x.speed_mms))) return "not_whole_numbers";
+  if (!locWhole(x.t, x.seq, x.lat, x.lon, x.acc_m) || !(x.speed_mms === undefined || x.speed_mms === null || locWhole(x.speed_mms))) return "not_whole_numbers";
   if (!placeOk(x.lat, x.lon) || x.acc_m! < 0 || (x.speed_mms ?? 0) < 0) return "out_of_range";
   if (x.t! > now + LOCATION.fix.future_s) return "in_the_future";
   return x.t! < now - keepS ? "too_old" : null;
@@ -150,14 +150,14 @@ export function locZoneProblems(z: LocZone): string[] {
   if (!(r.shapes as readonly string[]).includes(z.shape)) return ["shape"];
   if (z.shape === "circle") {
     if (!placeOk(z.lat, z.lon)) out.push("place");
-    if (!whole(z.radius_m) || z.radius_m < r.circle_m[0] || z.radius_m > r.circle_m[1]) out.push("size");
+    if (!locWhole(z.radius_m) || z.radius_m < r.circle_m[0] || z.radius_m > r.circle_m[1]) out.push("size");
     return out;
   }
   const pts = z.points ?? [], [lo, hi] = z.shape === "polygon" ? r.polygon_points : r.corridor_points;
   if (pts.length < lo || pts.length > hi) out.push("points");
   if (pts.some((p) => p.length !== 2 || !placeOk(p[0], p[1]))) return [...out, "place"];
   if (z.shape === "corridor") {
-    if (!whole(z.width_m) || z.width_m < r.corridor_width_m[0] || z.width_m > r.corridor_width_m[1]) out.push("size");
+    if (!locWhole(z.width_m) || z.width_m < r.corridor_width_m[0] || z.width_m > r.corridor_width_m[1]) out.push("size");
     if (pts.some((p, i) => i > 0 && Math.max(Math.abs(p[0] - pts[i - 1]![0]), Math.abs(locLonDiff(pts[i - 1]![1], p[1]))) > r.corridor_leg_udeg)) out.push("leg_too_long");
   }
   return out;
@@ -230,7 +230,7 @@ export function locTrips(kept: readonly LocKept[], kind: LocKind): LocTrip[] {
   let prev: LocFix | null = null, anchor: LocPlace | null = null, first: { t: number; mm: number; top: number } | null = null, run = 0;
   const close = (t: { start: number; mark: LocMark }, open: boolean): void => {
     const m = t.mark;
-    out.push({ start: t.start, end: m.t, distance_m: halfUp(m.mm), duration_s: m.t - t.start, stopped_s: m.stopped, stops: m.stops, idle_s: m.idle, gaps: m.gaps, top_mms: m.top, open });
+    out.push({ start: t.start, end: m.t, distance_m: locHalfUp(m.mm), duration_s: m.t - t.start, stopped_s: m.stopped, stops: m.stops, idle_s: m.idle, gaps: m.gaps, top_mms: m.top, open });
   };
   for (const x of kept) {
     if (x.state !== "ok") continue;

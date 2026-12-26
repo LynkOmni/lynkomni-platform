@@ -1,13 +1,13 @@
 /** Printing for the whole organisation, under the Hardware page (blueprint 95; words dq_ in web/hardware, styles web/shell/hardware.css): the
  *  papers that wait and why, this month's pages and costs by team, and how far an update has gone. Drawn only here, on ts/src/driverfleet.ts. */
-import { FltUpdates, LiveFleet, fltMay, fltMonth, fltPlace, fltSheets, type FltJob } from "./driverfleet.js";
+import { FltUpdates, LiveDriverFleet, fltMay, fltMonth, fltPlace, fltSheets, type FltJob } from "./driverfleet.js";
 import { dvEsc, type DvLook } from "./hwview.js";
 
 export interface DqLook extends DvLook { me: string; money: (minor: number) => string; team: (id: string) => string }
-export interface DqAll { F: LiveFleet; U: FltUpdates }
+export interface DqAll { F: LiveDriverFleet; U: FltUpdates }
 
 /** What this person may see: their own papers, and what waits for a yes or for somebody to look. Another person's private paper is never listed. */
-export function dqSeen(F: LiveFleet, me: string, role: string): FltJob[] { return F.jobs.filter((j) => (j.waits !== "" && j.by === me) || (fltMay(role) && (j.waits === "yes" || j.waits === "printer")) || (j.waits === "look" && j.doc !== "payslip" && j.doc !== "health" && j.doc !== "identity")); }
+export function dqSeen(F: LiveDriverFleet, me: string, role: string): FltJob[] { return F.jobs.filter((j) => (j.waits !== "" && j.by === me) || (fltMay(role) && (j.waits === "yes" || j.waits === "printer")) || (j.waits === "look" && j.doc !== "payslip" && j.doc !== "health" && j.doc !== "identity")); }
 
 export function printingHtml(A: DqAll, L: DqLook): string {
   const t = L.t, { F, U } = A, btn = (act: string, word: string, main = false): string => `<button type="button" class="${main ? L.primary : L.secondary}" data-act="dq:${act}">${dvEsc(t(word))}</button>`;
@@ -28,7 +28,7 @@ export function printingAct(A: DqAll, act: string, me: string, role: string): bo
 }
 /** Practice printing: three teams, four papers that wait and an update on its way. */
 export function practicePrinting(now: () => number, me: string): DqAll {
-  const at = { t: now() - 7200 }, F = new LiveFleet(() => at.t), P = (id: string, role: string, place: string): void => { F.put({ id, name: id, site: "main", place, role, model: "Sample", color: false, works: true, cost: { mono: 12_500, color: 87_500 } }, "sample", "owner"); }; P("p1", "receipt_printer", "front"); P("p2", "office_printer", "office");
+  const at = { t: now() - 7200 }, F = new LiveDriverFleet(() => at.t), P = (id: string, role: string, place: string): void => { F.put({ id, name: id, site: "main", place, role, model: "Sample", color: false, works: true, cost: { mono: 12_500, color: 87_500 } }, "sample", "owner"); }; P("p1", "receipt_printer", "front"); P("p2", "office_printer", "office");
   let k = 0; const job = (by: string, team: string, doc: FltJob["doc"], pages: number, role = "office_printer"): number => { const r = F.print({ key: `s${++k}`, by, team, site: "main", role, doc, pages, copies: 1, color: false, data: new Uint8Array([k & 255, k >> 8]), source: "lynkomni" }); return r.ok ? r.job.n : 0; }, out = (n: number): void => { F.answer(n, "accepted"); F.answer(n, "confirmed"); };
   for (const [team, people, pages] of [["front", 12, 18], ["kitchen", 9, 6], ["office", 6, 41], ["stock", 2, 5]] as const) for (let i = 0; i < people; i++) out(job(`${team}${i}`, team, "invoice", pages));
   F.limit("kitchen", 60, "sample", "owner"); job(me, "office", "payslip", 2); job(me, "office", "contract", 12); job("kitchen1", "kitchen", "report", 30); const r = job("front1", "front", "receipt", 1, "receipt_printer"); F.answer(r, "accepted"); F.works("p1", false);

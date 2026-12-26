@@ -2,6 +2,485 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.448.2 (2026-12-25)
+Small faults GitHub's screen checks found.
+- LynkExchange on a phone: the box for a new receiver shows Name, not the word's code, and a money changer's name no longer touches the line under it.
+- Tamil: the Business app's bottom bar, LynkBooking's times and the names in LynkAcc's tax return fit; no word is cut.
+- A click is never lost: when a message went away by itself just while a mouse button was down, the button did nothing. Fixed on every page.
+- The screen checks run in 28 parts instead of 20, because two parts ran out of time; the time limit is unchanged.
+- For the build: one page can be built by itself in seconds (LYNK_ONLY), and a stopped check run no longer holds the next one up.
+
+## v0.448.1 (2026-12-25)
+LynkSchool's pages open in the Business app.
+- A tap on a LynkSchool page in the Business app now opens it; before, nothing happened. A test finds any section whose pages do not open.
+- What a chooser on the booking page and the clinic tablet says is checked before it is used, so nothing slipped into it can reach the page (GitHub security scan).
+- My Health's row of buttons fits a small phone in every language, also when the phone uses a wider letter type.
+
+## v0.448.0 (2026-12-25)
+Ads, never adverts.
+- Every screen, message and register now says ad or ads, as in LynkAds. A test refuses the old word from now on.
+
+## v0.447.0 (2026-12-25)
+One map everywhere: the rule and its list.
+- Every map in every service must be the full LynkMap with its five colours and the settings that fit the service. The list names 26 services linked to LynkMap and 6 more to link, each with its session and section.
+- A check stops a service from drawing a map of its own, and a build section cannot close while one of its maps is still plain. The shared map frame itself is built next.
+
+## v0.446.0 (2026-12-25)
+Contract version 27.
+- The events say why a support ticket went where it went, that a booking moved, that a shared chat opened or ended and that two sides agreed, and what a school's staff phone writes without internet. No event says who, or anybody's words.
+- A business can send one of its listed products into a chat as a card with today's price.
+- The website stays inside its first download of 500 KB: the practice vote and its security code load only on the two pages that use them. A product's name on its page is never broken in two.
+
+## v0.445.0 (2026-12-25)
+LynkBooking for customers and businesses (the LynkBooking session).
+- One search over 16 services with the full price first, a ticket that works without internet, moving and cancelling, sharing the cost and the way there on LynkMap. The business has seven pages, four staff devices and hotel pages with the guest's bill, rooms and cleaning.
+- Flights run on a sample supplier: one payment and one ticket whatever the network does. 99 of its 510 tasks pass. Nothing is sold before a supplier is signed.
+
+## v0.444.0 (2026-12-25)
+LynkSchool: 15 pages, the staff phone and the family's page (lane M4).
+- Admissions, register, marks, fees, timetable, exams, health, the gate, the bus and meals, in every language. The staff phone works without internet. A guardian sees their child's day, never where a child is. Its 20 tasks pass.
+
+## v0.443.0 (2026-12-25)
+The last points of the location section (lane M4).
+- A worker's position is kept only when the manager switched it on, the worker agreed and the shift runs. LynkStock works with another company's warehouse. People sent out to work say they are fine, and somebody not heard from is looked for.
+
+## v0.442.0 (2026-12-25)
+LynkExchange on the phone, for businesses and on a wall screen (lane M5).
+- The whole price first, three partners side by side, two people to approve, lists of payments, held rates, alerts and a proof. A money changer sets its own prices and shows them on a board. All partners and rates are samples; nothing opens before one is signed.
+- Its 20 tasks pass on its engine.
+
+## v0.441.0 (2026-12-25)
+LynkCCTV's engine and its 20 tasks (lane M5).
+- Cameras, sealed recordings, keeping times, evidence, access, alarms and search. A match is only ever Please check, never an accusation. Its screens follow in section 9.
+
+## v0.440.0 (2026-12-25)
+LynkGate's kiosk, lane sign, passes and operator desk (lane M5).
+- Drivers pay at a kiosk in cash, by card or mobile money. A person opens their own gate, invites visitors and finds their car; a basic phone can too. An operator sells passes and valet and shares a month's income to the last cent.
+- Vehicle kinds by camera and sensor, tolls by the driver's own phone without ever sending a position, and free spaces.
+
+## v0.439.0 (2026-12-25)
+LynkMedix: home visits, check-in, the waiting room and health cover (the MED session).
+- Community health workers' day list and danger signs; check-in at a kiosk with a number in line; a waiting room screen without names; and the insurer's desk, which never lets LynkOmni decide or pay a claim. No product name or mark before the lawyer clears it.
+
+## v0.438.0 (2026-12-25)
+Words that say what they mean (Lynk Build E).
+- French office, email, hardware, market, support and help lists passed their second separate check. Words with two meanings got their own translation in thirteen languages, and slipped labels were put right in 37.
+
+## v0.437.0 (2026-12-25)
+LynkSupport's late tickets show as LIVE ALERTS (the SUPPORT session).
+- Overdue and At risk are orange; red is only for now. In the cloud, a new or changed problem waits for someone who has practised it.
+
+## v0.436.0 (2026-12-25)
+The bell speaks LIVE ALERTS (its own session).
+- A message about real life shows SOS, Urgent or Please check as a label. A locked phone shows only the level and the service. Expired goods and late tasks use the same labels, never Error.
+
+## v0.435.0 (2026-12-25)
+Rewards, the wallet and your own pages (lane M3, #489).
+- LynkRewards for members and the shop: points, levels, stamp cards, family sharing, birthdays and paid clubs. The wallet keeps receipts, warranties and tickets. Scan and pay yourself, gift cards and store credit.
+- Your cards, your names, your profile picture, your ideas and ratings, each on its own page. Loosening a card rule asks who you are again.
+
+## v0.434.0 (2026-12-25)
+LynkSupport is a product of its own, and seven parts of the blueprint are written.
+- A business can run its own help desk: $0, $15, $49 or $149 a month for the whole organisation, with its helpers and the same LynkChat plan inside. LynkOmni's own help stays free. LynkChat's plan cards show its messages, its answers by LynkAssist and its history.
+- LynkAds' and LynkQuery's approved prices are locked in the code and shown nowhere until the lawyer clears their names.
+- Blueprint sections 122 to 128 are written: LIVE ALERTS, Continue with LynkOmni, SUPPORT, CHAT, LynkAds, LynkQuery and LynkRian, each with its build table, so no section can close with one of them open.
+## v0.433.2 (2026-12-25)
+A faster account page, and screen checks that always finish.
+- The account page opens faster on slow phones: My learning, From your suppliers and Businesses you supply load right after the first screen, and the long footer is drawn just after it, in its own place.
+- LynkVote's two answers fit on a small phone in every language (Kinyarwanda was too wide).
+- A page always carries every word of the parts it loads later. This also brought back nine words the owner's view was missing.
+- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck. Three long checks moved to the parts that finish early.
+
+## v0.433.1 (2026-12-25)
+The checks have everything the tests need.
+- GitHub's machine now installs the small library that two tests of outside orders use. A new check names any library a test needs and the machine lacks, before anything is merged.
+
+## v0.433.0 (2026-12-25)
+LynkQuery's engine (its own session, #480).
+- 351 checks of a website, a polite crawler, keywords, rankings and proof that a fix worked, on LynkOmni's own data. No public page or advert before the lawyer clears the name.
+
+## v0.432.0 (2026-12-25)
+LynkChat's shared chats and nine new pages (the CHAT session, #484).
+- Chat links and codes, agreements, shared chats around one thing for up to 20 people, scam warnings, side chats, chat paths, news and offers, and the business's own look.
+
+## v0.431.0 (2026-12-25)
+LynkSupport for a business's own customers (#487, #488).
+- A business's own help desk with its look, step-by-step help, people on a ticket and help without an account. The team practises a new problem before its tickets come.
+- Its people rules also run in the cloud.
+
+## v0.430.0 (2026-12-25)
+LynkSupport finds the right person (the SUPPORT session, #482).
+- A live ring turns while a person is found, then says Online. A ticket goes only to someone who can solve it, with one pass at most.
+
+## v0.429.0 (2026-12-25)
+Messages keep arriving (lane M1).
+- One door chooses how every message reaches a person. An email address that does not exist gets no more emails, and who asks to stop is off LynkOmni's news at once.
+
+## v0.428.0 (2026-12-25)
+What outside apps can ask in words (lane M1).
+- They can translate texts, ask LynkAssist about the week and read payments. Nothing with a price is used unless the payer set a spending limit.
+
+## v0.427.0 (2026-12-25)
+Products, stock and orders from other sales channels (lane M1).
+- Other systems can send products to a business's tills and hold stock while their customer pays.
+- Orders from food apps and other online shops arrive beside the shop's own online orders and are handed over as an ordinary sale.
+
+## v0.426.0 (2026-12-25)
+More of LynkAPI answers (lane M1).
+- Outside apps can work with a business's shop, project time, hours, document requests, queue tickets, survey answers, new staff and new votes. An answer shows figures and states, never who.
+
+## v0.425.0 (2026-12-25)
+Own apps work without a connection (lane M1).
+- Each device holds only what its person may see. Work done offline goes in once and in its order.
+
+## v0.424.0 (2026-12-25)
+LynkOps' and LynkSuite's 20 tasks each passed (lane M1).
+- Goods that come back on a paid invoice become the customer's credit. LynkAcc reads one customer five times quicker when there are thousands of invoices.
+
+## v0.423.0 (2026-12-25)
+Own apps and spaces for LynkOps and LynkSuite (lane M1).
+- A business builds its own small apps without code, and gives each team a space with what it uses. An own app goes live only after a try and another person's approval.
+
+## v0.422.0 (2026-12-25)
+Passes and certificates, closed until the security review (#485).
+- A person keeps a ticket, a membership or a certificate on their own phone and shows only what is asked for.
+
+## v0.421.0 (2026-12-25)
+Continue with LynkOmni: the review desk (#483).
+- LynkOmni's reviewers look at each app before everyone can sign in, and can stop one everywhere. Someone with a button phone can say yes by menu once the partner is signed.
+
+## v0.420.0 (2026-12-25)
+Continue with LynkOmni (lane M1 and its own session, #481).
+- A person signs in to another company's app with their LynkOmni account, sees exactly what the app gets and chooses each fact.
+- It works on a TV with a code and a number, can hide the email address, and has pages for developers and for organisations.
+
+## v0.419.0 (2026-12-25)
+LynkChat's contact centre in the cloud (lane M1).
+- The same queues and reply times run in the cloud and through the API, with one warning before a reply is late. An app never answers over a person.
+
+## v0.418.0 (2026-12-25)
+Who builds what, brought up to date.
+- LynkBooking, LynkSupport and LynkChat are built in sessions of their own, in whichever section their work stands. LynkAds and LynkQuery are on the list, waiting to be registered.
+- LynkSupport passes with 48 difficult tasks, LynkChat with 50 and LynkBooking with 510. A service can no longer be marked passed with fewer than its own number.
+
+## v0.417.0 (2026-12-25)
+Contract version 26.
+- What LynkCheck and LynkVote's voters write down, the invitation to vote as a chat card, and LynkGate's two screens.
+- A ballot that was replaced is no longer named in the events, so nobody can learn whose it was.
+- One Business menu again: two copies had grown apart.
+
+## v0.416.0 (2026-12-25)
+Clearer words in every language (Lynk Build E, #475, #478, #479).
+- One polite "you" in Dutch, Romanian, Spanish, Italian, Yoruba and Hungarian, and tone marks on 79 Yoruba texts.
+- A button says what to do in every language. Help texts name a button by the button's own words.
+- In LynkAcc, paying by cash says cash, the same word as at the till.
+
+## v0.415.0 (2026-12-25)
+LynkSentry calls again (lane M4, #477).
+- When whoever has an incident goes quiet, the calls start again. An incident that is passed on stays with the first person until the other accepts.
+
+## v0.414.0 (2026-12-25)
+LIVE ALERTS (#476).
+- Alerts about real life have their own card, words and rules on every screen that shows one. They never say Error or Warning.
+- Seen never closes an alert. Done needs a note, and an alert nobody answers calls the next person.
+
+## v0.413.0 (2026-12-25)
+The ward (the MED session).
+- Beds, medicine rounds that read the wristband before every dose, signs, care, food and fluids, handing over a shift, and leaving.
+
+## v0.412.0 (2026-12-25)
+LynkGate's lane booth and the guard's phone (lane M5, #473).
+- The booth checks a plate or ticket, takes cash or card and opens the gate. The guard's phone checks passes without the internet.
+- In an emergency the booth opens a lane without a PIN, from the lock screen too.
+
+## v0.411.0 (2026-12-25)
+LynkRewards for its members (lane M3).
+- Points, levels, stamp cards, rewards, family, giving, birthdays and paid clubs: the rules and the cloud part. No screens yet.
+- A long text in an editable table shows on several lines.
+
+## v0.410.0 (2026-12-25)
+Section 7's last automations (lane M3).
+- Questions to a shop, receipts and warranties the buyer keeps, reviews asked the day after, pre-orders, payslips told and card renewals.
+
+## v0.409.0 (2026-12-25)
+LynkAcademy (lane M3).
+- The course builder, giving training, marking, live classes, selling courses, My learning also offline, and coding practice. Its 20 tasks passed.
+
+## v0.408.0 (2026-12-25)
+LynkVote for voters (lane M3).
+- vote.lynkomni.com, My votes, petitions, contests, code sheets, lost codes and polling problems. Its 20 tasks passed.
+- Ballots, shuffles and trustees' parts are checked more strictly, a repeated ballot counts once, and none is taken after closing.
+
+## v0.407.0 (2026-12-25)
+LynkID (lane M3).
+- What LynkOmni keeps about a person in one place, a privacy checkup, taking the data away, bringing settings back and saved addresses. Its 20 tasks passed.
+
+## v0.406.0 (2026-12-25)
+LynkCheck in full (lane M3).
+- Check codes, a flow builder, cases, partners and their fees, the review desk, the scanner, inspections, papers and badges, sealed bids and fair draws, yes or no questions, My checks and the trust page.
+- 18 of its 20 difficult tasks passed. One waits for section 9 and one for section 11.
+
+## v0.405.0 (2026-12-25)
+A Storefront's public side for its owner (lane M3).
+- Switches for search, the product feed and AI readers, an own address, complete items, and deleting the Storefront.
+
+## v0.404.1 (2026-12-24)
+GitHub's screen checks finish sooner.
+- Each language and each device's dark theme is now walked by one part. All 20 parts repeated English and the dark theme before.
+- Each part runs its two big checks side by side. One after the other they took about 22 of the part's 25 minutes, and two parts of pull request #471 were stopped by that limit. No screen had failed.
+- Learn this screen marks one part at a time. On the LynkMotion map the part before kept its outline.
+- LynkAcc's tax return on a phone: the names of its totals fit in every language (Kinyarwanda was cut).
+- LynkCRM and LynkProj are marked passed: every gap to the leader is built and their 20 tasks have passed.
+- The website opens about a fifth faster: the sample blog is made ready only when somebody opens the blog.
+
+## v0.404.0 (2026-12-24)
+Contract version 25: what more services write down.
+- 42 new events: patrol rounds, vehicle passes, loans, "are you safe?", calls for help, a sensor's limit, a job's steps, vehicle checks, voyages and calls in port, shared flights, the hangar, LynkGate, files in conversations, and a business's own hardware.
+- Ten tracker kinds, three chat cards and the LynkTrace rider's phone join it. No event says who, where, or what anyone wrote.
+- Opening a gate from afar is never queued. A call for help and an emergency opening always work without internet.
+
+## v0.403.0 (2026-12-24)
+LynkGate's engine and its 20 tasks (lane M5, #472).
+- Gates that open by plate, tag, QR, card or a person; passes checked without the internet; parking and tolls priced to the last cent. Screens come next.
+
+## v0.402.0 (2026-12-24)
+LynkMedix: the laboratory tablet (the MED session).
+- Tubes are known only by their number, a quality check comes before any result, and a correction keeps the old value.
+- PIN keys keep 1 2 3 from left to right in right-to-left languages on every page.
+
+## v0.401.0 (2026-12-24)
+LynkMedix: the pharmacy tablet (the MED session).
+- Every pack is scanned, controlled medicines need two people and a book that adds up, and a recall stops even a packed bag.
+
+## v0.400.0 (2026-12-24)
+LynkMedix: the clinic tablet and My Health (the MED session, #470).
+- Danger comes first at arrival, an allergy stops a prescription, and an emergency card works without internet. No page shows the product's name before the lawyer clears it.
+
+## v0.399.0 (2026-12-24)
+Legal requests, and a legal name with the person's yes (lane M2).
+- Two people decide, only the approved fields are given, and the person is told at once or on the day a legal ban ends.
+
+## v0.398.0 (2026-12-24)
+Staff review of display names and pictures (lane M2).
+- A person decides, the owner is told why and may ask once for another look by someone else. Danger goes to LynkSafety at once.
+
+## v0.397.0 (2026-12-24)
+LynkCheck shown to be fair (lane M2).
+- A fairness file every quarter, a read-only view for a regulator without names, and a yearly public report.
+
+## v0.396.0 (2026-12-24)
+Partner papers, order and scorecards (lane M2).
+- A connection goes live only when its licence, contract and data terms are filed and checked by a second person. An approved backup takes over when a partner is down.
+
+## v0.395.0 (2026-12-24)
+Calendar files both ways for LynkProj (lane M1).
+- The one calendar now also shows tasks and who is away, never why.
+
+## v0.394.0 (2026-12-24)
+The open tracking pass (lane M1).
+- One signed record of goods as they go from company to company, in an open standard, with a tool in one file.
+
+## v0.393.0 (2026-12-24)
+LynkOmni in its own window over a business's website (lane M1).
+- The customer always sees the real address, because it is never shown inside another page.
+
+## v0.392.0 (2026-12-24)
+Check a vote yourself (lane M1, LynkVote).
+- A counted vote's whole record and a tool in one file, so nobody has to trust LynkOmni.
+
+## v0.391.0 (2026-12-24)
+Check codes (lane M1, LynkCheck).
+- Seal a document that stays with its owner, check any code, and withdraw one.
+
+## v0.390.0 (2026-12-24)
+The map API (lane M1).
+- A business's own places and areas, the price at a door, and every changed name.
+
+## v0.389.0 (2026-12-24)
+A product shows as working only when it is built (lane M1).
+- The availability page no longer says "works today" for products still being built.
+
+## v0.388.0 (2026-12-24)
+What the map covers (lane M1).
+- A public page that says country by country what LynkMap has.
+
+## v0.387.0 (2026-12-24)
+The website's chat (lane M1).
+- LynkAssist answers, marked "Assistant, not a person". Nothing typed is sent or kept.
+
+## v0.386.0 (2026-12-24)
+LynkSDK (lane M1).
+- One kit for seven programming languages, with its 20 tasks passed in all seven. Package stores wait for accounts in the company's name.
+
+## v0.385.0 (2026-12-24)
+LynkAPI (lane M1).
+- Permissions answer from the service that owns the records; the rest say coming soon. Its 20 tasks passed.
+
+## v0.384.0 (2026-12-24)
+LynkDoc (lane M1).
+- The documentation on the website and in the Business app, with its 20 tasks passed.
+
+## v0.383.0 (2026-12-24)
+LynkHub's 20 tasks passed (lane M1).
+- HUB-01 to HUB-20, each with its report.
+
+## v0.382.0 (2026-12-24)
+LynkHub's pages (lane M1).
+- Find an app, see what it may do, join and leave.
+
+## v0.381.0 (2026-12-24)
+LynkHub's engine (lane M1).
+- Apps are looked at before anyone joins, and leaving an app deletes the data it kept.
+
+## v0.380.0 (2026-12-24)
+App automations (lane M1).
+- An app may do one thing by itself after the business's own yes for that thing; never money, cards, votes, identity, signatures, staff or gates.
+
+## v0.379.0 (2026-12-24)
+LynkDev's 20 tasks passed (lane M1).
+- DEV-01 to DEV-20, each with its report.
+
+## v0.378.0 (2026-12-24)
+Settings as a file, batches and cloud queues (lane M1).
+- For developers who keep their settings beside their code.
+
+## v0.377.0 (2026-12-24)
+The agents' door (lane M1).
+- An outside AI agent works for one person, reads what it was allowed to, and changes nothing without that person's yes.
+
+## v0.376.0 (2026-12-24)
+Try a request in full (lane M1).
+- Reads, makes and changes records with their own fields; the code follows the typing.
+
+## v0.375.0 (2026-12-24)
+LynkDev's command line tool (lane M1).
+- Practice shops, keys, records and signed notices from the developer's own computer, without internet. It never keeps a live key.
+
+## v0.374.0 (2026-12-24)
+Who builds what: one list for all sessions (owner, 22:04; #467).
+- Every piece still to build has its build session, and a check fails when a piece, a section or a service has none.
+
+## v0.373.0 (2026-12-24)
+LynkBlog and LynkFeedback have passed their comparison with the leader (#466).
+- Every gap built and 20 tasks each, with reports.
+
+## v0.372.0 (2026-12-24)
+Two counts on the map read rightly with one, in every language (Lynk Build E, #465).
+- The French map texts were compared with a second, separate translation.
+
+## v0.371.0 (2026-12-24)
+LynkTrace's rider phone (lane M4).
+- The rider signs in with their own PIN, reads each label while loading, takes the cash that is due, reads the seal and hands over with the receiver's own code, or says what went wrong and what happens next. A recalled parcel is never loaded, and after five wrong codes a person at the shop helps.
+- Found while joining (Lynk Build M): five new advert places for these services were taken out, with the advert on the rider's phone. The approved plan has no adverts in this section, and never one in front of someone at work. Two lanes had also used the same menu entry twice; it stands once.
+
+## v0.370.0 (2026-12-24)
+Trackers of the location services, and the watch over late flights and voyages (lane M4).
+- LynkOmni's servers watch every deadline and tell the desk, then the contacts, even when the aircraft or vessel is silent. LynkOmni never calls a rescue service by itself.
+
+## v0.369.0 (2026-12-24)
+The carrier's own tracking page (lane M4).
+- A business opens it from LynkTrace after the leaving notice; the phone shows the address and its QR. The receiver never sees it.
+
+## v0.368.0 (2026-12-24)
+Who may deliver (lane M4).
+- A delivery company or rider is checked in full before its first order, a checked rider is needed at pick-up, and a delivery counts only on the customer's own code.
+
+## v0.367.0 (2026-12-24)
+LynkTrace takes care of the goods (lane M4).
+- Packing checked against the order, labels, seals, two people where needed, a border paper list, claims and recalls.
+
+## v0.366.0 (2026-12-24)
+LynkMotion's maps on LynkMap (lane M4).
+- A route uses only roads that let in a vehicle of that height, width, length and weight, with its tolls. Where there is none, the stop is left out and says why.
+
+## v0.365.0 (2026-12-24)
+Section 7B's automations (lane M4).
+- Twenty automations run, each with its reason and its switch. A receiver is told only by the way they chose.
+
+## v0.364.0 (2026-12-24)
+LynkAssist and the APIs of the location services (lane M4).
+- Five skills, the alert card in LynkChat, and the rules and engine of six APIs.
+
+## v0.363.0 (2026-12-24)
+Calls for help from any device, and official warnings (lane M4).
+- From the app, a tracker phone or a basic phone. Texts, satellite and the official warnings wait for their partners or terms.
+
+## v0.362.0 (2026-12-24)
+LynkMotion Sea and Air for the owner (lane M4).
+- Every voyage and flight in the owner's view and the Business app.
+
+## v0.361.0 (2026-12-24)
+LynkMotion: safe driving, fuel and costs (lane M4).
+- Driving hours, fuel and costs into LynkAcc, questions about the fleet, any tracker, and live ships and aircraft nearby.
+
+## v0.360.0 (2026-12-24)
+LynkTrace beyond the business (lane M4).
+- Carriers that report themselves, delivery times, the receiver's code, corrections, offers and sharing.
+
+## v0.359.0 (2026-12-24)
+LynkGuard: things to protect (lane M4).
+- Lending a vehicle, the second tracker, the evidence pack, animals in an area, and vehicle health read from LynkMotion.
+
+## v0.358.0 (2026-12-24)
+LynkSentry's response plans, safe checks and reviews (lane M4).
+- Who does what in an emergency, who has said they are safe, and what was learned afterwards.
+
+## v0.357.0 (2026-12-24)
+LynkCheck in the location services (lane M4).
+- Vehicle papers, the look round a vehicle, hand-overs and ownership. The ownership check waits for its partner.
+
+## v0.356.0 (2026-12-24)
+LynkCRM's customers and territories on a map (lane M4).
+- Drawn to scale, for the business only.
+
+## v0.355.0 (2026-12-24)
+The location services joined with their neighbours (lane M4).
+- Mileage claims, customer visits, delivery cards, shipment legs, watches and alarms.
+
+## v0.354.0 (2026-12-24)
+Cold goods (lane M4).
+- A sensor reading outside its range tells the owner.
+
+## v0.353.0 (2026-12-24)
+Sending records without a network (lane M4).
+- Kept on the device, passed by a phone nearby, by text, by broadcast or by satellite, in that order. The last three wait for their partners.
+
+## v0.352.0 (2026-12-24)
+LynkMotion Air's hangar (lane M4).
+- Inspections and faults. A repair is released by someone other than the person who made it.
+
+## v0.351.0 (2026-12-24)
+LynkMotion Air's drone pilot phone (lane M4).
+- Where, how far and how high; zones with their rules, and who gave permission.
+
+## v0.350.0 (2026-12-24)
+LynkMotion Air's flight operations desk (lane M4).
+- Every flight on one desk; a late one is raised in time.
+
+## v0.349.0 (2026-12-24)
+LynkMotion Air's cockpit tablet (lane M4).
+- The pilot's plan, checks and log, with or without internet.
+
+## v0.348.0 (2026-12-24)
+LynkMotion Sea's shore office (lane M4).
+- The computer on land that watches every boat.
+
+## v0.347.0 (2026-12-24)
+LynkMotion Sea's crew phone (lane M4).
+- Own watches and rest, the anchor alarm, passengers, catch and the logbook.
+
+## v0.346.0 (2026-12-24)
+LynkMotion Sea's bridge screen (lane M4).
+- The voyage, the anchor watch, the logbook, the daily report and man overboard.
+
+## v0.345.0 (2026-12-24)
+LynkSentry's monitoring wall (lane M4, #463).
+- Open alarms on a big screen, the loudest first, with a sound that has its switch and no names or places.
+
+## v0.344.0 (2026-12-24)
+French names, descriptions and plan texts checked twice (Lynk Build E, #464).
+- 886 French texts were checked in two separate passes and 19 changed. The same mistakes were then looked for everywhere: 81 texts in 31 languages now say the right thing, for example an offline bet slip is no longer called a ticket.
+
 ## v0.343.0 (2026-12-24)
 Practice places and the record page (lane M1, section 11).
 - Up to five made-up businesses for each app, each with its own clock. A real card number is refused.

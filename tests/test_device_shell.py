@@ -18,8 +18,9 @@ except ImportError:          # pragma: no cover
     sync_playwright = None
 
 # Devices with the full shell bar (search, help, account, chip), and the state that shows a signed-in screen.
-NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "guard-gate-post": "board", "guard-patrol-phone": "round", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "stock-scanner": "list", "owner-web": None}
-NOT_NAVIGATED = ("customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "order-board", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "map-app", "support-page", "safety-page", "pay-page", "shop-page")
+NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "trace-rider-phone": "home", "motion-drone-pilot": "ready", "motion-crew-phone": "home", "school-staff-phone": "home", "motion-bridge": "under_way", "guard-gate-post": "board", "gate-desk": "sell", "gate-lane-booth": "lanes", "gate-guard": "visitors", "guard-patrol-phone": "round", "booking-front-desk": "today", "booking-ticket-checker": "home", "health-clinic": "waiting", "health-pharmacy": "todo", "health-cover": "claims", "health-ward": "beds", "health-community": "today", "health-laboratory": "todo", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "motion-hangar": "faults", "motion-flight-ops": "all_well", "motion-cockpit": "ready", "motion-shore-office": "all_well", "stock-scanner": "list", "owner-web": None}
+NOT_NAVIGATED = ("exchange-phone", "gate-pass", "gate-kiosk", "gate-sign", "customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "order-board", "guard-monitoring-wall", "booking-check-in-kiosk", "booking-arrivals-board", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "map-app", "support-page", "safety-page", "support-own", "pay-page", "shop-page", "booking-page", "vote-page", "health-my", "school-family", "health-checkin", "health-board")
+ACCOUNT_PAGES = {"health-my", "school-family"}                    # a person's own pages, on account.lynkomni.com
 PROMO = re.compile(r"powered by|sponsored|promot", re.I)
 
 
@@ -187,7 +188,7 @@ class ShellParts(unittest.TestCase):
             for line in open(app, encoding="utf-8"):
                 if "PATH" in line or "path:" in line:
                     for path in re.findall(r'"(/[a-z0-9/_-]*)"', line):
-                        host = "lynkomni.com" if "`lynkomni.com$" in line else "app.lynkomni.com"   # the help centre stands on the website itself
+                        host = "lynkomni.com" if emu == "website" or "`lynkomni.com$" in line else "account.lynkomni.com" if emu in ACCOUNT_PAGES or emu == "website" else "app.lynkomni.com"   # the website, and the help centre that stands on it
                         if not path_ok(host + path):
                             bad.append(f"{emu}: {path}")
         self.assertEqual(bad, [])

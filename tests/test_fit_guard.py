@@ -15,11 +15,11 @@ import glob, os, unittest
 
 from tests.staff_pin import sign_in
 from core import names as _names
-from tests.phone_sample import fill_phone, sign_in_business, seller_desk, cart_desk
+from tests.phone_sample import fill_phone, sign_in_business, seller_desk, cart_desk, public_page
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
-# CI runs this check in all 20 parts of the layout job at once (LAYOUT_SHARD="k/n", k from 1): each part takes every n-th
+# CI runs this check in all parts of the layout job at once (LAYOUT_SHARD="k/n", k from 1): each part takes every n-th
 # emulator, so every emulator is still checked once in every run; the signed-in Business app runs in part 3 (section 4 part 1c).
 # Without the variable, everything runs here.
 _K, _N = (int(x) for x in os.environ.get("LAYOUT_SHARD", "1/1").split("/"))
@@ -629,6 +629,7 @@ class FitGuard(unittest.TestCase):
             for size in sizes:
                 pg.select_option("#cSize", size); seller_desk(pg, lambda name: self.check(pg, f"{name} at {size}", found))
                 cart_desk(pg, lambda name: self.check(pg, f"{name} at {size}", found))
+                public_page(pg, lambda name: self.check(pg, f"{name} at {size}", found))
                 pg.reload(); pg.wait_for_selector("html[data-ready]"); sign_in_business(pg); pg.click('[data-act="business:0"]'); pg.click('[data-act="start"]'); pg.click('[data-act="localeok"]')
             for kind in ("shop", "no_till", "agent_point", "restaurant"):
                 pg.select_option("#cType", kind)

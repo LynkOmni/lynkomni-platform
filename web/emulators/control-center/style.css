@@ -70,3 +70,9 @@
 .aq-offs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; } .aq-off { display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; border-block-end: 1px solid var(--border-subtle); }
 .cc-form > .btn { min-height: 48px; justify-self: start; align-self: end; }
 .crv-ticks { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; color: var(--text-primary); } .crv-ticks legend { padding: 0; font: 700 15px var(--font-heading); } .crv-tick { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; } .crv-tick input { inline-size: 20px; block-size: 20px; margin: 0; flex: none; accent-color: var(--brand-primary); }
+.ctv-cols { columns: 2 340px; column-gap: 14px; } .ctv-cols > .cc-block { break-inside: avoid; margin-block-end: 14px; }
+.cc-rows li.ctv-look { flex-wrap: wrap; } .ctv-more { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; min-width: 0; } .ctv-more p { margin: 0; }
+.lrv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; align-items: start; } .lrv-two > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lrv-pic { max-inline-size: 280px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; } .lrv-name { display: flex; flex-direction: column; color: var(--text-primary); overflow-wrap: anywhere; } .lrv-name strong { font: 700 20px var(--font-heading); }
+.ldv-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); column-gap: 12px; } .ldv-ticks legend { grid-column: 1 / -1; }
+.cc-rows .si-line { display: grid; gap: 2px; justify-content: stretch; } .cc-rows .si-line strong { font-weight: 600; overflow-wrap: anywhere; }

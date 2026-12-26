@@ -7,6 +7,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | trace:shipments.read | Reads only |
 | trace:shipments.write | Makes changes |
 | trace:proof.read | Reads only |
+| trace:tracking.read | Reads only |
+| trace:tracking.events | Reads only |
 | trace:passes.read | Reads only |
 | trace:passes.write | Makes changes |
 

@@ -19,6 +19,7 @@
   "signature_request": { "sent_for_signing": { "act": "sign", "page": "/documents" } },
   "document_request": { "doc_asked": { "act": "send", "page": "/documents" } },
   "queue_ticket": { "called": { "act": "ticket", "page": "/tickets" } },
+  "shipment": { "at_pickup_point": { "act": "collect", "page": "/collect" } },
   "data_request": { "ready_to_download": { "act": "download", "page": "/privacy" } },
   "market_order": { "ready": { "act": "collect", "page": "/collect" } },
   "market_problem": { "offered": { "act": "answer", "page": "/orders" } },

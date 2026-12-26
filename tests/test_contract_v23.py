@@ -82,7 +82,7 @@ class ContractV23(unittest.TestCase):
                 for v in o:
                     walk(v)
         walk(links)
-        self.assertEqual(len(found), 10)
+        self.assertEqual(len(found), 13)                  # the ten first ones, attend-sentry (who is asked if they are safe), sentry-chat (the alert card) and vote-sentry (people sent out to work)
         for l in found:
             self.assertEqual(l["planned_events"], [], l["id"])
             for e in l["events"]:

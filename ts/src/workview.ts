@@ -16,6 +16,7 @@ import type { DealPlanCopy } from "./deallive.js";
 import type { NavRegister } from "./navigation.js";
 import { listToolbarHtml, saveBarHtml } from "./pagekit.js";
 import { noticeHtml } from "./errorbox.js";
+import { alertTagHtml } from "./alertcard.js";
 import { HR } from "./hr.generated.js";
 import { hrVisibleFields, leaveBalance, leaveClashes, leaveRequestOk, hrMayApprove, hrChecklist, finalPayReady, reviewShown, payChangeOk, payrollFigures, hrCaseMaySee, expiryStage, hrAssistMay } from "./hr.js";
 import type { HrRegister } from "./hr.js";
@@ -264,7 +265,7 @@ export class WorkView {
   private pjMyWork(): string {
     const w = myWork(PJ, this.tasks, "u1", WK_DAY), late = lateTasks(PJ, this.tasks, WK_DAY), risk = atRiskTasks(PJ, this.tasks, WK_DAY);
     const load = workloadFor(PJ, { u1: 2700, u2: 1200 }, { u2: 2 });
-    return `${this.head("pj_mywork")}${PJ.my_work.buckets.map((b) => `<h2>${wkEsc(this.t(`wk_bucket_${b}`))}</h2>${(w[b] ?? []).length ? `<ul class="rows">${(w[b] ?? []).map((id) => `<li><span>${wkEsc(this.t(this.titles[id]!))}</span>${late.includes(id) ? `${this.c.chip("failed")} ${wkEsc(this.t("wk_late"))}` : risk.includes(id) ? wkEsc(this.t("wk_at_risk")) : ""}</li>`).join("")}</ul>` : `<p class="of-why">${wkEsc(this.t("wk_nothing_here"))}</p>`}`).join("")}
+    return `${this.head("pj_mywork")}${PJ.my_work.buckets.map((b) => `<h2>${wkEsc(this.t(`wk_bucket_${b}`))}</h2>${(w[b] ?? []).length ? `<ul class="rows">${(w[b] ?? []).map((id) => `<li><span>${wkEsc(this.t(this.titles[id]!))}</span>${late.includes(id) ? `${alertTagHtml(this.t, "overdue")}` : risk.includes(id) ? wkEsc(this.t("wk_at_risk")) : ""}</li>`).join("")}</ul>` : `<p class="of-why">${wkEsc(this.t("wk_nothing_here"))}</p>`}`).join("")}
       <h2>${wkEsc(this.t("wk_workload"))}</h2>${this.rows(Object.entries(load).map(([p, v]) => [wkEsc(p), wkEsc(this.t("wk_hours", { n: Math.round(v.planned / 60) })), wkEsc(this.t("wk_hours", { n: Math.round(v.can / 60) })), v.over ? `<strong>${wkEsc(this.t("wk_hours", { n: Math.round(v.over / 60) }))}</strong>` : "0"]),
         ["wk_col_person", "wk_col_planned", "wk_col_can", "wk_col_over"])}`;
   }
@@ -290,7 +291,7 @@ export class WorkView {
   private pjDeals(): string {
     const plans = this.c.dealPlans?.() ?? [], today = this.c.today;
     const rows = plans.flatMap((p) => p.steps.map((st, i) => [i ? "" : `<strong>${wkEsc(p.deal)}</strong><br><span class="note">${wkEsc(p.account)}</span>`, wkEsc(this.t(`wk_side_${st.side}`)), wkEsc(st.text),
-      `<span class="of-nowrap">${wkEsc(st.due)}</span>`, wkEsc(st.done ? this.t("wk_task_done") : st.due < today ? this.t("wk_bucket_overdue") : "")]));
+      `<span class="of-nowrap">${wkEsc(st.due)}</span>`, st.done ? wkEsc(this.t("wk_task_done")) : st.due < today ? alertTagHtml(this.t, "overdue") : ""]));
     return `<h1>${wkEsc(this.title("pj_deals"))}</h1><p class="note">${wkEsc(this.t("wk_deal_plans_rule"))}</p>${rows.length ? this.rows(rows, ["wk_col_deal", "wk_col_side", "wk_col_step", "wk_col_due", "wk_col_state"]) : `<div class="of-empty"><p>${wkEsc(this.t("wk_deal_plans_none"))}</p></div>`}`;
   }
   private pjGuests(): string {

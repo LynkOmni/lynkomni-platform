@@ -9,7 +9,7 @@ import glob, json, os, unittest
 from services import translation as t
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCES = sorted(glob.glob(os.path.join(ROOT, "web", "emulators", "*", "strings.en.json"))) + [os.path.join(ROOT, "web", d, "strings.en.json") for d in ("saver", "ownroles", "realhere", "mapwall", "screenplan", "scansteps", "arriveboard", "placechat", "orderboard", "screenshow", "visits", "visitend", "askhere", "trackhere", "occupancy", "devdocs", "email", "shell", "pos", "footer", "tracking", "navigation", "chat", "assist", "office", "names", "nameinfo", "wait", "shared", "work", "fields", "waysin", "plans", "outlink", "permissions", "suggest", "blog", "ideas", "menuorder", "person", "checkout", "market", "hardware")]   # the shared shell, POS, footer and tracker words too
+SOURCES = sorted(glob.glob(os.path.join(ROOT, "web", "emulators", "*", "strings.en.json"))) + [os.path.join(ROOT, "web", d, "strings.en.json") for d in ("saver", "ownroles", "realhere", "mapwall", "screenplan", "scansteps", "arriveboard", "placechat", "orderboard", "screenshow", "visits", "visitend", "askhere", "trackhere", "occupancy", "passes", "devdocs", "email", "vote", "shell", "pos", "footer", "tracking", "navigation", "chat", "assist", "office", "names", "nameinfo", "wait", "shared", "work", "fields", "waysin", "plans", "outlink", "permissions", "suggest", "blog", "ideas", "bookhouse", "bookcust", "menuorder", "person", "checkout", "market", "hardware", "alerts", "gate", "exchange", "check")]   # the shared shell, POS, footer and tracker words too
 
 
 class LanguagePacks(unittest.TestCase):

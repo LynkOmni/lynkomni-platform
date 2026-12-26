@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
+ "source_sha256": "6c859bf0c0eb3d7b4c040463d6296f741eab715700704713b4ea7ca954c75a7f",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "Kartområdene du lagret for når det ikke er internett",
   "ws_ck_map_mine": "Dine egne steder og lister på kartet",
   "ws_ck_menu_pins": "Hvilke elementer du har festet i lange menyer",
+  "ws_ck_menu_recent": "Om menyer viser det du nylig har åpnet",
   "ws_ck_menu_seen": "Om du har lukket varselet om menyer fra A til Å og prikkene",
   "ws_ck_names_brackets": "Om vanlige ord blir stående ved siden av produktnavn",
   "ws_ck_names_device": "Det samme valget, satt av eieren for en bedriftsenhet",

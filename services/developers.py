@@ -30,11 +30,16 @@ def _date(t): return dt.datetime.fromtimestamp(t, dt.timezone.utc).date()
 
 class PracticeWeb:
     """Stands in for the internet in tests and practice: every address answers what it was told to (200 when nothing was said)."""
-    def __init__(s): s.answers, s.got, s.points_to = {}, [], {}
+    def __init__(s): s.answers, s.got, s.points_to, s.records = {}, [], {}, {}
     def addresses(s, host): return s.points_to.get(host, ["93.184.216.34"])
+    def texts(s, name): return s.records.get(name, [])            # the text records found at a name in the owner's domain settings
     def post(s, url, headers, body, timeout_s):
         s.got.append((url, headers, body)); a = s.answers.get(url, 200)
         return a.pop(0) if isinstance(a, list) else a
+    def send(s, method, url, headers, body, timeout_s):
+        """A request whose answer is read too: (status, words). A new record gets a number."""
+        s.got.append((f"{method} {url}", headers, body)); a = s.answers.get(f"{method} {url}"); a = a.pop(0) if isinstance(a, list) and a else a
+        return a if a else (201, json.dumps({"id": f"r{len(s.got)}"})) if method == "POST" else (200, "{}")
 
 
 class Developers:

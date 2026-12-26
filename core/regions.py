@@ -13,10 +13,15 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar",
-            "campaign_email", "campaign_text", "cloud_events", "app_charges"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings",
+            "campaign_email", "campaign_text", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges"]
 # CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
 # messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
+# LYNKID (section 7, 2026-12-24): "data_copy" (a copy of the person's own data sent to their own cloud storage; nobody pays, the storages' own
+# interfaces are free) is off until the application is approved (services/data_copy_partners.py); downloading works everywhere meanwhile.
+# CHECK UPDATE (blueprint 117, 2026-12-24): "check_identity", "check_registry" and "check_bank_account" (LynkCheck's licensed partners; whoever
+# needs the check pays, shown first) are off until one is signed in the country (services/check_partners.py); LynkCheck's own steps, papers,
+# tickets, labels and codes work everywhere meanwhile.
 # TAX FILING (enterprise step 11, 2026-12-23): "tax_filing" (the tax authority's own filing connection or a certified filing partner; the
 # business pays its fee, shown first or inside its plan) is off until one is signed in the country (services/tax_filing_partners.py);
 # returns are prepared, agreed with the books, reviewed and printed everywhere meanwhile, and the business files them itself.
@@ -26,6 +31,11 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
 # BANK FEEDS (enterprise step 11, 2026-12-22): "bank_feeds" (the authorised account information provider that brings statement lines in
 # under the business's own consent at its bank; the business pays its fee, shown first or inside its plan) is off until one is signed
 # in the country (services/bank_feed_partners.py); statement files work everywhere meanwhile.
+# LOCATION UPDATE (section 7B, lane M4): "official_warnings" (flood, storm, fire and other warnings from the national services that
+# publish them in the open Common Alerting Protocol, read by core/hazards.py) is a partner part of "movement" too, off until its
+# connection is agreed; without it LynkSentry says that nothing has come in, never that there is no danger.
+# CHECK UPDATE (blueprint 117, section 7B, lane M4): "vehicle_register" (is a vehicle in the business's name and not reported stolen) is
+# off until an official register or its licensed partner is signed in the country (services/vehicle_checks.py).
 # LOCATION UPDATE (section 7B, lane M4): "weather_data" (wind and wave forecasts for voyages and flights) and "drone_zones" (official
 # no-fly zones for drones) are partner parts of "movement", off until signed (services/movement_partners.py). Without them a
 # skipper or pilot types nothing in: the weather and the zones simply show as unknown.

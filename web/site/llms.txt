@@ -120,6 +120,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - [LynkSuite: All-in-one](https://lynkomni.com/suite)
 - [Sell to businesses on LynkOmni](https://lynkomni.com/suppliers)
 - [LynkSupport: help with LynkOmni](https://lynkomni.com/support)
+- [LynkSupport: Help](https://lynkomni.com/support-desk)
 - [LynkSurvey: Surveys](https://lynkomni.com/survey)
 - [Free Business Templates](https://lynkomni.com/templates)
 - [Credit note: free template](https://lynkomni.com/templates/credit-note)
@@ -213,7 +214,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkStatus (Service status): See whether every service is running normally.
 - LynkStock (Inventory): Know what you have, what is selling and what to reorder.
 - LynkSuite (All-in-one): Every core service in one plan at one price.
-- LynkSupport (Help): Get help from the LynkOmni support team.
+- LynkSupport (Help): Get help from LynkOmni, or run a help desk for your own customers.
 - LynkSurvey (Surveys): Ask questions and collect honest answers, online or offline.
 - LynkTab (Tablet)
 - LynkTrace (Order & delivery tracking): Follow each order, delivery and request step by step.

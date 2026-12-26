@@ -102,7 +102,8 @@ export const tokens = {
     "chat-other-bg": "#FFFFFF",
     "chat-other-border": "#E4E4E7",
     "chat-line": "#5B33D6",
-    "chat-line-rule": "#B9A6FF"
+    "chat-line-rule": "#B9A6FF",
+    "chat-ring": "#7C4DFF"
   },
   "dark": {
     "vcard-hub-bg": "#0C2470",
@@ -205,7 +206,8 @@ export const tokens = {
     "chat-other-bg": "#27272A",
     "chat-other-border": "#3F3F46",
     "chat-line": "#C4B5FD",
-    "chat-line-rule": "#6A5CA8"
+    "chat-line-rule": "#6A5CA8",
+    "chat-ring": "#C4B5FD"
   },
   "contrast-light": {
     "vcard-hub-bg": "#0C2470",
@@ -308,7 +310,8 @@ export const tokens = {
     "chat-other-bg": "#FFFFFF",
     "chat-other-border": "#000000",
     "chat-line": "#4C1D95",
-    "chat-line-rule": "#4C1D95"
+    "chat-line-rule": "#4C1D95",
+    "chat-ring": "#4C1D95"
   },
   "contrast-dark": {
     "vcard-hub-bg": "#0C2470",
@@ -411,7 +414,8 @@ export const tokens = {
     "chat-other-bg": "#000000",
     "chat-other-border": "#FFFFFF",
     "chat-line": "#C4B5FD",
-    "chat-line-rule": "#C4B5FD"
+    "chat-line-rule": "#C4B5FD",
+    "chat-ring": "#C4B5FD"
   },
   states: {"queued": {"label": "Queued", "icon": "clock", "tone": "neutral", "meaning": "Saved on this device, not sent yet."}, "sent": {"label": "Sent", "icon": "arrow-up", "tone": "info", "meaning": "Left this device, awaiting the cloud. Relayed items stay here until the cloud accepts."}, "accepted": {"label": "Accepted", "icon": "check", "tone": "info", "meaning": "The cloud stored it. A provider has not confirmed any money."}, "confirmed": {"label": "Confirmed", "icon": "double-check", "tone": "success", "meaning": "The provider or issuer confirmed it."}, "failed": {"label": "Failed", "icon": "cross", "tone": "danger", "meaning": "It did not go through. Nothing was charged unless a refund is shown."}},
   modes: {"touch_target_px": 44, "min_text_scale_percent": 200, "lite": "System fonts only, no animation, no decorative images, smaller first load.", "sunlight": "Uses the high-contrast token set on demand, for bright outdoor screens."},

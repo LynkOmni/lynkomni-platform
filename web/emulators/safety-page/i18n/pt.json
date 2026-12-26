@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Decisões sobre você",
   "sfr_again": "Denunciar outra coisa",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Por que devemos mudar a decisão?",
   "sfr_ask_online": "Você pode enviar quando voltar a ter conexão.",
   "sfr_attached": "Você está denunciando: {what}",
+  "sfr_call": "Ligar para o {number}",
+  "sfr_call_in": "Número de emergência ({country}):",
   "sfr_check": "Acompanhar uma denúncia",
   "sfr_check_go": "Mostrar",
   "sfr_check_hint": "O número que demos a você",
@@ -88,6 +90,7 @@
   "sfr_send": "Enviar denúncia",
   "sfr_sent": "Obrigado. O número da sua denúncia é {id}.",
   "sfr_sent_next": "Guarde este número para perguntar sobre a sua denúncia.",
+  "sfr_stay": "Manter-se em segurança",
   "sfr_text": "Conte mais, se quiser",
   "sfr_text_hint": "Pediram que eu pagasse com um cartão-presente",
   "sfr_thing": "O que você quer denunciar?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "O fabricante nos disse que esta bolsa é uma cópia.",
   "sfr_x_item": "Bolsa de couro",
   "sfr_x_restored": "O recibo mostra que a bolsa é verdadeira.",
-  "title": "Página de Segurança",
-  "sfr_call": "Ligar para o {number}",
-  "sfr_call_in": "Número de emergência ({country}):",
-  "sfr_stay": "Manter-se em segurança"
+  "title": "Página de Segurança"
  }
 }

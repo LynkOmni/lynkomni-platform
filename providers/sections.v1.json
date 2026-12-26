@@ -38,7 +38,8 @@
     "delivery_partners",
     "tap_to_pay",
     "svc_listing_connectors",
-    "svc_pay_in_parts"
+    "svc_pay_in_parts",
+    "data_copy"
    ]
   },
   {
@@ -125,6 +126,14 @@
    ]
   },
   {
+   "id": "lynksupport",
+   "slots": [
+    "svc_chat_channels",
+    "svc_call_partner",
+    "content_safety"
+   ]
+  },
+  {
    "id": "lynkgrow",
    "slots": [
     "svc_listing_connectors",
@@ -146,7 +155,8 @@
    "id": "lynkmotion_land",
    "slots": [
     "vehicle_data",
-    "iot_sim"
+    "iot_sim",
+    "vehicle_register"
    ]
   },
   {
@@ -193,7 +203,8 @@
    "slots": [
     "monitoring_centre",
     "satellite_messaging",
-    "svc_call_partner"
+    "svc_call_partner",
+    "official_warnings"
    ]
   },
   {
@@ -312,7 +323,11 @@
     "age_id_check",
     "phone_owner_networks",
     "six_background_checks",
-    "supplier_screening"
+    "supplier_screening",
+    "vehicle_register",
+    "check_identity",
+    "check_registry",
+    "check_bank_account"
    ]
   },
   {

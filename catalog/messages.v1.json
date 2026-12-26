@@ -484,6 +484,7 @@
   },
   {
    "id": "trip_plan_overdue",
+   "alert": "urgent",
    "area": "safety",
    "trigger": "TripPlanOverdue",
    "audience": "trusted_contact",
@@ -1078,6 +1079,7 @@
   },
   {
    "id": "protection_alert",
+   "alert": "urgent",
    "area": "movement",
    "trigger": "ProtectionAlertRaised",
    "audience": "owner",
@@ -1100,6 +1102,7 @@
   },
   {
    "id": "last_report",
+   "alert": "please_check",
    "area": "movement",
    "trigger": "DeviceLastReport",
    "audience": "owner",
@@ -1240,6 +1243,7 @@
    "actions": [],
    "build_section": 3,
    "id": "duress_alert",
+   "alert": "sos",
    "area": "safety",
    "trigger": "DuressSignalled",
    "audience": "trusted_contact",
@@ -2129,6 +2133,7 @@
   },
   {
    "id": "learner_absent",
+   "alert": "please_check",
    "area": "school",
    "trigger": "LearnerAbsent",
    "audience": "guardian",
@@ -2525,6 +2530,7 @@
   },
   {
    "id": "cold_goods_alert",
+   "alert": "please_check",
    "area": "stock",
    "trigger": "SensorThresholdCrossed",
    "audience": "stock_staff",
@@ -3636,6 +3642,586 @@
    "actions": [],
    "build_section": 7,
    "note": "LynkCart: a subscription's next payment, a few days before, or why it is held"
+  },
+  {
+   "id": "safe_check",
+   "area": "movement",
+   "trigger": "SafeCheckAsked",
+   "audience": "staff",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "i_am_safe",
+    "i_need_help"
+   ],
+   "build_section": "7B"
+  },
+  {
+   "id": "craft_late",
+   "alert": "urgent",
+   "area": "safety",
+   "trigger": "FlightOverdue",
+   "audience": "trusted_contact",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "email",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "acknowledge"
+   ],
+   "build_section": "7B",
+   "note": "an aircraft or a vessel has not arrived by the deadline of its plan; never says where it is, and never that LynkOmni has called anybody"
+  },
+  {
+   "id": "picture_may_show",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni looked: the picture shows. Sent only when its owner was waiting (asked for a check, a scan held it, or another look)."
+  },
+  {
+   "id": "picture_hidden",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the picture may not show, with the reason in words and how to ask once for another look (catalog/look-review.v1.json again_days)."
+  },
+  {
+   "id": "name_not_used",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the display name may not stay, with the reason, what shows meanwhile, and how to choose another or ask once for another look."
+  },
+  {
+   "id": "name_may_stay",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "Another person looked again and the display name may stay after all."
+  },
+  {
+   "id": "legal_request_told",
+   "area": "account",
+   "trigger": "legal.told",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A court, the police or another authority asked for data about this person: who asked, what, and what was given or refused. Sent at once, or on the day a ban on telling ends (catalog/legal-desk.v1.json)."
+  },
+  {
+   "id": "legal_name_asked",
+   "area": "account",
+   "trigger": "legal.name_asked",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "Staff ask to see the legal name for one case. Nothing is seen unless the person says yes in their account; a yes lasts one day and can be taken back."
+  },
+  {
+   "id": "review_request",
+   "area": "orders",
+   "trigger": "ReviewAsked",
+   "audience": "customer",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "A shop you said yes to asks how it was, once for a purchase"
+  },
+  {
+   "id": "storefront_payout",
+   "area": "money",
+   "trigger": "StorefrontPayoutSent",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "The provider paid out your Storefront sales: price, charges, LynkOmni's share and what you received"
+  },
+  {
+   "id": "card_spending_reason",
+   "area": "money",
+   "trigger": "CardReasonAsked",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkVCard: your organisation asks the reason for a card payment outside its rules (67.11)"
+  },
+  {
+   "id": "check_request",
+   "area": "checks",
+   "trigger": "CheckRequested",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: someone asks you to do a check: who, why and for how long; nothing starts before your yes (117.9)"
+  },
+  {
+   "id": "check_not_passed",
+   "area": "checks",
+   "trigger": "CheckResultRecorded",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: a check did not pass: which step and what to do next; never what a partner found (117.9)"
+  },
+  {
+   "id": "check_dispute_open",
+   "area": "checks",
+   "trigger": "CheckDisputeOpened",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: we have your words that a result is wrong, and by when you get an answer (117.9)"
+  },
+  {
+   "id": "check_dispute_answer",
+   "area": "checks",
+   "trigger": "CheckResultRecorded",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: the answer to your dispute, with its reason (117.9)"
+  },
+  {
+   "id": "check_paper_ending",
+   "area": "checks",
+   "trigger": "CheckMarkRemoved",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: a paper of yours ends in 30, 14, 7 or 1 days (117.9)"
+  },
+  {
+   "id": "check_mark_removed",
+   "area": "checks",
+   "trigger": "CheckMarkRemoved",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: a paper of yours ended, so your mark and badge stopped today; what to send (117.9)"
+  },
+  {
+   "id": "check_quiet_closing",
+   "area": "checks",
+   "trigger": "CheckRequested",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: a check nobody moved closes in a few days (117.9)"
+  },
+  {
+   "id": "check_recheck_waiting",
+   "area": "checks",
+   "trigger": "CheckRequested",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: a yearly check still waits for your yes (117.9)"
+  },
+  {
+   "id": "check_update_offer",
+   "area": "checks",
+   "trigger": "CheckDetailUpdated",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: you changed a detail: choose which businesses hear of it (117.9)"
+  },
+  {
+   "id": "check_withdrawn",
+   "area": "checks",
+   "trigger": "CheckConsentWithdrawn",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: for the asker: the person withdrew, sharing stopped (117.9)"
+  },
+  {
+   "id": "check_stopped",
+   "area": "checks",
+   "trigger": "CheckStoppedByPerson",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: for the asker: the person says they did not start this check; it stopped (117.9)"
+  },
+  {
+   "id": "check_access_paused",
+   "area": "checks",
+   "trigger": "CheckAccessReviewed",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCheck: an access of yours is paused because nobody confirmed it; ask your manager (117.9)"
+  },
+  {
+   "id": "elsewhere_asked_too_often",
+   "area": "security",
+   "trigger": "ElsewhereAskedTooOften",
+   "audience": "person",
+   "basis": "security",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "no-reply@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "this_was_not_me"
+   ],
+   "build_section": 11
+  },
+  {
+   "id": "new_app_sign_in",
+   "area": "security",
+   "trigger": "SignedInElsewhere",
+   "audience": "person",
+   "basis": "security",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "no-reply@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "this_was_not_me"
+   ],
+   "build_section": 11
+  },
+  {
+   "id": "app_leaving",
+   "area": "account",
+   "trigger": "ElsewhereLeaving",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 11
+  },
+  {
+   "id": "app_unused",
+   "area": "account",
+   "trigger": "ElsewhereUnused",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "daily",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 11
+  },
+  {
+   "id": "booking_price_fell",
+   "area": "bookings",
+   "trigger": "BookingPriceFell",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "A followed price reached the amount the person set: told once, with the full price; nothing is booked (price-alert)"
+  },
+  {
+   "id": "booking_trip_changed",
+   "area": "bookings",
+   "trigger": "BookingDisrupted",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "A part of the person's journey is late or cancelled: which bookings it breaks and the other times that are free; the person chooses (disruption-rebook)"
   }
  ],
  "system": {
