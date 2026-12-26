@@ -327,7 +327,7 @@ export class MapView extends MapFrame<MvHost> {
   /** The minute of the day and the kind of day at a place, by its own clock and its own country's holidays. */
   private localDay(p: LocPlace, t: number): { min: number; day: MtDay } {
     const zone = this.land.zones(p, t)[0]!, off = mpOffsetMin(zone, t), l = new Date((t + off * 60) * 1000), cc = this.land.country(p), c = cc ? mcFacts(cc) : null, next = cc ? mcHoliday(cc, t, zone) : null;
-    return { min: l.getUTCHours() * 60 + l.getUTCMinutes(), day: mtDay({ market: this.market, holiday: next?.days === 0, weekday: l.getUTCDay() || 7, weekend: c?.weekend ?? [6, 7] }) };
+    return { min: l.getUTCHours() * 60 + l.getUTCMinutes(), day: mtDay({ market: this.market || [p, this.to.at].some((x) => this.days.held(l.toISOString().slice(0, 10), x).length > 0), holiday: next?.days === 0, weekday: l.getUTCDay() || 7, weekend: c?.weekend ?? [6, 7] }) };
   }
   /** A finished trip teaches how long the way takes, only when the person keeps their history. */
   private taught(T: Trip): void {

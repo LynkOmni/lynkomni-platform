@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0UKna0fWOfhVGjy07ZvXLSvyJdR2+lLuJiHST0qYhm4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PHJpwoCAgw/fh+zey85IjixbgEXhgFitaADEjU30HJk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMap</title>
 <meta name="description" content="Interactive emulator of LynkMap on a person's own phone, tablet or computer: look anywhere in the world, find a way, be guided with no internet, follow what moves and see the plans.">
@@ -15678,7 +15678,7 @@ class MapView extends MapFrame {
     pretend = false;
     localDay(p, t) {
         const zone = this.land.zones(p, t)[0], off = mpOffsetMin(zone, t), l = new Date((t + off * 60) * 1000), cc = this.land.country(p), c = cc ? mcFacts(cc) : null, next = cc ? mcHoliday(cc, t, zone) : null;
-        return { min: l.getUTCHours() * 60 + l.getUTCMinutes(), day: mtDay({ market: this.market, holiday: next?.days === 0, weekday: l.getUTCDay() || 7, weekend: c?.weekend ?? [6, 7] }) };
+        return { min: l.getUTCHours() * 60 + l.getUTCMinutes(), day: mtDay({ market: this.market || [p, this.to.at].some((x) => this.days.held(l.toISOString().slice(0, 10), x).length > 0), holiday: next?.days === 0, weekday: l.getUTCDay() || 7, weekend: c?.weekend ?? [6, 7] }) };
     }
     taught(T) {
         const cc = this.land.country(T.from);
