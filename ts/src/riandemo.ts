@@ -9,6 +9,7 @@ import { riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
+import { rqTell } from "./rianrecords.js";
 import { rjListen } from "./rianspeech.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
@@ -26,14 +27,18 @@ export interface RoCtx {
   mic?: () => Promise<boolean>;
   /** The owner's page for the business's own computer, on the page that runs there. */
   shop?: () => RnHost["shop"];
-  me?: string; role?: string; plan?: RcPlan; trade?: () => string; canRead?: readonly string[];
+  me?: string; /** who is signed in now; another person starts with a chat of their own */ role?: () => string; plan?: RcPlan; trade?: () => string; canRead?: readonly string[];
 }
 const RO_WAIT = 350, RO_LINES: readonly [string, number, number][] = [["A-1", 6500, 120], ["B-2", 4200, 40]];
 const roWait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
 
 export class RianDemo {
-  private made: { lang: string; view: RianView } | null = null; private readonly meter = rcNewMeter(); private readonly rules = {}; private readonly stores = { chats: {} };
+  private made: { lang: string; role: string; view: RianView } | null = null; private readonly meter = rcNewMeter(); private readonly rules = {}; private stores = { chats: {} };
   constructor(private readonly c: RoCtx) {}
+  /** A question of the page's Ask box about a price, what is in stock or what a customer owes, from the page's own records; never from the samples. */
+  asked(q: string): { q: string; a: string } | null {
+    const c = this.c; return c.records && c.currency ? rqTell(q, c.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? c.lang()), count: (n) => new Intl.NumberFormat(c.locale?.() ?? c.lang(), { maximumFractionDigits: 3 }).format(n), day: c.dayText, today: c.day, canRead: ["stock", "invoices"], role: c.role?.() ?? "owner" }) : null;
+  }
   /** The sample papers of a hard question, in the reader's own words. */
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }
   /** The sample reply, piece by piece as a model would give it. */
@@ -53,10 +58,10 @@ export class RianDemo {
     };
   }
   get view(): RianView {
-    const c = this.c, lang = c.lang(); if (this.made?.lang === lang) return this.made.view;
+    const c = this.c, lang = c.lang(), role = c.role?.() ?? "owner"; if (this.made?.lang === lang && this.made.role === role) return this.made.view; if (this.made && this.made.role !== role) this.stores = { chats: {} };   // the chats of the person before stay theirs
     const host: RnHost = {
       t: c.t, icon: c.icon, picture: c.picture, number: (p) => { const [w = "0", d = ""] = p.replace("-", "").split("."); return (p.startsWith("-") ? "−" : "") + c.number(Number(w)) + (/[1-9]/.test(d) ? `.${d}` : ""); },
-      day: () => c.day, dayText: c.dayText, change: () => { const near = roNear(), top = roLog()?.scrollTop ?? 0; c.redraw(); if (view.screen !== "chat") return; if (near) roToNewest(); else roBack(top); }, me: { id: c.me ?? "me", adult: true, role: c.role ?? "owner", branch: "main", today: 0 }, plan: c.plan ?? "max", lang, langName: c.langName(), country: c.country(),
+      day: () => c.day, dayText: c.dayText, change: () => { const near = roNear(), top = roLog()?.scrollTop ?? 0; c.redraw(); if (view.screen !== "chat") return; if (near) roToNewest(); else roBack(top); }, me: { id: c.me ?? "me", adult: true, role, branch: "main", today: 0 }, plan: c.plan ?? "max", lang, langName: c.langName(), country: c.country(),
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
@@ -66,7 +71,7 @@ export class RianDemo {
       ...(c.shop ? { shop: c.shop() } : {}),
       ...(c.currency ? { tasks: { records: () => this.records(), money: (n: number, cur: string) => roMoney(n, cur, c.locale?.() ?? lang), minor: roMinor } } : {}),
     };
-    const view = new RianView(host); view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, view }; return view;
+    const view = new RianView(host); view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, role, view }; return view;
   }
   /** The sandbox's answer to a hard question: worked out for the sample papers only, never for anything else. */
   private work(kind: string): string {

@@ -30,6 +30,7 @@ import { riAnswer, riAskModel, riHomeDecimal, riNewPack, riNumbersIn, riPlain, r
 import type { RiJob, RiPack, RiPrompt } from "./rian.js";
 import { rzCommon } from "./rianfind.js";
 import { rpFind, rpTell } from "./rianplans.js";
+import { rqTell } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -89,9 +90,10 @@ export class RianView {
     if (said.help) { this.h.change(); return; }
     await this.reply([], false, false);
   }
-  /** A question about what a plan of LynkOmni gives, answered from the price list itself; the business's own approved answer comes first. */
+  /** A question about a price, what is in stock or what a customer owes, answered from the records of this moment; and one about what a plan of LynkOmni gives, from the price list itself. The business's own approved answer comes first. */
   private plans(q: string, zap: RzAnswer): RzAnswer {
-    if (zap.kind === "sure" && zap.from !== "pack") return zap; const h = this.h, f = rpFind(q, h.t, rzCommon(this.pack)); if (!f) return zap;
+    if (zap.kind === "sure" && zap.from !== "pack") return zap; const h = this.h, own = h.tasks && !this.alone ? rqTell(q, h.tasks.records(), { t: h.t, money: h.tasks.money, count: (n) => h.number(String(n)), day: h.dayText, today: h.day(), canRead: h.canRead, role: h.me.role }) : null;
+    if (own) return { ...zap, kind: "sure", from: "business", id: "records", q: own.q, a: own.a, source: "records", options: [] }; const f = rpFind(q, h.t, rzCommon(this.pack)); if (!f) return zap;
     const said = rpTell(f, h.t, h.lang, h.pack.find((e) => e.id === `where-${f.family}`)?.a ?? ""); return { ...zap, kind: "sure", from: "pack", id: `plan-${f.family}`, q: said.q, a: said.a, source: "services/billing.py", options: [] };
   }
   /** skipZap: the person saw Zap's choices and wants the model. */

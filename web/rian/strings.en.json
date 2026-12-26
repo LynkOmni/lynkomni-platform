@@ -347,5 +347,13 @@
  "rn_wrong_send": "Send to the owner",
  "rn_wrong_sent": "Thank you. It is used once the owner approves it.",
  "rn_wrong_what": "What is right?",
- "rn_yours": "Uses figures you gave, not from your records or files"
+ "rn_yours": "Uses figures you gave, not from your records or files",
+ "rn_rq_price": "price, prices, cost, costs, sell",
+ "rn_rq_stock": "stock, left, available, remaining",
+ "rn_rq_owes": "owe, owes, unpaid, balance, debt",
+ "rn_rq_not": "I owe, we owe",
+ "rn_rq_small": "how, much, many, what, is, are, the, of, for, to, me, my, us, do, does, have, we, now, still, it, tell, show, in, any, there, got",
+ "rn_rx_price": "What does {name} cost?",
+ "rn_rx_stock": "How much {name} is in stock?",
+ "rn_rx_owes": "What does {name} still owe?"
 }

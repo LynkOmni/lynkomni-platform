@@ -13,12 +13,12 @@ export interface RpFound { family: string; kind: "has" | "gives" | "compare"; ti
 const RP_LISTS = RIAN_PLANS.features as unknown as Readonly<Record<string, readonly TierFeatures[]>>, rpSize = (x: string): number => Array.from(x).length;
 const rpFamily = (id: string): [string, string, string[], number[]] => FAMILIES.find((f) => f[0] === id)!;
 /** The same word with another ending; in Korean, whose small words are glued to short ones, from two signs on. */
-function rpLike(x: string, y: string): boolean {
+export function rpLike(x: string, y: string): boolean {
   if (rzSame(x, y)) return true; const [a, b] = [x, y].sort((p, q) => rpSize(p) - rpSize(q)) as [string, string];
   return rpSize(a) >= 2 && /^[\uac00-\ud7af]/.test(a) && rpSize(b) - rpSize(a) <= RIAN_FIND.same_word_ending && b.startsWith(a);
 }
 /** In writing without spaces a word is cut into pairs of signs: a pair that only laps over a known one says nothing of its own. */
-function rpBeside(said: readonly string[], known: ReadonlySet<string>): Set<string> {
+export function rpBeside(said: readonly string[], known: ReadonlySet<string>): Set<string> {
   return new Set(said.filter((x, i) => { const [a, b] = Array.from(x), one = said[i - 1], two = said[i + 1]; return rpSize(x) === 2 && rzUnspaced(a!) && (one !== undefined && known.has(one) && Array.from(one)[1] === a || two !== undefined && known.has(two) && Array.from(two)[0] === b); }));
 }
 export function rpDiffers(list: readonly TierFeatures[], a: number, b: number): string[] {

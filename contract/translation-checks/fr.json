@@ -616,6 +616,20 @@
    "retranslated": 0,
    "texts": 5
   },
+  "rian": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-26",
+   "fingerprint": "0754b3bc92839755ccba63e8f4d55239bedb9e7baca523ed1c6f931d16986d47",
+   "retranslated": 8,
+   "texts": 357
+  },
   "rider-phone": {
    "checks": [
     "counts",
