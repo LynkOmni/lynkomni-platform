@@ -133,7 +133,7 @@ export interface OfficeCtx {
   /** Draws an address outside LynkOmni: outLinkHtml in the person's own browser, outAddressHtml on a device (EXTERNAL LINKS). */
   out?: (href: string, label: string) => string;
   /** The reader's language, a redraw once a later answer is in, and the host's own question before the camera opens (LynkCheck's scanner, ts/src/scanview.ts). */
-  lang?: () => string; redraw?: () => void; gate?: () => AccessGate;
+  lang?: () => string; gate?: () => AccessGate;
   /** The business's plan (LynkCheck shows how many flows it has); the cloud checks it again. */
   tier?: () => string;
   /** Is the page in the dark theme? (a business's own look picks its dark palette; presentation only) */
