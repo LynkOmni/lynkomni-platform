@@ -1,6 +1,7 @@
 /** LynkExchange's rates, sellers and crypto (EXCHANGE UPDATE, master blueprint section 65; catalog/exchange.v1.json): everything that
  *  moves no money, so it works in every country. A rate always carries its source and its time, and an old one says it is old.
  *  Licensed sellers are compared by what arrives, never by who pays. Crypto is prices, lessons and a referral, nothing else. */
+import { LiveCoins } from "./xccoinlive.js";
 import { EXCHANGE_RULES } from "./exchange.generated.js";
 import { xcArrives, xcCross, xcReached } from "./exchange.js";
 import type { XcRate } from "./exchange.js";
@@ -20,6 +21,8 @@ export class LiveRates {
   alerts: XrAlert[] = [];
   sellers: XrSeller[] = [];
   crypto: XrCrypto[] = [];
+  /** Prices of coins, and the lessons before anybody goes on to an exchange. */
+  readonly coins: LiveCoins = new LiveCoins(() => this.now());
   /** Countries where a lawyer said yes to crypto referral. Everywhere else it is off. */
   cryptoYes: string[] = [];
   watch: Record<string, string[]> = {};
@@ -86,5 +89,5 @@ export class LiveRates {
   // ---- crypto: a list of licensed exchanges with the fees they publish; the person chooses
   exchanges(country: string): XrCrypto[] { return this.cryptoYes.includes(country) ? this.crypto.filter((x) => x.country === country && this.now() < x.until).sort((a, b) => (a.name < b.name ? -1 : 1)) : []; }
   /** Leaves for a licensed exchange, after the risk warning. No price is promised, and the fee LynkOmni gets is shown (0 today). */
-  refer(who: string, adult: boolean, exchange: string, country: string, understood: boolean): XrRes & { we_get?: number } { if (!adult) return xrNo("adults_only"); if (!this.cryptoYes.includes(country)) return xrNo("not_here"); if (!this.exchanges(country).some((x) => x.id === exchange)) return xrNo("no_exchange"); if (!understood) return xrNo("warning_first"); this.warned.push({ who, exchange, t: this.now() }); return { ok: true, id: exchange, we_get: EXCHANGE_RULES.crypto.referral_cents }; }
+  refer(who: string, adult: boolean, exchange: string, country: string, understood: boolean): XrRes & { we_get?: number } { if (!adult) return xrNo("adults_only"); if (!this.cryptoYes.includes(country)) return xrNo("not_here"); if (!this.exchanges(country).some((x) => x.id === exchange)) return xrNo("no_exchange"); if (!this.coins.learned(who)) return xrNo("lessons_first"); if (!understood) return xrNo("warning_first"); this.warned.push({ who, exchange, t: this.now() }); return { ok: true, id: exchange, we_get: EXCHANGE_RULES.crypto.referral_cents }; }
 }

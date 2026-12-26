@@ -1,5 +1,6 @@
 /** Johnny's LynkExchange tasks EXC-01 to EXC-20 (master blueprint sections 65 and 112), for invented sample businesses with sample
  *  partners and sample rates, on LynkExchange alone. TST-001: every expected figure is worked by hand beside it. */
+import { XK_LESSONS } from "../src/xccoinlive.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveExchange } from "../src/xclive.js";
@@ -140,7 +141,7 @@ test("EXC-19: licensed sellers are compared by what arrives, an alert rings once
   assert.deepEqual(w.r.compare("USD", "XAF", 10_000, "CM").map((x) => [x.seller, x.arrives, x.behind]), [["b", 59_500, 0], ["a", 57_000, 2_500]]); assert.equal(w.r.compare("USD", "XAF", 100_000, "CM")[0]!.seller, "a"); assert.equal(w.r.board("a").length, 1); assert.equal(w.r.board("c").length, 0); // 99 500 x 6 = 597 000 beats 595 000
   must(w.r.alert("ola", "USD-XAF", [61, 10])); const put = (r: XcRate) => { w.at(w.now() + 60); return w.r.put({ pair: "USD-XAF", rate: r, t: w.now(), source: "Live" }).alerts.length; }; assert.deepEqual([put([605, 100]), put([61, 10]), put([612, 100]), put([6_097, 1_000]), put([61, 10]), put([609, 100]), put([62, 10])], [0, 1, 0, 0, 0, 0, 1]); // it rings again only after falling 0.1% below 6.1, that is under 6.0939
   assert.equal(w.r.put({ pair: "USD-XAF", rate: [6, 1], t: w.now(), source: "" }).why, "source"); w.at(T0 + 2 * H); const old = w.r.rate("USD", "XAF")!; assert.equal(old.old, true); assert.equal(w.r.worth(100, "USD", "XAF"), null); assert.deepEqual([w.r.rate("XAF", "KES")!.rate, w.r.rate("XAF", "KES")!.worked_out], [[500, 31], true]); // 10/62 x 100
-  w.r.crypto.push({ id: "k", name: "K", country: "CM", licence: "L", until: T0 + 9 * D, fee_text: "0.1%", checked: T0, site: "https://example.com/" }); assert.equal(w.r.refer("ola", true, "k", "CM", true).why, "not_here"); w.r.cryptoYes = ["CM"]; assert.equal(w.r.refer("ola", false, "k", "CM", true).why, "adults_only"); assert.equal(w.r.refer("ola", true, "k", "CM", false).why, "warning_first"); assert.equal(w.r.refer("ola", true, "k", "CM", true).we_get, 0);
+  w.r.crypto.push({ id: "k", name: "K", country: "CM", licence: "L", until: T0 + 9 * D, fee_text: "0.1%", checked: T0, site: "https://example.com/" }); assert.equal(w.r.refer("ola", true, "k", "CM", true).why, "not_here"); w.r.cryptoYes = ["CM"]; assert.equal(w.r.refer("ola", false, "k", "CM", true).why, "adults_only"); assert.equal(w.r.refer("ola", true, "k", "CM", true).why, "lessons_first"); for (const l of XK_LESSONS) w.r.coins.answer("ola", l.id, l.right); assert.equal(w.r.refer("ola", true, "k", "CM", false).why, "warning_first"); assert.equal(w.r.refer("ola", true, "k", "CM", true).we_get, 0);
 });
 
 test("EXC-20: a group's month: levels, the desk, papers, the partner's list and a report that adds up", () => {

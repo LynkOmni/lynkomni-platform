@@ -146,7 +146,17 @@
  },
  "crypto": {
   "min_age_ok": "adult only",
-  "referral_cents": 0
+  "referral_cents": 0,
+  "stale_s": 900,
+  "keep_days": 400,
+  "again_days": 365,
+  "lessons": [
+   {"id": "1", "right": false},
+   {"id": "2", "right": false},
+   {"id": "3", "right": false},
+   {"id": "4", "right": true},
+   {"id": "5", "right": false}
+  ]
  },
  "templates": [
   "school_fees",

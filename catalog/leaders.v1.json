@@ -4890,9 +4890,10 @@
     {
      "id": "screens",
      "leader": "Web and mobile apps",
-     "lynkomni": "Built: Convert, Send, Rates with licensed sellers, the business side, the partner page, the rate board and rates on basic phones, in every language. A money changer's own prices and the list of licensed crypto exchanges with the risk first are built too. Left: crypto prices and lessons",
-     "built": false,
-     "build_in": "10"
+     "lynkomni": "Built: Convert, Send, Rates with licensed sellers, the business side, the partner page, the rate board and rates on basic phones, in every language. A money changer's own prices and the list of licensed crypto exchanges with the risk first are built too, and so are prices of coins with their biggest fall and five lessons before anybody goes on",
+     "built": true,
+     "build_in": "10",
+     "where": "ts/src/xcphone.ts, xcdesk.ts, xcpartner.ts, xcboard.ts, exchangephone.ts and xccoinlive.ts (ts/test/xccoins.test.ts)"
     },
     {
      "id": "cloud_parts",

@@ -7,15 +7,16 @@ import { xcUnit } from "./exchange.js";
 import { outLinkHtml } from "./outlink.js";
 import { xbBoardView } from "./xcboard.js";
 import { xpHtml } from "./xcpartner.js";
+import { XK_LESSONS } from "./xccoinlive.js";
 import type { LiveExchange, XcOrder, XcQuote, XcRes, XcWay } from "./xclive.js";
 
 export const XV_TABS = ["send", "rates", "orders", "safe"] as const;
 export type XvTab = (typeof XV_TABS)[number];
-export interface XvState { tab: XvTab; side: "have" | "want"; amount: string; to: string; way: XcWay | ""; quote: string; why: boolean; about: boolean; shop: string; coin: string; risk: boolean; payee: string; adding: boolean; name: string; account: string; msg: string; how: string; good: string; target: string; word: string; each: string; day: string; open: string; practice: boolean; ways: XcQuote[] }
-export const xvFresh = (to: string): XvState => ({ tab: "send", side: "have", amount: "", to, way: "", quote: "", why: false, about: false, shop: "", coin: "", risk: false, payee: "", adding: false, name: "", account: "", msg: "", how: "", good: "", target: "", word: "", each: "", day: "", open: "", practice: false, ways: [] });
+export interface XvState { tab: XvTab; side: "have" | "want"; amount: string; to: string; way: XcWay | ""; quote: string; why: boolean; about: boolean; shop: string; coin: string; risk: boolean; lesson: string; missed: boolean; payee: string; adding: boolean; name: string; account: string; msg: string; how: string; good: string; target: string; word: string; each: string; day: string; open: string; practice: boolean; ways: XcQuote[] }
+export const xvFresh = (to: string): XvState => ({ tab: "send", side: "have", amount: "", to, way: "", quote: "", why: false, about: false, shop: "", coin: "", risk: false, lesson: "", missed: false, payee: "", adding: false, name: "", account: "", msg: "", how: "", good: "", target: "", word: "", each: "", day: "", open: "", practice: false, ways: [] });
 export interface XvLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (n: number, cur: string) => string; clock: (s: number) => string; date: (s: number) => string;
-  num: (n: string) => string; days: (n: number) => string; online: boolean; me: string; from: string; tos: readonly { cur: string; country: string }[]; decimals: (cur: string) => number; parse: (text: string, cur: string) => number | null; curName: (cur: string) => string; source: (name: string) => string; adult: boolean; land: string;
+  num: (n: string) => string; days: (n: number) => string; online: boolean; me: string; from: string; tos: readonly { cur: string; country: string }[]; decimals: (cur: string) => number; parse: (text: string, cur: string) => number | null; curName: (cur: string) => string; source: (name: string) => string; adult: boolean; land: string; /** Basis points as this language writes a percentage. */ pct?: (bp: number) => string;
 }
 const XV_ICON: Record<XvTab, string> = { send: "ui-transfer", rates: "ui-chart", orders: "ui-receipt", safe: "ui-lock" };
 const XV_WAY: Record<XcWay, string> = { bank: "method_bank_transfer", mobile_money: "method_mobile_money", counter: "xc_counter" };
@@ -66,8 +67,19 @@ function ratesTab(X: LiveExchange, S: XvState, L: XvLook): string {
 /** Crypto: licensed exchanges with the fees they publish, only where a lawyer said yes and only for adults. The risk comes first, then the
  *  link leaves through the shared notice. LynkOmni sells none, holds none and says what it earns. */
 function coinsHtml(X: LiveExchange, S: XvState, L: XvLook): string {
-  const t = L.t, R = X.rates, list = L.adult ? R.exchanges(L.land) : []; if (!list.length) return `<section class="xv-card"><p class="sub">${L.esc(t("xc_crypto"))}</p></section>`;
-  return `<section class="xv-card"><h3>${L.esc(t("xk_title"))}</h3><p class="sub">${L.esc(t("xk_risk"))}</p>${list.map((c) => `<div class="xv-row"><div><strong>${L.esc(c.name)}</strong><span class="sub">${L.esc(t("xc_licence", { n: c.licence }))}</span><span class="sub">${L.esc(t("xk_fee", { fee: c.fee_text }))}</span><span class="sub">${L.esc(t("xk_checked", { date: L.date(c.checked) }))}</span></div>${S.coin === c.id ? "" : xvBtn(L, `coin:${c.id}`, "xd_choose")}</div>${S.coin === c.id ? `<label class="xv-check"><input type="checkbox" data-in="xc:risk"${S.risk ? " checked" : ""}><span>${L.esc(t("xk_ok"))}</span></label><p class="sub">${L.esc(t("xk_we", { amount: L.money(EXCHANGE_RULES.crypto.referral_cents, "USD") }))}</p>${S.risk ? outLinkHtml({ href: c.site, label: t("xk_go", { name: c.name }), newTab: t("ol_new_tab"), cls: "xv-out" }) : ""}` : ""}`).join("")}</section>`;
+  const t = L.t, R = X.rates, list = L.adult ? R.exchanges(L.land) : [], first = L.adult ? coinPrices(X, L) + lessonsHtml(X, S, L) : ""; if (!list.length) return `<section class="xv-card"><p class="sub">${L.esc(t("xc_crypto"))}</p></section>${first}`; if (!R.coins.learned(L.me)) return first;
+  return `${first}<section class="xv-card"><h3>${L.esc(t("xk_title"))}</h3><p class="sub">${L.esc(t("xk_risk"))}</p>${list.map((c) => `<div class="xv-row"><div><strong>${L.esc(c.name)}</strong><span class="sub">${L.esc(t("xc_licence", { n: c.licence }))}</span><span class="sub">${L.esc(t("xk_fee", { fee: c.fee_text }))}</span><span class="sub">${L.esc(t("xk_checked", { date: L.date(c.checked) }))}</span></div>${S.coin === c.id ? "" : xvBtn(L, `coin:${c.id}`, "xd_choose")}</div>${S.coin === c.id ? `<label class="xv-check"><input type="checkbox" data-in="xc:risk"${S.risk ? " checked" : ""}><span>${L.esc(t("xk_ok"))}</span></label><p class="sub">${L.esc(t("xk_we", { amount: L.money(EXCHANGE_RULES.crypto.referral_cents, "USD") }))}</p>${S.risk ? outLinkHtml({ href: c.site, label: t("xk_go", { name: c.name }), newTab: t("ol_new_tab"), cls: "xv-out" }) : ""}` : ""}`).join("")}</section>`;
+}
+/** What coins cost now, in the person's own currency, with the biggest fall of the year beside each. Nothing old, nothing guessed. */
+function coinPrices(X: LiveExchange, L: XvLook): string {
+  const t = L.t, R = X.rates, fx = R.rate("USD", L.from), pct = L.pct ?? ((bp: number): string => `${L.num((bp / 100).toFixed(1))}%`), list = !fx || fx.old ? [] : R.coins.all().filter((c) => !c.old); if (!list.length) return "";
+  return `<section class="xv-card"><h3>${L.esc(t("xl_prices"))}</h3>${list.map((c) => `<div class="xv-row"><div><strong><bdi>${L.esc(c.coin)}</bdi></strong><span class="sub">${L.esc(t("xl_fall", { n: pct(c.fall) }))}</span><span class="sub">${L.esc(t("xc_source", { source: L.source(c.source), time: `${L.date(c.t)}, ${L.clock(c.t)}` }))}</span></div><div class="xv-end"><strong>${L.esc(L.money(Math.round(((c.micro / 10_000) * fx!.rate[0]) / fx!.rate[1]), L.from))}</strong>${c.day === null ? "" : `<span class="sub">${L.esc(t("xl_day", { n: pct(c.day) }))}</span>`}</div></div>`).join("")}</section>`;
+}
+const XL: Record<string, readonly [string, string, string]> = { "1": ["xl_1_t", "xl_1_x", "xl_1_q"], "2": ["xl_2_t", "xl_2_x", "xl_2_q"], "3": ["xl_3_t", "xl_3_x", "xl_3_q"], "4": ["xl_4_t", "xl_4_x", "xl_4_q"], "5": ["xl_5_t", "xl_5_x", "xl_5_q"] };
+/** Five short lessons: read, answer, and only then go on. A wrong answer brings the lesson back, never a mark. */
+function lessonsHtml(X: LiveExchange, S: XvState, L: XvLook): string {
+  const t = L.t, K = X.rates.coins, open = XK_LESSONS.some((l) => l.id === S.lesson) ? S.lesson : XK_LESSONS.find((l) => !K.knows(L.me, l.id))?.id ?? "", done = XK_LESSONS.filter((l) => K.knows(L.me, l.id)).length;
+  return `<section class="xv-card"><h3>${L.esc(t("xl_title"))}</h3><p class="sub">${L.esc(t("xl_rule"))}</p><p class="sub" role="status">${L.num(String(done))} / ${L.num(String(XK_LESSONS.length))}</p>${XK_LESSONS.map((l) => { const ok = K.knows(L.me, l.id); return `<div class="xv-lesson"><button type="button" class="xv-link" aria-expanded="${open === l.id}" data-act="xc:lesson:${l.id}">${ok ? L.icon("ui-check") : ""}<span>${L.esc(t(XL[l.id]![0]!))}</span></button>${open !== l.id ? "" : `<p>${L.esc(t(XL[l.id]![1]!))}</p>${ok ? `<p role="status"><strong>${L.esc(t("xl_ok"))}</strong></p>` : `${S.missed ? noticeHtml(t, { level: "warning", text: t("xl_again") }) : ""}<p><strong>${L.esc(t(XL[l.id]![2]!))}</strong></p><div class="xv-two">${xvBtn(L, `says:${l.id}:1`, "xl_yes")}${xvBtn(L, `says:${l.id}:0`, "xl_no")}</div>`}`}</div>`; }).join("")}</section>`;
 }
 const XV_STATE = (o: XcOrder, L: XvLook): string => L.t(o.state === "settled" ? "xc_arrived" : o.state === "checking" ? "xc_checking" : o.state === "refund_due" ? "xc_refund" : o.state === "refunded" ? "xc_refunded" : o.state === "failed" || o.state === "cancelled" ? "xc_stopped" : "xc_on_way");
 function ordersTab(X: LiveExchange, S: XvState, L: XvLook): string {
@@ -99,6 +111,7 @@ export function xvAct(a: string, X: LiveExchange, S: XvState, L: XvLook): "go" |
   if (k === "price") price(""); if (k === "way") price(v as XcWay);
   if (k === "why") S.why = !S.why; if (k === "about") S.about = !S.about;
   if (k === "shop") S.shop = S.shop === v ? "" : v; if (k === "coin") Object.assign(S, { coin: v, risk: false });
+  if (k === "lesson") Object.assign(S, { lesson: S.lesson === v ? "" : v, missed: false }); if (k === "says") { const ok = X.rates.coins.answer(L.me, v, a.endsWith(":1")); Object.assign(S, { missed: !ok, lesson: ok ? "" : v }); }
   if (k === "pick") S.payee = v;
   if (k === "add") S.adding = true; if (k === "noadd") Object.assign(S, { adding: false, name: "", account: "" });
   if (k === "save") { const r = X.addPayee({ name: S.name, country, currency: S.to, details: S.account }, L.me); if (say(r, r.ok ? t("xc_wait", { name: S.name.trim(), time: `${L.date(X.payee(r.id!)!.ready)}, ${L.clock(X.payee(r.id!)!.ready)}` }) : "")) Object.assign(S, { adding: false, name: "", account: "" }); }
