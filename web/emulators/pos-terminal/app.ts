@@ -11,6 +11,7 @@ import { EssentialView } from "../../../ts/src/essentialview.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { shortPrinted } from "../../../ts/src/shortpay.js";
 import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, quickCash, receiptLines, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { HANDHELD_TILES } from "../../../ts/src/business.js";
@@ -225,7 +226,7 @@ function printTicket(): void {
 function printReceipt(s: Sale): void {
   const paper = $("#paper"), wrap = $("#paperWrap");
   const lines = receiptLines({ shop: SHOP, sale: s.sale, payments: s.payments, tendered: s.tendered, when: clock(s.at, true), money, words: Object.fromEntries(Object.keys(EN).map((k) => [k, t(k)])), ad: receiptAd() });
-  paper.innerHTML = `<div class="rhead" role="img" aria-label="LynkOmni">${DATA.brand.receipt}</div><pre class="rtext"></pre><div class="rqr" hidden><span class="qr" aria-hidden="true">${DATA.icons["ui-qr"] ?? ""}</span><span>${esc(t("verify_receipt"))}</span><span>${esc(s.receiptId)}</span></div><div class="rcut" aria-hidden="true"></div>`;
+  paper.innerHTML = `<div class="rhead" role="img" aria-label="LynkOmni">${DATA.brand.receipt}</div><pre class="rtext"></pre><div class="rqr" hidden><span class="qr">${qrSvg(shortPrinted(s.receiptId) ?? s.receiptId, t("verify_receipt"), esc)}</span><span>${esc(t("verify_receipt"))}</span><span>${esc(s.receiptId)}</span></div><div class="rcut" aria-hidden="true"></div>`;
   const qr = paper.querySelector(".rqr") as HTMLElement;   // 38 C, 7: every receipt carries a QR the customer can scan to check it
   wrap.classList.remove("torn"); wrap.hidden = false;
   const pre = paper.querySelector("pre") as HTMLElement;

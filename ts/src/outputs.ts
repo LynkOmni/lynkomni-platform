@@ -9,7 +9,9 @@ export interface DocTable { head: readonly string[]; rows: readonly (readonly Do
 /** A cell: the text people read, and for an amount its whole minor units and the number of decimals (for spreadsheets). */
 export type DocCell = string | { text: string; minor: number; decimals: number };
 export interface DocSection { heading: string; table?: DocTable; lines?: readonly string[] }
-export interface OutDoc { title: string; about: readonly string[]; sections: readonly DocSection[]; lang: string; dir: "ltr" | "rtl"; file: string }
+export interface OutDoc { title: string; about: readonly string[]; sections: readonly DocSection[]; lang: string; dir: "ltr" | "rtl"; file: string;
+  /** the square code of a printed paper and what it is for (an invoice's short pay address); every other kind of file shows the address as text */
+  code?: { svg: string; label: string; address: string } }
 export const OUTPUT_KINDS = ["print", "pdf", "docx", "xlsx", "csv"] as const;
 export type OutputKind = typeof OUTPUT_KINDS[number];
 
@@ -42,8 +44,8 @@ export function toPrintHtml(d: OutDoc): string {
 body { font: 11pt/1.4 var(--font-body, sans-serif); color: #000; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 4pt; } h2 { font-size: 12pt; margin: 14pt 0 6pt; break-after: avoid; } .about { margin: 0; color: #333; }
 table { border-collapse: collapse; inline-size: 100%; } thead { display: table-header-group; } tr { break-inside: avoid; }
-th, td { text-align: start; padding: 4pt 6pt; border-block-end: 0.5pt solid #999; } th { font-weight: 700; } .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-</style></head><body><h1>${outXml(d.title)}</h1>${d.about.map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}</body></html>`;
+th, td { text-align: start; padding: 4pt 6pt; border-block-end: 0.5pt solid #999; } th { font-weight: 700; } .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }${d.code ? "\n.code { margin-block-start: 14pt; display: flex; gap: 10pt; align-items: center; break-inside: avoid; } .code svg { inline-size: 28mm; block-size: 28mm; flex: none; } .code .qr-bg { fill: white; } .code p { margin: 0; }" : ""}
+</style></head><body><h1>${outXml(d.title)}</h1>${d.about.filter((a) => !d.code || !a.endsWith(d.code.address)).map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}${d.code ? `<div class="code">${d.code.svg}<div><p>${outXml(d.code.label)}</p><p dir="ltr">${outXml(d.code.address)}</p></div></div>` : ""}</body></html>`;
 }
 
 // ---- a plain zip (stored, no compression) -------------------------------------------------------------------------------------

@@ -15,6 +15,8 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
+import { qrSvg } from "./qr.js";
+import { shortAddress, shortPrinted } from "./shortpay.js";
 import { sampleOther, sampleQuote } from "./samplefx.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
@@ -249,9 +251,11 @@ export class InvView {
   // ---- files from the same figures ---------------------------------------------------------------------------------------------------
   docFor(page: string): OutDoc {
     const root = typeof document !== "undefined" ? document.documentElement : null;
-    let title = this.t(`of_page_${page === "inv_statement" ? "inv_credit" : page === "inv_record" ? "inv_list" : page}`), sections: OutDoc["sections"];
+    let code: OutDoc["code"], title = this.t(`of_page_${page === "inv_statement" ? "inv_credit" : page === "inv_record" ? "inv_list" : page}`), sections: OutDoc["sections"];
     if (page === "inv_record") {
       const i = this.L.inv(this.open)!; title = this.label(i);
+      const at = i.kind === "invoice" && i.no ? shortAddress(i.id) : null;                       // the paper carries the code that opens this invoice's pay page
+      if (at) code = { svg: qrSvg(shortPrinted(i.id)!, this.t("ck_p_scan"), ivEsc), label: this.t("ck_p_scan"), address: at.replace("https://", "") };
       sections = [{ heading: this.label(i), table: { head: [this.t("of_item"), this.t("of_quantity"), this.t("of_price"), this.t("of_tax")], rows: i.lines.map((l) => [l.text, String(l.qty / 1000), ivMoney(l.unit, i.currency), `${l.tax_bp / 100}%`]) } },
         { heading: this.t("of_total"), table: { head: [this.t("of_net"), this.t("of_tax"), this.t("of_total"), this.t("of_still_owed")], rows: [[ivMoney(i.net, i.currency), ivMoney(i.tax, i.currency), ivMoney(i.total, i.currency), ivMoney(this.L.open(i), i.currency)]] } }];
     } else if (page === "inv_statement") {
@@ -263,7 +267,7 @@ export class InvView {
       sections = [{ heading: title, table: { head: [this.t("of_doc_invoice"), this.t("of_customer"), this.t("of_total"), this.t("of_still_owed"), this.t("of_col_state")],
         rows: this.L.invoices.map((i) => [this.label(i), this.cust(i.customer)?.name ?? "", ivMoney(i.total, i.currency), i.kind === "invoice" && i.no ? ivMoney(this.L.open(i), i.currency) : "", this.t(`of_state_${i.state}`)]) } }];
     }
-    return { title, about: [this.t("of_out_made", { date: this.c.today })], sections, lang: root?.lang || "en", dir: root?.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${this.c.today}` };
+    return { title, about: [this.t("of_out_made", { date: this.c.today }), ...(code ? [`${code.label}: ${code.address}`] : [])], sections, lang: root?.lang || "en", dir: root?.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${this.c.today}`, ...(code ? { code } : {}) };
   }
 
   /** Invented customers and invoices for trying the pages, entered through the same actions and labelled Sample. */
