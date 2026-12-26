@@ -476,6 +476,20 @@
    "retranslated": 0,
    "texts": 73
   },
+  "office": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-26",
+   "fingerprint": "bd0a7bf8793b1db5a0175e5e2aaacd57a3c7521318c18e7bf5a7ccd9dcc4f7f7",
+   "retranslated": 1,
+   "texts": 10919
+  },
   "outlink": {
    "checks": [
     "counts",

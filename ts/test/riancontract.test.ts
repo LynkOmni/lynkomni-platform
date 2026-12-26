@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { OfficeView } from "../src/officeview.js";
-import { RtmReader, rtmAsk, rtmDays, rtmResult, rtmStart, rtmTake, rtmValue, rtmWithUnit } from "../src/riancontract.js";
+import { RtmReader, rtmAsk, rtmDays, rtmNear, rtmResult, rtmStart, rtmTake, rtmValue, rtmWithUnit } from "../src/riancontract.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/rian-contract.v1.json", import.meta.url), "utf8"));
 test("a contract is read the same way as in the reference", () => {
@@ -12,6 +12,7 @@ test("a contract is read the same way as in the reference", () => {
     assert.deepEqual(job, c.job); assert.deepEqual(rtmResult(job), c.read);
   }
   for (const [t, want] of V.days) assert.deepEqual(rtmDays(t), want, t);
+  for (const [term, x, want] of V.near) assert.deepEqual(rtmNear(term, x), want); assert.equal(V.near[0][2].length, 3);
   for (const [t, u, want] of V.units) assert.deepEqual(rtmWithUnit(t, u, "."), want, t);
   for (const [term, q, said, dec, want] of V.values) assert.deepEqual(rtmValue(term, q, said, dec), want, q);
 });

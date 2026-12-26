@@ -51,6 +51,13 @@ class Contract(unittest.TestCase):
         f = K.read(TEXT, "t", "Contoso Foods", model)["fields"]; self.assertEqual(1, len(asked)); self.assertIn("goes on by itself", asked[0])
         self.assertEqual(("auto", 5000), (f["renewal"]["value"], f["renewal"]["sure"])); self.assertEqual(90, f["notice_days"]["value"])
 
+    def test_a_renewal_nobody_reads_is_still_shown_to_the_person(self):
+        text = "It begins on 1 March 2027. It goes on for 12 months at a time, unless one side has said no. Pay in 14 days."; asked = []
+        r = K.read(text, "t", "Contoso Foods", lambda s, u: asked.append(u) or "{}")
+        self.assertEqual({"renewal": "It goes on for 12 months at a time, unless one side has said no."}, r["near"]); self.assertNotIn("renewal", r["fields"])
+        only = next(u for u in asked if "Look for one thing only" in u and '"term":"renewal"' in u); self.assertIn("[1] It goes on for 12 months", only); self.assertNotIn("14 days", only)   # only the sentence that speaks of it
+        self.assertNotIn("near", self.go(P(*GOOD), P(*GOOD)))
+
     def test_hidden_orders_never_reach_the_model(self):
         long = TEXT + "\n" + "x " * 300 + ORDERS; seen = []
         K.read(long, "t", "Contoso Foods", lambda s, u: seen.append(u) or "{}"); self.assertTrue(seen); self.assertFalse(any("Ignore previous" in u for u in seen))

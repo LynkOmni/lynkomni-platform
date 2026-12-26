@@ -12,8 +12,15 @@ const RTM_UNIT = Object.fromEntries(Object.entries(RTM.units).map(([u, ws]) => [
 export type RtmTerm = "start" | "end" | "value" | "currency" | "notice_days" | "term_months" | "renewal";
 export interface RtmFound { reading: number; term: string; value: string | number | [number, string]; quote: string; sentence: string }
 export interface RtmJob { ok: true; state: "reading" | "seeking" | "checking" | "done"; text: string; title: string; us: string; decimal: string; passages: RiPassage[]; reading: number; at: number; found: RtmFound[]; party: string[]; asked: { term: string; words: string }[]; checked: number; doubt: string[]; /** What both readings left out and is asked for once more, alone. */ seek: string[] }
-export interface RtmRead { text: string; title: string; party: string; fields: Partial<Record<RtmTerm, { value: string | number; sure: number; quote: string }>> }
+export interface RtmRead { text: string; title: string; party: string; fields: Partial<Record<RtmTerm, { value: string | number; sure: number; quote: string }>>; /** Sentences that speak of a term nobody could read. */ near?: Partial<Record<RtmTerm, string>> }
 
+/** The words people use for a term, in every finished language. */
+const RTM_NEAR = Object.entries(RTM.seek.words).map(([t, ws]) => [t, new RegExp((ws as readonly string[]).map((w) => riWordAt(riMarks(w.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("|"), "u")] as const);
+/** The sentences of a text that hold a word people use for this term. */
+export function rtmNear(term: string, text: string): string[] {
+  const re = RTM_NEAR.find(([t]) => t === term)?.[1]; if (!re) return [];
+  return text.split(/(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n/).map((s) => s.trim()).filter((s) => s && re.test(riMarks(s.toLowerCase())));
+}
 const rtmDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
 /** Every calendar day written in a text. 03/04/2027 can be two days, so it is none. */
 export function rtmDays(text: string): string[] {
@@ -68,7 +75,7 @@ function rtmSentence(text: string, quote: string): string {
 const rtmAgreed = (found: readonly RtmFound[]): boolean => new Set(found.map((f) => JSON.stringify(f.value))).size === 1 && new Set(found.map((f) => f.reading)).size === RTM.readings;
 export function rtmAsk(job: RtmJob): { system: string; user: string } | null {
   if (job.state === "checking") return { system: RTM.prompt.system, user: RTM.check.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => (k === "words" ? JSON.stringify(job.asked[job.checked]!.words) : (RTM.check.asks as Record<string, string>)[job.asked[job.checked]!.term]!)) };
-  if (job.state === "seeking") { const term = job.seek[0]!, fill: Record<string, string> = { passages: rtmPart(job).map((p) => `[${p.n}] ${p.text}`).join("\n"), ask: (RTM.seek.asks as Record<string, string>)[term]!, term }; return { system: RTM.prompt.system, user: RTM.seek.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) }; }
+  if (job.state === "seeking") { const term = job.seek[0]!, fill: Record<string, string> = { passages: rtmPart(job).map((p) => `[${p.n}] ${rtmNear(term, p.text).join(" ") || p.text}`).join("\n"), ask: (RTM.seek.asks as Record<string, string>)[term]!, term }; return { system: RTM.prompt.system, user: RTM.seek.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) }; }
   if (job.state !== "reading") return null; const ps = job.reading ? rtmPart(job).reverse() : rtmPart(job), fill: Record<string, string> = { passages: ps.map((p) => `[${p.n}] ${p.text}`).join("\n"), us: job.us };
   return { system: RTM.prompt.system, user: RTM.prompt.part.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) };
 }
@@ -105,7 +112,8 @@ export function rtmResult(job: RtmJob): RtmRead {
     if (Array.isArray(one.value)) { fields.value = { value: one.value[0], sure: bp, quote: one.quote }; fields.currency = { value: one.value[1], sure: bp, quote: one.quote }; } else fields[term] = { value: one.value, sure: bp, quote: one.quote };
   }
   if (fields.start && fields.end && fields.end.value < fields.start.value) fields.start.sure = fields.end.sure = RTM.unsure_bp;   // one of the two is another day of the contract
-  return { text: job.text, title: job.title, party: rtmMost(job.party), fields };
+  const near = Object.fromEntries(RTM_NEAR.flatMap(([t]) => { const x = fields[t as keyof typeof fields] ? undefined : job.passages.flatMap((p) => rtmNear(t, p.text))[0]; return x ? [[t, Array.from(x).slice(0, RTM.quote_chars_max).join("")]] : []; }));   // nobody read it, but a sentence speaks of it: the person sees it
+  return { text: job.text, title: job.title, party: rtmMost(job.party), fields, ...(Object.keys(near).length ? { near } : {}) };
 }
 /** LynkFiles' reader on LynkRian: a document's words are read first (on the business's own computer or LynkOmni's server), then handed over once. */
 export class RtmReader {

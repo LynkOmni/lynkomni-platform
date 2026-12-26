@@ -16,6 +16,16 @@ _SIGNS = {"\u20ac": "EUR"}                                                    # 
 _UNIT = {u: re.compile("|".join(rian._start(w) + ("" if rian._UNSPACED.search(w) else r"\w{0,2}(?!\w)" if len(w) > 2 else r"(?!\w)") for w in sorted(ws, key=lambda w: (-len(w), w)))) for u, ws in RULES["units"].items()}
 
 
+_NEAR = {t: re.compile("|".join(rian._start(rian._plain_marks(w.lower())) for w in ws)) for t, ws in RULES["seek"]["words"].items()}
+
+
+def near(term, text):
+    """The sentences of a text that hold a word people use for this term, in any finished language."""
+    if term not in _NEAR:
+        return []
+    return [s.strip() for s in re.split(r"(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n", text) if s.strip() and _NEAR[term].search(rian._plain_marks(s.lower()))]
+
+
 def _day(y, m, d):
     try:
         return datetime.date(y, m, d).isoformat()
@@ -132,7 +142,7 @@ def ask_model(job):
         fill = {"words": json.dumps(x["words"], ensure_ascii=False), "ask": RULES["check"]["asks"][x["term"]]}
         return {"system": RULES["prompt"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], RULES["check"]["prompt"])}
     if job["state"] == "seeking":
-        fill = {"passages": "\n".join(f"[{p['n']}] {p['text']}" for p in _part(job)), "ask": RULES["seek"]["asks"][job["seek"][0]], "term": job["seek"][0]}
+        fill = {"passages": "\n".join(f"[{p['n']}] {' '.join(near(job['seek'][0], p['text'])) or p['text']}" for p in _part(job)), "ask": RULES["seek"]["asks"][job["seek"][0]], "term": job["seek"][0]}
         return {"system": RULES["prompt"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], RULES["seek"]["prompt"])}
     if job["state"] != "reading":
         return None
@@ -208,7 +218,9 @@ def result(job):
     if "start" in fields and "end" in fields and fields["end"]["value"] < fields["start"]["value"]:
         for t in ("start", "end"):
             fields[t]["sure"] = RULES["unsure_bp"]                           # one of the two is another day of the contract
-    return {"text": job["text"], "title": job["title"], "party": max(dict.fromkeys(names), key=names.count) if names else "", "fields": fields}
+    out = {"text": job["text"], "title": job["title"], "party": max(dict.fromkeys(names), key=names.count) if names else "", "fields": fields}
+    left = {t: s for t in _NEAR if t not in fields for s in [next((s for p in job["passages"] for s in near(t, p["text"])), "")] if s}
+    return {**out, "near": {t: s[:RULES["quote_chars_max"]] for t, s in left.items()}} if left else out   # nobody read it, but a sentence speaks of it: the person sees it
 
 
 def read(text, title, us, model):

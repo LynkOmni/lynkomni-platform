@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
+ "source_sha256": "da84207b5d7486e31377d6b1a2b1598376524effb8f1604609d796b8e3027877",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -8550,6 +8550,7 @@
   "rd_m_one": "het is één factuur",
   "rd_m_reference": "de betaling noemt de factuur",
   "rd_mine": "Mijn eigen gegevens gebruiken",
+  "rd_near": "Misschien hier:",
   "rd_no_words": "Niet uit het document",
   "rd_none": "Geen suggestie. Zonder genoeg eerdere gegevens wordt niets voorgesteld.",
   "rd_none_unusual": "Niets ongewoons gevonden.",

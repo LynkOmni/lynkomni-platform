@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
+ "source_sha256": "da84207b5d7486e31377d6b1a2b1598376524effb8f1604609d796b8e3027877",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -8550,6 +8550,7 @@
   "rd_m_one": "hanya satu invois",
   "rd_m_reference": "bayaran menyebut invois",
   "rd_mine": "Guna rekod saya sendiri",
+  "rd_near": "Mungkin di sini:",
   "rd_no_words": "Bukan daripada dokumen",
   "rd_none": "Tiada cadangan. Tanpa rekod lama yang cukup, tiada apa dicadangkan.",
   "rd_none_unusual": "Tiada yang luar biasa.",

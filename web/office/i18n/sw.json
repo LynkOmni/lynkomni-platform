@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
+ "source_sha256": "da84207b5d7486e31377d6b1a2b1598376524effb8f1604609d796b8e3027877",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -8550,6 +8550,7 @@
   "rd_m_one": "ni ankara moja tu",
   "rd_m_reference": "malipo yanataja ankara",
   "rd_mine": "Tumia rekodi zangu",
+  "rd_near": "Labda hapa:",
   "rd_no_words": "Haijatoka kwenye hati",
   "rd_none": "Hakuna la kupendekeza. Bila rekodi za kutosha za zamani, hakuna kinachopendekezwa.",
   "rd_none_unusual": "Hakuna kisicho cha kawaida.",

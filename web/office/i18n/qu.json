@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
+ "source_sha256": "da84207b5d7486e31377d6b1a2b1598376524effb8f1604609d796b8e3027877",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -8550,6 +8550,7 @@
   "rd_m_one": "huk facturallam",
   "rd_m_reference": "pagoqa facturata sutichan",
   "rd_mine": "Kikiy qillqasqaykunawan llamkay",
+  "rd_near": "Ichapas kaypi:",
   "rd_no_words": "Manam qillqamantachu",
   "rd_none": "Mana ima yuyaychanapas kanchu. Ñawpaq qillqasqakuna pisiptinqa manam imapas yuyaychakunchu.",
   "rd_none_unusual": "Manam imapas mana costumbre tarikunchu.",

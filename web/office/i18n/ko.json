@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
+ "source_sha256": "da84207b5d7486e31377d6b1a2b1598376524effb8f1604609d796b8e3027877",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -8550,6 +8550,7 @@
   "rd_m_one": "청구서가 하나뿐임",
   "rd_m_reference": "결제에 청구서가 적혀 있음",
   "rd_mine": "내 기록 사용",
+  "rd_near": "아마 여기:",
   "rd_no_words": "문서에 없음",
   "rd_none": "제안할 것이 없습니다. 지난 기록이 부족하면 제안하지 않습니다.",
   "rd_none_unusual": "평소와 다른 점이 없습니다.",

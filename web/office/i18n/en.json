@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
+ "source_sha256": "da84207b5d7486e31377d6b1a2b1598376524effb8f1604609d796b8e3027877",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8550,6 +8550,7 @@
   "rd_m_one": "it is one single invoice",
   "rd_m_reference": "the payment names the invoice",
   "rd_mine": "Use my own records",
+  "rd_near": "Perhaps here:",
   "rd_no_words": "Not from the document",
   "rd_none": "Nothing to suggest. Without enough past records, nothing is suggested.",
   "rd_none_unusual": "Nothing unusual found.",
