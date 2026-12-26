@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-pOJFMOyw6NyOnTdaMLlc/DLhdqf2zcwf1B4ab3c7wxQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5ZuN2KFDOb1Mw/UD5in4NvjlSs353WBbOf2r2gNJ03Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -11249,6 +11249,7 @@ class BrowserTrail {
             this.win.history.replaceState(this.mark(), "", address);
         return r;
     }
+    settle(address) { this.trail.here.address = address; this.win.history.replaceState(this.mark(), "", address); }
     openPopup(name) {
         const r = this.trail.openPopup(name);
         if (r.did === "push")
@@ -11447,6 +11448,12 @@ class ScreenTrail {
         }
         finally {
             this.restoring = false;
+        }
+        const now = this.host.address();
+        if (now && now !== address) {
+            this.copies.set(now, this.host.snapshot());
+            this.nav.settle(now);
+            address = now;
         }
         this.lastPopup = this.host.popup?.() ?? null;
         this.guard?.arrived(address);

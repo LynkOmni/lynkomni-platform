@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xe9ffE5xaWhkx+ZCxUNkGUPXmUjNVufXlT7JOzhyQQ8=' 'sha256-zh+Z0Ha8Jejuu1GLRIT1OYwOFbcyzFhPgRgoJtS+gXs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mHTVu55K524Mo/UZE08YnW3vSPpRiQs2ZzvlFnxvlXw=' 'sha256-zh+Z0Ha8Jejuu1GLRIT1OYwOFbcyzFhPgRgoJtS+gXs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -11052,6 +11052,7 @@ class BrowserTrail {
             this.win.history.replaceState(this.mark(), "", address);
         return r;
     }
+    settle(address) { this.trail.here.address = address; this.win.history.replaceState(this.mark(), "", address); }
     openPopup(name) {
         const r = this.trail.openPopup(name);
         if (r.did === "push")
@@ -11250,6 +11251,12 @@ class ScreenTrail {
         }
         finally {
             this.restoring = false;
+        }
+        const now = this.host.address();
+        if (now && now !== address) {
+            this.copies.set(now, this.host.snapshot());
+            this.nav.settle(now);
+            address = now;
         }
         this.lastPopup = this.host.popup?.() ?? null;
         this.guard?.arrived(address);
@@ -15235,7 +15242,7 @@ function act(a) {
     draw();
 }
 function mine(key, d, paid, at, guests = 2, nights = 2) {
-    const zone = C.pack().tz, date = bkDay(bkDate(now(), zone), d), l = F.listing(key), x = F.times(l, date, { guests, nights }), hit = at === undefined ? x[0] : x.find((y) => y.from >= bkAt(date, at, zone)) ?? x[0];
+    const zone = C.pack().tz, day0 = bkDay(bkDate(now(), zone), d), l = F.listing(key), on = (n) => F.times(l, bkDay(day0, n), { guests, nights }), date = on(0).length ? day0 : bkDay(day0, 1), x = F.times(l, date, { guests, nights }), hit = at === undefined ? x[0] : x.find((y) => y.from >= bkAt(date, at, zone)) ?? x[0];
     const h = F.book.hold(l.service, hit.ask, { customer: WHO, source: "lynkbooking" }), q = h.quote, r = paid && q.total ? F.book.paid(h.id, q.total, `prov-${h.id}`) : F.book.book(h.id);
     if (r.code)
         CODES.set(h.id, r.code);

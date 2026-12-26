@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oBDzHWc3g82+Kf1fU8vBJn3MpyHEj26LWSHKbuzZN5g='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kMEXkMuCJBecfzK17+3+YQ5m+AqiZ314AHG4yYSnYD8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Lane Booth on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the booth beside the lanes with LynkGate: sign in with your own PIN, check a plate or a ticket, take cash or a card, give the change and open the gate, or open with a reason when something is not right. In an emergency the gate opens without a PIN. The barrier's own safety sensor always wins.">
@@ -10960,6 +10960,7 @@ class BrowserTrail {
             this.win.history.replaceState(this.mark(), "", address);
         return r;
     }
+    settle(address) { this.trail.here.address = address; this.win.history.replaceState(this.mark(), "", address); }
     openPopup(name) {
         const r = this.trail.openPopup(name);
         if (r.did === "push")
@@ -11158,6 +11159,12 @@ class ScreenTrail {
         }
         finally {
             this.restoring = false;
+        }
+        const now = this.host.address();
+        if (now && now !== address) {
+            this.copies.set(now, this.host.snapshot());
+            this.nav.settle(now);
+            address = now;
         }
         this.lastPopup = this.host.popup?.() ?? null;
         this.guard?.arrived(address);

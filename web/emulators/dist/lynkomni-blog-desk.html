@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yx5S3pSV44DH1Su/4oyk7SQXIV344nZvxxyVkQD95iM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+4CS72etLoecEGuBVGd1bBjeeLY6suhMHtDM3Tbs754='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -11058,6 +11058,7 @@ class BrowserTrail {
             this.win.history.replaceState(this.mark(), "", address);
         return r;
     }
+    settle(address) { this.trail.here.address = address; this.win.history.replaceState(this.mark(), "", address); }
     openPopup(name) {
         const r = this.trail.openPopup(name);
         if (r.did === "push")
@@ -11256,6 +11257,12 @@ class ScreenTrail {
         }
         finally {
             this.restoring = false;
+        }
+        const now = this.host.address();
+        if (now && now !== address) {
+            this.copies.set(now, this.host.snapshot());
+            this.nav.settle(now);
+            address = now;
         }
         this.lastPopup = this.host.popup?.() ?? null;
         this.guard?.arrived(address);

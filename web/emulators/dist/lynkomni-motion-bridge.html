@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8oITZ3+lOjArNftwYpvfGhthzVaptl/f1ehUarjs0AU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kUys5t8gJOgQJXHZSYHjLhskOtJdR/8PbsANOErV/Kk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Bridge on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the wheelhouse with LynkMotion Sea: sign in with your own PIN, check what stands against leaving, follow the voyage and the arrival time, keep the anchor watch and the logbook, and confirm the daily report. The red Man overboard button works at once, even on the lock screen. It is advisory: it does not replace the radio, charts or an emergency beacon.">
@@ -10756,6 +10756,7 @@ class BrowserTrail {
             this.win.history.replaceState(this.mark(), "", address);
         return r;
     }
+    settle(address) { this.trail.here.address = address; this.win.history.replaceState(this.mark(), "", address); }
     openPopup(name) {
         const r = this.trail.openPopup(name);
         if (r.did === "push")
@@ -10954,6 +10955,12 @@ class ScreenTrail {
         }
         finally {
             this.restoring = false;
+        }
+        const now = this.host.address();
+        if (now && now !== address) {
+            this.copies.set(now, this.host.snapshot());
+            this.nav.settle(now);
+            address = now;
         }
         this.lastPopup = this.host.popup?.() ?? null;
         this.guard?.arrived(address);

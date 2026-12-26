@@ -6,6 +6,9 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 Repairs found by the checks.
 - When a short message on the business phone, the counter tablet or the POS terminal ends, only the message goes. The page no longer jumps to the top.
 - LynkExchange, Add a person: the two reasons now show in words.
+- Back to something that has ended, such as a price offer, shows the nearest page, and the address now says the same.
+- A clinic's waiting line no longer empties at midnight: people who came in the last 12 hours stay in it.
+- The order board waits with a clear outline when it first opens, like every other screen. Sample bookings also work late in the evening.
 - The screen checks run in 32 parts instead of 28, so no part comes close to its time limit.
 
 ## v0.461.0 (2026-12-25)

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JbB973ckNVB2JszwdOEyWcnmBGxkpswL8OgfvOGJoBQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-w9xcTqCSuJuCUrOGyCtBwvmqKXTTLufb1v0j2S8cn+0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waiting Room Screen on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of a clinic's waiting room screen: which number goes to which room, how many wait and about how long, read aloud in up to two languages.">
@@ -10096,6 +10096,7 @@ class LiveCheckIn {
         this.rule = rule;
     }
     today(at) { return this.rule.midnight(at) === this.rule.midnight(this.M.clock()); }
+    still(at) { return this.today(at) || this.M.clock() - at < 720; }
     next() { const last = this.M.kinds("check_in").map((o) => String(o.d.code)).sort().at(-1) ?? this.rule.after; const c = nextCode(last); if (!c)
         throw new Error("no number left"); return c; }
     giveCode(by, p, at, code) { if (!this.M.can(by, "register"))
@@ -10155,7 +10156,7 @@ class LiveCheckIn {
         const st = (o) => (o.d.ask ? alertState(rule, [{ t: o.at, by: this.kiosk, what: "raised" }, ...(said.get(String(o.d.number)) ?? [])], line, this.M.clock(), o.d.ask === "help") : null);
         for (const o of this.M.kinds("check_in")) {
             const p = this.M.id(o.p);
-            if (!wait.has(p) || !this.today(o.at))
+            if (!wait.has(p) || !this.still(o.at))
                 continue;
             out.set(p, { number: String(o.d.number), p, at: o.at, way: String(o.d.way), ask: o.d.ask, st: st(o), needs: o.d.needs, lang: String(o.d.lang), known: o.d.known === true, visit_at: o.d.visit_at ?? null });
         }
