@@ -73,7 +73,9 @@ function eySet(b: HTMLButtonElement, on: boolean): void {
   if (kind === "field") {
     const f = box?.querySelector("input"); if (!f) return;
     const had = document.activeElement === f, a = f.selectionStart, z = f.selectionEnd; f.type = on ? "text" : "password";
-    if (had) try { f.setSelectionRange(a, z); } catch { /* this kind of box keeps no caret */ }
+    // the browser may put the caret back at the start a moment later (seen on a slow machine), so the place is given once more, unless the person has moved on
+    const keep = (): void => { try { f.setSelectionRange(a, z); } catch { /* this kind of box keeps no caret */ } };
+    if (had) { keep(); requestAnimationFrame(() => { if (document.activeElement === f && f.selectionStart === 0 && f.selectionEnd === 0) keep(); }); }
   } else { const out = box?.querySelector("output"); if (out) out.textContent = on ? eyValue.get(id) ?? "" : out.dataset["dots"] ?? EYE_DOTS; }
   if (kind === "money") { const h = eyHidden(); if (on) h.delete(id.slice(6)); else h.add(id.slice(6)); keepValue(EYE_KEY, h.size ? JSON.stringify([...h].sort()) : null); return; }
   if (on) { eyOn.add(id); eyWait(id); } else { eyOn.delete(id); window.clearTimeout(eyTimer.get(id)); eyTimer.delete(id); }

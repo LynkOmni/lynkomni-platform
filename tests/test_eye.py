@@ -116,6 +116,7 @@ class Working(unittest.TestCase):
             pg.focus("#wyPwch"); pg.evaluate("document.getElementById('wyPwch').setSelectionRange(3, 7)"); eye.click()
             self.assertEqual([pg.get_attribute(i, "type") for i in ("#wyPwch", "#wyPwch2")], ["text", "password"])
             self.assertEqual(eye.get_attribute("aria-label"), "Hide password")
+            pg.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")       # the caret stands where it was once the page is drawn
             self.assertEqual(pg.evaluate("(() => { const f = document.activeElement; return [f.id, f.selectionStart, f.selectionEnd]; })()"), ["wyPwch", 3, 7])
             look = eye.evaluate("e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(), f = document.getElementById('wyPwch').getBoundingClientRect(); return [s.backgroundColor, s.boxShadow, e.offsetWidth, e.offsetHeight, r.right <= f.right && r.left > f.left + f.width / 2]; }")
             self.assertEqual(look, ["rgba(0, 0, 0, 0)", "none", 48, 48, True], "still under the pointer: no square behind the eye")
