@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gQxUUC/MounQcnci7DtZ3jF9sMK58eRQNnLAN2/kV48='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-g9Fdf1OELA+dldHctY8XTT+mjyAVhKdBgK29foDC1Jc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -98,6 +98,15 @@
   --brand-hover: #651FFF;
   --brand-subtle: #F3E8FF;
   --brand-glow: rgba(124, 77, 255, 0.15);
+  --orbit-1: #7C4DFF;
+  --orbit-2: #DB2777;
+  --orbit-3: #0284C7;
+  --orbit-4: #B45309;
+  --orbit-5: #047857;
+  --orbit-6: #C2410C;
+  --orbit-7: #2563EB;
+  --orbit-8: #A21CAF;
+  --on-orbit: #FFFFFF;
   --brand-ink: #6D3FE8;
   --logo-ink: #18181B;
   --focus-ring: #651FFF;
@@ -155,6 +164,15 @@
   --brand-hover: #9E75FF;
   --brand-subtle: #1F1047;
   --brand-glow: rgba(124, 77, 255, 0.35);
+  --orbit-1: #A98BFF;
+  --orbit-2: #FF7AC6;
+  --orbit-3: #5FE0FF;
+  --orbit-4: #FFC45C;
+  --orbit-5: #6FF0B8;
+  --orbit-6: #FF8F6B;
+  --orbit-7: #8FB4FF;
+  --orbit-8: #E59CFF;
+  --on-orbit: #18181B;
   --brand-ink: #9E75FF;
   --logo-ink: #FFFFFF;
   --focus-ring: #9E75FF;
@@ -205,6 +223,15 @@
   --brand-hover: #651FFF;
   --brand-subtle: #F3E8FF;
   --brand-glow: rgba(124, 77, 255, 0.15);
+  --orbit-1: #7C4DFF;
+  --orbit-2: #DB2777;
+  --orbit-3: #0284C7;
+  --orbit-4: #B45309;
+  --orbit-5: #047857;
+  --orbit-6: #C2410C;
+  --orbit-7: #2563EB;
+  --orbit-8: #A21CAF;
+  --on-orbit: #FFFFFF;
   --brand-ink: #6D3FE8;
   --logo-ink: #18181B;
   --focus-ring: #651FFF;
@@ -256,6 +283,15 @@
     --brand-hover: #9E75FF;
     --brand-subtle: #1F1047;
     --brand-glow: rgba(124, 77, 255, 0.35);
+    --orbit-1: #A98BFF;
+    --orbit-2: #FF7AC6;
+    --orbit-3: #5FE0FF;
+    --orbit-4: #FFC45C;
+    --orbit-5: #6FF0B8;
+    --orbit-6: #FF8F6B;
+    --orbit-7: #8FB4FF;
+    --orbit-8: #E59CFF;
+    --on-orbit: #18181B;
     --brand-ink: #9E75FF;
     --logo-ink: #FFFFFF;
     --focus-ring: #9E75FF;
@@ -9994,6 +10030,15 @@ const tokens = {
         "brand-hover": "#651FFF",
         "brand-subtle": "#F3E8FF",
         "brand-glow": "rgba(124, 77, 255, 0.15)",
+        "orbit-1": "#7C4DFF",
+        "orbit-2": "#DB2777",
+        "orbit-3": "#0284C7",
+        "orbit-4": "#B45309",
+        "orbit-5": "#047857",
+        "orbit-6": "#C2410C",
+        "orbit-7": "#2563EB",
+        "orbit-8": "#A21CAF",
+        "on-orbit": "#FFFFFF",
         "brand-ink": "#6D3FE8",
         "logo-ink": "#18181B",
         "focus-ring": "#651FFF",
@@ -10088,6 +10133,15 @@ const tokens = {
         "brand-hover": "#9E75FF",
         "brand-subtle": "#1F1047",
         "brand-glow": "rgba(124, 77, 255, 0.35)",
+        "orbit-1": "#A98BFF",
+        "orbit-2": "#FF7AC6",
+        "orbit-3": "#5FE0FF",
+        "orbit-4": "#FFC45C",
+        "orbit-5": "#6FF0B8",
+        "orbit-6": "#FF8F6B",
+        "orbit-7": "#8FB4FF",
+        "orbit-8": "#E59CFF",
+        "on-orbit": "#18181B",
         "brand-ink": "#9E75FF",
         "logo-ink": "#FFFFFF",
         "focus-ring": "#9E75FF",
@@ -10182,6 +10236,15 @@ const tokens = {
         "brand-hover": "#3B0F7A",
         "brand-subtle": "#F3E8FF",
         "brand-glow": "rgba(124, 77, 255, 0.15)",
+        "orbit-1": "#7C4DFF",
+        "orbit-2": "#DB2777",
+        "orbit-3": "#0284C7",
+        "orbit-4": "#B45309",
+        "orbit-5": "#047857",
+        "orbit-6": "#C2410C",
+        "orbit-7": "#2563EB",
+        "orbit-8": "#A21CAF",
+        "on-orbit": "#FFFFFF",
         "brand-ink": "#4C1D95",
         "logo-ink": "#000000",
         "focus-ring": "#4C1D95",
@@ -10276,6 +10339,15 @@ const tokens = {
         "brand-hover": "#DDD6FE",
         "brand-subtle": "#1F1047",
         "brand-glow": "rgba(124, 77, 255, 0.35)",
+        "orbit-1": "#A98BFF",
+        "orbit-2": "#FF7AC6",
+        "orbit-3": "#5FE0FF",
+        "orbit-4": "#FFC45C",
+        "orbit-5": "#6FF0B8",
+        "orbit-6": "#FF8F6B",
+        "orbit-7": "#8FB4FF",
+        "orbit-8": "#E59CFF",
+        "on-orbit": "#18181B",
         "brand-ink": "#C4B5FD",
         "logo-ink": "#FFFFFF",
         "focus-ring": "#C4B5FD",

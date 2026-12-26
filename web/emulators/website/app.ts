@@ -16,7 +16,7 @@ import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { markFor } from "../../../ts/src/brand.js";
-import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, link, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
+import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, link, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, siteMarkOf, sitePageHtml, titleOf, usd } from "../../../ts/src/site.js";
 import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import { DemoVote } from "../../../ts/src/votedemo.js";
 import { LiveBlog } from "../../../ts/src/bloglive.js";
@@ -32,6 +32,7 @@ import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { docAt as docAtT, docPage as docPageT } from "../../../ts/src/docslive.js";
 import { late, lateReady, madeLater, wantLate, whenLate } from "../../../ts/src/later.js";
+import type { OrbitSite, OrbitSiteLook } from "../../../ts/src/orbitsite.js";
 import type { DocsView, docsKeep as docsKeepT, DocsHost } from "../../../ts/src/docsview.js";
 import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, BL_STAFF, sampleBlog } from "../../../ts/src/blogview.js";
 import type { BlogPage } from "../../../ts/src/blogview.js";
@@ -82,7 +83,12 @@ async function speak(code: string): Promise<boolean> {
 const CB = new SiteChat();                                             // the website's chat: answered on this device, never sent or kept
 setChatPictures(DATA.brand.identity);
 const chatLook = (): ChatLook => ({ t, icon: (id, cls) => icon(id, cls), chip: () => "", clock: (at) => { try { return new Intl.DateTimeFormat(C.locale(), { hour: "numeric", minute: "2-digit" }).format(at); } catch { return ""; } }, reducedMotion: light().on || matchMedia("(prefers-reduced-motion: reduce)").matches });
-const look = (): SiteLook => { const L = lookNow(); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
+const look = (): SiteLook => { const L = lookNow(); L.orbit = orbitNow(L); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
+/** The LynkSaver orbit: the visitor's own set of plans, in the later part of the page; until it is here the top bar shows still words. */
+const ORBIT = madeLater(() => new (late<typeof OrbitSite>("OrbitSite"))(DATA.site.products, () => light().on));
+const orbitLook = (L: SiteLook): OrbitSiteLook => ({ t: (k, v) => t(k, v), money: (c) => usd(c, L.locale), locale: L.locale, still: light().on, tier: (id) => t(`ws_tier_${id}`), mark: (f) => { const p = DATA.site.products.find((x) => x.family === f); return p ? siteMarkOf(L, p) : ""; } });
+const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const o = orbitLook(L); return { small: ORBIT.small(o), panel: ORBIT.panel(o), band: S.path === "/" ? ORBIT.band(o) : "" }; }
+  return { small: `<span class="ob-small"><span class="ob-mini" aria-hidden="true"></span><span class="ob-words"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "" }; };
 const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
   demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
@@ -160,6 +166,7 @@ function draw(): void {
       const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
     } });
   wireEmails(el, { t, onEmail: (id, v) => { if (id === "blEmail") { BP.sub.email = v.text; BP.sub.valid = v.valid; } else NEWS.text = v.text; } });
+  if (lateReady()) ORBIT.wire(el);
   wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: S.shown === "phone" ? "phone.touch" : "computer.pointer", width: window.innerWidth, height: window.innerHeight }
@@ -204,6 +211,7 @@ function act(a: string): void {
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
   if (k === "dx") { const keep = $("#screen").scrollTop, r = DOCS.act(docsHost(), docsAt(S.path), a.slice(3)); if (r?.copy !== undefined) void navigator.clipboard?.writeText(r.copy).catch(() => undefined); if (r?.file) late<typeof docsKeepT>("docsKeep")(r.file); draw(); $("#screen").scrollTop = keep; return; }
+  if (k === "ob" && lateReady()) { const keep = $("#screen").scrollTop, what = ORBIT.act(a, orbitLook(lookNow())); if (what === "pricing") { go("/pricing"); return; } draw(); $("#screen").scrollTop = keep; document.querySelector<HTMLElement>(v === "close" ? "[data-act='ob:panel']" : `[data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return; }
   if (k === "support") { IH.close(); go("/support"); return; }
   if (k === "ad") { if (v === "why") AD.why = !AD.why; else if (v === "report") AD.reported = true; redraw(); return; }   // the sample ad on /ads: nothing is counted or sent
   if (k !== "site") return;
@@ -303,11 +311,14 @@ function main(): void {
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset?.["in"] === "dx:code" && DOCS.input(docsHost(), "code", el.value) === "draw") { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "dx:ask") { e.preventDefault(); act("dx:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "chat") { e.preventDefault(); act("site:cb:send"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lateReady() && ORBIT.open) { e.preventDefault(); act("ob:close"); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && SET.open) { e.preventDefault(); act("site:globe"); } else if (e.key === "Escape" && CB.open) { e.preventDefault(); act("site:chat"); } else if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
   $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) TRAIL.closedPopup(); TRAIL.trail.device = S.shown; S.menu = false; draw(); fit(); });
 }
 main();
+/** The orbit takes its kept place when the later part is here; nothing else is drawn again. */
+whenLate(() => { const o = orbitNow(lookNow())!, el = $("#screen"), slot = el.querySelector(".ob-slot"), big = el.querySelector(".ob-large"); if (slot) slot.innerHTML = o.small; if (big && o.band) big.outerHTML = o.band; ORBIT.wire(el); });
 /** Every Lynk name on the website carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 /** The device's own on-screen keyboard on a phone (owner, 2026-11-27): the newsletter box types with the keyboard inside the screen. */

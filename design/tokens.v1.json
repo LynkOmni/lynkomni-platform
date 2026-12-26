@@ -291,6 +291,42 @@
     "rgba(124, 77, 255, 0.15)",
     "spec"
    ],
+   "orbit-1": [
+    "#7C4DFF",
+    "added"
+   ],
+   "orbit-2": [
+    "#DB2777",
+    "added"
+   ],
+   "orbit-3": [
+    "#0284C7",
+    "added"
+   ],
+   "orbit-4": [
+    "#B45309",
+    "added"
+   ],
+   "orbit-5": [
+    "#047857",
+    "added"
+   ],
+   "orbit-6": [
+    "#C2410C",
+    "added"
+   ],
+   "orbit-7": [
+    "#2563EB",
+    "added"
+   ],
+   "orbit-8": [
+    "#A21CAF",
+    "added"
+   ],
+   "on-orbit": [
+    "#FFFFFF",
+    "added"
+   ],
    "brand-ink": [
     "#6D3FE8",
     "added"
@@ -488,6 +524,42 @@
    "brand-glow": [
     "rgba(124, 77, 255, 0.35)",
     "spec"
+   ],
+   "orbit-1": [
+    "#A98BFF",
+    "added"
+   ],
+   "orbit-2": [
+    "#FF7AC6",
+    "added"
+   ],
+   "orbit-3": [
+    "#5FE0FF",
+    "added"
+   ],
+   "orbit-4": [
+    "#FFC45C",
+    "added"
+   ],
+   "orbit-5": [
+    "#6FF0B8",
+    "added"
+   ],
+   "orbit-6": [
+    "#FF8F6B",
+    "added"
+   ],
+   "orbit-7": [
+    "#8FB4FF",
+    "added"
+   ],
+   "orbit-8": [
+    "#E59CFF",
+    "added"
+   ],
+   "on-orbit": [
+    "#18181B",
+    "added"
    ],
    "brand-ink": [
     "#9E75FF",

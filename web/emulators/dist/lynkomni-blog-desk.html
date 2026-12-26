@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PW2srvFzGqruzWbS/nbAceXz8CMphWLpvgw0IyxkvM4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Hxecb/nUSzQrbmg9n5gkb0LkYyKVdlZQ8dTv6CsXnCs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -98,6 +98,15 @@
   --brand-hover: #651FFF;
   --brand-subtle: #F3E8FF;
   --brand-glow: rgba(124, 77, 255, 0.15);
+  --orbit-1: #7C4DFF;
+  --orbit-2: #DB2777;
+  --orbit-3: #0284C7;
+  --orbit-4: #B45309;
+  --orbit-5: #047857;
+  --orbit-6: #C2410C;
+  --orbit-7: #2563EB;
+  --orbit-8: #A21CAF;
+  --on-orbit: #FFFFFF;
   --brand-ink: #6D3FE8;
   --logo-ink: #18181B;
   --focus-ring: #651FFF;
@@ -155,6 +164,15 @@
   --brand-hover: #9E75FF;
   --brand-subtle: #1F1047;
   --brand-glow: rgba(124, 77, 255, 0.35);
+  --orbit-1: #A98BFF;
+  --orbit-2: #FF7AC6;
+  --orbit-3: #5FE0FF;
+  --orbit-4: #FFC45C;
+  --orbit-5: #6FF0B8;
+  --orbit-6: #FF8F6B;
+  --orbit-7: #8FB4FF;
+  --orbit-8: #E59CFF;
+  --on-orbit: #18181B;
   --brand-ink: #9E75FF;
   --logo-ink: #FFFFFF;
   --focus-ring: #9E75FF;
@@ -205,6 +223,15 @@
   --brand-hover: #651FFF;
   --brand-subtle: #F3E8FF;
   --brand-glow: rgba(124, 77, 255, 0.15);
+  --orbit-1: #7C4DFF;
+  --orbit-2: #DB2777;
+  --orbit-3: #0284C7;
+  --orbit-4: #B45309;
+  --orbit-5: #047857;
+  --orbit-6: #C2410C;
+  --orbit-7: #2563EB;
+  --orbit-8: #A21CAF;
+  --on-orbit: #FFFFFF;
   --brand-ink: #6D3FE8;
   --logo-ink: #18181B;
   --focus-ring: #651FFF;
@@ -256,6 +283,15 @@
     --brand-hover: #9E75FF;
     --brand-subtle: #1F1047;
     --brand-glow: rgba(124, 77, 255, 0.35);
+    --orbit-1: #A98BFF;
+    --orbit-2: #FF7AC6;
+    --orbit-3: #5FE0FF;
+    --orbit-4: #FFC45C;
+    --orbit-5: #6FF0B8;
+    --orbit-6: #FF8F6B;
+    --orbit-7: #8FB4FF;
+    --orbit-8: #E59CFF;
+    --on-orbit: #18181B;
     --brand-ink: #9E75FF;
     --logo-ink: #FFFFFF;
     --focus-ring: #9E75FF;
@@ -10224,6 +10260,7 @@ function periodHtml(L) {
 }
 const link = (path, inner, cls = "", label = "") => `<a href="${esc(path)}" data-go="${esc(path)}"${cls ? ` class="${cls}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${inner}</a>`;
 const mark = (L, p, cls = "ws-mark") => { const id = iconOf(nameOf(p)); return id ? `<span class="${cls}" aria-hidden="true">${L.icon(id)}</span>` : ""; };
+const siteMarkOf = (L, p) => { const id = iconOf(nameOf(p)); return id ? L.icon(id) : ""; };
 const plainLine = (L, p) => `<span class="ws-plain">${esc(plainOf(nameOf(p), L.t))}</span>`;
 const nameBlock = (L, p) => `${mark(L, p)}<span class="ws-nb"><strong>${esc(p.name)}</strong>${plainLine(L, p)}</span>`;
 const reveal = (inner, cls = "") => `<section class="ws-sec ws-reveal${cls ? ` ${cls}` : ""}"><div class="ws-wrap">${inner}</div></section>`;
@@ -10234,11 +10271,11 @@ function siteHeaderHtml(d, L) {
     const t = L.t;
     const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-find="off" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
     return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <div class="ws-tools">${L.chat?.button ?? ""}<button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
+    <div class="ws-tools">${L.orbit ? `<span class="ob-slot">${L.orbit.small}</span>` : ""}${L.chat?.button ?? ""}<button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-place="first" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-find="off" data-menu="web:groups">${groups}</div></details>
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
-    ${settingsHtml(L)}${L.chat?.panel ?? ""}
+    ${settingsHtml(L)}${L.chat?.panel ?? ""}${L.orbit?.panel ?? ""}
 </div></header>`;
 }
 const liteWhy = (L, s) => (s.state.why === "choice" ? "" : `<p class="ws-setnote" role="status">${esc(L.t(`ws_lt_why_${s.state.why}`))}</p>`);
@@ -10332,7 +10369,8 @@ function homeHtml(d, L) {
     const trust = reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article>
     <article class="ws-panel"><h2>${esc(t("ws_profile_grow_title"))}</h2><p>${esc(t("ws_profile_grow"))}</p><p>${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p></article></div>`);
     const close = showSec(`<h2 class="ws-display">${esc(t("ws_tagline"))}</h2><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}</p>`, "ws-close");
-    return hero + live + counts + groupsSec + reveal(trackBoxHtml(d, L)) + never + trust + close;
+    const saver = L.orbit?.band ? reveal(`<div class="ws-sechead"><h2>${esc(t("sb_line"))}</h2><p class="ws-lead">${esc(t("sb_band"))}</p></div>${L.orbit.band}`, "ws-saver") : ""; // added below the first screen; it replaces nothing (SAVER 13)
+    return hero + saver + live + counts + groupsSec + reveal(trackBoxHtml(d, L)) + never + trust + close;
 }
 function plansHtml(L, p, recommended, to) {
     return `<ul class="ws-tiers">${p.tiers.map((tier, i) => `<li class="ws-tier${i === 0 ? " free" : ""}${tier === recommended ? " best" : ""}" style="--i:${i}">${tier === recommended ? `<span class="ws-best">${esc(L.t("ws_recommended"))}</span>` : ""}<h3>${esc(L.t(`ws_tier_${tier}`))}</h3><p class="ws-price">${esc(priceText(L, p.cents[i] ?? 0))}</p>
