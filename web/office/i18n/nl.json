@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Open eerst de kassalade.",
   "tl_why_stopped": "Dit artikel is gestopt.",
   "tl_why_stricter": "Deze regels kunnen alleen strenger worden.",
-  "tl_why_way": "Kies hoe er wordt betaald."
+  "tl_why_way": "Kies hoe er wordt betaald.",
+  "fw_ask_no": "Antwoord nee",
+  "fw_ask_yes": "Antwoord ja",
+  "fw_set_ask": "{who}, na {n} min de volgende persoon",
+  "fw_step_ask": "Ja of nee vragen",
+  "fw_stop_unanswered": "Gestopt: niemand antwoordde.",
+  "fw_why_ask": "Kies wie er gevraagd wordt, op volgorde, en 1 tot 1440 minuten."
  }
 }

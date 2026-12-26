@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Deschideți întâi sertarul de bani.",
   "tl_why_stopped": "Acest articol este oprit.",
   "tl_why_stricter": "Aceste reguli pot deveni doar mai stricte.",
-  "tl_why_way": "Alegeți cum se plătește."
+  "tl_why_way": "Alegeți cum se plătește.",
+  "fw_ask_no": "Răspundeți nu",
+  "fw_ask_yes": "Răspundeți da",
+  "fw_set_ask": "{who}, iar după {n} min persoana următoare",
+  "fw_step_ask": "Întrebați da sau nu",
+  "fw_stop_unanswered": "Oprit: nu a răspuns nimeni.",
+  "fw_why_ask": "Alegeți cine este întrebat, în ordine, și de la 1 la 1440 de minute."
  }
 }

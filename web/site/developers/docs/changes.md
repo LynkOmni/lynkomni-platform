@@ -28,6 +28,9 @@
 | attendance:visitors.read:id |
 | attendance:visitors.read:in_at |
 | attendance:visitors.read:place |
+| chat:notices.write:about |
+| chat:notices.write:kind |
+| chat:notices.write:person |
 | check:checks.read:id |
 | check:checks.read:kind |
 | check:checks.read:reasons |
@@ -278,6 +281,7 @@
 | cards:tracking.read |
 | gate:tracking.events |
 | gate:tracking.read |
+| chat:notices.write |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |

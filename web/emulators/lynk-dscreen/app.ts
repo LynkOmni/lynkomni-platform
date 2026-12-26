@@ -3,6 +3,7 @@
  *  section and the QR code to join (changing every few minutes when people may join only at the place). A chime plays and a voice
  *  reads each call in up to two languages. The same screen can show a licensed money changer's own rates (LynkExchange's rate
  *  board, ts/src/xcboard.ts). The buttons beside it play reception and the counters. Ticket numbers only, never a name. */
+import { ringFor } from "../../../ts/src/soundplay.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, reducedMotion, stateButtons } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
@@ -68,11 +69,14 @@ const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.g
 /** The chime and the voice through the screen's own speaker: two soft notes, then the call read aloud. Off until switched on, and silent where the browser has no sound. */
 function chime(text: string, lang: string): void {
   if (!S.sound) return;
+  ringFor("call", twoNotes);   // the manager's own sound for calls (Device settings), else the two soft notes
+  try { if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(text); u.lang = lang; window.speechSynthesis.speak(u); } } catch { /* no voice here: the screen still shows the call in words */ }
+}
+function twoNotes(): void {
   try {
     const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return;
     const ac = new AC(), now = ac.currentTime;
     for (const [i, f] of [660, 880].entries()) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.0001, now + i * 0.22); g.gain.exponentialRampToValueAtTime(0.2, now + i * 0.22 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.22 + 0.2); o.connect(g).connect(ac.destination); o.start(now + i * 0.22); o.stop(now + i * 0.22 + 0.21); }
-    if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(text); u.lang = lang; window.speechSynthesis.speak(u); }
   } catch { /* no sound on this device: the screen still shows and says the call in words */ }
 }
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,

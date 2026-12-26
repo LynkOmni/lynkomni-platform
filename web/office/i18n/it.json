@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Apra prima il cassetto dei contanti.",
   "tl_why_stopped": "Questo articolo è fermato.",
   "tl_why_stricter": "Queste regole possono solo diventare più severe.",
-  "tl_why_way": "Scelga come si paga."
+  "tl_why_way": "Scelga come si paga.",
+  "fw_ask_no": "Rispondi no",
+  "fw_ask_yes": "Rispondi sì",
+  "fw_set_ask": "{who}, dopo {n} min la persona seguente",
+  "fw_step_ask": "Chiedi sì o no",
+  "fw_stop_unanswered": "Fermato: nessuno ha risposto.",
+  "fw_why_ask": "Scelga a chi chiedere, in ordine, e da 1 a 1440 minuti."
  }
 }

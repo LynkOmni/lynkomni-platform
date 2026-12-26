@@ -1230,6 +1230,10 @@
   "ws_wo_title": "LynkOmni nisqawan llamk'aq herramientakuna",
   "ws_wo_used": "Kaykuna llamk'achin",
   "ws_year": "Watapi {price}",
-  "ws_yearly": "Watanpa"
+  "ws_yearly": "Watanpa",
+  "ws_ck_coming": "Ima hamuqkuna, mana internetwan waqananpaq",
+  "ws_ck_notice_choices": "Hayk'a qamman chayamunman, ch'in pachaykikuna, Manaraq kutichiyniykikunapas",
+  "ws_ck_sound_files": "Willaykunaykipaq akllasqayki icha hap'isqayki uyariykuna",
+  "ws_ck_sound_picks": "Sapa willay huñu ima uyariyta uyarichin"
  }
 }

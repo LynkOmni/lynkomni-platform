@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Banza ufungure akabati k’amafaranga.",
   "tl_why_stopped": "Iki gicuruzwa cyahagaritswe.",
   "tl_why_stricter": "Aya mategeko ashobora gusa gukazwa.",
-  "tl_why_way": "Hitamo uko byishyurwa."
+  "tl_why_way": "Hitamo uko byishyurwa.",
+  "fw_ask_no": "Subiza oya",
+  "fw_ask_yes": "Subiza yego",
+  "fw_set_ask": "{who}, nyuma y'iminota {n} undi muntu ukurikira",
+  "fw_step_ask": "Baza yego cyangwa oya",
+  "fw_stop_unanswered": "Byahagaze: nta wasubije.",
+  "fw_why_ask": "Hitamo ubazwa, ku murongo, no kuva ku munota 1 kugeza kuri 1440."
  }
 }

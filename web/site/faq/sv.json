@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Når aviseringar den här enheten?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kom inget? Titta i enhetens inställningar efter aviseringar, fokusläge och batterisparläge."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Välj dina ljud",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni använder enhetens egna ljud. Välj ett ljud för varje grupp och ändra det som du vill. Dina ljud stannar på den här enheten."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hur vet jag om en tjänst har problem?",
    "acceptedAnswer": {
     "@type": "Answer",

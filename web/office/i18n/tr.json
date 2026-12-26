@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Önce para çekmecesini açın.",
   "tl_why_stopped": "Bu ürün durduruldu.",
   "tl_why_stricter": "Bu kurallar yalnızca daha sıkı yapılabilir.",
-  "tl_why_way": "Nasıl ödeneceğini seçin."
+  "tl_why_way": "Nasıl ödeneceğini seçin.",
+  "fw_ask_no": "Hayır yanıtı ver",
+  "fw_ask_yes": "Evet yanıtı ver",
+  "fw_set_ask": "{who}, {n} dakika sonra sıradaki kişi",
+  "fw_step_ask": "Evet ya da hayır diye sor",
+  "fw_stop_unanswered": "Durdu: kimse yanıtlamadı.",
+  "fw_why_ask": "Kime hangi sırayla sorulacağını ve 1 ile 1440 arasında dakika seçin."
  }
 }

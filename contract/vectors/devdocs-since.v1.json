@@ -909,7 +909,11 @@
   "field:support:tickets.write:kind": "2026-12-25",
   "field:support:tickets.write:lang": "2026-12-25",
   "field:support:tickets.write:ref": "2026-12-25",
-  "field:support:tickets.write:text": "2026-12-25"
+  "field:support:tickets.write:text": "2026-12-25",
+  "field:chat:notices.write:about": "2026-12-25",
+  "field:chat:notices.write:kind": "2026-12-25",
+  "field:chat:notices.write:person": "2026-12-25",
+  "permission:chat:notices.write": "2026-12-25"
  },
  "announced": {}
 }

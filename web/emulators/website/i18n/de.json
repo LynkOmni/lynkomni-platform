@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Geräte, die mit LynkOmni funktionieren",
   "ws_wo_used": "Genutzt von",
   "ws_year": "{price} pro Jahr",
-  "ws_yearly": "Jährlich"
+  "ws_yearly": "Jährlich",
+  "ws_ck_coming": "Was bald kommt, damit es ohne Internet klingelt",
+  "ws_ck_notice_choices": "Wie viel Sie erreichen darf, Ihre Ruhezeiten und Ihre Antworten Nicht jetzt",
+  "ws_ck_sound_files": "Töne, die Sie für Ihre Benachrichtigungen gewählt oder aufgenommen haben",
+  "ws_ck_sound_picks": "Welcher Ton bei welcher Gruppe von Benachrichtigungen spielt"
  }
 }

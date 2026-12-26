@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Najpierw otwórz szufladę kasową.",
   "tl_why_stopped": "Ten artykuł jest wstrzymany.",
   "tl_why_stricter": "Te zasady można tylko zaostrzyć.",
-  "tl_why_way": "Wybierz sposób zapłaty."
+  "tl_why_way": "Wybierz sposób zapłaty.",
+  "fw_ask_no": "Odpowiedz nie",
+  "fw_ask_yes": "Odpowiedz tak",
+  "fw_set_ask": "{who}, po {n} min następna osoba",
+  "fw_step_ask": "Zapytaj: tak czy nie",
+  "fw_stop_unanswered": "Zatrzymano: nikt nie odpowiedział.",
+  "fw_why_ask": "Wybierz, kogo zapytać, w kolejności, oraz od 1 do 1440 minut."
  }
 }

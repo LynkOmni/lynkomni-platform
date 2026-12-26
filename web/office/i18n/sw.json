@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Fungua droo ya pesa kwanza.",
   "tl_why_stopped": "Bidhaa hii imesimamishwa.",
   "tl_why_stricter": "Kanuni hizi zinaweza tu kufanywa kali zaidi.",
-  "tl_why_way": "Chagua njia ya kulipa."
+  "tl_why_way": "Chagua njia ya kulipa.",
+  "fw_ask_no": "Jibu hapana",
+  "fw_ask_yes": "Jibu ndiyo",
+  "fw_set_ask": "{who}, baada ya dakika {n} mtu anayefuata",
+  "fw_step_ask": "Uliza ndiyo au hapana",
+  "fw_stop_unanswered": "Imesimama: hakuna aliyejibu.",
+  "fw_why_ask": "Chagua anayeulizwa, kwa mpangilio, na kuanzia dakika 1 hadi 1440."
  }
 }

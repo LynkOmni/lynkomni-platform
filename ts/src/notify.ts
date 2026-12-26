@@ -4,6 +4,7 @@
  *  state, banners, "Why am I seeing this?", the sound, vibration and light for each priority, the lock-screen wording, and the
  *  message parts (an email, a text and the Messages list). Words come through t(); the kinds and priorities from the register. */
 import { explainText, namesMode } from "./names.js";
+import { noticeFamily } from "./notice.js";
 import { identityMark } from "./identitymark.js";
 import { MESSAGES, MESSAGE_SYSTEM } from "./parts.generated.js";
 import { esc } from "./shell.js";
@@ -79,17 +80,32 @@ export function bell(lines: Line[], o: { filter: Filter; lastOpened: number; are
   return `<div class="notifications" role="dialog" aria-label="${esc(t("notifications"))}"><div class="nhead"><h2>${esc(t("notifications"))}</h2><button type="button" class="link" data-act="ntf:allread">${esc(t("ntf_mark_all"))}</button></div>${filters}${section(t("ntf_new"), fresh)}${section(t("ntf_earlier"), earlier)}${empty}<p class="note">${esc(t("ntf_history", { days: MESSAGES.history_days }))}</p><a class="mitem" href="#" data-act="go:notifications">${icon("ui-settings")}<span>${esc(t("notification_settings"))}</span></a></div>`;
 }
 
+/** NOTICE (points 41 and 115): Fewer like this keeps a kind in the bell only, and Not for me passes one line to who hands out the work. The cloud keeps both
+ *  (services/notice_care.py fewer and not_for_me); here the device follows at once. Danger and security never get either. */
+const nfFewer = new Set<string>(), nfPassed = new Set<string>();
+export function noticeTap(act: string): boolean {
+  const [, what, id = ""] = act.split(":");
+  if (what === "fewer") { if (!nfFewer.delete(id)) nfFewer.add(id); return true; }
+  if (what === "notme") { nfPassed.add(id); return true; }
+  return false;
+}
+function nfButtons(l: Line, t: T): string {
+  const k = kindOf(l.kind); if (!k?.can_turn_off || ["danger", "security"].includes(noticeFamily(l.kind))) return "";
+  const less = nfFewer.has(l.kind), passed = nfPassed.has(l.nid), team = noticeFamily(l.kind) === "work";
+  return `<div class="nacts"><button type="button" class="chipbtn${less ? " on" : ""}" aria-pressed="${less}" data-act="ntf:fewer:${esc(l.kind)}">${esc(t("nx_b_fewer"))}</button>${team && !passed && !l.doneBy ? `<button type="button" class="chipbtn" data-act="ntf:notme:${esc(l.nid)}">${esc(t("nx_b_not_me"))}</button>` : ""}</div>${less ? `<p class="note" role="status">${esc(t("nx_b_fewer_done"))}</p>` : ""}${passed ? `<p class="note" role="status">${esc(t("nx_b_not_me_done"))}</p>` : ""}`;
+}
+
 /** "Why am I seeing this?": the event that caused it, the reason it reached this person and whether it can be turned off. */
 export function whySheet(l: Line, t: T, icon: Icon): string {
   const k = kindOf(l.kind);
   const because = k ? t(`ntf_basis_${k.basis}`) : "";
-  return `<div class="sheet why" role="dialog" aria-label="${esc(t("ntf_why"))}"><h2>${esc(t("ntf_why"))}</h2><p><strong>${esc(l.title)}</strong></p><p>${icon("ui-info")}<span>${esc(because)}</span></p><p class="note">${esc(k?.can_turn_off ? t("ntf_can_turn_off") : t("ntf_cannot_turn_off"))}</p><button type="button" class="secondary" data-act="closesheet">${esc(t("close"))}</button></div>`;
+  return `<div class="sheet why" role="dialog" aria-label="${esc(t("ntf_why"))}"><h2>${esc(t("ntf_why"))}</h2><p><strong>${esc(l.title)}</strong></p><p>${icon("ui-info")}<span>${esc(because)}</span></p><p class="note">${esc(k?.can_turn_off ? t("ntf_can_turn_off") : t("ntf_cannot_turn_off"))}</p>${nfButtons(l, t)}<button type="button" class="secondary" data-act="closesheet">${esc(t("close"))}</button></div>`;
 }
 
 /** A banner on screen while the person is using the app: high slides in and leaves by itself; critical stays until acknowledged. */
 export function banner(l: Line, t: T, icon: Icon): string {
   const p = priorityOf(l.kind);
-  if (p !== "critical" && p !== "high") return "";
+  if (p !== "critical" && (p !== "high" || nfFewer.has(l.kind) || nfPassed.has(l.nid))) return "";
   return `<div class="nbanner p-${p}${kindOf(l.kind)?.alert ? " live" : ""}" role="${p === "critical" ? "alert" : "status"}">${faceFor(l.kind, icon)}${ntfTag(l.kind, t)}<span class="nt">${esc(l.title)}</span>${p === "critical" ? `<button type="button" class="primary small" data-act="ntf:ack:${esc(l.nid)}">${esc(t("ntf_acknowledge"))}</button>` : `<button type="button" class="hbtn" data-act="ntf:dismiss:${esc(l.nid)}" aria-label="${esc(t("close"))}">${icon("ui-close")}</button>`}</div>`;
 }
 

@@ -22514,6 +22514,786 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "NTF-01",
+   "title": "Fifty pop ups wait during a payment",
+   "does": "50 things want to pop up while a customer pays: 5 tips, 5 install, 5 update, 5 permission, 10 work, 10 waited, 5 calls, 3 security, 2 danger = 50. Shown during the payment: only the 2 danger and 3 security, one at a time, danger first. The other 45 wait.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-02",
+   "title": "One question a visit and never after two noes",
+   "does": "A shop owner opens LynkOmni once a day for 100 days and always says Not now. Day 0: asked. Not now waits 14 days: asked on day 14, says no again: never again. 2 questions in 100 days.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-03",
+   "title": "A driver hears only what a driver may",
+   "does": "While driving: danger, security and calls may show; the other 6 of the 9 families wait.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-04",
+   "title": "An order of six steps is one line",
+   "does": "200 orders with 6 steps each are 1,200 messages. Outside there are 200 lines, and only the first step of each rings: 200 rings, 1,000 silent changes.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-05",
+   "title": "Danger rings again every time",
+   "does": "The same leak is told 5 times: 1 line, 5 rings (4 of them again).",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-06",
+   "title": "The count is matters not messages",
+   "does": "3 orders with 4 messages each (3 matters), 2 sign-ins of one kind without a record (1), an alert (1), a stock line already seen (0), a daily summary (0) = 5.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-07",
+   "title": "Only sos takes the whole screen",
+   "does": "Of all message kinds exactly one may take the whole screen: the quiet call for help to a trusted contact.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-08",
+   "title": "A stolen phone reads nothing",
+   "does": "The thief sees a locked phone whose owner chose \"full\" for everything. Of all kinds in the register none that is sensitive shows its words, and every alert shows only its level.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-09",
+   "title": "The shared till shows nothing personal",
+   "does": "On a shared device every kind shows no words when locked, except the danger alerts' level.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-10",
+   "title": "Nothing that costs or approves works from a locked screen",
+   "does": "Every button of every kind: on a locked screen only acknowledge, snooze, done, seen, undo, I need help, and a booking's confirm work without unlocking.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-11",
+   "title": "The board meeting on a shared screen",
+   "does": "While the screen is shown to others every kind hides its words; danger still says its level.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-12",
+   "title": "The clinic booking stays private",
+   "does": "A booking at a hairdresser may show in full when chosen; the same kind from a clinic never does.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-13",
+   "title": "A delivery from paid to door",
+   "does": "5 steps the customer may see: 0, 25, 50, 75 %, then 100 % when over; gone 15 minutes after the last step.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-14",
+   "title": "Silence is said never hidden",
+   "does": "A rider's phone dies. 30 minutes after the last news the line is still current, one second later it says from when it is.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-15",
+   "title": "A vote never becomes a live line",
+   "does": "Of LynkOmni's trackers (59 on 25 December 2026) exactly 6 may be live lines; a vote, a pay-out and a safety report never are.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-16",
+   "title": "Thirty shop messages in a day",
+   "does": "30 orders move on in one day: 20 reach the person outside (the day's limit for ordinary ones), 10 wait for the daily bundle; a break-in at the same time still comes at once.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-17",
+   "title": "The nurse sleeps after the night",
+   "does": "Night shift Monday to Friday, sleep 08:00 to 15:00 every day. At 10:00 an order waits; the ward's alert and a new sign-in ring. At 15:00 the order would ring.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-18",
+   "title": "Quiet over midnight and over sunday",
+   "does": "Sleep 22:00 to 06:00 on Sunday nights only. Sunday 23:00 quiet; Monday 05:59 still quiet; Monday 06:00 not; Monday 23:00 not; Saturday 23:00 not.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-19",
+   "title": "Work stays at work",
+   "does": "Off shift: work waits, unless the person is on call; danger never waits; a private order rings as always.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-20",
+   "title": "Only danger and security really means it",
+   "does": "With \"Only danger and security\" exactly the kinds of those two families ring, counted from the register both ways.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-21",
+   "title": "Tried on last week before it matters",
+   "does": "Last week: 12 order steps and 3 sign-ins, and 4 older than 7 days that do not count. Everything: 15; only danger and security: 3.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-22",
+   "title": "After a death everything about it stops",
+   "does": "A funeral follows a cancelled wedding: 4 bookings under 4 records, 9 messages. All 9 leave at once, the next 4 never come, a sign-in still does.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-23",
+   "title": "What is over never rings",
+   "does": "Back online after a night: a queue call 16 minutes old is over (15 allowed), one of 15 minutes is not; an alert is never over.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-24",
+   "title": "A power cut in a shop",
+   "does": "12 devices stop within 90 seconds: 1 line instead of 12. The same second a shop 40 km away loses 1 camera: its own line. 2 lines for 13 facts.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-25",
+   "title": "Two cameras are not a power cut",
+   "does": "2 devices of one place are under the 3 that make one cause: 2 lines. The same device 3 times is 1 device: not a cause.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-26",
+   "title": "Four hundred orders in a minute and one fire",
+   "does": "A football match ends: 400 orders in 40 seconds are 1 line with a count. The 6 alerts between them stay 6 lines.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-27",
+   "title": "The sender sees jean is asleep",
+   "does": "Ama writes to Jean at 22:00; his shift starts at 07:00, 9 hours later. The start choice is then; urgent stays possible; it goes out at 07:00 to the second.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-28",
+   "title": "Taken back before anyone read it",
+   "does": "A wrong shift plan to 40 people, withdrawn before it goes out: 0 of 40 receive it.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-29",
+   "title": "Not for me goes to the right person once",
+   "does": "The request goes to Ama, she passes it to Ben: Ben has 1, Ama's is done by Ben, the owner gets 1 suggestion and no rule changes by itself.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-30",
+   "title": "Three hundred must read and who has not",
+   "does": "300 staff, 286 have read it: exactly the other 14 are named, and nobody outside can say they read it.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-31",
+   "title": "The noise report names kinds never people",
+   "does": "This week 7 staff requests and 3 device problems rang; 5 older than 7 days do not count. No name appears.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-32",
+   "title": "A rider gets thirteen in an hour",
+   "does": "12 an hour is a rider's working limit. At 13 the manager hears of the role, not the person; 61 minutes later the hour is over.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-33",
+   "title": "The monthly drill of the alarm chain",
+   "does": "Nobody at step 1 and 2, the third answers after 85 seconds: it stopped at step 3 of 4, marked practice; the next is due on day 30, not on day 29.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-34",
+   "title": "A new kind that people switch off stops itself",
+   "does": "Tried on 20 people first. 2 of 20 switch it off = 10 %: stopped. 1 of 20 = 5 %: open to all. 19 people: still trying.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-35",
+   "title": "No browser maker can read a word",
+   "does": "100 messages leave: in none of the 100 packets are the words, the address or the order's number readable; the phone reads all 100.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-36",
+   "title": "Three devices and one was sold",
+   "does": "Phone, tablet and an old laptop whose browser answers 410: 2 sent, 1 gone and forgotten; the next message goes to 2 devices only.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-37",
+   "title": "A phone off for two days gets only the newest",
+   "does": "6 steps of one order carry the same topic, so the maker keeps 1; two orders have two topics; a queue call 20 minutes old is not sent at all.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-38",
+   "title": "A lost phone goes silent at once",
+   "does": "Lock everything: 4 devices leave, 0 receive the next message; another person's device is untouched.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-39",
+   "title": "A forged push address is never called",
+   "does": "12 forged addresses (another host, another port, a name in front, a home network, plain http ...) are all refused; nothing leaves.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-40",
+   "title": "A guest with one cake",
+   "does": "No account. Told at 3 steps and at the end, then never again; without news it ends on day 7; a guest can never follow a vote.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-41",
+   "title": "The right lynkomni for eight phones",
+   "does": "8 visitors on their second visit: 3 weak devices get Lite, 4 strong ones the full one, 1 that has it already gets nothing; each has the other one a tap away.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-42",
+   "title": "Never over an article a till or a first visit",
+   "does": "First visit, reading, a shared device, a customer screen, during a payment: 0 of 5 are asked; after an order on the first visit: asked.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-43",
+   "title": "A phone that fills up",
+   "does": "Weak on Monday and Tuesday: nothing. Weak on Wednesday too: Lite is offered. After Lite 3 strong days offer the full one. A single good day between starts again.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-44",
+   "title": "Every function and link answers and nothing costs",
+   "does": "At least 205 messages + 321 automations + 109 LynkAssist skills (105 and the 4 of NOTICE) + 59 trackers + the pop-ups: each answers 9 questions; each of the 163 links says tells, tells quietly or tells nobody and why.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-45",
+   "title": "Nine seconds out of a four-minute song",
+   "does": "240,000 ms; from 61,500 to 70,500 = 9,000 ms; 2,000 ms cut out of the middle = 7,000 ms. The original keeps its 240,000 ms.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-46",
+   "title": "Louder in a noisy kitchen without crackling",
+   "does": "a tone at 0.5 has its peak at -6.0 dB; +12 dB would be +6.0 dB, 6 dB above what a speaker can play: the limiter holds it at or under 0.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-47",
+   "title": "A spoken name after the chime",
+   "does": "A spoken name after the chime.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-48",
+   "title": "The fire alarm that somebody tried to silence five ways",
+   "does": "no sound, vibration only, 0.4 seconds, volume 10, and a file so soft that nobody hears it: 5 of 5 refused for danger; the same 5 for offers: 0 refused.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-49",
+   "title": "A phone restored without its sound files",
+   "does": "4 groups with their own file, 0 files on the new phone: 4 of 4 fall back to the device's own sound, 0 are silent.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-50",
+   "title": "The closest choice wins, five deep",
+   "does": "person, kind, service, group, all: each removed in turn, the next one below plays.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-51",
+   "title": "Two groups with nearly the same sound",
+   "does": "Two groups with nearly the same sound.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-52",
+   "title": "Felt by somebody who cannot hear",
+   "does": "three beeps of 200 ms with 300 ms of silence between them: 3 pulses and 2 rests.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-53",
+   "title": "The finished file is what every place plays",
+   "does": "1 second, one channel, 44,100 samples of 2 bytes and 44 bytes in front = 88,244 bytes.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-54",
+   "title": "An edit that makes no sense is refused by name",
+   "does": "An edit that makes no sense is refused by name.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-55",
+   "title": "A week in the bush: 14 medicine times ring without internet",
+   "does": "2 a day for 7 days = 14, each rings once at its minute; the 15th, on day 16, is further than the 14 days kept and is not on the phone yet.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-56",
+   "title": "The phone was off for three days",
+   "does": "Reminders of 1 hour and 80 hours ago: normal ones are worth ringing for 72 hours, so 1 rings and 1 only waits in the bell.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-57",
+   "title": "Ten browsers, each with its own way",
+   "does": "Ten browsers, each with its own way.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-58",
+   "title": "Forty lines on one locked phone",
+   "does": "40 orders and 1 leak: the leak first with only its level, 3 lines in all, and \"New: 38\" for the rest (41 matters - 3); no order's words.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-59",
+   "title": "A name that tries to be code, and an address that tries to leave",
+   "does": "A name that tries to be code, and an address that tries to leave.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-60",
+   "title": "Ask the manager, then the owner, and never take silence for a yes",
+   "does": "3 won deals: A answered by the manager after 10 minutes, B by the owner after 40 (30 for the managers, then the owner's turn), C by nobody: 2 tasks made, 1 run stopped.",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
   }
  ]
 }

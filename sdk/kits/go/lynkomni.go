@@ -140,6 +140,7 @@ type ChatAPI struct {
 	Messages      Records
 	Queues        Records
 	Statuses      Records
+	Notices       Records
 }
 type SupportAPI struct {
 	Tickets  Records
@@ -317,7 +318,7 @@ func apis(c *Client) Apis {
 		Rewards:     RewardsAPI{Points: r("rewards", "points", "lgmc")},
 		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
 		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
-		Chat:        ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm")},
+		Chat:        ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm"), Notices: r("chat", "notices", "m")},
 		Support:     SupportAPI{Tickets: r("support", "tickets", "lgmc"), Articles: r("support", "articles", "lgmc")},
 		Payments:    PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
 		Recovery:    RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
@@ -950,6 +951,11 @@ type ChatStatusesNew struct {
 	Person string  `json:"person"`
 	Status string  `json:"status"`
 	Custom *string `json:"custom,omitempty"`
+}
+type ChatNoticesNew struct {
+	Person string `json:"person"`
+	Kind   string `json:"kind"`
+	About  string `json:"about"`
 }
 type OpsRecordsNew struct {
 	App    string         `json:"app"`

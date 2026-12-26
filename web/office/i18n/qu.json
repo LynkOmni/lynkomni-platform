@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Ñawpaqta qullqi kahunta kichay.",
   "tl_why_stopped": "Kay rantinaqa sayachisqa.",
   "tl_why_stricter": "Kay kamachikuykunaqa aswan sinchillaman tikrakunman.",
-  "tl_why_way": "Imaynata pagakunanta akllay."
+  "tl_why_way": "Imaynata pagakunanta akllay.",
+  "fw_ask_no": "Manam nispa kutichiy",
+  "fw_ask_yes": "Arí nispa kutichiy",
+  "fw_set_ask": "{who}, {n} minuto qhipaman huk runa",
+  "fw_step_ask": "Arí icha manam nispa tapuy",
+  "fw_stop_unanswered": "Sayasqa: mana pipas kutichirqanchu.",
+  "fw_why_ask": "Pitachus ñawpaqta tapuna, qatiqninta, 1 minutomanta 1440 kama akllay."
  }
 }

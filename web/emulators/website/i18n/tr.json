@@ -1230,6 +1230,10 @@
   "ws_wo_title": "LynkOmni ile çalışan donanım",
   "ws_wo_used": "Kullanan ürünler",
   "ws_year": "Yılda {price}",
-  "ws_yearly": "Yıllık"
+  "ws_yearly": "Yıllık",
+  "ws_ck_coming": "Yakında olacaklar, internetsiz çalması için",
+  "ws_ck_notice_choices": "Size ne kadarının ulaşabileceği, sessiz saatleriniz ve Şimdi değil yanıtlarınız",
+  "ws_ck_sound_files": "Bildirimleriniz için seçtiğiniz veya kaydettiğiniz sesler",
+  "ws_ck_sound_picks": "Her bildirim grubunun hangi sesi çaldığı"
  }
 }

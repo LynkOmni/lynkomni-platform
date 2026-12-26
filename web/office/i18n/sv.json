@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Öppna kassalådan först.",
   "tl_why_stopped": "Varan är stoppad.",
   "tl_why_stricter": "De här reglerna kan bara bli strängare.",
-  "tl_why_way": "Välj hur det betalas."
+  "tl_why_way": "Välj hur det betalas.",
+  "fw_ask_no": "Svara nej",
+  "fw_ask_yes": "Svara ja",
+  "fw_set_ask": "{who}, efter {n} min nästa person",
+  "fw_step_ask": "Fråga ja eller nej",
+  "fw_stop_unanswered": "Stoppad: ingen svarade.",
+  "fw_why_ask": "Välj vem som tillfrågas, i ordning, och 1 till 1440 minuter."
  }
 }

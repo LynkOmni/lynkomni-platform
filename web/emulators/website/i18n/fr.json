@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Le matériel compatible avec LynkOmni",
   "ws_wo_used": "Utilisé par",
   "ws_year": "{price} par an",
-  "ws_yearly": "Annuel"
+  "ws_yearly": "Annuel",
+  "ws_ck_coming": "Ce qui arrive bientôt, pour sonner sans Internet",
+  "ws_ck_notice_choices": "Combien de notifications peuvent vous parvenir, vos heures calmes et vos réponses Pas maintenant",
+  "ws_ck_sound_files": "Les sons que vous avez choisis ou enregistrés pour vos notifications",
+  "ws_ck_sound_picks": "Le son joué par chaque groupe de notifications"
  }
 }

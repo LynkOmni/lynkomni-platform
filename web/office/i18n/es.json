@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Abra primero el cajón del dinero.",
   "tl_why_stopped": "Este artículo está parado.",
   "tl_why_stricter": "Estas reglas solo pueden hacerse más estrictas.",
-  "tl_why_way": "Elija cómo se paga."
+  "tl_why_way": "Elija cómo se paga.",
+  "fw_ask_no": "Responder no",
+  "fw_ask_yes": "Responder sí",
+  "fw_set_ask": "{who}, y a los {n} min la persona siguiente",
+  "fw_step_ask": "Preguntar sí o no",
+  "fw_stop_unanswered": "Detenido: nadie respondió.",
+  "fw_why_ask": "Elija a quién se pregunta, en orden, y de 1 a 1440 minutos."
  }
 }

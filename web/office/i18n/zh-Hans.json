@@ -12907,6 +12907,12 @@
   "tl_why_shift": "请先打开现金抽屉。",
   "tl_why_stopped": "此商品已停售。",
   "tl_why_stricter": "这些规则只能变得更严格。",
-  "tl_why_way": "请选择付款方式。"
+  "tl_why_way": "请选择付款方式。",
+  "fw_ask_no": "回答“否”",
+  "fw_ask_yes": "回答“是”",
+  "fw_set_ask": "{who}，{n} 分钟后询问下一人",
+  "fw_step_ask": "询问是或否",
+  "fw_stop_unanswered": "已停止：无人回答。",
+  "fw_why_ask": "请选择按什么顺序询问谁，以及 1 到 1440 分钟。"
  }
 }

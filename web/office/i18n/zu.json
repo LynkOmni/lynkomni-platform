@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Vula idrowa yemali kuqala.",
   "tl_why_stopped": "Le nto imisiwe.",
   "tl_why_stricter": "Le mithetho ingaqiniswa kuphela.",
-  "tl_why_way": "Khetha ukuthi kukhokhwa kanjani."
+  "tl_why_way": "Khetha ukuthi kukhokhwa kanjani.",
+  "fw_ask_no": "Phendula ngocha",
+  "fw_ask_yes": "Phendula ngoyebo",
+  "fw_set_ask": "{who}, ngemva kwemizuzu engu-{n} umuntu olandelayo",
+  "fw_step_ask": "Buza yebo noma cha",
+  "fw_stop_unanswered": "Kumile: akekho ophendulile.",
+  "fw_why_ask": "Khetha obuzwayo, ngokulandelana, kusukela kumzuzu ongu-1 kuya kwengu-1440."
  }
 }

@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Prvo otvorite ladicu blagajne.",
   "tl_why_stopped": "Ovaj je artikl zaustavljen.",
   "tl_why_stricter": "Ova pravila mogu postati samo stroža.",
-  "tl_why_way": "Odaberite način plaćanja."
+  "tl_why_way": "Odaberite način plaćanja.",
+  "fw_ask_no": "Odgovori ne",
+  "fw_ask_yes": "Odgovori da",
+  "fw_set_ask": "{who}, nakon {n} min sljedeća osoba",
+  "fw_step_ask": "Pitaj: da ili ne",
+  "fw_stop_unanswered": "Zaustavljeno: nitko nije odgovorio.",
+  "fw_why_ask": "Odaberite koga pitate, po redu, i od 1 do 1440 minuta."
  }
 }

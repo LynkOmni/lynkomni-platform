@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Izinto zokusebenza ezisebenza ne-LynkOmni",
   "ws_wo_used": "Kusetshenziswa yi",
   "ws_year": "{price} ngonyaka",
-  "ws_yearly": "Ngonyaka"
+  "ws_yearly": "Ngonyaka",
+  "ws_ck_coming": "Okuzayo maduze, ukuze kukhale ngaphandle kwe-inthanethi",
+  "ws_ck_notice_choices": "Kungakanani okungafinyelela kuwe, izikhathi zakho zokuthula nezimpendulo zakho Hhayi manje",
+  "ws_ck_sound_files": "Imisindo oyikhethile noma oyiqophile yezaziso zakho",
+  "ws_ck_sound_picks": "Umsindo odlalwa yiqembu ngalinye lezaziso"
  }
 }

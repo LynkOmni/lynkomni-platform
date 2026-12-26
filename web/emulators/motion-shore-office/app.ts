@@ -19,6 +19,7 @@ import type { Entry } from "../../../ts/src/shell.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { alertRing } from "../../../ts/src/alertcard.js";
 import { feelFor } from "../../../ts/src/notify.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
@@ -131,15 +132,7 @@ const stateWord = (v: VoVoyage): string => t(v.state === "planned" ? "sho_planne
 const open = (): VoVoyage[] => E.voyages.filter((v) => v.state === "planned" || v.state === "under_way" || v.state === "in_port").map((v, i) => ({ v, i, r: Math.min(...needs(v).map((n) => URGENCY.indexOf(n)), URGENCY.length + (v.state === "planned" ? 1 : 0)) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.v);
 
 /** The tone of the shared critical alert (ts/src/notify.ts) when a boat first needs someone badly. Everything is also in words. */
-function ring(): void {
-  try {
-    const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return;
-    const ac = new AC(), out = ac.createGain(); out.gain.value = EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06; out.connect(ac.destination);
-    let at = ac.currentTime;
-    for (const [f, ms] of feelFor("critical", { quiet: false, silent: false, lowData: false }).tones) { if (f) { const o = ac.createOscillator(); o.frequency.value = f; o.connect(out); o.start(at); o.stop(at + ms / 1000); } at += ms / 1000; }
-    window.setTimeout(() => { void ac.close(); }, (at - ac.currentTime) * 1000 + 200);
-  } catch { /* no sound on this device */ }
-}
+function ring(): void { alertRing(feelFor("critical", { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
 function look(): void {
   E.overdue();   // the cloud's own watch: each step is told once
   const bad = open().map((v) => { const n = needs(v)[0]; return n && URGENCY.indexOf(n) <= 4 ? `${v.id}.${n}.${n === "mob" ? Math.floor((then() - mobOf(v)!.t) / SEA.overboard.remind_s) : 0}` : ""; }).filter(Boolean).join();

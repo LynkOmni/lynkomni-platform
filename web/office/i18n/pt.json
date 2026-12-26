@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Abra primeiro a gaveta do dinheiro.",
   "tl_why_stopped": "Este artigo está parado.",
   "tl_why_stricter": "Estas regras só podem ficar mais apertadas.",
-  "tl_why_way": "Escolha como é pago."
+  "tl_why_way": "Escolha como é pago.",
+  "fw_ask_no": "Responder não",
+  "fw_ask_yes": "Responder sim",
+  "fw_set_ask": "{who}, e após {n} min a pessoa seguinte",
+  "fw_step_ask": "Perguntar sim ou não",
+  "fw_stop_unanswered": "Parado: ninguém respondeu.",
+  "fw_why_ask": "Escolha a quem se pergunta, por ordem, e de 1 a 1440 minutos."
  }
 }

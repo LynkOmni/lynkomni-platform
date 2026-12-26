@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Megérkeznek az értesítések erre az eszközre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nem jött semmi? Nézze meg az eszköz beállításaiban az értesítéseket, a fókusz módot és az akkumulátorkímélést."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Válassza ki a hangjait",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni ennek az eszköznek a saját hangjait használja. Válasszon hangot minden csoporthoz, és alakítsa tetszése szerint. A hangjai ezen az eszközön maradnak."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Honnan tudom, hogy egy szolgáltatásnak gondja van?",
    "acceptedAnswer": {
     "@type": "Answer",

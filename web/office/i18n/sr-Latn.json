@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Prvo otvorite fioku kase.",
   "tl_why_stopped": "Ovaj artikal je zaustavljen.",
   "tl_why_stricter": "Ova pravila mogu postati samo stroža.",
-  "tl_why_way": "Izaberite način plaćanja."
+  "tl_why_way": "Izaberite način plaćanja.",
+  "fw_ask_no": "Odgovori ne",
+  "fw_ask_yes": "Odgovori da",
+  "fw_set_ask": "{who}, posle {n} min sledeća osoba",
+  "fw_step_ask": "Pitaj: da ili ne",
+  "fw_stop_unanswered": "Zaustavljeno: niko nije odgovorio.",
+  "fw_why_ask": "Izaberite koga pitate, po redu, i od 1 do 1440 minuta."
  }
 }

@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Hardware that works with LynkOmni",
   "ws_wo_used": "Used by",
   "ws_year": "{price} a year",
-  "ws_yearly": "Yearly"
+  "ws_yearly": "Yearly",
+  "ws_ck_coming": "What is coming, so that it rings without internet",
+  "ws_ck_notice_choices": "How much may reach you, your quiet times, and what you answered with Not now",
+  "ws_ck_sound_files": "Sounds you chose or recorded for your notifications",
+  "ws_ck_sound_picks": "Which sound each group of notifications plays"
  }
 }

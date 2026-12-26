@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Kọ́kọ́ ṣí dúrọ́ọ̀ owó.",
   "tl_why_stopped": "A ti dá ọjà yìí dúró.",
   "tl_why_stricter": "A lè mú kí òfin wọ̀nyí le sí i nìkan.",
-  "tl_why_way": "Yan bí a ṣe máa sanwó."
+  "tl_why_way": "Yan bí a ṣe máa sanwó.",
+  "fw_ask_no": "Dáhùn rárá",
+  "fw_ask_yes": "Dáhùn bẹ́ẹ̀ ni",
+  "fw_set_ask": "{who}, lẹ́yìn ìṣẹ́jú {n} ẹni tó tẹ̀lé e",
+  "fw_step_ask": "Béèrè bẹ́ẹ̀ ni tàbí rárá",
+  "fw_stop_unanswered": "Ó dúró: kò sí ẹni tó dáhùn.",
+  "fw_why_ask": "Yan ẹni tí a máa béèrè lọ́wọ́ rẹ̀, ní ìtẹ̀léra, àti láti ìṣẹ́jú 1 sí 1440."
  }
 }

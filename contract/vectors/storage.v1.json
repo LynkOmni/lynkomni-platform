@@ -18,7 +18,10 @@
   "recent_searches",
   "saved_posts",
   "site_choices",
-  "sounds"
+  "sounds",
+  "notice_choices",
+  "sound_files",
+  "sound_picks"
  ],
  "description": "Which register item a kept key belongs to (core/storage.py is the reference).",
  "item_for": [

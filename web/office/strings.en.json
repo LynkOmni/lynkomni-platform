@@ -12977,5 +12977,11 @@
  "tl_s_oil": "Cooking oil 1 L",
  "tl_s_juice": "Fresh juice",
  "tl_why_hours": "Type two full hours, such as 16-18.",
- "tl_usual": "{n} times, usual is up to {most}"
+ "tl_usual": "{n} times, usual is up to {most}",
+ "fw_step_ask": "Ask yes or no",
+ "fw_set_ask": "{who}, after {n} min the next person",
+ "fw_why_ask": "Choose who is asked, in order, and from 1 to 1440 minutes.",
+ "fw_stop_unanswered": "Stopped: nobody answered.",
+ "fw_ask_yes": "Answer yes",
+ "fw_ask_no": "Answer no"
 }

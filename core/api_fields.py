@@ -213,6 +213,7 @@ def refused(place, scope, body, id_=None):
         except KeyError as e: return 404, e.args[0]
         except ValueError as e: return 422, e.args[0]
     if scope == "chat:statuses.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else (422, CHAT["says"]["custom"]) if body.get("custom") is not None else None
+    if scope == "chat:notices.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else None if body["about"].strip() else (422, CHAT["says"]["empty"])
     if scope in ("chat:messages.write", "chat:conversations.write"):
         talk = r("chat.conversations", id_ or body.get("conversation")); state = talk and _talk(place, talk, talk["at"])["state"]
         if scope == "chat:messages.write" and not talk: return 404, "there is no such record"
@@ -266,6 +267,7 @@ def answer(place, scope, r, now):
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":
         mine = [x for x in place["records"] if x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["fields"]["conversation"] and x["fields"].get("kind") != "note"]; return {"id": r["id"], "conversation": r["fields"]["conversation"], "answered": int(bool(mine) and mine[0]["id"] == r["id"]), "hidden": []}
+    if scope == "chat:notices.write": f = r["fields"]; return {"id": f["about"], "person": f["person"], "state": "told_before" if any(x["kind"] == "chat.notices" and x["id"] != r["id"] and all(x["fields"][k] == f[k] for k in ("person", "kind", "about")) for x in place["records"]) else "taken"}
     have = {**r["fields"], "id": r["id"], "state": "awaiting_approval"}
     if scope == "invoicing:credit_notes.write": have["owed_minor"] = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]
     return {k: have[k] for k in want}

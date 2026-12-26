@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Meafaigaluega e galue ma LynkOmni",
   "ws_wo_used": "Faʻaaogaina e",
   "ws_year": "{price} i le tausaga",
-  "ws_yearly": "Tausaga taʻitasi"
+  "ws_yearly": "Tausaga taʻitasi",
+  "ws_ck_coming": "Mea o loʻo lata mai, ina ia tatagi e aunoa ma le initaneti",
+  "ws_ck_notice_choices": "O le tele e mafai ona oʻo atu iā te oe, ou taimi filemu ma au tali Leai i le taimi nei",
+  "ws_ck_sound_files": "Leo na e filifilia pe puʻeina mo au faʻasilasilaga",
+  "ws_ck_sound_picks": "O le fea leo e tā e vaega taʻitasi o faʻasilasilaga"
  }
 }

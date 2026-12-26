@@ -1230,6 +1230,10 @@
   "ws_wo_title": "LynkOmniで使える機器",
   "ws_wo_used": "使うサービス",
   "ws_year": "年 {price}",
-  "ws_yearly": "年払い"
+  "ws_yearly": "年払い",
+  "ws_ck_coming": "インターネットなしでも鳴るように、これから来る予定",
+  "ws_ck_notice_choices": "どこまでお知らせしてよいか、静かな時間、「今はしない」と答えた内容",
+  "ws_ck_sound_files": "通知用に選んだ音や録音した音",
+  "ws_ck_sound_picks": "通知のグループごとに鳴る音"
  }
 }

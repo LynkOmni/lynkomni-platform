@@ -452,6 +452,67 @@
     "app.lynkomni.com"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "notice_choices",
+   "place": "local_storage",
+   "key": "lynkomni.notice.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/noticeinstall.ts",
+   "keep": "until_cleared",
+   "max_bytes": 2048,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "coming",
+   "place": "local_storage",
+   "key": "lynkomni.coming.v1",
+   "kind": "essential",
+   "owner": "ts/src/noticekept.ts",
+   "keep": "until_sent",
+   "max_bytes": 32768,
+   "cleared": "sent_or_thrown_away",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com",
+    "account.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "sound_picks",
+   "place": "local_storage",
+   "key": "lynkomni.soundpicks.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/soundplay.ts",
+   "keep": "until_cleared",
+   "max_bytes": 6144,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "sound_files",
+   "place": "indexed_db",
+   "key": "lynkomni-sounds",
+   "kind": "your_choice",
+   "owner": "ts/src/soundplay.ts",
+   "keep": "until_cleared",
+   "max_bytes": 62914560,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {

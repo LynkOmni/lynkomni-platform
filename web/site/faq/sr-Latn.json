@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Da li obaveštenja stižu na ovaj uređaj?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ništa nije stiglo? Pogledajte u podešavanjima uređaja obaveštenja, režim fokusa i štednju baterije."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Izaberite svoje zvukove",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni koristi zvukove ovog uređaja. Izaberite zvuk za svaku grupu i promenite ga kako želite. Vaši zvukovi ostaju na ovom uređaju."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Kako da znam da li usluga ima problem?",
    "acceptedAnswer": {
     "@type": "Answer",

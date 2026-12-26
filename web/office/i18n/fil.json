@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Buksan muna ang kahon ng pera.",
   "tl_why_stopped": "Itinigil ang panindang ito.",
   "tl_why_stricter": "Puwede lang higpitan ang mga patakarang ito.",
-  "tl_why_way": "Piliin kung paano babayaran."
+  "tl_why_way": "Piliin kung paano babayaran.",
+  "fw_ask_no": "Sagutin ng hindi",
+  "fw_ask_yes": "Sagutin ng oo",
+  "fw_set_ask": "{who}, pagkaraan ng {n} minuto ang susunod na tao",
+  "fw_step_ask": "Itanong kung oo o hindi",
+  "fw_stop_unanswered": "Huminto: walang sumagot.",
+  "fw_why_ask": "Piliin kung sino ang tatanungin, ayon sa pagkakasunod, at mula 1 hanggang 1440 minuto."
  }
 }

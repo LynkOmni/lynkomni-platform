@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Buka laci uang dulu.",
   "tl_why_stopped": "Barang ini dihentikan.",
   "tl_why_stricter": "Aturan ini hanya dapat diperketat.",
-  "tl_why_way": "Pilih cara membayar."
+  "tl_why_way": "Pilih cara membayar.",
+  "fw_ask_no": "Jawab tidak",
+  "fw_ask_yes": "Jawab ya",
+  "fw_set_ask": "{who}, setelah {n} menit orang berikutnya",
+  "fw_step_ask": "Tanyakan ya atau tidak",
+  "fw_stop_unanswered": "Berhenti: tidak ada yang menjawab.",
+  "fw_why_ask": "Pilih siapa yang ditanya, secara berurutan, dan 1 sampai 1440 menit."
  }
 }

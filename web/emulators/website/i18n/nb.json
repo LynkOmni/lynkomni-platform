@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Utstyr som fungerer med LynkOmni",
   "ws_wo_used": "Brukes av",
   "ws_year": "{price} i året",
-  "ws_yearly": "Årlig"
+  "ws_yearly": "Årlig",
+  "ws_ck_coming": "Det som kommer snart, så det ringer uten internett",
+  "ws_ck_notice_choices": "Hvor mye som kan nå deg, stille tider og svarene dine Ikke nå",
+  "ws_ck_sound_files": "Lyder du har valgt eller tatt opp for varslene dine",
+  "ws_ck_sound_picks": "Hvilken lyd hver gruppe varsler spiller"
  }
 }

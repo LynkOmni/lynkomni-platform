@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Komen meldingen aan op dit apparaat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Niets gekomen? Kijk in de instellingen van het apparaat bij meldingen, focusstand en batterijbesparing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kies uw geluiden",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni gebruikt de geluiden van dit apparaat. Kies voor elke groep een geluid en pas het aan zoals u wilt. Uw geluiden blijven op dit apparaat."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hoe weet ik of een dienst een probleem heeft?",
    "acceptedAnswer": {
     "@type": "Answer",

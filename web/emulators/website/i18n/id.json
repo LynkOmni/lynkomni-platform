@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Perangkat yang cocok dengan LynkOmni",
   "ws_wo_used": "Dipakai oleh",
   "ws_year": "{price} per tahun",
-  "ws_yearly": "Tahunan"
+  "ws_yearly": "Tahunan",
+  "ws_ck_coming": "Yang akan datang, supaya berbunyi tanpa internet",
+  "ws_ck_notice_choices": "Seberapa banyak yang boleh sampai, waktu tenang Anda, dan jawaban Nanti saja",
+  "ws_ck_sound_files": "Suara yang Anda pilih atau rekam untuk notifikasi Anda",
+  "ws_ck_sound_picks": "Suara yang diputar setiap grup notifikasi"
  }
 }

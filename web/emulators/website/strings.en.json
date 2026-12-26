@@ -1223,5 +1223,9 @@
  "seo_desc_www-map-coverage": "See what is ready in your country.",
  "ws_ck_menu_recent": "Whether menus show what you opened recently",
  "ws_ck_device_key": "A key that locks your waiting answers, so nobody else can read them",
- "ws_ck_data_meter": "Your mobile data this month and your limit"
+ "ws_ck_data_meter": "Your mobile data this month and your limit",
+ "ws_ck_coming": "What is coming, so that it rings without internet",
+ "ws_ck_notice_choices": "How much may reach you, your quiet times, and what you answered with Not now",
+ "ws_ck_sound_files": "Sounds you chose or recorded for your notifications",
+ "ws_ck_sound_picks": "Which sound each group of notifications plays"
 }

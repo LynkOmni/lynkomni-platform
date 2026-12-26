@@ -30016,6 +30016,96 @@
      }
     }
    }
+  },
+  "/v1/chat/notices": {
+   "post": {
+    "operationId": "chat_notices_make",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:notices.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "person": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "approval_waiting",
+           "device_health",
+           "task_assigned"
+          ]
+         },
+         "about": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "person",
+         "kind",
+         "about"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
   }
  },
  "components": {

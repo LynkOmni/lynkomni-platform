@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Open the cash drawer first.",
   "tl_why_stopped": "This item is stopped.",
   "tl_why_stricter": "These rules can only be made stricter.",
-  "tl_why_way": "Choose how it is paid."
+  "tl_why_way": "Choose how it is paid.",
+  "fw_ask_no": "Answer no",
+  "fw_ask_yes": "Answer yes",
+  "fw_set_ask": "{who}, after {n} min the next person",
+  "fw_step_ask": "Ask yes or no",
+  "fw_stop_unanswered": "Stopped: nobody answered.",
+  "fw_why_ask": "Choose who is asked, in order, and from 1 to 1440 minutes."
  }
 }

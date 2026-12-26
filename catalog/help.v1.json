@@ -36,6 +36,8 @@
   {"id": "lite", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
   {"id": "names", "kind": "names", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
   {"id": "report", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "safety"},
+  {"id": "notify_none", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "sounds_choose", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
   {"id": "status_where", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "status"},
   {"id": "reach_person", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "support"},
   {"id": "staff_pin", "kind": "account", "audience": "business_staff", "body": 1, "topic": "account", "service": "pos"},

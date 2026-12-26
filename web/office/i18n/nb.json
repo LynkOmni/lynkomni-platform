@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Åpne kasseskuffen først.",
   "tl_why_stopped": "Denne varen er stoppet.",
   "tl_why_stricter": "Disse reglene kan bare bli strengere.",
-  "tl_why_way": "Velg hvordan det betales."
+  "tl_why_way": "Velg hvordan det betales.",
+  "fw_ask_no": "Svar nei",
+  "fw_ask_yes": "Svar ja",
+  "fw_set_ask": "{who}, etter {n} min neste person",
+  "fw_step_ask": "Spør ja eller nei",
+  "fw_stop_unanswered": "Stoppet: ingen svarte.",
+  "fw_why_ask": "Velg hvem som spørres, i rekkefølge, og fra 1 til 1440 minutter."
  }
 }

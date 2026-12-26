@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Hãy mở ngăn kéo tiền trước.",
   "tl_why_stopped": "Mặt hàng này đã ngừng.",
   "tl_why_stricter": "Các quy tắc này chỉ có thể chặt hơn.",
-  "tl_why_way": "Chọn cách thanh toán."
+  "tl_why_way": "Chọn cách thanh toán.",
+  "fw_ask_no": "Trả lời không",
+  "fw_ask_yes": "Trả lời có",
+  "fw_set_ask": "{who}, sau {n} phút hỏi người kế tiếp",
+  "fw_step_ask": "Hỏi có hay không",
+  "fw_stop_unanswered": "Đã dừng: không ai trả lời.",
+  "fw_why_ask": "Chọn hỏi ai, theo thứ tự nào, và từ 1 đến 1440 phút."
  }
 }

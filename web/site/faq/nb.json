@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Kommer varsler fram til denne enheten?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kom det ikke noe? Se i enhetens innstillinger etter varsler, fokusmodus og batterisparing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Velg lydene dine",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni bruker enhetens egne lyder. Velg en lyd for hver gruppe og endre den slik du vil. Lydene dine blir på denne enheten."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hvordan vet jeg om en tjeneste har et problem?",
    "acceptedAnswer": {
     "@type": "Answer",

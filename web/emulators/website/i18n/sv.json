@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Utrustning som fungerar med LynkOmni",
   "ws_wo_used": "Används av",
   "ws_year": "{price} om året",
-  "ws_yearly": "Årsvis"
+  "ws_yearly": "Årsvis",
+  "ws_ck_coming": "Det som kommer snart, så att det ringer utan internet",
+  "ws_ck_notice_choices": "Hur mycket som får nå dig, tysta tider och dina svar Inte nu",
+  "ws_ck_sound_files": "Ljud som du valt eller spelat in för dina aviseringar",
+  "ws_ck_sound_picks": "Vilket ljud varje grupp av aviseringar spelar"
  }
 }

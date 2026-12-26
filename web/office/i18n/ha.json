@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Buɗe aljihun kuɗi tukuna.",
   "tl_why_stopped": "An tsayar da wannan kaya.",
   "tl_why_stricter": "Za a iya ƙara tsaurara waɗannan dokokin kawai.",
-  "tl_why_way": "Zaɓi yadda ake biya."
+  "tl_why_way": "Zaɓi yadda ake biya.",
+  "fw_ask_no": "Amsa da aʼa",
+  "fw_ask_yes": "Amsa da i",
+  "fw_set_ask": "{who}, bayan minti {n} mutum na gaba",
+  "fw_step_ask": "Tambayi i ko aʼa",
+  "fw_stop_unanswered": "An tsaya: babu wanda ya amsa.",
+  "fw_why_ask": "Zaɓi wanda za a tambaya, bisa tsari, daga minti 1 zuwa 1440."
  }
 }

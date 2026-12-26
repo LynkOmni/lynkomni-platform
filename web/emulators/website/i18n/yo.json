@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Àwọn ohun èlò tó ń ṣiṣẹ́ pẹ̀lú LynkOmni",
   "ws_wo_used": "Àwọn tó ń lò ó",
   "ws_year": "{price} lọ́dún",
-  "ws_yearly": "Ọdọọdún"
+  "ws_yearly": "Ọdọọdún",
+  "ws_ck_coming": "Ohun tó ń bọ̀ láìpẹ́, kí ó lè dún láìsí íńtánẹ́ẹ̀tì",
+  "ws_ck_notice_choices": "Ohun tó lè dé ọ̀dọ̀ rẹ, àkókò ìdákẹ́jẹ́ rẹ àti àwọn ìdáhùn rẹ Kì í ṣe nísinsìnyí",
+  "ws_ck_sound_files": "Àwọn ohùn tí o yàn tàbí tí o gbà sílẹ̀ fún ìfitónilétí rẹ",
+  "ws_ck_sound_picks": "Ohùn tí ẹgbẹ́ ìfitónilétí kọ̀ọ̀kan ń dún"
  }
 }

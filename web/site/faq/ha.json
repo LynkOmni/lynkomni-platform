@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Sanarwa tana isowa wannan na'ura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Babu abin da ya zo? Duba sanarwa, yanayin mayar da hankali da tanadin baturi a saitunan na'ura."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zaɓi sautinka",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni yana amfani da sautin wannan na'ura. Zaɓi sauti ga kowane rukuni ka canza shi yadda kake so. Sautinka yana zama a wannan na'ura."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Ta yaya zan san idan wani aiki yana da matsala?",
    "acceptedAnswer": {
     "@type": "Answer",

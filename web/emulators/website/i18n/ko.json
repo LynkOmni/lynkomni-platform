@@ -1230,6 +1230,10 @@
   "ws_wo_title": "LynkOmni와 함께 작동하는 기기",
   "ws_wo_used": "사용하는 곳",
   "ws_year": "연 {price}",
-  "ws_yearly": "연간"
+  "ws_yearly": "연간",
+  "ws_ck_coming": "인터넷 없이도 울리도록 곧 다가올 일정",
+  "ws_ck_notice_choices": "어디까지 알려 드릴지, 조용한 시간, 나중에라고 답한 내용",
+  "ws_ck_sound_files": "알림용으로 고르거나 녹음한 소리",
+  "ws_ck_sound_picks": "알림 그룹마다 나는 소리"
  }
 }

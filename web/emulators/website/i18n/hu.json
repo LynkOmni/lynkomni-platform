@@ -1230,6 +1230,10 @@
   "ws_wo_title": "A LynkOmni rendszerrel működő eszközök",
   "ws_wo_used": "Ki használja",
   "ws_year": "{price} évente",
-  "ws_yearly": "Éves"
+  "ws_yearly": "Éves",
+  "ws_ck_coming": "Ami hamarosan jön, hogy internet nélkül is szóljon",
+  "ws_ck_notice_choices": "Mennyi érheti el Önt, a csendes idői és a Most nem válaszai",
+  "ws_ck_sound_files": "Az értesítéseihez választott vagy felvett hangok",
+  "ws_ck_sound_picks": "Melyik hang szól az egyes értesítési csoportoknál"
  }
 }

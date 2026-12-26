@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Mga kagamitang gumagana sa LynkOmni",
   "ws_wo_used": "Ginagamit ng",
   "ws_year": "{price} bawat taon",
-  "ws_yearly": "Taunan"
+  "ws_yearly": "Taunan",
+  "ws_ck_coming": "Ang paparating, para tumunog kahit walang internet",
+  "ws_ck_notice_choices": "Gaano karami ang puwedeng makarating sa iyo, mga oras ng katahimikan at mga sagot na Hindi muna",
+  "ws_ck_sound_files": "Mga tunog na pinili o ni-record mo para sa mga notification mo",
+  "ws_ck_sound_picks": "Aling tunog ang pinatutugtog ng bawat grupo ng notification"
  }
 }

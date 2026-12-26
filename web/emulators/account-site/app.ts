@@ -15,7 +15,14 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, openMicrophone, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
+import { SoundHost, soundChoiceHtml } from "../../../ts/src/soundview.js";
+import { NoticeHost, healthCardHtml, muchCardHtml } from "../../../ts/src/noticecards.js";
+import { awayCardHtml, copyCardHtml, diaryCardHtml, mayCardHtml, pauseCardHtml } from "../../../ts/src/noticemore.js";
+import type { CopyState } from "../../../ts/src/noticemore.js";
+import { ComingList } from "../../../ts/src/noticekept.js";
+import { ringFor } from "../../../ts/src/soundplay.js";
+import { noticeSound } from "../../../ts/src/notice.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { eyeValueHtml, eyeWords } from "../../../ts/src/eye.js";
@@ -40,7 +47,7 @@ import { applyLayout } from "../../../ts/src/turn.js";
 import type { Choice } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { arrowNav, gestures } from "../../../ts/src/gestures.js";
-import { bell, messagesList, whySheet } from "../../../ts/src/notify.js";
+import { bell, messagesList, noticeTap, whySheet } from "../../../ts/src/notify.js";
 import { newSme, sentMeHtml, smeAct } from "../../../ts/src/sentme.js";
 import type { Line, Sent } from "../../../ts/src/notify.js";
 import { MESSAGES } from "../../../ts/src/parts.generated.js";
@@ -404,7 +411,6 @@ function notificationSettings(): string {
   const sw = (act: string, on: boolean, label: string, locked = false) => `<label class="switch"><input type="checkbox" data-act="toggle:${act}"${on ? " checked" : ""}${locked ? ' disabled data-why="shown"' : ""}><span>${esc(label)}</span></label>`;
   const chans: Sent["channel"][] = ["push", "email", "text", "bell"];
   const grid = AREAS.map((a) => { const locked = a === "security" || a === "safety"; return kv(`${esc(t(`ntf_area_${a}`))}${locked ? `<span class="sub">${esc(t("nset_locked"))}</span>` : ""}`, `<span class="wrapline">${chans.map((c) => sw(`grid:${a}:${c}`, locked || !S.nset.off.includes(`${a}:${c}`), t(`msg_ch_${c}`), locked)).join("")}</span>`); });
-  const biz = [["b1", t("shop_name")], ["b2", t("client_pharmacy")]].map(([id, name]) => kv(esc(name ?? ""), sw(`biz:${id}`, !!id && S.nset.muted.includes(id), t("nset_mute"))));
   const lockChoice = (["neutral", "full", "none"] as const).map((m) => `<button type="button" class="chipbtn${S.nset.lock === m ? " on" : ""}" aria-pressed="${S.nset.lock === m}" data-act="nset:lock:${m}">${esc(t(`nset_lock_${m}`))}</button>`).join("");
   const deputy = S.nset.deputy ? `${ok(t("nset_deputy_on", { name: t("role_manager"), when: dateOf(S.nset.deputy) }))}<div class="actions"><button class="secondary" data-act="nset:enddeputy">${esc(t("nset_end"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="nset:deputy">${esc(t("nset_deputy_set"))}</button></div>`;
   const reminders = S.nset.reminders.length ? rows(S.nset.reminders.map((r) => kv(esc(t("remind_sample")), esc(whenOf(r.at)), `<button class="secondary" data-act="nset:snooze:${r.id}">${esc(t("ntf_act_snooze"))}</button><button class="secondary" data-act="nset:done:${r.id}">${esc(t("ntf_act_done"))}</button>`))) : "";
@@ -414,14 +420,20 @@ function notificationSettings(): string {
   pmLoad();
   return `${pageTitle("notifications")}<div class="cards">
     <div class="card wide"><ul class="pm-list" role="list">${accessRowHtml(t, "notifications", PM_STATES["notifications"] ?? "ask")}</ul></div>
+    <div class="card">${awayCardHtml(shownLines(), S.lastOpened, t, { time: (ms) => clock(ms), num: (n) => new Intl.NumberFormat(S.lang).format(n) })}</div>
+    <div class="card">${healthCardHtml(NOTE_HOST, t, { lang: S.lang })}</div>
+    <div class="card">${muchCardHtml(NOTE_HOST, t, S.lines, S.lang)}</div>
     <div class="card wide"><h2>${esc(t("nset_grid"))}</h2>${rows(grid)}<p class="muted">${esc(t("security_always"))}</p></div>
-    <div class="card"><h2>${esc(t("your_businesses"))}</h2>${rows(biz)}</div>
+    <div class="card">${mayCardHtml([["b1", t("shop_name")], ["b2", t("client_pharmacy")]].map(([id, name]) => ({ id: id ?? "", name: name ?? "", offers: !S.nset.muted.includes(id ?? "") })), t, "toggle:biz")}</div>
     <div class="card"><h2>${esc(t("quiet_hours"))}</h2>${rows([sw("pause", S.nset.paused, t("nset_pause")), sw("dnd", S.nset.dnd, t("nset_dnd")), sw("summary", S.nset.summary, t("nset_summary"))])}${S.nset.paused ? `<p class="muted">${esc(t("nset_paused"))}</p>` : ""}<p class="muted">${esc(t("quiet_hours_line", { start: clock(Date.UTC(2026, 0, 1, 22)), end: clock(Date.UTC(2026, 0, 1, 7)) }))}</p></div>
     ${sounds}
+    <div class="card wide">${soundChoiceHtml(SOUND_HOST, t, icon, S.lang)}</div>
     <div class="card"><h2>${esc(t("nset_lock"))}</h2><div class="nfilters" role="group" aria-label="${esc(t("nset_lock"))}">${lockChoice}</div></div>
+    <div class="card">${diaryCardHtml(S.lines.slice().reverse().map((l) => ({ title: t(l.title), group: noticeSound(l.kind), at: l.at })), t, { time: (ms) => clock(ms), group: (g) => t(SOUND_GROUP[g] ?? "sy_g_other") })}</div>
+    <div class="card">${copyCardHtml("Ama", MORE.copy, t)}</div>
+    <div class="card">${pauseCardHtml([{ id: "r1", title: t("remind_sample"), stopped: MORE.stopped.includes("r1") }], t)}</div>
     <div class="card"><h2>${esc(t("nset_deputy"))}</h2><p class="muted">${esc(t("nset_deputy_body"))}</p>${deputy}</div>
-    <div class="card"><h2>${esc(t("nset_test"))}</h2><div class="actions"><button class="secondary" data-act="nset:test">${esc(t("nset_test"))}</button><button class="secondary" data-act="nset:health">${esc(t("nset_health"))}</button></div>${S.nset.tested ? ok(t("nset_test_sent")) : ""}${S.nset.health ? ok(t("nset_health_ok")) : ""}</div>
-    <div class="card"><h2>${esc(t("nset_remind"))}</h2>${reminders}<div class="actions"><button class="secondary" data-act="nset:remind">${icon("ui-plus")}<span>${esc(t("nset_remind_add"))}</span></button></div></div>
+    <div class="card"><h2>${esc(t("nset_remind"))}</h2>${reminders}<div class="actions"><button class="secondary" data-act="nset:remind">${icon("ui-plus")}<span>${esc(t("nset_remind_add"))}</span></button></div>${S.nset.reminders.length ? `<p class="muted">${esc(t("nx_o_kept"))}</p>` : ""}</div>
   </div>`;
 }
 const ASSIST_DEMO: Record<string, string> = { change_language: "ah_demo_lang", lock_everything: "lock_title" };
@@ -1061,6 +1073,15 @@ function pmLoad(): void {
 }
 const PM_GATE = new AccessGate({ root: () => document.getElementById("device"),   // the whole device, so the card stays in view however far the page is scrolled
   t: () => t, device: "own", screen: () => null, icon: (id) => DATA.icons[id] ?? "" });
+/** Choose your sounds (NOTICE): the person's own sound for each group, chosen and edited on this device. */
+const SOUND_HOST = new SoundHost({ redraw: () => { if (S.screen === "notifications") draw(); }, mic: async () => ((await PM_GATE.need("microphone")) === "use" ? openMicrophone() : null) });
+/** What is coming is kept on this device and rings here without internet (ts/src/noticekept.ts). */
+const COMING = new ComingList({ due: (d) => { for (const c of [...d.ring, ...d.bell]) tell(c.kind, "remind_sample"); if (d.ring.length) ringFor("reminders", () => undefined, { kind: "personal_reminder" }); if (S.screen === "notifications") draw(); } });
+const MORE = { copy: "" as CopyState, stopped: [] as string[] };
+const SOUND_GROUP: Record<string, string> = { danger: "sy_g_danger", security: "sy_g_security", messages: "sy_g_messages", orders: "sy_g_orders", money: "sy_g_money", work: "sy_g_work", reminders: "sy_g_reminders", other: "sy_g_other" };
+/** NOTICE: whether notifications reach this device, how much may reach the person and when it is quiet (kept on this device). */
+const NOTE_HOST = new NoticeHost({ redraw: () => { if (S.screen === "notifications") draw(); }, mayAsk: async () => (await PM_GATE.need("notifications")) === "use",
+  reg: async () => (typeof navigator !== "undefined" && "serviceWorker" in navigator ? ((await navigator.serviceWorker.getRegistration()) ?? null) as never : null) });
 async function pmAsk(kind: Access): Promise<void> {
   const d = await PM_GATE.need(kind);
   PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
@@ -1081,6 +1102,10 @@ const stepAction = (then: string): string => then.startsWith("lock:start") ? "si
   : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : then.startsWith("kd:") ? "card_rules_loosen" : "close_account";
 const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok", "sheet"); S.overlay = "stepup"; draw(); };
 function act(a: string): void {
+  if (SOUND_HOST.act(plain(a))) return;                          // Choose your sounds
+  if (a === "nm:copy:ask" || a === "nm:copy:end") { MORE.copy = a.endsWith("ask") ? "asked" : ""; record("NotificationChoiceChanged", "server", { copy: MORE.copy || "ended" }); draw(); return; }
+  if (a.startsWith("nm:pause:")) { const id = plain(a.slice(9)); MORE.stopped = MORE.stopped.includes(id) ? MORE.stopped.filter((x) => x !== id) : [...MORE.stopped, id]; record("NotificationChoiceChanged", "server", { records_stopped: MORE.stopped.length }); draw(); return; }
+  if (NOTE_HOST.act(plain(a), t)) return;                         // whether notifications arrive, how much and when
   if (namesAct(plain(a), "nmc", "person")) { draw(); return; }   // the person's own choice of how names show, on every device
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
   const nf = namesFocusOf(plain(a));                              // Names A to Z and "Which one do I need?" from search and help
@@ -1320,6 +1345,7 @@ function act(a: string): void {
     }
     case "leave": draw(); return;                                                                    // the last owner cannot leave (note on the page)
     case "ntf": {
+      if (noticeTap(`ntf:${v}`)) { draw(); return; }
       const [what = "", nid = "", extra = ""] = v.split(":");
       const l = S.lines.find((x) => x.nid === nid);
       if (what === "filter") { S.bellFilter = nid; draw(); return; }
@@ -1362,9 +1388,9 @@ function act(a: string): void {
       if (what === "enddeputy") { S.nset.deputy = null; record("DeputyEnded", "server", {}); }
       if (what === "test") { S.nset.tested = true; record("NotificationTestSent", "server", { channels: ["push", "email", "text", "bell"] }); }
       if (what === "health") S.nset.health = true;
-      if (what === "remind") { const id = `r${S.nset.reminders.length + 1}`; S.nset.reminders.push({ id, at: now + DAY }); record("ReminderSet", "device", { reminder: id, due_at: now + DAY }); tell("personal_reminder", "remind_sample"); }
-      if (what === "snooze") { const r = S.nset.reminders.find((y) => y.id === x); if (r) { r.at += 3600; record("ReminderSet", "device", { reminder: x, due_at: r.at, snoozed: true }); } }
-      if (what === "done") { S.nset.reminders = S.nset.reminders.filter((y) => y.id !== x); record("ReminderCleared", "device", { reminder: x }); }
+      if (what === "remind") { const id = `r${S.nset.reminders.length + 1}`; S.nset.reminders.push({ id, at: now + DAY }); COMING.add({ id, kind: "personal_reminder", record: id, at: now + DAY }); record("ReminderSet", "device", { reminder: id, due_at: now + DAY }); tell("personal_reminder", "remind_sample"); }
+      if (what === "snooze") { const r = S.nset.reminders.find((y) => y.id === x); if (r) { r.at += 3600; COMING.add({ id: r.id, kind: "personal_reminder", record: r.id, at: r.at }); record("ReminderSet", "device", { reminder: x, due_at: r.at, snoozed: true }); } }
+      if (what === "done") { S.nset.reminders = S.nset.reminders.filter((y) => y.id !== x); COMING.remove(x); record("ReminderCleared", "device", { reminder: x }); }
       draw(); return;
     }
     case "assistc": {
@@ -1428,6 +1454,7 @@ function init(): void {
     act(el.dataset["act"]!);
   });
   $("#display").addEventListener("input", (e) => {
+    if (SOUND_HOST.input(e.target as HTMLInputElement, false)) return;
     const el = e.target as HTMLInputElement;
     if (el.dataset["filter"] === "regions") { const list = $("#regionList"); if (list) filterRegions(list, el.value); return; }
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
@@ -1459,7 +1486,7 @@ function init(): void {
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds|sp):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (SOUND_HOST.input(el, true) || NOTE_HOST.input(el)) return; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds|sp):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); if (S.ppThread) { PPL.input("chat", (e.target as HTMLInputElement).value); PPL.act("pp:send"); draw(); return; } S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

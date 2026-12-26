@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Echipamente care funcționează cu LynkOmni",
   "ws_wo_used": "Folosit de",
   "ws_year": "{price} pe an",
-  "ws_yearly": "Anual"
+  "ws_yearly": "Anual",
+  "ws_ck_coming": "Ce urmează în curând, ca să sune fără internet",
+  "ws_ck_notice_choices": "Cât poate ajunge la dvs., orele de liniște și răspunsurile Nu acum",
+  "ws_ck_sound_files": "Sunetele alese sau înregistrate pentru notificările dumneavoastră",
+  "ws_ck_sound_picks": "Ce sunet redă fiecare grup de notificări"
  }
 }

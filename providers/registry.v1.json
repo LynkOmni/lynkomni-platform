@@ -5019,6 +5019,20 @@
    "why_not_now": "Needs the cloud hosting of build section 14. Until then services/own_look.py looks nothing up, so no own address is ever on and customers use shop.lynkomni.com.",
    "placeholders": [],
    "done_when": "services/own_look.py records is set to the cloud's own look-up, and an address that is on answers with its own certificate."
+  },
+  {
+   "id": "web_push_sending",
+   "name": "Sending notifications to real phones and computers",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "LynkOmni's own sender is built and tested with the browser makers' free push services in a sandbox (services/web_push.py). It leaves for real devices only from LynkOmni's own online account, with its own signing key kept in the secret store.",
+   "placeholders": [
+    {
+     "file": "services/web_push.py",
+     "token": "SandboxTransport"
+    }
+   ],
+   "done_when": "The online account runs, the signing key is in the secret store, a real transport stands beside the sandbox behind the same interface, and a test notification has arrived on a phone, a tablet and a computer in each browser of the tested table. No paid notification company is used."
   }
  ],
  "user_actions": [

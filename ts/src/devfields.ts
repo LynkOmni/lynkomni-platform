@@ -158,6 +158,7 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
   }
   if (scope === "ops:records.write") { const r = stAppWrites(rfxOwnApps(p), body, id); return r.ok ? null : no(r.status, r.why); }
   if (scope === "chat:statuses.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : (body["custom"] ?? null) !== null ? no(422, RFX.chat.says["custom"]!) : null;
+  if (scope === "chat:notices.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : String(body["about"] ?? "").trim() ? null : no(422, RFX.chat.says["empty"]!);
   if (scope === "chat:messages.write" || scope === "chat:conversations.write") {
     const talk = find("chat.conversations", id ?? body["conversation"]), state = talk && rfxTalk(p, talk, talk.at)["state"], told = scope === "chat:messages.write", w = (k: string): string => String(body[k] ?? "").trim(); if (told && !talk) return no(404, "there is no such record");
     const why = !id ? (!w("text") ? "empty" : !told ? null : /\{\w+\}/.test(w("text")) ? "placeholder" : state === "closed" ? "closed" : null) : state === "closed" ? "closed" : body["state"] === "closed" && state !== "solved" ? "solve_first" : body["group"] ? (w("note") ? "group" : "note") : null;
@@ -179,6 +180,7 @@ export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number):
   if (scope === "assistant:drafts.write") { const o = devLike(p, p.records.find((y) => y.id === r.fields["invoice"])!, r.at)!["owed_minor"] as number, n = (r.fields["instalments"] as number | null | undefined) ?? 3; return { invoice: r.fields["invoice"], owed_minor: o, instalments: Array.from({ length: n }, (_, i) => ({ number: i + 1, amount_minor: Math.floor(o / n) + (i < o % n ? 1 : 0) })), state: "suggestion" }; }
   if (scope === "survey:surveys.write") return { survey: "practice", code: `PRACTICE-${r.id}` };
   if (scope === "check:codes.write") return { ...x, code: r.history.length === 1 ? `PRACTICE-${r.id}` : null }; if (scope === "checkout:paylinks.write") return r.history.length === 1 ? { ...x, url: `https://pay.lynkomni.com/link#practice-${r.id}` } : x;
+  if (scope === "chat:notices.write") return { id: r.fields["about"], person: r.fields["person"], state: p.records.some((x) => x.kind === "chat.notices" && x.id !== r.id && (["person", "kind", "about"] as const).every((k) => x.fields[k] === r.fields[k])) ? "told_before" : "taken" };
   if (scope === "chat:messages.write") return { id: r.id, conversation: r.fields["conversation"], answered: rfxTold(p, r.fields["conversation"])[0]?.id === r.id ? 1 : 0, hidden: [] };
   const have: DevFields = { ...r.fields, id: r.id, state: "awaiting_approval" }; if (scope === "invoicing:credit_notes.write") have["owed_minor"] = devLike(p, p.records.find((y) => y.id === r.fields["invoice"])!, r.at)!["owed_minor"];
   return Object.fromEntries(Object.keys(want).map((k) => [k, have[k]]));

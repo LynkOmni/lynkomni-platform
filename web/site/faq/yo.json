@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ṣé ìfitónilétí ń dé orí ẹ̀rọ yìí?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ṣé kò sí ohun tó dé? Wo ìfitónilétí, ipò ìfọkànsí àti ìfipamọ́ bátìrì nínú ètò ẹ̀rọ náà."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yan àwọn ohùn rẹ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ń lo àwọn ohùn ẹ̀rọ yìí fúnra rẹ̀. Yan ohùn fún ẹgbẹ́ kọ̀ọ̀kan kí o sì yí i padà bí o ṣe fẹ́. Àwọn ohùn rẹ máa ń wà lórí ẹ̀rọ yìí."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Báwo ni mo ṣe máa mọ̀ bí iṣẹ́ kan bá ní ìṣòro?",
    "acceptedAnswer": {
     "@type": "Answer",

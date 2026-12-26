@@ -1230,6 +1230,10 @@
   "ws_wo_title": "Oprema koja radi s LynkOmni",
   "ws_wo_used": "Koristi ga",
   "ws_year": "{price} godišnje",
-  "ws_yearly": "Godišnje"
+  "ws_yearly": "Godišnje",
+  "ws_ck_coming": "Što uskoro dolazi, da zvoni bez interneta",
+  "ws_ck_notice_choices": "Koliko smije doći do vas, tiho vrijeme i vaši odgovori Ne sada",
+  "ws_ck_sound_files": "Zvukovi koje ste odabrali ili snimili za svoje obavijesti",
+  "ws_ck_sound_picks": "Koji zvuk svira svaka skupina obavijesti"
  }
 }

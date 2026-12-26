@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Öffnen Sie zuerst die Kassenlade.",
   "tl_why_stopped": "Dieser Artikel ist gesperrt.",
   "tl_why_stricter": "Diese Regeln können nur strenger werden.",
-  "tl_why_way": "Wählen Sie, wie bezahlt wird."
+  "tl_why_way": "Wählen Sie, wie bezahlt wird.",
+  "fw_ask_no": "Mit Nein antworten",
+  "fw_ask_yes": "Mit Ja antworten",
+  "fw_set_ask": "{who}, nach {n} Min. die nächste Person",
+  "fw_step_ask": "Ja oder Nein fragen",
+  "fw_stop_unanswered": "Angehalten: Niemand hat geantwortet.",
+  "fw_why_ask": "Wählen Sie, wer in welcher Reihenfolge gefragt wird, und 1 bis 1440 Minuten."
  }
 }

@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Tatala muamua le atutupe.",
   "tl_why_stopped": "Ua taofia lenei oloa.",
   "tl_why_stricter": "E na o le faʻamalosia o nei tulafono e mafai.",
-  "tl_why_way": "Filifili pe faʻapefea ona totogi."
+  "tl_why_way": "Filifili pe faʻapefea ona totogi.",
+  "fw_ask_no": "Tali leai",
+  "fw_ask_yes": "Tali ioe",
+  "fw_set_ask": "{who}, a mavae le {n} minute o le isi tagata",
+  "fw_step_ask": "Fesili ioe poʻo leai",
+  "fw_stop_unanswered": "Ua taofi: e leai se tasi na tali.",
+  "fw_why_ask": "Filifili po o ai e fesili i ai, i le faʻasologa, ma mai le 1 i le 1440 minute."
  }
 }

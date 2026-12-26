@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Ouvrez d’abord le tiroir-caisse.",
   "tl_why_stopped": "Cet article est arrêté.",
   "tl_why_stricter": "Ces règles ne peuvent que devenir plus strictes.",
-  "tl_why_way": "Choisissez comment c’est payé."
+  "tl_why_way": "Choisissez comment c’est payé.",
+  "fw_ask_no": "Répondre non",
+  "fw_ask_yes": "Répondre oui",
+  "fw_set_ask": "{who}, puis la personne suivante après {n} min",
+  "fw_step_ask": "Demander oui ou non",
+  "fw_stop_unanswered": "Arrêté : personne n'a répondu.",
+  "fw_why_ask": "Choisissez qui est interrogé, dans l'ordre, et de 1 à 1440 minutes."
  }
 }

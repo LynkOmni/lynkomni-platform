@@ -12907,6 +12907,12 @@
   "tl_why_shift": "Először nyissa ki a pénztárfiókot.",
   "tl_why_stopped": "Ez a termék le van állítva.",
   "tl_why_stricter": "Ezek a szabályok csak szigorúbbak lehetnek.",
-  "tl_why_way": "Válassza ki a fizetés módját."
+  "tl_why_way": "Válassza ki a fizetés módját.",
+  "fw_ask_no": "Válasz: nem",
+  "fw_ask_yes": "Válasz: igen",
+  "fw_set_ask": "{who}, {n} perc után a következő személy",
+  "fw_step_ask": "Igen vagy nem kérdés",
+  "fw_stop_unanswered": "Leállítva: senki sem válaszolt.",
+  "fw_why_ask": "Válassza ki, kit és milyen sorrendben kérdez, és 1 és 1440 közötti percet."
  }
 }

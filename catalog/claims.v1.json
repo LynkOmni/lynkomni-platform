@@ -8,7 +8,8 @@
   "web/nameinfo",
   "web/footer",
   "web/names",
-  "web/blog"
+  "web/blog",
+  "web/notice"
  ],
  "desk_only": {
   "web/blog": [
@@ -16,7 +17,30 @@
    "lb_err_",
    "lb_lt_"
   ],
-  "note": "Words with these beginnings are seen only by staff on the LynkBlog desk, never on a public page."
+  "note": "Words with these beginnings are never on a public page: staff on the LynkBlog desk, or a person's own cards inside LynkOmni (web/notice).",
+  "web/notice": [
+   "nx_as",
+   "nx_b_",
+   "nx_c_",
+   "nx_f_",
+   "nx_g_",
+   "nx_h_",
+   "nx_i_",
+   "nx_lo",
+   "nx_m_",
+   "nx_ne",
+   "nx_no",
+   "nx_o_",
+   "nx_op",
+   "nx_p_",
+   "nx_q_",
+   "nx_sh",
+   "nx_st",
+   "nx_t_",
+   "nx_un",
+   "nx_v_",
+   "nx_x_"
+  ]
  },
  "never_say": [
   {
@@ -601,6 +625,82 @@
      "marker": "A missing local rule is said to be not confirmed, never invented"
     }
    ]
+  },
+  "notice_one": {
+   "what": "One pop-up at a time in a fixed order, and only danger and security during protected steps",
+   "where": [
+    {
+     "file": "tests/test_johnny_ntf.py",
+     "marker": "def test_ntf01_fifty_pop_ups_wait_during_a_payment"
+    }
+   ]
+  },
+  "notice_no": {
+   "what": "A question waits 14 days after Not now and never comes back by itself after a second no; No is as large as Yes",
+   "where": [
+    {
+     "file": "tests/test_johnny_ntf.py",
+     "marker": "def test_ntf02_one_question_a_visit_and_never_after_two_noes"
+    },
+    {
+     "file": "catalog/notice.v1.json",
+     "marker": "\"not_now_days\""
+    }
+   ]
+  },
+  "notice_day": {
+   "what": "At most the daily limit of ordinary notifications reaches a person outside",
+   "where": [
+    {
+     "file": "tests/test_johnny_ntf.py",
+     "marker": "def test_ntf16_thirty_shop_messages_in_a_day"
+    }
+   ]
+  },
+  "notice_not_adverts": {
+   "what": "No advertising and no open tracking in any message",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "nothing outside the register is sent, no advertising, no open tracking"
+    }
+   ]
+  },
+  "notice_locked": {
+   "what": "A locked screen shows no words of sensitive kinds, whatever was chosen",
+   "where": [
+    {
+     "file": "tests/test_johnny_ntf.py",
+     "marker": "def test_ntf08_a_stolen_phone_reads_nothing"
+    }
+   ]
+  },
+  "notice_no_secret": {
+   "what": "A message never carries or asks for a PIN, password or code",
+   "where": [
+    {
+     "file": "services/messages.py",
+     "marker": "The never-in-a-message rules"
+    }
+   ]
+  },
+  "notice_sound": {
+   "what": "Danger and security always sound, with the device's own sound first",
+   "where": [
+    {
+     "file": "ts/test/johnny_ntf.test.ts",
+     "marker": "NTF-48 the fire alarm that somebody tried to silence five ways"
+    }
+   ]
+  },
+  "notice_words_locked": {
+   "what": "Notifications leave encrypted for the one device (RFC 8291)",
+   "where": [
+    {
+     "file": "tests/test_johnny_ntf.py",
+     "marker": "def test_ntf35_no_browser_maker_can_read_a_word"
+    }
+   ]
   }
  },
  "claims": {
@@ -977,6 +1077,38 @@
    ],
    "lb_sv_e_gone": [
     "saved_posts"
+   ]
+  },
+  "web/notice": {
+   "nx_r_1": [
+    "notice_one"
+   ],
+   "nx_r_2": [
+    "notice_one"
+   ],
+   "nx_r_3": [
+    "notice_no"
+   ],
+   "nx_r_4": [
+    "notice_day"
+   ],
+   "nx_r_5": [
+    "notice_no"
+   ],
+   "nx_r_6": [
+    "notice_not_adverts"
+   ],
+   "nx_r_7": [
+    "notice_locked"
+   ],
+   "nx_r_8": [
+    "notice_no_secret"
+   ],
+   "nx_r_9": [
+    "notice_sound"
+   ],
+   "nx_r_10": [
+    "notice_words_locked"
    ]
   }
  }
