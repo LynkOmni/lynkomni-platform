@@ -22,14 +22,14 @@ export class BookHouse {
   /** The labelled sample tickets an emulator offers in place of a real one: each goes through the real check. */
   samples: { code: string; word: string; guests: number }[] = [];
   private codes = new Map<string, string>(); private at: number | null = null;
-  constructor(private clock: () => number, zone: string, public currency: string, doors: { code: () => string; digest: (x: string) => string }, people: readonly { id: string; role: string }[], private emit: (e: BhEvent) => void, sample = true, /** On a real device: the desk's engine on the live bookings (ts/src/deskcloud.ts), and which of the business's places this device stands in. */ private real?: { B: LiveBooking; place: string }) {
+  constructor(private clock: () => number, private started: string, public currency: string, doors: { code: () => string; digest: (x: string) => string }, people: readonly { id: string; role: string }[], private emit: (e: BhEvent) => void, sample = true, /** On a real device: the desk's engine on the live bookings (ts/src/deskcloud.ts), and which of the business's places this device stands in. */ private real?: { B: LiveBooking; place: string }) {
     this.B = real?.B ?? new LiveBooking(people, () => this.now(), doors); if (real) return;
-    this.home = this.B.addPlace("House", zone, "o1").id!; this.other = this.B.addPlace("Second house", zone, "o1").id!;
+    this.home = this.B.addPlace("House", started, "o1").id!; this.other = this.B.addPlace("Second house", started, "o1").id!;
     if (sample) this.fill();
   }
   get place(): string { return this.real?.place ?? this.home; }
   now(): number { return this.at ?? this.clock(); }
-  private zone(): string { return this.B.place(this.place)?.zone ?? "UTC"; }
+  private zone(): string { return this.B.place(this.place)?.zone ?? this.started; }
   today(): string { return bkDate(this.now(), this.zone()); }
   private kept(id: string, code: string | undefined, sample = true): void { const b = this.B.get(id)!; if (code) { this.codes.set(id, code); if (sample) this.samples.push({ code, word: this.B.service(b.service)!.name, guests: b.guests }); } }
   /** One day at 14:00: a full morning behind, a show about to start, and guests for rooms and appointments. */
