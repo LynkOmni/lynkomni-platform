@@ -3,7 +3,7 @@
 import { AD_CHOICES } from "./adchoices.generated.js";
 
 export type AdWay = "exact" | "hint" | "no";
-export type AdWhyNot = "" | "unknown" | "platform" | "goal" | "country" | "most" | "km" | "bands" | "kinds" | "list" | "subject" | "fair" | "closed" | "ask";
+export type AdWhyNot = "" | "unknown" | "platform" | "goal" | "country" | "most" | "km" | "bands" | "kinds" | "list" | "subject" | "fair" | "closed" | "ask" | "gone";
 export interface AdChoiceEntry { how: AdWay; source?: string; day?: string; km?: readonly [number, number]; most?: number; only?: readonly string[]; some?: boolean; goals_no?: readonly string[]; asks?: boolean; other?: boolean; unsure?: boolean; good?: number; opens?: number; closes?: number; in_only?: boolean; bands?: readonly (readonly [number, number | null])[]; top?: number; kinds?: readonly (readonly string[])[]; base?: boolean }
 export interface AdChoice { id: string; kind: string; field: string; person?: boolean; /** only an offer to look further */ asks?: boolean }
 /** Who sees an ad, by the fields of the register; every value is a list, a distance, or yes. */
@@ -121,7 +121,7 @@ export function adLooks(texts: readonly string[]): string {
 }
 /** One audience in this platform's own choices (improvement 213): what it gets, what is less than was chosen, and what it cannot keep to at all. */
 export function adTurn(platform: string, who: AdWho, goal = ""): [(Record<string, unknown> & { countries: string[] }) | null, AdLess[], [string, AdWhyNot][]] {
-  const less: AdLess[] = [], no: [string, AdWhyNot][] = adFair(platform, who), own = achWhere(platform, who, goal, less), lands = own.countries; if (!lands.length) return [null, [], less.length ? less.map(([c, w]) => [c, w as AdWhyNot]) : [["country", "platform"]]];
+  const less: AdLess[] = [], no: [string, AdWhyNot][] = adFair(platform, who), own = achWhere(platform, who, goal, less), lands = own.countries; if (!lands.length) return [null, [], less.length ? less.map(([c, w]) => [c, w as AdWhyNot]) : [["country", "platform"]]]; for (const c of adChoicesUsed(who)) if (((who["gone"] as string[] | undefined) ?? []).includes(c) && !no.some((x) => x[0] === c)) no.push([c, "gone"]);
   for (const c of adChoicesUsed(who)) {
     const x = ACH.choices.find((y) => y.id === c)!; if (x.kind === "where") continue; let v = who[x.field]; const [w, why] = adWay(platform, c, goal, lands), e = adChoiceEntry(platform, c); if (x.asks && (w === "no" || achAll(who))) continue; if (w === "no") { no.push([c, why]); continue; }
     if (c === "age") { const a = v as AdAge, y = adAges(platform, a); if (!y) { no.push([c, "bands"]); continue; } if (y[0] !== a[0] || y[1] !== a[1]) less.push([c, "bands", y]); v = y; }

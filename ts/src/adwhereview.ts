@@ -40,6 +40,10 @@ export class AdWherePage {
   readonly sizer: AdSizer;
   constructor(private h: AdWhereHost) { this.sizer = new AdSizer((k, done) => { const [who, ps] = JSON.parse(k) as [Record<string, unknown>, string[]]; h.size(who, ps, done); }, () => { const d = typeof document === "undefined" ? null : document.getElementById("adoSize"); if (d && this.look) d.innerHTML = this.sizes(this.look); }); }
   fresh(): void { this.text = this.name = ""; this.out = this.all = this.naming = this.share = false; this.asks = null; this.bad = []; this.share_ = null; this.sizer.was = null; this.with_ = ""; this.over = {}; }
+  /** A place by its name, without touching what is still being typed. */
+  addOne(name: string): void { const was = this.text; this.text = name; this.add(); this.text = [this.text, was].filter(Boolean).join("\n"); }
+  /** The line for the place box when this name is known, or null. */
+  line(name: string): string | null { const L = this.look, land = this.h.countries().find((c) => L && adFold(L.country(c)) === adFold(name)); if (land) return land; const n = adFold(name) ? adFindPlace(this.index(), name).find((x) => x[1] === "same")?.[0] : undefined; return n === undefined ? null : name.trim(); }
   private lands(): string[] { return [...new Set(this.h.get().spots.filter((p) => !p.out).map((p) => p.cc))]; }
   private index(): AdPlaceName[] { const c = this.h.countries(); return [...this.h.names(), ...adTowns()].filter((p) => c.includes(p.cc)); }
   private put(p: AdPlace): void { this.h.set({ spots: adPutPlace(this.h.get().spots, p) }); }
