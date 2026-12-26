@@ -381,6 +381,20 @@
     "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
     "add a position, a place name, a plate or a registration"
    ]
+  },
+  {
+   "from_schema_version": 28,
+   "to_schema_version": 29,
+   "agreed": "2026-12-26 (master blueprint sections 85, 89 and 124: a business's own help desk, LynkCCTV's alarms, buying from a provider)",
+   "rule": "Version 29 only adds the event OwnTicketMoved, three kinds of camera alarm (own, not_opened, not_closed), one emulator id (gate.control_room) and two tracking kinds (essential_purchase, camera_request). A version 28 event reads as version 29 with schema_version raised and nothing else changed.",
+   "never": [
+    "rescale an amount",
+    "rewrite a stored event",
+    "change an identifier",
+    "change an event type",
+    "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
+    "add a position, a place name, a plate or a registration"
+   ]
   }
  ]
 }
