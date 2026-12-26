@@ -734,12 +734,6 @@
     "several": false,
     "why": "The status page is free"
    }
-  },
-  "support": {
-   "use": {
-    "several": false,
-    "why": "Support comes with every plan"
-   }
   }
  }
 }
