@@ -1301,6 +1301,15 @@
    "already_right",
    "harmful"
   ],
+  "feeds": {
+   "countries_official": {"source": "official", "kinds": ["country", "region"], "what": "The United Nations' and ISO 3166 lists of countries and their parts"},
+   "open_map": {"source": "open_map", "kinds": ["town", "area", "street", "road", "station", "water", "place"], "what": "The open map's daily changes, with its old names"},
+   "towns_open": {"source": "open_map", "kinds": ["town", "area", "water"], "what": "GeoNames' daily changes, with their days"},
+   "councils": {"source": "official", "kinds": ["town", "area", "street", "road", "station"], "what": "Notices of councils and road offices"}
+  },
+  "feeds_note": "Read once a day (services/map_cloud.py read_names). A feed only says a name and then follows the rules above like anyone else. A name a feed takes back before it shows is dropped, so a joke in the open map never shows. A feed that does not answer changes nothing and is read again from the same point. Real feeds are joined with the online account.",
+  "feed_quiet_days": 3,
+  "feed_most": 5000,
   "check_every_s": 86400,
   "stale_days": {
    "country": 7,

@@ -23,6 +23,7 @@ def _now(now): return int(time.time() if now is None else now)
 class MapCloud:
     def __init__(s, platform):
         s.p, s.vault, s.db = platform, platform.vault, platform.c.store.db
+        s.feeds = {}          # feed id -> a reader with changes(after) -> (rows, after); joined with the online account
         s.last = {}           # share_id -> (position, moment): never written down
         s.db.executescript("""
         create table if not exists map_place(place_id text primary key, owner text, kind text, ref text, public integer, version integer, made integer, seen_at integer);
@@ -38,6 +39,7 @@ class MapCloud:
         create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
         create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
         create table if not exists map_known(place text primary key, kind text, seen_at integer);
+        create table if not exists map_feed(feed text primary key, after text, read_at integer, failed_at integer);
         create table if not exists map_after(place text primary key, how text, next text, at integer);
         create table if not exists map_use(owner text, service text, record text, paper text, place text, primary key(owner, service, record));
         create table if not exists map_shape(area_id text primary key, owner text, kind text, ref text, minor integer, currency text, state text, version integer, made integer);
@@ -316,6 +318,33 @@ class MapCloud:
         s.db.execute("update map_name set checks=? where change_id=?", (json.dumps(sorted(set(json.loads(r[1])) | {checker})), change_id)); s.db.commit(); s._walk(_now(now))
         return s.db.execute("select state from map_name where change_id=?", (change_id,)).fetchone()[0]
 
+    def read_names(s, now=None):
+        """The daily look at the name sources (catalog/map.v1.json names.feeds). Each reader answers changes(after) -> (rows, after) with rows
+        {place, lang, name, from_day}: a new name follows the ordinary rules, and the name we already show means it was looked at today."""
+        t, N, out = _now(now), R.MAP["names"], {"said": 0, "same": 0, "dropped": 0, "left_out": 0, "failed": []}
+        for fid in sorted(s.feeds):
+            F, who = N["feeds"][fid], "feed:" + fid; r = s.db.execute("select after from map_feed where feed=?", (fid,)).fetchone(); after = r[0] if r else None
+            try:
+                rows, nxt = s.feeds[fid].changes(after); rows = list(rows)
+                if len(rows) > N["feed_most"]: raise ValueError("too many at once")          # a broken file must not rename the world
+            except Exception:
+                s.db.execute("insert into map_feed values(?,?,null,?) on conflict(feed) do update set failed_at=excluded.failed_at", (fid, after, t)); out["failed"].append(fid); continue
+            for x in rows:
+                k = s.db.execute("select kind from map_known where place=?", (x.get("place"),)).fetchone(); text = " ".join(str(x.get("name") or "").split()); lang = x.get("lang") or "en"
+                if not k or k[0] not in F["kinds"]: out["left_out"] += 1; continue
+                gone = s.db.execute("update map_name set state='refused' where place=? and lang=? and by_digest=? and text<>? and coalesce(from_day,'')=? and state not in ('live','refused','undone')", (x["place"], lang, lookup_digest(who), text, x.get("from_day") or "")).rowcount
+                out["dropped"] += gone
+                if text == s.name(x["place"], lang): s.db.execute("update map_known set seen_at=max(seen_at,?) where place=?", (t, x["place"])); out["same"] += 1; continue
+                try: s.say_name(x["place"], lang, text, F["source"], who, x.get("from_day"), t); out["said"] += 1
+                except (ValueError, LookupError, PermissionError): out["left_out"] += 1
+            s.db.execute("insert or replace into map_feed values(?,?,?,null)", (fid, None if nxt is None else str(nxt), t))
+        s.db.commit(); return out
+
+    def quiet_feeds(s, now=None):
+        """Feeds that have not answered for feed_quiet_days: the staff desk shows them, and names keep their "last checked" day."""
+        t = _now(now); seen = dict(s.db.execute("select feed, read_at from map_feed"))
+        return [f for f in sorted(s.feeds) if t - (seen.get(f) or 0) > R.MAP["names"]["feed_quiet_days"] * R.DAY]
+
     def _walk(s, t):
         """Moves each name one step where its rule allows it; answers what became live now."""
         day, live = time.strftime("%Y-%m-%d", time.gmtime(t)), []
@@ -391,6 +420,7 @@ class MapAutomations:
     def __init__(s, platform): s.p, s.m = platform, platform.map_cloud
 
     def names_follow(s, f, subject, p, now):
+        if subject == DESK and s.m.feeds: s.m.read_names(now)
         live = s.m._walk(int(now)) if subject == DESK else []
         return {"changes": live, "why": "a checked name reached its day, so it shows everywhere; the old one still finds the place"} if live else None
 

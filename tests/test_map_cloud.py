@@ -154,6 +154,24 @@ class OnThePlatform(unittest.TestCase):
             with self.assertRaises(ValueError): self.c.say_name("street-1", "en", bad, "person", "z", now=T0)
         with self.assertRaises(ValueError): self.c.say_name("street-1", "en", "Independence Avenue", "person", "a", now=T0 + 50)
 
+    def test_the_sources_of_names_are_read_every_day(self):
+        class Feed:
+            def __init__(s, *days): s.days, s.asked = list(days), []
+            def changes(s, after):
+                s.asked.append(after); n = int(after or 0); x = s.days[n] if n < len(s.days) else []
+                if x == "down": s.days[n] = []; raise OSError("no answer")
+                return x, n + 1
+        c, row = self.c, lambda p, n, d=None: {"place": p, "lang": "en", "name": n, "from_day": d}
+        for p, k in (("s1", "street"), ("s2", "street"), ("s3", "street"), ("XX", "country")): c.know(p, k, now=T0)
+        c.feeds = {"open_map": Feed([row("s1", "Joke Road"), row("s2", "Peace Road"), row("XX", "Jokeland")], [row("s1", "First Road")], [], [], []), "councils": Feed("down", [row("s3", "Market Street"), row("s3", "Unity Street", "2027-01-01"), row("nowhere", "X")]), "countries_official": Feed([row("XX", "New Land")])}
+        a = c.read_names(T0); self.assertEqual((a["said"], a["left_out"], a["failed"]), (3, 1, ["councils"])); self.assertIsNone(c.name("s1"))      # the open map may not name a country
+        self.assertEqual(c.name("XX"), None)                                                          # two people look at a country first
+        b = c.read_names(T0 + DAY); self.assertEqual((b["dropped"], c.name("s1"), c.name("s3")), (1, None, None)); self.assertEqual(c.feeds["councils"].asked, [None, None])      # read again from the same point
+        c.read_names(T0 + 2 * DAY); self.assertEqual(c.name("s3"), "Market Street"); c._walk(T0 + 3 * DAY + 1); self.assertEqual((c.name("s2"), c.name("s1")), ("Peace Road", None))      # three quiet days
+        self.p.flow.tick("daily", ["lynkmap"], now=T0 + 9 * DAY); self.assertEqual((c.name("s1"), c.name("s3")), ("First Road", "Unity Street")); self.assertEqual(c.feeds["open_map"].asked[-1], "3")
+        self.assertEqual(c.quiet_feeds(T0 + 9 * DAY), []); self.assertEqual(len(c.quiet_feeds(T0 + 13 * DAY)), 3)
+        self.assertNotIn("feed:", json.dumps(c.changes()))
+
     def test_a_country_needs_an_official_source_and_two_people(self):
         self.c.know("XX", "country", now=T0)
         with self.assertRaises(PermissionError): self.c.say_name("XX", "en", "New", "person", "a", now=T0)
