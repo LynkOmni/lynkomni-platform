@@ -1,0 +1,102 @@
+/** LynkRian reads the terms of a contract for LynkFiles, the port of core/rian_contract.py: the model points at words, LynkOmni finds them in the
+ *  document and reads the day, the amount or the number in them itself. RtmReader hands a finished reading to LynkAssist's own door (readlive.ts). */
+import { RI_MONTH, RI_MONTHS, riDigits, riFrac, riJson, riMarks, riNamed, riNumber, riNumbersIn, riOneNumber, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riWordAt } from "./rian.js";
+import type { RiPassage } from "./rian.js";
+import { RIAN } from "./rian.generated.js";
+import { RIAN_CONTRACT } from "./riancontract.generated.js";
+
+const RTM = RIAN_CONTRACT, RTM_UNSPACED = /[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/, RTM_END = "(?![\\p{L}\\p{N}_])";
+const RTM_CODES = Object.keys(RTM.decimals).sort().join("|"), rtmDecimals = RTM.decimals as Record<string, number>;
+const rtmLong = (a: string, b: string): number => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1);
+const RTM_UNIT = Object.fromEntries(Object.entries(RTM.units).map(([u, ws]) => [u, [...ws].sort(rtmLong).map((w) => riWordAt(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + (RTM_UNSPACED.test(w) ? "" : (Array.from(w).length > 2 ? "[\\p{L}\\p{N}_]{0,2}" : "") + RTM_END)).join("|")])) as Record<"day" | "month" | "year", string>;
+export type RtmTerm = "start" | "end" | "value" | "currency" | "notice_days" | "term_months" | "renewal";
+export interface RtmFound { reading: number; term: string; value: string | number | [number, string]; quote: string }
+export interface RtmJob { ok: true; state: "reading" | "done"; text: string; title: string; us: string; decimal: string; passages: RiPassage[]; reading: number; at: number; found: RtmFound[]; party: string[] }
+export interface RtmRead { text: string; title: string; party: string; fields: Partial<Record<RtmTerm, { value: string | number; sure: number; quote: string }>> }
+
+const rtmDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
+/** Every calendar day written in a text. 03/04/2027 can be two days, so it is none. */
+export function rtmDays(text: string): string[] {
+  const t = riDigits(text), low = Array.from(t).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join(""), out: (string | null)[] = [];
+  for (const m of t.matchAll(/(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])/g)) out.push(rtmDay(m[1]!, Number(m[2]), m[3]!));
+  for (const m of t.matchAll(/(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])/g)) {
+    const a = Number(m[1]), b = Number(m[3]); out.push(a > 12 || a === b || m[2] === "." ? rtmDay(m[4]!, b, m[1]!) : b > 12 ? rtmDay(m[4]!, a, m[3]!) : null);
+  }
+  for (const m of low.matchAll(RI_MONTH)) {
+    if (/^[0-9]/.test(m[0])) continue;
+    const month = RI_MONTHS.get(m[0])! + 1, end = m.index + m[0].length, after = low.slice(end, end + 24);
+    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa)?[.\s,]*(?:[\p{L}\p{N}_]{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^[\p{L}\p{N}_]{0,6}[.,\s]*(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
+    if (before && y) { out.push(rtmDay(y[1]!, month, before[1]!)); continue; }
+    const x = /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])/u.exec(after); if (x) out.push(rtmDay(x[2]!, month, x[1]!));
+  }
+  return [...new Set(out.filter((d): d is string => !!d))];
+}
+/** The whole numbers of a text that stand beside a unit, in either order ("90 days", "siku 90"). */
+export function rtmWithUnit(text: string, unit: "day" | "month" | "year", decimal: string): number[] {
+  const t = riDigits(text).toLowerCase(), out: number[] = [];
+  for (const m of t.matchAll(/[0-9](?:[0-9.,\u0027’\u00a0\u202f ]*[0-9])?/g)) {
+    const v = riNumber(m[0].replace(/[.,'\u2019]+$/, ""), decimal); if (!v || v.d !== 1n) continue;
+    if (new RegExp(`^(?:${RTM_UNIT[unit]})`, "u").test(t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f)-]+/, "")) || new RegExp(`(?:${RTM_UNIT[unit]})\\s*$`, "u").test(t.slice(0, m.index))) out.push(Number(v.n));
+  }
+  return [...new Set(out)];
+}
+/** What LynkOmni itself reads in the words the model pointed at, or null. said only chooses when the words hold several. */
+export function rtmValue(term: string, quote: string, said: unknown, decimal: string): string | number | [number, string] | null {
+  if (term === "start" || term === "end") { const f = rtmDays(quote); return f.length === 1 ? f[0]! : f.includes(String(said)) ? String(said) : null; }
+  if (term === "renewal") return said === "auto" || said === "manual" ? said : null;
+  const n = riOneNumber(String(said), decimal);
+  if (term === "value") {
+    const codes = new Set([...quote.matchAll(new RegExp(`(?<![A-Z])(${RTM_CODES})(?![A-Z])`, "g"))].map((m) => m[1]!)); if (quote.includes("\u20ac")) codes.add("EUR");
+    if (codes.size !== 1 || !n || n.n <= 0n || !riNumbersIn(quote, decimal).some((x) => riSame(x, n))) return null;
+    const code = [...codes][0]!, minor = riFrac(n.n * 10n ** BigInt(rtmDecimals[code]!), n.d); return minor.d === 1n && minor.n < 2n ** 53n ? [Number(minor.n), code] : null;
+  }
+  const f = term === "notice_days" ? rtmWithUnit(quote, "day", decimal) : term === "term_months" ? [...rtmWithUnit(quote, "month", decimal), ...rtmWithUnit(quote, "year", decimal).map((y) => 12 * y)] : null; if (!f) return null;
+  return f.length === 1 ? f[0]! : n && n.d === 1n && f.includes(Number(n.n)) ? Number(n.n) : null;
+}
+/** us: the business's own name, so the other side is the party. Passages that try to give orders are never shown to the model. */
+export function rtmStart(text: string, title: string, us: string): RtmJob | { ok: false; why: string } {
+  const ps = riPassages([{ name: "", text }]); if (!ps.length) return { ok: false, why: "empty" }; if (ps.length > RIAN.crux.passages_max) return { ok: false, why: "too_long" };
+  const shown = ps.filter((p) => !riOrdersIn(p.text));
+  return { ok: true, state: shown.length ? "reading" : "done", text, title: Array.from(title.trim()).slice(0, RTM.title_chars_max).join(""), us, decimal: riOwnDecimal(ps.map((p) => p.text)), passages: shown, reading: 0, at: 0, found: [], party: [] };
+}
+const rtmPart = (job: RtmJob): RiPassage[] => job.passages.slice(job.at, job.at + RTM.part_passages);
+export function rtmAsk(job: RtmJob): { system: string; user: string } | null {
+  if (job.state !== "reading") return null; const ps = job.reading ? rtmPart(job).reverse() : rtmPart(job), fill: Record<string, string> = { passages: ps.map((p) => `[${p.n}] ${p.text}`).join("\n"), us: job.us };
+  return { system: RTM.prompt.system, user: RTM.prompt.part.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) };
+}
+export function rtmTake(job: RtmJob, reply: string): RtmJob {
+  if (job.state !== "reading") return job; const got = riJson(reply).terms;
+  for (const x of Array.isArray(got) ? (got as unknown[]) : []) {
+    if (!x || typeof x !== "object" || Array.isArray(x)) continue; const { term, value, passage, quote } = x as Record<string, unknown>; if (typeof quote !== "string" || typeof term !== "string") continue;
+    let q = quote.replace(/\s+/g, " ").replace(/^[ "'\u201c\u201d]+|[ "'\u201c\u201d]+$/g, ""); if (!q || Array.from(q).length > RTM.quote_chars_max) continue;
+    const p = riNamed(rtmPart(job), passage, (y) => riMarks(y.text.replace(/\s+/g, " ")).includes(riMarks(q))); if (!p) continue;
+    const whole = p.text.replace(/\s+/g, " "), at = riMarks(whole).indexOf(riMarks(q)); q = whole.slice(at, at + q.length);
+    if (term === "party") { const name = typeof value === "string" ? riSpaces(value) : ""; if (name && Array.from(name).length <= RTM.party_chars_max && q.includes(name) && name.toLowerCase() !== job.us.toLowerCase()) job.party.push(name); }
+    else if ((RTM.fields as readonly string[]).includes(term)) { const v = rtmValue(term, q, value, job.decimal); if (v !== null) job.found.push({ reading: job.reading, term, value: v, quote: q }); }
+  }
+  job.at += RTM.part_passages; if (job.at >= job.passages.length) { job.at = 0; job.reading++; if (job.reading >= RTM.readings) job.state = "done"; } return job;
+}
+const rtmMost = (l: readonly string[]): string => [...new Set(l)].reduce((b, x) => (l.filter((y) => y === x).length > l.filter((y) => y === b).length ? x : b), l[0] ?? "");
+/** A term two readings found once and the same is sure; every other one waits for a person. */
+export function rtmResult(job: RtmJob): RtmRead {
+  const fields: RtmRead["fields"] = {};
+  for (const term of RTM.fields) {
+    const found = job.found.filter((f) => f.term === term); if (!found.length) continue;
+    const values = found.map((f) => JSON.stringify(f.value)), one = found.find((f) => JSON.stringify(f.value) === rtmMost(values))!;
+    const bp = new Set(values).size === 1 && new Set(found.map((f) => f.reading)).size === RTM.readings && !(RTM.always_a_person as readonly string[]).includes(term) ? RTM.sure_bp : RTM.unsure_bp;
+    if (Array.isArray(one.value)) { fields.value = { value: one.value[0], sure: bp, quote: one.quote }; fields.currency = { value: one.value[1], sure: bp, quote: one.quote }; } else fields[term] = { value: one.value, sure: bp, quote: one.quote };
+  }
+  if (fields.start && fields.end && fields.end.value < fields.start.value) fields.start.sure = fields.end.sure = RTM.unsure_bp;   // one of the two is another day of the contract
+  return { text: job.text, title: job.title, party: rtmMost(job.party), fields };
+}
+/** LynkFiles' reader on LynkRian: a document's words are read first (on the business's own computer or LynkOmni's server), then handed over once. */
+export class RtmReader {
+  private done = new Map<string, RtmRead>();
+  /** ask(system, user) gives the model's reply; false when nothing could be read. */
+  async read(bytes: Uint8Array, text: string, title: string, us: string, ask: (p: { system: string; user: string }) => Promise<string>): Promise<boolean> {
+    const job = rtmStart(text, title, us); if (!job.ok) return false;
+    for (let p = rtmAsk(job); p; p = rtmAsk(job)) rtmTake(job, await ask(p));
+    this.done.set(bytes.join(), rtmResult(job)); return true;
+  }
+  readContract(bytes: Uint8Array): RtmRead | null { const k = bytes.join(), r = this.done.get(k) ?? null; this.done.delete(k); return r; }
+}

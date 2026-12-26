@@ -188,7 +188,7 @@ function riSaidInWords(v: RiFrac, text: string): boolean {
   if (v.d !== 1n || v.n < 2n || v.n > 12n) return false; const low = riMarks(text.toLowerCase());
   return RIR.number_words[Number(v.n) - 2]!.some((w) => new RegExp(riWordAt(riMarks(w)) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])"), "u").test(low));
 }
-function riOneNumber(text: string, decimal: string): RiFrac | null { const v = riNumber(text, decimal), found = v ? [] : riNumbersIn(text, decimal); return v ?? (found.length === 1 ? found[0]! : null); }
+export function riOneNumber(text: string, decimal: string): RiFrac | null { const v = riNumber(text, decimal), found = v ? [] : riNumbersIn(text, decimal); return v ?? (found.length === 1 ? found[0]! : null); }
 /** When the model read no figure at all: every number of the passages, named by the line it stands in. */
 function riOwnReading(job: RiJob): RiFact[] {
   const out: RiFact[] = [];
@@ -244,9 +244,9 @@ const RI_CLOCK = [
   "(?<!\\p{L})(?:H)\\s*([0-9]{1,3})\\s*(?:\\p{L}{1,6}['\u2019\\s]\\s*|[,\u060c]\\s*)?(?:M)\\s*([0-9]{1,2})(?![0-9])",
 ].map((x) => { const any = (l: readonly string[]): string => l.map((w) => w.replace(/[.*+?^$()|[\]\\]/g, (c) => "\\" + c)).join("|"); return new RegExp(x.replace("(?:H)", `(?:${any(RIR.hour_words)})`).replace("(?:M)", `(?:${any(RIR.minute_words)})`), "gu"); });
 /** A word starts there; in writing without spaces it may stand anywhere. */
-const riWordAt = (w: string): string => (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?<![\\p{L}\\p{N}_])") + w;
-const RI_MONTHS = new Map(RIR.month_words.flatMap((words, i) => words.map((w) => [w, i] as [string, number])));
-const RI_MONTH = new RegExp([...RI_MONTHS.keys()].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map((w) => riWordAt(w) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : Array.from(w).length > 5 ? "(?![0-9])" : "(?![\\p{L}\\p{N}_])")).join("|"), "gu");
+export const riWordAt = (w: string): string => (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?<![\\p{L}\\p{N}_])") + w;
+export const RI_MONTHS = new Map(RIR.month_words.flatMap((words, i) => words.map((w) => [w, i] as [string, number])));
+export const RI_MONTH = new RegExp([...RI_MONTHS.keys()].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map((w) => riWordAt(w) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : Array.from(w).length > 5 ? "(?![0-9])" : "(?![\\p{L}\\p{N}_])")).join("|"), "gu");
 /** Each two months named one after the other in a sentence, both included, with the numbers of the months; not when days or two different years stand beside them. */
 export function riMonthsBetween(text: string): [string, string, number[]][] {
   const out: [string, string, number[]][] = [];

@@ -1,0 +1,171 @@
+"""LynkRian reads the terms of a contract for LynkFiles (catalog/rian-contract.v1.json): the model points at words, LynkOmni finds them in the
+document and reads the day, the amount or the number in them itself. The result has the shape LynkAssist's own door takes (ts/src/readlive.ts
+RdRead), so the same rules follow: shown with its words, unsure ones agreed by a person, nothing kept before a yes."""
+import datetime, json, os, re
+from fractions import Fraction
+
+from core import money, rian
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(_ROOT, "catalog", "rian-contract.v1.json"), encoding="utf-8") as _f:
+    RULES = json.load(_f)
+_CODE = re.compile(r"(?<![A-Z])(%s)(?![A-Z])" % "|".join(sorted(money.CURRENCIES)))
+_SIGNS = {"\u20ac": "EUR"}                                                    # $ and the rest stand for several currencies: never guessed
+# A longer unit word may carry a case ending of up to two letters (Tag, Tagen).
+_UNIT = {u: re.compile("|".join(rian._start(w) + ("" if rian._UNSPACED.search(w) else r"\w{0,2}(?!\w)" if len(w) > 2 else r"(?!\w)") for w in sorted(ws, key=lambda w: (-len(w), w)))) for u, ws in RULES["units"].items()}
+
+
+def _day(y, m, d):
+    try:
+        return datetime.date(y, m, d).isoformat()
+    except ValueError:
+        return None
+
+
+def days_in(text):
+    """Every calendar day written in a text: 1 March 2027, March 1, 2027, 2027-03-01, 1.3.2027 or 2027年3月1日. 03/04/2027 can be two days, so it is none."""
+    t = rian.digits(text)
+    low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
+    out = []
+    for m in re.finditer(r"(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])", t):
+        out.append(_day(int(m[1]), int(m[2]), int(m[3])))
+    for m in re.finditer(r"(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])", t):
+        a, b, y = int(m[1]), int(m[3]), int(m[4])
+        out.append(_day(y, b, a) if a > 12 or a == b or m[2] == "." else _day(y, a, b) if b > 12 else None)
+    for m in rian._MONTH.finditer(low):
+        if low[m.start()].isdigit():
+            continue                                                          # 3月 stands in the first form
+        month = rian._MONTHS[m.group()] + 1
+        before, after = re.search(r"(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa)?[.\s,]*(?:\w{1,3}\s+)?$", low[max(0, m.start() - 12):m.start()]), low[m.end():m.end() + 24]
+        y = re.match(r"\w{0,6}[.,\s]*(?:\w{1,3}\s+)?([0-9]{4})(?![0-9])", after)
+        if before and y:
+            out.append(_day(int(y[1]), month, int(before[1])))
+            continue
+        x = re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])", after)
+        if x:
+            out.append(_day(int(x[2]), month, int(x[1])))
+    return list(dict.fromkeys(d for d in out if d))
+
+
+def _with_unit(text, unit, decimal):
+    """The whole numbers of a text that stand beside a unit, in either order ("90 days", "siku 90")."""
+    t, out = rian.digits(text).lower(), []
+    for m in rian._NUM.finditer(t):
+        v = rian.number(m.group().rstrip(".,'\u2019"), decimal)
+        if v is None or v.denominator != 1:
+            continue
+        near = _UNIT[unit].match(t[m.end():].lstrip(" \u00a0\u202f-)")) or re.search(r"(?:%s)\s*$" % _UNIT[unit].pattern, t[:m.start()])
+        if near:
+            out.append(int(v))
+    return list(dict.fromkeys(out))
+
+
+def value_of(term, quote, said, decimal):
+    """What LynkOmni itself reads in the words the model pointed at, or None. said only chooses when the words hold several."""
+    if term in ("start", "end"):
+        found = days_in(quote)
+        return found[0] if len(found) == 1 else str(said) if str(said) in found else None
+    if term == "notice_days":
+        found = _with_unit(quote, "day", decimal)
+    elif term == "term_months":
+        found = _with_unit(quote, "month", decimal) + [12 * y for y in _with_unit(quote, "year", decimal)]
+    elif term == "value":
+        codes = set(_CODE.findall(quote)) | {c for s, c in _SIGNS.items() if s in quote}
+        v = rian._one_number(str(said), decimal)
+        there = rian.numbers_in(quote, decimal)
+        if len(codes) != 1 or v is None or v not in there or v <= 0:
+            return None
+        code = codes.pop()
+        minor = v * 10 ** money.CURRENCIES[code]
+        return (int(minor), code) if minor.denominator == 1 and minor < 2 ** 53 else None
+    elif term == "renewal":
+        return said if said in ("auto", "manual") else None
+    else:
+        return None
+    n = rian._one_number(str(said), decimal)
+    return found[0] if len(found) == 1 else int(n) if n is not None and n in map(Fraction, found) else None
+
+
+def start(text, title, us):
+    """us: the business's own name, so the other side is the party. Passages that try to give orders are never shown to the model."""
+    ps = rian.passages([{"name": "", "text": text}])
+    if not ps:
+        return {"ok": False, "why": "empty"}
+    if len(ps) > rian.D["passages_max"]:
+        return {"ok": False, "why": "too_long"}
+    shown = [p for p in ps if not rian.orders_in(p["text"])]
+    return {"ok": True, "state": "reading" if shown else "done", "text": text, "title": title.strip()[:RULES["title_chars_max"]], "us": us, "decimal": rian.own_decimal([p["text"] for p in ps]),
+            "passages": shown, "reading": 0, "at": 0, "found": [], "party": []}
+
+
+def _part(job):
+    return job["passages"][job["at"]:job["at"] + RULES["part_passages"]]
+
+
+def ask_model(job):
+    if job["state"] != "reading":
+        return None
+    ps = _part(job) if not job["reading"] else _part(job)[::-1]              # the second reading meets the passages in another order
+    fill = {"passages": "\n".join(f"[{p['n']}] {p['text']}" for p in ps), "us": job["us"]}
+    return {"system": RULES["prompt"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], RULES["prompt"]["part"])}
+
+
+def take(job, reply):
+    if job["state"] != "reading":
+        return job
+    got = rian._json(reply).get("terms")
+    for x in got if isinstance(got, list) else []:
+        if not isinstance(x, dict) or not isinstance(x.get("quote"), str) or not isinstance(x.get("term"), str):
+            continue
+        q = rian._SPACES.sub(" ", x["quote"]).strip(" \"'\u201c\u201d")
+        p = rian._named(_part(job), x.get("passage"), lambda p: rian._plain_marks(q) in rian._plain_marks(rian._SPACES.sub(" ", p["text"]))) if q and len(q) <= RULES["quote_chars_max"] else None  # noqa: B023  used at once
+        if p is None:
+            continue
+        whole = rian._SPACES.sub(" ", p["text"])
+        at = rian._plain_marks(whole).index(rian._plain_marks(q))
+        q = whole[at:at + len(q)]
+        if x["term"] == "party":
+            name = rian._SPACES.sub(" ", str(x.get("value", ""))).strip()
+            if name and len(name) <= RULES["party_chars_max"] and name in q and name.lower() != job["us"].lower():
+                job["party"].append(name)
+        elif x["term"] in RULES["fields"]:
+            v = value_of(x["term"], q, x.get("value"), job["decimal"])
+            if v is not None:
+                job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q})
+    job["at"] += RULES["part_passages"]
+    if job["at"] >= len(job["passages"]):
+        job.update(at=0, reading=job["reading"] + 1)
+        if job["reading"] >= RULES["readings"]:
+            job["state"] = "done"
+    return job
+
+
+def result(job):
+    """The shape of ts/src/readlive.ts RdRead. A term two readings found once and the same is sure; every other one waits for a person."""
+    fields = {}
+    for term in RULES["fields"]:
+        found = [f for f in job["found"] if f["term"] == term]
+        if not found:
+            continue
+        values = [json.dumps(f["value"]) for f in found]
+        best = max(dict.fromkeys(values), key=values.count)
+        one = next(f for f in found if json.dumps(f["value"]) == best)
+        sure = len(set(values)) == 1 and {f["reading"] for f in found} == set(range(RULES["readings"])) and term not in RULES["always_a_person"]
+        bp = RULES["sure_bp"] if sure else RULES["unsure_bp"]
+        if term == "value":
+            fields["value"], fields["currency"] = ({"value": v, "sure": bp, "quote": one["quote"]} for v in one["value"])
+        else:
+            fields[term] = {"value": one["value"], "sure": bp, "quote": one["quote"]}
+    names = job["party"]
+    if "start" in fields and "end" in fields and fields["end"]["value"] < fields["start"]["value"]:
+        for t in ("start", "end"):
+            fields[t]["sure"] = RULES["unsure_bp"]                           # one of the two is another day of the contract
+    return {"text": job["text"], "title": job["title"], "party": max(dict.fromkeys(names), key=names.count) if names else "", "fields": fields}
+
+
+def read(text, title, us, model):
+    """model(system, user) -> text, on the business's own computer or LynkOmni's server. An RdRead, or None when nothing can be read."""
+    job = start(text, title, us)
+    while job["ok"] and (p := ask_model(job)) is not None:
+        take(job, model(p["system"], p["user"]))
+    return result(job) if job["ok"] else None
