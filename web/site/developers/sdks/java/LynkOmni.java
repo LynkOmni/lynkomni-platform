@@ -89,6 +89,8 @@ public final class LynkOmni {
   public final CctvApi cctv = new CctvApi();
   public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgmc"); }
   public final GateApi gate = new GateApi();
+  public final class OpsApi { public final Records apps = new Records("ops", "apps", "lg"); public final Records records = new Records("ops", "records", "lgmc"); }
+  public final OpsApi ops = new OpsApi();
   public final class StorefrontApi { public final Records listings = new Records("storefront", "listings", "lgmc"); public final Records orders = new Records("storefront", "orders", "lg"); public final Records reviews = new Records("storefront", "reviews", "lg"); public final Records returns = new Records("storefront", "returns", "lg"); public final Records problems = new Records("storefront", "problems", "lg"); }
   public final StorefrontApi storefront = new StorefrontApi();
   public final class TranslationApi { public final Records texts = new Records("translation", "texts", "m"); }

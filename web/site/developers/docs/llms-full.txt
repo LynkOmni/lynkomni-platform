@@ -2359,7 +2359,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 ---
 
-# LynkOps
+# Own apps
 
 This API answers in practice today. Real businesses follow when the APIs open.
 

@@ -1,4 +1,4 @@
-/** Johnny's tasks for LynkSuite (catalog/requirements.v1.json SUI-01 to SUI-11; the other nine are in tests/test_johnny_sui.py): Fabrikam (sample) makes,
+/** Johnny's tasks for nine services together (once LynkSuite) (catalog/requirements.v1.json SUI-01 to SUI-11; the other nine are in tests/test_johnny_sui.py): Fabrikam (sample) makes,
  *  stocks, sells, bills, wins back and counts with the nine services together. TST-001: every expected figure is worked by hand beside it. Amounts are US
  *  cents, quantities thousandths. */
 import assert from "node:assert/strict";

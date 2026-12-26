@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
  "texts": {
   "aq_acts": "Może działać, gdy osoba powie tak.",
   "aq_all": "Wszystko, co robi LynkAssist",
@@ -375,6 +375,7 @@
   "si_x_stop": "Trzy osoby mówią, że je oszukano",
   "si_x_why": "Aby zamówienia czekały gotowe, gdy przyjdziesz",
   "si_yes": "Tak, wszyscy mogą jej używać",
-  "title": "Centrum sterowania"
+  "title": "Centrum sterowania",
+  "aq_s_office": "Biuro"
  }
 }

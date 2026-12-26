@@ -79,6 +79,7 @@ type Apis struct {
 	Sentry      SentryAPI
 	Cctv        CctvAPI
 	Gate        GateAPI
+	Ops         OpsAPI
 	Storefront  StorefrontAPI
 	Translation TranslationAPI
 	Devices     DevicesAPI
@@ -213,6 +214,10 @@ type GateAPI struct {
 	Passages Records
 	Passes   Records
 }
+type OpsAPI struct {
+	Apps    Records
+	Records Records
+}
 type StorefrontAPI struct {
 	Listings Records
 	Orders   Records
@@ -335,6 +340,7 @@ func apis(c *Client) Apis {
 		Sentry:      SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
 		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
+		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
 		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
 		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
 		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},

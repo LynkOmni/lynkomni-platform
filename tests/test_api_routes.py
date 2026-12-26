@@ -15,7 +15,7 @@ class Base(unittest.TestCase):
         from types import SimpleNamespace; self.p.panel.cloud = SimpleNamespace(event=lambda *x, **k: None)                       # these businesses have short names; the panel's own tests check its events against the contract
         for m in (self.biz, "m2"):
             self.p.register(m, "RW")
-            for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote", "lynkops"): self.p.billing.set_plan(m, fam, "max")
+            for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote"): self.p.billing.set_plan(m, fam, "max")
         self.p.billing.set_plan("dev", "lynkdev", "enterprise"); self.scopes = sorted(self.d.routes); self.app = self.d.create_app("dev", "Everything", self.scopes, now=T); self.n = 0
         self.d.allow(self.biz, self.app, self.scopes, self.biz, now=T); self.key = self.d.new_key(self.app, "dev", "live", token="x", now=T)["key"]
     def own_app(self, plan=None, m=None):

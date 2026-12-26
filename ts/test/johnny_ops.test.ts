@@ -1,4 +1,4 @@
-/** Johnny's tasks for LynkOps (catalog/requirements.v1.json OPS-01 to OPS-12; the other eight are in tests/test_johnny_ops.py): one company, Fabrikam
+/** Johnny's tasks for the four office services together (once LynkOps) (catalog/requirements.v1.json OPS-01 to OPS-12; the other eight are in tests/test_johnny_ops.py): one company, Fabrikam
  *  (sample), runs its office on the four services of the bundle together, with its own apps and spaces. TST-001: every expected figure is worked by hand
  *  beside it. Amounts are US cents. Each figure must be the same in every service that shows it. */
 import assert from "node:assert/strict";

@@ -47,8 +47,8 @@ class Bill(unittest.TestCase):
         self.assertEqual([l["normal_minor"] for l in lines], [self.rwf(15), self.rwf(29)])   # each at its own price
         self.assertEqual(sum(l["amount_minor"] for l in lines), round((self.rwf(15) + self.rwf(29)) * .9))   # two paid plans: LynkSaver, 10% off
 
-    def test_free_and_enterprise_add_no_line_and_suite_never_covers_storefront(self):
-        self.b.set_plan("a", "lynksuite", "max")
+    def test_free_and_enterprise_add_no_line_and_no_plan_covers_storefront(self):
+        self.b.set_plan("a", "lynkpos", "max")
         self.assertNotIn("storefront", [l["family"] for l in self.b.bill("a")["lines"]])
         self.b.set_storefront_plan("a", "enterprise")
         self.assertNotIn("storefront", [l["family"] for l in self.b.bill("a")["lines"]])

@@ -20,8 +20,8 @@ class T(unittest.TestCase):
         q2 = self.conv(account="vip"); self.assertEqual(self.s.get(q2)["priority"], 3); self.assertEqual(self.s.queue("payments")[0], q2)   # priority plans first
         self.p.billing.set_plan("shop", "lynkpos", "max"); self.p.register("shop", "RW")
         self.assertEqual(self.p.billing.support_level("shop"), "dedicated")                                        # LynkPOS Max: dedicated manager
-        self.p.billing.set_plan("suite", "lynksuite", "plus"); self.p.register("suite", "RW")
-        self.assertEqual(self.s.priority_for("suite"), 1)                                                         # LynkSuite Plus: priority through its members
+        self.p.billing.set_plan("office", "lynkacc", "plus"); self.p.register("office", "RW")
+        self.assertEqual(self.s.priority_for("office"), 1)                                                        # one paid plan is enough
 
     def test_channel_follows_the_side_and_priority_the_highest_plan(self):
         """BIZZ & DEVICE: one support system; a Storefront request goes to seller support and says so, a workspace request to the

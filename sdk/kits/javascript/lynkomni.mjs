@@ -46,6 +46,7 @@ const APIS = {
   "sentry": {"alerts": "lg", "incidents": "lg"},
   "cctv": {"cameras": "lg", "clips": "lg", "alarms": "lg"},
   "gate": {"lanes": "lg", "passages": "lg", "passes": "lgmc"},
+  "ops": {"apps": "lg", "records": "lgmc"},
   "storefront": {"listings": "lgmc", "orders": "lg", "reviews": "lg", "returns": "lg", "problems": "lg"},
   "translation": {"texts": "m"},
   "devices": {"devices": "lg", "connections": "lgmc"},

@@ -92,7 +92,7 @@
    "name": "LynkGate"
   },
   {
-   "name": "LynkOps"
+   "name": "Own apps"
   },
   {
    "name": "Storefront"
@@ -15661,7 +15661,7 @@
    "get": {
     "operationId": "ops_apps_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -15797,7 +15797,7 @@
    "get": {
     "operationId": "ops_apps_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -15915,7 +15915,7 @@
    "get": {
     "operationId": "ops_records_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16045,7 +16045,7 @@
    "post": {
     "operationId": "ops_records_make",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16130,7 +16130,7 @@
    "get": {
     "operationId": "ops_records_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16242,7 +16242,7 @@
    "patch": {
     "operationId": "ops_records_change",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {

@@ -609,12 +609,14 @@
   {
    "old": "LynkOps",
    "id": "saver",
-   "since": "2026-12-26"
+   "since": "2026-12-26",
+   "replaced": true
   },
   {
    "old": "LynkSuite",
    "id": "saver",
-   "since": "2026-12-26"
+   "since": "2026-12-26",
+   "replaced": true
   }
  ],
  "now_called_rule": "A retired name with a successor still finds the new name in search with a short \"now called\" note, and a person whose account is older than the change sees a one-time notice. A retired name appears only there; retired names without a successor are never shown. A renamed product adds its line here in the same change.",
@@ -659,10 +661,6 @@
     "checkout",
     "recover"
    ]
-  },
-  {
-   "id": "bundles",
-   "names": []
   },
   {
    "id": "visits",

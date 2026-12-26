@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
  "texts": {
   "aq_acts": "Gishobora gukora umuntu amaze kuvuga yego.",
   "aq_all": "Ibyo LynkAssist ikora byose",
@@ -375,6 +375,7 @@
   "si_x_stop": "Abantu batatu bavuze ko yababeshye",
   "si_x_why": "Kugira ngo ibyo watumije bibe byiteguye uhageze",
   "si_yes": "Yego, bose bashobora kuyikoresha",
-  "title": "Ikigo cy’igenzura"
+  "title": "Ikigo cy’igenzura",
+  "aq_s_office": "Ibiro"
  }
 }

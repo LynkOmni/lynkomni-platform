@@ -12948,7 +12948,7 @@
   {
    "id": "OPS-13",
    "title": "A year of changing plans",
-   "does": "The four alone, the bundle, a higher LynkCRM, a higher bundle, then LynkSuite",
+   "does": "The four at LynkSaver's price, a higher LynkCRM, the till added and dropped, then all four higher",
    "products": [
     "lynkacc",
     "lynkinv",
@@ -12963,8 +12963,8 @@
   },
   {
    "id": "OPS-14",
-   "title": "Two hundred companies move to the bundle",
-   "does": "160 stay on the four plans, 40 move",
+   "title": "Two hundred companies, and forty add the till",
+   "does": "160 stay on the four plans, 40 add LynkPOS",
    "products": [
     "lynkacc",
     "lynkinv",
@@ -13306,8 +13306,8 @@
   },
   {
    "id": "SUI-12",
-   "title": "The bill of nine products and of the suite",
-   "does": "Every level, alone and as the suite",
+   "title": "The bill of nine products together",
+   "does": "Every level, at LynkSaver's price",
    "products": [
     "lynkpos",
     "lynkacc",
