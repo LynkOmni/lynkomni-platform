@@ -1,0 +1,685 @@
+{
+ "note": "What a device sends to LynkQuery's cloud, in order. The device (ts/src/querylive.ts) must write exactly this and the cloud (services/query_keep.py) must accept all of it.",
+ "changes": [
+  {
+   "seq": 1,
+   "at": 1798156800,
+   "kind": "site",
+   "data": {
+    "address": "ama-cafe.example",
+    "client": null
+   }
+  },
+  {
+   "seq": 2,
+   "at": 1798156800,
+   "kind": "follow",
+   "data": {
+    "site": "ama-cafe.example",
+    "words": [
+     "Mandazi",
+     "rye bread"
+    ]
+   }
+  },
+  {
+   "seq": 3,
+   "at": 1798156800,
+   "kind": "client",
+   "data": {
+    "id": "c2qnga019jv3t",
+    "name": "Hill Bread"
+   }
+  },
+  {
+   "seq": 4,
+   "at": 1798156800,
+   "kind": "site",
+   "data": {
+    "address": "hill.example",
+    "client": "c2qnga019jv3t"
+   }
+  },
+  {
+   "seq": 5,
+   "at": 1798156800,
+   "kind": "figures",
+   "data": {
+    "source": "planner_file",
+    "rows": [
+     [
+      "mandazi",
+      1300,
+      "2026-12-25"
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 6,
+   "at": 1798156800,
+   "kind": "goal",
+   "data": {
+    "site": "ama-cafe.example",
+    "kind": "place",
+    "word": "mandazi",
+    "target": 3,
+    "by_day": "2027-03-31"
+   }
+  },
+  {
+   "seq": 7,
+   "at": 1798156800,
+   "kind": "goal",
+   "data": {
+    "site": "ama-cafe.example",
+    "kind": "visits",
+    "word": null,
+    "target": 500,
+    "by_day": "2027-03-31"
+   }
+  },
+  {
+   "seq": 8,
+   "at": 1798156800,
+   "kind": "goal_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "kind": "place",
+    "word": "mandazi"
+   }
+  },
+  {
+   "seq": 9,
+   "at": 1798156800,
+   "kind": "site_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "on": true
+   }
+  },
+  {
+   "seq": 10,
+   "at": 1798156800,
+   "kind": "site_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "on": false
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1798156800,
+   "kind": "meaning",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "roll",
+    "lines": [
+     [
+      "bread",
+      [
+       "flour",
+       "bake"
+      ]
+     ],
+     [
+      "sushi",
+      [
+       "fish",
+       "rice"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1798156800,
+   "kind": "fact",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Price of rye",
+    "value": "3,500",
+    "source": "https://ama-cafe.example/rye"
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1798156800,
+   "kind": "fact",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Opens",
+    "value": "07:00",
+    "source": null
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1798156800,
+   "kind": "answer",
+   "data": {
+    "site": "ama-cafe.example",
+    "assistant": "Assistant A",
+    "question": "How much is rye?",
+    "day": "2026-12-25",
+    "named": true,
+    "fact": "Price of rye",
+    "said": "3,000"
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1798156800,
+   "kind": "corrected",
+   "data": {
+    "site": "ama-cafe.example",
+    "assistant": "Assistant A",
+    "fact": "Price of rye",
+    "day": "2026-12-25"
+   }
+  },
+  {
+   "seq": 16,
+   "at": 1798156800,
+   "kind": "fact_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Opens"
+   }
+  },
+  {
+   "seq": 17,
+   "at": 1798156800,
+   "kind": "law",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/terms",
+    "on": true
+   }
+  },
+  {
+   "seq": 18,
+   "at": 1798156800,
+   "kind": "links",
+   "data": {
+    "site": "ama-cafe.example",
+    "of": "",
+    "day": "2026-12-25",
+    "rows": [
+     [
+      "https://a.example/x",
+      "https://ama-cafe.example/rye"
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 19,
+   "at": 1798156800,
+   "kind": "links",
+   "data": {
+    "site": "ama-cafe.example",
+    "of": "Rival",
+    "day": "2026-12-25",
+    "rows": [
+     [
+      "https://b.example/x",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 20,
+   "at": 1798156800,
+   "kind": "links_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "of": "Rival"
+   }
+  },
+  {
+   "seq": 21,
+   "at": 1798156800,
+   "kind": "question",
+   "data": {
+    "site": "ama-cafe.example",
+    "question": "How much is rye?",
+    "fact": "Price of rye"
+   }
+  },
+  {
+   "seq": 22,
+   "at": 1798156800,
+   "kind": "question",
+   "data": {
+    "site": "ama-cafe.example",
+    "question": "Who bakes?",
+    "fact": null
+   }
+  },
+  {
+   "seq": 23,
+   "at": 1798156800,
+   "kind": "question_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "question": "Who bakes?"
+   }
+  },
+  {
+   "seq": 24,
+   "at": 1798156800,
+   "kind": "name",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Ama Cafe",
+    "mine": true
+   }
+  },
+  {
+   "seq": 25,
+   "at": 1798156800,
+   "kind": "name",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Oven",
+    "mine": false
+   }
+  },
+  {
+   "seq": 26,
+   "at": 1798156800,
+   "kind": "name_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Oven"
+   }
+  },
+  {
+   "seq": 27,
+   "at": 1798156800,
+   "kind": "rival",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://oven.example/"
+   }
+  },
+  {
+   "seq": 28,
+   "at": 1798156800,
+   "kind": "rival",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://b.example/"
+   }
+  },
+  {
+   "seq": 29,
+   "at": 1798156800,
+   "kind": "rival_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "rival": "b.example"
+   }
+  },
+  {
+   "seq": 30,
+   "at": 1798156800,
+   "kind": "watch",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://oven.example/rye"
+   }
+  },
+  {
+   "seq": 31,
+   "at": 1798156800,
+   "kind": "club",
+   "data": {
+    "site": "ama-cafe.example",
+    "on": true
+   }
+  },
+  {
+   "seq": 32,
+   "at": 1798156800,
+   "kind": "hand",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "who": "oven.example",
+    "place": 1,
+    "day": "2026-12-25"
+   }
+  },
+  {
+   "seq": 33,
+   "at": 1798156800,
+   "kind": "rival_words",
+   "data": {
+    "site": "ama-cafe.example",
+    "rival": "oven.example",
+    "rows": [
+     [
+      "rye bread",
+      900
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 34,
+   "at": 1798156800,
+   "kind": "history",
+   "data": {
+    "site": "ama-cafe.example",
+    "tool": "Rank Book",
+    "kind": "place",
+    "rows": [
+     [
+      "mandazi",
+      "",
+      "2025-03-31",
+      124
+     ],
+     [
+      "mandazi",
+      "RW",
+      "2025-04-30",
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 35,
+   "at": 1798156800,
+   "kind": "history",
+   "data": {
+    "site": "ama-cafe.example",
+    "tool": "Old List",
+    "kind": "searches",
+    "rows": [
+     [
+      "mandazi",
+      "",
+      "2025-03-31",
+      1300
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 36,
+   "at": 1798156800,
+   "kind": "history_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "tool": "Old List",
+    "kind": "searches"
+   }
+  },
+  {
+   "seq": 37,
+   "at": 1798156800,
+   "kind": "no_letter",
+   "data": {
+    "host": "news.example"
+   }
+  },
+  {
+   "seq": 38,
+   "at": 1798156800,
+   "kind": "tag",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "tag": "Breakfast",
+    "on": true
+   }
+  },
+  {
+   "seq": 39,
+   "at": 1798156800,
+   "kind": "tag",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "tag": "Old",
+    "on": true
+   }
+  },
+  {
+   "seq": 40,
+   "at": 1798156800,
+   "kind": "tag",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "tag": "Old",
+    "on": false
+   }
+  },
+  {
+   "seq": 41,
+   "at": 1798156800,
+   "kind": "figures",
+   "data": {
+    "source": "planner_file",
+    "country": "KE",
+    "rows": [
+     [
+      "mandazi",
+      700,
+      "2026-12-25"
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 42,
+   "at": 1798156800,
+   "kind": "limit",
+   "data": {
+    "site": "ama-cafe.example",
+    "places": 5
+   }
+  },
+  {
+   "seq": 43,
+   "at": 1798156800,
+   "kind": "mark",
+   "data": {
+    "site": "ama-cafe.example",
+    "day": "2026-12-20",
+    "text": "New oven"
+   }
+  },
+  {
+   "seq": 44,
+   "at": 1798156800,
+   "kind": "mark",
+   "data": {
+    "site": "ama-cafe.example",
+    "day": "2026-12-21",
+    "text": "Closed"
+   }
+  },
+  {
+   "seq": 45,
+   "at": 1798156800,
+   "kind": "mark_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "day": "2026-12-21",
+    "text": "Closed"
+   }
+  },
+  {
+   "seq": 46,
+   "at": 1798156800,
+   "kind": "tone",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "friendly",
+    "good": true
+   }
+  },
+  {
+   "seq": 47,
+   "at": 1798156800,
+   "kind": "tone",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "slow",
+    "good": false
+   }
+  },
+  {
+   "seq": 48,
+   "at": 1798156800,
+   "kind": "tone_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "slow"
+   }
+  },
+  {
+   "seq": 49,
+   "at": 1798156800,
+   "kind": "announce",
+   "data": {
+    "site": "ama-cafe.example",
+    "on": true
+   }
+  },
+  {
+   "seq": 50,
+   "at": 1798156800,
+   "kind": "sheet",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Hill Bread",
+    "note": "Well done",
+    "parts": [
+     "news",
+     "visits"
+    ],
+    "monthly": true
+   }
+  },
+  {
+   "seq": 51,
+   "at": 1798156800,
+   "kind": "sheet",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Old",
+    "note": "",
+    "parts": [
+     "goals"
+    ],
+    "monthly": false
+   }
+  },
+  {
+   "seq": 52,
+   "at": 1798156800,
+   "kind": "sheet_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Old"
+   }
+  },
+  {
+   "seq": 53,
+   "at": 1798156800,
+   "kind": "ad_result",
+   "data": {
+    "site": "ama-cafe.example",
+    "clicks": 210,
+    "cost": 25400,
+    "orders": 7,
+    "expected": 240,
+    "day": "2026-12-25"
+   }
+  },
+  {
+   "seq": 54,
+   "at": 1798156800,
+   "kind": "moved",
+   "data": {
+    "site": "ama-cafe.example",
+    "pairs": [
+     [
+      "https://ama-cafe.example/a",
+      "https://ama-cafe.example/b"
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 55,
+   "at": 1798156800,
+   "kind": "listing",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://map.example/x"
+   }
+  },
+  {
+   "seq": 56,
+   "at": 1798156800,
+   "kind": "listing_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://map.example/x"
+   }
+  },
+  {
+   "seq": 57,
+   "at": 1798156800,
+   "kind": "fix",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/",
+    "check": "title",
+    "before": "a",
+    "after": "b",
+    "assist": false
+   }
+  },
+  {
+   "seq": 58,
+   "at": 1798156800,
+   "kind": "fix_move",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/",
+    "check": "title",
+    "to": "approved",
+    "reason": null
+   }
+  },
+  {
+   "seq": 59,
+   "at": 1798156800,
+   "kind": "fix_ask",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/rye",
+    "check": "title"
+   }
+  },
+  {
+   "seq": 60,
+   "at": 1798156800,
+   "kind": "prove",
+   "data": {
+    "site": "ama-cafe.example"
+   }
+  }
+ ]
+}

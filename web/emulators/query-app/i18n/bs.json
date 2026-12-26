@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV fajl",
+  "of_out_docx": "Word dokument",
+  "of_out_label": "Preuzmi kao",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Ispis",
+  "of_out_xlsx": "Excel radna knjiga",
+  "of_send_email_note": "E-poruka sadrži siguran link na fajl koji nakon nekog vremena ističe; fajl se čuva u LynkFiles.",
+  "of_send_file": "Datoteka",
+  "of_send_how": "Kako poslati",
+  "of_send_line_chat": "{file} u chatu s {to}",
+  "of_send_line_email": "{file} za {to}",
+  "of_send_now": "Pošalji sada",
+  "of_send_open": "Pošalji",
+  "of_send_queued": "Sačuvano za slanje. Šalje se čim budete na mreži.",
+  "of_send_sent": "Poslano. Prikazuje se kao prihvaćeno kada ga LynkOmni serveri prime.",
+  "of_send_to": "Pošalji kome",
+  "of_send_way_chat": "U chatu s kupcem",
+  "of_send_way_email": "E-mailom",
+  "of_send_why_chat": "Izaberite kupca.",
+  "of_send_why_email": "Upišite cijelu adresu e-pošte, na primjer ime@example.com.",
+  "of_send_why_file": "Izaberite vrstu fajla.",
+  "title": "Istraživanje ključnih riječi i položaja"
+ }
+}

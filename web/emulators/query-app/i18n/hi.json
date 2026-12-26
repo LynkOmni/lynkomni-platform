@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hi",
+ "native": "हिन्दी",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV फ़ाइल",
+  "of_out_docx": "Word दस्तावेज़",
+  "of_out_label": "इस रूप में पाएँ",
+  "of_out_pdf": "PDF फ़ाइल",
+  "of_out_print": "प्रिंट",
+  "of_out_xlsx": "Excel वर्कबुक",
+  "of_send_email_note": "ईमेल में फ़ाइल का सुरक्षित लिंक होता है जो कुछ समय बाद खत्म हो जाता है; फ़ाइल LynkFiles में रखी जाती है।",
+  "of_send_file": "फ़ाइल",
+  "of_send_how": "कैसे भेजें",
+  "of_send_line_chat": "{file} {to} के साथ चैट में",
+  "of_send_line_email": "{file} {to} को",
+  "of_send_now": "अभी भेजें",
+  "of_send_open": "भेजें",
+  "of_send_queued": "भेजने के लिए तैयार। ऑनलाइन होते ही चला जाएगा।",
+  "of_send_sent": "भेज दिया। LynkOmni के सर्वर इसे ले लें तो यह स्वीकृत दिखेगा।",
+  "of_send_to": "किसे भेजें",
+  "of_send_way_chat": "किसी ग्राहक के साथ चैट में",
+  "of_send_way_email": "ईमेल से",
+  "of_send_why_chat": "ग्राहक चुनें।",
+  "of_send_why_email": "पूरा ईमेल पता लिखें, जैसे name@example.com।",
+  "of_send_why_file": "फ़ाइल का प्रकार चुनें।",
+  "title": "कीवर्ड और खोज रैंकिंग की पड़ताल"
+ }
+}

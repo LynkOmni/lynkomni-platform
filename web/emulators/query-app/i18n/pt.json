@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "Ficheiro CSV",
+  "of_out_docx": "Documento Word",
+  "of_out_label": "Obter como",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Imprimir",
+  "of_out_xlsx": "Livro Excel",
+  "of_send_email_note": "O email leva uma ligação segura para o ficheiro que expira após algum tempo; o ficheiro fica guardado no LynkFiles.",
+  "of_send_file": "Ficheiro",
+  "of_send_how": "Como enviar",
+  "of_send_line_chat": "{file} na conversa com {to}",
+  "of_send_line_email": "{file} para {to}",
+  "of_send_now": "Enviar agora",
+  "of_send_open": "Enviar",
+  "of_send_queued": "Pronto para enviar. Segue assim que estiver online.",
+  "of_send_sent": "Enviado. Aparece como aceite quando os servidores da LynkOmni o recebem.",
+  "of_send_to": "Enviar para",
+  "of_send_way_chat": "Numa conversa com um cliente",
+  "of_send_way_email": "Por email",
+  "of_send_why_chat": "Escolha o cliente.",
+  "of_send_why_email": "Escreva o email completo, por exemplo name@example.com.",
+  "of_send_why_file": "Escolha um tipo de ficheiro.",
+  "title": "Pesquisa de palavras-chave e posições"
+ }
+}

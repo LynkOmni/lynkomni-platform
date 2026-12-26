@@ -17,7 +17,8 @@
   "never_paths": [
    "/search",
    "/search/",
-   "/webhp"
+   "/webhp",
+   "/maps"
   ],
   "never_labels": [
    "google",
@@ -153,7 +154,8 @@
    "day",
    "page",
    "kind_of_source",
-   "kind_of_device"
+   "kind_of_device",
+   "before"
   ],
   "never_kept": [
    "name",
@@ -191,11 +193,19 @@
   "spread_pct": 20
  },
  "links": {
+  "look_days": 30,
+  "read_a_day": 1000,
+  "everywhere": 100,
+  "anchor_websites": 10,
+  "mark_websites": 3,
+  "harm_shown": 5000,
   "attack_share_pct": 60,
   "attack_days": 7,
   "attack_min": 500,
   "gap_rivals": 3,
-  "bad_signs": 2
+  "bad_signs": 2,
+  "list_max": 20000,
+  "rivals_max": 10
  },
  "proof": {
   "min_pages": 10,
@@ -206,10 +216,59 @@
   "good": 3,
   "weak": 10
  },
+ "rivals": {
+  "most": 10,
+  "pages": 10,
+  "words": 20000,
+  "club_min": 10
+ },
+ "history": {
+  "rows_max": 100000,
+  "tools_max": 10,
+  "send_rows": 5000,
+  "place_max": 200
+ },
+ "open": {
+  "record_max_bytes": 8000000,
+  "pages_a_website": 50,
+  "titles_a_word": 200,
+  "tries": 3,
+  "claim_s": 21600,
+  "shown": 100,
+  "rise_words": 1000
+ },
  "answers": {
-  "repeat_min": 3
+  "repeat_min": 3,
+  "again_days": 14,
+  "facts_max": 200,
+  "noted_max": 2000,
+  "lands_most": 200,
+  "meanings_most": 6,
+  "signs_most": 20,
+  "outline_max": 10,
+  "every_days": 7,
+  "questions_max": 500,
+  "names_max": 30,
+  "asks_max": 100000,
+  "text_max": 2000,
+  "text_days": 90
  },
  "logs": {
+  "names": [
+   "Googlebot",
+   "bingbot",
+   "YandexBot",
+   "Baiduspider",
+   "DuckDuckBot",
+   "Applebot",
+   "GPTBot",
+   "OAI-SearchBot",
+   "ChatGPT-User",
+   "ClaudeBot",
+   "Claude-SearchBot",
+   "PerplexityBot",
+   "CCBot"
+  ],
   "waste_status": [
    301,
    302,
@@ -220,7 +279,25 @@
    500,
    502,
    503
-  ]
+  ],
+  "lists": {
+   "Googlebot": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+   "bingbot": "https://www.bing.com/toolbox/bingbot.json",
+   "DuckDuckBot": "https://duckduckgo.com/duckduckbot.json",
+   "Applebot": "https://search.developer.apple.com/applebot.json",
+   "GPTBot": "https://openai.com/gptbot.json",
+   "OAI-SearchBot": "https://openai.com/searchbot.json",
+   "ChatGPT-User": "https://openai.com/chatgpt-user.json",
+   "ClaudeBot": "https://claude.com/crawling/bots.json",
+   "Claude-SearchBot": "https://claude.com/crawling/bots.json",
+   "PerplexityBot": "https://www.perplexity.ai/perplexitybot.json",
+   "CCBot": "https://index.commoncrawl.org/ccbot.json"
+  },
+  "batch_bytes": 5000000,
+  "batch_open_bytes": 50000000,
+  "line_letters": 20000,
+  "days_back": 7,
+  "parts_most": 200
  },
  "adverts": {
   "libraries": [
@@ -284,7 +361,45 @@
    "undone": [],
    "refused": []
   },
-  "undo_days": 90
+  "undo_days": 90,
+  "by_script": [
+   "title",
+   "description"
+  ],
+  "text_max": {
+   "title": 300,
+   "description": 600,
+   "search": 40
+  },
+  "from_checks": {
+   "title": [
+    "title_missing",
+    "title_empty",
+    "title_long",
+    "title_short",
+    "title_same",
+    "title_shouts",
+    "title_repeats"
+   ],
+   "description": [
+    "description_missing",
+    "description_long",
+    "description_short",
+    "description_same"
+   ]
+  },
+  "drafted": {
+   "title": [
+    15,
+    60
+   ],
+   "description": [
+    50,
+    160
+   ]
+  },
+  "drafts_a_week": 10,
+  "refused_days": 90
  },
  "assist": {
   "may": [
@@ -548,9 +663,7 @@
    "level": "high",
    "fact": "https",
    "op": "eq",
-   "value": 0,
-   "say": "The page is not on a secure address",
-   "fix": "Move it to https and redirect the old address in one step"
+   "value": 0
   },
   {
    "id": "address_long",
@@ -558,9 +671,7 @@
    "level": "low",
    "fact": "url_len",
    "op": "gt",
-   "value": 115,
-   "say": "The address is very long",
-   "fix": "Use a short address with the main words"
+   "value": 115
   },
   {
    "id": "address_capitals",
@@ -568,9 +679,7 @@
    "level": "low",
    "fact": "url_upper",
    "op": "gt",
-   "value": 0,
-   "say": "The address has capital letters",
-   "fix": "Use small letters and redirect the old address"
+   "value": 0
   },
   {
    "id": "address_many_parts",
@@ -578,9 +687,7 @@
    "level": "low",
    "fact": "url_params",
    "op": "gt",
-   "value": 2,
-   "say": "The address carries many extras after the question mark",
-   "fix": "Give the page one clean address"
+   "value": 2
   },
   {
    "id": "address_underscore",
@@ -588,9 +695,7 @@
    "level": "low",
    "fact": "url_underscore",
    "op": "gt",
-   "value": 0,
-   "say": "Words in the address are joined by underscores",
-   "fix": "Join words with hyphens"
+   "value": 0
   },
   {
    "id": "address_space",
@@ -598,9 +703,7 @@
    "level": "medium",
    "fact": "url_space",
    "op": "gt",
-   "value": 0,
-   "say": "The address has a space",
-   "fix": "Replace spaces with hyphens"
+   "value": 0
   },
   {
    "id": "address_double_slash",
@@ -608,9 +711,7 @@
    "level": "medium",
    "fact": "url_double_slash",
    "op": "gt",
-   "value": 0,
-   "say": "The address has a double slash",
-   "fix": "Remove it and redirect"
+   "value": 0
   },
   {
    "id": "address_deep",
@@ -618,9 +719,7 @@
    "level": "low",
    "fact": "url_depth",
    "op": "gt",
-   "value": 5,
-   "say": "The address has many levels",
-   "fix": "Keep it to a few levels"
+   "value": 5
   },
   {
    "id": "address_session",
@@ -628,9 +727,7 @@
    "level": "high",
    "fact": "url_session",
    "op": "gt",
-   "value": 0,
-   "say": "The address carries a visit code",
-   "fix": "Never put visit codes in an address"
+   "value": 0
   },
   {
    "id": "address_repeat",
@@ -638,9 +735,7 @@
    "level": "medium",
    "fact": "url_repeat",
    "op": "gt",
-   "value": 0,
-   "say": "The address repeats the same part",
-   "fix": "Fix the link that builds it"
+   "value": 0
   },
   {
    "id": "page_gone",
@@ -651,9 +746,7 @@
    "value": [
     404,
     410
-   ],
-   "say": "The page does not exist",
-   "fix": "Bring it back or redirect it to the closest page"
+   ]
   },
   {
    "id": "server_fault",
@@ -661,9 +754,7 @@
    "level": "high",
    "fact": "status_5xx",
    "op": "gt",
-   "value": 0,
-   "say": "The website's server failed",
-   "fix": "Ask the host to fix the server fault"
+   "value": 0
   },
   {
    "id": "refused",
@@ -674,9 +765,7 @@
    "value": [
     401,
     403
-   ],
-   "say": "The page is closed to visitors",
-   "fix": "Open it, or take it out of links and the page list"
+   ]
   },
   {
    "id": "too_busy",
@@ -686,9 +775,7 @@
    "op": "in",
    "value": [
     429
-   ],
-   "say": "The server said it is too busy",
-   "fix": "Ask the host to allow more visits"
+   ]
   },
   {
    "id": "no_answer",
@@ -696,9 +783,7 @@
    "level": "high",
    "fact": "status",
    "op": "eq",
-   "value": 0,
-   "say": "The page did not answer",
-   "fix": "Check that the server is running"
+   "value": 0
   },
   {
    "id": "moved_twice",
@@ -706,9 +791,7 @@
    "level": "medium",
    "fact": "hops",
    "op": "gt",
-   "value": 1,
-   "say": "The visitor is sent on more than once",
-   "fix": "Point the first address straight to the last one"
+   "value": 1
   },
   {
    "id": "moved_round",
@@ -716,9 +799,7 @@
    "level": "high",
    "fact": "loop",
    "op": "gt",
-   "value": 0,
-   "say": "The page sends visitors in a circle",
-   "fix": "Break the circle with one final address"
+   "value": 0
   },
   {
    "id": "moved_short_time",
@@ -726,9 +807,7 @@
    "level": "low",
    "fact": "temp_redirect",
    "op": "gt",
-   "value": 0,
-   "say": "The move is marked as temporary",
-   "fix": "Mark it permanent if it will stay"
+   "value": 0
   },
   {
    "id": "moved_by_page",
@@ -736,9 +815,7 @@
    "level": "medium",
    "fact": "meta_refresh",
    "op": "gt",
-   "value": 0,
-   "say": "The page moves visitors by itself",
-   "fix": "Use a server redirect"
+   "value": 0
   },
   {
    "id": "moved_to_unsafe",
@@ -746,9 +823,7 @@
    "level": "high",
    "fact": "redirect_to_http",
    "op": "gt",
-   "value": 0,
-   "say": "A secure page sends visitors to an unsafe one",
-   "fix": "Send them to the secure address"
+   "value": 0
   },
   {
    "id": "says_found_but_empty",
@@ -756,9 +831,7 @@
    "level": "medium",
    "fact": "soft_404",
    "op": "gt",
-   "value": 0,
-   "say": "The page says it exists but shows not found",
-   "fix": "Answer with not found, or redirect"
+   "value": 0
   },
   {
    "id": "title_missing",
@@ -766,9 +839,7 @@
    "level": "high",
    "fact": "title_n",
    "op": "eq",
-   "value": 0,
-   "say": "The page has no title",
-   "fix": "Write a title that says what the page gives"
+   "value": 0
   },
   {
    "id": "title_empty",
@@ -776,9 +847,7 @@
    "level": "high",
    "fact": "title_empty",
    "op": "gt",
-   "value": 0,
-   "say": "The title is empty",
-   "fix": "Write a title"
+   "value": 0
   },
   {
    "id": "title_many",
@@ -786,9 +855,7 @@
    "level": "medium",
    "fact": "title_n",
    "op": "gt",
-   "value": 1,
-   "say": "The page has more than one title",
-   "fix": "Keep one"
+   "value": 1
   },
   {
    "id": "title_long",
@@ -796,9 +863,7 @@
    "level": "low",
    "fact": "title_len",
    "op": "gt",
-   "value": 60,
-   "say": "The title is too long and may be cut",
-   "fix": "Keep it to about 60 letters"
+   "value": 60
   },
   {
    "id": "title_short",
@@ -809,9 +874,7 @@
    "value": [
     1,
     14
-   ],
-   "say": "The title is very short",
-   "fix": "Add what the page is about"
+   ]
   },
   {
    "id": "title_same",
@@ -819,9 +882,7 @@
    "level": "medium",
    "fact": "title_dup",
    "op": "gt",
-   "value": 0,
-   "say": "Another page has the same title",
-   "fix": "Give each page its own title"
+   "value": 0
   },
   {
    "id": "title_shouts",
@@ -829,9 +890,7 @@
    "level": "low",
    "fact": "title_caps",
    "op": "gt",
-   "value": 0,
-   "say": "The title is all in capitals",
-   "fix": "Write it normally"
+   "value": 0
   },
   {
    "id": "title_repeats",
@@ -839,9 +898,7 @@
    "level": "low",
    "fact": "title_repeat",
    "op": "gt",
-   "value": 2,
-   "say": "The title repeats a word many times",
-   "fix": "Say it once"
+   "value": 2
   },
   {
    "id": "title_misplaced",
@@ -849,9 +906,7 @@
    "level": "medium",
    "fact": "title_in_body",
    "op": "gt",
-   "value": 0,
-   "say": "The title is in the wrong part of the page",
-   "fix": "Put it in the head"
+   "value": 0
   },
   {
    "id": "description_missing",
@@ -859,9 +914,7 @@
    "level": "medium",
    "fact": "desc_n",
    "op": "eq",
-   "value": 0,
-   "say": "No description for search results",
-   "fix": "Write one or two sentences"
+   "value": 0
   },
   {
    "id": "description_many",
@@ -869,9 +922,7 @@
    "level": "medium",
    "fact": "desc_n",
    "op": "gt",
-   "value": 1,
-   "say": "More than one description",
-   "fix": "Keep one"
+   "value": 1
   },
   {
    "id": "description_long",
@@ -879,9 +930,7 @@
    "level": "low",
    "fact": "desc_len",
    "op": "gt",
-   "value": 160,
-   "say": "The description may be cut",
-   "fix": "Keep it to about 160 letters"
+   "value": 160
   },
   {
    "id": "description_short",
@@ -892,9 +941,7 @@
    "value": [
     1,
     49
-   ],
-   "say": "The description says very little",
-   "fix": "Say what the visitor gets"
+   ]
   },
   {
    "id": "description_same",
@@ -902,9 +949,7 @@
    "level": "low",
    "fact": "desc_dup",
    "op": "gt",
-   "value": 0,
-   "say": "Another page has the same description",
-   "fix": "Write one for each page"
+   "value": 0
   },
   {
    "id": "main_heading_missing",
@@ -912,9 +957,7 @@
    "level": "medium",
    "fact": "h1_n",
    "op": "eq",
-   "value": 0,
-   "say": "No main heading",
-   "fix": "Add one main heading"
+   "value": 0
   },
   {
    "id": "main_heading_many",
@@ -922,9 +965,7 @@
    "level": "low",
    "fact": "h1_n",
    "op": "gt",
-   "value": 1,
-   "say": "Several main headings",
-   "fix": "Keep one and make the rest smaller"
+   "value": 1
   },
   {
    "id": "main_heading_long",
@@ -932,9 +973,7 @@
    "level": "low",
    "fact": "h1_len",
    "op": "gt",
-   "value": 90,
-   "say": "The main heading is long",
-   "fix": "Shorten it"
+   "value": 90
   },
   {
    "id": "main_heading_same",
@@ -942,9 +981,7 @@
    "level": "low",
    "fact": "h1_dup",
    "op": "gt",
-   "value": 0,
-   "say": "Another page has the same main heading",
-   "fix": "Give each page its own"
+   "value": 0
   },
   {
    "id": "heading_empty",
@@ -952,9 +989,7 @@
    "level": "low",
    "fact": "h_empty",
    "op": "gt",
-   "value": 0,
-   "say": "A heading is empty",
-   "fix": "Write it or remove it"
+   "value": 0
   },
   {
    "id": "heading_jump",
@@ -962,9 +997,7 @@
    "level": "low",
    "fact": "h_skip",
    "op": "gt",
-   "value": 0,
-   "say": "The headings jump a level",
-   "fix": "Use the levels in order"
+   "value": 0
   },
   {
    "id": "sections_missing",
@@ -972,9 +1005,7 @@
    "level": "low",
    "fact": "no_sections",
    "op": "gt",
-   "value": 0,
-   "say": "A long page has no section headings",
-   "fix": "Split it with headings"
+   "value": 0
   },
   {
    "id": "few_words",
@@ -985,9 +1016,7 @@
    "value": [
     1,
     149
-   ],
-   "say": "The page has very few words",
-   "fix": "Answer the visitor's question fully, or join it to another page"
+   ]
   },
   {
    "id": "no_words",
@@ -995,9 +1024,7 @@
    "level": "high",
    "fact": "words",
    "op": "eq",
-   "value": 0,
-   "say": "The page shows no words",
-   "fix": "Add the content as text"
+   "value": 0
   },
   {
    "id": "same_page",
@@ -1005,9 +1032,7 @@
    "level": "high",
    "fact": "dup_exact",
    "op": "gt",
-   "value": 0,
-   "say": "Another page has exactly the same words",
-   "fix": "Keep one and redirect the other"
+   "value": 0
   },
   {
    "id": "nearly_same_page",
@@ -1015,9 +1040,7 @@
    "level": "medium",
    "fact": "dup_near",
    "op": "gt",
-   "value": 0,
-   "say": "Another page is nearly the same",
-   "fix": "Join them or make each different"
+   "value": 0
   },
   {
    "id": "filler_words",
@@ -1025,9 +1048,7 @@
    "level": "high",
    "fact": "filler",
    "op": "gt",
-   "value": 0,
-   "say": "The page still has filler words",
-   "fix": "Write the real text"
+   "value": 0
   },
   {
    "id": "mostly_code",
@@ -1035,9 +1056,7 @@
    "level": "low",
    "fact": "text_pct",
    "op": "lt",
-   "value": 5,
-   "say": "Very little of the page is text",
-   "fix": "Remove code that is not needed"
+   "value": 5
   },
   {
    "id": "word_overused",
@@ -1045,9 +1064,7 @@
    "level": "low",
    "fact": "stuffing",
    "op": "gt",
-   "value": 0,
-   "say": "One word is used far too often",
-   "fix": "Write it the way people speak"
+   "value": 0
   },
   {
    "id": "hidden_words",
@@ -1055,9 +1072,7 @@
    "level": "medium",
    "fact": "hidden_text",
    "op": "gt",
-   "value": 0,
-   "say": "Words are hidden from visitors",
-   "fix": "Show them or remove them"
+   "value": 0
   },
   {
    "id": "old_parts",
@@ -1065,9 +1080,7 @@
    "level": "medium",
    "fact": "plugins",
    "op": "gt",
-   "value": 0,
-   "say": "The page uses parts that browsers no longer open",
-   "fix": "Replace them"
+   "value": 0
   },
   {
    "id": "main_address_missing",
@@ -1075,9 +1088,7 @@
    "level": "low",
    "fact": "canon_n",
    "op": "eq",
-   "value": 0,
-   "say": "The page does not name its main address",
-   "fix": "Name it"
+   "value": 0
   },
   {
    "id": "main_address_many",
@@ -1085,9 +1096,7 @@
    "level": "high",
    "fact": "canon_n",
    "op": "gt",
-   "value": 1,
-   "say": "The page names more than one main address",
-   "fix": "Keep one"
+   "value": 1
   },
   {
    "id": "main_address_short_form",
@@ -1095,9 +1104,7 @@
    "level": "low",
    "fact": "canon_rel",
    "op": "gt",
-   "value": 0,
-   "say": "The main address is not written in full",
-   "fix": "Write the full address"
+   "value": 0
   },
   {
    "id": "main_address_other_site",
@@ -1105,9 +1112,7 @@
    "level": "medium",
    "fact": "canon_other_site",
    "op": "gt",
-   "value": 0,
-   "say": "The main address is on another website",
-   "fix": "Check that this is meant"
+   "value": 0
   },
   {
    "id": "main_address_broken",
@@ -1115,9 +1120,7 @@
    "level": "high",
    "fact": "canon_broken",
    "op": "gt",
-   "value": 0,
-   "say": "The main address does not open",
-   "fix": "Point it to a page that opens"
+   "value": 0
   },
   {
    "id": "main_address_moved",
@@ -1125,9 +1128,7 @@
    "level": "medium",
    "fact": "canon_redirect",
    "op": "gt",
-   "value": 0,
-   "say": "The main address has moved",
-   "fix": "Name the final address"
+   "value": 0
   },
   {
    "id": "main_address_hidden",
@@ -1135,9 +1136,7 @@
    "level": "high",
    "fact": "canon_noindex",
    "op": "gt",
-   "value": 0,
-   "say": "The main address is hidden from search",
-   "fix": "Open it or name another"
+   "value": 0
   },
   {
    "id": "main_address_chain",
@@ -1145,9 +1144,7 @@
    "level": "medium",
    "fact": "canon_chain",
    "op": "gt",
-   "value": 0,
-   "say": "The main address names yet another one",
-   "fix": "Name the last one"
+   "value": 0
   },
   {
    "id": "main_address_part",
@@ -1155,9 +1152,7 @@
    "level": "low",
    "fact": "canon_fragment",
    "op": "gt",
-   "value": 0,
-   "say": "The main address points to a part of a page",
-   "fix": "Name the whole page"
+   "value": 0
   },
   {
    "id": "main_address_unsafe",
@@ -1165,9 +1160,7 @@
    "level": "medium",
    "fact": "canon_http",
    "op": "gt",
-   "value": 0,
-   "say": "The main address is not secure",
-   "fix": "Name the secure one"
+   "value": 0
   },
   {
    "id": "main_address_misplaced",
@@ -1175,9 +1168,7 @@
    "level": "medium",
    "fact": "canon_in_body",
    "op": "gt",
-   "value": 0,
-   "say": "The main address is in the wrong part of the page",
-   "fix": "Put it in the head"
+   "value": 0
   },
   {
    "id": "hidden_from_search",
@@ -1185,9 +1176,7 @@
    "level": "medium",
    "fact": "noindex",
    "op": "gt",
-   "value": 0,
-   "say": "The page asks not to be in search",
-   "fix": "Remove that if people should find it"
+   "value": 0
   },
   {
    "id": "links_not_followed",
@@ -1195,9 +1184,7 @@
    "level": "medium",
    "fact": "nofollow",
    "op": "gt",
-   "value": 0,
-   "say": "The page asks that its links are not followed",
-   "fix": "Remove that on your own pages"
+   "value": 0
   },
   {
    "id": "mixed_orders",
@@ -1205,9 +1192,7 @@
    "level": "high",
    "fact": "robots_conflict",
    "op": "gt",
-   "value": 0,
-   "say": "The page and the server give different orders to search robots",
-   "fix": "Give one order"
+   "value": 0
   },
   {
    "id": "no_preview",
@@ -1215,9 +1200,7 @@
    "level": "low",
    "fact": "nosnippet",
    "op": "gt",
-   "value": 0,
-   "say": "The page forbids a preview text",
-   "fix": "Allow it, unless you have a reason"
+   "value": 0
   },
   {
    "id": "closed_by_robots_file",
@@ -1225,9 +1208,7 @@
    "level": "medium",
    "fact": "robots_blocked",
    "op": "gt",
-   "value": 0,
-   "say": "The robots file closes this page",
-   "fix": "Open it if people should find it"
+   "value": 0
   },
   {
    "id": "hidden_and_closed",
@@ -1235,9 +1216,7 @@
    "level": "high",
    "fact": "noindex_blocked",
    "op": "gt",
-   "value": 0,
-   "say": "The page is hidden and closed at once, so robots never see that it is hidden",
-   "fix": "Open it in the robots file first"
+   "value": 0
   },
   {
    "id": "needed_file_closed",
@@ -1245,9 +1224,7 @@
    "level": "medium",
    "fact": "asset_blocked",
    "op": "gt",
-   "value": 0,
-   "say": "Files the page needs are closed to robots",
-   "fix": "Open styles and scripts"
+   "value": 0
   },
   {
    "id": "not_in_page_list",
@@ -1255,9 +1232,7 @@
    "level": "low",
    "fact": "not_in_sitemap",
    "op": "gt",
-   "value": 0,
-   "say": "The page is not in the page list",
-   "fix": "Add it"
+   "value": 0
   },
   {
    "id": "listed_but_hidden",
@@ -1265,9 +1240,7 @@
    "level": "medium",
    "fact": "sitemap_noindex",
    "op": "gt",
-   "value": 0,
-   "say": "The page list holds a hidden page",
-   "fix": "Take it out"
+   "value": 0
   },
   {
    "id": "listed_but_closed",
@@ -1275,9 +1248,7 @@
    "level": "medium",
    "fact": "sitemap_blocked",
    "op": "gt",
-   "value": 0,
-   "say": "The page list holds a closed page",
-   "fix": "Take it out"
+   "value": 0
   },
   {
    "id": "listed_but_broken",
@@ -1285,9 +1256,7 @@
    "level": "high",
    "fact": "sitemap_broken",
    "op": "gt",
-   "value": 0,
-   "say": "The page list holds a page that does not open",
-   "fix": "Take it out"
+   "value": 0
   },
   {
    "id": "listed_but_moved",
@@ -1295,9 +1264,7 @@
    "level": "medium",
    "fact": "sitemap_redirect",
    "op": "gt",
-   "value": 0,
-   "say": "The page list holds an old address",
-   "fix": "List the new one"
+   "value": 0
   },
   {
    "id": "listed_not_main",
@@ -1305,9 +1272,7 @@
    "level": "medium",
    "fact": "sitemap_not_main",
    "op": "gt",
-   "value": 0,
-   "say": "The page list holds a page that names another as main",
-   "fix": "List the main one"
+   "value": 0
   },
   {
    "id": "language_missing",
@@ -1315,9 +1280,7 @@
    "level": "medium",
    "fact": "lang_n",
    "op": "eq",
-   "value": 0,
-   "say": "The page does not say its language",
-   "fix": "Name the language"
+   "value": 0
   },
   {
    "id": "language_wrong",
@@ -1325,9 +1288,7 @@
    "level": "medium",
    "fact": "lang_bad",
    "op": "gt",
-   "value": 0,
-   "say": "The language code is not a real one",
-   "fix": "Use a real code"
+   "value": 0
   },
   {
    "id": "letters_unknown",
@@ -1335,9 +1296,7 @@
    "level": "medium",
    "fact": "charset_n",
    "op": "eq",
-   "value": 0,
-   "say": "The page does not say how its letters are written",
-   "fix": "Say UTF-8"
+   "value": 0
   },
   {
    "id": "letters_late",
@@ -1345,9 +1304,7 @@
    "level": "low",
    "fact": "charset_late",
    "op": "gt",
-   "value": 0,
-   "say": "The page says it too late",
-   "fix": "Say it first"
+   "value": 0
   },
   {
    "id": "not_for_phones",
@@ -1355,9 +1312,7 @@
    "level": "high",
    "fact": "viewport_n",
    "op": "eq",
-   "value": 0,
-   "say": "The page is not set for phones",
-   "fix": "Set the page width to the device"
+   "value": 0
   },
   {
    "id": "phone_setting_twice",
@@ -1365,9 +1320,7 @@
    "level": "medium",
    "fact": "viewport_n",
    "op": "gt",
-   "value": 1,
-   "say": "The phone setting is there twice",
-   "fix": "Keep one"
+   "value": 1
   },
   {
    "id": "phone_width_fixed",
@@ -1375,9 +1328,7 @@
    "level": "medium",
    "fact": "viewport_fixed",
    "op": "gt",
-   "value": 0,
-   "say": "The page has one fixed width",
-   "fix": "Use the device's width"
+   "value": 0
   },
   {
    "id": "old_page_type",
@@ -1385,9 +1336,7 @@
    "level": "low",
    "fact": "doctype_n",
    "op": "eq",
-   "value": 0,
-   "say": "The page does not say what type it is",
-   "fix": "Add the page type"
+   "value": 0
   },
   {
    "id": "head_cut",
@@ -1395,9 +1344,7 @@
    "level": "medium",
    "fact": "head_broken",
    "op": "gt",
-   "value": 0,
-   "say": "Something in the head ends it too early",
-   "fix": "Move page content out of the head"
+   "value": 0
   },
   {
    "id": "icon_missing",
@@ -1405,9 +1352,7 @@
    "level": "low",
    "fact": "favicon_n",
    "op": "eq",
-   "value": 0,
-   "say": "No small icon for the browser tab",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "picture_no_words",
@@ -1415,9 +1360,7 @@
    "level": "medium",
    "fact": "img_no_alt",
    "op": "gt",
-   "value": 0,
-   "say": "Pictures have no description",
-   "fix": "Describe each picture, or mark it as decoration"
+   "value": 0
   },
   {
    "id": "picture_words_long",
@@ -1425,9 +1368,7 @@
    "level": "low",
    "fact": "img_alt_long",
    "op": "gt",
-   "value": 0,
-   "say": "A picture's description is very long",
-   "fix": "Say it in one sentence"
+   "value": 0
   },
   {
    "id": "picture_words_file",
@@ -1435,9 +1376,7 @@
    "level": "low",
    "fact": "img_alt_file",
    "op": "gt",
-   "value": 0,
-   "say": "A picture's description is only its file name",
-   "fix": "Describe what it shows"
+   "value": 0
   },
   {
    "id": "picture_no_size",
@@ -1445,9 +1384,7 @@
    "level": "medium",
    "fact": "img_no_size",
    "op": "gt",
-   "value": 0,
-   "say": "Pictures have no size, so the page jumps",
-   "fix": "Give width and height"
+   "value": 0
   },
   {
    "id": "picture_heavy",
@@ -1455,9 +1392,7 @@
    "level": "medium",
    "fact": "img_heavy",
    "op": "gt",
-   "value": 0,
-   "say": "Heavy pictures",
-   "fix": "Make them smaller"
+   "value": 0
   },
   {
    "id": "picture_broken",
@@ -1465,9 +1400,7 @@
    "level": "high",
    "fact": "img_broken",
    "op": "gt",
-   "value": 0,
-   "say": "Pictures that do not open",
-   "fix": "Fix or remove them"
+   "value": 0
   },
   {
    "id": "picture_unsafe",
@@ -1475,9 +1408,7 @@
    "level": "medium",
    "fact": "img_http",
    "op": "gt",
-   "value": 0,
-   "say": "Pictures from an unsafe address",
-   "fix": "Use https"
+   "value": 0
   },
   {
    "id": "picture_empty",
@@ -1485,9 +1416,7 @@
    "level": "low",
    "fact": "img_empty",
    "op": "gt",
-   "value": 0,
-   "say": "A picture has no file",
-   "fix": "Remove it"
+   "value": 0
   },
   {
    "id": "picture_inside_page",
@@ -1495,9 +1424,7 @@
    "level": "low",
    "fact": "img_data_big",
    "op": "gt",
-   "value": 0,
-   "say": "Large pictures are written inside the page",
-   "fix": "Keep them as files"
+   "value": 0
   },
   {
    "id": "first_picture_waits",
@@ -1505,9 +1432,7 @@
    "level": "medium",
    "fact": "img_first_lazy",
    "op": "gt",
-   "value": 0,
-   "say": "The first picture is told to wait",
-   "fix": "Load it at once"
+   "value": 0
   },
   {
    "id": "pictures_all_at_once",
@@ -1515,9 +1440,7 @@
    "level": "low",
    "fact": "img_no_lazy",
    "op": "gt",
-   "value": 10,
-   "say": "Many pictures load at once",
-   "fix": "Load those lower down later"
+   "value": 10
   },
   {
    "id": "picture_old_kind",
@@ -1525,9 +1448,7 @@
    "level": "low",
    "fact": "img_old",
    "op": "gt",
-   "value": 0,
-   "say": "Pictures use an older, heavier kind of file",
-   "fix": "Use WebP or AVIF"
+   "value": 0
   },
   {
    "id": "link_broken",
@@ -1535,9 +1456,7 @@
    "level": "high",
    "fact": "link_broken",
    "op": "gt",
-   "value": 0,
-   "say": "Links to your own pages that do not open",
-   "fix": "Fix the link or redirect the page"
+   "value": 0
   },
   {
    "id": "link_out_broken",
@@ -1545,9 +1464,7 @@
    "level": "medium",
    "fact": "link_out_broken",
    "op": "gt",
-   "value": 0,
-   "say": "Links to other websites that do not open",
-   "fix": "Change or remove them"
+   "value": 0
   },
   {
    "id": "link_moved",
@@ -1555,9 +1472,7 @@
    "level": "low",
    "fact": "link_moved",
    "op": "gt",
-   "value": 0,
-   "say": "Links to pages that have moved",
-   "fix": "Point them to the new address"
+   "value": 0
   },
   {
    "id": "link_empty",
@@ -1565,9 +1480,7 @@
    "level": "medium",
    "fact": "link_empty",
    "op": "gt",
-   "value": 0,
-   "say": "Links with no words",
-   "fix": "Say where the link goes"
+   "value": 0
   },
   {
    "id": "link_vague",
@@ -1575,9 +1488,7 @@
    "level": "low",
    "fact": "link_vague",
    "op": "gt",
-   "value": 0,
-   "say": "Links that only say click here",
-   "fix": "Say where the link goes"
+   "value": 0
   },
   {
    "id": "link_script",
@@ -1585,9 +1496,7 @@
    "level": "medium",
    "fact": "link_script",
    "op": "gt",
-   "value": 0,
-   "say": "Links that robots cannot follow",
-   "fix": "Use a real address"
+   "value": 0
   },
   {
    "id": "link_unsafe",
@@ -1595,9 +1504,7 @@
    "level": "medium",
    "fact": "link_http",
    "op": "gt",
-   "value": 0,
-   "say": "Links to unsafe addresses of your own",
-   "fix": "Use https"
+   "value": 0
   },
   {
    "id": "link_not_trusted",
@@ -1605,9 +1512,7 @@
    "level": "medium",
    "fact": "link_nofollow_own",
    "op": "gt",
-   "value": 0,
-   "say": "Links to your own pages marked not to follow",
-   "fix": "Remove the mark"
+   "value": 0
   },
   {
    "id": "link_test_place",
@@ -1615,9 +1520,7 @@
    "level": "high",
    "fact": "link_local",
    "op": "gt",
-   "value": 0,
-   "say": "Links to a test computer",
-   "fix": "Use the real address"
+   "value": 0
   },
   {
    "id": "link_part_missing",
@@ -1625,9 +1528,7 @@
    "level": "low",
    "fact": "link_part_missing",
    "op": "gt",
-   "value": 0,
-   "say": "Links to a part of the page that is not there",
-   "fix": "Fix the link"
+   "value": 0
   },
   {
    "id": "link_too_many",
@@ -1635,9 +1536,7 @@
    "level": "low",
    "fact": "links_out",
    "op": "gt",
-   "value": 300,
-   "say": "Very many links on one page",
-   "fix": "Keep the useful ones"
+   "value": 300
   },
   {
    "id": "link_none",
@@ -1645,9 +1544,7 @@
    "level": "medium",
    "fact": "links_own",
    "op": "eq",
-   "value": 0,
-   "say": "No links to your other pages",
-   "fix": "Link to the next useful page"
+   "value": 0
   },
   {
    "id": "link_space",
@@ -1655,9 +1552,7 @@
    "level": "low",
    "fact": "link_space",
    "op": "gt",
-   "value": 0,
-   "say": "Spaces inside a link's address",
-   "fix": "Remove them"
+   "value": 0
   },
   {
    "id": "link_phone_wrong",
@@ -1665,9 +1560,7 @@
    "level": "medium",
    "fact": "link_tel_bad",
    "op": "gt",
-   "value": 0,
-   "say": "A phone link that cannot call",
-   "fix": "Write the number in full"
+   "value": 0
   },
   {
    "id": "link_mail_wrong",
@@ -1675,9 +1568,7 @@
    "level": "medium",
    "fact": "link_mail_bad",
    "op": "gt",
-   "value": 0,
-   "say": "An email link that cannot send",
-   "fix": "Fix the address"
+   "value": 0
   },
   {
    "id": "link_new_window_open",
@@ -1685,9 +1576,7 @@
    "level": "low",
    "fact": "link_blank",
    "op": "gt",
-   "value": 0,
-   "say": "A link opens a new window without protection",
-   "fix": "Add noopener"
+   "value": 0
   },
   {
    "id": "nobody_links_here",
@@ -1695,9 +1584,7 @@
    "level": "high",
    "fact": "links_in",
    "op": "eq",
-   "value": 0,
-   "say": "No page links to this one",
-   "fix": "Link to it from a page people visit"
+   "value": 0
   },
   {
    "id": "one_link_here",
@@ -1705,9 +1592,7 @@
    "level": "low",
    "fact": "links_in",
    "op": "eq",
-   "value": 1,
-   "say": "Only one page links to this one",
-   "fix": "Link to it from related pages"
+   "value": 1
   },
   {
    "id": "too_deep",
@@ -1718,9 +1603,7 @@
    "value": [
     4,
     6
-   ],
-   "say": "The page is many taps from the start",
-   "fix": "Bring it closer"
+   ]
   },
   {
    "id": "far_too_deep",
@@ -1728,9 +1611,7 @@
    "level": "high",
    "fact": "depth",
    "op": "gt",
-   "value": 6,
-   "say": "The page is very far from the start",
-   "fix": "Bring it closer"
+   "value": 6
   },
   {
    "id": "other_language_code",
@@ -1738,9 +1619,7 @@
    "level": "high",
    "fact": "hl_bad",
    "op": "gt",
-   "value": 0,
-   "say": "A language code is not a real one",
-   "fix": "Use a real code"
+   "value": 0
   },
   {
    "id": "other_language_no_self",
@@ -1748,9 +1627,7 @@
    "level": "medium",
    "fact": "hl_no_self",
    "op": "gt",
-   "value": 0,
-   "say": "The page does not list itself among its languages",
-   "fix": "Add it"
+   "value": 0
   },
   {
    "id": "other_language_no_return",
@@ -1758,9 +1635,7 @@
    "level": "high",
    "fact": "hl_no_return",
    "op": "gt",
-   "value": 0,
-   "say": "This page misses a link to one of its other languages",
-   "fix": "Add the missing link"
+   "value": 0
   },
   {
    "id": "other_language_twice",
@@ -1768,9 +1643,7 @@
    "level": "medium",
    "fact": "hl_dup",
    "op": "gt",
-   "value": 0,
-   "say": "One language is listed twice",
-   "fix": "Keep one"
+   "value": 0
   },
   {
    "id": "other_language_short",
@@ -1778,9 +1651,7 @@
    "level": "medium",
    "fact": "hl_rel",
    "op": "gt",
-   "value": 0,
-   "say": "A language address is not written in full",
-   "fix": "Write the full address"
+   "value": 0
   },
   {
    "id": "other_language_default",
@@ -1788,9 +1659,7 @@
    "level": "low",
    "fact": "hl_no_default",
    "op": "gt",
-   "value": 0,
-   "say": "No page for everyone else",
-   "fix": "Name one"
+   "value": 0
   },
   {
    "id": "other_language_broken",
@@ -1798,9 +1667,7 @@
    "level": "high",
    "fact": "hl_broken",
    "op": "gt",
-   "value": 0,
-   "say": "A language page does not open",
-   "fix": "Fix or remove it"
+   "value": 0
   },
   {
    "id": "other_language_moved",
@@ -1808,9 +1675,7 @@
    "level": "medium",
    "fact": "hl_moved",
    "op": "gt",
-   "value": 0,
-   "say": "A language page has moved",
-   "fix": "Name the final address"
+   "value": 0
   },
   {
    "id": "other_language_hidden",
@@ -1818,9 +1683,7 @@
    "level": "high",
    "fact": "hl_noindex",
    "op": "gt",
-   "value": 0,
-   "say": "A language page is hidden from search",
-   "fix": "Open it or remove it"
+   "value": 0
   },
   {
    "id": "other_language_not_main",
@@ -1828,9 +1691,7 @@
    "level": "medium",
    "fact": "hl_not_main",
    "op": "gt",
-   "value": 0,
-   "say": "A language page names another as main",
-   "fix": "List the main one"
+   "value": 0
   },
   {
    "id": "other_language_mismatch",
@@ -1838,9 +1699,7 @@
    "level": "medium",
    "fact": "hl_lang_differs",
    "op": "gt",
-   "value": 0,
-   "say": "A page is listed under a language it is not in",
-   "fix": "Fix the code"
+   "value": 0
   },
   {
    "id": "share_title",
@@ -1848,9 +1707,7 @@
    "level": "low",
    "fact": "og_title",
    "op": "eq",
-   "value": 0,
-   "say": "No title for sharing",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "share_description",
@@ -1858,9 +1715,7 @@
    "level": "low",
    "fact": "og_description",
    "op": "eq",
-   "value": 0,
-   "say": "No description for sharing",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "share_picture",
@@ -1868,9 +1723,7 @@
    "level": "low",
    "fact": "og_image",
    "op": "eq",
-   "value": 0,
-   "say": "No picture for sharing",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "share_address",
@@ -1878,9 +1731,7 @@
    "level": "low",
    "fact": "og_url",
    "op": "eq",
-   "value": 0,
-   "say": "No address for sharing",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "share_kind",
@@ -1888,9 +1739,7 @@
    "level": "low",
    "fact": "og_type",
    "op": "eq",
-   "value": 0,
-   "say": "No kind for sharing",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "share_picture_short",
@@ -1898,9 +1747,7 @@
    "level": "medium",
    "fact": "og_image_rel",
    "op": "gt",
-   "value": 0,
-   "say": "The sharing picture's address is not in full",
-   "fix": "Write it in full"
+   "value": 0
   },
   {
    "id": "share_address_differs",
@@ -1908,9 +1755,7 @@
    "level": "medium",
    "fact": "og_url_differs",
    "op": "gt",
-   "value": 0,
-   "say": "The sharing address differs from the main address",
-   "fix": "Make them the same"
+   "value": 0
   },
   {
    "id": "share_card",
@@ -1918,9 +1763,7 @@
    "level": "low",
    "fact": "tw_card",
    "op": "eq",
-   "value": 0,
-   "say": "No card kind for sharing",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "slow_start",
@@ -1928,9 +1771,7 @@
    "level": "high",
    "fact": "ms_first",
    "op": "gt",
-   "value": 800,
-   "say": "The server answers slowly",
-   "fix": "Use a nearer or faster server and keep ready copies"
+   "value": 800
   },
   {
    "id": "page_heavy",
@@ -1938,9 +1779,7 @@
    "level": "medium",
    "fact": "bytes_html",
    "op": "gt",
-   "value": 150000,
-   "say": "The page itself is heavy",
-   "fix": "Cut code that is not needed"
+   "value": 150000
   },
   {
    "id": "total_heavy",
@@ -1948,9 +1787,7 @@
    "level": "high",
    "fact": "bytes_total",
    "op": "gt",
-   "value": 2000000,
-   "say": "All together the page is heavy for a phone",
-   "fix": "Cut pictures and scripts"
+   "value": 2000000
   },
   {
    "id": "many_styles",
@@ -1958,9 +1795,7 @@
    "level": "low",
    "fact": "css_n",
    "op": "gt",
-   "value": 6,
-   "say": "Many style files",
-   "fix": "Join them"
+   "value": 6
   },
   {
    "id": "many_scripts",
@@ -1968,9 +1803,7 @@
    "level": "medium",
    "fact": "js_n",
    "op": "gt",
-   "value": 15,
-   "say": "Many scripts",
-   "fix": "Remove what you do not use"
+   "value": 15
   },
   {
    "id": "scripts_heavy",
@@ -1978,9 +1811,7 @@
    "level": "high",
    "fact": "bytes_js",
    "op": "gt",
-   "value": 500000,
-   "say": "Heavy scripts",
-   "fix": "Remove what you do not use"
+   "value": 500000
   },
   {
    "id": "styles_heavy",
@@ -1988,9 +1819,7 @@
    "level": "medium",
    "fact": "bytes_css",
    "op": "gt",
-   "value": 150000,
-   "say": "Heavy styles",
-   "fix": "Remove what you do not use"
+   "value": 150000
   },
   {
    "id": "scripts_block",
@@ -1998,9 +1827,7 @@
    "level": "medium",
    "fact": "js_blocking",
    "op": "gt",
-   "value": 0,
-   "say": "Scripts hold up the first screen",
-   "fix": "Let them wait"
+   "value": 0
   },
   {
    "id": "not_packed",
@@ -2008,9 +1835,7 @@
    "level": "medium",
    "fact": "not_compressed",
    "op": "gt",
-   "value": 0,
-   "say": "The page is sent without packing",
-   "fix": "Switch packing on"
+   "value": 0
   },
   {
    "id": "no_copy_kept",
@@ -2018,9 +1843,7 @@
    "level": "low",
    "fact": "no_cache",
    "op": "gt",
-   "value": 0,
-   "say": "Phones are not told what they may keep",
-   "fix": "Say how long files may be kept"
+   "value": 0
   },
   {
    "id": "styles_inside",
@@ -2028,9 +1851,7 @@
    "level": "low",
    "fact": "inline_css",
    "op": "gt",
-   "value": 50000,
-   "say": "Many styles written inside the page",
-   "fix": "Move them to a file"
+   "value": 50000
   },
   {
    "id": "scripts_inside",
@@ -2038,9 +1859,7 @@
    "level": "low",
    "fact": "inline_js",
    "op": "gt",
-   "value": 100000,
-   "say": "Much script written inside the page",
-   "fix": "Move it to a file"
+   "value": 100000
   },
   {
    "id": "page_complex",
@@ -2048,9 +1867,7 @@
    "level": "medium",
    "fact": "dom_n",
    "op": "gt",
-   "value": 1500,
-   "say": "The page has very many parts",
-   "fix": "Make it simpler"
+   "value": 1500
   },
   {
    "id": "page_nested",
@@ -2058,9 +1875,7 @@
    "level": "low",
    "fact": "dom_deep",
    "op": "gt",
-   "value": 32,
-   "say": "The parts are nested very deep",
-   "fix": "Make it simpler"
+   "value": 32
   },
   {
    "id": "many_letters_files",
@@ -2068,9 +1883,7 @@
    "level": "low",
    "fact": "font_n",
    "op": "gt",
-   "value": 4,
-   "say": "Many letter files",
-   "fix": "Use fewer"
+   "value": 4
   },
   {
    "id": "outside_scripts",
@@ -2078,9 +1891,7 @@
    "level": "low",
    "fact": "js_outside",
    "op": "gt",
-   "value": 5,
-   "say": "Many scripts from other companies",
-   "fix": "Keep only those you need"
+   "value": 5
   },
   {
    "id": "safe_only",
@@ -2088,9 +1899,7 @@
    "level": "medium",
    "fact": "no_hsts",
    "op": "gt",
-   "value": 0,
-   "say": "Browsers are not told to stay on the secure address",
-   "fix": "Switch it on"
+   "value": 0
   },
   {
    "id": "no_content_rule",
@@ -2098,9 +1907,7 @@
    "level": "low",
    "fact": "no_csp",
    "op": "gt",
-   "value": 0,
-   "say": "No rule about what may run on the page",
-   "fix": "Add a content rule"
+   "value": 0
   },
   {
    "id": "file_kind_guess",
@@ -2108,9 +1915,7 @@
    "level": "low",
    "fact": "no_nosniff",
    "op": "gt",
-   "value": 0,
-   "say": "Browsers may guess a file's kind",
-   "fix": "Forbid guessing"
+   "value": 0
   },
   {
    "id": "may_be_framed",
@@ -2118,9 +1923,7 @@
    "level": "low",
    "fact": "no_frame_rule",
    "op": "gt",
-   "value": 0,
-   "say": "Other websites may show this page inside theirs",
-   "fix": "Forbid it"
+   "value": 0
   },
   {
    "id": "sends_full_address",
@@ -2128,9 +1931,7 @@
    "level": "low",
    "fact": "no_referrer",
    "op": "gt",
-   "value": 0,
-   "say": "The page tells others the full address",
-   "fix": "Send only the website"
+   "value": 0
   },
   {
    "id": "no_device_rule",
@@ -2138,9 +1939,7 @@
    "level": "low",
    "fact": "no_permissions",
    "op": "gt",
-   "value": 0,
-   "say": "No rule about camera, microphone and place",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "unsafe_parts",
@@ -2148,9 +1947,7 @@
    "level": "high",
    "fact": "mixed",
    "op": "gt",
-   "value": 0,
-   "say": "Unsafe parts on a secure page",
-   "fix": "Use https for all of them"
+   "value": 0
   },
   {
    "id": "form_unsafe",
@@ -2158,9 +1955,7 @@
    "level": "high",
    "fact": "form_http",
    "op": "gt",
-   "value": 0,
-   "say": "A form sends to an unsafe address",
-   "fix": "Use https"
+   "value": 0
   },
   {
    "id": "password_unsafe",
@@ -2168,9 +1963,7 @@
    "level": "high",
    "fact": "password_http",
    "op": "gt",
-   "value": 0,
-   "say": "A password box on an unsafe page",
-   "fix": "Use https at once"
+   "value": 0
   },
   {
    "id": "server_tells",
@@ -2178,9 +1971,7 @@
    "level": "low",
    "fact": "server_version",
    "op": "gt",
-   "value": 0,
-   "say": "The server tells its version",
-   "fix": "Hide it"
+   "value": 0
   },
   {
    "id": "cookie_unsafe",
@@ -2188,9 +1979,7 @@
    "level": "medium",
    "fact": "cookie_unsafe",
    "op": "gt",
-   "value": 0,
-   "say": "A cookie is not marked secure",
-   "fix": "Mark it secure"
+   "value": 0
   },
   {
    "id": "outside_script_unchecked",
@@ -2198,9 +1987,7 @@
    "level": "low",
    "fact": "js_no_sri",
    "op": "gt",
-   "value": 0,
-   "say": "An outside script is not checked for changes",
-   "fix": "Add its fingerprint"
+   "value": 0
   },
   {
    "id": "box_no_name",
@@ -2208,9 +1995,7 @@
    "level": "high",
    "fact": "input_no_label",
    "op": "gt",
-   "value": 0,
-   "say": "Typing boxes without a name",
-   "fix": "Name each box"
+   "value": 0
   },
   {
    "id": "button_no_name",
@@ -2218,9 +2003,7 @@
    "level": "high",
    "fact": "button_empty",
    "op": "gt",
-   "value": 0,
-   "say": "Buttons without a name",
-   "fix": "Name each button"
+   "value": 0
   },
   {
    "id": "frame_no_name",
@@ -2228,9 +2011,7 @@
    "level": "medium",
    "fact": "iframe_no_title",
    "op": "gt",
-   "value": 0,
-   "say": "A frame without a name",
-   "fix": "Name it"
+   "value": 0
   },
   {
    "id": "table_no_head",
@@ -2238,9 +2019,7 @@
    "level": "medium",
    "fact": "table_no_head",
    "op": "gt",
-   "value": 0,
-   "say": "A table without headings",
-   "fix": "Add them"
+   "value": 0
   },
   {
    "id": "same_mark_twice",
@@ -2248,9 +2027,7 @@
    "level": "low",
    "fact": "dup_id",
    "op": "gt",
-   "value": 0,
-   "say": "Two parts share one mark",
-   "fix": "Give each its own"
+   "value": 0
   },
   {
    "id": "key_order_forced",
@@ -2258,9 +2035,7 @@
    "level": "medium",
    "fact": "tabindex_pos",
    "op": "gt",
-   "value": 0,
-   "say": "The order of the Tab key is forced",
-   "fix": "Leave it natural"
+   "value": 0
   },
   {
    "id": "video_no_words",
@@ -2268,9 +2043,7 @@
    "level": "high",
    "fact": "video_no_track",
    "op": "gt",
-   "value": 0,
-   "say": "A video without written words",
-   "fix": "Add captions"
+   "value": 0
   },
   {
    "id": "plays_by_itself",
@@ -2278,9 +2051,7 @@
    "level": "medium",
    "fact": "autoplay",
    "op": "gt",
-   "value": 0,
-   "say": "Sound or video starts by itself",
-   "fix": "Let the visitor start it"
+   "value": 0
   },
   {
    "id": "no_zoom",
@@ -2288,9 +2059,7 @@
    "level": "high",
    "fact": "viewport_noscale",
    "op": "gt",
-   "value": 0,
-   "say": "The page stops people from making it bigger",
-   "fix": "Allow zooming"
+   "value": 0
   },
   {
    "id": "main_part_missing",
@@ -2298,9 +2067,7 @@
    "level": "low",
    "fact": "main_n",
    "op": "eq",
-   "value": 0,
-   "say": "The main part is not marked",
-   "fix": "Mark it"
+   "value": 0
   },
   {
    "id": "menu_not_marked",
@@ -2308,9 +2075,7 @@
    "level": "low",
    "fact": "nav_n",
    "op": "eq",
-   "value": 0,
-   "say": "The menu is not marked",
-   "fix": "Mark it"
+   "value": 0
   },
   {
    "id": "moving_words",
@@ -2318,9 +2083,7 @@
    "level": "medium",
    "fact": "moving_text",
    "op": "gt",
-   "value": 0,
-   "say": "Words move or blink",
-   "fix": "Keep them still"
+   "value": 0
   },
   {
    "id": "role_unknown",
@@ -2328,9 +2091,7 @@
    "level": "medium",
    "fact": "role_bad",
    "op": "gt",
-   "value": 0,
-   "say": "A part has a role that does not exist",
-   "fix": "Use a real one"
+   "value": 0
   },
   {
    "id": "hidden_but_reached",
@@ -2338,9 +2099,7 @@
    "level": "medium",
    "fact": "hidden_focus",
    "op": "gt",
-   "value": 0,
-   "say": "A hidden part can still be reached by keys",
-   "fix": "Take it out of the order"
+   "value": 0
   },
   {
    "id": "box_no_hint",
@@ -2348,9 +2107,7 @@
    "level": "low",
    "fact": "input_no_autofill",
    "op": "gt",
-   "value": 0,
-   "say": "Boxes do not help phones fill in names and addresses",
-   "fix": "Say what each box is for"
+   "value": 0
   },
   {
    "id": "words_need_script",
@@ -2358,9 +2115,7 @@
    "level": "high",
    "fact": "js_words_pct",
    "op": "gt",
-   "value": 50,
-   "say": "Most words appear only after scripts run",
-   "fix": "Send the words with the page"
+   "value": 50
   },
   {
    "id": "links_need_script",
@@ -2368,9 +2123,7 @@
    "level": "medium",
    "fact": "js_links_only",
    "op": "gt",
-   "value": 0,
-   "say": "Links appear only after scripts run",
-   "fix": "Send the links with the page"
+   "value": 0
   },
   {
    "id": "title_changed_by_script",
@@ -2378,9 +2131,7 @@
    "level": "medium",
    "fact": "js_title",
    "op": "gt",
-   "value": 0,
-   "say": "A script changes the title",
-   "fix": "Send the right title at once"
+   "value": 0
   },
   {
    "id": "main_address_changed",
@@ -2388,9 +2139,7 @@
    "level": "high",
    "fact": "js_canon",
    "op": "gt",
-   "value": 0,
-   "say": "A script changes the main address",
-   "fix": "Send the right one at once"
+   "value": 0
   },
   {
    "id": "hidden_by_script",
@@ -2398,9 +2147,7 @@
    "level": "high",
    "fact": "js_noindex",
    "op": "gt",
-   "value": 0,
-   "say": "A script hides the page from search",
-   "fix": "Remove it"
+   "value": 0
   },
   {
    "id": "heading_needs_script",
@@ -2408,9 +2155,7 @@
    "level": "low",
    "fact": "js_h1",
    "op": "gt",
-   "value": 0,
-   "say": "The main heading appears only after scripts run",
-   "fix": "Send it with the page"
+   "value": 0
   },
   {
    "id": "page_data_needs_script",
@@ -2418,9 +2163,7 @@
    "level": "low",
    "fact": "js_data",
    "op": "gt",
-   "value": 0,
-   "say": "The page data appears only after scripts run",
-   "fix": "Send it with the page"
+   "value": 0
   },
   {
    "id": "no_writer",
@@ -2428,9 +2171,7 @@
    "level": "low",
    "fact": "no_author",
    "op": "gt",
-   "value": 0,
-   "say": "An article does not say who wrote it",
-   "fix": "Name the writer"
+   "value": 0
   },
   {
    "id": "no_date",
@@ -2438,9 +2179,7 @@
    "level": "low",
    "fact": "no_date",
    "op": "gt",
-   "value": 0,
-   "say": "An article does not say when it was written",
-   "fix": "Show the date"
+   "value": 0
   },
   {
    "id": "no_sources",
@@ -2448,9 +2187,7 @@
    "level": "low",
    "fact": "no_sources",
    "op": "gt",
-   "value": 0,
-   "say": "A long article links to no source",
-   "fix": "Link to where the facts come from"
+   "value": 0
   },
   {
    "id": "page_data_broken",
@@ -2458,9 +2195,7 @@
    "level": "high",
    "fact": "ld_broken",
    "op": "gt",
-   "value": 0,
-   "say": "The page data cannot be read",
-   "fix": "Fix it"
+   "value": 0
   },
   {
    "id": "page_data_missing",
@@ -2468,9 +2203,7 @@
    "level": "low",
    "fact": "ld_n",
    "op": "eq",
-   "value": 0,
-   "say": "No page data for search engines and assistants",
-   "fix": "Add it"
+   "value": 0
   },
   {
    "id": "page_data_unknown",
@@ -2478,9 +2211,7 @@
    "level": "medium",
    "fact": "ld_no_type",
    "op": "gt",
-   "value": 0,
-   "say": "Page data without a kind",
-   "fix": "Name its kind"
+   "value": 0
   },
   {
    "id": "price_differs",
@@ -2488,9 +2219,7 @@
    "level": "high",
    "fact": "ld_price_differs",
    "op": "gt",
-   "value": 0,
-   "say": "The price in the page data differs from the price shown",
-   "fix": "Make them the same"
+   "value": 0
   },
   {
    "id": "robots_file_missing",
@@ -2498,9 +2227,7 @@
    "level": "low",
    "fact": "site_no_robots",
    "op": "gt",
-   "value": 0,
-   "say": "No robots file",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "robots_file_fails",
@@ -2508,9 +2235,7 @@
    "level": "high",
    "fact": "site_robots_5xx",
    "op": "gt",
-   "value": 0,
-   "say": "The robots file fails, so search robots stay away",
-   "fix": "Fix it at once"
+   "value": 0
   },
   {
    "id": "everything_closed",
@@ -2518,9 +2243,7 @@
    "level": "high",
    "fact": "site_all_blocked",
    "op": "gt",
-   "value": 0,
-   "say": "The robots file closes the whole website",
-   "fix": "Open it"
+   "value": 0
   },
   {
    "id": "page_list_missing",
@@ -2528,9 +2251,7 @@
    "level": "medium",
    "fact": "site_no_sitemap",
    "op": "gt",
-   "value": 0,
-   "say": "No page list",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "page_list_broken",
@@ -2538,9 +2259,7 @@
    "level": "medium",
    "fact": "site_sitemap_bad",
    "op": "gt",
-   "value": 0,
-   "say": "The page list cannot be read",
-   "fix": "Fix it"
+   "value": 0
   },
   {
    "id": "page_list_too_long",
@@ -2548,9 +2267,7 @@
    "level": "medium",
    "fact": "site_sitemap_big",
    "op": "gt",
-   "value": 50000,
-   "say": "One page list holds too many pages",
-   "fix": "Split it"
+   "value": 50000
   },
   {
    "id": "two_front_doors",
@@ -2558,9 +2275,7 @@
    "level": "medium",
    "fact": "site_two_hosts",
    "op": "gt",
-   "value": 0,
-   "say": "The website opens with and without www",
-   "fix": "Send one to the other"
+   "value": 0
   },
   {
    "id": "unsafe_door_open",
@@ -2568,9 +2283,7 @@
    "level": "high",
    "fact": "site_http_open",
    "op": "gt",
-   "value": 0,
-   "say": "The unsafe address still opens",
-   "fix": "Send it to the secure one"
+   "value": 0
   },
   {
    "id": "not_found_says_found",
@@ -2578,9 +2291,7 @@
    "level": "medium",
    "fact": "site_soft_404",
    "op": "gt",
-   "value": 0,
-   "say": "Unknown addresses are answered as if they exist",
-   "fix": "Answer not found"
+   "value": 0
   },
   {
    "id": "assistants_file_missing",
@@ -2588,9 +2299,7 @@
    "level": "low",
    "fact": "site_no_llms",
    "op": "gt",
-   "value": 0,
-   "say": "No guide for AI readers",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "title_is_description",
@@ -2598,9 +2307,7 @@
    "level": "low",
    "fact": "title_is_desc",
    "op": "gt",
-   "value": 0,
-   "say": "The title and the description are the same",
-   "fix": "Let the description say more"
+   "value": 0
   },
   {
    "id": "same_words_other_place",
@@ -2608,9 +2315,7 @@
    "level": "low",
    "fact": "link_same_words",
    "op": "gt",
-   "value": 0,
-   "say": "The same words lead to different pages",
-   "fix": "Give each link its own words"
+   "value": 0
   },
   {
    "id": "phone_not_tappable",
@@ -2618,9 +2323,7 @@
    "level": "low",
    "fact": "phone_plain",
    "op": "gt",
-   "value": 0,
-   "say": "A phone number cannot be tapped",
-   "fix": "Make it a phone link"
+   "value": 0
   },
   {
    "id": "style_broken",
@@ -2628,9 +2331,7 @@
    "level": "high",
    "fact": "css_broken",
    "op": "gt",
-   "value": 0,
-   "say": "A style file does not open",
-   "fix": "Fix or remove it"
+   "value": 0
   },
   {
    "id": "script_broken",
@@ -2638,9 +2339,7 @@
    "level": "high",
    "fact": "js_broken",
    "op": "gt",
-   "value": 0,
-   "say": "A script does not open",
-   "fix": "Fix or remove it"
+   "value": 0
   },
   {
    "id": "page_two_names_first",
@@ -2648,9 +2347,7 @@
    "level": "medium",
    "fact": "pager_first",
    "op": "gt",
-   "value": 0,
-   "say": "Page two of a list names page one as main",
-   "fix": "Let each page name itself"
+   "value": 0
   },
   {
    "id": "data_price_wrong",
@@ -2658,9 +2355,7 @@
    "level": "high",
    "fact": "ld_price_bad",
    "op": "gt",
-   "value": 0,
-   "say": "A price in the page data is not a number",
-   "fix": "Write only the number"
+   "value": 0
   },
   {
    "id": "data_date_wrong",
@@ -2668,9 +2363,7 @@
    "level": "medium",
    "fact": "ld_date_bad",
    "op": "gt",
-   "value": 0,
-   "say": "A date in the page data is not a real date",
-   "fix": "Write year, month and day"
+   "value": 0
   },
   {
    "id": "data_rating_wrong",
@@ -2678,9 +2371,7 @@
    "level": "high",
    "fact": "ld_rating_bad",
    "op": "gt",
-   "value": 0,
-   "say": "A rating in the page data is outside its scale",
-   "fix": "Fix the rating"
+   "value": 0
   },
   {
    "id": "data_address_short",
@@ -2688,9 +2379,7 @@
    "level": "low",
    "fact": "ld_url_rel",
    "op": "gt",
-   "value": 0,
-   "say": "An address in the page data is not in full",
-   "fix": "Write it in full"
+   "value": 0
   },
   {
    "id": "data_money_wrong",
@@ -2698,9 +2387,7 @@
    "level": "high",
    "fact": "ld_currency_bad",
    "op": "gt",
-   "value": 0,
-   "say": "The money code in the page data is not a real one",
-   "fix": "Use the three-letter code"
+   "value": 0
   },
   {
    "id": "data_stock_wrong",
@@ -2708,9 +2395,7 @@
    "level": "medium",
    "fact": "ld_avail_bad",
    "op": "gt",
-   "value": 0,
-   "say": "The stock word in the page data is not a known one",
-   "fix": "Use a known word"
+   "value": 0
   },
   {
    "id": "data_twice",
@@ -2718,9 +2403,7 @@
    "level": "medium",
    "fact": "ld_twice",
    "op": "gt",
-   "value": 0,
-   "say": "The page describes two different products as its main one",
-   "fix": "Keep one"
+   "value": 0
   },
   {
    "id": "video_no_data",
@@ -2728,9 +2411,7 @@
    "level": "low",
    "fact": "video_no_data",
    "op": "gt",
-   "value": 0,
-   "say": "A video without page data",
-   "fix": "Describe the video"
+   "value": 0
   },
   {
    "id": "contact_missing",
@@ -2738,9 +2419,7 @@
    "level": "medium",
    "fact": "site_no_contact",
    "op": "gt",
-   "value": 0,
-   "say": "No page says how to reach you",
-   "fix": "Add a contact page"
+   "value": 0
   },
   {
    "id": "privacy_missing",
@@ -2748,9 +2427,7 @@
    "level": "medium",
    "fact": "site_no_privacy",
    "op": "gt",
-   "value": 0,
-   "say": "No privacy page",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "about_missing",
@@ -2758,9 +2435,7 @@
    "level": "low",
    "fact": "site_no_about",
    "op": "gt",
-   "value": 0,
-   "say": "No page says who you are",
-   "fix": "Add one"
+   "value": 0
   },
   {
    "id": "certificate_ends",
@@ -2768,9 +2443,7 @@
    "level": "high",
    "fact": "site_cert_days",
    "op": "lt",
-   "value": 21,
-   "say": "The security certificate ends soon",
-   "fix": "Renew it"
+   "value": 21
   },
   {
    "id": "old_security",
@@ -2778,9 +2451,7 @@
    "level": "high",
    "fact": "site_old_tls",
    "op": "gt",
-   "value": 0,
-   "say": "The website still accepts old security",
-   "fix": "Allow TLS 1.2 and newer only"
+   "value": 0
   },
   {
    "id": "robots_no_page_list",
@@ -2788,9 +2459,7 @@
    "level": "low",
    "fact": "site_robots_no_sitemap",
    "op": "gt",
-   "value": 0,
-   "say": "The robots file does not name the page list",
-   "fix": "Name it"
+   "value": 0
   },
   {
    "id": "page_list_future",
@@ -2798,9 +2467,7 @@
    "level": "low",
    "fact": "site_sitemap_future",
    "op": "gt",
-   "value": 0,
-   "say": "The page list has dates that have not come yet",
-   "fix": "Write true dates"
+   "value": 0
   },
   {
    "id": "page_list_no_dates",
@@ -2808,9 +2475,7 @@
    "level": "low",
    "fact": "site_sitemap_undated",
    "op": "gt",
-   "value": 0,
-   "say": "The page list has no dates",
-   "fix": "Say when each page changed"
+   "value": 0
   },
   {
    "id": "robots_slow",
@@ -2818,9 +2483,7 @@
    "level": "low",
    "fact": "site_robots_delay",
    "op": "gt",
-   "value": 10,
-   "say": "The robots file makes search robots wait long",
-   "fix": "Lower the wait"
+   "value": 10
   }
  ],
  "automations": [
@@ -2907,7 +2570,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts fall"
+   "implemented_by": "services/query.py fall"
   },
   {
    "id": "query-links-attack",
@@ -2924,7 +2587,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts links_attack"
+   "implemented_by": "services/query_harm.py day"
   },
   {
    "id": "query-lost-links",
@@ -2941,7 +2604,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts lost_links"
+   "implemented_by": "services/query.py lost_links"
   },
   {
    "id": "query-page-moved",
@@ -2975,7 +2638,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts before_publish"
+   "implemented_by": "services/query.py before_publish"
   },
   {
    "id": "query-fix-proof",
@@ -2992,7 +2655,58 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts fix_proof"
+   "implemented_by": "services/query.py fix_proof"
+  },
+  {
+   "id": "query-ask-answers",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "pro",
+   "trigger": "schedule:minute",
+   "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py ask_answers"
+  },
+  {
+   "id": "query-rivals",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:weekly",
+   "action": "Read the rivals' pages a person asked to watch, by their own robots files, and list what changed",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py rivals_week"
+  },
+  {
+   "id": "query-popularity",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:monthly",
+   "action": "Take the new month's popularity steps from the free public list",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py popularity"
   },
   {
    "id": "query-wrong-answer",
@@ -3001,7 +2715,7 @@
    "family": "lynkquery",
    "min_tier": "pro",
    "trigger": "schedule:daily",
-   "action": "Ask again when a correction was sent, and say whether the assistant is right now",
+   "action": "Two weeks after a wrong answer was corrected, remind the person to ask the assistant again",
    "level": "inform",
    "assist": null,
    "touches": [],
@@ -3009,7 +2723,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts wrong_answer"
+   "implemented_by": "services/query.py wrong_answer"
   },
   {
    "id": "query-season",
@@ -3026,7 +2740,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts season"
+   "implemented_by": "services/query.py season"
   },
   {
    "id": "query-free-and-paid",
@@ -3043,7 +2757,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts free_and_paid"
+   "implemented_by": "services/query.py free_and_paid"
   },
   {
    "id": "query-client-reports",
@@ -3052,15 +2766,15 @@
    "family": "lynkquery",
    "min_tier": "pro",
    "trigger": "schedule:monthly",
-   "action": "Send each client its own report on the 1st, once, with its own logo",
-   "level": "auto",
+   "action": "Prepare each client's own report on the 1st, once, with its websites only, for a person to send",
+   "level": "draft",
    "assist": null,
    "touches": [],
-   "customer_message": true,
+   "customer_message": false,
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts client_reports",
+   "implemented_by": "services/query.py client_reports",
    "consent": "opt_in"
   },
   {
@@ -3078,7 +2792,161 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts source_stopped"
+   "implemented_by": "services/query.py source_stopped"
+  },
+  {
+   "id": "query-goals",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell the owner once when a goal is reached, or when its day has passed without it",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py goals"
+  },
+  {
+   "id": "query-open-copy",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:minute",
+   "action": "Read the newest free public copy of the web, file by file, for links to websites followed here",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py open_copy"
+  },
+  {
+   "id": "query-rising",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Say which followed words rise in two sources at once, marked as early",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py rising"
+  },
+  {
+   "id": "query-place-moves",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell the owner when a followed word moves by at least the number of places the business chose, once for each move",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py place_moves"
+  },
+  {
+   "id": "query-robot-lists",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Read the address lists that search engines and AI companies publish for their own robots, so false robots are recognised",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py robot_lists"
+  },
+  {
+   "id": "query-tell-engines",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell search engines which pages of the website are new, changed or gone, when the owner or a manager switched it on",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py tell_engines"
+  },
+  {
+   "id": "query-own-reports",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:monthly",
+   "action": "Prepare each report the business wants every month, once, for a person to read and send",
+   "level": "draft",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py own_reports",
+   "consent": "opt_in"
+  },
+  {
+   "id": "query-moved-addresses",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "After a move, look at every old address once a week for 90 days and tell the owner when one no longer leads to its new page; look at listings once a week as well",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py site_day"
+  },
+  {
+   "id": "query-draft-fixes",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Draft a page title or description by LynkAssist for the findings worth most, from the page's own words and the business's facts; a person approves each",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py draft_fixes"
   }
  ],
  "connections": [
@@ -3232,5 +3100,240 @@
    "consent": "merchant",
    "build_section": "12"
   }
- ]
+ ],
+ "counter": {
+  "hosts": {
+   "search": [
+    "google",
+    "bing",
+    "duckduckgo",
+    "yahoo",
+    "yandex",
+    "baidu",
+    "ecosia",
+    "naver",
+    "qwant",
+    "startpage"
+   ],
+   "assistant": [
+    "chatgpt.com",
+    "chat.openai.com",
+    "perplexity.ai",
+    "claude.ai",
+    "gemini.google.com",
+    "copilot.microsoft.com",
+    "meta.ai"
+   ],
+   "social": [
+    "facebook.com",
+    "instagram.com",
+    "t.co",
+    "x.com",
+    "linkedin.com",
+    "tiktok.com",
+    "pinterest",
+    "youtube.com",
+    "reddit.com",
+    "threads.net"
+   ]
+  },
+  "sources": [
+   "search",
+   "assistant",
+   "social",
+   "website",
+   "direct"
+  ],
+  "devices": [
+   "phone",
+   "tablet",
+   "computer"
+  ],
+  "page_max": 200,
+  "pages_a_day": 5000,
+  "a_minute": 3000,
+  "keep_months": 25,
+  "script_max_bytes": 14000,
+  "ways_a_day": 5000
+ },
+ "search_box": {
+  "pages": 2000,
+  "text_max": 4000,
+  "results": 10,
+  "typo_letters": 5,
+  "title_worth": 8,
+  "head_worth": 4,
+  "text_worth": 1,
+  "near_pct": 40
+ },
+ "hard": {
+  "easy": 35,
+  "hard": 65,
+  "most_pct": 3,
+  "tags_most": 50,
+  "tag_letters": 40
+ },
+ "news": {
+  "limit": 3,
+  "limit_most": 50
+ },
+ "see": {
+  "notes_most": 500,
+  "note_letters": 120,
+  "tone_most": 100,
+  "tone_letters": 40,
+  "list_most": 50000,
+  "tell_most": 10000,
+  "ranges_days": 30,
+  "ranges_most": 5000
+ },
+ "writing": {
+  "parts_most": 20,
+  "words_most": 3000,
+  "letters_most": 40000
+ },
+ "reports": {
+  "parts": [
+   "health",
+   "visits",
+   "places",
+   "goals",
+   "pages",
+   "news",
+   "todo",
+   "labels",
+   "ways",
+   "parts",
+   "rivals",
+   "links",
+   "named",
+   "tone",
+   "facts"
+  ],
+  "first": [
+   "health",
+   "visits",
+   "places",
+   "goals",
+   "pages",
+   "news"
+  ],
+  "most": 50,
+  "name_letters": 80,
+  "note_letters": 1000
+ },
+ "more": {
+  "theme_least": 3,
+  "themes_most": 20,
+  "full_page_words": 300,
+  "learn_clicks": 100,
+  "learn_least": 3,
+  "first_x10": 15,
+  "results_most": 500
+ },
+ "speed": {
+  "days": 28,
+  "least": 20,
+  "share_pct": 75,
+  "pages": 10,
+  "kinds": {
+   "shown": {
+    "good": 2500,
+    "slow": 4000,
+    "steps": [
+     500,
+     1000,
+     1500,
+     2000,
+     2500,
+     3000,
+     3500,
+     4000,
+     5000,
+     7000,
+     10000,
+     60000
+    ]
+   },
+   "answered": {
+    "good": 200,
+    "slow": 500,
+    "steps": [
+     50,
+     100,
+     150,
+     200,
+     300,
+     400,
+     500,
+     800,
+     1500,
+     10000
+    ]
+   },
+   "jumped": {
+    "good": 100,
+    "slow": 250,
+    "steps": [
+     10,
+     25,
+     50,
+     100,
+     150,
+     200,
+     250,
+     500,
+     1000,
+     10000
+    ]
+   }
+  }
+ },
+ "moved": {
+  "most": 500,
+  "watch_days": 90,
+  "look_days": 7
+ },
+ "listings": {
+  "most": 20,
+  "look_days": 7
+ },
+ "front_door": {
+  "a_day": 200,
+  "shown": 5,
+  "ticket_s": 3600
+ },
+ "draw": {
+  "words_below": 60,
+  "a_check": 100,
+  "html_max": 4000000
+ },
+ "door": {
+  "asks_most": 20,
+  "changes_most": 200,
+  "every_s": 60,
+  "rounds": 5,
+  "kept_bytes": 4194304,
+  "answers_kept": 100000
+ },
+ "leave": {
+  "days": 7,
+  "ticket_minutes": 10
+ },
+ "screen": {
+  "days": 62,
+  "pages": 500,
+  "log": 100,
+  "words": 1000,
+  "words_more": 500,
+  "drafts": 5,
+  "pages_shown": 2000,
+  "findings": 1000,
+  "old": 1000,
+  "voice": 1000,
+  "drop": 1000,
+  "gone": 1000,
+  "history_words": 500,
+  "history_rows": 50000
+ }
 }

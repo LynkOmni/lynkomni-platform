@@ -4648,6 +4648,44 @@
    "blocks_note": "LynkAds' product mark, picture, billing family, product page, domain and ads"
   },
   {
+   "id": "lynkquery_outside_sources",
+   "name": "LynkQuery's outside sources: the free public web copy, the free list of most visited websites, rising topics, telling search engines about a changed page, a browser of our own for pages built by scripts, the customer's own AI account, and the writer of first drafts",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The build has no server that may read the open web, and no customer has connected an account yet. Every part runs on its sandbox behind its interface (services/query_partners.py).",
+   "placeholders": [
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxAnswerSource"
+    },
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxPopularityBands"
+    },
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxPublicCopy"
+    },
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxTopicInterest"
+    },
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxTellEngines"
+    },
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxPageDrawer"
+    },
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxTextWriter"
+    }
+   ],
+   "done_when": "Each part has its real adapter beside the sandbox one, tried on real files and real accounts. No part ever needs a paid data supplier; the customer's own AI account is billed by its provider to the customer."
+  },
+  {
    "id": "lynkquery_name_clearance",
    "name": "The lawyer clears the name LynkQuery",
    "blocks": [],
