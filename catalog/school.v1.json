@@ -687,5 +687,63 @@
   ],
   "weeks_max": 13,
   "rule": "A duty such as the gate, the yard or the dining hall has its days, its times and how many people it needs. The rota is proposed so that everyone's minutes stay as equal as they can, never for somebody who is away, teaching or on another duty then. A duty nobody can take is named, never left out in silence. A head who did not make it approves it. Two people may swap: both say yes, and a head confirms."
+ },
+ "life": {
+  "log": {
+   "kinds": [
+    "meal",
+    "sleep",
+    "care",
+    "milestone"
+   ],
+   "write": [
+    "owner",
+    "head",
+    "nurse"
+   ],
+   "hours": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "rule": "In a nursery the class's own teacher writes down each child's meals, sleep, care and first steps, and a guardian who may see the record reads their own child's day. A wrong line is replaced and stays in the record. A child is fetched only by somebody who may. Who is still here after the agreed hour is a list for the person at the door, never a charge by itself."
+  },
+  "away": {
+   "days_max": 30,
+   "rule": "A guardian who may see the record says before the day that a learner will be away, with the reason. The register takes it as excused, and never over a mark somebody made. The reason is read only by the class's teacher, the office and the head."
+  },
+  "boarding": {
+   "plan": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "run": [
+    "owner",
+    "head",
+    "office",
+    "nurse"
+   ],
+   "allow": [
+    "owner",
+    "head"
+   ],
+   "pass_days_max": 30,
+   "rule": "A bed is for one learner. A learner leaves the house only on a pass that a guardian who may signed and a head allowed, with the person named on it, looked up again at the door. The night's roll ends when everybody is seen or out on a pass; with somebody missing only a head ends it, with what was done. Somebody not seen is never shown as safe."
+  },
+  "wallet": {
+   "take": [
+    "owner",
+    "head",
+    "office",
+    "bursar"
+   ],
+   "undo": [
+    "owner",
+    "head",
+    "bursar"
+   ],
+   "rule": "Money a guardian pays ahead for a learner is held by the payment provider and only counted here; it counts once the provider confirms it. The guardian sets how much may be spent in a day, and before that nothing is. The person at the counter is told only yes or no. A meal is never refused because of money. What is left goes back to the family through the provider."
+  }
  }
 }

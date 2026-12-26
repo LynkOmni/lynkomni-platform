@@ -67,6 +67,10 @@ def problems(r):
     out += [f"the rota rule says: {w}" for w in ("never left out in silence", "did not make it", "both say yes") if w not in r["rota"]["rule"]]
     if not set(r["rota"]["approve"]) <= set(c["lead"]) or not set(r["rota"]["roles"]) <= roles:
         out.append("a head approves the rota, and duties are for roles of this register")
+    for part, words in (("log", ("never a charge by itself", "only by somebody who may")), ("away", ("never over a mark",)), ("boarding", ("a head allowed", "never shown as safe")), ("wallet", ("only yes or no", "never refused because of money", "once the provider confirms"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r["life"][part]["rule"]]
+    if not set(r["life"]["boarding"]["allow"]) <= set(c["lead"]) or "office" in r["life"]["wallet"]["undo"]:
+        out.append("a head allows a leave pass, and whoever stands at the counter never takes a sale back")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out
