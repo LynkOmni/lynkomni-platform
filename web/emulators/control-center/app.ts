@@ -24,6 +24,7 @@ import type { CpData, CpLook } from "../../../ts/src/controlview.js";
 import { earnAct, earnHtml, newEvView } from "../../../ts/src/earnview.js";
 import type { EvData } from "../../../ts/src/earnview.js";
 import { lmDayOf, lmEarn, lmEntry, lmLeft, lmReceive, lmRefund, lmRows, lmShare } from "../../../ts/src/layoutmoney.js";
+import { LAYOUT_MONEY } from "../../../ts/src/layoutmoney.generated.js";
 import { cwTotals } from "../../../ts/src/controlwatch.js";
 import type { CwPart, CwRow } from "../../../ts/src/controlwatch.js";
 import { LiveQuality } from "../../../ts/src/assistquality.js";
@@ -94,8 +95,8 @@ function totals(k: Stage): CpData {
 /** What layouts brought LynkOmni (samples; services/layout_money.py and services/layout_books.py in real use). */
 const TODAY = lmDayOf(Math.floor(NOW / 1000)); let EV = newEvView(TODAY);
 function earned(k: Stage): EvData {
-  const sorts = [["E2", 90_000, "online"], ["E1h", 52_000, "cash"], ["E1g", 14_000, "online"], ["E3s", 41_000, "online"], ["E3r", 8_500, "online"], ["E14", 7_000, "online"], ["E15", 24_000, "cash"]] as const, lands = [["RW", "RWF", 14], ["KE", "USD", 1], ["GH", "USD", 1]] as const, l = [];
-  for (let i = 0; i < 260; i++) { const [e, base, how] = sorts[i % 7]!, [land, cur, big] = lands[i % 3]!, n = Math.round((base * big * (60 + ((i * 37) % 80))) / 100), at = Math.floor(NOW / 1000) - ((i * 53) % 300) * 86_400; let x = lmEntry(`s${i}`, e, how, cur, n, lmShare(e, n, { cur }), at, land); if (i % 11 === 5) x = lmRefund(x, n, at + 3 * 86_400); const day = at + (8 + (i % 20)) * 86_400; if (day * 1000 < NOW) { x = lmEarn(x, day); if (lmLeft(x) && (day + 5 * 86_400) * 1000 < NOW && i % 5) x = lmReceive(x, lmLeft(x), day + 5 * 86_400); } l.push(x); }
+  const sorts = [["E2", 90_000, "online"], ["E1h", 52_000, "cash"], ["E1g", 14_000, "online"], ["E3s", 41_000, "online"], ["E3r", 8_500, "online"], ["E14", 7_000, "online"], ["E15", 24_000, "cash"]] as const, home = DATA.packOrder.filter((c) => DATA.packs[c]).slice(0, 3), lands = home.map((c, i): [string, string, number] => [c, i ? LAYOUT_MONEY.rates.currency : DATA.packs[c]!.currency, i ? 1 : 14]), l = [];
+  for (let i = 0; i < 260; i++) { const [e, base, how] = sorts[i % 7]!, [land, cur, big] = lands[i % lands.length]!, n = Math.round((base * big * (60 + ((i * 37) % 80))) / 100), at = Math.floor(NOW / 1000) - ((i * 53) % 300) * 86_400; let x = lmEntry(`s${i}`, e, how, cur, n, lmShare(e, n, { cur }), at, land); if (i % 11 === 5) x = lmRefund(x, n, at + 3 * 86_400); const day = at + (8 + (i % 20)) * 86_400; if (day * 1000 < NOW) { x = lmEarn(x, day); if (lmLeft(x) && (day + 5 * 86_400) * 1000 < NOW && i % 5) x = lmReceive(x, lmLeft(x), day + 5 * 86_400); } l.push(x); }
   return { rows: lmRows(l), today: TODAY, wrong: k === "layouts_differ" ? [{ what: "payout", ref: "LOTRP-4820-5137-3967", by: 100, cur: "USD" }] : [] };
 }
 /** LynkAssist's quality desk (samples; services/assist_quality.py in real use). TOLD: the wrong answers handed on to the people who correct them. */
