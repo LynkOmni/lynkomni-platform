@@ -9290,6 +9290,45 @@
    "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
   },
   {
+   "id": "MRK-21",
+   "title": "One wine, three countries' laws and three hundred buyers",
+   "does": "One wine, three countries' laws and three hundred buyers",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-22",
+   "title": "A pharmacy with one pharmacist and a licence that ends",
+   "does": "A pharmacy with one pharmacist and a licence that ends",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-23",
+   "title": "Ninety-six orders on a butcher's scale",
+   "does": "Ninety-six orders on a butcher's scale",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
    "id": "STK-03",
    "title": "Supplier account",
    "does": "A supplier uploads its catalogue for an agreement, ships an order in parts and turns it into invoices, and two suppliers bid in a live reverse auction that ends in an award; first on LynkStock alone, then joined with LynkAcc's incoming bills",

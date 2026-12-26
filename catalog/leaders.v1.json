@@ -6670,9 +6670,9 @@
     {
      "id": "special_categories",
      "leader": "Age checks and pharmacy rules",
-     "lynkomni": "Not yet: categories with their own rules: age-checked items, pharmacy, hot food and goods by weight",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Alcohol only where a country's lawyer said the age, the hours and whether it may be delivered, with the buyer's passed age check and an ID looked at each time; pharmacy items only from a licensed pharmacy whose pharmacist accepts every order; allergens on every dish; hot food made again when it waited too long; and things sold by weight paid to the exact gram, never above what was asked",
+     "built": true,
+     "where": "core/market_rules.py, services/market_rules.py, ts/src/marketrules.ts, ts/src/marketrulesview.ts"
     },
     {
      "id": "buyers_and_sellers",
@@ -6703,7 +6703,10 @@
     "MRK-17",
     "MRK-18",
     "MRK-19",
-    "MRK-20"
+    "MRK-20",
+    "MRK-21",
+    "MRK-22",
+    "MRK-23"
    ],
    "status": "building",
    "compared": "2026-12-22"

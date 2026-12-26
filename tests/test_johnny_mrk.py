@@ -1,4 +1,4 @@
-"""Johnny's MRK-01 to MRK-20 (section 7, beat the leader for LynkMarket): twenty difficult days in a marketplace, on LynkMarket's real
+"""Johnny's MRK-01 to MRK-23 (section 7, beat the leader for LynkMarket): twenty-three difficult days in a marketplace, on LynkMarket's real
 engine, used on its own. Johnny works at Microsoft; the shops, buyers and figures are invented samples in US cents. Every expected figure
 is worked by hand beside it (TST-001)."""
 import json, os, unittest, uuid
@@ -199,6 +199,47 @@ class Mrk(unittest.TestCase):
         # ten orders for each of ten kinds in each shop; one shop's totals add up to 2 x (1,000 + s), all shops' to 2 x (20,000 + 190) = 40,380
         self.assertEqual(paid, 40380 * 90); self.assertEqual(due, 40380 * 10 + 40380 * 10 + 20190 * 10); ev = [e for m in shops for e in self.p.c.store.since(m)]; back = sum(e["payload"]["amount"] for e in ev if e["type"] in ("MarketRefundDue", "MarketBackDue")); self.assertEqual(back, due)
         kept = sum(o["paid"] - o["back"] - (o["paid"] if o["refund"] == "returned" else 0) for o in self.k.orders.values()); self.assertEqual((kept, paid - due), (2624700, 2624700)); self.assertEqual(sum(b["state"] == "returned" for b in self.k.backs.values()), 400)          # 3,634,200 - 1,009,500; 200 in full and 200 by half
+
+    def _open(self, m, country, category, day0=DAY0, until=400, who=(), **law):
+        x = self.p.market_rules; x.confirm_law(country, category, True, "sample act", "sample lawyer", day0, **law); [x.saw_licence(m, category, a, day0 + until, who) for a in ("amy", "ben")]
+    def _in(self, name, country, currency):
+        m = str(uuid.uuid4()); self.p.business.create(m, name, "shop", country, currency, now=T0); self.k.set_shop(m, own={"rule": "fixed", "fee": 500, "by": "own_rider"}); return m
+
+    def test_mrk_21_one_wine_three_countries_and_three_hundred_buyers(self):
+        """The same wine in three invented laws: 18 with delivery; 21, pickup only, sold from 10:00 to 20:00; and not at all. 300 people: 100 checked
+        at 18, 100 checked at 21 and 100 who never passed a check."""
+        a, b, c = self._in("Contoso Wines", "KE", "KES"), self._in("Fabrikam Cellar", "RW", "RWF"), self._in("Northwind Bar", "TZ", "TZS")
+        self._open(a, "KE", "alcohol", age=18, delivery=True); self._open(b, "RW", "alcohol", age=21, delivery=False, hours=(600, 1200)); self.assertIn("law", self.no(self.item, c, "Red wine", 1800, category="alcohol"))
+        wa, wb = self.item(a, "Red wine", 1800, category="alcohol"), self.item(b, "Red wine", 1800, category="alcohol")
+        for i in range(200): self.p.check_cases.good[(f"p{i}", "over_age")] = {"check": "c", "at": T0, "until": T0 + 90 * D, "age": 18 if i < 100 else 21}
+        go = lambda m, w, now, way="pickup", total=1800: [self.buy(f"p{i}", m, [(w, 1000)], total, way, "cash", now) for i in range(300)]; said = lambda v: (sum("refused" not in x for x in v), sorted({x["refused"] for x in v if "refused" in x}))
+        self.assertEqual(said(go(a, wa, T0, "delivery", 2300)), (200, ["age_check"]))                                             # 18 is enough: the 18s and the 21s
+        self.assertEqual(said(go(b, wb, T0)), (100, ["age_check"]))                                                                # 10:00 in Kigali: only the 21s
+        self.assertEqual(said(go(b, wb, T0 - MIN)), (0, ["not_now"])); self.assertEqual(said(go(b, wb, T0 + 10 * H)), (0, ["not_now"])); self.assertEqual(said(go(b, wb, T0, "delivery", 2300)), (0, ["pickup_only"]))      # 09:59, 20:00 and to the door
+        o = next(x for x in self.k.orders.values() if x["merchant"] == b)["id"]; [self.k.shop_moves(b, o, x, now=T0) for x in ("accepted", "ready")]; code = self.k.hand_code(self.k.orders[o]["buyer"], o)
+        self.assertEqual(self.k.hand_over(b, o, code, T0)["why"], "look_at_id"); self.assertEqual(self.k.hand_over(b, o, code, T0, saw_id=True)["cash_taken"], 1800)
+
+    def test_mrk_22_a_pharmacy_with_one_pharmacist_and_a_licence_that_ends(self):
+        """200 orders of 1 to 4 boxes at 4.50; at most 3 in one order. The licence ends after day 10."""
+        m = self._in("Woodgrove Pharmacy", "KE", "KES"); self._open(m, "KE", "pharmacy", until=10, who=("lea",), delivery=True); a = self.item(m, "Pain relief", 450, category="pharmacy")
+        v = [self.buy(f"b{i}", m, [(a, (i % 4 + 1) * 1000)], 450 * (i % 4 + 1), pay="cash") for i in range(200)]; ok = [x for x in v if "refused" not in x]
+        self.assertEqual((len(ok), {x["refused"] for x in v if "refused" in x}), (150, {"too_many"})); self.assertEqual(sum(x["total"] for x in ok), 50 * (450 + 900 + 1350))       # 50 each of 1, 2 and 3 boxes: 135,000
+        for x in ok:
+            with self.assertRaises(PermissionError): self.k.shop_moves(m, x["order"], "accepted", now=T0, staff="tom")
+            self.assertEqual(self.k.shop_moves(m, x["order"], "accepted", now=T0, staff="lea"), "accepted")
+        self.assertTrue(M.shown(self.k.listings[a])); self.k.tick(T0 + 10 * D); self.assertTrue(M.shown(self.k.listings[a])); self.k.tick(T0 + 11 * D); self.assertFalse(M.shown(self.k.listings[a]))
+        self.assertFalse(M.may_repeat([self.k.listings[a]])); self.assertEqual(M.may_return({"days": 30, "who_pays": "shop"}, "pharmacy", T0, T0), "not_this_kind")
+
+    def test_mrk_23_ninety_six_orders_on_a_butchers_scale(self):
+        """800 g asked at 12.50 a kilo, 10.00 each. The scale says 800, 790 ... 730 g in turn, twelve times. A half cent goes up on what is paid, so
+        what goes back is 0, 12, 25, 37, 50, 62, 75 and 87 cents: 3.48 for eight, 41.76 for all."""
+        m = self.shop(); a = self.item(m, "Beef", 1250, category="fresh_food", facts={"by_weight": True, "allergens": []}); back = []
+        for i in range(96):
+            v = self.buy(f"b{i}", m, [(a, 800)], 1000); o = v["order"]; self.k.provider_answer(v["payment"], True, now=T0); self.k.shop_moves(m, o, "accepted", now=T0)
+            self.assertEqual(self.p.market_rules.weigh(m, o, a, 719, T0), {"why": "too_light"}); back.append(self.p.market_rules.weigh(m, o, a, 800 - i % 8 * 10, T0)["back"]); self.k.shop_moves(m, o, "ready", now=T0); self.assertTrue(self.k.hand_over(m, o, self.k.hand_code(f"b{i}", o), T0)["ok"])
+        self.assertEqual(back[:8], [0, 12, 25, 37, 50, 62, 75, 87]); due = self.of(m, "MarketBackDue"); self.assertEqual((sum(e["amount"] for e in due), len(due)), (4176, 84)); self.assertEqual(96 * 1000 - 4176, 91824)
+        for e in due: self.k.provider_answer(self.k.give_back(m, e["back_id"], T0), True, now=T0)
+        self.assertEqual(sum(o["back"] for o in self.k.orders.values()), 4176); self.assertEqual(self.of(m, "MarketFoodWaiting"), [])
 
 
 if __name__ == "__main__":
