@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Terima",
   "pt_age_current": "Belum sampai tempoh",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Taip harga melebihi sifar.",
   "su_why_row_twice": "Barang ini ada dua kali dalam senarai.",
   "su_why_row_unit": "Unit ini bukan yang dalam perjanjian.",
-  "su_why_rows": "Tambah sekurang-kurangnya satu baris, dan tidak lebih daripada 20,000.",
+  "su_why_rows": "Tambah sekurang-kurangnya satu baris, dan tidak lebih daripada 20000.",
   "su_why_ship_more": "Itu lebih daripada yang dipesan.",
   "su_why_staff": "Hanya pemilik atau pengurus menerima kiriman pembekal.",
   "su_why_state": "Ini tidak boleh dilakukan sekarang.",

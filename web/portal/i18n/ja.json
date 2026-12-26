@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "承諾する",
   "pt_age_current": "期限前",
@@ -411,7 +411,7 @@
   "su_why_row_price": "ゼロより大きい価格を入力してください。",
   "su_why_row_twice": "この品目は一覧に二回あります。",
   "su_why_row_unit": "単位が契約と違います。",
-  "su_why_rows": "一行以上、20,000行以下にしてください。",
+  "su_why_rows": "一行以上、20000行以下にしてください。",
   "su_why_ship_more": "注文した数を超えています。",
   "su_why_staff": "仕入先から届いたものを受け入れられるのは、オーナーか管理者だけです。",
   "su_why_state": "今はこの操作を行えません。",

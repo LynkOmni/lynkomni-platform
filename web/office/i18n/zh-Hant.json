@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "任務需要有效日期，今天或之後。",
   "dr_why_meeting": "請填寫標題、將來的日期和時間，以及分鐘數。",
   "dr_why_mention": "您只能提及此商機團隊的成員。請先將他們加入團隊。",
-  "dr_why_note": "請先填寫備註，最多 4,000 個字元。",
+  "dr_why_note": "請先填寫備註，最多 4000 個字元。",
   "dr_why_open_tasks": "此人還有未完成的任務。請先移交。",
   "dr_why_own": "每個人只能連接自己的信箱和行事曆。",
   "dr_why_own_note": "只有備註的作者可以撤回備註。",

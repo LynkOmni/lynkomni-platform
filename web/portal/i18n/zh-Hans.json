@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "接受",
   "pt_age_current": "尚未到期",
@@ -411,7 +411,7 @@
   "su_why_row_price": "请输入大于零的价格。",
   "su_why_row_twice": "此商品在列表中出现了两次。",
   "su_why_row_unit": "单位与协议不符。",
-  "su_why_rows": "请至少添加一行，且不超过 20,000 行。",
+  "su_why_rows": "请至少添加一行，且不超过 20000 行。",
   "su_why_ship_more": "超过了订购数量。",
   "su_why_staff": "只有所有者或经理才能接受供应商发送的内容。",
   "su_why_state": "现在无法执行此操作。",

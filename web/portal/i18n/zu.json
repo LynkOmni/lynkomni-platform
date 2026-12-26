@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Yamukela",
   "pt_age_current": "Isikhathi asikafiki",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Thayipha intengo engaphezu kukaziro.",
   "su_why_row_twice": "Le nto isohlwini kabili.",
   "su_why_row_unit": "Iyunithi akuyona esesivumelwaneni.",
-  "su_why_rows": "Engeza okungenani umugqa owodwa, ungeqi ku-20,000.",
+  "su_why_rows": "Engeza okungenani umugqa owodwa, ungeqi ku-20000.",
   "su_why_ship_more": "Lokho kungaphezu kwalokho oku-odiwe.",
   "su_why_staff": "Umnikazi noma umphathi kuphela owamukela okuthunyelwa ngabahlinzeki.",
   "su_why_state": "Lokhu angeke kwenziwe manje.",

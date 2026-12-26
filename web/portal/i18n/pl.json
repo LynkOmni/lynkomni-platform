@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Przyjmij",
   "pt_age_current": "Jeszcze nie wymagalne",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Wpisz cenę większą od zera.",
   "su_why_row_twice": "Ta pozycja jest na liście dwa razy.",
   "su_why_row_unit": "Jednostka jest inna niż w umowie.",
-  "su_why_rows": "Dodaj co najmniej jeden wiersz i nie więcej niż 20,000.",
+  "su_why_rows": "Dodaj co najmniej jeden wiersz i nie więcej niż 20000.",
   "su_why_ship_more": "To więcej, niż zamówiono.",
   "su_why_staff": "Tylko właściciel lub kierownik przyjmuje to, co wysyłają dostawcy.",
   "su_why_state": "Teraz nie da się tego zrobić.",

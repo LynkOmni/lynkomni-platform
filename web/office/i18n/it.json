@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Un compito ha bisogno di una data vera, da oggi in poi.",
   "dr_why_meeting": "Indichi un titolo, una data e un'ora future e una durata in minuti.",
   "dr_why_mention": "Può menzionare solo le persone del gruppo di questa trattativa. Le aggiunga prima al gruppo.",
-  "dr_why_note": "Scriva prima la nota, fino a 4,000 caratteri.",
+  "dr_why_note": "Scriva prima la nota, fino a 4000 caratteri.",
   "dr_why_open_tasks": "Questa persona ha ancora compiti aperti. Li passi prima a qualcun altro.",
   "dr_why_own": "Ognuno collega solo la propria email e il proprio calendario.",
   "dr_why_own_note": "Solo chi ha scritto una nota può ritirarla.",

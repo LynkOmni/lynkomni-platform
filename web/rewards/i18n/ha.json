@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Cire ranar haihuwata",
   "rw_birthday_why": "Ba da rana da wata, kada ka ba da shekara, ka samu: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Ba ka kan layi.",
   "rw_why_once_a_year": "Ana iya canza ranar haihuwa sau ɗaya a shekara.",
   "rw_why_percent": "Ƙarin maki daga 0 zuwa 200% ne.",
-  "rw_why_points": "Maki suna buƙatar adadin da ya wuce sifili da maki 1 zuwa 1,000 a kansa.",
+  "rw_why_points": "Maki suna buƙatar adadin da ya wuce sifili da maki 1 zuwa 1000 a kansa.",
   "rw_why_points_first": "Matakai da lada suna buƙatar maki. Fara cika maki.",
   "rw_why_role": "Mai shi ko manaja ne kawai zai iya yin wannan.",
   "rw_why_state": "Ba za a iya yin wannan yanzu ba.",

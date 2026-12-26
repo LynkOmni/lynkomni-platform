@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "誕生日を削除",
   "rw_birthday_why": "年は不要です。日と月を入力して受け取れます: {gift}。",
@@ -166,7 +166,7 @@
   "rw_why_offline": "オフラインです。",
   "rw_why_once_a_year": "誕生日は一年に一回変更できます。",
   "rw_why_percent": "追加ポイントは 0 から 200% です。",
-  "rw_why_points": "ポイントには、ゼロより大きい金額と、それに付く 1 から 1,000 ポイントが必要です。",
+  "rw_why_points": "ポイントには、ゼロより大きい金額と、それに付く 1 から 1000 ポイントが必要です。",
   "rw_why_points_first": "ランクと特典にはポイントが必要です。先にポイントを入力してください。",
   "rw_why_role": "これはオーナーかマネージャーだけができます。",
   "rw_why_state": "今はこの操作はできません。",

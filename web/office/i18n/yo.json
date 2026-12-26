@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Iṣẹ́ kan nílò ọjọ́ tó tọ́, òní tàbí lẹ́yìn náà.",
   "dr_why_meeting": "Ẹ fi àkọlé, ọjọ́ àti àkókò tó ń bọ̀, àti gígùn ní ìṣẹ́jú sílẹ̀.",
   "dr_why_mention": "Àwọn ènìyàn inú ẹgbẹ́ àdéhùn yìí nìkan lẹ lè mẹ́nu bà. Ẹ kọ́kọ́ fi wọ́n kún ẹgbẹ́ náà.",
-  "dr_why_note": "Ẹ kọ́kọ́ kọ àkọsílẹ̀ náà, ó pọ̀ jù lẹ́tà 4,000.",
+  "dr_why_note": "Ẹ kọ́kọ́ kọ àkọsílẹ̀ náà, ó pọ̀ jù lẹ́tà 4000.",
   "dr_why_open_tasks": "Ẹni yìí ṣì ní àwọn iṣẹ́ tí kò tíì parí. Ẹ kọ́kọ́ fà wọ́n lé ẹlòmíràn lọ́wọ́.",
   "dr_why_own": "Ẹnì kọ̀ọ̀kan ń so ímeèlì àti kàlẹ́ńdà tirẹ̀ nìkan pọ̀.",
   "dr_why_own_note": "Ẹni tó kọ àkọsílẹ̀ nìkan ló lè gbà á padà.",

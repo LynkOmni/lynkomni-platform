@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "A task needs a real date, today or later.",
   "dr_why_meeting": "Give a title, a date and time from now on, and a length in minutes.",
   "dr_why_mention": "You can mention only people on this deal's team. Add them to the team first.",
-  "dr_why_note": "Write the note first, up to 4,000 characters.",
+  "dr_why_note": "Write the note first, up to 4000 characters.",
   "dr_why_open_tasks": "This person still has open tasks. Hand them over first.",
   "dr_why_own": "Each person connects only their own email and calendar.",
   "dr_why_own_note": "Only the person who wrote a note can take it back.",

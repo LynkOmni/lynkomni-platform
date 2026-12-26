@@ -555,8 +555,8 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "9e3a827128bc66e56a07e2b2e7668b883dd1034b6c61ecb0d0ff4b8555a2400d",
+   "date": "2026-12-26",
+   "fingerprint": "3967d7e646bb009e4ce9750a2952f134fc58a77fdb96fe600387ccbd16221159",
    "retranslated": 761,
    "texts": 761
   },
@@ -569,9 +569,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "6d0411306f8dd559095e702903be423b687e6db074afd895b35b1222c0f459f3",
-   "retranslated": 32,
+   "date": "2026-12-26",
+   "fingerprint": "31582c2c51f81a9d6f4719d5b69c3e9fc2dd1b60b53ebbcc3d0ba5c6a2e9c26a",
+   "retranslated": 438,
    "texts": 438
   },
   "pos": {
@@ -667,9 +667,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "e74f25ba4257f04269da5a93c40376930081d920ef3c9652bfa4d3fcf5323cdd",
-   "retranslated": 5,
+   "date": "2026-12-26",
+   "fingerprint": "712b42f49427a289dfe49cf6ee8d06f5b73378dfe5ee0d674eb8dda66706efb5",
+   "retranslated": 1590,
    "texts": 1590
   },
   "status-page": {

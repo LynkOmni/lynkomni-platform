@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Karɓa",
   "pt_age_current": "Lokaci bai yi ba",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Rubuta farashi sama da sifili.",
   "su_why_row_twice": "Wannan kaya yana cikin jeri sau biyu.",
   "su_why_row_unit": "Ma'aunin ba na yarjejeniya ba ne.",
-  "su_why_rows": "Ƙara aƙalla layi ɗaya, kada ya wuce 20,000.",
+  "su_why_rows": "Ƙara aƙalla layi ɗaya, kada ya wuce 20000.",
   "su_why_ship_more": "Ya wuce abin da aka yi oda.",
   "su_why_staff": "Mai shi ko manaja ne kaɗai yake karɓar abin da masu kawo kaya suke aikawa.",
   "su_why_state": "Ba za a iya yin wannan yanzu ba.",

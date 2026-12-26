@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Yọ ọjọ́ ìbí mi kúrò",
   "rw_birthday_why": "Fún wa ní ọjọ́ àti oṣù, má ṣe fún wa ní ọdún, kí o sì gba: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "O kò sí lórí ayélujára.",
   "rw_why_once_a_year": "Ẹ̀ẹ̀kan lọ́dún ni a lè yí ọjọ́ ìbí padà.",
   "rw_why_percent": "Àfikún àmì jẹ́ láti 0 sí 200%.",
-  "rw_why_points": "Àmì nílò iye tó ju òdo lọ àti àmì 1 sí 1,000 fún un.",
+  "rw_why_points": "Àmì nílò iye tó ju òdo lọ àti àmì 1 sí 1000 fún un.",
   "rw_why_points_first": "Ìpele àti èrè nílò àmì. Kọ́kọ́ kún àmì.",
   "rw_why_role": "Olùní tàbí alákòóso nìkan ló lè ṣe èyí.",
   "rw_why_state": "A kò lè ṣe èyí báyìí.",

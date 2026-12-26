@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Ondoa siku yangu ya kuzaliwa",
   "rw_birthday_why": "Toa siku na mwezi, kamwe si mwaka, na upate: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Hauko mtandaoni.",
   "rw_why_once_a_year": "Siku ya kuzaliwa inaweza kubadilishwa mara moja kwa mwaka.",
   "rw_why_percent": "Pointi za ziada ni kutoka 0 hadi 200%.",
-  "rw_why_points": "Pointi zinahitaji kiasi zaidi ya sifuri na pointi 1 hadi 1,000 kwa kiasi hicho.",
+  "rw_why_points": "Pointi zinahitaji kiasi zaidi ya sifuri na pointi 1 hadi 1000 kwa kiasi hicho.",
   "rw_why_points_first": "Viwango na zawadi vinahitaji pointi. Jaza pointi kwanza.",
   "rw_why_role": "Mmiliki au meneja tu ndiye anayeweza kufanya hivi.",
   "rw_why_state": "Hili haliwezi kufanywa sasa.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Ta bort min födelsedag",
   "rw_birthday_why": "Ange dag och månad, aldrig året, och få: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Du är offline.",
   "rw_why_once_a_year": "En födelsedag kan ändras en gång om året.",
   "rw_why_percent": "Extra poäng är från 0 till 200%.",
-  "rw_why_points": "Poäng kräver ett belopp över noll och 1 till 1,000 poäng för det.",
+  "rw_why_points": "Poäng kräver ett belopp över noll och 1 till 1000 poäng för det.",
   "rw_why_points_first": "Nivåer och belöningar kräver poäng. Fyll i poängen först.",
   "rw_why_role": "Bara ägaren eller en chef kan göra detta.",
   "rw_why_state": "Det går inte att göra nu.",

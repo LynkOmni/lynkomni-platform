@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Buang hari jadi saya",
   "rw_birthday_why": "Berikan hari dan bulan, bukan tahun, dan dapatkan: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Anda di luar talian.",
   "rw_why_once_a_year": "Hari jadi boleh ditukar sekali setahun.",
   "rw_why_percent": "Mata tambahan adalah dari 0 hingga 200%.",
-  "rw_why_points": "Mata memerlukan jumlah melebihi sifar dan 1 hingga 1,000 mata untuknya.",
+  "rw_why_points": "Mata memerlukan jumlah melebihi sifar dan 1 hingga 1000 mata untuknya.",
   "rw_why_points_first": "Tahap dan ganjaran memerlukan mata. Isi mata dahulu.",
   "rw_why_role": "Hanya pemilik atau pengurus boleh melakukannya.",
   "rw_why_state": "Ini tidak boleh dilakukan sekarang.",

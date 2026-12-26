@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Sebuah tugas memerlukan tanggal yang benar, hari ini atau sesudahnya.",
   "dr_why_meeting": "Isi judul, tanggal dan waktu yang akan datang, serta lama dalam menit.",
   "dr_why_mention": "Anda hanya dapat menyebut orang di tim kesepakatan ini. Tambahkan mereka ke tim dulu.",
-  "dr_why_note": "Tulis catatannya dulu, paling banyak 4,000 karakter.",
+  "dr_why_note": "Tulis catatannya dulu, paling banyak 4000 karakter.",
   "dr_why_open_tasks": "Orang ini masih punya tugas terbuka. Serahkan dulu tugasnya.",
   "dr_why_own": "Setiap orang hanya menghubungkan email dan kalendernya sendiri.",
   "dr_why_own_note": "Hanya penulis catatan yang dapat menariknya kembali.",

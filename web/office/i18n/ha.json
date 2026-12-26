@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Aiki yana buƙatar kwanan wata na gaskiya, yau ko daga baya.",
   "dr_why_meeting": "Bayar da take, kwanan wata da lokaci na gaba, da tsawo a mintuna.",
   "dr_why_mention": "Za ka iya ambatar mutanen ƙungiyar wannan yarjejeniya kaɗai. Fara ƙara su a ƙungiyar.",
-  "dr_why_note": "Fara rubuta bayanin kula, har zuwa haruffa 4,000.",
+  "dr_why_note": "Fara rubuta bayanin kula, har zuwa haruffa 4000.",
   "dr_why_open_tasks": "Wannan mutum har yanzu yana da ayyukan da ba a gama ba. Fara miƙa su ga wani.",
   "dr_why_own": "Kowane mutum yana haɗa nasa imel da kalanda ne kaɗai.",
   "dr_why_own_note": "Wanda ya rubuta bayanin kula ne kaɗai zai iya janye shi.",

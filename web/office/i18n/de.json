@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Eine Aufgabe braucht ein echtes Datum, heute oder später.",
   "dr_why_meeting": "Geben Sie einen Titel, einen künftigen Termin mit Uhrzeit und eine Dauer in Minuten an.",
   "dr_why_mention": "Sie können nur Personen aus dem Team dieses Geschäfts erwähnen. Nehmen Sie diese Personen zuerst ins Team auf.",
-  "dr_why_note": "Schreiben Sie zuerst die Notiz, bis zu 4,000 Zeichen.",
+  "dr_why_note": "Schreiben Sie zuerst die Notiz, bis zu 4000 Zeichen.",
   "dr_why_open_tasks": "Diese Person hat noch offene Aufgaben. Übergeben Sie diese zuerst.",
   "dr_why_own": "Jede Person verbindet nur ihre eigenen E-Mails und ihren eigenen Kalender.",
   "dr_why_own_note": "Nur wer eine Notiz geschrieben hat, kann sie zurücknehmen.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Nhiệm vụ cần một ngày hợp lệ, từ hôm nay trở đi.",
   "dr_why_meeting": "Hãy nhập tiêu đề, ngày giờ sắp tới và thời lượng tính bằng phút.",
   "dr_why_mention": "Bạn chỉ có thể nhắc đến người trong đội của thương vụ này. Hãy thêm họ vào đội trước.",
-  "dr_why_note": "Hãy viết ghi chú trước, tối đa 4,000 ký tự.",
+  "dr_why_note": "Hãy viết ghi chú trước, tối đa 4000 ký tự.",
   "dr_why_open_tasks": "Người này vẫn còn nhiệm vụ đang mở. Hãy bàn giao trước.",
   "dr_why_own": "Mỗi người chỉ kết nối email và lịch của chính mình.",
   "dr_why_own_note": "Chỉ người viết ghi chú mới có thể thu hồi.",

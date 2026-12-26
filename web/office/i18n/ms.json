@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Tugas memerlukan tarikh sebenar, hari ini atau kemudian.",
   "dr_why_meeting": "Berikan tajuk, tarikh dan masa akan datang, serta tempoh dalam minit.",
   "dr_why_mention": "Anda hanya boleh menyebut orang dalam pasukan urus niaga ini. Tambah mereka ke dalam pasukan dahulu.",
-  "dr_why_note": "Tulis nota dahulu, sehingga 4,000 aksara.",
+  "dr_why_note": "Tulis nota dahulu, sehingga 4000 aksara.",
   "dr_why_open_tasks": "Orang ini masih mempunyai tugas terbuka. Serahkan dahulu.",
   "dr_why_own": "Setiap orang hanya menyambungkan e-mel dan kalendar miliknya.",
   "dr_why_own_note": "Hanya penulis nota boleh menariknya balik.",

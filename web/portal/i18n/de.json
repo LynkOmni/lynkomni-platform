@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Annehmen",
   "pt_age_current": "Noch nicht fällig",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Geben Sie einen Preis über null ein.",
   "su_why_row_twice": "Dieser Artikel steht zweimal in der Liste.",
   "su_why_row_unit": "Die Einheit ist nicht die aus der Vereinbarung.",
-  "su_why_rows": "Fügen Sie mindestens eine und höchstens 20,000 Zeilen hinzu.",
+  "su_why_rows": "Fügen Sie mindestens eine und höchstens 20000 Zeilen hinzu.",
   "su_why_ship_more": "Das ist mehr, als bestellt wurde.",
   "su_why_staff": "Nur ein Inhaber oder eine Führungskraft nimmt an, was Lieferanten senden.",
   "su_why_state": "Das geht gerade nicht.",

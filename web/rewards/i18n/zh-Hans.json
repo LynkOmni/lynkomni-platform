@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "删除我的生日",
   "rw_birthday_why": "只填日和月,不填年份,即可获得:{gift}。",
@@ -166,7 +166,7 @@
   "rw_why_offline": "您处于离线状态。",
   "rw_why_once_a_year": "生日每年可以更改一次。",
   "rw_why_percent": "额外积分为 0 到 200%。",
-  "rw_why_points": "积分需要一个大于零的金额,并为其给予 1 到 1,000 积分。",
+  "rw_why_points": "积分需要一个大于零的金额,并为其给予 1 到 1000 积分。",
   "rw_why_points_first": "等级和奖励需要积分。请先填写积分。",
   "rw_why_role": "只有店主或经理可以执行此操作。",
   "rw_why_state": "现在无法执行此操作。",

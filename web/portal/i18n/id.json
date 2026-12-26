@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Terima",
   "pt_age_current": "Belum jatuh tempo",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Ketik harga di atas nol.",
   "su_why_row_twice": "Barang ini ada dua kali dalam daftar.",
   "su_why_row_unit": "Satuannya bukan yang ada di perjanjian.",
-  "su_why_rows": "Tambahkan minimal satu baris, dan tidak lebih dari 20,000.",
+  "su_why_rows": "Tambahkan minimal satu baris, dan tidak lebih dari 20000.",
   "su_why_ship_more": "Itu lebih dari yang dipesan.",
   "su_why_staff": "Hanya pemilik atau manajer yang menerima kiriman pemasok.",
   "su_why_state": "Ini tidak bisa dilakukan sekarang.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "내 생일 삭제",
   "rw_birthday_why": "연도 없이 일과 월만 알려 주고 받으세요: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "오프라인입니다.",
   "rw_why_once_a_year": "생일은 일 년에 한 번 바꿀 수 있습니다.",
   "rw_why_percent": "추가 포인트는 0~200%입니다.",
-  "rw_why_points": "포인트에는 0보다 큰 금액과 그에 대한 1~1,000 포인트가 필요합니다.",
+  "rw_why_points": "포인트에는 0보다 큰 금액과 그에 대한 1~1000 포인트가 필요합니다.",
   "rw_why_points_first": "등급과 보상에는 포인트가 필요합니다. 포인트를 먼저 입력하세요.",
   "rw_why_role": "이 작업은 소유자나 관리자만 할 수 있습니다.",
   "rw_why_state": "지금은 할 수 없습니다.",

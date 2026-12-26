@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Bir görevin bugün veya sonrası için gerçek bir tarihi olmalıdır.",
   "dr_why_meeting": "Bir başlık, ileri bir tarih ve saat ile dakika olarak süre girin.",
   "dr_why_mention": "Yalnızca bu fırsatın ekibindeki kişilerden söz edebilirsiniz. Önce onları ekibe ekleyin.",
-  "dr_why_note": "Önce notu yazın, en çok 4,000 karakter.",
+  "dr_why_note": "Önce notu yazın, en çok 4000 karakter.",
   "dr_why_open_tasks": "Bu kişinin hâlâ açık görevleri var. Önce onları devredin.",
   "dr_why_own": "Herkes yalnızca kendi e-postasını ve takvimini bağlar.",
   "dr_why_own_note": "Bir notu yalnızca yazan kişi geri alabilir.",

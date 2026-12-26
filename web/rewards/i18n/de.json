@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Meinen Geburtstag entfernen",
   "rw_birthday_why": "Geben Sie Tag und Monat an, nie das Jahr, und erhalten Sie: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Sie sind offline.",
   "rw_why_once_a_year": "Ein Geburtstag kann einmal im Jahr geändert werden.",
   "rw_why_percent": "Zusätzliche Punkte liegen zwischen 0 und 200%.",
-  "rw_why_points": "Punkte brauchen einen Betrag über null und dafür 1 bis 1,000 Punkte.",
+  "rw_why_points": "Punkte brauchen einen Betrag über null und dafür 1 bis 1000 Punkte.",
   "rw_why_points_first": "Stufen und Prämien brauchen Punkte. Füllen Sie zuerst die Punkte aus.",
   "rw_why_role": "Nur der Inhaber oder eine Leitung kann das tun.",
   "rw_why_state": "Das ist jetzt nicht möglich.",

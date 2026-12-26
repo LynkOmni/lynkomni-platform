@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Umsebenzi udinga usuku lwangempela, namuhla noma kamuva.",
   "dr_why_meeting": "Nikeza isihloko, usuku nesikhathi esizayo, nobude ngemizuzu.",
   "dr_why_mention": "Ungaphawula kuphela abantu bethimba lalesi sivumelwano. Qala ubangeze ethimbeni.",
-  "dr_why_note": "Qala ubhale inothi, izinhlamvu ezingafika ku-4,000.",
+  "dr_why_note": "Qala ubhale inothi, izinhlamvu ezingafika ku-4000.",
   "dr_why_open_tasks": "Lo muntu usenemisebenzi evuliwe. Qala uyidlulisele komunye.",
   "dr_why_own": "Umuntu ngamunye uxhuma i-imeyili nekhalenda yakhe kuphela.",
   "dr_why_own_note": "Umuntu obhale inothi kuphela ongalihoxisa.",

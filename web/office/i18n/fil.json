@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Kailangan ng gawain ng totoong petsa, ngayon o mas huli pa.",
   "dr_why_meeting": "Magbigay ng pamagat, darating na petsa at oras, at haba sa minuto.",
   "dr_why_mention": "Mga tao lamang sa koponan ng deal na ito ang maaari mong banggitin. Idagdag muna sila sa koponan.",
-  "dr_why_note": "Isulat muna ang tala, hanggang 4,000 karakter.",
+  "dr_why_note": "Isulat muna ang tala, hanggang 4000 karakter.",
   "dr_why_open_tasks": "May mga bukas pang gawain ang taong ito. Ipasa muna ang mga iyon.",
   "dr_why_own": "Sariling email at kalendaryo lamang ang ikinokonekta ng bawat tao.",
   "dr_why_own_note": "Ang sumulat lamang ng tala ang makababawi nito.",

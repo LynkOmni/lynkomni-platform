@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "ተቀበል",
   "pt_age_current": "ጊዜው ገና አልደረሰም",
@@ -411,7 +411,7 @@
   "su_why_row_price": "ከዜሮ በላይ ዋጋ ይጻፉ።",
   "su_why_row_twice": "ይህ ዕቃ በዝርዝሩ ሁለት ጊዜ አለ።",
   "su_why_row_unit": "መለኪያው በስምምነቱ ያለው አይደለም።",
-  "su_why_rows": "ቢያንስ አንድ፣ ቢበዛ 20,000 ረድፎች ይጨምሩ።",
+  "su_why_rows": "ቢያንስ አንድ፣ ቢበዛ 20000 ረድፎች ይጨምሩ።",
   "su_why_ship_more": "ከታዘዘው ይበልጣል።",
   "su_why_staff": "አቅራቢዎች የሚልኩትን የሚቀበለው ባለቤት ወይም ሥራ አስኪያጅ ብቻ ነው።",
   "su_why_state": "ይህ አሁን ሊደረግ አይችልም።",

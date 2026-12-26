@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Susa usuku lwami lokuzalwa",
   "rw_birthday_why": "Nikeza usuku nenyanga, hhayi unyaka, bese uthola: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Awuxhunyiwe ku-inthanethi.",
   "rw_why_once_a_year": "Usuku lokuzalwa lungashintshwa kanye ngonyaka.",
   "rw_why_percent": "Amaphuzu engeziwe asuka ku-0 aye ku-200%.",
-  "rw_why_points": "Amaphuzu adinga imali engaphezu kukaziro namaphuzu angu-1 kuya ku-1,000 ngayo.",
+  "rw_why_points": "Amaphuzu adinga imali engaphezu kukaziro namaphuzu angu-1 kuya ku-1000 ngayo.",
   "rw_why_points_first": "Amazinga nemivuzo kudinga amaphuzu. Gcwalisa amaphuzu kuqala.",
   "rw_why_role": "Umnikazi noma umphathi kuphela ongakwenza lokhu.",
   "rw_why_state": "Lokhu akunakwenziwa manje.",

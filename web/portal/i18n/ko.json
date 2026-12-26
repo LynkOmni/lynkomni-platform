@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "수락",
   "pt_age_current": "아직 기한 전",
@@ -411,7 +411,7 @@
   "su_why_row_price": "영보다 큰 가격을 입력하세요.",
   "su_why_row_twice": "이 품목이 목록에 두 번 있습니다.",
   "su_why_row_unit": "단위가 계약과 다릅니다.",
-  "su_why_rows": "한 줄 이상, 20,000줄 이하로 추가하세요.",
+  "su_why_rows": "한 줄 이상, 20000줄 이하로 추가하세요.",
   "su_why_ship_more": "주문한 수량보다 많습니다.",
   "su_why_staff": "공급업체가 보낸 것은 소유자나 관리자만 수락할 수 있습니다.",
   "su_why_state": "지금은 할 수 없습니다.",

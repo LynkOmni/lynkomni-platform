@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Accept",
   "pt_age_current": "Not yet due",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Type a price above zero.",
   "su_why_row_twice": "This item is in the list twice.",
   "su_why_row_unit": "The unit is not the one in the agreement.",
-  "su_why_rows": "Add at least one row, and no more than 20,000.",
+  "su_why_rows": "Add at least one row, and no more than 20000.",
   "su_why_ship_more": "That is more than was ordered.",
   "su_why_staff": "Only an owner or a manager accepts what suppliers send.",
   "su_why_state": "This cannot be done now.",

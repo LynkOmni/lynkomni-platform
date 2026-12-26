@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Kabul et",
   "pt_age_current": "Vadesi gelmedi",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Sıfırdan büyük bir fiyat yazın.",
   "su_why_row_twice": "Bu ürün listede iki kez var.",
   "su_why_row_unit": "Birim anlaşmadaki birim değil.",
-  "su_why_rows": "En az bir, en çok 20,000 satır ekleyin.",
+  "su_why_rows": "En az bir, en çok 20000 satır ekleyin.",
   "su_why_ship_more": "Bu, sipariş edilenden fazla.",
   "su_why_staff": "Tedarikçilerin gönderdiğini yalnızca bir sahip veya yönetici kabul eder.",
   "su_why_state": "Bu şu anda yapılamaz.",

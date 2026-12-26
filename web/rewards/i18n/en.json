@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Take my birthday away",
   "rw_birthday_why": "Give your day and month, never the year, and get: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "You are offline.",
   "rw_why_once_a_year": "A birthday can change once a year.",
   "rw_why_percent": "Extra points are from 0 to 200%.",
-  "rw_why_points": "Points need an amount above zero and 1 to 1,000 points for it.",
+  "rw_why_points": "Points need an amount above zero and 1 to 1000 points for it.",
   "rw_why_points_first": "Levels and rewards need points. Fill in the points first.",
   "rw_why_role": "Only the owner or a manager can do this.",
   "rw_why_state": "This cannot be done now.",

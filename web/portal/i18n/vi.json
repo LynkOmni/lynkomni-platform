@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "Chấp nhận",
   "pt_age_current": "Chưa đến hạn",
@@ -411,7 +411,7 @@
   "su_why_row_price": "Nhập giá lớn hơn không.",
   "su_why_row_twice": "Mặt hàng này có hai lần trong danh sách.",
   "su_why_row_unit": "Đơn vị không đúng với thỏa thuận.",
-  "su_why_rows": "Thêm ít nhất một dòng và không quá 20,000.",
+  "su_why_rows": "Thêm ít nhất một dòng và không quá 20000.",
   "su_why_ship_more": "Nhiều hơn số đã đặt.",
   "su_why_staff": "Chỉ chủ hoặc quản lý mới chấp nhận những gì nhà cung cấp gửi.",
   "su_why_state": "Hiện không thể làm việc này.",

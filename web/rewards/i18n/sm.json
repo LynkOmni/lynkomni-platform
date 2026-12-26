@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Aveʻese loʻu aso fānau",
   "rw_birthday_why": "Tuʻu mai le aso ma le masina, ae lē o le tausaga, ona maua lea o le: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "E te lē o i luga o le initaneti.",
   "rw_why_once_a_year": "E mafai ona sui le aso fānau faʻatasi i le tausaga.",
   "rw_why_percent": "O togi faʻaopoopo e mai le 0 i le 200%.",
-  "rw_why_points": "E manaʻomia mo togi se aofaʻi e sili atu i le zero ma le 1 i le 1,000 togi mo lena aofaʻi.",
+  "rw_why_points": "E manaʻomia mo togi se aofaʻi e sili atu i le zero ma le 1 i le 1000 togi mo lena aofaʻi.",
   "rw_why_points_first": "E manaʻomia togi mo vaega ma taui. Faʻatumu muamua togi.",
   "rw_why_role": "E na o le pule sili po o se pule e mafai ona fai lenei mea.",
   "rw_why_state": "E le mafai ona fai lenei mea i le taimi nei.",

@@ -33,6 +33,18 @@ def text(ref, lang):
     return json.loads((WEB / pack / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))["texts"][key].strip().lower()
 
 
+class Thousands(unittest.TestCase):
+    """In French, German, Spanish and many more, 1,000 is read as one. A number of thousands inside a text is written 1000 in every
+    language; amounts and counts the page works out are written by the page in the reader's own way. Examples to type (hint) and the
+    sample question of LynkQuery are left alone."""
+    def test_no_text_holds_a_number_with_the_english_comma(self):
+        import re
+        bad = [f"{p.relative_to(WEB)}: {k}" for p in WEB.rglob("strings.en.json") if "dist" not in p.parts
+               for k, v in json.loads(p.read_text(encoding="utf-8")).items()
+               if isinstance(v, str) and "_hint_" not in k and "query" not in p.parts and re.search(r"(?<![\d.])\d{1,3},\d{3}(?!\d)", v)]
+        self.assertEqual(bad, [])
+
+
 class WordMeanings(unittest.TestCase):
     maxDiff = None
     def test_two_meanings_never_share_one_translation(self):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Uma tarefa precisa de uma data real, de hoje em diante.",
   "dr_why_meeting": "Indique um título, uma data e hora futuras e uma duração em minutos.",
   "dr_why_mention": "Só pode mencionar pessoas da equipa deste negócio. Adicione-as primeiro à equipa.",
-  "dr_why_note": "Escreva primeiro a nota, até 4,000 caracteres.",
+  "dr_why_note": "Escreva primeiro a nota, até 4000 caracteres.",
   "dr_why_open_tasks": "Esta pessoa ainda tem tarefas abertas. Entregue-as primeiro a outra pessoa.",
   "dr_why_own": "Cada pessoa liga apenas o seu próprio email e calendário.",
   "dr_why_own_note": "Só quem escreveu uma nota a pode retirar.",

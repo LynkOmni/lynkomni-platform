@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "En uppgift behöver ett riktigt datum, i dag eller senare.",
   "dr_why_meeting": "Ange en titel, ett kommande datum och klockslag, och en längd i minuter.",
   "dr_why_mention": "Du kan bara nämna personer i den här affärens team. Lägg till dem i teamet först.",
-  "dr_why_note": "Skriv anteckningen först, upp till 4,000 tecken.",
+  "dr_why_note": "Skriv anteckningen först, upp till 4000 tecken.",
   "dr_why_open_tasks": "Den här personen har fortfarande öppna uppgifter. Lämna över dem först.",
   "dr_why_own": "Var och en ansluter bara sin egen e-post och kalender.",
   "dr_why_own_note": "Bara den som skrev en anteckning kan ta tillbaka den.",

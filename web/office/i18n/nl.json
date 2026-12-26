@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Een taak heeft een echte datum nodig, vandaag of later.",
   "dr_why_meeting": "Geef een titel, een toekomstige datum en tijd, en een duur in minuten.",
   "dr_why_mention": "U kunt alleen mensen uit het team van deze deal vermelden. Voeg ze eerst toe aan het team.",
-  "dr_why_note": "Schrijf eerst de notitie, tot 4,000 tekens.",
+  "dr_why_note": "Schrijf eerst de notitie, tot 4000 tekens.",
   "dr_why_open_tasks": "Deze persoon heeft nog openstaande taken. Draag die eerst over.",
   "dr_why_own": "Iedereen koppelt alleen de eigen e-mail en agenda.",
   "dr_why_own_note": "Alleen wie een notitie heeft geschreven, kan haar intrekken.",

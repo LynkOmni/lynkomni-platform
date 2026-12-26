@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Une tâche doit avoir une vraie date, aujourd'hui ou plus tard.",
   "dr_why_meeting": "Donnez un titre, une date et une heure à venir, et une durée en minutes.",
   "dr_why_mention": "Vous pouvez mentionner seulement les personnes de l'équipe de cette affaire. Ajoutez-les d'abord à l'équipe.",
-  "dr_why_note": "Écrivez d'abord la note, jusqu'à 4,000 caractères.",
+  "dr_why_note": "Écrivez d'abord la note, jusqu'à 4000 caractères.",
   "dr_why_open_tasks": "Cette personne a encore des tâches ouvertes. Confiez-les d'abord à quelqu'un d'autre.",
   "dr_why_own": "Chacun connecte uniquement ses propres e-mails et son propre agenda.",
   "dr_why_own_note": "Seule la personne qui a écrit une note peut la reprendre.",

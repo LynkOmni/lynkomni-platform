@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "Kazi inahitaji tarehe halisi, leo au baadaye.",
   "dr_why_meeting": "Weka kichwa, tarehe na saa ya baadaye, na muda kwa dakika.",
   "dr_why_mention": "Unaweza kutaja watu wa timu ya mauzo haya pekee. Waongeze kwenye timu kwanza.",
-  "dr_why_note": "Andika maelezo kwanza, hadi herufi 4,000.",
+  "dr_why_note": "Andika maelezo kwanza, hadi herufi 4000.",
   "dr_why_open_tasks": "Mtu huyu bado ana kazi ambazo hazijaisha. Mpe mtu mwingine kwanza.",
   "dr_why_own": "Kila mtu huunganisha barua pepe na kalenda yake mwenyewe pekee.",
   "dr_why_own_note": "Aliyeandika maelezo pekee ndiye anayeweza kuyaondoa.",

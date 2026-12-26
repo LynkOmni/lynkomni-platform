@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b003c687b2a9587ac7d6664c35186533e42a887293a7d550d961168445fcdec7",
+ "source_sha256": "477a37ec898c3d8abde2d6a799b459f5df30e40f74325420089f02a3ee8b4e7a",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -4090,7 +4090,7 @@
   "dr_why_due": "A feladathoz valódi dátum kell, mai vagy későbbi.",
   "dr_why_meeting": "Adjon meg címet, jövőbeli dátumot és időpontot, valamint hosszt percben.",
   "dr_why_mention": "Csak az üzlet csapatának tagjait említheti meg. Előbb vegye fel őket a csapatba.",
-  "dr_why_note": "Előbb írja meg a jegyzetet, legfeljebb 4,000 karakterben.",
+  "dr_why_note": "Előbb írja meg a jegyzetet, legfeljebb 4000 karakterben.",
   "dr_why_open_tasks": "Ennek a személynek még vannak nyitott feladatai. Előbb adja át őket.",
   "dr_why_own": "Mindenki csak a saját e-mailjét és naptárát csatlakoztatja.",
   "dr_why_own_note": "Csak a jegyzet írója vonhatja vissza.",

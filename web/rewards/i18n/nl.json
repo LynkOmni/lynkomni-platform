@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Mijn verjaardag weghalen",
   "rw_birthday_why": "Geef uw dag en maand, nooit het jaar, en krijg: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "U bent offline.",
   "rw_why_once_a_year": "Een verjaardag kan één keer per jaar veranderen.",
   "rw_why_percent": "Extra punten zijn van 0 tot 200%.",
-  "rw_why_points": "Punten vragen een bedrag boven nul en daarvoor 1 tot 1,000 punten.",
+  "rw_why_points": "Punten vragen een bedrag boven nul en daarvoor 1 tot 1000 punten.",
   "rw_why_points_first": "Niveaus en beloningen hebben punten nodig. Vul eerst de punten in.",
   "rw_why_role": "Alleen de eigenaar of een leidinggevende kan dit doen.",
   "rw_why_state": "Dit kan nu niet.",

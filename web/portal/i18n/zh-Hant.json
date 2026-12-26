@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d2dd8b2da2a67c5361471ae60627b6f8fef1d26b4133e416da92d35ac57bca0f",
+ "source_sha256": "51c8ee9535aded52b5a67a09251fcad88b2381d79358b07dd6fc37ec5738b2e3",
  "texts": {
   "pt_accept": "接受",
   "pt_age_current": "尚未到期",
@@ -411,7 +411,7 @@
   "su_why_row_price": "請輸入大於零的價格。",
   "su_why_row_twice": "此商品在清單中出現了兩次。",
   "su_why_row_unit": "單位與協議不符。",
-  "su_why_rows": "請至少新增一列，且不超過 20,000 列。",
+  "su_why_rows": "請至少新增一列，且不超過 20000 列。",
   "su_why_ship_more": "超過了訂購數量。",
   "su_why_staff": "只有擁有者或經理才能接受供應商傳送的內容。",
   "su_why_state": "現在無法執行此操作。",
