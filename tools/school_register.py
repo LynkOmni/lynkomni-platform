@@ -87,6 +87,11 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in w9[part]["rule"]]
     if w9["houses"]["least"] < 5 or "teacher" in w9["entries"]["write"] + w9["letters"]["write"]:
         out.append("a house with fewer than five learners shows no points, and a teacher writes no exam list and no official letter")
+    p11, groups = r["menu"], r["kinds"]
+    known = set(groups) | {k for l in groups.values() for k in l}
+    out += [f"the menu rule says: {w}" for w in ("Nothing is deleted", "one tap away", "always in the menu", "never change by kind") if w not in p11["rule"]]
+    if not {"sch_health", "sch_gate", "sch_register", "sch_records"} <= set(p11["always"]) or set(p11["always"]) & set(p11["needed_by"]) or any(not v or not set(v) <= known for v in p11["needed_by"].values()) or not set(p11["change"]) <= roles:
+        out.append("each page is always there or needed by known kinds of school, and health, the gate, the register and the records are always there")
     p10 = r["asking"]
     out += [f"the questions rule says: {w}" for w in ("only with figures counted", "never guesses", "never says why", "never touches a health note", "only their own classes", "at least five learners") if w not in p10["rule"]]
     if p10["least"] < 5 or any(not set(q["roles"]) <= roles for q in p10["asks"].values()) or any("teacher" in p10["asks"][q]["roles"] or "office" in p10["asks"][q]["roles"] for q in ("fees_late", "fees_soon")):

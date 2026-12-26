@@ -363,7 +363,7 @@ function sideBar(): string {
   const first = firstColumnHtml(NAV, look, { current: S.place ? "all_services" : RAIL_CURRENT[S.page] ?? "", hidden: [], act: "rail", lang: S.lang });
   const logo = `<div class="menu-logo">${brandMark(DATA.brand.places, "side-menu", S.dark, "logo", SIDE_W)}</div>`;
   const o = office();
-  const menu = o ? orderedMenuHtml(NAV, look, { lang: S.lang, items: OFFICE_PAGES[o].map((p) => ({ id: p.id, slot: p.slot, label: t(`of_page_${p.id}`) })), current: S.office || OFFICE_PAGES[o][0]!.id, act: "office", label: nameOf(o), top: logo })
+  const menu = o ? orderedMenuHtml(NAV, look, { lang: S.lang, items: (lateReady() ? OV.menuPages(o, S.office || OFFICE_PAGES[o][0]!.id) : OFFICE_PAGES[o]).map((p) => ({ id: p.id, slot: p.slot, label: t(`of_page_${p.id}`) })), current: S.office || OFFICE_PAGES[o][0]!.id, act: "office", label: nameOf(o), top: logo })
     : work() ? orderedMenuHtml(NAV, look, { lang: S.lang, items: WORK_PAGES[work()!].map((p) => ({ id: p.id, slot: p.slot, label: t(`wk_page_${p.id}`) })), current: S.office || WORK_PAGES[work()!][0]!.id, act: "office", label: nameOf(work()!), top: logo })
     : orderedMenuHtml(NAV, look, { lang: S.lang, items: [...PAGES.map((p) => ({ id: p as string, slot: SLOT[p], label: t(LABEL[p]) })), { id: "own_apps", slot: "list", label: t("of_page_ow_use") }], current: S.place ? "" : S.page, act: "go", label: "LynkOmni", top: logo });
   const svc = o ?? work() ?? (S.place || "");

@@ -6,6 +6,9 @@ import { alertNoteHtml } from "./alertcard.js";
 import { saAnswer, saMay, saToday } from "./schoolassist.js";
 import type { SaAsk, SaFact } from "./schoolassist.js";
 import { SCHOOL } from "./school.generated.js";
+import { SCHOOL_KIND } from "./schoolkinds.js";
+import type { ScRes } from "./schoollive.js";
+import { LiveSchoolNeeds } from "./schoolneeds.js";
 import type { SchoolView } from "./schoolview.js";
 import { shEsc } from "./schoolview.js";
 
@@ -14,7 +17,9 @@ const SDV_FROM: Record<string, string> = { register: "of_page_sch_register", mar
 
 export class SchoolDayView {
   private asked: SaAsk | "" = "";
-  constructor(private v: SchoolView) {}
+  /** What kind of school it is, and so which pages its menu shows. */
+  N: LiveSchoolNeeds;
+  constructor(private v: SchoolView) { this.N = new LiveSchoolNeeds(v.E); }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
   private iso = (s: string): string => `\u2068${s}\u2069`;
   private cls(id: string): string { return this.v.E.cls(id)?.name ?? ""; }
@@ -41,7 +46,7 @@ export class SchoolDayView {
   }
   html(): string {
     const v = this.v, facts = saToday(v.E, v.care.C, v.more.T, v.who), rows = facts.map((f) => this.fact(f)).filter((x) => x !== null);
-    return `${v.section(this.t("sch_d_title"), rows.length ? v.table(["of_col_what", "gl_f_page"], rows.map(([a, b]) => [shEsc(a), shEsc(this.t(b))])) : `<p>${shEsc(this.t("sch_d_none"))}</p>`)}${this.ask()}`;
+    return `${v.section(this.t("sch_d_title"), rows.length ? v.table(["of_col_what", "gl_f_page"], rows.map(([a, b]) => [shEsc(a), shEsc(this.t(b))])) : `<p>${shEsc(this.t("sch_d_none"))}</p>`)}${this.ask()}${this.kind()}`;
   }
   private ask(): string {
     const v = this.v, may = saMay(v.E, v.who); if (!may.length) return "";
@@ -56,5 +61,22 @@ export class SchoolDayView {
       : v.table([day ? "of_col_date" : q === "things_late" ? "of_col_what" : q === "often_away" ? "sch_learner" : "sch_class", ...(a.rows.some((r) => r.more) ? [q === "class_marks" ? "sch_subject" : q === "things_late" ? "sch_learner" : "sch_class"] : []), col], a.rows.map((r) => [`<bdi>${shEsc(day ? r.about : who(r.about))}</bdi>`, ...(a.rows.some((y) => y.more) ? [`<bdi>${shEsc(who(r.more))}</bdi>`] : []), shEsc(num(r.n))]), [a.rows.some((r) => r.more) ? 2 : 1]);
     return `<div role="status"><h3>${shEsc(this.t(SDV_ASK[q]))}</h3>${big ? `<p><strong>${shEsc(big)}</strong></p>` : ""}${a.open ? `<p>${shEsc(this.t("sch_open", { n: a.open }))}</p>` : ""}${a.rows.length ? rows : big ? "" : this.none()}<p class="note">${shEsc(this.t("sch_d_source", { from: this.t(SDV_FROM[a.source]!), day: a.day }))}</p></div>`;
   }
-  act(rest: string): boolean { if (rest !== "dask") return false; this.v.note = null; this.asked = (this.v.f["dq"] ?? "") as SaAsk; return true; }
+  /** Does a page outside the menu hold something? Then the list says so, and nobody thinks it is gone. */
+  private holds(page: string): boolean {
+    const v = this.v, L = v.life.L, X = v.paths.P, W = v.wide.W, B = v.better.B, T = v.lead.X, M = v.kin.F, C = v.care.C, has: Record<string, number> = { sch_marks: v.E.works.length, sch_cards: v.E.cards.length, sch_times: v.more.T.tables.length, sch_exams: v.more.T.exams.length, sch_bank: v.bank.B.questions.length, sch_homework: T.homework.length, sch_plans: T.plans.length, sch_proud: M.cards.length + M.merits.length + M.items.length, sch_small: L.notes.length + L.stays.length, sch_house: L.beds.length + L.passes.length + Object.keys(L.limits).length,
+      sch_skills: X.skills.length + X.packs.length, sch_courses: X.courses.length, sch_support: B.grants.length + B.sponsors.length, sch_better: B.goals.length, sch_shifts: W.shifts.length + W.houses.length, sch_after: W.plans.length, sch_bus: C.routes.length, sch_meals: C.served.length + C.loans.length, sch_returns: v.care.Y.returns.length };
+    return (has[page] ?? 0) > 0;
+  }
+  private kind(): string {
+    const v = this.v, N = this.N, lead = v.E.can(v.who, SCHOOL.menu.change), out = N.outside(), open = (p: string): string => `<button class="link" data-act="of:go:${p}">${shEsc(this.t("sch_e_open"))}</button>`, by = Object.keys(N.hand).filter((p) => N.hand[p]);
+    if (!lead && !out.length) return "";
+    const set = lead ? `<p class="note">${shEsc(this.t("sch_e_rule"))}</p>${N.kinds.length ? `<ul class="rows">${N.kinds.map((k) => `<li><strong>${shEsc(this.t(SCHOOL_KIND[k]!))}</strong>${v.btn(`edrop:${k}`, "gl_remove", "link")}</li>`).join("")}</ul>` : `<p>${shEsc(this.t("sch_e_all"))}</p>`}<div class="acl-form">${v.select("seK", "ekind", "sch_n_kind", Object.keys(SCHOOL_KIND).filter((k) => !N.kinds.includes(k)).map((k) => [k, this.t(SCHOOL_KIND[k]!)]))}</div><div class="acl-acts">${v.btn("eadd", "sch_e_add")}</div>` : "";
+    const row = (p: string, on: boolean): string[] => [`<strong>${shEsc(this.t(`of_page_${p}`))}</strong>${!on && this.holds(p) ? `<br><span class="note">${shEsc(this.t("sch_e_has"))}</span>` : ""}`, `${open(p)}${lead ? v.btn(`${on ? "eout" : "eput"}:${p}`, on ? "sch_e_out" : "sch_e_put", "link") : ""}`];
+    return v.section(this.t(lead ? "sch_e_title" : "sch_e_more"), `${set}${out.length || by.length ? `${lead && out.length ? `<h3>${shEsc(this.t("sch_e_more"))}</h3>` : ""}${v.table(["gl_f_page", "of_col_action"], [...by.map((p) => row(p, true)), ...out.map((p) => row(p, false))])}` : ""}`);
+  }
+  act(rest: string): boolean {
+    const v = this.v, [k = "", a = ""] = rest.split(":"), did = (r: ScRes): boolean => v.said(r, "acl_ok_kept");
+    const acts: Record<string, () => void> = { dask: () => { this.asked = (v.f["dq"] ?? "") as SaAsk; }, eadd: () => { if (did(this.N.addKind(v.who, v.f["ekind"] ?? ""))) v.f["ekind"] = ""; }, edrop: () => { did(this.N.dropKind(v.who, a)); }, eput: () => { did(this.N.put(v.who, a, true)); }, eout: () => { did(this.N.put(v.who, a, false)); } };
+    const go = Object.hasOwn(acts, k) ? acts[k] : undefined; if (!go) return false; v.note = null; go(); return true;
+  }
 }

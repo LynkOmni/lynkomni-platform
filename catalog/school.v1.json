@@ -978,5 +978,31 @@
    "things_late": {"roles": ["owner", "head", "office"]}
   },
   "rule": "LynkAssist answers a plain question about the school only with figures counted from the school's own records at that moment, and says which records. It never guesses, never says why, never compares one teacher or learner with another, and never touches a health note, a private report, who eats for free or what one family owes. A teacher gets only their own classes. A share or an average needs at least five learners behind it. Somebody at school decides what to do."
+ },
+ "menu": {
+  "change": ["owner", "head"],
+  "always": ["sch_today", "sch_learners", "sch_register", "sch_admit", "sch_fees", "sch_teach", "sch_messages", "sch_letters", "sch_health", "sch_gate", "sch_records"],
+  "needed_by": {
+   "sch_marks": ["schools", "further", "centres", "other"],
+   "sch_cards": ["schools", "home_schooling", "refugee", "double_shift", "online_only"],
+   "sch_times": ["schools", "further", "centres", "double_shift", "refugee", "online_only"],
+   "sch_exams": ["schools", "further", "centres"],
+   "sch_bank": ["schools", "further", "centres", "other"],
+   "sch_homework": ["schools", "further", "language", "music", "tutoring", "home_schooling", "double_shift", "online_only"],
+   "sch_plans": ["early_years", "schools", "home_schooling", "refugee"],
+   "sch_proud": ["schools", "further", "centres"],
+   "sch_small": ["early_years"],
+   "sch_house": ["boarding", "university", "college"],
+   "sch_skills": ["further", "centres"],
+   "sch_courses": ["further", "centres", "adult_literacy", "online_only"],
+   "sch_support": ["schools", "further", "other"],
+   "sch_better": ["early_years", "schools", "further"],
+   "sch_shifts": ["schools", "double_shift"],
+   "sch_after": ["secondary", "international", "boarding", "technical", "vocational"],
+   "sch_bus": ["early_years", "schools"],
+   "sch_meals": ["early_years", "schools", "mobile", "refugee"],
+   "sch_returns": ["early_years", "schools", "further", "refugee"]
+  },
+  "rule": "The owner or a head says what kind of school it is, and the menu shows the pages such a school needs. Nothing is deleted and no page is closed: a page outside the menu stays one tap away, says when it holds records, and may be put into the menu by hand. Health, the gate, the register and the records are always in the menu. Until a kind is chosen every page is there. Prices, limits and rules never change by kind."
  }
 }

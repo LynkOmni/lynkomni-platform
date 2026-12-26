@@ -342,7 +342,9 @@ export class OfficeView {
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
   private empty(word: string, next: string, act: string): string { return `<div class="of-empty"><p>${ofEsc(this.t(word))}</p><button class="secondary" data-act="${ofEsc(act)}">${ofEsc(this.t(next))}</button></div>`; }
-  pages(s: OfficeService): readonly { id: string; slot: string }[] { return OFFICE_PAGES[s]; }
+  pages(s: OfficeService): readonly { id: string; slot: string }[] { return s === "lynkschool" ? OFFICE_PAGES[s].filter((p) => this.sch.brief.N.shows(p.id)) : OFFICE_PAGES[s]; }
+  /** The pages of a menu: those the service shows, and always the one that is open. */
+  menuPages(s: OfficeService, open: string): readonly { id: string; slot: string }[] { const l = this.pages(s); return l.some((p) => p.id === open) ? l : OFFICE_PAGES[s].filter((p) => p.id === open || l.includes(p)); }
   title(page: string): string { return this.t(`of_page_${page}`); }
   /** The line under the address bar: the office services work fully in any signed-in browser. */
   browserNote(): string { return `<p class="note" role="note">${this.c.icon("ui-info")} ${ofEsc(this.t("of_works_in_browser"))}</p>`; }
