@@ -5,6 +5,8 @@ import { AdSalesDesk, adFloor, adProblems, adSpent, sponsorCents } from "./adsal
 import type { AdCountry, AdHow, AdPlan, SoldAd } from "./adsales.js";
 import { AD_SALES } from "./adsales.generated.js";
 import { AdOut } from "./adoutview.js";
+import type { AdPlaceName } from "./adwhere.js";
+import type { LocPlace } from "./location.js";
 import { AD_PAY_LEAST, AdPurse, adGross } from "./adprepaid.js";
 import { adMediaHtml } from "./admediaview.js";
 import type { AdGood } from "./admediaview.js";
@@ -194,6 +196,7 @@ export class AdPages {
 
 /** Sample adverts for a page that is not in the cloud yet: a running one, one asked to change, one just sent, and two invoices. */
 export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; beds: string; why: string }): AdPages {
+  const adSpot = (name: string, more: string[], n: number, e: number): AdPlaceName => ({ id: `sample:${name}`, kind: "pin", cc: h.home(), names: [name, ...more], at: [2_030_000 + n, 21_010_000 + e] });      // two villages that do not exist, for practice
   const D = new AdSalesDesk({ [h.me]: h.org, staff1: "staff" }), at = h.at(), day = Math.floor(at / 1440), open = { [h.home()]: { index: 100, blocked: [], allowed: [], on: true } };
   const put = (id: string, name: string, text: string, ago: number, more: Partial<AdPlan> = {}): void => { D.draft(h.me, id, { name, stream: "listings", how: "cpc", places: [...ADP_STREAMS["listings"]!.places], countries: [h.home()], category: "food", licensed: [], price: 12, day: 500, total: 5_000, start: day - Math.ceil(ago / 1440), end: day + 13, words: { [lang]: text }, managed: false, ...more }); D.send(h.me, id, open, at - ago); };
   put("ad1", words.bread, words.bread, 9 * 1440); D.look("staff1", "ad1", "approved", "", "", at - 8 * 1440);
@@ -202,5 +205,5 @@ export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; 
   const counts: Record<string, AdpCount> = { ad1: { seen: 4_210, clicks: Object.values(days).reduce((n, d) => n + d[0], 0), sales: null, days } };
   D.close_month(h.org, "sample", { ad1: Math.floor(adSpent(D.ads.get("ad1")!, days) / 2000) }, at - 3 * 1440);
   const p = new AdPages(D, counts, h); p.purse.ask("p0", 5_000); p.purse.answer("p0", true); for (const d of D.docs) D.paid(d.n, at - 2 * 1440);
-  p.outside = AdOut.sample({ online: h.online, plan: "max", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, paid: () => Math.max(0, p.purse.left(p.used())), index: (c) => h.countries()[c]?.index ?? 100, ...(h.products ? { products: h.products } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds, words.why); return p;
+  p.outside = AdOut.sample({ online: h.online, plan: "max", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, paid: () => Math.max(0, p.purse.left(p.used())), index: (c) => h.countries()[c]?.index ?? 100, ...(h.products ? { products: h.products } : {}), ...(h.sample ? { names: () => [adSpot("Kofare", ["Koffaré", "Gofare", "كوفاري"], 0, 0), adSpot("Nyota", ["Nyotta", "ኒዮታ"], 60_000, 40_000)], shops: () => [adSpot("Kofare", ["Koffaré", "Gofare", "كوفاري"], 0, 0), adSpot("Nyota", ["Nyotta", "ኒዮታ"], 60_000, 40_000)], area: () => ({ name: "Kofare", cc: h.home(), points: [[2_120_000, 20_880_000], [2_140_000, 21_130_000], [1_960_000, 21_160_000], [1_900_000, 20_960_000]] as LocPlace[] }) } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds, words.why); return p;
 }

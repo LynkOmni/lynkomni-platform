@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes ts/src/adformats.generated.ts from catalog/ad-formats.v1.json, and the shared cases contract/vectors/ad-formats.v1.json
 (core/ad_formats.py), contract/vectors/ad-reach.v1.json (core/ad_reach.py), contract/vectors/ad-campaign.v1.json (core/ad_campaign.py) and contract/vectors/ad-results.v1.json (core/ad_results.py).   python3 tools/ad_formats_vectors.py [--check]"""
-import copy, json, os, random, sys
+import copy, json, os, random, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -369,6 +369,17 @@ PLACES = [{"id": "l1", "kind": "city", "cc": "CM", "names": ["Douala", "دوال
           {"id": "l3", "kind": "pin", "cc": "NG", "names": ["Kofare", "Koffaré", "Gofare"], "at": [9_280_000, 12_450_000]}, {"id": "l4", "kind": "pin", "cc": "CM", "names": ["Kofare"], "at": [9_310_000, 13_390_000]}, {"id": "l5", "kind": "region", "cc": "CM", "names": ["Littoral"], "at": [4_200_000, 9_900_000]}]
 
 
+
+def towns():
+    """LynkMap's own larger towns, four in each country, with the names they had before: what the page finds before the cloud's full search answers."""
+    s = open(os.path.join(ROOT, "ts/src/mapsample.generated.ts"), encoding="utf-8").read(); pick = lambda k: json.loads(json.loads(s.split(f"export const {k}", 1)[1].split("= ", 1)[1].split(";\n", 1)[0]))  # noqa: E731
+    old = {k: [x[0] for x in v] for k, v in pick("MS_NAMES")["t"]}; out, n = [], {}
+    for name, cc, lon, lat, *_ in pick("MS_TOWNS")["t"]:
+        n[cc] = n.get(cc, 0) + 1
+        if n[cc] <= 4: out.append([cc, lat, lon, name, *[x for x in old.get(f"{name}|{cc}", []) if x != name]])
+    return out
+
+
 def where_cases():
     r = random.Random(161); out = {"index": PLACES, "find": [], "paste": [], "lists": [], "inside": [], "size": []}
     for t in ["douala", "Duala", "دوالا", "bepanda", "Bepnada market", "kofare", "gofare", "Kofrae", "x", "", "litoral", "سوق بيباندا", "marche"]:
@@ -392,7 +403,7 @@ def files():
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}; keep["avoid"] = {k: v for k, v in keep["avoid"].items() if k != "rule"}
     keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["areas"] = {k: v for k, v in keep["areas"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["share"] = {k: v for k, v in keep["share"].items() if k != "rule"}; keep["lift"] = {k: v for k, v in keep["lift"].items() if k != "rule"}; keep["world"] = {k: v for k, v in keep["world"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "ts/src/adchoices.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-choices.v1.json; never edit by hand. */\nexport const AD_CHOICES = " + d({k: CH.R[k] for k in ("stale", "base", "choices", "sources", "platforms")})[:-1] + " as const;\n", "contract/vectors/ad-choices.v1.json": d(choice_cases()), "contract/vectors/ad-where.v1.json": d(where_cases()), "contract/vectors/ad-knees.v1.json": d(knee_cases()), "contract/vectors/ad-ready.v1.json": d(ready_cases()), "contract/vectors/ad-cut.v1.json": d(cut_out()), "contract/vectors/ad-phone.v1.json": d(phone()), "contract/vectors/ad-letters.v1.json": d(letters()), "contract/vectors/ad-credit.v1.json": d(credits()), "contract/vectors/ad-mix.v1.json": d(mixes()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "ts/src/adchoices.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-choices.v1.json; never edit by hand. */\nexport const AD_CHOICES = " + d({k: CH.R[k] for k in ("stale", "base", "choices", "sources", "platforms")})[:-1] + " as const;\n", "ts/src/adtowns.generated.ts": "/** Made by tools/ad_formats_vectors.py from LynkMap's own towns; never edit by hand. [country, latitude, longitude (thousandths of a degree), names] */\nexport const AD_TOWNS: string = " + json.dumps(json.dumps(towns(), ensure_ascii=False, separators=(",", ":")), ensure_ascii=False) + ";\n", "contract/vectors/ad-choices.v1.json": d(choice_cases()), "contract/vectors/ad-where.v1.json": d(where_cases()), "contract/vectors/ad-knees.v1.json": d(knee_cases()), "contract/vectors/ad-ready.v1.json": d(ready_cases()), "contract/vectors/ad-cut.v1.json": d(cut_out()), "contract/vectors/ad-phone.v1.json": d(phone()), "contract/vectors/ad-letters.v1.json": d(letters()), "contract/vectors/ad-credit.v1.json": d(credits()), "contract/vectors/ad-mix.v1.json": d(mixes()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

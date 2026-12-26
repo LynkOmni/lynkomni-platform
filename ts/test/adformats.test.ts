@@ -168,6 +168,6 @@ test("where an ad shows: finding, pasting, the list, an area and the size are th
 });
 test("200 quick changes, answers in any order: only the last choice is ever shown", () => {
   const open: [string, (x: any) => void][] = []; let drawn = 0; const z = new AdSizer((k, done) => open.push([k, done]), () => { drawn++; });
-  for (let i = 0; i < 200; i++) z.want(`c${i}`); for (let i = 0; i < 199; i++) open[(i * 83) % 199]![1]({ meta: [1, 2] }); assert.equal(z.now, null); assert.equal(drawn, 0);
-  open[199]![1]({ meta: [5, 9] }); assert.deepEqual(z.now, { meta: [5, 9] }); open[7]![1]({ meta: [1, 2] }); assert.deepEqual(z.now, { meta: [5, 9] }); assert.equal(drawn, 1); z.want("c199"); assert.equal(open.length, 200);
+  for (let i = 0; i < 200; i++) z.want(`c${i}`); for (let i = 0; i < 199; i++) open[(i * 83) % 199]![1]({ meta: { people: [1, 2] } }); assert.equal(z.now, null); assert.equal(drawn, 0);
+  open[199]![1]({ meta: { people: [5, 9] } }); assert.deepEqual(z.now, { meta: { people: [5, 9] } }); open[7]![1]({ meta: { people: [1, 2] } }); assert.deepEqual(z.now, { meta: { people: [5, 9] } }); assert.equal(drawn, 1); z.want("c199"); assert.equal(open.length, 200);
 });

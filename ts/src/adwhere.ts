@@ -32,12 +32,17 @@ export function adFindPlace(index: readonly AdPlaceName[], text: string, countri
   }
   return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || awhCmp(a[2], b[2]) || awhCmp(a[3], b[3])).slice(0, most).map(([r, , , i]) => [i, (["same", "begins", "like"] as const)[r]!]);
 }
-const awhDigits = (s: string): string => [...s].map((c) => { if (!/\p{Nd}/u.test(c)) return c; let n = 0, p = c.codePointAt(0)!; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(p - 1))) { p--; n++; } return String(n); }).join("");
+export const adDigits = (s: string): string => [...s].map((c) => { if (!/\p{Nd}/u.test(c)) return c; let n = 0, p = c.codePointAt(0)!; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(p - 1))) { p--; n++; } return String(n); }).join("");
+/** One line of the box: whether it is left out, its name and its distance in km. */
+export function adPlaceLine(raw: string): { out: boolean; name: string; km: number | null } {
+  let s = adDigits(raw).trim(), km: number | null = null; const out = Boolean(s) && "-\u2212\u2013".includes(s[0]!); if (out) s = s.slice(1).trim();
+  const m = /(?:[,;]\s*(\d{1,4})\s*(km|mi)?|\s(\d{1,4})\s*(km|mi))$/i.exec(s); if (m) { km = Number(m[1] ?? m[3]); if ((m[2] ?? m[4] ?? "").toLowerCase() === "mi") km = Math.floor((km * 1609 + 500) / 1000); s = s.slice(0, m.index).trim(); }
+  return { out, name: s, km };
+}
 export function adPasted(text: string, index: readonly AdPlaceName[], countries: readonly string[], lands: readonly string[]): [AdPlace[], AdPasteBad[]] {
   const good: AdPlace[] = [], bad: AdPasteBad[] = [], seen = new Set<string>(), by = new Map(index.map((p) => [p.id, p]));
   text.split(/\r\n|\r|\n/).forEach((raw, i) => {
-    let s = awhDigits(raw).trim(), km: number | null = null; const n = i + 1, said = raw.trim(); if (!s) return; const out = "-\u2212\u2013".includes(s[0]!); if (out) s = s.slice(1).trim();
-    const m = /(?:[,;]\s*(\d{1,4})\s*(km|mi)?|\s(\d{1,4})\s*(km|mi))$/i.exec(s); if (m) { km = Number(m[1] ?? m[3]); if ((m[2] ?? m[4] ?? "").toLowerCase() === "mi") km = Math.floor((km * 1609 + 500) / 1000); s = s.slice(0, m.index).trim(); }
+    const { out, name: s, km } = adPlaceLine(raw), n = i + 1, said = raw.trim(); if (!said) return;
     const same = adFindPlace(index, s, countries).filter((x) => x[1] === "same").map((x) => x[0]); let p: Omit<AdPlace, "km" | "out">;
     if (same.length === 1) { const x = by.get(same[0]!)!; p = { kind: x.kind, cc: x.cc, name: x.names[0]!, id: x.id, at: x.at }; }
     else if (same.length) { bad.push([n, said, "which", same]); return; }
@@ -50,6 +55,10 @@ export function adPasted(text: string, index: readonly AdPlaceName[], countries:
     if (seen.has(`${p.kind} ${p.id}`)) { bad.push([n, said, "twice", []]); return; } seen.add(`${p.kind} ${p.id}`); good.push({ ...p, km: km ?? (p.kind === "pin" ? AWH.near : null), out });
   });
   return [good, bad];
+}
+/** The one point a group shows around, or "" (core/ad_plan.py one_place): two ads are far apart only when both have one. */
+export function adOnePlace(who: { near?: unknown; regions?: unknown[]; cities?: unknown[]; postcodes?: unknown[] }): string {
+  const n = (Array.isArray(who.near) ? who.near : who.near ? [who.near] : []) as { place?: string }[]; return n.length === 1 && !who.regions?.length && !who.cities?.length && !who.postcodes?.length ? n[0]!.place ?? "" : "";
 }
 /** A place joins the list; in one country the whole country and a part of it never stand together. */
 export function adPutPlace(places: readonly AdPlace[], one: AdPlace): AdPlace[] {
@@ -78,9 +87,11 @@ export function adInside(points: readonly LocPlace[], most = 60): [[number, numb
 export function adSizeSays(people: readonly [number, number] | null, seen: readonly [number, number] | null = null): AdSizeSays {
   if (!people) return ""; if (people[1] < AWH.narrow || (seen && seen[0] > people[1] * AWH.often)) return "narrow"; return seen && seen[1] * AWH.wide < people[0] ? "wide" : "good";
 }
+/** What each platform says: how many people, and how often this money may show the ad to them; null where it says nothing. */
+export type AdSized = Readonly<Record<string, { people: readonly [number, number] | null; seen?: readonly [number, number] | null }>>;
 /** Asks for the size of an audience after every choice; only the answer to the last choice ever counts, whatever arrives when (ADS-43). */
 export class AdSizer {
-  private n = 0; private key = ""; now: Readonly<Record<string, readonly [number, number] | null>> | null = null;
-  constructor(private ask: (key: string, done: (x: Readonly<Record<string, readonly [number, number] | null>>) => void) => void, private changed: () => void) {}
+  private n = 0; private key = ""; now: AdSized | null = null;
+  constructor(private ask: (key: string, done: (x: AdSized) => void) => void, private changed: () => void) {}
   want(key: string): void { if (key === this.key) return; this.key = key; this.now = null; const n = ++this.n; this.ask(key, (x) => { if (n !== this.n) return; this.now = x; this.changed(); }); }
 }
