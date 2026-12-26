@@ -1086,9 +1086,14 @@ test("LynkTrace: packing against the order, seals, a border paper, a claim and a
   who("grace"); const give = (ref: string): string => { put("ws", L.shipments.find((s) => s.ref === ref)!.id); put("code", "K7M4P2"); act("deliver"); return note(); }; assert.deepEqual([give("CM-1010"), give("CM-1001")], [EN["tc_why_held"], EN["so_o_delivered"]]);
 });
 
+test("booking for work: the company's rules, a yes, a no and the month", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h)); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x); clean("bk_day");
+  act("sample"); assert.ok(clean("bk_work").includes(EN["bo_eg_trip"]!)); act("wkno:w2"); assert.match(clean("bk_work"), new RegExp(EN["bo_why_someone_else"]!), "her own trip"); act("wkyes:w1"); assert.match(clean("bk_work"), new RegExp(EN["bo_w_ok_yes"]!)); put("wf", "500"); put("wx", "400"); act("wkrules"); assert.match(clean("bk_work"), new RegExp(EN["bo_w_why_rules"]!)); put("wf", "50"); act("wkrules"); assert.equal(v.bo.wk.T.rules!.most! / v.bo.wk.T.rules!.free_to!, 8);
+});
+
 test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, passes, gifts and shared calendars (section 8)", () => {
   const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), g = (r: number, k: string, x: string) => v.input(`of:bo:grid:bo:${r}:${k}`, x);
-  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers", "bk_trips", "bk_lines", "bk_bags", "bk_night", "bk_onway", "bk_boats", "bk_cars", "bk_fleet", "bk_carbills", "bk_rides", "bk_drive", "bk_drivers", "bk_transfers", "bk_shuttle"]; for (const p of [...pages, ...homes]) clean(p);
+  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_work", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers", "bk_trips", "bk_lines", "bk_bags", "bk_night", "bk_onway", "bk_boats", "bk_cars", "bk_fleet", "bk_carbills", "bk_rides", "bk_drive", "bk_drivers", "bk_transfers", "bk_shuttle"]; for (const p of [...pages, ...homes]) clean(p);
   // from nothing: a chair and a room in one save, a row without a name stays with its reason
   g(0, "name", "Chair"); g(0, "kind", "person"); g(1, "kind", "room"); g(1, "fits", "2"); act("units"); assert.deepEqual(B.booking.units.map((u) => [u.name, u.kind, u.fits]), [["Chair", "person", 1]]); assert.ok(clean("bk_setup").includes(EN["bo_why_name"]!));
   g(0, "name", "Room 9"); act("units"); assert.equal(B.booking.units.length, 2);

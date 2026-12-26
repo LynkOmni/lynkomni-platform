@@ -901,5 +901,17 @@
  "bc_gift_buy": "Buy the gift",
  "bc_gift_amount": "The gift needs an amount.",
  "bc_gift_amount_how": "Type how much it is worth, for example {amount}.",
- "bc_gift_made": "Your gift code is worth {amount}. Write it down: it shows only once, and it works as soon as the payment is confirmed."
+ "bc_gift_made": "Your gift code is worth {amount}. Write it down: it shows only once, and it works as soon as the payment is confirmed.",
+ "bc_work": "This is for work",
+ "bc_work_for": "Which company",
+ "bc_work_why": "What the trip is for",
+ "bc_work_eg": "Meeting a customer",
+ "bc_work_send": "Send to my company",
+ "bc_work_asked": "Your company was asked. You see its answer here.",
+ "bc_work_approved": "Your company says yes to this trip.",
+ "bc_work_refused": "Your company said no. The booking was cancelled.",
+ "bc_work_reason": "Your company wants to know what the trip is for.",
+ "bc_work_over": "Your company's rules do not allow this trip.",
+ "bc_work_reason_how": "Write a few words in the box.",
+ "bc_work_over_how": "Choose a lower price, or pay for it yourself."
 }

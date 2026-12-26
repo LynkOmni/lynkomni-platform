@@ -49,12 +49,18 @@ class BookingWork:
         if r["state"] == "asked" and b["state"] == "held": e.keep(b["id"], who); s.p.bookings._done(m, e)
         return {**r, "until": b["until"]}
 
+    def mine(s, who):
+        """The companies this person may book for, and what they said of this person's trips."""
+        co = [{"id": c, "name": (s.p.business.db.execute("select name from biz where lynkoid=?", (c,)).fetchone() or [""])[0]} for c, _ in s.c.items() if s._role(c, who)]
+        return {"ok": True, "companies": sorted(co, key=lambda x: x["name"].casefold()), "trips": {i: t["state"] for i, t in s.t.items() if t["who"] == who}}
+
     def call(s, who, company, op, a, now=None):
         """The page's door; the person comes from the signed-in session."""
         try:
             if op == "rules": return s.rules(company, who, a.get("free_to"), a.get("most"), str(a["currency"]), a.get("kinds") or ())
             if op == "ask": return s.ask(company, who, a["booking"], a.get("why") or "", now)
             if op == "decide": return s.decide(company, who, a["booking"], a["yes"] is True, now)
+            if op == "mine": return s.mine(who)
             if op == "waits": return s.waits(company, who)
             if op == "month": return s.month(company, who, str(a["month"]))
         except (KeyError, TypeError, ValueError, AttributeError): pass
@@ -72,13 +78,13 @@ class BookingWork:
         return {"ok": True}
 
     def _card(s, booking, t):
-        m, e, b = s._booking(booking); return {"booking": booking, "who": t["who"], "business": m, "from": b["from"], "total": b["quote"]["total"], "currency": b["quote"]["currency"], "kind": e.service(b["service"])["kind"], "state": t["state"], "booked": b["state"]}
+        m, e, b = s._booking(booking); return {"booking": booking, "who": t["who"], "name": s.p.bookings.name(t["who"]), "business": m, "what": e.service(b["service"])["name"], "from": b["from"], "total": b["quote"]["total"], "currency": b["quote"]["currency"], "kind": e.service(b["service"])["kind"], "state": t["state"], "booked": b["state"]}
 
     def waits(s, company, by):
         """What waits for an answer; a person sees their own, an owner or a manager everyone's, with the reason."""
         role = s._role(company, by)
         if role is None: return B.no("not_allowed")
-        return {"ok": True, "trips": [{**s._card(i, t), "why": s.p.vault.get(t["why"]) if t["why"] else ""} for i, t in s.t.items() if t["company"] == company and t["state"] == "asked" and (role in APPROVE or t["who"] == by)]}
+        return {"ok": True, "rules": s.c.get(company), "trips": [{**s._card(i, t), "why": s.p.vault.get(t["why"]) if t["why"] else ""} for i, t in s.t.items() if t["company"] == company and t["state"] == "asked" and (role in APPROVE or t["who"] == by)]}
 
     def month(s, company, by, month):
         """What the company's trips of a month cost, by currency: approved ones that stand, and the fee of a late cancellation. The month is that of the place."""
@@ -87,5 +93,5 @@ class BookingWork:
         for i, t in s.t.items():
             if t["company"] != company or t["state"] != "approved": continue
             m, e, b = s._booking(i); n = b["quote"]["total"] if b["state"] in ("confirmed", "checked_in") else b["fee"] if b["state"] in ("cancelled", "no_show") else 0; cur = b["quote"]["currency"]
-            if n and B.date_of(b["from"], e.zone(e.service(b["service"]))).startswith(month): rows.append({"booking": i, "who": t["who"], "amount": n, "currency": cur}); sums[cur] = sums.get(cur, 0) + n
+            if n and B.date_of(b["from"], e.zone(e.service(b["service"]))).startswith(month): rows.append({**s._card(i, t), "total": n}); sums[cur] = sums.get(cur, 0) + n
         return {"ok": True, "trips": rows, "totals": sums}

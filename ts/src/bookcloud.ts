@@ -76,6 +76,11 @@ export class BookCloud {
     const m = this.of(service), k = "kind" in what ? this.kindsFor(service).find((x) => x.id === what.kind) : undefined, r = await this.step(m, "kind" in what ? "pass_buy" : "gift_buy", "kind" in what ? { kind: what.kind } : { amount: what.gift });
     return r ? { pay: r["pay"] as string, amount: "gift" in what ? what.gift : k?.price ?? 0, code: (r["gift_code"] as string | undefined) ?? null } : null;
   }
+  /** Booking for work, asked of the cloud: which companies, and what they said. Read once and again after each question. */
+  async work(call: (op: string, a: Record<string, unknown>) => Promise<BdAnswer>): Promise<{ companies: () => { id: string; name: string }[]; state: (b: string) => "asked" | "approved" | "refused" | undefined; ask: (c: string, b: string, why: string) => Promise<BdAnswer> }> {
+    let co: { id: string; name: string }[] = [], trips: Record<string, "asked" | "approved" | "refused"> = {}; const read = async (): Promise<void> => { const r = await call("mine", {}); if (r.ok) { co = r["companies"] as typeof co; trips = r["trips"] as typeof trips; } };
+    await read(); return { companies: () => co, state: (b) => trips[b], ask: async (company, booking, why) => { const r = await call("ask", { company, booking, why }); if (r.ok) await read(); return r; } };
+  }
   passesFor(b: Bk): { id: string; name: string; left: number }[] { const m = this.at.get(b.id); return m ? (this.passes.get(m) ?? []).filter((x) => x.services.includes(this.own(m, b.service)) && b.from < x.until) : []; }
   reviewed(booking: string): boolean { return this.rated.has(booking); }
   /** A pass, a gift's code, or stars for a visit: use_pass, use_gift, review. What a gift has over comes back as a new code, given once. */

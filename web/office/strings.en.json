@@ -11800,5 +11800,21 @@
  "bo_pass_online_rule": "Customers can buy these themselves. A pass counts once the payment is confirmed.",
  "bo_pass_offer": "Put it on my page",
  "bo_ok_pass_online": "Customers can buy this pass now.",
- "bo_ok_pass_off": "This pass is no longer sold. Passes already sold stay good."
+ "bo_ok_pass_off": "This pass is no longer sold. Passes already sold stay good.",
+ "of_page_bk_work": "Booking for work",
+ "bo_rule_work": "Your people book their trips by your rules. Nobody says yes to their own trip.",
+ "bo_w_rules": "Rules for trips",
+ "bo_w_rules_how": "Leave a price empty when there is no such limit.",
+ "bo_w_free": "Up to this price nobody has to ask",
+ "bo_w_most": "Never above this price",
+ "bo_w_ask": "Trips that wait for a yes",
+ "bo_w_nothing": "No trip waits for a yes.",
+ "bo_w_month": "What trips cost",
+ "bo_w_no_trips": "No trips in this month.",
+ "bo_w_ok_rules": "Your rules are saved.",
+ "bo_w_ok_yes": "The trip can go ahead.",
+ "bo_w_ok_no": "The trip was refused and its booking cancelled.",
+ "bo_w_why_rules": "The first price must not be higher than the second.",
+ "bo_w_lost": "Your trips could not be reached. Nothing was changed.",
+ "bo_eg_trip": "Meeting a customer"
 }
