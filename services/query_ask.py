@@ -77,6 +77,11 @@ class QueryAsk:
         return [{"assistant": a, "name": n, "most": m, "state": st, "used": s.db.execute("select count(*) from qy_answer where owner=? and assistant=? and substr(day,1,7)=?", (owner, a, month)).fetchone()[0]} for a, n, m, st in s.db.execute("select assistant, name, most, state from qy_ai where owner=? order by name", (owner,)).fetchall()]
 
     # ---- changes from a device (through query_keep.apply)
+    def _looked(s, owner, d, at, now):
+        """A person read an answer the rules could not: what it says about the fact, or None when it says nothing about it. It is not shown again."""
+        site = s.q.keep._own(owner, d["site"]); s._read(owner, d["id"], d["said"], site)
+        return site
+
     def _question(s, owner, d, at, now):
         site, q, fact = s.q.keep._own(owner, d["site"]), _line(d["question"]), d["fact"]
         if fact is not None and not s.db.execute("select 1 from qy_fact where owner=? and site=? and name=?", (owner, site, fact)).fetchone(): raise Refused("not_found")
@@ -140,11 +145,14 @@ class QueryAsk:
     def check(s, owner, who, role, answer_id, said, now=None):
         """A person read an answer the rules could not: what it says about the fact, or None when it says nothing about it."""
         if role not in Q.REG["roles"]["research"] or who == "LynkAssist": raise PermissionError("not_allowed")
-        r = s.db.execute("select site, assistant, question, day, fact, named from qy_answer where id=? and owner=? and how='unsure'", (answer_id, owner)).fetchone()
-        if not r: raise LookupError("not_found")
+        s._read(owner, answer_id, said); s.db.commit()
+
+    def _read(s, owner, answer_id, said, site=None):
+        r = s.db.execute("select site, assistant, question, day, fact, named from qy_answer where id=? and owner=? and (? is null or site=?) and how='unsure'", (answer_id, owner, site, site)).fetchone()
+        if not r: raise Refused("already_done")
+        if said is not None and not _line(said): raise Refused("fields")
         s.db.execute("update qy_answer set how='by_hand', said=? where id=?", (said, answer_id))
         if said is not None: s._note(owner, r[0], s._title(owner, r[1]), r[2], r[4], _line(said), bool(r[5]), r[3])
-        s.db.commit()
 
     def _title(s, owner, assistant):
         r = s.db.execute("select name from qy_ai where owner=? and assistant=?", (owner, assistant)).fetchone()

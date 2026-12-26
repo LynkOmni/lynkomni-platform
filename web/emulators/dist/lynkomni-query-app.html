@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hetNTdEbM+WWiUPtF57tntzkQ71LuTrvzc7xxc8UqZE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mSRnMYp2i77/lwMMV9Mxc5HC9f69EaTxxhzCtz2fXVo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -11270,6 +11270,13 @@ class LiveQuery {
     dropFact(by, site, name) { const w = this.may(by, "draft"); if (w)
         return qyNo(w); const l = this.facts(site); if (!l.some((f) => f.name === name))
         return qyNo("not_found"); this.factList.set(site, l.filter((f) => f.name !== name)); this.note(by, "fact_removed", name); this.change("fact_out", { site, name }); return { ok: true }; }
+    looked(by, site, x, typed) { const w = this.may(by, "research"), said = typed === null ? null : qlLine(typed); if (w)
+        return qyNo(w); if (said === "")
+        return qyNo("fields"); if (said !== null)
+        this.notes.set(site, [...this.noted(site), { kind: "answer", assistant: x.assistant, question: x.question, day: this.day(), named: false, fact: x.fact, said }]); this.change("looked", { site, id: x.id, said }); return { ok: true }; }
+    unfollow(by, site, typed) { const w = this.may(by, "research"), word = qyNorm(typed); if (w)
+        return qyNo(w); if (!this.words.get(site)?.delete(word))
+        return qyNo("not_found"); this.tagList.get(site)?.delete(word); this.goals.delete([site, "place", word].join(" ")); this.change("unfollow", { site, word }); this.note(by, "unfollow", site); return { ok: true }; }
     noteAnswer(by, site, x) { const w = this.may(by, "research"); if (w)
         return qyNo(w); if (!this.sites.has(site))
         return qyNo("not_found"); const assistant = qlLine(x.assistant), question = qlLine(x.question), said = x.fact === null ? null : qlLine(x.said ?? ""); if (!assistant || !question || said === "")
@@ -13050,7 +13057,7 @@ class QueryView {
     w;
     page = "home";
     who = "Ama";
-    f = { budget: "320", sales: "3", words: "", html: "", site: "", follow: "", rows: "", client: "", of: "", goal: "visits", target: "", until: "", mvold: "", mvnew: "", pva: "", pvb: "", ssin: "", sendway: "email", sendclient: "", ask: "", anwho: "", anq: "", annamed: "yes", anfact: "", ansaid: "", fcname: "", fcval: "", fcsrc: "", ppword: "", ppfrom: "", lkof: "", lkname: "", lkrows: "", cpa: "", cpb: "", aiwho: "", aimost: "", aiq: "", aifact: "", ainame: "", aimine: "rival", rival: "", watch: "", wwword: "", hpword: "", hpwho: "", hpplace: "", idseed: "", wordsof: "", hstool: "", hskind: "place", hsrows: "", hsorder: "", htword: "", htkind: "place", fifind: "", fishow: "", fiorder: "most", fitag: "", filand: "", land: "", tgword: "", tglabel: "", mytext: "", limit: "", rpfor: "", ltto: "", lttext: "", sendto: "", sendfile: "pdf" };
+    f = { ufword: "", budget: "320", sales: "3", words: "", html: "", site: "", follow: "", rows: "", client: "", of: "", goal: "visits", target: "", until: "", mvold: "", mvnew: "", pva: "", pvb: "", ssin: "", sendway: "email", sendclient: "", ask: "", anwho: "", anq: "", annamed: "yes", anfact: "", ansaid: "", fcname: "", fcval: "", fcsrc: "", ppword: "", ppfrom: "", lkof: "", lkname: "", lkrows: "", cpa: "", cpb: "", aiwho: "", aimost: "", aiq: "", aifact: "", ainame: "", aimine: "rival", rival: "", watch: "", wwword: "", hpword: "", hpwho: "", hpplace: "", idseed: "", wordsof: "", hstool: "", hskind: "place", hsrows: "", hsorder: "", htword: "", htkind: "place", fifind: "", fishow: "", fiorder: "most", fitag: "", filand: "", land: "", tgword: "", tglabel: "", mytext: "", limit: "", rpfor: "", ltto: "", lttext: "", sendto: "", sendfile: "pdf" };
     sends = new SendOut();
     sending = false;
     asked = null;
@@ -13351,6 +13358,8 @@ class QueryView {
                 this.w.lands = [...this.w.lands.filter((y) => y.word !== word || y.country !== land), { word, country: land, waiting: 1, results: [] }];
                 if (r.waits)
                     this.note = { ok: true, text: t("qy_waits") };
+                else if (q.hasCloud)
+                    this.note = { ok: true, text: t("qy_moment") };
             }
         }
         else if (k === "prove")
@@ -13430,6 +13439,8 @@ class QueryView {
                 this.note = { ok: false, text: t(r.why === "too_few" ? "qy_why_pages" : `qy_why_${r.why}`) };
             else if (r.waits)
                 this.note = { ok: true, text: t("qy_waits") };
+            else if (q.hasCloud)
+                this.note = { ok: true, text: t("qy_moment") };
         }
         else if (k === "ai") {
             const n = asciiDigits(this.f["aimost"] ?? "").trim();
@@ -13442,7 +13453,10 @@ class QueryView {
             this.agree = false;
         else if (k === "aiyes") {
             const free = this.w.ai.assistants.filter((y) => !this.w.ai.accounts.some((z) => z.assistant === y.id && z.state === "on")), r = q.connectAi(this.who, this.f["aiwho"] || free[0]?.id || "", Number(asciiDigits(this.f["aimost"] ?? "")), this.agree);
-            said(r, "qy_said_ai");
+            if (!r.ok && r.why === "no_door")
+                this.note = { ok: false, text: t("qy_soon") };
+            else
+                said(r, "qy_said_ai");
             this.agree = false;
             if (r.ok)
                 this.f["aimost"] = this.f["aiwho"] = "";
@@ -13483,20 +13497,19 @@ class QueryView {
             const L = this.w.ai.result.look, y = L.find((z) => z.id === Number(x));
             if (!y)
                 return;
-            const v = (this.f[`look_${x}`] ?? "").trim();
-            if (k === "look") {
-                const r = q.noteAnswer(this.who, this.w.site, { assistant: y.assistant, question: y.question, named: false, fact: y.fact, said: v });
-                said(r, "qy_said_kept");
-                if (!r.ok)
-                    return;
+            const r = q.looked(this.who, this.w.site, y, k === "look" ? this.f[`look_${x}`] ?? "" : null);
+            if (r.ok)
+                L.splice(L.indexOf(y), 1);
+            said(r, "qy_said_kept");
+        }
+        else if (k === "unfollow") {
+            const w = this.f["ufword"] || q.followed(this.w.site)[0] || "";
+            const r = q.unfollow(this.who, this.w.site, w);
+            if (r.ok) {
+                this.w.words = this.w.words.filter((y) => y.word !== w);
+                this.f["ufword"] = "";
             }
-            else if (q.role(this.who) === "viewer") {
-                said({ ok: false, why: "not_allowed" }, "");
-                return;
-            }
-            else
-                this.note = { ok: true, text: t("qy_said_kept") };
-            L.splice(L.indexOf(y), 1);
+            said(r, "qy_said_out");
         }
         else if (k === "rival") {
             const r = q.addRival(this.who, this.w.site, this.f["rival"] ?? "");
@@ -13967,7 +13980,7 @@ class QueryView {
     card(title, body, sub = "") { if (!qvShows(body))
         body += `<p>${qvEsc(this.c.t("qy_no_data"))}</p>`; return `<section class="qv-card"><h2>${qvEsc(title)}</h2>${sub ? `<p class="qv-sub">${qvEsc(sub)}</p>` : ""}${body}</section>`; }
     said(f) { const t = this.c.t; return f.type ? [t("qy_d_s", { type: f.type, part: f.part }), t("qy_d_f", { part: f.part })] : f.part ? [t("qy_ai_s", { part: f.part }), t("qy_ai_f")] : [t(`qc_${f.id}_s`), t(`qc_${f.id}_f`)]; }
-    askable(f) { const t = this.c.t, q = this.w.live, part = LiveQuery.partOf(f.id); if (!part)
+    askable(f) { const t = this.c.t, q = this.w.live, part = LiveQuery.partOf(f.id), pg = this.w.pages.find((p) => p.address === f.page); if (!part || (pg && (pg.hidden || pg.hops > 0 || pg.status !== 200)))
         return ""; const x = q.openFix(f.page, part); return x ? `<span class="qv-lvl low">${qvEsc(t(`qy_st_${x.state}`))}</span>` : QUERY_REG.roles.draft.includes(q.role(this.who) ?? "") ? this.btn(`askfix:${this.w.findings.indexOf(f)}`, t("qy_fix_ask"), "soft", ` aria-label="${qvEsc(`${t("qy_fix_ask")}: ${t(`qy_f_${part}`)} ${qvPath(f.page)}`)}"`) : ""; }
     finding(f) { const t = this.c.t, [say, fix] = this.said(f), p = f.page.startsWith("https://your-page") ? "" : new URL(f.page).pathname; return `<li class="qv-row qv-find"><span class="qv-lvl ${f.level}">${qvEsc(t(`qy_l_${f.level}`))}</span><span class="qv-main"><b>${qvEsc(say)}${f.count > 1 ? ` (${this.c.num(f.count)})` : ""}</b><span>${qvEsc(fix)}</span></span>${p ? `<code>${qvEsc(p)}</code>` : ""}${p ? this.askable(f) : ""}${p && this.w.live.hasTasks ? (this.w.live.tasked(this.about(f)) ? `<span class="qv-lvl low">${qvEsc(t("qy_in_task"))}</span>` : this.btn(`task:${this.w.findings.indexOf(f)}`, t("qy_to_task"), "soft", ` aria-label="${qvEsc(`${t("qy_to_task")}: ${fix}`)}"`)) : ""}</li>`; }
     bars(l) { return `<ul class="qv-bars">${l.map((x) => `<li><span>${qvEsc(x.name)}</span><b>${qvEsc(x.text)}</b><i style="inline-size:${Math.max(1, Math.round(x.bp / 100))}%"></i></li>`).join("")}</ul>`; }
@@ -14565,7 +14578,7 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
         const t = this.c.t, q = this.w.live, w = this.w, l = q.left(), T = this.table, r = T ? qyReadTable(T) : null, n = q.followed(w.site), clients = [...q.clients.values()], may = ["owner", "manager"].includes(q.role(this.who) ?? ""), text = (id, label, hint, keys = "text") => `<label class="qv-field"><span>${qvEsc(label)}</span><input inputmode="${keys}" id="qin-${id}" data-in="qin-${id}" data-qin="${id}" aria-label="${qvEsc(label)}" value="${qvEsc(this.f[id])}" placeholder="${qvEsc(hint)}"></label>`, field = (id, label, hint, lines = 0) => `<label class="qv-field"><span>${qvEsc(label)}</span>${lines ? `<textarea rows="${lines}" id="qin-${id}" data-in="qin-${id}" data-qin="${id}" data-draft="query:${id}" aria-label="${qvEsc(label)}" placeholder="${qvEsc(hint)}">${qvEsc(this.f[id])}</textarea>` : `<input type="url" inputmode="url" autocapitalize="none" dir="ltr" id="qin-${id}" data-in="qin-${id}" data-qin="${id}" aria-label="${qvEsc(label)}" value="${qvEsc(this.f[id])}" placeholder="${qvEsc(hint)}">`}</label>`;
         const pick = (which, label) => `<label class="qv-field"><span>${qvEsc(label)}</span><select id="qin-${which}" data-qcol="${which}" aria-label="${qvEsc(label)}">${which === "price" ? `<option value="-1"${T.price < 0 ? " selected" : ""}>${qvEsc(t("qy_col_none"))}</option>` : ""}${T.head.map((h, i) => `<option value="${i}"${i === T[which] ? " selected" : ""}>${qvEsc(h)}</option>`).join("")}</select></label>`;
         return `<div class="qv-cols">${this.card(t("qy_sites"), `<ul class="qv-list">${q.mySites(this.who).map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(x))}</b>${q.sites.get(x).client ? `<span>${qvEsc(q.clients.get(q.sites.get(x).client).name)}</span>` : ""}${q.sites.get(x).google ? `<span>${qvEsc(t("qy_own_google"))}</span>` : ""}</span>${q.sites.get(x).google && q.role(this.who) === "owner" ? this.btn(`gend:${x}`, t("qy_ai_end"), "soft", ` aria-label="${qvEsc(`${t("qy_ai_end")}: ${t("qy_own_google")}, ${x}`)}"`) : ""}${w.all.some((y) => y.site === x) ? "" : `<span class="qv-lvl low">${qvEsc(t("qy_site_new"))}</span>`}</li>`).join("")}</ul>${field("site", t("qy_site_label"), QV_SITE)}${clients.length ? this.choose("of", t("qy_site_of"), [["", t("qy_own")], ...clients.map((c) => [c.id, c.name])]) : ""}${this.btn("site", t("qy_site_add"), "main")}`)}
-${this.card(t("qy_follow"), `<p class="qv-sub">${n.length ? qvEsc(n.slice(0, 12).join(", ")) + (n.length > 12 ? " …" : "") : qvEsc(t("qy_no_data"))}</p>${field("follow", t("qy_clean_label"), t("qy_clean_hint"), 4)}${this.btn("follow", t("qy_follow_do"), "main")}`, t("qy_follow_sub"))}
+${this.card(t("qy_follow"), `<p class="qv-sub">${n.length ? qvEsc(n.slice(0, 12).join(", ")) + (n.length > 12 ? " …" : "") : qvEsc(t("qy_no_data"))}</p>${field("follow", t("qy_clean_label"), t("qy_clean_hint"), 4)}${this.btn("follow", t("qy_follow_do"), "main")}${n.length && this.can("unfollow") ? `${this.choose("ufword", t("qy_tn_word"), n.slice(0, 500).map((x) => [x, x]))}${this.btn("unfollow", t("qy_old_remove"), "soft", ` aria-label="${qvEsc(`${t("qy_old_remove")}: ${t("qy_h_word")}`)}"`)}` : ""}`, t("qy_follow_sub"))}
 ${this.limitCard()}
 ${this.historyIn()}
 ${this.card(t("qy_file"), `<div class="qv-pick"><input type="file" id="qin-file" data-qfile aria-label="${qvEsc(t("qy_file_pick"))}" accept=".csv,.tsv,.txt,.xlsx"><label class="qv-btn soft" for="qin-file">${qvEsc(t("qy_file_pick"))}</label></div>${q.rivals(w.site).length ? this.choose("wordsof", t("qy_gp_of"), [["", t("qy_lk_mine")], ...q.rivals(w.site).map((x) => [x, x])]) : ""}${this.choose("land", t("qy_file_land"), [["", t("qy_fi_world")], ...QUERY_REG.countries.split(" ").map((x) => [x, this.land(x)]).sort((a, b) => a[1].localeCompare(b[1]))]).replace("<select ", `<select data-own-from="country" `)}${field("rows", t("qy_file_rows"), t("qy_file_hint"), 4)}${this.btn("rows", t("qy_file_check"), T ? "soft" : "main")}${T && r ? `<div class="qv-two">${pick("word", t("qy_col_word"))}${pick("count", t("qy_col_count"))}</div>${this.f["wordsof"] ? "" : pick("price", t("qy_col_price"))}<p class="qv-sub">${qvEsc(t("qy_file_got", { a: r.rows, b: r.good.size, c: r.out.length }))}</p>${r.out.length ? `<ul class="qv-list">${r.out.slice(0, 20).map((o) => `<li class="qv-row"><span class="qv-lvl low">${qvEsc(t("qy_row", { n: o.at }))}</span><span>${qvEsc(t(`qy_r_${o.why}`))}</span></li>`).join("")}</ul>` : ""}${r.good.size ? this.btn("bring", t("qy_file_do"), "main") : ""}` : ""}`, t("qy_file_sub"))}

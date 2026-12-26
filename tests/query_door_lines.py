@@ -8,7 +8,7 @@ import types
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from services import query as Q  # noqa: E402
 from tests.test_query import platform  # noqa: E402
-from tests.test_query_screen import web  # noqa: E402
+from tests.test_query_screen import full, web  # noqa: E402
 
 T = 1798156800
 extra, pages = {}, {}
@@ -38,7 +38,7 @@ def real():
 
 
 def main():
-    p, j = real() if os.environ.get("QY_REAL") else (None, None); q = j.q if j else Q.QueryCloud(platform("pro"), visit); door, now = q.door, [T]
+    p, j = real() if os.environ.get("QY_REAL") else (None, None); q = j.q if j else full() if os.environ.get("QY_FULL") else Q.QueryCloud(platform("pro"), visit); door, now = q.door, [T]
     for line in sys.stdin:
         x = json.loads(line)
         if "tick" in x:
