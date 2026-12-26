@@ -11,9 +11,10 @@ class Own(unittest.TestCase):
         with self.assertRaises(ValueError): W.several("plans", [])
 
     def test_ad_places_never_touch_outside_money_or_the_floor(self):
-        """Three own places at 100.00: 10% off = 270.00; the outside platform's 500.00 is paid in full. With a floor of 95.00 each: 285.00."""
+        """Three own places at 100.00: 10% off = 270.00; the outside platform's 500.00 is paid in full. With a floor of 95.00 each the
+        highest way of counting is one at its full price and two at the floor: 100.00 + 95.00 + 95.00 = 290.00."""
         own = [{"id": x, "price": 10000} for x in "abc"]; r = W.several("ads_places", own + [{"id": "outside", "price": 50000, "own": False}], practice=True); self.assertEqual((r["pay"], r["count"]), (77000, 3))
-        self.assertEqual(W.several("ads_places", [{**x, "floor": 9500} for x in own], practice=True)["pay"], 28500)
+        self.assertEqual(W.several("ads_places", [{**x, "floor": 9500} for x in own], practice=True)["pay"], 29000)
 
     def test_the_bigger_discount_wins_on_apis(self):
         """20% of the Business plan is more than 10% for three: 3 x 8.00 = 24.00."""
