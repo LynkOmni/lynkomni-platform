@@ -96,7 +96,7 @@ def start(text, title, us):
         return {"ok": False, "why": "too_long"}
     shown = [p for p in ps if not rian.orders_in(p["text"])]
     return {"ok": True, "state": "reading" if shown else "done", "text": text, "title": title.strip()[:RULES["title_chars_max"]], "us": us, "decimal": rian.own_decimal([p["text"] for p in ps]),
-            "passages": shown, "reading": 0, "at": 0, "found": [], "party": [], "asked": [], "checked": 0, "doubt": []}
+            "passages": shown, "reading": 0, "at": 0, "found": [], "party": [], "asked": [], "checked": 0, "doubt": [], "seek": []}
 
 
 def _part(job):
@@ -131,6 +131,9 @@ def ask_model(job):
         x = job["asked"][job["checked"]]                                     # one term at a time: a small model loses its way in a list
         fill = {"words": json.dumps(x["words"], ensure_ascii=False), "ask": RULES["check"]["asks"][x["term"]]}
         return {"system": RULES["prompt"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], RULES["check"]["prompt"])}
+    if job["state"] == "seeking":
+        fill = {"passages": "\n".join(f"[{p['n']}] {p['text']}" for p in _part(job)), "ask": RULES["seek"]["asks"][job["seek"][0]], "term": job["seek"][0]}
+        return {"system": RULES["prompt"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], RULES["seek"]["prompt"])}
     if job["state"] != "reading":
         return None
     ps = _part(job) if not job["reading"] else _part(job)[::-1]              # the second reading meets the passages in another order
@@ -148,11 +151,11 @@ def take(job, reply):
         if job["checked"] >= len(job["asked"]):
             job["state"] = "done"
         return job
-    if job["state"] != "reading":
+    if job["state"] not in ("reading", "seeking"):
         return job
     got = rian._json(reply).get("terms")
     for x in got if isinstance(got, list) else []:
-        if not isinstance(x, dict) or not isinstance(x.get("quote"), str) or not isinstance(x.get("term"), str):
+        if not isinstance(x, dict) or not isinstance(x.get("quote"), str) or not isinstance(x.get("term"), str) or job["state"] == "seeking" and x["term"] != job["seek"][0]:
             continue
         q = rian._SPACES.sub(" ", x["quote"]).strip(" \"'\u201c\u201d")
         p = rian._named(_part(job), x.get("passage"), lambda p: rian._plain_marks(q) in rian._plain_marks(rian._SPACES.sub(" ", p["text"]))) if q and len(q) <= RULES["quote_chars_max"] else None  # noqa: B023  used at once
@@ -171,10 +174,17 @@ def take(job, reply):
                 job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q, "sentence": _sentence(p["text"], q)})
     job["at"] += RULES["part_passages"]
     if job["at"] >= len(job["passages"]):
-        job.update(at=0, reading=job["reading"] + 1)
-        if job["reading"] >= RULES["readings"]:
-            job["asked"] = _to_check(job)
-            job["state"] = "checking" if job["asked"] else "done"
+        job["at"] = 0
+        if job["state"] == "seeking":
+            job["seek"].pop(0)
+        else:
+            job["reading"] += 1
+    if job["reading"] >= RULES["readings"] and job["state"] == "reading":
+        job["seek"] = [t for t in RULES["seek"]["asks"] if not any(f["term"] == t for f in job["found"])]   # left out by both: asked for once more, alone
+        job["state"] = "seeking"
+    if job["state"] == "seeking" and not job["seek"]:
+        job["asked"] = _to_check(job)
+        job["state"] = "checking" if job["asked"] else "done"
     return job
 
 

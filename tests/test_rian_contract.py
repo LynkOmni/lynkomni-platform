@@ -18,7 +18,7 @@ GOOD = [("start", "2027-03-01", 1, "It begins on 1 March 2027"), ("term_months",
 class Contract(unittest.TestCase):
     def go(self, *replies):
         it = iter(replies)
-        return K.read(TEXT, "Supply contract", "Contoso Foods", lambda s, u: next(it, "{}"))
+        return K.read(TEXT, "Supply contract", "Contoso Foods", lambda s, u: "{}" if "Look for one thing only" in u else next(it, "{}"))
 
     def test_two_readings_that_agree_are_sure_and_a_renewal_always_waits_for_a_person(self):
         r = self.go(P(*GOOD), P(*GOOD), *(V.SAYS(x)[0] for x in ("begins on 1 March 2027", "worth 24,000,000 RWF", "90 days", "runs for 36 months"))); f = r["fields"]
@@ -33,12 +33,23 @@ class Contract(unittest.TestCase):
     def test_a_number_that_only_looks_like_the_term_is_doubted(self):
         text = "Cleaning for Contoso Foods starts on 15 April 2027. The price may be looked at again after 6 months. It is 300.00 EUR a month."; seen = []
         said = iter([P(("term_months", "6", 1, "after 6 months"), ("start", "x", 1, "15 April 2027"))] * 2 + [V.SAYS("starts on 15 April 2027")[0], V.SAYS("", 1)[0]])
-        f = K.read(text, "t", "Contoso Foods", lambda s, u: seen.append(u) or next(said))["fields"]; self.assertEqual({"start": 9500, "term_months": 5000}, {k: v["sure"] for k, v in f.items()})
+        f = K.read(text, "t", "Contoso Foods", lambda s, u: "{}" if "Look for one thing only" in u else seen.append(u) or next(said))["fields"]; self.assertEqual({"start": 9500, "term_months": 5000}, {k: v["sure"] for k, v in f.items()})
         self.assertIn('"The price may be looked at again after 6 months."\n\nQuestion: Does it say how long', seen[-1])                                            # the model sees the whole sentence
 
     def test_readings_that_differ_and_one_reading_alone_are_unsure(self):
         r = self.go(P(("notice_days", "90", 1, "with 90 days' written notice")), P(("notice_days", "30", 1, "within 30 days of the invoice"))); self.assertEqual(5000, r["fields"]["notice_days"]["sure"])
         r = self.go(P(GOOD[0]), "nothing"); self.assertEqual(5000, r["fields"]["start"]["sure"]); self.assertEqual({}, self.go("no", "no")["fields"])
+
+    def test_a_renewal_both_readings_left_out_is_asked_for_once_more_and_waits_for_a_person(self):
+        without = P(*[x for x in GOOD if x[0] != "renewal"]); asked = []
+
+        def model(_, u):
+            if "Look for one thing only" in u:
+                asked.append(u)
+                return P(GOOD[4], ("notice_days", "30", 1, "within 30 days of the invoice"))   # only what was asked for counts
+            return without if "Find only" in u else V.SAYS("nothing", 1)[0]
+        f = K.read(TEXT, "t", "Contoso Foods", model)["fields"]; self.assertEqual(1, len(asked)); self.assertIn("goes on by itself", asked[0])
+        self.assertEqual(("auto", 5000), (f["renewal"]["value"], f["renewal"]["sure"])); self.assertEqual(90, f["notice_days"]["value"])
 
     def test_hidden_orders_never_reach_the_model(self):
         long = TEXT + "\n" + "x " * 300 + ORDERS; seen = []
