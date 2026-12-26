@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-TXdgwSk2UHbKlOnHf0htkFpD8U1HrMs7RaXWbOZh1fI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LKFOwjR6rhwW/PatHEoeypNl0pJoEd/n4FX14Rv8rs0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Control Center on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own Control Center at staff.lynkomni.com/control-center: the feedback desk with ideas, ratings and the week.">
@@ -11706,6 +11706,7 @@ function legalDeskAct(d, v, t, me, online, at, act, log) {
 
 
 
+
 const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "layouts_earned", "layouts_differ", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name"];
 const S = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang);
@@ -11756,9 +11757,9 @@ function totals(k) {
 const TODAY = lmDayOf(Math.floor(NOW / 1000));
 let EV = newEvView(TODAY);
 function earned(k) {
-    const sorts = [["E2", 90_000, "online"], ["E1h", 52_000, "cash"], ["E1g", 14_000, "online"], ["E3s", 41_000, "online"], ["E3r", 8_500, "online"], ["E14", 7_000, "online"], ["E15", 24_000, "cash"]], lands = [["RW", "RWF", 14], ["KE", "USD", 1], ["GH", "USD", 1]], l = [];
+    const sorts = [["E2", 90_000, "online"], ["E1h", 52_000, "cash"], ["E1g", 14_000, "online"], ["E3s", 41_000, "online"], ["E3r", 8_500, "online"], ["E14", 7_000, "online"], ["E15", 24_000, "cash"]], home = DATA.packOrder.filter((c) => DATA.packs[c]).slice(0, 3), lands = home.map((c, i) => [c, i ? LAYOUT_MONEY.rates.currency : DATA.packs[c].currency, i ? 1 : 14]), l = [];
     for (let i = 0; i < 260; i++) {
-        const [e, base, how] = sorts[i % 7], [land, cur, big] = lands[i % 3], n = Math.round((base * big * (60 + ((i * 37) % 80))) / 100), at = Math.floor(NOW / 1000) - ((i * 53) % 300) * 86_400;
+        const [e, base, how] = sorts[i % 7], [land, cur, big] = lands[i % lands.length], n = Math.round((base * big * (60 + ((i * 37) % 80))) / 100), at = Math.floor(NOW / 1000) - ((i * 53) % 300) * 86_400;
         let x = lmEntry(`s${i}`, e, how, cur, n, lmShare(e, n, { cur }), at, land);
         if (i % 11 === 5)
             x = lmRefund(x, n, at + 3 * 86_400);
