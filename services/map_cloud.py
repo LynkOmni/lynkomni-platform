@@ -300,8 +300,9 @@ class MapCloud:
         """The customer takes the credit offered: store credit in the business's own books, once."""
         o = next((o for o in s.offers(owner, order) if o["kind"] == "credit" and not o["taken"]), None)
         if not o or not customer_id: return None
-        cid = str(uuid.uuid4()); s.db.execute('update map_offer set taken=? where owner=? and "order"=? and rule=?', (cid, owner, order, o["rule"])); s.db.commit()
-        s.p.cloud.event(owner, "StoreCreditIssued", {"credit_id": cid, "customer_id": customer_id, "amount": o["minor"], "currency": o["currency"], "reason": "late_delivery"}, now=now)
+        cid = str(uuid.uuid4())
+        s.p.cloud.event(owner, "StoreCreditIssued", {"credit_id": cid, "customer_id": customer_id, "amount": o["minor"], "currency": o["currency"], "reason": "goodwill"}, now=now)
+        s.db.execute('update map_offer set taken=? where owner=? and "order"=? and rule=?', (cid, owner, order, o["rule"])); s.db.commit()
         return cid
 
     # ---- how exact the map is, published for every country
