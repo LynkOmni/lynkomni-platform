@@ -9,6 +9,8 @@ import { mpBearing } from "./mapgeo.js";
 import { mhSigns } from "./maphealth.js";
 import type { MhDay, MhSign } from "./maphealth.js";
 import { mcTry } from "./mapcopy.js";
+import { LiveRemedies } from "./mapremedy.js";
+import type { RmKind, RmRule } from "./mapremedy.js";
 import type { McChange, McDay } from "./mapcopy.js";
 import { mpArrive, mpMarks, mpIn, mpOut, mpPlan, mpTellLate, mpUnusual, mpWasThere } from "./mapwork.js";
 import type { MpDay, MpFileKind, MpRow, MpStop, MpVan } from "./mapwork.js";
@@ -19,7 +21,7 @@ import { locDistanceM } from "./location.js";
 import { uploadHtml } from "./placeholder.js";
 import type { LocPlace } from "./location.js";
 
-export const MT_PAGES = ["team", "areas", "day", "sales", "files", "shop", "check", "changes", "visit"] as const;
+export const MT_PAGES = ["team", "areas", "day", "promise", "sales", "files", "shop", "check", "changes", "visit"] as const;
 type Page = (typeof MT_PAGES)[number]; type Tx = (k: string, v?: Record<string, string | number>) => string;
 export interface MtHost {
   more?: () => string;
@@ -69,7 +71,7 @@ export class MapTeam {
   private asked_at: LocPlace | null = null;
   html(): string {
     if (this.page === "visit") return this.visitHtml();
-    const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "", body = this.page === "team" ? this.teamHtml() : this.page === "areas" ? this.areasHtml() : this.page === "day" ? this.dayHtml() : this.page === "sales" ? this.salesHtml() : this.page === "files" ? this.filesHtml() : this.page === "shop" ? this.shopHtml() : this.page === "check" ? this.checkHtml() + (this.h.more?.() ?? "") : this.changesHtml();
+    const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "", body = this.page === "team" ? this.teamHtml() : this.page === "areas" ? this.areasHtml() : this.page === "day" ? this.dayHtml() : this.page === "promise" ? this.promiseHtml() : this.page === "sales" ? this.salesHtml() : this.page === "files" ? this.filesHtml() : this.page === "shop" ? this.shopHtml() : this.page === "check" ? this.checkHtml() + (this.h.more?.() ?? "") : this.changesHtml();
     return `<h2>${this.X(`mp_k_${this.page}`)}</h2>${said}${body}<div class="mp-row">${this.h.btn("w-page:", this.h.t("mp_all"))}</div>`;
   }
   // ---- very many vehicles: counted once each and drawn as numbers, never as a hundred thousand signs
@@ -116,6 +118,18 @@ export class MapTeam {
     const P = this.days, at = (id: string): MpStop & { p: LocPlace } => this.stops.find((s) => s.id === id)!, T = (s: number): string => this.h.clock(this.from, s);
     return `<p class="mp-sub">${this.X("mp_k_day_s")}</p><label>${this.X("mp_k_vans")}</label><div class="mp-row">${[1, 2, 3].map((n) => this.h.btn(`w-vans:${n}`, this.num(n), { on: n === this.vans })).join("")}</div>${P ? `${P.days.map((d) => `<h3>${this.X("mp_k_van", { n: this.num(Number(d.van)) })}</h3><p class="mp-sub">${this.X("mp_k_day_sum", { km: this.h.km(d.m), time: T(d.back) })}</p><ol class="mp-steps" data-order="fixed" data-why="steps">${d.stops.map((s) => { const x = at(s.id); return `<li><span>${this.X("mp_k_stop", { n: this.num(Number(s.id)) })}<small>${this.X("mp_k_promised", { a: T(x.from!), b: T(x.to!) })}</small></span><b>${this.h.esc(T(s.start))}</b></li>`; }).join("")}</ol>`).join("")}${P.left_out.length ? `<h3>${this.X("mp_k_left")}</h3><p>${this.h.esc(new Intl.ListFormat(this.h.locale(), { type: "unit" }).format(P.left_out.map((x) => this.h.t("mp_k_stop", { n: this.num(Number(x)) }))))}</p>` : ""}` : ""}${this.copyHtml()}`;
   }
+  // ---- what a customer gets when a delivery is late (mapremedy.ts)
+  private rm = new LiveRemedies((w) => this.h.live.people.find((p) => p.id === w)?.role ?? "", () => this.h.live.people.filter((p) => (MAP_REG.remedy.who as readonly string[]).includes(p.role)).length);
+  private ruleText(r: RmRule): string { const time = this.h.long(r.late_min * 60); return r.kind === "credit" ? this.h.t("mp_rm_line_money", { time, amount: this.cash(r.minor, r.currency), most: this.cash(r.most_minor, r.currency) }) : this.h.t("mp_rm_line", { time, what: this.h.t(`mp_rm_${r.kind}`) }); }
+  private promiseHtml(): string {
+    const kind = (this.h.typed["w-gets"] ?? "message") as RmKind, list = this.rm.rules.filter((r) => r.until === null).sort((a, b) => a.late_min - b.late_min), c = this.h.money(this.from);
+    return `<p class="mp-sub">${this.X("mp_rm_s")}</p>${list.map((r) => `<div class="mp-line"><span><b>${this.h.esc(this.ruleText(r))}</b>${r.from === null ? `<small>${this.X("mp_rm_waits")}</small>` : ""}</span></div><div class="mp-row">${r.from === null ? this.h.btn(`w-rm-ok:${r.id}`, this.h.t("mp_second")) : ""}${this.h.btn(`w-rm-end:${r.id}`, this.h.t("mp_rm_end"))}</div>`).join("")}${this.h.select("w-gets", this.h.t("mp_rm_what"), MAP_REG.remedy.kinds.filter((k) => k !== "credit" || c).map((k) => [k, this.h.t(`mp_rm_${k}`)] as const), kind)}${this.h.field("w-late", this.h.t("mp_rm_from"), this.num(30))}${kind === "credit" && c ? `${this.h.field("w-amount", `${this.h.t("mp_x_amount")} (${c})`, this.num(100))}${this.h.field("w-most", `${this.h.t("mp_rm_most")} (${c})`, this.num(5000, { useGrouping: false }))}` : ""}<div class="mp-row">${this.h.btn("w-rm-add", this.h.t("mp_rm_add"), { main: true })}</div><p class="mp-sub">${this.X("mp_rm_after")}</p>`;
+  }
+  private promise(k: string, v: string): void {
+    const now = this.h.now(), T = this.h.typed, n = (x: string): number => Number((T[x] ?? "").normalize("NFKC").trim() || NaN), c = this.h.money(this.from), kind = (T["w-gets"] ?? "message") as RmKind;
+    if (k === "rm-ok") this.said = this.rm.approve(v, "Grace", now).ok ? this.h.t("mp_k_did_add") : ""; else if (k === "rm-end") this.rm.end(v, "me", now);
+    else { const r = this.rm.add({ late_min: n("w-late"), kind, ...(kind === "credit" ? { minor: mtAmount(T["w-amount"] ?? "", c) ?? 0, most_minor: mtAmount(T["w-most"] ?? "", c) ?? 0, currency: c } : {}), by: "me" }, now); this.said = this.h.t(r.ok ? "mp_k_did_add" : r.why === "twice" ? "mp_k_there" : "mp_rm_bad"); if (r.ok) for (const x of ["w-late", "w-amount", "w-most"]) delete T[x]; }
+  }
   private reached(): { shape: LocPlace[]; n: number } { const R = this.h.city(), from = mlNear(R, this.from).node, r = R.net.reach(from, "car", this.minutes * 60), at = [...r.keys()].map((n) => R.net.nodes.get(n)!.at), in_time = new Set(at.map((p) => `${p[0]},${p[1]}`)); return { shape: mtOutline(R.net.nodes.get(from)!.at, at), n: this.customers.filter((p) => in_time.has(`${p[0]},${p[1]}`)).length }; }
   private salesHtml(): string { return `<p class="mp-sub">${this.X("mp_heat_s", { n: MT_LEAST })}</p><div class="mp-row">${MT_MINUTES.map((n) => this.h.btn(`w-min:${n}`, this.h.long(n * 60), { on: n === this.minutes })).join("")}</div><p role="status"><b>${this.X("mp_k_reached", { n: this.num(this.reached().n), all: this.num(this.customers.length), time: this.h.long(this.minutes * 60) })}</b></p><p class="mp-sub">${this.X("mp_k_reach_s")}</p>`; }
   private filesHtml(): string {
@@ -146,7 +160,7 @@ export class MapTeam {
   }
   act(k: string, v: string): void {
     const L = this.h.live, T = this.h.typed, t = this.h.t; if (k !== "page") this.said = "";
-    if (k === "many") this.crowd(); else if (k === "yes" || k === "no") L.decide(v, k === "yes", "me", k === "no" ? MAP_REG.corrections.reasons_refused[0]! : null); else if (k === "unfix") L.undo(v, "me"); else if (k === "public") { const p = L.place(v); if (p) L.change(v, { public: !p.public }, "me", p.v); } else if (k === "page") { this.page = (MT_PAGES as readonly string[]).includes(v) ? (v as Page) : ""; this.said = ""; this.drawing = null; this.door = false; this.report = null; if (this.page) { this.samples(); if (["areas", "shop", "visit"].includes(this.page) && !L.areas.length) this.first(); if (["shop", "visit", "check"].includes(this.page)) this.stores(); if (this.page === "check" && !L.fixes.length) { const p = L.places.find((x) => x.name === `${SHOP} 2`); if (p) L.correct({ kind: "name", target: p.id, say: "sign", change: { name: `${SHOP} Eastleigh` }, by: "Grace" }); } this.asked_at = null; if (this.page === "day") this.plan(); else this.h.show(this.page === "sales" ? this.customers : this.page === "shop" || this.page === "visit" ? L.places.filter((p) => p.public).map((p) => p.at) : [...this.known.map((x) => x.at)]); } }
+    if (k.startsWith("rm-")) this.promise(k, v); else if (k === "many") this.crowd(); else if (k === "yes" || k === "no") L.decide(v, k === "yes", "me", k === "no" ? MAP_REG.corrections.reasons_refused[0]! : null); else if (k === "unfix") L.undo(v, "me"); else if (k === "public") { const p = L.place(v); if (p) L.change(v, { public: !p.public }, "me", p.v); } else if (k === "page") { this.page = (MT_PAGES as readonly string[]).includes(v) ? (v as Page) : ""; this.said = ""; this.drawing = null; this.door = false; this.report = null; if (this.page) { this.samples(); if (["areas", "shop", "visit"].includes(this.page) && !L.areas.length) this.first(); if (["shop", "visit", "check"].includes(this.page)) this.stores(); if (this.page === "check" && !L.fixes.length) { const p = L.places.find((x) => x.name === `${SHOP} 2`); if (p) L.correct({ kind: "name", target: p.id, say: "sign", change: { name: `${SHOP} Eastleigh` }, by: "Grace" }); } this.asked_at = null; if (this.page === "day") this.plan(); else this.h.show(this.page === "sales" ? this.customers : this.page === "shop" || this.page === "visit" ? L.places.filter((p) => p.public).map((p) => p.at) : [...this.known.map((x) => x.at)]); } }
     else if (k === "person") { const name = (T["w-person"] ?? "").trim(), r = name ? L.addPerson(name, (T["w-role"] ?? "staff") as MpRole, "me") : { ok: false, why: "name" }; this.said = r.ok ? t("mp_k_did_add") : t(r.why === "plan_people" ? "mp_k_full" : r.why === "already_there" ? "mp_k_there" : "mp_k_e_person"); if (r.ok) delete T["w-person"]; }
     else if (k === "drafted") this.draft(T["w-draft"] ?? ""); else if (k === "draw") { this.drafted = false; this.drawing = []; this.door = false; } else if (k === "cancel") this.drawing = null; else if (k === "undo") this.drawing?.pop(); else if (k === "door") { this.door = !this.door; }
     else if (k === "save" && this.drawing) { const kind = (T["w-kind"] ?? "delivery") as MpArea["kind"], c = this.h.money(this.drawing[0] ?? this.known[0]!.at), minor = kind === "delivery" ? mtAmount(T["w-price"] ?? "", c) : null; if (kind === "delivery" && minor === null) { this.said = t("mp_k_e_price"); return; } const r = L.addArea({ name: T["w-area"] ?? "", kind, points: this.drawing, ...(minor === null ? {} : { price: { minor, currency: c } }), by: "me" }); this.said = t(r.ok ? "mp_k_saved_area" : r.why === "name" ? "mp_k_e_person" : r.why === "price" ? "mp_k_e_price" : r.why === "plan_areas" ? "mp_k_full" : "mp_k_e_corners"); if (r.ok) { this.drawing = null; delete T["w-area"]; delete T["w-price"]; } }
@@ -154,7 +168,7 @@ export class MapTeam {
     else if (k === "out") this.give(v as MpFileKind); else if (k === "sample") { T["w-text"] = 'name,latitude,longitude,note\nDepot,-1.2990,36.8160,Gate 2\n,-1.2700,36.8100,\nShop,-1.2841,96.8219x,\nClinic,-1.2750,36.8450,Blue door'; this.kind = "csv"; this.look(); } else if (k === "look") this.look();
     else if (k === "bring" && this.report) { let n = 0; for (const r of this.report.rows) if (L.add({ kind: "other", name: r.name, at: r.at, note: r.note, by: "me" }).ok) n++; this.report = null; this.doc = ""; delete T["w-text"]; this.said = t("mp_k_brought", { n: this.num(n) }); this.h.show(L.places.map((p) => p.at)); }
   }
-  input(k: string, _v: string): boolean { if (k === "text") this.report = null; return k === "kind"; }
+  input(k: string, _v: string): boolean { if (k === "text") this.report = null; return k === "kind" || k === "gets"; }
   /** A file the person chose: its kind comes from what is inside, never from its name. */
   file(text: string, name: string): void { this.doc = name; this.h.typed["w-text"] = text; this.look(); }
   private look(): void { const x = (this.h.typed["w-text"] ?? "").trim(); this.kind = x.startsWith("{") ? "geojson" : /<gpx[\s>]/i.test(x) ? "gpx" : /<kml[\s>]/i.test(x) ? "kml" : "csv"; const r = mpIn(this.kind, x); this.report = r.why ? null : { rows: r.rows, bad: r.bad }; if (r.why) this.said = this.h.t(`mp_k_e_${r.why}`); }

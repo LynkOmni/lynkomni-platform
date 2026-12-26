@@ -73,6 +73,8 @@ export abstract class MapFrame<H extends MfHost = MfHost> {
   /** More parts of the page come before the words on the map (`parts`) and under the panel's body (`foot`). */
   protected build(el: HTMLElement, parts = "", foot = "", start: { at: LocPlace; zoom: number } = { at: [8_000_000, 24_000_000], zoom: 0.9 }): void {
     this.el = el; el.classList.add("mp"); el.innerHTML = `<div class="mp-map"><canvas tabindex="0"></canvas><div class="mp-cross" aria-hidden="true"></div><div class="mp-marks"></div></div><div class="mp-top"></div><div class="mp-xy" aria-live="off"></div><div class="mp-tools"></div>${parts}<div class="mp-says"></div><section class="mp-panel"><button type="button" class="mp-grab" data-act="map:panel"><i></i></button><div class="mp-body" data-wait-area data-shape="list"></div>${foot}</section>`;
+    /* The boxes beside the buttons end where the buttons begin, however long the words of a language are. */
+    const tools = this.q(".mp-tools"); new ResizeObserver(() => el.style.setProperty("--mp-tools-w", `${tools.offsetWidth}px`)).observe(tools);
     this.ui = new MapUi(this.q(".mp-map"), this.q(".mp-map canvas") as HTMLCanvasElement, this.q(".mp-marks"), () => ({ style: this.look(), city: this.city, world: this.world, over: this.over(), font: this.h.font, picture: this.aids.has("data") ? null : this.pic[this.look()] ?? null }), { move: () => this.moved(), tap: (p) => this.tap(p), free: () => this.freed() }, start, this.h.still);
   }
   protected q(sel: string): HTMLElement { return this.el.querySelector<HTMLElement>(sel)!; }

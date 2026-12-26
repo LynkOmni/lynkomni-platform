@@ -427,6 +427,22 @@
   "old_s": 21600,
   "rule": "The driest time to leave comes only from a forecast with its source and its time. A forecast older than six hours, or one that does not reach every part of the way, is not known, and that is said. Leaving later is proposed only when it saves at least five minutes of rain. Said as expected, never as a promise, and never as safe."
  },
+ "remedy": {
+  "kinds": [
+   "message",
+   "new_time",
+   "credit"
+  ],
+  "late_min": [
+   5,
+   1440
+  ],
+  "who": [
+   "owner",
+   "manager"
+  ],
+  "rule": "What a customer gets when a delivery is late is written by the business beforehand and offered by itself, each once. A credit needs a second owner or manager, follows only a delivery that really came late, is given at most once for a delivery and never above the month's most. A promise keeps the rules of the day it was made. Nothing is owed when the customer changed the delivery or was not there."
+ },
  "screen": {
   "cell_px": 64,
   "max_marks": 2000,

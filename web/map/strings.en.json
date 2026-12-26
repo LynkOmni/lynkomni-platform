@@ -570,5 +570,20 @@
  "mp_rn_best_dry": "Least rain: leave at {at}, no rain expected.",
  "mp_rn_same": "Waiting does not avoid the rain.",
  "mp_rn_unknown": "The rain on this way is not known.",
- "mp_rn_from": "Rain forecast: {source}, {time}."
+ "mp_rn_from": "Rain forecast: {source}, {time}.",
+ "mp_k_promise": "When you are late",
+ "mp_rm_s": "Say what a customer gets when a delivery is late. LynkMap offers it by itself.",
+ "mp_rm_from": "Minutes late",
+ "mp_rm_what": "What the customer gets",
+ "mp_rm_message": "A message with the new time",
+ "mp_rm_new_time": "A choice of another time",
+ "mp_rm_credit": "Credit for the next purchase",
+ "mp_rm_most": "Most in a month",
+ "mp_rm_line": "{time} late: {what}",
+ "mp_rm_line_money": "{time} late: {amount} in credit, at most {most} a month",
+ "mp_rm_waits": "Waiting for a second owner or manager",
+ "mp_rm_add": "Add this rule",
+ "mp_rm_end": "End this rule",
+ "mp_rm_bad": "Type the minutes, from 5 to 1440. A credit also needs its amount and the most in a month.",
+ "mp_rm_after": "A credit is offered only after the delivery really came late. A delivery already promised keeps its rules."
 }

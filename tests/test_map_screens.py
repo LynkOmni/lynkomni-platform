@@ -494,6 +494,52 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_what_a_customer_gets_when_a_delivery_is_late(self):
+        """MAP 55: a message at once; a credit only after a second owner or manager; wrong figures are refused with what to type."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("()=>document.querySelector(`#stateButtons [data-state='promise']`).click()")
+            pg.wait_for_timeout(800)
+            put = lambda k, v: (pg.fill(f"#mp-{k}", v), pg.wait_for_timeout(100))
+            add = lambda: (pg.click('[data-act="map:w-rm-add"]'), pg.wait_for_timeout(300), pg.inner_text("#screen"))[-1]
+            self.assertIn("Type the minutes, from 5 to 1440.", add())
+            put("w-late", "15")
+            self.assertRegex(add(), r"15 min late: A message with the new time")
+            pg.select_option("#mp-w-gets", "credit")
+            pg.wait_for_timeout(300)
+            put("w-late", "60"); put("w-amount", "100"); put("w-most", "5000")
+            said = add()
+            self.assertRegex(said, r"late: .*100.* in credit, at most .*5,000.* a month")
+            self.assertIn("Waiting for a second owner or manager", said)
+            pg.click('[data-act^="map:w-rm-ok:"]')
+            pg.wait_for_timeout(300)
+            self.assertNotIn("Waiting for a second owner or manager", pg.inner_text("#screen"))
+            pg.click('[data-act="map:w-rm-end:rm1"]')
+            pg.wait_for_timeout(300)
+            self.assertNotIn("15 min late", pg.inner_text("#screen"))
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_nothing_on_the_map_covers_a_button_in_a_language_with_long_words(self):
+        """Found on 26 December 2026: in 20 languages the source line and the coordinates lay over My position and Style on a phone."""
+        over = """()=>{const R=e=>e.getBoundingClientRect(),out=[];for(const a of document.querySelectorAll('#screen .mp-xy,#screen .mp-credit,#screen .mp-scale'))for(const b of document.querySelectorAll('#screen .mp-tools button')){const x=R(a),y=R(b);if(Math.min(x.right,y.right)-Math.max(x.left,y.left)>1&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1)out.push(a.className+' over '+b.textContent.trim())}return out}"""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            for lang in ("ta", "ru", "es", "ug", "xx", "en"):
+                pg.evaluate("l=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>o.value===l));s.value=l;s.dispatchEvent(new Event('change',{bubbles:true}))}", lang)
+                pg.wait_for_timeout(500)
+                self.assertGreater(pg.locator("#screen .mp-tools button").count(), 5)
+                self.assertEqual(pg.evaluate(over), [], lang)
+            b.close()
+
     def test_the_best_time_to_leave_and_the_usual_wait(self):
         """MAP 45, 46 and 58: learned from finished trips on the same way and kind of day, never from too few, and said to be a sample on this page."""
         errs = []
