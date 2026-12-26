@@ -731,8 +731,8 @@
    "n": 3,
    "name": "Basic phones",
    "group": "reach",
-   "state": "partner",
-   "where": "chatreach.ts phone (text and voice partner on a test version)"
+   "state": "screen",
+   "where": "chatreach.ts phone; page cht_own; real texts and calls wait for the text and call partners"
   },
   {
    "n": 4,
@@ -752,8 +752,8 @@
    "n": 6,
    "name": "The phone's own messages",
    "group": "reach",
-   "state": "partner",
-   "where": "chatreach.ts wayTo (rich text partner on a test version)"
+   "state": "screen",
+   "where": "chatreach.ts wayTo; page cht_outside; sending waits for the text partner"
   },
   {
    "n": 7,
@@ -773,8 +773,8 @@
    "n": 9,
    "name": "Say it and it is done",
    "group": "deal",
-   "state": "partner",
-   "where": "chatdeal.ts Plan (the assistant model's partner writes the plan; until then a plan is given)"
+   "state": "screen",
+   "where": "chatdeal.ts Plans; page cht_doing; reading a sentence into a plan waits for the assistant model's partner"
   },
   {
    "n": 10,
@@ -822,8 +822,8 @@
    "n": 16,
    "name": "Pay, share the bill, get money back",
    "group": "deal",
-   "state": "partner",
-   "where": "chatdeal.ts splitBill, RefundMirror (payment partner on a test version)"
+   "state": "screen",
+   "where": "chatdeal.ts splitBill, RefundMirror; page cht_bills; money moves only through the payment partner"
   },
   {
    "n": 17,
