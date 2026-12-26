@@ -29,5 +29,22 @@
  "sb_why_text": "Plans counted: {n}. Together at their normal prices: {normal}. This step takes up to {pct} off, and every plan you add costs at least a quarter of its own price. You really save {amount}, which is {real}. You pay {price}.",
  "sb_try": "Try other plans",
  "sb_close": "Close",
- "sb_still": "Keep it still"
+ "sb_still": "Keep it still",
+ "sb_mix": "Build your set of plans",
+ "sb_mix_lead": "The price beside each plan is what it would really add to your set today.",
+ "sb_ready": "Start from a ready set",
+ "sb_ready_go": "Open this ready set",
+ "sb_budget": "What fits your budget?",
+ "sb_budget_lead": "Say what you can spend. LynkSaver finds the set with the most services for it.",
+ "sb_find": "Find my set",
+ "sb_found": "Services found: {n}. You pay {price} instead of {normal}.",
+ "sb_none": "No paid plan fits this amount. The Free plans cost nothing.",
+ "sb_year": "You pay for the year",
+ "sb_go": "Continue with this set",
+ "sb_clear": "Start again",
+ "sb_now": "What do you pay for your tools today?",
+ "sb_now_less": "This set costs {amount} less.",
+ "sb_now_more": "This set costs {amount} more.",
+ "sb_beside": "With your set, {plan} really adds {price}.",
+ "sb_to_set": "Add to my set"
 }

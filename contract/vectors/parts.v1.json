@@ -34469,6 +34469,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-saver",
+    "topic": "how_to",
+    "q": "What is LynkSaver?",
+    "a": "LynkSaver (Discount for several plans): Save more with every plan you add.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "What is LynkSafety?",
@@ -35840,6 +35847,13 @@
     "topic": "how_to",
     "q": "ما هو LynkMarket؟",
     "a": "LynkMarket (السوق): ابحث واشترِ من كل Storefront: المتاجر والبائعون والموردون في مكان واحد.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-saver",
+    "topic": "how_to",
+    "q": "ما هو LynkSaver؟",
+    "a": "LynkSaver (خصم على عدة خطط): وفّر أكثر مع كل خطة تضيفها.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -37217,6 +37231,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-saver",
+    "topic": "how_to",
+    "q": "LynkSaverとは何ですか？",
+    "a": "LynkSaver（複数プランの割引）：プランを追加するほどお得になります。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "LynkSafetyとは何ですか？",
@@ -38588,6 +38609,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkMarket ?",
     "a": "LynkMarket (Place de marché) : Trouvez et achetez auprès de chaque vitrine : boutiques, vendeurs et fournisseurs au même endroit.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-saver",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkSaver ?",
+    "a": "LynkSaver (Remise pour plusieurs formules) : Économisez plus à chaque formule ajoutée.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39965,6 +39993,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-saver",
+    "topic": "how_to",
+    "q": "LynkSaver ni nini?",
+    "a": "LynkSaver (Punguzo la mipango mingi): Okoa zaidi kwa kila mpango unaoongeza.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "LynkSafety ni nini?",
@@ -41339,6 +41374,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-saver",
+    "topic": "how_to",
+    "q": "LynkSaver是什么？",
+    "a": "LynkSaver（多套餐折扣）：每加一个套餐，就省得更多。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "LynkSafety是什么？",
@@ -42710,6 +42752,13 @@
     "topic": "how_to",
     "q": "LynkMarket क्या है?",
     "a": "LynkMarket (मार्केटप्लेस): हर Storefront से खोजें और खरीदें: दुकानें, विक्रेता और सप्लायर एक ही जगह।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-saver",
+    "topic": "how_to",
+    "q": "LynkSaver क्या है?",
+    "a": "LynkSaver (कई प्लान पर छूट): हर नए प्लान के साथ ज़्यादा बचाएँ।",
     "source": "catalog/names.v1.json"
    },
    {

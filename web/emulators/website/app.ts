@@ -16,6 +16,7 @@ import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { markFor } from "../../../ts/src/brand.js";
+import { menuOrder } from "../../../ts/src/navigation.js";
 import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, link, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, siteMarkOf, sitePageHtml, titleOf, usd } from "../../../ts/src/site.js";
 import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import { DemoVote } from "../../../ts/src/votedemo.js";
@@ -86,9 +87,12 @@ const chatLook = (): ChatLook => ({ t, icon: (id, cls) => icon(id, cls), chip: (
 const look = (): SiteLook => { const L = lookNow(); L.orbit = orbitNow(L); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
 /** The LynkSaver orbit: the visitor's own set of plans, in the later part of the page; until it is here the top bar shows still words. */
 const ORBIT = madeLater(() => new (late<typeof OrbitSite>("OrbitSite"))(DATA.site.products, () => light().on));
-const orbitLook = (L: SiteLook): OrbitSiteLook => ({ t: (k, v) => t(k, v), money: (c) => usd(c, L.locale), locale: L.locale, still: light().on, tier: (id) => t(`ws_tier_${id}`), mark: (f) => { const p = DATA.site.products.find((x) => x.family === f); return p ? siteMarkOf(L, p) : ""; } });
-const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const o = orbitLook(L); return { small: ORBIT.small(o), panel: ORBIT.panel(o), band: S.path === "/" ? ORBIT.band(o) : "" }; }
-  return { small: `<span class="ob-small"><span class="ob-mini" aria-hidden="true"></span><span class="ob-words" data-names="off"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "" }; };
+const orbitLook = (L: SiteLook): OrbitSiteLook => ({ t: (k, v) => t(k, v), money: (c) => usd(c, L.locale), locale: L.locale, still: light().on, yearly: S.yearly, decimals: 2, label: (f) => serviceName(f), start: (label) => link("/start", label, "ws-primary"),
+  ready: menuOrder((DATA.site.industries ?? []).map((x) => ({ id: x.id, label: t(`ws_ind_${x.id}`), families: x.families })), S.lang).map((x) => ({ id: x.id, name: x.label, families: x.families })), tier: (id) => t(`ws_tier_${id}`), mark: (f) => { const p = DATA.site.products.find((x) => x.family === f); return p ? siteMarkOf(L, p) : ""; } });
+/** The product whose page this is, when it has paid plans of its own to add. */
+const orbitHere = (): string | undefined => DATA.site.products.find((p) => p.page === S.path && p.tiers.includes("plus") && !p.soon)?.family;
+const orbitNow = (L: SiteLook): SiteLook["orbit"] => { if (lateReady()) { const o = orbitLook(L); return { small: ORBIT.small(o), panel: ORBIT.panel(o), band: S.path === "/" ? ORBIT.band(o) : "", ...(S.path === "/pricing" ? { mix: ORBIT.mixer(o, DATA.site.groups.map((g) => ({ id: g.id, name: t(`ws_g_${g.id}`), families: g.families }))) } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox">${ORBIT.beside(o, orbitHere()!)}</div>` } : {}) }; }
+  return { small: `<span class="ob-small"><span class="ob-mini" aria-hidden="true"></span><span class="ob-words" data-names="off"><small>LynkSaver</small><strong>${esc(t("sb_short_zero", { pct: new Intl.NumberFormat(L.locale, { style: "percent" }).format(.25) }))}</strong></span></span>`, panel: "", band: S.path === "/" ? `<div class="ob-large"><div class="ob-stage"></div><div class="ob-cap ob-wait"></div></div>` : "", ...(S.path === "/pricing" ? { mix: `<div class="ob-mixer">${skeletonHtml("table", t("loading"), 8)}</div>` } : {}), ...(orbitHere() ? { beside: `<div class="ob-besidebox"></div>` } : {}) }; };
 const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
   demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
@@ -120,7 +124,7 @@ function footer(): string {
   FOOT.key = key;
   return (FOOT.html = mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => t(k), pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }),
     esc, (id) => DATA.icons[id] ?? "", (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), { light: markFor(DATA.brand.places, "web-footer", false, 160).svg, dark: markFor(DATA.brand.places, "web-footer", true, 160).svg },
-    (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text }), newsArt(DATA)));
+    (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text }), newsArt(DATA), t("sb_zero", { pct: new Intl.NumberFormat(C.locale(), { style: "percent" }).format(.25) })));
 }
 /** LynkDoc (/developers/docs, its pages and /developers/api/(api)): drawn by ts/src/docsview.ts from the same registers as the APIs. */
 // LynkDoc is this page's later part: nobody waits for it, or downloads it, before opening one of its pages.
@@ -311,6 +315,8 @@ function main(): void {
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset?.["in"] === "dx:code" && DOCS.input(docsHost(), "code", el.value) === "draw") { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "dx:ask") { e.preventDefault(); act("dx:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "chat") { e.preventDefault(); act("site:cb:send"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset?.["obIn"] !== undefined && lateReady()) ORBIT.typed(el.id, el.value); });
+  document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && el.dataset?.["obIn"] !== undefined) { e.preventDefault(); act(el.id === "obBudget" ? "ob:budget" : "ob:now"); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lateReady() && ORBIT.open) { e.preventDefault(); act("ob:close"); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && SET.open) { e.preventDefault(); act("site:globe"); } else if (e.key === "Escape" && CB.open) { e.preventDefault(); act("site:chat"); } else if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
@@ -318,7 +324,7 @@ function main(): void {
 }
 main();
 /** The orbit takes its kept place when the later part is here; nothing else is drawn again. */
-whenLate(() => { const o = orbitNow(lookNow())!, el = $("#screen"), slot = el.querySelector(".ob-slot"), big = el.querySelector(".ob-large"); if (slot) slot.innerHTML = o.small; if (big && o.band) big.outerHTML = o.band; ORBIT.wire(el); });
+whenLate(() => { const o = orbitNow(lookNow())!, el = $("#screen"), slot = el.querySelector(".ob-slot"), big = el.querySelector(".ob-large"); if (slot) slot.innerHTML = o.small; if (big && o.band) big.outerHTML = o.band; const mix = el.querySelector(".ob-mixer"), by = el.querySelector(".ob-besidebox"); if (mix && o.mix) mix.outerHTML = o.mix; if (by && o.beside) by.outerHTML = o.beside; ORBIT.wire(el); });
 /** Every Lynk name on the website carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 /** The device's own on-screen keyboard on a phone (owner, 2026-11-27): the newsletter box types with the keyboard inside the screen. */

@@ -142,7 +142,7 @@ export const FOOTER_EMAIL_ID = "fnewsEmail";
  *  box has no empty space (owner, 29 November 2026). */
 /** out draws each link that leaves LynkOmni (the social channels): the page passes ts/src/outlink.ts outLinkHtml, so they open
  *  in a new tab only after the leaving notice (EXTERNAL LINKS, owner 2026-12-08); the footer never draws its own outside link. */
-export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: string) => string, icon: (id: string) => string, out: (href: string, label: string) => string, logo?: { light: string; dark: string }, emailBox?: (label: string) => string, art?: { light: string; dark: string }): string {
+export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: string) => string, icon: (id: string) => string, out: (href: string, label: string) => string, logo?: { light: string; dark: string }, emailBox?: (label: string) => string, art?: { light: string; dark: string }, saver?: string): string {
   // MENU ORDER: every list is drawn already in the reader's alphabet, so the page never moves it again after drawing (a moved
   // list costs a second layout on every draw; ts/src/menuorder.ts only checks it).
   const az = <T,>(xs: readonly T[], label: (x: T) => string): T[] => menuOrder(xs.map((x, n) => ({ id: String(n).padStart(5, "0"), label: label(x), x })), f.lang).map((m) => m.x);
@@ -158,7 +158,7 @@ export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: strin
   // Every list flows into balanced columns beside the newsletter, so the columns end level and nothing is left empty (owner,
   // 29 November 2026); on a narrow footer the newsletter goes below and the lists keep as many columns as fit.
   return `<footer class="mainfoot" role="contentinfo" aria-label="${esc(f.labels.footer)}">
-${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${az([...colsOf,
+${mark}<p class="ftag">${esc(f.tagline)}</p>${saver ? `<p class="fsaver"><a href="/pricing">${esc(saver)}</a></p>` : ""}<div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${az([...colsOf,
 { title: f.payments.title, html: `<section class="fcol" data-span="1" data-label="${esc(f.payments.title)}"><h3>${esc(f.payments.title)}</h3><ul class="fpays" data-order="alpha" data-find="off" data-menu="foot:pay">${pay}</ul></section>` },
 { title: f.labels.social, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.social)}"><h3>${esc(f.labels.social)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:social">${social}</ul></section>` },
 { title: f.labels.download, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.download)}"><h3>${esc(f.labels.download)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:download">${az(f.download, (d) => d.label).map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section>` }], (c) => c.title).map((c) => c.html).join("\n")}</div>

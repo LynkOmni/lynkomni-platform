@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Vg7565deORXKq49G2uvJIdIjvXNSsLudXNmCiqYXnkI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DjRSpqzF1U/QTYEIE+jVgsz4SmZHxo0hZtDI7DHg3Xo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -4512,7 +4512,7 @@ function buildFooter(o) {
 const newsArt = (data) => (data.pictures?.newsLight && data.pictures.newsDark ? { light: decorative(data.pictures.newsLight), dark: decorative(data.pictures.newsDark) } : undefined);
 const decorative = (svg) => svg.replace(/<title[^>]*>[\s\S]*?<\/title>/g, "").replace(/\s(?:id|aria-labelledby|aria-describedby)="[^"]*"/g, "").replace(/\srole="img"/g, "");
 const FOOTER_EMAIL_ID = "fnewsEmail";
-function mainFooterHtml(f, esc, icon, out, logo, emailBox, art) {
+function mainFooterHtml(f, esc, icon, out, logo, emailBox, art, saver) {
     const az = (xs, label) => menuOrder(xs.map((x, n) => ({ id: String(n).padStart(5, "0"), label: label(x), x })), f.lang).map((m) => m.x);
     const link = (i) => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
     const colsOf = f.columns.map((c) => ({ title: c.title, html: `<section class="fcol" data-span="${c.span}" style="--span:${c.span}" data-label="${esc(c.title)}"><h3>${esc(c.title)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:${esc(c.title)}">${az(c.items, (i) => i.label).map(link).join("")}</ul></section>` }));
@@ -4523,7 +4523,7 @@ function mainFooterHtml(f, esc, icon, out, logo, emailBox, art) {
     const n = f.newsletter;
     const topics = az(n.topics.map((x, i) => ({ x, i })), (o) => o.x).map(({ x, i }) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
     return `<footer class="mainfoot" role="contentinfo" aria-label="${esc(f.labels.footer)}">
-${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${az([...colsOf,
+${mark}<p class="ftag">${esc(f.tagline)}</p>${saver ? `<p class="fsaver"><a href="/pricing">${esc(saver)}</a></p>` : ""}<div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${az([...colsOf,
         { title: f.payments.title, html: `<section class="fcol" data-span="1" data-label="${esc(f.payments.title)}"><h3>${esc(f.payments.title)}</h3><ul class="fpays" data-order="alpha" data-find="off" data-menu="foot:pay">${pay}</ul></section>` },
         { title: f.labels.social, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.social)}"><h3>${esc(f.labels.social)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:social">${social}</ul></section>` },
         { title: f.labels.download, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.download)}"><h3>${esc(f.labels.download)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:download">${az(f.download, (d) => d.label).map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section>` }], (c) => c.title).map((c) => c.html).join("\n")}</div>
@@ -10398,7 +10398,7 @@ function productHtml(d, L, p) {
     return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
-    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
+    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${L.orbit?.beside ?? ""}${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
     ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkmap" ? reveal(moreList(L, "web:map-product", [["/map/coverage", t("ws_mv_nav")], ["/developers/docs", nameById("docs") ?? ""]])) : ""}${p.family === "lynkcheck" ? reveal(moreList(L, "web:check-product", [["/verify", t("ws_vf_nav")], ["/check/coverage", t("ws_cv_nav")]])) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 function motionHtml(d, L) {
@@ -10472,8 +10472,8 @@ function pricingHtml(d, L) {
     const chart = d.chart[L.dark ? "dark" : "light"];
     return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p>${periodHtml(L)}</div></div></section>
-    ${withSticky(`${calc}
-    ${finderHtml(d, L)}
+    ${withSticky(`${L.orbit ? reveal(`<div class="ws-sechead"><h2>${esc(t("sb_mix"))}</h2><p class="ws-lead">${esc(t("sb_mix_lead"))}</p></div>${L.orbit.mix ?? ""}`, "ws-saver") : `${calc}
+    ${finderHtml(d, L)}`}
     ${reveal(`${chips}${L.group === "api" ? apiPricesHtml(d, L) : ""}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${siteGroupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`, link("/start", esc(t("ws_start")), "ws-primary ws-big"))}`;
 }
 function cookiesHtml(d, L) {
@@ -10958,7 +10958,7 @@ function industriesHtml(d, L) {
 function industryHtml(d, L, x) {
     const t = L.t, name = t(`ws_ind_${x.id}`), list = menuOrder(x.families.map((f) => d.products.find((p) => p.family === f)).filter((p) => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((y) => y.p);
     return plainHero(L, [["/", t("ws_home")], ["/industries", t("ws_ind_nav")], [`/industries/${x.id}`, name]], t("ws_ind_nav"), name, t(`ws_ind_${x.id}_lead`))
-        + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industry-${esc(x.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-ctas ws-indctas">${link("/start", esc(t("ws_start")), "ws-primary")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p>${moreList(L, "web:industry-more", [["/industries", t("ws_ind_all")], ["/hardware/check", t("ws_wk_nav")]])}`);
+        + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industry-${esc(x.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-ctas ws-indctas">${link("/start", esc(t("ws_start")), "ws-primary")}${L.orbit ? `<button type="button" class="ws-ghost" data-act="ob:ready:${esc(x.id)}:go">${esc(t("sb_ready_go"))}</button>` : link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p>${moreList(L, "web:industry-more", [["/industries", t("ws_ind_all")], ["/hardware/check", t("ws_wk_nav")]])}`);
 }
 const termAt = (d, path) => (path.startsWith("/glossary/") ? (d.glossary ?? []).find((x) => path === `/glossary/${featureSlug(x.id)}`) : undefined);
 const termProduct = (d, x) => { const p = d.products.find((y) => y.family === x.family); return p ? `<p>${link(p.page, esc(p.name), "ws-textlink")}</p>` : ""; };

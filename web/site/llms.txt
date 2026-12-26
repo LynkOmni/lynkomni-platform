@@ -204,6 +204,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkQueue (Queue & tickets): Give out tickets and call people in turn, without crowds.
 - LynkRewards (Loyalty): Reward loyal customers with points, offers and gift cards.
 - LynkSafety (Safety & reporting): Report a safety problem and get help quickly.
+- LynkSaver (Discount for several plans): Save more with every plan you add.
 - LynkSchool (School management): Run a school: classes, fees, marks and parents.
 - LynkSDK (Software kits): Ready-made code kits for building apps.
 - LynkSentry (Theft & incident alerts): Get alerts about theft, tampering and incidents.

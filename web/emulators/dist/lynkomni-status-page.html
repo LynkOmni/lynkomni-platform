@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1YdZhTBZ0ICjQXHSqiJ7F1LAFDP7VE78UJOBAZkicL8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aV8tIZVPL0FqeZ92PGCVRbRncgJy71gOqxR+X8plW6U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Service Status Page</title>
 <meta name="description" content="Interactive emulator of the public service status page: how every service is for the reader's country, what is happening now with each dated update and what still works, planned work, and every service A to Z with its last 90 days.">
@@ -4162,7 +4162,7 @@ function buildFooter(o) {
 const newsArt = (data) => (data.pictures?.newsLight && data.pictures.newsDark ? { light: decorative(data.pictures.newsLight), dark: decorative(data.pictures.newsDark) } : undefined);
 const decorative = (svg) => svg.replace(/<title[^>]*>[\s\S]*?<\/title>/g, "").replace(/\s(?:id|aria-labelledby|aria-describedby)="[^"]*"/g, "").replace(/\srole="img"/g, "");
 const FOOTER_EMAIL_ID = "fnewsEmail";
-function mainFooterHtml(f, esc, icon, out, logo, emailBox, art) {
+function mainFooterHtml(f, esc, icon, out, logo, emailBox, art, saver) {
     const az = (xs, label) => menuOrder(xs.map((x, n) => ({ id: String(n).padStart(5, "0"), label: label(x), x })), f.lang).map((m) => m.x);
     const link = (i) => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
     const colsOf = f.columns.map((c) => ({ title: c.title, html: `<section class="fcol" data-span="${c.span}" style="--span:${c.span}" data-label="${esc(c.title)}"><h3>${esc(c.title)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:${esc(c.title)}">${az(c.items, (i) => i.label).map(link).join("")}</ul></section>` }));
@@ -4173,7 +4173,7 @@ function mainFooterHtml(f, esc, icon, out, logo, emailBox, art) {
     const n = f.newsletter;
     const topics = az(n.topics.map((x, i) => ({ x, i })), (o) => o.x).map(({ x, i }) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
     return `<footer class="mainfoot" role="contentinfo" aria-label="${esc(f.labels.footer)}">
-${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${az([...colsOf,
+${mark}<p class="ftag">${esc(f.tagline)}</p>${saver ? `<p class="fsaver"><a href="/pricing">${esc(saver)}</a></p>` : ""}<div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${az([...colsOf,
         { title: f.payments.title, html: `<section class="fcol" data-span="1" data-label="${esc(f.payments.title)}"><h3>${esc(f.payments.title)}</h3><ul class="fpays" data-order="alpha" data-find="off" data-menu="foot:pay">${pay}</ul></section>` },
         { title: f.labels.social, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.social)}"><h3>${esc(f.labels.social)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:social">${social}</ul></section>` },
         { title: f.labels.download, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.download)}"><h3>${esc(f.labels.download)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:download">${az(f.download, (d) => d.label).map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section>` }], (c) => c.title).map((c) => c.html).join("\n")}</div>

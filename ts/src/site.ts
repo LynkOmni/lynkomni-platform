@@ -96,7 +96,7 @@ export interface SiteLook {
   /** The website's chat (CHAT IDENTITY 119, ts/src/sitechat.ts): its button in the header and, while it is open, the conversation. */
   chat?: { button: string; panel: string };
   /** The LynkSaver orbit (ts/src/orbitsite.ts, a later part): small in the top bar, and the large one of the home page's band. */
-  orbit?: { small: string; panel: string; band: string };
+  orbit?: { small: string; panel: string; band: string; mix?: string; beside?: string };
   set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
@@ -340,7 +340,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
-    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
+    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${L.orbit?.beside ?? ""}${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
     ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkmap" ? reveal(moreList(L, "web:map-product", [["/map/coverage", t("ws_mv_nav")], ["/developers/docs", nameById("docs") ?? ""]])) : ""}${p.family === "lynkcheck" ? reveal(moreList(L, "web:check-product", [["/verify", t("ws_vf_nav")], ["/check/coverage", t("ws_cv_nav")]])) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
@@ -420,8 +420,8 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
   const chart = d.chart[L.dark ? "dark" : "light"];
   return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p>${periodHtml(L)}</div></div></section>
-    ${withSticky(`${calc}
-    ${finderHtml(d, L)}
+    ${withSticky(`${L.orbit ? reveal(`<div class="ws-sechead"><h2>${esc(t("sb_mix"))}</h2><p class="ws-lead">${esc(t("sb_mix_lead"))}</p></div>${L.orbit.mix ?? ""}`, "ws-saver") : `${calc}
+    ${finderHtml(d, L)}`}
     ${reveal(`${chips}${L.group === "api" ? apiPricesHtml(d, L) : ""}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${siteGroupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`, link("/start", esc(t("ws_start")), "ws-primary ws-big"))}`;
 }
 /** The Cookies page (COOKIE UPDATE, blueprint 99), drawn from the storage register only: what LynkOmni never does, everything it keeps
@@ -881,7 +881,7 @@ export function industriesHtml(d: SiteData, L: SiteLook): string {
 function industryHtml(d: SiteData, L: SiteLook, x: { id: string; families: string[] }): string {
   const t = L.t, name = t(`ws_ind_${x.id}`), list = menuOrder(x.families.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((y) => y.p);
   return plainHero(L, [["/", t("ws_home")], ["/industries", t("ws_ind_nav")], [`/industries/${x.id}`, name]], t("ws_ind_nav"), name, t(`ws_ind_${x.id}_lead`))
-    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industry-${esc(x.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-ctas ws-indctas">${link("/start", esc(t("ws_start")), "ws-primary")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p>${moreList(L, "web:industry-more", [["/industries", t("ws_ind_all")], ["/hardware/check", t("ws_wk_nav")]])}`);
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industry-${esc(x.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-ctas ws-indctas">${link("/start", esc(t("ws_start")), "ws-primary")}${L.orbit ? `<button type="button" class="ws-ghost" data-act="ob:ready:${esc(x.id)}:go">${esc(t("sb_ready_go"))}</button>` : link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p>${moreList(L, "web:industry-more", [["/industries", t("ws_ind_all")], ["/hardware/check", t("ws_wk_nav")]])}`);
 }
 /** The glossary (110.9): business words explained in plain language, each with the product that does it. */
 export const termAt = (d: SiteData, path: string): { id: string; family: string } | undefined => (path.startsWith("/glossary/") ? (d.glossary ?? []).find((x) => path === `/glossary/${featureSlug(x.id)}`) : undefined);
