@@ -76,6 +76,20 @@ class Screens(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(missing, {})
 
+    def test_a_press_is_never_lost_when_the_page_is_drawn_again_under_it(self):
+        """A message that goes by itself draws the page again. A click whose button was replaced between down and up still counts, exactly
+        once; when something else stands there by then, nothing is pressed (ts/src/inpage.ts, found on CI 2026-12-25)."""
+        with sync_playwright() as p:
+            b = p.chromium.launch(); pg = b.new_page(viewport={"width": 390, "height": 1000}, reduced_motion="reduce"); pg.goto("file://" + PHONE); pg.wait_for_selector("html[data-ready]", state="attached")
+            pg.evaluate("""() => { document.body.innerHTML = '<div id="box"></div>'; window.__n = {}; window.__put = (a) => { document.getElementById('box').innerHTML = `<button data-act="${a}" style="position:fixed;left:20px;top:20px;width:120px;height:60px">x</button>`; };
+              document.addEventListener('click', (e) => { const a = e.target.closest('[data-act]'); if (a) window.__n[a.dataset.act] = (window.__n[a.dataset.act] || 0) + 1; }); }""")
+            def press(first, then):
+                pg.evaluate("(a) => { window.__n = {}; window.__put(a); }", first); pg.mouse.move(60, 45); pg.mouse.down()
+                if then: pg.evaluate("(a) => window.__put(a)", then)
+                pg.mouse.up(); pg.wait_for_timeout(50); return pg.evaluate("window.__n")
+            self.assertEqual(press("a", None), {"a": 1}); self.assertEqual(press("a", "a"), {"a": 1}); self.assertEqual(press("a", "pay"), {})
+            b.close()
+
     def test_getting_in_runs_in_the_blueprint_order(self):
         with sync_playwright() as p:
             b = p.chromium.launch()
