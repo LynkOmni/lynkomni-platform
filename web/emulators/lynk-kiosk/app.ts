@@ -27,7 +27,7 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { AccessGate } from "../../../ts/src/permissions.js";
 import { ScanCam } from "../../../ts/src/scancam.js";
-import { BadgeAsk } from "../../../ts/src/badgesview.js";
+import { BadgeAsk } from "../../../ts/src/badgeask.js";
 import { CkScan } from "../../../ts/src/scanview.js";
 import { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
 import { ES_SERVICES } from "../../../ts/src/essential.js";

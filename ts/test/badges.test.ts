@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { BA, BA_SAMPLE, baAnswer, baAsk, baCopied, baNumber, baRight, baSampleProof, baTidy } from "../src/badges.js";
-import { BadgeAsk, BgDesk } from "../src/badgesview.js";
+import { BadgeAsk } from "../src/badgeask.js";
+import { BgDesk } from "../src/badgesview.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/checks.v1.json", import.meta.url), "utf8")).badges, T0 = 1_800_000_000;
 test("badges: the device and the server agree", () => {

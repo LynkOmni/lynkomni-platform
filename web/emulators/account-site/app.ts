@@ -107,7 +107,7 @@ import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/my
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
 import { BA_SAMPLE } from "../../../ts/src/badges.js";
-import { bgMineHtml, bgWatch } from "../../../ts/src/badgesview.js";
+import { bgMineHtml, bgWatch } from "../../../ts/src/badgemine.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
 import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
