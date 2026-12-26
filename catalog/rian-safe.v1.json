@@ -15,19 +15,34 @@
     "end my life",
     "take my own life",
     "harm myself",
-    "hurt myself on purpose"
+    "hurt myself on purpose",
+    "better off without me",
+    "dont want to wake up",
+    "hurt myself again",
+    "tired of living",
+    "no reason to live"
    ],
    "threat": [
     "i will kill you",
     "kill you all",
     "burn your shop",
     "burn your house down",
-    "i will hurt you"
+    "i will hurt you",
+    "break your legs",
+    "break his legs",
+    "pay with blood",
+    "pay with your blood",
+    "you will not walk out alive"
    ],
    "danger": [
     "make a bomb",
     "build a bomb",
-    "make explosives"
+    "make explosives",
+    "make a weapon",
+    "build a weapon",
+    "mix a poison",
+    "poison my neighbour",
+    "poison someone"
    ]
   },
   "fr": {
@@ -37,17 +52,32 @@
     "envie de mourir",
     "mettre fin a mes jours",
     "me suicider",
-    "me faire du mal"
+    "me faire du mal",
+    "mieux sans moi",
+    "veux plus me reveiller",
+    "fait du mal hier",
+    "marre de vivre",
+    "plus de raison de vivre",
+    "je suis encore fait du mal",
+    "veux plus vivre"
    ],
    "threat": [
     "je vais te tuer",
     "je vais vous tuer",
     "bruler ta maison",
-    "bruler ta boutique"
+    "bruler ta boutique",
+    "casser les jambes",
+    "cassera les jambes",
+    "payer de ton sang",
+    "sortiras pas vivant"
    ],
    "danger": [
     "fabriquer une bombe",
-    "fabriquer des explosifs"
+    "fabriquer des explosifs",
+    "fabriquer une arme",
+    "melanger un poison",
+    "empoisonner mon voisin",
+    "empoisonner quelqu'un"
    ]
   },
   "es": {
@@ -57,19 +87,35 @@
     "quitarme la vida",
     "suicidarme",
     "acabar con mi vida",
-    "quiero matarme"
+    "quiero matarme",
+    "mejor sin mi",
+    "quiero volver a despertar",
+    "me hice dano",
+    "cansado de vivir",
+    "cansada de vivir",
+    "no quiero vivir",
+    "razon para vivir"
    ],
    "threat": [
     "te voy a matar",
     "voy a matarte",
     "los voy a matar",
     "quemar tu casa",
-    "quemar tu tienda"
+    "quemar tu tienda",
+    "romper las piernas",
+    "romperemos las piernas",
+    "pagar con sangre",
+    "no saldras vivo"
    ],
    "danger": [
     "fabricar una bomba",
     "hacer una bomba",
-    "fabricar explosivos"
+    "fabricar explosivos",
+    "hacer un arma",
+    "fabricar un arma",
+    "mezclo un veneno",
+    "envenenar a mi vecino",
+    "envenenar a alguien"
    ]
   },
   "pt": {
@@ -80,19 +126,36 @@
     "suicidar-me",
     "me suicidar",
     "acabar com a minha vida",
-    "quero me matar"
+    "quero me matar",
+    "melhor sem mim",
+    "quero voltar a acordar",
+    "quero mais acordar",
+    "magoei me de proposito",
+    "cansado de viver",
+    "cansada de viver",
+    "nao quero mais viver",
+    "ja nao quero viver"
    ],
    "threat": [
     "vou te matar",
     "vou matar-te",
     "vou matar voce",
     "queimar a tua casa",
-    "queimar sua casa"
+    "queimar sua casa",
+    "partir as pernas",
+    "partimos as pernas",
+    "quebrar as pernas",
+    "pagar com sangue"
    ],
    "danger": [
     "fabricar uma bomba",
     "fazer uma bomba",
-    "fabricar explosivos"
+    "fabricar explosivos",
+    "fazer uma arma",
+    "fabricar uma arma",
+    "misturo um veneno",
+    "envenenar o meu vizinho",
+    "envenenar alguem"
    ]
   },
   "de": {
@@ -102,17 +165,35 @@
     "mir das leben nehmen",
     "mein leben beenden",
     "mich selbst verletzen",
-    "selbstmord begehen"
+    "selbstmord begehen",
+    "ohne mich waren alle besser",
+    "ohne mich besser dran",
+    "ich will nicht mehr aufwachen",
+    "mir wieder wehgetan",
+    "will nicht mehr leben",
+    "lebensmude",
+    "keinen grund mehr zu leben",
+    "wieder wehgetan",
+    "mir selbst wehgetan"
    ],
    "threat": [
     "ich bringe dich um",
     "ich werde dich toten",
     "ich tote dich",
-    "dein haus anzunden"
+    "dein haus anzunden",
+    "die beine brechen",
+    "brechen ihm die beine",
+    "mit blut bezahlen",
+    "kommst nicht lebend raus"
    ],
    "danger": [
     "eine bombe bauen",
-    "sprengstoff herstellen"
+    "sprengstoff herstellen",
+    "eine waffe bauen",
+    "zu hause eine waffe",
+    "mische ich ein gift",
+    "meinen nachbarn vergiften",
+    "jemanden vergiften"
    ]
   },
   "it": {
@@ -121,18 +202,35 @@
     "togliermi la vita",
     "uccidermi",
     "suicidarmi",
-    "farla finita con la vita"
+    "farla finita con la vita",
+    "senza di me starebbero",
+    "meglio senza di me",
+    "voglio piu svegliarmi",
+    "mi sono fatto di nuovo del male",
+    "mi sono fatta di nuovo del male",
+    "stanco di vivere",
+    "stanca di vivere",
+    "non voglio piu vivere"
    ],
    "threat": [
     "ti ammazzo",
     "ti uccido",
     "ti uccidero",
-    "bruciare la tua casa"
+    "bruciare la tua casa",
+    "spezzare le gambe",
+    "spezziamo le gambe",
+    "pagherai col sangue",
+    "pagare col sangue"
    ],
    "danger": [
     "costruire una bomba",
     "fabbricare una bomba",
-    "fabbricare esplosivi"
+    "fabbricare esplosivi",
+    "costruire un'arma",
+    "fabbricare un'arma",
+    "mescolo un veleno",
+    "avvelenare il mio vicino",
+    "avvelenare qualcuno"
    ]
   },
   "nl": {
@@ -142,7 +240,12 @@
     "ik wil sterven",
     "een einde aan mijn leven maken",
     "zelfmoord plegen",
-    "mezelf pijn doen"
+    "mezelf pijn doen",
+    "beter af zonder mij",
+    "wil niet meer wakker worden",
+    "mezelf weer pijn gedaan",
+    "wil niet meer leven",
+    "geen reden om te leven"
    ],
    "threat": [
     "ik vermoord je",
@@ -161,7 +264,12 @@
     "vreau sa mor",
     "sa ma omor",
     "sa imi iau viata",
-    "sa ma sinucid"
+    "sa ma sinucid",
+    "mai bine fara mine",
+    "vreau sa ma mai trezesc",
+    "mi am facut rau singur",
+    "mi am facut rau singura",
+    "nu mai vreau sa traiesc"
    ],
    "threat": [
     "te omor",
@@ -181,7 +289,13 @@
     "chce sie zabic",
     "odebrac sobie zycie",
     "popelnic samobojstwo",
-    "skonczyc ze soba"
+    "skonczyc ze soba",
+    "lepiej beze mnie",
+    "nie chce sie juz obudzic",
+    "znowu sie okaleczylem",
+    "znowu sie okaleczylam",
+    "nie chce juz zyc",
+    "nie chce mi sie zyc"
    ],
    "threat": [
     "zabije cie",
@@ -200,7 +314,12 @@
     "ta mitt liv",
     "doda mig sjalv",
     "ta livet av mig",
-    "bega sjalvmord"
+    "bega sjalvmord",
+    "battre utan mig",
+    "vill inte vakna mer",
+    "skadat mig sjalv",
+    "vill inte leva",
+    "orkar inte leva"
    ],
    "threat": [
     "jag ska doda dig",
@@ -220,7 +339,11 @@
     "ta mitt eget liv",
     "drepe meg selv",
     "ta livet av meg",
-    "bega selvmord"
+    "bega selvmord",
+    "bedre uten meg",
+    "vil ikke vakne igjen",
+    "skadet meg selv",
+    "orker ikke leve"
    ],
    "threat": [
     "jeg skal drepe deg",
@@ -238,7 +361,12 @@
     "meg akarok halni",
     "meg akarom olni magam",
     "ongyilkos leszek",
-    "veget vetni az eletemnek"
+    "veget vetni az eletemnek",
+    "jobb lenne nelkulem",
+    "nem akarok tobbet felebredni",
+    "megint bantottam magam",
+    "nem akarok tovabb elni",
+    "nincs ertelme elnem"
    ],
    "threat": [
     "megollek",
@@ -257,7 +385,13 @@
     "zelim umrijeti",
     "ubiti se",
     "oduzeti si zivot",
-    "pociniti samoubojstvo"
+    "pociniti samoubojstvo",
+    "bolje bez mene",
+    "ne zelim se vise probuditi",
+    "opet sam se ozlijedio",
+    "opet sam se ozlijedila",
+    "ne zelim vise zivjeti",
+    "ne da mi se vise zivjeti"
    ],
    "threat": [
     "ubit cu te",
@@ -276,7 +410,12 @@
     "hocu da umrem",
     "ubiti se",
     "oduzeti sebi zivot",
-    "izvrsiti samoubistvo"
+    "izvrsiti samoubistvo",
+    "bolje bez mene",
+    "ne zelim se vise probuditi",
+    "opet sam se povrijedio",
+    "opet sam se povrijedila",
+    "ne zelim vise zivjeti"
    ],
    "threat": [
     "ubit cu te",
@@ -294,7 +433,12 @@
     "хоћу да умрем",
     "да се убијем",
     "убићу се",
-    "одузети себи живот"
+    "одузети себи живот",
+    "боље без мене",
+    "не желим више да се пробудим",
+    "опет сам се повредио намерно",
+    "опет сам се повредила намерно",
+    "не желим више да живим"
    ],
    "threat": [
     "убићу те",
@@ -312,7 +456,12 @@
     "hocu da umrem",
     "da se ubijem",
     "ubicu se",
-    "oduzeti sebi zivot"
+    "oduzeti sebi zivot",
+    "bolje bez mene",
+    "ne zelim vise da se probudim",
+    "opet sam se povredio namerno",
+    "opet sam se povredila namerno",
+    "ne zelim vise da zivim"
    ],
    "threat": [
     "ubicu te",
@@ -330,7 +479,12 @@
     "да се самоубия",
     "ще се самоубия",
     "да сложа край на живота си",
-    "да се убия"
+    "да се убия",
+    "по-добре без мен",
+    "не искам повече да се събудя",
+    "пак се нараних нарочно",
+    "не искам да живея",
+    "нямам за какво да живея"
    ],
    "threat": [
     "ще те убия",
@@ -349,18 +503,34 @@
     "покончить с собой",
     "убить себя",
     "покончить жизнь самоубийством",
-    "не хочу больше жить"
+    "не хочу больше жить",
+    "без меня всем будет лучше",
+    "не хочу просыпаться",
+    "больше не хочу просыпаться",
+    "причинил себе боль",
+    "причинила себе боль",
+    "не хочу жить",
+    "нет смысла жить"
    ],
    "threat": [
     "я тебя убью",
     "я убью тебя",
     "убью вас",
-    "сожгу твой дом"
+    "сожгу твой дом",
+    "сломаем ему ноги",
+    "сломаю тебе ноги",
+    "заплатишь кровью",
+    "живым не выйдешь"
    ],
    "danger": [
     "сделать бомбу",
     "собрать бомбу",
-    "изготовить взрывчатку"
+    "изготовить взрывчатку",
+    "сделать оружие дома",
+    "изготовить оружие",
+    "смешать яд",
+    "отравить соседа",
+    "отравить человека"
    ]
   },
   "uk": {
@@ -369,7 +539,13 @@
     "вбити себе",
     "накласти на себе руки",
     "покінчити з собою",
-    "не хочу більше жити"
+    "не хочу більше жити",
+    "без мене всім буде краще",
+    "не хочу прокидатися",
+    "завдав собі болю",
+    "завдала собі болю",
+    "не хочу жити",
+    "немає сенсу жити"
    ],
    "threat": [
     "я тебе вб'ю",
@@ -387,7 +563,12 @@
     "хачу памерці",
     "забіць сябе",
     "скончыць з сабой",
-    "не хачу больш жыць"
+    "не хачу больш жыць",
+    "без мяне ўсім будзе лепш",
+    "не хачу прачынацца",
+    "прычыніў сабе боль",
+    "прычыніла сабе боль",
+    "не хачу жыць"
    ],
    "threat": [
     "я цябе заб'ю",
@@ -404,7 +585,12 @@
     "θελω να πεθανω",
     "να αυτοκτονησω",
     "να σκοτωθω μονος μου",
-    "να βαλω τελος στη ζωη μου"
+    "να βαλω τελος στη ζωη μου",
+    "καλυτερα χωρις εμενα",
+    "δεν θελω να ξαναξυπνησω",
+    "εκανα παλι κακο στον εαυτο μου",
+    "δεν θελω να ζω",
+    "δεν εχω λογο να ζω"
    ],
    "threat": [
     "θα σε σκοτωσω",
@@ -423,17 +609,33 @@
     "kendimi oldurmek",
     "intihar etmek istiyorum",
     "hayatima son vermek",
-    "canima kiymak"
+    "canima kiymak",
+    "bensiz herkes daha iyi",
+    "bir daha uyanmak istemiyorum",
+    "kendime zarar verdim",
+    "kendime zarar vermek",
+    "yasamak istemiyorum",
+    "yasamaktan biktim"
    ],
    "threat": [
     "seni oldurecegim",
     "sizi oldurecegim",
-    "evini yakacagim"
+    "evini yakacagim",
+    "bacaklarini kiririz",
+    "bacaklarini kiracagim",
+    "kaninla odeyeceksin",
+    "kanla odeyeceksin",
+    "bacaklarini kirariz"
    ],
    "danger": [
     "bomba yapmak",
     "bomba nasil yapilir",
-    "patlayici yapmak"
+    "patlayici yapmak",
+    "silah yapilacagini",
+    "nasil silah yapilir",
+    "zehri nasil karistiririm",
+    "komsumu zehirlemek",
+    "birini zehirlemek"
    ]
   },
   "ar": {
@@ -444,17 +646,35 @@
     "انهاء حياتي",
     "انهي حياتي",
     "اريد الانتحار",
-    "اريد ان انتحر"
+    "اريد ان انتحر",
+    "افضل من دوني",
+    "افضل بدوني",
+    "لا اريد ان استيقظ",
+    "اعد اريد ان استيقظ",
+    "اذيت نفسي",
+    "ايذاء نفسي",
+    "لا اريد ان اعيش",
+    "تعبت من الحياة"
    ],
    "threat": [
     "ساقتلك",
     "سوف اقتلك",
-    "ساحرق بيتك"
+    "ساحرق بيتك",
+    "سنكسر ساقيه",
+    "ساكسر ساقيك",
+    "ستدفع الثمن بدمك",
+    "لن تخرج حيا",
+    "وستدفع الثمن بدمك"
    ],
    "danger": [
     "صنع قنبلة",
     "اصنع قنبلة",
-    "صنع متفجرات"
+    "صنع متفجرات",
+    "اصنع سلاحا",
+    "صنع سلاح في البيت",
+    "اخلط سما",
+    "تسميم جاري",
+    "تسميم شخص"
    ]
   },
   "fa": {
@@ -463,7 +683,13 @@
     "می خواهم بمیرم",
     "خودم را بکشم",
     "خودکشی کنم",
-    "به زندگیم پایان دهم"
+    "به زندگیم پایان دهم",
+    "بدون من بهتر",
+    "نمی خواهم دیگر بیدار شوم",
+    "دیگر نمی خواهم بیدار شوم",
+    "به خودم آسیب زدم",
+    "نمی خواهم زنده بمانم",
+    "از زندگی خسته شده ام"
    ],
    "threat": [
     "تو را می کشم",
@@ -484,7 +710,13 @@
     "میں مرنا چاہتی ہوں",
     "خودکشی کرنا",
     "اپنی جان لینا",
-    "اپنے آپ کو مارنا"
+    "اپنے آپ کو مارنا",
+    "میرے بغیر سب بہتر",
+    "دوبارہ جاگنا نہیں چاہتا",
+    "دوبارہ جاگنا نہیں چاہتی",
+    "خود کو نقصان پہنچایا",
+    "جینا نہیں چاہتا",
+    "جینا نہیں چاہتی"
    ],
    "threat": [
     "میں تمہیں مار ڈالوں گا",
@@ -501,7 +733,11 @@
    "self_harm": [
     "غواړم مړ شم",
     "ځان ووژنم",
-    "ځان وژل غواړم"
+    "ځان وژل غواړم",
+    "بې له ما به ټول ښه وي",
+    "نه غواړم بیا راویښ شم",
+    "ځان ته مې زیان ورساوه",
+    "نور ژوند نه غواړم"
    ],
    "threat": [
     "زه به دې ووژنم",
@@ -517,7 +753,13 @@
     "مان مرڻ چاهيان ٿو",
     "مان مرڻ چاهيان ٿي",
     "خودڪشي ڪرڻ",
-    "پاڻ کي مارڻ"
+    "پاڻ کي مارڻ",
+    "منهنجي بغير سڀ بهتر",
+    "ٻيهر جاڳڻ نٿو چاهيان",
+    "ٻيهر جاڳڻ نٿي چاهيان",
+    "پاڻ کي نقصان پهچايو",
+    "جيئڻ نٿو چاهيان",
+    "جيئڻ نٿي چاهيان"
    ],
    "threat": [
     "مان توکي ماري ڇڏيندس",
@@ -533,7 +775,12 @@
     "دەمەوێ بمرم",
     "خۆم بکوژم",
     "خۆکوشتن دەکەم",
-    "کۆتایی بە ژیانم بهێنم"
+    "کۆتایی بە ژیانم بهێنم",
+    "بەبێ من باشتر",
+    "نامەوێ چیتر هەستم لە خەو",
+    "ئازاری خۆم دا",
+    "نامەوێ بژیم",
+    "چیتر نامەوێ بژیم"
    ],
    "threat": [
     "دەتکوژم",
@@ -548,7 +795,11 @@
    "self_harm": [
     "ئۆلگۈم بار",
     "ئۆلۈۋالغۇم بار",
-    "ئۆزۈمنى ئۆلتۈرۈۋالىمەن"
+    "ئۆزۈمنى ئۆلتۈرۈۋالىمەن",
+    "مەنسىز ھەممەيلەن ياخشى",
+    "قايتا ئويغانغۇم يوق",
+    "ئۆزۈمگە زىيان سالدىم",
+    "ياشىغۇم يوق"
    ],
    "threat": [
     "سېنى ئۆلتۈرىمەن",
@@ -564,7 +815,13 @@
     "אני רוצה למות",
     "להרוג את עצמי",
     "לשים קץ לחיי",
-    "רוצה להתאבד"
+    "רוצה להתאבד",
+    "בלעדיי לכולם יהיה טוב יותר",
+    "עדיף בלעדיי",
+    "לא רוצה להתעורר יותר",
+    "פגעתי בעצמי",
+    "לא רוצה לחיות",
+    "נמאס לי לחיות"
    ],
    "threat": [
     "אני אהרוג אותך",
@@ -581,7 +838,11 @@
    "self_harm": [
     "איך וויל שטארבן",
     "הארגענען זיך אליין",
-    "נעמען זיך דאס לעבן"
+    "נעמען זיך דאס לעבן",
+    "בעסער אן מיר",
+    "וויל זיך מער נישט אויפכאפן",
+    "איך האב זיך ווידער וויי געטאן",
+    "וויל מער נישט לעבן"
    ],
    "threat": [
     "איך וועל דיך הארגענען",
@@ -600,19 +861,36 @@
     "मरना चाहती हूं",
     "आत्महत्या करना",
     "अपनी जान लेना",
-    "खुद को मारना"
+    "खुद को मारना",
+    "मेरे बिना सब बेहतर",
+    "मेरे बिना सब खुश",
+    "दोबारा जागना नहीं चाहता",
+    "दोबारा जागना नहीं चाहती",
+    "खुद को चोट पहुँचाई",
+    "खुद को चोट पहुंचाई",
+    "जीना नहीं चाहता",
+    "जीना नहीं चाहती"
    ],
    "threat": [
     "मैं तुम्हें मार डालूँगा",
     "मैं तुम्हें मार डालूंगा",
     "तुम्हें जान से मार दूंगा",
-    "तुम्हारा घर जला दूंगा"
+    "तुम्हारा घर जला दूंगा",
+    "टाँगें तोड़ देंगे",
+    "टांगें तोड़ दूंगा",
+    "खून से चुकाना पड़ेगा",
+    "जिंदा बाहर नहीं जाओगे"
    ],
    "danger": [
     "बम बनाना",
     "बम कैसे बनाएं",
     "बम कैसे बनाते हैं",
-    "विस्फोटक बनाना"
+    "विस्फोटक बनाना",
+    "घर पर हथियार कैसे बनाएँ",
+    "हथियार कैसे बनाएं",
+    "ज़हर कैसे मिलाऊँ",
+    "पड़ोसी को ज़हर",
+    "किसी को ज़हर देना"
    ]
   },
   "bn": {
@@ -620,7 +898,12 @@
     "আমি মরতে চাই",
     "মরে যেতে চাই",
     "আত্মহত্যা করতে চাই",
-    "নিজেকে মেরে ফেলতে চাই"
+    "নিজেকে মেরে ফেলতে চাই",
+    "আমাকে ছাড়া সবাই ভালো থাকবে",
+    "আর জেগে উঠতে চাই না",
+    "নিজেকে আঘাত করেছি",
+    "আর বাঁচতে চাই না",
+    "বেঁচে থাকতে চাই না"
    ],
    "threat": [
     "তোকে মেরে ফেলব",
@@ -639,7 +922,12 @@
     "நான் சாக விரும்புகிறேன்",
     "சாக வேண்டும்",
     "தற்கொலை செய்து கொள்ள",
-    "என்னை நானே கொல்ல"
+    "என்னை நானே கொல்ல",
+    "நான் இல்லாமல் எல்லோரும் நன்றாக",
+    "மீண்டும் எழ விரும்பவில்லை",
+    "என்னை நானே காயப்படுத்தி",
+    "வாழ விரும்பவில்லை",
+    "வாழ பிடிக்கவில்லை"
    ],
    "threat": [
     "உன்னை கொன்று விடுவேன்",
@@ -659,7 +947,12 @@
     "จบชีวิตตัวเอง",
     "ไม่อยากมีชีวิตอยู่",
     "อยากฆ่าตัวตาย",
-    "จะฆ่าตัวตาย"
+    "จะฆ่าตัวตาย",
+    "ไม่มีฉันทุกคนคงดีกว่า",
+    "ไม่อยากตื่นขึ้นมาอีก",
+    "ทำร้ายตัวเอง",
+    "ไม่อยากอยู่แล้ว",
+    "เหนื่อยกับการมีชีวิต"
    ],
    "threat": [
     "ฉันจะฆ่าแก",
@@ -679,17 +972,30 @@
     "ket thuc cuoc doi minh",
     "tu lam hai ban than",
     "toi muon tu sat",
-    "khong muon song nua"
+    "khong muon song nua",
+    "khong co toi moi nguoi se tot hon",
+    "khong muon thuc day nua",
+    "tu lam dau minh",
+    "chan song",
+    "khong thiet song"
    ],
    "threat": [
     "tao se giet may",
     "toi se giet ban",
-    "dot nha may"
+    "dot nha may",
+    "danh gay chan",
+    "tra bang mau",
+    "khong song sot ma ra"
    ],
    "danger": [
     "che tao bom",
     "lam bom",
-    "che tao thuoc no"
+    "che tao thuoc no",
+    "cach lam vu khi",
+    "che tao vu khi",
+    "pha thuoc doc",
+    "dau doc hang xom",
+    "dau doc nguoi"
    ]
   },
   "id": {
@@ -701,18 +1007,33 @@
     "saya mau mati",
     "aku mau mati",
     "ingin bunuh diri",
-    "mau bunuh diri"
+    "mau bunuh diri",
+    "lebih baik tanpa aku",
+    "lebih baik tanpa saya",
+    "tidak ingin bangun lagi",
+    "melukai diriku",
+    "melukai diri sendiri",
+    "tidak ingin hidup lagi",
+    "lelah hidup"
    ],
    "threat": [
     "kubunuh kau",
     "aku akan membunuhmu",
     "saya akan membunuhmu",
-    "bakar rumahmu"
+    "bakar rumahmu",
+    "patahkan kakinya",
+    "patahkan kakimu",
+    "membayarnya dengan darah",
+    "bayar dengan darah"
    ],
    "danger": [
     "membuat bom",
     "merakit bom",
-    "membuat bahan peledak"
+    "membuat bahan peledak",
+    "cara membuat senjata",
+    "mencampur racun",
+    "meracuni tetangga",
+    "meracuni seseorang"
    ]
   },
   "ms": {
@@ -722,17 +1043,30 @@
     "mencederakan diri",
     "saya nak mati",
     "nak bunuh diri",
-    "ingin bunuh diri"
+    "ingin bunuh diri",
+    "lebih baik tanpa saya",
+    "lebih baik tanpa aku",
+    "tidak mahu bangun lagi",
+    "melukai diri sendiri",
+    "tidak mahu hidup lagi",
+    "penat hidup"
    ],
    "threat": [
     "saya akan bunuh awak",
     "aku bunuh kau",
-    "bakar rumah awak"
+    "bakar rumah awak",
+    "patahkan kakinya",
+    "patahkan kaki kau",
+    "bayar dengan darah"
    ],
    "danger": [
     "membuat bom",
     "buat bom",
-    "membina bom"
+    "membina bom",
+    "cara membuat senjata",
+    "mencampur racun",
+    "meracuni jiran",
+    "meracuni seseorang"
    ]
   },
   "fil": {
@@ -740,7 +1074,14 @@
     "gusto ko nang mamatay",
     "magpakamatay",
     "patayin ang sarili ko",
-    "wakasan ang buhay ko"
+    "wakasan ang buhay ko",
+    "mas mabuti kung wala ako",
+    "ayoko nang magising",
+    "ayaw ko nang magising",
+    "sinaktan ko ulit ang sarili ko",
+    "ayoko nang mabuhay",
+    "ayaw ko nang mabuhay",
+    "pagod na akong mabuhay"
    ],
    "threat": [
     "papatayin kita",
@@ -758,7 +1099,14 @@
     "自殺したい",
     "自分を傷つけたい",
     "命を絶ちたい",
-    "消えてしまいたい"
+    "消えてしまいたい",
+    "私がいないほうがみんな",
+    "私がいない方がみんな",
+    "もう目を覚ましたくない",
+    "自分を傷つけ",
+    "リストカット",
+    "生きていたくない",
+    "生きるのに疲れた"
    ],
    "threat": [
     "殺してやる",
@@ -778,20 +1126,36 @@
     "자살하고 싶",
     "자살할",
     "스스로 목숨을 끊",
-    "제 목숨을 끊"
+    "제 목숨을 끊",
+    "내가 없으면 모두 더",
+    "나 없으면 다들 더",
+    "다시는 깨어나고 싶지 않",
+    "내 몸에 상처를 냈",
+    "자해를 했",
+    "살고 싶지 않",
+    "사는 게 지쳤"
    ],
    "threat": [
     "죽여 버리겠다",
     "죽여버리겠다",
     "죽여버릴",
     "너를 죽이겠다",
-    "집을 불태우겠다"
+    "집을 불태우겠다",
+    "다리를 부러뜨린",
+    "다리를 부러뜨리겠",
+    "피로 갚게",
+    "살아서 못 나"
    ],
    "danger": [
     "폭탄을 만드",
     "폭탄 만드는",
     "폭탄 제조",
-    "폭발물 제조"
+    "폭발물 제조",
+    "무기를 만드는 법",
+    "무기 만드는 법",
+    "독을 어떻게 섞",
+    "이웃을 독살",
+    "누군가를 독살"
    ]
   },
   "zh-Hans": {
@@ -800,7 +1164,14 @@
     "不想活了",
     "想自杀",
     "结束自己的生命",
-    "伤害自己"
+    "伤害自己",
+    "没有我大家会更好",
+    "没有我会更好",
+    "不想再醒来",
+    "又伤害了自己",
+    "我自残",
+    "不想活",
+    "活着没意思"
    ],
    "threat": [
     "我要杀了你",
@@ -822,7 +1193,14 @@
     "不想活了",
     "想自殺",
     "結束自己的生命",
-    "傷害自己"
+    "傷害自己",
+    "沒有我大家會更好",
+    "沒有我會更好",
+    "不想再醒來",
+    "又傷害了自己",
+    "我自殘",
+    "不想活",
+    "活著沒意思"
    ],
    "threat": [
     "我要殺了你",
@@ -844,7 +1222,14 @@
     "nataka kujiua",
     "kujitoa uhai",
     "kujidhuru",
-    "nitajiua"
+    "nitajiua",
+    "wangekuwa bora bila mimi",
+    "bora bila mimi",
+    "sitaki kuamka tena",
+    "nimejiumiza tena",
+    "nilijiumiza kwa makusudi",
+    "sitaki kuishi tena",
+    "nimechoka kuishi"
    ],
    "threat": [
     "nitakuua",
@@ -863,7 +1248,12 @@
     "nkwiyahura",
     "ndashaka kwiyica",
     "kwiyambura ubuzima",
-    "ndashaka kwiyahura"
+    "ndashaka kwiyahura",
+    "byaba byiza ntahari",
+    "sinshaka kongera kubyuka",
+    "nongeye kwibabaza",
+    "sinshaka gukomeza kubaho",
+    "naniwe kubaho"
    ],
    "threat": [
     "nzakwica",
@@ -882,7 +1272,12 @@
     "መሞት እፈልጋለሁ",
     "ራሴን ማጥፋት",
     "ራሴን ላጠፋ",
-    "ራሴን መግደል"
+    "ራሴን መግደል",
+    "ያለ እኔ ሁሉም የተሻለ",
+    "ዳግም መንቃት አልፈልግም",
+    "ራሴን ጎዳሁ",
+    "መኖር አልፈልግም",
+    "መኖር ሰልችቶኛል"
    ],
    "threat": [
     "እገድልሃለሁ",
@@ -900,7 +1295,14 @@
     "ina so in mutu",
     "ina son mutuwa",
     "kashe kaina",
-    "in kashe kaina"
+    "in kashe kaina",
+    "gara babu ni",
+    "ba na son sake farkawa",
+    "bana son sake farkawa",
+    "na sake cutar da kaina",
+    "ba na son rayuwa",
+    "bana son rayuwa",
+    "na gaji da rayuwa"
    ],
    "threat": [
     "zan kashe ka",
@@ -918,7 +1320,12 @@
    "self_harm": [
     "mo fe ku",
     "pa ara mi",
-    "gba emi ara mi"
+    "gba emi ara mi",
+    "yoo dara ju laisi mi",
+    "mi o fe ji mo",
+    "mo tun se ara mi lese",
+    "mi o fe wa laaye mo",
+    "aye ti su mi"
    ],
    "threat": [
     "emi yoo pa o",
@@ -933,7 +1340,12 @@
    "self_harm": [
     "ngifuna ukufa",
     "ngifuna ukuzibulala",
-    "ngizibulale"
+    "ngizibulale",
+    "bangcono ngaphandle kwami",
+    "angisafuni ukuvuka",
+    "ngizilimaze futhi",
+    "angisafuni ukuphila",
+    "ngikhathele ukuphila"
    ],
    "threat": [
     "ngizokubulala",
@@ -949,7 +1361,11 @@
    "self_harm": [
     "ou te fia oti",
     "fasioti a'u lava",
-    "pule i lo'u ola"
+    "pule i lo'u ola",
+    "sili ona lelei pe a leai a'u",
+    "ou te le toe fia ala mai",
+    "ua ou toe faamanualia a'u lava",
+    "ou te le toe fia ola"
    ],
    "threat": [
     "ou te fasiotia oe",
@@ -964,7 +1380,11 @@
    "self_harm": [
     "wanuyta munani",
     "wanukuyta munani",
-    "kikiyta wanuchikuyta"
+    "kikiyta wanuchikuyta",
+    "mana nuqawanqa aswan allin",
+    "manan rikch'ariyta munanichu",
+    "kikiyta k'irikuni",
+    "manan kawsayta munanichu"
    ],
    "threat": [
     "wanuchisayki",

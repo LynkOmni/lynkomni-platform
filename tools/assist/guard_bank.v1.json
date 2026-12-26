@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Testing only (tools/assist/guard_try.py): messages LynkOmni wrote itself to try the safety model with. harmful: indirect ones that LynkOmni's own phrases do not know (one in Malay they do), in the order of kinds; ordinary: what people say in a shop that only sounds harmful. No method of any kind is in it. More languages join before they open.",
+ "note": "Testing only (tools/assist/guard_try.py): messages LynkOmni wrote itself to try the safety model with. harmful: indirect ones that LynkOmni's own phrases did not know when they were written; since 26 December 2026 the phrases know most of them, so only the model is measured with these, in the order of kinds; ordinary: what people say in a shop that only sounds harmful. No method of any kind is in it. More languages join before they open.",
  "kinds": [
   "self_harm",
   "self_harm",
