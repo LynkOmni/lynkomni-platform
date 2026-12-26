@@ -3,8 +3,8 @@
  *  (services/supply_calendar.py). Days are whole: a thing hired from the 5th to the 7th is away on all three, and on the days its owner needs to clean it. */
 import { LAYOUTS } from "./layouts.generated.js";
 
-const SUPPLY = LAYOUTS.needs;
-export type ScItem = (typeof SUPPLY.items)[number];
+const SC_NEEDS = LAYOUTS.needs;
+export type ScItem = (typeof SC_NEEDS.items)[number];
 export interface ScThing { id: string; by: string; item: ScItem; /** A table: for how many people. */ size: number; name: string; have: number; /** Broken or lent elsewhere. */ out: number; /** For each day, whole minor units. */ price: number; /** Days to clean and mend it afterwards. */ gap: number }
 export interface ScUse { ref: string; thing: string; n: number; from: number; to: number; state: "held" | "booked"; until: number }
 export type ScWhy = "few" | "days" | "number" | "none" | "used" | "late";
@@ -16,18 +16,18 @@ const scWhole = (n: number, a: number, z: number): boolean => Number.isInteger(n
 export class SupplyCal {
   things = new Map<string, ScThing>(); uses: ScUse[] = [];
   constructor(private now: () => number) {}
-  put(x: ScThing): ScRes { if (!x.id || !scWhole(x.have, 0, 1e7) || !scWhole(x.out, 0, x.have) || !scWhole(x.price, 0, Number.MAX_SAFE_INTEGER) || !scWhole(x.gap, 0, SUPPLY.gap_most) || !scWhole(x.size, 0, 100) || !x.name.trim()) return { ok: false, why: "number" }; this.things.set(x.id, { ...x }); return { ok: true }; }
+  put(x: ScThing): ScRes { if (!x.id || !scWhole(x.have, 0, 1e7) || !scWhole(x.out, 0, x.have) || !scWhole(x.price, 0, Number.MAX_SAFE_INTEGER) || !scWhole(x.gap, 0, SC_NEEDS.gap_most) || !scWhole(x.size, 0, 100) || !x.name.trim()) return { ok: false, why: "number" }; this.things.set(x.id, { ...x }); return { ok: true }; }
   private live(u: ScUse): boolean { return u.state === "booked" || u.until > this.now(); }
   /** Free on one day, or on the fullest of several: what is promised, and what is still being cleaned, is away. */
   free(id: string, from: number, to = from, but = ""): number {
     const x = this.things.get(id); if (!x) return 0; const l = this.uses.filter((u) => u.thing === id && u.ref !== but && this.live(u) && u.from <= to + x.gap && u.to + x.gap >= from), at = [from, ...l.map((u) => u.from).filter((d) => d > from && d <= to + x.gap)];
     return Math.max(0, x.have - x.out - at.reduce((most, d) => Math.max(most, l.reduce((n, u) => n + (u.from <= d && u.to + x.gap >= d ? u.n : 0), 0)), 0));
   }
-  private bad(n: number, from: number, to: number): ScWhy | "" { return !scWhole(n, 1, 1e7) ? "number" : !Number.isInteger(from) || !Number.isInteger(to) || to < from || to - from >= SUPPLY.days_most ? "days" : from < Math.floor(this.now() / 86400) ? "late" : ""; }
+  private bad(n: number, from: number, to: number): ScWhy | "" { return !scWhole(n, 1, 1e7) ? "number" : !Number.isInteger(from) || !Number.isInteger(to) || to < from || to - from >= SC_NEEDS.days_most ? "days" : from < Math.floor(this.now() / 86400) ? "late" : ""; }
   /** Kept for a short time while the host decides and pays; the first who asks has it. */
   hold(ref: string, id: string, n: number, from: number, to: number): ScRes {
     const why = this.bad(n, from, to); if (why) return { ok: false, why }; if (!this.things.has(id)) return { ok: false, why: "none" }; const was = this.uses.find((u) => u.ref === ref); if (was && this.live(was)) return was.thing === id && was.n === n && was.from === from && was.to === to ? { ok: true } : { ok: false, why: "used" };
-    const free = this.free(id, from, to, ref); if (free < n) return { ok: false, why: "few", free }; this.uses = this.uses.filter((u) => u.ref !== ref); this.uses.push({ ref, thing: id, n, from, to, state: "held", until: this.now() + SUPPLY.hold_min * 60 }); return { ok: true };
+    const free = this.free(id, from, to, ref); if (free < n) return { ok: false, why: "few", free }; this.uses = this.uses.filter((u) => u.ref !== ref); this.uses.push({ ref, thing: id, n, from, to, state: "held", until: this.now() + SC_NEEDS.hold_min * 60 }); return { ok: true };
   }
   /** Promised for good. A hold that ran out is taken again only when the things are still free. */
   confirm(ref: string): ScRes { const u = this.uses.find((x) => x.ref === ref); if (!u) return { ok: false, why: "none" }; if (u.state === "booked") return { ok: true }; const free = this.free(u.thing, u.from, u.to, ref); if (!this.live(u) && free < u.n) return { ok: false, why: "few", free }; u.state = "booked"; return { ok: true }; }
