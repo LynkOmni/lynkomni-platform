@@ -5418,6 +5418,73 @@
    "actions": [],
    "build_section": 8,
    "note": "A place became free: the first person it suits on the waiting list is offered it for half an hour, then the next one (services/bookings.py)"
+  },
+  {
+   "id": "school_urgent",
+   "area": "school",
+   "trigger": "SchoolNoteTold",
+   "audience": "guardian",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "open"
+   ],
+   "build_section": "9B",
+   "note": "LynkSchool: an urgent message from the head, by every way the guardian has; whoever has not read it is listed for the office",
+   "alert": "please_check"
+  },
+  {
+   "id": "school_note",
+   "area": "school",
+   "trigger": "SchoolNoteTold",
+   "audience": "guardian",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open"
+   ],
+   "build_section": "9B",
+   "note": "LynkSchool: a newsletter or notice the school approved; once for each guardian however many children"
+  },
+  {
+   "id": "school_question",
+   "area": "school",
+   "trigger": "SchoolNoteTold",
+   "audience": "guardian",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open"
+   ],
+   "build_section": "9B",
+   "note": "LynkSchool: a question from the school still waits for an answer; no answer is never taken as a yes"
   }
  ],
  "system": {

@@ -734,7 +734,10 @@
    "what": "A child may be in danger",
    "word": "urgent",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "owner-web",
+    "merchant-phone"
+   ],
    "section": "9B",
    "session": "M4"
   },
@@ -744,7 +747,11 @@
    "what": "Someone not on the list came for a child",
    "word": "please_check",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
    "section": "9B",
    "session": "M4"
   },
@@ -1418,6 +1425,19 @@
    ],
    "section": "9C",
    "session": "MED"
+  },
+  {
+   "id": "school_bus_waiting",
+   "service": "lynkschool",
+   "what": "A learner is still on the school bus long after the trip should have ended",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
   }
  ]
 }

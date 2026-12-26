@@ -52,6 +52,36 @@ class Absence(unittest.TestCase):
         self.assertEqual(sum(1 for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"]["kind"] == "automation_unusual"), 1, "the owner hears once that it is a lot")
 
 
+class Families(unittest.TestCase):
+    def setUp(self):
+        from services.platform import Platform
+        self.p = Platform(); self.m = str(uuid.uuid4()); self.p.business.create(self.m, "School", "shop", "XX", "USD", now=NOON); self.s = self.p.school
+        self.s.guardian(self.m, "zoe", "nadia", way="push", lang="fr"); self.s.guardian(self.m, "sam", "nadia", way="push", lang="fr"); self.s.guardian(self.m, "zoe", "paul", limit="no_contact", way="email"); self.s.guardian(self.m, "kai", "ivo", limit="no_records")
+
+    def told(self, what="note"): return [e["payload"] for e in self.p.c.store.of(self.m, "SchoolNoteTold") if e["payload"]["what"] == what]
+    def calls(self): return [e["payload"]["detail"]["people"] for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"]["kind"] == "school_urgent_unread"]
+
+    def test_a_newsletter_reaches_each_person_once_and_waits_for_the_morning(self):
+        self.s.note_out(self.m, "n1", "newsletter", ["zoe", "sam", "kai"], now=NIGHT); self.s.note_out(self.m, "n1", "newsletter", ["zoe"], now=NIGHT)
+        self.assertEqual(sorted((t["channel"], t["lang"]) for t in self.told()), [("bell", "en"), ("push", "fr")], "nadia has two children and hears once; ivo by the bell; paul nothing")
+        self.assertTrue(all(t["held_until"] > NIGHT for t in self.told())); self.assertNotIn("paul", json.dumps([e["payload"] for t in ("SchoolNoteOut", "SchoolNoteTold", "AutomationRan") for e in self.p.c.store.of(self.m, t)]))
+        with self.assertRaises(ValueError): self.s.note_out(self.m, "n2", "gossip", ["zoe"], now=NOON)
+
+    def test_an_urgent_message_never_waits_and_the_office_hears_once_whom_to_call(self):
+        self.s.note_out(self.m, "u1", "urgent", ["zoe", "sam", "kai"], now=NIGHT)
+        self.assertEqual(sorted((t["channel"], t["held_until"]) for t in self.told()), [("bell", None), ("bell", None), ("push", None)], "nadia by the bell and push, ivo by the bell")
+        self.assertTrue(self.s.read(self.m, "u1", "nadia", now=NIGHT + 60)); self.assertFalse(self.s.read(self.m, "u1", "paul", now=NIGHT + 60))
+        for t in (1799, 1860, 3600): self.p.flow.tick("minutely", [self.m], now=NIGHT + t)
+        self.assertEqual(self.calls(), [["ivo"]], "after half an hour, once")
+
+    def test_a_question_without_an_answer_is_reminded_once_near_its_day(self):
+        self.s.form(self.m, "f1", "2026-11-13", ["zoe", "sam", "kai"]); self.s.answered(self.m, "f1", "zoe", "nadia")
+        for d in range(6): self.p.flow.tick("daily", [self.m], now=NOON + d * 86400)
+        q = self.told("question"); self.assertEqual([(t["learner"], t["channel"]) for t in q], [("sam", "push")], "ivo may not answer, nadia answered for zoe and not for sam")
+        at = [e for e in self.p.c.store.of(self.m, "AutomationRan") if e["payload"].get("automation") == "school-form-reminder"]; self.assertLessEqual(len(at), 6)
+        self.s.answered(self.m, "f1", "sam", "nadia"); self.p.flow.tick("daily", [self.m], now=NOON + 4 * 86400 + 60); self.assertEqual(len(self.told("question")), 1)
+
+
 class Links(unittest.TestCase):
     def test_what_the_links_did_is_written_once_and_holds_no_learner(self):
         from services.platform import Platform

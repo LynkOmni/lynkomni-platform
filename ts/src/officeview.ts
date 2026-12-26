@@ -133,6 +133,8 @@ export interface OfficeCtx {
   /** Draws an address outside LynkOmni: outLinkHtml in the person's own browser, outAddressHtml on a device (EXTERNAL LINKS). */
   out?: (href: string, label: string) => string;
   /** The reader's language, a redraw once a later answer is in, and the host's own question before the camera opens (LynkCheck's scanner, ts/src/scanview.ts). */
+  /** Every language the page carries, and a word in one of them (a school's letter or report card in two languages). */
+  langs?: () => { code: string; name: string; dir: "ltr" | "rtl" }[]; say?: (lang: string, k: string, v?: Record<string, string | number>) => string;
   lang?: () => string; gate?: () => AccessGate;
   /** The business's plan (LynkCheck shows how many flows it has); the cloud checks it again. */
   tier?: () => string;
@@ -347,7 +349,7 @@ export class OfficeView {
     this.bx = new BxView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), role: () => "owner" });
     this.eb = new EbView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2, money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), me: () => ({ id: "me", role: "owner" }) });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
-    this.sch = new SchoolView({ places: this.places, invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
+    this.sch = new SchoolView({ ...(c.langs && c.say ? { langs: c.langs, say: c.say } : {}), places: this.places, invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.prp = new PropertyView({ invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, country: () => c.country?.() ?? "", time: (t) => new Date((t + ofOffset(c.country?.() ?? "", c.today)) * 1000).toISOString().slice(0, 16).replace("T", " "), offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), health: (name) => { const M = this.dv.motion, q = M.units.filter((u) => u.name.trim().toLowerCase() === name.trim().toLowerCase()), h = q.length === 1 ? M.statusFor(q[0]!.id) : null; return h ? { service: h.service, unsafe: h.unsafe } : null; } });
     this.kp = new CardView({ t: c.t, icon: c.icon, today: c.today, money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency });
@@ -405,7 +407,9 @@ export class OfficeView {
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
   private empty(word: string, next: string, act: string): string { return `<div class="of-empty"><p>${ofEsc(this.t(word))}</p><button class="secondary" data-act="${ofEsc(act)}">${ofEsc(this.t(next))}</button></div>`; }
-  pages(s: OfficeService): readonly { id: string; slot: string }[] { return OFFICE_PAGES[s]; }
+  pages(s: OfficeService): readonly { id: string; slot: string }[] { return s === "lynkschool" ? OFFICE_PAGES[s].filter((p) => this.sch.brief.N.shows(p.id)) : OFFICE_PAGES[s]; }
+  /** The pages of a menu: those the service shows, and always the one that is open. */
+  menuPages(s: OfficeService, open: string): readonly { id: string; slot: string }[] { const l = this.pages(s); return l.some((p) => p.id === open) ? l : OFFICE_PAGES[s].filter((p) => p.id === open || l.includes(p)); }
   title(page: string): string { return this.t(`of_page_${page}`); }
   /** The line under the address bar: the office services work fully in any signed-in browser. */
   browserNote(): string { return `<p class="note" role="note">${this.c.icon("ui-info")} ${ofEsc(this.t("of_works_in_browser"))}</p>`; }
