@@ -21,7 +21,8 @@ def _own_list(samples, code, folder, lang):
         if folder not in _LOADED:
             _LOADED.clear()                                                   # one of these at a time: each takes about 1 GB of memory
             _LOADED[folder] = WhisperModel(folder, device="cpu", compute_type="int8", local_files_only=True)
-        parts, _ = _LOADED[folder].transcribe(numpy.asarray(samples, dtype=numpy.float32) / 32768, language=code, without_timestamps=True, condition_on_previous_text=False)
+        parts, _ = _LOADED[folder].transcribe(numpy.asarray(samples, dtype=numpy.float32) / 32768, language=code, without_timestamps=True, condition_on_previous_text=False,
+                                               no_speech_threshold=None)       # silence is decided before (core/rian_speech.py louder), and a longer word list upsets this guess
         text = " ".join(" ".join(p.text for p in parts).split())
     except (OSError, RuntimeError, ValueError):
         return {"ok": False, "why": "machine"}
