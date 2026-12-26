@@ -26,7 +26,7 @@ def screens():
 # Staff PINs of a shared till: never an eye (the owner's lock), so their boxes stay plain password boxes.
 STAFF_PIN_BOXES = {"mgrPin", "byPin", "newPin"}
 # Dots that hide nothing a person can show here: a masked phone number, a text cleaned of private things.
-ONLY_MASKED = {"ts/src/agentlive.ts", "ts/src/wronglive.ts"}
+ONLY_MASKED = {"ts/src/agentlive.ts", "ts/src/wronglive.ts", "ts/src/ownhelp.ts"}   # what they hide is never shown again
 PRIVATE = r"(?:the |my |your )?(?:password|PIN|code|hand-over code|card details|key|secret|balance|amounts?|money)"
 
 
@@ -52,7 +52,7 @@ class Rule(unittest.TestCase):
             for k in keys:
                 for m in re.finditer(rf'"{k}"', src):
                     near = src[max(0, m.start() - 420):m.start()]
-                    if "words: {" not in near and "show_details" != k and rel != "ts/src/marketcare.ts":
+                    if "words: {" not in near and "show_details" != k and rel not in ("ts/src/marketcare.ts", "ts/src/rianownview.ts"):     # there the button makes a new one-time code
                         bad.append((rel, k))
             for m in re.finditer(r'<button[^`]{0,400}?(?:fd_eye_show|fd_eye_hide|wy_pw_show|wy_pw_hide)', src):
                 bad.append((rel, m.group(0)[:80]))

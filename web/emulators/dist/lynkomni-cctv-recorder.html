@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rGp94aU06iiFaZ4VkhVJ+X56mFp1U/Q16+DcZwOTd+8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4oyis52HV7rdc5+gXykl6sesRNLw/BNQUedFMJjPunk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Recorder on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV recorder that stands on the site and writes the video of its cameras, with or without internet: sign in with your own PIN, see what is recorded now, the power and the disk, add a camera and see at once how many days then fit, stop or start a camera, see the spare recorder take over, and set how many days video is kept.">
@@ -508,6 +508,40 @@ html { font-size: 100%; }
 .mo-secondary { border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); }
 .lo-letter { padding: 6px 10px 2px; font-weight: 700; font-size: 0.8em; color: var(--brand-ink); list-style: none; }
 @media (prefers-reduced-motion: reduce) { .mo-found { transition: none; } }
+
+/* EYE (owner 2026-12-25): the one eye inside a field, at its end. The box draws the border, so the text never runs under the eye;
+   every measure is logical, so in right-to-left languages the eye is at the left by itself. */
+.lo-eyebox { position: relative; display: flex; align-items: center; min-inline-size: 0; inline-size: 100%; }
+.lo-eyebox > input:is(input, #lo-eye-strong) { flex: 1 1 auto; min-inline-size: 0; inline-size: 100%; min-block-size: 48px; padding-inline-end: 54px; }
+.lo-eyebox > input::-ms-reveal, .lo-eyebox > input::-ms-clear { display: none; }   /* the browser's own eye is off: never two */
+.lo-eyebox > button.lo-eye:is(.lo-eye, #lo-eye-strong) { flex: none; display: grid; place-items: center; inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); box-shadow: none; cursor: pointer; }
+.lo-eyebox > input + button.lo-eye:is(.lo-eye, #lo-eye-strong) { position: absolute; inset-block: 0; margin-block: auto; inset-inline-end: 1px; }
+/* Never a square or any other background behind the eye, before, during or after a press, in the light and the dark theme (owner,
+   25 December 2026): a phone keeps a hover colour after a tap. Only the keyboard's focus ring shows, for people who use keys. */
+button.lo-eye:is(.lo-eye, #lo-eye-strong), button.lo-eye:is(.lo-eye, #lo-eye-strong):is(:hover, :active, :focus, .on, [aria-pressed="true"]) { background: transparent; border-color: transparent; box-shadow: none; filter: none; transform: none; -webkit-tap-highlight-color: transparent; }
+button.lo-eye:is(.lo-eye, #lo-eye-strong):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+button.lo-eye:disabled { opacity: .5; cursor: not-allowed; }
+button.lo-eye:not(.lo-eyebox > *):is(.lo-eye, #lo-eye-strong) { flex: none; display: inline-grid; place-items: center; inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); box-shadow: none; }
+.lo-eyeval { display: inline-flex; inline-size: auto; max-inline-size: 100%; gap: 4px; }
+.lo-eyeval > output { min-inline-size: 0; overflow-wrap: anywhere; font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+.lo-eyemoney { display: flex; justify-content: space-between; }
+.lo-caps { display: block; margin-block-start: 6px; color: var(--status-warning-text); font-weight: 600; }
+.lo-caps[hidden] { display: none; }
+.lo-eye-pic { inline-size: 26px; block-size: 26px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; overflow: visible; pointer-events: none; }
+.lo-eye-pic .ey-low { stroke: var(--brand-ink); }
+.lo-eye-pic .ey-pup { fill: currentColor; stroke: none; transition: transform .2s; }
+.lo-eye-pic .ey-dot { fill: var(--brand-ink); stroke: none; opacity: 0; transition: opacity .12s; }
+.lo-eye-pic .ey-cut { opacity: 0; }
+.lo-eye-pic .ey-bar { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .2s ease-out, opacity .01s .2s; }
+.lo-eye.on .ey-open { opacity: 0; }
+.lo-eye.on .ey-cut { opacity: 1; }
+.lo-eye.on .ey-bar { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .2s ease-out, opacity .01s; }
+.lo-eye.on .ey-dot { opacity: 1; transition-delay: .16s; }
+.lo-eye.look .ey-pup { transform: translateX(-2px); }   /* it glances at the text while someone types */
+[dir="rtl"] .lo-eye.look .ey-pup { transform: translateX(2px); }
+.lo-eyeword { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.lo-eyeword .ey-low { stroke: currentColor; }   /* on a filled button every line takes the button's own text colour */
+@media (prefers-reduced-motion: reduce) { .lo-eye-pic * { transition: none !important; } .lo-eye.look .ey-pup { transform: none; } }
 
 /* The device's own on-screen keyboard inside a touch-screen emulator (ts/src/keyboard.ts, owner 2026-11-27). It covers the bottom of
    the device screen like a real one, takes the theme's colours, and the screen scrolls so the field being typed in stays above it. */
@@ -1581,7 +1615,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .tscreen .card { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .tscreen .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .tscreen .row:last-child { border-block-end: 0; }
 .tscreen .row > div { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; flex: 1 1 180px; }
-.tscreen .field { display: grid; gap: 4px; } .tscreen .field span { font-weight: 600; font-size: 14px; }
+.tscreen .field { display: grid; gap: 4px; } .tscreen .field > span, .tscreen .field > label { font-weight: 600; font-size: 14px; }
 .tscreen .field input { min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; }
 .tscreen .field textarea { min-block-size: 120px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; resize: vertical; inline-size: 100%; box-sizing: border-box; }
 .tscreen .tag { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-primary); background: var(--bg-base); align-self: flex-start; }
@@ -3304,6 +3338,175 @@ function soundChoiceHtml(h, t, icon, lang = "en") {
     <ul class="sy-list">${rows}</ul>${game}
     ${h.may ? `<div class="sy-row"><button type="button" class="sy-btn" data-act="sy:out:">${E("sy_take_out")}</button><label class="sy-btn sy-file">${icon("ui-plus")}<span>${E("sy_take_in")}</span><input type="file" accept="application/json,.json" data-sy="move"></label></div>` : ""}${h.moved ? noticeHtml(t, h.moved === "in" ? { level: "success", text: t("sy_take_done") } : { level: "error", text: t("sy_take_bad"), how: t("sy_take_in") }) : ""}<p class="sy-note">${E("sy_browser")}</p></section>`;
 }
+
+// ---- ts/src/eye.js
+
+const eyEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const EYE_HIDES_AFTER_S = 30;
+const EYE_DOTS = "••••••";
+const EYE_KEY = "lynk.eye"; // the amounts a person hid on this device (their names only, never an amount)
+const EYE_DRAWING = {
+    open: ["M1.8 11.6C4.3 7.2 7.9 4.9 12 4.9C16.1 4.9 19.7 7.2 22.2 11.6", "M20.3 15.2C18 17.8 15.2 19.1 12 19.1C8.8 19.1 6 17.8 3.7 15.2"],
+    cut: ["M1.8 11.6C2.36 10.61 2.98 9.73 3.65 8.95M10.34 5.03C10.88 4.94 11.44 4.9 12 4.9C16.1 4.9 19.7 7.2 22.2 11.6", "M13.67 18.98C13.13 19.06 12.57 19.1 12 19.1C8.8 19.1 6 17.8 3.7 15.2"],
+    bar: ["M12 12L4.2 4.2", "M12 12L19.6 19.6"],
+};
+const eyeSvg = () => `<svg class="lo-eye-pic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ey-open"><path d="${EYE_DRAWING.open[0]}"/><path class="ey-low" d="${EYE_DRAWING.open[1]}"/></g><g class="ey-cut"><path d="${EYE_DRAWING.cut[0]}"/><path class="ey-low" d="${EYE_DRAWING.cut[1]}"/></g><circle class="ey-pup" cx="12" cy="12" r="3.1"/><path class="ey-bar" pathLength="1" d="${EYE_DRAWING.bar[0]}"/><path class="ey-bar" pathLength="1" d="${EYE_DRAWING.bar[1]}"/><circle class="ey-dot" cx="20" cy="20" r="2.1"/></svg>`;
+const eyeWords = (t, name) => ({ show: `${t("fd_eye_show")}: ${name}`, hide: `${t("fd_eye_hide")}: ${name}` });
+const eyOn = new Set();
+const eyTimer = new Map();
+const eyValue = new Map();
+let eyCaps = false;
+const eyHidden = () => { try {
+    const v = JSON.parse(keptValue(EYE_KEY) ?? "[]");
+    return new Set(Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
+}
+catch {
+    return new Set();
+} };
+const eyeIsOn = (id) => eyOn.has(id);
+function eyeOpen(id) { eyOn.add(id); eyWait(id); }
+const eyButton = (id, kind, on, w, extra = "") => `<button type="button" class="lo-eye${on ? " on" : ""}" data-eye="${eyEsc(id)}" data-eye-kind="${kind}" data-show="${eyEsc(w.show)}" data-hide="${eyEsc(w.hide)}" aria-label="${eyEsc(on ? w.hide : w.show)}" title="${eyEsc(on ? w.hide : w.show)}" aria-pressed="${on}"${extra}>${eyeSvg()}</button>`;
+function eyeFieldHtml(t, o) {
+    const on = eyOn.has(o.id);
+    return `<span class="lo-eyebox"><input${o.cls ? ` class="${o.cls}"` : ""} id="${eyEsc(o.id)}" type="${on ? "text" : "password"}" data-sensitive autocapitalize="off" spellcheck="false" ${o.attrs}>${eyButton(o.id, "field", on, o.words)}</span>`
+        + `<span class="lo-caps" data-caps-for="${eyEsc(o.id)}" role="status"${eyCaps ? "" : " hidden"}>${eyEsc(t("fd_eye_caps"))}</span>`;
+}
+function eyeValueHtml(o) {
+    const on = o.act ? !!o.on : eyOn.has(o.id), dots = o.dots ?? EYE_DOTS;
+    if (!o.act)
+        eyValue.set(o.id, o.value);
+    return `<span class="lo-eyebox lo-eyeval"><output data-eye-of="${eyEsc(o.id)}" data-dots="${eyEsc(dots)}"${o.ltr === false ? ' dir="auto"' : ' dir="ltr"'} data-names="off">${eyEsc(on ? o.value : dots)}</output>${eyButton(o.id, o.act ? "host" : "value", on, o.words, `${o.act ? ` data-act="${eyEsc(o.act)}"` : ""}${o.off ? ` disabled data-why="${eyEsc(o.off)}"` : ""}`)}</span>`;
+}
+const eyeOnlyHtml = (o) => eyButton(o.id, "host", o.on, o.words, ` data-act="${eyEsc(o.act)}"${o.expands ? ` aria-expanded="${o.on}"` : ""}${o.off ? ` disabled data-why="${eyEsc(o.off)}"` : ""}`);
+function eyeMoneyHtml(t, o) {
+    const on = !eyHidden().has(o.id);
+    eyValue.set(`money:${o.id}`, o.value);
+    return `<span class="lo-eyebox lo-eyeval lo-eyemoney"><output data-eye-of="money:${eyEsc(o.id)}" data-dots="${EYE_DOTS}" dir="auto">${eyEsc(on ? o.value : EYE_DOTS)}</output>${eyButton(`money:${o.id}`, "money", on, eyeWords(t, o.name))}</span>`;
+}
+const eyeWordHtml = (cls, act, label) => `<button type="button" class="${cls} lo-eyeword" data-act="${eyEsc(act)}">${eyeSvg()}<span>${eyEsc(label)}</span></button>`;
+function eyWait(id) {
+    if (typeof window === "undefined")
+        return;
+    window.clearTimeout(eyTimer.get(id));
+    eyTimer.set(id, window.setTimeout(() => eyHide(id), EYE_HIDES_AFTER_S * 1000));
+}
+function eySet(b, on) {
+    const id = b.dataset["eye"] ?? "", kind = b.dataset["eyeKind"], say = (on ? b.dataset["hide"] : b.dataset["show"]) ?? "";
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", say);
+    b.title = say;
+    const box = b.closest(".lo-eyebox");
+    if (kind === "field") {
+        const f = box?.querySelector("input");
+        if (!f)
+            return;
+        const had = document.activeElement === f, a = f.selectionStart, z = f.selectionEnd;
+        f.type = on ? "text" : "password";
+        const keep = () => { try {
+            f.setSelectionRange(a, z);
+        }
+        catch { /* this kind of box keeps no caret */ } };
+        if (had) {
+            keep();
+            requestAnimationFrame(() => { if (document.activeElement === f && f.selectionStart === 0 && f.selectionEnd === 0)
+                keep(); });
+        }
+    }
+    else {
+        const out = box?.querySelector("output");
+        if (out)
+            out.textContent = on ? eyValue.get(id) ?? "" : out.dataset["dots"] ?? EYE_DOTS;
+    }
+    if (kind === "money") {
+        const h = eyHidden();
+        if (on)
+            h.delete(id.slice(6));
+        else
+            h.add(id.slice(6));
+        keepValue(EYE_KEY, h.size ? JSON.stringify([...h].sort()) : null);
+        return;
+    }
+    if (on) {
+        eyOn.add(id);
+        eyWait(id);
+    }
+    else {
+        eyOn.delete(id);
+        window.clearTimeout(eyTimer.get(id));
+        eyTimer.delete(id);
+    }
+}
+const eyAll = (id) => [...document.querySelectorAll(".lo-eye[data-eye]")].filter((b) => b.dataset["eye"] === id);
+function eyHide(id) {
+    eyOn.delete(id);
+    window.clearTimeout(eyTimer.get(id));
+    eyTimer.delete(id);
+    for (const b of eyAll(id))
+        if (b.classList.contains("on")) {
+            if (b.dataset["eyeKind"] === "host")
+                b.click();
+            else
+                eySet(b, false);
+        }
+}
+function eyeHideAll(typedOnly = false) {
+    for (const id of new Set([...eyOn, ...eyTimer.keys()])) {
+        if (typedOnly && !eyAll(id).some((b) => b.dataset["eyeKind"] === "field"))
+            continue;
+        eyHide(id);
+    }
+}
+function wireEyes() {
+    document.addEventListener("click", (e) => {
+        const n = e.target, b = n.closest?.(".lo-eye[data-eye]");
+        if (!b) {
+            if (n.closest?.("button,[role=button],a[href]") && !n.closest(".lkb"))
+                eyeHideAll(true);
+            return;
+        } // Continue, Next, Save: what was typed is dots again (the device's own keyboard excepted)
+        if (b.disabled)
+            return;
+        const id = b.dataset["eye"] ?? "", on = !b.classList.contains("on");
+        if (b.dataset["eyeKind"] === "host") {
+            if (on)
+                eyWait(id);
+            else {
+                window.clearTimeout(eyTimer.get(id));
+                eyTimer.delete(id);
+            }
+            return;
+        } // the page draws it
+        e.preventDefault();
+        eySet(b, on);
+    }, true);
+    for (const k of ["pointerdown", "mousedown"])
+        document.addEventListener(k, (e) => { if (e.target.closest?.(".lo-eye[data-eye-kind=field]"))
+            e.preventDefault(); }, true);
+    document.addEventListener("input", (e) => {
+        const f = e.target, b = f.closest?.(".lo-eyebox")?.querySelector(".lo-eye");
+        if (!b)
+            return;
+        if (b.classList.contains("on"))
+            eyWait(b.dataset["eye"] ?? ""); // thirty seconds without typing
+        b.classList.add("look");
+        window.setTimeout(() => b.classList.remove("look"), 600);
+    }, true);
+    const caps = (e) => {
+        const on = !!e.getModifierState?.("CapsLock");
+        if (on === eyCaps)
+            return;
+        eyCaps = on;
+        document.querySelectorAll("[data-caps-for]").forEach((p) => { p.hidden = !on; });
+    };
+    document.addEventListener("keydown", caps, true);
+    document.addEventListener("keyup", caps, true);
+    document.addEventListener("visibilitychange", () => { if (document.hidden)
+        eyeHideAll(); });
+    window.addEventListener("pagehide", () => eyeHideAll());
+}
+if (typeof document !== "undefined" && typeof window !== "undefined")
+    wireEyes();
 
 // ---- ts/src/placeholder.js
 
@@ -14235,6 +14438,7 @@ function wireBrowserBar(doc, ways) {
 
 
 
+
 const REC_VIEWS = ["recording", "add", "keeping"], REC_WORD = { recording: "cv_r_now", add: "cv_r_add", keeping: "cv_r_store" };
 const S = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "recording", camera: "", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang);
@@ -14326,7 +14530,7 @@ function linkHtml() {
     const said = LINK.said, bad = said && !said.ok ? CC_WORDS[said.why] : null, off = said?.ok ? Math.round(Math.abs(said.clock_off_s) / 60) : 0;
     return `<section class="card" aria-labelledby="rLink"><h3 id="rLink">${esc(t(LINK.found ? "cv_cameras" : "cv_n_find"))}</h3>${LINK.found && !LINK.found.length ? noticeHtml(t, { level: "error", text: t("cv_n_none"), field: "rLink", how: t("cv_n_none_how") }) : ""}
     ${(LINK.found ?? []).map((c) => `<div class="row"><div><strong><bdi>${esc(c.name)}</bdi></strong><span class="sub"><bdi>${esc(c.hardware)}</bdi></span></div>${LINK.chosen?.id === c.id ? "" : btn(`choose:${c.id}`, "cv_n_go")}</div>`).join("")}
-    ${LINK.chosen && !LINK.ready ? `${bad ? noticeHtml(t, { level: "error", text: t(bad[0]), field: "rPass", how: t(bad[1]) }) : ""}<label class="field" for="rUser"><span>${esc(t("cv_n_user"))}</span><input id="rUser" data-field="user" value="${esc(F.user)}" placeholder="admin" autocomplete="off" autocapitalize="off"></label><label class="field" for="rPass"><span>${esc(t("cv_n_pass"))}</span><input id="rPass" type="password" data-sensitive data-field="secret" value="${esc(F.secret)}" autocomplete="off"></label><div class="acts">${btn("connect", "cv_n_go", true)}</div>` : ""}
+    ${LINK.chosen && !LINK.ready ? `${bad ? noticeHtml(t, { level: "error", text: t(bad[0]), field: "rPass", how: t(bad[1]) }) : ""}<label class="field" for="rUser"><span>${esc(t("cv_n_user"))}</span><input id="rUser" data-field="user" value="${esc(F.user)}" placeholder="admin" autocomplete="off" autocapitalize="off"></label><div class="field"><label for="rPass">${esc(t("cv_n_pass"))}</label>${eyeFieldHtml(t, { id: "rPass", words: eyeWords(t, t("cv_n_pass")), attrs: `data-field="secret" autocomplete="off" value="${esc(F.secret)}"` })}</div><div class="acts">${btn("connect", "cv_n_go", true)}</div>` : ""}
     ${said?.ok ? `${noticeHtml(t, { level: "success", text: t("cv_n_ok", { s: new Intl.NumberFormat(C.locale(), { maximumFractionDigits: 1 }).format(said.first_picture_ms / 1000) }) })}${said.video_only ? `<p>${esc(t("cv_at_only"))}</p>` : `<p class="sub"><bdi>${esc(`${said.maker} ${said.model}`)}</bdi></p>`}${off * 60 >= CCTV_RULES.connect.clock_s ? `<p>${esc(t("cv_n_clock", { n: num(off) }))}</p>` : ""}` : `<div class="acts">${btn("find", "cv_n_find", !LINK.found)}</div>${LINK.chosen || F.waiting ? "" : `${error("rAt")}<label class="field" for="rAt"><span>${esc(t("cv_at_label"))}</span><input id="rAt" data-field="at" value="${esc(F.at)}" placeholder="192.168.1.21" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${F.msg && F.field === "rAt" ? "" : `<p class="sub">${esc(t("cv_at_how"))}</p>`}<div class="acts">${btn("typed", "cv_at_go")}</div>`}`}</section>`;
 }
 const quality = (kbps) => (kbps <= CCTV_RULES.quality.kbps.low ? "cv_q_low" : kbps >= CCTV_RULES.quality.kbps.high ? "cv_q_high" : "cv_q_mid");

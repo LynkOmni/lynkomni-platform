@@ -704,7 +704,7 @@ function drawLog(): void {
 }
 
 /** After a step of the shared selling part: on to the payment when a check is done, and its word on the screen. */
-function settled(): void { if (PART.goesOn()) S.screen = "pay"; const x = PART.said(); if (x) { S.flash = x; window.setTimeout(() => { S.flash = ""; draw(); }, 1600); } if (S.screen === "cart" && !S.cart.lines().length && !PART.view) S.screen = "sell"; draw(); }
+function settled(): void { if (PART.goesOn()) S.screen = "pay"; const x = PART.said(); if (x) { S.flash = x; window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600); } if (S.screen === "cart" && !S.cart.lines().length && !PART.view) S.screen = "sell"; draw(); }
 function act(a: string): void {
   if (DSH.act(a)) return;
   if (a.startsWith("es:")) {  pvView().doAct(a); draw(); return; }
@@ -730,7 +730,7 @@ function act(a: string): void {
       case "lock": PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); return;
       case "gate": if (v === "lock") { emit("DeviceLocked", { device_id: DEVICE, after_s: 0, by_automation: false }, "device"); PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); } return;   // Lock beside the name on Home (owner, 2026-11-25)
       case "cat": S.category = v; draw(); return;
-      case "add": { const p = CATALOG.find((x) => x.id === v); if (p) { S.cart.add(p); if (CART.why) S.flash = PART.refused(); } draw(); if (S.flash) window.setTimeout(() => { S.flash = ""; draw(); }, 1600); return; }
+      case "add": { const p = CATALOG.find((x) => x.id === v); if (p) { S.cart.add(p); if (CART.why) S.flash = PART.refused(); } draw(); if (S.flash) window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
       case "dec": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli - 1000); if (!S.cart.lines().length) S.screen = "sell"; draw(); return; }
       case "go": if (v === "pay" && S.screen !== "pay" && !PART.ready()) { S.screen = "cart"; draw(); return; } PART.view = ""; if (v === "count") S.counted = false; S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; S.input = ""; S.note = ""; draw(); return;

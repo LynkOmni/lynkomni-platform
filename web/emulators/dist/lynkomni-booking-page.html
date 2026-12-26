@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-k6qY1zcf5uFVa7qfMC3FVwITSJSanM+PE4zsYHxUhxo=' 'sha256-N/Ezk4ZIThIURYeiOfYOzqYyjepjUAOBU2fDUYOJPp8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-k6qY1zcf5uFVa7qfMC3FVwITSJSanM+PE4zsYHxUhxo=' 'sha256-G7gY0jbgNgVNMd7lUDKnTLJ1bVB73VURrBwo4hqI6YI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -32260,7 +32260,7 @@ class MixPart extends MpPart {
 
 const mpOpen = (h) => new MoreHub([new ShowPart(h), new OutPart(h), new CarePart(h), new RoomPart(h), new FamilyPart(h), new SellPart(h), ...(h.find ? [new MixPart(h)] : [])], h);
 
-globalThis.__lynkLate = { bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen };
+globalThis.__lynkLate = { bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, cabOpen, mpOpen };
 dispatchEvent(new Event("lynk-late"));
 })();
 };
