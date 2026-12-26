@@ -118,6 +118,9 @@ FOUR = [("Combien de loyer paie Marc de février à juillet ?", [{"name": "Bail"
          + _sums("F4 * F1 * (1 - F3 / 100)", "F4 * (F1 - F3/100)", "(F1 * F4) * (1 - (F3 / 100))", "F4", "F4 * F1 * (1 - F3/100)", "F4 * F1 * (1 - F3/100)", "F4 * F1 * (1 - F3/100)")),
         ("What does the student pay for the copies?", [{"name": "Prices", "text": "The first 50 pages cost 100 RWF each. Every further page costs 60 RWF."}, {"name": "Order", "text": "The student copies 80 pages. A cover costs 500 RWF and he takes one."}], "business_computer", None,
          [_plan("What does the student pay for the copies?", "words"), "I cannot tell.", "{}", _read(("first pages", "50", 1), ("price", "100", 1), ("further price", "60", 1), ("pages", "80", 2), ("cover", "500", 2))] + _sums(*["F1 * F2 + (F4 - F1) * F3 + F5"] * 4)),
+        # four stones for one square metre, divided by both models: the answer does not come back to the text, or a reply cannot be read
+        *[("How many stones are needed?", [{"name": "Path", "text": "The path is 27 square metres. Four stones cover one square metre."}], "business_computer", None,
+           [_plan("How many stones are needed?", "number"), _read(("path", "27", 1))] + _sums(*["up(F1 / 4)"] * 3) + [back]) for back in ('@{"why":"7 stones cover 2 square metres","fits":false}', "@I cannot say.", '@{"fits":true}')],
         # two sums against each other: both models choose the same one; they do not; one writes a third
         *[("How much does Nadia earn?", [{"name": "Contract", "text": "Nadia earns 3,500 RWF an hour. The bus costs her 800 RWF a day."}, {"name": "Week", "text": "She worked 28 hours on 5 days."}], "business_computer", None,
            [_plan("How much does Nadia earn?", "number"), _read(("rate", "3,500", 1), ("bus", "800", 1), ("hours", "28", 2), ("days", "5", 2))]
@@ -131,8 +134,8 @@ def play(j, replies, each=1):
     while (p := R.ask_model(j)) is not None:
         r = left[0] if left else None
         own = isinstance(r, str) and r.startswith("@")
-        if p["kind"] in ("rest", "side_shop") and not own:
-            r = json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else "{}"
+        if p["kind"] in ("rest", "side_shop", "back") and not own:
+            r = json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else '{"fits":true}' if p["kind"] == "back" else "{}"
         elif not left:
             return
         else:

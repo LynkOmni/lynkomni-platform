@@ -70,9 +70,9 @@ def main(port, name, path, only=None, second=None):
         said, bare = [], model
         def model(p):  # the sums and what changes hands, for whoever reads the log
             r = bare(p)
-            if p["kind"] in ("sum", "side", "side_shop", "rest", "choose"):
+            if p["kind"] in ("sum", "side", "side_shop", "rest", "choose", "back"):
                 j = R._json(r)
-                said.append(f"{p['kind']}: " + (str(j.get("sum") or j.get("missing") or r[-120:]) if p["kind"] in ("sum", "rest", "choose") else f"{j.get('gives')} > {j.get('gets')}"))
+                said.append(f"{p['kind']}: " + (str(j.get("sum") or j.get("missing") or r[-120:]) if p["kind"] in ("sum", "rest", "choose") else str(j.get("fits")) + " " + str(j.get("why"))[:200] if p["kind"] == "back" else f"{j.get('gives')} > {j.get('gets')}"))
             return r
         t0 = time.time()
         R.run(job, model)

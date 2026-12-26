@@ -12,7 +12,7 @@ READ = '{"facts":[{"name":"sales","value":"4,850,000","passage":1},{"name":"cost
 
 def again(p):
     """The second look at the numbers a sum leaves out finds nothing new."""
-    return json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else None
+    return json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else '{"fits":true}' if p["kind"] == "back" else None
 
 
 class Rian(unittest.TestCase):
@@ -101,13 +101,20 @@ class Rian(unittest.TestCase):
 
     def test_two_sums_against_each_other_are_settled_only_by_both_models(self):
         from tools import rian_vectors as V
-        yes, differ, third = [V.job(*x) for x in V.FOUR[3:]]
+        yes, differ, third = [V.job(*x) for x in V.FOUR[6:]]
         asked = [s["prompt"] for s in yes["steps"] if s["prompt"]["kind"] == "choose"]
         self.assertEqual([False, True], [p["careful"] for p in asked])                                 # the first model, then the second
         self.assertIn("Only one of them uses: 5 (days); 800 (bus)", asked[0]["user"])
         self.assertTrue("A: F1 * F3\n" in asked[1]["user"] or "A: F1 * F3\n" in asked[0]["user"]); self.assertNotEqual(asked[0]["user"], asked[1]["user"])
         self.assertEqual(("98000", 5), tuple(yes["answer"]["asks"][0][k] for k in ("value", "agreed")))
         for j in (differ, third): self.assertEqual("unsure", j["answer"]["asks"][0]["outcome"])
+
+    def test_an_answer_that_divides_is_put_back_into_the_text(self):
+        from tools import rian_vectors as V
+        got = [V.job(*x) for x in V.FOUR[3:6]]
+        self.assertIn("Someone says the answer is 7.", got[0]["steps"][-1]["prompt"]["user"]); self.assertTrue(got[0]["steps"][-1]["prompt"]["careful"])
+        self.assertEqual(["unsure", "unsure", "answered"], [g["answer"]["asks"][0]["outcome"] for g in got])
+        self.assertFalse(any(s["prompt"]["kind"] == "back" for s in V.job(*V.FOUR[2])["steps"]))        # no division, no extra question
 
     def test_two_agreeing_tries_are_never_enough(self):
         a = self.go([PLAN, READ, "?", '{"sum":"F1 - F2"}', '{"sum":"F1 - F2"}', "?", "?"])["asks"][0]
