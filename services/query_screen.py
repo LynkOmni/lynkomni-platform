@@ -133,7 +133,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "ai": {"assistants": [] if me or not c.asks.source else c.asks.source.assistants(), "accounts": [] if me else c.asks.accounts(owner, t), "result": c.asks.result(owner, site, t)},
         "all": [r for r in see.overview(owner, t) if r["site"] in names], "robots": see.robots(t), "tell": {k: v for k, v in see.tell_state(owner, site).items() if k in ("key", "state")} if not me else {"key": "", "state": ""},
         "server_log": c.logs.result(owner, site, t), "drafted": [{"word": w, "text": x, "out": json.loads(o)} for w, x, o in db.execute("select word, text, out from qy_text where owner=? and site=? order by id desc limit ?", (owner, site, S["drafts"]))],
-        "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "lands": desk.lands(owner, site), "proofs": [] if me else c.proofs(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
+        "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "lands": desk.lands(owner, site), "proofs": [] if me else c.proofs(owner, site), "near": None if me else c.near.report(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
     if me:
         for k in STAFF_ONLY:
             if k in kept: kept[k] = []

@@ -681,6 +681,12 @@
      {
       "at": 1798156800,
       "who": "Ama",
+      "what": "near",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
       "what": "follow",
       "about": "ama-cafe.example"
      },
@@ -1764,6 +1770,7 @@
     ],
     "lands": [],
     "proofs": [],
+    "near": null,
     "harm": null,
     "checked": 0
    }
@@ -3033,6 +3040,7 @@
     ],
     "lands": [],
     "proofs": [],
+    "near": null,
     "harm": null,
     "checked": 0
    }
@@ -3165,6 +3173,7 @@
     "listed": [],
     "lands": [],
     "proofs": [],
+    "near": null,
     "harm": null,
     "checked": 0
    }

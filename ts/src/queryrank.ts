@@ -69,6 +69,12 @@ export function qyBranch(at: { lat_e6: number; lng_e6: number }, points: QyPoint
   o.weak_areas = [...q].filter(([, [n, b]]) => b * 2 > n).sort((a, b) => b[1][1] * a[1][0] - a[1][1] * b[1][0]).map(([k]) => k); return o;
 }
 
+/** The same from a list of places, row by row from the north-west; 0 where the branch is not among the first ones shown. */
+export function qyBranchSpots(spots: readonly number[]): ReturnType<typeof qyBranch> {
+  const side = Math.round(Math.sqrt(QUERY_REG.grid.points)), h = (side - 1) / 2;
+  return qyBranch({ lat_e6: 0, lng_e6: 0 }, spots.map((p, i) => ({ lat_e6: h - Math.floor(i / side), lng_e6: (i % side) - h, position: p || null })));
+}
+
 // ---- what AI assistants answer
 export interface QyAnswer { question: string; assistant: string; time: number; named: boolean; cited: string[]; says: Record<string, string>; paid_by: "customer" }
 /** How often an assistant names you: lowest and highest over the times it was asked, never one figure pretending to be exact. */

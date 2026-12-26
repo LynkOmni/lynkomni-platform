@@ -5,6 +5,7 @@ contract/vectors/query-screen.v1.json, from which ts/test/query_load.test.ts dra
 import json
 import os
 import sys
+import types
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,7 +36,7 @@ def full():
 
     def go(kind, who="Ama", role="owner", now=T, **d):
         n[0] += 1; r = q.keep.apply("m", who, role, "phone", [{"seq": n[0], "at": now, "kind": kind, "data": {"site": S, **d}}], now)[0]; assert r["state"] == "accepted", (kind, r)
-    db.execute("update qy_site set proven=1, google_ref='secret://g' where site=?", (S,)); key = q.switch_on("m", S, "owner", T - 40 * Q.DAY); db.execute("update qy_key set site_key='sampleKey0000001'"); key = "sampleKey0000001"; go("follow", words=["fresh bread", "birthday cake"]); go("fact", name="Price", value="3,500", source=F + "rye"); go("question", question="Who bakes rye bread?", fact="Price"); go("name", name="Ama's Cafe", mine=True)
+    near = [("m", {"place_id": "b1", "kind": "branch", "name": "Station Road Bread", "at": [-1_950_000, 30_060_000], "landmark": ""}), ("n", {"place_id": "b2", "kind": "shop", "name": "City Bread", "at": [-1_941_000, 30_069_000], "landmark": ""})]; q.near.places = types.SimpleNamespace(own=lambda o: [x for k, x in near if k == o], everyone=lambda: near); go("near", word="bread", on=True); db.execute("update qy_site set proven=1, google_ref='secret://g' where site=?", (S,)); key = q.switch_on("m", S, "owner", T - 40 * Q.DAY); db.execute("update qy_key set site_key='sampleKey0000001'"); key = "sampleKey0000001"; go("follow", words=["fresh bread", "birthday cake"]); go("fact", name="Price", value="3,500", source=F + "rye"); go("question", question="Who bakes rye bread?", fact="Price"); go("name", name="Ama's Cafe", mine=True)
     for ago in (45, 30, 3, 1, 0):
         for page, src, first, before, times in (("/", "search", True, None, 6), ("/rye", "website", False, "/", 5), ("/cakes", "social", True, None, 3 if ago > 20 else 1)):
             for _ in range(times): q.count(key, "https://" + S, "Mozilla/5.0", json.dumps({"page": page, "kind_of_source": src, "kind_of_device": "phone", "first": first, **({"before": before} if before else {})}).encode(), T - ago * Q.DAY + 60)
@@ -70,7 +71,7 @@ class Screen(unittest.TestCase):
         with open(OUT, encoding="utf-8") as f: self.assertEqual(json.load(f)["cases"], json.loads(json.dumps(self.c)), "run python3 tests/test_query_screen.py --write")
 
     def test_a_used_business_fills_every_part(self):
-        k, w = self.c["owner"]["kept"], self.c["owner"]["world"]; may_be_empty = {"elsewhere", "lands", "meanings", "proofs", "harm", "said_no", "hand", "rival_words", "history", "links", "rising", "inside", "open", "link_facts", "robots", "band", "server_log", "texts", "checked"}
+        k, w = self.c["owner"]["kept"], self.c["owner"]["world"]; may_be_empty = {"elsewhere", "lands", "meanings", "proofs", "near", "harm", "said_no", "hand", "rival_words", "history", "links", "rising", "inside", "open", "link_facts", "robots", "band", "server_log", "texts", "checked"}
         self.assertEqual([x for x, v in {**k, **w}.items() if v in ([], {}, None, "", 0) and x not in may_be_empty], []); self.assertEqual(next(x for x in w["words"] if x["word"] == "rye bread")["now"], 31)
         self.assertEqual([(d["page"], d["before"]["clicks"], d["after"]["clicks"], d["hidden"]) for d in w["drop"]], [("/cakes", 90, 8, True)]); self.assertIn(F + "gone", w["gone"]); self.assertTrue(w["health"] and w["findings"] and w["report"]["last"])
 

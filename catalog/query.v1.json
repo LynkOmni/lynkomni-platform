@@ -214,7 +214,12 @@
  "grid": {
   "points": 49,
   "good": 3,
-  "weak": 10
+  "weak": 10,
+  "shown": 10,
+  "step_m": 500,
+  "words": 5,
+  "branches": 1000,
+  "rows": 50
  },
  "rivals": {
   "most": 10,
@@ -2692,6 +2697,23 @@
    "implemented_by": "services/query.py rivals_week"
   },
   {
+   "id": "query-branches",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Look again at how high each branch stands in LynkMap's own search, for the words a person chose",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py branches"
+  },
+  {
    "id": "query-popularity",
    "area": "Growth",
    "build_section": "12",
@@ -3040,7 +3062,7 @@
    "id": "query-map",
    "from": "lynkquery",
    "to": "lynkmap",
-   "what": "Each branch's rankings drawn on LynkMap, 49 points around it, with the weak areas named",
+   "what": "How high each branch stands in LynkMap's own search, from 49 spots around it, with the weak sides named; only places their owners chose to show",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
