@@ -504,6 +504,7 @@ DEVICES = {
     "school-family": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "property-home": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "property-homes": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "school-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

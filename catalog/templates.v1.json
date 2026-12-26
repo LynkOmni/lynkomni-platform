@@ -585,7 +585,8 @@
   "booking-page": "page",
   "property-care-phone": "device",
   "property-home": "page",
-  "property-homes": "page"
+  "property-homes": "page",
+  "school-page": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

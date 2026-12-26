@@ -2433,6 +2433,19 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/school",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-school",
+   "description_key": "seo_desc_shop-username-school",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/school"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://status.lynkomni.com/",
    "kind": "site",
    "title_key": "seo_title_status-home",

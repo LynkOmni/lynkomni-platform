@@ -15,6 +15,7 @@ import { SchoolRotaView } from "./schoolrotaview.js";
 import { SLF_PAGES, SchoolLifeView } from "./schoollifeview.js";
 import { SPV_PAGES, SchoolPathsView } from "./schoolpathsview.js";
 import { SBV_PAGES, SchoolBetterView } from "./schoolbetterview.js";
+import { SchoolPublicView } from "./schoolpublicview.js";
 import { SWV_PAGES, SchoolWideView } from "./schoolwideview.js";
 import { SF_PAGES, SchoolFamilyView } from "./schoolfamilyview.js";
 import { noticeHtml } from "./errorbox.js";
@@ -53,9 +54,11 @@ export class SchoolView {
   better: SchoolBetterView;
   /** Shifts, houses, after school, letters and exam lists (ts/src/schoolwideview.ts). */
   wide: SchoolWideView;
+  /** The public page and a group's missing teachers (ts/src/schoolpublicview.ts). */
+  pub: SchoolPublicView;
   /** The supervision rota on the timetable page (ts/src/schoolrotaview.ts). */
   rota: SchoolRotaView;
-  constructor(readonly c: ShCtx) { this.E = this.make(); this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.rota = new SchoolRotaView(this); }
+  constructor(readonly c: ShCtx) { this.E = this.make(); this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.pub = new SchoolPublicView(this); this.rota = new SchoolRotaView(this); }
   private make(): LiveSchool { return new LiveSchool(SH_STAFF, () => this.c.today, () => Math.floor(Date.parse(`${this.c.today}T08:00:00Z`) / 1000) - this.c.offset() + ++this.n, () => { this.told++; }); }
   get S(): LiveSchool { return this.E; }
   reset(): void { this.note = null; this.open = ""; }
@@ -191,7 +194,7 @@ export class SchoolView {
 
   /** A labelled sample: two classes with a register, marks, a proposed mark, a court's limit and cards in every state. */
   sample(): void {
-    this.E = this.make(); this.told = 0; this.sampleOn = true; this.note = null; this.open = ""; this.f = {}; this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.rota = new SchoolRotaView(this); const E = this.E, d = this.c.today, term = E.addTerm("ama", this.t("sch_term_1"), shAdd(d, -60), shAdd(d, 30)).id!, M = this.t("sch_maths"), R = this.t("sch_science");
+    this.E = this.make(); this.told = 0; this.sampleOn = true; this.note = null; this.open = ""; this.f = {}; this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.pub = new SchoolPublicView(this); this.rota = new SchoolRotaView(this); const E = this.E, d = this.c.today, term = E.addTerm("ama", this.t("sch_term_1"), shAdd(d, -60), shAdd(d, 30)).id!, M = this.t("sch_maths"), R = this.t("sch_science");
     const a = E.addClass("omar", "4A", "tia", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!, b = E.addClass("omar", "4B", "ben", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!;
     const kid = (n: string, cls: string, g: string): string => { const l = E.enrol("omar", { name: n, adult: false, cls, since: shAdd(d, -60) }).id!; E.addGuardian("omar", l, g, g, ""); return l; };
     const zoe = kid("Zoe", a, "Nadia"), kai = kid("Kai", a, "Peter"), lea = kid("Lea", a, "Rosa"), max = kid("Max", a, "Ivan"), ida = kid("Ida", b, "Mona"); kid("Tom", b, "Lucy");
@@ -202,13 +205,13 @@ export class SchoolView {
     const q = work(a, M, "tia", this.t("sch_quiz"), 30, 4000), x = work(a, M, "tia", this.t("sch_exam"), 50, 6000), s = work(a, R, "ben", this.t("sch_exam"), 40, 10_000);
     for (const [l, p] of [[zoe, [24, 41, 33]], [kai, [15, 22, 18]], [lea, [27, 46, 37]]] as const) { E.mark("tia", q, l, p[0]); E.mark("tia", x, l, p[1]); E.mark("ben", s, l, p[2]); }
     E.mark("tia", q, max, null, this.t("sch_why_eg")); E.propose("lynkacademy", x, max, 35); E.mark("ben", s, max, 29);
-    E.publish(E.draft("tia", zoe, term, this.t("sch_comment_eg")).id!, "ama"); E.draft("tia", lea, term, this.t("sch_comment_eg")); this.more.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.care.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.bank.sample({ b, ida, term, M }); this.lead.sample({ a, b, zoe, kai, lea, M, R }); this.kin.sample({ a, zoe, kai, lea }); this.rota.sample(); this.life.sample({ zoe, kai, lea }); this.paths.sample({ a, zoe, kai, lea, term, M }); this.better.sample({ zoe, kai }); this.wide.sample({ a, b, zoe, kai, lea }); this.told = 0;
+    E.publish(E.draft("tia", zoe, term, this.t("sch_comment_eg")).id!, "ama"); E.draft("tia", lea, term, this.t("sch_comment_eg")); this.more.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.care.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.bank.sample({ b, ida, term, M }); this.lead.sample({ a, b, zoe, kai, lea, M, R }); this.kin.sample({ a, zoe, kai, lea }); this.rota.sample(); this.life.sample({ zoe, kai, lea }); this.paths.sample({ a, zoe, kai, lea, term, M }); this.better.sample({ zoe, kai }); this.wide.sample({ a, b, zoe, kai, lea }); this.pub.sample(); this.told = 0;
   }
   act(a: string): boolean {
     if (!a.startsWith("of:sch:")) return false;
     const on = this.care.chart.act(a, this.who); if (on) { this.note = on.note; return true; }
     const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), E = this.E, f = this.f, why = f["why"] ?? "";
-    if (this.more.act(rest) || this.care.act(rest) || this.bank.act(rest) || this.lead.act(rest) || this.kin.act(rest) || this.rota.act(rest) || this.life.act(rest) || this.paths.act(rest) || this.better.act(rest) || this.wide.act(rest)) return true;
+    if (this.more.act(rest) || this.care.act(rest) || this.bank.act(rest) || this.lead.act(rest) || this.kin.act(rest) || this.rota.act(rest) || this.life.act(rest) || this.paths.act(rest) || this.better.act(rest) || this.wide.act(rest) || this.pub.act(rest)) return true;
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null;
     if (k === "sample") this.sample();

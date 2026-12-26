@@ -53,7 +53,8 @@
   "school-family": "LynkSchool on a guardian's own phone, in their own account.",
   "booking-page": "LynkBooking, opened by a person on their own phone.",
   "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account.",
-  "property-homes": "The homes a business has to let, opened by anyone on their own phone."
+  "property-homes": "The homes a business has to let, opened by anyone on their own phone.",
+  "school-page": "A school's own public page, opened by anyone on their own phone."
  },
  "no_panel_services": [
   "lynkacc",
