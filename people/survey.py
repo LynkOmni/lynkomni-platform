@@ -471,6 +471,16 @@ class Survey:
             if field == "language" and lang != value: continue
             out.append({"answer_id": aid, "answers": {a["q"]: a for a in json.loads(ans)}, "place": place, "group": grp, "way": way, "at": at})
         return out
+    def month_scores(s, merchant, month, types):
+        """Customers' scores of one month for LynkSurvey's comparison with others (people/benchmarks.py): plain numbers with nobody beside them."""
+        import time as _t
+        out, kinds = [], {}
+        for sid, ver, ans, at in s.db.execute("select a.survey_id, a.version, a.answers, a.at from sv_answers a join sv_surveys v on v.survey_id=a.survey_id where a.merchant=? and a.test=0 and a.result='accepted' and a.deleted=0 and v.kind in ('quick_rating', 'satisfaction', 'recommend')", (merchant,)):
+            if _t.strftime("%Y-%m", _t.gmtime(at)) != month: continue
+            q = kinds.setdefault((sid, ver), {x["id"]: x for x in s.questions(sid, ver)["questions"]})
+            out += [a["number"] for a in json.loads(ans) if type(a.get("number")) is int and a["q"] in q and q[a["q"]]["type"] in types and (q[a["q"]].get("max") or 5 if "score" not in types else 5) == 5]
+        return out
+
     def results(s, merchant, survey, by, places=None, field=None, value=None, version=None):
         rows = s._rows(merchant, survey, by, places, field, value, version)
         if not R.can_show(len(rows)): return {"shown": False, "answers": len(rows) if len(rows) == 0 else None, "min_group": R.MIN_GROUP}

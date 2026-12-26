@@ -243,5 +243,13 @@
   ],
   "rule": "A plan belongs to one unit and focuses on one driver, topic or reason with a target result. Someone who looks after the unit makes it; someone else who may approve and sees the unit approves it, which records the starting result (the baseline_days before). Each action has an owner and a due day; an action past its due day shows as late. A plan is done only when every action is done or dropped with a reason; its result since it started is compared with the starting result, and the change is real only when bigger than its margin.",
   "baseline_days": 90
+ },
+ "benchmarks": {
+  "fields": ["agriculture", "construction", "manufacturing", "nonprofit", "retail", "services"],
+  "businesses_min": 10,
+  "answers_min": 30,
+  "months": 6,
+  "ready_day": 3,
+  "rule": "A business sees how others in its field do only while it shares its own totals, by the owner's own yes, and it can stop at any time: what it gave is deleted at once, and only the comparison already finished for this month stays until the month ends. What is shared is one month's totals of one kind of result (good, bad and all answers), from answers_min answers up: never an answer, a comment, a place, a customer or the business's name. Each business counts once, whatever its size, with its result over the last months. A comparison is worked out once a month, on its third day when the month before is in, and kept, so nobody can find a business by asking before and after it joined or left; it shows the middle and the half of the businesses around it, never the best, the worst or a place in a list, first for the business's own country and else for the whole world, and only from businesses_min other businesses up. The number of businesses is told in tens."
  }
 }

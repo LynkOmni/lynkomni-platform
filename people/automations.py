@@ -119,7 +119,20 @@ def register(flow, platform):
         again = sv.repeat_due(m, now)
         return {"opened_again": len(again), "why": "a repeating survey runs again by itself, as its creator set"} if again else None
 
-    for aid, fn in {"attend-after-shift-question": after_shift_question, "queue-survey-after-done": after_queue_done, "survey-after-pos-sale": after_pos_sale,
+    def benchmark_totals(f, m, p, now):
+        """The month that ended, for a business whose owner said yes: customers' answers only, as totals. Once each; then the month's comparison is worked out."""
+        b, given = platform.benchmarks, 0
+        if m in b.joined:
+            from people.benchmarks import _back, _month
+            month = _back(_month(now), 1)
+            for metric, types, good, bad in (("nps", ("score",), 9, 6), ("csat", ("stars", "rating"), 4, 2)):
+                if (m, month, metric) in b.given: continue
+                nums = sv.month_scores(m, month, types)
+                if b.give(m, month, metric, sum(1 for x in nums if x >= good), sum(1 for x in nums if x <= bad), len(nums)): given += 1
+        b.work_out(now)
+        return {"given": given, "why": "the owner shares each finished month's totals to compare with others in the same field; never an answer or a name"} if given else None
+
+    for aid, fn in {"survey-benchmark-totals": benchmark_totals, "attend-after-shift-question": after_shift_question, "queue-survey-after-done": after_queue_done, "survey-after-pos-sale": after_pos_sale,
                     "survey-after-chat": after_chat, "survey-call-back": call_back, "survey-reminders": reminders, "survey-summary": summary,
                     "survey-write-it-for-me": write_it, "survey-repeat": repeat}.items():
         flow.handle(aid, fn)

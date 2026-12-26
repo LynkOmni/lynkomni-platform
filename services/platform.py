@@ -126,6 +126,8 @@ class Platform(_Base):
         from people.survey import Survey
         from services.people_partners import SandboxSurveyRewards, SandboxSurveyVoice
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)
+        from people.benchmarks import Benchmarks
+        s.benchmarks = Benchmarks(s)                          # LynkSurvey beside others in the same field: totals by the owner's yes, from ten others up
         from services.vehicle_checks import VehicleChecks
         s.vehicle_checks = VehicleChecks(s)                   # LynkCheck's vehicle ownership check for LynkMotion, through a register partner (blueprint 117; section 7B)
         from services.deliverers import Deliverers

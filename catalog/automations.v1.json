@@ -2828,6 +2828,23 @@
    "implemented_by": "people/automations.py on people/survey.py"
   },
   {
+   "id": "survey-benchmark-totals",
+   "area": "Survey",
+   "build_section": 14,
+   "family": "lynksurvey",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Shares the finished month's totals with the comparison the owner joined, and works that comparison out once",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "people/automations.py on people/benchmarks.py"
+  },
+  {
    "id": "survey-after-support-case",
    "area": "Survey",
    "build_section": 6,

@@ -4676,10 +4676,9 @@
     {
      "id": "benchmarks",
      "leader": "Industry benchmarks",
-     "lynkomni": "Not built; waiting for real data from many businesses (groups below 5 hidden)",
-     "built": false,
-     "where": "later, real data",
-     "build_in": "14"
+     "lynkomni": "A business beside others in its field: the middle and the half around it, from ten other businesses up, first in its own country and else worldwide, worked out once a month from totals the owner agreed to share and never naming, ranking or listing anyone; its first real comparison waits until enough businesses share",
+     "built": true,
+     "where": "core/benchmarks.py, people/benchmarks.py, ts/src/feedbench.ts; feedview fb_results; tests/test_benchmarks.py"
     },
     {
      "id": "action_plans",

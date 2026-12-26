@@ -11,6 +11,7 @@ import { FEEDBACK } from "./feedback.generated.js";
 import { LiveFeedback } from "./feedlive.js";
 import type { FbFigure, FbFollow, FbMetric, FbOutcome, FbReason, FbRole, FbSurvey, FbTextKey, FbPlan } from "./feedlive.js";
 import { dayNumber, fromDayNumber } from "./books.js";
+import { fnBeside, type FnRow } from "./feedbench.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -53,11 +54,16 @@ const FB_VISIT: [number, number, number, number, string][] = [
 /** The sample's topics: each lists the sample comments that belong to it as phrases, so they match in every language. */
 const FB_TOPIC_WORDS: [string, string[]][] = [["fb_topic_waiting", ["fb_sc_wait", "fb_sc_slow", "fb_sc_queue_rude", "fb_sc_wait_dear"]], ["fb_topic_staff", ["fb_sc_friendly", "fb_sc_team", "fb_sc_queue_rude"]], ["fb_topic_price", ["fb_sc_price_good", "fb_sc_wait_dear", "fb_sc_price_fair", "fb_sc_dear"]]];
 
+/** The sample's comparison: this business and fourteen others in its field, each with its good, bad and all answers of the last months. */
+const FB_FIELDS: Record<string, string> = { agriculture: "gvp_agriculture", construction: "gvp_construction", manufacturing: "gvp_manufacturing", nonprofit: "gvp_nonprofit", retail: "gvp_retail", services: "gvp_services" };
+const FB_STANDS = { above: "fb_b_above", among: "fb_b_among", below: "fb_b_below" } as const;
+const FB_OTHERS: readonly [number, number, number][] = [[96, 40, 180], [60, 45, 150], [150, 60, 300], [41, 9, 70], [210, 120, 400], [80, 20, 160], [33, 30, 90], [120, 30, 200], [55, 25, 110], [300, 90, 520], [28, 12, 60], [75, 60, 170], [140, 28, 220], [66, 22, 130], [90, 50, 190]];
+
 export class FbView {
   who = "amara"; note: { ok: boolean; text: string } | null = null; sampleOn = false;
   f: Record<string, string> = {};
   day: string;
-  private E: LiveFeedback | null = null;
+  private E: LiveFeedback | null = null; private shares = "";   // the field the owner chose, empty when nothing is shared
   constructor(private c: FbCtx) { this.day = c.today; }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveFeedback {
@@ -182,6 +188,16 @@ export class FbView {
     return `${this.top("fb_surveys")}${rows.length ? this.section("of_page_fb_surveys", this.table(["fb_col_survey", "fb_col_measure", "fb_col_languages", "fb_col_to_write", "of_col_state", "of_col_action"], rows, [3])) : `<div class="of-empty"><p>${fbEsc(this.t("fb_empty"))}</p><p class="note">${fbEsc(this.t("fb_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}
       ${todo.length ? this.section("fb_to_write", this.table(["fb_col_survey", "fb_col_language", "fb_col_question", "fb_col_why"], todo)) : ""}${cur ? this.section("fb_write", write) : ""}${this.section("fb_build", build)}`;
   }
+  /** Beside others in the same field: the cloud works it out once a month (people/benchmarks.py); the sample shows one by the same rule. */
+  private besidePart(metric: FbMetric): string {
+    const B = FDV.benchmarks, own = this.who === "owner"; if (this.scope() !== "g") return "";
+    if (!this.shares) return this.section("fb_b_title", own ? `<div class="acl-form">${this.select("fbField", "field", "fb_b_field", B.fields.map((x) => [x, this.t(FB_FIELDS[x]!)] as [string, string]))}</div><div class="acl-acts">${this.btn("share", "fb_b_join", "primary")}</div>` : `<p class="note">${fbEsc(this.t("fb_b_owner"))}</p>`, "fb_b_rule");
+    const rows: FnRow[] = this.sampleOn && this.shares === "retail" ? FB_OTHERS.map(([good, bad, n], i) => ({ id: i ? `o${i}` : "me", field: "retail", country: "", metric, good, bad, n })) : this.sampleOn ? [{ id: "me", field: this.shares, country: "", metric, good: 96, bad: 40, n: 180 }] : [];
+    const s = fnBeside(rows, "me", metric, this.shares, "");
+    const body = s.state === "waits" ? `<p class="note">${fbEsc(this.t("fb_b_waits", { n: B.answers_min }))}</p>` : s.state === "few" ? `<p class="note">${fbEsc(this.t("fb_b_few", { n: s.needs }))}</p>`
+      : `<p><strong>${fbEsc(this.t(FB_STANDS[s.stands]))}</strong></p><p>${fbEsc(this.t("fb_b_line", { a: this.num(metric, s.mine), b: this.num(metric, s.mid), c: this.num(metric, s.low), d: this.num(metric, s.high) }))}</p><p class="note">${fbEsc(this.t(s.where === "country" ? "fb_b_country" : "fb_b_world", { n: s.businesses }))}</p>`;
+    return this.section("fb_b_title", `<p class="note">${fbEsc(this.t("fb_b_field"))}: ${fbEsc(this.t(FB_FIELDS[this.shares]!))}</p>${body}${own ? `<div class="acl-acts">${this.btn("unshare", "fb_b_leave")}</div>` : ""}`, "fb_b_rule");
+  }
   private resultsPage(): string {
     const X = this.X, units = this.unitOpts();
     if (!units.length) return `${this.top("fb_results")}<p class="note">${fbEsc(this.t("fb_no_part"))}</p>`;
@@ -198,7 +214,7 @@ export class FbView {
     const reasons = r.reasons.map((x) => [fbEsc(this.t(`fb_reason_${x.reason}`)), fbEsc(String(x.n))]);
     return `${this.top("fb_results")}${pick}<section class="of-form"><h2>${fbEsc(this.place(unit))}</h2><p>${this.fig(r.metric, r)}</p>${split}<p class="note">${fbEsc(this.t("fb_change_title"))}: ${fbEsc(change)}</p></section>
       ${parts.length ? this.section("fb_parts", this.table(["fb_col_place", "fb_col_result"], parts)) : ""}${langs.length ? this.section("fb_by_language", this.table(["fb_col_language", "fb_col_result"], langs)) : ""}
-      ${this.section("fb_reasons", reasons.length ? this.table(["fb_col_reason", "fb_col_answers"], reasons, [1]) : this.none())}${this.section("fb_comments", r.comments.length ? `<ul class="rows">${r.comments.map((c) => `<li>${fbEsc(c)}</li>`).join("")}</ul>` : this.none())}`;
+      ${this.section("fb_reasons", reasons.length ? this.table(["fb_col_reason", "fb_col_answers"], reasons, [1]) : this.none())}${this.section("fb_comments", r.comments.length ? `<ul class="rows">${r.comments.map((c) => `<li>${fbEsc(c)}</li>`).join("")}</ul>` : this.none())}${this.besidePart(r.metric)}`;
   }
   private loopPage(page: string): string {
     const X = this.X, list = X.followUpsFor(this.who).filter((f) => page !== "crm_feedback" || f.caseId);
@@ -330,6 +346,7 @@ export class FbView {
   loadSample(): void {
     const X = this.X, d = dayNumber(this.day), day = (n: number): string => fromDayNumber(d - n);
     if (X.surveys.length) { this.sampleOn = true; return; }
+    this.shares = "retail";
     const s = X.build("amara", { name: this.t("fb_sample_survey"), kind: "relationship", metric: "nps", languages: FB_LANGS, anonymous: false, day: day(60) }).id!;
     for (const l of FB_LANGS) for (const k of FDV.survey.keys) X.write("amara", s, l, k as FbTextKey, `${this.t(`fb_key_${k}`)} (${l})`);
     X.submit("amara", s); X.approve("ben", s);
@@ -370,6 +387,8 @@ export class FbView {
     const parts = a.split(":"), k = parts[2] ?? "", v = parts[3] ?? "", X = this.X, f = this.f;
     if (!["grid", "tgrid", "agrid"].includes(k)) this.note = null;
     if (k === "sample") this.loadSample();
+    else if (k === "share") { if (this.who === "owner") this.shares = f["field"] || FDV.benchmarks.fields[0]!; }
+    else if (k === "unshare") { if (this.who === "owner") { this.shares = ""; this.note = { ok: true, text: this.t("fb_b_off") }; } }
     else if (k === "build") {
       const langs = (f["langs"] ?? "").split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
       const r = X.build(this.who, { name: f["name"] ?? "", kind: (f["kind"] || "relationship") as never, metric: (f["metric"] || "nps") as FbMetric, languages: langs, anonymous: f["anon"] === "yes", day: this.day });
