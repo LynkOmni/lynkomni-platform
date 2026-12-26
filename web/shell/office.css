@@ -278,3 +278,4 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .mq-proof { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
 .mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
 .mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
+.vg-bar { display: block; min-inline-size: 72px; block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .vg-bar i { display: block; block-size: 100%; background: var(--brand-primary); }   /* LynkVote: a result beside its number, never the bar alone */

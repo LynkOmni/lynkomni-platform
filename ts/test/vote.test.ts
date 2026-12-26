@@ -17,19 +17,19 @@ const num = (v: any) => ({ ...v, index: Number(v.index) });
 test("the device's own SHA-256 and HMAC agree with Node's", () => {
   for (const s of ["", "abc", "a".repeat(55), "a".repeat(56), "a".repeat(64), "LynkVote · ballot ✓".repeat(9)]) {
     const b = new TextEncoder().encode(s);
-    assert.equal(V.hex(sha256(b)), createHash("sha256").update(s).digest("hex"));
-    assert.equal(V.hex(V.hmacSha256(new TextEncoder().encode("key-" + s), b)), createHmac("sha256", "key-" + s).update(s).digest("hex"));
+    assert.equal(V.vcHex(sha256(b)), createHash("sha256").update(s).digest("hex"));
+    assert.equal(V.vcHex(V.hmacSha256(new TextEncoder().encode("key-" + s), b)), createHmac("sha256", "key-" + s).update(s).digest("hex"));
   }
   assert.equal(V.challenge("key", X.vote_id, 10, 255n).toString(16), X.challenge_example);
 });
 
 test("the group is the published one and the same vote gives the same numbers in both languages (VOTE UPDATE 68.7)", () => {
-  assert.equal(V.modPow(V.G, V.Q, V.P), 1n);
+  assert.equal(V.modPow(V.VC_G, V.VC_Q, V.VC_P), 1n);
   const rng = V.seededRng(X.seed), vid = X.vote_id;
   const parts = [1, 2, 3].map((i) => V.trusteePart(i, X.threshold, rng, vid)), pubs = parts.map((p) => p.public);
   assert.deepEqual(hx(parts.map((p) => ({ index: p.index, coeffs: p.coeffs, public: p.public }))), X.parts);
   assert.ok(pubs.every((p) => V.checkPart(p, vid)));
-  const x: Record<number, bigint> = {}; for (const j of [1, 2, 3]) x[j] = parts.reduce((s, p) => s + V.shareFor(p, j), 0n) % V.Q;
+  const x: Record<number, bigint> = {}; for (const j of [1, 2, 3]) x[j] = parts.reduce((s, p) => s + V.shareFor(p, j), 0n) % V.VC_Q;
   assert.deepEqual(hx(Object.fromEntries(Object.entries(x))), X.shares);
   assert.ok(parts.every((p) => [1, 2, 3].every((j) => V.checkShare(p.public, j, V.shareFor(p, j)))));
   const h = V.jointKey(pubs); assert.equal(h.toString(16), X.joint_key);
@@ -56,7 +56,7 @@ test("ballots, openings and the shuffle made by Python check out here, and tampe
   const totals = X.opens.map((o: any) => {
     const ct = big(o.ct) as V.Ct, parts = o.parts.map((p: any) => num(big(p))) as V.Partial[];
     assert.ok(parts.every((p) => V.checkPartial(pubs, p, ct, o.ctx)));
-    const lied = { ...parts[0]!, d: (parts[0]!.d * V.G) % V.P };
+    const lied = { ...parts[0]!, d: (parts[0]!.d * V.VC_G) % V.VC_P };
     assert.ok(!V.checkPartial(pubs, lied, ct, o.ctx), "a trustee's false opening is caught");
     return V.combine(ct, parts, ballots.length);
   });
@@ -76,7 +76,7 @@ const run = (method: string, args: any[], kw: Record<string, unknown>): unknown 
     case "weighted": return C.weighted(args[0], args[1], args[2] ?? 1, seed);
     case "cumulative": return C.cumulative(args[0], args[1], args[2], args[3] ?? 1, seed);
     case "quadratic": return C.quadratic(args[0], args[1], args[2], seed);
-    case "score": return C.score(args[0], args[1], args[2], args[3] ?? 1, seed);
+    case "score": return C.vcScore(args[0], args[1], args[2], args[3] ?? 1, seed);
     case "star": return C.star(args[0], args[1], args[2], seed);
     case "majority_judgment": return C.majorityJudgment(args[0], args[1], args[2], seed);
     case "budget": return C.budget(args[0], args[1], args[2], seed);

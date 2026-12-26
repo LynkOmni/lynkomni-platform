@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -357,6 +357,7 @@
   "it_time_clock": "Iwashi lomsebenzi",
   "it_timeline": "Umugqa wesikhathi",
   "it_unusual": "Okungajwayelekile",
+  "it_votes": "Ukuvota",
   "it_waiting": "Kulindile",
   "it_waiting_services": "Kuyeza ezweni lakho",
   "it_who_owes_me": "Ubani ongikweletayo",

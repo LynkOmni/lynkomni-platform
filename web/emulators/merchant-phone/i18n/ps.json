@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -357,6 +357,7 @@
   "it_time_clock": "د حاضرۍ ساعت",
   "it_timeline": "مهال‌وېش",
   "it_unusual": "غیر عادي",
+  "it_votes": "رایه ورکونې",
   "it_waiting": "په تمه",
   "it_waiting_services": "ژر به ستاسو هېواد ته راشي",
   "it_who_owes_me": "څوک مې پوروړی دی",

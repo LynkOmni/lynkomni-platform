@@ -499,6 +499,9 @@
   "betting": {
    "template": "list"
   },
+  "votes": {
+   "template": "list"
+  },
   "work_apps": {
    "template": "settings"
   },

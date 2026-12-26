@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -357,6 +357,7 @@
   "it_time_clock": "勤怠",
   "it_timeline": "タイムライン",
   "it_unusual": "いつもと違う",
+  "it_votes": "投票",
   "it_waiting": "保留中",
   "it_waiting_services": "まもなくお住まいの国で",
   "it_who_owes_me": "未払いのお客さま",

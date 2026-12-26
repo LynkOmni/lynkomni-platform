@@ -3,7 +3,7 @@
  *  catalog/vote.v1.json (votedesk.ts, votecrypto.ts, votecount.ts); services/vote_desk.py and services/vote.py are the cloud's side.
  *  Nobody here sees a choice: ballots arrive locked, only their sum is opened, and only by a threshold of trustees. */
 import { countOpened } from "./votecheck.js";
-import { P, Q, checkBallot, checkPart, checkPartial, combine, encrypt, hex, jointKey, lockBallot, multiply, partialOpen, publicBallot, realRng, shareFor, trusteePart } from "./votecrypto.js";
+import { VC_P, VC_Q, checkBallot, checkPart, checkPartial, combine, encrypt, vcHex, jointKey, lockBallot, multiply, partialOpen, publicBallot, realRng, shareFor, trusteePart } from "./votecrypto.js";
 import type { Contest, Ct, LockedContest, Part, Partial, Rng } from "./votecrypto.js";
 import { DESK, vgKey, vgLater, vgLook, vgStops, vgTestChoices, vgTestRight } from "./votedesk.js";
 import type { VgFound, VgLaw } from "./votedesk.js";
@@ -37,7 +37,7 @@ export function voScrypt(secret: string, salt: Uint8Array, hmac: (k: Uint8Array,
   };
   for (let i = 0; i < N; i++) { V.set(X, i * n); mix(); }
   for (let i = 0; i < N; i++) { const j = (X[n - 16]! & (N - 1)) * n; for (let k = 0; k < n; k++) X[k]! ^= V[j + k]!; mix(); }
-  for (let i = 0; i < n; i++) dv.setUint32(i * 4, X[i]!, true); return hex(pbkdf(B, 64));
+  for (let i = 0; i < n; i++) dv.setUint32(i * 4, X[i]!, true); return vcHex(pbkdf(B, 64));
 }
 const VO_QR = [[0, 4, 8, 12], [5, 9, 13, 1], [10, 14, 2, 6], [15, 3, 7, 11], [0, 1, 2, 3], [5, 6, 7, 4], [10, 11, 8, 9], [15, 12, 13, 14]] as const;
 
@@ -73,7 +73,7 @@ export class LiveElections {
     const v = this.votes.get(id)!, n = v.choices.length, tid = `test-${id}`, k = Math.max(v.threshold, 2), of = Math.max(v.trustees.length, VOTE.trustees.min); if (!LiveElections.lead(role)) return { why: "role" }; if (n < 2) return { why: "few_choices" }; if (v.state !== "set_up" && v.state !== "ready") return { why: "locked" };
     const parts = Array.from({ length: of }, (_, i) => trusteePart(i + 1, k, this.rng, tid)), pubs = parts.map((p) => p.public), h = jointKey(pubs), con: Contest = { id: "main", options: n, values: [0, 1], totals: [1] }, js = Array.from({ length: k }, (_, i) => i + 1);
     const made = vgTestChoices(n).map((i) => publicBallot(lockBallot(h, tid, [con], [Array.from({ length: n }, (_, c) => (c === i ? 1 : 0))], this.rng))), fit = checkBallot(h, tid, [con], made[made.length - 1]!) && !checkBallot(h, `${tid}-other`, [con], made[0]!);
-    const totals = Array.from({ length: n }, (_, i) => { const ct = multiply(made.map((b) => b[0]!.cts[i]!)); return combine(ct, js.map((j) => partialOpen(j, parts.reduce((a, p) => (a + shareFor(p, j)) % Q, 0n), ct, this.rng, `${tid}:${i}`)), made.length); }), right = fit && vgTestRight(totals); v.tested = right ? this.what(v) : null; return { right, totals };
+    const totals = Array.from({ length: n }, (_, i) => { const ct = multiply(made.map((b) => b[0]!.cts[i]!)); return combine(ct, js.map((j) => partialOpen(j, parts.reduce((a, p) => (a + shareFor(p, j)) % VC_Q, 0n), ct, this.rng, `${tid}:${i}`)), made.length); }), right = fit && vgTestRight(totals); v.tested = right ? this.what(v) : null; return { right, totals };
   }
 
   // ---- the voters
@@ -113,7 +113,7 @@ export class LiveElections {
   arrive(id: string, ref: string, ballot: readonly LockedContest[]): No { const v = this.votes.get(id)!; if (v.state !== "open") return "locked"; if (!v.roll.some((x) => x.ref === ref) || v.voted.has(ref)) return "not_on_roll"; if (!checkBallot(this.key(v), id, [this.contest(v)], ballot)) return "part_wrong"; this.take(v, ref, ballot[0]!.cts); return null; }
   /** SANDBOX: a sample voter's vote, locked here so the emulator has something to count; a real one comes only through arrive. */
   sampleVote(id: string, ref: string, values: readonly number[]): void { const v = this.votes.get(id)!, h = this.key(v); if (v.voted.has(ref)) return; if (v.rows) { v.rows.push([...values]); v.voted.add(ref); } else this.take(v, ref, values.map((n) => encrypt(h, n, this.rng()))); }
-  private take(v: VgElection, ref: string, cts: readonly Ct[]): void { v.sum = v.sum.map((s, i) => [(s[0] * cts[i]![0]) % P, (s[1] * cts[i]![1]) % P] as Ct); v.voted.add(ref); }
+  private take(v: VgElection, ref: string, cts: readonly Ct[]): void { v.sum = v.sum.map((s, i) => [(s[0] * cts[i]![0]) % VC_P, (s[1] * cts[i]![1]) % VC_P] as Ct); v.voted.add(ref); }
   turnout(id: string): { voters: number; voted: number; bp: number; groups: [string, number, number][]; hidden: number } {
     const v = this.votes.get(id)!, all: Record<string, number> = {}, got: Record<string, number> = {}; for (const x of v.roll) { all[x.group] = (all[x.group] ?? 0) + 1; if (v.voted.has(x.ref)) got[x.group] = (got[x.group] ?? 0) + 1; }
     const g = vvGroups(all); return { voters: v.roll.length, voted: v.voted.size, bp: vvShareBp(v.voted.size, v.roll.length), groups: Object.entries(g.shown).map(([k, n]): [string, number, number] => [k, got[k] ?? 0, n]).sort((a, b) => a[0].localeCompare(b[0])), hidden: g.hidden };
@@ -125,13 +125,13 @@ export class LiveElections {
 
   // ---- the count: a threshold of trustees opens the sum, each part with its proof
   openPart(id: string, index: number): No {
-    const v = this.votes.get(id)!, t = v.trustees.find((x) => x.index === index); if (v.state !== "closed" || !t) return "locked"; if (t.opened) return "parts_made"; const cts = v.rows ? [] : v.sum, mine = v.trustees.reduce((a, p) => (a + shareFor(p.part!, index)) % Q, 0n), pubs = v.trustees.map((x) => x.part!.public);
+    const v = this.votes.get(id)!, t = v.trustees.find((x) => x.index === index); if (v.state !== "closed" || !t) return "locked"; if (t.opened) return "parts_made"; const cts = v.rows ? [] : v.sum, mine = v.trustees.reduce((a, p) => (a + shareFor(p.part!, index)) % VC_Q, 0n), pubs = v.trustees.map((x) => x.part!.public);
     const parts = cts.map((ct, i) => partialOpen(index, mine, ct, this.rng, `${id}:${i}`)); if (!parts.every((p, i) => checkPartial(pubs, p, cts[i]!, `${id}:${i}`))) return "part_wrong"; t.opened = parts; return null;
   }
   opened(v: VgElection): number { return v.trustees.filter((t) => t.opened).length; }
   count(id: string): No {
     const v = this.votes.get(id)!, by = v.trustees.filter((t) => t.opened).slice(0, v.threshold); if (v.state !== "closed") return "locked"; if (by.length < v.threshold) return "more_trustees"; const most = Math.max(1, v.voted.size);
-    const values = v.rows ? v.rows.flat() : v.sum.map((ct, i) => combine(ct, by.map((t) => t.opened![i]!), most)), rules = { candidates: v.choices, method: v.method, seats: v.seats, seed: hex(sha256(voUtf(`${id}|${v.title}`))), majority: v.majority, members: v.roll.length, quorum: v.quorum_bp === null ? null : Math.ceil((v.quorum_bp * v.roll.length) / 10000) };
+    const values = v.rows ? v.rows.flat() : v.sum.map((ct, i) => combine(ct, by.map((t) => t.opened![i]!), most)), rules = { candidates: v.choices, method: v.method, seats: v.seats, seed: vcHex(sha256(voUtf(`${id}|${v.title}`))), majority: v.majority, members: v.roll.length, quorum: v.quorum_bp === null ? null : Math.ceil((v.quorum_bp * v.roll.length) / 10000) };
     const r = countOpened(rules as Parameters<typeof countOpened>[0], v.rows ? "rows" : "totals", values) as VgResult; if (v.blank && !v.rows) r.blank = v.voted.size - values.reduce((a, b) => a + b, 0); v.result = r; v.state = "counted"; return null;
   }
   certify(id: string, role: string, by: string): No { const v = this.votes.get(id)!; if (!(DESK.roles.certify as readonly string[]).includes(role)) return "role"; if (v.state !== "counted") return "locked"; if (vgKey(by) === vgKey(v.by)) return "two_people"; v.state = "certified"; v.certifiedBy = by; return null; }

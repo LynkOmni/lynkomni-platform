@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -357,6 +357,7 @@
   "it_time_clock": "حاضري گھڙي",
   "it_timeline": "ٽائيم لائين",
   "it_unusual": "غير معمولي",
+  "it_votes": "ووٽنگ",
   "it_waiting": "انتظار ۾",
   "it_waiting_services": "جلد توهان جي ملڪ ۾",
   "it_who_owes_me": "ڪير منهنجو قرضدار آهي",

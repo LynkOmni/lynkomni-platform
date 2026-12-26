@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -357,6 +357,7 @@
   "it_time_clock": "হাজিরা ঘড়ি",
   "it_timeline": "সময়রেখা",
   "it_unusual": "অস্বাভাবিক",
+  "it_votes": "ভোট",
   "it_waiting": "অপেক্ষমাণ",
   "it_waiting_services": "আপনার দেশে আসছে",
   "it_who_owes_me": "কার কাছে আমার পাওনা",

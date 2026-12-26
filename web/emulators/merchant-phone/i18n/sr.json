@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -357,6 +357,7 @@
   "it_time_clock": "Евиденција радног времена",
   "it_timeline": "Временска линија",
   "it_unusual": "Необично",
+  "it_votes": "Гласања",
   "it_waiting": "Чека",
   "it_waiting_services": "Ускоро у вашој земљи",
   "it_who_owes_me": "Ко ми дугује",

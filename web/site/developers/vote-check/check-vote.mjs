@@ -87,12 +87,12 @@ PART["votecrypto.js"] = (() => {
  *  RFC 7919 group ffdhe2048; trustees' key parts with commitments and proofs; every locked choice proved allowed; totals opened
  *  by a threshold of trustees with proofs; a shuffle with a cut-and-choose proof; tracking codes that chain the public list. */
 const { VOTE } = PART["vote.generated.js"];
-const P = BigInt("0x" + VOTE.group.p_hex);
-const Q = (P - 1n) / 2n;
-const G = BigInt(VOTE.group.g);
+const VC_P = BigInt("0x" + VOTE.group.p_hex);
+const VC_Q = (VC_P - 1n) / 2n;
+const VC_G = BigInt(VOTE.group.g);
 // ---- SHA-256 and HMAC (FIPS 180-4, RFC 2104) -------------------------------------------------------------------------------------
 const { sha256, shaHex, shaUtf8 } = PART["sha256.js"];
-const hex = shaHex;
+const vcHex = shaHex;
 const utf8 = shaUtf8;
 function hmacSha256(key, msg) {
     let k = key.length > 64 ? sha256(key) : key;
@@ -108,7 +108,7 @@ function hmacSha256(key, msg) {
     op.set(sha256(ip), 64);
     return sha256(op);
 }
-const big = (b) => (b.length ? BigInt("0x" + hex(b)) : 0n);
+const vcBig = (b) => (b.length ? BigInt("0x" + vcHex(b)) : 0n);
 // ---- numbers ---------------------------------------------------------------------------------------------------------------
 function modPow(b, e, m) {
     let r = 1n;
@@ -124,66 +124,66 @@ function modPow(b, e, m) {
     }
     return r;
 }
-function inv(x) {
-    let [a, b, x0, x1] = [((x % P) + P) % P, P, 1n, 0n];
+function vcInv(x) {
+    let [a, b, x0, x1] = [((x % VC_P) + VC_P) % VC_P, VC_P, 1n, 0n];
     while (b) {
         const q = a / b;
         [a, b] = [b, a - q * b];
         [x0, x1] = [x1, x0 - q * x1];
     }
-    return ((x0 % P) + P) % P;
+    return ((x0 % VC_P) + VC_P) % VC_P;
 }
-const md = (x, m) => ((x % m) + m) % m;
+const vcMd = (x, m) => ((x % m) + m) % m;
 function seededRng(seed) {
     let n = 0;
-    return () => { n++; const d = new Uint8Array(64); d.set(hmacSha256(utf8(seed), utf8(`${n}:a`))); d.set(hmacSha256(utf8(seed), utf8(`${n}:b`)), 32); return big(d) % (Q - 1n) + 1n; };
+    return () => { n++; const d = new Uint8Array(64); d.set(hmacSha256(utf8(seed), utf8(`${n}:a`))); d.set(hmacSha256(utf8(seed), utf8(`${n}:b`)), 32); return vcBig(d) % (VC_Q - 1n) + 1n; };
 }
 function realRng() {
-    return () => { const d = new Uint8Array(64); globalThis.crypto.getRandomValues(d); return big(d) % (Q - 1n) + 1n; };
+    return () => { const d = new Uint8Array(64); globalThis.crypto.getRandomValues(d); return vcBig(d) % (VC_Q - 1n) + 1n; };
 }
 const enc = (x) => (typeof x === "string" ? x : x.toString(16));
-const challenge = (...items) => big(sha256(utf8(items.map(enc).join("|")))) % Q;
+const challenge = (...items) => vcBig(sha256(utf8(items.map(enc).join("|")))) % VC_Q;
 function trusteePart(index, threshold, rng, voteId) {
-    const coeffs = Array.from({ length: threshold }, () => rng()), commits = coeffs.map((a) => modPow(G, a, P));
-    const w = rng(), t = modPow(G, w, P), c = challenge("key", voteId, index, commits[0], t);
-    return { index, coeffs, public: { index, commits, proof: { t, z: md(w + c * coeffs[0], Q) } } };
+    const coeffs = Array.from({ length: threshold }, () => rng()), commits = coeffs.map((a) => modPow(VC_G, a, VC_P));
+    const w = rng(), t = modPow(VC_G, w, VC_P), c = challenge("key", voteId, index, commits[0], t);
+    return { index, coeffs, public: { index, commits, proof: { t, z: vcMd(w + c * coeffs[0], VC_Q) } } };
 }
 function checkPart(pub, voteId) {
     const c = challenge("key", voteId, pub.index, pub.commits[0], pub.proof.t);
-    return modPow(G, pub.proof.z, P) === (pub.proof.t * modPow(pub.commits[0], c, P)) % P;
+    return modPow(VC_G, pub.proof.z, VC_P) === (pub.proof.t * modPow(pub.commits[0], c, VC_P)) % VC_P;
 }
-const shareFor = (part, j) => md(part.coeffs.reduce((s, a, k) => s + a * modPow(BigInt(j), BigInt(k), Q), 0n), Q);
+const shareFor = (part, j) => vcMd(part.coeffs.reduce((s, a, k) => s + a * modPow(BigInt(j), BigInt(k), VC_Q), 0n), VC_Q);
 function checkShare(pub, j, s) {
     let rhs = 1n;
-    pub.commits.forEach((ck, k) => { rhs = (rhs * modPow(ck, modPow(BigInt(j), BigInt(k), Q), P)) % P; });
-    return modPow(G, s, P) === rhs;
+    pub.commits.forEach((ck, k) => { rhs = (rhs * modPow(ck, modPow(BigInt(j), BigInt(k), VC_Q), VC_P)) % VC_P; });
+    return modPow(VC_G, s, VC_P) === rhs;
 }
-const jointKey = (pubs) => pubs.reduce((h, p) => (h * p.commits[0]) % P, 1n);
+const jointKey = (pubs) => pubs.reduce((h, p) => (h * p.commits[0]) % VC_P, 1n);
 function publicShare(pubs, j) {
     let y = 1n;
     for (const p of pubs)
-        p.commits.forEach((ck, k) => { y = (y * modPow(ck, modPow(BigInt(j), BigInt(k), Q), P)) % P; });
+        p.commits.forEach((ck, k) => { y = (y * modPow(ck, modPow(BigInt(j), BigInt(k), VC_Q), VC_P)) % VC_P; });
     return y;
 }
 // ---- locking a choice --------------------------------------------------------------------------------------------------------
-const encrypt = (h, m, r) => [modPow(G, r, P), (modPow(G, BigInt(m), P) * modPow(h, r, P)) % P];
+const encrypt = (h, m, r) => [modPow(VC_G, r, VC_P), (modPow(VC_G, BigInt(m), VC_P) * modPow(h, r, VC_P)) % VC_P];
 function proveIn(h, ct, m, r, allowed, rng, ctx) {
     const [A, B] = ct, parts = new Map(), sim = new Map();
     for (const v of allowed) {
         if (v === m)
             continue;
-        const cv = rng(), zv = rng(), Bv = (B * inv(modPow(G, BigInt(v), P))) % P;
-        parts.set(v, [(modPow(G, zv, P) * inv(modPow(A, cv, P))) % P, (modPow(h, zv, P) * inv(modPow(Bv, cv, P))) % P]);
+        const cv = rng(), zv = rng(), Bv = (B * vcInv(modPow(VC_G, BigInt(v), VC_P))) % VC_P;
+        parts.set(v, [(modPow(VC_G, zv, VC_P) * vcInv(modPow(A, cv, VC_P))) % VC_P, (modPow(h, zv, VC_P) * vcInv(modPow(Bv, cv, VC_P))) % VC_P]);
         sim.set(v, [cv, zv]);
     }
     const w = rng();
-    parts.set(m, [modPow(G, w, P), modPow(h, w, P)]);
+    parts.set(m, [modPow(VC_G, w, VC_P), modPow(h, w, VC_P)]);
     const c = challenge("in", ctx, A, B, ...allowed.flatMap((v) => parts.get(v)));
     let simSum = 0n;
     for (const [cv] of sim.values())
         simSum += cv;
-    const cm = md(c - simSum, Q);
-    return allowed.map((v) => (v === m ? [cm, md(w + cm * r, Q)] : sim.get(v)));
+    const cm = vcMd(c - simSum, VC_Q);
+    return allowed.map((v) => (v === m ? [cm, vcMd(w + cm * r, VC_Q)] : sim.get(v)));
 }
 function checkIn(h, ct, allowed, proof, ctx) {
     const [A, B] = ct;
@@ -191,12 +191,12 @@ function checkIn(h, ct, allowed, proof, ctx) {
         return false;
     const xs = [];
     allowed.forEach((v, i) => {
-        const [cv, zv] = proof[i], Bv = (B * inv(modPow(G, BigInt(v), P))) % P;
-        xs.push((modPow(G, zv, P) * inv(modPow(A, cv, P))) % P, (modPow(h, zv, P) * inv(modPow(Bv, cv, P))) % P);
+        const [cv, zv] = proof[i], Bv = (B * vcInv(modPow(VC_G, BigInt(v), VC_P))) % VC_P;
+        xs.push((modPow(VC_G, zv, VC_P) * vcInv(modPow(A, cv, VC_P))) % VC_P, (modPow(h, zv, VC_P) * vcInv(modPow(Bv, cv, VC_P))) % VC_P);
     });
-    return challenge("in", ctx, A, B, ...xs) === md(proof.reduce((s, [cv]) => s + cv, 0n), Q);
+    return challenge("in", ctx, A, B, ...xs) === vcMd(proof.reduce((s, [cv]) => s + cv, 0n), VC_Q);
 }
-const multiply = (cts) => cts.reduce((acc, [a, b]) => [(acc[0] * a) % P, (acc[1] * b) % P], [1n, 1n]);
+const multiply = (cts) => cts.reduce((acc, [a, b]) => [(acc[0] * a) % VC_P, (acc[1] * b) % VC_P], [1n, 1n]);
 function lockBallot(h, voteId, contests, choices, rng) {
     return contests.map((con, ci) => {
         const vals = choices[ci];
@@ -204,7 +204,7 @@ function lockBallot(h, voteId, contests, choices, rng) {
             throw new Error("a choice outside the contest's rules");
         const rs = vals.map(() => rng()), cts = vals.map((v, i) => encrypt(h, v, rs[i])), ctx = `${voteId}:${con.id}`;
         const proofs = cts.map((ct, i) => proveIn(h, ct, vals[i], rs[i], con.values, rng, `${ctx}:${i}`));
-        const total_proof = proveIn(h, multiply(cts), vals.reduce((a, b) => a + b, 0), md(rs.reduce((a, b) => a + b, 0n), Q), con.totals, rng, `${ctx}:total`);
+        const total_proof = proveIn(h, multiply(cts), vals.reduce((a, b) => a + b, 0), vcMd(rs.reduce((a, b) => a + b, 0n), VC_Q), con.totals, rng, `${ctx}:total`);
         return { contest: con.id, cts, proofs, total_proof, _r: rs };
     });
 }
@@ -217,7 +217,7 @@ function checkBallot(h, voteId, contests, ballot) {
         const c = ballot[i], ctx = `${voteId}:${con.id}`;
         if (c.contest !== con.id || c.cts.length !== con.options || c.proofs.length !== con.options || c.cts.some((ct) => ct.length !== 2))
             return false; // one proof for every option: a missing one would hide a value outside the rules
-        if (!c.cts.every((ct) => ct.every((x) => x > 0n && x < P && modPow(x, Q, P) === 1n)))
+        if (!c.cts.every((ct) => ct.every((x) => x > 0n && x < VC_P && modPow(x, VC_Q, VC_P) === 1n)))
             return false;
         if (!c.cts.every((ct, k) => checkIn(h, ct, con.values, c.proofs[k], `${ctx}:${k}`)))
             return false;
@@ -228,35 +228,35 @@ function checkBallot(h, voteId, contests, ballot) {
 const challengeDevice = (h, ballot, choices) => ballot.every((c, i) => choices[i].every((v, k) => { const e = encrypt(h, v, c._r[k]), ct = c.cts[k]; return e[0] === ct[0] && e[1] === ct[1]; }));
 function trackingCode(previous, voteId, ballot) {
     const body = publicBallot(ballot).flatMap((c) => c.cts.flatMap((ct) => ct.map((x) => x.toString(16)))).join("|");
-    return hex(sha256(utf8(`${previous}|${voteId}|${body}`)));
+    return vcHex(sha256(utf8(`${previous}|${voteId}|${body}`)));
 }
-const publicList = (entries) => ({ codes: entries.map((e) => e.code).sort(), head: entries.length ? entries[entries.length - 1].code : hex(sha256(utf8("empty"))) });
+const publicList = (entries) => ({ codes: entries.map((e) => e.code).sort(), head: entries.length ? entries[entries.length - 1].code : vcHex(sha256(utf8("empty"))) });
 function partialOpen(j, xj, ct, rng, ctx) {
-    const A = ct[0], d = modPow(A, xj, P), w = rng(), a = modPow(G, w, P), b = modPow(A, w, P), c = challenge("open", ctx, j, A, d, a, b);
-    return { index: j, d, proof: { a, b, z: md(w + c * xj, Q) } };
+    const A = ct[0], d = modPow(A, xj, VC_P), w = rng(), a = modPow(VC_G, w, VC_P), b = modPow(A, w, VC_P), c = challenge("open", ctx, j, A, d, a, b);
+    return { index: j, d, proof: { a, b, z: vcMd(w + c * xj, VC_Q) } };
 }
 function checkPartial(pubs, part, ct, ctx) {
-    if (![part.d, part.proof.a, part.proof.b].every((x) => x > 0n && x < P && modPow(x, Q, P) === 1n))
+    if (![part.d, part.proof.a, part.proof.b].every((x) => x > 0n && x < VC_P && modPow(x, VC_Q, VC_P) === 1n))
         return false; // outside the group a false part could pass one time in two
     const A = ct[0], y = publicShare(pubs, part.index), c = challenge("open", ctx, part.index, A, part.d, part.proof.a, part.proof.b);
-    return modPow(G, part.proof.z, P) === (part.proof.a * modPow(y, c, P)) % P && modPow(A, part.proof.z, P) === (part.proof.b * modPow(part.d, c, P)) % P;
+    return modPow(VC_G, part.proof.z, VC_P) === (part.proof.a * modPow(y, c, VC_P)) % VC_P && modPow(A, part.proof.z, VC_P) === (part.proof.b * modPow(part.d, c, VC_P)) % VC_P;
 }
 function lagrangeAtZero(j, indices) {
     let num = 1n, den = 1n;
     for (const k of indices)
         if (k !== j) {
-            num = md(num * BigInt(-k), Q);
-            den = md(den * BigInt(j - k), Q);
+            num = vcMd(num * BigInt(-k), VC_Q);
+            den = vcMd(den * BigInt(j - k), VC_Q);
         }
-    return md(num * modPow(den, Q - 2n, Q), Q);
+    return vcMd(num * modPow(den, VC_Q - 2n, VC_Q), VC_Q);
 }
 /** What a threshold of parts opens: g to the power of the locked number. */
 function combineValue(ct, parts) {
     const idx = parts.map((p) => p.index);
     let D = 1n;
     for (const p of parts)
-        D = (D * modPow(p.d, lagrangeAtZero(p.index, idx), P)) % P;
-    return (ct[1] * inv(D)) % P;
+        D = (D * modPow(p.d, lagrangeAtZero(p.index, idx), VC_P)) % VC_P;
+    return (ct[1] * vcInv(D)) % VC_P;
 }
 function combine(ct, parts, limit) {
     const gm = combineValue(ct, parts);
@@ -264,12 +264,12 @@ function combine(ct, parts, limit) {
     for (let m = 0; m <= limit; m++) {
         if (acc === gm)
             return m;
-        acc = (acc * G) % P;
+        acc = (acc * VC_G) % VC_P;
     }
     throw new Error("the opened value is out of range");
 }
 // ---- shuffling before ballots are read one by one ------------------------------------------------------------------------------
-const reenc = (h, ct, s) => [(ct[0] * modPow(G, s, P)) % P, (ct[1] * modPow(h, s, P)) % P];
+const reenc = (h, ct, s) => [(ct[0] * modPow(VC_G, s, VC_P)) % VC_P, (ct[1] * modPow(h, s, VC_P)) % VC_P];
 function perm(n, rng) {
     const idx = Array.from({ length: n }, (_, i) => i);
     for (let i = n - 1; i > 0; i--) {
@@ -299,7 +299,7 @@ function shuffle(h, rows, rng, ctx, rounds = VOTE.shuffle.rounds) {
         const p2 = new Array(n).fill(0), r2 = Array.from({ length: n }, () => new Array(width).fill(0n));
         for (let i = 0; i < n; i++) {
             p2[sp[i]] = p[i];
-            r2[sp[i]] = rand[i].map((a, k) => md(a - sr[i][k], Q));
+            r2[sp[i]] = rand[i].map((a, k) => vcMd(a - sr[i][k], VC_Q));
         }
         return { shadow: sh, open: "out", perm: p2, rand: r2 };
     });
@@ -318,7 +318,7 @@ function checkShuffle(h, rows, s, ctx, least = VOTE.shuffle.rounds) {
         return sameRows(apply(h, src, p.perm, p.rand), dst);
     });
 }
-return { P, Q, G, hex, hmacSha256, modPow, inv, seededRng, realRng, challenge, trusteePart, checkPart, shareFor, checkShare, jointKey, publicShare, encrypt, proveIn, checkIn, multiply, lockBallot, publicBallot, checkBallot, challengeDevice, trackingCode, publicList, partialOpen, checkPartial, lagrangeAtZero, combineValue, combine, shuffle, checkShuffle };
+return { VC_P, VC_Q, VC_G, vcHex, hmacSha256, modPow, vcInv, seededRng, realRng, challenge, trusteePart, checkPart, shareFor, checkShare, jointKey, publicShare, encrypt, proveIn, checkIn, multiply, lockBallot, publicBallot, checkBallot, challengeDevice, trackingCode, publicList, partialOpen, checkPartial, lagrangeAtZero, combineValue, combine, shuffle, checkShuffle };
 })();
 
 // ---- votecount.js
@@ -326,11 +326,11 @@ PART["votecount.js"] = (() => {
 /** LynkVote's counting methods (VOTE UPDATE, master blueprint 68.5; section 4 step E1): the TypeScript port of core/vote_count.py,
  *  checked against contract/vectors/vote.v1.json. Whole numbers and exact fractions only (BigInt); ties broken by the published
  *  draw (SHA-256 of the vote's seed and each candidate's id); "what if" is always labelled and never the official result. */
-const { hex } = PART["votecrypto.js"];
+const { vcHex } = PART["votecrypto.js"];
 const { sha256 } = PART["sha256.js"];
 const { VOTE } = PART["vote.generated.js"];
 // ---- exact fractions ---------------------------------------------------------------------------------------------------------
-const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b)
+const vcGcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b)
     [a, b] = [b, a % b]; return a; };
 class Frac {
     n;
@@ -343,7 +343,7 @@ class Frac {
             nn = -nn;
             dd = -dd;
         }
-        const g = gcd(nn, dd) || 1n;
+        const g = vcGcd(nn, dd) || 1n;
         this.n = nn / g;
         this.d = dd / g;
     }
@@ -355,10 +355,10 @@ class Frac {
     floor() { const q = this.n / this.d; return this.n < 0n && q * this.d !== this.n ? q - 1n : q; }
     pair() { return [Number(this.n), Number(this.d)]; }
 }
-const F = (n, d = 1n) => new Frac(n, d);
-const cmpScore = (a, b) => (a instanceof Frac || b instanceof Frac ? (a instanceof Frac ? a : F(a)).cmp(b instanceof Frac ? b : F(b)) : a - b);
+const vcF = (n, d = 1n) => new Frac(n, d);
+const cmpScore = (a, b) => (a instanceof Frac || b instanceof Frac ? (a instanceof Frac ? a : vcF(a)).cmp(b instanceof Frac ? b : vcF(b)) : a - b);
 // ---- the published draw --------------------------------------------------------------------------------------------------------
-const lotKey = (seed, c) => hex(sha256(new TextEncoder().encode(`${seed}|${c}`)));
+const lotKey = (seed, c) => vcHex(sha256(new TextEncoder().encode(`${seed}|${c}`)));
 const strCmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const lots = (cands, seed) => [...cands].sort((a, b) => strCmp(lotKey(seed, a), lotKey(seed, b)) || strCmp(a, b));
 function best(scores, cands, seed, n = 1) {
@@ -425,7 +425,7 @@ function quadratic(ballots, cands, credits, seed = "") {
     }
     return { counts, winners: best(counts, cands, seed, 1), refused };
 }
-function score(ballots, cands, top, seats = 1, seed = "") {
+function vcScore(ballots, cands, top, seats = 1, seed = "") {
     const counts = zeros(cands);
     for (const b of ballots)
         for (const c of cands) {
@@ -437,7 +437,7 @@ function score(ballots, cands, top, seats = 1, seed = "") {
     return { counts, winners: best(counts, cands, seed, seats) };
 }
 function star(ballots, cands, top, seed = "") {
-    const s = score(ballots, cands, top, 2, seed), [a, b] = s.winners;
+    const s = vcScore(ballots, cands, top, 2, seed), [a, b] = s.winners;
     const pa = ballots.filter((x) => (x[a] ?? 0) > (x[b] ?? 0)).length, pb = ballots.filter((x) => (x[b] ?? 0) > (x[a] ?? 0)).length;
     const win = pa !== pb ? (pa > pb ? a : b) : s.counts[a] !== s.counts[b] ? (s.counts[a] > s.counts[b] ? a : b) : lots([a, b], seed)[0];
     return { counts: s.counts, finalists: [a, b], preferred: { [a]: pa, [b]: pb }, winners: [win] };
@@ -512,7 +512,7 @@ function irv(ballots, cands, seed = "") {
     }
 }
 function stv(ballots, cands, seats, seed = "") {
-    const bs = clean(ballots, cands).filter((b) => b.length).map((b) => [b, F(1)]);
+    const bs = clean(ballots, cands).filter((b) => b.length).map((b) => [b, vcF(1)]);
     const quota = Math.floor(bs.length / (seats + 1)) + 1, hopeful = [...cands], elected = [], rounds = [];
     while (elected.length < seats) {
         if (hopeful.length + elected.length <= seats) {
@@ -525,13 +525,13 @@ function stv(ballots, cands, seats, seed = "") {
             if (top !== undefined)
                 piles[top].push(b);
         }
-        const totals = Object.fromEntries(hopeful.map((c) => [c, piles[c].reduce((s, b) => s.add(b[1]), F(0))]));
+        const totals = Object.fromEntries(hopeful.map((c) => [c, piles[c].reduce((s, b) => s.add(b[1]), vcF(0))]));
         rounds.push(Object.fromEntries(hopeful.map((c) => [c, totals[c].pair()])));
         const top = best(totals, hopeful, seed)[0];
-        if (totals[top].cmp(F(quota)) >= 0) {
+        if (totals[top].cmp(vcF(quota)) >= 0) {
             elected.push(top);
             hopeful.splice(hopeful.indexOf(top), 1);
-            const keep = totals[top].sub(F(quota)).div(totals[top]);
+            const keep = totals[top].sub(vcF(quota)).div(totals[top]);
             for (const b of piles[top])
                 b[1] = b[1].mul(keep);
         }
@@ -618,28 +618,28 @@ function passing(votes, thresholdBp) {
 function highestAverages(votes, seats, divisor, thresholdBp = 0, seed = "") {
     const ok = passing(votes, thresholdBp), got = zeros(Object.keys(votes)), ids = Object.keys(ok), order = lots(ids, seed);
     for (let s = 0; s < seats && ids.length; s++) {
-        const q = (p) => F(ok[p]).div(divisor(got[p]));
+        const q = (p) => vcF(ok[p]).div(divisor(got[p]));
         const win = [...ids].sort((a, b) => -q(a).cmp(q(b)) || order.indexOf(a) - order.indexOf(b))[0];
         got[win]++;
     }
     return got;
 }
-const dhondt = (votes, seats, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => F(k + 1), thresholdBp, seed) });
-const sainteLague = (votes, seats, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => F(2 * k + 1), thresholdBp, seed) });
+const dhondt = (votes, seats, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => vcF(k + 1), thresholdBp, seed) });
+const sainteLague = (votes, seats, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => vcF(2 * k + 1), thresholdBp, seed) });
 function modifiedSainteLague(votes, seats, thresholdBp = 0, seed = "") {
     const [n, d] = VOTE.methods.modified_sainte_lague.first_divisor;
-    return { seats: highestAverages(votes, seats, (k) => (k === 0 ? F(n, d) : F(2 * k + 1)), thresholdBp, seed) };
+    return { seats: highestAverages(votes, seats, (k) => (k === 0 ? vcF(n, d) : vcF(2 * k + 1)), thresholdBp, seed) };
 }
 function largestRemainder(votes, seats, quota = "hare", thresholdBp = 0, seed = "") {
     const ok = passing(votes, thresholdBp), ids = Object.keys(ok), total = ids.reduce((s, p) => s + ok[p], 0), got = zeros(Object.keys(votes));
     if (!ids.length || total === 0)
         return { seats: got, quota: null };
-    const q = quota === "hare" ? F(total, seats) : quota === "droop" ? F(Math.floor(total / (seats + 1)) + 1) : F(total, seats + 2);
+    const q = quota === "hare" ? vcF(total, seats) : quota === "droop" ? vcF(Math.floor(total / (seats + 1)) + 1) : vcF(total, seats + 2);
     const rem = {}, order = lots(ids, seed);
     for (const p of ids) {
-        const whole = Number(F(ok[p]).div(q).floor());
+        const whole = Number(vcF(ok[p]).div(q).floor());
         got[p] = whole;
-        rem[p] = F(ok[p]).sub(F(whole).mul(q));
+        rem[p] = vcF(ok[p]).sub(vcF(whole).mul(q));
     }
     const left = seats - Object.values(got).reduce((s, v) => s + v, 0);
     const byRem = [...ids].sort((a, b) => -rem[a].cmp(rem[b]) || order.indexOf(a) - order.indexOf(b));
@@ -653,7 +653,7 @@ function largestRemainder(votes, seats, quota = "hare", thresholdBp = 0, seed = 
     }
     return { seats: got, quota: q.pair() };
 }
-return { Frac, lots, plurality, twoRound, approval, weighted, cumulative, quadratic, score, star, majorityJudgment, budget, yesNo, irv, stv, borda, bucklin, rankedPairs, schulze, highestAverages, dhondt, sainteLague, modifiedSainteLague, largestRemainder };
+return { Frac, lots, plurality, twoRound, approval, weighted, cumulative, quadratic, vcScore, star, majorityJudgment, budget, yesNo, irv, stv, borda, bucklin, rankedPairs, schulze, highestAverages, dhondt, sainteLague, modifiedSainteLague, largestRemainder };
 })();
 
 // ---- votecheck.js
@@ -662,8 +662,8 @@ PART["votecheck.js"] = (() => {
  *  account, no key and no word from LynkOmni. Every step is worked out again from the mathematics of votecrypto.ts and the counting rules of
  *  votecount.ts; nothing in the record is believed. What it cannot check it says, never counts as passed. The record: services/vote.py record. */
 const { VOTE } = PART["vote.generated.js"];
-const { P, G, checkBallot, checkPart, checkPartial, checkShuffle, combineValue, hex, jointKey, modPow, multiply, trackingCode } = PART["votecrypto.js"];
-const C = PART["votecount.js"];
+const { VC_P, VC_G, checkBallot, checkPart, checkPartial, checkShuffle, combineValue, vcHex, jointKey, modPow, multiply, trackingCode } = PART["votecrypto.js"];
+const { borda, bucklin, budget, cumulative, dhondt, irv, largestRemainder, majorityJudgment, modifiedSainteLague, plurality, quadratic, rankedPairs, sainteLague, schulze, star, stv, twoRound, vcScore, yesNo } = PART["votecount.js"];
 const { sha256 } = PART["sha256.js"];
 const METHODS = VOTE.methods;
 /** The text LynkOmni signs: keys in order, one space after commas and colons, everything outside plain letters written as \\u codes. */
@@ -679,7 +679,7 @@ const vkOrder = (a, b) => { const x = [...a], y = [...b]; for (let i = 0; i < Ma
     if (d)
         return d;
 } return x.length - y.length; };
-const vkSha = (v) => hex(sha256(new TextEncoder().encode(voteText(v))));
+const vkSha = (v) => vcHex(sha256(new TextEncoder().encode(voteText(v))));
 /** Numbers of the mathematics travel as small hexadecimal text; anything else is not a number of this record. */
 function vkBig(v) {
     if (Array.isArray(v))
@@ -695,16 +695,16 @@ function countOpened(r, mode, values) {
     const c = r.candidates, seed = r.seed, m = r.method, w = c.length, done = (o, more = {}) => ({ ...o, ...more, method: m, official: true });
     if (mode === "totals") {
         const totals = Object.fromEntries(c.map((x, i) => [x, values[i]])), marks = c.flatMap((x) => Array(totals[x]).fill(x)), one = [totals], top = Math.max(...values, 1), sum = values.reduce((a, b) => a + b, 0);
-        const out = m === "yes_no" ? C.yesNo(marks, r.majority, r.members ?? null, r.quorum) : m === "plurality" || m === "weighted" ? C.plurality(marks, c, r.seats, seed) : m === "two_round" ? C.twoRound(marks, c, seed)
-            : m === "approval" || m === "score" ? C.score(one, c, top, r.seats, seed) : m === "cumulative" ? C.cumulative(one, c, sum, r.seats, seed) : m === "budget" ? C.budget(one, r.costs, r.budget_total, seed)
-                : m === "dhondt" ? C.dhondt(totals, r.seats, 0, seed) : m === "sainte_lague" ? C.sainteLague(totals, r.seats, 0, seed) : m === "modified_sainte_lague" ? C.modifiedSainteLague(totals, r.seats, 0, seed)
-                    : C.largestRemainder(totals, r.seats, m.split("_").pop(), 0, seed);
+        const out = m === "yes_no" ? yesNo(marks, r.majority, r.members ?? null, r.quorum) : m === "plurality" || m === "weighted" ? plurality(marks, c, r.seats, seed) : m === "two_round" ? twoRound(marks, c, seed)
+            : m === "approval" || m === "score" ? vcScore(one, c, top, r.seats, seed) : m === "cumulative" ? cumulative(one, c, sum, r.seats, seed) : m === "budget" ? budget(one, r.costs, r.budget_total, seed)
+                : m === "dhondt" ? dhondt(totals, r.seats, 0, seed) : m === "sainte_lague" ? sainteLague(totals, r.seats, 0, seed) : m === "modified_sainte_lague" ? modifiedSainteLague(totals, r.seats, 0, seed)
+                    : largestRemainder(totals, r.seats, m.split("_").pop(), 0, seed);
         return done(out, { totals });
     }
     const rows = Array.from({ length: values.length / w }, (_, i) => values.slice(i * w, i * w + w));
     if (METHODS[m].ballot !== "rank") {
         const marked = rows.map((row) => Object.fromEntries(c.map((x, i) => [x, row[i]])));
-        return done(m === "star" ? C.star(marked, c, r.top || 5, seed) : m === "majority_judgment" ? C.majorityJudgment(marked, c, r.top || 5, seed) : C.quadratic(marked, c, (r.top || 3) ** 2, seed));
+        return done(m === "star" ? star(marked, c, r.top || 5, seed) : m === "majority_judgment" ? majorityJudgment(marked, c, r.top || 5, seed) : quadratic(marked, c, (r.top || 3) ** 2, seed));
     }
     let spoilt = 0;
     const ballots = [];
@@ -716,7 +716,7 @@ function countOpened(r, mode, values) {
         }
         ballots.push(c.map((x, i) => [x, row[i]]).filter(([, n]) => n > 0).sort((a, b) => a[1] - b[1]).map(([x]) => x));
     }
-    const out = m === "stv" ? C.stv(ballots, c, r.seats, seed) : m === "irv" ? C.irv(ballots, c, seed) : m === "borda" ? C.borda(ballots, c, seed) : m === "bucklin" ? C.bucklin(ballots, c, seed) : m === "ranked_pairs" ? C.rankedPairs(ballots, c, seed) : C.schulze(ballots, c, seed);
+    const out = m === "stv" ? stv(ballots, c, r.seats, seed) : m === "irv" ? irv(ballots, c, seed) : m === "borda" ? borda(ballots, c, seed) : m === "bucklin" ? bucklin(ballots, c, seed) : m === "ranked_pairs" ? rankedPairs(ballots, c, seed) : schulze(ballots, c, seed);
     return done(out, { spoilt });
 }
 class VoteChecker {
@@ -823,7 +823,7 @@ class VoteChecker {
         }
         const who = [...this.openings.keys()].sort((a, b) => a - b), opened = who.length >= r.threshold && who.every((j) => idx.includes(j) && this.openings.get(j).length === cts.length && cts.every((ct, i) => checkPartial(v.pubs, this.openings.get(j)[i], ct, `${v.id}:${i}`)));
         say("opening", opened, `${who.length} trustees opened the count together, each with a proof.`, "An opening by a trustee does not check, or too few trustees took part.");
-        const right = opened && e.opened.length === cts.length && e.opened.every((x, i) => Number.isSafeInteger(x) && x >= 0 && modPow(G, BigInt(x), P) === combineValue(cts[i], who.map((j) => this.openings.get(j)[i])));
+        const right = opened && e.opened.length === cts.length && e.opened.every((x, i) => Number.isSafeInteger(x) && x >= 0 && modPow(VC_G, BigInt(x), VC_P) === combineValue(cts[i], who.map((j) => this.openings.get(j)[i])));
         say("values", right, "The published figures are exactly what was locked in the ballots.", "The published figures are not what was locked in the ballots.");
         const again = right ? countOpened({ ...r, members: v.voters }, homomorphic ? "totals" : "rows", e.opened) : null;
         say("result", again !== null && voteText(again) === voteText(e.results), "Counting again by the vote's own rules gives the published result.", "Counting again does not give the published result.");

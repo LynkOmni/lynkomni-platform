@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -357,6 +357,7 @@
   "it_time_clock": "நேரக் கடிகாரம்",
   "it_timeline": "காலவரிசை",
   "it_unusual": "வழக்கத்துக்கு மாறானவை",
+  "it_votes": "வாக்கெடுப்புகள்",
   "it_waiting": "காத்திருக்கிறது",
   "it_waiting_services": "உங்கள் நாட்டுக்கு வருகிறது",
   "it_who_owes_me": "எனக்கு யார் செலுத்த வேண்டும்",

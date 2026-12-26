@@ -2,8 +2,8 @@
  *  account, no key and no word from LynkOmni. Every step is worked out again from the mathematics of votecrypto.ts and the counting rules of
  *  votecount.ts; nothing in the record is believed. What it cannot check it says, never counts as passed. The record: services/vote.py record. */
 import { VOTE } from "./vote.generated.js";
-import { P, G, checkBallot, checkPart, checkPartial, checkShuffle, combineValue, hex, jointKey, modPow, multiply, trackingCode, type Contest, type Ct, type LockedContest, type Partial, type PublicPart, type ShuffleProofRound } from "./votecrypto.js";
-import * as C from "./votecount.js";
+import { VC_P, VC_G, checkBallot, checkPart, checkPartial, checkShuffle, combineValue, vcHex, jointKey, modPow, multiply, trackingCode, type Contest, type Ct, type LockedContest, type Partial, type PublicPart, type ShuffleProofRound } from "./votecrypto.js";
+import { borda, bucklin, budget, cumulative, dhondt, irv, largestRemainder, majorityJudgment, modifiedSainteLague, plurality, quadratic, rankedPairs, sainteLague, schulze, star, stv, twoRound, vcScore, yesNo } from "./votecount.js";
 import { sha256 } from "./sha256.js";
 
 export type VoteStep = { step: string; ok: boolean | null; say: string };
@@ -19,7 +19,7 @@ export function voteText(v: unknown): string {
   return JSON.stringify(v ?? null).replace(/[\u007f-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
 }
 const vkOrder = (a: string, b: string): number => { const x = [...a], y = [...b]; for (let i = 0; i < Math.min(x.length, y.length); i++) { const d = x[i]!.codePointAt(0)! - y[i]!.codePointAt(0)!; if (d) return d; } return x.length - y.length; };
-const vkSha = (v: unknown): string => hex(sha256(new TextEncoder().encode(voteText(v))));
+const vkSha = (v: unknown): string => vcHex(sha256(new TextEncoder().encode(voteText(v))));
 /** Numbers of the mathematics travel as small hexadecimal text; anything else is not a number of this record. */
 function vkBig(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(vkBig);
@@ -33,23 +33,23 @@ export function countOpened(r: Rules, mode: "totals" | "rows", values: readonly 
   const c = r.candidates, seed = r.seed, m = r.method, w = c.length, done = (o: object, more: object = {}): unknown => ({ ...o, ...more, method: m, official: true });
   if (mode === "totals") {
     const totals = Object.fromEntries(c.map((x, i) => [x, values[i]!])), marks = c.flatMap((x) => Array<string>(totals[x]!).fill(x)), one = [totals], top = Math.max(...values, 1), sum = values.reduce((a, b) => a + b, 0);
-    const out = m === "yes_no" ? C.yesNo(marks, r.majority, r.members ?? null, r.quorum) : m === "plurality" || m === "weighted" ? C.plurality(marks, c, r.seats, seed) : m === "two_round" ? C.twoRound(marks, c, seed)
-      : m === "approval" || m === "score" ? C.score(one, c, top, r.seats, seed) : m === "cumulative" ? C.cumulative(one, c, sum, r.seats, seed) : m === "budget" ? C.budget(one, r.costs!, r.budget_total!, seed)
-      : m === "dhondt" ? C.dhondt(totals, r.seats, 0, seed) : m === "sainte_lague" ? C.sainteLague(totals, r.seats, 0, seed) : m === "modified_sainte_lague" ? C.modifiedSainteLague(totals, r.seats, 0, seed)
-      : C.largestRemainder(totals, r.seats, m.split("_").pop()!, 0, seed);
+    const out = m === "yes_no" ? yesNo(marks, r.majority, r.members ?? null, r.quorum) : m === "plurality" || m === "weighted" ? plurality(marks, c, r.seats, seed) : m === "two_round" ? twoRound(marks, c, seed)
+      : m === "approval" || m === "score" ? vcScore(one, c, top, r.seats, seed) : m === "cumulative" ? cumulative(one, c, sum, r.seats, seed) : m === "budget" ? budget(one, r.costs!, r.budget_total!, seed)
+      : m === "dhondt" ? dhondt(totals, r.seats, 0, seed) : m === "sainte_lague" ? sainteLague(totals, r.seats, 0, seed) : m === "modified_sainte_lague" ? modifiedSainteLague(totals, r.seats, 0, seed)
+      : largestRemainder(totals, r.seats, m.split("_").pop()!, 0, seed);
     return done(out, { totals });
   }
   const rows = Array.from({ length: values.length / w }, (_, i) => values.slice(i * w, i * w + w));
   if (METHODS[m]!.ballot !== "rank") {
     const marked = rows.map((row) => Object.fromEntries(c.map((x, i) => [x, row[i]!])));
-    return done(m === "star" ? C.star(marked, c, r.top || 5, seed) : m === "majority_judgment" ? C.majorityJudgment(marked, c, r.top || 5, seed) : C.quadratic(marked, c, (r.top || 3) ** 2, seed));
+    return done(m === "star" ? star(marked, c, r.top || 5, seed) : m === "majority_judgment" ? majorityJudgment(marked, c, r.top || 5, seed) : quadratic(marked, c, (r.top || 3) ** 2, seed));
   }
   let spoilt = 0; const ballots: string[][] = [];
   for (const row of rows) {
     const ranks = row.filter((x) => x > 0).sort((a, b) => a - b); if (ranks.some((x, i) => x !== i + 1)) { spoilt++; continue; }
     ballots.push(c.map((x, i) => [x, row[i]!] as const).filter(([, n]) => n > 0).sort((a, b) => a[1] - b[1]).map(([x]) => x));
   }
-  const out = m === "stv" ? C.stv(ballots, c, r.seats, seed) : m === "irv" ? C.irv(ballots, c, seed) : m === "borda" ? C.borda(ballots, c, seed) : m === "bucklin" ? C.bucklin(ballots, c, seed) : m === "ranked_pairs" ? C.rankedPairs(ballots, c, seed) : C.schulze(ballots, c, seed);
+  const out = m === "stv" ? stv(ballots, c, r.seats, seed) : m === "irv" ? irv(ballots, c, seed) : m === "borda" ? borda(ballots, c, seed) : m === "bucklin" ? bucklin(ballots, c, seed) : m === "ranked_pairs" ? rankedPairs(ballots, c, seed) : schulze(ballots, c, seed);
   return done(out, { spoilt });
 }
 
@@ -102,7 +102,7 @@ export class VoteChecker {
     }
     const who = [...this.openings.keys()].sort((a, b) => a - b), opened = who.length >= r.threshold && who.every((j) => idx.includes(j) && this.openings.get(j)!.length === cts.length && cts.every((ct, i) => checkPartial(v.pubs, this.openings.get(j)![i]!, ct, `${v.id}:${i}`)));
     say("opening", opened, `${who.length} trustees opened the count together, each with a proof.`, "An opening by a trustee does not check, or too few trustees took part.");
-    const right = opened && e.opened.length === cts.length && e.opened.every((x, i) => Number.isSafeInteger(x) && x >= 0 && modPow(G, BigInt(x), P) === combineValue(cts[i]!, who.map((j) => this.openings.get(j)![i]!)));
+    const right = opened && e.opened.length === cts.length && e.opened.every((x, i) => Number.isSafeInteger(x) && x >= 0 && modPow(VC_G, BigInt(x), VC_P) === combineValue(cts[i]!, who.map((j) => this.openings.get(j)![i]!)));
     say("values", right, "The published figures are exactly what was locked in the ballots.", "The published figures are not what was locked in the ballots.");
     const again = right ? countOpened({ ...r, members: v.voters }, homomorphic ? "totals" : "rows", e.opened) : null;
     say("result", again !== null && voteText(again) === voteText(e.results), "Counting again by the vote's own rules gives the published result.", "Counting again does not give the published result.");

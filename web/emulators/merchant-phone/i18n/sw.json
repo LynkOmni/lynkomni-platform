@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
+ "source_sha256": "5ff95ff5039ab0e5e88057495527c6949ff2dd0a2c577f7d475f05fb4934cecf",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -357,6 +357,7 @@
   "it_time_clock": "Saa ya mahudhurio",
   "it_timeline": "Mfuatano wa matukio",
   "it_unusual": "Isiyo ya kawaida",
+  "it_votes": "Kura",
   "it_waiting": "Inasubiri",
   "it_waiting_services": "Inakuja nchini kwako",
   "it_who_owes_me": "Wanaonidai",

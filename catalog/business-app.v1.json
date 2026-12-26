@@ -1554,6 +1554,20 @@
    "path": "/betting"
   },
   {
+   "id": "votes",
+   "blueprint": "68 (section 14, LynkVote for the organiser)",
+   "service_section": 14,
+   "items": [
+    "vg_votes",
+    "vg_setup",
+    "vg_voters",
+    "vg_trustees",
+    "vg_sheets",
+    "vg_count"
+   ],
+   "path": "/voting"
+  },
+  {
    "id": "own_apps",
    "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
    "service_section": 11,
