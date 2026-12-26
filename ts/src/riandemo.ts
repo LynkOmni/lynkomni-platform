@@ -10,7 +10,7 @@ import { riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
-import { rqTell } from "./rianrecords.js";
+import { rqTell, rqWaits } from "./rianrecords.js";
 import { rjListen } from "./rianspeech.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
@@ -28,6 +28,7 @@ export interface RoCtx {
   mic?: () => Promise<boolean>;
   /** The answers this business wrote and approved for its customers (LynkChat's assistant): opening hours, returns, delivery. */
   answers?: () => readonly RzEntry[];
+  waits?: RnHost["waits"];
   /** What the person asked LynkAssist to remember, where the page keeps it. */
   memory?: RnHost["memory"];
   /** The owner's page for the business's own computer, on the page that runs there. */
@@ -42,7 +43,7 @@ export class RianDemo {
   constructor(private readonly c: RoCtx) {}
   /** A question of the page's Ask box about a price, what is in stock or what a customer owes, from the page's own records; never from the samples. */
   asked(q: string): { q: string; a: string } | null {
-    const c = this.c; return c.records && c.currency ? rqTell(q, c.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? c.lang()), count: (n) => new Intl.NumberFormat(c.locale?.() ?? c.lang(), { maximumFractionDigits: 3 }).format(n), day: c.dayText, today: c.day, canRead: ["stock", "invoices"], role: c.role?.() ?? "owner" }) : null;
+    const c = this.c; if (c.waits) return rqWaits(q, c.waits(), c.t); return c.records && c.currency ? rqTell(q, c.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? c.lang()), count: (n) => new Intl.NumberFormat(c.locale?.() ?? c.lang(), { maximumFractionDigits: 3 }).format(n), day: c.dayText, today: c.day, canRead: ["stock", "invoices"], role: c.role?.() ?? "owner" }) : null;
   }
   /** The sample papers of a hard question, in the reader's own words. */
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }
@@ -73,6 +74,7 @@ export class RianDemo {
       records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.mic ? { ear: { listen: async () => ((await c.mic!()) ? rjListen() : null), hear: async () => { await roWait(RO_WAIT); return { ok: true, text: c.t("rn_crux_hint") }; } } } : {}),   // the sandbox hears a sample question
+      ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
       ...(c.shop ? { shop: c.shop() } : {}),
       ...(c.currency ? { tasks: { records: () => this.records(), money: (n: number, cur: string) => roMoney(n, cur, c.locale?.() ?? lang), minor: roMinor } } : {}),

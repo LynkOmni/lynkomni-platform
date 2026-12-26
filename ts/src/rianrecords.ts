@@ -8,11 +8,11 @@ import { RIAN_ZAP } from "./rianzap.generated.js";
 import type { RkRecords } from "./riantaskview.js";
 import type { T } from "./shell.js";
 
-export type RqWhat = "price" | "stock" | "owes";
+export type RqWhat = "price" | "stock" | "owes" | "where";
 /** One thing the person may read: what it is, its key and the name people use for it. */
-export type RqRecord = readonly [kind: "item" | "customer" | "invoice", id: string, name: string];
-const RQ_LINES = 5, RQ_TAIL = 3, RQ_KINDS: readonly RqWhat[] = ["price", "stock", "owes"];
-const RQ_OF: Readonly<Record<RqRecord[0], readonly RqWhat[]>> = { item: ["price", "stock"], customer: ["owes"], invoice: ["owes"] };
+export type RqRecord = readonly [kind: "item" | "customer" | "invoice" | "track", id: string, name: string];
+const RQ_LINES = 5, RQ_TAIL = 3, RQ_KINDS: readonly RqWhat[] = ["price", "stock", "owes", "where"];
+const RQ_OF: Readonly<Record<RqRecord[0], readonly RqWhat[]>> = { item: ["price", "stock"], customer: ["owes"], invoice: ["owes"], track: ["where"] };
 /** Who may ask what a customer owes: the same people as the one-tap task for late invoices. */
 const RQ_MONEY = RIAN_ZAP.tasks.ready.find((x) => x.id === "chase_late")!.roles;
 const rqPlain = (x: string): string => x.normalize("NFC").toLowerCase().trim().split(/\s+/u).join(" "), rqSize = (x: string): number => Array.from(x).length;
@@ -31,8 +31,8 @@ function rqCut(text: string, name: string): string | null {
 export function rqFind(question: string, t: T, records: readonly RqRecord[]): [RqWhat, string][] | null {
   const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text);
   if (!said.length || t("rn_rq_not").split(", ").some((x) => { const p = rzWords(x), one = [...p].sort().join(" "); return p.length > 0 && said.some((_, i) => said.slice(i, i + p.length).sort().join(" ") === one); })) return null;
-  const small = new Set(rzWords(t("rn_rq_small"))), tell = (x: string): string[] => rzWords(x).filter((a) => !small.has(a)), asks = { price: tell(t("rn_rq_price")), stock: tell(t("rn_rq_stock")), owes: tell(t("rn_rq_owes")) }, name = " ";
-  const known = [...new Set([...small, ...asks.price, ...asks.stock, ...asks.owes, ...[t("rn_rx_price", { name }), t("rn_rx_stock", { name }), t("rn_rx_owes", { name })].flatMap(rzWords)])];
+  const small = new Set(rzWords(t("rn_rq_small"))), tell = (x: string): string[] => rzWords(x).filter((a) => !small.has(a)), asks = { price: tell(t("rn_rq_price")), stock: tell(t("rn_rq_stock")), owes: tell(t("rn_rq_owes")), where: tell(t("rn_rq_where")) }, name = " ";
+  const known = [...new Set([...small, ...asks.price, ...asks.stock, ...asks.owes, ...asks.where, ...[t("rn_rx_price", { name }), t("rn_rx_stock", { name }), t("rn_rx_owes", { name })].flatMap(rzWords)])];
   const rest = (x: string): [string[], RqWhat[]] => {
     const ws = rzWords(x), ok = new Set(ws.filter((a) => known.some((b) => rpLike(a, b)))), beside = rpBeside(ws, ok);
     return [ws.filter((a) => !ok.has(a) && !beside.has(a) && (rqSize(a) > 1 || RZ_NUMBER.test(a))), RQ_KINDS.filter((k) => ws.some((a) => !small.has(a) && asks[k].some((b) => rpLike(a, b))))];
@@ -65,4 +65,14 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
     return [{ q: t("rn_rx_owes", { name: id }), a: [...[...sums].map(([cur, n]) => c.money(n, cur)), ...(due.length > 1 ? due.slice(0, RQ_LINES).map((i) => `• ${i.id}: ${c.money(i.left, i.currency)} · ${late(i.due)}`) : due.map((i) => `${i.id} · ${late(i.due)}`)), ...(held ? [t("rn_tk_left_out", { n: c.count(held) })] : [])] }];
   });
   if (!rows.length) return null; return rows.length === 1 ? { q: rows[0]!.q, a: rows[0]!.a.join("\n") } : { q: t("rn_from_records"), a: rows.map((r) => `${r.q}\n${r.a.join("\n")}`).join("\n\n") };
+}
+/** One thing a person waits for: its title on the Track page, what the page says about it now, and whether it has ended. more: other words people use for it. */
+export interface RqTrack { title: string; says: string; ended: boolean; more?: boolean }
+/** "Where is my order?" on a person's own page, from what the Track page knows, or null. What has ended is told only when nothing else fits. */
+export function rqWaits(question: string, all: readonly RqTrack[], t: T): { q: string; a: string } | null {
+  for (const rows of [all.filter((x) => !x.ended), all]) {
+    const f = rqFind(question, t, rows.map((x, i): RqRecord => ["track", String(i), x.more ? `${x.title} ${t("rn_rq_parcel")}` : x.title])); if (!f) continue;
+    const got = f.map(([, i]) => rows[Number(i)]!); return got.length === 1 ? { q: got[0]!.title, a: got[0]!.says } : { q: t("rn_from_records"), a: got.map((x) => `${x.title}\n${x.says}`).join("\n\n") };
+  }
+  return null;
 }

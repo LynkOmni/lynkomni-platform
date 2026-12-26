@@ -3,15 +3,15 @@ answered on the device, offline and with no AI, with the figure that stands in t
 
 A question counts only when it names an item, a customer or an invoice of this business, and when every other word of it only asks: for a
 price, what is in stock or what is still owed (rn_rq_... in web/rian). One word that says something else ("last week", "sold", "supplier"),
-or a question about what the business itself owes, goes to the chat. What the person may not read is never handed in.
+or a question about what the business itself owes, goes to the chat. For a person at home it is what they wait for: "Where is my order?". What the person may not read is never handed in.
 The Python reference; ts/src/rianrecords.ts must agree on every case of contract/vectors/rian-records.v1.json (python3 tools/rian_records_vectors.py)."""
 import re, unicodedata
 
 from core import rian_plans as P, rian_zap as Z
 
 LINES_MAX, NAME_TAIL = 5, 3                                                  # answers shown at once; signs of a Korean ending glued to a name
-KINDS = ("price", "stock", "owes")
-OF = {"item": ("price", "stock"), "customer": ("owes",), "invoice": ("owes",)}   # what each kind of record can say
+KINDS = ("price", "stock", "owes", "where")
+OF = {"item": ("price", "stock"), "customer": ("owes",), "invoice": ("owes",), "track": ("where",)}   # what each kind of record can say
 
 
 def _un(c):
@@ -51,7 +51,7 @@ def find(question, w, records):
         return None
     small = set(Z.words(w["rn_rq_small"]))
     asks = {k: set(Z.words(w[f"rn_rq_{k}"])) - small for k in KINDS}
-    known = small.union(*asks.values(), Z.words(" ".join(w[f"rn_rx_{k}"].replace("{name}", " ") for k in KINDS)))
+    known = small.union(*asks.values(), Z.words(" ".join(w[f"rn_rx_{k}"].replace("{name}", " ") for k in KINDS if k != "where")))
 
     def rest(t):
         """The words that neither name nor ask, and what is asked for."""

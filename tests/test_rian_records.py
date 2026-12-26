@@ -16,6 +16,17 @@ class RianRecords(unittest.TestCase):
             for q, want in asked:
                 self.assertEqual(want, R.find(q, V.words(lang), V.RECORDS), (lang, q))
 
+    def test_where_is_my_order(self):
+        for q, want in V.ASKED_WAITS:
+            self.assertEqual(None if want is None else [["where", i] for i in want], R.find(q, V.words("en"), V.WAITS), q)
+        import json
+        for lang in PV.langs():                                                # the plain question of every language: its own word for an order beside a word that asks
+            with open(os.path.join(ROOT, "web", "tracking", "strings.en.json" if lang == "en" else os.path.join("i18n", lang + ".json")), encoding="utf-8") as f:
+                d = json.load(f)
+            w, order = V.words(lang), d.get("texts", d)["trk_k_order"]
+            for ask in w["rn_rq_where"].split(", ")[:2]:
+                self.assertEqual([["where", "o"]], R.find(f"{ask} {order}?", w, [["track", "o", f"{order} · Umoja Shop {w['rn_rq_parcel']}"], ["track", "r", "Xyz · City"]]), (lang, ask, order))
+
     def test_every_language_asks_for_exactly_the_right_thing(self):
         for lang in PV.langs():
             w = V.words(lang)

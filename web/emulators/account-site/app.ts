@@ -31,7 +31,7 @@ import { Tracking } from "../../../ts/src/tracking.js";
 import type { View as TrackView } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { trackerHtml } from "../../../ts/src/trackview.js";
-import { homeItem, homeNeed, trackHome, trackHomeHtml } from "../../../ts/src/trackhome.js";
+import { homeItem, homeNeed, homeSays, trackHome, trackHomeHtml } from "../../../ts/src/trackhome.js";
 import type { HomeItem } from "../../../ts/src/trackhome.js";
 import { browserFacts, chooseInterface, layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout } from "../../../ts/src/turn.js";
@@ -321,6 +321,12 @@ const TRACKED: Record<string, { kind: string; record: string; from?: string }> =
   t4: { kind: "repair", record: REPAIR, from: "shop_name" }, t5: { kind: "queue_ticket", record: TICKET, from: "client_pharmacy" }, t6: { kind: "data_request", record: DATA_REQ },
 };
 const trackTitle = (ref: string): string => { const x = TRACKED[ref]; if (!x) return ""; return x.kind === "order" && x.from ? t("order_from", { shop: t(x.from) }) : `${t(`trk_k_${x.kind}`)}${x.from ? ` · ${t(x.from)}` : ""}`; };
+/** What this person waits for, for LynkAssist's chat ("Where is my order?"): the same words as on the Track page. */
+const trackWaits = (): { title: string; says: string; ended: boolean; more: boolean }[] => Object.entries(TRACKED).flatMap(([ref, x]) => {
+  const now = T_NOW(), v = TRK.view(x.kind, x.record, "customer", now), i = homeItem(TRK, x.kind, x.record, ref, now); return v && i ? [{ title: trackTitle(ref), says: homeSays(v, i.late, trackLook()), ended: i.ended, more: ["order", "market_order", "delivery", "shipment"].includes(x.kind) }] : [];
+});
+/** The Ask box answers from what this person waits for first, then from the price list, then from the saved answers. */
+const askFirst = (q: string): ReturnType<typeof rpEntry> => { if (!lateReady()) return []; const own = RO.asked(q); return own ? [{ id: "records", topic: "status_word", ...own, source: "records" }] : late<typeof rpEntry>("rpEntry")(q, knowledge(), t, S.lang); };
 const pageAt = (path: string): Page | null => PAGES.find((p) => pagePath(p) === path) ?? null;
 function trackPage(now: number): string {
   const items = Object.entries(TRACKED).map(([ref, x]) => homeItem(TRK, x.kind, x.record, ref, now)).filter((x): x is HomeItem => x !== null);
@@ -396,7 +402,7 @@ function notificationSettings(): string {
 /** LynkAssist's chat (ts/src/rianview.ts) for a person, from the page's later part; its models are a sample here, its ready answers are the real ones. */
 const RO: RianDemo = madeLater<RianDemo>((): RianDemo => new (late<typeof RianDemo>("RianDemo"))({ t, icon, picture: (place) => chatPictureHtml(CHAT, "assistant", place), day: new Date(T_NOW() * 1000).toISOString().slice(0, 10),
   number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang,
-  country: () => S.country, online: () => S.link !== "offline", redraw: () => roDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledge(), role: () => "person", memory: { lines: () => (MDP.memoryOn ? MD_MEM.map((m) => (m.own ? m.what : t(m.what))) : []), keep: (text) => mdKeep(text), forget: (x) => { MD_MEM = MD_MEM.filter((m) => (m.own ? m.what : t(m.what)) !== x); }, on: () => MDP.memoryOn, turn: (on) => { MDP.memoryOn = on; } }, plan: "free", trade: () => "person", canRead: ["message"] }));
+  country: () => S.country, online: () => S.link !== "offline", redraw: () => roDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledge(), role: () => "person", waits: () => trackWaits(), memory: { lines: () => (MDP.memoryOn ? MD_MEM.map((m) => (m.own ? m.what : t(m.what))) : []), keep: (text) => mdKeep(text), forget: (x) => { MD_MEM = MD_MEM.filter((m) => (m.own ? m.what : t(m.what)) !== x); }, on: () => MDP.memoryOn, turn: (on) => { MDP.memoryOn = on; } }, plan: "free", trade: () => "person", canRead: ["message"] }));
 function roDraw(): void { const f = document.activeElement as HTMLTextAreaElement | null, id = f?.id ?? "", at = f && "selectionStart" in f ? f.selectionStart : null; draw(); if (!id.startsWith("rn-")) return; const n = document.getElementById(id) as HTMLTextAreaElement | null; n?.focus({ preventScroll: true }); if (n && at !== null) n.setSelectionRange(at, at); }
 const roHtml = (): string => { if (lateReady()) return RO.html(); whenLate(() => { if (S.screen === "assist") draw(); }); return skeletonHtml("list", t("loading")); };
 const ASSIST_DEMO: Record<string, string> = { change_language: "ah_demo_lang", lock_everything: "lock_title" };
@@ -933,7 +939,7 @@ function overlay(): string {
       return wrap("", commandBar(S.query, search([...index, { id: "names-az", kind: "help", title: t("nm_az_title"), act: "open:names-az" }, ...nameEntries(t)], S.query), t, icon, true, index.filter((e) => e.kind === "action").slice(0, 3).map((e) => e.title)));
     }
     case "help": return wrap("end", helpPanel(t(`page_${signedIn() ? (S.screen as Page) : "security"}`), [...(S.screen === "storefront" || S.screen === "support" ? [{ id: "3", title: t("help_storefront"), href: "/faq/storefront/start" }] : []), ...(S.screen === "security" || S.screen === "messages" || S.screen === "assist" || S.screen === "notifications" ? [{ id: "4", title: t("lock_title"), href: "/faq/account/lock-everything" }, { id: "5", title: t("page_messages"), href: "/faq/account/messages" }, { id: "6", title: t("page_assist"), href: "/faq/assist/history" }] : []), { id: "1", title: t("help_article_1"), href: "/faq/account/recovery" }, { id: "2", title: t("help_article_2"), href: "/faq/account/passkeys" }, { id: "names", title: t("nm_az_title"), href: "/names" }], t, icon,
-      askBox({ query: S.ask, results: S.ask ? kpMore(lateReady() ? late<typeof rpEntry>("rpEntry")(S.ask, knowledge(), t, S.lang) : [], lookup(knowledge(), S.ask)) : [], suggest: knowledge().slice(0, 3).map((e) => e.q), online: S.link !== "offline", builtOn: dateOf(T_NOW()) }, t, icon)));
+      askBox({ query: S.ask, results: S.ask ? kpMore(askFirst(S.ask), lookup(knowledge(), S.ask)) : [], suggest: knowledge().slice(0, 3).map((e) => e.q), online: S.link !== "offline", builtOn: dateOf(T_NOW()) }, t, icon)));
     case "bell": {
       const present = AREAS.filter((a) => S.lines.some((l) => MESSAGES.kinds[l.kind]?.area === a)).map((a) => ({ id: a, label: t(`ntf_area_${a}`) }));
       return wrap("end", bell(shownLines(), { filter: S.bellFilter, lastOpened: S.lastOpened, areas: present }, t, icon, (ms) => clock(ms)));

@@ -30,7 +30,8 @@ import { riAnswer, riAskModel, riHomeDecimal, riNewPack, riNumbersIn, riPlain, r
 import type { RiJob, RiPack, RiPrompt } from "./rian.js";
 import { rzCommon } from "./rianfind.js";
 import { rpFind, rpTell } from "./rianplans.js";
-import { rqTell } from "./rianrecords.js";
+import { rqTell, rqWaits } from "./rianrecords.js";
+import type { RqTrack } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -46,6 +47,8 @@ export interface RnHost {
   flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, file: RfResult) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
   /** The business's own records for the one-tap tasks; without them a task is asked like any question. */
   tasks?: RkHost["tasks"];
+  /** What a person waits for, as their Track page says it now. */
+  waits?: () => readonly RqTrack[];
   /** What the person asked LynkAssist to remember, on the page What LynkAssist remembers. keep gives the word that says what happened. */
   memory?: { lines: () => readonly string[]; keep: (text: string) => "rn_mem_done" | "rn_mem_off" | "rn_mem_secret" | "rn_mem_no"; forget: (line: string) => void; on: () => boolean; turn: (on: boolean) => void };
   /** The voice that reads aloud; the device's own when not given. */
@@ -104,7 +107,7 @@ export class RianView {
   }
   /** A question about a price, what is in stock or what a customer owes, answered from the records of this moment; and one about what a plan of LynkOmni gives, from the price list itself. The business's own approved answer comes first. */
   private plans(q: string, zap: RzAnswer): RzAnswer {
-    if (zap.kind === "sure" && zap.from !== "pack") return zap; const h = this.h, own = h.tasks && !this.alone ? rqTell(q, h.tasks.records(), { t: h.t, money: h.tasks.money, count: (n) => h.number(String(n)), day: h.dayText, today: h.day(), canRead: h.canRead, role: h.me.role }) : null;
+    if (zap.kind === "sure" && zap.from !== "pack") return zap; const h = this.h, own = h.tasks && !this.alone ? rqTell(q, h.tasks.records(), { t: h.t, money: h.tasks.money, count: (n) => h.number(String(n)), day: h.dayText, today: h.day(), canRead: h.canRead, role: h.me.role }) : h.waits ? rqWaits(q, h.waits(), h.t) : null;
     if (own) return { ...zap, kind: "sure", from: "business", id: "records", q: own.q, a: own.a, source: "records", options: [] }; const f = rpFind(q, h.t, rzCommon(this.pack)); if (!f) return zap;
     const said = rpTell(f, h.t, h.lang, h.pack.find((e) => e.id === `where-${f.family}`)?.a ?? ""); return { ...zap, kind: "sure", from: "pack", id: `plan-${f.family}`, q: said.q, a: said.a, source: "services/billing.py", options: [] };
   }

@@ -9,6 +9,8 @@ from tools import rian_plans_vectors as PV  # noqa: E402
 
 RECORDS = [["item", "a", "A-1"], ["item", "r5", "Rice 5 kg"], ["item", "r25", "Rice 25 kg"], ["item", "m", "大米"], ["item", "s", "Sugar"], ["item", "c", "Cooking oil"], ["item", "z", "쌀"], ["customer", "Contoso", "Contoso"], ["customer", "Fabrikam Farms", "Fabrikam Farms"],
            ["customer", "Sugar Traders", "Sugar Traders"], ["invoice", "INV-1007", "INV-1007"]]
+WAITS = [["track", "1", "Order from Umoja Shop parcel, package, delivery"], ["track", "2", "Repair · Umoja Shop"], ["track", "3", "Queue ticket · City Pharmacy"], ["track", "4", "Order from City Pharmacy parcel, package, delivery"]]
+ASKED_WAITS = [("Where is my order?", ["1", "4"]), ("where is my parcel", ["1", "4"]), ("When will my delivery from Umoja arrive?", ["1"]), ("When does my order from Umoja Shop arrive?", ["1"]), ("Is my repair ready?", ["2"]), ("City Pharmacy", ["3", "4"]), ("Cancel my order", None), ("Where is my husband?", None), ("Where is it?", None)]
 # (question, what it must find) as people type them
 ASKED = {"en": [("How much is A-1?", [["price", "a"], ["stock", "a"]]), ("How much does A-1 cost?", [["price", "a"]]), ("price of rice 5 kg", [["price", "r5"]]), ("how much rice is left", [["stock", "r5"], ["stock", "r25"]]), ("is there any sugar in stock?", [["stock", "s"]]), ("What does Contoso still owe us?", [["owes", "Contoso"]]),
                 ("contoso balance", [["owes", "Contoso"]]), ("INV-1007", [["owes", "INV-1007"]]), ("Sugar Traders debt", [["owes", "Sugar Traders"]]), ("A-1", [["price", "a"], ["stock", "a"]]), ("Do we have cooking oil?", [["price", "c"], ["stock", "c"]]), ("How much does fabrikam owe", [["owes", "Fabrikam Farms"]]),
@@ -31,7 +33,7 @@ def files():
         w = words(lang)
         qs = [q for q, _ in asked] + [w[f"rn_rx_{k}"].replace("{name}", n) for k, (n, _) in OF.items()]
         cases.append({"lang": lang, "asked": [[q, R.find(q, w, RECORDS)] for q in qs]})
-    return {"contract/vectors/rian-records.v1.json": json.dumps({"records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+    return {"contract/vectors/rian-records.v1.json": json.dumps({"waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 if __name__ == "__main__":

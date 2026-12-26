@@ -352,7 +352,7 @@
  "rn_rq_stock": "stock, left, available, remaining",
  "rn_rq_owes": "owe, owes, unpaid, balance, debt",
  "rn_rq_not": "I owe, we owe",
- "rn_rq_small": "how, much, many, what, is, are, the, of, for, to, me, my, us, do, does, have, we, now, still, it, tell, show, in, any, there, got",
+ "rn_rq_small": "how, much, many, what, is, are, the, of, for, to, me, my, us, do, does, have, we, now, still, it, tell, show, in, any, there, got, from, will, be, has",
  "rn_rx_price": "What does {name} cost?",
  "rn_rx_stock": "How much {name} is in stock?",
  "rn_rx_owes": "What does {name} still owe?",
@@ -376,5 +376,7 @@
  "rn_mem_forget": "Forget",
  "rn_mem_empty": "Nothing remembered yet.",
  "rn_mem_note": "Kept for this business only. Never card numbers, PINs or codes. Never sold or shared.",
- "rn_mem_on": "Memory on"
+ "rn_mem_on": "Memory on",
+ "rn_rq_where": "where, when, arrive, arrives, coming, status, ready, track, waiting",
+ "rn_rq_parcel": "parcel, package, delivery, goods"
 }
