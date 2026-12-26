@@ -39,11 +39,26 @@ class QueryJoin:
     # ---- a person's page: the one public address the screens use
     def call(s, person, business, device, body, now=None):
         """person, business and device come from the signed-in session. Somebody without a role there gets a closed door and learns nothing."""
-        l = s._people(business); name, role = l.get(person, ("", ""))
-        return s.q.door.call(types.SimpleNamespace(owner=business, name=name, role=role, device=device, team=sorted(l.values()) if role else [], client=None), body, now)
+        l = s._people(business); name, role = l.get(person, ("", "")); client = None if role else s.q.guests.client_of(business, person)
+        if client: name, role = s.q.site.named(business, person, *s._name(person)), "client"
+        return s.q.door.call(types.SimpleNamespace(owner=business, name=name, role=role, device=device, team=sorted(l.values()) if role and not client else [], client=client), body, now)
+
+    # ---- a client's own person: the page of an invitation, open to any signed-in person who holds its code
+    def invited(s, code, now=None):
+        """{business, client}: what the person reads before accepting; None once the code has ended."""
+        x = s.q.guests.look(code, now); return x and {"business": s.p.market.shop_name(x["owner"]), "client": x["client"]}
+
+    def accept(s, person, code, now=None):
+        """The business the person may open now, or None. Somebody of the business itself keeps the own role."""
+        x = s.q.guests.look(code, now)
+        if not x or person in s._people(x["owner"]): return None
+        return s.q.guests.accept(code, person, s.q.site.named(x["owner"], person, *s._name(person)), now)
+
+    def businesses(s, person): return [{"business": o, "name": s.p.market.shop_name(o)} for o in s.q.guests.where(person)]
 
     # ---- leaving
     def gone(s, business): s.q.forget(business)
+    def person_gone(s, person): s.q.guests.left(person)
 
 
 def join(platform, visit=Q.fetch):

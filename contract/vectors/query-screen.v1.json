@@ -29,7 +29,8 @@
      {
       "id": "c2qnga019jv3t",
       "name": "Hill Bread",
-      "send": true
+      "send": true,
+      "people": []
      }
     ],
     "sites": [
@@ -1720,6 +1721,26 @@
       "out": []
      }
     ],
+    "drafts": [
+     {
+      "id": 1,
+      "kind": "redirects",
+      "site": "ama-cafe.example",
+      "name": "",
+      "month": null,
+      "rows": [
+       [
+        "https://ama-cafe.example/old",
+        "https://ama-cafe.example/rye"
+       ],
+       [
+        "https://ama-cafe.example/fair",
+        null
+       ]
+      ],
+      "all": 2
+     }
+    ],
     "speeds": [
      {
       "page": "",
@@ -2993,6 +3014,7 @@
     },
     "server_log": [],
     "drafted": [],
+    "drafts": [],
     "speeds": [
      {
       "page": "",
@@ -3176,6 +3198,7 @@
     },
     "server_log": [],
     "drafted": [],
+    "drafts": [],
     "speeds": [],
     "moves": [],
     "listed": [],

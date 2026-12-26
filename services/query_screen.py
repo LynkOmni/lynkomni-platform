@@ -78,7 +78,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     kept = {
         "who": who, "role": role, "plan": c.tier(owner), "used": {"pages": used[0] if used else 0, "reports": drafted},
         "team": [] if me else [{"who": a, "role": b} for a, b in team],
-        "clients": [{"id": x["id"], "name": x["name"], "send": x["send"]} for x in c.keep.clients(owner) if not me or x["id"] == client],
+        "clients": [{"id": x["id"], "name": x["name"], "send": x["send"], **({} if me else {"people": c.guests.people(owner, x["id"])})} for x in c.keep.clients(owner) if not me or x["id"] == client],
         "sites": sites, "words": words, "elsewhere": 0 if me else elsewhere,
         "goals": [{"site": g["website"], "kind": g["kind"], "word": g["word"], "target": g["target"], "by_day": g["by_day"]} for g in c.keep.goals(owner, t) if g["website"] in names],
         "facts": desk.facts(owner, site), "meanings": desk.meanings(owner, site), "noted": desk.noted(owner, site), "law": [p for p, in db.execute("select page from qy_law where owner=? and site=? order by page", (owner, site))], "links": lists,
@@ -133,7 +133,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "ai": {"assistants": [] if me or not c.asks.source else c.asks.source.assistants(), "accounts": [] if me else c.asks.accounts(owner, t), "result": c.asks.result(owner, site, t)},
         "all": [r for r in see.overview(owner, t) if r["site"] in names], "robots": see.robots(t), "tell": {k: v for k, v in see.tell_state(owner, site).items() if k in ("key", "state")} if not me else {"key": "", "state": ""},
         "server_log": c.logs.result(owner, site, t), "drafted": [{"word": w, "text": x, "out": json.loads(o)} for w, x, o in db.execute("select word, text, out from qy_text where owner=? and site=? order by id desc limit ?", (owner, site, S["drafts"]))],
-        "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "lands": desk.lands(owner, site), "proofs": [] if me else c.proofs(owner, site), "shop": None if me else c.shop.report(owner, site, t), "near": None if me else c.near.report(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
+        "drafts": [] if me else c.draft_cards(owner, S["cards"]), "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "lands": desk.lands(owner, site), "proofs": [] if me else c.proofs(owner, site), "shop": None if me else c.shop.report(owner, site, t), "near": None if me else c.near.report(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
     if me:
         for k in STAFF_ONLY:
             if k in kept: kept[k] = []

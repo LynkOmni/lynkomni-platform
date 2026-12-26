@@ -3370,6 +3370,12 @@
   "kept_bytes": 4194304,
   "answers_kept": 100000
  },
+ "guests": {
+  "days": 7,
+  "most": 20,
+  "address": "app.lynkomni.com/search-research/invited#",
+  "rule": "A client's own person comes in only with a code an owner or a manager makes: shown once, sent by that person, used once, ended after days. It is kept only as a digest and stands after the # of the address. The person signs in to LynkOmni, sees who invites and whose websites these are, and accepts. Nobody who has a role in the business comes in as a client's person. The business ends it at any time."
+ },
  "leave": {
   "days": 7,
   "ticket_minutes": 10
@@ -3381,6 +3387,7 @@
   "words": 1000,
   "words_more": 500,
   "drafts": 5,
+  "cards": 20,
   "pages_shown": 2000,
   "findings": 1000,
   "old": 1000,

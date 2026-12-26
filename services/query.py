@@ -224,6 +224,8 @@ class QueryCloud:
         s.shop = QueryMarket(s)                         # its shop: query_market.MarketDoor(platform.market)
         from services.query_leave import QueryLeave
         s.leave = QueryLeave(s)
+        from services.query_guests import QueryGuests
+        s.guests = QueryGuests(s)
         from services.query_harm import QueryHarm
         s.harm = QueryHarm(s)
         from services.query_door import QueryDoor
@@ -490,6 +492,20 @@ class QueryCloud:
         return i
 
     def drafts(s, owner): return [{"id": i, "kind": k, **json.loads(a)} for i, k, a in s.db.execute("select id, kind, about from qy_draft where owner=? and state='draft' order by id", (owner,))]
+
+    def draft_cards(s, owner, most):
+        """What the cloud prepared and a person has not decided yet, the newest first, in the few lines a screen shows of each."""
+        l = s.db.execute("select id, kind, about from qy_draft where owner=? and state='draft' order by id desc limit ?", (owner, most)).fetchall(); out, name = [], {c["id"]: c["name"] for c in s.keep.clients(owner)}
+        for i, k, a in l:
+            d = json.loads(a); x = {"id": i, "kind": k, "site": d.get("website"), "name": "", "month": d.get("month"), "rows": [], "all": 0}
+            if k == "client_report": rows = [[w, v["visits"]] for w, v in d["websites"].items()]; x.update(name=name.get(d["client"], ""), site=next(iter(d["websites"]), None))
+            elif k == "own_report": rows = []; x["name"] = d["name"]
+            elif k == "redirect": rows = [[d["from"], d["to"]]]
+            elif k == "redirects": rows = [[r["from"], r["to"]] for r in d["redirects"]] + [[r if isinstance(r, str) else r["address"], None] for r in d["ask"]]
+            elif k == "free_and_paid": rows = [[w["word"], w["spend"]] for w in d["words"]]
+            else: continue
+            out.append({**x, "rows": rows[:10], "all": len(rows)})
+        return out
 
     def decide(s, owner, draft_id, who, role, yes):
         if role not in REG["roles"]["approve"] or who == "LynkAssist": raise PermissionError("a person who may approve")

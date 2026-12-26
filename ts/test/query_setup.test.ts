@@ -81,7 +81,7 @@ test("tools: a move in one step, a change proven or not, and the best months, wo
   v.f["ssin"] = "2026-12; 500"; v.act("ss"); assert.ok(v.draw().includes(W["qy_ss_no_data"]!)); assert.equal(v.doc("en", "ltr")!.sections.length, 6);
 });
 test("a result goes in a chat only to one of the business's clients", () => {
-  const { v, w } = make(); v.f["sendway"] = "chat"; v.act("sendopen"); v.f["sendto"] = "a@b.example"; v.act("send"); assert.equal(v.sends.items[0]!.way, "email");   // no client yet, so only email
+  const { v, w } = make(); w.live.clients.clear(); v.f["sendway"] = "chat"; v.act("sendopen"); v.f["sendto"] = "a@b.example"; v.act("send"); assert.equal(v.sends.items[0]!.way, "email");   // no client yet, so only email
   v.f["client"] = "Hill Bread"; v.act("client"); v.act("send"); assert.deepEqual([v.sends.items[0]!.way, v.sends.items[0]!.to, v.sends.items[0]!.card, v.sends.items[0]!.state], ["chat", "Hill Bread", "report", "sent"]); assert.equal(w.live.clients.size, 1);
 });
 test("a word has one form and one fault, the same here and in the cloud (contract/vectors/query-words.v1.json)", () => {

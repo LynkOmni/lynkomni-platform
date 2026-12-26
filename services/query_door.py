@@ -12,7 +12,7 @@ from services.query_screen import nothing_yet, screen
 
 D = Q.REG["door"]
 VISIT = re.compile(r"[a-z0-9]{16,40}\Z")
-SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few"}
+SAID = {"plan_limit", "not_allowed", "not_yours", "not_found", "no_door", "too_few", "too_many"}
 
 
 class QueryDoor:
@@ -54,6 +54,7 @@ class QueryDoor:
             elif kind == "draft": s.q.write.draft(me.owner, me.role, site, d["plan"], t)
             elif kind == "log_key": more = {"key": s.q.logs.make_key(me.owner, me.role, me.name, site, t)}
             elif kind == "everything": more = {"ticket": s.q.leave.ticket(me.owner, me.role, site, t)}
+            elif kind == "invite": more = {"invite": {"client": d["client"], "code": s.q.guests.invite(me.owner, me.role, me.name, d["client"], t)}}
             elif kind == "page_list": more = {"list": s.q.see.page_list(me.owner, site)}
             elif kind == "reviews": more = {"reviews": s.q.shop.reviews(me.owner, me.role, site)}
             else: raise ValueError("not_known")

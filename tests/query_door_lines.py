@@ -31,6 +31,7 @@ def real():
     from services.query_join import join
     p = Platform(); j = join(p, visit); j.q.write.writer = SandboxTextWriter(); p.business.create("m", "Bakery", "shop", "XX", "USD", now=T); p.billing.set_plan("m", "lynkquery", "pro"); p.billing.set_plan("m", "lynkmap", "plus")
     for who, name, role in (("ama", "Ama", "owner"), ("joel", "Joel", "manager"), ("keza", "Keza", "staff")): person(p, who, name, who); p.shared.set_role("m", who, role, "platform")
+    person(p, "cora", "Cora", "cora"); person(p, "zed", "Zed", "zed")
     p.map_cloud.put("m", "branch", "Ama's Bakery", AT, public=True, now=T); p.market.set_shop("m", own={"rule": "fixed", "fee": 0, "by": "own_rider"}, show_offers=True); rye = p.market.put("m", "Rye bread", "pantry", 30000, on_hand_milli=0, now=T)
     for i in range(6): p.market.looked_for("rye bread", [rye], f"v{i}", now=T)
     return p, j
@@ -45,6 +46,9 @@ def main():
             out = {"now": now[0]}
         elif "clock" in x:                     # a day later in LynkOmni: what LynkFlow starts by itself
             now[0] += x.get("days", 0) * 86400; out = {"now": now[0], "ran": [r["automation"] for k in x["clock"] for r in p.flow.tick(k, ["m"], now=now[0])]}
+        elif "invited" in x: out = j.invited(x["invited"], now[0])
+        elif "accept" in x: out = j.accept(x["person"], x["accept"], now[0])
+        elif "on" in x: [p.flow.set_on("m", a) for a in x["on"]]; out = {}
         elif "shown" in x: out = q.site.shown(x["shown"])
         elif "told" in x: out = [e["payload"]["kind"] for e in p.c.store.of("m", "AlertSent")]
         elif "role" in x and "body" not in x: p.shared.set_role("m", x["who"], x["role"], "ama"); out = {}

@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"client_send": "clients", "client_out": "clients", "guest_out": "clients", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
@@ -114,7 +114,7 @@ class QueryKeep:
                 if c["kind"] not in KINDS: raise Refused("not_known")
                 if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
                 when = min(t, c["at"]) if _whole(c.get("at")) else t; s._one(owner, c["kind"], c["data"], when)
-                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.near, s.q.begin, s.q.see, s.q.write, s.q.site, s.q.harm, s.q.leave) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], when, t)
+                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.near, s.q.begin, s.q.see, s.q.write, s.q.site, s.q.harm, s.q.leave, s.q.guests) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], when, t)
                 s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, "site_kept" if c["kind"] == "site_out" and not c["data"]["on"] else c["kind"], about))
             except (Refused, KeyError, TypeError, AttributeError) as e:
                 s.db.execute("rollback to one")
@@ -254,6 +254,14 @@ class QueryKeep:
     def _later(s, owner, site, kind, word, at):
         r = s.db.execute("select at from qy_goal where owner=? and site=? and kind=? and word=?", (owner, site, kind, word)).fetchone()
         if r and r[0] > at: raise Refused("newer_kept")
+
+    def _decided(s, owner, d, at, now):
+        """Yes or no to what the cloud prepared by itself."""
+        if type(d["yes"]) is not bool or not _whole(d["id"]): raise Refused("not_complete")
+        r = s.db.execute("select kind from qy_draft where id=? and owner=?", (d["id"], owner)).fetchone()
+        if not r: raise Refused("not_found")
+        if not s.db.execute("update qy_draft set state=?, by_who=? where id=? and owner=? and state='draft'", ("approved" if d["yes"] else "refused", s.who, d["id"], owner)).rowcount: raise Refused("wrong_state")
+        return r[0]
 
     def _client(s, owner, d, at, now):
         cid, name = d["id"], " ".join(d["name"].split())
