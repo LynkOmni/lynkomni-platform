@@ -648,6 +648,25 @@
   "tp_why_shift": "Ñawpaqta qullqi kahunta kichay.",
   "tp_why_state": "Kayqa ñam ñawpaqman rirqan. Wakmanta kichay maypi kasqanta rikunaykipaq.",
   "tp_why_stopped": "Kay rantinaqa sayachisqa.",
-  "tp_why_way": "Imaynata pagakunanta akllay."
+  "tp_why_way": "Imaynata pagakunanta akllay.",
+  "mh_carried": "Kunan hukkunapaq apachkan: {n}",
+  "mh_carries": "Wichqasqa qillqakunallata apan",
+  "mh_carry": "Hukkunapaqpas apay",
+  "mh_carry_rule": "Manam pipas apasqanta kichayta atinchu. Sapa punchaw {mb} MB datosllatam aswan achkata llamkachin, bateria pisi kaptin sayan.",
+  "mh_internet": "Internetniyuq",
+  "mh_keeper": "Kay kitip tukuy imanta waqaychan",
+  "mh_left": "{name} waqlisqata apachimurqan, 15 minutotam suyanqa. Icha señal pisilla.",
+  "mh_none": "Manam aparato kaypi kanchu.",
+  "mh_nothing": "Manam imapas suyachkanchu.",
+  "mh_out": "Hurquy",
+  "mh_out_ok": "{name} hurqusqañam. Hukkunaqa mana internetniyuqpas willanakunqaku.",
+  "mh_quiet": "Asllata mana uyarikunchu",
+  "mh_removed": "Kay aparatoqa hurqusqam. Dueñota utaq kamachiqta tapuy.",
+  "mh_rule": "Mana internet kaptin, kay tiendap aparatonkuna munasqankuta rakinakunku, wichqasqa qillqakunatapas kikin purapaq nubeman apanku.",
+  "mh_since": "Ñawpaqnin {time}manta suyachkan",
+  "mh_title": "Kaypi aparatokuna",
+  "mh_waiting": "Nubeta suyachkan: {n}",
+  "mh_way_lan": "Tiendap rednin",
+  "mh_way_wifi": "Wi-Fi chiqalla"
  }
 }

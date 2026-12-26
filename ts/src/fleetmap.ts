@@ -32,10 +32,11 @@ export function fmEdge(z: FmZone): LocPlace[] {
   return Array.from({ length: 36 }, (_, i): LocPlace => { const a = (i * Math.PI) / 18; return [Math.round(c[0] + (Math.cos(a) * z.radius_m * 10_000) / up), Math.round(c[1] + (Math.sin(a) * z.radius_m * 10_000) / side)]; });
 }
 
-/** Places that would cover each other on the screen, put together: each group starts at the first place not in one yet. */
-export function fmGroups(at: readonly ({ x: number; y: number } | null)[], px = 38): number[][] {
+/** wide: how wide each mark is, for marks that carry a name; two of them cover each other sideways long before they do from above.
+ *  Places that would cover each other on the screen, put together: each group starts at the first place not in one yet. */
+export function fmGroups(at: readonly ({ x: number; y: number } | null)[], px = 38, wide: readonly number[] = []): number[][] {
   const out: number[][] = [], done = new Set<number>();
-  at.forEach((p, i) => { if (!p || done.has(i)) return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && Math.hypot(q.x - p.x, q.y - p.y) < px ? [j] : [])); for (const j of g) done.add(j); out.push(g); });
+  at.forEach((p, i) => { if (!p || done.has(i)) return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 32 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2)) ? [j] : [])); for (const j of g) done.add(j); out.push(g); });
   return out;
 }
 

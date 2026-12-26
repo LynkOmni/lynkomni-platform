@@ -648,6 +648,25 @@
   "tp_why_shift": "Apra prima il cassetto dei contanti.",
   "tp_why_state": "È già andato avanti. Lo apra di nuovo per vedere a che punto è.",
   "tp_why_stopped": "Questo articolo è fermato.",
-  "tp_why_way": "Scelga come si paga."
+  "tp_why_way": "Scelga come si paga.",
+  "mh_carried": "Portate ora per altri: {n}",
+  "mh_carries": "Porta solo registrazioni sigillate",
+  "mh_carry": "Porta anche per altri",
+  "mh_carry_rule": "Nessuno può aprire ciò che viene portato. Usa al massimo {mb} MB di dati mobili al giorno e si ferma quando la batteria è scarica.",
+  "mh_internet": "Ha internet",
+  "mh_keeper": "Conserva tutto per questo luogo",
+  "mh_left": "{name} ha inviato qualcosa di danneggiato e aspetta 15 minuti. Forse il segnale è debole.",
+  "mh_none": "Nessun dispositivo vicino.",
+  "mh_nothing": "Niente in attesa.",
+  "mh_out": "Rimuovi",
+  "mh_out_ok": "{name} è stato rimosso. Gli altri si avvisano tra loro, anche senza internet.",
+  "mh_quiet": "Da un momento non si sente",
+  "mh_removed": "Questo dispositivo è stato rimosso. Chiedi al proprietario o a un responsabile.",
+  "mh_rule": "Senza internet, i dispositivi di questo negozio condividono ciò che serve e portano registrazioni sigillate nel cloud l’uno per l’altro.",
+  "mh_since": "La più vecchia aspetta da {time}",
+  "mh_title": "Dispositivi vicini",
+  "mh_waiting": "In attesa del cloud: {n}",
+  "mh_way_lan": "Rete del negozio",
+  "mh_way_wifi": "Wi-Fi diretto"
  }
 }

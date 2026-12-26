@@ -648,6 +648,25 @@
   "tp_why_shift": "Abra primero el cajón del dinero.",
   "tp_why_state": "Esto ya avanzó. Ábralo de nuevo para ver dónde está.",
   "tp_why_stopped": "Este artículo está parado.",
-  "tp_why_way": "Elija cómo se paga."
+  "tp_why_way": "Elija cómo se paga.",
+  "mh_carried": "Ahora lleva para otros: {n}",
+  "mh_carries": "Solo lleva registros sellados",
+  "mh_carry": "Llevar también para otros",
+  "mh_carry_rule": "Nadie puede abrir lo que se lleva. Usa como mucho {mb} MB de datos móviles al día y se detiene cuando queda poca batería.",
+  "mh_internet": "Tiene internet",
+  "mh_keeper": "Guarda todo lo de este lugar",
+  "mh_left": "{name} envió algo dañado y espera 15 minutos. Puede ser una señal débil.",
+  "mh_none": "No hay ningún dispositivo cerca.",
+  "mh_nothing": "No hay nada en espera.",
+  "mh_out": "Quitar",
+  "mh_out_ok": "{name} se ha quitado. Los demás se avisan entre sí, incluso sin internet.",
+  "mh_quiet": "Sin noticias desde hace un momento",
+  "mh_removed": "Este dispositivo se ha quitado. Pregunta al dueño o a un responsable.",
+  "mh_rule": "Sin internet, los dispositivos de esta tienda comparten lo que necesitan y llevan registros sellados a la nube unos por otros.",
+  "mh_since": "El más antiguo espera desde {time}",
+  "mh_title": "Dispositivos cercanos",
+  "mh_waiting": "Esperan a la nube: {n}",
+  "mh_way_lan": "Red de la tienda",
+  "mh_way_wifi": "Wi-Fi directo"
  }
 }

@@ -648,6 +648,25 @@
   "tp_why_shift": "Banza ufungure akabati k’amafaranga.",
   "tp_why_state": "Ibi byamaze gutera imbere. Bifungure na none urebe aho bigeze.",
   "tp_why_stopped": "Iki gicuruzwa cyahagaritswe.",
-  "tp_why_way": "Hitamo uko byishyurwa."
+  "tp_why_way": "Hitamo uko byishyurwa.",
+  "mh_carried": "Ibitwariwe abandi ubu: {n}",
+  "mh_carries": "Gitwara gusa inyandiko zifunze",
+  "mh_carry": "Twarira n’abandi",
+  "mh_carry_rule": "Nta muntu ushobora gufungura ibitwawe. Gikoresha {mb} MB za data ku munsi ntarengwa, kigahagarara iyo batiri ari nke.",
+  "mh_internet": "Gifite interineti",
+  "mh_keeper": "Kibika byose by’aha hantu",
+  "mh_left": "{name} yohereje ikintu cyangiritse, irategereza iminota 15. Ishobora kuba ari umurongo mubi.",
+  "mh_none": "Nta gikoresho kiri hafi.",
+  "mh_nothing": "Nta gitegereje.",
+  "mh_out": "Kuramo",
+  "mh_out_ok": "{name} yakuwemo. Ibindi birabwirana nubwo nta interineti.",
+  "mh_quiet": "Hashize akanya kitumvikana",
+  "mh_removed": "Iki gikoresho cyakuwemo. Baza nyir’ubucuruzi cyangwa umuyobozi.",
+  "mh_rule": "Iyo nta interineti, ibikoresho by’iri duka bisangira ibyo bikeneye kandi bigatwarana inyandiko zifunze mu bubiko bwo kuri murandasi.",
+  "mh_since": "Icya kera gitegereje kuva {time}",
+  "mh_title": "Ibikoresho biri hafi",
+  "mh_waiting": "Bitegereje ububiko: {n}",
+  "mh_way_lan": "Umuyoboro w’iduka",
+  "mh_way_wifi": "Wi-Fi itaziguye"
  }
 }

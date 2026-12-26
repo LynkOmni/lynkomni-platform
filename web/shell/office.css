@@ -294,3 +294,19 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 
 /* a supplier's questions (ts/src/fairpage.ts): every row takes the whole width, so its boxes line up */
 .rows li > .fr-line { flex: 1; min-inline-size: 0; }
+/* A quiz on screen (ts/src/schoolsheet.ts): the learner's choices as full buttons, the pressed one marked by its edge and a tick, never by colour alone. */
+.sch-sheet { display: grid; gap: 20px; padding-inline-start: 1.4em; margin-block: 12px; }
+.sch-sheet li > p { margin-block: 0 10px; }
+.sch-sheet textarea, .sch-sheet input { inline-size: 100%; max-inline-size: 40em; padding: 8px 12px; font: inherit; }
+.sch-wait { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); }
+.sch-wait p { margin-block: 0 4px; }
+.sch-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.sch-choices button[aria-pressed="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); background: var(--brand-subtle); }
+.sch-choices button[aria-pressed="true"]::before { content: "\2713"; margin-inline-end: 6px; }
+/* LynkSchool's paper sheets: a code for each learner, printed and cut apart (section 9B). The code stays dark on light so every scanner reads it. */
+.sch-slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-block: 12px; }
+.sch-slip { margin: 0; padding: 12px; border-radius: var(--radius-control); text-align: center; overflow-wrap: anywhere; background: var(--device-paper); color: var(--on-device-paper); }
+.sch-slip .qr-code { inline-size: 112px; block-size: 112px; }
+.sch-slip .qr-bg { fill: var(--device-paper); }
+.sch-day { white-space: nowrap; }
+.sch-card { display: grid; gap: 6px; max-inline-size: 320px; padding: 16px; margin-block: 8px; border: 1px solid var(--brand-ink); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }

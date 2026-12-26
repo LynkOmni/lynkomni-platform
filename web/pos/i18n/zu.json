@@ -648,6 +648,25 @@
   "tp_why_shift": "Vula idrowa yemali kuqala.",
   "tp_why_state": "Lokhu sekuqhubekile. Kuvule futhi ubone ukuthi kukuphi.",
   "tp_why_stopped": "Le nto imisiwe.",
-  "tp_why_way": "Khetha ukuthi kukhokhwa kanjani."
+  "tp_why_way": "Khetha ukuthi kukhokhwa kanjani.",
+  "mh_carried": "Okuthwalelwa abanye manje: {n}",
+  "mh_carries": "Ithwala amarekhodi avaliwe kuphela",
+  "mh_carry": "Thwalela nabanye",
+  "mh_carry_rule": "Akekho ongavula okuthwelwe. Ayisebenzisi ngaphezu kuka-{mb} MB wedatha yeselula ngosuku, futhi iyama uma ibhethri iphansi.",
+  "mh_internet": "Ine-inthanethi",
+  "mh_keeper": "Igcina konke kwale ndawo",
+  "mh_left": "U-{name} uthumele into eyonakele futhi uzolinda imizuzu engu-15. Kungenzeka isiginali ibuthakathaka.",
+  "mh_none": "Asikho isisetshenziswa esiseduze.",
+  "mh_nothing": "Akukho okulindile.",
+  "mh_out": "Khipha",
+  "mh_out_ok": "U-{name} ukhishiwe. Ezinye zizotshelana ngisho ingekho i-inthanethi.",
+  "mh_quiet": "Akuzwakali okwesikhashana",
+  "mh_removed": "Lesi sisetshenziswa sikhishiwe. Buza umnikazi noma umphathi.",
+  "mh_rule": "Uma ingekho i-inthanethi, izisetshenziswa zalesi sitolo zabelana ngezikudingayo futhi zithwalelana amarekhodi avaliwe aye efwini.",
+  "mh_since": "Elidala kakhulu lilinde kusukela ngo-{time}",
+  "mh_title": "Izisetshenziswa eziseduze",
+  "mh_waiting": "Alinde ifu: {n}",
+  "mh_way_lan": "Inethiwekhi yesitolo",
+  "mh_way_wifi": "I-Wi-Fi ngqo"
  }
 }

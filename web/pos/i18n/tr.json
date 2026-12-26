@@ -648,6 +648,25 @@
   "tp_why_shift": "Önce para çekmecesini açın.",
   "tp_why_state": "Bu zaten ilerledi. Nerede olduğunu görmek için yeniden açın.",
   "tp_why_stopped": "Bu ürün durduruldu.",
-  "tp_why_way": "Nasıl ödeneceğini seçin."
+  "tp_why_way": "Nasıl ödeneceğini seçin.",
+  "mh_carried": "Şu anda başkaları için taşınan: {n}",
+  "mh_carries": "Yalnızca mühürlü kayıt taşır",
+  "mh_carry": "Başkaları için de taşı",
+  "mh_carry_rule": "Taşınanı kimse açamaz. Günde en fazla {mb} MB mobil veri kullanır ve pil azalınca durur.",
+  "mh_internet": "İnterneti var",
+  "mh_keeper": "Bu yerin her şeyini saklar",
+  "mh_left": "{name} bozuk bir şey gönderdi ve 15 dakika bekleyecek. Sinyal zayıf olabilir.",
+  "mh_none": "Yakında cihaz yok.",
+  "mh_nothing": "Bekleyen bir şey yok.",
+  "mh_out": "Çıkar",
+  "mh_out_ok": "{name} çıkarıldı. Diğerleri internet olmasa da birbirine haber verir.",
+  "mh_quiet": "Bir süredir ses yok",
+  "mh_removed": "Bu cihaz çıkarıldı. İşletme sahibine veya yöneticiye sorun.",
+  "mh_rule": "İnternet yokken bu mağazanın cihazları gerekeni paylaşır ve mühürlü kayıtları birbirleri adına buluta taşır.",
+  "mh_since": "En eskisi {time} saatinden beri bekliyor",
+  "mh_title": "Yakındaki cihazlar",
+  "mh_waiting": "Bulutu bekleyen: {n}",
+  "mh_way_lan": "Mağazanın ağı",
+  "mh_way_wifi": "Doğrudan Wi-Fi"
  }
 }

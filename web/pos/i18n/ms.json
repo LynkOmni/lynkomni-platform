@@ -648,6 +648,25 @@
   "tp_why_shift": "Buka laci tunai dahulu.",
   "tp_why_state": "Ini sudah bergerak. Buka semula untuk melihat kedudukannya.",
   "tp_why_stopped": "Barang ini dihentikan.",
-  "tp_why_way": "Pilih cara membayar."
+  "tp_why_way": "Pilih cara membayar.",
+  "mh_carried": "Sedang dibawa untuk orang lain: {n}",
+  "mh_carries": "Hanya membawa rekod bermeterai",
+  "mh_carry": "Bawa untuk orang lain juga",
+  "mh_carry_rule": "Tiada sesiapa boleh membuka apa yang dibawa. Ia menggunakan paling banyak {mb} MB data mudah alih sehari dan berhenti apabila bateri lemah.",
+  "mh_internet": "Ada internet",
+  "mh_keeper": "Menyimpan semuanya untuk tempat ini",
+  "mh_left": "{name} menghantar sesuatu yang rosak dan menunggu 15 minit. Mungkin isyaratnya lemah.",
+  "mh_none": "Tiada peranti berdekatan.",
+  "mh_nothing": "Tiada yang menunggu.",
+  "mh_out": "Keluarkan",
+  "mh_out_ok": "{name} telah dikeluarkan. Yang lain saling memberitahu, walaupun tanpa internet.",
+  "mh_quiet": "Seketika tidak kedengaran",
+  "mh_removed": "Peranti ini telah dikeluarkan. Tanya pemilik atau pengurus.",
+  "mh_rule": "Tanpa internet, peranti kedai ini berkongsi apa yang diperlukan dan saling membawa rekod bermeterai ke awan.",
+  "mh_since": "Yang paling lama menunggu sejak {time}",
+  "mh_title": "Peranti berdekatan",
+  "mh_waiting": "Menunggu awan: {n}",
+  "mh_way_lan": "Rangkaian kedai",
+  "mh_way_wifi": "Wi-Fi terus"
  }
 }

@@ -648,6 +648,25 @@
   "tp_why_shift": "Tatala muamua le atutupe.",
   "tp_why_state": "Ua alu i luma lenei mea. Toe tatala e vaai po o fea o iai.",
   "tp_why_stopped": "Ua taofia lenei oloa.",
-  "tp_why_way": "Filifili pe faʻapefea ona totogi."
+  "tp_why_way": "Filifili pe faʻapefea ona totogi.",
+  "mh_carried": "O loʻo ave nei mo isi: {n}",
+  "mh_carries": "E naʻo faʻamaumauga faʻamaufaʻailoga e ave",
+  "mh_carry": "Ave foʻi mo isi",
+  "mh_carry_rule": "E leai se tasi e mafai ona tatala mea o ave. E faʻaaoga e oʻo i le {mb} MB o faʻamaumauga feaveaʻi i le aso ma taofi pe a maualalo le maa.",
+  "mh_internet": "E iai le initaneti",
+  "mh_keeper": "E teuina mea uma mo lenei nofoaga",
+  "mh_left": "Na lafo mai e {name} se mea ua leaga ma e faʻatali mo le 15 minute. Masalo e vaivai le faʻailo.",
+  "mh_none": "E leai se masini lata ane.",
+  "mh_nothing": "E leai se mea o faʻatali.",
+  "mh_out": "Aveʻese",
+  "mh_out_ok": "Ua aveʻese {name}. O le a taʻu e isi masini e tasi i le isi, e tusa lava pe leai se initaneti.",
+  "mh_quiet": "Ua leva teisi ona lē faʻalogoina",
+  "mh_removed": "Ua aveʻese lenei masini. Fesili i le pule poʻo le taʻitaʻi.",
+  "mh_rule": "A leai se initaneti, e fefaʻasoaaʻi masini a lenei faleoloa i mea latou te manaʻomia, ma ave faʻamaumauga faʻamaufaʻailoga i le ao mo le tasi ma le isi.",
+  "mh_since": "O le mea sili ona tuai ua faʻatali mai le {time}",
+  "mh_title": "Masini lata ane",
+  "mh_waiting": "O loʻo faʻatali i le ao: {n}",
+  "mh_way_lan": "Upega a le faleoloa",
+  "mh_way_wifi": "Wi-Fi saʻo"
  }
 }

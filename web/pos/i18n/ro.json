@@ -648,6 +648,25 @@
   "tp_why_shift": "Deschideți întâi sertarul de bani.",
   "tp_why_state": "Aceasta a mers deja mai departe. Deschideți-o din nou ca să vedeți unde este.",
   "tp_why_stopped": "Acest articol este oprit.",
-  "tp_why_way": "Alegeți cum se plătește."
+  "tp_why_way": "Alegeți cum se plătește.",
+  "mh_carried": "Transportate acum pentru alții: {n}",
+  "mh_carries": "Duce doar înregistrări sigilate",
+  "mh_carry": "Transportați și pentru alții",
+  "mh_carry_rule": "Nimeni nu poate deschide ce se transportă. Folosește cel mult {mb} MB de date mobile pe zi și se oprește când bateria e slabă.",
+  "mh_internet": "Are internet",
+  "mh_keeper": "Păstrează totul pentru acest loc",
+  "mh_left": "{name} a trimis ceva deteriorat și așteaptă 15 minute. Poate că semnalul e slab.",
+  "mh_none": "Nu este niciun dispozitiv în apropiere.",
+  "mh_nothing": "Nimic nu așteaptă.",
+  "mh_out": "Scoateți",
+  "mh_out_ok": "{name} a fost scos. Celelalte își spun între ele, chiar și fără internet.",
+  "mh_quiet": "Nu se aude de o clipă",
+  "mh_removed": "Acest dispozitiv a fost scos. Întrebați proprietarul sau un manager.",
+  "mh_rule": "Fără internet, dispozitivele acestui magazin împart ce le trebuie și duc înregistrări sigilate în cloud unele pentru altele.",
+  "mh_since": "Cea mai veche așteaptă din {time}",
+  "mh_title": "Dispozitive din apropiere",
+  "mh_waiting": "Așteaptă cloudul: {n}",
+  "mh_way_lan": "Rețeaua magazinului",
+  "mh_way_wifi": "Wi-Fi direct"
  }
 }

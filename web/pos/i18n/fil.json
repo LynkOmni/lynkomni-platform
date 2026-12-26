@@ -648,6 +648,25 @@
   "tp_why_shift": "Buksan muna ang kahon ng pera.",
   "tp_why_state": "Umusad na ito. Buksan muli para makita kung nasaan na.",
   "tp_why_stopped": "Itinigil ang panindang ito.",
-  "tp_why_way": "Piliin kung paano babayaran."
+  "tp_why_way": "Piliin kung paano babayaran.",
+  "mh_carried": "Dinadala ngayon para sa iba: {n}",
+  "mh_carries": "Mga selyadong tala lang ang dala",
+  "mh_carry": "Magdala rin para sa iba",
+  "mh_carry_rule": "Walang makakabukas sa dinadala. Gumagamit ito ng hanggang {mb} MB na mobile data bawat araw at humihinto kapag mahina ang baterya.",
+  "mh_internet": "May internet",
+  "mh_keeper": "Itinatago ang lahat para sa lugar na ito",
+  "mh_left": "May sirang ipinadala ang {name} kaya maghihintay ito ng 15 minuto. Maaaring mahina ang signal.",
+  "mh_none": "Walang device sa malapit.",
+  "mh_nothing": "Walang naghihintay.",
+  "mh_out": "Alisin",
+  "mh_out_ok": "Inalis na ang {name}. Magsasabihan ang iba kahit walang internet.",
+  "mh_quiet": "Sandaling walang balita",
+  "mh_removed": "Inalis na ang device na ito. Magtanong sa may-ari o manager.",
+  "mh_rule": "Kapag walang internet, ibinabahagi ng mga device ng tindahang ito ang kailangan nila at dinadala ang mga selyadong tala sa cloud para sa isa't isa.",
+  "mh_since": "Naghihintay ang pinakaluma mula {time}",
+  "mh_title": "Mga kalapit na device",
+  "mh_waiting": "Naghihintay sa cloud: {n}",
+  "mh_way_lan": "Network ng tindahan",
+  "mh_way_wifi": "Direktang Wi-Fi"
  }
 }

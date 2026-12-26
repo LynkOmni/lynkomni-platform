@@ -648,6 +648,25 @@
   "tp_why_shift": "Åpne kasseskuffen først.",
   "tp_why_state": "Dette har allerede gått videre. Åpne det igjen for å se hvor det er.",
   "tp_why_stopped": "Denne varen er stoppet.",
-  "tp_why_way": "Velg hvordan det betales."
+  "tp_why_way": "Velg hvordan det betales.",
+  "mh_carried": "Bæres nå for andre: {n}",
+  "mh_carries": "Bærer bare forseglede oppføringer",
+  "mh_carry": "Bær for andre også",
+  "mh_carry_rule": "Ingen kan åpne det som bæres. Det bruker høyst {mb} MB mobildata om dagen og stopper når batteriet er lavt.",
+  "mh_internet": "Har internett",
+  "mh_keeper": "Tar vare på alt for dette stedet",
+  "mh_left": "{name} sendte noe ødelagt og venter i 15 minutter. Kanskje er signalet svakt.",
+  "mh_none": "Ingen enhet er i nærheten.",
+  "mh_nothing": "Ingenting venter.",
+  "mh_out": "Ta ut",
+  "mh_out_ok": "{name} er tatt ut. De andre sier fra til hverandre, også uten internett.",
+  "mh_quiet": "Ikke hørt på en stund",
+  "mh_removed": "Denne enheten er tatt ut. Spør eieren eller en leder.",
+  "mh_rule": "Uten internett deler enhetene i denne butikken det de trenger, og bærer forseglede oppføringer til skyen for hverandre.",
+  "mh_since": "Den eldste har ventet siden {time}",
+  "mh_title": "Enheter i nærheten",
+  "mh_waiting": "Venter på skyen: {n}",
+  "mh_way_lan": "Butikkens nettverk",
+  "mh_way_wifi": "Wi-Fi direkte"
  }
 }

@@ -648,6 +648,25 @@
   "tp_why_shift": "Fungua droo ya pesa kwanza.",
   "tp_why_state": "Hili tayari limesonga mbele. Lifungue tena kuona liko wapi.",
   "tp_why_stopped": "Bidhaa hii imesimamishwa.",
-  "tp_why_way": "Chagua njia ya kulipa."
+  "tp_why_way": "Chagua njia ya kulipa.",
+  "mh_carried": "Zinazobebwa kwa wengine sasa: {n}",
+  "mh_carries": "Hubeba rekodi zilizofungwa tu",
+  "mh_carry": "Beba na kwa wengine",
+  "mh_carry_rule": "Hakuna anayeweza kufungua kinachobebwa. Hutumia hadi {mb} MB za data ya simu kwa siku na husimama betri ikiwa chini.",
+  "mh_internet": "Kina intaneti",
+  "mh_keeper": "Huhifadhi kila kitu cha mahali hapa",
+  "mh_left": "{name} ilituma kitu kilichoharibika na itasubiri dakika 15. Huenda mawimbi ni dhaifu.",
+  "mh_none": "Hakuna kifaa karibu.",
+  "mh_nothing": "Hakuna kinachosubiri.",
+  "mh_out": "Ondoa",
+  "mh_out_ok": "{name} imeondolewa. Vingine vitaambiana hata bila intaneti.",
+  "mh_quiet": "Hakijasikika kwa muda mfupi",
+  "mh_removed": "Kifaa hiki kimeondolewa. Muulize mmiliki au meneja.",
+  "mh_rule": "Bila intaneti, vifaa vya duka hili hushiriki vinachohitaji na kubebeana rekodi zilizofungwa hadi kwenye wingu.",
+  "mh_since": "Ya zamani zaidi inasubiri tangu {time}",
+  "mh_title": "Vifaa vilivyo karibu",
+  "mh_waiting": "Zinasubiri wingu: {n}",
+  "mh_way_lan": "Mtandao wa duka",
+  "mh_way_wifi": "Wi-Fi moja kwa moja"
  }
 }

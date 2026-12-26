@@ -25,7 +25,7 @@ export const pqInt = (s: string | undefined): number => (/^\d{1,9}$/.test((s ?? 
 /** The sample's staff; a real business's own come from LynkHR or its own list. */
 const PQ_STAFF: readonly LetStaff[] = [{ id: "mia", name: "Mia", role: "manager" }, { id: "olu", name: "Olu", role: "owner" }, { id: "bea", name: "Bea", role: "accountant" }, { id: "leo", name: "Leo", role: "letting" }, { id: "sam", name: "Sam", role: "caretaker" }];
 const PQ_ROLE: Record<LetRole, string> = { owner: "of_role_owner", manager: "of_role_manager", accountant: "of_role_accountant", letting: "prp_letting", caretaker: "prp_caretaker" };
-const PQ_UNITS: Record<string, string> = { home: "prp_home", room: "sch_room", bed: "prp_bed", shop: "of_dept_shop", stall: "prp_market_stall", office: "of_dept_office", storage: "prp_storage", parking: "dv_c_parking", land: "prp_land" };
+const PQ_UNITS: Record<string, string> = { home: "prp_home", room: "prp_room", bed: "prp_bed", shop: "of_dept_shop", stall: "prp_market_stall", office: "of_dept_office", storage: "prp_storage", parking: "dv_c_parking", land: "prp_land" };
 const PQ_KINDS: Record<string, string> = { building: "prp_block_homes", house: "prp_house", estate: "prp_estate", hostel: "prp_hostel", market: "prp_market", mall: "prp_shopping_centre", office: "of_dept_office", warehouse: "wh_f_warehouse", land: "prp_land" };
 const PQ_STATUS: Record<string, string> = { let: "prp_let_tenant", partly: "prp_partly_let", empty: "prp_empty", off: "prp_out_use" };
 const PQ_STATES: Record<string, string> = { draft: "of_claim_submitted", agreed: "prp_waiting_begin", running: "so_promo_on", ended: "ct_st_terminated" };
@@ -174,12 +174,14 @@ export class PropertyView {
     this.more.sample({ place, us, a, b, shop, unit }); this.S.value("olu", place, end, 600_000 * unit, this.t("fa_hint_valuer"));
     const cur2 = cur === "EUR" ? "USD" : "EUR", two = H.addPlace("mia", { name: "Mill Lane 3", kind: "building", currency: cur2, country: this.c.country() || "XX", owners: [{ owner: "Ann", bp: 10000 }], from: end }).id!, m1 = H.addUnit("mia", { place: two, name: "1", kind: "home", area: 6400 }).id!; H.addUnit("mia", { place: two, name: "2", kind: "home", area: 5800 });
     const ml = H.write("leo", terms({ unit: m1, tenants: ["Lena"], from: end, to: letAdd(end, 60), rent: 80_000, deposit: 0, rise: null })).id!; H.agree(ml, "mia"); H.sign(ml, "Lena", H.hash(H.lease(ml)!)); this.join.reset();
+    const L = this.join.L; L.setSpot("mia", place, { lat: -1_286_400, lon: 36_817_200 }); L.setSpot("mia", two, { lat: -1_262_300, lon: 36_803_900 }); L.setHood("mia", place, this.t("prp_hood_eg"));
   }
 
   fileIn(key: string, bytes: Uint8Array, name = ""): boolean { return this.wide.fileIn(key, bytes, name); }
   act(a: string): boolean {
     if (!a.startsWith("of:prp:")) return false; const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), H = this.H, f = this.f, w = this.who;
-    this.day ||= this.c.today; if (this.H.places.length) { if (this.wide.act(rest) || this.join.act(rest)) return true; if (this.more.act(rest)) return true; }
+    this.day ||= this.c.today; const on = this.join.chart.act(a, w); if (on) { this.note = null; if (this.join.chart.chosen) { f["place"] = this.join.chart.chosen; this.open = ""; } return true; }
+    if (this.H.places.length) { if (this.wide.act(rest) || this.join.act(rest)) return true; if (this.more.act(rest)) return true; }
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null; const bp = (key: string): number => { const s = (f[key] ?? "").trim().replace(",", "."); return /^\d{1,3}(\.\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : s ? NaN : 0; };
     if (k === "sample") this.sample();

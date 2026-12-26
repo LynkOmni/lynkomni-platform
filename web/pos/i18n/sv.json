@@ -648,6 +648,25 @@
   "tp_why_shift": "Öppna kassalådan först.",
   "tp_why_state": "Det här har redan gått vidare. Öppna det igen för att se var det är.",
   "tp_why_stopped": "Varan är stoppad.",
-  "tp_why_way": "Välj hur det betalas."
+  "tp_why_way": "Välj hur det betalas.",
+  "mh_carried": "Bärs nu åt andra: {n}",
+  "mh_carries": "Bär bara förseglade poster",
+  "mh_carry": "Bär åt andra också",
+  "mh_carry_rule": "Ingen kan öppna det som bärs. Det använder högst {mb} MB mobildata om dagen och slutar när batteriet är lågt.",
+  "mh_internet": "Har internet",
+  "mh_keeper": "Sparar allt för den här platsen",
+  "mh_left": "{name} skickade något trasigt och väntar i 15 minuter. Signalen kan vara svag.",
+  "mh_none": "Ingen enhet är i närheten.",
+  "mh_nothing": "Ingenting väntar.",
+  "mh_out": "Ta bort",
+  "mh_out_ok": "{name} har tagits bort. De andra berättar det för varandra, även utan internet.",
+  "mh_quiet": "Inte hörd på en stund",
+  "mh_removed": "Den här enheten har tagits bort. Fråga ägaren eller en chef.",
+  "mh_rule": "Utan internet delar butikens enheter det de behöver och bär förseglade poster till molnet åt varandra.",
+  "mh_since": "Den äldsta har väntat sedan {time}",
+  "mh_title": "Enheter i närheten",
+  "mh_waiting": "Väntar på molnet: {n}",
+  "mh_way_lan": "Butikens nätverk",
+  "mh_way_wifi": "Wi-Fi direkt"
  }
 }

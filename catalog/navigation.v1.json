@@ -479,6 +479,62 @@
     "storefront_payouts",
     "storefront_public_page"
    ]
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "developers",
+    "exchange",
+    "protect",
+    "school",
+    "property",
+    "shipments",
+    "bookings",
+    "driving",
+    "sailing",
+    "flying",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings",
+    "checks",
+    "own_apps"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_pay_links",
+    "storefront_payouts",
+    "storefront_public_page"
+   ]
   }
  ],
  "header_ways_in": {
@@ -904,7 +960,8 @@
     "cctv-monitor",
     "cctv-recorder",
     "cctv-camera",
-    "check-phone"
+    "check-phone",
+    "property-homes"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

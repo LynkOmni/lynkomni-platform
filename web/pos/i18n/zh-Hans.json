@@ -648,6 +648,25 @@
   "tp_why_shift": "请先打开现金抽屉。",
   "tp_why_state": "此项已进入下一步。请重新打开查看进度。",
   "tp_why_stopped": "此商品已停售。",
-  "tp_why_way": "请选择付款方式。"
+  "tp_why_way": "请选择付款方式。",
+  "mh_carried": "正在为他人携带：{n}",
+  "mh_carries": "只携带封好的记录",
+  "mh_carry": "也为他人携带",
+  "mh_carry_rule": "谁也打不开所携带的内容。每天最多使用 {mb} MB 移动数据，电量低时会停止。",
+  "mh_internet": "有网络",
+  "mh_keeper": "保存此地点的全部内容",
+  "mh_left": "{name} 发来了损坏的内容，需等待 15 分钟。可能是信号较弱。",
+  "mh_none": "附近没有设备。",
+  "mh_nothing": "没有等待的内容。",
+  "mh_out": "移出",
+  "mh_out_ok": "{name} 已移出。即使没有网络，其他设备也会互相告知。",
+  "mh_quiet": "暂时没有回应",
+  "mh_removed": "此设备已被移出。请询问店主或经理。",
+  "mh_rule": "没有网络时，本店的设备会共享所需信息，并互相把封好的记录带到云端。",
+  "mh_since": "最早的一条从 {time} 开始等待",
+  "mh_title": "附近的设备",
+  "mh_waiting": "等待云端：{n}",
+  "mh_way_lan": "店内网络",
+  "mh_way_wifi": "Wi-Fi 直连"
  }
 }

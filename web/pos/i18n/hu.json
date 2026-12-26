@@ -648,6 +648,25 @@
   "tp_why_shift": "Először nyissa ki a pénztárfiókot.",
   "tp_why_state": "Ez már továbblépett. Nyissa meg újra, hogy lássa, hol tart.",
   "tp_why_stopped": "Ez a termék le van állítva.",
-  "tp_why_way": "Válassza ki a fizetés módját."
+  "tp_why_way": "Válassza ki a fizetés módját.",
+  "mh_carried": "Most másoknak visz: {n}",
+  "mh_carries": "Csak lezárt bejegyzéseket visz",
+  "mh_carry": "Vigyen másoknak is",
+  "mh_carry_rule": "Senki sem tudja megnyitni, amit visz. Naponta legfeljebb {mb} MB mobiladatot használ, és gyenge akkumulátornál leáll.",
+  "mh_internet": "Van internete",
+  "mh_keeper": "Mindent megőriz ehhez a helyhez",
+  "mh_left": "{name} valami sérültet küldött, ezért 15 percet vár. Lehet, hogy gyenge a jel.",
+  "mh_none": "Nincs eszköz a közelben.",
+  "mh_nothing": "Semmi sem vár.",
+  "mh_out": "Vegye ki",
+  "mh_out_ok": "{name} kivéve. A többiek internet nélkül is szólnak egymásnak.",
+  "mh_quiet": "Egy ideje nem hallani",
+  "mh_removed": "Ezt az eszközt kivették. Kérdezze a tulajdonost vagy a vezetőt.",
+  "mh_rule": "Internet nélkül az üzlet eszközei megosztják, amire szükségük van, és egymás lezárt bejegyzéseit viszik a felhőbe.",
+  "mh_since": "A legrégebbi ekkor óta vár: {time}",
+  "mh_title": "Közeli eszközök",
+  "mh_waiting": "A felhőre vár: {n}",
+  "mh_way_lan": "Az üzlet hálózata",
+  "mh_way_wifi": "Wi-Fi közvetlenül"
  }
 }

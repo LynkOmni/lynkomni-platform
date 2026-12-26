@@ -113,7 +113,10 @@
     "measure",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/seaairview.ts"
+   ]
   },
   "air-map": {
    "service": "lynkmotion_air",
@@ -127,7 +130,10 @@
     "measure",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/seaairview.ts"
+   ]
   },
   "trace-map": {
    "service": "lynktrace",
@@ -153,7 +159,10 @@
     "replay",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/guardview.ts"
+   ]
   },
   "sentry-map": {
    "service": "lynksentry",
@@ -167,7 +176,10 @@
     "measure",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "web/emulators/sentry-control-room/app.ts"
+   ]
   },
   "crm-map": {
    "service": "lynkcrm",
@@ -328,7 +340,10 @@
     "units",
     "zones"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/schoolcareview.ts"
+   ]
   },
   "property-map": {
    "service": "lynkproperty",
@@ -340,7 +355,11 @@
     "near_me",
     "layers"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/propertyjoin.ts",
+    "web/emulators/property-homes/app.ts"
+   ]
   },
   "check-map": {
    "service": "lynkcheck",

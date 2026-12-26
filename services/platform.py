@@ -297,3 +297,7 @@ class Platform(_Base):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay
         return MeshRelay(ccbox, db=s.c.store.db, **kw)
+    def mesh_cloud(s, deliver=None, **kw):
+        """LynkMesh's cloud side: passes, keys and what other devices carry here (section 14)."""
+        from services.mesh import MeshCloud
+        return MeshCloud(s, deliver, **kw)

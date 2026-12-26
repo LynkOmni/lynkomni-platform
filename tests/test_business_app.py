@@ -23,7 +23,7 @@ class Register(unittest.TestCase):
         with open(os.path.join(ROOT, "web", "emulators", "merchant-phone", "app.ts"), encoding="utf-8") as f:
             app = f.read()
         hubs = _re.findall(r'(\w+): "lynk', _re.search(r"const OF_HUB[^{]*\{([^}]*)\}", app).group(1))
-        line = next(x for x in app.splitlines() if "extra = officeHub(id, OF_HUB[id]!)" in x)
+        line = "\n".join(x for x in app.splitlines() if "officeHub(id, OF_HUB[id]!)" in x and x.lstrip().startswith("case "))   # its own case, or the shared one
         self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
 
     def test_a_message_that_goes_never_draws_the_page_again(self):

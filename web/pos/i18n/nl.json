@@ -648,6 +648,25 @@
   "tp_why_shift": "Open eerst de kassalade.",
   "tp_why_state": "Dit is al verder gegaan. Open het opnieuw om te zien waar het is.",
   "tp_why_stopped": "Dit artikel is gestopt.",
-  "tp_why_way": "Kies hoe er wordt betaald."
+  "tp_why_way": "Kies hoe er wordt betaald.",
+  "mh_carried": "Nu mee voor anderen: {n}",
+  "mh_carries": "Brengt alleen verzegelde gegevens weg",
+  "mh_carry": "Ook voor anderen meenemen",
+  "mh_carry_rule": "Niemand kan openen wat wordt meegenomen. Het gebruikt hoogstens {mb} MB mobiele data per dag en stopt als de batterij bijna leeg is.",
+  "mh_internet": "Heeft internet",
+  "mh_keeper": "Bewaart alles voor deze plek",
+  "mh_left": "{name} stuurde iets beschadigds en wacht 15 minuten. Misschien is het signaal zwak.",
+  "mh_none": "Er is geen apparaat in de buurt.",
+  "mh_nothing": "Er wacht niets.",
+  "mh_out": "Verwijderen",
+  "mh_out_ok": "{name} is verwijderd. De andere vertellen het elkaar, ook zonder internet.",
+  "mh_quiet": "Even niets gehoord",
+  "mh_removed": "Dit apparaat is verwijderd. Vraag de eigenaar of een manager.",
+  "mh_rule": "Zonder internet delen de apparaten van deze winkel wat ze nodig hebben en brengen ze verzegelde gegevens voor elkaar naar de cloud.",
+  "mh_since": "De oudste wacht sinds {time}",
+  "mh_title": "Apparaten in de buurt",
+  "mh_waiting": "Wachten op de cloud: {n}",
+  "mh_way_lan": "Netwerk van de winkel",
+  "mh_way_wifi": "Wi-Fi rechtstreeks"
  }
 }

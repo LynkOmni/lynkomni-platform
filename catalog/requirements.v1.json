@@ -24,7 +24,8 @@
   "lynksafety",
   "lynkfaq",
   "lynkstatus",
-  "lynkmarket"
+  "lynkmarket",
+  "lynkmesh"
  ],
  "steps": [
   {
@@ -23294,6 +23295,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "MSH-01",
+   "title": "A sale reaches the cloud over seven devices in a row, and the answer comes back",
+   "does": "A sale reaches the cloud over seven devices in a row, and the answer comes back",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-02",
+   "title": "A call for help passes eight devices and no further, and over a low battery",
+   "does": "A call for help passes eight devices and no further, and over a low battery",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-03",
+   "title": "The kitchen and the till show the same tickets with the internet down",
+   "does": "The kitchen and the till show the same tickets with the internet down",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-04",
+   "title": "Three tills sell the same stock apart and agree to the unit",
+   "does": "Three tills sell the same stock apart and agree to the unit",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-05",
+   "title": "Two people count the same shelf apart: the later shows, the other is kept for a person",
+   "does": "Two people count the same shelf apart: the later shows, the other is kept for a person",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-06",
+   "title": "A removed phone learns nothing more, although everybody is offline",
+   "does": "A removed phone learns nothing more, although everybody is offline",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-07",
+   "title": "A stranger's device carries a sealed batch and can neither read nor change it",
+   "does": "A stranger's device carries a sealed batch and can neither read nor change it",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-08",
+   "title": "Nobody but the cloud can say accepted",
+   "does": "Nobody but the cloud can say accepted",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-09",
+   "title": "A device that sends wrong packets is left out for fifteen minutes, and the owner is told without blame",
+   "does": "A device that sends wrong packets is left out for fifteen minutes, and the owner is told without blame",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-10",
+   "title": "Two hundred batches, five carriers, one each in the cloud",
+   "does": "Two hundred batches, five carriers, one each in the cloud",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-11",
+   "title": "The shop's Wi-Fi goes and nobody is left alone",
+   "does": "The shop's Wi-Fi goes and nobody is left alone",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-12",
+   "title": "Only what is missing goes, never the whole again",
+   "does": "Only what is missing goes, never the whole again",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-13",
+   "title": "A meeting too short for everything: what matters first, the rest next time, nothing twice",
+   "does": "A meeting too short for everything: what matters first, the rest next time, nothing twice",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-14",
+   "title": "Carrying never costs the carrier more than the owner allowed",
+   "does": "Carrying never costs the carrier more than the owner allowed",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-15",
+   "title": "A photo of 700,000 bytes comes from two neighbours in pieces, one of them broken",
+   "does": "A photo of 700,000 bytes comes from two neighbours in pieces, one of them broken",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-16",
+   "title": "A waiter's phone carries the stock records it may not read",
+   "does": "A waiter's phone carries the stock records it may not read",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-17",
+   "title": "The device that keeps everything goes and the next takes over",
+   "does": "The device that keeps everything goes and the next takes over",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-18",
+   "title": "A card number or an order to pay never travels",
+   "does": "A card number or an order to pay never travels",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-19",
+   "title": "Two weeks without internet: the pass ends, the sales do not",
+   "does": "Two weeks without internet: the pass ends, the sales do not",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
+  },
+  {
+   "id": "MSH-20",
+   "title": "A market day: thirty devices of six shops, one with internet, everything arrives once and every shop sees only its own",
+   "does": "A market day: thirty devices of six shops, one with internet, everything arrives once and every shop sees only its own",
+   "products": [
+    "lynkmesh"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; real rules on the sandbox keys and cloud, not on real radios",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/meshlive.test.ts; project doc claude/lynkomni-lynkmesh-tasks.md"
   }
  ]
 }

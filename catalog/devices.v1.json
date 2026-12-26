@@ -596,7 +596,8 @@
    "health-supply": "LynkTab",
    "property-home": "LynkMobile",
    "order-board": "LynkDScreen",
-   "help-page": "LynkMobile"
+   "help-page": "LynkMobile",
+   "property-homes": "LynkMobile"
   }
  },
  "shapes": {

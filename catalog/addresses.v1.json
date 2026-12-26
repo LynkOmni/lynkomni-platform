@@ -777,7 +777,8 @@
   "/{username}/help",
   "/{username}/help/{brand}",
   "/{username}/map",
-  "/{username}/booking"
+  "/{username}/booking",
+  "/{username}/homes"
  ],
  "username_rule": {
   "format": "instagram",
@@ -1116,7 +1117,8 @@
     "shop.lynkomni.com/{username}/chat",
     "shop.lynkomni.com/{username}/help",
     "shop.lynkomni.com/{username}/help/{brand}",
-    "shop.lynkomni.com/{username}/booking"
+    "shop.lynkomni.com/{username}/booking",
+    "shop.lynkomni.com/{username}/homes"
    ]
   }
  },
@@ -1161,7 +1163,8 @@
    "school-family",
    "booking-page",
    "property-home",
-   "help-page"
+   "help-page",
+   "property-homes"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",

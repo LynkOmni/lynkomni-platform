@@ -464,7 +464,8 @@
     "refused",
     "down"
    ],
-   "rule": "One ad for one home at a time, made from the home itself, never with a tenant's name or the exact door. Another site counts as live only when that site says so. When the home is let, every ad comes down by itself."
+   "rule": "One ad for one home at a time, made from the home itself, never with a tenant's name or the exact door. Another site counts as live only when that site says so. When the home is let, every ad comes down by itself. What an ad asks each month is the rent with every other cost that must be paid, and the deposit is shown before anyone gives anything.",
+   "costs_max": 6
   },
   "cover": {
    "kinds": [
@@ -492,6 +493,16 @@
     "ended"
    ],
    "rule": "Only a licensed insurer offers cover. The price and what it covers are shown first, the person who pays says yes, and cover counts only when the insurer confirms it. The premium goes to the insurer; LynkOmni never holds it. A claim is made by a person and only the insurer answers it."
+  },
+  "homes": {
+   "views_most": 3,
+   "reports": [
+    "not_real",
+    "wrong_price",
+    "money_first",
+    "unfair"
+   ],
+   "rule": "Anyone may look at the homes a business has to let, without an account. The whole cost each month and the deposit are shown first, and only the neighbourhood, never the exact door, the business's tenants or who else applied. Booking a viewing, applying and reporting need an account. A person holds at most the viewings kept here at one time. The exact address is shown to somebody with an agreed viewing until it ends. Everybody who applies for a home is asked for the same, and a person decides. A report goes to LynkSafety, once for each person and ad, and the business is never told who reported; a report takes nothing down by itself."
   }
  }
 }

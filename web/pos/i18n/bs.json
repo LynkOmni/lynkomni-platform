@@ -648,6 +648,25 @@
   "tp_why_shift": "Prvo otvorite ladicu kase.",
   "tp_why_state": "Ovo je već otišlo dalje. Otvorite ponovo da vidite gdje je.",
   "tp_why_stopped": "Ovaj artikal je zaustavljen.",
-  "tp_why_way": "Odaberite način plaćanja."
+  "tp_why_way": "Odaberite način plaćanja.",
+  "mh_carried": "Sada nosi za druge: {n}",
+  "mh_carries": "Samo nosi zapečaćene zapise",
+  "mh_carry": "Nosi i za druge",
+  "mh_carry_rule": "Niko ne može otvoriti ono što se nosi. Troši najviše {mb} MB mobilnih podataka dnevno i staje kad je baterija slaba.",
+  "mh_internet": "Ima internet",
+  "mh_keeper": "Čuva sve za ovo mjesto",
+  "mh_left": "{name}: stiglo je nešto oštećeno, pa čeka 15 minuta. Možda je signal slab.",
+  "mh_none": "Nema uređaja u blizini.",
+  "mh_nothing": "Ništa ne čeka.",
+  "mh_out": "Izbaci",
+  "mh_out_ok": "Uređaj {name} je izbačen. Ostali će to javiti jedan drugom i bez interneta.",
+  "mh_quiet": "Neko vrijeme se ne čuje",
+  "mh_removed": "Ovaj uređaj je izbačen. Pitajte vlasnika ili menadžera.",
+  "mh_rule": "Bez interneta uređaji ove radnje dijele ono što im treba i nose zapečaćene zapise u oblak jedan za drugog.",
+  "mh_since": "Najstariji čeka od {time}",
+  "mh_title": "Uređaji u blizini",
+  "mh_waiting": "Čeka oblak: {n}",
+  "mh_way_lan": "Mreža radnje",
+  "mh_way_wifi": "Wi-Fi direktno"
  }
 }

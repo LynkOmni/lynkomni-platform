@@ -372,7 +372,11 @@
     "owner"
    ],
    "late_s": 900,
-   "rule": "A learner rides only with the guardian's agreement. Getting on and getting off are ticked, with or without internet, and the guardians are told. Where a child is, is never kept or shown: only the bus has a position, and the guardian sees its stops. A trip cannot end while someone is still ticked on, and whoever drove walks through the bus and says it is empty. A young learner gets off only to someone who may collect them."
+   "ground_m": [
+    20,
+    2000
+   ],
+   "rule": "A learner rides only with the guardian's agreement. Getting on and getting off are ticked, with or without internet, and the guardians are told. Where a child is, is never kept or shown: only the bus has a position, and the guardian sees its stops. A trip cannot end while someone is still ticked on, and whoever drove walks through the bus and says it is empty. A young learner gets off only to someone who may collect them. The bus's own place is kept only while its trip runs and is shown only to the school's people who plan or run the bus."
   },
   "meals": {
    "serve": [
@@ -475,6 +479,184 @@
   },
   "keeper": {
    "rule": "One device keeps the school going without internet for days. What each device did waits sealed, in its own order, and joins once. Two devices that say different things about one learner are kept side by side for a person to settle, never overwritten."
+  }
+ },
+ "bank": {
+  "check": [
+   "owner",
+   "head"
+  ],
+  "minutes": [
+   5,
+   240
+  ],
+  "look_least": 20,
+  "look_bp": 2000,
+  "engine": "lynkacademy",
+  "rule": "A teacher of the subject writes a question and somebody else checks it; only a checked question is ever drawn, and a checked question never changes. LynkAssist's drafts are marked as drafts and wait for a person. Every learner gets a fair paper of their own from the same rule, worth exactly the points of the piece of work, with the extra time the school agreed. An answer given in time counts even when the device had no internet and sent it later. Closed questions are marked at once, open ones by the subject's teacher, and the result is only a proposed mark until that teacher confirms it. When a question was wrong, everyone who had it gets its points and nobody loses a mark. Right answers are shown only after the teacher closed the paper."
+ },
+ "links": {
+  "inv": {
+   "set": [
+    "owner",
+    "bursar"
+   ],
+   "ways": {
+    "cash": "cash",
+    "link": "card"
+   }
+  },
+  "academy": {
+   "set": [
+    "owner",
+    "head",
+    "office"
+   ]
+  },
+  "register": {
+   "sources": [
+    "lynkacademy",
+    "lynkattend"
+   ]
+  },
+  "rule": "Every other service is a door handed in, and LynkSchool works in full without any of them. Fees become invoices once each, made out to the family, and who helped is never on them. A payment goes across once, and only after it counts. LynkAcademy gets the same learners and classes, never a reason, a guardian or a health note. A quiz result comes back as a proposed mark and only when it has exactly the points of the piece of work. Somebody who was in a live class or checked in is marked present; somebody who was not is left for the teacher and never marked absent by itself."
+ },
+ "teaching": {
+  "curriculum": {
+   "write": [
+    "owner",
+    "head"
+   ],
+   "rule": "The school types or brings in the points of its own curriculum with their source; LynkSchool never makes one up. A point that a lesson already names is never deleted, only ended."
+  },
+  "lessons": {
+   "minutes": [
+    5,
+    240
+   ],
+   "rule": "The subject's own teacher plans a lesson for a class with the points it teaches, and says afterwards that it was taught. A lesson not taught teaches nothing, whatever the plan said. LynkAssist's drafts are marked as drafts until the teacher keeps them."
+  },
+  "homework": {
+   "minutes": [
+    5,
+    240
+   ],
+   "night_default": 60,
+   "night_set": [
+    "owner",
+    "head"
+   ],
+   "kinds": [
+    "homework",
+    "revision"
+   ],
+   "states": [
+    "open",
+    "handed_in",
+    "late",
+    "excused"
+   ],
+   "ways": [
+    "online",
+    "paper",
+    "basic_phone"
+   ],
+   "rule": "Homework has a day it is due and the minutes it should take. Before it is set the teacher sees what the class already has for that evening, and when it is more than the head allows it goes ahead only with a reason. Revision for the holidays is by choice and nobody is ever late with it. A paper sheet carries a code and never a name. Handing in late is written as late and takes no marks away by itself."
+  },
+  "catch_up": {
+   "rule": "A learner who was away gets the lessons that were taught and the homework set on those days, once each, until the class's teacher ticks them off. The reason they were away is never on it."
+  },
+  "from_home": {
+   "set": [
+    "owner",
+    "head"
+   ],
+   "days_max": 60,
+   "rule": "A head switches learning from home on for a class, for named days and with a reason. The register that day says who took part; a learner without internet gets the same work on paper or by phone and is never marked absent for having none."
+  },
+  "plans": {
+   "write": [
+    "owner",
+    "head",
+    "counsellor"
+   ],
+   "approve": [
+    "owner",
+    "head"
+   ],
+   "review_days": [
+    7,
+    180
+   ],
+   "steps_max": 12,
+   "rule": "A learning plan holds goals, what helps, who does it and a day to look again. It starts only when a guardian, or the grown learner, agreed and a head who did not write it approved. Teachers of the class see only what to do, never why. LynkAssist never writes, judges or ends one."
+  },
+  "head_report": {
+   "read": [
+    "owner",
+    "head"
+   ],
+   "rule": "The head's report is counted from the records and says what is missing: registers not finished, the curriculum taught, evenings with too much homework, catch-up still open and plans past their day. It names no learner and compares no teacher, and it keeps a fingerprint that shows any later change."
+  }
+ },
+ "families": {
+  "notices": {
+   "kinds": [
+    "newsletter",
+    "notice",
+    "urgent"
+   ],
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "approve": [
+    "owner",
+    "head"
+   ],
+   "urgent": [
+    "owner",
+    "head"
+   ],
+   "rule": "A newsletter or a notice goes out once somebody who did not write it approves it. An urgent message goes at once from one head or owner, to everyone who may be told, by every way they have. Each person is told once, however many children they have. Somebody a court or the school keeps from contact gets nothing. Who has not read an urgent message is listed until they have, so the school can call them; silence is never shown as safe."
+  },
+  "forms": {
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "days_max": 120,
+   "rule": "A form asks one thing in plain words, with the day the answer is needed. Only a guardian who may see the learner's record, or the grown learner, answers. No answer is never a yes. When two guardians answer differently the answer is no until a person has spoken with them. A yes can be taken back until the day itself. Changed words are a new form, and the old answers do not count for it."
+  },
+  "card": {
+   "issue": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "days_max": 400,
+   "rule": "A student card shows the learner's name, class and school to whoever holds it. Its check code answers only whether it is real and still valid: never a name, a class or a place. A lost card is stopped at once and a new one has a new code. A card ends by itself when the learner leaves. Codes are kept only as fingerprints."
+  },
+  "merit": {
+   "points": [
+    1,
+    10
+   ],
+   "rule": "Points are only ever given, for something good, with the reason in words. They are never taken as a punishment, only taken back when given by mistake, with a reason. A learner's points are for them, their guardians and their teachers. Learners are never listed or ranked against each other."
+  },
+  "portfolio": {
+   "kinds": [
+    "work",
+    "award",
+    "activity"
+   ],
+   "rule": "A portfolio holds work a learner is proud of. A teacher of the class, a head, a guardian who may see the record or the grown learner adds to it, and whoever added something may take it out. A picture that shows other learners is kept only when a guardian of each of them said yes to photos."
+  },
+  "group": {
+   "least": 5,
+   "rule": "Schools of one group join when their own head says yes and can leave at any time. The group sees totals for each school and none about a class or a learner. A figure about fewer than five learners is hidden."
   }
  }
 }

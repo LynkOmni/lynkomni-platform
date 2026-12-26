@@ -1736,6 +1736,31 @@
    "test": "tests/test_health_cloud.py::test_a_claim_is_decided_by_the_insurer_appealed_to_another_and_paid_only_by_the_partner",
    "build_section": "9C",
    "status": "built"
+  },
+  {
+   "id": "mesh-pass-and-removal",
+   "asset": "records",
+   "threat": "A lost or stolen device keeps reading what the shop's devices share while there is no internet",
+   "enforced_in": [
+    "services/mesh.py",
+    "core/mesh.py",
+    "ts/src/meshlive.ts"
+   ],
+   "test": "tests/test_mesh.py::test_a_device_taken_out_gets_no_new_key_and_no_new_pass",
+   "build_section": 14,
+   "status": "built"
+  },
+  {
+   "id": "mesh-signed-answers",
+   "asset": "records",
+   "threat": "A nearby device says the cloud accepted a sale, or spoils a batch it carries",
+   "enforced_in": [
+    "services/mesh.py",
+    "ts/src/meshlive.ts"
+   ],
+   "test": "tests/test_mesh.py::test_one_answer_for_every_copy_and_none_for_a_changed_one",
+   "build_section": 14,
+   "status": "built"
   }
  ]
 }

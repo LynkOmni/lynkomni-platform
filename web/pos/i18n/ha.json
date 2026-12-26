@@ -648,6 +648,25 @@
   "tp_why_shift": "Buɗe aljihun kuɗi tukuna.",
   "tp_why_state": "Wannan ya riga ya ci gaba. Sake buɗe shi don ganin inda yake.",
   "tp_why_stopped": "An tsayar da wannan kaya.",
-  "tp_why_way": "Zaɓi yadda ake biya."
+  "tp_why_way": "Zaɓi yadda ake biya.",
+  "mh_carried": "Yanzu yana kai wa wasu: {n}",
+  "mh_carries": "Bayanan da aka hatimce kawai yake kaiwa",
+  "mh_carry": "Kai wa wasu ma",
+  "mh_carry_rule": "Babu mai iya buɗe abin da ake kaiwa. Yana amfani da {mb} MB na data a rana mafi yawa kuma yana tsayawa idan baturi ya yi ƙasa.",
+  "mh_internet": "Yana da intanet",
+  "mh_keeper": "Yana adana komai na wannan wuri",
+  "mh_left": "{name} ya aika abin da ya lalace, zai jira mintuna 15. Wataƙila sigina ta yi rauni.",
+  "mh_none": "Babu na'ura a kusa.",
+  "mh_nothing": "Babu abin da ke jira.",
+  "mh_out": "Cire",
+  "mh_out_ok": "An cire {name}. Sauran za su gaya wa juna ko babu intanet.",
+  "mh_quiet": "Ba a ji shi ba na ɗan lokaci",
+  "mh_removed": "An cire wannan na'urar. Tambayi mai shi ko manaja.",
+  "mh_rule": "Idan babu intanet, na'urorin wannan shagon suna raba abin da suke buƙata kuma suna kai wa juna bayanan da aka hatimce zuwa gajimare.",
+  "mh_since": "Mafi tsufa yana jira tun {time}",
+  "mh_title": "Na'urori na kusa",
+  "mh_waiting": "Suna jiran gajimare: {n}",
+  "mh_way_lan": "Hanyar sadarwar shago",
+  "mh_way_wifi": "Wi-Fi kai tsaye"
  }
 }

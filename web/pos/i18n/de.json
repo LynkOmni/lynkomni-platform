@@ -648,6 +648,25 @@
   "tp_why_shift": "Öffnen Sie zuerst die Kassenlade.",
   "tp_why_state": "Das ist schon weiter. Öffnen Sie es erneut, um den Stand zu sehen.",
   "tp_why_stopped": "Dieser Artikel ist gesperrt.",
-  "tp_why_way": "Wählen Sie, wie bezahlt wird."
+  "tp_why_way": "Wählen Sie, wie bezahlt wird.",
+  "mh_carried": "Jetzt für andere getragen: {n}",
+  "mh_carries": "Trägt nur versiegelte Einträge",
+  "mh_carry": "Auch für andere tragen",
+  "mh_carry_rule": "Niemand kann öffnen, was getragen wird. Es braucht höchstens {mb} MB mobile Daten am Tag und hört bei schwachem Akku auf.",
+  "mh_internet": "Hat Internet",
+  "mh_keeper": "Bewahrt alles für diesen Ort auf",
+  "mh_left": "{name} hat etwas Beschädigtes gesendet und wartet 15 Minuten. Vielleicht ist das Signal schwach.",
+  "mh_none": "Kein Gerät ist in der Nähe.",
+  "mh_nothing": "Nichts wartet.",
+  "mh_out": "Entfernen",
+  "mh_out_ok": "{name} wurde entfernt. Die anderen sagen es einander, auch ohne Internet.",
+  "mh_quiet": "Seit Kurzem nicht gehört",
+  "mh_removed": "Dieses Gerät wurde entfernt. Fragen Sie den Inhaber oder eine Führungskraft.",
+  "mh_rule": "Ohne Internet teilen die Geräte dieses Ladens, was sie brauchen, und tragen versiegelte Einträge füreinander in die Cloud.",
+  "mh_since": "Der älteste wartet seit {time}",
+  "mh_title": "Geräte in der Nähe",
+  "mh_waiting": "Warten auf die Cloud: {n}",
+  "mh_way_lan": "Netz des Ladens",
+  "mh_way_wifi": "Wi-Fi direkt"
  }
 }

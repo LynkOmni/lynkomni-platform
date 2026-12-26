@@ -648,6 +648,25 @@
   "tp_why_shift": "Buka laci uang dulu.",
   "tp_why_state": "Ini sudah berlanjut. Buka lagi untuk melihat posisinya.",
   "tp_why_stopped": "Barang ini dihentikan.",
-  "tp_why_way": "Pilih cara membayar."
+  "tp_why_way": "Pilih cara membayar.",
+  "mh_carried": "Sedang dibawa untuk yang lain: {n}",
+  "mh_carries": "Hanya membawa catatan tersegel",
+  "mh_carry": "Bawakan juga untuk yang lain",
+  "mh_carry_rule": "Tidak ada yang bisa membuka isinya. Memakai paling banyak {mb} MB data seluler sehari dan berhenti saat baterai lemah.",
+  "mh_internet": "Ada internet",
+  "mh_keeper": "Menyimpan semuanya untuk tempat ini",
+  "mh_left": "{name} mengirim sesuatu yang rusak dan menunggu 15 menit. Mungkin sinyalnya lemah.",
+  "mh_none": "Tidak ada perangkat di sekitar.",
+  "mh_nothing": "Tidak ada yang menunggu.",
+  "mh_out": "Keluarkan",
+  "mh_out_ok": "{name} sudah dikeluarkan. Yang lain saling memberi tahu, bahkan tanpa internet.",
+  "mh_quiet": "Sebentar tidak terdengar",
+  "mh_removed": "Perangkat ini sudah dikeluarkan. Tanyakan kepada pemilik atau manajer.",
+  "mh_rule": "Tanpa internet, perangkat toko ini berbagi apa yang dibutuhkan dan saling membawakan catatan tersegel ke cloud.",
+  "mh_since": "Yang terlama menunggu sejak {time}",
+  "mh_title": "Perangkat di sekitar",
+  "mh_waiting": "Menunggu cloud: {n}",
+  "mh_way_lan": "Jaringan toko",
+  "mh_way_wifi": "Wi-Fi langsung"
  }
 }
