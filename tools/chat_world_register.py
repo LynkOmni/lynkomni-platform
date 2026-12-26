@@ -164,6 +164,17 @@ def job_vectors():
     """The jobs inside a chat (core/chat_jobs.py): long random scripts, each step with its answer, and what everyone sees at the end."""
     from core import chat_jobs as J
     r = random.Random(6420); at0 = 30_000_000; out = {}
+    q = random.Random(61); out["advice"] = []
+    for i in range(160):
+        o = {"adviser": "ama", "what": "Help (sample)", "by": "time" if i % 3 else "question", "price": q.choice([1, 999, 3000]), "currency": "USD", "minutes": q.choice([10, 30, 45]), "hours": q.choice([1, 24]), "licensed": None}
+        x, _ = J.Advice.buy(o, "ben", True, at0, at0 + 60, "Why? (sample)"); at, steps = at0, []
+        if q.random() < .9: steps.append(["partner", ["pay", True, o["price"]], at, x.partner("pay", True, o["price"], at)])
+        at += q.choice([1, 50, 58])
+        for n in range(q.randrange(3, 16)):
+            at += q.choice([0, 1, 1, 4, 7, 12, 40]); who = q.choice(["ama", "ama", "ben", "ben", "eve"]); k = q.choice(["arrive", "arrive", "arrive", "arrive", "away", "finish", "tick", "answer", "clear_up", "cancel", "partner", "returned"])
+            a = {"partner": lambda: [f"p{q.randrange(3)}", q.random() < .5, q.choice([o["price"], 5])], "returned": lambda: [f"r{q.randrange(3)}", q.choice([1, o["price"], 100])], "answer": lambda: [who, "So (sample)"], "clear_up": lambda: [who, "And? (sample)"]}.get(k, lambda: [who])()
+            steps.append([k, a, at, x.tick(at) if k == "tick" else x.returned(*a) if k == "returned" else x.partner(*a, at) if k == "partner" else getattr(x, k)(*a, at)])
+        d = x.d; out["advice"].append({"offer": o, "steps": steps, "end": [d[f] for f in ("state", "used", "owed", "back", "why", "answer", "cleared")]})
     out["shared"] = []
     for i in range(42):
         at = at0; x, _ = J.Shared.open("order", "Lunch (sample)", "p0", "Ana", i % 5 == 0, "USD", at); steps = [["invite", "p0", [], at, x.invite("p0", "c1", at)]]; code = 1; votes = 0

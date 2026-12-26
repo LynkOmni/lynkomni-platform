@@ -73,6 +73,7 @@ class ChatWorld:
         create table if not exists cw_moved(business text, ref text, name text, primary key(business, ref));
         create table if not exists cw_closed(business text primary key, at int);
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
+        create table if not exists cw_time(sale text primary key, business text, adviser text, start int, until int);
         create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
 
@@ -458,7 +459,7 @@ class ChatWorld:
     # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------
     # Each is one record, sealed whole in the vault; the table holds only its kind, its business and whether it is still open.
     def _new(s, kind, business, about, state):
-        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-"}[kind] + secrets.token_hex(8)
+        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-", "advice": "av-", "sale": "as-"}[kind] + secrets.token_hex(8)
         with s.db: s.db.execute("insert into cw_job(id, kind, business, about, sealed) values(?,?,?,?,?)", (i, kind, business, about, s.p.vault.put(i, "chat_job", json.dumps(state))))
         return i
 
@@ -576,6 +577,60 @@ class ChatWorld:
 
     def request_compare(s, i, who):
         d = s._job(i, "request")[1]; return J.Request(d).compare(who) if d else None
+
+    # ---- paid advice (improvement 61) --------------------------------------------------------------------------------------------------
+    def advice_offer(s, business, offer, may=lambda kind, adviser: False):
+        """may: is this licensed kind open in the country, and was the adviser's licence checked by LynkCheck? Asked again at every sale."""
+        o = {k: offer.get(k) for k in ("adviser", "what", "by", "price", "currency", "minutes", "hours", "licensed")}
+        why = J.advice_offer(o, CHAT_LIMITS[s._plan(business)]["paid_advice"], may)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("advice", business, "", o)}
+
+    def advice_stop(s, business, offer):
+        with s.db: return {"ok": s.db.execute("update cw_job set open=0 where id=? and kind='advice' and business=?", (offer, business)).rowcount == 1}
+
+    def advice_buy(s, offer, customer, yes, at, start=None, question="", child=False, may=lambda kind, adviser: False):
+        row, o = s._one("select business from cw_job where id=? and kind='advice' and open=1", offer), s._job(offer, "advice")[1]
+        if not row or o is None: return {"ok": False, "why": "missing"}
+        if o["licensed"] and not may(o["licensed"], o["adviser"]): return {"ok": False, "why": "licence"}
+        x, why = J.Advice.buy(o, customer, yes, at, start, question, child)
+        if why: return {"ok": False, "why": why}
+        if x.d["start"] is not None and s._one("select 1 from cw_time where business=? and adviser=? and start<? and until>?", row[0], o["adviser"], x.d["start"] + x.d["minutes"], x.d["start"]): return {"ok": False, "why": "taken"}
+        i = s._new("sale", row[0], offer, x.d)
+        if x.d["start"] is not None:
+            with s.db: s.db.execute("insert into cw_time values(?,?,?,?,?)", (i, row[0], o["adviser"], x.d["start"], x.d["start"] + x.d["minutes"]))
+        return {"ok": True, "id": i, "price": x.d["price"], "currency": x.d["currency"]}
+
+    def _sale(s, i, act):
+        r = s._do(i, "sale", J.Advice, act); d = s._job(i, "sale")[1]
+        if d and d["state"] in ("done", "stopped"):
+            with s.db:
+                s.db.execute("update cw_job set open=? where id=?", (2 if d["owed"] > d["back"] else 0, i))      # 2: over, with money still to give back
+                if d["state"] == "stopped" and d["why"] != "customer_absent": s.db.execute("delete from cw_time where sale=?", (i,))
+        elif d:
+            with s.db: s.db.execute("update cw_job set open=1 where id=?", (i,))
+        return r
+
+    def advice_paid(s, i, ref, paid, amount, at):
+        """The payment partner's own answer, written by the cloud alone."""
+        return s._sale(i, lambda x: x.partner(ref, paid, amount, at, bool(s._one("select 1 from cw_time where sale=?", i))))
+
+    def advice_returned(s, i, ref, amount): return s._sale(i, lambda x: x.returned(ref, amount))
+
+    def advice(s, i, step, *a):
+        """One step of a sale by one of its two people: arrive, away, finish, answer, clear_up or cancel."""
+        if step not in ("arrive", "away", "finish", "answer", "clear_up", "cancel"): raise ValueError(step)
+        return s._sale(i, lambda x: getattr(x, step)(*a))
+
+    def advice_view(s, i, who):
+        d = s._job(i, "sale")[1]; return J.Advice(d).view(who) if d else None
+
+    def advice_tick(s, at):
+        """The clock, for every sale still open. Returns the sales with money to give back, for the payment partner."""
+        for i, in s.db.execute("select id from cw_job where kind='sale' and open=1").fetchall(): s._sale(i, lambda x: x.tick(at))
+        owed = []
+        for i, in s.db.execute("select id from cw_job where kind='sale' and open=2").fetchall():
+            d = s._job(i, "sale")[1]; owed.append({"id": i, "amount": d["owed"] - d["back"], "currency": d["currency"]})
+        return owed
 
     # ---- refunds, as the payment partner tells them ------------------------------------------------------------------------------------
     def refund_ask(s, business, order, amount, currency, at):

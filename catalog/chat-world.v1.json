@@ -590,6 +590,28 @@
    "min_answers": 5
   }
  },
+ "advice": {
+  "by": [
+   "time",
+   "question"
+  ],
+  "minutes": [
+   10,
+   240
+  ],
+  "answer_hours_max": 72,
+  "absent_minutes": 10,
+  "warn_minutes": 5,
+  "question_chars": 2000,
+  "clearing_up": 1,
+  "licensed": [
+   "law",
+   "health",
+   "money",
+   "tax"
+  ],
+  "rule": "A person gives the advice, never the assistant. The whole price and the time come first and need the customer's yes; nothing starts before the payment partner confirmed the payment. The clock counts only while both are there, stops when the line drops, and ends by itself: more time is a new yes and a new payment. An adviser who does not come, or a question not answered in time, is owed back in full; an adviser who leaves early owes back the minutes left. Money counts as given back only when the payment partner says so. Advice in law, health, money or tax opens only where the country's lawyer said yes and the adviser's licence was checked."
+ },
  "look": {
   "text_contrast_x100": 450,
   "reserved": [

@@ -22,7 +22,8 @@ import type { ExactAnswer } from "./chatexact.js";
 import type { LiveDev } from "./devlive.js";
 import type { DeDoor } from "./chatdeal.js";
 import type { LiveHotel } from "./hotellive.js";
-import type { BkAsk } from "./booklive.js";
+import type { BkAsk, LiveBooking } from "./booklive.js";
+import type { AvTimes } from "./chatadvice.js";
 import type { DsJob, LiveDispatch } from "./dispatchlive.js";
 import type { LiveMed } from "./medcare.js";
 import type { LiveSchool } from "./schoollive.js";
@@ -231,3 +232,9 @@ export function cdRoad(L: LiveLeads, S: LiveSales): SaRoad {
     order: (no, by) => { const made = S.q(no)?.order, r = made ? { ok: true, id: made } : S.convert(no, by); return r.ok ? { ok: true, id: r.id! } : { ok: false, why: r.why ?? "missing" }; },
   };
 }
+/** Paid advice in LynkBooking's own calendar (CHAT 61): the adviser is one of its units, and the time is a service with no price of its
+ *  own, because the money lives once, in the chat's sale. A time that was lost before the payment came is said so, and all of it is owed back. */
+export const cdAdvice = (B: LiveBooking, service: (minutes: number) => string | null, unit: (adviser: string) => string): AvTimes => ({
+  hold(adviser, start, minutes, customer) { const id = service(minutes), s = id ? B.service(id) : undefined; if (!s || s.price !== 0) return null; const r = B.hold(s.id, { start: start * 60, minutes, guests: 1, prefer: unit(adviser) }, { customer, source: "own_link" }); return r.ok ? r.id! : null; },
+  keep: (place) => B.book(place).ok, free(place) { const b = B.get(place); if (b) B.cancel(place, "customer", b.customer); },
+});
