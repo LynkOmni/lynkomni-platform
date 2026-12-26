@@ -44,3 +44,24 @@ test("goods come back at what they really cost, with a second person on the sell
   for (let k = 0; k < 3; k++) { P.act(`tp:take:${line}`); assert.equal(P.view, "yes"); P.act("staff:pick:m1"); pin(P, "2580"); assert.equal(P.view, "back"); } assert.deepEqual(back.map((x) => (x as unknown[])[3]), [800, 800, 800]); assert.ok(P.html().includes(W["tp_all_back"]!)); P.act(`tp:take:${line}`); assert.equal(back.length, 3);
   for (const v of ["more", "held", "cut", "code", "back"]) { C.add(I[1]!); P.act(`tp:open:${v}`); assert.ok(!/MISSING:|undefined|NaN/.test(P.html()), v); }
 });
+
+test("without a receipt: store credit at the lowest price with a manager's yes, then used on a sale, never twice", () => {
+  const { C, P, T } = kit2(); P.act("tp:open:back"); assert.ok(P.html().includes(W["tp_no_paper"]!)); P.act("tp:open:nopaper"); P.act("tp:pick:oil"); P.act("tp:why:damaged"); P.act("tp:credit"); assert.equal(P.view, "yes"); P.act("staff:pick:m1"); pin(P, "2580"); assert.equal(P.view, "nopaper"); assert.ok(P.html().includes("12345 67890") && P.html().includes("3200")); assert.deepEqual(log.at(-1), ["credit", "1234567890", 3200, "oil", 1000, "damaged"]);
+  C.add(I[0]!, 1000); P.act("tp:open:credit"); P.input("code", "999"); P.act("tp:usecredit"); assert.ok(P.html().includes(W["tp_why_card"]!)); P.input("code", "12345 67890"); P.act("tp:usecredit"); assert.deepEqual(log.at(-1), ["used", "1234567890", 1000]); assert.equal(T.stored["1234567890"], 2200); assert.equal(C.due(), 0); assert.equal(C.sale()!.state, "done");
+});
+test("paying in parts: cash first, goods stay, the last cash hands them over; or a manager gives the money back", () => {
+  const { C, P, T } = kit2(); C.add(I[1]!); P.act("tp:open:later"); P.input("sum", "3200"); P.act("tp:keep"); assert.ok(P.html().includes(W["tp_why_amount"]!)); P.input("sum", "1200"); P.act("tp:days:60"); P.act("tp:keep"); assert.equal(P.view, ""); assert.ok(P.said().includes("2000")); assert.equal(C.lines().length, 0);
+  const id = T.sales.at(-1)!.id; P.act("tp:open:keep"); assert.ok(P.html().includes("2000")); P.act(`tp:pays:${id}`); P.input("sum", "2001"); P.act("tp:layin"); assert.ok(P.html().includes(W["tp_why_over"]!)); P.input("sum", "500"); P.act("tp:layin"); assert.ok(P.html().includes("1500")); P.act("tp:layin"); assert.deepEqual(log.slice(-4), [["took", id, 1200], ["took", id, 500], ["took", id, 1500], ["ended", id, "done", 3200]]); assert.equal(T.sale(id)!.state, "done");
+  C.add(I[1]!); P.act("tp:open:later"); P.input("sum", "1000"); P.act("tp:keep"); const b = T.sales.at(-1)!.id; P.act("tp:open:keep"); P.act(`tp:pays:${b}`); P.act("tp:layoff"); assert.equal(P.view, "yes"); P.act("staff:pick:m1"); pin(P, "2580"); assert.equal(P.view, "keep"); assert.deepEqual(log.at(-1), ["ended", b, "back", 1000]); assert.equal(T.sale(b)!.state, "dropped");
+});
+test("the cash drawer: to the safe by the cashier alone, out only with a second person, never more than there is", () => {
+  const { C, P, T } = kit2(); C.float(5000); P.act("tp:open:drawer"); P.input("sum", "5001"); P.act("tp:moveit"); assert.ok(P.html().includes(W["tp_why_drawer"]!)); P.input("sum", "3000"); P.act("tp:moveit"); assert.deepEqual(log.at(-1), ["moved", "safe", 3000, "tp_d_safe"]); P.act("tp:move:out"); P.input("sum", "500"); P.act("tp:moveit"); assert.ok(P.html().includes(W["tp_why_reason"]!)); P.act("tp:why:buy"); P.act("tp:moveit"); assert.equal(P.view, "yes"); P.act("staff:pick:m1"); pin(P, "2580"); assert.deepEqual(log.at(-1), ["moved", "out", 500, "tp_r_buy"]);
+  assert.deepEqual(T.count(1500, "c1"), { ok: true, id: T.shifts[0]!.id, expected: 1500, diff: 0 }); /* 5000 - 3000 - 500 */
+});
+const log: unknown[][] = [];
+/** The same kit with everything a full till offers. */
+function kit2(): ReturnType<typeof kit> {
+  const k = kit(), staff = new StaffLock([{ person: "c1", name: "Aline", role: "cashier", pin: "1234" }, { person: "m1", name: "Eric", role: "manager", pin: "2580" }]); log.length = 0; let cash = 5000;
+  return { ...k, P: new TillPart(k.C, { t, icon: () => "", money: (n) => `${n}`, name: (x) => x, staff, who: () => k.who.id, now: () => k.clock.at, clock: () => "10:00", decimals: () => 0, digits: asciiDigits, code: () => "1234567890", gaveCredit: (...x) => { log.push(["credit", ...x]); }, usedCredit: (...x) => { log.push(["used", ...x]); },
+    later: { took: (...x) => { log.push(["took", ...x]); }, ended: (...x) => { log.push(["ended", ...x]); } }, drawer: { cash: () => cash, moved: (m, n, w) => { cash += m === "in" ? n : -n; log.push(["moved", m, n, w]); } } }) };
+}

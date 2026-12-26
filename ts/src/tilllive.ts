@@ -107,6 +107,12 @@ export class LiveTill {
   /** Handed over only when everything is paid and confirmed. */
   hand(id: string): TlRes { const s = this.sale(id); if (!s?.layby || s.state !== "paying") return tlNo("tl_why_state"); if (this.due(id) !== 0 || s.pays.some((p) => p.state === "waiting")) return tlNo("tl_why_due"); delete s.layby; this.settle(s); return TL_OK; }
 
+  /** The customer does not want it any more: cash paid so far goes back with a manager's yes, and the goods are free again. */
+  layOff(id: string, by: string, yes?: string): TlRes & { amount?: number } {
+    const s = this.sale(id); if (!s?.layby || s.state !== "paying" || s.pays.some((p) => p.state === "waiting" || p.state === "confirmed")) return tlNo("tl_why_state"); if (!this.boss(by)) { const w = this.yes(by, yes); if (w) return tlNo(w); }
+    const amount = s.pays.filter((p) => p.state === "counted").reduce((a, p) => a + p.amount, 0), rid = this.id("r"); s.state = "dropped"; this.refunds.push({ id: rid, sale: id, by, till: this.till, at: this.now(), amount, rounding: 0, ways: [{ id: "layby", way: "cash", amount }], why: "lay-by", practice: s.practice }); this.say(by, "refunds", { sale: id, amount, yes: yes ?? null }); return { ok: true, id: rid, amount };
+  }
+
   // ------------------------------------------------------------------ returns and exchanges
   /** What each piece of a line really cost, after offers, a hand discount and tax on top; the last piece takes what is left. */
   private worth(s: TlSale, line: string, qty: number): number {

@@ -55,6 +55,10 @@ export class TillCart extends Cart {
   age(): number { const s = this.sale(); return s?.state === "open" ? this.till.ageNeeded(s.id) : 0; }
   /** Goods in the basket that were stopped at every till meanwhile. */
   stopped(): string[] { return [...new Set((this.sale()?.lines ?? []).filter((l) => this.till.stopped[l.sku]).map((l) => l.sku))]; }
+  /** What this shop sells, for a return without a receipt. */
+  goods(): readonly TcItem[] { return this.products().filter((p) => p.price > 0); }
+  /** The cash the drawer started with, as the device counted it: the till then knows what can be taken out. */
+  float(n: number): void { const h = this.till.shift(); if (h) h.start = n; else this.till.start(this.who(), n); }
   hold(): boolean { const s = this.sale(), r = this.till.hold(s?.id ?? ""); this.why = r.why ?? ""; if (r.ok) this.id = ""; return r.ok; }
   fetch(id: string): boolean { if (this.sale()?.lines.length && !this.hold()) return false; const r = this.till.fetch(id, this.who()); this.why = r.why ?? ""; if (r.ok) this.id = id; return r.ok; }
   /** What is still to pay: what waits for its provider is already taken, what failed is not. */
