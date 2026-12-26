@@ -49,3 +49,7 @@ test("the branches in LynkMap: the weakest with its reason, a word asked, taken 
   w.near = { branches: 0, words: [] }; assert.match(page(), /LynkMap shows none/); w.near = null; assert.doesNotMatch(page(), /Your branches in LynkMap/);
   assert.deepEqual(qyBranchSpots(Array.from({ length: 49 }, (_, i) => (i < 21 ? 0 : 2))).weak_areas, ["north_east", "north_west"]);
 });
+test("reviews of the own shop come into the box, and what is out of stock is named beside the forecast", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w; v.act("go:words"); assert.match(v.draw(), /LynkMarket: 6/); v.act("takereviews"); v.act("themes"); assert.match(v.draw(), /fresh bread/); assert.ok(v.f["reviews"]!.includes("Rye bread still warm"));
+  w.shop = { reviews: 0, out: ["Rye bread, small", "Tea"] }; v.f["ppword"] = "rye bread"; const h = v.draw(); assert.match(h, /Out of stock in your shop now: Rye bread, small</); assert.doesNotMatch(h, /LynkMarket: /); w.shop = null; assert.doesNotMatch(v.draw(), /Out of stock/);
+});

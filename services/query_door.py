@@ -55,6 +55,7 @@ class QueryDoor:
             elif kind == "log_key": more = {"key": s.q.logs.make_key(me.owner, me.role, me.name, site, t)}
             elif kind == "everything": more = {"ticket": s.q.leave.ticket(me.owner, me.role, site, t)}
             elif kind == "page_list": more = {"list": s.q.see.page_list(me.owner, site)}
+            elif kind == "reviews": more = {"reviews": s.q.shop.reviews(me.owner, me.role, site)}
             else: raise ValueError("not_known")
         except (PermissionError, LookupError, ValueError, TypeError, AttributeError) as e:
             s.db.rollback(); say = str(e.args[0]) if e.args else ""; state, why = "failed", say if say in SAID else "not_complete"

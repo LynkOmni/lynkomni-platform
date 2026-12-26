@@ -1770,6 +1770,7 @@
     ],
     "lands": [],
     "proofs": [],
+    "shop": null,
     "near": null,
     "harm": null,
     "checked": 0
@@ -3040,6 +3041,7 @@
     ],
     "lands": [],
     "proofs": [],
+    "shop": null,
     "near": null,
     "harm": null,
     "checked": 0
@@ -3173,6 +3175,7 @@
     "listed": [],
     "lands": [],
     "proofs": [],
+    "shop": null,
     "near": null,
     "harm": null,
     "checked": 0

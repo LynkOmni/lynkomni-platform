@@ -46,7 +46,7 @@ export interface QyDoors {
   /** The cloud checks the whole website (services/query_check.py); false when it cannot begin, because the month's pages are used. */
   check?: (site: string) => boolean;
   /** The cloud reads the pages a person listed for a page plan, by their robots files and at their pace; false when the month's pages are used. */
-  /** All a business has, as one file the cloud makes. */ everything?: (site: string) => boolean; /** Opens the download with its code, used once. */ take?: (ticket: string) => void; /** Asks the cloud for the whole page list of a big website. */ pageList?: (site: string) => boolean; outline?: (site: string, word: string, addresses: string[], country?: string) => boolean;
+  /** All a business has, as one file the cloud makes. */ everything?: (site: string) => boolean; /** Opens the download with its code, used once. */ take?: (ticket: string) => void; /** Asks the cloud for the whole page list of a big website. */ pageList?: (site: string) => boolean; /** Asks the cloud for the reviews of the own shop in LynkMarket. */ reviews?: (site: string) => boolean; outline?: (site: string, word: string, addresses: string[], country?: string) => boolean;
   /** AI assistants asked through the business's own account: false when it cannot be connected or ended now. The key is typed only on the provider's own page. */
   /** LynkAssist writes a first draft from the page plan and the own facts (services/query_write.py); false when it cannot begin now. */
   draftText?: (site: string, plan: QyTextTask) => boolean;
@@ -268,6 +268,7 @@ export class LiveQuery {
   private day(): string { return new Date(this.now() * 1000).toISOString().slice(0, 10); }
   /** Asks the cloud to read the listed pages for a page plan; offline it waits. */
   outline(by: string, site: string, word: string, typed: readonly string[], country = ""): QyDo<{ waits: boolean }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const l = [...new Set(typed.map((x) => x.trim()).filter(Boolean).map((x) => qyAddress(/^https?:/i.test(x) ? x : ["https", x].join("://"))))]; if (!qyNorm(word) || !l.length) return qyNo("fields"); if (l.includes(null)) return qyNo("bad_address"); if (l.length < 3 || l.length > QUERY_REG.answers.outline_max) return qyNo("too_few"); if (!this.doors.outline) return qyNo("no_door"); const go = (): boolean => this.doors.outline!(site, qyNorm(word), l as string[], country); if (!this.online && !this.doors.keeps) { this.later("research", `${site} ${qyNorm(word)} ${country}`.trim(), go); return { ok: true, waits: true }; } return go() ? { ok: true, waits: !this.online } : qyNo("plan_limit"); }
+  bringReviews(by: string, site: string): QyDo { const w = this.may(by, "research"); return w ? qyNo(w) : this.doors.reviews?.(site) ? { ok: true } : qyNo("no_door"); }
   pageList(site: string): QyDo { return this.doors.pageList?.(site) ? { ok: true } : qyNo("no_door"); }
   /** The meanings one word can have, each with words that show it: "car: engine, dealer". */
   private meaningList = new Map<string, QyMeaningOf[]>();

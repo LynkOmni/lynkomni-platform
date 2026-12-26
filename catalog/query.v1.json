@@ -221,6 +221,11 @@
   "branches": 1000,
   "rows": 50
  },
+ "shop": {
+  "reviews": 500,
+  "review_letters": 1000,
+  "out": 100
+ },
  "rivals": {
   "most": 10,
   "pages": 10,
@@ -2714,6 +2719,23 @@
    "implemented_by": "services/query.py branches"
   },
   {
+   "id": "query-own-searches",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Take the words people searched for when they found the business's own shop in LynkMarket, as totals from five people up",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py own_searches"
+  },
+  {
    "id": "query-popularity",
    "area": "Growth",
    "build_section": "12",
@@ -3037,10 +3059,20 @@
    "build_section": "12"
   },
   {
+   "id": "query-market",
+   "from": "lynkquery",
+   "to": "lynkmarket",
+   "what": "Words people searched for when they found the business's own shop, as totals of 5 or more, and the reviews everybody can read there",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
    "id": "query-stock",
    "from": "lynkquery",
    "to": "lynkstock",
-   "what": "Products out of stock are not pushed in page plans, and their pages keep the right availability",
+   "what": "Items out of stock in the business's own shop are named beside the page plan and the ad forecast, so nobody advertises them",
    "events": [],
    "planned_events": [],
    "consent": "merchant",

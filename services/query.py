@@ -220,6 +220,8 @@ class QueryCloud:
         s.paid = None                                   # LynkAds: (owner, website) -> [{word, spend}], whole minor units of the last 28 days
         from services.query_near import QueryNear
         s.near = QueryNear(s)                           # its places: query_near.MapDoor(platform.map_cloud)
+        from services.query_market import QueryMarket
+        s.shop = QueryMarket(s)                         # its shop: query_market.MarketDoor(platform.market)
         from services.query_leave import QueryLeave
         s.leave = QueryLeave(s)
         from services.query_harm import QueryHarm
@@ -573,6 +575,9 @@ class QueryAutomations:
     def branches(s, subject, payload, now=None):
         n = s.q.near.week(subject, now); return {"words": n} if n else None
 
+    def own_searches(s, subject, payload, now=None):
+        n = s.q.shop.week(subject, now); return {"words": n} if n else None
+
     def popularity(s, subject, payload, now=None):
         n = s.q.rivals.month(now); return {"websites": n} if n else None
 
@@ -656,7 +661,7 @@ class QueryAutomations:
             if r and s.q.once(subject, x, "paid", time.strftime("%Y-%m", time.gmtime(t)), t): s.q.draft(subject, "free_and_paid", {"website": x, **r}, t); out += 1
         s.q.db.commit(); return {"drafts": out} if out else None
 
-    def handlers(s): return {"query-branches": s.branches, "query-free-and-paid": s.free_and_paid, "query-fall": s.fall, "query-lost-links": s.lost_links, "query-before-publish": s.before_publish, "query-fix-proof": s.fix_proof, "query-source-stopped": s.source_stopped, "query-links-attack": s.links_attack, "query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def handlers(s): return {"query-own-searches": s.own_searches, "query-branches": s.branches, "query-free-and-paid": s.free_and_paid, "query-fall": s.fall, "query-lost-links": s.lost_links, "query-before-publish": s.before_publish, "query-fix-proof": s.fix_proof, "query-source-stopped": s.source_stopped, "query-links-attack": s.links_attack, "query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):
