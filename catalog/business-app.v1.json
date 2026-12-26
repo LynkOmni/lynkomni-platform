@@ -1764,6 +1764,20 @@
    "items": [
     "assistant_chat"
    ]
+  },
+  {
+   "id": "card_office",
+   "blueprint": "14 (LynkVCard, VCC-01 to VCC-20)",
+   "service_section": 14,
+   "items": [
+    "kp_cards",
+    "kp_asks",
+    "kp_pays",
+    "kp_rules",
+    "kp_plans",
+    "kp_file"
+   ],
+   "path": "/cards/office"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

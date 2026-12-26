@@ -655,7 +655,8 @@
   "/external/business/adverts",
   "/health/calls",
   "/assistant/chat",
-  "/external/assistant/chat"
+  "/external/assistant/chat",
+  "/cards/office"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -1097,7 +1098,8 @@
    "/health/supply/recalls",
    "/health/supply/report",
    "/property/care",
-   "/health/calls"
+   "/health/calls",
+   "/cards/office"
   ],
   "public": {
    "lists": [

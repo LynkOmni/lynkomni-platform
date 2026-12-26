@@ -1736,12 +1736,170 @@
    "name": "LynkVCard",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Marqeta (card issuing platform: spend rules, funding in the moment, decisions in real time), with Stripe Issuing compared for its tools and cards for AI helpers, and Ramp for company card programmes",
+   "sources": [
+    "https://www.marqeta.com/payment-solutions/expense-management",
+    "https://www.marqeta.com/payment-solutions/commercial-credit",
+    "https://www.marqeta.com/blog/embedded-payments-for-commercial-platforms",
+    "https://docs.stripe.com/issuing",
+    "https://docs.stripe.com/issuing/agents",
+    "https://docs.stripe.com/docs/issuing/manage-fraud",
+    "https://ramp.com/blog/virtual-card-spend-controls-platforms-compared"
+   ],
+   "gaps": [
+    {
+     "id": "spend_rules",
+     "leader": "Rules by shop, category, country, time and amount, mixed freely",
+     "lynkomni": "The business, the budget and the card each have rules; the strictest decides and every reason is told",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-02, VCC-03); its screens are still to build"
+    },
+    {
+     "id": "in_the_moment",
+     "leader": "Funding in the moment of the payment, cards that hold nothing",
+     "lynkomni": "One pot behind all cards at the issuer, held once, never spent twice",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-06); its screens are still to build"
+    },
+    {
+     "id": "life_of_a_payment",
+     "leader": "Holds raised, lowered, taken in parts and given back",
+     "lynkomni": "The same, with more than usual always written down and marked",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-04, VCC-05); its screens are still to build"
+    },
+    {
+     "id": "part_payments",
+     "leader": "Approving a part",
+     "lynkomni": "Exactly what is left under every limit",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-07); its screens are still to build"
+    },
+    {
+     "id": "requests_and_budgets",
+     "leader": "Card requests, approval flows and live budgets",
+     "lynkomni": "A second person always, two for a large card, more money for one month only",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-01, VCC-08); its screens are still to build"
+    },
+    {
+     "id": "task_and_helper_cards",
+     "leader": "Single-use cards and cards for AI helpers",
+     "lynkomni": "One place, few uses, an end within a week, and a person who answers for it",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-09); its screens are still to build"
+    },
+    {
+     "id": "supplier_and_regular",
+     "leader": "Cards locked to one supplier, renewals and unused plans found",
+     "lynkomni": "The first shop that uses it owns it; price rises, the next date and the cost of a year",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-10); its screens are still to build"
+    },
+    {
+     "id": "receipts",
+     "leader": "Receipts matched by themselves, cards that wait for them",
+     "lynkomni": "Only a sure match is made; the rest a person joins",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-11); its screens are still to build"
+    },
+    {
+     "id": "risk",
+     "leader": "Risk scores on every payment and questions to the holder",
+     "lynkomni": "The issuer's score with our own signs; the holder answers on their own phone, never by text",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-12, VCC-13); its screens are still to build"
+    },
+    {
+     "id": "wallets_and_replacement",
+     "leader": "Phone wallets by device, new cards that keep their regular payments",
+     "lynkomni": "One lost phone stops one copy; a new card keeps rules and history, not the odd shop",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-14); its screens are still to build"
+    },
+    {
+     "id": "rule_changes",
+     "leader": "Rules changed at any time",
+     "lynkomni": "Stricter at once, looser only by somebody else, tried on the past first",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-15); its screens are still to build"
+    },
+    {
+     "id": "stand_in",
+     "leader": "Decisions during an outage",
+     "lynkomni": "Written as they were, shown when they broke a rule",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-16); its screens are still to build"
+    },
+    {
+     "id": "disputes",
+     "leader": "Disputes sent and followed",
+     "lynkomni": "Each reason with its proof and its last day; only the issuer decides",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-17); its screens are still to build"
+    },
+    {
+     "id": "bills_by_card",
+     "leader": "Suppliers paid by a card for one bill, matched by itself",
+     "lynkomni": "Exactly the bill, in as many deliveries as it takes, then closed",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-18); its screens are still to build"
+    },
+    {
+     "id": "books_and_file",
+     "leader": "Accounting sync and the settlement file checked",
+     "lynkomni": "A balanced journal each day; every difference in the issuer's file named to the last coin",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-19); its screens are still to build"
+    },
+    {
+     "id": "credit_and_rewards",
+     "leader": "Credit programmes, statements and money back",
+     "lynkomni": "The issuer's own terms, worked to the last coin",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/cardlive.ts (VCC-20); its screens are still to build"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "VCC-01",
+    "VCC-02",
+    "VCC-03",
+    "VCC-04",
+    "VCC-05",
+    "VCC-06",
+    "VCC-07",
+    "VCC-08",
+    "VCC-09",
+    "VCC-10",
+    "VCC-11",
+    "VCC-12",
+    "VCC-13",
+    "VCC-14",
+    "VCC-15",
+    "VCC-16",
+    "VCC-17",
+    "VCC-18",
+    "VCC-19",
+    "VCC-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkdev",

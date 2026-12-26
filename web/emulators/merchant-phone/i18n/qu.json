@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "Cuenta",
   "active": "Kawsachkan",
@@ -814,6 +814,7 @@
   "your_phone": "Telefono yupayniyki",
   "it_betting": "Apuestakuna",
   "it_buy_many": "Achka runakunapaq rantiy",
-  "it_assistant_chat": "LynkAssistwan rimanakuy"
+  "it_assistant_chat": "LynkAssistwan rimanakuy",
+  "it_card_office": "Empresa tarjetakuna"
  }
 }

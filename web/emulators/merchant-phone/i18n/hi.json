@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -814,6 +814,7 @@
   "your_phone": "आपका फ़ोन नंबर",
   "it_betting": "सट्टेबाज़ी",
   "it_buy_many": "कई लोगों के लिए खरीदें",
-  "it_assistant_chat": "LynkAssist से चैट"
+  "it_assistant_chat": "LynkAssist से चैट",
+  "it_card_office": "कंपनी कार्ड"
  }
 }

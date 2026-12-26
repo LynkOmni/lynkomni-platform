@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -814,6 +814,7 @@
   "your_phone": "전화번호",
   "it_betting": "베팅",
   "it_buy_many": "여러 사람을 위해 구매",
-  "it_assistant_chat": "LynkAssist와 채팅"
+  "it_assistant_chat": "LynkAssist와 채팅",
+  "it_card_office": "법인 카드"
  }
 }

@@ -525,6 +525,9 @@
   },
   "assistant_chat": {
    "template": "focus"
+  },
+  "card_office": {
+   "template": "list"
   }
  },
  "places": {

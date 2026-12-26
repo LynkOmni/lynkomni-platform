@@ -316,3 +316,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
 .mk-ok, .mk-no { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .mk-ok .ic, .mk-no .ic { flex: none; inline-size: 20px; block-size: 20px; } .mk-ok { color: var(--status-success-text); } .mk-no { color: var(--status-danger-text); }
 .mk-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
+/* Where a card works (ts/src/cardview.ts). */
+.kp-ways { border: 0; margin: 0; padding: 0; }
+.kp-ways label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin: 0; }
+.kp-ways input { margin: 0; }
