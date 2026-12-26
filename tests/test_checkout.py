@@ -98,6 +98,7 @@ class OnTheDevice(unittest.TestCase):
         used = set(re.findall(r'"(ckd?_[a-z0-9_]+)"', src)) | {f"ck_c_r_{r}" for r in C.RULES["cart"]["codes"]["refusals"]} | {f"ck_c_every_{e}" for e in C.RULES["cart"]["plan"]["every"]}
         used |= {f"ck_k_{k}" for k in C.RULES["kinds"]} | {f"ck_st_{s}" for s in ("paid", "ended", "stopped")}
         used |= {f"ck_r_{r}" for r in C.RULES["fix"]["reasons"]} | {f"ck_a_{v['advice']}" for v in C.RULES["fix"]["reasons"].values()}
+        used |= {f"ck_ch_{x}" for x in ("parts", "day", "pause")} | {f"ck_ch_done_{x}" for x in ("parts", "day", "pause", "stop")}       # LynkRecover's choices (one, c.done.what)
         self.assertEqual(sorted(used - set(words)), [])
         self.assertEqual(sorted(k for k in words if k not in used and k not in ("ck_open_files", "ck_soon_done", "ckd_hint", "ck_c_rate_ended", "ck_c_rate_how", "ck_c_ending")), [])   # these are the pages' own (after paying, Coming soon, an example, a rate that ended, a kept way)
 

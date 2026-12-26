@@ -37,7 +37,7 @@ test("self-checkout: age, weight, things taken off and a fair draw call staff; a
   T.answer(S.sale!, S.basket()!.pays[0]!.id, "confirmed");
   // The draw: 499 of 10,000 is drawn at 5 %, 500 is not; it is drawn once for a basket, never again until it comes out.
   S.begin(); S.scan("MILK"); draw = 499; assert.equal(S.ready(), false); assert.equal(S.waiting()!.why, "drawn"); draw = 9_999; assert.ok(S.answer(S.waiting()!.id, false, "johnny").ok); assert.equal(S.sale, null); assert.equal(T.held().length, 1);
-  S.begin(); S.scan("MILK"); S.call(); S.answer(S.waiting()!.id, true, "ana"); draw = 0; assert.ok(S.ready()); S.leave(); T.pickUp(T.held()[1]!.id, "ana"); T.less(T.sales.at(-1)!.id, T.sales.at(-1)!.lines[0]!.id, 1000, "ana");   // staff were there already: no draw on top
+  S.begin(); S.scan("MILK"); S.call(); S.answer(S.waiting()!.id, true, "ana"); draw = 0; assert.ok(S.ready()); S.leave(); T.takeBack(T.held()[1]!.id, "ana"); T.less(T.sales.at(-1)!.id, T.sales.at(-1)!.lines[0]!.id, 1000, "ana");   // staff were there already: no draw on top
   S.begin(); S.scan("MILK"); draw = 500; assert.ok(S.ready()); S.leave(); assert.equal(T.held().length, 2); assert.equal(S.sale, null);
   // Three things taken off is looked at too, and goods nobody knows the weight of are never called wrong.
   S.begin(); S.scan("MILK", 4000); for (let i = 0; i < 3; i++) assert.ok(S.less(S.basket()!.lines[0]!.id).ok); assert.equal(S.ready(), false); assert.equal(S.waiting()!.why, "taken_off"); S.answer(S.waiting()!.id, true, "ana");

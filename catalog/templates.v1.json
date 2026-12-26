@@ -484,9 +484,6 @@
   "till_office": {
    "template": "list"
   },
-  "card_office": {
-   "template": "list"
-  },
   "flying": {
    "template": "list"
   },
@@ -518,6 +515,18 @@
    "template": "list"
   },
   "adverts": {
+   "template": "list"
+  },
+  "buy_many": {
+   "template": "list"
+  },
+  "betting": {
+   "template": "list"
+  },
+  "assistant_chat": {
+   "template": "focus"
+  },
+  "card_office": {
    "template": "list"
   }
  },
@@ -605,7 +614,10 @@
   "property-care-phone": "device",
   "property-home": "page",
   "order-board": "device",
-  "check-phone": "device"
+  "check-phone": "device",
+  "help-page": "page",
+  "property-homes": "page",
+  "query-app": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

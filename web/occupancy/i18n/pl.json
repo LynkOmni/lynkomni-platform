@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Najbardziej tłoczna pora",
+  "oc_e_how": "Wpisz liczbę całkowitą albo zostaw puste pole.",
+  "oc_e_room": "To nie jest liczba całkowita od 1 do {n}.",
+  "oc_enough": "Najwyższa liczba w 9 z 10 dni",
+  "oc_few": "Dni jest jeszcze za mało. Ta strona wypełnia się sama na podstawie wejść i zapisanych gości.",
+  "oc_hour": "Godzina",
+  "oc_l_busy": "Tłoczno",
+  "oc_l_full": "Pełno",
+  "oc_l_nearly": "Prawie pełno",
+  "oc_l_over": "Powyżej limitu",
+  "oc_l_quiet": "Spokojnie",
+  "oc_now": "Teraz w środku",
+  "oc_of": "{n} z {most}",
+  "oc_open": "Osoba, która nie odnotuje wyjścia, liczy się najwyżej przez {h} godzin.",
+  "oc_over_hours": "Godziny powyżej limitu",
+  "oc_room": "Najwięcej osób w tym samym czasie",
+  "oc_room_help": "Zostaw puste, jeśli nie ma limitu. Drzwi nikogo nie zatrzymują; tutaj widzisz tylko ostrzeżenie.",
+  "oc_sample": "Przykładowe liczby do wypróbowania strony. Twoje własne dane pojawią się tu, gdy zaczniesz korzystać z usługi.",
+  "oc_title": "Jak pełne jest to miejsce",
+  "oc_top": "Najwyższa liczba do tej pory",
+  "oc_total": "Przechowujemy tu tylko sumy, nigdy to, kto był w środku.",
+  "oc_week": "Zwykły tydzień",
+  "oc_week_help": "Zwykła liczba osób w najbardziej tłocznym momencie każdej godziny z ostatnich {n} tygodni. Godzina zostaje pusta, dopóki nie będzie {d} takich dni."
+ }
+}

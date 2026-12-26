@@ -14,7 +14,7 @@ def _choices():
         if isinstance(where, list): out[k] = where; continue
         file, *path = where.split(" "); x = D._read(file)
         for p in path: x = x[p]
-        out[k] = sorted({v for l in x.values() for v in l}) if isinstance(x, dict) and all(isinstance(l, list) for l in x.values()) else list(x)
+        out[k] = sorted({v for l in x.values() for v in l}) if isinstance(x, dict) and all(isinstance(l, list) for l in x.values()) else [v["id"] if isinstance(v, dict) else v for v in x]
     return out
 OPEN_LEAVE = ("annual", "public_holiday", "unpaid")                      # every other kind of leave shows as other: it could tell something about a person
 CHOICES, MOVES = _choices(), D._read("project.v1.json")["moves"]
@@ -122,7 +122,7 @@ def quote_says(b):
     return "a currency is three capital letters, such as USD" if not all(re.fullmatch("[A-Z]{3}", b[k]) for k in ("currency", "to_currency")) else "two different currencies" if b["currency"] == b["to_currency"] else "an amount is a whole number above nothing" if b["amount_minor"] <= 0 else None
 PASS_DAYS = 366
 def pass_says(n): return None if 1 <= n <= PASS_DAYS else f"a pass lasts 1 to {PASS_DAYS} days"
-WORKS = {"exchange.transfers": _sent, "gate.passes": _gate_pass, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+WORKS = {"devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "exchange.transfers": _sent, "gate.passes": _gate_pass, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -229,7 +229,9 @@ def refused(place, scope, body, id_=None):
         try: ST.app_writes(own_apps(place), body, id_)
         except KeyError as e: return 404, e.args[0]
         except ValueError as e: return 422, e.args[0]
+    if scope == "devices:connections.write" and id_ is None and not r("devices.devices", body["device"]): return 404, "there is no such record"
     if scope == "chat:statuses.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else (422, CHAT["says"]["custom"]) if body.get("custom") is not None else None
+    if scope == "chat:notices.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else None if body["about"].strip() else (422, CHAT["says"]["empty"])
     if scope in ("chat:messages.write", "chat:conversations.write"):
         talk = r("chat.conversations", id_ or body.get("conversation")); state = talk and _talk(place, talk, talk["at"])["state"]
         if scope == "chat:messages.write" and not talk: return 404, "there is no such record"
@@ -284,6 +286,7 @@ def answer(place, scope, r, now):
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":
         mine = [x for x in place["records"] if x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["fields"]["conversation"] and x["fields"].get("kind") != "note"]; return {"id": r["id"], "conversation": r["fields"]["conversation"], "answered": int(bool(mine) and mine[0]["id"] == r["id"]), "hidden": []}
+    if scope == "chat:notices.write": f = r["fields"]; return {"id": f["about"], "person": f["person"], "state": "told_before" if any(x["kind"] == "chat.notices" and x["id"] != r["id"] and all(x["fields"][k] == f[k] for k in ("person", "kind", "about")) for x in place["records"]) else "taken"}
     have = {**r["fields"], "id": r["id"], "state": "awaiting_approval"}
     if scope == "invoicing:credit_notes.write": have["owed_minor"] = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]
     return {k: have[k] for k in want}

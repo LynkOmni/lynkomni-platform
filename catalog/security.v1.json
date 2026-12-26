@@ -1736,6 +1736,66 @@
    "test": "tests/test_health_cloud.py::test_a_claim_is_decided_by_the_insurer_appealed_to_another_and_paid_only_by_the_partner",
    "build_section": "9C",
    "status": "built"
+  },
+  {
+   "id": "mesh-pass-and-removal",
+   "asset": "records",
+   "threat": "A lost or stolen device keeps reading what the shop's devices share while there is no internet",
+   "enforced_in": [
+    "services/mesh.py",
+    "core/mesh.py",
+    "ts/src/meshlive.ts"
+   ],
+   "test": "tests/test_mesh.py::test_a_device_taken_out_gets_no_new_key_and_no_new_pass",
+   "build_section": 14,
+   "status": "built"
+  },
+  {
+   "id": "mesh-signed-answers",
+   "asset": "records",
+   "threat": "A nearby device says the cloud accepted a sale, or spoils a batch it carries",
+   "enforced_in": [
+    "services/mesh.py",
+    "ts/src/meshlive.ts"
+   ],
+   "test": "tests/test_mesh.py::test_one_answer_for_every_copy_and_none_for_a_changed_one",
+   "build_section": 14,
+   "status": "built"
+  },
+  {
+   "id": "rian-own-computer-link",
+   "asset": "records",
+   "threat": "Someone on the shop's Wi-Fi reads, repeats or changes what a device asks the business's own AI computer, or pretends to be that computer",
+   "enforced_in": [
+    "services/rian_host.py",
+    "services/sealing.py"
+   ],
+   "test": "tests/test_rian_host.py::test_nothing_readable_on_the_wifi",
+   "build_section": 14,
+   "status": "built"
+  },
+  {
+   "id": "rian-own-computer-role",
+   "asset": "records",
+   "threat": "A till asks the business's AI computer for something its person may not see",
+   "enforced_in": [
+    "services/rian_host.py"
+   ],
+   "test": "tests/test_rian_host.py::test_a_role_never_sees_more_than_it_may",
+   "build_section": 14,
+   "status": "built"
+  },
+  {
+   "id": "rian-figures-checked",
+   "asset": "records",
+   "threat": "An AI model shows a figure that stands in no record or document",
+   "enforced_in": [
+    "core/rian_choice.py",
+    "core/rian_chat.py"
+   ],
+   "test": "tests/test_rian_chat.py::test_a_wrong_figure_never_reaches_the_screen",
+   "build_section": 14,
+   "status": "built"
   }
  ]
 }

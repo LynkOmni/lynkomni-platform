@@ -28,7 +28,7 @@ APIS = {
     "rewards": {"points": "lgmc"},
     "analytics": {"reports": "r", "exports": "lg"},
     "growth": {"campaigns": "lg", "audiences": "lg"},
-    "chat": {"conversations": "lgmc", "messages": "m", "queues": "lg", "statuses": "lgm"},
+    "chat": {"conversations": "lgmc", "messages": "m", "queues": "lg", "statuses": "lgm", "notices": "m"},
     "support": {"tickets": "lgmc", "articles": "lgmc"},
     "payments": {"payments": "lgmc", "refunds": "mc"},
     "recovery": {"retries": "lgmc"},
@@ -36,7 +36,7 @@ APIS = {
     "assistant": {"assist": "m", "drafts": "m"},
     "cards": {"cards": "mc", "limits": "mc", "statements": "lg"},
     "developer": {"apps": "lgmc"},
-    "bookings": {"availability": "lg", "bookings": "mc"},
+    "bookings": {"availability": "lg", "bookings": "mc", "layouts": "lg"},
     "essentials": {"purchases": "lgmc"},
     "motion-land": {"units": "lg", "trips": "lg", "places": "lg", "routes": "lg", "maps": "lg"},
     "motion-sea": {"units": "lg", "voyages": "lg", "places": "lg", "maps": "lg"},
@@ -66,6 +66,7 @@ APIS = {
     "academy": {"courses": "lgmc", "learners": "lg", "results": "lg"},
     "property": {"properties": "lg", "units": "lg", "leases": "lg", "repairs": "lgmc"},
     "jobs": {"jobs": "lgmc", "applications": "lg", "offers": "mc"},
+    "devices": {"devices": "lg", "connections": "lgmc"},
 }
 # </register>
 

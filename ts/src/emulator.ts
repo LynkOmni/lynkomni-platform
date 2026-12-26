@@ -9,7 +9,7 @@ import { buildFooter, mainFooterHtml, newsArt, shortFooterHtml } from "./footer.
 import type { UserState } from "./pos.js";
 import { FIRST_OPEN_WORD, PAGE_RETRY, PageWait } from "./placeholder.js";
 
-export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; em?: string[];
+export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; em?: string[]; hl?: Record<string, boolean | number>;
   ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; href?: string; state: "available" | "coming_soon" }[] }
 export interface LanguagePack { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }
 export interface Build { icons: Record<string, string>; statePictures: Record<string, Record<string, { svg: string; alt: string }>>; brand: { body: string; receipt: string; places: BrandPlaces; favicon?: { light: string; dark: string }; identity?: IdentityPictures }; pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
@@ -206,3 +206,7 @@ export function pageWaiting(w: PageWait, st: { online: boolean; firstOpen?: bool
   if (w.firstOpen !== !!st.firstOpen) w.setFirstOpen(!!st.firstOpen);
   w.apply(screen, { t, online: () => st.online, redraw, retryAct: PAGE_RETRY, retryClass: "ph-retry", ...(area ? { area } : {}) });
 }
+
+/** A short message's time is over: only the message goes. The page is never drawn again for it, so it never moves, nothing being typed
+ *  or scrolled is touched and no press is lost. */
+export const toastGone = (): void => { document.querySelectorAll('.toast[role="status"]').forEach((x) => x.remove()); };

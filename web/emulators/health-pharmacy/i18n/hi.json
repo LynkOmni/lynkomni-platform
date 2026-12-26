@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "फिर से दवा लिखें",
   "ma_answer": "आपका जवाब",
@@ -105,6 +105,7 @@
   "rx_second_how": "दूसरा व्यक्ति अपने पिन से हस्ताक्षर करता है।",
   "rx_send": "भेजें",
   "rx_short": "यहाँ केवल {n} हैं। बाकी अभी देना है।",
+  "rx_soon": "जल्द ही आपके देश में।",
   "rx_stock": "स्टॉक",
   "rx_stop_batch": "यह बैच रोकें",
   "rx_supplier": "नमूना आपूर्तिकर्ता",

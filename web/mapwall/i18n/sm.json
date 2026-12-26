@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Tusa ma le {d} mai iinei",
+  "mw_help": "E manaʻomia e {name} se fesoasoani",
+  "mw_here": "O iinei oe",
+  "mw_map": "Faʻafanua o lenei nofoaga",
+  "mw_moving": "I le ala",
+  "mw_needs": "Valaau mo se fesoasoani",
+  "mw_none": "E leʻi iai se taʻavale ua lipoti mai.",
+  "mw_offline": "E te lē o fesoʻotaʻi. O nofoaga mulimuli ia ua iloa.",
+  "mw_parked": "Ua tū talu mai {time}",
+  "mw_private": "E leai se tagata faʻatau e mafai ona vaʻai i lenei lau",
+  "mw_rule": "E faʻaalia ai le mea o i ai au taʻavale. Faʻaaogā naʻo le mea e lē vaʻaia ai e se tagata faʻatau le lau.",
+  "mw_silent": "E leai se lipoti talu mai {time}",
+  "mw_vehicles": "Taʻavale"
+ }
+}

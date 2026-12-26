@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Реците своје мишљење",
   "k_answer_sub": "Анкета",
@@ -13,6 +13,7 @@
   "k_camera": "Камера ради",
   "k_choose": "Изаберите шта вам треба.",
   "k_home": "Почните испочетка",
+  "k_pay": "Плати пружаоцу",
   "k_place": "Пример места",
   "k_reader": "Читач отисака прстију повезан",
   "k_ticket": "Узмите листић",

@@ -2,6 +2,23 @@
 address). It only ever calls this computer itself, so no document leaves it; no provider, no key. core/rian.py checks everything it says."""
 import json, urllib.request
 
+from core import rian
+
+
+class Pair:
+    """Two models of different makers on this computer: the first plans, reads and makes the quick tries, the second the careful ones."""
+    def __init__(self, first, second):
+        self.first, self.second = first, second
+
+    @property
+    def tokens(self):
+        return {k: self.first.tokens[k] + self.second.tokens[k] for k in self.first.tokens}
+
+    def __call__(self, prompt):
+        n = prompt["try"] - rian.D["quick"]
+        turn = prompt["kind"] in ("sum", "words") and 0 <= n < len(rian.D["careful_by"]) and rian.D["careful_by"][n] == "first"
+        return (self.second if prompt.get("careful") and not turn else self.first)(prompt)
+
 
 class LocalModel:
     retention = "zero"

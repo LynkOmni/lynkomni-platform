@@ -9,7 +9,7 @@ read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
 class ScreenShow(unittest.TestCase):
     def setUp(self): self.r = json.loads(read("catalog/screen-show.v1.json"))
     def test_the_generated_copy_is_the_registers(self): self.assertEqual(read("ts/src/screenshow.generated.ts"), R.text())
-    def test_only_the_owner_or_a_manager_says_yes_and_an_offer_ends(self): self.assertEqual((self.r["approvers"], self.r["needs_last_day"]), (["owner", "manager"], ["offer"]))
+    def test_only_the_owner_or_a_manager_says_yes_and_an_offer_ends(self): self.assertEqual((self.r["approvers"], self.r["needs_last_day"]), (["owner", "manager"], ["offer", "event", "job"]))
     def test_every_screen_it_shows_on_is_a_customers_wall_screen_and_draws_the_band(self):
         e = {x["id"]: x for x in json.loads(read("catalog/emulators.v1.json"))["emulators"]}
         for i in self.r["screens"]: self.assertTrue(e[i]["customer_facing"], i); self.assertIn("ssBandHtml(", read("web", "emulators", e[i]["built_in"], "app.ts"), i)

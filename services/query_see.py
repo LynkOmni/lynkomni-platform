@@ -1,0 +1,179 @@
+"""LynkQuery's whole picture in the cloud (rules: catalog/query.v1.json see, logs, news): all websites of a business at a glance, notes on
+days, the words by which a business judges how assistants speak of it, the robots' own published addresses, and telling search engines that
+a page changed. Every figure is a total; no data is None, never 0."""
+import datetime as dt
+import html
+import hashlib
+import ipaddress
+import json
+import secrets
+
+from services import query as Q
+from services.query_keep import Refused, _day, _today
+
+# a page that answers by itself, as query.py keeps its answer
+PAGE = "coalesce(json_extract(answer,'$.closed_by_robots'),0)=0 and coalesce(json_extract(answer,'$.file'),0)=0"
+OPEN = PAGE + " and json_extract(answer,'$.status')=200 and coalesce(json_extract(answer,'$.hops'),0)=0"
+SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
+
+
+class QuerySee:
+    TABLES = ("qy_mark", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
+
+    def __init__(s, cloud, engines=None):
+        s.q, s.db, s.engines = cloud, cloud.db, engines
+        s.db.executescript("""
+        create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
+        create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
+        create table if not exists qy_ad_result(id integer primary key, owner text, site text, day text, clicks integer, cost integer, orders integer, expected integer);
+        create table if not exists qy_way(owner text, site text, day text, came text, page text, n integer, primary key(owner, site, day, came, page));
+        create table if not exists qy_robot(name text, read_at integer, ranges text, primary key(name));
+        create table if not exists qy_tell(owner text, site text, key text, on_now integer, state text, told_at integer, primary key(owner, site));
+        create table if not exists qy_told_page(owner text, site text, address text, print text, primary key(owner, site, address));
+        create table if not exists qy_tell_wait(owner text, site text, address text, primary key(owner, site, address));""")
+        cloud.see = s
+
+    # ---- changes from a device (through query_keep.apply)
+    def _mark(s, owner, d, at, now):
+        site, text = s.q.keep._own(owner, d["site"]), " ".join(d["text"].split())
+        if not text or len(text) > SEE["note_letters"] or not _day(d["day"]) or d["day"] > _today(now): raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_mark where owner=? and site=?", (owner, site)).fetchone()[0] >= SEE["notes_most"]: raise Refused("plan_limit")
+        s.db.execute("insert or ignore into qy_mark values(?,?,?,?)", (owner, site, d["day"], text))
+        return site
+
+    def _mark_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_mark where owner=? and site=? and day=? and text=?", (owner, site, d["day"], d["text"])).rowcount: raise Refused("not_found")
+        return site
+
+    def _tone(s, owner, d, at, now):
+        site, w = s.q.keep._own(owner, d["site"]), " ".join(d["word"].split())
+        if not w or len(w) > SEE["tone_letters"] or type(d["good"]) is not bool: raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_tone where owner=? and site=? and word<>?", (owner, site, w)).fetchone()[0] >= SEE["tone_most"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_tone values(?,?,?,?)", (owner, site, w, int(d["good"])))
+        return site
+
+    def _tone_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_tone where owner=? and site=? and word=?", (owner, site, d["word"])).rowcount: raise Refused("not_found")
+        return site
+
+    def _announce(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if type(d["on"]) is not bool: raise Refused("not_complete")
+        s.key(owner, site); s.db.execute("update qy_tell set on_now=?, state='' where owner=? and site=?", (int(d["on"]), owner, site))
+        if not d["on"]: s.db.execute("delete from qy_tell_wait where owner=? and site=?", (owner, site))
+        return site
+
+    def _ad_result(s, owner, d, at, now):
+        """What a finished ad really did: whole numbers, money in minor units, for this business's own next forecast only."""
+        site, c, m, o, e = s.q.keep._own(owner, d["site"]), d["clicks"], d["cost"], d["orders"], d["expected"]
+        if any(type(x) is not int or x < 0 for x in (c, m, o)) or not c or o > c or not (e is None or type(e) is int and e >= 0) or not _day(d["day"]) or d["day"] > _today(now): raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_ad_result where owner=? and site=?", (owner, site)).fetchone()[0] >= Q.REG["more"]["results_most"]: raise Refused("plan_limit")
+        s.db.execute("insert into qy_ad_result(owner, site, day, clicks, cost, orders, expected) values(?,?,?,?,?,?,?)", (owner, site, d["day"], c, m, o, e))
+        return site
+
+    # ---- reading
+    def ad_results(s, owner, site): return [dict(zip(("day", "clicks", "cost", "orders", "expected"), r)) for r in s.db.execute("select day, clicks, cost, orders, expected from qy_ad_result where owner=? and site=? order by day, id", (owner, site))]
+
+    def link_facts(s, owner, site):
+        """Of each website that links here, as far as the public copy shows it: whether it is a popular one, whether a page title of it holds a
+        word the business follows, and whether at least one of its links counts for search engines."""
+        s.q._site(owner, site); words = [w for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site))]
+        topic = {a for w in words for a, in s.db.execute("select site from qy_open_title where word=?", (w,))}
+        return [{"site": a, "popular": bool((b := s.q.rivals.band(a)) and b["band"]), "topic": a in topic, "counts": bool(c)} for a, c in s.db.execute("select from_site, max(counts) from qy_open_link where to_site=? and gone is null group by from_site order by from_site limit 1000", (site,))]
+
+    def marks(s, owner, site): return [{"day": a, "text": b} for a, b in s.db.execute("select day, text from qy_mark where owner=? and site=? order by day desc, text", (owner, site))]
+    def tones(s, owner, site): return [{"word": a, "good": bool(b)} for a, b in s.db.execute("select word, good from qy_tone where owner=? and site=? order by good desc, word", (owner, site))]
+
+    def ways(s, owner, site, since, until):
+        """Steps from page to page, from the smallest group up; nobody's own walk is ever put together."""
+        return [{"from": a, "to": b, "n": n} for a, b, n in s.db.execute("select came, page, sum(n) from qy_way where owner=? and site=? and day between ? and ? group by came, page having sum(n)>=? order by sum(n) desc, came, page", (owner, site, since, until, Q.REG["privacy"]["min_group"]))]
+
+    def overview(s, owner, now=None):
+        """Every website in one row: health of the last check, visits of the last 28 days beside the 28 before, and followed words that moved by the business's limit."""
+        today = dt.date.fromisoformat(_today(Q._now(now))); day = lambda n: (today - dt.timedelta(days=n)).isoformat()
+        limits, out = dict(s.db.execute("select site, places from qy_limit where owner=?", (owner,))), []
+        for site in sorted(s.q.sites(owner)):
+            r = s.db.execute("select health from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 1", (owner, site)).fetchone()
+            seen = lambda a, b: s.db.execute("select sum(visits) from qy_visit where owner=? and site=? and day between ? and ?", (owner, site, a, b)).fetchone()[0]
+            up, down = s.q.keep.known(owner, site, "updown", today.isoformat(), lambda: s._updown(owner, site, limits.get(site, Q.REG["news"]["limit"]) * 10, day(28)))
+            out.append({"site": site, "health": r[0] if r else None, "visits": seen(day(28), day(1)), "before": seen(day(56), day(29)), "up": up, "down": down})
+        return out
+
+    def _updown(s, owner, site, limit, before):
+        up = down = 0
+        for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site)).fetchall():
+            a = s.q.keep._place(owner, site, w); b = None if a is None else s.q.keep._place(owner, site, w, before)
+            if b is not None and abs(a - b) >= limit: up += a < b; down += a > b
+        return up, down
+
+    # ---- the robots' own addresses, as their owners publish them
+    def robot_lists(s, now=None):
+        """Reads each published list. One that cannot be read or holds no address leaves the older one as it was."""
+        t, n = Q._now(now), 0
+        for name, url in LISTS.items():
+            try: a = s.q.visit(url); body = json.loads(a["body"]) if a and a["status"] == 200 else {}
+            except (PermissionError, ValueError, TypeError): continue
+            l = []
+            for p in (body.get("prefixes") if isinstance(body, dict) else None) or []:
+                x = isinstance(p, dict) and (p.get("ipv4Prefix") or p.get("ipv6Prefix"))
+                try: l.append(str(ipaddress.ip_network(x, strict=False)))
+                except ValueError: continue
+            wide = any(ipaddress.ip_network(x).prefixlen < (8 if "." in x else 19) for x in l)      # a list that holds half the world proves nothing
+            if l and not wide and len(l) <= SEE["ranges_most"]: s.db.execute("insert or replace into qy_robot values(?,?,?)", (name, t, json.dumps(sorted(set(l))))); n += 1
+        s.db.commit()
+        return n
+
+    def robots(s, now=None):
+        """{robot: its addresses}. An old list is not used: calling a real robot false would be worse than not knowing."""
+        return {n: json.loads(r) for n, r in s.db.execute("select name, ranges from qy_robot where read_at>=? order by name", (Q._now(now) - SEE["ranges_days"] * Q.DAY,))}
+
+    # ---- telling search engines
+    def key(s, owner, site):
+        """The public word that proves to search engines that a message comes from this website. It is no secret: it stands on the website."""
+        s.db.execute("insert or ignore into qy_tell values(?,?,?,0,'',null)", (owner, site, secrets.token_hex(16)))
+        return s.db.execute("select key from qy_tell where owner=? and site=?", (owner, site)).fetchone()[0]
+
+    def page_list(s, owner, site):
+        """The page list search engines read (sitemap), when a website has more pages than its screen shows. The same as qySiteList in ts/src/querysee.ts."""
+        s.q._site(owner, site); shut = {p for p, in s.db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state='open'", (owner, site))}
+        l = [a for a, in s.db.execute(f"select address from qy_page where owner=? and site=? and {OPEN} order by address limit ?", (owner, site, Q.REG["see"]["list_most"] + len(shut))) if a not in shut][:Q.REG["see"]["list_most"]]
+        return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{html.escape(a)}</loc></url>\n" for a in l) + "</urlset>\n"
+
+    def tell_state(s, owner, site):
+        k = s.key(owner, site); s.db.commit()
+        on, state, at = s.db.execute("select on_now, state, told_at from qy_tell where owner=? and site=?", (owner, site)).fetchone()
+        return {"key": k, "on": bool(on), "state": state, "told_at": at, "waiting": s.db.execute("select count(*) from qy_tell_wait where owner=? and site=?", (owner, site)).fetchone()[0]}
+
+    def pages_seen(s, owner, site, pages):
+        """After a whole check: what is new, changed or gone waits to be told. The first check only learns how the pages are."""
+        old = dict(s.db.execute("select address, print from qy_told_page where owner=? and site=?", (owner, site)))
+        on = s.db.execute("select 1 from qy_tell where owner=? and site=? and on_now=1", (owner, site)).fetchone()
+        for p in pages:
+            if p.get("hops"): continue
+            live = p["status"] == 200 and not p["hidden"]
+            if not live and not (p["address"] in old and (p["status"] in (404, 410) or p["hidden"])): continue                 # a website that is only down has changed nothing
+            now = hashlib.sha256("\n".join((p["title"], p["desc"], p["h1"], p["mark"])).encode()).hexdigest()[:32] if live else "gone"
+            if old.get(p["address"]) == now: continue
+            s.db.execute("insert or replace into qy_told_page values(?,?,?,?)", (owner, site, p["address"], now))
+            if old and on: s.db.execute("insert or ignore into qy_tell_wait values(?,?,?)", (owner, site, p["address"]))
+
+    def tell(s, owner, now=None):
+        """Once a day, only for websites whose owner or manager switched it on and whose key file is in its place."""
+        out = {}
+        if not s.engines: return out
+        for site, key in s.db.execute("select site, key from qy_tell where owner=? and on_now=1", (owner,)).fetchall():
+            l = [a for a, in s.db.execute("select address from qy_tell_wait where owner=? and site=? order by address limit ?", (owner, site, SEE["tell_most"]))]
+            if not l: continue
+            front = s.q._site(owner, site)["front"]
+            try: a = s.q.visit(f"{front}{key}.txt")
+            except PermissionError: a = None
+            state = s.engines.tell(site, key, l) if a and a["status"] == 200 and a["body"].decode("utf-8", "replace").strip() == key else "no_file"
+            if state == "told": s.db.executemany("delete from qy_tell_wait where owner=? and site=? and address=?", [(owner, site, x) for x in l]); s.db.execute("update qy_tell set told_at=? where owner=? and site=?", (Q._now(now), owner, site)); out[site] = len(l)
+            s.db.execute("update qy_tell set state=? where owner=? and site=?", ("" if state == "told" else state, owner, site))
+        s.db.commit()
+        return out
+
+    def forget(s, owner):
+        for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Ungefär {d} härifrån",
+  "mw_help": "{name} behöver hjälp",
+  "mw_here": "Du är här",
+  "mw_map": "Karta över platsen",
+  "mw_moving": "På väg",
+  "mw_needs": "Rop på hjälp",
+  "mw_none": "Inget fordon har hört av sig än.",
+  "mw_offline": "Du är offline. Det här är de senast kända platserna.",
+  "mw_parked": "Står still sedan {time}",
+  "mw_private": "Ingen kund kan se den här skärmen",
+  "mw_rule": "Visar var dina fordon är. Använd det bara där ingen kund kan se skärmen.",
+  "mw_silent": "Ingen rapport sedan {time}",
+  "mw_vehicles": "Fordon"
+ }
+}

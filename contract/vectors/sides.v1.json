@@ -1543,6 +1543,22 @@
    "side": "external"
   },
   {
+   "address": "/health/calls",
+   "side": "internal"
+  },
+  {
+   "address": "/assistant/chat",
+   "side": "internal"
+  },
+  {
+   "address": "/external/assistant/chat",
+   "side": "external"
+  },
+  {
+   "address": "/cards/office",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -3163,6 +3179,22 @@
   {
    "path": "/external/business/adverts",
    "kind": "mirrored"
+  },
+  {
+   "path": "/health/calls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/cards/office",
+   "kind": "workspace_only"
   }
  ],
  "twins": [
@@ -3621,6 +3653,10 @@
   {
    "workspace": "/business/adverts",
    "storefront": "/external/business/adverts"
+  },
+  {
+   "workspace": "/assistant/chat",
+   "storefront": "/external/assistant/chat"
   }
  ]
 }

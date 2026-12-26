@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Isikhathi esinabantu abaningi kakhulu",
+  "oc_e_how": "Bhala inombolo ephelele, noma ushiye ibhokisi lingenalutho.",
+  "oc_e_room": "Lena akuyona inombolo ephelele esuka ku-1 iye ku-{n}.",
+  "oc_enough": "Inani eliphezulu ezinsukwini eziyi-9 kweziyi-10",
+  "oc_few": "Azikabi zanele izinsuku. Leli khasi lizigcwalisa ngokwalo ngokungena kwabasebenzi nangezivakashi ezibhalisiwe.",
+  "oc_hour": "Ihora",
+  "oc_l_busy": "Kunabantu abaningi",
+  "oc_l_full": "Igcwele",
+  "oc_l_nearly": "Icishe yagcwala",
+  "oc_l_over": "Yeqe umkhawulo",
+  "oc_l_quiet": "Kuthulile",
+  "oc_now": "Abangaphakathi manje",
+  "oc_of": "{n} kwabangu-{most}",
+  "oc_open": "Umuntu ongabhalisi ukuphuma ubalwa amahora angu-{h} kuphela.",
+  "oc_over_hours": "Amahora eqe umkhawulo",
+  "oc_room": "Inani labantu eliphezulu ngesikhathi esisodwa",
+  "oc_room_help": "Shiya kungenalutho uma ungekho umkhawulo. Umnyango awuvimbi muntu; ubona isixwayiso lapha kuphela.",
+  "oc_sample": "Izibalo eziyisibonelo zokuzama leli khasi. Amarekhodi akho azovela lapha uma usuqala ukusebenzisa insizakalo.",
+  "oc_title": "Ukuthi indawo igcwele kangakanani",
+  "oc_top": "Inani eliphezulu kuze kube manje",
+  "oc_total": "Lapha kugcinwa izibalo zonke kuphela, akukaze kugcinwe ukuthi ubani obengaphakathi.",
+  "oc_week": "Isonto elijwayelekile",
+  "oc_week_help": "Inani elijwayelekile labantu ngomzuzu onabantu abaningi kakhulu wehora ngalinye, emasontweni angu-{n} adlule. Ihora lihlala lingenalutho kuze kube nezinsuku ezingu-{d} ezinjalo."
+ }
+}

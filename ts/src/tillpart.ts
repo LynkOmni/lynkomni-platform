@@ -188,7 +188,7 @@ export class TillPart {
     else if (k === "open") { this.view = v as TpView; if (v === "drawer" && this.h.drawer?.auto && !C.till.shift()) C.float(0); this.why = ""; this.typed = ""; this.sale = ""; this.bp = 1000; this.sum = ""; this.pick = ""; this.move = "safe"; }
     else if (k === "close") { if (this.view === "back" && this.sale) this.sale = ""; else this.view = this.view === "nopaper" ? "back" : this.view === "pays" ? "keep" : ["cut", "code", "held", "self", "back", "later", "keep", "drawer"].includes(this.view) ? "more" : ""; }
     else if (k === "no") { this.view = this.from; this.next = null; this.boss = ""; this.pin = ""; }
-    else if (k === "fetch") { if (C.pickUp(v)) this.view = ""; else this.note = { ok: false, text: this.refused() }; }
+    else if (k === "fetch") { if (C.takeBack(v)) this.view = ""; else this.note = { ok: false, text: this.refused() }; }
     else if (k === "bring") { const x = this.others().find((y) => String(y.n) === v); if (x && C.bring(x.till, a.split(":")[3] ?? "")) this.view = ""; else this.note = { ok: false, text: x ? this.refused() : this.whyText("tl_why_state") }; }
     else if (k === "self") { const [, , , id = "", yes = ""] = a.split(":"), x = this.h.selfs?.().find((y) => String(y.n) === v), r = x ? x.self.answer(id, yes === "1", by) : { ok: false, why: "tl_why_state" }; this.note = r.ok ? { ok: true, text: this.t("tp_ok_held") } : { ok: false, text: this.whyText(r.why) }; }
     else if (k === "teach" || k === "unteach") { const E = this.h.eye; if (E && k === "unteach") E.eye.forget(v); else if (E) { const p = E.look(v), r = p ? E.eye.teach(v, p) : { ok: false }; this.note = r.ok ? null : { ok: false, text: this.t("slf_l_empty") }; } }

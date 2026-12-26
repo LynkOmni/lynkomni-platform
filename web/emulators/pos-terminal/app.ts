@@ -5,6 +5,9 @@ import { qrSvg } from "../../../ts/src/qr.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { hintFor } from "../../../ts/src/hints.js";
+import { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
+import type { EsServiceId } from "../../../ts/src/essential.js";
+import { EssentialView } from "../../../ts/src/essentialview.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
@@ -19,7 +22,7 @@ import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload
 import { HANDHELD_TILES } from "../../../ts/src/business.js";
 import { AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, combinedLimits, commission, limitCheck, mayHandOverCash } from "../../../ts/src/agent.js";
 import type { AgentState, Limits } from "../../../ts/src/agent.js";
-import { TEST_LANGS, esc, newId, pseudo, publicId, randomBelow } from "../../../ts/src/emulator.js";
+import { TEST_LANGS, esc, newId, pseudo, publicId, randomBelow, toastGone } from "../../../ts/src/emulator.js";
 import { turnFixedHtml } from "../../../ts/src/devicenote.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { shortFooterHtml } from "../../../ts/src/footer.js";
@@ -42,7 +45,7 @@ import { ticketNumber } from "../../../ts/src/queue.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
-import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
+import { AdHold, mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
@@ -68,7 +71,7 @@ declare const DATA: BuildData;
 const pack = (): CountryPack => DATA.packs[S.country] ?? DATA.packs[DATA.packOrder[0] ?? ""] as CountryPack;
 
 type Screen = "lock" | "home" | "sell" | "cart" | "pay" | "cash" | "momo" | "card" | "waiting" | "done" | "off" | "menu" | "sales" | "sale" | "count" | "shopqr"
-  | "pick" | "agent" | "agentdone" | "code" | "credit" | "staff" | "door" | "reception" | "counter";
+  | "pick" | "agent" | "agentdone" | "provider" | "code" | "credit" | "staff" | "door" | "reception" | "counter";
 type Step = "number" | "amount" | "confirm";
 interface Req { id: string; service: string; amount: number; fee: number; commission: number; state: AgentState; ref: string }
 type Lang = string;   // a language code from design/fonts/scripts.v1.json, or one of TEST_LANGS
@@ -101,10 +104,15 @@ const STAFF = new StaffLock([
 
 // ADS UPDATE 79 (section 4 row 79.10): the idle screen and after a sale on LynkPOS Free; the receipt line only once the shop hosts it
 const AD = { on: false, host: false, why: false, reported: false };
+/** Without internet the till shows only what it was lent: a sample of 5 showings here, for 12 hours (ts/src/ads.ts AdHold). */
+let HOLD: AdHold | null = null;
+const adHeld = (): AdHold | null => { if (S.online) HOLD = null; else HOLD ??= new AdHold(5, Math.floor(Date.now() / 60_000) + 720); return HOLD; };
 const SAMPLE_AD = (): Ad => ({ id: "sample-ad", text: t("ad_sample_text"), sample: true });
 const adLook = (): AdLook => ({ t, esc, icon: (id) => icon(id) });
 function adBlock(place: string, screen: string): string {
-  if (!mayShow(place, { screen, country_on: AD.on, hosting: AD.host })) return "";
+  const at = Math.floor(Date.now() / 60_000), held = adHeld(), where = `${place}:${screen}`;
+  if (!mayShow(place, { screen, country_on: AD.on, hosting: AD.host, held: held?.for(where, at) ?? null, at })) return "";
+  held?.show(where, at);
   return slotHtml(place, SAMPLE_AD(), adLook()) + (AD.why ? whyHtml(adLook()) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
 }
 const receiptAd = (): { label: string; text: string } | null =>
@@ -126,7 +134,9 @@ const PARTNER_BPS = 100;
 const TILE_ICON: Record<string, string> = { sell: "lit-sell", agent: "lit-agent", collect: "lit-collect", bills: "lit-bills", airtime_data: "lit-airtime-data", tickets: "lit-tickets", government: "lit-government",
   remittances: "lit-remittance", partner_finance: "lit-partner-finance", customers_credit: "lit-customers-credit", reports: "lit-reports", settings: "lit-settings" };
 const TILE_SERVICES: Record<string, readonly string[]> = { agent: ["cash_withdrawal", "cash_deposit", "money_transfer"], collect: COLLECTION_KINDS, partner_finance: FINANCE_PRODUCTS };
-const DIRECT: Record<string, string> = { bills: "bills", airtime_data: "airtime_data", tickets: "tickets", government: "government_payment", remittances: "remittance" };
+const DIRECT: Record<string, string> = { remittances: "remittance" };
+/** Pay a provider at the counter (PAY A PROVIDER UPDATE 85): these tiles open the one flow, with what each of them sells. */
+const PROVIDER_TILES: Record<string, readonly EsServiceId[]> = { bills: ["power_token", "power_bill", "water", "gas", "internet", "tv", "school_fees", "rent_dues", "loan_bill"], airtime_data: ["airtime", "data", "voucher", "esim"], tickets: ["tickets", "transport_card"], government: ["government", "toll", "parking"] };
 
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
 const isTest = (): boolean => (TEST_LANGS as readonly string[]).includes(S.lang);
@@ -261,11 +271,17 @@ function printReceipt(s: Sale): void {
     if (i >= lines.length) { window.clearInterval(S.timer); qr.hidden = false; $("#printerStatus").textContent = ""; }
   }, 45);
 }
+/** What the customer takes along: the provider's code and the figures, printed only once the provider has delivered. */
+function printSlip(lines: readonly string[]): void {
+  window.clearInterval(S.timer); const wrap = $("#paperWrap"); wrap.classList.remove("torn"); wrap.hidden = false;
+  $("#paper").innerHTML = `<div class="rhead" role="img" aria-label="LynkOmni">${DATA.brand.receipt}</div><pre class="rtext">${esc([SHOP, ...lines].join("\n"))}</pre><div class="rcut" aria-hidden="true"></div>`;
+}
 function tear(): void { const w = $("#paperWrap"); w.classList.add("torn"); window.setTimeout(() => { w.hidden = true; }, reduced() ? 0 : 450); }
 
 // ---- input: touch screen, physical keypad and keyboard -------------------------------------------------------------
 function digit(d: string): void {
   if (PART.key(d, S.screen === "pay")) { settled(); return; }
+  if (S.screen === "provider") { pvType(d); return; }
   if (S.screen === "door") { PH.doorDigit(d); draw(); return; }      // the door's PIN and IDCN: dots only, never the digits
   const max = S.screen === "lock" ? STAFF.lengthOf(S.who) : S.screen === "momo" || (S.screen === "agent" && S.step === "number") ? 12 : S.screen === "code" ? 8 : 9;
   if (!["lock", "cash", "momo", "count", "agent", "code", "credit"].includes(S.screen) || (S.screen === "agent" && S.step === "confirm")) return;
@@ -274,12 +290,13 @@ function digit(d: string): void {
   if (S.screen === "lock" && S.input.length === STAFF.lengthOf(S.who)) { enter(); return; }   // full: checked at once, never a digit more
   draw();
 }
-function clearKey(): void { if (PART.key("clear", S.screen === "pay")) { settled(); return; } if (S.screen === "door") { PH.doorBack(); draw(); return; } S.input = S.input.slice(0, -1); draw(); }
+function clearKey(): void { if (S.screen === "provider") { pvType(null); return; } if (PART.key("clear", S.screen === "pay")) { settled(); return; } if (S.screen === "door") { PH.doorBack(); draw(); return; } S.input = S.input.slice(0, -1); draw(); }
 function cancelKey(): void {
   if (PART.back()) { draw(); return; }
   const back: Partial<Record<Screen, Screen>> = { sell: "home", cart: "sell", pay: "cart", cash: "pay", momo: "pay", card: "pay", off: "pay", menu: "home", sales: "home", sale: "sales", count: "menu", shopqr: "menu",
-    pick: "home", agent: S.tileGroup ? "pick" : "home", agentdone: "home", code: "pick", credit: "home", door: "menu", reception: "menu", counter: "menu" };
+    pick: "home", agent: S.tileGroup ? "pick" : "home", agentdone: "home", provider: "home", code: "pick", credit: "home", door: "menu", reception: "menu", counter: "menu" };
   if (S.screen === "agent" && S.step !== "number") { S.step = S.step === "confirm" ? "amount" : "number"; S.input = S.step === "number" ? S.number : String(S.amount || ""); draw(); return; }
+  if (S.screen === "provider" && pvView().step !== "home") { pvView().doAct("es:back"); draw(); return; }   // one step back inside the flow, then the tiles
   if (S.screen === "lock") { S.input = ""; draw(); return; }
   if (S.screen === "door" && PH.door.step !== "pin") { PH.doorReset(); draw(); return; }   // Back at the door starts again for the next person
   if (S.screen === "waiting" && activePayment()?.status === "failed") { S.screen = "pay"; draw(); return; }
@@ -340,7 +357,35 @@ function scan(): void {
   if (S.screen === "lock") return;
   if (!["sell", "cart"].includes(S.screen)) return;
   if (PART.view) return; const p = CART.scan(SCANS++ % 3 === 1 ? TC_LABEL : CATALOG[pickIndex(CATALOG.length)]!.barcode ?? ""); S.flash = p ? `${t("scan_added")}: ${p.name}` : PART.refused();   // every third is a label of the scale draw();
-  window.setTimeout(() => { S.flash = ""; draw(); }, 1600);
+  window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600);
+}
+
+// ---- Pay a provider (blueprint 85): sample providers whose names say so; the cloud writes every answer in use ------
+let PV: { country: string; view: EssentialView } | null = null;
+function pvView(): EssentialView {
+  const cur = pack().currency; if (PV?.country === pack().code) return PV.view;
+  const dec = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2, now = (): number => Math.floor(Date.now() / 1000), number = (id: string): string | null => PV_FULL[id] || null;
+  const k = new LiveEssential(esSample(pack().code, cur, 10 ** dec * (dec ? 1 : 100), Math.floor(now() / 86400), () => (S.outcome === "fail" ? "failed" : "delivered")), "customer", now, () => null, { ready: () => !S.realUser });
+  const view = new EssentialView(k, { t, icon: (id) => icon(id), lang: () => (S.lang.startsWith("xx") ? "en" : S.lang), prefix: "es:", online: () => S.online, country: () => pack().code, now, money: (n, c) => new Intl.NumberFormat(S.lang.startsWith("xx") ? "en" : S.lang, { style: "currency", currency: c }).format(n / 10 ** dec), decimals: () => dec,
+    phone: (id, label) => phoneFieldHtml(fieldCtx(), { id, label, country: pack().code, digits: PV_PHONE[id] ?? "" }), number, chip, copy: () => { /* the code is on the receipt */ }, draw: () => draw(), stepUp: (then) => then(), classes: { secondary: "ghost", note: "es-note", field: "es-field" },
+    till: { only: () => PROVIDER_TILES[S.tileGroup] ?? [], cash: true, ownBack: true, commission: (b) => commission(b.quote.pay, PARTNER_BPS) },
+    pay: (b, answer) => {
+      emit("AgentRequestCreated", { request_id: b.id, partner_id: "sandbox-partner", service: S.tileGroup === "government" ? "government_payment" : S.tileGroup === "bills" ? "bills" : S.tileGroup === "tickets" ? "tickets" : "airtime_data", amount: b.quote.pay, fee: b.quote.fee, currency: b.quote.currency });
+      window.setTimeout(() => {
+        answer(S.online); if (b.state !== "delivered") { emit("AgentRequestFailed", { request_id: b.id, reason_code: S.online ? "partner_declined" : "timeout" }, "server"); return; }
+        printSlip(view.slip(b.id) ?? []); const earned = commission(b.quote.pay, PARTNER_BPS);
+        emit("AgentRequestConfirmed", { request_id: b.id, partner_reference: `SBX-${b.id.toUpperCase()}`, amount: b.quote.pay, fee: b.quote.fee, commission: earned, currency: b.quote.currency }, "server");
+        emit("CommissionRecorded", { commission_id: newId(), request_id: b.id, partner_id: "sandbox-partner", amount: earned, currency: b.quote.currency, period: new Date().toISOString().slice(0, 10) }, "server");
+      }, reduced() ? 300 : 1800);
+    } });
+  PV = { country: pack().code, view }; return view;
+}
+const PV_PHONE: Record<string, string> = {}, PV_FULL: Record<string, string> = {};       // what is typed, and the whole number once it is complete
+/** The device's own number keys type into the box that was used last, or the first one. */
+let PV_BOX = "";
+function pvType(d: string | null): void {
+  const boxes = [...document.querySelectorAll<HTMLInputElement>("#display .es input:not([type=checkbox])")], box = boxes.find((b) => b.id === PV_BOX) ?? boxes[0]; if (!box) return;
+  box.value = d === null ? box.value.slice(0, -1) : box.value + d; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus();
 }
 
 // ---- agent point, collection point, partner finance, credit book --------------------------------------------------
@@ -350,6 +395,7 @@ function openTile(tile: string): void {
   if (tile === "reports") { S.screen = "sales"; return; }
   if (tile === "settings") { S.screen = "menu"; return; }
   if (tile === "customers_credit") { S.screen = "credit"; S.selected = 0; return; }
+  if (PROVIDER_TILES[tile]) { S.tileGroup = tile; S.screen = "provider"; pvView().start(); return; }
   if (DIRECT[tile]) { startService(DIRECT[tile]!); return; }
   S.tileGroup = tile; S.screen = "pick";
 }
@@ -385,14 +431,14 @@ function redeem(): void {
   if (S.service === "voucher") emit("VoucherRedeemed", { redemption_id: newId(), voucher_id: newId(), amount: 1000, currency: pack().currency });
   else emit("PickupHandedOver", { pickup_id: newId(), order_id: newId(), code_hash: "0".repeat(64) });
   S.flash = t(S.service === "voucher" ? "redeemed" : "handed_over"); S.input = ""; draw();
-  window.setTimeout(() => { S.flash = ""; draw(); }, 1600);
+  window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600);
 }
 
 
 // ---- the shell parts on the terminal (41 B): search, help, account menu, first-run language card, every screen's address ---------
 const SCREEN_PATH: Record<Screen, string> = { lock: "/", home: "/", sell: "/pos", cart: "/pos/basket", pay: "/pos/payment", cash: "/pos/payment", momo: "/pos/payment",
   card: "/pos/payment", waiting: "/pos/payment", off: "/pos/payment", done: "/pos/receipt", menu: "/business", sales: "/pos/sales", sale: "/pos/sales", count: "/pos/shifts",
-  shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter" };
+  shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", provider: "/essential", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter" };
 /** Back and Forward (NAVIGATION UPDATE 102): the payment's ways, a sale and the agent steps are steps of one address. */
 const STEP_OF: Partial<Record<Screen, true>> = { cash: true, momo: true, card: true, waiting: true, off: true, sale: true, agent: true, agentdone: true, code: true };
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
@@ -477,6 +523,7 @@ function view(): string {
     case "pick":
       return `${top(t(`tile_${S.tileGroup}`))}<ul class="menu">${(TILE_SERVICES[S.tileGroup] ?? []).map((k) => `<li><button data-act="svc:${k}">${icon(TILE_ICON[S.tileGroup] ?? "ui-grid")}${esc(t(`svc_${k}`))}${icon("ui-chevron-right")}</button></li>`).join("")}</ul>
         ${S.tileGroup === "partner_finance" ? `<p class="note">${esc(t("referred"))}</p>` : ""}`;
+    case "provider": return `${top(t(`tile_${S.tileGroup || "bills"}`))}<div class="pv-room">${pvView().html()}</div>`;
     case "agent": {
       const lim = combinedLimits(PARTNER_LIMITS), finance = (FINANCE_PRODUCTS as readonly string[]).includes(S.service);
       const field = S.step === "number" ? amountPad(t("customer_number"), S.input || "–") : S.step === "amount" ? amountPad(t("amount"), S.input ? money(Number(S.input)) : "–") : "";
@@ -620,7 +667,7 @@ function receiptByMessage(): string {
 function fieldCtx(): FieldCtx {
   const packs = DATA.packs as unknown as FieldCtx["packs"];
   return { t, lang: locale(), packs, packOrder: DATA.packOrder, countryName: countryNamer(locale(), packs, t("sample_country")),
-    onPhone: (_id, v) => { S.rcptCc = v.country; S.rcptTo = v.digits; }, onEmail: (_id, v) => { S.rcptTo = v.text; } };
+    onPhone: (id, v) => { if (id === "esPhone") { PV_PHONE[id] = v.digits; PV_FULL[id] = v.valid ? v.international : ""; return; } S.rcptCc = v.country; S.rcptTo = v.digits; }, onEmail: (_id, v) => { S.rcptTo = v.text; } };
 }
 
 /** Touch or buttons (DEVICE 48.17.14): the registered hardware version decides; a button terminal works by its keys alone. */
@@ -664,9 +711,10 @@ function drawLog(): void {
 }
 
 /** After a step of the shared selling part: on to the payment when a check is done, and its word on the screen. */
-function settled(): void { if (PART.goesOn()) S.screen = "pay"; const x = PART.said(); if (x) { S.flash = x; window.setTimeout(() => { S.flash = ""; draw(); }, 1600); } if (S.screen === "cart" && !S.cart.lines().length && !PART.view) S.screen = "sell"; draw(); }
+function settled(): void { if (PART.goesOn()) S.screen = "pay"; const x = PART.said(); if (x) { S.flash = x; window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600); } if (S.screen === "cart" && !S.cart.lines().length && !PART.view) S.screen = "sell"; draw(); }
 function act(a: string): void {
   if (DSH.act(a)) return;
+  if (a.startsWith("es:")) {  pvView().doAct(a); draw(); return; }
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }   // the report goes to services/ads.py report_ad; three reports pause the ad
   if (a.startsWith("at:")) { PH.att.act(a, { online: S.online, partner: !S.realUser }); draw(); return; }
@@ -689,7 +737,7 @@ function act(a: string): void {
       case "lock": PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); return;
       case "gate": if (v === "lock") { emit("DeviceLocked", { device_id: DEVICE, after_s: 0, by_automation: false }, "device"); PART.shut(); S.screen = "lock"; S.input = ""; S.view = "full"; S.approve = null; draw(); } return;   // Lock beside the name on Home (owner, 2026-11-25)
       case "cat": S.category = v; draw(); return;
-      case "add": { const p = CATALOG.find((x) => x.id === v); if (p) { S.cart.add(p); if (CART.why) S.flash = PART.refused(); } draw(); if (S.flash) window.setTimeout(() => { S.flash = ""; draw(); }, 1600); return; }
+      case "add": { const p = CATALOG.find((x) => x.id === v); if (p) { S.cart.add(p); if (CART.why) S.flash = PART.refused(); } draw(); if (S.flash) window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600); return; }
       case "inc": { const l = S.cart.lines().find((x) => x.product.id === v); if (l) S.cart.setQty(v, l.qtyMilli + 1000); draw(); return; }
       case "dec": { CART.fewer(v); if (!S.cart.lines().length) S.screen = "sell"; draw(); return; }
       case "go": if (v === "pay" && S.screen !== "pay" && !PART.ready()) { S.screen = "cart"; draw(); return; } PART.view = ""; if (v === "count") S.counted = false; S.screen = (["sell", "cart", "pay", "sales", "count", "menu", "home", "shopqr", "staff", "door", "reception", "counter"] as Screen[]).find((x) => x === v && (S.view === "full" || ["sell", "cart", "pay", "home"].includes(x))) ?? "home"; S.input = ""; S.note = ""; draw(); return;
@@ -765,7 +813,8 @@ function wire(): void {
     if (el && DEV.act(el.dataset["act"] ?? "")) return;
     if (el && !(el as HTMLButtonElement).disabled) act(el.dataset["act"] ?? "");
   });
-  $("#display").addEventListener("input", (ev) => { DSH.input(ev.target as HTMLInputElement); });
+  $("#display").addEventListener("focusin", (ev) => { const b = ev.target as HTMLInputElement; if (b.closest?.(".es") && b.matches("input")) PV_BOX = b.id; });
+  $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } DSH.input(ev.target as HTMLInputElement); });
   $("#display").addEventListener("change", (ev) => { const el = ev.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   $("#tapzone").addEventListener("click", tapCard);

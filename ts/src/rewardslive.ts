@@ -38,7 +38,7 @@ export const rwBirthdayOk = (md: string): boolean => /^\d\d-\d\d$/.test(md) && (
 export function rwIsBirthday(md: string, day: string): boolean { const y = Number(day.slice(0, 4)), leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); return day.slice(5) === (md === "02-29" && !leap ? "02-28" : md); }
 
 export class LiveRewards {
-  programme: RwProgramme = {}; members = new Map<string, RwMember>(); sales = new Map<string, { member: string; day: string; total: number; base: number; points: number; back: number; taken: number; gave: RwGave }>(); vouchers = new Map<string, RwVoucher>(); families = new Map<string, { by: string; members: string[] }>(); asks = new Map<string, string>(); checks: { member: string; why: "own_sale" | "many_sales"; sale: string; settled: boolean }[] = []; pays = new Map<string, { member: string; period: "month" | "year"; amount: number; state: string }>();
+  programme: RwProgramme = {}; members = new Map<string, RwMember>(); sales = new Map<string, { member: string; day: string; total: number; base: number; points: number; back: number; taken: number; gave: RwGave }>(); vouchers = new Map<string, RwVoucher>(); families = new Map<string, { by: string; members: string[] }>(); asks = new Map<string, string>(); checks: { member: string; why: "own_sale" | "many_sales" | "many_friends" | "used_then_refunded"; sale: string; settled: boolean }[] = []; pays = new Map<string, { member: string; period: "month" | "year"; amount: number; state: string }>();
   private n: Record<string, number> = {};
   constructor(readonly most: number | null = null, private readonly told: { level?: (m: RwMember, up: boolean) => void; credit?: (m: RwMember, amount: number) => void } = {}) {}
   private id = (p: string): string => `${p}${String((this.n[p] = (this.n[p] ?? 0) + 1)).padStart(4, "0")}`;
@@ -49,8 +49,8 @@ export class LiveRewards {
   }
   of(person: string): RwMember | undefined { return [...this.members.values()].find((m) => m.person === person); }
   leave(person: string): boolean { const m = this.of(person); if (!m) return false; this.leaveFamily(person); for (const [k, v] of this.vouchers) if (v.member === m.id) this.vouchers.delete(k); for (const [k, v] of this.sales) if (v.member === m.id) this.sales.delete(k); this.members.delete(m.id); return true; }
-  private lot(m: RwMember, base: number, extra: number, day: string, source: string, until?: string | null): number { const n = base + extra, pay = Math.min(m.debt, n), mo = this.programme.points?.months ?? null; m.debt -= pay; m.lots.push({ id: this.id("L"), day, base, left: n - pay, until: until !== undefined ? until : mo === null ? null : rwAddMonths(day, mo), source }); return n; }
-  private voucher(m: RwMember, what: string, source: string, until: string): string { const id = this.id("V"); this.vouchers.set(id, { id, member: m.id, what, source, until, used: null }); return id; }
+  lot(m: RwMember, base: number, extra: number, day: string, source: string, until?: string | null): number { const n = base + extra, pay = Math.min(m.debt, n), mo = this.programme.points?.months ?? null; m.debt -= pay; m.lots.push({ id: this.id("L"), day, base, left: n - pay, until: until !== undefined ? until : mo === null ? null : rwAddMonths(day, mo), source }); return n; }
+  voucher(m: RwMember, what: string, source: string, until: string): string { const id = this.id("V"); this.vouchers.set(id, { id, member: m.id, what, source, until, used: null }); return id; }
 
   // ---- buying ------------------------------------------------------------------------------------------------------------------------
   sale(sale: string, person: string, total: number, day: string, servedBy: string | null = null): RwGave | null {

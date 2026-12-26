@@ -168,11 +168,13 @@
   "staff_document_expiring": "/work",
   "hr_case_step": "/work",
   "board_pack_ready": "https://app.lynkomni.com/analytics",
+  "own_help_report": "https://app.lynkomni.com/support-desk",
   "blog_new_post": "https://lynkomni.com/blog",
   "blog_weekly_digest": "https://lynkomni.com/blog",
   "blog_review_due": "https://staff.lynkomni.com/blog",
   "blog_check_flagged": "https://staff.lynkomni.com/blog",
   "idea_status_changed": "https://lynkomni.com/feedback",
-  "idea_shipped_thanks": "https://lynkomni.com/feedback"
+  "idea_shipped_thanks": "https://lynkomni.com/feedback",
+  "health_card_opened": "/health/looks"
  }
 }

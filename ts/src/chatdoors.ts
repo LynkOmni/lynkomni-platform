@@ -28,6 +28,9 @@ import type { LiveMed } from "./medcare.js";
 import type { LiveSchool } from "./schoollive.js";
 import type { LookDesk } from "./lookreview.js";
 import type { TrStrict } from "./chattrust.js";
+import type { LiveLeads } from "./leadlive.js";
+import type { LiveSales } from "./saleslive.js";
+import type { SaRoad, SaQuote } from "./chatsale.js";
 
 /** LynkStock counts whole thousandths of a unit; a basket counts whole pieces. A hold is taken for every line or for none. */
 export function cdStock(st: LiveStock, wh: string, prices: (sku: string) => number | null, today: () => string): DeStock {
@@ -207,4 +210,24 @@ export function cdNames(desk: LookDesk, known: { name: string; business: string 
   const id = (b: string, n: string): string => `chat:${b}:${n}`; return {
     ask(business, name, why, at) { if (why !== "copies") return { ok: false, why }; const r = desk.tell(id(business, name), "name", "copies", at, "", business); return r ? { ok: false, why: r } : { ok: true, id: id(business, name) }; },
     after(business, name) { const c = desk.cases.get(id(business, name)); if (!c || c.state !== "closed") return "waiting"; if (c.outcome !== "fine") return "no"; if (!known.some((k) => k.business === business && k.name === name)) known.push({ name, business }); return "yours"; } };
+}
+
+/** From chat to sale with LynkCRM and LynkInv: the lead is LynkCRM's own (joined to an open one, never doubled), its account and contact are
+ *  made once, and the quote and the order are LynkInv's with its prices, approvals and stock. A chat never ticks a consent for anyone. */
+export function cdRoad(L: LiveLeads, S: LiveSales): SaRoad {
+  const print = (no: string): string => { const q = S.q(no); return q ? S.quoteHash(q) : ""; };
+  const STATE: Record<string, SaQuote["state"]> = { issued: "ready", viewed: "ready", accepted: "accepted", converted: "accepted", rejected: "refused", expired: "ended", revised: "ended" };
+  return {
+    lead: (a, by) => L.capture({ source: "chat", name: a.name, email: a.email, phone: a.phone, country: a.country, language: a.lang, consents: [], note: a.items.map((i) => `${i.quantity} × ${i.what}`).join(", ") }, by),
+    quote(lead, a, by) {
+      const l = L.leads.find((x) => String(x.n) === lead); if (!l) return { ok: false, why: "missing" };
+      if (!l.converted) { const c = L.convert(l.n, by); if (!c.ok) return { ok: false, why: c.why ?? "missing" }; }
+      const name = L.crm.account(l.converted!.account)!.name; if (!S.profile(name)) S.setProfile({ name, country: a.country, business: !!l.company });
+      const q = S.quote({ customer: name, lines: a.items.map((i) => ({ sku: i.sku, qty: i.quantity * 1000 })), by }); if (!q.ok) return { ok: false, why: q.why ?? "missing" }; S.submit(q.id!); return { ok: true, id: q.id! };
+    },
+    see: (no) => { const q = S.q(no); return q ? { total: S.quoteNet(q), print: print(no), state: STATE[q.state] ?? "in_review" } : null; },
+    yes: (no, seen) => { if (seen !== print(no)) return { ok: false, why: "changed" }; const r = S.respond(no, "accepted"); return r.ok ? { ok: true } : { ok: false, why: r.why === "so_why_expired" ? "ended" : "missing" }; },
+    refuse: (no) => ({ ok: S.respond(no, "rejected").ok }),
+    order: (no, by) => { const made = S.q(no)?.order, r = made ? { ok: true, id: made } : S.convert(no, by); return r.ok ? { ok: true, id: r.id! } : { ok: false, why: r.why ?? "missing" }; },
+  };
 }

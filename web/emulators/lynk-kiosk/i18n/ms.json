@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Beri pendapat anda",
   "k_answer_sub": "Tinjauan",
@@ -13,6 +13,7 @@
   "k_camera": "Kamera berfungsi",
   "k_choose": "Pilih apa yang anda perlukan.",
   "k_home": "Mula semula",
+  "k_pay": "Bayar pembekal",
   "k_place": "Tempat contoh",
   "k_reader": "Pembaca cap jari disambungkan",
   "k_ticket": "Ambil tiket",

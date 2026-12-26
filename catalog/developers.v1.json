@@ -325,7 +325,8 @@
      "see": {"owner": "all", "manager": "all", "accountant": "all", "staff": "all"}, "edit": ["owner", "manager", "staff"]}]}],
     ["queue.places", {"sections": ["GEN"]}],
     ["exchange.quotes", {"currency": "USD", "to_currency": "EUR", "amount_minor": 10000}],
-    ["gate.sites", {"quiet": false}]
+    ["gate.sites", {"quiet": false}],
+    ["devices.devices", {"kind": "LynkTab", "online": true, "waiting_records": 0}]
    ]
   }
  },
@@ -904,6 +905,18 @@
    "api": "gate",
    "scope": "lanes.read",
    "record": "lane_id"
+  },
+  {
+   "type": "EmulatorConnected",
+   "api": "devices",
+   "scope": "connections.read",
+   "record": "device_id"
+  },
+  {
+   "type": "EmulatorDisconnected",
+   "api": "devices",
+   "scope": "connections.read",
+   "record": "device_id"
   }
  ]
 }

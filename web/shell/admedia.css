@@ -12,3 +12,4 @@
 .ad-pickgoods { margin: 0; padding: 0; border: 0; min-inline-size: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); column-gap: 14px; }
 .ad-pickgoods legend { padding: 0; font: 600 13px var(--font-body); color: var(--text-secondary); }
 .ad-pickgoods .ph-why { display: none; }
+.ad-pic .ad-shade { fill: var(--bg-surface); opacity: 0.6; } .ad-pic .ad-ground { fill: var(--bg-subtle); } .ad-mark { fill: none; stroke: var(--text-primary); stroke-dasharray: 24 16; } .ad-mark.on { stroke: var(--brand-primary); stroke-dasharray: none; }

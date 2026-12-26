@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Respondido",
   "ch_assist_first": "O LynkAssist responde primeiro. Uma pessoa está a um toque.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Supervisor",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Verificado",
+  "ch_line_business_joined": "{name} entrou na conversa",
   "ch_line_joined": "{name} do LynkSupport entrou na conversa",
   "ch_line_left": "{name} saiu da conversa. O LynkAssist está de volta.",
   "ch_line_passed": "{from} passou-o para {to}, da equipa {team}. {to} tem a conversa completa, por isso não precisa de repetir nada.",

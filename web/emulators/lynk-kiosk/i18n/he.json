@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "שתפו את דעתכם",
   "k_answer_sub": "סקר",
@@ -13,6 +13,7 @@
   "k_camera": "המצלמה פועלת",
   "k_choose": "בחרו את מה שאתם צריכים.",
   "k_home": "התחלה מחדש",
+  "k_pay": "לשלם לספק",
   "k_place": "מקום לדוגמה",
   "k_reader": "קורא טביעות האצבע מחובר",
   "k_ticket": "לקיחת כרטיס",

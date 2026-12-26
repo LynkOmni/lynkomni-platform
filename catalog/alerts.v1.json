@@ -999,7 +999,8 @@
    "private": false,
    "shown_in": [
     "support-page",
-    "support-own"
+    "support-own",
+    "help-page"
    ],
    "section": "6",
    "session": "SUPPORT"
@@ -1318,6 +1319,105 @@
    ],
    "section": "9",
    "session": "M5"
+  },
+  {
+   "id": "child_not_on_list",
+   "service": "lynkgate",
+   "what": "An adult who came for a child is not on the list for today",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "rider_sos",
+   "service": "lynkguard",
+   "what": "A rider asks for help",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "rider-phone"
+   ],
+   "section": "7B",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "shift_uncovered",
+   "service": "lynkattend",
+   "what": "Hours that nobody can cover",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "merchant-phone",
+    "owner-web"
+   ],
+   "section": "6",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "ticket_check",
+   "service": "lynkbet",
+   "what": "A ticket or a payout needs a look",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "bet-counter"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "service_reported",
+   "service": "status",
+   "what": "Many people report a service, or a figure falls",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "control-center"
+   ],
+   "section": "12",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "danger_advice",
+   "service": "safety",
+   "what": "Who to call when a person is in danger now",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "safety-page",
+    "support-own",
+    "support-page"
+   ],
+   "section": "6",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "call_back_ill",
+   "service": "lynkmedix",
+   "what": "Somebody on a medicine call said they feel ill",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "call_back_waiting",
+   "service": "lynkmedix",
+   "what": "A medicine call could not settle something: a person must call",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
   }
  ]
 }

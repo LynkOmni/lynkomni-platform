@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Duba wani abu dabam",
+  "rh_box": "Me kake son dubawa?",
+  "rh_code_mistyped": "Akwai kuskure a wannan lamba. Sake rubuta ta yadda aka buga.",
+  "rh_code_written_right": "An rubuta lambar daidai. Za a buɗe bincikenta nan ba da daɗewa ba.",
+  "rh_email_look_alike": "Wannan adireshi yana kwaikwayon LynkOmni. Kada ka amsa.",
+  "rh_email_ours": "LynkOmni yana amfani da wannan adireshi, amma ana iya jabun mai aikawa. Nemi kalmar sirrinka a cikin imel.",
+  "rh_email_outside": "LynkOmni ba ya rubutu daga wannan adireshi.",
+  "rh_go": "Duba",
+  "rh_how": "Kawo lambar kusa da na'urar karatu, ko rubuta abin da kake son dubawa.",
+  "rh_link_look_alike": "Wannan adireshi yana kwaikwayon LynkOmni. Kada ka buɗe shi, kada ka rubuta komai a wurin.",
+  "rh_link_ours": "Wannan adireshi na LynkOmni ne.",
+  "rh_link_outside": "Wannan adireshi ba na LynkOmni ba ne. Buɗe shi kawai idan ka amince da wanda ya aiko.",
+  "rh_link_unsafe": "Wannan ba amintaccen adireshin yanar gizo ba ne. Kada ka buɗe shi.",
+  "rh_none": "Babu hanyar haɗi, adireshin imel ko lamba a wannan rubutu.",
+  "rh_none_how": "Duba ta ka sake rubutawa, ko ka tambayi ma'aikaci.",
+  "rh_private": "Ba a adana komai da ka duba a nan.",
+  "rh_r_not_passed": "Bai ci ba",
+  "rh_r_passed": "Ya ci",
+  "rh_r_please_check": "Ana buƙatar dubawa",
+  "rh_r_waiting": "Yana jira",
+  "rh_sub": "Hanyar yanar gizo, imel ko lambar LynkOmni",
+  "rh_title": "Gaske Ne?"
+ }
+}

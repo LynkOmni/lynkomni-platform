@@ -2,6 +2,106 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.475.1 (2026-12-26)
+Repairs found by joining the sessions' work (merge train 16).
+- The Business app's menu stood five times in its register, so some places were hidden; it is one menu again.
+- A basic phone's list of what it can do comes in pages of eight, with 9 for More.
+- The gate, the counter and the owner's pages carry only the words and parts they use.
+- The gate's and the visitors' kiosks end a visit the same way as every other customer screen: Are you still there?, then the welcome.
+- Hungarian, Dutch, German, Spanish, Italian, Romanian and Yoruba speak politely everywhere; Samoan is written with its own letter.
+
+## v0.475.0 (2026-12-26)
+LynkVCard beside the leaders (lane M5).
+- Its engine, six office pages in every language and the 20 tasks VCC-01 to VCC-20, on samples.
+
+## v0.474.0 (2026-12-26)
+LynkQuery: how each page works, by keys alone and by listening, and its texts read a second time in every language.
+
+## v0.473.0 (2026-12-26)
+LynkRian: a shop's own computers share hard questions and pass a signed model to its other devices; speaking instead of typing where a language passed its trial; a second look at harmful words.
+
+## v0.472.0 (2026-12-26)
+Own devices, printing and fixed screens (lane M1).
+- LynkDriver for whole organisations: private papers wait for their owner, limits, costs, staged updates that go back by themselves; its 20 tasks. Makers' device profiles are checked and signed before a business gets one.
+- Own roles for large organisations, which only ever do less.
+- Fixed screens: what they show, when they rest, map walls, a notice board, Is it real? on a kiosk, sending a file from the phone to the counter.
+- A tracker for a business's own website, and a devices API for a company's own device management.
+
+## v0.471.0 (2026-12-26)
+LynkMedix: fifty automations, a medicine plan by phone call, People to call, a wrong Same person can be undone, and each country's health rules, off until its lawyer confirms them. Practice only.
+
+## v0.470.0 (2026-12-26)
+Paying and rewards in depth (lane M3).
+- Pay a provider with LynkEssential on every device, basic phones too.
+- LynkMPay, LynkRecover, LynkRewards and LynkBet beside their leaders, each with its 20 tasks on samples, and their pages in every language.
+
+## v0.469.0 (2026-12-26)
+Schools, homes and nearby devices (lane M4).
+- LynkSchool: question bank and quizzes, lessons, homework load, catch-up, learning plans, messages, forms, student cards, points, portfolio and groups of schools, also on the family's phone.
+- LynkProperty: a public page with homes to let, the whole monthly cost first.
+- LynkMesh: engine, cloud side and the relay page, with MSH-01 to MSH-20.
+
+## v0.468.0 (2026-12-26)
+NOTICE: one system for notifications, pop-ups, sounds and installing, on every device and in every language, with LIVE ALERTS in the bell; its 60 tasks NTF-01 to NTF-60.
+
+## v0.467.0 (2026-12-26)
+LynkSupport: a business's own help desk in depth: its help page on its own address, its look tried on a practice copy, letters from its own address, saved views, experts, partners outside the business and a printed code.
+
+## v0.466.0 (2026-12-26)
+LynkAds: LynkAds on a basic phone, booked places that start only at the price that was seen, creators, approval steps, what must always show in a photo, and all 40 tasks on practice platforms.
+
+## v0.465.0 (2026-12-26)
+LynkPOS and LynkCCTV beside the leaders (lane M5).
+- LynkPOS: one selling part on every till: offers, age checks, held baskets, tables, courses and allergies, the bill split between guests, goods back at what they cost, a blind count; POS-01 to POS-20.
+- LynkCCTV: camera signatures checked while recording, a warning in the owner's own voice, cameras found by their address, evidence with content credentials.
+- LynkStock asks every supplier about people, planet and honesty.
+
+## v0.464.0 (2026-12-26)
+LynkChat for people, a practice version until its gates are done: friends and family, sealed chats, split a bill, send money, order together, plan a trip, phone to phone without internet, and what each kind of screen may show; PPL-01 to PPL-20.
+
+## v0.463.0 (2026-12-26)
+LynkBooking and LynkLayout, its maker of seat, table, desk, bed, stall and parking layouts.
+- Layouts are made by hand or with buttons, from 50 templates; customers choose their places on the picture, also on a basic phone.
+- Layouts are saved without a limit. One that nobody uses is deleted after 30 days, 6 months, 1 year or 2 years by plan, with notices 7 days and 1 day before and 30 days in Deleted layouts. One in use, on sale or with an event to come is never deleted.
+- A layout gives its shopping list, set-up sheet and return list, starts from a budget, is shown to the family who votes by a link, and is copied to next year or to every branch. Suppliers keep a calendar, so nothing is promised twice.
+- One order with several sellers, each with its own price, rule and refund. LynkOmni's share comes at the sale or on one monthly bill, posted once, with its own page in the Control Center.
+- Stalls, free places today, templates by designers, planners, workers for the day and Try Our Hall; labelled ads; automations, LynkAssist, help and the basic phone, each to be switched off.
+- When something was not as promised, the host asks for money back, the seller answers, and a person at LynkSupport decides if they do not agree.
+
+## v0.462.0 (2026-12-26)
+One map everywhere (lane E): every service's map is the full LynkMap, with its streets, five colours, tools, search and full screen; road news on every map that offers it.
+
+## v0.461.2 (2026-12-26)
+Repairs found by the watch and by the account page's own walk.
+- LynkCRM's map: a mark is as large as the area a finger can press, and the tick stays on its corner.
+- LynkAssist's AI agents and LynkProperty's owners fit in every language. The owners' list turns into cards when its room is narrow.
+- Chats: a link in a message is as easy to press as a button.
+- The account page on a phone: the Back arrow is read aloud as a word, and a short name beside it is wide enough to press. The word check now looks at phone size too.
+- The hospital ward: when help outlines a part of the screen, the outline stays, also when the minute changes.
+- Pressing the eye keeps the caret where it was, also on a slow device, and LynkBooking's long Tamil buttons fit.
+- My receipts: the search box keeps the cursor while you type.
+- The test of the account page follows the addresses to their own page.
+- On a kiosk with buttons only, the arrows pass over what lies in a closed fold; on the shop page a link no longer touches the button above it.
+- A shop's own colour stays easy to read on cards and tinted boxes in the dark theme, on every page that carries it.
+
+## v0.461.1 (2026-12-25)
+Repairs found by the checks.
+- When a short message on the business phone, the counter tablet or the POS terminal ends, only the message goes. The page no longer jumps to the top.
+- LynkExchange, Add a person: the two reasons now show in words.
+- Back to something that has ended, such as a price offer, shows the nearest page, and the address now says the same.
+- A clinic's waiting line no longer empties at midnight: people who came in the last 12 hours stay in it.
+- The order board waits with a clear outline when it first opens, like every other screen. Sample bookings also work late in the evening.
+- The screen checks run in 32 parts instead of 28, so no part comes close to its time limit.
+
+## v0.461.0 (2026-12-25)
+EYE: the LynkOmni eye shows and hides, inside the field.
+- The Show button under password fields is gone. The eye sits at the end of the field: the open eye means hidden, the eye with the bar means showing. In right-to-left languages it is at the left end. There is never a square behind it, in the light or the dark theme.
+- Each eye shows only its own field, and hides again after 30 seconds without typing, on Continue and when you leave the app.
+- While you type a password you see "7 of 15 characters", its strength right under the box, whether both passwords match, and a Caps Lock note. A short password says exactly how many characters to add.
+- The same eye is on the LynkAttend PIN and IDCN, LynkVCard details, amounts of money (your choice is remembered on that device), gate passes, hand-over codes, what LynkOmni keeps about you, a partner's keys, a work app's secret, and names our staff must ask for. Every look that was recorded is still recorded.
+- No eye on staff PINs, duress PINs, card PINs, one-time codes and phones with buttons only.
+- A new check refuses a Show or Hide button on such a field, and an eye drawn by a screen itself.
+
 ## v0.460.0 (2026-12-25)
 LynkChat in the cloud, second half (CHAT).
 - Shared chats for up to 20 people, one basket with two hands, a request to several shops, refunds as the payment partner tells them, and chat paths.

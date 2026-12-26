@@ -2,6 +2,7 @@
  *  audit viewer, consents, test copy and plans and limits. One shared part draws them on every screen that shows them (the Business
  *  app on a phone and the owner's computer view), on the rules of ts/src/shared.ts; words in web/shared (prefix sv_).
  *  The data on these pages is sample data, labelled Sample; the cloud side is services/shared.py. */
+import { noiseCardHtml, noticePreviewHtml, proofCardHtml } from "./noticemore.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
 import { SHARED } from "./shared.generated.js";
 import { binnable, calendarSources, mayAudit, purgeDue, sharedMay } from "./shared.js";
@@ -241,6 +242,7 @@ export function wordingHtml(st: SharedState, o: SharedLook, built: (section: str
     <p class="sv-note" data-item="limits">${o.esc(o.t("sv_mw_limits", { chars: MESSAGE_SYSTEM.wording.max_chars, fills: MESSAGE_SYSTEM.wording.placeholders.join(" "), must: MESSAGE_SYSTEM.wording.required.join(" ") }))}</p>
     ${w.why ? noticeHtml(o.t, svWhyNotice(o, w.why, w.why === "not_allowed" ? "svMwKind" : "svMwText", w.why === "not_allowed" ? "sv_mw_which" : "sv_mw_words")) : ""}
     <p class="sv-btns"><button class="${o.btn.primary}" data-wait data-act="shv:mw:save"${why ? ` disabled data-why="${o.esc(why)}"` : ""}>${o.esc(o.t("sv_mw_save"))}</button></p>
+    ${noticePreviewHtml(kinds.includes(w.kind) ? o.t(word(MK_WORD, w.kind)) : "LynkOmni", w.text, o.t)}
     <p class="sv-note" data-item="preview">${o.esc(o.t("sv_mw_languages"))}</p>${state}</section>`;
 }
 
@@ -254,7 +256,8 @@ export function resultsHtml(st: SharedState, o: SharedLook, kindBuilt: (kind: st
   ].filter((r) => MK_WORD[r.kind] && kindBuilt(r.kind));
   const num = (n: number): string => (n >= lo ? String(n) : o.t("sv_mr_few", { n: lo }));
   return `<section class="sv">${intro(o, "sv_mr_intro")}<ul class="rows sv-rows" data-item="totals">${rows.map((r) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(MK_WORD, r.kind)))}</span><span class="sv-sub">${o.esc(o.t("sv_mr_line", { sent: num(r.sent), delivered: num(r.delivered), failed: num(r.failed), acted: num(r.acted) }))}</span></span></li>`).join("")}</ul>
-    <p class="sv-note" data-item="privacy">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_mr_privacy", { n: lo }))}</span></p></section>`;
+    <p class="sv-note" data-item="privacy">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_mr_privacy", { n: lo }))}</span></p>${noiseCardHtml(rows.map((r) => ({ name: o.t(word(MK_WORD, r.kind)), n: r.delivered })), [o.t("sv_role_rider")], [], o.t, String)}
+    ${proofCardHtml(rows.slice(0, 1).map((r) => ({ name: o.t(word(MK_WORD, r.kind)), at: "2026-12-24 09:00", way: o.t("sv_ch_email"), seal: "af2bdbe1aa9b" })), o.t)}</section>`;
 }
 
 /** The page for an id, with its title word. */

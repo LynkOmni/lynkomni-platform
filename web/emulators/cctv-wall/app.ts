@@ -58,7 +58,7 @@ let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
 function drawScreen(): void {
-  SHOWN = shown(); const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = wallHtml();
+  SHOWN = shown(); const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.dataset["alone"] = ""; el.innerHTML = wallHtml();
   const tl = $("#till"), out = !!A.evacuating[SITE], cut = CAMS.camera(cam("cv_s_parking"))!.at.state !== "ok"; applyRoot(tl, W);
   const b = (a: string, k: string, off = false): string => `<button type="button" data-act="${a}"${off ? " disabled" : ""}>${esc(t(k))}</button>`;
   tl.innerHTML = `<h3>${esc(t("ga_p_play"))}</h3><div class="tbtns">${b("person", "cv_w_person", out)}${b(cut ? "back" : "cut", cut ? "cv_w_back" : "cv_w_cut", out)}${b(out ? "clear" : "out", out ? "cv_out_end" : "cv_out")}</div>`;

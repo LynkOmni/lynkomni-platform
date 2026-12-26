@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Annuler",
+  "or_e_both": "Personne ne prépare et n'approuve la même chose. Retirez l'un des deux.",
+  "or_e_name": "Écrivez un nom de {n} lettres au plus, qu'aucun autre rôle ne porte.",
+  "or_e_nothing": "Choisissez au moins une chose que ce rôle peut faire.",
+  "or_from": "Créé à partir de",
+  "or_intro": "Un rôle que vous créez à partir de l'un des cinq. Il peut faire moins, jamais plus.",
+  "or_name": "Nom du rôle",
+  "or_name_eg": "Chef d'équipe",
+  "or_new": "Nouveau rôle",
+  "or_plan": "Compris dans la formule Max avec un accord Enterprise.",
+  "or_remove": "Retirer",
+  "or_save": "Enregistrer",
+  "or_title": "Vos propres rôles",
+  "or_used": "Personnes ayant ce rôle : {n}. Donnez-leur d'abord un autre rôle."
+ }
+}

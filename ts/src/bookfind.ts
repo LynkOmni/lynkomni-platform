@@ -7,11 +7,11 @@ import { BOOKFIND } from "./bookfind.generated.js";
 import { bkAt, bkDate, bkDay, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkQuote, BkRes, BkService, LiveBooking } from "./booklive.js";
 
-const BF = BOOKFIND;
-export type BfSvc = (typeof BF.services)[number]["id"];
-export type BfNeed = (typeof BF.needs)[number];
-export type BfSort = (typeof BF.find.sorts)[number];
-export type BfSign = (typeof BF.message.signs)[number];
+const BFIND = BOOKFIND;
+export type BfSvc = (typeof BFIND.services)[number]["id"];
+export type BfNeed = (typeof BFIND.needs)[number];
+export type BfSort = (typeof BFIND.find.sorts)[number];
+export type BfSign = (typeof BFIND.message.signs)[number];
 /** One thing a business or a signed partner offers. `needs` holds only what the business confirmed; `checked` that the business is verified. */
 export interface BfListing { id: string; svc: BfSvc; service: string; name: string; handle: string; metres: number | null; stars: { n: number; tenths: number | null }; source: "direct" | "partner"; checked: boolean; needs: readonly BfNeed[]; paid_place?: boolean; /** Where it is, in millionths of a degree, and what the business wrote about its entrance. */ at?: readonly [number, number]; door?: string }
 export interface BfAsk { svc: BfSvc | ""; date: string; nights: number; guests: number; max: number | null; needs: readonly BfNeed[]; sort: BfSort }
@@ -21,7 +21,7 @@ export interface BfBroken { booking: string; why: "too_close" | "part_gone"; sho
 export interface BfPlan { rows: BfRow[]; missing: BfSvc[]; totals: { currency: string; total: number }[]; inside: boolean }
 
 const bfNo = (why: string): BkRes => ({ ok: false, why });
-export const bfService = (id: string): (typeof BF.services)[number] | undefined => BF.services.find((s) => s.id === id);
+export const bfService = (id: string): (typeof BFIND.services)[number] | undefined => BFIND.services.find((s) => s.id === id);
 /** Digits of any script as plain digits. */
 export const bfDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0)!; let z = c; while (c - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String((c - z) % 10); });
 
@@ -51,13 +51,13 @@ export class LiveFind {
   }
   /** One search over everything. A business that is not checked never shows. What is free only on another day says so. */
   find(a: BfAsk): { rows: BfRow[]; paid: BfRow[] } {
-    if (!Number.isSafeInteger(a.guests) || a.guests < 1 || a.guests > BF.find.guests_max || a.nights < 1 || a.nights > BF.find.nights_max) return { rows: [], paid: [] };
+    if (!Number.isSafeInteger(a.guests) || a.guests < 1 || a.guests > BFIND.find.guests_max || a.nights < 1 || a.nights > BFIND.find.nights_max) return { rows: [], paid: [] };
     const rows: BfRow[] = [];
     for (const l of this.listings) {
       if (!l.checked || (a.svc && l.svc !== a.svc) || a.needs.some((n) => !l.needs.includes(n))) continue;
       const s = this.book.service(l.service); if (!s) continue;
       const first = a.date && a.date >= this.today(s) ? a.date : this.today(s);
-      for (let i = 0; i <= BF.find.look_days; i++) {
+      for (let i = 0; i <= BFIND.find.look_days; i++) {
         const date = bkDay(first, i), r = this.on(l, date, a);
         if (!r) continue;
         if (a.max === null || r.quote.total <= a.max) rows.push({ listing: l, ask: r.ask, from: r.from, to: r.to, date, quote: r.quote, left: r.left, other_day: !!a.date && date !== a.date });
@@ -71,9 +71,9 @@ export class LiveFind {
   // ---- a trip suggested inside a budget
   /** One real choice for each part, never two at the same time, inside the budget where that is possible. Nothing is held. */
   plan(parts: readonly BfSvc[], a: Omit<BfAsk, "svc" | "sort">): BfPlan {
-    const picked: BfRow[] = [], missing: BfSvc[] = [], gap = BF.trip.gap_min * 60;
-    const wanted = [...new Set(parts)].slice(0, BF.plan.parts_max);
-    const awake = (r: BfRow): number => { const s = this.book.service(r.listing.service)!, z = this.book.zone(s); return s.way === "nights" || (r.from >= bkAt(r.date, BF.plan.day_from_min, z) && r.from <= bkAt(r.date, BF.plan.day_to_min, z)) ? 0 : 1; };   // daytime first
+    const picked: BfRow[] = [], missing: BfSvc[] = [], gap = BFIND.trip.gap_min * 60;
+    const wanted = [...new Set(parts)].slice(0, BFIND.plan.parts_max);
+    const awake = (r: BfRow): number => { const s = this.book.service(r.listing.service)!, z = this.book.zone(s); return s.way === "nights" || (r.from >= bkAt(r.date, BFIND.plan.day_from_min, z) && r.from <= bkAt(r.date, BFIND.plan.day_to_min, z)) ? 0 : 1; };   // daytime first
     const choices = (svc: BfSvc): BfRow[] => this.find({ ...a, svc, max: null, sort: "best" }).rows.filter((r) => !r.other_day).flatMap((r) => this.times(r.listing, r.date, a).map((x) => ({ ...r, ...x }))).map((r, i) => ({ r, i, night: awake(r) })).sort((x, y) => x.night - y.night || x.i - y.i).map((x) => x.r);
     const clash = (r: BfRow, but: BfRow | null): boolean => bfService(r.listing.svc)!.way !== "nights" && picked.some((p) => p !== but && bfService(p.listing.svc)!.way !== "nights" && r.from < p.to + gap && p.from < r.to + gap);
     for (const svc of wanted) { const c = choices(svc).find((r) => !clash(r, null)); if (c) picked.push(c); else missing.push(svc); }
@@ -94,7 +94,7 @@ export class LiveFind {
     if (!l || !s || !who.trim()) return bfNo("no_service");
     if (!Number.isSafeInteger(under) || under < 1) return bfNo("not_whole");
     if (!ask.date || ask.date < this.today(s)) return bfNo("past");
-    if (this.alerts.filter((x) => x.who === who && x.state === "on").length >= BF.alerts.most) return bfNo("limit");
+    if (this.alerts.filter((x) => x.who === who && x.state === "on").length >= BFIND.alerts.most) return bfNo("limit");
     const now = this.on(l, ask.date, ask); if (now && now.quote.total <= under) return bfNo("cheap_now");
     const same = this.alerts.find((x) => x.who === who && x.state === "on" && x.listing === listing && x.ask.date === ask.date && x.ask.guests === ask.guests && x.ask.nights === ask.nights);
     if (same) { same.under = under; return { ok: true, id: same.id }; }
@@ -123,7 +123,7 @@ export class LiveFind {
   // ---- a part that is late or gone
   /** What a part that ends later than booked breaks, or one that is gone (`ends` null). Parts that still fit are not named. */
   broken(trip: readonly string[], booking: string, ends: number | null): BfBroken[] {
-    const all = trip.map((id) => this.book.get(id)).filter((b): b is Bk => !!b && (b.state === "confirmed" || b.state === "asked")), gap = BF.trip.gap_min * 60;
+    const all = trip.map((id) => this.book.get(id)).filter((b): b is Bk => !!b && (b.state === "confirmed" || b.state === "asked")), gap = BFIND.trip.gap_min * 60;
     const hit = this.book.get(booking), out: BfBroken[] = [];
     if (!hit) return out;
     const free = ends === null ? hit.to : ends + gap;                                    // from when the person can go on
@@ -133,8 +133,8 @@ export class LiveFind {
       if (ends === null ? stay : stay ? b.to >= free : b.from >= free) continue;          // a room is kept for a late guest; only what cannot be reached is named
       const cost = this.book.feeNow(b), l = this.listings.find((x) => x.service === b.service), zone = this.book.zone(this.book.service(b.service)!), day = bkDate(Math.max(free, b.from), zone);
       const options: BfBroken["options"] = [];
-      for (let i = 0; l && i <= BF.find.look_days && options.length < BF.trip.options; i++) for (const x of this.times(l, bkDay(day, i), { guests: b.guests, nights: b.ask.nights ?? 1 })) {
-        if (options.length < BF.trip.options && x.from >= free && x.from !== b.from) options.push({ ask: x.ask, from: x.from, more: x.quote.total - b.quote.total });
+      for (let i = 0; l && i <= BFIND.find.look_days && options.length < BFIND.trip.options; i++) for (const x of this.times(l, bkDay(day, i), { guests: b.guests, nights: b.ask.nights ?? 1 })) {
+        if (options.length < BFIND.trip.options && x.from >= free && x.from !== b.from) options.push({ ask: x.ask, from: x.from, more: x.quote.total - b.quote.total });
       }
       out.push({ booking: b.id, why: ends === null ? "part_gone" : "too_close", short_min: ends === null ? 0 : Math.ceil((free - b.from) / 60), cost, options });
     }
@@ -147,8 +147,8 @@ export class LiveFind {
 /** The published order. The same for everyone; nothing a business pays is in it. */
 export function bfOrder(x: BfRow, y: BfRow, sort: BfSort): number {
   const same = x.quote.currency === y.quote.currency, price = same ? x.quote.total - y.quote.total : 0;
-  const near = (r: BfRow): number => { const m = r.listing.metres; if (m === null) return BF.find.near_m.length + 1; const i = BF.find.near_m.findIndex((n) => m <= n); return i < 0 ? BF.find.near_m.length : i; };
-  const stars = (r: BfRow): number => (r.listing.stars.n >= BF.find.stars_from ? r.listing.stars.tenths ?? 0 : 0);
+  const near = (r: BfRow): number => { const m = r.listing.metres; if (m === null) return BFIND.find.near_m.length + 1; const i = BFIND.find.near_m.findIndex((n) => m <= n); return i < 0 ? BFIND.find.near_m.length : i; };
+  const stars = (r: BfRow): number => (r.listing.stars.n >= BFIND.find.stars_from ? r.listing.stars.tenths ?? 0 : 0);
   const day = Number(x.other_day) - Number(y.other_day), last = x.from - y.from || (x.listing.id < y.listing.id ? -1 : 1);
   if (sort === "price") return day || price || near(x) - near(y) || last;
   if (sort === "near") return day || (x.listing.metres ?? Infinity) - (y.listing.metres ?? Infinity) || price || last;
@@ -167,7 +167,7 @@ export function bfSeats(plan: readonly string[], free: readonly string[], n: num
 export function bfRead(text: string, x: { names: Readonly<Record<string, readonly string[]>>; lang: string; today: string; currency: string; decimals: number; nights: readonly string[]; /** Words for tomorrow, for a language the browser has no calendar words for. */ tomorrow?: readonly string[] }): { svc: BfSvc | ""; date: string; guests: number | null; nights: number | null; max: number | null } {
   const low = ` ${bfDigits(text).toLocaleLowerCase(x.lang).replace(/[!?;:()"“”„«»¿¡؟،]/g, " ").replace(/\s+/g, " ")} `, has = (w: string): number => { const k = w.toLocaleLowerCase(x.lang).trim(); return k ? low.indexOf(k) : -1; };
   let svc: BfSvc | "" = "", at = Infinity, len = 0;
-  for (const s of BF.services) for (const w of x.names[s.id] ?? []) { const i = has(w); if (i >= 0 && (i < at || (i === at && w.length > len))) { svc = s.id; at = i; len = w.length; } }
+  for (const s of BFIND.services) for (const w of x.names[s.id] ?? []) { const i = has(w); if (i >= 0 && (i < at || (i === at && w.length > len))) { svc = s.id; at = i; len = w.length; } }
   // the day: a written date, today and tomorrow, or a weekday, all in the reader's own language
   let date = "", rest = low;
   const iso = /(\d{4})-(\d\d)-(\d\d)/.exec(low);
@@ -186,8 +186,8 @@ export function bfRead(text: string, x: { names: Readonly<Record<string, readonl
   if (m) { max = bfAmount((m[1] ?? m[2])!, x.decimals); rest = rest.replace(m[0], " "); }
   // nights: a number just before the word for nights; people: the other small number
   let nights: number | null = null;
-  for (const w of x.nights) { const k = new RegExp(`(\\d{1,2})\\s?${bfSafe(w.toLocaleLowerCase(x.lang))}`, "u").exec(rest); if (k) { nights = Math.min(Number(k[1]), BF.find.nights_max) || null; rest = rest.replace(k[0], " "); break; } }
-  const g = /(?<!\d|\d[.,:/-])(\d{1,2})(?!\d|[.,:/-]\d)/.exec(rest), guests = g && Number(g[1]) >= 1 && Number(g[1]) <= BF.find.guests_max ? Number(g[1]) : null;
+  for (const w of x.nights) { const k = new RegExp(`(\\d{1,2})\\s?${bfSafe(w.toLocaleLowerCase(x.lang))}`, "u").exec(rest); if (k) { nights = Math.min(Number(k[1]), BFIND.find.nights_max) || null; rest = rest.replace(k[0], " "); break; } }
+  const g = /(?<!\d|\d[.,:/-])(\d{1,2})(?!\d|[.,:/-]\d)/.exec(rest), guests = g && Number(g[1]) >= 1 && Number(g[1]) <= BFIND.find.guests_max ? Number(g[1]) : null;
   return { svc, date, guests, nights, max };
 }
 const bfSafe = (w: string): string => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -207,7 +207,7 @@ export function bfMessage(text: string): BfSign[] {
   for (const m of noMail.matchAll(/\d(?:[ -]?\d){12,18}/g)) { const d = m[0].replace(/\D/g, ""); if (bfLuhn(d)) out.add("card"); }
   if (/\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b/.test(s)) out.add("account");
   if (/\+\d(?:[ ().-]?\d){7,14}/.test(noMail)) out.add("phone");
-  return BF.message.signs.filter((x) => out.has(x));
+  return BFIND.message.signs.filter((x) => out.has(x));
 }
 const bfLuhn = (d: string): boolean => [...d].reverse().reduce((n, c, i) => { const v = Number(c) * (i % 2 ? 2 : 1); return n + (v > 9 ? v - 9 : v); }, 0) % 10 === 0;
 /** Days on which a weekend starts, for "this weekend" (0 is Monday): the first Saturday from a day on. */

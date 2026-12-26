@@ -31,6 +31,22 @@
   ]
  },
  "deal": {
+  "own": {
+   "rule": "A person's own search, folders, labels, quick words and lock stay theirs: no business hears of them. A quick word is never a yes to a price, an agreement or an offer. A locked or hidden chat shows no name, words or preview, and search leaves it out, until the person passes their own check.",
+   "quick_words": [
+    "thanks",
+    "good",
+    "yes",
+    "no",
+    "sorry"
+   ],
+   "folders_max": 20,
+   "labels_max": 10,
+   "name_max": 40,
+   "unlock_minutes": 5,
+   "find_max": 50,
+   "same_start": 4
+  },
   "ask_shops_max": 5,
   "ask_minutes": 1440,
   "counter_rounds": 10,
@@ -559,7 +575,13 @@
   ],
   "practice_min": 100,
   "calls_never_recorded_without": "a yes from everyone on the call",
-  "week_top": 10
+  "week_top": 10,
+  "rating": {
+   "scale": 5,
+   "open_days": 7,
+   "rest_days": 30,
+   "min_answers": 5
+  }
  },
  "look": {
   "text_contrast_x100": 450,
@@ -625,6 +647,16 @@
   "engine": "The engine works and is tested; its screen is still to come",
   "partner": "Built up to the partner's part, which runs on a test version until a partner is signed",
   "later": "Not built yet; where says who builds it"
+ },
+ "screens": {
+  "rule": "The same chat on every screen, shown only as far as that screen is private and safe to look at. A screen others can see shows no words; a driver reads nothing; money, places and agreements need the person's own phone or computer.",
+  "watch": { "words": 120, "messages": 1, "quick": 3, "voice": true, "shared": false, "act": false },
+  "car": { "words": 0, "messages": 3, "quick": 3, "voice": true, "shared": false, "act": false },
+  "tv": { "words": 0, "messages": 0, "quick": 0, "voice": false, "shared": true, "act": false },
+  "kiosk": { "words": 4000, "messages": 50, "quick": 0, "voice": false, "shared": true, "act": false },
+  "tablet": { "words": 4000, "messages": 50, "quick": 0, "voice": true, "shared": false, "act": true },
+  "computer": { "words": 4000, "messages": 50, "quick": 0, "voice": true, "shared": false, "act": true },
+  "voice_chars": 300, "unclear_most": 2, "visit_idle_seconds": 60
  },
  "improvements": [
   {
@@ -772,14 +804,14 @@
    "name": "Call from the chat",
    "group": "team",
    "state": "partner",
-   "where": "chatteam.ts call (call partner on a test version)"
+   "where": "chatteam.ts call (call partner on a test version); practice page cht_calls"
   },
   {
    "n": 22,
    "name": "Voicemail in writing",
    "group": "team",
    "state": "partner",
-   "where": "chatteam.ts voicemail (speech partner on a test version)"
+   "where": "chatteam.ts voicemail (speech partner on a test version); practice page cht_calls"
   },
   {
    "n": 23,
@@ -813,8 +845,8 @@
    "n": 27,
    "name": "Both sides write in their own language",
    "group": "team",
-   "state": "engine",
-   "where": "services/translation.py with chatexact.ts"
+   "state": "screen",
+   "where": "services/chat_world.py read_in on services/translation.py; chatread.ts on the team inbox (cht_inbox), with chatexact.ts"
   },
   {
    "n": 28,
@@ -841,8 +873,8 @@
    "n": 31,
    "name": "Search by meaning",
    "group": "deal",
-   "state": "later",
-   "where": "the search engine in the cloud (14)"
+   "state": "screen",
+   "where": "chatown.ts findInChats: words, word beginnings, month, year and kind; page cht_mine. Meaning beyond the words waits for the language model (9)"
   },
   {
    "n": 32,
@@ -855,22 +887,22 @@
    "n": 33,
    "name": "Reactions and stickers",
    "group": "deal",
-   "state": "later",
-   "where": "the drawings need the designer (7)"
+   "state": "screen",
+   "where": "chatown.ts OwnChats: quick words, folders and labels; page cht_mine. Drawn stickers wait for the designer (7)"
   },
   {
    "n": 34,
    "name": "Right person, first time",
    "group": "team",
-   "state": "later",
-   "where": "SUPPORT's routing, built in the SUPPORT session"
+   "state": "screen",
+   "where": "chatfirst.ts fiChoose, fiGive and fiPass on SUPPORT's srChoose; page cht_first"
   },
   {
    "n": 35,
    "name": "The ring and Online",
    "group": "team",
-   "state": "later",
-   "where": "SUPPORT's ring, built in the SUPPORT session"
+   "state": "screen",
+   "where": "chatfirst.ts fiState on the chat register's finding; page cht_first"
   },
   {
    "n": 36,
@@ -884,7 +916,7 @@
    "name": "The call desk",
    "group": "team",
    "state": "partner",
-   "where": "chatteam.ts call, voicemail"
+   "where": "chatteam.ts call, voicemail; practice page cht_calls"
   },
   {
    "n": 38,
@@ -904,8 +936,8 @@
    "n": 40,
    "name": "From chat to sale",
    "group": "team",
-   "state": "later",
-   "where": "LynkCRM and LynkInv doors (14)"
+   "state": "screen",
+   "where": "chatsale.ts ChatSale; chatdoors.ts cdRoad; page cht_sale"
   },
   {
    "n": 41,
@@ -1002,8 +1034,8 @@
    "n": 54,
    "name": "Private when needed",
    "group": "trust",
-   "state": "later",
-   "where": "the person's app (7)"
+   "state": "screen",
+   "where": "chatown.ts OwnChats lock, hide and preview; page cht_mine"
   },
   {
    "n": 55,
@@ -1079,8 +1111,8 @@
    "n": 65,
    "name": "On every screen",
    "group": "reach",
-   "state": "later",
-   "where": "watch and car apps (14)"
+   "state": "screen",
+   "where": "chatscreens.ts cgSee, CgVoice and CgVisit; page cht_screens. The watch, car and TV apps themselves come with section 14"
   },
   {
    "n": 66,

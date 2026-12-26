@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Mga {d} mula rito",
+  "mw_help": "Kailangan ng tulong ng {name}",
+  "mw_here": "Nandito ka",
+  "mw_map": "Mapa ng lugar na ito",
+  "mw_moving": "Papunta na",
+  "mw_needs": "Paghingi ng saklolo",
+  "mw_none": "Wala pang sasakyang nag-ulat.",
+  "mw_offline": "Offline ka. Ito ang mga huling lugar na alam.",
+  "mw_parked": "Nakaparada mula {time}",
+  "mw_private": "Walang customer na makakakita sa screen na ito",
+  "mw_rule": "Ipinapakita kung nasaan ang inyong mga sasakyan. Gamitin lang kung saan walang customer na makakakita sa screen.",
+  "mw_silent": "Walang ulat mula {time}",
+  "mw_vehicles": "Mga sasakyan"
+ }
+}

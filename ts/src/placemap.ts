@@ -4,14 +4,15 @@
  *  Used by LynkTrace, LynkCRM's visits, LynkStock and LynkSurvey. */
 import { PageMap } from "./pagemap.js";
 import type { PmShow } from "./pagemap.js";
+import type { MtOffer } from "./maptools.js";
 import type { PlaceBook } from "./placebook.js";
 import type { LocPlace } from "./location.js";
 import { tmPlace } from "./placetext.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 /** place: the name people use for it; text: what stands on the mark; name: what the mark says to someone who cannot see it. */
-export interface PlMark { key: string; place: string; /** Where it is, when the page knows it itself. */ at?: LocPlace; text: string; name: string }
-export interface PlShow { /** The marks as a list by distance from the person. */ near?: boolean; /** How many each place stands for, by its name, for a heat map. */ heat?: readonly { place?: string; at?: LocPlace; n: number; /** What makes a square darker instead of how many. */ w?: number }[]; title: string; rule: string; marks: readonly PlMark[]; /** Lines between places, by their names; `gap` is still to come. */ lines?: readonly { from: string; to: string; gap?: boolean }[]; many?: PmShow["many"]; /** Ways whose points the page knows, and round areas. */ ways?: PmShow["paths"]; zones?: PmShow["zones"]; /** What is told under the map about the pressed mark: text already made safe. */ card: (key: string) => string }
+export interface PlMark { /** Where it stands by itself, when the service knows it: then `place` is not looked up. */ at?: LocPlace; layer?: string; key: string; place: string; text: string; name: string }
+export interface PlShow { /** Ways and zones by their own places, parts to switch off, and a trip to play again. */ /** More places that belong in the first picture. */ look?: readonly LocPlace[]; ways?: readonly { pts: readonly LocPlace[]; gap?: boolean }[]; zones?: PmShow["zones"]; layers?: MtOffer["layers"]; replay?: MtOffer["replay"] | null; /** The marks as a list by distance from the person. */ near?: boolean; /** How many each place stands for, by its name, for a heat map. */ heat?: readonly { place?: string; at?: LocPlace; n: number; /** What makes a square darker instead of how many. */ w?: number }[]; title: string; rule: string; marks: readonly PlMark[]; /** Lines between places, by their names; `gap` is still to come. */ lines?: readonly { from: string; to: string; gap?: boolean }[]; many?: PmShow["many"]; /** What is told under the map about the pressed mark: text already made safe. */ card: (key: string) => string }
 
 const placeMapEsc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -20,9 +21,9 @@ export class PlaceMap {
   /** ns: the page's own beginning of its acts, like "of:tc". */
   constructor(private t: Tf, private ns: string, readonly slot: string, private book: () => PlaceBook, private what: () => PlShow | null) { this.map = new PageMap(t, slot, () => this.show()); }
   private show(): PmShow | null {
-    const w = this.what(); if (!w) return null; const at = (n: string): LocPlace | null => this.book().get(n)?.at ?? null, seen = new Set<string>(), paths: { pts: LocPlace[]; gap?: boolean }[] = [];
+    const w = this.what(); if (!w) return null; const at = (n: string): LocPlace | null => this.book().get(n)?.at ?? null, seen = new Set<string>(), paths: { pts: LocPlace[]; gap?: boolean }[] = (w.ways ?? []).map((x) => ({ ...x, pts: [...x.pts] }));
     for (const l of w.lines ?? []) { const a = at(l.from), b = at(l.to), k = `${a}|${b}|${!!l.gap}`; if (a && b && a.join() !== b.join() && !seen.has(k)) { seen.add(k); paths.push({ pts: [a, b], ...(l.gap ? { gap: true } : {}) }); } }
-    return { label: this.t(w.title), act: `${this.ns}:mspot`, paths: [...paths, ...(w.ways ?? [])], ...(w.zones ? { zones: w.zones } : {}), ...(w.many ? { many: w.many } : {}), offer: { ...(w.near ? { near: true } : {}), ...(w.heat ? { heat: w.heat.flatMap((x) => { const p = x.at ?? at(x.place ?? ""); return p ? [{ at: p, n: x.n, ...(x.w === undefined ? {} : { w: x.w }) }] : []; }) } : {}) }, items: w.marks.flatMap((m, i) => { const p = m.at ?? at(m.place); return p ? [{ id: `m${i}`, at: p, text: m.text, name: m.name, on: m.key === this.chosen }] : []; }) };
+    return { label: this.t(w.title), act: `${this.ns}:mspot`, paths, ...(w.many ? { many: w.many } : {}), also: (w.ways ?? []).flatMap((x) => [x.pts[0]!, x.pts.at(-1)!]).concat(w.look ?? []), ...(w.zones ? { zones: w.zones } : {}), offer: { ...(w.layers ? { layers: w.layers } : {}), ...(w.replay ? { replay: w.replay } : {}), ...(w.near ? { near: true } : {}), ...(w.heat ? { heat: w.heat.flatMap((x) => { const p = x.at ?? at(x.place ?? ""); return p ? [{ at: p, n: x.n, ...(x.w === undefined ? {} : { w: x.w }) }] : []; }) } : {}) }, items: w.marks.flatMap((m, i) => { const p = m.at ?? at(m.place); return p ? [{ ...(m.layer ? { layer: m.layer } : {}), id: `m${i}`, at: p, text: m.text, name: m.name, on: m.key === this.chosen }] : []; }) };
   }
   html(): string {
     const w = this.what(); if (!w || !w.marks.length) return ""; const names = w.marks.filter((m) => !m.at).map((m) => m.place), missing = this.book().missing(names), placed = w.marks.some((m) => m.at) || names.some((n) => this.book().get(n)), card = placed && w.marks.some((m) => m.key === this.chosen) ? `<div aria-live="polite">${w.card(this.chosen)}</div>` : "", s = this.slot;

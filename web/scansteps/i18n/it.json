@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Cambia passaggio",
+  "sc_code": "Codice del cliente",
+  "sc_count": "{n} segnati",
+  "sc_how": "Scelga il passaggio una volta, poi scansioni uno dopo l'altro.",
+  "sc_same": "{item} è già segnato come {step}.",
+  "sc_stop": "Troppi codici sbagliati. Chieda a un responsabile.",
+  "sc_unknown": "Questo codice non è di nulla che possa segnare qui.",
+  "sc_wrong": "Questo codice non è giusto. Riprovi."
+ }
+}

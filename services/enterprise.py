@@ -79,6 +79,41 @@ class Organisation:
             raise ValueError(problems)
         s.roles.put(f"{m}|{name}", {"perms": perms}); return name
 
+    # ---- own roles built on a base role (PERMISSIONS UPDATE 109.6) ------------------------------------------------------------
+    def own_roles(s, m):
+        """{id: {name, base, perms}} of the organisation's own roles."""
+        return {k.split("|", 1)[1]: r for k, r in s.roles.items() if k.startswith(f"{m}|own:")}
+
+    def _own_guard(s, m, actor, token, now):
+        from core import permissions as PM
+        if s.p.shared.role(m, actor) not in PM.REG["roles"]["change_by"]: raise PermissionError("not_allowed")
+        if not s.p.account.ways.step_up_valid(token, PM.REG["roles"]["step_up"], now=now): raise PermissionError("step_up")
+
+    def build_role(s, m, actor, role, token, role_id=None, now=None):
+        """A new own role, or a changed one: everybody who holds it follows at once and is told. Returns its id."""
+        import uuid
+        from core import permissions as PM
+        have = s.own_roles(m)
+        if role_id is not None and role_id not in have: raise KeyError("unknown_role")
+        if role_id is None and len(have) >= PM.REG["roles"]["own"]["most"]: raise ValueError(["full"])
+        family = {a: f for f, a in E.ENT["family_area"].items()}
+        perms = {a: sorted(set(v)) for a, v in (role.get("perms") or {}).items() if v}
+        if not all(s.on(m, family.get(a, "lynkacc")) for a in perms): raise PermissionError("the large-organisation set comes with Max and an Enterprise agreement")
+        bad = PM.own_role_problems({**role, "perms": perms}, [r["name"] for k, r in have.items() if k != role_id])
+        if bad: raise ValueError(bad)
+        s._own_guard(m, actor, token, now)
+        rid = role_id or f"own:{uuid.uuid4().hex}"
+        s.roles.put(f"{m}|{rid}", {"name": role["name"].strip(), "base": role["base"], "perms": perms})
+        s.p.c.store.append(m, "server", "role.built", {"role": rid, "base": role["base"], "by": actor})
+        if role_id: s.p.shared.tell_role(m, s.p.shared.holders(m, rid))
+        return rid
+
+    def drop_role(s, m, actor, role_id, token, now=None):
+        if role_id not in s.own_roles(m): raise KeyError("unknown_role")
+        if s.p.shared.holders(m, role_id): raise PermissionError("in_use")
+        s._own_guard(m, actor, token, now)
+        s.roles.pop(f"{m}|{role_id}"); s.p.c.store.append(m, "server", "role.dropped", {"role": role_id, "by": actor})
+
     def role(s, m, name):
         r = s.roles.get(f"{m}|{name}")
         return r["perms"] if r else E.ENT["roles"]["base"].get(name, {})
@@ -223,11 +258,21 @@ class MoveIn:
             for r in rows:
                 s.p.exchange_office.add_payee(m, by, str(get(r, "name")).strip(), str(get(r, "bank_details")).strip(), entity_kind=entity_kind)
             return {"applied": len(rows), "report": rep}
+        if kind == "betting_shops":
+            items = [{"ref": str(get(r, "ref")).strip(), "name": str(get(r, "name")).strip(), "country": str(get(r, "country")).strip().upper(),
+                      **{k: E.parse_amount(get(r, k), dec) if str(get(r, k)).strip() else None for k in ("owner_amount", "opening_cash")}} for r in rows]
+            Table(s.p.c.store.db, "movein_betting_shops").put(m, {"items": items})   # each shop opens in LynkBet only once its operator approves it
+            return {"applied": len(items), "report": rep}
         if kind == "bookings":
             items = [{"ref": str(get(r, "ref")).strip(), "customer_ref": str(get(r, "customer_ref")).strip() or None, "service": str(get(r, "service")).strip() or None,
                       "starts_on": E.parse_date(get(r, "starts_on"), date_format), "total": E.parse_amount(get(r, "total"), dec) if str(get(r, "total")).strip() else None} for r in rows]
             Table(s.p.c.store.db, "movein_bookings").put(m, {"items": items})       # kept as moved-in bookings for LynkBooking's business side (section 8)
             return {"applied": len(items), "report": rep}
+        if kind in ("on_call", "notice_rules"):                       # from another notification or on-call tool (NOTICE, point 139)
+            whole = lambda v, d: int(str(v).strip()) if str(v).strip() else d
+            items = [{"ref": str(get(r, "ref")).strip(), "team": str(get(r, "team")).strip(), "staff": str(get(r, "staff_ref")).strip(), "from": E.parse_date(get(r, "starts_on"), date_format), "to": E.parse_date(get(r, "ends_on"), date_format), "step": whole(get(r, "step"), 1)} for r in rows] if kind == "on_call" else \
+                    [{"ref": str(get(r, "ref")).strip(), "kind": str(get(r, "kind")).strip(), "team": str(get(r, "team")).strip(), "after_s": 60 * whole(get(r, "after_minutes"), 0)} for r in rows]
+            return {"applied": len(items), "report": rep, **s.p.notice_care.move_in(m, kind, items, by)}
         return {"applied": 0, "report": rep}
 
     def catalog_pack(s, m):

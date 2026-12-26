@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "זאָגט אײַער מיינונג",
   "k_answer_sub": "אַנקעטע",
@@ -13,6 +13,7 @@
   "k_camera": "די קאַמערע אַרבעט",
   "k_choose": "קלײַבט אויס וואָס איר דאַרפֿט.",
   "k_home": "אָנהייבן פֿון ס'נײַ",
+  "k_pay": "צאָלט אַ צושטעלער",
   "k_place": "מוסטער־אָרט",
   "k_reader": "פֿינגערדרוק־לייענער פֿאַרבונדן",
   "k_ticket": "נעמען אַ בילעט",

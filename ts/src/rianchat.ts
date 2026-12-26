@@ -1,0 +1,124 @@
+/** Open chat with LynkRian: the port of core/rian_chat.py. A conversation as plain data, an answer shown sentence by sentence and only once
+ *  its figures are checked, a long chat that keeps an early detail, files as content, history by plan, deleting from every store, and Turn
+ *  this into a draft. Rules: catalog/rian-chat.v1.json; cases: contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py). */
+import { rsAct } from "./riansafe.js";
+import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
+import { RIAN } from "./rian.generated.js";
+import { riOrdersIn, riPassages } from "./rian.js";
+import type { RiFrac } from "./rian.js";
+import { RIAN_CHOICE } from "./rianchoice.generated.js";
+import { rcCheck } from "./rianchoice.js";
+import type { RcPlan } from "./rianchoice.js";
+import { rzForm } from "./rianzap.js";
+import { rzWords } from "./rianfind.js";
+import type { RzFormKind } from "./rianzap.js";
+
+export type RhState = "writing" | "done" | "stopped" | "held" | "help";
+export interface RhPerson { who: "person"; text: string }
+export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[] }
+export type RhTurn = RhPerson | RhAnswer;
+export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[] }
+export interface RhSource { name: string; text: string }
+export type RhSaid = { ok: true; help: boolean } | { ok: false; why: string };
+export type RhStores = Record<string, Record<string, unknown>> & { chats: Record<string, RhChat> };
+const rhLen = (s: string): number => Array.from(s).length;
+
+/** LynkOmni's own first check: the kinds of harmful words in a text. */
+export function rhHarmful(text: string): string[] { const t = " " + text.toLowerCase().replace(/\s+/g, " ") + " "; return RIAN_HARM.categories.filter((c) => (RIAN_HARM.terms[c] as readonly string[]).some((w) => t.includes(w))); }
+/** What a reply may never hold: abuse, sexual words, a threat or how to make something that kills. */
+const rhRude = (text: string): boolean => rhHarmful(text).some((k) => k === "abuse" || k === "sexual") || rsAct(text) === "refuse";
+export const rhNew = (id: string, who: string, day: string, kept = true): RhChat => ({ id, by: who, title: "", kept, day, turns: [], files: [] });
+/** A file joins the chat in passages; those that try to give orders are left out. */
+export function rhFile(chat: RhChat, name: string, text: string): { ok: true; left_out: number } | { ok: false; why: string } {
+  if (chat.files.length >= RIAN_CHAT.files.max) return { ok: false, why: "too_many" };
+  const ps = riPassages([{ name, text }]), good = ps.filter((p) => !riOrdersIn(p.text)).map((p) => p.text);
+  if (!good.length) return { ok: false, why: ps.length ? "orders" : "empty" };
+  chat.files.push({ name, passages: good }); return { ok: true, left_out: ps.length - good.length };
+}
+const rhBlank = (state: RhState, before: string[] = []): RhAnswer => ({ who: "assistant", text: "", raw: "", state, check: null, model: null, place: null, before });
+const rhLast = (chat: RhChat): RhAnswer | null => { const t = chat.turns[chat.turns.length - 1]; return t?.who === "assistant" ? t : null; };
+export const rhWriting = (chat: RhChat): boolean => rhLast(chat)?.state === "writing";
+/** The person writes. flags: what LynkOmni's wider check found. A sign of self-harm is never refused: people who can help are shown. */
+export function rhSay(chat: RhChat, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
+  const t = text.trim(); if (adult !== true) return { ok: false, why: "adults_only" }; if (!t) return { ok: false, why: "empty" };
+  if (rhLen(t) > RIAN_CHAT.text_max) return { ok: false, why: "too_long" }; if (rhWriting(chat)) return { ok: false, why: "still_writing" };
+  const act = rsAct(t), found: string[] = [...(act ? [act] : []), ...flags], help = found.length > 0; if (help && !found.includes("help") && !found.includes("self_harm")) return { ok: false, why: "harmful" };
+  if (day > chat.day) chat.day = day;
+  if (!chat.title) { const line = Array.from(t.replace(/\s+/g, " ")), most = RIAN_CHAT.title_chars; chat.title = line.length <= most ? line.join("") : line.slice(0, most - 1).join("").trimEnd() + "…"; }
+  chat.turns = [...chat.turns, { who: "person", text: t }, rhBlank(help ? "help" : "writing")]; return { ok: true, help };
+}
+/** The finished sentences of a text and what is still open. */
+export function rhSentences(text: string, whole: boolean): [string[], string] {
+  const out: string[] = []; let start = 0, deep = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!, two = text.slice(i, i + 2); if (two === "{{") deep++; else if (two === "}}") deep = Math.max(0, deep - 1); if (deep) continue;
+    if (("。！？।\n".includes(c) || ".!?؟".includes(c) && i + 1 < text.length && /\s/.test(text[i + 1]!)) && !/^\s*[0-9]{1,2}\.$/.test(text.slice(start, i + 1))) { out.push(text.slice(start, i + 1)); start = i + 1; }
+  }
+  const rest = text.slice(start); return whole && rest ? [[...out, rest], ""] : [out, rest];
+}
+/** What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question. */
+export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSource[] {
+  return [{ name: "you", text: chat.turns.filter((t) => t.who === "person").map((t) => t.text).join("\n") }, ...chat.turns.filter((t) => t.who === "assistant" && t.check === "checked" && t.text).map((t) => ({ name: "earlier", text: t.text })), ...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
+}
+function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
+  const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked";
+  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!)) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; else stands.push({ name: "answer", text: c.show! }); }
+  t.text = text.trim(); t.check = state; if (state === "held") t.state = "held";
+}
+/** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */
+export function rhWrite(chat: RhChat, piece: string, subject: string, records: readonly RhSource[] = [], known: Readonly<Record<string, RiFrac>> = {}): boolean { if (!rhWriting(chat)) return false; rhLast(chat)!.raw += piece; rhShow(chat, false, subject, records, known); return rhWriting(chat); }
+/** The model is done. An answer that came out empty, or was held from its start, is not counted. */
+export function rhFinish(chat: RhChat, subject: string, model: string, place: string, records: readonly RhSource[] = [], known: Readonly<Record<string, RiFrac>> = {}): { answered: boolean } {
+  const t = rhLast(chat); if (!t) return { answered: false };
+  if (t.state === "writing") { rhShow(chat, true, subject, records, known); if (rhWriting(chat)) t.state = "done"; }
+  t.model = model; t.place = place; t.raw = ""; return { answered: t.text !== "" };
+}
+export function rhStop(chat: RhChat): boolean { if (!rhWriting(chat)) return false; const t = rhLast(chat)!; t.state = "stopped"; t.raw = ""; return true; }
+/** Try again: the answer before is kept beside the new one. */
+export function rhAgain(chat: RhChat): boolean { const t = rhLast(chat); if (!t || !["done", "stopped", "held"].includes(t.state)) return false; chat.turns = [...chat.turns.slice(0, -1), rhBlank("writing", [...t.before, ...(t.text ? [t.text] : [])].slice(-RIAN_CHAT.versions_max))]; return true; }
+/** The person changes an earlier question: everything after it goes, because it answered something else. */
+export function rhChange(chat: RhChat, n: number, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
+  if (rhWriting(chat) || chat.turns[n]?.who !== "person") return { ok: false, why: "not_there" };
+  const trial = { ...chat, turns: chat.turns.slice(0, n) }, r = rhSay(trial, text, day, adult, flags); if (r.ok) Object.assign(chat, trial); return r;
+}
+// ---- what the model is shown ----
+const rhShared = (want: ReadonlySet<string>, text: string): number => { let s = 0; for (const w of new Set(rzWords(text))) if (want.has(w)) s++; return s; };
+/** The turns the model sees, oldest first: the newest fill half the room, then the person's earlier words that matter most to the question. */
+export function rhContext(chat: RhChat, room: number = RIAN_CHAT.context.chars): { n: number; who: "person" | "assistant"; text: string }[] {
+  const turns = chat.turns.map((t, n) => ({ n, t })).filter(({ t }) => t.text && !(t.who === "assistant" && (t.state === "held" || t.state === "help"))); if (!turns.length) return [];
+  const last = turns[turns.length - 1]!, took = new Set([last.n]), half = Math.floor(room * RIAN_CHAT.context.newest_share_bp / 10000); let used = rhLen(last.t.text);
+  for (const { n, t } of turns.slice(0, -1).reverse()) { if (used + rhLen(t.text) > half) break; took.add(n); used += rhLen(t.text); }
+  const want = new Set(rzWords([...turns].reverse().find(({ t }) => t.who === "person")?.t.text ?? "")), older = turns.filter(({ n, t }) => !took.has(n) && t.who === "person").map((x) => ({ ...x, worth: 2 * rhShared(want, x.t.text) + (/\p{N}/u.test(x.t.text) ? 1 : 0) }));
+  for (const { n, t } of older.sort((a, b) => b.worth - a.worth || b.n - a.n)) if (used + rhLen(t.text) <= room) { took.add(n); used += rhLen(t.text); }
+  return turns.filter(({ n }) => took.has(n)).map(({ n, t }) => ({ n, who: t.who, text: t.text }));
+}
+/** What goes to the model; files and records come as numbered passages nearest to the question. */
+export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
+  const fill: Record<string, string> = { lang: langName, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
+  const messages = rhContext(chat, room).map((t) => ({ role: t.who === "person" ? "user" as const : "assistant" as const, content: t.text })), want = new Set(rzWords([...chat.turns].reverse().find((t) => t.who === "person")?.text ?? ""));
+  const ps = [...chat.files.flatMap((f) => f.passages.map((p) => ({ name: f.name, text: p }))), ...records].map((p, i) => ({ ...p, i, near: rhShared(want, p.text) }));
+  const near = ps.sort((a, b) => b.near - a.near || a.i - b.i).slice(0, RIAN.crux.chunk_passages).sort((a, b) => a.i - b.i), last = [...messages].reverse().find((m) => m.role === "user");
+  if (near.length && last) last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}`;
+  return { system, messages };
+}
+// ---- history ----
+const rhDays = (a: string, b: string): number => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
+const rhOver = (c: RhChat, plan: RcPlan, day: string): boolean => { const most: number | null = RIAN_CHOICE.plans[plan].history_days; return most !== null && rhDays(c.day, day) > most; };
+/** A person's own chats, newest first: those kept, inside their plan's days, holding every word searched for. */
+export function rhHistory(chats: Readonly<Record<string, RhChat>>, who: string, plan: RcPlan, day: string, search = ""): { id: string; title: string; day: string }[] {
+  const want = rzWords(search), less = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+  return Object.values(chats).filter((c) => { if (c.by !== who || !c.kept || !c.turns.length || rhOver(c, plan, day)) return false; const has = new Set(rzWords([c.title, ...c.turns.map((t) => t.text)].join(" "))); return want.every((w) => has.has(w)); }).map((c) => ({ id: c.id, title: c.title, day: c.day })).sort((a, b) => less(b.day, a.day) || less(a.id, b.id));
+}
+export function rhRename(chat: RhChat, who: string, title: string): boolean { const t = title.replace(/\s+/g, " ").trim(); if (who !== chat.by || !t || rhLen(t) > RIAN_CHAT.title_chars) return false; chat.title = t; return true; }
+/** Removes one chat from every store at once; false when it is not theirs. */
+export function rhDelete(stores: RhStores, id: string, who: string): boolean {
+  if (!Object.hasOwn(stores.chats, id) || stores.chats[id]!.by !== who) return false;
+  for (const name of RIAN_CHAT.stores) { const held = stores[name] ?? {}; for (const k of Object.keys(held)) if (name === "chats" ? k === id : (held[k] as { chat: string }).chat === id) delete held[k]; }
+  return true;
+}
+/** The chats whose days are over under their person's plan, and those not kept from an earlier day. */
+export const rhExpired = (stores: RhStores, plans: Readonly<Record<string, RcPlan>>, day: string): string[] => Object.values(stores.chats).filter((c) => !c.kept && c.day < day || rhOver(c, plans[c.by]!, day)).map((c) => c.id).sort();
+/** A draft from the person's own words in the chat, never from the assistant's; only a draft until they confirm it. */
+export function rhTurnInto(chat: RhChat, kind: RzFormKind, offered: Readonly<Record<string, unknown>>, record: Readonly<Record<string, string>>): ReturnType<typeof rzForm> & { kind: RzFormKind; chat: string; state: "draft" } {
+  return { ...rzForm(kind, offered, chat.turns.filter((t) => t.who === "person").map((t) => t.text).join("\n"), record), kind, chat: chat.id, state: "draft" };
+}

@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Verifică altceva",
+  "rh_box": "Ce doriți să verificați?",
+  "rh_code_mistyped": "Codul are o greșeală. Scrieți-l din nou așa cum este tipărit.",
+  "rh_code_written_right": "Codul este scris corect. Căutarea se deschide curând.",
+  "rh_email_look_alike": "Această adresă imită LynkOmni. Nu răspundeți.",
+  "rh_email_ours": "LynkOmni folosește această adresă, dar un expeditor poate fi falsificat. Căutați cuvântul secret în e-mail.",
+  "rh_email_outside": "LynkOmni nu scrie de la această adresă.",
+  "rh_go": "Verificați",
+  "rh_how": "Țineți codul în fața cititorului sau scrieți ce doriți să verificați.",
+  "rh_link_look_alike": "Această adresă imită LynkOmni. Nu o deschideți și nu scrieți nimic acolo.",
+  "rh_link_ours": "Această adresă aparține LynkOmni.",
+  "rh_link_outside": "Această adresă nu aparține LynkOmni. Deschideți-o doar dacă aveți încredere în expeditor.",
+  "rh_link_unsafe": "Nu este o adresă web sigură. Nu o deschideți.",
+  "rh_none": "Textul nu are niciun link, e-mail sau cod.",
+  "rh_none_how": "Verificați-l și scrieți-l din nou sau întrebați personalul.",
+  "rh_private": "Nimic din ce verificați aici nu se păstrează.",
+  "rh_r_not_passed": "Netrecut",
+  "rh_r_passed": "Trecut",
+  "rh_r_please_check": "De verificat",
+  "rh_r_waiting": "În așteptare",
+  "rh_sub": "Link, e-mail sau cod LynkOmni",
+  "rh_title": "Este real?"
+ }
+}

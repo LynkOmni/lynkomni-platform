@@ -611,5 +611,245 @@
     "d1-P2"
    ]
   ]
+ },
+ "apart": {
+  "one": "d6-P1",
+  "two": "d6-P2",
+  "asked": 5,
+  "latex": "d6:9",
+  "rx": "d6:13",
+  "results": {
+   "t0": 42,
+   "t1": 41
+  },
+  "devices": [
+   {
+    "code": "d6",
+    "entries": [
+     {
+      "at": 29599683,
+      "by": "rex",
+      "p": "d6-P1",
+      "kind": "patient",
+      "d": {
+       "ref": "v-a",
+       "tag": null
+      },
+      "id": "d6:1"
+     },
+     {
+      "at": 29599684,
+      "by": "rex",
+      "p": "d6-P2",
+      "kind": "patient",
+      "d": {
+       "ref": "v-b",
+       "tag": null
+      },
+      "id": "d6:2"
+     },
+     {
+      "at": 29599685,
+      "by": "rex",
+      "p": "d6-P1",
+      "kind": "field",
+      "d": {
+       "field": "born",
+       "value": "1984-05-30",
+       "on": []
+      },
+      "id": "d6:3"
+     },
+     {
+      "at": 29599686,
+      "by": "rex",
+      "p": "d6-P2",
+      "kind": "field",
+      "d": {
+       "field": "born",
+       "value": "1984-11-02",
+       "on": []
+      },
+      "id": "d6:4"
+     },
+     {
+      "at": 29599687,
+      "by": "nia",
+      "p": "d6-P1",
+      "kind": "allergy",
+      "d": {
+       "to": "penicillin"
+      },
+      "id": "d6:5"
+     },
+     {
+      "at": 29599688,
+      "by": "ama",
+      "p": "d6-P2",
+      "kind": "order",
+      "d": {
+       "test": "potassium"
+      },
+      "id": "d6:6"
+     },
+     {
+      "at": 29599689,
+      "by": "ama",
+      "p": "d6-P2",
+      "kind": "note",
+      "d": {
+       "text": "Before",
+       "topic": null,
+       "fixes": null,
+       "why": null
+      },
+      "id": "d6:7"
+     },
+     {
+      "at": 29599690,
+      "by": "cl",
+      "p": "d6-P1",
+      "kind": "joined",
+      "d": {
+       "gone": "d6-P2",
+       "why": "Same name"
+      },
+      "id": "d6:8"
+     },
+     {
+      "at": 29599691,
+      "by": "nia",
+      "p": "d6-P1",
+      "kind": "allergy",
+      "d": {
+       "to": "latex"
+      },
+      "id": "d6:9"
+     },
+     {
+      "at": 29599692,
+      "by": "ama",
+      "p": "d6-P1",
+      "kind": "note",
+      "d": {
+       "text": "Of the second",
+       "topic": null,
+       "fixes": null,
+       "why": null
+      },
+      "id": "d6:10"
+     },
+     {
+      "at": 29599693,
+      "by": "ama",
+      "p": "d6-P1",
+      "kind": "note",
+      "d": {
+       "text": "Of the first",
+       "topic": null,
+       "fixes": null,
+       "why": null
+      },
+      "id": "d6:11"
+     },
+     {
+      "at": 29599694,
+      "by": "ama",
+      "p": "d6-P1",
+      "kind": "order",
+      "d": {
+       "test": "potassium"
+      },
+      "id": "d6:12"
+     },
+     {
+      "at": 29599695,
+      "by": "ama",
+      "p": "d6-P1",
+      "kind": "rx",
+      "d": {
+       "item": "para",
+       "qty": 10,
+       "warned": [],
+       "reason": null,
+       "how": "1 tablet",
+       "days": 5
+      },
+      "id": "d6:13"
+     },
+     {
+      "at": 29599696,
+      "by": "ama",
+      "p": "d6-P1",
+      "kind": "parted",
+      "d": {
+       "gone": "d6-P2",
+       "why": "Another birth day",
+       "gone_too": [
+        "d6:9",
+        "d6:10",
+        "d6:12",
+        "d6:13"
+       ],
+       "keep_too": [
+        "d6:11"
+       ]
+      },
+      "id": "d6:14"
+     }
+    ]
+   },
+   {
+    "code": "d7",
+    "entries": [
+     {
+      "at": 29599697,
+      "by": "lab",
+      "p": "d6-P1",
+      "kind": "result",
+      "d": {
+       "order": "d6:12",
+       "value": 41,
+       "critical": false
+      },
+      "id": "d7:1"
+     },
+     {
+      "at": 29599698,
+      "by": "lab",
+      "p": "d6-P2",
+      "kind": "result",
+      "d": {
+       "order": "d6:6",
+       "value": 42,
+       "critical": false
+      },
+      "id": "d7:2"
+     }
+    ]
+   }
+  ],
+  "of": {
+   "one": [
+    "d6:1",
+    "d6:3",
+    "d6:5",
+    "d6:8",
+    "d6:11",
+    "d6:14"
+   ],
+   "two": [
+    "d6:2",
+    "d6:4",
+    "d6:6",
+    "d6:7",
+    "d6:9",
+    "d6:10",
+    "d6:12",
+    "d6:13",
+    "d7:1",
+    "d7:2"
+   ]
+  }
  }
 }

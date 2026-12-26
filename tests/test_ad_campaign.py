@@ -1,6 +1,8 @@
 """Campaign, group, advert, LynkAds Spot, and LynkOmni's own places inside one shared budget (LynkAds; build section 12). Worked by hand."""
 import os, unittest
 
+from unittest import mock
+
 from core import ad_campaign as K
 from services.ad_outside import AdOutside
 from services.ad_platforms import SandboxAdPlatform
@@ -102,6 +104,16 @@ class World(unittest.TestCase):
         r = self.x.results("una", 102, 103); self.assertEqual(r["platform"], [["google", 1_400, 3, 467]]); self.assertEqual(r["day"], [[102, 500, 0, None], [103, 900, 3, 300]])       # 1,400 / 3 = 466.67
         self.assertEqual((r["total"], r["before"]), ([1_400, 3, 467], [3_000, 10, 300])); self.x.order("acme", "o1", f"{i}.google"); self.assertEqual(self.x.results("una", 102, 103)["orders"]["google"], [1, 13])
         self.s.team("kai", "zeta"); self.assertEqual(self.x.results("kai", 1, 999)["platform"], [])
+
+    def test_a_report_link_with_totals_only_that_ends_by_itself(self):
+        self.x.business("acme", "max", shop="m1") if self.x.orgs["acme"]["shop"] != "m1" else None
+        i, *_ = self.inside(); g = self.w["google"]
+        for day, (spend, res) in enumerate(((1_000, 4), (2_005, 6)), 100): g.spend(spend, res); self.x.day(i, day)
+        lid, secret, did = self.x.report_link("una", 100, 101, days=3, password="long enough"); f = self.p.files; self.assertEqual(f.open_link(secret)["ok"], False)
+        r = f.open_link(secret, "long enough"); text = r["data"].decode(); self.assertIn('"google","30.05","10"', text); self.assertIn('"All together","30.05","10"', text); self.assertNotIn("Bread", text)
+        with mock.patch.object(f, "now", lambda t=f.now(): t + 3 * 86_400 + 1): self.assertEqual(f.open_link(secret, "long enough"), {"ok": False, "reason": "expired"})
+        with self.assertRaises(ValueError): self.x.report_link("una", 101, 100)
+        with self.assertRaises(PermissionError): self.x.report_link("kai", 100, 101)
 
     def test_stopping_ends_it_everywhere(self):
         i, *_ = self.inside(); self.approve(); ad = next(iter(self.s.camp))

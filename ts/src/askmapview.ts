@@ -24,10 +24,10 @@ export class AskMapView {
   private T = (k: string, v?: Record<string, string | number>): string => aamEsc(this.c.t(k, v));
   private show(): PlShow | null {
     const kept = this.X.saved.find((x) => x.id === this.saw), a = this.answer, dot = (p: { name: string; at: LocPlace }, i: number): PlShow["marks"][number] => ({ key: p.name, place: p.name, at: p.at, text: String(i + 1), name: `${i + 1}. ${p.name}` }), card = (key: string): string => `<p><strong>${aamEsc(key)}</strong></p>`;
-    if (kept) return { title: "aam_on_map", rule: "aam_rule", marks: kept.places.map(dot), ...(kept.kind === "area" ? { zones: [{ shape: "circle" as const, lat: kept.places[0]!.at[0], lon: kept.places[0]!.at[1], radius_m: kept.m }] } : { ways: kept.places.slice(1).map((p, i) => ({ pts: [kept.places[i]!.at, p.at], gap: true })) }), card };
+    if (kept) return { title: "aam_on_map", rule: "aam_rule", marks: kept.places.map(dot), ...(kept.kind === "area" ? { zones: [{ zone: { shape: "circle" as const, lat: kept.places[0]!.at[0], lon: kept.places[0]!.at[1], radius_m: kept.m } }] } : { ways: kept.places.slice(1).map((p, i) => ({ pts: [kept.places[i]!.at, p.at], gap: true })) }), card };
     if (!a || a.kind === "none") return null;
     if (a.kind === "plan") return { title: "aam_on_map", rule: "aam_rule", marks: a.stops.map(dot), ways: a.round.legs.map((l) => ({ pts: l.line, ...(l.road ? {} : { gap: true }) })), card };
-    return { title: "aam_on_map", rule: "aam_rule", marks: [a.at, ...(a.kind === "area" ? a.inside : a.near)].map(dot), ...(a.kind === "area" ? { zones: [{ shape: "circle" as const, lat: a.at.at[0], lon: a.at.at[1], radius_m: a.m }] } : {}), card };
+    return { title: "aam_on_map", rule: "aam_rule", marks: [a.at, ...(a.kind === "area" ? a.inside : a.near)].map(dot), ...(a.kind === "area" ? { zones: [{ zone: { shape: "circle" as const, lat: a.at.at[0], lon: a.at.at[1], radius_m: a.m } }] } : {}), card };
   }
   private told(): string {
     const a = this.answer, say = mrSays(this.c.lang()); if (!a) return ""; if (a.kind === "none") return noticeHtml(this.c.t, { level: "info", text: this.c.t("mp_ask_none") });

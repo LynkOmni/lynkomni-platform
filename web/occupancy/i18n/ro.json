@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Momentul cel mai aglomerat",
+  "oc_e_how": "Scrieți un număr întreg sau lăsați caseta goală.",
+  "oc_e_room": "Acesta nu este un număr întreg de la 1 la {n}.",
+  "oc_enough": "Numărul maxim în 9 din 10 zile",
+  "oc_few": "Nu sunt încă destule zile. Pagina se completează singură din pontaje și din vizitatorii înregistrați.",
+  "oc_hour": "Oră",
+  "oc_l_busy": "Aglomerat",
+  "oc_l_full": "Plin",
+  "oc_l_nearly": "Aproape plin",
+  "oc_l_over": "Peste limită",
+  "oc_l_quiet": "Liniștit",
+  "oc_now": "Înăuntru acum",
+  "oc_of": "{n} din {most}",
+  "oc_open": "Cine nu își înregistrează ieșirea contează cel mult {h} ore.",
+  "oc_over_hours": "Ore peste limită",
+  "oc_room": "Numărul maxim de persoane în același timp",
+  "oc_room_help": "Lăsați gol dacă nu există o limită. Ușa nu oprește niciodată pe nimeni; vedeți doar un avertisment aici.",
+  "oc_sample": "Cifre exemplu ca să încercați pagina. Înregistrările dumneavoastră apar aici după ce folosiți serviciul.",
+  "oc_title": "Cât de plin este locul",
+  "oc_top": "Cel mai mare număr de până acum",
+  "oc_total": "Aici se păstrează doar totaluri, niciodată cine a fost înăuntru.",
+  "oc_week": "O săptămână obișnuită",
+  "oc_week_help": "Numărul obișnuit de persoane în momentul cel mai aglomerat al fiecărei ore, în ultimele {n} săptămâni. O oră rămâne goală până când există {d} astfel de zile."
+ }
+}

@@ -11,6 +11,7 @@ import { srNeeds } from "./supportroute.js";
 import { sortedOptions } from "./menuorder.js";
 import type { SudLook, SudState } from "./supportdesk.js";
 import { noticeHtml } from "./errorbox.js";
+import { eyeWordHtml } from "./eye.js";
 import type { Notice } from "./errorbox.js";
 
 export interface StcState { practice: boolean; issue: string; answer: string; shown: string[]; tryIssue: string; tryTo: string; tried: boolean; /** The lead's samples for new or changed problems, while typing. */ briefs: Record<string, string>; run: ScTrialRun | null }
@@ -28,7 +29,7 @@ export function ticketNeedsHtml(H: LiveSupport, L: SudLook, c: SuCase): string {
 }
 /** What stands in place of a covered message: its cover, and a button that opens it on purpose. */
 export function coveredText(L: SudLook, st: SudState, c: SuCase, n: number): { text: string; noteHtml: string } | null {
-  const k = `${c.id}|${n}`; return st.care.shown.includes(k) ? null : { text: L.t("sud_covered"), noteHtml: `<span class="sud-acts">${stcBtn(L, `stc:show:${k}`, "sud_uncover")}</span>` };
+  const k = `${c.id}|${n}`; return st.care.shown.includes(k) ? null : { text: L.t("sud_covered"), noteHtml: `<span class="sud-acts">${eyeWordHtml("btn ghost", `stc:show:${k}`, L.t("sud_uncover"))}</span>` };
 }
 /** Under the conversation: cover the person's last message. */
 export function coverHtml(L: SudLook, c: SuCase): string { const m = [...c.messages].reverse().find((x) => x.from === "person"); return m && !m.covered ? stcBtn(L, "stc:cover", "sud_cover") : ""; }

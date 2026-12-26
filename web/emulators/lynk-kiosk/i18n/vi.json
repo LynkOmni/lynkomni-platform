@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Cho ý kiến của bạn",
   "k_answer_sub": "Khảo sát",
@@ -13,6 +13,7 @@
   "k_camera": "Máy ảnh đang hoạt động",
   "k_choose": "Chọn điều bạn cần.",
   "k_home": "Bắt đầu lại",
+  "k_pay": "Trả nhà cung cấp",
   "k_place": "Địa điểm mẫu",
   "k_reader": "Đầu đọc vân tay đã kết nối",
   "k_ticket": "Lấy vé",

@@ -5,7 +5,7 @@
  *  which shows LynkOmni's own card first (why, in the person's language), then the system's question, and always leaves another
  *  way when the answer is no. Nothing is asked when an app opens, nor on a protected screen; a shared staff device never asks
  *  staff (the owner or a manager decides it once). Words: pm_ in web/permissions. */
-import { PERMISSIONS, ROLE_RIGHTS, AREA_NAME } from "./permissions.generated.js";
+import { PERMISSIONS, ROLE_RIGHTS, AREA_NAME, KEPT_APART } from "./permissions.generated.js";
 
 export type PmT = (k: string, v?: Record<string, string | number>) => string;
 export type Access = keyof typeof PERMISSIONS.kinds;
@@ -48,10 +48,18 @@ export function pmPlaceSays(state: AccessState, error: 0 | 1 | 2 | 3 = 0, acc_m:
 }
 /** A base role's rights in one area. */
 export const pmRights = (role: string, area: string): readonly string[] => ROLE_RIGHTS[role]?.[area] ?? [];
+/** An organisation's own role (109.6): built from a base role, never the owner; it may only do less (core/permissions.py own_role_*). */
+export interface PmOwn { id: string; name: string; base: string; perms: Record<string, readonly string[]> }
+export const pmOwnRights = (r: Pick<PmOwn, "base" | "perms">, area: string): readonly string[] => pmRights(r.base, area).filter((p) => (r.perms[area] ?? []).includes(p));
+export function pmOwnProblems(r: Pick<PmOwn, "name" | "base" | "perms">, taken: readonly string[] = []): string[] {
+  const O = PERMISSIONS.roles.own, out: string[] = [], n = r.name.trim(), low = (s: string): string => s.trim().toLowerCase(); if (!n || [...n].length > O.name_letters || taken.map(low).includes(low(n))) out.push("name");
+  if (!(O.base as readonly string[]).includes(r.base)) return [...out, "base"]; const l = Object.entries(r.perms).filter(([, v]) => v.length);
+  if (!l.length) out.push("nothing"); if (l.some(([a, v]) => v.some((p) => !pmRights(r.base, a).includes(p)))) out.push("more"); if (l.some(([, v]) => KEPT_APART.some(([a, b]) => v.includes(a!) && v.includes(b!)))) out.push("both"); return out;
+}
 /** null when a role change may go ahead (after the step-up card), else the reason it may not (core/permissions.py role_change). */
-export function pmRoleChange(actorId: string, actorRole: string, targetId: string, targetRole: string, newRole: string): string | null {
+export function pmRoleChange(actorId: string, actorRole: string, targetId: string, targetRole: string, newRole: string, own: readonly string[] = []): string | null {
   const rr = PERMISSIONS.roles;
-  if (!BASE_ROLES.includes(newRole) || !BASE_ROLES.includes(targetRole)) return "unknown_role";
+  if ((!BASE_ROLES.includes(newRole) && !own.includes(newRole)) || (!BASE_ROLES.includes(targetRole) && !own.includes(targetRole))) return "unknown_role";
   if (actorId === targetId) return "own_role";
   if (!(rr.change_by as readonly string[]).includes(actorRole)) return "not_allowed";
   if ((targetRole === "owner" || newRole === "owner") && !(rr.owner_role_by as readonly string[]).includes(actorRole)) return "owner_only";
@@ -170,12 +178,12 @@ export function deviceAccessHtml(t: PmT, on: Partial<Record<Access, boolean>>, c
 }
 export interface PmPerson { id: string; name: string; role: string }
 /** The team: each person, their role, what that role may do in each service, and Change role where the viewer may. */
-export function teamRolesHtml(t: PmT, people: readonly PmPerson[], me: PmPerson, open: string | null, areas: readonly string[]): string {
-  const roleWord = (r: string): string => t(`pm_role_${r}`);
+export function teamRolesHtml(t: PmT, people: readonly PmPerson[], me: PmPerson, open: string | null, areas: readonly string[], own: readonly PmOwn[] = []): string {
+  const ids = own.map((x) => x.id), roleWord = (r: string): string => own.find((x) => x.id === r)?.name ?? t(`pm_role_${r}`);
   const rows = people.map((p) => {
-    const options = BASE_ROLES.filter((r) => !pmRoleChange(me.id, me.role, p.id, p.role, r) || r === p.role);
+    const options = [...BASE_ROLES, ...ids].filter((r) => !pmRoleChange(me.id, me.role, p.id, p.role, r, ids) || r === p.role);
     const can = options.some((r) => r !== p.role);
-    const why = pmRoleChange(me.id, me.role, p.id, p.role, p.role === "staff" ? "manager" : "staff");
+    const why = pmRoleChange(me.id, me.role, p.id, p.role, p.role === "staff" ? "manager" : "staff", ids);
     const pick = can ? `<select data-pm-in="role:${pEsc(p.id)}" aria-label="${pEsc(t("pm_change_role"))}">${options.map((r) => `<option value="${r}"${r === p.role ? " selected" : ""}>${pEsc(roleWord(r))}</option>`).join("")}</select>`
       : `<span class="pm-why">${pEsc(t(`pm_why_${why ?? "not_allowed"}`))}</span>`;
     const cell = (label: string, body: string, cls = ""): string => `<td data-label="${pEsc(t(label))}"${cls ? ` class="${cls}"` : ""}>${body}</td>`;
@@ -183,7 +191,7 @@ export function teamRolesHtml(t: PmT, people: readonly PmPerson[], me: PmPerson,
   }).join("");
   const who = people.find((p) => p.id === open);
   const detail = who ? `<div class="pm-rights" aria-label="${pEsc(t("pm_col_rights"))}"><h3>${pEsc(who.name)} · ${pEsc(roleWord(who.role))}</h3><ul class="pm-list">${areas.map((a) => {
-    const r = pmRights(who.role, a);
+    const o = own.find((x) => x.id === who.role), r = o ? pmOwnRights(o, a) : pmRights(who.role, a);
     return `<li class="pm-item"><strong>${pEsc(AREA_NAME[a] ?? a)}</strong><span class="pm-for">${r.length ? r.map((x) => pEsc(t(`pm_right_${x}`))).join(", ") : pEsc(t("pm_right_none"))}</span></li>`;
   }).join("")}</ul></div>` : "";
   return `<section class="pm-page" aria-labelledby="pmRolesT"><h2 id="pmRolesT">${pEsc(t("pm_roles_title"))}</h2><p class="pm-intro">${pEsc(t("pm_roles_intro"))}</p>

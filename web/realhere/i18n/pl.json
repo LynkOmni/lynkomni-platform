@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Sprawdź coś innego",
+  "rh_box": "Co chcesz sprawdzić?",
+  "rh_code_mistyped": "W tym kodzie jest błąd. Wpisz go jeszcze raz tak, jak wydrukowano.",
+  "rh_code_written_right": "Kod jest zapisany poprawnie. Wyszukiwanie ruszy wkrótce.",
+  "rh_email_look_alike": "Ten adres udaje LynkOmni. Nie odpowiadaj.",
+  "rh_email_ours": "LynkOmni używa tego adresu, ale nadawcę można podrobić. Poszukaj w e-mailu swojego tajnego słowa.",
+  "rh_email_outside": "LynkOmni nie pisze z tego adresu.",
+  "rh_go": "Sprawdź",
+  "rh_how": "Przyłóż kod do czytnika albo wpisz to, co chcesz sprawdzić.",
+  "rh_link_look_alike": "Ten adres udaje LynkOmni. Nie otwieraj go i nic tam nie wpisuj.",
+  "rh_link_ours": "Ten adres należy do LynkOmni.",
+  "rh_link_outside": "Ten adres nie należy do LynkOmni. Otwórz go tylko, jeśli ufasz nadawcy.",
+  "rh_link_unsafe": "To nie jest bezpieczny adres. Nie otwieraj go.",
+  "rh_none": "W tym tekście nie ma linku, adresu e-mail ani kodu.",
+  "rh_none_how": "Sprawdź go i wpisz ponownie albo zapytaj personel.",
+  "rh_private": "Nic, co tu sprawdzasz, nie jest zapisywane.",
+  "rh_r_not_passed": "Niezaliczone",
+  "rh_r_passed": "Zaliczone",
+  "rh_r_please_check": "Do sprawdzenia",
+  "rh_r_waiting": "Czeka",
+  "rh_sub": "Link, e-mail lub kod LynkOmni",
+  "rh_title": "Czy to prawdziwe?"
+ }
+}

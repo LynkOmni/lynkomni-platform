@@ -1,0 +1,85 @@
+"""LynkQuery's whole picture in the cloud, on made-up websites: ways as totals, all websites at a glance, how assistants speak of a business,
+the robots' own published addresses, and telling search engines."""
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from services import query as Q, query_ask as A, query_partners as P  # noqa: E402
+from tests.test_query import platform  # noqa: E402
+
+T, S, F = 1798156800, "bakery.example", "https://bakery.example/"
+
+
+def page(path, title="A", **x): return {"address": F + path, "title": title, "desc": "", "h1": "", "mark": "m", "hidden": False, "status": 200, "hops": 0, **x}
+
+
+class See(unittest.TestCase):
+    def setUp(self):
+        self.web, self.p = {}, platform("pro"); self.q = Q.QueryCloud(self.p, lambda a: self.web.get(a)); self.s = self.q.see; self.q.add_site("m", F); self.n = 0
+
+    def go(self, kind, role="owner", **d):
+        self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": T, "kind": kind, "data": {"site": S, **d}}], T)[0]; return r["why"] or r["state"]
+
+    def test_ways_are_totals_of_single_steps(self):
+        self.q.db.execute("update qy_site set proven=1"); key = self.q.switch_on("m", S, "owner", T); origin = "https://bakery.example"
+        def send(b): self.q.count(key, origin, "Mozilla/5.0", json.dumps(b).encode(), T)
+        base = {"kind_of_source": "website", "kind_of_device": "phone"}
+        send({**base, "page": "/", "first": True})
+        for _ in range(5): send({**base, "page": "/rye", "first": False, "before": "/"})
+        for _ in range(4): send({**base, "page": "/", "first": False, "before": "/rye?name=x"})
+        send({**base, "page": "/rye", "first": False, "before": "/never-seen"}); send({**base, "page": "/rye", "first": True, "before": "/"}); send({**base, "page": "/rye", "first": False, "before": 5}); send({**base, "page": "/x", "first": False, "before": "/", "email": "a"})
+        day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T)); self.assertEqual(self.s.ways("m", S, day, day), [{"from": "/", "to": "/rye", "n": 5}], "four are not shown, and a page nobody opened cannot be a start")
+        self.assertEqual(self.q.db.execute("select sum(n) from qy_way").fetchone()[0], 9)
+
+    def test_notes_and_words_are_checked(self):
+        self.assertEqual([self.go("mark", day=d, text=x) for d, x in (("2026-12-20", "New oven"), ("2099-01-01", "x"), ("2026-13-01", "x"), ("2026-12-20", " "), ("2026-12-20", "x" * 121))], ["accepted"] + ["not_complete"] * 4)
+        self.assertEqual(self.s.marks("m", S), [{"day": "2026-12-20", "text": "New oven"}]); self.assertEqual([self.go("mark_out", day="2026-12-20", text=x) for x in ("no", "New oven")], ["not_found", "accepted"])
+        self.assertEqual([self.go("tone", word="fresh", good=True), self.go("tone", word="fresh", good=1), self.go("tone", role="viewer", word="x", good=True), self.go("announce", role="staff", on=True)], ["accepted", "not_complete", "not_allowed", "not_allowed"])
+
+    def test_every_website_in_one_row_without_guessing(self):
+        self.q.add_site("m", "https://empty.example"); ins = lambda day, n: self.q.db.execute("insert into qy_visit values('m',?,?,'/','search','phone',?,?)", (S, day, n, n))
+        ins("2026-12-24", 30); ins("2026-11-27", 7); ins("2026-11-26", 9); ins("2026-12-25", 99)
+        self.go("follow", words=["rye", "cake", "tea"]); self.q.db.execute("update qy_site set google_ref='secret://x' where site=?", (S,))
+        self.q.keep.places("m", S, [("rye", "phone", "2026-11-20", 90, 10, 1), ("rye", "phone", "2026-12-20", 30, 10, 1), ("cake", "phone", "2026-11-20", 20, 10, 1), ("cake", "phone", "2026-12-20", 49, 10, 1), ("tea", "phone", "2026-12-20", 49, 10, 1)])
+        self.assertEqual(self.s.overview("m", T), [{"site": S, "health": None, "visits": 37, "before": 9, "up": 1, "down": 0}, {"site": "empty.example", "health": None, "visits": None, "before": None, "up": 0, "down": 0}], "today is not over, and 2.9 places are not three")
+
+    def test_tone_in_sentences_that_name_the_business(self):
+        m, g, b = ["Ama's Bread"], ["friendly", "fresh"], ["slow"]
+        for text, want in (("Ama's Bread is friendly. Good Oven is slow.", "good"), ("Ama's Bread is unfriendly.", "none"), ("Ama's Bread is slow but fresh.", "both"), ("Friendly people. Ama's Bread is slow!", "bad")): self.assertEqual(A.tone(text, m, g, b), want, text)
+        self.assertEqual(A.tone("\u30a2\u30de\u306e\u30d1\u30f3\u306f\u65b0\u9bae\u3067\u3059\u3002", ["\u30a2\u30de"], ["\u65b0\u9bae"], []), "good", "words written together are found")
+        self.assertEqual(A.names_in("Bread in Kigalitown", ["Kigali"]), [])
+        class One(P.SandboxAnswerSource):
+            def ask(s, a, ref, q): return {"ok": True, "text": "Ama's Bread is fresh.", "cited": []}
+        self.q.asks.source = One(); self.go("name", name="Ama's Bread", mine=True); self.go("tone", word="fresh", good=True)
+        for i in range(5): self.go("question", question=f"Q{i}", fact=None)
+        self.q.asks.connect("m", "owner", "Ama", "sample-a", "secret://k", 100, True, T); self.q.asks.step("m", T, 4); self.assertIsNone(self.q.asks.result("m", S, T)["tone"], "four are too few"); self.q.asks.step("m", T); self.assertEqual(self.q.asks.result("m", S, T)["tone"], {"good": 5, "bad": 0, "both": 0, "none": 0})
+
+    def test_ad_results_and_what_is_known_of_a_link(self):
+        ok = dict(day="2026-12-24", clicks=210, cost=25_400, orders=7, expected=240); self.assertEqual([self.go("ad_result", **{**ok, **x}) for x in ({}, {"expected": None}, {"orders": 211}, {"clicks": 0}, {"cost": 1.5}, {"day": "2099-01-01"}, {"clicks": True})], ["accepted"] * 2 + ["not_complete"] * 5); self.assertEqual(self.s.ad_results("m", S)[0], ok)
+        self.go("follow", words=["rye"]); db = self.q.db; db.executemany("insert into qy_open_link values(?,?,?,?,?,1,1,?)", [(S, a, f"https://{a}/", F, c, g) for a, c, g in (("news.example", 1, None), ("map.example", 0, None), ("old.example", 1, 5), ("dull.example", 1, None))])
+        db.execute("insert into qy_open_title values('rye','map.example','Rye','x')"); db.execute("insert into qy_band(host, month, band) values('news.example','2026-11',1000)")
+        self.assertEqual(self.s.link_facts("m", S), [{"site": "dull.example", "popular": False, "topic": False, "counts": True}, {"site": "map.example", "popular": False, "topic": True, "counts": False}, {"site": "news.example", "popular": True, "topic": False, "counts": True}])
+
+    def test_robots_published_addresses(self):
+        L = Q.REG["logs"]["lists"]; ok = lambda x: {"status": 200, "body": json.dumps(x).encode()}
+        self.web[L["Googlebot"]] = ok({"prefixes": [{"ipv4Prefix": "192.0.2.0/27"}, {"ipv6Prefix": "2001:db8::/64"}, {"ipv4Prefix": "rubbish"}]}); self.web[L["bingbot"]] = ok({"prefixes": [{"ipv4Prefix": "0.0.0.0/0"}]}); self.web[L["GPTBot"]] = ok([1]); self.web[L["CCBot"]] = {"status": 200, "body": b"<html>"}
+        self.assertEqual(self.s.robot_lists(T), 1); self.assertEqual(self.s.robots(T), {"Googlebot": ["192.0.2.0/27", "2001:db8::/64"]}, "a list that holds everyone proves nothing")
+        self.web[L["Googlebot"]] = {"status": 500, "body": b""}; self.s.robot_lists(T + Q.DAY); self.assertIn("Googlebot", self.s.robots(T + 30 * Q.DAY)); self.assertEqual(self.s.robots(T + 31 * Q.DAY), {}, "an old list accuses nobody")
+        for u in L.values(): self.assertTrue(u.startswith("https://"))
+
+    def test_search_engines_hear_only_of_changes_and_only_when_switched_on(self):
+        e = self.s.engines = P.SandboxTellEngines(); see = lambda *l: self.s.pages_seen("m", S, l)
+        see(page("a"), page("b"), page("c")); see(page("a", "New"), page("b"), page("c")); self.assertEqual(self.s.tell("m", T), {}, "off")
+        self.go("announce", on=True); k = self.s.tell_state("m", S)["key"]; self.assertRegex(k, r"^[0-9a-f]{32}$")
+        see(page("a", "New"), page("b", "B2"), page("c", status=410), page("d"), page("e", status=500), page("f", hidden=True), page("g", hops=1)); self.assertEqual(self.s.tell_state("m", S)["waiting"], 3)
+        self.assertEqual(self.s.tell("m", T), {}); self.assertEqual(self.s.tell_state("m", S)["state"], "no_file"); self.web[f"{F}{k}.txt"] = {"status": 200, "body": f"{k}\n".encode()}
+        self.assertEqual(self.s.tell("m", T), {S: 3}); self.assertEqual(e.got, [(S, [F + "b", F + "c", F + "d"])]); self.assertEqual(self.s.tell("m", T), {}); self.assertEqual(self.s.tell_state("m", S)["state"], "")
+        see(page("b", status=503)); self.assertEqual(self.s.tell_state("m", S)["waiting"], 0, "a website that is down has not changed"); self.go("announce", on=False); see(page("a", "Z")); self.assertEqual(self.s.tell_state("m", S)["waiting"], 0)
+        self.q.forget("m"); self.assertEqual(sum(self.q.db.execute(f"select count(*) from {t}").fetchone()[0] for t in self.s.TABLES), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

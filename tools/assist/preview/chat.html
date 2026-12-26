@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LynkRian chat preview</title>
+<meta name="claude:search" content="A working preview of open chat in LynkAssist on LynkRian: ready answers, open chat with checked figures, chats kept, use, the owner's choices, drafts and hard questions about documents. The rules are real, the written replies are samples. Phone first, light and dark.">
+<style>
+@font-face{font-family:Inter;src:url(@@INTER@@) format("woff2");font-weight:100 900}
+@font-face{font-family:Montserrat;src:url(@@MONT@@) format("woff2");font-weight:100 900}
+@@STYLE@@
+*{box-sizing:border-box}html,body{block-size:100%;margin:0}
+body{display:flex;flex-direction:column;block-size:100dvh;background:var(--bg-base);color:var(--text-primary);font:400 15px/1.45 var(--font-body);overflow:hidden}
+#panel{border-block-end:1px solid var(--border-strong);background:var(--bg-subtle);padding:4px 16px;max-block-size:60dvh;overflow-y:auto}
+#panel summary{min-block-size:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+#panel p{margin:0 0 10px;max-inline-size:70ch}
+#panel div{display:flex;flex-wrap:wrap;gap:8px;padding-block-end:12px}
+#panel button,#panel select{font:600 14px/1.25 var(--font-body);min-block-size:44px;padding:8px 12px;border-radius:var(--radius-control);border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);cursor:pointer;text-align:start}
+#panel button[aria-pressed=true]{background:var(--brand-subtle);border-color:var(--brand-ink)}
+#app{flex:1;min-block-size:0}
+</style></head><body>
+<details id="panel"><summary>Preview: things to try</summary>
+<p>The rules are the real ones. The written replies are samples, because the AI model is not connected here yet. Nothing you type leaves this page.</p><div id="tries"></div><div id="ways"></div></details>
+<main id="app"></main>
+<script>@@APP@@</script></body></html>

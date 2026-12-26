@@ -1456,6 +1456,112 @@
     "fields"
    ],
    "note": "Something the public may see changed (hours, address, phone, name or website): only which fields, never what they say."
+  },
+  "ProviderPurchaseMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "purchase_id",
+    "service"
+   ],
+   "note": "Pay a provider: a purchase took a step. Never the number, meter or account, the provider's answer or an amount."
+  },
+  "MoneyStepMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "what",
+    "step_id"
+   ],
+   "note": "LynkMPay: a payment, refund, dispute or list of people to pay took a step. Never the customer, the way to pay, a reason or an amount."
+  },
+  "RecoveryMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "case_id"
+   ],
+   "note": "LynkRecover: a payment that did not go through took a step. Never the customer, the way to pay, the reason or an amount."
+  },
+  "HealthTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "record",
+    "channel",
+    "lang",
+    "held_until",
+    "at",
+    "early",
+    "late",
+    "ticket",
+    "by_automation"
+   ],
+   "note": "A person was told something neutral about their own appointment, order, cover or share, by the way they chose, in their language; held until quiet hours end. Never a name, an illness, a medicine or a result: 'You have a message' at most."
+  },
+  "HealthTask": {
+   "written_by": "automation",
+   "payload": [
+    "task",
+    "kind",
+    "role",
+    "record",
+    "due",
+    "calls",
+    "by_automation"
+   ],
+   "note": "Somebody at a health place must do something; it stays on their list until a person says it was done. The record is only its tracking word."
+  },
+  "HealthTaskDone": {
+   "written_by": "cloud",
+   "payload": [
+    "task",
+    "kind"
+   ],
+   "note": "A person of the place closed a task with a note; the note is never in the event."
+  },
+  "VisitPlanned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "state",
+    "host_id"
+   ],
+   "note": "A visitor was invited, approved, refused or cancelled before the day. Never the visitor's name, code or signature."
+  },
+  "VisitorPaperSigned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "mark"
+   ],
+   "note": "A visitor signed the business's paper at the kiosk: its fingerprint, never who signed."
+  },
+  "PlaceHelperAsked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome",
+    "reason"
+   ],
+   "note": "Somebody asked the helper on a shared screen: answered, asked which, or sent to the staff, and why. Never what was asked."
+  },
+  "ScreenPlanSet": {
+   "written_by": "cloud",
+   "payload": [
+    "device_id",
+    "plan",
+    "by"
+   ],
+   "note": "The owner or a manager decided what a fixed screen shows, which way it is held and when it rests (catalog/shared-screens.v1.json plan). The device keeps it."
+  },
+  "PlaceTrackerLooked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome"
+   ],
+   "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
   }
  }
 }

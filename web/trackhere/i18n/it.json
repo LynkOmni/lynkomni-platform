@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Cerca un altro numero",
+  "kt_box": "Numero sullo scontrino o sul biglietto",
+  "kt_go": "Mostra",
+  "kt_how": "Avvicini il codice al lettore oppure scriva il numero sotto.",
+  "kt_how_type": "Scriva il numero sotto il codice.",
+  "kt_none": "Non troviamo questo numero.",
+  "kt_none_how": "Lo controlli e lo scriva di nuovo, oppure chieda al personale.",
+  "kt_offline": "Questa ricerca ha bisogno di Internet.",
+  "kt_offline_how": "Riprovi tra poco, oppure chieda al personale.",
+  "kt_phone": "Questo codice si apre sul Suo telefono.",
+  "kt_phone_how": "Lo scansioni con la fotocamera del telefono.",
+  "kt_private": "Qui si vedono solo i passaggi, mai un nome o un indirizzo.",
+  "kt_sub": "Ordine, consegna o numero della fila",
+  "kt_title": "Segui un ordine"
+ }
+}

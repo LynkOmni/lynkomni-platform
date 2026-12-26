@@ -1,6 +1,8 @@
 /** LynkSchool looks after its learners (build section 9B, and 7B for the bus; blueprint 80.6 and 80.7; rules in catalog/school.v1.json
  *  care), on LiveSchool: health notes, incidents, the private line, visitors, going home, the emergency roll call, the bus, meals and
  *  loans. No position of a child is ever here. Everything a device ticks works without internet and joins once. */
+import { locDistanceM } from "./location.js";
+import type { LocKept, LocPlace } from "./location.js";
 import { SCHOOL } from "./school.generated.js";
 import { scDayOk } from "./schoollive.js";
 import type { LiveSchool, ScRes } from "./schoollive.js";
@@ -159,6 +161,16 @@ export class LiveSchoolCare {
   }
 
   // ---- the bus ----
+  /** The school's own grounds, so that the office sees the bus is there. */
+  ground: { at: LocPlace; radius_m: number } | null = null;
+  setGround(by: string, at: LocPlace | null, radius_m: number): ScRes { if (!this.school.can(by, SCC.bus.plan)) return skNo("not_allowed"); if (!at || !Number.isSafeInteger(radius_m) || radius_m < SCC.bus.ground_m[0]! || radius_m > SCC.bus.ground_m[1]!) return skNo("ground"); this.ground = { at: [...at], radius_m }; return { ok: true }; }
+  /** Where a bus on its trip was heard, handed in by its tracker. Only the bus has a place, and only while its trip runs. */
+  private heard: Record<string, LocKept[]> = {};
+  busHeard(trip: string, kept: readonly LocKept[]): void { if (this.trips.some((x) => x.id === trip && !x.ended)) this.heard[trip] = kept.map((x) => ({ ...x })); }
+  /** For whoever plans or runs the bus, never for a guardian. */
+  busWay(trip: string, who: string): LocKept[] { return this.trips.some((x) => x.id === trip && !x.ended) && (this.school.can(who, SCC.bus.run) || this.school.can(who, SCC.bus.plan)) ? this.heard[trip] ?? [] : []; }
+  /** Two good positions in a row inside the grounds. */
+  atSchool(trip: string, who: string): boolean { const g = this.ground, k = this.busWay(trip, who).filter((x) => x.state === "ok").slice(-2); return !!g && k.length === 2 && k.every((x) => locDistanceM(g.at, [x.lat, x.lon]) <= g.radius_m); }
   addRoute(by: string, name: string, stops: readonly string[]): ScRes {
     if (!this.school.can(by, SCC.bus.plan)) return skNo("not_allowed");
     if (!name.trim() || !stops.length || stops.some((s) => !s.trim())) return skNo("stops");
@@ -203,7 +215,7 @@ export class LiveSchoolCare {
     if (!x || !this.school.can(by, SCC.bus.run)) return skNo("no_trip");
     if (this.onBoard(trip).length) return skNo("someone_on_board");
     if (!empty) return skNo("walk_through");
-    x.ended = { t: this.school.now(), by }; return { ok: true };
+    x.ended = { t: this.school.now(), by }; delete this.heard[trip]; return { ok: true };
   }
   /** Trips that ran on for long with someone still ticked on: the office is told, whatever the driver's phone does. */
   forgotten(limit_s: number): string[] { const t = this.school.now(); return this.trips.filter((x) => !x.ended && t - x.started >= limit_s + SCC.bus.late_s && this.onBoard(x.id).length).map((x) => x.id); }

@@ -2,7 +2,7 @@
 """Writes ts/src/screenshow.generated.ts from catalog/screen-show.v1.json. Run after a change to the register."""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KEYS = ("kinds", "needs_last_day", "approvers", "title_max", "text_max", "most", "longest_days", "seconds", "quiet_after_call_seconds")
+KEYS = ("kinds", "needs_last_day", "approvers", "title_max", "text_max", "most", "longest_days", "seconds", "quiet_after_call_seconds", "board_cards", "board_seconds")
 
 
 def text():

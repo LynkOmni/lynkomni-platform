@@ -29,7 +29,7 @@
 .tscreen .card { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .tscreen .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .tscreen .row:last-child { border-block-end: 0; }
 .tscreen .row > div { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; flex: 1 1 180px; }
-.tscreen .field { display: grid; gap: 4px; } .tscreen .field span { font-weight: 600; font-size: 14px; }
+.tscreen .field { display: grid; gap: 4px; } .tscreen .field > span, .tscreen .field > label { font-weight: 600; font-size: 14px; }
 .tscreen .field input { min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; }
 .tscreen .field textarea { min-block-size: 120px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; resize: vertical; inline-size: 100%; box-sizing: border-box; }
 .tscreen .tag { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-primary); background: var(--bg-base); align-self: flex-start; }

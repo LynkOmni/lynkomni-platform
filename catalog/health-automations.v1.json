@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "agreed": "Owner, 24 December 2026 (MED, blueprint section 121; the 50 automations of the locked plan); built 25 December 2026, section 9C",
+ "rule": "What the health service does by itself. Nothing here diagnoses, prescribes, refuses care or cover, or moves money. It tells, or prepares a draft that a named person confirms. No event, message or draft holds a name, an illness, a medicine or a result: only a record's own tracking word, a place, a time and what a person should open. What a person must do stays on a list until somebody says it was done. Four of them guard people's safety and can never be paused, limited or switched off. The figures are samples until the clinical safety officer approves them.",
+ "always_on": ["health-danger-sign", "health-critical-result", "health-medicine-blocked", "health-fridge-alarm"],
+ "says": ["appointment", "appointment_time", "appointment_missed", "visit_due", "message_waiting", "order_ready", "order_delivered", "place_offered", "referral_date", "follow_up", "on_the_way", "cover_due", "cover_late", "cover_limit", "cover_renewal", "consent_asked", "share_ending", "survey"],
+ "times": {
+  "booking_before_s": [86400, 7200], "missed_task_after_s": 86400, "due_before_days": [7, 1], "due_task_after_days": 7, "critical_again_s": 300, "critical_up_after": 2,
+  "refill_before_days": 5, "expiry_warn_days": [60, 30, 7], "referral_days": 14, "not_seen_days": 180, "approval_wait_s": 86400, "contribution_before_days": [7, 1], "renewal_before_days": 30,
+  "fridge_again_s": 300, "incident_days": 3, "late_min": 15, "share_before_days": 3, "survey_after_s": 86400, "bed_offer_most": 1
+ },
+ "limits": {"cover_bp": 8000, "odd_looks": 3, "smallest_group": 5},
+ "rise": {"days": 7, "weeks_before": 4, "at_least": 5, "times": 2, "rule": "The last seven days are compared with the middle of the four weeks before. It is a question to a public health lead, never an alarm and never about one person."},
+ "facts": {
+  "BookingMade": ["who", "at", "ticket", "important"], "BookingCancelled": ["at"], "WaitingForPlace": ["who", "since"], "VisitMissed": ["who", "important"], "DateDue": ["who", "at"],
+  "BedWanted": ["since"], "DiseaseCount": ["code", "day", "n"], "Expires": ["what", "ends", "stops"], "Contribution": ["who", "due", "grace_days"], "CoverLimit": ["who", "used", "limit"], "CoverRenewal": ["who", "ends", "cents", "currency"],
+  "NetworkLicence": ["ends", "insurer"], "StaffNew": ["licence_ok", "training_ok", "role"], "StaffFree": ["role", "day"], "StaffAbsent": ["role", "day", "bookings"], "PaymentNotice": ["cents"], "DeliveryArrived": ["supplier", "lines"],
+  "FridgeAlarm": ["batches"], "EquipmentDue": ["at", "spare"], "SafetyIncident": ["owner"], "SiteOffline": ["keeper", "works"], "InspectionDue": ["at"], "ClinicLate": ["minutes", "day"], "HomeVisitOnWay": ["who", "early", "late"], "HomeVisitStarted": [],
+  "OrderReady": ["who", "way"], "ReferralAccepted": ["who", "at"], "FamilyYes": ["who"], "EmployerChange": ["insurer", "change"], "SchoolDay": ["at", "children"], "SchoolAnswer": ["yes"], "SchoolDone": ["given"], "Sponsored": ["sponsor", "visits"], "Died": []
+ }
+}

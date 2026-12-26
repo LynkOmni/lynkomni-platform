@@ -4,7 +4,7 @@ import { AD_FORMATS } from "./adformats.generated.js";
 import { cropBox } from "./branding.js";
 
 export interface AdFormatRow { id: string; platform: string; family: string; shapes: string[]; words: Record<string, [number, number]>; buy: "self" | "booked"; opens: string[]; seconds?: [number, number]; cards?: [number, number]; tier?: string; shows_offline?: boolean; still?: boolean; exact?: number[][] }
-export interface AdBrief { files: { w: number; h: number; ms?: number; crop?: Record<string, [number, number, number]> }[]; words: Record<string, string[]>; products: string[] }
+export interface AdBrief { more?: Record<string, string[]>; files: { w: number; h: number; ms?: number; crop?: Record<string, [number, number, number]> }[]; words: Record<string, string[]>; products: string[] }
 export type AdFormatStatus = "open" | "booking" | "plan" | "law" | "coming" | "join";
 const ADF = AD_FORMATS as unknown as { tiers: string[]; plans: Record<string, number[]>; ratios: Record<string, [number, number]>; min: Record<string, [number, number]>; families: { id: string; tier: string; needs: string[] }[]; platforms: { id: string; name: string; order: number }[]; goals: Record<string, string[]>; formats: AdFormatRow[] };
 const ADF_FAM = new Map(ADF.families.map((x) => [x.id, x])), ADF_PL = new Map(ADF.platforms.map((x) => [x.id, x])), ADF_ROW = new Map(ADF.formats.map((x) => [x.id, x]));
@@ -17,12 +17,12 @@ export const adFamilies = (): readonly { id: string; tier: string; needs: string
 export function adFormatTier(f: string): number { const x = adFormatRow(f); return ADF.tiers.indexOf(x.tier ?? ADF_FAM.get(x.family)!.tier); }
 export const adPlanLimit = (plan: string, what: string): number => ADF.plans[what]![ADF.tiers.indexOf(plan)]!;
 
-export function adFormatStatus(f: string, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = []): AdFormatStatus {
+export function adFormatStatus(f: string, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = [], booked: readonly string[] = [], ask: readonly string[] = []): AdFormatStatus {
   const x = adFormatRow(f);
   if (refused.includes(x.family)) return "law";
   if (adFormatTier(f) > ADF.tiers.indexOf(plan)) return "plan";
   if (x.platform !== "lynkomni") { if (!live.includes(x.platform)) return "coming"; if (!chosen.includes(x.platform)) return "join"; }
-  return x.buy === "booked" ? "booking" : "open";
+  return ask.includes(x.platform) || (x.buy === "booked" && !booked.includes(x.platform)) ? "booking" : "open";
 }
 export function adMayJoin(plan: string, chosen: readonly string[]): boolean { const n = adPlanLimit(plan, "platforms"); return n < 0 || chosen.length < n; }
 
@@ -56,6 +56,10 @@ export function adFormatMisses(f: string, brief: AdBrief): [string, string, numb
     if (t.some((w) => adfLen(w) > size)) out.push([part, "long", size]);
   });
   return out;
+}
+/** The words this format is given: its own first, then the other headlines and texts that fit it, up to as many as it takes; none is ever cut. */
+export function adFormatWords(f: string, brief: Pick<AdBrief, "words" | "more">): Record<string, string[]> {
+  return Object.fromEntries(Object.entries(adFormatRow(f).words).map(([part, [most, size]]) => { const t = (brief.words[part] ?? []).filter((w) => w.trim()), more = [...new Set(brief.more?.[part] ?? [])].filter((w) => w.trim() && !t.includes(w) && adfLen(w) <= size); return [part, [...t, ...more].slice(0, Math.max(most, t.length))]; }));
 }
 export function adSpread(brief: AdBrief, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = []): Record<string, [string, string, number][]> {
   return Object.fromEntries(ADF.formats.filter((x) => adFormatStatus(x.id, plan, live, chosen, refused) === "open").map((x) => [x.id, adFormatMisses(x.id, brief)]));

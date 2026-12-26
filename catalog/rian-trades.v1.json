@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "note": "LynkRian's word lists by trade (improvement 11; owner, 25 December 2026). Every word is taken from a screen of LynkOmni that is already translated and tested in every finished language, named here with its pack and key, so the assistant says the same word as the screens. python3 tools/rian_trades.py after a change; core/rian_trades.py and ts/src/riantrades.ts put the list in what a model is told.",
+ "tell": "\n\nIn this business these things are called: {{words}}. Use these words for them.",
+ "words_max": 14,
+ "terms": {
+  "invoice": ["office", "of_doc_invoice"], "quote": ["office", "of_doc_quote"], "receipt": ["office", "of_doc_receipt"], "credit_note": ["office", "of_doc_credit_note"], "refund": ["office", "iv_st_refund"], "deposit": ["office", "of_field_deposit"], "discount": ["checkout", "ck_c_discount"],
+  "customer": ["office", "of_customer"], "supplier": ["office", "of_kind_supplier"], "delivery": ["office", "so_k_delivery"], "return": ["tracking", "trk_k_return"], "warehouse": ["office", "wh_k_warehouse"], "expiry_date": ["office", "wh_f_expiry"], "stock_on_hand": ["office", "wh_stock_on_hand"], "barcode": ["emulators/merchant-phone", "barcode"],
+  "kitchen": ["emulators/merchant-phone", "tab_kitchen"], "tip": ["pos", "tip"], "appointment": ["shell", "ppl_qu_via_appointment"], "nurse": ["emulators/health-pharmacy", "role_nurse"], "doctor": ["emulators/health-pharmacy", "role_doctor"], "laboratory": ["shell", "demo_section_lab"], "test_result": ["emulators/health-laboratory", "lb_result"], "medicines": ["emulators/health-pharmacy", "rx_item"], "referral": ["emulators/health-clinic", "hc_refer"], "pharmacy": ["emulators/health-pharmacy", "title"],
+  "student": ["office", "of_kind_student"], "lessons": ["market", "mk_c_lessons"], "report_card": ["tracking", "trk_k_report_card"], "school_fees": ["emulators/merchant-phone", "cat_school_fees"], "attendance": ["names", "nm_attend"], "booking": ["map", "mp_a_booking"], "flight": ["tracking", "trk_k_flight"], "rent": ["emulators/merchant-phone", "cat_rent"], "tenants": ["shared", "sv_aud_tenants"], "repair": ["office", "fa_mk_repair"], "maintenance": ["office", "of_page_st_care"],
+  "crop": ["office", "gvf_crop"], "farms": ["emulators/website", "ws_ind_farms"], "contract": ["office", "sc_a_contract"], "shift": ["work", "py_f_shift"], "overtime": ["work", "wk_col_overtime"], "vehicle": ["office", "ex_f_vehicle"], "driver": ["office", "gd_driver"], "trip": ["tracking", "trk_k_trip"], "fuel": ["emulators/motion-crew-phone", "crw_k_fuel"], "route": ["map", "mp_dev_route"], "cargo": ["office", "gd_ty_cargo"]
+ },
+ "trades": {
+  "shop": ["invoice", "quote", "receipt", "credit_note", "refund", "discount", "customer", "supplier", "delivery", "return", "warehouse", "expiry_date", "stock_on_hand", "barcode"],
+  "food": ["receipt", "invoice", "kitchen", "tip", "discount", "customer", "supplier", "delivery", "expiry_date", "stock_on_hand", "shift"],
+  "pharmacy": ["medicines", "pharmacy", "doctor", "nurse", "receipt", "invoice", "refund", "supplier", "expiry_date", "stock_on_hand"],
+  "clinic": ["appointment", "doctor", "nurse", "laboratory", "test_result", "medicines", "referral", "pharmacy", "invoice", "receipt", "shift"],
+  "school": ["student", "lessons", "report_card", "school_fees", "attendance", "invoice", "receipt", "refund"],
+  "services": ["quote", "invoice", "receipt", "deposit", "appointment", "customer", "contract", "refund", "discount", "overtime"],
+  "property": ["rent", "tenants", "deposit", "repair", "maintenance", "invoice", "receipt", "contract"],
+  "travel": ["booking", "flight", "deposit", "refund", "customer", "invoice", "receipt", "driver", "trip"],
+  "farm": ["crop", "farms", "stock_on_hand", "supplier", "customer", "delivery", "warehouse", "vehicle", "fuel", "invoice", "receipt"],
+  "transport": ["vehicle", "driver", "trip", "fuel", "route", "cargo", "delivery", "repair", "maintenance", "customer", "invoice"]
+ }
+}

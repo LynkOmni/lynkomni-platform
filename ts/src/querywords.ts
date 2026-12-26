@@ -43,13 +43,16 @@ export function qyGroups(rows: QyResults[]): QyGroup[] {
   for (const r of sorted) {
     const n = new Map<number, number>(), pages = new Set(r.results.slice(0, QY_WORDS.results_read));
     for (const p of pages) for (const g of at.get(p) ?? []) n.set(g, (n.get(g) ?? 0) + 1);
-    let best = -1, top: number = QY_WORDS.group_share - 1; for (const [g, c] of n) if (c > top || (c === top && best >= 0 && g < best)) { best = g; top = c; }
+    const need = Math.max(2, Math.ceil((QY_WORDS.group_share * pages.size) / QY_WORDS.results_read));   // fewer pages listed: the same share of them
+    let best = -1, top: number = need - 1; for (const [g, c] of n) if (c > top || (c === top && best >= 0 && g < best)) { best = g; top = c; }
     if (best >= 0) { out[best]!.words.push(r.word); out[best]!.shared[r.word] = top; continue; }
     out.push({ head: r.word, words: [r.word], shared: {} }); for (const p of pages) { const l = at.get(p); if (l) l.push(out.length - 1); else at.set(p, [out.length - 1]); }
   }
   return out;
 }
 
+/** Whether a heading shows a sign word: the whole word, or the start of a longer one when the sign has four letters or more ("bake" in "bakery", never "car" in "scarf" or "care"). Scripts written without spaces are looked through as they are. */
+export function qyShows(heading: string, sign: string): boolean { if (/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(sign)) return heading.includes(sign); const words = ` ${heading.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, s = sign.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim(); return !!s && words.includes([...s].length > 3 ? ` ${s}` : ` ${s} `); }
 /** What a word means in one country, from the pages that answer it there. Two meanings close together: not sure. */
 export function qyMeaning(results: { address: string; words: string[] }[], meanings: { id: string; signs: string[] }[]): { main: string | null; sure: boolean; parts: { id: string; pages: string[] }[] } {
   const parts = meanings.map((m) => ({ id: m.id, pages: [] as string[], score: 0 })), signs = meanings.map((m) => new Set(m.signs.map(qyNorm)));
@@ -63,7 +66,7 @@ export function qyMeaning(results: { address: string; words: string[] }[], meani
   return { main: a ? parts[0]!.id : null, sure: a > 0 && a * 10 >= b * 12, parts: parts.map(({ id, pages }) => ({ id, pages })) };
 }
 
-export interface QyFigure { source: QySource; value: number; day: string; country?: string }
+export interface QyFigure { source: QySource; value: number; day: string; country?: string; /** What one click cost by the same file, in cents. */ price?: number }
 export type QyJoined = { state: "no_data" } | { state: "one" | "agree" | "range"; low: number; high: number; parts: QyFigure[]; oldest: string };
 export function qyJoin(figs: QyFigure[]): QyJoined {
   const ok = figs.filter((f) => Number.isSafeInteger(f.value) && f.value >= 0); if (!ok.length) return { state: "no_data" };
@@ -118,7 +121,7 @@ export function qyRising(weeks: Partial<Record<QySource, number[]>>): { state: "
 
 export interface QyPlanWord { word: string; searches: number; click_bp: number; price: number }
 export interface QyForecast { clicks: number; cost: number; orders: number; per_order: number | null; low_clicks: number; high_clicks: number; estimate: true; rows: { word: string; clicks: number; cost: number }[] }
-/** What adverts on these words would bring. Money is whole minor units. With a budget, the cheapest clicks are bought first. */
+/** What ads on these words would bring. Money is whole minor units. With a budget, the cheapest clicks are bought first. */
 export function qyForecast(words: QyPlanWord[], sales_bp: number, budget?: number): QyForecast {
   let left = budget ?? Infinity;
   const rows = [...words].sort((a, b) => a.price - b.price || (a.word < b.word ? -1 : 1)).map((w) => { const most = Math.floor((w.searches * w.click_bp) / 10_000), clicks = w.price > 0 && left !== Infinity ? Math.min(most, Math.floor(left / w.price)) : most, cost = clicks * w.price; left -= cost; return { word: w.word, clicks, cost }; });

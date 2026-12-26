@@ -18,6 +18,8 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | DealStageChanged | crm:contacts.read | deal_id |
 | DocumentSigned | documents:documents.read | request_id |
 | EInvoiceStateChanged | invoicing:invoices.read | invoice_id |
+| EmulatorConnected | devices:connections.read | device_id |
+| EmulatorDisconnected | devices:connections.read | device_id |
 | ExchangeOrderFailed | exchange:transfers.read | order_id |
 | ExchangeOrderHeld | exchange:transfers.read | order_id |
 | ExchangeOrderPaid | exchange:transfers.read | order_id |

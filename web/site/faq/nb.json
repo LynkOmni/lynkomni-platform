@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Kommer varsler fram til denne enheten?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kom det ikke noe? Se i enhetens innstillinger etter varsler, fokusmodus og batterisparing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Velg lydene dine",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni bruker enhetens egne lyder. Velg en lyd for hver gruppe og endre den slik du vil. Lydene dine blir på denne enheten."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hvordan vet jeg om en tjeneste har et problem?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Bestem hvor mye penger og tid du har råd til å tape før du begynner, og stopp når du når det."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan lager jeg et oppsett av seter og bord?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Velg hva det er til, ta et ferdig oppsett og endre det du vil."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hva koster et oppsett meg?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Å lage og lagre er gratis. Selgeren betaler LynkOmni, aldri den som lager oppsettet."
    }
   },
   {
