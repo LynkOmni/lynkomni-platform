@@ -197,6 +197,8 @@ class Platform(_Base):
         from services.bookings import LiveBookings
         s.booking_auto_most = BOOKING_FIND["trip"]["options"]
         s.bookings = LiveBookings(s)                           # every business's own bookings, kept in the cloud: one place decides (BOOKING UPDATE, section 8)
+        from services.booking_work import BookingWork
+        s.booking_work = BookingWork(s)                        # a company's own rules for booking for work (section 8)
         s.flow.on_tick.insert(0, lambda kind, subjects, now: s.bookings.tick(now) and [])   # first, so that the automations see what is free now
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
         from services.travel import Travel

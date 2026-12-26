@@ -149,6 +149,22 @@ class PassesGiftsAndReviews(Base):
         r = self.ok("cu1", "repeat", service=self.cut, ask=self.at(24), every=7, times=3); self.assertEqual((len(r["made"]), len(r["made"][0]), r["missed"]), (3, 36, [])); self.assertEqual(self.ok("cu1", "answers", booking=r["made"][0], list=[[0, "Nuts"]])["missing"], []); self.assertNotIn("Nuts", json.dumps([dict(v) for _, v in self.b.more.items()]))
 
 
+class ForWork(Base):
+    """A company lets its people book up to 40.00 by themselves and never above 120.00. A cut is 50.00."""
+    def setUp(self):
+        super().setUp(); self.co = uuid4(); self.W = self.p.booking_work; self.p.business.create(self.co, "Firm", "shop", "US", "USD", now=T0); self.p.shared.set_role(self.co, "eve", "staff", self.co); self.p.shared.set_role(self.co, "mia", "manager", self.co)
+
+    def test_a_trip_above_the_rules_waits_for_somebody_else_and_a_no_frees_the_place(self):
+        i = self.ok("eve", "hold", service=self.cut, ask=self.at(24))["id"]; self.assertEqual(self.W.ask(self.co, "eve", i)["why"], "not_allowed", "no rules yet"); self.assertEqual(self.W.rules(self.co, "eve", 4000, 12000, "USD")["why"], "not_allowed"); self.assertEqual(self.W.rules(self.co, "mia", 13000, 12000, "USD")["why"], "rules"); self.assertTrue(self.W.rules(self.co, "mia", 4000, 12000, "USD")["ok"])
+        self.assertEqual(self.W.ask(self.co, "cu1", i, "x")["why"], "not_allowed"); self.assertEqual(self.W.ask(self.co, "eve", i)["why"], "reason"); self.assertEqual(self.W.ask(self.co, "eve", i, "Meeting Bo")["state"], "asked"); self.assertEqual(self.W.call("eve", self.co, "decide", {"booking": i}), {"ok": False, "why": "none"}); self.assertEqual(self.W.ask(self.co, "eve", i, "x")["why"], "already"); self.assertNotIn("Meeting", json.dumps([dict(v) for _, v in self.W.t.items()]))
+        self.assertEqual([(x["who"], x["why"], x["total"]) for x in self.W.waits(self.co, "mia")["trips"]], [("eve", "Meeting Bo", 5000)]); self.assertEqual(self.W.decide(self.co, "eve", i, True)["why"], "not_allowed"); self.assertTrue(self.W.decide(self.co, "mia", i, False, self.t)["ok"]); self.assertEqual(self.b._at(self.m, i)[1]["state"], "released"); self.ok("cu1", "hold", service=self.cut, ask=self.at(24))
+
+    def test_nobody_approves_their_own_trip_and_the_month_adds_up(self):
+        self.W.rules(self.co, "mia", 4000, 12000, "USD"); a = self.ok("mia", "hold", service=self.cut, ask=self.at(24))["id"]; self.ok("mia", "book", booking=a); self.W.ask(self.co, "mia", a, "Visit"); self.assertEqual(self.W.decide(self.co, "mia", a, True)["why"], "someone_else"); self.assertTrue(self.W.decide(self.co, self.co, a, True)["ok"])
+        self.W.rules(self.co, "mia", 6000, 12000, "USD"); b = self.ok("eve", "hold", service=self.cut, ask=self.at(26))["id"]; self.ok("eve", "book", booking=b); self.assertEqual(self.W.ask(self.co, "eve", b)["state"], "approved"); self.assertEqual(self.W.month(self.co, "eve", "2026-12")["why"], "not_allowed"); self.assertEqual(self.W.month(self.co, "mia", "2026-12")["totals"], {"USD": 10000}); self.assertEqual(self.W.month(self.co, "mia", "2027-01")["totals"], {})
+        self.W.rules(self.co, "mia", 6000, 12000, "EUR"); c = self.ok("eve", "hold", service=self.cut, ask=self.at(28))["id"]; self.assertEqual(self.W.ask(self.co, "eve", c)["why"], "reason", "another currency is never compared by guess"); self.assertEqual(self.W.ask(self.co, "eve", c, "Trip")["state"], "asked")
+
+
 class OnTheShelf(Base):
     def test_what_a_business_put_on_lynkbooking_is_found_and_lynkassist_books_nothing_by_itself(self):
         r = self.ok(self.m, "unit", place=self.place, name="Room", kind="room", fits=2)["id"]; sv = self.ok(self.m, "service", place=self.place, name="Room", way="nights", kind="stay", price=9000, currency="USD", more={"needs": [[r]]})["id"]
