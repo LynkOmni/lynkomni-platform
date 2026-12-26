@@ -22385,7 +22385,8 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -22464,7 +22465,8 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -22482,7 +22484,8 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -22541,7 +22544,8 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -22569,7 +22573,8 @@
     "/{username}/betting",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -22587,7 +22592,8 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -22605,7 +22611,8 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -22623,7 +22630,27 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
-    "/{username}/map"
+    "/{username}/map",
+    "/{username}/homes"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/homes",
+   "trail": [
+    "/{username}",
+    "/{username}/homes"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/map",
+    "/{username}/booking"
    ]
   },
   {
