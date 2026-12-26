@@ -188,6 +188,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkInv (Invoicing): Create and send invoices and see when they are paid.
 - LynkJobs (Jobs & hiring): Post jobs, find work and hire people.
 - LynkKiosk (Self-service kiosk)
+- LynkLayout (Seat & table layouts): Lay out seats, tables, beds, stalls and parking your way.
 - LynkLetter (Newsletter): Product updates, tips and LynkOmni news by email, only when you ask.
 - LynkMap (Maps & directions): Find places, get directions and draw delivery areas, also without internet.
 - LynkMarket (Marketplace): Find and buy from every Storefront: shops, sellers and suppliers in one place.

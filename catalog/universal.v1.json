@@ -592,7 +592,8 @@
   "flow": "14",
   "mesh": "14",
   "driver": "14",
-  "id": "7"
+  "id": "7",
+  "layout": "8"
  },
  "platform_note": "A service with no price of its own (LynkMarket, LynkSupport, LynkBlog and the rest) follows the same rules; it is not a billing family, so it is listed here. platform_waiting names the open build section in which each of the others joins platform_services and is checked by every rule; none may wait in a locked section (owner, 2026-12-23: every rule already set applies to every service without being asked again)."
 }
