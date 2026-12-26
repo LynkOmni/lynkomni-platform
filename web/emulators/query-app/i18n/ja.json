@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV ファイル",
+  "of_out_docx": "Word 文書",
+  "of_out_label": "次の形式で取得",
+  "of_out_pdf": "PDF ファイル",
+  "of_out_print": "印刷",
+  "of_out_xlsx": "Excel ブック",
+  "of_send_email_note": "メールにはしばらくすると切れるファイルへの安全なリンクが入ります。ファイルは LynkFiles に保管されます。",
+  "of_send_file": "ファイル",
+  "of_send_how": "送り方",
+  "of_send_line_chat": "{to} とのチャットで {file}",
+  "of_send_line_email": "{file} を {to} へ",
+  "of_send_now": "今すぐ送信",
+  "of_send_open": "送信",
+  "of_send_queued": "送信の準備ができました。オンラインになるとすぐに送られます。",
+  "of_send_sent": "送信しました。LynkOmni のサーバーが受け取ると受付済みと表示されます。",
+  "of_send_to": "送信先",
+  "of_send_way_chat": "お客様とのチャットで",
+  "of_send_way_email": "メールで",
+  "of_send_why_chat": "お客様を選んでください。",
+  "of_send_why_email": "メールアドレスを最後まで入力してください。例: name@example.com。",
+  "of_send_why_file": "ファイルの種類を選んでください。",
+  "title": "キーワードと検索順位の調査"
+ }
+}

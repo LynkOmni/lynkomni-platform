@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "Faili ya CSV",
+  "of_out_docx": "Hati ya Word",
+  "of_out_label": "Pata kama",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Chapisha",
+  "of_out_xlsx": "Kitabu cha Excel",
+  "of_send_email_note": "Barua pepe ina kiungo salama cha faili kinachoisha baada ya muda; faili huhifadhiwa kwenye LynkFiles.",
+  "of_send_file": "Faili",
+  "of_send_how": "Jinsi ya kutuma",
+  "of_send_line_chat": "{file} katika mazungumzo na {to}",
+  "of_send_line_email": "{file} kwa {to}",
+  "of_send_now": "Tuma sasa",
+  "of_send_open": "Tuma",
+  "of_send_queued": "Iko tayari kutumwa. Itaenda mara utakapokuwa mtandaoni.",
+  "of_send_sent": "Imetumwa. Itaonekana imekubaliwa seva za LynkOmni zikiipokea.",
+  "of_send_to": "Tuma kwa",
+  "of_send_way_chat": "Katika mazungumzo na mteja",
+  "of_send_way_email": "Kwa barua pepe",
+  "of_send_why_chat": "Chagua mteja.",
+  "of_send_why_email": "Andika anwani kamili ya barua pepe, kama name@example.com.",
+  "of_send_why_file": "Chagua aina ya faili.",
+  "title": "Utafiti wa maneno muhimu na nafasi za utafutaji"
+ }
+}

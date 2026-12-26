@@ -521,6 +521,7 @@ DEVICES = {
     "booking-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 8 (blueprint 64.4)
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "query-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # LynkQuery
     "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP
     "support-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
     "support-own":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # SUPPORT part 2

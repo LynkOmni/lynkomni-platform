@@ -1,0 +1,183 @@
+"""LynkQuery asks AI assistants by itself (owner, 25 December 2026; improvements 47 to 51): the business's own questions go to each
+assistant the owner connected, through the business's own account, once every few days and never above the number the owner set for a month.
+
+Every answer is read by plain rules: is the business named, which rivals are named, which websites are cited, and does it state one of the
+business's facts. What the rules cannot read for certain is handed to a person, never guessed. The answer's text is kept only for that
+person and goes after 90 days."""
+import json
+import re
+
+from services import query as Q
+from services.query_desk import _line, plain
+from services.query_keep import Refused, _today
+
+R = Q.REG["answers"]
+TOKEN = re.compile(r"\d{1,2}[:h.]\d{2}(?:\s*(?:[–-]|to)\s*\d{1,2}[:h.]\d{2})?|\d+(?:[ ,.'\u202f\u066c]\d{3})*(?:[.,]\d+)?")
+
+
+JOINED = "\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3005-\u30ff\u3400-\u9fff\uf900-\ufaff"      # writing without spaces between words: Thai, Lao, Burmese, Khmer, Japanese, Chinese
+
+
+def names_in(text, names):
+    """Which names stand in the text as whole words, whatever the capitals. Where a language writes its words together, a neighbour letter does not count."""
+    t = f" {plain(text)} "
+    return [n for n in names if (x := plain(n)) and re.search(rf"(?:(?<!\w)|(?<=[{JOINED}])|(?=[{JOINED}])){re.escape(x)}(?:(?!\w)|(?=[{JOINED}])|(?<=[{JOINED}]))", t)]
+
+
+def tone(text, mine, good, bad):
+    """How an answer speaks of the business, by the business's own words, in the sentences that name it: good, bad, both or none."""
+    l = [x for x in re.split(r"[.!?\n\u0964\u061f\u06d4\u3002\uff01\uff1f\u1362]+", text) if names_in(x, mine)]
+    g, b = any(names_in(x, good) for x in l), any(names_in(x, bad) for x in l)
+    return "both" if g and b else "good" if g else "bad" if b else "none"
+
+
+def states(text, value):
+    """What an answer says about a fact: ("right", value), ("other", what it said) or ("unsure", None)."""
+    if re.search(rf"(?<![\w.,]){re.escape(plain(value))}(?![\w]|[.,]\d)", plain(text)): return "right", value
+    if not TOKEN.fullmatch(value.strip()): return "unsure", None
+    clock = bool(re.search(r"\d[:h]\d{2}", value))
+    seen = list(dict.fromkeys(m.group().strip() for m in TOKEN.finditer(text) if bool(re.search(r"\d[:h]\d{2}", m.group())) == clock))
+    return ("other", seen[0]) if len(seen) == 1 else ("unsure", None)   # none or several numbers: a person looks
+
+
+class QueryAsk:
+    TABLES = ("qy_ai", "qy_question", "qy_name", "qy_answer")
+
+    def __init__(s, cloud, source=None):
+        s.q, s.db, s.source = cloud, cloud.db, source
+        s.db.executescript("""
+        create table if not exists qy_ai(owner text, assistant text, name text, secret_ref text, by_who text, since integer, most integer, state text, primary key(owner, assistant));
+        create table if not exists qy_question(owner text, site text, question text, fact text, at integer, primary key(owner, site, question));
+        create table if not exists qy_name(owner text, site text, name text, mine integer, primary key(owner, site, name));
+        create table if not exists qy_answer(id integer primary key, owner text, site text, assistant text, question text, day text, named integer, rivals text, cited text, fact text, said text, how text, text text, tone text, unique(owner, site, assistant, question, day));""")
+        cloud.asks = s
+
+    # ---- the account: online, by the owner alone
+    def connect(s, owner, role, who, assistant, secret_ref, most, consent, now=None):
+        if role != "owner": raise PermissionError("only the owner connects")
+        if not consent: raise PermissionError("no_consent")
+        if not s.source: raise LookupError("no_door")
+        name = {a["id"]: a["name"] for a in s.source.assistants()}.get(assistant)
+        if not name: raise LookupError("not_found")
+        if not str(secret_ref).startswith("secret://"): raise ValueError("a key is only a reference to the secret store")
+        if type(most) is not int or not 1 <= most <= R["asks_max"]: raise ValueError("fields")
+        s.db.execute("insert or replace into qy_ai values(?,?,?,?,?,?,?,'on')", (owner, assistant, name, secret_ref, who, Q._now(now), most)); s.db.commit()
+
+    def end(s, owner, role, assistant):
+        if role != "owner": raise PermissionError("only the owner ends it")
+        s._end(owner, assistant); s.db.commit()
+
+    def _end(s, owner, assistant):
+        r = s.db.execute("select secret_ref from qy_ai where owner=? and assistant=?", (owner, assistant)).fetchone()
+        if r: s.db.execute("delete from qy_ai where owner=? and assistant=?", (owner, assistant)); s.q.let_go(r[0])
+        return r is not None
+
+    def accounts(s, owner, now=None):
+        month = _today(Q._now(now))[:7]
+        return [{"assistant": a, "name": n, "most": m, "state": st, "used": s.db.execute("select count(*) from qy_answer where owner=? and assistant=? and substr(day,1,7)=?", (owner, a, month)).fetchone()[0]} for a, n, m, st in s.db.execute("select assistant, name, most, state from qy_ai where owner=? order by name", (owner,)).fetchall()]
+
+    # ---- changes from a device (through query_keep.apply)
+    def _looked(s, owner, d, at, now):
+        """A person read an answer the rules could not: what it says about the fact, or None when it says nothing about it. It is not shown again."""
+        site = s.q.keep._own(owner, d["site"]); s._read(owner, d["id"], d["said"], site)
+        return site
+
+    def _question(s, owner, d, at, now):
+        site, q, fact = s.q.keep._own(owner, d["site"]), _line(d["question"]), d["fact"]
+        if fact is not None and not s.db.execute("select 1 from qy_fact where owner=? and site=? and name=?", (owner, site, fact)).fetchone(): raise Refused("not_found")
+        if s.db.execute("select count(*) from qy_question where owner=? and question<>?", (owner, q)).fetchone()[0] >= R["questions_max"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_question values(?,?,?,?,?)", (owner, site, q, fact, at))
+        return site
+
+    def _question_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_question where owner=? and site=? and question=?", (owner, site, d["question"])).rowcount: raise Refused("not_found")
+        return site
+
+    def _name(s, owner, d, at, now):
+        site, n = s.q.keep._own(owner, d["site"]), _line(d["name"])
+        if type(d["mine"]) is not bool: raise Refused("fields")
+        if s.db.execute("select count(*) from qy_name where owner=? and site=? and name<>?", (owner, site, n)).fetchone()[0] >= R["names_max"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_name values(?,?,?,?)", (owner, site, n, int(d["mine"])))
+        return site
+
+    def _name_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_name where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
+        return site
+
+    # ---- asking
+    def step(s, owner, now=None, most=20):
+        """The questions whose turn has come, oldest answer first. A refused key stops that account and says so; a busy one is asked again later."""
+        if not s.source: return 0
+        t = Q._now(now); today, n = _today(t), 0
+        for a in s.accounts(owner, t):
+            if a["state"] != "on": continue
+            ref, left = s.db.execute("select secret_ref from qy_ai where owner=? and assistant=?", (owner, a["assistant"])).fetchone()[0], a["most"] - a["used"]
+            due = s.db.execute("select q.site, q.question, q.fact, max(x.day) from qy_question q left join qy_answer x on x.owner=q.owner and x.site=q.site and x.question=q.question and x.assistant=? where q.owner=? group by q.site, q.question having max(x.day) is null or max(x.day)<=? order by max(x.day), q.at", (a["assistant"], owner, _today(t - R["every_days"] * Q.DAY))).fetchall()
+            for site, question, fact, _ in due[:max(0, min(left, most - n))]:
+                r = s.source.ask(a["assistant"], ref, question)
+                if not r["ok"]:
+                    if r["why"] in ("key", "limit"): s.db.execute("update qy_ai set state=? where owner=? and assistant=?", (r["why"], owner, a["assistant"]))
+                    break
+                s._keep(owner, site, a, question, fact, r, today); n += 1
+        s.db.execute("update qy_answer set text='' where owner=? and day<?", (owner, _today(t - R["text_days"] * Q.DAY))); s.db.commit()
+        return n
+
+    def _keep(s, owner, site, a, question, fact, r, today):
+        names = s.db.execute("select name, mine from qy_name where owner=? and site=?", (owner, site)).fetchall()
+        hit, cited = set(names_in(r["text"], [n for n, _ in names])), sorted({h for h in map(s.q.host_of, r.get("cited", [])) if h})[:20]
+        named = any(n in hit for n, mine in names if mine) or site in cited or bool(re.search(rf"(?<![\w.-]){re.escape(site)}(?![\w-])", r["text"].lower()))
+        how, said, tw = None, None, s.q.see.tones(owner, site)
+        if fact is not None:
+            v = s.db.execute("select value from qy_fact where owner=? and site=? and name=?", (owner, site, fact)).fetchone()
+            if v: how, said = states(r["text"], v[0])
+        s.db.execute("insert or ignore into qy_answer(owner, site, assistant, question, day, named, rivals, cited, fact, said, how, text, tone) values(?,?,?,?,?,?,?,?,?,?,?,?,?)", (owner, site, a["assistant"], question, today, int(named), json.dumps(sorted(n for n, mine in names if not mine and n in hit)), json.dumps(cited), fact, said, how, r["text"][:R["text_max"]], tone(r["text"], [*(n for n, m in names if m), site], [w["word"] for w in tw if w["good"]], [w["word"] for w in tw if not w["good"]]) if named and tw else None))
+        if how in ("right", "other"): s._note(owner, site, a["name"], question, fact, said, named, today)
+
+    def _note(s, owner, site, name, question, fact, said, named, today):
+        """The answers desk learns only what changes something: a new wrong value, or an answer after a correction."""
+        was = next((x for x in reversed(s.q.desk.noted(owner, site)) if x["assistant"].lower() == name.lower() and x["fact"] == fact), None)
+        if was and was["kind"] == "answer" and plain(was["said"]) == plain(said): return
+        if not was and plain(said) == plain(s.db.execute("select value from qy_fact where owner=? and site=? and name=?", (owner, site, fact)).fetchone()[0]): return
+        s.db.execute("insert into qy_noted(owner, site, kind, assistant, question, day, named, fact, said) values(?,?,'answer',?,?,?,?,?,?)", (owner, site, name, question, today, int(named), fact, said))
+
+    def check(s, owner, who, role, answer_id, said, now=None):
+        """A person read an answer the rules could not: what it says about the fact, or None when it says nothing about it."""
+        if role not in Q.REG["roles"]["research"] or who == "LynkAssist": raise PermissionError("not_allowed")
+        s._read(owner, answer_id, said); s.db.commit()
+
+    def _read(s, owner, answer_id, said, site=None):
+        r = s.db.execute("select site, assistant, question, day, fact, named from qy_answer where id=? and owner=? and (? is null or site=?) and how='unsure'", (answer_id, owner, site, site)).fetchone()
+        if not r: raise Refused("already_done")
+        if said is not None and not _line(said): raise Refused("fields")
+        s.db.execute("update qy_answer set how='by_hand', said=? where id=?", (said, answer_id))
+        if said is not None: s._note(owner, r[0], s._title(owner, r[1]), r[2], r[4], _line(said), bool(r[5]), r[3])
+
+    def _title(s, owner, assistant):
+        r = s.db.execute("select name from qy_ai where owner=? and assistant=?", (owner, assistant)).fetchone()
+        return r[0] if r else assistant
+
+    # ---- reading
+    def result(s, owner, site, now=None, days=90):
+        """For the screens: how often each assistant names the business (lowest and highest day, only from enough days), who is named
+        instead, which websites are cited, and the answers a person should read."""
+        s.q._site(owner, site); since = _today(Q._now(now) - days * Q.DAY)
+        by, rivals, cited, total = {}, {}, {}, 0
+        for a, day, named, rv, ct in s.db.execute("select assistant, day, named, rivals, cited from qy_answer where owner=? and site=? and day>=?", (owner, site, since)):
+            d = by.setdefault(a, {}).setdefault(day, [0, 0]); d[0] += 1; d[1] += named; total += 1
+            for x in json.loads(rv): rivals[x] = rivals.get(x, 0) + 1
+            for x in json.loads(ct): cited[x] = cited.get(x, 0) + 1
+        out = []
+        for a, d in sorted(by.items()):
+            bp = [(2 * y * 10_000 + n) // (2 * n) for n, y in d.values()]; ok = len(bp) >= R["repeat_min"]
+            out.append({"assistant": s._title(owner, a), "asked": sum(n for n, _ in d.values()), "low_bp": min(bp) if ok else None, "high_bp": max(bp) if ok else None})
+        said = dict(s.db.execute("select tone, count(*) from qy_answer where owner=? and site=? and day>=? and tone is not null group by tone", (owner, site, since)))
+        top = lambda m: [{"name": k, "n": v} for k, v in sorted(m.items(), key=lambda x: (-x[1], x[0]))[:20]]
+        return {"tone": {k: said.get(k, 0) for k in ("good", "bad", "both", "none")} if sum(said.values()) >= Q.REG["privacy"]["min_group"] else None, "asked": total, "assistants": out, "rivals": top(rivals), "cited": top(cited), "look": [{"id": i, "assistant": s._title(owner, a), "question": q, "fact": f, "text": x} for i, a, q, f, x in s.db.execute("select id, assistant, question, fact, text from qy_answer where owner=? and site=? and how='unsure' and text<>'' order by day desc, id limit 50", (owner, site)).fetchall()]}
+
+    def questions(s, owner, site): return [{"question": q, "fact": f} for q, f in s.db.execute("select question, fact from qy_question where owner=? and site=? order by at, question", (owner, site))]
+    def names(s, owner, site): return [{"name": n, "mine": bool(m)} for n, m in s.db.execute("select name, mine from qy_name where owner=? and site=? order by mine desc, name", (owner, site))]
+
+    def forget(s, owner):
+        for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

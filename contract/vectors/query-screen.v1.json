@@ -1,0 +1,3232 @@
+{
+ "about": "What the cloud gives one person's LynkQuery screens, on made-up businesses: written by tests/test_query_screen.py, drawn by ts/test/query_load.test.ts.",
+ "now": 1798161300,
+ "cases": {
+  "owner": {
+   "kept": {
+    "who": "Ama",
+    "role": "owner",
+    "plan": "pro",
+    "used": {
+     "pages": 12,
+     "reports": 2
+    },
+    "team": [
+     {
+      "who": "Ama",
+      "role": "owner"
+     },
+     {
+      "who": "Joel",
+      "role": "manager"
+     },
+     {
+      "who": "Keza",
+      "role": "staff"
+     }
+    ],
+    "clients": [
+     {
+      "id": "c2qnga019jv3t",
+      "name": "Hill Bread",
+      "send": true,
+      "people": []
+     }
+    ],
+    "sites": [
+     {
+      "id": "ama-cafe.example",
+      "address": "https://ama-cafe.example/",
+      "proven": true,
+      "client": "c2qnga019jv3t",
+      "google": true,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
+      "goes": null,
+      "proof": "proven",
+      "counter": true,
+      "key": "sampleKey0000001",
+      "logs": false,
+      "mark": null
+     },
+     {
+      "id": "hill.example",
+      "address": "https://hill.example/",
+      "proven": false,
+      "client": "c2qnga019jv3t",
+      "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
+      "goes": null,
+      "proof": "not_asked",
+      "counter": false,
+      "key": null,
+      "logs": false,
+      "mark": "lynkquery-149fe4657436cddde4a0354b"
+     },
+     {
+      "id": "other-client.example",
+      "address": "https://other-client.example/",
+      "proven": false,
+      "client": null,
+      "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
+      "goes": null,
+      "proof": "not_asked",
+      "counter": false,
+      "key": null,
+      "logs": false,
+      "mark": "lynkquery-9ebefa403a7d9c9822fd76bc"
+     }
+    ],
+    "words": {
+     "ama-cafe.example": [
+      "mandazi",
+      "rye bread",
+      "fresh bread",
+      "birthday cake"
+     ]
+    },
+    "elsewhere": 0,
+    "goals": [
+     {
+      "site": "ama-cafe.example",
+      "kind": "visits",
+      "word": null,
+      "target": 500,
+      "by_day": "2027-03-31"
+     }
+    ],
+    "facts": [
+     {
+      "name": "Price",
+      "value": "3,500",
+      "source": "https://ama-cafe.example/rye"
+     },
+     {
+      "name": "Price of rye",
+      "value": "3,500",
+      "source": "https://ama-cafe.example/rye"
+     }
+    ],
+    "meanings": [
+     {
+      "word": "roll",
+      "lines": [
+       [
+        "bread",
+        [
+         "flour",
+         "bake"
+        ]
+       ],
+       [
+        "sushi",
+        [
+         "fish",
+         "rice"
+        ]
+       ]
+      ]
+     }
+    ],
+    "noted": [
+     {
+      "kind": "answer",
+      "assistant": "Assistant A",
+      "question": "How much is rye?",
+      "day": "2026-12-25",
+      "named": true,
+      "fact": "Price of rye",
+      "said": "3,000"
+     },
+     {
+      "kind": "corrected",
+      "assistant": "Assistant A",
+      "fact": "Price of rye",
+      "day": "2026-12-25"
+     }
+    ],
+    "law": [
+     "https://ama-cafe.example/terms"
+    ],
+    "links": {
+     "": {
+      "day": "2026-12-25",
+      "links": [
+       {
+        "from": "https://a.example/x",
+        "to": "https://ama-cafe.example/rye"
+       }
+      ],
+      "before": null
+     }
+    },
+    "questions": [
+     {
+      "question": "How much is rye?",
+      "fact": "Price of rye"
+     },
+     {
+      "question": "Who bakes rye bread?",
+      "fact": "Price"
+     }
+    ],
+    "names": [
+     {
+      "name": "Ama Cafe",
+      "mine": true
+     },
+     {
+      "name": "Ama's Cafe",
+      "mine": true
+     }
+    ],
+    "rivals": [
+     "oven.example"
+    ],
+    "club": true,
+    "hand": [
+     {
+      "word": "mandazi",
+      "who": "oven.example",
+      "place": 1,
+      "day": "2026-12-25"
+     }
+    ],
+    "rival_words": [
+     {
+      "rival": "oven.example",
+      "word": "rye bread",
+      "value": 900
+     }
+    ],
+    "said_no": [
+     "news.example"
+    ],
+    "limit": 5,
+    "ad_results": [
+     {
+      "day": "2026-12-25",
+      "clicks": 210,
+      "cost": 25400,
+      "orders": 7,
+      "expected": 240
+     }
+    ],
+    "sheets": [
+     {
+      "name": "Hill Bread",
+      "note": "Well done",
+      "parts": [
+       "news",
+       "visits"
+      ],
+      "monthly": true
+     }
+    ],
+    "marks": [
+     {
+      "day": "2026-12-20",
+      "text": "New oven"
+     }
+    ],
+    "tones": [
+     {
+      "word": "friendly",
+      "good": true
+     }
+    ],
+    "announcing": true,
+    "history": [
+     {
+      "tool": "",
+      "kind": "place",
+      "rows": 3,
+      "words": 2,
+      "first": "2026-11-20",
+      "last": "2026-12-20",
+      "list": [
+       [
+        "rye bread",
+        "",
+        "2026-11-20",
+        [
+         0,
+         90,
+         30,
+         31
+        ]
+       ],
+       [
+        "fresh bread",
+        "",
+        "2026-12-20",
+        [
+         0,
+         120
+        ]
+       ]
+      ]
+     },
+     {
+      "tool": "Rank Book",
+      "kind": "place",
+      "rows": 2,
+      "words": 1,
+      "first": "2025-03-31",
+      "last": "2025-04-30",
+      "list": [
+       [
+        "mandazi",
+        "",
+        "2025-03-31",
+        [
+         0,
+         124
+        ]
+       ],
+       [
+        "mandazi",
+        "RW",
+        "2025-04-30",
+        [
+         0,
+         90
+        ]
+       ]
+      ]
+     }
+    ],
+    "tags": {
+     "mandazi": [
+      "Breakfast"
+     ]
+    },
+    "listings": [
+     "https://food-map.example/ama"
+    ],
+    "fixes": [
+     {
+      "site": "ama-cafe.example",
+      "page": "https://ama-cafe.example/rye",
+      "check": "description",
+      "before": "",
+      "after": "Rye bread baked every morning in Kigali. Order before nine.",
+      "state": "draft",
+      "by": "Keza",
+      "approved_by": null,
+      "live_at": null,
+      "reason": null
+     },
+     {
+      "site": "ama-cafe.example",
+      "page": "https://ama-cafe.example/",
+      "check": "description",
+      "before": "",
+      "after": "Fresh bread in Kigali, baked every day – Price: 3,500 – Price of rye: 3,500",
+      "state": "draft",
+      "by": "LynkAssist",
+      "approved_by": null,
+      "live_at": null,
+      "reason": null
+     },
+     {
+      "site": "ama-cafe.example",
+      "page": "https://ama-cafe.example/rye",
+      "check": "title",
+      "before": "Rye",
+      "after": "Rye – Price: 3,500 – Price of rye: 3,500",
+      "state": "draft",
+      "by": "LynkAssist",
+      "approved_by": null,
+      "live_at": null,
+      "reason": null
+     }
+    ],
+    "log": [
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "site",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "follow",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "client",
+      "about": "c2qnga019jv3t"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "site",
+      "about": "hill.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "figures",
+      "about": "planner_file"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "goal",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "goal",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "goal_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "site_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "site_kept",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "meaning",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "fact",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "fact",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "answer",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "corrected",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "fact_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "law",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "links",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "links",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "links_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "question",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "question",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "question_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "name",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "name",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "name_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "rival",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "rival",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "rival_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "watch",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "club",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "hand",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "rival_words",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "history",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "history",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "history_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "no_letter",
+      "about": "news.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "tag",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "tag",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "tag",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "figures",
+      "about": "planner_file"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "limit",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "mark",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "mark",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "mark_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "tone",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "tone",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "tone_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "announce",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "sheet",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "sheet",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "sheet_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "ad_result",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "moved",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "listing",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "listing_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "prove",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "near",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "follow",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "fact",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "question",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "name",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "listing",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Keza",
+      "what": "fix",
+      "about": "ama-cafe.example"
+     }
+    ],
+    "visits": [
+     [
+      "2026-11-10",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-11-10",
+      "/cakes",
+      "social",
+      "phone",
+      3
+     ],
+     [
+      "2026-11-25",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-11-25",
+      "/cakes",
+      "social",
+      "phone",
+      3
+     ],
+     [
+      "2026-12-22",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-12-22",
+      "/cakes",
+      "social",
+      "phone",
+      1
+     ],
+     [
+      "2026-12-24",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-12-24",
+      "/cakes",
+      "social",
+      "phone",
+      1
+     ],
+     [
+      "2026-12-25",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-12-25",
+      "/cakes",
+      "social",
+      "phone",
+      1
+     ]
+    ],
+    "finds": [
+     [
+      "gluten free",
+      false,
+      6
+     ]
+    ],
+    "ways": [
+     {
+      "from": "/",
+      "to": "/rye",
+      "n": 15
+     }
+    ]
+   },
+   "world": {
+    "site": "ama-cafe.example",
+    "today": "2026-12-25",
+    "pages": [
+     {
+      "address": "https://ama-cafe.example/",
+      "status": 200,
+      "hops": 0,
+      "hidden": false,
+      "title": "Fresh bread in Kigali, baked every day",
+      "desc": "",
+      "h1": "Fresh bread in Kigali, baked every day",
+      "lang": "en"
+     },
+     {
+      "address": "https://ama-cafe.example/a",
+      "status": 404,
+      "hops": 0,
+      "hidden": false,
+      "title": "",
+      "desc": "",
+      "h1": "",
+      "lang": ""
+     },
+     {
+      "address": "https://ama-cafe.example/cakes",
+      "status": 200,
+      "hops": 0,
+      "hidden": true,
+      "title": "",
+      "desc": "",
+      "h1": "",
+      "lang": ""
+     },
+     {
+      "address": "https://ama-cafe.example/gone",
+      "status": 404,
+      "hops": 0,
+      "hidden": false,
+      "title": "",
+      "desc": "",
+      "h1": "",
+      "lang": ""
+     },
+     {
+      "address": "https://ama-cafe.example/rye",
+      "status": 200,
+      "hops": 0,
+      "hidden": false,
+      "title": "Rye",
+      "desc": "",
+      "h1": "Rye",
+      "lang": "en"
+     }
+    ],
+    "many": {
+     "pages": 5,
+     "findings": 75,
+     "words": 4,
+     "list": 2,
+     "parts": null,
+     "old": 3,
+     "drop": 1
+    },
+    "health": 81,
+    "findings": [
+     {
+      "id": "not_for_phones",
+      "group": "basics",
+      "level": "high",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "contact_missing",
+      "group": "whole_site",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "description_missing",
+      "group": "title",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "few_words",
+      "group": "words",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "page_list_missing",
+      "group": "whole_site",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "privacy_missing",
+      "group": "whole_site",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "safe_only",
+      "group": "safety",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "not_for_phones",
+      "group": "basics",
+      "level": "high",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "about_missing",
+      "group": "whole_site",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "assistants_file_missing",
+      "group": "whole_site",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "file_kind_guess",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "icon_missing",
+      "group": "basics",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "main_address_missing",
+      "group": "main_address",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "main_part_missing",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "may_be_framed",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "menu_not_marked",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "no_content_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "no_copy_kept",
+      "group": "speed",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "no_device_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "page_data_missing",
+      "group": "trust",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "robots_no_page_list",
+      "group": "whole_site",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "sends_full_address",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_address",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_card",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_description",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_kind",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_picture",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_title",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "description_missing",
+      "group": "title",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "few_words",
+      "group": "words",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "hidden_from_search",
+      "group": "open_to_search",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "link_none",
+      "group": "links",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "safe_only",
+      "group": "safety",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "not_for_phones",
+      "group": "basics",
+      "level": "high",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "page_gone",
+      "group": "answer",
+      "level": "high",
+      "page": "https://ama-cafe.example/gone",
+      "count": 1
+     },
+     {
+      "id": "file_kind_guess",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "icon_missing",
+      "group": "basics",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "main_address_missing",
+      "group": "main_address",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "main_part_missing",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "may_be_framed",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "menu_not_marked",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "no_content_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "no_copy_kept",
+      "group": "speed",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "no_device_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "one_link_here",
+      "group": "links",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "page_data_missing",
+      "group": "trust",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "sends_full_address",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_address",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_card",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_description",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_kind",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_picture",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_title",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "description_missing",
+      "group": "title",
+      "level": "medium",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "few_words",
+      "group": "words",
+      "level": "medium",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "safe_only",
+      "group": "safety",
+      "level": "medium",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "file_kind_guess",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "icon_missing",
+      "group": "basics",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "main_address_missing",
+      "group": "main_address",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "main_part_missing",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "may_be_framed",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "menu_not_marked",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "no_content_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "no_copy_kept",
+      "group": "speed",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "no_device_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "one_link_here",
+      "group": "links",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "page_data_missing",
+      "group": "trust",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "sends_full_address",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_address",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_card",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_description",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_kind",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_picture",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_title",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "title_short",
+      "group": "title",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     }
+    ],
+    "asked": 565,
+    "report": {
+     "running": false,
+     "last": {
+      "ended": 1798157040,
+      "new": 75,
+      "fixed": 0,
+      "back": 0
+     },
+     "history": [
+      {
+       "at": 1798157040,
+       "health": 81
+      }
+     ]
+    },
+    "words": [
+     {
+      "word": "mandazi",
+      "figs": [
+       {
+        "source": "planner_file",
+        "day": "2026-12-25",
+        "value": 1300
+       },
+       {
+        "source": "planner_file",
+        "day": "2026-12-25",
+        "value": 700,
+        "country": "KE"
+       }
+      ],
+      "click_bp": 0,
+      "price": 0,
+      "now": 0,
+      "before": 0,
+      "results": []
+     },
+     {
+      "word": "rye bread",
+      "figs": [
+       {
+        "source": "planner_file",
+        "day": "2026-12-01",
+        "value": 900
+       }
+      ],
+      "click_bp": 1500,
+      "price": 0,
+      "now": 31,
+      "before": 90,
+      "results": [
+       "https://good-oven.example/rye",
+       "https://good-oven.example/a",
+       "https://good-oven.example/b"
+      ]
+     },
+     {
+      "word": "fresh bread",
+      "figs": [],
+      "click_bp": 200,
+      "price": 0,
+      "now": 120,
+      "before": 0,
+      "results": []
+     },
+     {
+      "word": "birthday cake",
+      "figs": [],
+      "click_bp": 0,
+      "price": 0,
+      "now": 0,
+      "before": 0,
+      "results": []
+     }
+    ],
+    "drop": [
+     {
+      "page": "/cakes",
+      "before": {
+       "shows": 900,
+       "clicks": 90,
+       "position_x10": 0,
+       "counted": null
+      },
+      "after": {
+       "shows": 100,
+       "clicks": 8,
+       "position_x10": 0,
+       "counted": null
+      },
+      "status": 200,
+      "hidden": true
+     }
+    ],
+    "voice": [
+     {
+      "word": "mandazi",
+      "mine": 0,
+      "all": 1300
+     },
+     {
+      "word": "rye bread",
+      "mine": 30,
+      "all": 900
+     }
+    ],
+    "texts": [],
+    "old": [
+     {
+      "address": "https://ama-cafe.example/",
+      "word": "",
+      "clicks": 30,
+      "shows": 0,
+      "sales": null,
+      "linking": 0,
+      "changed_days": null,
+      "law": false
+     },
+     {
+      "address": "https://ama-cafe.example/cakes",
+      "word": "birthday cake",
+      "clicks": 98,
+      "shows": 1000,
+      "sales": null,
+      "linking": 0,
+      "changed_days": null,
+      "law": false
+     },
+     {
+      "address": "https://ama-cafe.example/rye",
+      "word": "rye bread",
+      "clicks": 30,
+      "shows": 200,
+      "sales": null,
+      "linking": 1,
+      "changed_days": null,
+      "law": false
+     }
+    ],
+    "gone": [
+     "https://ama-cafe.example/a",
+     "https://ama-cafe.example/gone"
+    ],
+    "outlines": [
+     {
+      "word": "rye bread",
+      "waiting": 0,
+      "closed": 0,
+      "results": [
+       {
+        "address": "https://good-oven.example/rye",
+        "lang": "en",
+        "headings": [
+         "Rye bread",
+         "Prices"
+        ],
+        "words": 303,
+        "kinds": []
+       },
+       {
+        "address": "https://good-oven.example/a",
+        "lang": "en",
+        "headings": [
+         "Rye bread",
+         "Prices"
+        ],
+        "words": 303,
+        "kinds": []
+       },
+       {
+        "address": "https://good-oven.example/b",
+        "lang": "en",
+        "headings": [
+         "Rye bread",
+         "Prices"
+        ],
+        "words": 303,
+        "kinds": []
+       }
+      ]
+     }
+    ],
+    "rivals": [
+     {
+      "rival": "oven.example",
+      "band": null,
+      "visits": null,
+      "pages": [
+       {
+        "address": "https://oven.example/",
+        "read": "2026-12-25",
+        "status": 404,
+        "hops": 0,
+        "hidden": false,
+        "title": "",
+        "words": 0,
+        "linking": 0,
+        "main": null,
+        "heads": []
+       },
+       {
+        "address": "https://oven.example/rye",
+        "read": "2026-12-25",
+        "status": 404,
+        "hops": 0,
+        "hidden": false,
+        "title": "",
+        "words": 0,
+        "linking": 0,
+        "main": null,
+        "heads": []
+       }
+      ],
+      "changes": []
+     }
+    ],
+    "band": null,
+    "rising": [],
+    "inside": [],
+    "open": null,
+    "link_facts": [],
+    "ai": {
+     "assistants": [
+      {
+       "id": "sample-a",
+       "name": "Sample assistant A"
+      },
+      {
+       "id": "sample-b",
+       "name": "Sample assistant B"
+      }
+     ],
+     "accounts": [
+      {
+       "assistant": "sample-a",
+       "name": "Sample assistant A",
+       "most": 100,
+       "state": "on",
+       "used": 2
+      }
+     ],
+     "result": {
+      "tone": null,
+      "asked": 2,
+      "assistants": [
+       {
+        "assistant": "Sample assistant A",
+        "asked": 2,
+        "low_bp": null,
+        "high_bp": null
+       }
+      ],
+      "rivals": [],
+      "cited": [
+       {
+        "name": "city-news.example",
+        "n": 2
+       }
+      ],
+      "look": [
+       {
+        "id": 1,
+        "assistant": "Sample assistant A",
+        "question": "How much is rye?",
+        "fact": "Price of rye",
+        "text": "Many people like Good Oven. (Sample answer)"
+       },
+       {
+        "id": 2,
+        "assistant": "Sample assistant A",
+        "question": "Who bakes rye bread?",
+        "fact": "Price",
+        "text": "Many people like Good Oven. (Sample answer)"
+       }
+      ]
+     }
+    },
+    "all": [
+     {
+      "site": "ama-cafe.example",
+      "health": 81,
+      "visits": 14,
+      "before": 18,
+      "up": 1,
+      "down": 0
+     },
+     {
+      "site": "hill.example",
+      "health": null,
+      "visits": null,
+      "before": null,
+      "up": 0,
+      "down": 0
+     },
+     {
+      "site": "other-client.example",
+      "health": null,
+      "visits": null,
+      "before": null,
+      "up": 0,
+      "down": 0
+     }
+    ],
+    "robots": {},
+    "tell": {
+     "key": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+     "state": "told"
+    },
+    "server_log": [],
+    "drafted": [
+     {
+      "word": "rye bread",
+      "text": "rye bread\n\nPrices\nPrice: 3,500.",
+      "out": []
+     }
+    ],
+    "drafts": [
+     {
+      "id": 1,
+      "kind": "redirects",
+      "site": "ama-cafe.example",
+      "name": "",
+      "month": null,
+      "rows": [
+       [
+        "https://ama-cafe.example/old",
+        "https://ama-cafe.example/rye"
+       ],
+       [
+        "https://ama-cafe.example/fair",
+        null
+       ]
+      ],
+      "all": 2
+     }
+    ],
+    "speeds": [
+     {
+      "page": "",
+      "visits": 20,
+      "shown": {
+       "within": 5000,
+       "level": "slow"
+      },
+      "answered": {
+       "within": 100,
+       "level": "good"
+      },
+      "jumped": {
+       "within": 10,
+       "level": "good"
+      }
+     },
+     {
+      "page": "/rye",
+      "visits": 20,
+      "shown": {
+       "within": 5000,
+       "level": "slow"
+      },
+      "answered": {
+       "within": 100,
+       "level": "good"
+      },
+      "jumped": {
+       "within": 10,
+       "level": "good"
+      }
+     }
+    ],
+    "moves": [
+     {
+      "old": "https://ama-cafe.example/a",
+      "new": "https://ama-cafe.example/b",
+      "state": "broken",
+      "day": "2026-12-25",
+      "until": "2027-03-25"
+     }
+    ],
+    "listed": [
+     {
+      "address": "https://food-map.example/ama",
+      "state": "not_read",
+      "missing": [],
+      "day": "2026-12-25"
+     }
+    ],
+    "lands": [],
+    "proofs": [],
+    "shop": null,
+    "near": null,
+    "harm": null,
+    "checked": 0
+   }
+  },
+  "client": {
+   "kept": {
+    "who": "Cora",
+    "role": "client",
+    "plan": "pro",
+    "used": {
+     "pages": 12,
+     "reports": 2
+    },
+    "team": [],
+    "clients": [
+     {
+      "id": "c2qnga019jv3t",
+      "name": "Hill Bread",
+      "send": true
+     }
+    ],
+    "sites": [
+     {
+      "id": "ama-cafe.example",
+      "address": "https://ama-cafe.example/",
+      "proven": true,
+      "client": "c2qnga019jv3t",
+      "google": true,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
+      "goes": null,
+      "proof": "proven",
+      "counter": true,
+      "key": null,
+      "logs": false,
+      "mark": null
+     },
+     {
+      "id": "hill.example",
+      "address": "https://hill.example/",
+      "proven": false,
+      "client": "c2qnga019jv3t",
+      "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
+      "goes": null,
+      "proof": "not_asked",
+      "counter": false,
+      "key": null,
+      "logs": false,
+      "mark": null
+     }
+    ],
+    "words": {
+     "ama-cafe.example": [
+      "mandazi",
+      "rye bread",
+      "fresh bread",
+      "birthday cake"
+     ]
+    },
+    "elsewhere": 0,
+    "goals": [
+     {
+      "site": "ama-cafe.example",
+      "kind": "visits",
+      "word": null,
+      "target": 500,
+      "by_day": "2027-03-31"
+     }
+    ],
+    "facts": [
+     {
+      "name": "Price",
+      "value": "3,500",
+      "source": "https://ama-cafe.example/rye"
+     },
+     {
+      "name": "Price of rye",
+      "value": "3,500",
+      "source": "https://ama-cafe.example/rye"
+     }
+    ],
+    "meanings": [
+     {
+      "word": "roll",
+      "lines": [
+       [
+        "bread",
+        [
+         "flour",
+         "bake"
+        ]
+       ],
+       [
+        "sushi",
+        [
+         "fish",
+         "rice"
+        ]
+       ]
+      ]
+     }
+    ],
+    "noted": [
+     {
+      "kind": "answer",
+      "assistant": "Assistant A",
+      "question": "How much is rye?",
+      "day": "2026-12-25",
+      "named": true,
+      "fact": "Price of rye",
+      "said": "3,000"
+     },
+     {
+      "kind": "corrected",
+      "assistant": "Assistant A",
+      "fact": "Price of rye",
+      "day": "2026-12-25"
+     }
+    ],
+    "law": [
+     "https://ama-cafe.example/terms"
+    ],
+    "links": {
+     "": {
+      "day": "2026-12-25",
+      "links": [
+       {
+        "from": "https://a.example/x",
+        "to": "https://ama-cafe.example/rye"
+       }
+      ],
+      "before": null
+     }
+    },
+    "questions": [
+     {
+      "question": "How much is rye?",
+      "fact": "Price of rye"
+     },
+     {
+      "question": "Who bakes rye bread?",
+      "fact": "Price"
+     }
+    ],
+    "names": [
+     {
+      "name": "Ama Cafe",
+      "mine": true
+     },
+     {
+      "name": "Ama's Cafe",
+      "mine": true
+     }
+    ],
+    "rivals": [
+     "oven.example"
+    ],
+    "club": true,
+    "hand": [
+     {
+      "word": "mandazi",
+      "who": "oven.example",
+      "place": 1,
+      "day": "2026-12-25"
+     }
+    ],
+    "rival_words": [
+     {
+      "rival": "oven.example",
+      "word": "rye bread",
+      "value": 900
+     }
+    ],
+    "said_no": [],
+    "limit": 5,
+    "ad_results": [],
+    "sheets": [
+     {
+      "name": "Hill Bread",
+      "note": "Well done",
+      "parts": [
+       "news",
+       "visits"
+      ],
+      "monthly": true
+     }
+    ],
+    "marks": [
+     {
+      "day": "2026-12-20",
+      "text": "New oven"
+     }
+    ],
+    "tones": [
+     {
+      "word": "friendly",
+      "good": true
+     }
+    ],
+    "announcing": true,
+    "history": [
+     {
+      "tool": "",
+      "kind": "place",
+      "rows": 3,
+      "words": 2,
+      "first": "2026-11-20",
+      "last": "2026-12-20",
+      "list": [
+       [
+        "rye bread",
+        "",
+        "2026-11-20",
+        [
+         0,
+         90,
+         30,
+         31
+        ]
+       ],
+       [
+        "fresh bread",
+        "",
+        "2026-12-20",
+        [
+         0,
+         120
+        ]
+       ]
+      ]
+     },
+     {
+      "tool": "Rank Book",
+      "kind": "place",
+      "rows": 2,
+      "words": 1,
+      "first": "2025-03-31",
+      "last": "2025-04-30",
+      "list": [
+       [
+        "mandazi",
+        "",
+        "2025-03-31",
+        [
+         0,
+         124
+        ]
+       ],
+       [
+        "mandazi",
+        "RW",
+        "2025-04-30",
+        [
+         0,
+         90
+        ]
+       ]
+      ]
+     }
+    ],
+    "tags": {
+     "mandazi": [
+      "Breakfast"
+     ]
+    },
+    "listings": [
+     "https://food-map.example/ama"
+    ],
+    "fixes": [],
+    "log": [],
+    "visits": [
+     [
+      "2026-11-10",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-11-10",
+      "/cakes",
+      "social",
+      "phone",
+      3
+     ],
+     [
+      "2026-11-25",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-11-25",
+      "/cakes",
+      "social",
+      "phone",
+      3
+     ],
+     [
+      "2026-12-22",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-12-22",
+      "/cakes",
+      "social",
+      "phone",
+      1
+     ],
+     [
+      "2026-12-24",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-12-24",
+      "/cakes",
+      "social",
+      "phone",
+      1
+     ],
+     [
+      "2026-12-25",
+      "/",
+      "search",
+      "phone",
+      6
+     ],
+     [
+      "2026-12-25",
+      "/cakes",
+      "social",
+      "phone",
+      1
+     ]
+    ],
+    "finds": [
+     [
+      "gluten free",
+      false,
+      6
+     ]
+    ],
+    "ways": [
+     {
+      "from": "/",
+      "to": "/rye",
+      "n": 15
+     }
+    ]
+   },
+   "world": {
+    "site": "ama-cafe.example",
+    "today": "2026-12-25",
+    "pages": [
+     {
+      "address": "https://ama-cafe.example/",
+      "status": 200,
+      "hops": 0,
+      "hidden": false,
+      "title": "Fresh bread in Kigali, baked every day",
+      "desc": "",
+      "h1": "Fresh bread in Kigali, baked every day",
+      "lang": "en"
+     },
+     {
+      "address": "https://ama-cafe.example/a",
+      "status": 404,
+      "hops": 0,
+      "hidden": false,
+      "title": "",
+      "desc": "",
+      "h1": "",
+      "lang": ""
+     },
+     {
+      "address": "https://ama-cafe.example/cakes",
+      "status": 200,
+      "hops": 0,
+      "hidden": true,
+      "title": "",
+      "desc": "",
+      "h1": "",
+      "lang": ""
+     },
+     {
+      "address": "https://ama-cafe.example/gone",
+      "status": 404,
+      "hops": 0,
+      "hidden": false,
+      "title": "",
+      "desc": "",
+      "h1": "",
+      "lang": ""
+     },
+     {
+      "address": "https://ama-cafe.example/rye",
+      "status": 200,
+      "hops": 0,
+      "hidden": false,
+      "title": "Rye",
+      "desc": "",
+      "h1": "Rye",
+      "lang": "en"
+     }
+    ],
+    "many": {
+     "pages": 5,
+     "findings": 75,
+     "words": 4,
+     "list": 2,
+     "parts": null,
+     "old": 3,
+     "drop": 1
+    },
+    "health": 81,
+    "findings": [
+     {
+      "id": "not_for_phones",
+      "group": "basics",
+      "level": "high",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "contact_missing",
+      "group": "whole_site",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "description_missing",
+      "group": "title",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "few_words",
+      "group": "words",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "page_list_missing",
+      "group": "whole_site",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "privacy_missing",
+      "group": "whole_site",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "safe_only",
+      "group": "safety",
+      "level": "medium",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "not_for_phones",
+      "group": "basics",
+      "level": "high",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "about_missing",
+      "group": "whole_site",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "assistants_file_missing",
+      "group": "whole_site",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "file_kind_guess",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "icon_missing",
+      "group": "basics",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "main_address_missing",
+      "group": "main_address",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "main_part_missing",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "may_be_framed",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "menu_not_marked",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "no_content_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "no_copy_kept",
+      "group": "speed",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "no_device_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "page_data_missing",
+      "group": "trust",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "robots_no_page_list",
+      "group": "whole_site",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "sends_full_address",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_address",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_card",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_description",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_kind",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_picture",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "share_title",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/",
+      "count": 1
+     },
+     {
+      "id": "description_missing",
+      "group": "title",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "few_words",
+      "group": "words",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "hidden_from_search",
+      "group": "open_to_search",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "link_none",
+      "group": "links",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "safe_only",
+      "group": "safety",
+      "level": "medium",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "not_for_phones",
+      "group": "basics",
+      "level": "high",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "page_gone",
+      "group": "answer",
+      "level": "high",
+      "page": "https://ama-cafe.example/gone",
+      "count": 1
+     },
+     {
+      "id": "file_kind_guess",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "icon_missing",
+      "group": "basics",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "main_address_missing",
+      "group": "main_address",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "main_part_missing",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "may_be_framed",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "menu_not_marked",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "no_content_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "no_copy_kept",
+      "group": "speed",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "no_device_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "one_link_here",
+      "group": "links",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "page_data_missing",
+      "group": "trust",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "sends_full_address",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_address",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_card",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_description",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_kind",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_picture",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "share_title",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/cakes",
+      "count": 1
+     },
+     {
+      "id": "description_missing",
+      "group": "title",
+      "level": "medium",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "few_words",
+      "group": "words",
+      "level": "medium",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "safe_only",
+      "group": "safety",
+      "level": "medium",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "file_kind_guess",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "icon_missing",
+      "group": "basics",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "main_address_missing",
+      "group": "main_address",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "main_part_missing",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "may_be_framed",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "menu_not_marked",
+      "group": "everyone",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "no_content_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "no_copy_kept",
+      "group": "speed",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "no_device_rule",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "one_link_here",
+      "group": "links",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "page_data_missing",
+      "group": "trust",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "sends_full_address",
+      "group": "safety",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_address",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_card",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_description",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_kind",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_picture",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "share_title",
+      "group": "sharing",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     },
+     {
+      "id": "title_short",
+      "group": "title",
+      "level": "low",
+      "page": "https://ama-cafe.example/rye",
+      "count": 1
+     }
+    ],
+    "asked": 565,
+    "report": {
+     "running": false,
+     "last": {
+      "ended": 1798157040,
+      "new": 75,
+      "fixed": 0,
+      "back": 0
+     },
+     "history": [
+      {
+       "at": 1798157040,
+       "health": 81
+      }
+     ]
+    },
+    "words": [
+     {
+      "word": "mandazi",
+      "figs": [
+       {
+        "source": "planner_file",
+        "day": "2026-12-25",
+        "value": 1300
+       },
+       {
+        "source": "planner_file",
+        "day": "2026-12-25",
+        "value": 700,
+        "country": "KE"
+       }
+      ],
+      "click_bp": 0,
+      "price": 0,
+      "now": 0,
+      "before": 0,
+      "results": []
+     },
+     {
+      "word": "rye bread",
+      "figs": [
+       {
+        "source": "planner_file",
+        "day": "2026-12-01",
+        "value": 900
+       }
+      ],
+      "click_bp": 1500,
+      "price": 0,
+      "now": 31,
+      "before": 90,
+      "results": [
+       "https://good-oven.example/rye",
+       "https://good-oven.example/a",
+       "https://good-oven.example/b"
+      ]
+     },
+     {
+      "word": "fresh bread",
+      "figs": [],
+      "click_bp": 200,
+      "price": 0,
+      "now": 120,
+      "before": 0,
+      "results": []
+     },
+     {
+      "word": "birthday cake",
+      "figs": [],
+      "click_bp": 0,
+      "price": 0,
+      "now": 0,
+      "before": 0,
+      "results": []
+     }
+    ],
+    "drop": [
+     {
+      "page": "/cakes",
+      "before": {
+       "shows": 900,
+       "clicks": 90,
+       "position_x10": 0,
+       "counted": null
+      },
+      "after": {
+       "shows": 100,
+       "clicks": 8,
+       "position_x10": 0,
+       "counted": null
+      },
+      "status": 200,
+      "hidden": true
+     }
+    ],
+    "voice": [
+     {
+      "word": "mandazi",
+      "mine": 0,
+      "all": 1300
+     },
+     {
+      "word": "rye bread",
+      "mine": 30,
+      "all": 900
+     }
+    ],
+    "texts": [],
+    "old": [
+     {
+      "address": "https://ama-cafe.example/",
+      "word": "",
+      "clicks": 30,
+      "shows": 0,
+      "sales": null,
+      "linking": 0,
+      "changed_days": null,
+      "law": false
+     },
+     {
+      "address": "https://ama-cafe.example/cakes",
+      "word": "birthday cake",
+      "clicks": 98,
+      "shows": 1000,
+      "sales": null,
+      "linking": 0,
+      "changed_days": null,
+      "law": false
+     },
+     {
+      "address": "https://ama-cafe.example/rye",
+      "word": "rye bread",
+      "clicks": 30,
+      "shows": 200,
+      "sales": null,
+      "linking": 1,
+      "changed_days": null,
+      "law": false
+     }
+    ],
+    "gone": [
+     "https://ama-cafe.example/a",
+     "https://ama-cafe.example/gone"
+    ],
+    "outlines": [
+     {
+      "word": "rye bread",
+      "waiting": 0,
+      "closed": 0,
+      "results": [
+       {
+        "address": "https://good-oven.example/rye",
+        "lang": "en",
+        "headings": [
+         "Rye bread",
+         "Prices"
+        ],
+        "words": 303,
+        "kinds": []
+       },
+       {
+        "address": "https://good-oven.example/a",
+        "lang": "en",
+        "headings": [
+         "Rye bread",
+         "Prices"
+        ],
+        "words": 303,
+        "kinds": []
+       },
+       {
+        "address": "https://good-oven.example/b",
+        "lang": "en",
+        "headings": [
+         "Rye bread",
+         "Prices"
+        ],
+        "words": 303,
+        "kinds": []
+       }
+      ]
+     }
+    ],
+    "rivals": [
+     {
+      "rival": "oven.example",
+      "band": null,
+      "visits": null,
+      "pages": [
+       {
+        "address": "https://oven.example/",
+        "read": "2026-12-25",
+        "status": 404,
+        "hops": 0,
+        "hidden": false,
+        "title": "",
+        "words": 0,
+        "linking": 0,
+        "main": null,
+        "heads": []
+       },
+       {
+        "address": "https://oven.example/rye",
+        "read": "2026-12-25",
+        "status": 404,
+        "hops": 0,
+        "hidden": false,
+        "title": "",
+        "words": 0,
+        "linking": 0,
+        "main": null,
+        "heads": []
+       }
+      ],
+      "changes": []
+     }
+    ],
+    "band": null,
+    "rising": [],
+    "inside": [],
+    "open": null,
+    "link_facts": [],
+    "ai": {
+     "assistants": [],
+     "accounts": [],
+     "result": {
+      "tone": null,
+      "asked": 2,
+      "assistants": [
+       {
+        "assistant": "Sample assistant A",
+        "asked": 2,
+        "low_bp": null,
+        "high_bp": null
+       }
+      ],
+      "rivals": [],
+      "cited": [
+       {
+        "name": "city-news.example",
+        "n": 2
+       }
+      ],
+      "look": []
+     }
+    },
+    "all": [
+     {
+      "site": "ama-cafe.example",
+      "health": 81,
+      "visits": 14,
+      "before": 18,
+      "up": 1,
+      "down": 0
+     },
+     {
+      "site": "hill.example",
+      "health": null,
+      "visits": null,
+      "before": null,
+      "up": 0,
+      "down": 0
+     }
+    ],
+    "robots": {},
+    "tell": {
+     "key": "",
+     "state": ""
+    },
+    "server_log": [],
+    "drafted": [],
+    "drafts": [],
+    "speeds": [
+     {
+      "page": "",
+      "visits": 20,
+      "shown": {
+       "within": 5000,
+       "level": "slow"
+      },
+      "answered": {
+       "within": 100,
+       "level": "good"
+      },
+      "jumped": {
+       "within": 10,
+       "level": "good"
+      }
+     },
+     {
+      "page": "/rye",
+      "visits": 20,
+      "shown": {
+       "within": 5000,
+       "level": "slow"
+      },
+      "answered": {
+       "within": 100,
+       "level": "good"
+      },
+      "jumped": {
+       "within": 10,
+       "level": "good"
+      }
+     }
+    ],
+    "moves": [
+     {
+      "old": "https://ama-cafe.example/a",
+      "new": "https://ama-cafe.example/b",
+      "state": "broken",
+      "day": "2026-12-25",
+      "until": "2027-03-25"
+     }
+    ],
+    "listed": [
+     {
+      "address": "https://food-map.example/ama",
+      "state": "not_read",
+      "missing": [],
+      "day": "2026-12-25"
+     }
+    ],
+    "lands": [],
+    "proofs": [],
+    "shop": null,
+    "near": null,
+    "harm": null,
+    "checked": 0
+   }
+  },
+  "new": {
+   "kept": {
+    "who": "Ben",
+    "role": "owner",
+    "plan": "free",
+    "used": {
+     "pages": 0,
+     "reports": 0
+    },
+    "team": [
+     {
+      "who": "Ben",
+      "role": "owner"
+     }
+    ],
+    "clients": [],
+    "sites": [
+     {
+      "id": "new.example",
+      "address": "https://new.example/",
+      "proven": false,
+      "client": null,
+      "google": false,
+      "ill": null,
+      "over": false,
+      "gstate": "soon",
+      "goes": null,
+      "proof": "not_asked",
+      "counter": false,
+      "key": null,
+      "logs": false,
+      "mark": "lynkquery-3b1c4d07e4075137cdcab1fe"
+     }
+    ],
+    "words": {},
+    "elsewhere": 0,
+    "goals": [],
+    "facts": [],
+    "meanings": [],
+    "noted": [],
+    "law": [],
+    "links": {},
+    "questions": [],
+    "names": [],
+    "rivals": [],
+    "club": false,
+    "hand": [],
+    "rival_words": [],
+    "said_no": [],
+    "limit": null,
+    "ad_results": [],
+    "sheets": [],
+    "marks": [],
+    "tones": [],
+    "announcing": false,
+    "history": [],
+    "tags": {},
+    "listings": [],
+    "fixes": [],
+    "log": [],
+    "visits": [],
+    "finds": [],
+    "ways": []
+   },
+   "world": {
+    "site": "new.example",
+    "today": "2026-12-25",
+    "pages": [],
+    "many": {
+     "pages": 0,
+     "findings": 0,
+     "words": 0,
+     "list": 0,
+     "parts": null,
+     "old": 0,
+     "drop": 0
+    },
+    "health": null,
+    "findings": [],
+    "asked": 0,
+    "report": {
+     "running": false,
+     "last": null,
+     "history": []
+    },
+    "words": [],
+    "drop": [],
+    "voice": [],
+    "texts": [],
+    "old": [],
+    "gone": [],
+    "outlines": [],
+    "rivals": [],
+    "band": null,
+    "rising": [],
+    "inside": [],
+    "open": null,
+    "link_facts": [],
+    "ai": {
+     "assistants": [],
+     "accounts": [],
+     "result": {
+      "tone": null,
+      "asked": 0,
+      "assistants": [],
+      "rivals": [],
+      "cited": [],
+      "look": []
+     }
+    },
+    "all": [
+     {
+      "site": "new.example",
+      "health": null,
+      "visits": null,
+      "before": null,
+      "up": 0,
+      "down": 0
+     }
+    ],
+    "robots": {},
+    "tell": {
+     "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+     "state": ""
+    },
+    "server_log": [],
+    "drafted": [],
+    "drafts": [],
+    "speeds": [],
+    "moves": [],
+    "listed": [],
+    "lands": [],
+    "proofs": [],
+    "shop": null,
+    "near": null,
+    "harm": null,
+    "checked": 0
+   }
+  }
+ }
+}

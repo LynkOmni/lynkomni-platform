@@ -215,6 +215,12 @@
    "file_kb": 2120,
    "file_kb_reason": "Raised to 2120 KB on 24 December 2026 (build section 7B on LynkMap): the map is now LynkMap's own part with its road engine, and the page carries 76 KB of sample streets; a real app gets its areas from LynkOmni's map store. Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion map is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the location rules; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "query-app": {
+   "first_tap": "[data-qy=\"go:site\"]",
+   "root": "#screen",
+   "file_kb": 2900,
+   "file_kb_reason": "Raised from 2600 to 2900 KB on 25 December 2026 (LynkQuery): the new pages brought their own words in 50 languages. A real app downloads one language at a time. New on 25 December 2026 (LynkQuery): the whole service on a phone, a tablet and a computer, with its website checks (about 190), word tools and links engines, and about 570 texts in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "map-app": {
    "first_tap": "[data-act=\"map:tab:plans\"]",
    "root": "#screen",

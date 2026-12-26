@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "የCSV ፋይል",
+  "of_out_docx": "የWord ሰነድ",
+  "of_out_label": "እንደዚህ ያግኙ",
+  "of_out_pdf": "የPDF ፋይል",
+  "of_out_print": "አትም",
+  "of_out_xlsx": "የExcel የሥራ መጽሐፍ",
+  "of_send_email_note": "ኢሜይሉ ከጊዜ በኋላ የሚያበቃ ወደ ፋይሉ የሚወስድ ደህንነቱ የተጠበቀ ማገናኛ ይይዛል፤ ፋይሉ በLynkFiles ውስጥ ይቀመጣል።",
+  "of_send_file": "ፋይል",
+  "of_send_how": "እንዴት እንደሚላክ",
+  "of_send_line_chat": "{file} ከ{to} ጋር በውይይት",
+  "of_send_line_email": "{file} ለ{to}",
+  "of_send_now": "አሁን ላክ",
+  "of_send_open": "ላክ",
+  "of_send_queued": "ለመላክ ዝግጁ ነው። መስመር ላይ እንደገቡ ይሄዳል።",
+  "of_send_sent": "ተልኳል። የLynkOmni አገልጋዮች ሲቀበሉት ተቀባይነት አግኝቷል ተብሎ ይታያል።",
+  "of_send_to": "ተቀባይ",
+  "of_send_way_chat": "ከደንበኛ ጋር በውይይት",
+  "of_send_way_email": "በኢሜይል",
+  "of_send_why_chat": "ደንበኛውን ይምረጡ።",
+  "of_send_why_email": "ሙሉውን የኢሜይል አድራሻ ይጻፉ፣ ለምሳሌ name@example.com።",
+  "of_send_why_file": "የፋይል ዓይነት ይምረጡ።",
+  "title": "የቁልፍ ቃል እና የፍለጋ ደረጃ ጥናት"
+ }
+}
