@@ -15,7 +15,7 @@ const spClosed = (st: string): boolean => ["paid", "void", "credited", "written_
 /** The box for the number on the paper, for when the square code cannot be read. */
 function spType(v: SpView, o: CkLook): string {
   const off = v.online && v.state !== "wait" ? "" : " disabled";
-  return `<div class="ck-field"><label for="ckPaper">${o.esc(o.t("ck_p_type"))}</label><input id="ckPaper" data-in="ck:paper" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" value="${o.esc(v.typed)}" placeholder="LOINV-1234-5678-9012"></div><div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:paper"${off}>${o.esc(o.t("ck_open"))}</button></div>`;
+  return `<div class="ck-field"><label for="ckPaper">${o.esc(o.t("ck_p_type"))}</label><input id="ckPaper" data-in="ck:paper" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" value="${o.esc(v.typed)}" placeholder="LOINV-1234-5678-9015"></div><div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:paper"${off}>${o.esc(o.t("ck_open"))}</button></div>`;
 }
 export function spPaperHtml(v: SpView, o: CkLook): string {
   const { t, esc } = o, safe = `<p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_p_private"))}</span></p>`, offline = v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });

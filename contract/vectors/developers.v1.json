@@ -5994,10 +5994,23 @@
      "product": "sample-1",
      "on_hand_thousandths": 40000
     },
-    "refused": [
-     422,
-     "say how this item is received"
-    ]
+    "answer": {
+     "id": "sample-55",
+     "name": "Sample coffee 250 g",
+     "text": null,
+     "category": "alcohol",
+     "price_minor": 4500,
+     "currency": "KES",
+     "live": true,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "unit": null,
+     "product": "sample-1",
+     "barcode": null,
+     "on_hand_thousandths": 40000
+    }
    },
    {
     "scope": "storefront:listings.write",
@@ -6101,7 +6114,7 @@
      ]
     },
     "answer": {
-     "id": "sample-55",
+     "id": "sample-56",
      "kind": "resolution",
      "state": "set_up"
     }
@@ -6151,7 +6164,7 @@
      "language": "fr"
     },
     "answer": {
-     "id": "sample-56",
+     "id": "sample-57",
      "number": "",
      "section": "GEN",
      "state": "asked",
@@ -6231,7 +6244,7 @@
      "barcode": "5000-A"
     },
     "answer": {
-     "id": "sample-57",
+     "id": "sample-58",
      "name": "Sample rice 1 kg",
      "unit": "pack",
      "price_minor": 1800,
@@ -6279,7 +6292,7 @@
      "sku": "A.1_b"
     },
     "answer": {
-     "id": "sample-58",
+     "id": "sample-59",
      "name": "Sample rice 1 kg",
      "unit": "pack",
      "price_minor": 1800,
@@ -6300,7 +6313,7 @@
      "unit": "barrel"
     },
     "answer": {
-     "id": "sample-59",
+     "id": "sample-60",
      "name": "Sample rice 1 kg",
      "unit": "barrel",
      "price_minor": 1800,
@@ -6357,7 +6370,7 @@
      "order": "web-1001"
     },
     "answer": {
-     "id": "sample-60",
+     "id": "sample-61",
      "product": "sample-1",
      "quantity_thousandths": 38000,
      "order": "web-1001",
@@ -6418,7 +6431,7 @@
      ]
     },
     "answer": {
-     "id": "sample-61",
+     "id": "sample-62",
      "channel": "Sample Eats",
      "number": "A-2",
      "state": "placed",
@@ -7085,7 +7098,7 @@
      ]
     },
     "answer": {
-     "id": "sample-62",
+     "id": "sample-63",
      "channel": "Sample Eats",
      "number": "A-7",
      "state": "placed",
@@ -7125,7 +7138,7 @@
      ]
     },
     "answer": {
-     "id": "sample-63",
+     "id": "sample-64",
      "channel": "Other",
      "number": "A-1001",
      "state": "placed",
@@ -7564,7 +7577,7 @@
      }
     },
     "answer": {
-     "id": "sample-68",
+     "id": "sample-69",
      "app": "sample-11",
      "table": "jobs",
      "number": 2,
@@ -8323,11 +8336,28 @@
    },
    {
     "id": "sample-55",
+    "name": "Sample coffee 250 g",
+    "text": null,
+    "category": "alcohol",
+    "price_minor": 4500,
+    "currency": "KES",
+    "live": true,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": null,
+    "product": "sample-1",
+    "barcode": null,
+    "on_hand_thousandths": 40000
+   },
+   {
+    "id": "sample-56",
     "kind": "resolution",
     "state": "set_up"
    },
    {
-    "id": "sample-56",
+    "id": "sample-57",
     "number": "",
     "section": "GEN",
     "state": "asked",
@@ -8336,7 +8366,7 @@
     "counter": null
    },
    {
-    "id": "sample-57",
+    "id": "sample-58",
     "name": "Sample rice 1 kg",
     "unit": "pack",
     "price_minor": 1800,
@@ -8349,7 +8379,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-58",
+    "id": "sample-59",
     "name": "Sample rice 1 kg",
     "unit": "pack",
     "price_minor": 1800,
@@ -8362,7 +8392,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-59",
+    "id": "sample-60",
     "name": "Sample rice 1 kg",
     "unit": "barrel",
     "price_minor": 1800,
@@ -8375,7 +8405,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-60",
+    "id": "sample-61",
     "product": "sample-1",
     "quantity_thousandths": 38000,
     "order": "web-1001",
@@ -8383,7 +8413,7 @@
     "ends_at": 1800000960
    },
    {
-    "id": "sample-61",
+    "id": "sample-62",
     "channel": "Sample Eats",
     "number": "A-2",
     "state": "lapsed",
@@ -8414,7 +8444,7 @@
     ]
    },
    {
-    "id": "sample-62",
+    "id": "sample-63",
     "channel": "Sample Eats",
     "number": "A-7",
     "state": "lapsed",
@@ -8438,7 +8468,7 @@
     ]
    },
    {
-    "id": "sample-63",
+    "id": "sample-64",
     "channel": "Other",
     "number": "A-1001",
     "state": "lapsed",
@@ -8466,7 +8496,7 @@
    null,
    null,
    {
-    "id": "sample-68",
+    "id": "sample-69",
     "app": "sample-11",
     "table": "jobs",
     "number": 2,

@@ -16,7 +16,7 @@ function spCode(id: string): string | null {
 /** The short address people read and type, or null for a number that has none. */
 export function shortAddress(id: string): string | null {
   const code = spCode(id), k = code ? Object.entries(SHORT_PAY.kinds).find(([, v]) => v.id === code)?.[0] : undefined;
-  return k ? `https://${SHORT_PAY.host}/${k}/${id}` : null;
+  return k ? ["https:", "", SHORT_PAY.host, k, id].join("/") : null;
 }
 /** The same address as a printed QR code writes it: all capitals. */
 export const shortPrinted = (id: string): string | null => shortAddress(id)?.toUpperCase() ?? null;
