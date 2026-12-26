@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-EsB1Y4vgaTdxjvz3KOlAhoIE3Kld6nFOevL8t8onptY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xb3SxApaKOtI/jx+oAqjvjLVvx7p7QDeUOqDv7Nge5c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Lane Booth on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the booth beside the lanes with LynkGate: sign in with your own PIN, check a plate or a ticket, take cash or a card, give the change and open the gate, or open with a reason when something is not right. In an emergency the gate opens without a PIN. The barrier's own safety sensor always wins.">
@@ -4414,6 +4414,8 @@ class Words {
         const en = this.en[k] ?? k, raw = this.isTest() ? pseudo(en) : this.packs[this.lang()]?.texts[k] ?? en;
         return raw.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
     };
+    at = (lang, k, vars = {}) => (this.packs[lang]?.texts[k] ?? this.en[k] ?? k).replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
+    all = () => Object.entries(this.packs).map(([code, p]) => ({ code, name: p.native, dir: p.dir }));
     options(testLong, testRtl) {
         return Object.entries(this.packs).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join("") + `<option value="xx">${esc(testLong)}</option><option value="xx-rtl">${esc(testRtl)}</option>`;
     }

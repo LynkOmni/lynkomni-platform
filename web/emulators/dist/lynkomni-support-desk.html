@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ntgmr/szbr9aST+xYaUgK1H8FhjdGOJd1UcaFQs5huc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zz29Cyhvo5xcX7aHnodnOlEeaObBXShpqtob6wiHb/Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own support desk at staff.lynkomni.com/support: each request with its two clocks, the conversation, notes, joining a person's requests and requests that open again.">
@@ -4710,6 +4710,8 @@ class Words {
         const en = this.en[k] ?? k, raw = this.isTest() ? pseudo(en) : this.packs[this.lang()]?.texts[k] ?? en;
         return raw.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
     };
+    at = (lang, k, vars = {}) => (this.packs[lang]?.texts[k] ?? this.en[k] ?? k).replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
+    all = () => Object.entries(this.packs).map(([code, p]) => ({ code, name: p.native, dir: p.dir }));
     options(testLong, testRtl) {
         return Object.entries(this.packs).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join("") + `<option value="xx">${esc(testLong)}</option><option value="xx-rtl">${esc(testRtl)}</option>`;
     }

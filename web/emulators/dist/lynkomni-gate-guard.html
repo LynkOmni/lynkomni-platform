@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nQy48WNhV1a9nudpu1iGBhB39UrEU4mTl0w2NR+UUZY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-c9wiwBs4yKY8JGrCiTOwgq8SMtliVPnobU0SZ6nl2pE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Guard on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a guard carries at a gate with LynkGate: sign in with your own PIN, see who is expected, scan a visitor's pass, let the person in or out, open with a reason, and let a child leave school only with an adult the parents listed. A pass is checked with no connection, and LynkOmni recognises nobody by their face.">
@@ -4428,6 +4428,8 @@ class Words {
         const en = this.en[k] ?? k, raw = this.isTest() ? pseudo(en) : this.packs[this.lang()]?.texts[k] ?? en;
         return raw.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
     };
+    at = (lang, k, vars = {}) => (this.packs[lang]?.texts[k] ?? this.en[k] ?? k).replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
+    all = () => Object.entries(this.packs).map(([code, p]) => ({ code, name: p.native, dir: p.dir }));
     options(testLong, testRtl) {
         return Object.entries(this.packs).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join("") + `<option value="xx">${esc(testLong)}</option><option value="xx-rtl">${esc(testRtl)}</option>`;
     }

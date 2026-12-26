@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vpaZ8gJ9vGAIPMnQXMhlkwLxC2JyuO5y2QawYSGySZw=' 'sha256-8aM6LzIHI8CGSoxC5YJg3oG1DKu6ci0X3IrP07AbVns='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bqUntqTR6ZcqCYG21NDv00PPUx8u+eFCcrJ6Cxm0Jgo=' 'sha256-8aM6LzIHI8CGSoxC5YJg3oG1DKu6ci0X3IrP07AbVns='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -6527,6 +6527,8 @@ class Words {
         const en = this.en[k] ?? k, raw = this.isTest() ? pseudo(en) : this.packs[this.lang()]?.texts[k] ?? en;
         return raw.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
     };
+    at = (lang, k, vars = {}) => (this.packs[lang]?.texts[k] ?? this.en[k] ?? k).replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m));
+    all = () => Object.entries(this.packs).map(([code, p]) => ({ code, name: p.native, dir: p.dir }));
     options(testLong, testRtl) {
         return Object.entries(this.packs).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join("") + `<option value="xx">${esc(testLong)}</option><option value="xx-rtl">${esc(testRtl)}</option>`;
     }
