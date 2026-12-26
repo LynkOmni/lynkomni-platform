@@ -222,6 +222,17 @@ function placeFooter(root: HTMLElement): void {
   }
   if (FOOT.el) slot.replaceWith(FOOT.el); else slot.remove();
 }
+/** The box a person is typing in keeps its caret when the page is drawn again by itself (a message arrives, a friend answers, a notice
+ *  ends): otherwise the next letters would go nowhere. Returns the step that puts the caret back into the box with the same id. */
+function typedIn(d: HTMLElement): () => void {
+  const el = document.activeElement as HTMLInputElement | null;
+  if (!el?.id || !d.contains(el) || !["INPUT", "TEXTAREA"].includes(el.tagName) || ["checkbox", "radio", "file", "button"].includes(el.type)) return () => undefined;
+  let a: number | null = null, z: number | null = null, way: "forward" | "backward" | "none" = "none"; try { a = el.selectionStart; z = el.selectionEnd; way = el.selectionDirection ?? "none"; } catch { /* a date or email box keeps no caret */ }
+  return () => {
+    const now = document.getElementById(el.id) as HTMLInputElement | null; if (!now || now === document.activeElement || !d.contains(now) || now.disabled) return;
+    now.focus({ preventScroll: true }); if (a !== null) try { now.setSelectionRange(a, z, way); } catch { /* no caret in this kind of box */ }
+  };
+}
 /** A redraw with the same frame (size, language, country, signed in or not) keeps the footer where it is and swaps everything else
  *  around it, so the browser never lays the footer out again for a tap; anything else draws the whole screen. */
 function patchShell(d: HTMLElement, html: string): boolean {
@@ -1032,7 +1043,9 @@ function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "
   const row = signedIn() && !column && personPlaceOf(S.screen) !== "me" ? placeMenu("row") : "";   // Me lists its many pages on its own page, one tap away; a short place shows them all, wrapped
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
+  const typing = typedIn(d);
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
+  typing();
   const drawnNow = `${screenPath()}|${S.pcThread}|${S.ppThread}`;
   if (drawnAt !== drawnNow) { if (scrolled) { const m = document.getElementById("main"); if (m) m.scrollTop = 0; scrolled = false; } drawnAt = drawnNow; }   // another page or chat starts at its top; Back puts the kept scroll back after this
   const dc = `device ${S.size}${turned() ? " side" : ""}`; if ($("#device").className !== dc) $("#device").className = dc;
