@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "ad_add": "Fi àdírẹ́sì kún un",
@@ -297,6 +297,7 @@
   "page_answers": "Àwọn ìdáhùn mi",
   "page_assist": "Bá LynkAssist jíròrò",
   "page_attendance": "Àwọn àlàyé mi (wíwá síbi iṣẹ́)",
+  "page_bets": "Àwọn tẹ́tẹ́ mi",
   "page_billing": "Ìforúkọsílẹ̀ àti ìsanwó",
   "page_businesses": "Iṣẹ́ òwò àti àjọ",
   "page_buyers": "Àwọn ilé-iṣẹ́ tí ẹ ń pèsè ọjà fún",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Ẹ̀rọ yìí",
   "page_documents": "Àwọn ìwé",
+  "page_essential": "San owó fún olùpèsè",
   "page_expenses": "Ìnáwó mi",
   "page_ideas": "Àwọn èrò àti ìdíyelé",
   "page_invoices": "Láti ọ̀dọ̀ àwọn olùpèsè yín",
@@ -655,8 +657,6 @@
   "ws_title": "Ẹ ṣàkóso ọ̀rọ̀ yín",
   "yes": "Bẹ́ẹ̀ ni",
   "your_businesses": "Iṣẹ́ òwò yín",
-  "your_lynkid": "LynkID yín",
-  "page_bets": "Àwọn tẹ́tẹ́ mi",
-  "page_essential": "San owó fún olùpèsè"
+  "your_lynkid": "LynkID yín"
  }
 }

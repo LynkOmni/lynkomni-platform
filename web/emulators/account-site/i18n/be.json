@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Актыўныя сеансы",
   "ad_add": "Дадаць адрас",
@@ -297,6 +297,7 @@
   "page_answers": "Мае адказы",
   "page_assist": "Чат з LynkAssist",
   "page_attendance": "Мае даныя (наведвальнасць)",
+  "page_bets": "Мае стаўкі",
   "page_billing": "Падпіскі і аплата",
   "page_businesses": "Бізнесы і арганізацыі",
   "page_buyers": "Кампаніі, якім вы пастаўляеце",
@@ -305,6 +306,7 @@
   "page_collect": "Код атрымання",
   "page_device": "Гэтая прылада",
   "page_documents": "Дакументы",
+  "page_essential": "Аплаціць пастаўшчыку",
   "page_expenses": "Мае выдаткі",
   "page_ideas": "Ідэі і ацэнкі",
   "page_invoices": "Ад вашых пастаўшчыкоў",
@@ -655,8 +657,6 @@
   "ws_title": "Вядзіце свае справы",
   "yes": "Так",
   "your_businesses": "Вашы бізнесы",
-  "your_lynkid": "Ваш LynkID",
-  "page_bets": "Мае стаўкі",
-  "page_essential": "Аплаціць пастаўшчыку"
+  "your_lynkid": "Ваш LynkID"
  }
 }

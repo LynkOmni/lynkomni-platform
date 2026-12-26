@@ -124,7 +124,7 @@ import { spAct, spCardHtml, spInput, spNew, spNewForm } from "../../../ts/src/sc
 import { LiveArrivals, abAct, abNewForm, abStaffHtml, abWall } from "../../../ts/src/arriveboard.js";
 import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
 import type { OcFull, OcLook, OcStay } from "../../../ts/src/occupancylive.js";
-import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitlive.js";
+import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitorlive.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 interface BuildData {
@@ -390,7 +390,7 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
 /** LynkQueue in full (ts/src/queuedesk.ts): each sub-page of app.lynkomni.com/queue. The kiosk and the calling screen also run here,
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */
 const quLook = (): QuLook => ({ ...atLook(), place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
-/** Visitors invited before the day (ts/src/visitlive.ts): expected visitors, the paper they sign and, for managers, the names to check. */
+/** Visitors invited before the day (ts/src/visitorlive.ts): expected visitors, the paper they sign and, for managers, the names to check. */
 const VISIT = new LiveVisits({ now: Date.now, tz: () => pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
   signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { emit(type, payload, "server"); } });
 /** How full the place is (ts/src/occupancylive.ts, a later part). The past weeks are sample stays without a person; today is this device's own check-ins and visitors. */

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -233,9 +233,11 @@
   "it_approvals": "Approbations",
   "it_ask": "Poser une question",
   "it_assistant": "Assistant",
+  "it_assistant_chat": "Discuter avec LynkAssist",
   "it_attendance": "Présence",
   "it_audit_export": "Export d'audit",
   "it_automations": "Automatisations",
+  "it_betting": "Paris sportifs",
   "it_bookings": "Réservations",
   "it_books": "Comptes",
   "it_branches": "Succursales",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Offres de marques",
   "it_business_passport": "Passeport d'entreprise",
   "it_business_profile": "Profil de l'entreprise",
+  "it_buy_many": "Acheter pour plusieurs personnes",
   "it_campaigns": "Campagnes",
+  "it_card_office": "Cartes d'entreprise",
   "it_cards": "Cartes",
   "it_cash_book": "Livre de caisse",
   "it_cash_expected": "Argent que vous devriez avoir",
@@ -811,10 +815,6 @@
   "write_message": "Écrire un message",
   "wrong_code": "Code incorrect. Réessayez.",
   "your_data_yours": "Vos données vous appartiennent. Exportez-les à tout moment.",
-  "your_phone": "Votre numéro de téléphone",
-  "it_betting": "Paris sportifs",
-  "it_buy_many": "Acheter pour plusieurs personnes",
-  "it_assistant_chat": "Discuter avec LynkAssist",
-  "it_card_office": "Cartes d'entreprise"
+  "your_phone": "Votre numéro de téléphone"
  }
 }

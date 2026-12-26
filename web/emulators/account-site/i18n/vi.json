@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "ad_add": "Thêm địa chỉ",
@@ -297,6 +297,7 @@
   "page_answers": "Câu trả lời của tôi",
   "page_assist": "Trò chuyện với LynkAssist",
   "page_attendance": "Thông tin của tôi (chấm công)",
+  "page_bets": "Lượt cược của tôi",
   "page_billing": "Gói đăng ký và thanh toán",
   "page_businesses": "Doanh nghiệp và tổ chức",
   "page_buyers": "Công ty bạn cung cấp hàng",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Thiết bị này",
   "page_documents": "Tài liệu",
+  "page_essential": "Trả nhà cung cấp",
   "page_expenses": "Chi phí của tôi",
   "page_ideas": "Ý tưởng và đánh giá",
   "page_invoices": "Từ nhà cung cấp của bạn",
@@ -655,8 +657,6 @@
   "ws_title": "Quản lý việc của bạn",
   "yes": "Có",
   "your_businesses": "Doanh nghiệp của bạn",
-  "your_lynkid": "LynkID của bạn",
-  "page_bets": "Lượt cược của tôi",
-  "page_essential": "Trả nhà cung cấp"
+  "your_lynkid": "LynkID của bạn"
  }
 }

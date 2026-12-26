@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -233,9 +233,11 @@
   "it_approvals": "Aprobări",
   "it_ask": "Puneți o întrebare",
   "it_assistant": "Asistent",
+  "it_assistant_chat": "Conversație cu LynkAssist",
   "it_attendance": "Prezență",
   "it_audit_export": "Export pentru audit",
   "it_automations": "Automatizări",
+  "it_betting": "Pariuri",
   "it_bookings": "Rezervări",
   "it_books": "Contabilitate",
   "it_branches": "Filiale",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Oferte ale mărcilor",
   "it_business_passport": "Pașaportul firmei",
   "it_business_profile": "Profilul firmei",
+  "it_buy_many": "Cumpără pentru mai multe persoane",
   "it_campaigns": "Campanii",
+  "it_card_office": "Carduri de companie",
   "it_cards": "Carduri",
   "it_cash_book": "Registru de casă",
   "it_cash_expected": "Numerarul pe care ar trebui să-l aveți",
@@ -811,10 +815,6 @@
   "write_message": "Scrieți un mesaj",
   "wrong_code": "Cod greșit. Încercați din nou.",
   "your_data_yours": "Datele sunt ale dumneavoastră. Exportați-le oricând.",
-  "your_phone": "Numărul dvs. de telefon",
-  "it_betting": "Pariuri",
-  "it_buy_many": "Cumpără pentru mai multe persoane",
-  "it_assistant_chat": "Conversație cu LynkAssist",
-  "it_card_office": "Carduri de companie"
+  "your_phone": "Numărul dvs. de telefon"
  }
 }

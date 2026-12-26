@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Nalog",
   "action_add": "Dodaj prvi",
@@ -1499,6 +1499,9 @@
   "sme_report": "Prijavi",
   "sme_sent": "LynkOmni vam je ovo poslao {when}.",
   "sme_title": "Da li mi je LynkOmni ovo poslao?",
+  "sn_help": "Zajednički ekrani prikazuju samo prvo ime ili ime koje je osoba izabrala, nikada puno ime.",
+  "sn_initials": "Samo inicijali",
+  "sn_title": "Imena na zajedničkim ekranima",
   "spm_again": "Nije rešen? Pišite ponovo u roku od {days} dana i opet se otvara.",
   "spm_answered": "{name}: stigao je odgovor na vaš zahtev",
   "spm_number": "Broj vašeg zahteva je {id}. Osoba odgovara do {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Identifikator vaše firme",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime",
-  "sn_help": "Zajednički ekrani prikazuju samo prvo ime ili ime koje je osoba izabrala, nikada puno ime.",
-  "sn_initials": "Samo inicijali",
-  "sn_title": "Imena na zajedničkim ekranima"
+  "your_handle_user": "Vaše korisničko ime"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "活动会话",
   "ad_add": "添加地址",
@@ -297,6 +297,7 @@
   "page_answers": "我的回答",
   "page_assist": "与 LynkAssist 聊天",
   "page_attendance": "我的信息（考勤）",
+  "page_bets": "我的投注",
   "page_billing": "订阅与账单",
   "page_businesses": "企业与组织",
   "page_buyers": "您供货的公司",
@@ -305,6 +306,7 @@
   "page_collect": "取件码",
   "page_device": "此设备",
   "page_documents": "文件",
+  "page_essential": "向服务商付款",
   "page_expenses": "我的费用",
   "page_ideas": "想法和评分",
   "page_invoices": "来自您的供应商",
@@ -655,8 +657,6 @@
   "ws_title": "打理你的事务",
   "yes": "有",
   "your_businesses": "您的企业",
-  "your_lynkid": "您的 LynkID",
-  "page_bets": "我的投注",
-  "page_essential": "向服务商付款"
+  "your_lynkid": "您的 LynkID"
  }
 }

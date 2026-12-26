@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Zonder mijn naam",
   "fk_back": "Terug naar mijn idee",
@@ -59,6 +59,7 @@
   "fk_open_case": "Supportzaak openen",
   "fk_private_note": "Alleen medewerkers van LynkOmni zien beoordelingen. Ze worden aan niemand anders getoond.",
   "fk_public": "Tonen op het ideeënbord",
+  "fk_qr": "Een idee om dit beter te maken? Scan met uw telefoon.",
   "fk_rate": "Deze dienst beoordelen",
   "fk_rate_q": "Hoe goed is {service} voor u?",
   "fk_rated": "Dank u voor uw beoordeling.",
@@ -106,7 +107,6 @@
   "fk_votes": "Stemmen: {n}",
   "fk_what": "Waar gaat het over?",
   "fk_wrong": "Klopt er iets niet?",
-  "fk_wrong_note": "Een storing opent een supportzaak, zodat die nooit tussen de ideeën verdwijnt. Een veiligheidskwestie gaat naar een veiligheidsmelding.",
-  "fk_qr": "Een idee om dit beter te maken? Scan met uw telefoon."
+  "fk_wrong_note": "Een storing opent een supportzaak, zodat die nooit tussen de ideeën verdwijnt. Een veiligheidskwestie gaat naar een veiligheidsmelding."
  }
 }

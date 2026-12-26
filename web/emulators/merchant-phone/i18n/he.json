@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -233,9 +233,11 @@
   "it_approvals": "אישורים",
   "it_ask": "שאלו שאלה",
   "it_assistant": "עוזר",
+  "it_assistant_chat": "צ'אט עם LynkAssist",
   "it_attendance": "נוכחות",
   "it_audit_export": "ייצוא לביקורת",
   "it_automations": "אוטומציות",
+  "it_betting": "הימורים",
   "it_bookings": "הזמנות",
   "it_books": "ספרים",
   "it_branches": "סניפים",
@@ -243,7 +245,9 @@
   "it_brand_offers": "הצעות מותגים",
   "it_business_passport": "דרכון עסקי",
   "it_business_profile": "פרופיל העסק",
+  "it_buy_many": "לקנות להרבה אנשים",
   "it_campaigns": "קמפיינים",
+  "it_card_office": "כרטיסי חברה",
   "it_cards": "כרטיסים",
   "it_cash_book": "ספר קופה",
   "it_cash_expected": "מזומן שאמור להיות אצלכם",
@@ -811,10 +815,6 @@
   "write_message": "כתיבת הודעה",
   "wrong_code": "קוד שגוי. נסו שוב.",
   "your_data_yours": "הנתונים שלכם שייכים לכם. אפשר לייצא אותם בכל עת.",
-  "your_phone": "מספר הטלפון שלך",
-  "it_betting": "הימורים",
-  "it_buy_many": "לקנות להרבה אנשים",
-  "it_assistant_chat": "צ'אט עם LynkAssist",
-  "it_card_office": "כרטיסי חברה"
+  "your_phone": "מספר הטלפון שלך"
  }
 }

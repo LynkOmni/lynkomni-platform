@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1499,6 +1499,9 @@
   "sme_report": "報告する",
   "sme_sent": "LynkOmni が {when} にお送りしたものです。",
   "sme_title": "これは LynkOmni が送ったもの？",
+  "sn_help": "共用画面には、名前の一部か本人が選んだ名前だけが表示され、氏名の全体は表示されません。",
+  "sn_initials": "頭文字のみ",
+  "sn_title": "共用画面の名前",
   "spm_again": "解決していませんか？{days} 日以内にもう一度書くと再開します。",
   "spm_answered": "{name} がお問い合わせに回答しました",
   "spm_number": "受付番号は {id} です。{when} までに担当者がお答えします。",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名",
-  "sn_help": "共用画面には、名前の一部か本人が選んだ名前だけが表示され、氏名の全体は表示されません。",
-  "sn_initials": "頭文字のみ",
-  "sn_title": "共用画面の名前"
+  "your_handle_user": "あなたのユーザー名"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -233,9 +233,11 @@
   "it_approvals": "Godkjenninger",
   "it_ask": "Still et spørsmål",
   "it_assistant": "Assistent",
+  "it_assistant_chat": "Chat med LynkAssist",
   "it_attendance": "Oppmøte",
   "it_audit_export": "Revisjonseksport",
   "it_automations": "Automatiseringer",
+  "it_betting": "Spill",
   "it_bookings": "Bestillinger",
   "it_books": "Regnskap",
   "it_branches": "Filialer",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Merkevaretilbud",
   "it_business_passport": "Bedriftspass",
   "it_business_profile": "Bedriftsprofil",
+  "it_buy_many": "Kjøp til mange personer",
   "it_campaigns": "Kampanjer",
+  "it_card_office": "Firmakort",
   "it_cards": "Kort",
   "it_cash_book": "Kassebok",
   "it_cash_expected": "Kontanter du bør ha",
@@ -811,10 +815,6 @@
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt",
-  "it_betting": "Spill",
-  "it_buy_many": "Kjøp til mange personer",
-  "it_assistant_chat": "Chat med LynkAssist",
-  "it_card_office": "Firmakort"
+  "your_phone": "Telefonnummeret ditt"
  }
 }

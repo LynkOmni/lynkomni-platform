@@ -1,8 +1,8 @@
 """Visitors who are invited before the day (LynkAttend, build section 13). The rules alone, on whole days and minutes of the place; the Python
-reference of ts/src/visitlive.ts (contract/vectors/visits.v1.json; run python3 tools/visits_vectors.py after a change). Numbers: catalog/visits.v1.json."""
+reference of ts/src/visitorlive.ts (contract/vectors/visitors.v1.json; run python3 tools/visitors_vectors.py after a change). Numbers: catalog/visitors.v1.json."""
 import datetime as dt, hashlib, json, pathlib, unicodedata
 
-R = json.loads((pathlib.Path(__file__).resolve().parent.parent / "catalog/visits.v1.json").read_text(encoding="utf-8"))
+R = json.loads((pathlib.Path(__file__).resolve().parent.parent / "catalog/visitors.v1.json").read_text(encoding="utf-8"))
 
 
 def day_no(d):

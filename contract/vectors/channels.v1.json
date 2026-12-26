@@ -102,1422 +102,15 @@
       }
      ],
      [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 1",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 2",
-       "price": "2,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 3",
-       "price": "3,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 4",
-       "price": "4,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 5,
-       "name": "Item 5",
-       "price": "5,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 6,
-       "name": "Item 6",
-       "price": "6,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 7,
-       "name": "Item 7",
-       "price": "7,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 8,
-       "name": "Item 8",
-       "price": "8,000"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 9",
-       "price": "9,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 10",
-       "price": "10,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 11",
-       "price": "11,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 12",
-       "price": "12,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "2",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Item 10"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_pin",
-      {
-       "qty": 3,
-       "name": "Item 10"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1234",
-    "page": [
-     [
-      "ch_sale_saved",
-      {
-       "receipt": "R-8"
-      }
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sale": 9,
-     "qty_milli": 3000
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 1",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 2",
-       "price": "2,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 3",
-       "price": "3,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 4",
-       "price": "4,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 5,
-       "name": "Item 5",
-       "price": "5,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 6,
-       "name": "Item 6",
-       "price": "6,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 7,
-       "name": "Item 7",
-       "price": "7,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 8,
-       "name": "Item 8",
-       "price": "8,000"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 9",
-       "price": "9,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 10",
-       "price": "10,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 11",
-       "price": "11,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 12",
-       "price": "12,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 1",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 2",
-       "price": "2,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 3",
-       "price": "3,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 4",
-       "price": "4,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 5,
-       "name": "Item 5",
-       "price": "5,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 6,
-       "name": "Item 6",
-       "price": "6,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 7,
-       "name": "Item 7",
-       "price": "7,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 8,
-       "name": "Item 8",
-       "price": "8,000"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 1",
-       "level": "1"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 2",
-       "level": "2"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 3",
-       "level": "3"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 4",
-       "level": "4"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 5",
-       "level": "5"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 6",
-       "level": "6"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 7",
-       "level": "7"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 8",
-       "level": "8"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "page": [
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 9",
-       "level": "9"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 10",
-       "level": "10"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 11",
-       "level": "11"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 12",
-       "level": "12"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 1",
-       "level": "1"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 2",
-       "level": "2"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 3",
-       "level": "3"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 4",
-       "level": "4"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 5",
-       "level": "5"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 6",
-       "level": "6"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 7",
-       "level": "7"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 8",
-       "level": "8"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 1",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 2",
-       "price": "2,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 3",
-       "price": "3,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 4",
-       "price": "4,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 5,
-       "name": "Item 5",
-       "price": "5,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 6,
-       "name": "Item 6",
-       "price": "6,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 7,
-       "name": "Item 7",
-       "price": "7,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 8,
-       "name": "Item 8",
-       "price": "8,000"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 9",
-       "price": "9,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 10",
-       "price": "10,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 11",
-       "price": "11,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 12",
-       "price": "12,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 9",
-       "price": "9,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 10",
-       "price": "10,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 11",
-       "price": "11,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 12",
-       "price": "12,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "5",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Item 9",
-       "price": "9,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Item 10",
-       "price": "10,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Item 11",
-       "price": "11,000"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 4,
-       "name": "Item 12",
-       "price": "12,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 1",
-       "level": "1"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 2",
-       "level": "2"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 3",
-       "level": "3"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 4",
-       "level": "4"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 5",
-       "level": "5"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 6",
-       "level": "6"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 7",
-       "level": "7"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 8",
-       "level": "8"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "page": [
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 9",
-       "level": "9"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 10",
-       "level": "10"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 11",
-       "level": "11"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Item 12",
-       "level": "12"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "00",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -1761,6 +354,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2049,6 +648,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2095,6 +700,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -2354,6 +965,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2400,6 +1017,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -2710,6 +1333,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -2882,6 +1511,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -2945,8 +1580,8 @@
   "today",
   "stock",
   "help",
-  "sos",
-  "suggest"
+  "suggest",
+  "sos"
  ],
  "ctx": {
   "products": [
@@ -3008,2416 +1643,15 @@
       }
      ],
      [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "2",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_pin",
-      {
-       "qty": 3,
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1234",
-    "page": [
-     [
-      "ch_sale_saved",
-      {
-       "receipt": "R-7"
-      }
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sale": 1,
-     "qty_milli": 3000
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "2",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_pin",
-      {
-       "qty": 3,
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9999",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "2",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_pin",
-      {
-       "qty": 3,
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "8642",
-    "page": [
-     [
-      "ch_sale_saved",
-      {
-       "receipt": "R-7"
-      }
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sale": 1,
-     "qty_milli": 3000,
-     "duress": true
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "9",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "2",
-    "page": [
-     [
-      "ch_today",
-      {
-       "count": 3,
-       "total": "4,200"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_stock_line",
-      {
-       "name": "Rice 1 kg",
-       "level": "24"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Sugar 1 kg",
-       "level": "6"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Bread",
-       "level": "12"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "4",
-    "page": [
-     [
-      "ch_help",
-      {}
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_bye",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Rice 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Rice 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "abc",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Rice 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "12",
-    "page": [
-     [
-      "ch_pin",
-      {
-       "qty": 12,
-       "name": "Rice 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1234",
-    "page": [
-     [
-      "ch_sale_saved",
-      {
-       "receipt": "R-7"
-      }
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sale": 0,
-     "qty_milli": 12000
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "7",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "x",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_bye",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "00",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "2",
-    "page": [
-     [
-      "ch_today",
-      {
-       "count": 3,
-       "total": "4,200"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "00",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_stock_line",
-      {
-       "name": "Rice 1 kg",
-       "level": "24"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Sugar 1 kg",
-       "level": "6"
-      }
-     ],
-     [
-      "ch_stock_line",
-      {
-       "name": "Bread",
-       "level": "12"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "00",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "4",
-    "page": [
-     [
-      "ch_help",
-      {}
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "00",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_bye",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Rice 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "00",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Rice 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pin",
-      {
-       "qty": 1,
-       "name": "Rice 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "5",
-    "page": [
-     [
-      "ch_sos",
-      {}
-     ],
-     [
-      "ch_sos_yes",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_sos_sent",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sos": true
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "5",
-    "page": [
-     [
-      "ch_sos",
-      {}
-     ],
-     [
-      "ch_sos_yes",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "x",
-    "page": [
-     [
-      "ch_sos",
-      {}
-     ],
-     [
-      "ch_sos_yes",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "5",
-    "page": [
-     [
-      "ch_sos",
-      {}
-     ],
-     [
-      "ch_sos_yes",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "00",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "0",
-    "page": [
-     [
-      "ch_bye",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": null
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "1",
-    "page": [
-     [
-      "ch_pick_product",
-      {}
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 1,
-       "name": "Rice 1 kg",
-       "price": "1,500"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 2,
-       "name": "Sugar 1 kg",
-       "price": "1,400"
-      }
-     ],
-     [
-      "ch_product_line",
-      {
-       "n": 3,
-       "name": "Bread",
-       "price": "1,000"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "2",
-    "page": [
-     [
-      "ch_qty",
-      {
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "3",
-    "page": [
-     [
-      "ch_pin",
-      {
-       "qty": 3,
-       "name": "Sugar 1 kg"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "SOS",
-    "page": [
-     [
-      "ch_sos_sent",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sos": true
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "s.o.s!",
-    "page": [
-     [
-      "ch_sos_sent",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sos": true
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "sosa",
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
-      "ch_menu_sos",
-      {
-       "n": 5
-      }
-     ],
-     [
-      "ch_end",
-      {
-       "n": 0
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
-    "input": "ＳＯＳ",
-    "page": [
-     [
-      "ch_sos_sent",
-      {}
-     ]
-    ],
-    "ends": true,
-    "action": {
-     "sos": true
-    }
-   }
-  ],
-  [
-   {
-    "input": null,
-    "page": [
-     [
-      "ch_title",
-      {}
-     ],
-     [
-      "ch_menu_sell",
-      {
-       "n": 1
-      }
-     ],
-     [
-      "ch_menu_today",
-      {
-       "n": 2
-      }
-     ],
-     [
-      "ch_menu_stock",
-      {
-       "n": 3
-      }
-     ],
-     [
-      "ch_menu_help",
-      {
-       "n": 4
-      }
-     ],
-     [
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -5560,6 +1794,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -5681,6 +1921,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -5727,6 +1973,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -5867,6 +2119,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -6011,6 +2269,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -6057,6 +2321,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -6130,6 +2400,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -6220,6 +2496,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -6290,6 +2572,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -6347,6 +2635,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -6512,6 +2806,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -6646,6 +2946,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -6713,6 +3019,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -6786,6 +3098,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -6843,6 +3161,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -6931,6 +3255,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -6978,6 +3308,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -7022,6 +3358,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -7082,6 +3424,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -7179,6 +3527,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -7249,6 +3603,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -7339,6 +3699,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -7409,6 +3775,12 @@
       }
      ],
      [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -7466,6 +3838,12 @@
       "ch_menu_suggest",
       {
        "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
       }
      ],
      [
@@ -7565,6 +3943,679 @@
     "ends": false,
     "action": null
    }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "5",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "5",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "x",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "5",
+    "page": [
+     [
+      "ch_sg_write",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_bye",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_pick_product",
+      {}
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 1,
+       "name": "Rice 1 kg",
+       "price": "1,500"
+      }
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 2,
+       "name": "Sugar 1 kg",
+       "price": "1,400"
+      }
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 3,
+       "name": "Bread",
+       "price": "1,000"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "page": [
+     [
+      "ch_qty",
+      {
+       "name": "Sugar 1 kg"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "page": [
+     [
+      "ch_pin",
+      {
+       "qty": 3,
+       "name": "Sugar 1 kg"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "SOS",
+    "page": [
+     [
+      "ch_sos_sent",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "sos": true
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "s.o.s!",
+    "page": [
+     [
+      "ch_sos_sent",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "sos": true
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "sosa",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "ＳＯＳ",
+    "page": [
+     [
+      "ch_sos_sent",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "sos": true
+    }
+   }
   ]
  ],
  "sms": [
@@ -7583,13 +4634,13 @@
   {
    "text": "5 1",
    "parsed": {
-    "command": "sos_sent"
+    "command": "suggest"
    }
   },
   {
    "text": "5 2",
    "parsed": {
-    "command": "sos"
+    "command": "suggest"
    }
   },
   {
@@ -7638,6 +4689,25 @@
   {
    "text": "5",
    "parsed": {
+    "command": "suggest"
+   }
+  },
+  {
+   "text": "5 Bigger  letters",
+   "parsed": {
+    "command": "suggest",
+    "text": "Bigger letters"
+   }
+  },
+  {
+   "text": "5 1 2",
+   "parsed": {
+    "command": "suggest"
+   }
+  },
+  {
+   "text": "6",
+   "parsed": {
     "command": "sos"
    }
   },
@@ -7660,29 +4730,6 @@
    "parsed": {
     "command": "stock"
    }
-  },
-  {
-   "text": "5",
-   "parsed": {
-    "command": "suggest"
-   }
-  },
-  {
-   "text": "5 Bigger  letters",
-   "parsed": {
-    "command": "suggest",
-    "text": "Bigger letters"
-   }
-  },
-  {
-   "text": "5 1 2",
-   "parsed": {
-    "command": "suggest"
-   }
-  },
-  {
-   "text": "6",
-   "parsed": null
   }
  ],
  "queue": {
@@ -9948,2592 +6995,1667 @@
    ]
   ]
  },
- "check": {
-  "found": {
-   "RECE-2345-AB67": {
-    "native": "real",
-    "name": "Mama's Kitchen",
-    "day": "10 Dec 2026"
-   },
-   "NVCE-2345-AB68": {
-    "native": "cancelled",
-    "name": "Mama's Kitchen",
-    "day": "9 Dec 2026"
-   }
-  },
-  "sessions": [
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "kc_code",
-       {}
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "",
-     "page": [
-      [
-       "kc_code",
-       {}
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "RECE-2345-AB67",
-     "page": [
-      [
-       "kc_r_real",
-       {}
-      ],
-      [
-       "kc_made",
-       {
-        "name": "Mama's Kitchen",
-        "day": "10 Dec 2026"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "7",
-     "page": [
-      [
-       "kc_r_real",
-       {}
-      ],
-      [
-       "kc_made",
-       {
-        "name": "Mama's Kitchen",
-        "day": "10 Dec 2026"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "kc_code",
-       {}
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "NVCE-2345-AB68",
-     "page": [
-      [
-       "kc_r_cancelled",
-       {}
-      ],
-      [
-       "kc_h_cancelled",
-       {
-        "name": "Mama's Kitchen"
-       }
-      ],
-      [
-       "kc_made",
-       {
-        "name": "Mama's Kitchen",
-        "day": "9 Dec 2026"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "00",
-     "page": [
-      [
-       "kc_code",
-       {}
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_bye",
-       {}
-      ]
-     ],
-     "ends": true
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "kc_code",
-       {}
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "ABCD-2345-WXYZ",
-     "page": [
-      [
-       "kc_r_not_found",
-       {}
-      ],
-      [
-       "kc_h_not_found",
-       {
-        "name": ""
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "kc_code",
-       {}
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_bye",
-       {}
-      ]
-     ],
-     "ends": true
-    }
-   ]
-  ]
- },
- "gate": {
-  "names": {
-   "open": "Open my gate",
-   "balance": "Balance",
-   "visitor": "Code for a visitor",
-   "plate": "Pay by plate",
-   "pay": "Pay by mobile money"
-  },
-  "owed": {
-   "LK 440 C": "3.00"
-  },
-  "sessions": [
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ppl_door_pin",
-       {}
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1234",
-     "page": [
-      [
-       "ga_opened",
-       {}
-      ]
-     ],
-     "ends": true,
-     "action": {
-      "open": true
-     }
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ppl_door_pin",
-       {}
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "9999",
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "2",
-     "page": [
-      [
-       "ga_p_balance",
-       {
-        "amount": "10.00"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_bye",
-       {}
-      ]
-     ],
-     "ends": true,
-     "action": null
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "3",
-     "page": [
-      [
-       "ppl_door_pin",
-       {}
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "8642",
-     "page": [
-      [
-       "ga_b_code",
-       {
-        "code": "12345678",
-        "time": "18:00"
-       }
-      ]
-     ],
-     "ends": true,
-     "action": {
-      "visitor": true,
-      "duress": true
-     }
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "4",
-     "page": [
-      [
-       "ga_b_plate",
-       {}
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "LK 000",
-     "page": [
-      [
-       "ga_k_no_charge",
-       {}
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ga_k_no_charge",
-       {}
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "4",
-     "page": [
-      [
-       "ga_b_plate",
-       {}
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "LK 440 C",
-     "page": [
-      [
-       "ga_to_pay",
-       {
-        "amount": "3.00"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Pay by mobile money"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ga_b_approve",
-       {}
-      ]
-     ],
-     "ends": true,
-     "action": {
-      "pay": "LK 440 C"
-     }
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "4",
-     "page": [
-      [
-       "ga_b_plate",
-       {}
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "7",
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "x",
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_bye",
-       {}
-      ]
-     ],
-     "ends": true,
-     "action": null
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "ga_b_title",
-       {
-        "place": "Sample estate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Open my gate"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Balance"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Code for a visitor"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "Pay by plate"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "3",
-     "page": [
-      [
-       "ppl_door_pin",
-       {}
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1234",
-     "page": [
-      [
-       "ga_b_code",
-       {
-        "code": "12345678",
-        "time": "18:00"
-       }
-      ]
-     ],
-     "ends": true,
-     "action": {
-      "visitor": true
-     }
-    }
-   ]
-  ],
-  "refused": [
-   [
-    [
-     "ga_b_not_open",
-     {}
-    ]
-   ],
-   [
-    [
-     "ga_b_no_code",
-     {}
-    ]
-   ],
-   [
-    [
-     "ga_k_no_account",
-     {}
-    ],
-    [
-     "ch_back",
-     {
-      "n": 0
-     }
-    ]
-   ]
-  ]
- },
- "exchange": {
+ "plan": {
   "ctx": {
-   "names": {
-    "rates": "Rates",
-    "tell": "Tell me",
-    "alerts": "My rate alerts",
-    "remove": "Remove"
-   },
-   "home": "GHS",
-   "curs": [
-    [
-     "AED",
-     "AED"
-    ],
-    [
-     "EUR",
-     "EUR"
-    ],
-    [
-     "INR",
-     "INR"
-    ],
-    [
-     "KES",
-     "KES"
-    ],
-    [
-     "NGN",
-     "NGN"
-    ],
-    [
-     "RWF",
-     "RWF"
-    ],
-    [
-     "TZS",
-     "TZS"
-    ],
-    [
-     "UGX",
-     "UGX"
-    ],
-    [
-     "USD",
-     "USD"
-    ]
+   "place": "North Clinic",
+   "asks_year": true,
+   "can_wait": true,
+   "minutes": 30,
+   "due": [
+    "A",
+    "C"
    ],
-   "alerts": [
-    [
-     "a1",
-     "USD",
-     "13.5"
-    ]
-   ],
-   "full": false,
-   "told": "13.5"
+   "plan": [
+    {
+     "id": "A",
+     "name": "Sample A",
+     "how": "1 tablet, after food",
+     "times": [
+      "8:00",
+      "20:00"
+     ]
+    },
+    {
+     "id": "B",
+     "name": "Sample B",
+     "how": "1 tablet",
+     "times": [
+      "8:00"
+     ]
+    },
+    {
+     "id": "C",
+     "name": "Sample C",
+     "how": "2 drops",
+     "times": [
+      "8:00",
+      "14:00",
+      "20:00"
+     ]
+    }
+   ]
   },
-  "rates": {
-   "USD": {
-    "n": "12.0",
-    "time": "09:00",
-    "old": false
-   },
-   "EUR": {
-    "n": "13.04",
-    "time": "06:00",
-    "old": true
-   }
-  },
+  "year": "1961",
   "sessions": [
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "xc_t_rates",
-       {}
+   {
+    "kind": "plan",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1961",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 1,
+         "of": 3,
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 2,
+         "of": 3,
+         "name": "Sample B"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "AED"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 3,
+         "of": 3,
+         "name": "Sample C"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "2 drops"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 14:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "EUR"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "3",
+      "page": [
+       [
+        "ch_m_know",
+        {}
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "INR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "KES"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 5,
-        "name": "NGN"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 6,
-        "name": "RWF"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 7,
-        "name": "TZS"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 8,
-        "name": "UGX"
-       }
-      ],
-      [
-       "ch_more",
-       {
-        "n": "9"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "9",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "xb_b_rate",
-       {
-        "a": "USD",
-        "n": "12.0",
-        "b": "GHS"
-       }
-      ],
-      [
-       "xb_changed",
-       {
-        "time": "09:00"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "xc_t_rates",
-       {}
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "AED"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "EUR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "INR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "KES"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 5,
-        "name": "NGN"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 6,
-        "name": "RWF"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 7,
-        "name": "TZS"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 8,
-        "name": "UGX"
-       }
-      ],
-      [
-       "ch_more",
-       {
-        "n": "9"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "2",
-     "page": [
-      [
-       "xb_b_rate",
-       {
-        "a": "EUR",
-        "n": "13.04",
-        "b": "GHS"
-       }
-      ],
-      [
-       "xb_changed",
-       {
-        "time": "06:00"
-       }
-      ],
-      [
-       "xc_old",
-       {}
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "xc_t_rates",
-       {}
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_bye",
-       {}
-      ]
-     ],
-     "ends": true,
-     "action": null
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "xc_t_rates",
-       {}
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "2",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "AED"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "EUR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "INR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "KES"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 5,
-        "name": "NGN"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 6,
-        "name": "RWF"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 7,
-        "name": "TZS"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 8,
-        "name": "UGX"
-       }
-      ],
-      [
-       "ch_more",
-       {
-        "n": "9"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "9",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "xc_alert",
-       {
-        "a": "USD",
-        "b": "GHS"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "xc_alert",
-       {
-        "a": "USD",
-        "b": "GHS"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "abc",
-     "page": [
-      [
-       "xc_alert",
-       {
-        "a": "USD",
-        "b": "GHS"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0*0",
-     "page": [
-      [
-       "xc_alert",
-       {
-        "a": "USD",
-        "b": "GHS"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "13*5",
-     "page": [
-      [
-       "xc_alert_on",
-       {
-        "a": "USD",
-        "n": "13.5",
-        "b": "GHS"
-       }
-      ],
-      [
-       "xb_b_where",
-       {}
-      ]
-     ],
-     "ends": true,
-     "action": {
-      "alert": [
-       "USD",
-       "13.5"
-      ]
+      "ends": true,
+      "action": {
+       "understood": true
+      }
      }
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "xc_t_rates",
-       {}
+    ]
+   },
+   {
+    "kind": "plan",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1961",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 1,
+         "of": 3,
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "9",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 1,
+         "of": 3,
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "3",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD 1 = GHS 13.5"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "3",
+      "page": [
+       [
+        "ch_m_try",
+        {}
+       ],
+       [
+        "ch_m_line",
+        {
+         "i": 1,
+         "of": 3,
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "xb_b_rate",
-       {
-        "a": "USD",
-        "n": "13.5",
-        "b": "GHS"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 2,
+         "of": 3,
+         "name": "Sample B"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Remove"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_try",
+        {}
+       ],
+       [
+        "ch_m_line",
+        {
+         "i": 2,
+         "of": 3,
+         "name": "Sample B"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD 1 = GHS 13.5"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_person",
+        {
+         "place": "North Clinic"
+        }
+       ]
       ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "xb_b_rate",
-       {
-        "a": "USD",
-        "n": "13.5",
-        "b": "GHS"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Remove"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD 1 = GHS 13.5"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": {
-      "stop": "a1"
+      "ends": true,
+      "action": {
+       "person": "plan"
+      }
      }
+    ]
+   },
+   {
+    "kind": "plan",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1960",
+      "page": [
+       [
+        "ch_m_try",
+        {}
+       ],
+       [
+        "bp_birth_year",
+        {}
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1959",
+      "page": [
+       [
+        "ch_m_person",
+        {
+         "place": "North Clinic"
+        }
+       ]
+      ],
+      "ends": true,
+      "action": {
+       "person": "year"
+      }
+     }
+    ]
+   },
+   {
+    "kind": "plan",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1960",
+      "page": [
+       [
+        "ch_m_try",
+        {}
+       ],
+       [
+        "bp_birth_year",
+        {}
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1961",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 1,
+         "of": 3,
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 2,
+         "of": 3,
+         "name": "Sample B"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     }
+    ]
+   },
+   {
+    "kind": "plan",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_bye",
+        {}
+       ]
+      ],
+      "ends": true,
+      "action": {
+       "later": true
+      }
+     }
+    ]
+   },
+   {
+    "kind": "plan",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "",
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "",
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "",
+      "page": [
+       [
+        "ch_bye",
+        {}
+       ]
+      ],
+      "ends": true,
+      "action": {
+       "no_answer": true
+      }
+     }
+    ]
+   },
+   {
+    "kind": "plan",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "5",
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "",
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "x",
+      "page": [
+       [
+        "ch_bye",
+        {}
+       ]
+      ],
+      "ends": true,
+      "action": {
+       "no_answer": true
+      }
+     }
+    ]
+   },
+   {
+    "kind": "plan",
+    "more": {
+     "asks_year": false
     },
-    {
-     "input": "0",
-     "page": [
-      [
-       "xc_t_rates",
-       {}
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 1,
+         "of": 3,
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 2,
+         "of": 3,
+         "name": "Sample B"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_line",
+        {
+         "i": 3,
+         "of": 3,
+         "name": "Sample C"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "2 drops"
+        }
+       ],
+       [
+        "ch_m_count",
+        {
+         "times": "8:00, 14:00, 20:00"
+        }
+       ],
+       [
+        "ch_m_again",
+        {
+         "n": "9"
+        }
+       ]
       ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "3",
+      "page": [
+       [
+        "ch_m_know",
+        {}
+       ]
+      ],
+      "ends": true,
+      "action": {
+       "understood": true
+      }
+     }
+    ]
+   },
+   {
+    "kind": "dose",
+    "more": {
+     "asks_year": false
     },
-    {
-     "input": "7",
-     "page": [
-      [
-       "xc_t_rates",
-       {}
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample C"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "2 drops"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
+      "ends": false,
+      "action": {
+       "taken": "A"
+      }
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_bye",
+        {}
+       ]
       ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "xc_t_rates",
-       {}
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
+      "ends": true,
+      "action": {
+       "taken": "C"
+      }
+     }
+    ]
+   },
+   {
+    "kind": "dose",
+    "more": {
+     "asks_year": false
     },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "AED"
-       }
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "EUR"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "INR"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample C"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "2 drops"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "KES"
-       }
+      "ends": false,
+      "action": {
+       "taken": "A"
+      }
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_wait",
+        {
+         "minutes": 30
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 5,
-        "name": "NGN"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 6,
-        "name": "RWF"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 7,
-        "name": "TZS"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 8,
-        "name": "UGX"
-       }
-      ],
-      [
-       "ch_more",
-       {
-        "n": "9"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
+      "ends": true,
+      "action": {
+       "wait": "C"
+      }
+     }
+    ]
+   },
+   {
+    "kind": "dose",
+    "more": {
+     "asks_year": false,
+     "can_wait": false
     },
-    {
-     "input": "1",
-     "page": [
-      [
-       "xc_none",
-       {}
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
+      ],
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample C"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "2 drops"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
+      ],
+      "ends": false,
+      "action": {
+       "not_taken": "A"
+      }
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_missed",
+        {}
+       ]
+      ],
+      "ends": true,
+      "action": {
+       "taken": "C"
+      }
+     }
+    ]
+   },
+   {
+    "kind": "dose",
+    "more": {
+     "asks_year": false
     },
-    {
-     "input": "00",
-     "page": [
-      [
-       "xc_t_rates",
-       {}
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "7",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "3",
+      "page": [
+       [
+        "ch_m_serious",
+        {}
+       ],
+       [
+        "ch_m_person",
+        {
+         "place": "North Clinic"
+        }
+       ]
       ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "x",
-     "page": [
-      [
-       "xc_t_rates",
-       {}
+      "ends": true,
+      "action": {
+       "person": "ill"
+      }
+     }
+    ]
+   },
+   {
+    "kind": "dose",
+    "more": {},
+    "steps": [
+     {
+      "input": null,
+      "page": [
+       [
+        "ch_m_hello",
+        {
+         "place": "North Clinic"
+        }
+       ],
+       [
+        "ch_m_me",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_later",
+        {
+         "n": 2
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1",
+      "page": [
+       [
+        "bp_birth_year",
+        {}
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "1961",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample A"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "1 tablet, after food"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
+      "ends": false,
+      "action": null
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_due",
+        {
+         "name": "Sample C"
+        }
+       ],
+       [
+        "ch_m_how",
+        {
+         "how": "2 drops"
+        }
+       ],
+       [
+        "ch_m_taken",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "ch_m_not",
+        {
+         "n": 2
+        }
+       ],
+       [
+        "ch_m_ill",
+        {
+         "n": 3
+        }
+       ]
       ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_bye",
-       {}
-      ]
-     ],
-     "ends": true,
-     "action": null
-    }
-   ],
-   [
-    {
-     "input": null,
-     "page": [
-      [
-       "xc_t_rates",
-       {}
+      "ends": false,
+      "action": {
+       "wait": "A"
+      }
+     },
+     {
+      "input": "2",
+      "page": [
+       [
+        "ch_m_wait",
+        {
+         "minutes": 30
+        }
+       ]
       ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "1",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "AED"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "EUR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "INR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "KES"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 5,
-        "name": "NGN"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 6,
-        "name": "RWF"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 7,
-        "name": "TZS"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 8,
-        "name": "UGX"
-       }
-      ],
-      [
-       "ch_more",
-       {
-        "n": "9"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "9",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "2",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "9",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "USD"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "AED"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "EUR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "INR"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 4,
-        "name": "KES"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 5,
-        "name": "NGN"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 6,
-        "name": "RWF"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 7,
-        "name": "TZS"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 8,
-        "name": "UGX"
-       }
-      ],
-      [
-       "ch_more",
-       {
-        "n": "9"
-       }
-      ],
-      [
-       "ch_back",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    },
-    {
-     "input": "0",
-     "page": [
-      [
-       "xc_t_rates",
-       {}
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Rates"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Tell me"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "My rate alerts"
-       }
-      ],
-      [
-       "ch_end",
-       {
-        "n": 0
-       }
-      ]
-     ],
-     "ends": false,
-     "action": null
-    }
-   ]
-  ],
-  "full": [
-   [
-    "xc_full",
-    {}
-   ],
-   [
-    "xc_full_how",
-    {}
-   ],
-   [
-    "ch_back",
-    {
-     "n": 0
-    }
-   ]
-  ],
-  "no_alerts": [
-   [
-    "xb_b_none",
-    {}
-   ],
-   [
-    "ch_back",
-    {
-     "n": 0
-    }
-   ]
+      "ends": true,
+      "action": {
+       "wait": "C"
+      }
+     }
+    ]
+   }
   ]
  },
- "main_menu": "00",
- "heard": [
-  {
-   "text": "back",
-   "digits": "0"
-  },
-  {
-   "text": " Back ",
-   "digits": "0"
-  },
-  {
-   "text": "BACK",
-   "digits": "0"
-  },
-  {
-   "text": "1",
-   "digits": "1"
-  },
-  {
-   "text": "00",
-   "digits": "00"
-  },
-  {
-   "text": "backs",
-   "digits": "backs"
-  }
- ],
  "seats": {
   "ctx": {
    "name": "Garden Concert",
@@ -13215,63 +9337,18 @@
    ]
   ]
  },
- "cctv": {
-  "ctx": {
-   "place": "Sample shop",
-   "mode": "closed",
-   "names": {
-    "alarms": "Alarms",
-    "open": "Open",
-    "closed": "Closed",
-    "go": "I am going there",
-    "nothing": "It was nothing"
+ "check": {
+  "found": {
+   "RECE-2345-AB67": {
+    "native": "real",
+    "name": "Mama's Kitchen",
+    "day": "10 Dec 2026"
    },
-   "alarms": [
-    [
-     "a1",
-     "Alarm 1"
-    ],
-    [
-     "a2",
-     "Alarm 2"
-    ],
-    [
-     "a3",
-     "Alarm 3"
-    ],
-    [
-     "a4",
-     "Alarm 4"
-    ],
-    [
-     "a5",
-     "Alarm 5"
-    ],
-    [
-     "a6",
-     "Alarm 6"
-    ],
-    [
-     "a7",
-     "Alarm 7"
-    ],
-    [
-     "a8",
-     "Alarm 8"
-    ],
-    [
-     "a9",
-     "Alarm 9"
-    ],
-    [
-     "a10",
-     "Alarm 10"
-    ],
-    [
-     "a11",
-     "Alarm 11"
-    ]
-   ]
+   "NVCE-2345-AB68": {
+    "native": "cancelled",
+    "name": "Mama's Kitchen",
+    "day": "9 Dec 2026"
+   }
   },
   "sessions": [
    [
@@ -13279,37 +9356,8 @@
      "input": null,
      "page": [
       [
-       "cv_b_title",
-       {
-        "place": "Sample shop"
-       }
-      ],
-      [
-       "cv_b_now",
-       {
-        "mode": "Closed"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Alarms"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Open"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Closed"
-       }
+       "kc_code",
+       {}
       ],
       [
        "ch_end",
@@ -13318,44 +9366,14 @@
        }
       ]
      ],
-     "ends": false,
-     "action": null
+     "ends": false
     },
     {
      "input": "",
      "page": [
       [
-       "cv_b_title",
-       {
-        "place": "Sample shop"
-       }
-      ],
-      [
-       "cv_b_now",
-       {
-        "mode": "Closed"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Alarms"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Open"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Closed"
-       }
+       "kc_code",
+       {}
       ],
       [
        "ch_end",
@@ -13364,90 +9382,60 @@
        }
       ]
      ],
-     "ends": false,
-     "action": null
+     "ends": false
     },
     {
      "input": "RECE-2345-AB67",
      "page": [
       [
-       "cv_b_title",
+       "kc_r_real",
+       {}
+      ],
+      [
+       "kc_made",
        {
-        "place": "Sample shop"
+        "name": "Mama's Kitchen",
+        "day": "10 Dec 2026"
        }
       ],
       [
-       "cv_b_now",
-       {
-        "mode": "Closed"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Alarms"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Open"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Closed"
-       }
-      ],
-      [
-       "ch_end",
+       "ch_back",
        {
         "n": 0
        }
       ]
      ],
-     "ends": false,
-     "action": null
+     "ends": false
     },
     {
      "input": "7",
      "page": [
       [
-       "cv_b_title",
+       "kc_r_real",
+       {}
+      ],
+      [
+       "kc_made",
        {
-        "place": "Sample shop"
+        "name": "Mama's Kitchen",
+        "day": "10 Dec 2026"
        }
       ],
       [
-       "cv_b_now",
+       "ch_back",
        {
-        "mode": "Closed"
+        "n": 0
        }
-      ],
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
       [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Alarms"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Open"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Closed"
-       }
+       "kc_code",
+       {}
       ],
       [
        "ch_end",
@@ -13456,8 +9444,52 @@
        }
       ]
      ],
-     "ends": false,
-     "action": null
+     "ends": false
+    },
+    {
+     "input": "NVCE-2345-AB68",
+     "page": [
+      [
+       "kc_r_cancelled",
+       {}
+      ],
+      [
+       "kc_h_cancelled",
+       {
+        "name": "Mama's Kitchen"
+       }
+      ],
+      [
+       "kc_made",
+       {
+        "name": "Mama's Kitchen",
+        "day": "9 Dec 2026"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
     },
     {
      "input": "0",
@@ -13467,8 +9499,7 @@
        {}
       ]
      ],
-     "ends": true,
-     "action": null
+     "ends": true
     }
    ],
    [
@@ -13476,37 +9507,8 @@
      "input": null,
      "page": [
       [
-       "cv_b_title",
-       {
-        "place": "Sample shop"
-       }
-      ],
-      [
-       "cv_b_now",
-       {
-        "mode": "Closed"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Alarms"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Open"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Closed"
-       }
+       "kc_code",
+       {}
       ],
       [
        "ch_end",
@@ -13515,44 +9517,36 @@
        }
       ]
      ],
-     "ends": false,
-     "action": null
+     "ends": false
     },
     {
      "input": "ABCD-2345-WXYZ",
      "page": [
       [
-       "cv_b_title",
+       "kc_r_not_found",
+       {}
+      ],
+      [
+       "kc_h_not_found",
        {
-        "place": "Sample shop"
+        "name": ""
        }
       ],
       [
-       "cv_b_now",
+       "ch_back",
        {
-        "mode": "Closed"
+        "n": 0
        }
-      ],
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
       [
-       "ch_s_choice",
-       {
-        "n": 1,
-        "name": "Alarms"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 2,
-        "name": "Open"
-       }
-      ],
-      [
-       "ch_s_choice",
-       {
-        "n": 3,
-        "name": "Closed"
-       }
+       "kc_code",
+       {}
       ],
       [
        "ch_end",
@@ -13561,8 +9555,7 @@
        }
       ]
      ],
-     "ends": false,
-     "action": null
+     "ends": false
     },
     {
      "input": "0",
@@ -13572,20 +9565,7 @@
        {}
       ]
      ],
-     "ends": true,
-     "action": null
-    }
-   ]
-  ],
-  "calm": [
-   [
-    "ga_r_calm",
-    {}
-   ],
-   [
-    "ch_back",
-    {
-     "n": 0
+     "ends": true
     }
    ]
   ]
@@ -16167,1665 +12147,2732 @@
    ]
   ]
  },
- "plan": {
-  "ctx": {
-   "place": "North Clinic",
-   "asks_year": true,
-   "can_wait": true,
-   "minutes": 30,
-   "due": [
-    "A",
-    "C"
+ "gate": {
+  "names": {
+   "open": "Open my gate",
+   "balance": "Balance",
+   "visitor": "Code for a visitor",
+   "plate": "Pay by plate",
+   "pay": "Pay by mobile money"
+  },
+  "owed": {
+   "LK 440 C": "3.00"
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ga_opened",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "open": true
+     }
+    }
    ],
-   "plan": [
+   [
     {
-     "id": "A",
-     "name": "Sample A",
-     "how": "1 tablet, after food",
-     "times": [
-      "8:00",
-      "20:00"
-     ]
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
     },
     {
-     "id": "B",
-     "name": "Sample B",
-     "how": "1 tablet",
-     "times": [
-      "8:00"
-     ]
+     "input": "1",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
     },
     {
-     "id": "C",
-     "name": "Sample C",
-     "how": "2 drops",
-     "times": [
-      "8:00",
-      "14:00",
-      "20:00"
-     ]
+     "input": "9999",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ga_p_balance",
+       {
+        "amount": "10.00"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "page": [
+      [
+       "ga_b_code",
+       {
+        "code": "12345678",
+        "time": "18:00"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "visitor": true,
+      "duress": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4",
+     "page": [
+      [
+       "ga_b_plate",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "LK 000",
+     "page": [
+      [
+       "ga_k_no_charge",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ga_k_no_charge",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4",
+     "page": [
+      [
+       "ga_b_plate",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "LK 440 C",
+     "page": [
+      [
+       "ga_to_pay",
+       {
+        "amount": "3.00"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Pay by mobile money"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ga_b_approve",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "pay": "LK 440 C"
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4",
+     "page": [
+      [
+       "ga_b_plate",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ga_b_code",
+       {
+        "code": "12345678",
+        "time": "18:00"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "visitor": true
+     }
     }
    ]
-  },
-  "year": "1961",
-  "sessions": [
-   {
-    "kind": "plan",
-    "more": {},
-    "steps": [
+  ],
+  "refused": [
+   [
+    [
+     "ga_b_not_open",
+     {}
+    ]
+   ],
+   [
+    [
+     "ga_b_no_code",
+     {}
+    ]
+   ],
+   [
+    [
+     "ga_k_no_account",
+     {}
+    ],
+    [
+     "ch_back",
      {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1961",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 1,
-         "of": 3,
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 2,
-         "of": 3,
-         "name": "Sample B"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 3,
-         "of": 3,
-         "name": "Sample C"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "2 drops"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 14:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "3",
-      "page": [
-       [
-        "ch_m_know",
-        {}
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "understood": true
-      }
+      "n": 0
      }
     ]
-   },
-   {
-    "kind": "plan",
-    "more": {},
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1961",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 1,
-         "of": 3,
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "9",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 1,
-         "of": 3,
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "3",
-      "page": [
-       [
-        "ch_m_try",
-        {}
-       ],
-       [
-        "ch_m_line",
-        {
-         "i": 1,
-         "of": 3,
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 2,
-         "of": 3,
-         "name": "Sample B"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_try",
-        {}
-       ],
-       [
-        "ch_m_line",
-        {
-         "i": 2,
-         "of": 3,
-         "name": "Sample B"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_person",
-        {
-         "place": "North Clinic"
-        }
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "person": "plan"
-      }
-     }
-    ]
-   },
-   {
-    "kind": "plan",
-    "more": {},
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1960",
-      "page": [
-       [
-        "ch_m_try",
-        {}
-       ],
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1959",
-      "page": [
-       [
-        "ch_m_person",
-        {
-         "place": "North Clinic"
-        }
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "person": "year"
-      }
-     }
-    ]
-   },
-   {
-    "kind": "plan",
-    "more": {},
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1960",
-      "page": [
-       [
-        "ch_m_try",
-        {}
-       ],
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1961",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 1,
-         "of": 3,
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 2,
-         "of": 3,
-         "name": "Sample B"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     }
-    ]
-   },
-   {
-    "kind": "plan",
-    "more": {},
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_bye",
-        {}
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "later": true
-      }
-     }
-    ]
-   },
-   {
-    "kind": "plan",
-    "more": {},
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "",
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "",
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "",
-      "page": [
-       [
-        "ch_bye",
-        {}
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "no_answer": true
-      }
-     }
-    ]
-   },
-   {
-    "kind": "plan",
-    "more": {},
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "5",
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "",
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "x",
-      "page": [
-       [
-        "ch_bye",
-        {}
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "no_answer": true
-      }
-     }
-    ]
-   },
-   {
-    "kind": "plan",
-    "more": {
-     "asks_year": false
-    },
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 1,
-         "of": 3,
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 2,
-         "of": 3,
-         "name": "Sample B"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_line",
-        {
-         "i": 3,
-         "of": 3,
-         "name": "Sample C"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "2 drops"
-        }
-       ],
-       [
-        "ch_m_count",
-        {
-         "times": "8:00, 14:00, 20:00"
-        }
-       ],
-       [
-        "ch_m_again",
-        {
-         "n": "9"
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "3",
-      "page": [
-       [
-        "ch_m_know",
-        {}
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "understood": true
-      }
-     }
-    ]
-   },
-   {
-    "kind": "dose",
-    "more": {
-     "asks_year": false
-    },
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample C"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "2 drops"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": {
-       "taken": "A"
-      }
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_bye",
-        {}
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "taken": "C"
-      }
-     }
-    ]
-   },
-   {
-    "kind": "dose",
-    "more": {
-     "asks_year": false
-    },
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample C"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "2 drops"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": {
-       "taken": "A"
-      }
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_wait",
-        {
-         "minutes": 30
-        }
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "wait": "C"
-      }
-     }
-    ]
-   },
-   {
-    "kind": "dose",
-    "more": {
-     "asks_year": false,
-     "can_wait": false
-    },
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample C"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "2 drops"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": {
-       "not_taken": "A"
-      }
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_missed",
-        {}
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "taken": "C"
-      }
-     }
-    ]
-   },
-   {
-    "kind": "dose",
-    "more": {
-     "asks_year": false
-    },
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "7",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "3",
-      "page": [
-       [
-        "ch_m_serious",
-        {}
-       ],
-       [
-        "ch_m_person",
-        {
-         "place": "North Clinic"
-        }
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "person": "ill"
-      }
-     }
-    ]
-   },
-   {
-    "kind": "dose",
-    "more": {},
-    "steps": [
-     {
-      "input": null,
-      "page": [
-       [
-        "ch_m_hello",
-        {
-         "place": "North Clinic"
-        }
-       ],
-       [
-        "ch_m_me",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_later",
-        {
-         "n": 2
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1",
-      "page": [
-       [
-        "bp_birth_year",
-        {}
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "1961",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample A"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "1 tablet, after food"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": null
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_due",
-        {
-         "name": "Sample C"
-        }
-       ],
-       [
-        "ch_m_how",
-        {
-         "how": "2 drops"
-        }
-       ],
-       [
-        "ch_m_taken",
-        {
-         "n": 1
-        }
-       ],
-       [
-        "ch_m_not",
-        {
-         "n": 2
-        }
-       ],
-       [
-        "ch_m_ill",
-        {
-         "n": 3
-        }
-       ]
-      ],
-      "ends": false,
-      "action": {
-       "wait": "A"
-      }
-     },
-     {
-      "input": "2",
-      "page": [
-       [
-        "ch_m_wait",
-        {
-         "minutes": 30
-        }
-       ]
-      ],
-      "ends": true,
-      "action": {
-       "wait": "C"
-      }
-     }
-    ]
-   }
+   ]
   ]
- }
+ },
+ "cctv": {
+  "ctx": {
+   "place": "Sample shop",
+   "mode": "closed",
+   "names": {
+    "alarms": "Alarms",
+    "open": "Open",
+    "closed": "Closed",
+    "go": "I am going there",
+    "nothing": "It was nothing"
+   },
+   "alarms": [
+    [
+     "a1",
+     "Alarm 1"
+    ],
+    [
+     "a2",
+     "Alarm 2"
+    ],
+    [
+     "a3",
+     "Alarm 3"
+    ],
+    [
+     "a4",
+     "Alarm 4"
+    ],
+    [
+     "a5",
+     "Alarm 5"
+    ],
+    [
+     "a6",
+     "Alarm 6"
+    ],
+    [
+     "a7",
+     "Alarm 7"
+    ],
+    [
+     "a8",
+     "Alarm 8"
+    ],
+    [
+     "a9",
+     "Alarm 9"
+    ],
+    [
+     "a10",
+     "Alarm 10"
+    ],
+    [
+     "a11",
+     "Alarm 11"
+    ]
+   ]
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "RECE-2345-AB67",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "ABCD-2345-WXYZ",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ]
+  ],
+  "calm": [
+   [
+    "ga_r_calm",
+    {}
+   ],
+   [
+    "ch_back",
+    {
+     "n": 0
+    }
+   ]
+  ]
+ },
+ "exchange": {
+  "ctx": {
+   "names": {
+    "rates": "Rates",
+    "tell": "Tell me",
+    "alerts": "My rate alerts",
+    "remove": "Remove"
+   },
+   "home": "GHS",
+   "curs": [
+    [
+     "AED",
+     "AED"
+    ],
+    [
+     "EUR",
+     "EUR"
+    ],
+    [
+     "INR",
+     "INR"
+    ],
+    [
+     "KES",
+     "KES"
+    ],
+    [
+     "NGN",
+     "NGN"
+    ],
+    [
+     "RWF",
+     "RWF"
+    ],
+    [
+     "TZS",
+     "TZS"
+    ],
+    [
+     "UGX",
+     "UGX"
+    ],
+    [
+     "USD",
+     "USD"
+    ]
+   ],
+   "alerts": [
+    [
+     "a1",
+     "USD",
+     "13.5"
+    ]
+   ],
+   "full": false,
+   "told": "13.5"
+  },
+  "rates": {
+   "USD": {
+    "n": "12.0",
+    "time": "09:00",
+    "old": false
+   },
+   "EUR": {
+    "n": "13.04",
+    "time": "06:00",
+    "old": true
+   }
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "USD",
+        "n": "12.0",
+        "b": "GHS"
+       }
+      ],
+      [
+       "xb_changed",
+       {
+        "time": "09:00"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "EUR",
+        "n": "13.04",
+        "b": "GHS"
+       }
+      ],
+      [
+       "xb_changed",
+       {
+        "time": "06:00"
+       }
+      ],
+      [
+       "xc_old",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "abc",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0*0",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "13*5",
+     "page": [
+      [
+       "xc_alert_on",
+       {
+        "a": "USD",
+        "n": "13.5",
+        "b": "GHS"
+       }
+      ],
+      [
+       "xb_b_where",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "alert": [
+       "USD",
+       "13.5"
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD 1 = GHS 13.5"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "USD",
+        "n": "13.5",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Remove"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD 1 = GHS 13.5"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "USD",
+        "n": "13.5",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Remove"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD 1 = GHS 13.5"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "stop": "a1"
+     }
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xc_none",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ]
+  ],
+  "full": [
+   [
+    "xc_full",
+    {}
+   ],
+   [
+    "xc_full_how",
+    {}
+   ],
+   [
+    "ch_back",
+    {
+     "n": 0
+    }
+   ]
+  ],
+  "no_alerts": [
+   [
+    "xb_b_none",
+    {}
+   ],
+   [
+    "ch_back",
+    {
+     "n": 0
+    }
+   ]
+  ]
+ },
+ "main_menu": "00",
+ "heard": [
+  {
+   "text": "back",
+   "digits": "0"
+  },
+  {
+   "text": " Back ",
+   "digits": "0"
+  },
+  {
+   "text": "BACK",
+   "digits": "0"
+  },
+  {
+   "text": "1",
+   "digits": "1"
+  },
+  {
+   "text": "00",
+   "digits": "00"
+  },
+  {
+   "text": "backs",
+   "digits": "backs"
+  }
+ ]
 }

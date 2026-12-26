@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "ad_add": "Ƙara adireshi",
@@ -297,6 +297,7 @@
   "page_answers": "Amsoshina",
   "page_assist": "Yi hira da LynkAssist",
   "page_attendance": "Bayanaina (halartar aiki)",
+  "page_bets": "Fare na",
   "page_billing": "Rajista da biyan kuɗi",
   "page_businesses": "Kasuwanci da ƙungiyoyi",
   "page_buyers": "Kamfanonin da kake kai wa kaya",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Wannan na'urar",
   "page_documents": "Takardu",
+  "page_essential": "Biya mai samarwa",
   "page_expenses": "Kuɗin kashewata",
   "page_ideas": "Shawarwari da ƙima",
   "page_invoices": "Daga masu kawo maka kaya",
@@ -655,8 +657,6 @@
   "ws_title": "Gudanar da al'amuranka",
   "yes": "I",
   "your_businesses": "Kasuwancinku",
-  "your_lynkid": "LynkID ɗinku",
-  "page_bets": "Fare na",
-  "page_essential": "Biya mai samarwa"
+  "your_lynkid": "LynkID ɗinku"
  }
 }

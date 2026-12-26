@@ -1,8 +1,6 @@
 /* LynkOmni Account (account.lynkomni.com) in a browser window and on a phone (build section 2). Every part of the frame comes
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
-import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
-import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { PAGE_RETRY, PageWait, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";

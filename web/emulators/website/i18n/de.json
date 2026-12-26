@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
+ "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Meine Einstellungen löschen",
   "ws_ck_clear_keeps": "Ihre Anmeldung, nicht gesendete Eingaben und Einträge, die auf das Senden warten, bleiben.",
   "ws_ck_cleared": "Auf diesem Gerät gelöschte Einstellungen: {n}.",
+  "ws_ck_coming": "Was bald kommt, damit es ohne Internet klingelt",
   "ws_ck_data_meter": "Ihre mobilen Daten in diesem Monat und Ihre Grenze",
   "ws_ck_device_key": "Ein Schlüssel, der Ihre wartenden Antworten verschließt, damit niemand sonst sie liest",
   "ws_ck_device_only": "Nur auf diesem Gerät",
@@ -359,6 +360,7 @@
   "ws_ck_never_third_party_cookies": "Keine Cookies anderer Unternehmen",
   "ws_ck_never_tracking_pixels": "Keine Zählpixel",
   "ws_ck_none_optional": "LynkOmni speichert heute nichts Freiwilliges.",
+  "ws_ck_notice_choices": "Wie viel Sie erreichen darf, Ihre Ruhezeiten und Ihre Antworten Nicht jetzt",
   "ws_ck_place_cache": "Dateien der App",
   "ws_ck_place_cookie": "Ein kleines Cookie",
   "ws_ck_place_indexed_db": "Offline-Datenbank",
@@ -368,6 +370,8 @@
   "ws_ck_saved_posts": "LynkBlog-Beiträge, die Sie zum Offline-Lesen gespeichert haben",
   "ws_ck_signin": "Hält Sie auf diesem Gerät angemeldet",
   "ws_ck_site_choices": "Ihr Land, Ihre Sprache und der leichte Modus",
+  "ws_ck_sound_files": "Töne, die Sie für Ihre Benachrichtigungen gewählt oder aufgenommen haben",
+  "ws_ck_sound_picks": "Welcher Ton bei welcher Gruppe von Benachrichtigungen spielt",
   "ws_ck_sounds": "Ihre Einstellungen für Töne und Vibration",
   "ws_ck_synced": "Auch in Ihrem Konto, auf jedem Gerät, auf dem Sie sich anmelden",
   "ws_ck_title": "Cookies und was wir auf Ihrem Gerät speichern",
@@ -1223,6 +1227,7 @@
   "ws_wo_k_video_recorder": "Videorekorder",
   "ws_wo_k_weighbridge": "Fahrzeugwaage",
   "ws_wo_lead": "Suchen Sie einen dieser Standards auf der Packung oder im Handbuch.",
+  "ws_wo_model": "Modell",
   "ws_wo_models": "Diese Liste zeigt Arten von Geräten. Ein Modell kommt nach einem echten Test dazu.",
   "ws_wo_nav": "Funktioniert mit LynkOmni",
   "ws_wo_partner": "Über einen zugelassenen Partner in Ihrem Land",
@@ -1230,11 +1235,6 @@
   "ws_wo_title": "Geräte, die mit LynkOmni funktionieren",
   "ws_wo_used": "Genutzt von",
   "ws_year": "{price} pro Jahr",
-  "ws_yearly": "Jährlich",
-  "ws_ck_coming": "Was bald kommt, damit es ohne Internet klingelt",
-  "ws_ck_notice_choices": "Wie viel Sie erreichen darf, Ihre Ruhezeiten und Ihre Antworten Nicht jetzt",
-  "ws_ck_sound_files": "Töne, die Sie für Ihre Benachrichtigungen gewählt oder aufgenommen haben",
-  "ws_ck_sound_picks": "Welcher Ton bei welcher Gruppe von Benachrichtigungen spielt",
-  "ws_wo_model": "Modell"
+  "ws_yearly": "Jährlich"
  }
 }

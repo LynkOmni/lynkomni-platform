@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Račun",
   "active": "Aktivno",
@@ -233,9 +233,11 @@
   "it_approvals": "Odobrenja",
   "it_ask": "Postavite pitanje",
   "it_assistant": "Asistent",
+  "it_assistant_chat": "Razgovor s LynkAssist",
   "it_attendance": "Prisutnost",
   "it_audit_export": "Izvoz za reviziju",
   "it_automations": "Automatizacije",
+  "it_betting": "Klađenje",
   "it_bookings": "Rezervacije",
   "it_books": "Knjige",
   "it_branches": "Podružnice",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Ponude brendova",
   "it_business_passport": "Poslovna putovnica",
   "it_business_profile": "Profil tvrtke",
+  "it_buy_many": "Kupi za više osoba",
   "it_campaigns": "Kampanje",
+  "it_card_office": "Službene kartice",
   "it_cards": "Kartice",
   "it_cash_book": "Blagajnički dnevnik",
   "it_cash_expected": "Gotovina koju biste trebali imati",
@@ -811,10 +815,6 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovno.",
   "your_data_yours": "Vaši su podaci vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona",
-  "it_betting": "Klađenje",
-  "it_buy_many": "Kupi za više osoba",
-  "it_assistant_chat": "Razgovor s LynkAssist",
-  "it_card_office": "Službene kartice"
+  "your_phone": "Vaš broj telefona"
  }
 }

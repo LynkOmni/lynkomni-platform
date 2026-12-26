@@ -217,6 +217,7 @@
   "lynkid",
   "lynkinv",
   "lynkjobs",
+  "lynklayout",
   "lynkletter",
   "lynkmap",
   "lynkmarket",
@@ -481,8 +482,7 @@
   "witnessmirrorsoflynkvotespubliclist",
   "www",
   "youtube",
-  "zones",
-  "lynklayout"
+  "zones"
  ],
  "cases": [
   {

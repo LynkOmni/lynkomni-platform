@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Aktiva sessioner",
   "ad_add": "Lägg till en adress",
@@ -297,6 +297,7 @@
   "page_answers": "Mina svar",
   "page_assist": "Chatta med LynkAssist",
   "page_attendance": "Mina uppgifter (närvaro)",
+  "page_bets": "Mina spel",
   "page_billing": "Abonnemang och fakturering",
   "page_businesses": "Företag och organisationer",
   "page_buyers": "Företag du levererar till",
@@ -305,6 +306,7 @@
   "page_collect": "Upphämtningskod",
   "page_device": "Den här enheten",
   "page_documents": "Dokument",
+  "page_essential": "Betala en leverantör",
   "page_expenses": "Mina utlägg",
   "page_ideas": "Idéer och betyg",
   "page_invoices": "Från dina leverantörer",
@@ -655,8 +657,6 @@
   "ws_title": "Sköt dina affärer",
   "yes": "Ja",
   "your_businesses": "Dina företag",
-  "your_lynkid": "Ditt LynkID",
-  "page_bets": "Mina spel",
-  "page_essential": "Betala en leverantör"
+  "your_lynkid": "Ditt LynkID"
  }
 }

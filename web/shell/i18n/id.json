@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -1499,6 +1499,9 @@
   "sme_report": "Laporkan",
   "sme_sent": "LynkOmni mengirim ini kepada Anda pada {when}.",
   "sme_title": "Apakah LynkOmni mengirim ini kepada saya?",
+  "sn_help": "Layar bersama hanya menampilkan nama depan atau nama pilihan orang itu, tidak pernah nama lengkap.",
+  "sn_initials": "Hanya inisial",
+  "sn_title": "Nama di layar bersama",
   "spm_again": "Belum selesai? Tulis lagi dalam {days} hari dan permintaan terbuka kembali.",
   "spm_answered": "{name} menjawab permintaan Anda",
   "spm_number": "Nomor permintaan Anda {id}. Seseorang menjawab sebelum {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda",
-  "sn_help": "Layar bersama hanya menampilkan nama depan atau nama pilihan orang itu, tidak pernah nama lengkap.",
-  "sn_initials": "Hanya inisial",
-  "sn_title": "Nama di layar bersama"
+  "your_handle_user": "Nama pengguna Anda"
  }
 }

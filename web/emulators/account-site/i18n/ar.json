@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "الجلسات النشطة",
   "ad_add": "إضافة عنوان",
@@ -297,6 +297,7 @@
   "page_answers": "إجاباتي",
   "page_assist": "الدردشة مع LynkAssist",
   "page_attendance": "بياناتي (الحضور)",
+  "page_bets": "رهاناتي",
   "page_billing": "الاشتراكات والفوترة",
   "page_businesses": "الأعمال والمؤسسات",
   "page_buyers": "الشركات التي تورّد لها",
@@ -305,6 +306,7 @@
   "page_collect": "رمز الاستلام",
   "page_device": "هذا الجهاز",
   "page_documents": "المستندات",
+  "page_essential": "الدفع إلى مزود",
   "page_expenses": "مصروفاتي",
   "page_ideas": "الأفكار والتقييمات",
   "page_invoices": "من مورّديك",
@@ -655,8 +657,6 @@
   "ws_title": "أدر شؤونك",
   "yes": "نعم",
   "your_businesses": "أعمالك",
-  "your_lynkid": "LynkID الخاص بك",
-  "page_bets": "رهاناتي",
-  "page_essential": "الدفع إلى مزود"
+  "your_lynkid": "LynkID الخاص بك"
  }
 }

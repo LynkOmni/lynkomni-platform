@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -233,9 +233,11 @@
   "it_approvals": "การอนุมัติ",
   "it_ask": "ถามคำถาม",
   "it_assistant": "ผู้ช่วย",
+  "it_assistant_chat": "แชทกับ LynkAssist",
   "it_attendance": "การลงเวลา",
   "it_audit_export": "ส่งออกเพื่อตรวจสอบ",
   "it_automations": "ระบบอัตโนมัติ",
+  "it_betting": "การพนัน",
   "it_bookings": "รายการจอง",
   "it_books": "บัญชี",
   "it_branches": "สาขา",
@@ -243,7 +245,9 @@
   "it_brand_offers": "ข้อเสนอจากแบรนด์",
   "it_business_passport": "พาสปอร์ตธุรกิจ",
   "it_business_profile": "โปรไฟล์ธุรกิจ",
+  "it_buy_many": "ซื้อให้หลายคน",
   "it_campaigns": "แคมเปญ",
+  "it_card_office": "บัตรบริษัท",
   "it_cards": "บัตร",
   "it_cash_book": "สมุดเงินสด",
   "it_cash_expected": "เงินสดที่ควรมี",
@@ -811,10 +815,6 @@
   "write_message": "เขียนข้อความ",
   "wrong_code": "รหัสไม่ถูกต้อง ลองอีกครั้ง",
   "your_data_yours": "ข้อมูลของคุณเป็นของคุณ ส่งออกได้ทุกเมื่อ",
-  "your_phone": "เบอร์โทรของคุณ",
-  "it_betting": "การพนัน",
-  "it_buy_many": "ซื้อให้หลายคน",
-  "it_assistant_chat": "แชทกับ LynkAssist",
-  "it_card_office": "บัตรบริษัท"
+  "your_phone": "เบอร์โทรของคุณ"
  }
 }

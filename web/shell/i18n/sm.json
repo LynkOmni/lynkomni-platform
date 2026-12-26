@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1499,6 +1499,9 @@
   "sme_report": "Lipoti",
   "sme_sent": "Na auina atu e LynkOmni lenei mea ia te oe i le {when}.",
   "sme_title": "Na auina mai e LynkOmni lenei mea ia te aʻu?",
+  "sn_help": "E naʻo le igoa muamua poʻo le igoa na filifilia e le tagata e faʻaalia i lau e faʻasoa, e leai lava se igoa atoa.",
+  "sn_initials": "Naʻo mataʻitusi muamua",
+  "sn_title": "Igoa i lau e faʻasoa",
   "spm_again": "E leʻi foʻia? Toe tusi mai i totonu o aso e {days} ona toe tatala lea.",
   "spm_answered": "Ua tali {name} i lau talosaga",
   "spm_number": "O le numera o lau talosaga o le {id}. E tali mai se tagata aʻo leʻi oʻo i le {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Le faailoa o lau pisinisi",
   "your_handle_partner": "Lou faailoa paaga",
   "your_handle_shop": "Le faailoa o lau faleoloa",
-  "your_handle_user": "Lou igoa faʻaaoga",
-  "sn_help": "E naʻo le igoa muamua poʻo le igoa na filifilia e le tagata e faʻaalia i lau e faʻasoa, e leai lava se igoa atoa.",
-  "sn_initials": "Naʻo mataʻitusi muamua",
-  "sn_title": "Igoa i lau e faʻasoa"
+  "your_handle_user": "Lou igoa faʻaaoga"
  }
 }

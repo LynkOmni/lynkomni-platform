@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -233,9 +233,11 @@
   "it_approvals": "Idhini",
   "it_ask": "Uliza swali",
   "it_assistant": "Msaidizi",
+  "it_assistant_chat": "Zungumza na LynkAssist",
   "it_attendance": "Mahudhurio",
   "it_audit_export": "Uhamishaji wa ukaguzi",
   "it_automations": "Mitambo otomatiki",
+  "it_betting": "Ubashiri",
   "it_bookings": "Nafasi zilizowekwa",
   "it_books": "Hesabu",
   "it_branches": "Matawi",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Ofa za chapa",
   "it_business_passport": "Pasipoti ya biashara",
   "it_business_profile": "Wasifu wa biashara",
+  "it_buy_many": "Nunua kwa watu wengi",
   "it_campaigns": "Kampeni",
+  "it_card_office": "Kadi za kampuni",
   "it_cards": "Kadi",
   "it_cash_book": "Daftari la fedha",
   "it_cash_expected": "Fedha unazopaswa kuwa nazo",
@@ -811,10 +815,6 @@
   "write_message": "Andika ujumbe",
   "wrong_code": "Msimbo si sahihi. Jaribu tena.",
   "your_data_yours": "Data yako ni yako. Ihamishe wakati wowote.",
-  "your_phone": "Namba yako ya simu",
-  "it_betting": "Ubashiri",
-  "it_buy_many": "Nunua kwa watu wengi",
-  "it_assistant_chat": "Zungumza na LynkAssist",
-  "it_card_office": "Kadi za kampuni"
+  "your_phone": "Namba yako ya simu"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Ohne meinen Namen",
   "fk_back": "Zurück zu meiner Idee",
@@ -59,6 +59,7 @@
   "fk_open_case": "Supportfall eröffnen",
   "fk_private_note": "Nur das Personal von LynkOmni sieht Bewertungen. Sie werden niemand anderem gezeigt.",
   "fk_public": "Auf der Ideentafel zeigen",
+  "fk_qr": "Eine Idee, wie das besser geht? Scannen Sie mit Ihrem Telefon.",
   "fk_rate": "Diesen Dienst bewerten",
   "fk_rate_q": "Wie gut ist {service} für Sie?",
   "fk_rated": "Danke für Ihre Bewertung.",
@@ -106,7 +107,6 @@
   "fk_votes": "Stimmen: {n}",
   "fk_what": "Worum geht es?",
   "fk_wrong": "Stimmt etwas nicht?",
-  "fk_wrong_note": "Ein Fehler eröffnet einen Supportfall, damit er nie zwischen den Ideen verloren geht. Ein Sicherheitsthema geht in eine Sicherheitsmeldung.",
-  "fk_qr": "Eine Idee, wie das besser geht? Scannen Sie mit Ihrem Telefon."
+  "fk_wrong_note": "Ein Fehler eröffnet einen Supportfall, damit er nie zwischen den Ideen verloren geht. Ein Sicherheitsthema geht in eine Sicherheitsmeldung."
  }
 }

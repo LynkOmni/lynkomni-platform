@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Sesi aktif",
   "ad_add": "Tambah alamat",
@@ -297,6 +297,7 @@
   "page_answers": "Jawapan saya",
   "page_assist": "Bersembang dengan LynkAssist",
   "page_attendance": "Butiran saya (kehadiran)",
+  "page_bets": "Pertaruhan saya",
   "page_billing": "Langganan dan pengebilan",
   "page_businesses": "Perniagaan dan organisasi",
   "page_buyers": "Syarikat yang anda bekalkan",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Peranti ini",
   "page_documents": "Dokumen",
+  "page_essential": "Bayar pembekal",
   "page_expenses": "Perbelanjaan saya",
   "page_ideas": "Idea dan penilaian",
   "page_invoices": "Daripada pembekal anda",
@@ -655,8 +657,6 @@
   "ws_title": "Urus hal ehwal anda",
   "yes": "Ya",
   "your_businesses": "Perniagaan anda",
-  "your_lynkid": "LynkID anda",
-  "page_bets": "Pertaruhan saya",
-  "page_essential": "Bayar pembekal"
+  "your_lynkid": "LynkID anda"
  }
 }

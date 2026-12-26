@@ -11,21 +11,3 @@
  "space": {"empty_min": 15, "quiet_from_min": 1320, "never_for_meetings": ["prayer", "nursing", "quiet"]},
  "say": "A price, a time and a promise are shown before the yes."
 }
-{
- "version": 1,
- "agreed": "2026-12-25 (build section 13; LynkAttend's gap visitor_preregistration)",
- "rule": "A person on staff invites a visitor before the day. What staff invite waits for a manager; a manager's own invitation is ready at once. The visitor gets a code from the person who invited them (LynkOmni sends nothing), types it at the kiosk on the day, reads and signs the business's paper when there is one, says which ID document they carry, and the host is told. Without an ID document, or when the name stands on the managers' list of names to check, the visitor waits for a manager: nobody is refused by the kiosk, the visitor is not told why, and a name on the list is never a judgement about a person. Codes are kept only scrambled. Names, papers' signatures and codes are never in an event and are deleted after the visit.",
- "code_digits": 6,
- "early_minutes": 60,
- "wrong_tries": 5,
- "pause_seconds": 60,
- "names_at_once": 30,
- "name_max": 80,
- "longest_days": 90,
- "ahead_days": 366,
- "list_kept_days": 365,
- "reason_max": 140,
- "kept_days": 30,
- "paper": {"title_max": 80, "text_max": 8000},
- "documents": ["official", "work", "none"]
-}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Account",
   "active": "Active",
@@ -233,9 +233,11 @@
   "it_approvals": "Approvals",
   "it_ask": "Ask a question",
   "it_assistant": "Assistant",
+  "it_assistant_chat": "Chat with LynkAssist",
   "it_attendance": "Attendance",
   "it_audit_export": "Audit export",
   "it_automations": "Automations",
+  "it_betting": "Betting",
   "it_bookings": "Bookings",
   "it_books": "Books",
   "it_branches": "Branches",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Brand offers",
   "it_business_passport": "Business passport",
   "it_business_profile": "Business profile",
+  "it_buy_many": "Buy for many people",
   "it_campaigns": "Campaigns",
+  "it_card_office": "Company cards",
   "it_cards": "Cards",
   "it_cash_book": "Cash book",
   "it_cash_expected": "Cash you should have",
@@ -811,10 +815,6 @@
   "write_message": "Write a message",
   "wrong_code": "Wrong code. Try again.",
   "your_data_yours": "Your data is yours. Export it at any time.",
-  "your_phone": "Your phone number",
-  "it_betting": "Betting",
-  "it_buy_many": "Buy for many people",
-  "it_assistant_chat": "Chat with LynkAssist",
-  "it_card_office": "Company cards"
+  "your_phone": "Your phone number"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "فعال سیشن",
   "ad_add": "پتا شامل کریں",
@@ -297,6 +297,7 @@
   "page_answers": "میرے جوابات",
   "page_assist": "LynkAssist سے چیٹ",
   "page_attendance": "میری تفصیلات (حاضری)",
+  "page_bets": "میری شرطیں",
   "page_billing": "سبسکرپشن اور بلنگ",
   "page_businesses": "کاروبار اور تنظیمیں",
   "page_buyers": "کمپنیاں جنہیں آپ سامان دیتے ہیں",
@@ -305,6 +306,7 @@
   "page_collect": "وصولی کوڈ",
   "page_device": "یہ آلہ",
   "page_documents": "دستاویزات",
+  "page_essential": "فراہم کنندہ کو ادائیگی",
   "page_expenses": "میرے اخراجات",
   "page_ideas": "خیالات اور درجہ بندیاں",
   "page_invoices": "آپ کے سپلائرز سے",
@@ -655,8 +657,6 @@
   "ws_title": "اپنے معاملات سنبھالیں",
   "yes": "ہاں",
   "your_businesses": "آپ کے کاروبار",
-  "your_lynkid": "آپ کی LynkID",
-  "page_bets": "میری شرطیں",
-  "page_essential": "فراہم کنندہ کو ادائیگی"
+  "your_lynkid": "آپ کی LynkID"
  }
 }

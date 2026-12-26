@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -233,9 +233,11 @@
   "it_approvals": "Izimvume",
   "it_ask": "Buza umbuzo",
   "it_assistant": "Umsizi",
+  "it_assistant_chat": "Xoxa ne-LynkAssist",
   "it_attendance": "Ukuba khona",
   "it_audit_export": "Ukukhipha kokucwaninga",
   "it_automations": "Okuzenzakalelayo",
+  "it_betting": "Ukubheja",
   "it_bookings": "Okubhukiwe",
   "it_books": "Izincwadi",
   "it_branches": "Amagatsha",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Iminikelo yemikhiqizo",
   "it_business_passport": "Iphasiphothi yebhizinisi",
   "it_business_profile": "Iphrofayela yebhizinisi",
+  "it_buy_many": "Thengela abantu abaningi",
   "it_campaigns": "Imikhankaso",
+  "it_card_office": "Amakhadi enkampani",
   "it_cards": "Amakhadi",
   "it_cash_book": "Incwadi kakheshi",
   "it_cash_expected": "Ukheshi okufanele ube nawo",
@@ -811,10 +815,6 @@
   "write_message": "Bhala umlayezo",
   "wrong_code": "Ikhodi ayilungile. Zama futhi.",
   "your_data_yours": "Idatha yakho ingeyakho. Yikhiphe noma nini.",
-  "your_phone": "Inombolo yakho yocingo",
-  "it_betting": "Ukubheja",
-  "it_buy_many": "Thengela abantu abaningi",
-  "it_assistant_chat": "Xoxa ne-LynkAssist",
-  "it_card_office": "Amakhadi enkampani"
+  "your_phone": "Inombolo yakho yocingo"
  }
 }

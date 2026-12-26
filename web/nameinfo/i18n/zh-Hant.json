@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
  "texts": {
   "nma_academy": "建立和學習課程，含課堂和證書。",
   "nma_acc": "把帳本、開支和報表整理得井井有條。",
@@ -40,6 +40,7 @@
   "nma_id": "你在 LynkOmni 中的身分，在每台裝置上都一樣。",
   "nma_inv": "建立並寄送發票，查看何時已付款。",
   "nma_jobs": "刊登職缺、尋找工作、招募人才。",
+  "nma_layout": "依您的想法佈置座位、桌子、床位、攤位和停車位。",
   "nma_letter": "產品更新、實用技巧和 LynkOmni 新聞，透過電子郵件寄送，僅在您訂閱時。",
   "nma_map": "尋找地點、取得路線並繪製配送區域，沒有網路也能用。",
   "nma_market": "在每個 Storefront 查找和購買：商店、賣家和供應商匯聚一處。",
@@ -55,6 +56,7 @@
   "nma_queue": "發放號碼牌，依序叫號，不再擁擠。",
   "nma_recover": "追蹤失敗的付款，讓顧客可以再次付款。",
   "nma_rewards": "用點數、優惠和禮品卡回饋老顧客。",
+  "nma_rian": "LynkAssist 內部的 AI，回答開放問題並核對數字。",
   "nma_safety": "回報安全問題，快速獲得協助。",
   "nma_school": "管理學校：班級、學費、成績和家長。",
   "nma_sdk": "用於開發應用程式的現成程式碼套件。",
@@ -70,8 +72,6 @@
   "nma_vcard": "由持牌合作夥伴發行的消費卡。",
   "nma_vote": "為任何團體舉辦安全的投票和選舉。",
   "nmi_what_a": "{name}（{plain}）：{about}",
-  "nmi_what_q": "{name}是什麼？",
-  "nma_layout": "依您的想法佈置座位、桌子、床位、攤位和停車位。",
-  "nma_rian": "LynkAssist 內部的 AI，回答開放問題並核對數字。"
+  "nmi_what_q": "{name}是什麼？"
  }
 }

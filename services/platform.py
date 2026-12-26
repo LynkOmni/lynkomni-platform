@@ -123,7 +123,7 @@ class Platform(_Base):
         from services.notify_settings import Settings as NotifySettings
         s.notify_settings = NotifySettings(s.notifier)        # each person's own choices, asked by every message
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
-        from people.visits import Visits, register as register_visits_13
+        from people.visitors import Visits, register as register_visits_13
         s.visits = Visits(s)                                  # visitors invited before the day (build section 13)
         register_visits_13(s.flow, s)
         from people.occupancy import Occupancy, register as register_occupancy_13

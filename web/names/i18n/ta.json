@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "படிப்புகள் மற்றும் பயிற்சி",
   "nm_acc": "கணக்கியல்",
@@ -75,6 +75,7 @@
   "nm_recover": "தோல்வி கட்டண மீட்பு",
   "nm_renamed": "{old}-க்குப் புதிய பெயர்: {name}. வேறு எதுவும் மாறாது.",
   "nm_rewards": "விசுவாசம்",
+  "nm_rian": "AI மூளை",
   "nm_safety": "பாதுகாப்பு, புகார்",
   "nm_say": "இப்படிச் சொல்லுங்கள்: {spoken}",
   "nm_school": "பள்ளி மேலாண்மை",
@@ -92,7 +93,6 @@
   "nm_vcard": "மெய்நிகர் அட்டை",
   "nm_vote": "வாக்களிப்பு",
   "nm_welcome_start": "இங்கே தொடங்குங்கள்",
-  "nm_welcome_title": "{name}-க்கு வரவேற்கிறோம்",
-  "nm_rian": "AI மூளை"
+  "nm_welcome_title": "{name}-க்கு வரவேற்கிறோம்"
  }
 }

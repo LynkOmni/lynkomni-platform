@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "ad_add": "पता जोड़ें",
@@ -297,6 +297,7 @@
   "page_answers": "मेरे जवाब",
   "page_assist": "LynkAssist से चैट",
   "page_attendance": "मेरी जानकारी (उपस्थिति)",
+  "page_bets": "मेरे दाँव",
   "page_billing": "सदस्यताएँ और बिलिंग",
   "page_businesses": "व्यवसाय और संगठन",
   "page_buyers": "कंपनियाँ जिन्हें आप माल देते हैं",
@@ -305,6 +306,7 @@
   "page_collect": "पिकअप कोड",
   "page_device": "यह डिवाइस",
   "page_documents": "दस्तावेज़",
+  "page_essential": "प्रदाता को भुगतान करें",
   "page_expenses": "मेरे खर्च",
   "page_ideas": "सुझाव और रेटिंग",
   "page_invoices": "आपके आपूर्तिकर्ताओं से",
@@ -655,8 +657,6 @@
   "ws_title": "अपने काम संभालें",
   "yes": "हाँ",
   "your_businesses": "आपके व्यवसाय",
-  "your_lynkid": "आपकी LynkID",
-  "page_bets": "मेरे दाँव",
-  "page_essential": "प्रदाता को भुगतान करें"
+  "your_lynkid": "आपकी LynkID"
  }
 }

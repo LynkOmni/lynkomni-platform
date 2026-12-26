@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -1499,6 +1499,9 @@
   "sme_report": "Denunciar",
   "sme_sent": "O LynkOmni enviou-lhe isto em {when}.",
   "sme_title": "Foi o LynkOmni que me enviou isto?",
+  "sn_help": "Os ecrãs partilhados mostram só o primeiro nome ou o nome que a pessoa escolheu, nunca um nome completo.",
+  "sn_initials": "Só iniciais",
+  "sn_title": "Nomes em ecrãs partilhados",
   "spm_again": "Não está resolvido? Escreva de novo dentro de {days} dias e ele reabre.",
   "spm_answered": "{name} respondeu ao seu pedido",
   "spm_number": "O número do seu pedido é {id}. Uma pessoa responde até {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "O identificador da sua empresa",
   "your_handle_partner": "O seu identificador de parceiro",
   "your_handle_shop": "O identificador da sua loja",
-  "your_handle_user": "O seu nome de utilizador",
-  "sn_help": "Os ecrãs partilhados mostram só o primeiro nome ou o nome que a pessoa escolheu, nunca um nome completo.",
-  "sn_initials": "Só iniciais",
-  "sn_title": "Nomes em ecrãs partilhados"
+  "your_handle_user": "O seu nome de utilizador"
  }
 }

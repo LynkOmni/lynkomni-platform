@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "אַקטיווע סעסיעס",
   "ad_add": "לייגט צו אַן אַדרעס",
@@ -297,6 +297,7 @@
   "page_answers": "מײַנע ענטפֿערס",
   "page_assist": "שמועסן מיט LynkAssist",
   "page_attendance": "מײַנע פּרטים (אַנוועזנהייט)",
+  "page_bets": "מײַנע געוועטן",
   "page_billing": "אַבאָנעמענטן און רעכענונגען",
   "page_businesses": "געשעפֿטן און אָרגאַניזאַציעס",
   "page_buyers": "פֿירמעס וואָס איר באַליפֿערט",
@@ -305,6 +306,7 @@
   "page_collect": "אָפּנעם־קאָד",
   "page_device": "דער מכשיר",
   "page_documents": "דאָקומענטן",
+  "page_essential": "צאָלט אַ צושטעלער",
   "page_expenses": "מײַנע הוצאות",
   "page_ideas": "געדאַנקען און אָפּשאַצונגען",
   "page_invoices": "פֿון אײַערע סאַפּלײַערס",
@@ -655,8 +657,6 @@
   "ws_title": "פֿירט אײַערע ענינים",
   "yes": "יאָ",
   "your_businesses": "אײַערע געשעפֿטן",
-  "your_lynkid": "אײַער LynkID",
-  "page_bets": "מײַנע געוועטן",
-  "page_essential": "צאָלט אַ צושטעלער"
+  "your_lynkid": "אײַער LynkID"
  }
 }

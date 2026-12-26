@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
  "texts": {
   "nma_academy": "Creați și urmați cursuri, cu lecții și certificate.",
   "nma_acc": "Țineți în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -40,6 +40,7 @@
   "nma_id": "Identitatea dumneavoastră în LynkOmni, aceeași pe fiecare dispozitiv.",
   "nma_inv": "Creați și trimiteți facturi și vedeți când sunt plătite.",
   "nma_jobs": "Publicați locuri de muncă, găsiți de lucru și angajați oameni.",
+  "nma_layout": "Așezați scaune, mese, paturi, tarabe și locuri de parcare cum doriți.",
   "nma_letter": "Noutăți despre produse, sfaturi și știri LynkOmni pe e-mail, doar când cereți.",
   "nma_map": "Găsiți locuri, obțineți indicații și desenați zone de livrare, chiar și fără internet.",
   "nma_market": "Găsiți și cumpărați din fiecare vitrină: magazine, vânzători și furnizori într-un singur loc.",
@@ -55,6 +56,7 @@
   "nma_queue": "Dați bonuri și chemați oamenii pe rând, fără aglomerație.",
   "nma_recover": "Urmăriți plățile eșuate ca clienții să poată plăti din nou.",
   "nma_rewards": "Răsplătește clienții fideli cu puncte, oferte și carduri cadou.",
+  "nma_rian": "AI-ul din LynkAssist care răspunde la întrebări deschise și verifică cifrele.",
   "nma_safety": "Raportați o problemă de siguranță și primiți ajutor rapid.",
   "nma_school": "Conduceți o școală: clase, taxe, note și părinți.",
   "nma_sdk": "Kituri de cod gata făcute pentru a construi aplicații.",
@@ -70,8 +72,6 @@
   "nma_vcard": "Carduri pentru cheltuieli, emise de un partener autorizat.",
   "nma_vote": "Organizați voturi și alegeri sigure pentru orice grup.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Ce este {name}?",
-  "nma_layout": "Așezați scaune, mese, paturi, tarabe și locuri de parcare cum doriți.",
-  "nma_rian": "AI-ul din LynkAssist care răspunde la întrebări deschise și verifică cifrele."
+  "nmi_what_q": "Ce este {name}?"
  }
 }

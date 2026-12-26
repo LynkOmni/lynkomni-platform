@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "ئاكتىپ سۆھبەتلەر",
   "ad_add": "ئادرېس قوشۇڭ",
@@ -297,6 +297,7 @@
   "page_answers": "جاۋابلىرىم",
   "page_assist": "LynkAssist بىلەن پاراڭلىشىش",
   "page_attendance": "ئۇچۇرلىرىم (قاتنىشىش)",
+  "page_bets": "دوغىلىرىم",
   "page_billing": "مۇشتەرى بولۇش ۋە ھەق ئېلىش",
   "page_businesses": "كارخانىلار ۋە تەشكىلاتلار",
   "page_buyers": "سىز مال تەمىنلەيدىغان شىركەتلەر",
@@ -305,6 +306,7 @@
   "page_collect": "ئېلىش كودى",
   "page_device": "بۇ ئۈسكۈنە",
   "page_documents": "ھۆججەتلەر",
+  "page_essential": "تەمىنلىگۈچىگە تۆلەش",
   "page_expenses": "مېنىڭ چىقىملىرىم",
   "page_ideas": "پىكىرلەر ۋە باھالار",
   "page_invoices": "تەمىنلىگۈچىلىرىڭىزدىن",
@@ -655,8 +657,6 @@
   "ws_title": "ئىشلىرىڭىزنى باشقۇرۇڭ",
   "yes": "ھەئە",
   "your_businesses": "كارخانىلىرىڭىز",
-  "your_lynkid": "سىزنىڭ LynkID ىڭىز",
-  "page_bets": "دوغىلىرىم",
-  "page_essential": "تەمىنلىگۈچىگە تۆلەش"
+  "your_lynkid": "سىزنىڭ LynkID ىڭىز"
  }
 }

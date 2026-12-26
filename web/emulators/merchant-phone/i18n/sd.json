@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -233,9 +233,11 @@
   "it_approvals": "منظوريون",
   "it_ask": "سوال پڇو",
   "it_assistant": "مددگار",
+  "it_assistant_chat": "LynkAssist سان چيٽ",
   "it_attendance": "حاضري",
   "it_audit_export": "آڊٽ ايڪسپورٽ",
   "it_automations": "خودڪار ڪم",
+  "it_betting": "شرط",
   "it_bookings": "بڪنگون",
   "it_books": "کاتا",
   "it_branches": "شاخون",
@@ -243,7 +245,9 @@
   "it_brand_offers": "برانڊ آڇون",
   "it_business_passport": "ڪاروباري پاسپورٽ",
   "it_business_profile": "ڪاروباري پروفائل",
+  "it_buy_many": "ڪيترن ماڻهن لاءِ خريد ڪريو",
   "it_campaigns": "مهمون",
+  "it_card_office": "ڪمپني ڪارڊ",
   "it_cards": "ڪارڊ",
   "it_cash_book": "نقدي ڪتاب",
   "it_cash_expected": "توهان وٽ هئڻ واري نقدي",
@@ -811,10 +815,6 @@
   "write_message": "پيغام لکو",
   "wrong_code": "غلط ڪوڊ. ٻيهر ڪوشش ڪريو.",
   "your_data_yours": "توهان جو ڊيٽا توهان جو آهي. ڪنهن به وقت ايڪسپورٽ ڪريو.",
-  "your_phone": "توهان جو فون نمبر",
-  "it_betting": "شرط",
-  "it_buy_many": "ڪيترن ماڻهن لاءِ خريد ڪريو",
-  "it_assistant_chat": "LynkAssist سان چيٽ",
-  "it_card_office": "ڪمپني ڪارڊ"
+  "your_phone": "توهان جو فون نمبر"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Аккаунт",
   "active": "Активно",
@@ -233,9 +233,11 @@
   "it_approvals": "Одобрения",
   "it_ask": "Задать вопрос",
   "it_assistant": "Помощник",
+  "it_assistant_chat": "Чат с LynkAssist",
   "it_attendance": "Посещаемость",
   "it_audit_export": "Экспорт для аудита",
   "it_automations": "Автоматизации",
+  "it_betting": "Ставки",
   "it_bookings": "Брони",
   "it_books": "Учёт",
   "it_branches": "Филиалы",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Предложения брендов",
   "it_business_passport": "Паспорт бизнеса",
   "it_business_profile": "Профиль бизнеса",
+  "it_buy_many": "Купить для многих",
   "it_campaigns": "Кампании",
+  "it_card_office": "Корпоративные карты",
   "it_cards": "Карты",
   "it_cash_book": "Кассовая книга",
   "it_cash_expected": "Сколько наличных должно быть",
@@ -811,10 +815,6 @@
   "write_message": "Написать сообщение",
   "wrong_code": "Неверный код. Попробуйте ещё раз.",
   "your_data_yours": "Ваши данные принадлежат вам. Экспортируйте их в любое время.",
-  "your_phone": "Ваш номер телефона",
-  "it_betting": "Ставки",
-  "it_buy_many": "Купить для многих",
-  "it_assistant_chat": "Чат с LynkAssist",
-  "it_card_office": "Корпоративные карты"
+  "your_phone": "Ваш номер телефона"
  }
 }

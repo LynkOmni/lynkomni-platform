@@ -1,4 +1,4 @@
-/* Visitors invited before the day (ts/src/visitlive.ts): the business's cards and the kiosk's steps. */
+/* Visitors invited before the day (ts/src/visitorlive.ts): the business's cards and the kiosk's steps. */
 .vp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .vp-item { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); min-inline-size: 0; } .vp-item p, .vp-card h2 { margin: 0; overflow-wrap: anywhere; } .vp-item strong { color: var(--text-primary); }
 .vp-card { display: grid; gap: 12px; } .vp-code { padding: 8px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); font-weight: 600; } .vp-acts { display: flex; flex-wrap: wrap; gap: 8px; } .vp-form { display: grid; gap: 12px; }
 .vp-card .fld, .vp-kiosk .fld { display: grid; gap: 4px; min-inline-size: 0; text-align: start; } .fld > span { font-weight: 600; overflow-wrap: anywhere; } .vp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; align-items: end; }

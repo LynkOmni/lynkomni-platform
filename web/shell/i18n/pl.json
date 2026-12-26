@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1499,6 +1499,9 @@
   "sme_report": "Zgłoś",
   "sme_sent": "LynkOmni wysłał Ci to {when}.",
   "sme_title": "Czy to LynkOmni mi to wysłał?",
+  "sn_help": "Wspólne ekrany pokazują tylko pierwsze imię lub nazwę wybraną przez osobę, nigdy pełne imię i nazwisko.",
+  "sn_initials": "Tylko inicjały",
+  "sn_title": "Imiona na wspólnych ekranach",
   "spm_again": "Nierozwiązane? Napisz ponownie w ciągu {days} dni, a otworzy się znowu.",
   "spm_answered": "{name}: jest odpowiedź na Twoje zgłoszenie",
   "spm_number": "Numer Twojego zgłoszenia to {id}. Człowiek odpowie do {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika",
-  "sn_help": "Wspólne ekrany pokazują tylko pierwsze imię lub nazwę wybraną przez osobę, nigdy pełne imię i nazwisko.",
-  "sn_initials": "Tylko inicjały",
-  "sn_title": "Imiona na wspólnych ekranach"
+  "your_handle_user": "Twoja nazwa użytkownika"
  }
 }

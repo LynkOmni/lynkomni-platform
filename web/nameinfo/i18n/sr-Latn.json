@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
  "texts": {
   "nma_academy": "Napravite i pohađajte kurseve sa lekcijama i sertifikatima.",
   "nma_acc": "Držite knjige, troškove i izveštaje u redu.",
@@ -40,6 +40,7 @@
   "nma_id": "Vaš sopstveni identitet u LynkOmni, isti na svakom uređaju.",
   "nma_inv": "Napravite i pošaljite fakture i vidite kada su plaćene.",
   "nma_jobs": "Objavljujte poslove, nađite posao i zapošljavajte ljude.",
+  "nma_layout": "Rasporedite sedišta, stolove, krevete, tezge i parking kako želite.",
   "nma_letter": "Novosti o proizvodima, saveti i vesti iz LynkOmni imejlom, samo kada zatražite.",
   "nma_map": "Pronađite mesta, dobijte uputstva za put i nacrtajte zone dostave, i bez interneta.",
   "nma_market": "Pronađite i kupujte iz svakog izloga: prodavnice, prodavci i dobavljači na jednom mestu.",
@@ -55,6 +56,7 @@
   "nma_queue": "Delite listiće i prozivajte ljude redom, bez gužve.",
   "nma_recover": "Pratite neuspela plaćanja da bi kupci mogli ponovo da plate.",
   "nma_rewards": "Nagradite verne kupce bodovima, ponudama i poklon karticama.",
+  "nma_rian": "AI unutar LynkAssist koji odgovara na otvorena pitanja i proverava cifre.",
   "nma_safety": "Prijavite bezbednosni problem i brzo dobijte pomoć.",
   "nma_school": "Vodite školu: odeljenja, naknade, ocene i roditelje.",
   "nma_sdk": "Gotovi kompleti koda za izradu aplikacija.",
@@ -70,8 +72,6 @@
   "nma_vcard": "Kartice za potrošnju koje izdaje licencirani partner.",
   "nma_vote": "Sprovodite bezbedna glasanja i izbore za bilo koju grupu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Šta je {name}?",
-  "nma_layout": "Rasporedite sedišta, stolove, krevete, tezge i parking kako želite.",
-  "nma_rian": "AI unutar LynkAssist koji odgovara na otvorena pitanja i proverava cifre."
+  "nmi_what_q": "Šta je {name}?"
  }
 }

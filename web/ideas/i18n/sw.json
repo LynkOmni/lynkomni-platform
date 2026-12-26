@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Bila jina langu",
   "fk_back": "Rudi kwenye wazo langu",
@@ -59,6 +59,7 @@
   "fk_open_case": "Fungua kesi ya usaidizi",
   "fk_private_note": "Ni wafanyakazi wa LynkOmni pekee wanaoona makadirio. Hayaonyeshwi kwa mtu mwingine yeyote.",
   "fk_public": "Ionyeshe kwenye ubao wa mawazo",
+  "fk_qr": "Una wazo la kuboresha hili? Skani kwa simu yako.",
   "fk_rate": "Kadiria huduma hii",
   "fk_rate_q": "{service} ni nzuri kiasi gani kwako?",
   "fk_rated": "Asante kwa kukadiria.",
@@ -106,7 +107,6 @@
   "fk_votes": "Kura: {n}",
   "fk_what": "Ni kuhusu nini?",
   "fk_wrong": "Kuna hitilafu?",
-  "fk_wrong_note": "Hitilafu hufungua kesi ya usaidizi, ili isipotee kamwe kati ya mawazo. Suala la usalama huenda kwenye ripoti ya usalama.",
-  "fk_qr": "Una wazo la kuboresha hili? Skani kwa simu yako."
+  "fk_wrong_note": "Hitilafu hufungua kesi ya usaidizi, ili isipotee kamwe kati ya mawazo. Suala la usalama huenda kwenye ripoti ya usalama."
  }
 }

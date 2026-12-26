@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Etkin oturumlar",
   "ad_add": "Adres ekle",
@@ -297,6 +297,7 @@
   "page_answers": "Yanıtlarım",
   "page_assist": "LynkAssist ile sohbet",
   "page_attendance": "Bilgilerim (devam)",
+  "page_bets": "Bahislerim",
   "page_billing": "Abonelikler ve faturalandırma",
   "page_businesses": "İşletmeler ve kuruluşlar",
   "page_buyers": "Tedarik ettiğiniz şirketler",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Bu cihaz",
   "page_documents": "Belgeler",
+  "page_essential": "Sağlayıcıya öde",
   "page_expenses": "Masraflarım",
   "page_ideas": "Fikirler ve puanlar",
   "page_invoices": "Tedarikçilerinizden",
@@ -655,8 +657,6 @@
   "ws_title": "İşlerinizi yönetin",
   "yes": "Evet",
   "your_businesses": "İşletmeleriniz",
-  "your_lynkid": "LynkID'niz",
-  "page_bets": "Bahislerim",
-  "page_essential": "Sağlayıcıya öde"
+  "your_lynkid": "LynkID'niz"
  }
 }

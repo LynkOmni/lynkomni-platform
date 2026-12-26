@@ -2,10 +2,10 @@
 import json, os, unittest
 from datetime import datetime, timezone
 
-from core import visits as V
+from core import visitors as V
 from people.attendance import DAY
 import tests.test_attendance as TA
-from tools import visits_vectors as VV
+from tools import visitors_vectors as VV
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
@@ -15,7 +15,7 @@ D = lambda n: datetime.fromtimestamp(T0 + n * DAY, tz=timezone.utc).date().isofo
 
 class Shared(unittest.TestCase):
     def test_generated_files_are_fresh(self):
-        self.assertEqual(read("ts/src/visits.generated.ts"), VV.register()); self.assertEqual(json.loads(read("contract/vectors/visits.v1.json")), json.loads(json.dumps(VV.cases())))
+        self.assertEqual(read("ts/src/visitors.generated.ts"), VV.register()); self.assertEqual(json.loads(read("contract/vectors/visitors.v1.json")), json.loads(json.dumps(VV.cases())))
 
 
 class Visits(unittest.TestCase):

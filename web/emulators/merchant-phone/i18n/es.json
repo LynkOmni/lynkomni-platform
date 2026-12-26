@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Cuenta",
   "active": "Activo",
@@ -233,9 +233,11 @@
   "it_approvals": "Aprobaciones",
   "it_ask": "Hacer una pregunta",
   "it_assistant": "Asistente",
+  "it_assistant_chat": "Chatear con LynkAssist",
   "it_attendance": "Asistencia",
   "it_audit_export": "Exportación de auditoría",
   "it_automations": "Automatizaciones",
+  "it_betting": "Apuestas",
   "it_bookings": "Reservas",
   "it_books": "Cuentas",
   "it_branches": "Sucursales",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Ofertas de marcas",
   "it_business_passport": "Pasaporte del negocio",
   "it_business_profile": "Perfil del negocio",
+  "it_buy_many": "Comprar para muchas personas",
   "it_campaigns": "Campañas",
+  "it_card_office": "Tarjetas de empresa",
   "it_cards": "Tarjetas",
   "it_cash_book": "Libro de caja",
   "it_cash_expected": "Efectivo que debería tener",
@@ -811,10 +815,6 @@
   "write_message": "Escriba un mensaje",
   "wrong_code": "Código incorrecto. Inténtelo de nuevo.",
   "your_data_yours": "Sus datos son suyos. Expórtelos cuando quiera.",
-  "your_phone": "Su número de teléfono",
-  "it_betting": "Apuestas",
-  "it_buy_many": "Comprar para muchas personas",
-  "it_assistant_chat": "Chatear con LynkAssist",
-  "it_card_office": "Tarjetas de empresa"
+  "your_phone": "Su número de teléfono"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "קורסן און טריינינג",
   "nm_acc": "בוכהאַלטונג",
@@ -75,6 +75,7 @@
   "nm_recover": "ראַטעווען דורכגעפֿאַלענע צאָלונגען",
   "nm_renamed": "{old} האט א נייעם נאמען: {name}. גאָרנישט אַנדערש ענדערט זיך.",
   "nm_rewards": "געטרײַשאַפֿט",
+  "nm_rian": "AI־מוח",
   "nm_safety": "זיכערקייט און מעלדן",
   "nm_say": "אַזוי זאָגט מען: {spoken}",
   "nm_school": "שול־פֿאַרוואַלטונג",
@@ -92,7 +93,6 @@
   "nm_vcard": "ווירטועלע קאַרטלעך",
   "nm_vote": "שטימען",
   "nm_welcome_start": "הייבט אָן דאָ",
-  "nm_welcome_title": "ברוך הבא צו {name}",
-  "nm_rian": "AI־מוח"
+  "nm_welcome_title": "ברוך הבא צו {name}"
  }
 }

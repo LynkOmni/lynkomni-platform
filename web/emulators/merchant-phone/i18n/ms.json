@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -233,9 +233,11 @@
   "it_approvals": "Kelulusan",
   "it_ask": "Tanya soalan",
   "it_assistant": "Pembantu",
+  "it_assistant_chat": "Bersembang dengan LynkAssist",
   "it_attendance": "Kehadiran",
   "it_audit_export": "Eksport audit",
   "it_automations": "Automasi",
+  "it_betting": "Pertaruhan",
   "it_bookings": "Senarai tempahan",
   "it_books": "Buku akaun",
   "it_branches": "Cawangan",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Tawaran jenama",
   "it_business_passport": "Pasport perniagaan",
   "it_business_profile": "Profil perniagaan",
+  "it_buy_many": "Beli untuk ramai orang",
   "it_campaigns": "Kempen",
+  "it_card_office": "Kad syarikat",
   "it_cards": "Kad",
   "it_cash_book": "Buku tunai",
   "it_cash_expected": "Tunai yang sepatutnya ada",
@@ -811,10 +815,6 @@
   "write_message": "Tulis mesej",
   "wrong_code": "Kod salah. Cuba lagi.",
   "your_data_yours": "Data anda milik anda. Eksport pada sebarang masa.",
-  "your_phone": "Nombor telefon anda",
-  "it_betting": "Pertaruhan",
-  "it_buy_many": "Beli untuk ramai orang",
-  "it_assistant_chat": "Bersembang dengan LynkAssist",
-  "it_card_office": "Kad syarikat"
+  "your_phone": "Nombor telefon anda"
  }
 }

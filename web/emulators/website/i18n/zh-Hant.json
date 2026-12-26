@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
+ "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "清除我的設定",
   "ws_ck_clear_keeps": "你的登入、未送出的輸入以及等待送出的紀錄會保留。",
   "ws_ck_cleared": "已在這台裝置上清除的設定：{n}。",
+  "ws_ck_coming": "即將到來的事項，以便不用連網也能響鈴",
   "ws_ck_data_meter": "您本月的行動數據和您的限額",
   "ws_ck_device_key": "一把鎖住您待發回答的鑰匙，讓別人無法讀取",
   "ws_ck_device_only": "僅在這台裝置上",
@@ -359,6 +360,7 @@
   "ws_ck_never_third_party_cookies": "沒有其他公司的 Cookie",
   "ws_ck_never_tracking_pixels": "沒有追蹤像素",
   "ws_ck_none_optional": "LynkOmni 目前不保存任何可選內容。",
+  "ws_ck_notice_choices": "哪些內容可以打擾您、您的安靜時段，以及您選擇「以後再說」的回答",
   "ws_ck_place_cache": "應用程式檔案",
   "ws_ck_place_cookie": "一個小 Cookie",
   "ws_ck_place_indexed_db": "離線資料庫",
@@ -368,6 +370,8 @@
   "ws_ck_saved_posts": "您為離線閱讀而儲存的 LynkBlog 文章",
   "ws_ck_signin": "讓你在這台裝置上保持登入",
   "ws_ck_site_choices": "您的國家、語言和輕量模式",
+  "ws_ck_sound_files": "您為通知選擇或錄製的聲音",
+  "ws_ck_sound_picks": "每組通知播放哪個聲音",
   "ws_ck_sounds": "你的聲音和震動選擇",
   "ws_ck_synced": "也在你的帳戶中，在你登入的每台裝置上",
   "ws_ck_title": "Cookie 以及我們在你裝置上保存的內容",
@@ -1223,6 +1227,7 @@
   "ws_wo_k_video_recorder": "錄影機",
   "ws_wo_k_weighbridge": "地磅",
   "ws_wo_lead": "請在包裝盒或說明書上查詢以下任一標準。",
+  "ws_wo_model": "型號",
   "ws_wo_models": "此列表顯示硬體種類。型號經過真實測試後才會加入。",
   "ws_wo_nav": "適用於 LynkOmni",
   "ws_wo_partner": "透過您所在國家的持牌合作伙伴",
@@ -1230,11 +1235,6 @@
   "ws_wo_title": "適用於 LynkOmni 的硬體",
   "ws_wo_used": "使用者",
   "ws_year": "每年 {price}",
-  "ws_yearly": "按年",
-  "ws_ck_coming": "即將到來的事項，以便不用連網也能響鈴",
-  "ws_ck_notice_choices": "哪些內容可以打擾您、您的安靜時段，以及您選擇「以後再說」的回答",
-  "ws_ck_sound_files": "您為通知選擇或錄製的聲音",
-  "ws_ck_sound_picks": "每組通知播放哪個聲音",
-  "ws_wo_model": "型號"
+  "ws_yearly": "按年"
  }
 }

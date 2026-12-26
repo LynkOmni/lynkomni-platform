@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Sin mi nombre",
   "fk_back": "Volver a mi idea",
@@ -59,6 +59,7 @@
   "fk_open_case": "Abrir un caso de soporte",
   "fk_private_note": "Solo el personal de LynkOmni ve las valoraciones. Nunca se muestran a nadie más.",
   "fk_public": "Mostrarla en el tablero de ideas",
+  "fk_qr": "¿Una idea para mejorar esto? Escanee con su teléfono.",
   "fk_rate": "Valorar este servicio",
   "fk_rate_q": "¿Qué tal le funciona {service}?",
   "fk_rated": "Gracias por su valoración.",
@@ -106,7 +107,6 @@
   "fk_votes": "Votos: {n}",
   "fk_what": "¿De qué se trata?",
   "fk_wrong": "¿Algo va mal?",
-  "fk_wrong_note": "Una avería abre un caso de soporte, para que nunca se pierda entre las ideas. Un asunto de seguridad va a un informe de seguridad.",
-  "fk_qr": "¿Una idea para mejorar esto? Escanee con su teléfono."
+  "fk_wrong_note": "Una avería abre un caso de soporte, para que nunca se pierda entre las ideas. Un asunto de seguridad va a un informe de seguridad."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
+ "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže da vodite posao, novac i život, sve iz jedne aplikacije, na mreži ili van nje. Pravi ga CruxOmni Group.",
   "seo_desc_www-about-facts": "Svaka brojka na ovoj stranici dolazi iz naših sopstvenih evidencija. Ovu stranicu smete da citirate.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Obriši moja podešavanja",
   "ws_ck_clear_keeps": "Vaša prijava, neposlati tekst i zapisi koji čekaju slanje ostaju.",
   "ws_ck_cleared": "Obrisana podešavanja na ovom uređaju: {n}.",
+  "ws_ck_coming": "Šta uskoro dolazi, da zvoni bez interneta",
   "ws_ck_data_meter": "Vaši mobilni podaci ovog meseca i vaše ograničenje",
   "ws_ck_device_key": "Ključ koji zaključava vaše odgovore na čekanju da ih niko drugi ne pročita",
   "ws_ck_device_only": "Samo na ovom uređaju",
@@ -359,6 +360,7 @@
   "ws_ck_never_third_party_cookies": "Nema kolačića drugih firmi",
   "ws_ck_never_tracking_pixels": "Nema piksela za praćenje",
   "ws_ck_none_optional": "LynkOmni danas ne čuva ništa neobavezno.",
+  "ws_ck_notice_choices": "Koliko sme da stigne do vas, tiho vreme i vaši odgovori Ne sada",
   "ws_ck_place_cache": "Datoteke aplikacije",
   "ws_ck_place_cookie": "Jedan mali kolačić",
   "ws_ck_place_indexed_db": "Baza podataka van mreže",
@@ -368,6 +370,8 @@
   "ws_ck_saved_posts": "Objave iz LynkBlog koje ste sačuvali za čitanje van mreže",
   "ws_ck_signin": "Drži vas prijavljenima na ovom uređaju",
   "ws_ck_site_choices": "Vaša zemlja, jezik i laki režim",
+  "ws_ck_sound_files": "Zvukovi koje ste izabrali ili snimili za svoja obaveštenja",
+  "ws_ck_sound_picks": "Koji zvuk pušta svaka grupa obaveštenja",
   "ws_ck_sounds": "Vaši izbori zvuka i vibracije",
   "ws_ck_synced": "I u vašem nalogu, na svakom uređaju na koji se prijavite",
   "ws_ck_title": "Kolačići i šta čuvamo na vašem uređaju",
@@ -1223,6 +1227,7 @@
   "ws_wo_k_video_recorder": "Video snimač",
   "ws_wo_k_weighbridge": "Kolska vaga",
   "ws_wo_lead": "Potražite jedan od ovih standarda na kutiji ili u uputstvu.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Spisak prikazuje vrste opreme. Model se dodaje posle stvarnog testa.",
   "ws_wo_nav": "Radi sa LynkOmni",
   "ws_wo_partner": "Preko ovlašćenog partnera u vašoj zemlji",
@@ -1230,11 +1235,6 @@
   "ws_wo_title": "Oprema koja radi sa LynkOmni",
   "ws_wo_used": "Koristi ga",
   "ws_year": "{price} godišnje",
-  "ws_yearly": "Godišnje",
-  "ws_ck_coming": "Šta uskoro dolazi, da zvoni bez interneta",
-  "ws_ck_notice_choices": "Koliko sme da stigne do vas, tiho vreme i vaši odgovori Ne sada",
-  "ws_ck_sound_files": "Zvukovi koje ste izabrali ili snimili za svoja obaveštenja",
-  "ws_ck_sound_picks": "Koji zvuk pušta svaka grupa obaveštenja",
-  "ws_wo_model": "Model"
+  "ws_yearly": "Godišnje"
  }
 }

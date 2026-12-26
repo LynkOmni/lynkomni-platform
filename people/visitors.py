@@ -1,11 +1,11 @@
-"""Visitors who are invited before the day (LynkAttend, build section 13; rules core/visits.py and catalog/visits.v1.json). The cloud side: invitations and
+"""Visitors who are invited before the day (LynkAttend, build section 13; rules core/visitors.py and catalog/visitors.v1.json). The cloud side: invitations and
 a manager's yes, the business's paper and its versions, the managers' names to check, the code at the kiosk, and forgetting it all in time. A name and
 a signature live only in the vault, a code only scrambled; an event carries neither."""
 import datetime as dt, json, secrets, time, uuid
 from people import common
 from zoneinfo import ZoneInfo
 
-from core import visits as V
+from core import visitors as V
 from core.secrethash import lookup_digest
 
 DAY = 86400

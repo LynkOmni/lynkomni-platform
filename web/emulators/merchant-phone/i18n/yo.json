@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -233,9 +233,11 @@
   "it_approvals": "Ìfọwọ́sí",
   "it_ask": "Béèrè ìbéèrè",
   "it_assistant": "Olùrànlọ́wọ́",
+  "it_assistant_chat": "Bá LynkAssist jíròrò",
   "it_attendance": "Wíwá síbi iṣẹ́",
   "it_audit_export": "Gbígbé jáde fún àyẹ̀wò",
   "it_automations": "Iṣẹ́ aládàáṣe",
+  "it_betting": "Tẹ́tẹ́",
   "it_bookings": "Àwọn ìfipamọ́",
   "it_books": "Ìwé ìṣirò",
   "it_branches": "Àwọn ẹ̀ka",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Ìfilọ̀ àmì ọjà",
   "it_business_passport": "Ìwé ìrìnnà iṣẹ́ òwò",
   "it_business_profile": "Ìwífún iṣẹ́ òwò",
+  "it_buy_many": "Ra fún ọ̀pọ̀ ènìyàn",
   "it_campaigns": "Àwọn ìpolongo",
+  "it_card_office": "Káàdì ilé iṣẹ́",
   "it_cards": "Àwọn káàdì",
   "it_cash_book": "Ìwé owó ọwọ́",
   "it_cash_expected": "Owó tí ó yẹ kí ẹ ní",
@@ -811,10 +815,6 @@
   "write_message": "Kọ ọ̀rọ̀",
   "wrong_code": "Kóòdù kò tọ̀nà. Ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
   "your_data_yours": "Dátà yín jẹ́ tiyín. Ẹ gbé e jáde nígbàkigbà.",
-  "your_phone": "Nọ́mbà fóònù yín",
-  "it_betting": "Tẹ́tẹ́",
-  "it_buy_many": "Ra fún ọ̀pọ̀ ènìyàn",
-  "it_assistant_chat": "Bá LynkAssist jíròrò",
-  "it_card_office": "Káàdì ilé iṣẹ́"
+  "your_phone": "Nọ́mbà fóònù yín"
  }
 }

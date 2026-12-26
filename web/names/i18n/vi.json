@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "Khóa học & đào tạo",
   "nm_acc": "Kế toán",
@@ -75,6 +75,7 @@
   "nm_recover": "Cứu thanh toán thất bại",
   "nm_renamed": "{old} có tên mới: {name}. Mọi thứ khác giữ nguyên.",
   "nm_rewards": "Khách hàng thân thiết",
+  "nm_rian": "Bộ não AI",
   "nm_safety": "An toàn và báo cáo",
   "nm_say": "Cách đọc: {spoken}",
   "nm_school": "Quản lý trường học",
@@ -92,7 +93,6 @@
   "nm_vcard": "Thẻ ảo",
   "nm_vote": "Bỏ phiếu",
   "nm_welcome_start": "Bắt đầu tại đây",
-  "nm_welcome_title": "Chào mừng bạn đến với {name}",
-  "nm_rian": "Bộ não AI"
+  "nm_welcome_title": "Chào mừng bạn đến với {name}"
  }
 }

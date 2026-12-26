@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Ngaphandle kwegama lami",
   "fk_back": "Buyela emqondweni wami",
@@ -59,6 +59,7 @@
   "fk_open_case": "Vula icala losizo",
   "fk_private_note": "Abasebenzi be-LynkOmni kuphela ababona izilinganiso. Azikhonjiswa omunye umuntu.",
   "fk_public": "Ukhombise ebhodini lemiqondo",
+  "fk_qr": "Unombono wokwenza lokhu kube ngcono? Skena ngefoni yakho.",
   "fk_rate": "Linganisa le sevisi",
   "fk_rate_q": "I-{service} ikulungele kangakanani?",
   "fk_rated": "Siyabonga ngokulinganisa.",
@@ -106,7 +107,6 @@
   "fk_votes": "Amavoti: {n}",
   "fk_what": "Kumayelana nani?",
   "fk_wrong": "Kukhona okungahambi kahle?",
-  "fk_wrong_note": "Iphutha livula icala losizo, ukuze lingalahleki phakathi kwemiqondo. Udaba lokuphepha luya embikweni wokuphepha.",
-  "fk_qr": "Unombono wokwenza lokhu kube ngcono? Skena ngefoni yakho."
+  "fk_wrong_note": "Iphutha livula icala losizo, ukuze lingalahleki phakathi kwemiqondo. Udaba lokuphepha luya embikweni wokuphepha."
  }
 }

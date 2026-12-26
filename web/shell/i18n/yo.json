@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1499,6 +1499,9 @@
   "sme_report": "Fi ẹjọ́ sùn",
   "sme_sent": "LynkOmni fi èyí ránṣẹ́ sí yín ní {when}.",
   "sme_title": "Ṣé LynkOmni ló fi èyí ránṣẹ́ sí mi?",
+  "sn_help": "Àwọn ojú ẹ̀rọ àjọlò máa ń fi orúkọ àkọ́kọ́ tàbí orúkọ tí ẹni náà yàn nìkan hàn, kì í ṣe orúkọ kíkún láé.",
+  "sn_initials": "Àwọn lẹ́tà ìbẹ̀rẹ̀ nìkan",
+  "sn_title": "Àwọn orúkọ lórí àwọn ojú ẹ̀rọ àjọlò",
   "spm_again": "Kò tíì yanjú? Ẹ kọ̀wé lẹ́ẹ̀kan sí i láàárín ọjọ́ {days}, yóò sì tún ṣí.",
   "spm_answered": "{name} ti dáhùn ìbéèrè yín",
   "spm_number": "Nọ́mbà ìbéèrè yín ni {id}. Ènìyàn yóò dáhùn kí ó tó di {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Orúkọ ìdánimọ̀ iṣẹ́ yín",
   "your_handle_partner": "Orúkọ ìdánimọ̀ alábàáṣiṣẹ́pọ̀ yín",
   "your_handle_shop": "Orúkọ ìdánimọ̀ ṣọ́ọ̀bù yín",
-  "your_handle_user": "Orúkọ olùmúlò yín",
-  "sn_help": "Àwọn ojú ẹ̀rọ àjọlò máa ń fi orúkọ àkọ́kọ́ tàbí orúkọ tí ẹni náà yàn nìkan hàn, kì í ṣe orúkọ kíkún láé.",
-  "sn_initials": "Àwọn lẹ́tà ìbẹ̀rẹ̀ nìkan",
-  "sn_title": "Àwọn orúkọ lórí àwọn ojú ẹ̀rọ àjọlò"
+  "your_handle_user": "Orúkọ olùmúlò yín"
  }
 }

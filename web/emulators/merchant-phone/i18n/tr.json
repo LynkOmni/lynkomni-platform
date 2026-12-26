@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -233,9 +233,11 @@
   "it_approvals": "Onaylar",
   "it_ask": "Soru sor",
   "it_assistant": "Asistan",
+  "it_assistant_chat": "LynkAssist ile sohbet",
   "it_attendance": "Devam",
   "it_audit_export": "Denetim dışa aktarımı",
   "it_automations": "Otomasyonlar",
+  "it_betting": "Bahis",
   "it_bookings": "Rezervasyonlar",
   "it_books": "Defterler",
   "it_branches": "Şubeler",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Marka teklifleri",
   "it_business_passport": "İşletme pasaportu",
   "it_business_profile": "İşletme profili",
+  "it_buy_many": "Birçok kişi için al",
   "it_campaigns": "Kampanyalar",
+  "it_card_office": "Şirket kartları",
   "it_cards": "Kartlar",
   "it_cash_book": "Kasa defteri",
   "it_cash_expected": "Olması gereken nakit",
@@ -811,10 +815,6 @@
   "write_message": "Mesaj yazın",
   "wrong_code": "Yanlış kod. Tekrar deneyin.",
   "your_data_yours": "Verileriniz sizindir. İstediğiniz zaman dışa aktarın.",
-  "your_phone": "Telefon numaranız",
-  "it_betting": "Bahis",
-  "it_buy_many": "Birçok kişi için al",
-  "it_assistant_chat": "LynkAssist ile sohbet",
-  "it_card_office": "Şirket kartları"
+  "your_phone": "Telefon numaranız"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "فعال ناستې",
   "ad_add": "پته ورزیاته کړئ",
@@ -297,6 +297,7 @@
   "page_answers": "زما ځوابونه",
   "page_assist": "له LynkAssist سره چټ",
   "page_attendance": "زما معلومات (حاضري)",
+  "page_bets": "زما شرطونه",
   "page_billing": "ګډونونه او بلونه",
   "page_businesses": "سوداګرۍ او سازمانونه",
   "page_buyers": "هغه شرکتونه چې تاسو ورته توکي ورکوئ",
@@ -305,6 +306,7 @@
   "page_collect": "د اخیستلو کوډ",
   "page_device": "دا وسیله",
   "page_documents": "اسناد",
+  "page_essential": "چمتو کوونکي ته ورکړه",
   "page_expenses": "زما لګښتونه",
   "page_ideas": "نظرونه او ارزونې",
   "page_invoices": "ستاسو له عرضه کوونکو",
@@ -655,8 +657,6 @@
   "ws_title": "خپلې چارې اداره کړئ",
   "yes": "هو",
   "your_businesses": "ستاسو سوداګرۍ",
-  "your_lynkid": "ستاسو LynkID",
-  "page_bets": "زما شرطونه",
-  "page_essential": "چمتو کوونکي ته ورکړه"
+  "your_lynkid": "ستاسو LynkID"
  }
 }

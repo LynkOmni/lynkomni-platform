@@ -28,7 +28,6 @@ import { SD_PAGES } from "../src/serviceview.js";
 import { GD_PAGES } from "../src/guardview.js";
 import { PRP_PAGES } from "../src/propertyview.js";
 import { SCH_PAGES } from "../src/schoolview.js";
-import { PRP_PAGES } from "../src/propertyview.js";
 import { scCommentParts } from "../src/schoollive.js";
 import { BO_PAGES } from "../src/bookview.js";
 import { TC_PAGES } from "../src/traceview.js";
@@ -1458,7 +1457,6 @@ test("LynkBooking's appointments on the desk: a day that must close, the round a
   g("round", 0, { name: "Ama", from: "11:00", to: "10:00", min: "30" }); act("vmdo:round"); assert.ok(clean().includes(EN["bo_why_time"]!)); g("round", 0, { from: "08:00", to: "08:10" }); act("vmdo:round"); assert.ok(clean().includes("These visits come too late: Ama"));   // 08:15 at the earliest
   put("ds", "4"); put("db", "5"); put("dg", "3"); put("dc", "30"); g("calls", 0, { name: "Ama", min: "10" }); act("vmdo:calls"); assert.equal(note(), EN["bo_why_number"]); put("dg", "2"); act("vmdo:calls"); assert.ok(clean().includes(EN["vm_call_none"]!));   // four doses are two people, and both second ones are kept
   act("sample"); h = clean(); assert.ok(h.includes("On the next day: Ama 09:00, Leo 11:00") && h.includes("On the day after: Nia 10:00") && h.includes("Go in this order: Leo, Nia, Ama") && h.includes("The round ends at 10:30.") && h.includes("Call now: Ama, Nia"));   // 08:15 to 08:55, 09:10 to 09:40, 10:00 to 10:30; Leo is 50 minutes away
-});
 });
 
 test("LynkProperty's pages: a place of one's own, then a labelled sample worked through every page", () => {

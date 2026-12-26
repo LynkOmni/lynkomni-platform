@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1499,6 +1499,9 @@
   "sme_report": "ሪፖርት አድርግ",
   "sme_sent": "LynkOmni ይህን በ{when} ልኮልዎታል።",
   "sme_title": "ይህን የላከልኝ LynkOmni ነው?",
+  "sn_help": "የጋራ ማያ ገጾች የመጀመሪያ ስምን ወይም ሰውየው የመረጠውን ስም ብቻ ያሳያሉ፣ ሙሉ ስምን በፍጹም አያሳዩም።",
+  "sn_initials": "የመጀመሪያ ፊደላት ብቻ",
+  "sn_title": "በጋራ ማያ ገጾች ላይ ያሉ ስሞች",
   "spm_again": "አልተፈታም? በ{days} ቀናት ውስጥ እንደገና ይጻፉ፣ እንደገና ይከፈታል።",
   "spm_answered": "{name} ለጥያቄዎ መልስ ሰጥተዋል",
   "spm_number": "የጥያቄዎ ቁጥር {id} ነው። ሰው እስከ {when} ድረስ ይመልሳል።",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
-  "sn_help": "የጋራ ማያ ገጾች የመጀመሪያ ስምን ወይም ሰውየው የመረጠውን ስም ብቻ ያሳያሉ፣ ሙሉ ስምን በፍጹም አያሳዩም።",
-  "sn_initials": "የመጀመሪያ ፊደላት ብቻ",
-  "sn_title": "በጋራ ማያ ገጾች ላይ ያሉ ስሞች"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
  }
 }

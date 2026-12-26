@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Active sessions",
   "ad_add": "Add an address",
@@ -297,6 +297,7 @@
   "page_answers": "My answers",
   "page_assist": "Chat with LynkAssist",
   "page_attendance": "My details (attendance)",
+  "page_bets": "My bets",
   "page_billing": "Subscriptions and billing",
   "page_businesses": "Businesses and organizations",
   "page_buyers": "Businesses you supply",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "This device",
   "page_documents": "Documents",
+  "page_essential": "Pay a provider",
   "page_expenses": "My expenses",
   "page_ideas": "Ideas and ratings",
   "page_invoices": "From your suppliers",
@@ -655,8 +657,6 @@
   "ws_title": "Run your affairs",
   "yes": "Yes",
   "your_businesses": "Your businesses",
-  "your_lynkid": "Your LynkID",
-  "page_bets": "My bets",
-  "page_essential": "Pay a provider"
+  "your_lynkid": "Your LynkID"
  }
 }

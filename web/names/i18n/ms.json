@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "Kursus & latihan",
   "nm_acc": "Perakaunan",
@@ -75,6 +75,7 @@
   "nm_recover": "Pemulihan bayaran gagal",
   "nm_renamed": "{old} mempunyai nama baharu: {name}. Tiada apa lagi yang berubah.",
   "nm_rewards": "Kesetiaan",
+  "nm_rian": "Otak AI",
   "nm_safety": "Keselamatan dan laporan",
   "nm_say": "Sebutannya: {spoken}",
   "nm_school": "Pengurusan sekolah",
@@ -92,7 +93,6 @@
   "nm_vcard": "Kad maya",
   "nm_vote": "Pengundian",
   "nm_welcome_start": "Mula di sini",
-  "nm_welcome_title": "Selamat datang ke {name}",
-  "nm_rian": "Otak AI"
+  "nm_welcome_title": "Selamat datang ke {name}"
  }
 }

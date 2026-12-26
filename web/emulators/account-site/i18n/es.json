@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Sesiones activas",
   "ad_add": "Añadir una dirección",
@@ -297,6 +297,7 @@
   "page_answers": "Mis respuestas",
   "page_assist": "Chatear con LynkAssist",
   "page_attendance": "Mis datos (asistencia)",
+  "page_bets": "Mis apuestas",
   "page_billing": "Suscripciones y facturación",
   "page_businesses": "Negocios y organizaciones",
   "page_buyers": "Empresas a las que suministra",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Este dispositivo",
   "page_documents": "Documentos",
+  "page_essential": "Pagar a un proveedor",
   "page_expenses": "Mis gastos",
   "page_ideas": "Ideas y valoraciones",
   "page_invoices": "De sus proveedores",
@@ -655,8 +657,6 @@
   "ws_title": "Gestione sus asuntos",
   "yes": "Sí",
   "your_businesses": "Sus negocios",
-  "your_lynkid": "Su LynkID",
-  "page_bets": "Mis apuestas",
-  "page_essential": "Pagar a un proveedor"
+  "your_lynkid": "Su LynkID"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1499,6 +1499,9 @@
   "sme_report": "Rapporter",
   "sme_sent": "LynkOmni sendte deg dette {when}.",
   "sme_title": "Har LynkOmni sendt meg dette?",
+  "sn_help": "Delte skjermer viser bare fornavnet eller navnet personen har valgt, aldri et helt navn.",
+  "sn_initials": "Bare initialer",
+  "sn_title": "Navn på delte skjermer",
   "spm_again": "Ikke løst? Skriv igjen innen {days} dager, så åpnes den på nytt.",
   "spm_answered": "{name} har svart på forespørselen din",
   "spm_number": "Nummeret på forespørselen er {id}. Et menneske svarer innen {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt",
-  "sn_help": "Delte skjermer viser bare fornavnet eller navnet personen har valgt, aldri et helt navn.",
-  "sn_initials": "Bare initialer",
-  "sn_title": "Navn på delte skjermer"
+  "your_handle_user": "Brukernavnet ditt"
  }
 }

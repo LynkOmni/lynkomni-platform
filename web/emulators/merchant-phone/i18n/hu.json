@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Fiók",
   "active": "Aktív",
@@ -233,9 +233,11 @@
   "it_approvals": "Jóváhagyások",
   "it_ask": "Kérdés feltevése",
   "it_assistant": "Asszisztens",
+  "it_assistant_chat": "Csevegés a LynkAssisttal",
   "it_attendance": "Jelenlét",
   "it_audit_export": "Exportálás audithoz",
   "it_automations": "Automatizálások",
+  "it_betting": "Fogadás",
   "it_bookings": "Foglalások",
   "it_books": "Könyvelés",
   "it_branches": "Fióktelepek",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Márkaajánlatok",
   "it_business_passport": "Vállalkozási útlevél",
   "it_business_profile": "Vállalkozási profil",
+  "it_buy_many": "Vásárlás több embernek",
   "it_campaigns": "Kampányok",
+  "it_card_office": "Céges kártyák",
   "it_cards": "Kártyák",
   "it_cash_book": "Pénztárkönyv",
   "it_cash_expected": "Készpénz, aminek Önnél kell lennie",
@@ -811,10 +815,6 @@
   "write_message": "Üzenet írása",
   "wrong_code": "Hibás kód. Próbálja újra.",
   "your_data_yours": "Az adatai az Önéi. Bármikor exportálhatja őket.",
-  "your_phone": "Telefonszáma",
-  "it_betting": "Fogadás",
-  "it_buy_many": "Vásárlás több embernek",
-  "it_assistant_chat": "Csevegés a LynkAssisttal",
-  "it_card_office": "Céges kártyák"
+  "your_phone": "Telefonszáma"
  }
 }

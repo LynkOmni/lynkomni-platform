@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "有効なセッション",
   "ad_add": "住所を追加",
@@ -297,6 +297,7 @@
   "page_answers": "自分の回答",
   "page_assist": "LynkAssist とチャット",
   "page_attendance": "自分の情報（勤怠）",
+  "page_bets": "自分のベット",
   "page_billing": "サブスクリプションと請求",
   "page_businesses": "ビジネスと組織",
   "page_buyers": "納品先の会社",
@@ -305,6 +306,7 @@
   "page_collect": "受け取りコード",
   "page_device": "この端末",
   "page_documents": "書類",
+  "page_essential": "事業者に支払う",
   "page_expenses": "自分の経費",
   "page_ideas": "アイデアと評価",
   "page_invoices": "仕入先から",
@@ -655,8 +657,6 @@
   "ws_title": "暮らしと仕事を管理",
   "yes": "はい",
   "your_businesses": "あなたのビジネス",
-  "your_lynkid": "あなたの LynkID",
-  "page_bets": "自分のベット",
-  "page_essential": "事業者に支払う"
+  "your_lynkid": "あなたの LynkID"
  }
 }

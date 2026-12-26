@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Actieve sessies",
   "ad_add": "Een adres toevoegen",
@@ -297,6 +297,7 @@
   "page_answers": "Mijn antwoorden",
   "page_assist": "Chatten met LynkAssist",
   "page_attendance": "Mijn gegevens (aanwezigheid)",
+  "page_bets": "Mijn weddenschappen",
   "page_billing": "Abonnementen en facturering",
   "page_businesses": "Bedrijven en organisaties",
   "page_buyers": "Bedrijven die u belevert",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Dit apparaat",
   "page_documents": "Documenten",
+  "page_essential": "Een aanbieder betalen",
   "page_expenses": "Mijn onkosten",
   "page_ideas": "Ideeën en beoordelingen",
   "page_invoices": "Van uw leveranciers",
@@ -655,8 +657,6 @@
   "ws_title": "Regel uw zaken",
   "yes": "Ja",
   "your_businesses": "Uw bedrijven",
-  "your_lynkid": "Uw LynkID",
-  "page_bets": "Mijn weddenschappen",
-  "page_essential": "Een aanbieder betalen"
+  "your_lynkid": "Uw LynkID"
  }
 }

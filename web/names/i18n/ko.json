@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -75,6 +75,7 @@
   "nm_recover": "실패한 결제 회수",
   "nm_renamed": "{old}의 새 이름은 {name}입니다. 다른 것은 바뀌지 않습니다.",
   "nm_rewards": "적립",
+  "nm_rian": "AI 두뇌",
   "nm_safety": "안전 및 신고",
   "nm_say": "읽는 법: {spoken}",
   "nm_school": "학교 관리",
@@ -92,7 +93,6 @@
   "nm_vcard": "가상 카드",
   "nm_vote": "투표",
   "nm_welcome_start": "여기서 시작",
-  "nm_welcome_title": "{name}에 오신 것을 환영합니다",
-  "nm_rian": "AI 두뇌"
+  "nm_welcome_title": "{name}에 오신 것을 환영합니다"
  }
 }

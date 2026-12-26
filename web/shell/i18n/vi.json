@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1499,6 +1499,9 @@
   "sme_report": "Báo cáo",
   "sme_sent": "LynkOmni đã gửi cho bạn tin này vào {when}.",
   "sme_title": "LynkOmni có gửi cho tôi cái này không?",
+  "sn_help": "Màn hình dùng chung chỉ hiện tên gọi hoặc tên mà người đó đã chọn, không bao giờ hiện họ tên đầy đủ.",
+  "sn_initials": "Chỉ chữ cái đầu",
+  "sn_title": "Tên trên màn hình dùng chung",
   "spm_again": "Chưa giải quyết xong? Viết lại trong vòng {days} ngày và yêu cầu sẽ mở lại.",
   "spm_answered": "{name} đã trả lời yêu cầu của bạn",
   "spm_number": "Số yêu cầu của bạn là {id}. Có người trả lời trước {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn",
-  "sn_help": "Màn hình dùng chung chỉ hiện tên gọi hoặc tên mà người đó đã chọn, không bao giờ hiện họ tên đầy đủ.",
-  "sn_initials": "Chỉ chữ cái đầu",
-  "sn_title": "Tên trên màn hình dùng chung"
+  "your_handle_user": "Tên người dùng của bạn"
  }
 }

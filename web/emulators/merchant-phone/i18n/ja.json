@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -233,9 +233,11 @@
   "it_approvals": "承認",
   "it_ask": "質問する",
   "it_assistant": "アシスタント",
+  "it_assistant_chat": "LynkAssist とチャット",
   "it_attendance": "勤怠",
   "it_audit_export": "監査用エクスポート",
   "it_automations": "自動化",
+  "it_betting": "ベッティング",
   "it_bookings": "予約一覧",
   "it_books": "帳簿",
   "it_branches": "支店",
@@ -243,7 +245,9 @@
   "it_brand_offers": "ブランドのオファー",
   "it_business_passport": "ビジネスパスポート",
   "it_business_profile": "ビジネスのプロフィール",
+  "it_buy_many": "大勢のために買う",
   "it_campaigns": "キャンペーン",
+  "it_card_office": "法人カード",
   "it_cards": "カード",
   "it_cash_book": "現金出納帳",
   "it_cash_expected": "手元にあるはずの現金",
@@ -811,10 +815,6 @@
   "write_message": "メッセージを書く",
   "wrong_code": "コードが違います。もう一度お試しください。",
   "your_data_yours": "データはあなたのものです。いつでもエクスポートできます。",
-  "your_phone": "あなたの電話番号",
-  "it_betting": "ベッティング",
-  "it_buy_many": "大勢のために買う",
-  "it_assistant_chat": "LynkAssist とチャット",
-  "it_card_office": "法人カード"
+  "your_phone": "あなたの電話番号"
  }
 }

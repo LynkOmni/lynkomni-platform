@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1499,6 +1499,9 @@
   "sme_report": "Kai rahotonsa",
   "sme_sent": "LynkOmni ya aiko maka wannan a {when}.",
   "sme_title": "Shin LynkOmni ne ya aiko mini wannan?",
+  "sn_help": "Allunan da ake rabawa suna nuna sunan farko ko sunan da mutum ya zaɓa kawai, ba cikakken suna ba har abada.",
+  "sn_initials": "Baƙaƙen farko kawai",
+  "sn_title": "Sunaye a allunan da ake rabawa",
   "spm_again": "Ba a warware ba? Sake rubutawa cikin kwanaki {days} kuma za ta sake buɗewa.",
   "spm_answered": "{name} ya amsa buƙatarka",
   "spm_number": "Lambar buƙatarka ita ce {id}. Mutum zai amsa kafin {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Sunan kasuwancinka",
   "your_handle_partner": "Sunanka na abokin hulɗa",
   "your_handle_shop": "Sunan shagonka",
-  "your_handle_user": "Sunan mai amfani naka",
-  "sn_help": "Allunan da ake rabawa suna nuna sunan farko ko sunan da mutum ya zaɓa kawai, ba cikakken suna ba har abada.",
-  "sn_initials": "Baƙaƙen farko kawai",
-  "sn_title": "Sunaye a allunan da ake rabawa"
+  "your_handle_user": "Sunan mai amfani naka"
  }
 }

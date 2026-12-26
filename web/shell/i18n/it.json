@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1499,6 +1499,9 @@
   "sme_report": "Segnala",
   "sme_sent": "LynkOmni le ha inviato questo il {when}.",
   "sme_title": "Me l'ha inviato LynkOmni?",
+  "sn_help": "Gli schermi condivisi mostrano solo il primo nome o il nome scelto dalla persona, mai un nome intero.",
+  "sn_initials": "Solo iniziali",
+  "sn_title": "Nomi sugli schermi condivisi",
   "spm_again": "Non è risolta? Scriva di nuovo entro {days} giorni e si riapre.",
   "spm_answered": "{name} ha risposto alla sua richiesta",
   "spm_number": "Il numero della sua richiesta è {id}. Una persona risponde entro {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente",
-  "sn_help": "Gli schermi condivisi mostrano solo il primo nome o il nome scelto dalla persona, mai un nome intero.",
-  "sn_initials": "Solo iniziali",
-  "sn_title": "Nomi sugli schermi condivisi"
+  "your_handle_user": "Il suo nome utente"
  }
 }

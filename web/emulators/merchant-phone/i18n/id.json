@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Akun",
   "active": "Aktif",
@@ -233,9 +233,11 @@
   "it_approvals": "Persetujuan",
   "it_ask": "Ajukan pertanyaan",
   "it_assistant": "Asisten",
+  "it_assistant_chat": "Mengobrol dengan LynkAssist",
   "it_attendance": "Kehadiran",
   "it_audit_export": "Ekspor audit",
   "it_automations": "Otomatisasi",
+  "it_betting": "Taruhan",
   "it_bookings": "Daftar pesanan",
   "it_books": "Pembukuan",
   "it_branches": "Cabang",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Penawaran merek",
   "it_business_passport": "Paspor bisnis",
   "it_business_profile": "Profil bisnis",
+  "it_buy_many": "Beli untuk banyak orang",
   "it_campaigns": "Kampanye",
+  "it_card_office": "Kartu perusahaan",
   "it_cards": "Kartu",
   "it_cash_book": "Buku kas",
   "it_cash_expected": "Kas yang seharusnya ada",
@@ -811,10 +815,6 @@
   "write_message": "Tulis pesan",
   "wrong_code": "Kode salah. Coba lagi.",
   "your_data_yours": "Data Anda milik Anda. Ekspor kapan saja.",
-  "your_phone": "Nomor telepon Anda",
-  "it_betting": "Taruhan",
-  "it_buy_many": "Beli untuk banyak orang",
-  "it_assistant_chat": "Mengobrol dengan LynkAssist",
-  "it_card_office": "Kartu perusahaan"
+  "your_phone": "Nomor telepon Anda"
  }
 }

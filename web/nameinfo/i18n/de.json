@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
  "texts": {
   "nma_academy": "Erstellen und belegen Sie Kurse mit Lektionen und Zertifikaten.",
   "nma_acc": "Halten Sie Bücher, Ausgaben und Berichte in Ordnung.",
@@ -40,6 +40,7 @@
   "nma_id": "Ihre Identität bei LynkOmni, auf jedem Gerät dieselbe.",
   "nma_inv": "Erstellen und senden Sie Rechnungen und sehen Sie, wann sie bezahlt sind.",
   "nma_jobs": "Schreiben Sie Stellen aus, finden Sie Arbeit und stellen Sie ein.",
+  "nma_layout": "Ordnen Sie Sitze, Tische, Betten, Stände und Stellplätze so an, wie Sie wollen.",
   "nma_letter": "Produktneuheiten, Tipps und LynkOmni-Neuigkeiten per E-Mail, nur wenn Sie es wünschen.",
   "nma_map": "Orte finden, Wege anzeigen und Liefergebiete zeichnen, auch ohne Internet.",
   "nma_market": "Finden und kaufen Sie bei jedem Storefront: Shops, Verkäufer und Lieferanten an einem Ort.",
@@ -55,6 +56,7 @@
   "nma_queue": "Geben Sie Wartenummern aus und rufen Sie der Reihe nach auf, ohne Gedränge.",
   "nma_recover": "Fassen Sie bei fehlgeschlagenen Zahlungen nach, damit Kunden erneut zahlen können.",
   "nma_rewards": "Belohnen Sie treue Kunden mit Punkten, Angeboten und Gutscheinen.",
+  "nma_rian": "Die KI in LynkAssist, die offene Fragen beantwortet und Zahlen prüft.",
   "nma_safety": "Melden Sie ein Sicherheitsproblem und erhalten Sie schnell Hilfe.",
   "nma_school": "Führen Sie eine Schule: Klassen, Gebühren, Noten und Eltern.",
   "nma_sdk": "Fertige Code-Bausteine für die App-Entwicklung.",
@@ -70,8 +72,6 @@
   "nma_vcard": "Karten zum Bezahlen, ausgegeben von einem lizenzierten Partner.",
   "nma_vote": "Führen Sie sichere Abstimmungen und Wahlen für jede Gruppe durch.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Was ist {name}?",
-  "nma_layout": "Ordnen Sie Sitze, Tische, Betten, Stände und Stellplätze so an, wie Sie wollen.",
-  "nma_rian": "Die KI in LynkAssist, die offene Fragen beantwortet und Zahlen prüft."
+  "nmi_what_q": "Was ist {name}?"
  }
 }

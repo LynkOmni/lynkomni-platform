@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "نشست‌های فعال",
   "ad_add": "افزودن نشانی",
@@ -297,6 +297,7 @@
   "page_answers": "پاسخ‌های من",
   "page_assist": "گفتگو با LynkAssist",
   "page_attendance": "اطلاعات من (حضور)",
+  "page_bets": "شرط‌های من",
   "page_billing": "اشتراک‌ها و صورتحساب",
   "page_businesses": "کسب‌وکارها و سازمان‌ها",
   "page_buyers": "شرکت‌هایی که به آن‌ها کالا می‌دهید",
@@ -305,6 +306,7 @@
   "page_collect": "کد تحویل",
   "page_device": "این دستگاه",
   "page_documents": "اسناد",
+  "page_essential": "پرداخت به ارائه‌دهنده",
   "page_expenses": "هزینه‌های من",
   "page_ideas": "ایده‌ها و امتیازها",
   "page_invoices": "از تأمین‌کنندگان شما",
@@ -655,8 +657,6 @@
   "ws_title": "کارهایتان را اداره کنید",
   "yes": "بله",
   "your_businesses": "کسب‌وکارهای شما",
-  "your_lynkid": "LynkID شما",
-  "page_bets": "شرط‌های من",
-  "page_essential": "پرداخت به ارائه‌دهنده"
+  "your_lynkid": "LynkID شما"
  }
 }

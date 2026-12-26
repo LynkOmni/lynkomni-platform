@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "خول و ڕاهێنان",
   "nm_acc": "ژمێریاری",
@@ -75,6 +75,7 @@
   "nm_recover": "گەڕاندنەوەی پارەدانی شکستخواردوو",
   "nm_renamed": "{old} ناوێکی نوێی هەیە: {name}. هیچی تر ناگۆڕێت.",
   "nm_rewards": "دڵسۆزی",
+  "nm_rian": "مێشکی AI",
   "nm_safety": "سەلامەتی و ڕاپۆرت",
   "nm_say": "بەم شێوەیە بیڵێ: {spoken}",
   "nm_school": "بەڕێوەبردنی قوتابخانە",
@@ -92,7 +93,6 @@
   "nm_vcard": "کارتی مەجازی",
   "nm_vote": "دەنگدان",
   "nm_welcome_start": "لێرەوە دەست پێبکە",
-  "nm_welcome_title": "بەخێربێیت بۆ {name}",
-  "nm_rian": "مێشکی AI"
+  "nm_welcome_title": "بەخێربێیت بۆ {name}"
  }
 }

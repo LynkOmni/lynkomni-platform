@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Активне сесије",
   "ad_add": "Додај адресу",
@@ -297,6 +297,7 @@
   "page_answers": "Моји одговори",
   "page_assist": "Ћаскање са LynkAssist",
   "page_attendance": "Моји подаци (присуство)",
+  "page_bets": "Моје опкладе",
   "page_billing": "Претплате и наплата",
   "page_businesses": "Фирме и организације",
   "page_buyers": "Фирме које снабдевате",
@@ -305,6 +306,7 @@
   "page_collect": "Код за преузимање",
   "page_device": "Овај уређај",
   "page_documents": "Документи",
+  "page_essential": "Плати пружаоцу",
   "page_expenses": "Моји трошкови",
   "page_ideas": "Идеје и оцене",
   "page_invoices": "Од ваших добављача",
@@ -655,8 +657,6 @@
   "ws_title": "Водите своје послове",
   "yes": "Да",
   "your_businesses": "Ваше фирме",
-  "your_lynkid": "Ваш LynkID",
-  "page_bets": "Моје опкладе",
-  "page_essential": "Плати пружаоцу"
+  "your_lynkid": "Ваш LynkID"
  }
 }

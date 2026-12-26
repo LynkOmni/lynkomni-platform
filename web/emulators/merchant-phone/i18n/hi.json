@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -233,9 +233,11 @@
   "it_approvals": "मंज़ूरियाँ",
   "it_ask": "सवाल पूछें",
   "it_assistant": "सहायक",
+  "it_assistant_chat": "LynkAssist से चैट",
   "it_attendance": "हाज़िरी",
   "it_audit_export": "ऑडिट निर्यात",
   "it_automations": "स्वचालन",
+  "it_betting": "सट्टेबाज़ी",
   "it_bookings": "बुकिंग सूची",
   "it_books": "खाते",
   "it_branches": "शाखाएँ",
@@ -243,7 +245,9 @@
   "it_brand_offers": "ब्रांड ऑफ़र",
   "it_business_passport": "व्यवसाय पासपोर्ट",
   "it_business_profile": "व्यवसाय प्रोफ़ाइल",
+  "it_buy_many": "कई लोगों के लिए खरीदें",
   "it_campaigns": "अभियान",
+  "it_card_office": "कंपनी कार्ड",
   "it_cards": "कार्ड",
   "it_cash_book": "रोकड़ बही",
   "it_cash_expected": "आपके पास होने वाला नकद",
@@ -811,10 +815,6 @@
   "write_message": "संदेश लिखें",
   "wrong_code": "गलत कोड। फिर से कोशिश करें।",
   "your_data_yours": "आपका डेटा आपका है। इसे कभी भी निर्यात करें।",
-  "your_phone": "आपका फ़ोन नंबर",
-  "it_betting": "सट्टेबाज़ी",
-  "it_buy_many": "कई लोगों के लिए खरीदें",
-  "it_assistant_chat": "LynkAssist से चैट",
-  "it_card_office": "कंपनी कार्ड"
+  "your_phone": "आपका फ़ोन नंबर"
  }
 }

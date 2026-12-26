@@ -24,7 +24,7 @@ import { svKioskView } from "../../../ts/src/surveydesk.js";
 import type { SvLook, SvPlan } from "../../../ts/src/surveydesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
-import { LiveVisits, vpAct, vpInput, vpKioskHtml } from "../../../ts/src/visitlive.js";
+import { LiveVisits, vpAct, vpInput, vpKioskHtml } from "../../../ts/src/visitorlive.js";
 import { ideasQrHtml } from "../../../ts/src/ideasqr.js";
 import { RealHere } from "../../../ts/src/realhere.js";
 import { TrackHere } from "../../../ts/src/trackhere.js";

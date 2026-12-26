@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
+ "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Wyczyść moje ustawienia",
   "ws_ck_clear_keeps": "Zalogowanie, niewysłany tekst i wpisy czekające na wysłanie zostają.",
   "ws_ck_cleared": "Ustawienia wyczyszczone na tym urządzeniu: {n}.",
+  "ws_ck_coming": "Co wkrótce nadejdzie, aby zadzwoniło bez internetu",
   "ws_ck_data_meter": "Twoje dane komórkowe w tym miesiącu i Twój limit",
   "ws_ck_device_key": "Klucz, który zamyka Twoje oczekujące odpowiedzi, aby nikt inny ich nie przeczytał",
   "ws_ck_device_only": "Tylko na tym urządzeniu",
@@ -359,6 +360,7 @@
   "ws_ck_never_third_party_cookies": "Żadnych plików cookie innych firm",
   "ws_ck_never_tracking_pixels": "Żadnych pikseli śledzących",
   "ws_ck_none_optional": "LynkOmni nie przechowuje dziś niczego opcjonalnego.",
+  "ws_ck_notice_choices": "Ile może do Ciebie docierać, ciche godziny i odpowiedzi Nie teraz",
   "ws_ck_place_cache": "Pliki aplikacji",
   "ws_ck_place_cookie": "Jeden mały plik cookie",
   "ws_ck_place_indexed_db": "Baza danych offline",
@@ -368,6 +370,8 @@
   "ws_ck_saved_posts": "Wpisy LynkBlog zapisane przez Ciebie do czytania offline",
   "ws_ck_signin": "Utrzymuje zalogowanie na tym urządzeniu",
   "ws_ck_site_choices": "Twój kraj, język i tryb lekki",
+  "ws_ck_sound_files": "Dźwięki wybrane lub nagrane do Twoich powiadomień",
+  "ws_ck_sound_picks": "Jaki dźwięk odtwarza każda grupa powiadomień",
   "ws_ck_sounds": "Twoje wybory dźwięku i wibracji",
   "ws_ck_synced": "Także na koncie, na każdym urządzeniu, na którym się logujesz",
   "ws_ck_title": "Pliki cookie i to, co przechowujemy na Twoim urządzeniu",
@@ -1223,6 +1227,7 @@
   "ws_wo_k_video_recorder": "Rejestrator wideo",
   "ws_wo_k_weighbridge": "Waga samochodowa",
   "ws_wo_lead": "Szukaj jednego z tych standardów na pudełku lub w instrukcji.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Ta lista pokazuje rodzaje sprzętu. Model dodajemy po prawdziwym teście.",
   "ws_wo_nav": "Działa z LynkOmni",
   "ws_wo_partner": "Przez licencjonowanego partnera w Twoim kraju",
@@ -1230,11 +1235,6 @@
   "ws_wo_title": "Sprzęt, który działa z LynkOmni",
   "ws_wo_used": "Używane przez",
   "ws_year": "{price} rocznie",
-  "ws_yearly": "Rocznie",
-  "ws_ck_coming": "Co wkrótce nadejdzie, aby zadzwoniło bez internetu",
-  "ws_ck_notice_choices": "Ile może do Ciebie docierać, ciche godziny i odpowiedzi Nie teraz",
-  "ws_ck_sound_files": "Dźwięki wybrane lub nagrane do Twoich powiadomień",
-  "ws_ck_sound_picks": "Jaki dźwięk odtwarza każda grupa powiadomień",
-  "ws_wo_model": "Model"
+  "ws_yearly": "Rocznie"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Профил",
   "active": "Активно",
@@ -233,9 +233,11 @@
   "it_approvals": "Одобрения",
   "it_ask": "Задайте въпрос",
   "it_assistant": "Асистент",
+  "it_assistant_chat": "Чат с LynkAssist",
   "it_attendance": "Присъствие",
   "it_audit_export": "Експорт за одит",
   "it_automations": "Автоматизации",
+  "it_betting": "Залагания",
   "it_bookings": "Резервации",
   "it_books": "Счетоводство",
   "it_branches": "Клонове",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Оферти на марки",
   "it_business_passport": "Бизнес паспорт",
   "it_business_profile": "Профил на бизнеса",
+  "it_buy_many": "Купи за много хора",
   "it_campaigns": "Кампании",
+  "it_card_office": "Фирмени карти",
   "it_cards": "Карти",
   "it_cash_book": "Касова книга",
   "it_cash_expected": "Пари в брой, които трябва да имате",
@@ -811,10 +815,6 @@
   "write_message": "Напишете съобщение",
   "wrong_code": "Грешен код. Опитайте отново.",
   "your_data_yours": "Данните ви са ваши. Експортирайте ги по всяко време.",
-  "your_phone": "Телефонният ви номер",
-  "it_betting": "Залагания",
-  "it_buy_many": "Купи за много хора",
-  "it_assistant_chat": "Чат с LynkAssist",
-  "it_card_office": "Фирмени карти"
+  "your_phone": "Телефонният ви номер"
  }
 }

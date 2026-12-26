@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -233,9 +233,11 @@
   "it_approvals": "Zatwierdzenia",
   "it_ask": "Zadaj pytanie",
   "it_assistant": "Asystent",
+  "it_assistant_chat": "Czat z LynkAssist",
   "it_attendance": "Obecność",
   "it_audit_export": "Eksport do audytu",
   "it_automations": "Automatyzacje",
+  "it_betting": "Zakłady",
   "it_bookings": "Rezerwacje",
   "it_books": "Księgi",
   "it_branches": "Oddziały",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Oferty marek",
   "it_business_passport": "Paszport firmy",
   "it_business_profile": "Profil firmy",
+  "it_buy_many": "Kup dla wielu osób",
   "it_campaigns": "Kampanie",
+  "it_card_office": "Karty firmowe",
   "it_cards": "Karty",
   "it_cash_book": "Książka kasowa",
   "it_cash_expected": "Gotówka, którą powinieneś mieć",
@@ -811,10 +815,6 @@
   "write_message": "Napisz wiadomość",
   "wrong_code": "Błędny kod. Spróbuj ponownie.",
   "your_data_yours": "Twoje dane należą do Ciebie. Eksportuj je w każdej chwili.",
-  "your_phone": "Twój numer telefonu",
-  "it_betting": "Zakłady",
-  "it_buy_many": "Kup dla wielu osób",
-  "it_assistant_chat": "Czat z LynkAssist",
-  "it_card_office": "Karty firmowe"
+  "your_phone": "Twój numer telefonu"
  }
 }

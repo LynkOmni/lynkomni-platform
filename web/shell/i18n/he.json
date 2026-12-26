@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1499,6 +1499,9 @@
   "sme_report": "דיווח",
   "sme_sent": "LynkOmni שלח לכם את זה ב-{when}.",
   "sme_title": "האם LynkOmni שלח לי את זה?",
+  "sn_help": "מסכים משותפים מציגים רק שם פרטי או את השם שהאדם בחר, אף פעם לא שם מלא.",
+  "sn_initials": "ראשי תיבות בלבד",
+  "sn_title": "שמות במסכים משותפים",
   "spm_again": "לא נפתרה? כתבו שוב בתוך {days} ימים והיא תיפתח מחדש.",
   "spm_answered": "התקבלה תשובה לבקשה שלכם מאת {name}",
   "spm_number": "מספר הבקשה שלכם הוא {id}. אדם עונה עד {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך",
-  "sn_help": "מסכים משותפים מציגים רק שם פרטי או את השם שהאדם בחר, אף פעם לא שם מלא.",
-  "sn_initials": "ראשי תיבות בלבד",
-  "sn_title": "שמות במסכים משותפים"
+  "your_handle_user": "שם המשתמש שלך"
  }
 }

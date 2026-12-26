@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -233,9 +233,11 @@
   "it_approvals": "Phê duyệt",
   "it_ask": "Đặt câu hỏi",
   "it_assistant": "Trợ lý",
+  "it_assistant_chat": "Trò chuyện với LynkAssist",
   "it_attendance": "Chấm công",
   "it_audit_export": "Xuất dữ liệu kiểm toán",
   "it_automations": "Tự động hóa",
+  "it_betting": "Cá cược",
   "it_bookings": "Các lượt đặt",
   "it_books": "Sổ sách",
   "it_branches": "Chi nhánh",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Ưu đãi từ thương hiệu",
   "it_business_passport": "Hộ chiếu doanh nghiệp",
   "it_business_profile": "Hồ sơ cửa hàng",
+  "it_buy_many": "Mua cho nhiều người",
   "it_campaigns": "Chiến dịch",
+  "it_card_office": "Thẻ công ty",
   "it_cards": "Thẻ",
   "it_cash_book": "Sổ quỹ",
   "it_cash_expected": "Tiền mặt cần có",
@@ -811,10 +815,6 @@
   "write_message": "Viết tin nhắn",
   "wrong_code": "Sai mã. Thử lại.",
   "your_data_yours": "Dữ liệu là của bạn. Hãy xuất bất cứ lúc nào.",
-  "your_phone": "Số điện thoại của bạn",
-  "it_betting": "Cá cược",
-  "it_buy_many": "Mua cho nhiều người",
-  "it_assistant_chat": "Trò chuyện với LynkAssist",
-  "it_card_office": "Thẻ công ty"
+  "your_phone": "Số điện thoại của bạn"
  }
 }

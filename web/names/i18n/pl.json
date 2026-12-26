@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "Kursy i szkolenia",
   "nm_acc": "Księgowość",
@@ -75,6 +75,7 @@
   "nm_recover": "Odzyskiwanie nieudanych płatności",
   "nm_renamed": "{old} ma nową nazwę: {name}. Nic więcej się nie zmienia.",
   "nm_rewards": "Lojalność",
+  "nm_rian": "Mózg AI",
   "nm_safety": "Bezpieczeństwo i zgłoszenia",
   "nm_say": "Wymowa: {spoken}",
   "nm_school": "Zarządzanie szkołą",
@@ -92,7 +93,6 @@
   "nm_vcard": "Karty wirtualne",
   "nm_vote": "Głosowanie",
   "nm_welcome_start": "Zacznij tutaj",
-  "nm_welcome_title": "Witamy w {name}",
-  "nm_rian": "Mózg AI"
+  "nm_welcome_title": "Witamy w {name}"
  }
 }

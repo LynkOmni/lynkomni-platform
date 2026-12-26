@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1499,6 +1499,9 @@
   "sme_report": "Report it",
   "sme_sent": "LynkOmni sent you this on {when}.",
   "sme_title": "Did LynkOmni send me this?",
+  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
+  "sn_initials": "Initials only",
+  "sn_title": "Names on shared screens",
   "spm_again": "Not solved? Write again within {days} days and it opens again.",
   "spm_answered": "{name} answered your request",
   "spm_number": "Your request number is {id}. A person answers by {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username",
-  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
-  "sn_initials": "Initials only",
-  "sn_title": "Names on shared screens"
+  "your_handle_user": "Your username"
  }
 }

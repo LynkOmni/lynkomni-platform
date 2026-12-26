@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -233,9 +233,11 @@
   "it_approvals": "پەسەندکردنەکان",
   "it_ask": "پرسیارێک بکە",
   "it_assistant": "یاریدەدەر",
+  "it_assistant_chat": "گفتوگۆ لەگەڵ LynkAssist",
   "it_attendance": "ئامادەبوون",
   "it_audit_export": "هەناردەی وردبینی",
   "it_automations": "ئۆتۆماتیکەکان",
+  "it_betting": "گرەو",
   "it_bookings": "حجزەکان",
   "it_books": "دەفتەرەکان",
   "it_branches": "لقەکان",
@@ -243,7 +245,9 @@
   "it_brand_offers": "پێشکەشکراوی براندەکان",
   "it_business_passport": "پاسپۆرتی بازرگانی",
   "it_business_profile": "پرۆفایلی بازرگانی",
+  "it_buy_many": "بۆ چەند کەسێک بکڕە",
   "it_campaigns": "هەڵمەتەکان",
+  "it_card_office": "کارتی کۆمپانیا",
   "it_cards": "کارتەکان",
   "it_cash_book": "دەفتەری پارە",
   "it_cash_expected": "ئەو پارەیەی دەبێت هەتبێت",
@@ -811,10 +815,6 @@
   "write_message": "نامەیەک بنووسە",
   "wrong_code": "کۆدەکە هەڵەیە. دووبارە هەوڵ بدەوە.",
   "your_data_yours": "داتاکانت هی خۆتن. هەر کاتێک هەناردەیان بکە.",
-  "your_phone": "ژمارەی مۆبایلەکەت",
-  "it_betting": "گرەو",
-  "it_buy_many": "بۆ چەند کەسێک بکڕە",
-  "it_assistant_chat": "گفتوگۆ لەگەڵ LynkAssist",
-  "it_card_office": "کارتی کۆمپانیا"
+  "your_phone": "ژمارەی مۆبایلەکەت"
  }
 }

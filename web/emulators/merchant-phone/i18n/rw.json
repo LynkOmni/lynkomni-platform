@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Konti",
   "active": "Irakora",
@@ -233,9 +233,11 @@
   "it_approvals": "Kwemeza",
   "it_ask": "Baza ikibazo",
   "it_assistant": "Umufasha",
+  "it_assistant_chat": "Ganira na LynkAssist",
   "it_attendance": "Kwitabira",
   "it_audit_export": "Kohereza igenzura",
   "it_automations": "Ibikorwa byikora",
+  "it_betting": "Gutega",
   "it_bookings": "Imyanya yabitswe",
   "it_books": "Ibitabo",
   "it_branches": "Amashami",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Amaturo y'ibirango",
   "it_business_passport": "Pasiporo y'ubucuruzi",
   "it_business_profile": "Umwirondoro w'ubucuruzi",
+  "it_buy_many": "Gurira abantu benshi",
   "it_campaigns": "Ubukangurambaga",
+  "it_card_office": "Amakarita y'ikigo",
   "it_cards": "Amakarita",
   "it_cash_book": "Igitabo cy'amafaranga",
   "it_cash_expected": "Amafaranga ukwiye kuba ufite",
@@ -811,10 +815,6 @@
   "write_message": "Andika ubutumwa",
   "wrong_code": "Kode si yo. Ongera ugerageze.",
   "your_data_yours": "Amakuru yawe ni ayawe. Yohereze hanze igihe icyo ari cyo cyose.",
-  "your_phone": "Nimero ya telefoni yawe",
-  "it_betting": "Gutega",
-  "it_buy_many": "Gurira abantu benshi",
-  "it_assistant_chat": "Ganira na LynkAssist",
-  "it_card_office": "Amakarita y'ikigo"
+  "your_phone": "Nimero ya telefoni yawe"
  }
 }

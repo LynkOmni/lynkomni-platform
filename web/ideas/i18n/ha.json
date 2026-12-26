@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Ba tare da sunana ba",
   "fk_back": "Koma ga tunanina",
@@ -59,6 +59,7 @@
   "fk_open_case": "Buɗe shariʼar tallafi",
   "fk_private_note": "Maʼaikatan LynkOmni ne kawai ke ganin kimantawa. Ba a nuna su ga wani dabam.",
   "fk_public": "Nuna shi a allon tunani",
+  "fk_qr": "Kana da shawarar inganta wannan? Yi sikanin da wayarka.",
   "fk_rate": "Kimanta wannan sabis",
   "fk_rate_q": "Yaya {service} yake maka?",
   "fk_rated": "Mun gode da kimantawarka.",
@@ -106,7 +107,6 @@
   "fk_votes": "Ƙuriʼu: {n}",
   "fk_what": "Game da me ne?",
   "fk_wrong": "Akwai matsala?",
-  "fk_wrong_note": "Lalacewa tana buɗe shariʼar tallafi, don kada ta ɓace a cikin tunani. Batun tsaro yana zuwa rahoton tsaro.",
-  "fk_qr": "Kana da shawarar inganta wannan? Yi sikanin da wayarka."
+  "fk_wrong_note": "Lalacewa tana buɗe shariʼar tallafi, don kada ta ɓace a cikin tunani. Batun tsaro yana zuwa rahoton tsaro."
  }
 }

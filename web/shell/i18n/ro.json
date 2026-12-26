@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1499,6 +1499,9 @@
   "sme_report": "Raportați",
   "sme_sent": "LynkOmni v-a trimis acest mesaj pe {when}.",
   "sme_title": "Mi-a trimis LynkOmni acest mesaj?",
+  "sn_help": "Ecranele comune arată doar prenumele sau numele ales de persoană, niciodată un nume întreg.",
+  "sn_initials": "Doar inițiale",
+  "sn_title": "Nume pe ecranele comune",
   "spm_again": "Nu este rezolvată? Scrieți din nou în {days} zile și se redeschide.",
   "spm_answered": "{name} a răspuns la cererea dumneavoastră",
   "spm_number": "Numărul cererii este {id}. O persoană răspunde până la {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator",
-  "sn_help": "Ecranele comune arată doar prenumele sau numele ales de persoană, niciodată un nume întreg.",
-  "sn_initials": "Doar inițiale",
-  "sn_title": "Nume pe ecranele comune"
+  "your_handle_user": "Numele dvs. de utilizator"
  }
 }

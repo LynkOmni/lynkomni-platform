@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -233,9 +233,11 @@
   "it_approvals": "تاییدونه",
   "it_ask": "پوښتنه وکړئ",
   "it_assistant": "مرستیال",
+  "it_assistant_chat": "له LynkAssist سره چټ",
   "it_attendance": "حاضري",
   "it_audit_export": "د پلټنې صادرول",
   "it_automations": "اتومات کارونه",
+  "it_betting": "شرط",
   "it_bookings": "بکنګونه",
   "it_books": "دفترونه",
   "it_branches": "څانګې",
@@ -243,7 +245,9 @@
   "it_brand_offers": "د برانډونو وړاندیزونه",
   "it_business_passport": "د سوداګرۍ پاسپورټ",
   "it_business_profile": "د سوداګرۍ پروفایل",
+  "it_buy_many": "د ډېرو کسانو لپاره وپېرئ",
   "it_campaigns": "کمپاینونه",
+  "it_card_office": "د شرکت کارتونه",
   "it_cards": "کارتونه",
   "it_cash_book": "د نغدو کتاب",
   "it_cash_expected": "هغه نغدې چې باید ولرئ",
@@ -811,10 +815,6 @@
   "write_message": "پیغام ولیکئ",
   "wrong_code": "کوډ غلط دی. بیا هڅه وکړئ.",
   "your_data_yours": "ستاسو معلومات ستاسو دي. هر وخت یې صادر کړئ.",
-  "your_phone": "ستاسو د تلیفون شمېره",
-  "it_betting": "شرط",
-  "it_buy_many": "د ډېرو کسانو لپاره وپېرئ",
-  "it_assistant_chat": "له LynkAssist سره چټ",
-  "it_card_office": "د شرکت کارتونه"
+  "your_phone": "ستاسو د تلیفون شمېره"
  }
 }

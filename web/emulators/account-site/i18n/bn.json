@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "ad_add": "ঠিকানা যোগ করুন",
@@ -297,6 +297,7 @@
   "page_answers": "আমার উত্তর",
   "page_assist": "LynkAssist-এর সঙ্গে চ্যাট",
   "page_attendance": "আমার তথ্য (উপস্থিতি)",
+  "page_bets": "আমার বাজি",
   "page_billing": "সাবস্ক্রিপশন ও বিল",
   "page_businesses": "ব্যবসা ও প্রতিষ্ঠান",
   "page_buyers": "যে কোম্পানিগুলোকে আপনি পণ্য দেন",
@@ -305,6 +306,7 @@
   "page_collect": "সংগ্রহ কোড",
   "page_device": "এই ডিভাইস",
   "page_documents": "নথি",
+  "page_essential": "প্রদানকারীকে টাকা দিন",
   "page_expenses": "আমার খরচ",
   "page_ideas": "ধারণা ও রেটিং",
   "page_invoices": "আপনার সরবরাহকারীদের থেকে",
@@ -655,8 +657,6 @@
   "ws_title": "নিজের কাজ সামলান",
   "yes": "হ্যাঁ",
   "your_businesses": "আপনার ব্যবসা",
-  "your_lynkid": "আপনার LynkID",
-  "page_bets": "আমার বাজি",
-  "page_essential": "প্রদানকারীকে টাকা দিন"
+  "your_lynkid": "আপনার LynkID"
  }
 }

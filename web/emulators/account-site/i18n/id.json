@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Sesi aktif",
   "ad_add": "Tambahkan alamat",
@@ -297,6 +297,7 @@
   "page_answers": "Jawaban saya",
   "page_assist": "Mengobrol dengan LynkAssist",
   "page_attendance": "Data saya (kehadiran)",
+  "page_bets": "Taruhan saya",
   "page_billing": "Langganan dan penagihan",
   "page_businesses": "Bisnis dan organisasi",
   "page_buyers": "Perusahaan yang Anda pasok",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Perangkat ini",
   "page_documents": "Dokumen",
+  "page_essential": "Bayar penyedia",
   "page_expenses": "Biaya saya",
   "page_ideas": "Ide dan penilaian",
   "page_invoices": "Dari pemasok Anda",
@@ -655,8 +657,6 @@
   "ws_title": "Kelola urusan Anda",
   "yes": "Ya",
   "your_businesses": "Bisnis Anda",
-  "your_lynkid": "LynkID Anda",
-  "page_bets": "Taruhan saya",
-  "page_essential": "Bayar penyedia"
+  "your_lynkid": "LynkID Anda"
  }
 }

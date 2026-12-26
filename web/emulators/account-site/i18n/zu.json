@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "ad_add": "Engeza ikheli",
@@ -297,6 +297,7 @@
   "page_answers": "Izimpendulo zami",
   "page_assist": "Xoxa ne-LynkAssist",
   "page_attendance": "Imininingwane yami (ukuba khona)",
+  "page_bets": "Ukubheja kwami",
   "page_billing": "Okubhaliselwe nokukhokha",
   "page_businesses": "Amabhizinisi nezinhlangano",
   "page_buyers": "Izinkampani ozihlinzekayo",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Le divayisi",
   "page_documents": "Amadokhumenti",
+  "page_essential": "Khokhela umhlinzeki",
   "page_expenses": "Izindleko zami",
   "page_ideas": "Imibono nezilinganiso",
   "page_invoices": "Kusuka kubahlinzeki bakho",
@@ -655,8 +657,6 @@
   "ws_title": "Phatha izindaba zakho",
   "yes": "Yebo",
   "your_businesses": "Amabhizinisi akho",
-  "your_lynkid": "I-LynkID yakho",
-  "page_bets": "Ukubheja kwami",
-  "page_essential": "Khokhela umhlinzeki"
+  "your_lynkid": "I-LynkID yakho"
  }
 }

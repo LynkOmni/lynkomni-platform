@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Активные сеансы",
   "ad_add": "Добавить адрес",
@@ -297,6 +297,7 @@
   "page_answers": "Мои ответы",
   "page_assist": "Чат с LynkAssist",
   "page_attendance": "Мои данные (посещаемость)",
+  "page_bets": "Мои ставки",
   "page_billing": "Подписки и оплата",
   "page_businesses": "Бизнесы и организации",
   "page_buyers": "Компании, которым вы поставляете",
@@ -305,6 +306,7 @@
   "page_collect": "Код получения",
   "page_device": "Это устройство",
   "page_documents": "Документы",
+  "page_essential": "Оплатить поставщику",
   "page_expenses": "Мои расходы",
   "page_ideas": "Идеи и оценки",
   "page_invoices": "От ваших поставщиков",
@@ -655,8 +657,6 @@
   "ws_title": "Ведите свои дела",
   "yes": "Да",
   "your_businesses": "Ваши бизнесы",
-  "your_lynkid": "Ваш LynkID",
-  "page_bets": "Мои ставки",
-  "page_essential": "Оплатить поставщику"
+  "your_lynkid": "Ваш LynkID"
  }
 }

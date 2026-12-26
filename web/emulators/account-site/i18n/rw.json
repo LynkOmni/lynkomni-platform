@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Ibihe byo kwinjira birimo",
   "ad_add": "Ongeraho aho utuye",
@@ -297,6 +297,7 @@
   "page_answers": "Ibisubizo byanjye",
   "page_assist": "Ganira na LynkAssist",
   "page_attendance": "Amakuru yanjye (kwitabira)",
+  "page_bets": "Intego zanjye",
   "page_billing": "Ubufatabuguzi no kwishyurwa",
   "page_businesses": "Ubucuruzi n'imiryango",
   "page_buyers": "Ibigo ugemurira",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Iki gikoresho",
   "page_documents": "Inyandiko",
+  "page_essential": "Ishyura utanga serivisi",
   "page_expenses": "Ibyo nakoresheje",
   "page_ideas": "Ibitekerezo n'amanota",
   "page_invoices": "Biva ku baguhaye ibicuruzwa",
@@ -655,8 +657,6 @@
   "ws_title": "Cunga ibikorwa byawe",
   "yes": "Yego",
   "your_businesses": "Ubucuruzi bwawe",
-  "your_lynkid": "LynkID yawe",
-  "page_bets": "Intego zanjye",
-  "page_essential": "Ishyura utanga serivisi"
+  "your_lynkid": "LynkID yawe"
  }
 }

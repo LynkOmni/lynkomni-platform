@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "መለያ",
   "active": "ንቁ",
@@ -233,9 +233,11 @@
   "it_approvals": "ማጽደቂያዎች",
   "it_ask": "ጥያቄ ይጠይቁ",
   "it_assistant": "ረዳት",
+  "it_assistant_chat": "ከLynkAssist ጋር ይወያዩ",
   "it_attendance": "መገኘት",
   "it_audit_export": "የኦዲት መላኪያ",
   "it_automations": "ራስ-ሰር ሥራዎች",
+  "it_betting": "ውርርድ",
   "it_bookings": "ምዝገባዎች",
   "it_books": "መዝገቦች",
   "it_branches": "ቅርንጫፎች",
@@ -243,7 +245,9 @@
   "it_brand_offers": "የብራንድ ቅናሾች",
   "it_business_passport": "የንግድ ፓስፖርት",
   "it_business_profile": "የንግድ መገለጫ",
+  "it_buy_many": "ለብዙ ሰዎች ግዛ",
   "it_campaigns": "ዘመቻዎች",
+  "it_card_office": "የኩባንያ ካርዶች",
   "it_cards": "ካርዶች",
   "it_cash_book": "የጥሬ ገንዘብ መዝገብ",
   "it_cash_expected": "ሊኖርዎት የሚገባ ጥሬ ገንዘብ",
@@ -811,10 +815,6 @@
   "write_message": "መልእክት ይጻፉ",
   "wrong_code": "የተሳሳተ ኮድ። እንደገና ይሞክሩ።",
   "your_data_yours": "ውሂብዎ የእርስዎ ነው። በማንኛውም ጊዜ ወደ ውጭ ይላኩት።",
-  "your_phone": "የእርስዎ ስልክ ቁጥር",
-  "it_betting": "ውርርድ",
-  "it_buy_many": "ለብዙ ሰዎች ግዛ",
-  "it_assistant_chat": "ከLynkAssist ጋር ይወያዩ",
-  "it_card_office": "የኩባንያ ካርዶች"
+  "your_phone": "የእርስዎ ስልክ ቁጥር"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1499,6 +1499,9 @@
   "sme_report": "Iripoti",
   "sme_sent": "LynkOmni ilikutumia hii tarehe {when}.",
   "sme_title": "Je, LynkOmni ndiyo ilinitumia hii?",
+  "sn_help": "Skrini za pamoja huonyesha jina la kwanza au jina ambalo mtu alichagua tu, kamwe si jina kamili.",
+  "sn_initials": "Herufi za mwanzo tu",
+  "sn_title": "Majina kwenye skrini za pamoja",
   "spm_again": "Halijatatuliwa? Andika tena ndani ya siku {days} na litafunguka tena.",
   "spm_answered": "{name} amejibu ombi lako",
   "spm_number": "Namba ya ombi lako ni {id}. Mtu atajibu kabla ya {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji",
-  "sn_help": "Skrini za pamoja huonyesha jina la kwanza au jina ambalo mtu alichagua tu, kamwe si jina kamili.",
-  "sn_initials": "Herufi za mwanzo tu",
-  "sn_title": "Majina kwenye skrini za pamoja"
+  "your_handle_user": "Jina lako la mtumiaji"
  }
 }

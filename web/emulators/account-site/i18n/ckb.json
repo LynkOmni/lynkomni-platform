@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "دانیشتنە چالاکەکان",
   "ad_add": "ناونیشانێک زیاد بکە",
@@ -297,6 +297,7 @@
   "page_answers": "وەڵامەکانم",
   "page_assist": "گفتوگۆ لەگەڵ LynkAssist",
   "page_attendance": "زانیارییەکانم (ئامادەبوون)",
+  "page_bets": "گرەوەکانم",
   "page_billing": "بەشداریکردن و پسوولە",
   "page_businesses": "بازرگانی و ڕێکخراوەکان",
   "page_buyers": "ئەو کۆمپانیایانەی کاڵایان بۆ دابین دەکەیت",
@@ -305,6 +306,7 @@
   "page_collect": "کۆدی وەرگرتن",
   "page_device": "ئەم ئامێرە",
   "page_documents": "بەڵگەنامەکان",
+  "page_essential": "پارەدان بە دابینکەر",
   "page_expenses": "خەرجییەکانم",
   "page_ideas": "بیرۆکە و هەڵسەنگاندن",
   "page_invoices": "لە دابینکەرەکانتەوە",
@@ -655,8 +657,6 @@
   "ws_title": "کاروبارەکانت بەڕێوەببە",
   "yes": "بەڵێ",
   "your_businesses": "بازرگانییەکانت",
-  "your_lynkid": "LynkID ـەکەت",
-  "page_bets": "گرەوەکانم",
-  "page_essential": "پارەدان بە دابینکەر"
+  "your_lynkid": "LynkID ـەکەت"
  }
 }

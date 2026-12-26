@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Cuenta",
   "active": "Kawsachkan",
@@ -233,9 +233,11 @@
   "it_approvals": "Chaskiykuna",
   "it_ask": "Huk tapukuyta ruway",
   "it_assistant": "Yanapaq",
+  "it_assistant_chat": "LynkAssistwan rimanakuy",
   "it_attendance": "Kachkay",
   "it_audit_export": "Qhawapaypaq hawaman apay",
   "it_automations": "Kikinmanta ruwakuqkuna",
+  "it_betting": "Apuestakuna",
   "it_bookings": "Waqaychaykuna",
   "it_books": "Qullqi qillqakuna",
   "it_branches": "Sucursalkuna",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Marcakunapa haywarisqankuna",
   "it_business_passport": "Ruranapa pasaporten",
   "it_business_profile": "Ruranapa willakuynin",
+  "it_buy_many": "Achka runakunapaq rantiy",
   "it_campaigns": "Willakuy kamachiykuna",
+  "it_card_office": "Empresa tarjetakuna",
   "it_cards": "Tarjetakuna",
   "it_cash_book": "Qullqi qillqa",
   "it_cash_expected": "Kananpaq qullqiyki",
@@ -811,10 +815,6 @@
   "write_message": "Huk willakuyta qillqay",
   "wrong_code": "Pantasqa unancha. Wakmanta ruway.",
   "your_data_yours": "Willakuyniykikunaqa qampam. Ima pachapas hawaman apay.",
-  "your_phone": "Telefono yupayniyki",
-  "it_betting": "Apuestakuna",
-  "it_buy_many": "Achka runakunapaq rantiy",
-  "it_assistant_chat": "LynkAssistwan rimanakuy",
-  "it_card_office": "Empresa tarjetakuna"
+  "your_phone": "Telefono yupayniyki"
  }
 }

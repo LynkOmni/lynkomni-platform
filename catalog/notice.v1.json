@@ -499,6 +499,16 @@
    "family": "waited",
    "sound": "other",
    "sensitive": true
+  },
+  "gate": {
+   "family": "waited",
+   "sound": "work",
+   "sensitive": true
+  },
+  "privacy": {
+   "family": "security",
+   "sound": "other",
+   "sensitive": true
   }
  },
  "sensitive_note": "Never shown in full on a locked screen, even when the person chose full: money, health, children, votes, staff matters, checks, the account and codes.",

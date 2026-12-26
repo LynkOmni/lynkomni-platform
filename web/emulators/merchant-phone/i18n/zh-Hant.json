@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -233,9 +233,11 @@
   "it_approvals": "核准",
   "it_ask": "提出問題",
   "it_assistant": "助理",
+  "it_assistant_chat": "與 LynkAssist 聊天",
   "it_attendance": "出勤",
   "it_audit_export": "稽核匯出",
   "it_automations": "自動化",
+  "it_betting": "投注",
   "it_bookings": "預訂清單",
   "it_books": "帳簿",
   "it_branches": "分店",
@@ -243,7 +245,9 @@
   "it_brand_offers": "品牌優惠",
   "it_business_passport": "商家護照",
   "it_business_profile": "商家檔案",
+  "it_buy_many": "為多人購買",
   "it_campaigns": "行銷活動",
+  "it_card_office": "公司卡",
   "it_cards": "卡片",
   "it_cash_book": "現金日記帳",
   "it_cash_expected": "應有現金",
@@ -811,10 +815,6 @@
   "write_message": "撰寫訊息",
   "wrong_code": "驗證碼錯誤，請再試一次。",
   "your_data_yours": "你的資料屬於你，隨時可以匯出。",
-  "your_phone": "您的手機號碼",
-  "it_betting": "投注",
-  "it_buy_many": "為多人購買",
-  "it_assistant_chat": "與 LynkAssist 聊天",
-  "it_card_office": "公司卡"
+  "your_phone": "您的手機號碼"
  }
 }

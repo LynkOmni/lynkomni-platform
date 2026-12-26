@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Aktív munkamenetek",
   "ad_add": "Cím hozzáadása",
@@ -297,6 +297,7 @@
   "page_answers": "Válaszaim",
   "page_assist": "Csevegés a LynkAssisttal",
   "page_attendance": "Adataim (jelenlét)",
+  "page_bets": "Fogadásaim",
   "page_billing": "Előfizetések és számlázás",
   "page_businesses": "Vállalkozások és szervezetek",
   "page_buyers": "Cégek, amelyeknek szállít",
@@ -305,6 +306,7 @@
   "page_collect": "Átvételi kód",
   "page_device": "Ez az eszköz",
   "page_documents": "Dokumentumok",
+  "page_essential": "Fizetés szolgáltatónak",
   "page_expenses": "Költségeim",
   "page_ideas": "Ötletek és értékelések",
   "page_invoices": "A szállítóitól",
@@ -655,8 +657,6 @@
   "ws_title": "Intézze az ügyeit",
   "yes": "Igen",
   "your_businesses": "Vállalkozásai",
-  "your_lynkid": "LynkID-d",
-  "page_bets": "Fogadásaim",
-  "page_essential": "Fizetés szolgáltatónak"
+  "your_lynkid": "LynkID-d"
  }
 }

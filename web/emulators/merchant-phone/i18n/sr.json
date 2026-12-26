@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -233,9 +233,11 @@
   "it_approvals": "Одобрења",
   "it_ask": "Поставите питање",
   "it_assistant": "Асистент",
+  "it_assistant_chat": "Ћаскање са LynkAssist",
   "it_attendance": "Присуство",
   "it_audit_export": "Извоз за ревизију",
   "it_automations": "Аутоматизације",
+  "it_betting": "Клађење",
   "it_bookings": "Резервације",
   "it_books": "Књиге",
   "it_branches": "Филијале",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Понуде брендова",
   "it_business_passport": "Пословни пасош",
   "it_business_profile": "Профил фирме",
+  "it_buy_many": "Купи за више особа",
   "it_campaigns": "Кампање",
+  "it_card_office": "Службене картице",
   "it_cards": "Картице",
   "it_cash_book": "Благајнички дневник",
   "it_cash_expected": "Готовина коју би требало да имате",
@@ -811,10 +815,6 @@
   "write_message": "Напишите поруку",
   "wrong_code": "Погрешан код. Покушајте поново.",
   "your_data_yours": "Ваши подаци су ваши. Извезите их било када.",
-  "your_phone": "Ваш број телефона",
-  "it_betting": "Клађење",
-  "it_buy_many": "Купи за више особа",
-  "it_assistant_chat": "Ћаскање са LynkAssist",
-  "it_card_office": "Службене картице"
+  "your_phone": "Ваш број телефона"
  }
 }

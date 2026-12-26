@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
+ "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-about-facts": "このページの数字はすべて当社の記録に基づいています。このページは引用できます。",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "設定を消去",
   "ws_ck_clear_keeps": "ログイン、未送信の入力、送信待ちの記録はそのまま残ります。",
   "ws_ck_cleared": "この端末で消去した設定：{n}。",
+  "ws_ck_coming": "インターネットなしでも鳴るように、これから来る予定",
   "ws_ck_data_meter": "今月のモバイルデータと上限",
   "ws_ck_device_key": "送信待ちの返事に鍵をかけ、ほかの人が読めないようにする鍵",
   "ws_ck_device_only": "この端末だけ",
@@ -359,6 +360,7 @@
   "ws_ck_never_third_party_cookies": "他社の Cookie はありません",
   "ws_ck_never_tracking_pixels": "追跡用ピクセルはありません",
   "ws_ck_none_optional": "LynkOmni は現在、任意のものを何も保存していません。",
+  "ws_ck_notice_choices": "どこまでお知らせしてよいか、静かな時間、「今はしない」と答えた内容",
   "ws_ck_place_cache": "アプリのファイル",
   "ws_ck_place_cookie": "小さな Cookie が 1 つ",
   "ws_ck_place_indexed_db": "オフラインのデータベース",
@@ -368,6 +370,8 @@
   "ws_ck_saved_posts": "オフラインで読むために保存した LynkBlog の記事",
   "ws_ck_signin": "この端末でログインを保ちます",
   "ws_ck_site_choices": "あなたの国、言語、軽量モード",
+  "ws_ck_sound_files": "通知用に選んだ音や録音した音",
+  "ws_ck_sound_picks": "通知のグループごとに鳴る音",
   "ws_ck_sounds": "音と振動の設定",
   "ws_ck_synced": "アカウントにも保存され、ログインするすべての端末で使えます",
   "ws_ck_title": "Cookie と、端末に保存するもの",
@@ -1223,6 +1227,7 @@
   "ws_wo_k_video_recorder": "録画機",
   "ws_wo_k_weighbridge": "トラック用はかり",
   "ws_wo_lead": "箱や説明書で、次の規格のどれかを探してください。",
+  "ws_wo_model": "機種",
   "ws_wo_models": "この一覧は機器の種類を示します。機種は実際に試したあとで追加します。",
   "ws_wo_nav": "LynkOmniで使える",
   "ws_wo_partner": "お住まいの国の認可パートナーを通じて",
@@ -1230,11 +1235,6 @@
   "ws_wo_title": "LynkOmniで使える機器",
   "ws_wo_used": "使うサービス",
   "ws_year": "年 {price}",
-  "ws_yearly": "年払い",
-  "ws_ck_coming": "インターネットなしでも鳴るように、これから来る予定",
-  "ws_ck_notice_choices": "どこまでお知らせしてよいか、静かな時間、「今はしない」と答えた内容",
-  "ws_ck_sound_files": "通知用に選んだ音や録音した音",
-  "ws_ck_sound_picks": "通知のグループごとに鳴る音",
-  "ws_wo_model": "機種"
+  "ws_yearly": "年払い"
  }
 }

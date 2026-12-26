@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Sessions actives",
   "ad_add": "Ajouter une adresse",
@@ -297,6 +297,7 @@
   "page_answers": "Mes réponses",
   "page_assist": "Discuter avec LynkAssist",
   "page_attendance": "Mes informations (présence)",
+  "page_bets": "Mes paris",
   "page_billing": "Abonnements et facturation",
   "page_businesses": "Entreprises et organisations",
   "page_buyers": "Entreprises que vous fournissez",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Cet appareil",
   "page_documents": "Documents",
+  "page_essential": "Payer un prestataire",
   "page_expenses": "Mes frais",
   "page_ideas": "Idées et notes",
   "page_invoices": "De vos fournisseurs",
@@ -655,8 +657,6 @@
   "ws_title": "Gérez vos affaires",
   "yes": "Oui",
   "your_businesses": "Vos entreprises",
-  "your_lynkid": "Votre LynkID",
-  "page_bets": "Mes paris",
-  "page_essential": "Payer un prestataire"
+  "your_lynkid": "Votre LynkID"
  }
 }

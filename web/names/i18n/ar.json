@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "الدورات والتدريب",
   "nm_acc": "المحاسبة",
@@ -75,6 +75,7 @@
   "nm_recover": "استرداد المدفوعات الفاشلة",
   "nm_renamed": "لـ {old} اسم جديد: {name}. لا يتغير أي شيء آخر.",
   "nm_rewards": "الولاء",
+  "nm_rian": "عقل الذكاء الاصطناعي",
   "nm_safety": "السلامة والإبلاغ",
   "nm_say": "انطقه هكذا: {spoken}",
   "nm_school": "إدارة المدارس",
@@ -92,7 +93,6 @@
   "nm_vcard": "بطاقات افتراضية",
   "nm_vote": "التصويت",
   "nm_welcome_start": "ابدأ من هنا",
-  "nm_welcome_title": "مرحبًا بك في {name}",
-  "nm_rian": "عقل الذكاء الاصطناعي"
+  "nm_welcome_title": "مرحبًا بك في {name}"
  }
 }

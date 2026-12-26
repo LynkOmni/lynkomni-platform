@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -233,9 +233,11 @@
   "it_approvals": "Goedkeuringen",
   "it_ask": "Stel een vraag",
   "it_assistant": "Assistent",
+  "it_assistant_chat": "Chatten met LynkAssist",
   "it_attendance": "Aanwezigheid",
   "it_audit_export": "Auditexport",
   "it_automations": "Automatiseringen",
+  "it_betting": "Wedden",
   "it_bookings": "Boekingen",
   "it_books": "Boeken",
   "it_branches": "Vestigingen",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Merkaanbiedingen",
   "it_business_passport": "Bedrijfspaspoort",
   "it_business_profile": "Bedrijfsprofiel",
+  "it_buy_many": "Kopen voor veel mensen",
   "it_campaigns": "Campagnes",
+  "it_card_office": "Bedrijfskaarten",
   "it_cards": "Kaarten",
   "it_cash_book": "Kasboek",
   "it_cash_expected": "Contant dat u zou moeten hebben",
@@ -811,10 +815,6 @@
   "write_message": "Schrijf een bericht",
   "wrong_code": "Onjuiste code. Probeer opnieuw.",
   "your_data_yours": "Uw gegevens zijn van u. Exporteer ze op elk moment.",
-  "your_phone": "Uw telefoonnummer",
-  "it_betting": "Wedden",
-  "it_buy_many": "Kopen voor veel mensen",
-  "it_assistant_chat": "Chatten met LynkAssist",
-  "it_card_office": "Bedrijfskaarten"
+  "your_phone": "Uw telefoonnummer"
  }
 }

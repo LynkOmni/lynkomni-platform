@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5872f359aef01bf9bc7c8d220b8e78021d7163f74f34f65607b06c36d4da9a81",
+ "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
  "texts": {
   "nm_academy": "コースと研修",
   "nm_acc": "会計",
@@ -75,6 +75,7 @@
   "nm_recover": "失敗した支払いの回収",
   "nm_renamed": "{old} の新しい名前は {name} です。ほかは何も変わりません。",
   "nm_rewards": "ポイント",
+  "nm_rian": "AI の頭脳",
   "nm_safety": "安全と通報",
   "nm_say": "読み方：{spoken}",
   "nm_school": "学校運営",
@@ -92,7 +93,6 @@
   "nm_vcard": "バーチャルカード",
   "nm_vote": "投票",
   "nm_welcome_start": "ここから始める",
-  "nm_welcome_title": "{name} へようこそ",
-  "nm_rian": "AI の頭脳"
+  "nm_welcome_title": "{name} へようこそ"
  }
 }

@@ -1543,6 +1543,22 @@
    "side": "external"
   },
   {
+   "address": "/health/calls",
+   "side": "internal"
+  },
+  {
+   "address": "/assistant/chat",
+   "side": "internal"
+  },
+  {
+   "address": "/external/assistant/chat",
+   "side": "external"
+  },
+  {
+   "address": "/cards/office",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1621,18 +1637,6 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
-  },
-  {
-   "address": "/health/calls",
-   "side": "internal"
-  },
-  {
-   "address": "/assistant/chat",
-   "side": "internal"
-  },
-  {
-   "address": "/external/assistant/chat",
-   "side": "external"
   }
  ],
  "kinds": [
@@ -3187,6 +3191,10 @@
   {
    "path": "/external/assistant/chat",
    "kind": "mirrored"
+  },
+  {
+   "path": "/cards/office",
+   "kind": "workspace_only"
   }
  ],
  "twins": [

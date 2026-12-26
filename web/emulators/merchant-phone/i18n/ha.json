@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -233,9 +233,11 @@
   "it_approvals": "Amincewa",
   "it_ask": "Yi tambaya",
   "it_assistant": "Mataimaki",
+  "it_assistant_chat": "Yi hira da LynkAssist",
   "it_attendance": "Halartar aiki",
   "it_audit_export": "Fitarwa don bincike",
   "it_automations": "Ayyukan kai tsaye",
+  "it_betting": "Caca",
   "it_bookings": "Ajiyoyi",
   "it_books": "Littattafai",
   "it_branches": "Rassa",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Tayin alamu",
   "it_business_passport": "Fasfon kasuwanci",
   "it_business_profile": "Bayanan kasuwanci",
+  "it_buy_many": "Saya wa mutane da yawa",
   "it_campaigns": "Kamfen",
+  "it_card_office": "Katunan kamfani",
   "it_cards": "Katuna",
   "it_cash_book": "Littafin kuɗi",
   "it_cash_expected": "Kuɗin da ya kamata ku samu",
@@ -811,10 +815,6 @@
   "write_message": "Rubuta saƙo",
   "wrong_code": "Lamba ba daidai ba. Sake gwadawa.",
   "your_data_yours": "Bayananku naku ne. Fitar da su kowane lokaci.",
-  "your_phone": "Lambar wayarku",
-  "it_betting": "Caca",
-  "it_buy_many": "Saya wa mutane da yawa",
-  "it_assistant_chat": "Yi hira da LynkAssist",
-  "it_card_office": "Katunan kamfani"
+  "your_phone": "Lambar wayarku"
  }
 }

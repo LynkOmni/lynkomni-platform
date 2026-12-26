@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "ad_add": "Faʻaopoopo se tuatusi",
@@ -297,6 +297,7 @@
   "page_answers": "Aʻu tali",
   "page_assist": "Talanoa ma LynkAssist",
   "page_attendance": "Aʻu faʻamatalaga (auai)",
+  "page_bets": "A'u peti",
   "page_billing": "Lesitala ma pili",
   "page_businesses": "Pisinisi ma faʻalapotopotoga",
   "page_buyers": "Kamupani e te sapalai i ai",
@@ -305,6 +306,7 @@
   "page_collect": "Koti e piki ai",
   "page_device": "Lenei masini",
   "page_documents": "Pepa",
+  "page_essential": "Totogi se tagata tuʻuina atu",
   "page_expenses": "Aʻu tupe alu",
   "page_ideas": "Manatu ma fua",
   "page_invoices": "Mai au sapalai",
@@ -655,8 +657,6 @@
   "ws_title": "Faʻatautaia au mataupu",
   "yes": "Ioe",
   "your_businesses": "Au pisinisi",
-  "your_lynkid": "Lau LynkID",
-  "page_bets": "A'u peti",
-  "page_essential": "Totogi se tagata tuʻuina atu"
+  "your_lynkid": "Lau LynkID"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3ae7963708b25b7a438287a1a432198d831fa3a89235833701a76279da897f80",
+ "source_sha256": "7c231652798d3a1fdf2d4b87e5ad31e98714e17b5c12015d7e47d189ee2a2582",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1499,6 +1499,9 @@
   "sme_report": "Jelentés",
   "sme_sent": "A LynkOmni ezt ekkor küldte Önnek: {when}.",
   "sme_title": "A LynkOmni küldte ezt nekem?",
+  "sn_help": "A közös képernyők csak a név első szavát vagy a személy által választott nevet mutatják, soha nem a teljes nevet.",
+  "sn_initials": "Csak kezdőbetűk",
+  "sn_title": "Nevek a közös képernyőkön",
   "spm_again": "Nem oldódott meg? Írjon újra {days} napon belül, és ismét megnyílik.",
   "spm_answered": "{name} válaszolt a kérésére",
   "spm_number": "A kérése száma: {id}. Egy ember eddig válaszol: {when}.",
@@ -1593,9 +1596,6 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve",
-  "sn_help": "A közös képernyők csak a név első szavát vagy a személy által választott nevet mutatják, soha nem a teljes nevet.",
-  "sn_initials": "Csak kezdőbetűk",
-  "sn_title": "Nevek a közös képernyőkön"
+  "your_handle_user": "Felhasználóneve"
  }
 }

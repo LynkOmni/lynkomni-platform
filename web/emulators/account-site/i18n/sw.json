@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Vipindi vinavyoendelea",
   "ad_add": "Ongeza anwani",
@@ -297,6 +297,7 @@
   "page_answers": "Majibu yangu",
   "page_assist": "Zungumza na LynkAssist",
   "page_attendance": "Taarifa zangu (mahudhurio)",
+  "page_bets": "Dau zangu",
   "page_billing": "Usajili na malipo",
   "page_businesses": "Biashara na mashirika",
   "page_buyers": "Kampuni unazozisambazia",
@@ -305,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Kifaa hiki",
   "page_documents": "Nyaraka",
+  "page_essential": "Lipa mtoa huduma",
   "page_expenses": "Gharama zangu",
   "page_ideas": "Mawazo na tathmini",
   "page_invoices": "Kutoka kwa wasambazaji wako",
@@ -655,8 +657,6 @@
   "ws_title": "Simamia mambo yako",
   "yes": "Ndiyo",
   "your_businesses": "Biashara zako",
-  "your_lynkid": "LynkID yako",
-  "page_bets": "Dau zangu",
-  "page_essential": "Lipa mtoa huduma"
+  "your_lynkid": "LynkID yako"
  }
 }

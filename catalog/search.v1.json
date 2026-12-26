@@ -2447,6 +2447,19 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/homes",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-homes",
+   "description_key": "seo_desc_shop-username-homes",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/homes"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://status.lynkomni.com/",
    "kind": "site",
    "title_key": "seo_title_status-home",
@@ -2468,19 +2481,6 @@
    ],
    "langs": "all",
    "build_section": 14,
-   "status": "planned"
-  },
-  {
-   "url": "https://shop.lynkomni.com/{username}/homes",
-   "kind": "site",
-   "title_key": "seo_title_shop-username-homes",
-   "description_key": "seo_desc_shop-username-homes",
-   "breadcrumb": [
-    "/{username}",
-    "/{username}/homes"
-   ],
-   "langs": "all",
-   "build_section": 7,
    "status": "planned"
   }
  ]

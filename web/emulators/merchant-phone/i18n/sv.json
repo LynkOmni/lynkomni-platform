@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -233,9 +233,11 @@
   "it_approvals": "Godkännanden",
   "it_ask": "Ställ en fråga",
   "it_assistant": "Assistent",
+  "it_assistant_chat": "Chatta med LynkAssist",
   "it_attendance": "Närvaro",
   "it_audit_export": "Revisionsexport",
   "it_automations": "Automatiseringar",
+  "it_betting": "Vadslagning",
   "it_bookings": "Bokningar",
   "it_books": "Böcker",
   "it_branches": "Filialer",
@@ -243,7 +245,9 @@
   "it_brand_offers": "Varumärkeserbjudanden",
   "it_business_passport": "Företagspass",
   "it_business_profile": "Företagsprofil",
+  "it_buy_many": "Köp till många personer",
   "it_campaigns": "Kampanjer",
+  "it_card_office": "Företagskort",
   "it_cards": "Kort",
   "it_cash_book": "Kassabok",
   "it_cash_expected": "Kontanter du borde ha",
@@ -811,10 +815,6 @@
   "write_message": "Skriv ett meddelande",
   "wrong_code": "Fel kod. Försök igen.",
   "your_data_yours": "Dina data är dina. Exportera dem när som helst.",
-  "your_phone": "Ditt telefonnummer",
-  "it_betting": "Vadslagning",
-  "it_buy_many": "Köp till många personer",
-  "it_assistant_chat": "Chatta med LynkAssist",
-  "it_card_office": "Företagskort"
+  "your_phone": "Ditt telefonnummer"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Walang pangalan ko",
   "fk_back": "Bumalik sa ideya ko",
@@ -59,6 +59,7 @@
   "fk_open_case": "Magbukas ng support case",
   "fk_private_note": "Ang staff lang ng LynkOmni ang nakakakita ng mga rating. Hindi ito ipinapakita sa iba.",
   "fk_public": "Ipakita sa board ng mga ideya",
+  "fk_qr": "May ideya para mapahusay ito? I-scan gamit ang inyong telepono.",
   "fk_rate": "I-rate ang serbisyong ito",
   "fk_rate_q": "Gaano kahusay para sa iyo ang {service}?",
   "fk_rated": "Salamat sa pag-rate.",
@@ -106,7 +107,6 @@
   "fk_votes": "Mga boto: {n}",
   "fk_what": "Tungkol saan ito?",
   "fk_wrong": "May mali ba?",
-  "fk_wrong_note": "Ang sira ay nagbubukas ng support case, para hindi ito mawala sa mga ideya. Ang usaping pangkaligtasan ay napupunta sa ulat pangkaligtasan.",
-  "fk_qr": "May ideya para mapahusay ito? I-scan gamit ang inyong telepono."
+  "fk_wrong_note": "Ang sira ay nagbubukas ng support case, para hindi ito mawala sa mga ideya. Ang usaping pangkaligtasan ay napupunta sa ulat pangkaligtasan."
  }
 }

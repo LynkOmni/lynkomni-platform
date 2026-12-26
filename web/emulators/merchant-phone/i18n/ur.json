@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
+ "source_sha256": "066eeb7c0ed23c3d9702521d49e0f07a5b85df63370842f08ad0526821456a5d",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -233,9 +233,11 @@
   "it_approvals": "منظوریاں",
   "it_ask": "سوال پوچھیں",
   "it_assistant": "معاون",
+  "it_assistant_chat": "LynkAssist سے چیٹ",
   "it_attendance": "حاضری",
   "it_audit_export": "آڈٹ ایکسپورٹ",
   "it_automations": "خودکار کام",
+  "it_betting": "شرط بازی",
   "it_bookings": "بکنگز",
   "it_books": "کھاتے",
   "it_branches": "شاخیں",
@@ -243,7 +245,9 @@
   "it_brand_offers": "برانڈ پیشکشیں",
   "it_business_passport": "کاروباری پاسپورٹ",
   "it_business_profile": "کاروباری پروفائل",
+  "it_buy_many": "کئی لوگوں کے لیے خریدیں",
   "it_campaigns": "مہمات",
+  "it_card_office": "کمپنی کارڈ",
   "it_cards": "کارڈز",
   "it_cash_book": "کیش بک",
   "it_cash_expected": "آپ کے پاس ہونے والی نقدی",
@@ -811,10 +815,6 @@
   "write_message": "پیغام لکھیں",
   "wrong_code": "غلط کوڈ۔ دوبارہ کوشش کریں۔",
   "your_data_yours": "آپ کا ڈیٹا آپ کا ہے۔ اسے کبھی بھی ایکسپورٹ کریں۔",
-  "your_phone": "آپ کا فون نمبر",
-  "it_betting": "شرط بازی",
-  "it_buy_many": "کئی لوگوں کے لیے خریدیں",
-  "it_assistant_chat": "LynkAssist سے چیٹ",
-  "it_card_office": "کمپنی کارڈ"
+  "your_phone": "آپ کا فون نمبر"
  }
 }

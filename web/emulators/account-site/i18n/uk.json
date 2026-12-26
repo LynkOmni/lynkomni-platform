@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "b458f353498d352f2c9386d5bec6b09dc59961838b6ffe439f3ca06296c08940",
+ "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
  "texts": {
   "active_sessions": "Активні сеанси",
   "ad_add": "Додати адресу",
@@ -297,6 +297,7 @@
   "page_answers": "Мої відповіді",
   "page_assist": "Чат із LynkAssist",
   "page_attendance": "Мої дані (відвідуваність)",
+  "page_bets": "Мої ставки",
   "page_billing": "Підписки й оплата",
   "page_businesses": "Бізнеси та організації",
   "page_buyers": "Компанії, яким ви постачаєте",
@@ -305,6 +306,7 @@
   "page_collect": "Код отримання",
   "page_device": "Цей пристрій",
   "page_documents": "Документи",
+  "page_essential": "Сплатити постачальнику",
   "page_expenses": "Мої витрати",
   "page_ideas": "Ідеї та оцінки",
   "page_invoices": "Від ваших постачальників",
@@ -655,8 +657,6 @@
   "ws_title": "Ведіть свої справи",
   "yes": "Так",
   "your_businesses": "Ваші бізнеси",
-  "your_lynkid": "Ваш LynkID",
-  "page_bets": "Мої ставки",
-  "page_essential": "Сплатити постачальнику"
+  "your_lynkid": "Ваш LynkID"
  }
 }

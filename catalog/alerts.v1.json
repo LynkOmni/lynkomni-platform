@@ -1321,31 +1321,6 @@
    "session": "M5"
   },
   {
-   "id": "gate_look",
-   "service": "lynkgate",
-   "what": "A vehicle or a person at the gate needs a look before it opens",
-   "word": "please_check",
-   "private": false,
-   "shown_in": [
-    "gate-guard",
-    "gate-lane-booth"
-   ],
-   "section": "9",
-   "session": "LIVE ALERTS"
-  },
-  {
-   "id": "gate_held_open",
-   "service": "lynkgate",
-   "what": "A lane is open for an emergency",
-   "word": "urgent",
-   "private": false,
-   "shown_in": [
-    "gate-lane-booth"
-   ],
-   "section": "9",
-   "session": "LIVE ALERTS"
-  },
-  {
    "id": "child_not_on_list",
    "service": "lynkgate",
    "what": "An adult who came for a child is not on the list for today",
