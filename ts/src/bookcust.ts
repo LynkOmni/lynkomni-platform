@@ -12,6 +12,7 @@ import type { ChatLook, ChatMsg } from "./chatview.js";
 import type { ChatRegister } from "./chat.js";
 import { bfMessage, bfRead, bfService } from "./bookfind.js";
 import type { BfAsk, BfBroken, BfListing, BfNeed, BfPlan, BfRow, BfSign, BfSort, BfSvc, LiveFind } from "./bookfind.js";
+import type { BpKind } from "./bookplus.js";
 import { bwLeave } from "./bookleave.js";
 import { checkResult } from "./checks.js";
 import { ckEqualShares, ckShown, ckState } from "./checkout.js";
@@ -25,19 +26,21 @@ export type BcPlace = { at: "home" } | { at: "results" } | { at: "shop"; id: str
 export interface BcShare { kind: "collect" | "pay_link"; code: string; ends: number; parts: { who: string; amount: number; ref: string }[] }
 /** LynkMap, handed in by the host (ts/src/bookway.ts); null until it is ready. */
 export interface BcMap { from: { name: string; at: readonly [number, number] } | null; streets: () => readonly string[]; way: (to: readonly [number, number], mode: "walk" | "car", t: number) => { m: number; s: number; steps: readonly { do: string; name: string | null; m: number }[] } | null }
-export interface BcState { giftCode: string; /** What a gift had over: its new code, shown once. */ giftNew: { booking: string; code: string; amount: number } | null; stars: number; rateWords: string;
+export interface BcState { giftCode: string; /** What a gift had over: its new code, shown once. */ giftNew: { booking: string; code: string; amount: number } | null; stars: number; rateWords: string; /** The amount of a gift to buy, as typed. */ giftFor: string; giftForWhy: boolean; /** A gift that was bought: its code, shown once. */ bought: { code: string; amount: number; currency: string } | null;
   place: BcPlace; text: string; most: string; ask: BfAsk; more: boolean; /** The search is open on the results page. */ again: boolean; /** The picked time on the open page. */ pick: BkAsk | null;
   alertAt: string; alertWhy: string; cancelling: boolean; moving: boolean; lateMin: number; parts: BfSvc[]; plan: BfPlan | null; planned: { ids: string[]; until: number } | null;
   msg: string; signs: BfSign[] | null; /** The messages about each booking, drawn by the shared chat part. */ chats: Record<string, { from: "business" | "me"; text: string; t: number; waits?: boolean }[]>; draft: string; warn: string[]; details: string; /** The business whose own page this is, by its handle; its own page costs it no commission. */ shop: string; told: { level: "success" | "info" | "warning"; text: string } | null; notified: Set<string>;
   /** Where the way starts: "me", "b:" and a booking, or "s:" and a street. */ from: string; mode: "walk" | "car"; sharing: boolean; shareN: number; shares: Record<string, BcShare>; copied: boolean;
 }
-export interface BcExtra { passes: (b: Bk) => { id: string; name: string; left: number }[]; reviewed: (booking: string) => boolean; usePass: (booking: string, pass: string) => BkRes & { code?: string }; /** gift: the new code for what is over, given once. */ useGift: (booking: string, code: string) => BkRes & { code?: string; rest?: number; gift?: string }; review: (booking: string, stars: number, words: string) => BkRes }
+/** What a person buys that is no booking: a pass or a gift. `pay` is LynkCart's code on a real page; on samples the host's own pay step takes `id`. */
+export interface BcBuy { do: "buy"; what: "pass" | "gift"; id: string; pay: string; code: string | null; amount: number; name: string; handle: string }
+export interface BcExtra { kinds: (service: string) => BpKind[]; buy: (service: string, what: { kind: string } | { gift: number }) => { id: string; amount: number; code: string | null } | null;  passes: (b: Bk) => { id: string; name: string; left: number }[]; reviewed: (booking: string) => boolean; usePass: (booking: string, pass: string) => BkRes & { code?: string }; /** gift: the new code for what is over, given once. */ useGift: (booking: string, code: string) => BkRes & { code?: string; rest?: number; gift?: string }; review: (booking: string, stars: number, words: string) => BkRes }
 export interface BcWorld { /** Passes, gifts and reviews on samples (ts/src/bookplus.ts); a real page asks the cloud. */ extra?: BcExtra; /** On a real page: the cloud decides every step on a booking (ts/src/bookcloud.ts). Without it the page works on samples. */ cloud?: { C: BookCloud; did: (r: NonNullable<BcAsked>) => void }; F: LiveFind; me: string; online: boolean; decimals: number; currency: string; /** The person's own ticket codes, kept on their device. */ codes: ReadonlyMap<string, string>; /** Price alerts are in the person's LynkBooking Pass (services/billing.py). */ alerts: boolean; /** Whether a partner's service is switched on where the person is. */ open: (svc: BfSvc) => boolean; map: BcMap | null; /** What else belongs in My bookings, already drawn: the person's flights. */ trips: string; /** The guest's side of a home (ts/src/bookstay.ts), once it has arrived: the prices by the week and month, and what belongs under a ticket. */ stay: { prices: (service: string) => string; under: (id: string) => string; /** What the first host pays of a booking in an equal place. */ covers: (id: string) => number } | null; /** A new code for a link; it travels after the # and only its digest is kept by the cloud. */ linkCode: () => string }
 export interface BcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; money: (n: number, cur?: string) => string; num: (n: number, d?: number) => string; amountHint: string; chat: ChatLook; reg: ChatRegister; /** A business's own logo, or its placeholder. */ logo: (name: string) => string }
 /** What the host does: ask the provider, or write the event of a step the person took. */
-export type BcAsked = { do: "pay"; booking: string } | { do: "copy"; text: string } | { do: "booked" | "cancelled" | "changed" | "came"; booking: string } | null;
+export type BcAsked = { do: "pay"; booking: string } | { do: "copy"; text: string } | { do: "booked" | "cancelled" | "changed" | "came"; booking: string } | BcBuy | null;
 
-export const bcStart = (): BcState => ({ place: { at: "home" }, text: "", most: "", giftCode: "", giftNew: null, stars: 5, rateWords: "", ask: { svc: "", date: "", nights: 1, guests: 1, max: null, needs: [], sort: "best" }, more: false, again: false, pick: null, alertAt: "", alertWhy: "", cancelling: false, moving: false, lateMin: 0, parts: ["hotel", "transfer", "tour"], plan: null, planned: null, msg: "", signs: null, chats: {}, draft: "", warn: [], details: "", shop: "", told: null, notified: new Set(), from: "", mode: "walk", sharing: false, shareN: 2, shares: {}, copied: false });
+export const bcStart = (): BcState => ({ place: { at: "home" }, text: "", most: "", giftCode: "", giftNew: null, stars: 5, rateWords: "", giftFor: "", giftForWhy: false, bought: null, ask: { svc: "", date: "", nights: 1, guests: 1, max: null, needs: [], sort: "best" }, more: false, again: false, pick: null, alertAt: "", alertWhy: "", cancelling: false, moving: false, lateMin: 0, parts: ["hotel", "transfer", "tour"], plan: null, planned: null, msg: "", signs: null, chats: {}, draft: "", warn: [], details: "", shop: "", told: null, notified: new Set(), from: "", mode: "walk", sharing: false, shareN: 2, shares: {}, copied: false });
 export const bcAddress = (S: BcState): string => {
   const p = S.place, path = S.ask.svc ? bfService(S.ask.svc)!.path : "";
   if (p.at === "shop") return `/${p.id}/booking`;
@@ -145,9 +148,17 @@ function shopHtml(S: BcState, w: BcWorld, L: BcLook, handle: string): string {
     return `<li class="bc-row"><button type="button" class="bc-open" data-act="bc:item:${esc(l.id)}~${date}"><span class="bc-ic">${L.icon(bfService(l.svc)!.icon)}</span><span class="bc-txt"><strong>${esc(t(`bc_s_${l.svc}`))}</strong><span class="bc-when">${esc(r ? moment(L, w, r.from, l.service) : t("bc_none"))}</span></span><span class="bc-price">${price}</span></button></li>`;
   };
   return `${headHtml(L, first.name)}<div class="bc-shop">${L.logo(first.name)}<div><span dir="ltr">@${esc(handle)}</span>${first.checked ? `<span class="bc-ok">${L.icon("ui-check")}${esc(t("bc_checked"))}</span>` : ""}<span class="bc-sub">${esc(facts(L, first))}</span></div></div>
-    <ul class="bc-list" data-order="alpha" data-menu="booking-shop">${menuOrder(all.map((l) => ({ id: l.id, label: t(`bc_s_${l.svc}`), l })), L.lang).map((x) => row(x.l)).join("")}</ul>`;
+    <ul class="bc-list" data-order="alpha" data-menu="booking-shop">${menuOrder(all.map((l) => ({ id: l.id, label: t(`bc_s_${l.svc}`), l })), L.lang).map((x) => row(x.l)).join("")}</ul>${sellsHtml(S, w, L, all)}`;
 }
 
+/** Passes and gifts of a business, on its own page. */
+const sellsAt = (w: BcWorld, handle: string): BfListing | undefined => w.F.listings.find((l) => l.handle === handle && l.source === "direct");
+function sellsHtml(S: BcState, w: BcWorld, L: BcLook, all: readonly BfListing[]): string {
+  const { t, esc } = L, l = all.find((x) => x.source === "direct"); if (!l || (!w.cloud && !w.extra)) return ""; const cur = w.F.book.service(l.service)!.currency, off = w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`, kinds = w.cloud ? w.cloud.C.kindsFor(l.service) : w.extra!.kinds(l.service);
+  const made = S.bought ? `${noticeHtml(t, { level: "success", text: t("bc_gift_made", { amount: L.money(S.bought.amount, S.bought.currency) }) })}<p class="bc-code" dir="ltr">${esc(`${S.bought.code.slice(0, 5)} ${S.bought.code.slice(5)}`)}</p>` : "";
+  return `<section class="bc-ask"><h2 class="bc-g">${esc(t("bc_sells"))}</h2>${made}${kinds.map((k) => `<div class="bc-card"><strong>${esc(k.name)}</strong><span class="bc-sub">${esc(t("bc_pass_line", { n: L.num(k.uses), days: L.num(k.days) }))}</span><div class="bc-acts">${btn(L, `buypass:${k.id}`, t("bc_buy", { amount: L.money(k.price, k.currency) }), "primary", off)}</div></div>`).join("")}
+    <label class="bc-f" for="giftFor"><span>${esc(t("bc_gift_give"))}</span><input id="giftFor" type="text" inputmode="decimal" autocomplete="off" data-in="bc:giftFor" placeholder="${esc(L.amountHint)}" value="${esc(S.giftFor)}"${S.giftForWhy ? ' aria-invalid="true"' : ""}></label>${S.giftForWhy ? noticeHtml(t, { level: "error", field: "giftFor", text: t("bc_gift_amount"), how: t("bc_gift_amount_how", { amount: L.money(5 * 10 ** (w.decimals), cur) }) }) : ""}<div class="bc-acts">${btn(L, "buygift", t("bc_gift_buy"), "secondary", off)}</div></section>`;
+}
 // ---- one place, its times, its seats and its full price
 function priceHtml(L: BcLook, w: BcWorld, q: BkQuote, service: string): string {
   const { t, esc } = L, m = (n: number): string => L.money(n, q.currency);
@@ -356,11 +367,18 @@ async function cloudStep(S: BcState, w: BcWorld, k: string, v: string, L: BcLook
 /** One step. Returns what the host has to do: ask the payment provider, or write the event. New codes go into `codes`. */
 export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<string, string>, amount: (s: string) => number | null): BcAsked {
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), B = w.F.book; S.told = null;
-  const go = (p: BcPlace): null => { S.place = p; S.giftNew = null; S.giftCode = ""; S.cancelling = S.moving = S.sharing = S.copied = false; return null; };
+  const go = (p: BcPlace): null => { S.place = p; S.giftNew = S.bought = null; S.giftForWhy = false; S.giftCode = ""; S.cancelling = S.moving = S.sharing = S.copied = false; return null; };
   const keep = (id: string, code?: string): void => { if (code) codes.set(id, code); };
   if (w.cloud && BC_CLOUD.includes(k)) { if (w.online && !w.cloud.C.busy) void cloudStep(S, w, k, v, L); return null; }
   if (w.cloud && w.online && ["svc", "say", "seek", "shop"].includes(k)) queueMicrotask(() => void w.cloud!.C.seek(k === "shop" ? "" : S.ask.svc, w.F.listings));
   if (k === "seek") return null;
+  if ((k === "buypass" || k === "buygift") && w.online && S.place.at === "shop") {
+    const handle = S.place.id, l = sellsAt(w, handle), n = k === "buygift" ? amount(S.giftFor) : null; if (!l) return null; S.giftForWhy = k === "buygift" && !n; if (S.giftForWhy) return null;
+    const what = k === "buygift" ? { gift: n! } : { kind: v }, name = k === "buygift" ? L.t("bo_gift_code") : ((w.cloud ? w.cloud.C.kindsFor(l.service) : w.extra?.kinds(l.service) ?? []).find((x) => x.id === v)?.name ?? "");
+    const out = (r: { id?: string; pay?: string; amount: number; code: string | null } | null): BcBuy | null => (r ? { do: "buy", what: k === "buygift" ? "gift" : "pass", id: r.id ?? "", pay: r.pay ?? "", code: r.code, amount: r.amount, name, handle } : null);
+    if (w.cloud) { const c = w.cloud; if (!c.C.busy) void c.C.buy(l.service, what).then((r) => { const b = out(r); if (!b) return; if (b.code) { S.bought = { code: b.code, amount: b.amount, currency: w.F.book.service(l.service)!.currency }; S.giftFor = ""; } c.did(b); c.C.draw(); }); return null; }
+    return out(w.extra?.buy(l.service, what) ?? null);
+  }
   if ((k === "usepass" || k === "usegift" || k === "rate") && w.extra && w.online) {
     const [id = "", pass = ""] = v.split("~"), b = B.get(id), was = b ? B.paidIn(b) : 0, r = k === "usepass" ? w.extra.usePass(id, pass) : k === "usegift" ? w.extra.useGift(id, S.giftCode) : w.extra.review(id, S.stars, S.rateWords);
     extraDone(S, w, L, k, id, r, was); if (r.ok) keep(id, (r as { code?: string }).code); return r.ok && k !== "rate" && B.get(id)?.state === "confirmed" ? { do: "booked", booking: id } : null;
@@ -439,6 +457,7 @@ export function bcInput(S: BcState, w: BcWorld, f: string, v: string): boolean {
   if (f === "most") { S.most = v; S.plan = null; return false; }
   if (f === "alertAt") { S.alertAt = v; return false; }
   if (f === "giftCode") { S.giftCode = v; return false; }
+  if (f === "giftFor") { S.giftFor = v; S.giftForWhy = false; return false; }
   if (f === "rateWords") { S.rateWords = v; return false; }
   if (f === "stars") { S.stars = Math.max(1, Math.min(BOOKINGS.plus.review.stars, Number(v) || 1)); return false; }
   if (f === "msg") { S.msg = v; S.signs = null; return false; }

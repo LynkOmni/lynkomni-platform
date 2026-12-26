@@ -893,5 +893,13 @@
  "bc_rate_more": "Tell the business more, if you like",
  "bc_rate_eg": "The room was clean and quiet.",
  "bc_rate_send": "Send my stars",
- "bc_rate_thanks": "Thank you. Your stars are in."
+ "bc_rate_thanks": "Thank you. Your stars are in.",
+ "bc_sells": "Passes and Gifts",
+ "bc_pass_line": "Visits: {n}. Good for {days} days.",
+ "bc_buy": "Buy for {amount}",
+ "bc_gift_give": "Give a gift: the amount",
+ "bc_gift_buy": "Buy the gift",
+ "bc_gift_amount": "The gift needs an amount.",
+ "bc_gift_amount_how": "Type how much it is worth, for example {amount}.",
+ "bc_gift_made": "Your gift code is worth {amount}. Write it down: it shows only once, and it works as soon as the payment is confirmed."
 }

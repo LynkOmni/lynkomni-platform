@@ -9,6 +9,8 @@ import type { Bk, BkAsk, BkRes, BkService, BkSource, LiveBooking } from "./bookl
 const BP_PLUS = BOOKINGS.plus;
 export interface BpRules { min_nights?: number; max_nights?: number; /** Days a stay may not start on (0 is Monday). */ no_arrival?: readonly number[]; notice_s?: number; ahead_days?: number; /** Guests who may arrive at one start time. */ arrive_max?: number }
 export interface BpPass { id: string; name: string; services: string[]; uses: number; days: number; price: number; currency: string; customer: string; paid: { ref: string; t: number } | null }
+/** A pass a business sells on its own page. */
+export interface BpKind { id: string; name: string; services: string[]; uses: number; days: number; price: number; currency: string }
 export interface BpGift { id: string; digest: string; amount: number; currency: string; until: number; paid: string | null; used: string | null }
 export interface BpShare { id: string; booking: string; parts: { who: string; amount: number; ref: string | null }[] }
 export interface BpOrder { id: string; customer: string; bookings: string[] }
@@ -20,7 +22,7 @@ const bpNo = (why: string): BkRes => ({ ok: false, why });
 const bpWhole = (n: number, least = 0): boolean => Number.isSafeInteger(n) && n >= least;
 
 export class LiveBookingPlus {
-  rules = new Map<string, BpRules>(); last = new Map<string, { within_s: number; bp: number }>(); passes: BpPass[] = []; gifts: BpGift[] = []; shares: BpShare[] = []; orders: BpOrder[] = []; reviews: BpReview[] = [];
+  rules = new Map<string, BpRules>(); last = new Map<string, { within_s: number; bp: number }>(); passes: BpPass[] = []; kinds: BpKind[] = []; gifts: BpGift[] = []; shares: BpShare[] = []; orders: BpOrder[] = []; reviews: BpReview[] = [];
   forms = new Map<string, { q: string; must: boolean }[]>(); answers = new Map<string, Map<number, string>>(); companies: BpCompany[] = []; trips: BpTrip[] = [];
   private n = 0;
   constructor(public book: LiveBooking, private digest: (code: string) => string) {
@@ -91,6 +93,15 @@ export class LiveBookingPlus {
     const id = this.id("ps"); this.passes.push({ id, name: x.name.trim(), services: [...x.services], uses: x.uses, days: x.days, price: x.price, currency: x.currency, customer: x.customer, paid: x.price ? null : { ref: "free", t: this.book.now() } });
     return { ok: true, id };
   }
+  setKind(x: Omit<BpKind, "id">, by: string): BkRes {
+    if (!this.sets(by)) return bpNo("not_allowed"); if (!x.name.trim()) return bpNo("name"); if (!x.services.length || x.services.some((s) => this.book.service(s)?.currency !== x.currency)) return bpNo("no_service");
+    if (!bpWhole(x.uses, 1) || x.uses > BP_PLUS.uses_max || !bpWhole(x.days, 1) || x.days > BP_PLUS.gift_days_max || !bpWhole(x.price, 1)) return bpNo("not_whole");
+    const id = this.id("pk"); this.kinds.push({ ...x, id, name: x.name.trim(), services: [...x.services] }); return { ok: true, id };
+  }
+  /** No longer sold; passes already sold go on. */
+  endKind(id: string, by: string): BkRes { if (!this.sets(by)) return bpNo("not_allowed"); this.kinds = this.kinds.filter((k) => k.id !== id); return { ok: true }; }
+  /** A person buys one: theirs, and worth something, only once it is paid. */
+  buyKind(id: string, customer: string): BkRes { const k = this.kinds.find((x) => x.id === id); if (!k) return bpNo("no_pass"); const { id: _k, ...x } = k, p = this.id("ps"); this.passes.push({ ...x, id: p, services: [...k.services], customer, paid: null }); return { ok: true, id: p }; }
   passPaid(id: string, amount: number, ref: string): BkRes {
     const p = this.passes.find((x) => x.id === id);
     if (!p) return bpNo("no_pass");

@@ -124,3 +124,7 @@ test("a part-paid place that is given up owes the money back, and is not taken a
   assert.ok(B.paid(two, 7000, "p3").code); assert.equal(B.get(two)!.owed_back, 0);                         // the rest came late and the room is still free: 30 + 70 = 100
   assert.ok(B.refunded(one, 4000, "r1").ok); const late = B.paid(one, 6000, "p4"); assert.deepEqual([late.why, late.owed_back], ["place_gone", 6000]);
 });
+test("a pass sold on the page: made by a manager, bought by a customer, worth nothing before it is paid", () => {
+  const { B, X, cut } = make(), k = { name: "Ten", services: [cut], uses: 10, days: 90, price: 9000, currency: "USD" }; assert.equal(X.setKind(k, "d").why, "not_allowed"); assert.equal(X.setKind({ ...k, price: 0 }, "o").why, "not_whole"); const id = X.setKind(k, "o").id!, p = X.buyKind(id, "cu").id!;
+  assert.equal(X.usesLeft(p), 0); assert.equal(X.passPaid(p, 8999, "r").why, "amount"); assert.ok(X.passPaid(p, 9000, "r").ok); assert.equal(X.usesLeft(p), 10); assert.ok(X.endKind(id, "o").ok); assert.equal(X.buyKind(id, "cu").why, "no_pass"); assert.equal(X.usesLeft(p), 10); assert.equal(B.bookings.length, 0);
+});

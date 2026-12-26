@@ -42,3 +42,9 @@ test("the search asks what is on LynkBooking: waiting is shown, then what it fou
   reached = true; bcAct(p.S, p.w, "seek", L, p.codes, Number); await Promise.resolve(); assert.ok(html().includes("data-wait-area")); await wait(); assert.equal(F.listings.length, 1); assert.equal(F.listings[0]!.name, "Inn"); assert.ok(html().includes("Inn"));
   assert.equal(F.listings[0]!.service, `${M}.${p.sv}`); reached = false; await p.C.seek("hotel", F.listings); assert.equal(F.listings.length, 1, "what was found stays"); assert.equal(p.why.at(-1), "offline");
 });
+test("a gift bought on the business's page: the cloud gives LynkCart's page and the code, and an empty amount is asked for", async () => {
+  const p = page(); await p.C.open(M); const inner = (p.C as unknown as { call: (m: string, op: string, a: Record<string, unknown>) => Promise<unknown> }).call, asked: unknown[] = []; (p.C as unknown as { call: unknown }).call = async (m: string, op: string, a: Record<string, unknown>) => (op === "gift_buy" ? (asked.push([m, a]), { ok: true, pay: "cart", until: T, gift_code: "ABCDE12345" }) : inner(m, op, a));
+  const got: unknown[] = []; p.w.cloud!.did = (r) => void got.push(r); bcAct(p.S, p.w, "shop:h", p.L, p.codes, Number); await wait(); p.S.place = { at: "shop", id: "h" }; if (!p.w.F.listings.length) p.w.F.listings.push({ id: "h", svc: "hotel", service: `${M}.${p.sv}`, name: "H", handle: "h", metres: null, stars: { n: 0, tenths: null }, source: "direct", checked: true, needs: [] });
+  bcAct(p.S, p.w, "buygift", p.L, p.codes, (s) => Number(s) || null); assert.ok(p.S.giftForWhy); assert.deepEqual(asked, []); p.S.giftFor = "5000"; bcAct(p.S, p.w, "buygift", p.L, p.codes, Number); await wait(); assert.deepEqual(asked, [[M, { amount: 5000 }]]);
+  assert.deepEqual(got, [{ do: "buy", what: "gift", id: "", pay: "cart", code: "ABCDE12345", amount: 5000, name: "bo_gift_code", handle: "h" }]); assert.ok(bcHtml(p.S, p.w, p.L).includes("ABCDE 12345"));
+});
