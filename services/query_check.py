@@ -148,11 +148,13 @@ class QueryCheck:
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
         if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
-        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
+        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
         got = s.reader(ask)
         seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
         if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
         page = got[0] if got else None; later = page.pop("later", []) if page else []
+        own = page.pop("list", None) if page else None
+        s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t)
         s._names(x, page.pop("inside", []) if page else [], page)
         if page:
             f = page.pop("found"); page.pop("facts"); page.pop("data")
@@ -191,6 +193,7 @@ class QueryCheck:
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
+        s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
         here = set()
         def worth(f):

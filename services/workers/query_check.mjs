@@ -2069,8 +2069,9 @@ function qyJob(j) {
             const p = qyKeep(r, j.robots_text);
             if (!j.names)
                 return p;
+            const seen = j.list && r.status === 200 && !r.hops && !p.hidden ? { list: { heads: qyOutline(r.rendered ?? r.html).headings.join(" · ").slice(0, 1_000), text: qyParts(r.rendered ?? r.html).words.join(" ").slice(0, j.list) } } : {};
             const c = qyCheck(p.facts, p.address, p.data);
-            return { ...p, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...later };
+            return { ...p, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later };
         }
         catch {
             return null;

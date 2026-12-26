@@ -39,6 +39,7 @@ def real():
 
 def main():
     p, j = real() if os.environ.get("QY_REAL") else (None, None); q = j.q if j else full() if os.environ.get("QY_FULL") else Q.QueryCloud(platform("pro"), visit); door, now = q.door, [T]
+    if os.environ.get("QY_FULL"): tier = q.p.billing.tier; q.p.billing.tier = lambda o, *a: "free" if o == "new" else tier(o, *a)          # "Ben@new" is a business that begins on Free
     for line in sys.stdin:
         x = json.loads(line)
         if "tick" in x:
@@ -61,7 +62,7 @@ def main():
         elif "sql" in x: q.db.execute(x["sql"]); q.db.commit(); out = {}
         elif "line" in x: extra["line"] = x["line"]; out = {}
         elif j: out = j.call(x["me"], "m", x["device"], x["body"], now[0])
-        else: out = door.call(types.SimpleNamespace(owner="m", name=x["me"], role=x["role"], device=x["device"], team=[("Ama", "owner"), ("Joel", "manager"), ("Keza", "staff")], client=x.get("client")), x["body"], now[0])
+        else: out = door.call(types.SimpleNamespace(owner=x["me"].partition("@")[2] or "m", name=x["me"].partition("@")[0], role=x["role"], device=x["device"], team=[("Ama", "owner"), ("Joel", "manager"), ("Keza", "staff")], client="c1" if x["role"] == "client" else None), x["body"], now[0])
         print(json.dumps(out), flush=True)
 
 

@@ -448,11 +448,14 @@ class QueryCloud:
 
     def keep_page(s, owner, address, title, heads, words, hidden, now=None):
         """A page of the owner's own website for its search box. A page hidden from search is not in it."""
+        s._keep_page(owner, address, title, heads, words, hidden, now); s.db.commit()
+
+    def _keep_page(s, owner, address, title, heads, words, hidden, now=None):
         site = (urllib.parse.urlsplit(address).hostname or "").lower().removeprefix("www.")
         s._site(owner, site)
         s.db.execute("delete from qy_list where owner=? and address=?", (owner, address))
+        if s.db.execute("select count(*) from qy_list where owner=? and site=?", (owner, site)).fetchone()[0] >= REG["search_box"]["pages"]: return
         if not hidden and title.strip(): s.db.execute("insert into qy_list values(?,?,?,?,?,?,?)", (owner, address, site, title.strip()[:300], heads.strip()[:1000], words.strip()[:REG["search_box"]["text_max"]], _now(now)))
-        s.db.commit()
 
     def pages(s, key):
         """The list the search box reads: public pages only, already on the customer's website."""

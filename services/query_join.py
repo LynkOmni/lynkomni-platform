@@ -56,6 +56,16 @@ class QueryJoin:
 
     def businesses(s, person): return [{"business": o, "name": s.p.market.shop_name(o)} for o in s.q.guests.where(person)]
 
+    # ---- without signing in
+    def public(s, method, path, headers, body=b"", now=None):
+        """The one public route for customers' websites and servers (services/query_public.py): status, headers, body."""
+        from services import query_public
+        return query_public.answer(s.q, method, path, headers, body, now)
+
+    def file(s, code, out, now=None):
+        """The one-time download of a website's record: writes it to out and gives its name, or None when the code opens nothing."""
+        return s.q.leave.take(code, out, now)
+
     # ---- leaving
     def gone(s, business): s.q.forget(business)
     def person_gone(s, person): s.q.guests.left(person)
