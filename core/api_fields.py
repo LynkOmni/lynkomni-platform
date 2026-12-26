@@ -112,7 +112,17 @@ def _order(place, r, now):
     f = r["fields"]; name = {x["id"]: x["fields"].get("name") or "" for x in place["records"] if x["kind"] == "pos.catalog"}; end = r["at"] + MK.ANSWER_S; st = f.get("state") or ("lapsed" if now >= end else "placed")
     lines = [{"product": l["product"], "name": name.get(l["product"], ""), "quantity_thousandths": l["quantity_thousandths"], "unit_minor": l["unit_minor"], "total_minor": round_div(l["quantity_thousandths"] * l["unit_minor"], 1000)} for l in f.get("lines") or []]
     return {"state": st, "answer_by": end if st == "placed" else None, "lines": lines, "total_minor": sum(l["total_minor"] for l in lines)}
-WORKS = {"pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _sent(place, r, now):
+    """A practice payment abroad: it waits for the business's own person, as a real one does. A practice rate is always 2 for 1, so nobody takes it for a price."""
+    q = next((x for x in place["records"] if x["kind"] == "exchange.quotes" and x["id"] == r["fields"].get("quote")), None); f = q["fields"] if q else {}; n = f.get("amount_minor") or 0
+    return {"kind": "send" if r["fields"].get("recipient") else "convert", "state": r["fields"].get("state") or "waiting", "amount_minor": n, "currency": f.get("currency") or "", "to_amount_minor": 2 * n, "to_currency": f.get("to_currency") or "", "part_minor": 0, "practice": True}
+def _gate_pass(place, r, now): f = r["fields"]; e = r["at"] + (f.get("days") or 1) * DAY; return {"state": f.get("state") or ("over" if now >= e else "sent"), "ends_at": e}
+def quote_says(b):
+    """Why no price can be asked for this, or None. For real and practice alike."""
+    return "a currency is three capital letters, such as USD" if not all(re.fullmatch("[A-Z]{3}", b[k]) for k in ("currency", "to_currency")) else "two different currencies" if b["currency"] == b["to_currency"] else "an amount is a whole number above nothing" if b["amount_minor"] <= 0 else None
+PASS_DAYS = 366
+def pass_says(n): return None if 1 <= n <= PASS_DAYS else f"a pass lasts 1 to {PASS_DAYS} days"
+WORKS = {"exchange.transfers": _sent, "gate.passes": _gate_pass, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -177,6 +187,13 @@ def refused(place, scope, body, id_=None):
         if why: return 422, why
         if any(not r("pos.catalog", l["product"]) for l in body["lines"]): return 404, "there is no such product"
         if any(x["kind"] == "pos.orders" and (x["fields"]["channel"], x["fields"]["number"]) == (body["channel"], body["number"]) for x in place["records"]): return 422, "this channel sent this number already"
+    if scope == "exchange:quotes.write" and quote_says(body): return 422, quote_says(body)
+    if scope == "exchange:transfers.write" and id_ is None:
+        if not r("exchange.quotes", body["quote"]) or any(x["kind"] == "exchange.transfers" and x["fields"].get("quote") == body["quote"] for x in place["records"]): return 404, "there is no such price"      # a price is used once
+        if body.get("recipient") and not r("exchange.recipients", body["recipient"]): return 404, "there is no such recipient"
+    if scope == "gate:passes.write" and id_ is None:
+        if not r("gate.sites", body["site"]): return 404, "there is no such site"
+        if pass_says(body["days"]): return 422, pass_says(body["days"])
     if scope == "stock:holds.write" and id_ is None:
         if not r("pos.catalog", body["product"]): return 404, "there is no such product"
         if body["quantity_thousandths"] <= 0: return 422, "a quantity is a positive whole number of thousandths"
@@ -262,6 +279,7 @@ def answer(place, scope, r, now):
     if scope == "translation:texts.write": f = r["fields"]; return {"source": f.get("source") or "en", "to": f["to"], "texts": [{"text": f"[{f['to']}] {x}", "translated": True, "why": None} for x in f["texts"]], "characters": sum(map(len, f["texts"]))}
     if scope == "assistant:assist.ask": return {"question": r["fields"]["question"], "parts": [{"part": k, "count": 0, **({"total_minor": 0} if money else {}), "source": src} for k, src, money in ASKED_PARTS[r["fields"]["question"]]], "left_out": [], "label": "from the records"}
     if scope == "assistant:drafts.write": o = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]; return {"invoice": r["fields"]["invoice"], "owed_minor": o, "instalments": in_parts(o, r["fields"].get("instalments") or 3), "state": "suggestion"}
+    if scope == "exchange:quotes.write": f = r["fields"]; return {"id": r["id"], "currency": f["currency"], "amount_minor": f["amount_minor"], "to_currency": f["to_currency"], "to_amount_minor": 2 * f["amount_minor"], "part_minor": 0, "above_market_bps": 0, "ends_at": r["at"] + 30 * DAY, "practice": True}
     if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":

@@ -323,7 +323,9 @@
     ["ops.apps", {"name": "Sample repair desk", "tables": [{"id": "jobs", "name": "Jobs", "fields": [{"id": "what", "name": "What is broken", "kind": "text", "required": true}, {"id": "hours", "name": "Hours", "kind": "number", "places": 1}, {"id": "urgent", "name": "Urgent", "kind": "yes_no"}],
      "steps": [{"id": "new", "name": "New", "to": ["check"], "who": ["owner", "manager", "staff"], "needs": ["hours"]}, {"id": "check", "name": "Check", "to": ["done", "new"], "who": ["owner", "manager"], "approve": true}, {"id": "done", "name": "Done", "to": [], "who": []}],
      "see": {"owner": "all", "manager": "all", "accountant": "all", "staff": "all"}, "edit": ["owner", "manager", "staff"]}]}],
-    ["queue.places", {"sections": ["GEN"]}]
+    ["queue.places", {"sections": ["GEN"]}],
+    ["exchange.quotes", {"currency": "USD", "to_currency": "EUR", "amount_minor": 10000}],
+    ["gate.sites", {"quiet": false}]
    ]
   }
  },
@@ -824,6 +826,84 @@
    "api": "trace",
    "scope": "shipments.read",
    "record": "shipment_id"
+  },
+  {
+   "type": "ExchangeOrderPlaced",
+   "api": "exchange",
+   "scope": "transfers.read",
+   "record": "order_id"
+  },
+  {
+   "type": "ExchangeOrderPaid",
+   "api": "exchange",
+   "scope": "transfers.read",
+   "record": "order_id"
+  },
+  {
+   "type": "ExchangeOrderHeld",
+   "api": "exchange",
+   "scope": "transfers.read",
+   "record": "order_id"
+  },
+  {
+   "type": "ExchangeSettled",
+   "api": "exchange",
+   "scope": "transfers.read",
+   "record": "order_id"
+  },
+  {
+   "type": "ExchangeOrderFailed",
+   "api": "exchange",
+   "scope": "transfers.read",
+   "record": "order_id"
+  },
+  {
+   "type": "ExchangeRefundDue",
+   "api": "exchange",
+   "scope": "transfers.read",
+   "record": "order_id"
+  },
+  {
+   "type": "ExchangeRefunded",
+   "api": "exchange",
+   "scope": "transfers.read",
+   "record": "order_id"
+  },
+  {
+   "type": "GatePassageRecorded",
+   "api": "gate",
+   "scope": "passages.read",
+   "record": "passage_id"
+  },
+  {
+   "type": "TollCharged",
+   "api": "gate",
+   "scope": "passages.read",
+   "record": "passage_id"
+  },
+  {
+   "type": "PassIssued",
+   "api": "gate",
+   "scope": "passes.read",
+   "record": "pass_id"
+  },
+  {
+   "type": "LaneClosed",
+   "api": "gate",
+   "scope": "lanes.read",
+   "record": "lane_id"
+  },
+  {
+   "type": "LaneOpened",
+   "api": "gate",
+   "scope": "lanes.read",
+   "record": "lane_id"
+  },
+  {
+   "type": "LaneDirectionChanged",
+   "api": "gate",
+   "scope": "lanes.read",
+   "record": "lane_id"
   }
  ]
 }

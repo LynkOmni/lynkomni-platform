@@ -127,6 +127,15 @@ export class LiveExchange {
     const { until: _u, ...rest } = q, check = this.doubles(q, to), second = list ? list.second : !q.practice && this.second(q, to); if (second === null) return xcNo("limit_unknown"); this.quotes = this.quotes.filter((k) => k !== q); if (h) h.left -= q.amount;
     const o: XcOrder = { ...rest, id: this.id("xo"), state: second ? "waiting" : "placed", payee: to[0]!, by, approved: null, t: this.now(), seen_to: q.to_amount, paid: null, expects: null, settled: null, arrived: null, ref: "", papers, shares, got: [], batch: list?.id ?? null, instruction: null, usd: 0, fee_back: null, why: "", check }; this.orders.push(o); this.note(second ? "prepared" : "placed", by, o.id); if (!second) this.flag(o); return { ok: true, id: o.id, state: o.state, check };
   }
+  /** A payment another app prepared (LynkAPI, with the business's yes): it only ever waits, whatever the amount, and goes on when a person
+   *  approves it at a fresh price they see. The same limits, a pause and Please check hold as for a person's own. */
+  fromApp(quote: string, payee: string, app: string): XcRes {
+    const q = this.quotes.find((k) => k.id === quote), name = app.trim(); if (!name) return xcNo("not_allowed"); if (!this.online) return xcNo("no_connection"); if (!q || q.practice) return xcNo("no_price"); if (this.now() >= q.until) return xcNo("price_over");
+    const p = this.payee(payee); if (p && (p.currency !== q.to || p.country !== q.country)) return xcNo("payee_other"); const bar = this.bar(q, [payee]); if (bar) { this.note("refused", null, bar); return xcNo(bar); }
+    if (this.partners.find((k) => k.id === q.partner)?.needs(q.country, q.purpose)?.papers.length) return xcNo("papers");   // an app cannot add the papers the law asks for: a person prepares this one
+    const { until: _u, ...rest } = q; this.quotes = this.quotes.filter((k) => k !== q);
+    const o: XcOrder = { ...rest, id: this.id("xo"), state: "waiting", payee, by: `app:${name}`, approved: null, t: this.now(), seen_to: q.to_amount, paid: null, expects: null, settled: null, arrived: null, ref: "", papers: [], shares: [], got: [], batch: null, instruction: null, usd: 0, fee_back: null, why: "", check: this.doubles(q, [payee]) }; this.orders.push(o); this.note("prepared", null, o.id); return { ok: true, id: o.id };
+  }
   /** Over the owner's amount, a second person says yes. What went to the same place in the last day counts too, so cutting a
    *  payment into small ones changes nothing. null: no fresh rate, so it cannot be told. */
   private second(q: { amount: number; from: string }, to: string[]): boolean | null { const cap = this.rules.approve_over; if (cap === null) return false; let sum = this.worth(q.amount, q.from); if (sum === null) return null; for (const o of this.lately((k) => !k.approved && this.paysTo(k).some((p) => to.includes(p)))) { const w = this.worth(o.amount, o.from); if (w === null) return null; sum += w; } return sum > cap; }

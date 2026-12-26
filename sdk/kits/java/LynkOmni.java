@@ -87,7 +87,7 @@ public final class LynkOmni {
   public final SentryApi sentry = new SentryApi();
   public final class CctvApi { public final Records cameras = new Records("cctv", "cameras", "lg"); public final Records clips = new Records("cctv", "clips", "lg"); public final Records alarms = new Records("cctv", "alarms", "lg"); }
   public final CctvApi cctv = new CctvApi();
-  public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgmc"); }
+  public final class GateApi { public final Records sites = new Records("gate", "sites", "lg"); public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgmc"); }
   public final GateApi gate = new GateApi();
   public final class OpsApi { public final Records apps = new Records("ops", "apps", "lg"); public final Records records = new Records("ops", "records", "lgmc"); }
   public final OpsApi ops = new OpsApi();
@@ -107,7 +107,7 @@ public final class LynkOmni {
   public final QueueApi queue = new QueueApi();
   public final class SurveyApi { public final Records surveys = new Records("survey", "surveys", "lgm"); public final Records answers = new Records("survey", "answers", "lg"); public final Records results = new Records("survey", "results", "lg"); }
   public final SurveyApi survey = new SurveyApi();
-  public final class ExchangeApi { public final Records rates = new Records("exchange", "rates", "lg"); public final Records quotes = new Records("exchange", "quotes", "mc"); public final Records transfers = new Records("exchange", "transfers", "lgmc"); public final Records recipients = new Records("exchange", "recipients", "lg"); }
+  public final class ExchangeApi { public final Records rates = new Records("exchange", "rates", "lg"); public final Records quotes = new Records("exchange", "quotes", "m"); public final Records transfers = new Records("exchange", "transfers", "lgmc"); public final Records recipients = new Records("exchange", "recipients", "lg"); }
   public final ExchangeApi exchange = new ExchangeApi();
   public final class BetApi { public final Records shops = new Records("bet", "shops", "lg"); public final Records bets = new Records("bet", "bets", "lg"); public final Records tickets = new Records("bet", "tickets", "lg"); public final Records payouts = new Records("bet", "payouts", "lg"); public final Records referrals = new Records("bet", "referrals", "lg"); public final Records settlements = new Records("bet", "settlements", "lg"); }
   public final BetApi bet = new BetApi();

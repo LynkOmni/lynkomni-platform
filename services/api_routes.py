@@ -336,8 +336,48 @@ def register(p):
             hidden = p.survey._sv(i)["anonymous"]; out += [{"id": r["answer_id"], "survey": i, "way": r["way"], "at": int(r["at"] // 86400 * 86400 if hidden else r["at"]), "answers": [{"question": a, "number": v.get("number"), "choice": v.get("choice"), "written": bool(v.get("text"))} for a, v in r["answers"].items()]} for r in rows]
         return out
     reads("survey:answers.read", answers)
-    reads("exchange:transfers.read", lambda m, q: [{"id": o["public_id"], "kind": o["kind"], "state": o["state"], "amount_minor": o["amount"], "currency": o["from"], "to_amount_minor": o.get("to_amount", o["to_amount_quoted"]), "to_currency": o["to"], "part_minor": o["part"], "practice": o["practice"]} for _, o in own(p.exchange_office.orders, m)])
+    xc, xo = p.exchange_cloud, p.exchange_office
+    reads("exchange:transfers.read", lambda m, q: xc.transfers(m)); reads("exchange:rates.read", lambda m, q: xc.shown_rates())
+    def price(m, b):
+        if F.quote_says(b): raise ValueError(F.quote_says(b))
+        r = xo.quote(m, b["currency"], b["to_currency"], b["amount_minor"])
+        if r["state"] == "coming_soon": raise D.ApiError("coming_soon")
+        if r["state"] != "quoted": raise ValueError("no licensed partner has a price for this now")
+        return {"id": r["quote_id"], "currency": r["currency"], "amount_minor": r["amount"], "to_currency": r["to_currency"], "to_amount_minor": r["to_amount"], "part_minor": r["part"], "above_market_bps": r["above_mid_bps"], "ends_at": int(xo.quotes[r["quote_id"]]["until"]), "practice": r["practice"]}
+    def transfer(m, i): return next(x for x in xc.transfers(m) if x["id"] == i)
+    def stop_transfer(m, i, b): xc.app_stop(m, i, True); return transfer(m, i)
+    writes("exchange:quotes.write", price); writes("exchange:transfers.write", lambda m, b: transfer(m, xc.from_app(m, b["quote"], b.get("recipient"))), stop_transfer)
     reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, x in p.exchange_office.payees.items() if a.startswith(m + "|") and not x.get("stopped")])
+
+    # ---- LynkGate: what its sites wrote down. No answer holds a plate, a tag, a name or a code, and no permission opens a gate
+    LANES = ("GatePassageRecorded", "LaneClosed", "LaneOpened", "LaneDirectionChanged")
+    def lanes(m, q):
+        out, now = {}, time.time()
+        for e in store.of(m, *LANES):
+            x, at = e["payload"], _epoch(e["ts"]); r = out.setdefault(x["lane_id"], {"id": x["lane_id"], "state": "open", "direction": None, "closed_until": None, "passages": 0, "last_at": None})
+            if e["type"] == "GatePassageRecorded": r.update(passages=r["passages"] + 1, last_at=at, direction=x["direction"])
+            elif e["type"] == "LaneClosed": r.update(state="closed", closed_until=_epoch(x["valid_until"]) if x.get("valid_until") else None)
+            elif e["type"] == "LaneOpened": r.update(state="open", closed_until=None)
+            else: r["direction"] = x["direction"]
+        for r in out.values():
+            if r["closed_until"] and r["closed_until"] <= now: r.update(state="open", closed_until=None)
+        return list(out.values())
+    def passages(m, q):
+        paid = {e["payload"]["passage_id"]: e["payload"] for e in store.of(m, "TollCharged")}; seen = set()
+        for e in store.of(m, "GatePassageRecorded"):
+            x = e["payload"]; c = paid.get(x["passage_id"])
+            if x["passage_id"] in seen or q.get("lane") not in (None, x["lane_id"]): continue
+            seen.add(x["passage_id"]); yield {"id": x["passage_id"], "lane": x["lane_id"], "direction": x["direction"], "opened_by": x["opened_by"], "flags": x.get("flags", []), "at": _epoch(e["ts"]), "charged_minor": c["amount"] if c else None, "currency": c["currency"] if c else None}
+    def passes(m, q):
+        made = {e["payload"]["pass_id"]: e["payload"] for e in store.of(m, "PassIssued")}
+        return [{"id": i, "site": made.get(i, {}).get("site_id"), "kind": made.get(i, {}).get("kind"), "state": x["state"], "ends_at": x.get("until"), "made_at": x["at"]} for i, x in p.gate._mine(m, "gate_pass")]
+    def make_pass(m, b):
+        if (p.gate.sites.get(b["site"]) or {}).get("m") != m: raise KeyError("there is no such site")
+        if F.pass_says(b["days"]): raise ValueError(F.pass_says(b["days"]))
+        i = p.gate.give_pass(m, b["site"], b["kind"], int(time.time()) + b["days"] * 86400); return _show(passes(m, {}), i, {})
+    def stop_pass(m, i, b): _show(passes(m, {}), i, {}); p.gate.state(m, "gate_pass", i, "cancelled"); return _show(passes(m, {}), i, {})
+    reads("gate:sites.read", lambda m, q: [{"id": i, "heard_at": x["heard"], "quiet": x["quiet"]} for i, x in p.gate.sites.items() if x["m"] == m])
+    reads("gate:lanes.read", lanes); reads("gate:passages.read", lambda m, q: list(passages(m, q))); reads("gate:passes.read", passes); writes("gate:passes.write", make_pass, stop_pass)
 
     # ---- LynkHR's new person (the name goes to the vault and never comes back) and LynkVote's new vote (set up only: people lock its roll and open it)
     def join_staff(m, b): i = p.hr.add(m, "api", b["kind"], b["start_day"], b["name"], b.get("role") or "staff", branch=b.get("branch"), department=b.get("department")); return next(x for x in staff(m, {}) if x["id"] == i)

@@ -75,6 +75,11 @@ const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevF
     const lines = ((r.fields["lines"] ?? []) as { product: string; quantity_thousandths: number; unit_minor: number }[]).map((l) => ({ product: l.product, name: p.records.find((x) => x.kind === "pos.catalog" && x.id === l.product)?.fields["name"] ?? "", quantity_thousandths: l.quantity_thousandths, unit_minor: l.unit_minor, total_minor: rfxRound(l.quantity_thousandths, l.unit_minor, 1000) }));
     const end = r.at + RFX.order_answer_s, state = (r.fields["state"] as string) || (now >= end ? "lapsed" : "placed"); return { state, answer_by: state === "placed" ? end : null, lines, total_minor: lines.reduce((a, l) => a + l.total_minor, 0) };
   },
+  "exchange.transfers": (p, r) => {   // it waits for the business's own person, as a real one does; a practice rate is always 2 for 1, so nobody takes it for a price
+    const f = p.records.find((x) => x.kind === "exchange.quotes" && x.id === r.fields["quote"])?.fields ?? {}, n = rfxInt(f["amount_minor"]);
+    return { kind: r.fields["recipient"] ? "send" : "convert", state: r.fields["state"] || "waiting", amount_minor: n, currency: f["currency"] || "", to_amount_minor: 2 * n, to_currency: f["to_currency"] || "", part_minor: 0, practice: true };
+  },
+  "gate.passes": (_, r, now) => { const e = r.at + (rfxInt(r.fields["days"]) || 1) * RFX_DAY; return { state: r.fields["state"] || (now >= e ? "over" : "sent"), ends_at: e }; },
   "stock.holds": (_, r, now) => rfxHold(r, now), "queue.tickets": () => ({ number: "", state: "asked" }), "storefront.listings": (_, r) => ({ live: r.fields["live"] !== false, ways: rfxWaysOf(r.fields) }), "voting.votes": () => ({ state: "set_up" }), "documents.documents": (_, r) => ({ what: "document_request", state: r.fields["state"] || "asked" }),
   "chat.conversations": rfxTalk, "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
   "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
@@ -131,6 +136,14 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
     const w = !ok("channel") || !ok("number") ? "a channel and an order number have 1 to 60 characters" : l.length < 1 || l.length > RFX.order_lines ? `an order has 1 to ${RFX.order_lines} lines` : l.some((x) => x.quantity_thousandths <= 0 || x.unit_minor < 0) ? "each line has a quantity above nothing and a price of nothing or more" : null; if (w) return no(422, w);
     if (l.some((x) => !find("pos.catalog", x.product))) return no(404, "there is no such product"); if (p.records.some((x) => x.kind === "pos.orders" && x.fields["channel"] === body["channel"] && x.fields["number"] === body["number"])) return no(422, "this channel sent this number already");
   }
+  if (scope === "exchange:quotes.write") {
+    const [a, b] = [body["currency"], body["to_currency"]] as [string, string], w = !/^[A-Z]{3}$/.test(a) || !/^[A-Z]{3}$/.test(b) ? "a currency is three capital letters, such as USD" : a === b ? "two different currencies" : (body["amount_minor"] as number) <= 0 ? "an amount is a whole number above nothing" : null; if (w) return no(422, w);
+  }
+  if (scope === "exchange:transfers.write" && !id) {
+    if (!find("exchange.quotes", body["quote"]) || p.records.some((x) => x.kind === "exchange.transfers" && x.fields["quote"] === body["quote"])) return no(404, "there is no such price");   // a price is used once
+    if (body["recipient"] && !find("exchange.recipients", body["recipient"])) return no(404, "there is no such recipient");
+  }
+  if (scope === "gate:passes.write" && !id) { if (!find("gate.sites", body["site"])) return no(404, "there is no such site"); const n = body["days"] as number; if (n < 1 || n > 366) return no(422, "a pass lasts 1 to 366 days"); }
   if (scope === "stock:holds.write" && !id) {
     const q = body["quantity_thousandths"] as number, of = body["product"]; if (!find("pos.catalog", of)) return no(404, "there is no such product"); if (q <= 0) return no(422, "a quantity is a positive whole number of thousandths");
     const now = Math.max(...p.records.map((x) => x.at)), sum = (kind: string, live: (x: DevRecord) => boolean): number => p.records.filter((x) => x.kind === kind && x.fields["product"] === of && live(x)).reduce((a, x) => a + rfxInt(x.fields["quantity_thousandths"]), 0), free = sum("stock.stock", () => true) - sum("stock.holds", (x) => rfxHold(x, now).state === "held");
@@ -177,6 +190,7 @@ export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number):
   if (scope === "translation:texts.write") { const f = r.fields, l = f["texts"] as string[], to = f["to"] as string; return { source: f["source"] || "en", to, texts: l.map((y) => ({ text: `[${to}] ${y}`, translated: true, why: null })), characters: rfxChars(l) }; }
   if (scope === "assistant:assist.ask") return { question: r.fields["question"], parts: RFX.asked_parts[r.fields["question"] as string]!.map(([part, source, money]) => ({ part, count: 0, ...(money ? { total_minor: 0 } : {}), source })), left_out: [], label: "from the records" };
   if (scope === "assistant:drafts.write") { const o = devLike(p, p.records.find((y) => y.id === r.fields["invoice"])!, r.at)!["owed_minor"] as number, n = (r.fields["instalments"] as number | null | undefined) ?? 3; return { invoice: r.fields["invoice"], owed_minor: o, instalments: Array.from({ length: n }, (_, i) => ({ number: i + 1, amount_minor: Math.floor(o / n) + (i < o % n ? 1 : 0) })), state: "suggestion" }; }
+  if (scope === "exchange:quotes.write") { const f = r.fields, n = f["amount_minor"] as number; return { id: r.id, currency: f["currency"], amount_minor: n, to_currency: f["to_currency"], to_amount_minor: 2 * n, part_minor: 0, above_market_bps: 0, ends_at: r.at + 30 * RFX_DAY, practice: true }; }
   if (scope === "survey:surveys.write") return { survey: "practice", code: `PRACTICE-${r.id}` };
   if (scope === "check:codes.write") return { ...x, code: r.history.length === 1 ? `PRACTICE-${r.id}` : null }; if (scope === "checkout:paylinks.write") return r.history.length === 1 ? { ...x, url: `https://pay.lynkomni.com/link#practice-${r.id}` } : x;
   if (scope === "chat:messages.write") return { id: r.id, conversation: r.fields["conversation"], answered: rfxTold(p, r.fields["conversation"])[0]?.id === r.id ? 1 : 0, hidden: [] };

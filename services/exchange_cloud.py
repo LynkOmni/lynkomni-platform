@@ -10,6 +10,7 @@ import hashlib
 import secrets
 import time
 
+from contract.tools.validate_contract import uuid7
 from core import exchange as X
 from services import billing as BL
 from services.flow import REGISTER
@@ -18,12 +19,13 @@ from services.tracking import iso
 
 R, DAY, TIERS = X.REG, 86400, ("free", "plus", "pro", "max")
 LATE_S = DAY                                                         # an order with no promised time is late after a day
+APP_WAITS_S = 7 * DAY                                                # a payment an app prepared waits a week for a person, then it is over
 
 
 class ExchangeCloud:
     def __init__(s, flow, platform):
         s.f, s.p, s.o, db = flow, platform, platform.exchange_office, platform.c.store.db
-        s.alerts, s.rates, s.holds, s.ins, s.asks, s.pauses, s.flags, s.paid = (Table(db, f"exc_{n}") for n in ("alerts", "rates", "holds", "ins", "asks", "pauses", "flags", "paid"))
+        s.alerts, s.rates, s.holds, s.ins, s.asks, s.pauses, s.flags, s.paid, s.apps = (Table(db, f"exc_{n}") for n in ("alerts", "rates", "holds", "ins", "asks", "pauses", "flags", "paid", "apps"))
         s._list = False
         s.o.before_place.append(s._may_place)
         platform.c.store.observers.append(s._follow)
@@ -103,6 +105,55 @@ class ExchangeCloud:
             if not x["on"]:
                 raise ValueError("this held rate is used or over")
             x["on"] = False; s._emit(m, "ExchangeRateHoldEnded", {"hold_id": q["hold"], "how": "used"})
+
+    # ---- a payment another app prepared (LynkAPI): it only waits, and a person of the business sends it at a price they see themselves ----------------
+    def from_app(s, m, quote_id, payee=None):
+        """The app sent back a price it was given. Nothing is placed and no money moves: it waits for a person, a week at most."""
+        q, now = s.o.quotes.get(quote_id), s.now()
+        if not q or q["merchant"] != m:
+            raise KeyError("there is no such price")
+        if now > q["until"]:
+            raise ValueError("this price is over: ask for a new one")
+        x = s.o.payees.get(f"{m}|{payee}") if payee else None
+        if payee and (not x or x.get("stopped")):
+            raise KeyError("there is no such recipient")
+        for check in s.o.before_place:
+            check(m, q)
+        s.o.quotes.pop(quote_id); rid = uuid7()
+        s.apps.put(f"{m}|{rid}", {"state": "waiting", "from": q["from"], "to": q["to"], "amount": q["amount"], "to_amount": q["to_amount"], "part": q["part"], "payee": payee, "practice": q["practice"],
+                                  "until": now + APP_WAITS_S, "order": None})
+        return rid
+
+    def app_send(s, m, rid, by, quote_id, approver=None):
+        """A person of the business says yes, at a fresh price for exactly this payment; the owner's two-person rule holds as for any other."""
+        x, q = s._waits(m, rid), s.o.quotes.get(quote_id)
+        if not q or q["merchant"] != m or (q["from"], q["to"], q["amount"], q["practice"]) != (x["from"], x["to"], x["amount"], x["practice"]):
+            raise ValueError("a fresh price for this payment is needed")
+        r = s.o.place(m, quote_id, by, x["payee"], approver); x.update(state="sent", order=r["order_id"]); return r
+
+    def _waits(s, m, rid):
+        x = s._get(s.apps, m, rid)
+        if x["state"] != "waiting" or s.now() >= x["until"]:
+            raise ValueError("this payment does not wait any more")
+        return x
+
+    def app_stop(s, m, rid, by_app=False):
+        """The app takes it back, or a person says no."""
+        s._waits(m, rid)["state"] = "cancelled" if by_app else "refused"
+
+    def transfers(s, m):
+        """Every order, and every payment an app prepared under the one number the app was given."""
+        orders = {k: o for k, o in s.o.orders.items() if o["merchant"] == m}; sent = {x["order"]: rid for rid, x in s._mine(s.apps, m) if x["order"]}; out = []
+        for k, o in orders.items():
+            out.append({"id": sent.get(k, o["public_id"]), "kind": o["kind"], "state": o["state"], "amount_minor": o["amount"], "currency": o["from"], "to_amount_minor": o.get("to_amount", o["to_amount_quoted"]), "to_currency": o["to"], "part_minor": o["part"], "practice": o["practice"]})
+        for rid, x in s._mine(s.apps, m):
+            if not x["order"]:
+                out.append({"id": rid, "kind": "send" if x["payee"] else "convert", "state": "over" if x["state"] == "waiting" and s.now() >= x["until"] else x["state"], "amount_minor": x["amount"], "currency": x["from"], "to_amount_minor": x["to_amount"], "to_currency": x["to"], "part_minor": x["part"], "practice": x["practice"]})
+        return out
+
+    def shown_rates(s):
+        """Mid-market rates young enough to show, each as two whole numbers."""
+        now = s.now(); return [{"id": k, "currency": k[:3], "to_currency": k[4:], "times": x["rate"][0], "over": x["rate"][1], "at": x["at"]} for k, x in s.rates.items() if s.fresh(k[:3], k[4:], now)]
 
     # ---- what the partner says about an order (cloud only) ----------------------------------------------------------------------------------
     def partner_checking(s, oid):

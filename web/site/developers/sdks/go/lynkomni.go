@@ -209,6 +209,7 @@ type CctvAPI struct {
 	Alarms  Records
 }
 type GateAPI struct {
+	Sites    Records
 	Lanes    Records
 	Passages Records
 	Passes   Records
@@ -334,7 +335,7 @@ func apis(c *Client) Apis {
 		Guard:       GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
 		Sentry:      SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
-		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
+		Gate:        GateAPI{Sites: r("gate", "sites", "lg"), Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
 		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
 		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
 		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
@@ -344,7 +345,7 @@ func apis(c *Client) Apis {
 		Attendance:  AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
 		Queue:       QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgm"), Waits: r("queue", "waits", "lg")},
 		Survey:      SurveyAPI{Surveys: r("survey", "surveys", "lgm"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
-		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
+		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "m"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
 		Bet:         BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
 		Voting:      VotingAPI{Votes: r("voting", "votes", "lgm"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
 		Check:       CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
@@ -772,6 +773,45 @@ type ExchangeTransfers struct {
 type ExchangeRecipients struct {
 	Id string `json:"id"`
 }
+type ExchangeRates struct {
+	Id         string `json:"id"`
+	Currency   string `json:"currency"`
+	ToCurrency string `json:"to_currency"`
+	Times      int64  `json:"times"`
+	Over       int64  `json:"over"`
+	At         int64  `json:"at"`
+}
+type GateSites struct {
+	Id      string `json:"id"`
+	HeardAt *int64 `json:"heard_at,omitempty"`
+	Quiet   bool   `json:"quiet"`
+}
+type GateLanes struct {
+	Id          string  `json:"id"`
+	State       string  `json:"state"`
+	Direction   *string `json:"direction,omitempty"`
+	ClosedUntil *int64  `json:"closed_until,omitempty"`
+	Passages    int64   `json:"passages"`
+	LastAt      *int64  `json:"last_at,omitempty"`
+}
+type GatePassages struct {
+	Id           string  `json:"id"`
+	Lane         string  `json:"lane"`
+	Direction    string  `json:"direction"`
+	OpenedBy     string  `json:"opened_by"`
+	Flags        []any   `json:"flags"`
+	At           int64   `json:"at"`
+	ChargedMinor *int64  `json:"charged_minor,omitempty"`
+	Currency     *string `json:"currency,omitempty"`
+}
+type GatePasses struct {
+	Id     string  `json:"id"`
+	Site   *string `json:"site,omitempty"`
+	Kind   *string `json:"kind,omitempty"`
+	State  string  `json:"state"`
+	EndsAt *int64  `json:"ends_at,omitempty"`
+	MadeAt int64   `json:"made_at"`
+}
 type AnalyticsExports struct {
 	Id       string `json:"id"`
 	Every    string `json:"every"`
@@ -1006,6 +1046,20 @@ type StockHoldsNew struct {
 	QuantityThousandths int64  `json:"quantity_thousandths"`
 	Order               string `json:"order"`
 }
+type ExchangeQuotesNew struct {
+	Currency    string `json:"currency"`
+	ToCurrency  string `json:"to_currency"`
+	AmountMinor int64  `json:"amount_minor"`
+}
+type ExchangeTransfersNew struct {
+	Quote     string  `json:"quote"`
+	Recipient *string `json:"recipient,omitempty"`
+}
+type GatePassesNew struct {
+	Site string `json:"site"`
+	Kind string `json:"kind"`
+	Days int64  `json:"days"`
+}
 type QueueTicketsNew struct {
 	Place    string  `json:"place"`
 	Section  string  `json:"section"`
@@ -1094,6 +1148,12 @@ type StockHoldsChange struct {
 	State string `json:"state"`
 }
 type DocumentsDocumentsChange struct {
+	State string `json:"state"`
+}
+type ExchangeTransfersChange struct {
+	State string `json:"state"`
+}
+type GatePassesChange struct {
 	State string `json:"state"`
 }
 

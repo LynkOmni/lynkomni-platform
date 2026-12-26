@@ -352,17 +352,29 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | DealStageChanged | crm:contacts.read | deal_id |
 | DocumentSigned | documents:documents.read | request_id |
 | EInvoiceStateChanged | invoicing:invoices.read | invoice_id |
+| ExchangeOrderFailed | exchange:transfers.read | order_id |
+| ExchangeOrderHeld | exchange:transfers.read | order_id |
+| ExchangeOrderPaid | exchange:transfers.read | order_id |
+| ExchangeOrderPlaced | exchange:transfers.read | order_id |
+| ExchangeRefundDue | exchange:transfers.read | order_id |
+| ExchangeRefunded | exchange:transfers.read | order_id |
+| ExchangeSettled | exchange:transfers.read | order_id |
 | ExpenseClaimApproved | accounting:books.read | claim_id |
+| GatePassageRecorded | gate:passages.read | passage_id |
 | InvoiceDisputed | invoicing:invoices.read | invoice_id |
 | InvoiceIssued | invoicing:invoices.read | invoice_id |
 | InvoiceWrittenOff | invoicing:invoices.read | invoice_id |
 | JournalPosted | accounting:books.read | journal_id |
+| LaneClosed | gate:lanes.read | lane_id |
+| LaneDirectionChanged | gate:lanes.read | lane_id |
+| LaneOpened | gate:lanes.read | lane_id |
 | MessagePosted | chat:conversations.read | message_id |
 | MilestoneReached | projects:tasks.read | milestone_id |
 | NegativeStockFlagged | stock:stock.read | product_id |
 | OutsideOrderMoved | pos:orders.read | order_id |
 | OutsideOrderPlaced | pos:orders.read | order_id |
 | OwnRecordChanged | ops:records.read | record_id |
+| PassIssued | gate:passes.read | pass_id |
 | PaymentStatusChanged | payments:payments.read | payment_id |
 | PayoutConfirmed | payments:payments.read | payout_id |
 | PayoutFailed | payments:payments.read | payout_id |
@@ -392,6 +404,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | TicketIssued | queue:tickets.read | ticket_id |
 | TicketLeft | queue:tickets.read | ticket_id |
 | TicketServed | queue:tickets.read | ticket_id |
+| TollCharged | gate:passages.read | passage_id |
 | VoteClosed | voting:votes.read | vote_id |
 | VoteOpened | voting:votes.read | vote_id |
 | VoteResultCertified | voting:results.read | vote_id |
@@ -401,6 +414,58 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 ---
 
 # What changed
+
+## 2026-12-26
+
+| New |
+|---|
+| exchange:quotes.write:amount_minor |
+| exchange:quotes.write:currency |
+| exchange:quotes.write:to_currency |
+| exchange:rates.read:at |
+| exchange:rates.read:currency |
+| exchange:rates.read:id |
+| exchange:rates.read:over |
+| exchange:rates.read:times |
+| exchange:rates.read:to_currency |
+| exchange:transfers.write:quote |
+| exchange:transfers.write:recipient |
+| gate:lanes.read:closed_until |
+| gate:lanes.read:direction |
+| gate:lanes.read:id |
+| gate:lanes.read:last_at |
+| gate:lanes.read:passages |
+| gate:lanes.read:state |
+| gate:passages.read:at |
+| gate:passages.read:charged_minor |
+| gate:passages.read:currency |
+| gate:passages.read:direction |
+| gate:passages.read:flags |
+| gate:passages.read:id |
+| gate:passages.read:lane |
+| gate:passages.read:opened_by |
+| gate:passes.read:ends_at |
+| gate:passes.read:id |
+| gate:passes.read:kind |
+| gate:passes.read:made_at |
+| gate:passes.read:site |
+| gate:passes.read:state |
+| gate:passes.write:days |
+| gate:passes.write:kind |
+| gate:passes.write:site |
+| ExchangeOrderFailed |
+| ExchangeOrderHeld |
+| ExchangeOrderPaid |
+| ExchangeOrderPlaced |
+| ExchangeRefundDue |
+| ExchangeRefunded |
+| ExchangeSettled |
+| GatePassageRecorded |
+| LaneClosed |
+| LaneDirectionChanged |
+| LaneOpened |
+| PassIssued |
+| TollCharged |
 
 ## 2026-12-25
 
@@ -2228,6 +2293,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
+| gate:sites.read | Reads only |
 | gate:lanes.read | Reads only |
 | gate:passages.read | Reads only |
 | gate:passes.write | Makes changes |
@@ -2239,6 +2305,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 
 | Request | Permission |
 |---|---|
+| GET /v1/gate/sites | gate:sites.read |
+| GET /v1/gate/sites/{record} | gate:sites.read |
 | GET /v1/gate/lanes | gate:lanes.read |
 | GET /v1/gate/lanes/{record} | gate:lanes.read |
 | GET /v1/gate/passages | gate:passages.read |
@@ -2249,11 +2317,88 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/gate/passes/{record} | gate:passes.read |
 
 ```
-curl "https://api.lynkomni.com/v1/gate/lanes" \
+curl "https://api.lynkomni.com/v1/gate/sites" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-14",
+      "heard_at": null,
+      "quiet": false
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"site":"sample-14","kind":"visitor","days":1}'
+```
+
+## gate:lanes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| direction | text | Yes |
+| closed_until | time | Yes |
+| passages | whole | No |
+| last_at | time | Yes |
+
+## gate:passages.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| lane | text | No |
+| direction | text | No |
+| opened_by | text | No |
+| flags | list | No |
+| at | time | No |
+| charged_minor | money | Yes |
+| currency | text | Yes |
+
+## gate:passes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| site | text | No |
+| kind | text | No |
+| days | whole | No |
+
+## gate:passes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | Yes |
+| kind | text | Yes |
+| state | text | No |
+| ends_at | time | Yes |
+| made_at | time | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| GatePassageRecorded | passage_id |
+| TollCharged | passage_id |
+| PassIssued | pass_id |
+| LaneClosed | lane_id |
+| LaneOpened | lane_id |
+| LaneDirectionChanged | lane_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 
@@ -3039,7 +3184,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/exchange/rates | exchange:rates.read |
 | GET /v1/exchange/rates/{record} | exchange:rates.read |
 | POST /v1/exchange/quotes | exchange:quotes.write |
-| PATCH /v1/exchange/quotes/{record} | exchange:quotes.write |
 | GET /v1/exchange/transfers | exchange:transfers.read |
 | GET /v1/exchange/transfers/{record} | exchange:transfers.read |
 | POST /v1/exchange/transfers | exchange:transfers.write |
@@ -3051,6 +3195,33 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/exchange/rates" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/exchange/quotes" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"currency":"USD","to_currency":"EUR","amount_minor":10000}'
+```
+
+## exchange:rates.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| currency | text | No |
+| to_currency | text | No |
+| times | whole | No |
+| over | whole | No |
+| at | time | No |
+
+## exchange:quotes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| currency | text | No |
+| to_currency | text | No |
+| amount_minor | money | No |
 
 ## exchange:transfers.read
 
@@ -3066,13 +3237,32 @@ curl "https://api.lynkomni.com/v1/exchange/rates" \
 | part_minor | money | No |
 | practice | yesno | No |
 
+## exchange:transfers.write
+
+| Field | Type | Optional |
+|---|---|---|
+| quote | text | No |
+| recipient | text | Yes |
+
 ## exchange:recipients.read
 
 | Field | Type | Optional |
 |---|---|---|
 | id | text | No |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| ExchangeOrderPlaced | order_id |
+| ExchangeOrderPaid | order_id |
+| ExchangeOrderHeld | order_id |
+| ExchangeSettled | order_id |
+| ExchangeOrderFailed | order_id |
+| ExchangeRefundDue | order_id |
+| ExchangeRefunded | order_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 

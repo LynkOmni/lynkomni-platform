@@ -26,6 +26,10 @@ test("one wrong line makes nothing and names its row; put right, the whole list 
   const V = open(); V.show("list_wrong"); assert.equal(V.X.batches.length, 0); assert.ok(V.draw("xd_lists").includes("dg-why"));
   const W = open(); W.show("list"); assert.equal(W.X.batches.length, 1); assert.equal(W.X.batches[0]!.orders.length, 2);
 });
+test("a payment an app prepared waits whatever its amount, and one person sends it", () => {
+  const v = open(), o = v.X.orders.find((k) => k.by === "app:Sample Books")!; assert.equal(o.state, "waiting"); assert.match(v.draw("xd_approve"), /Sample Books<span class="of-sub">gl_src_api/);
+  const q = v.X.price({ from: o.from, to: o.to, amount: o.amount, country: o.country, purpose: "rent" }, "grace"); assert.equal(v.X.approve(o.id, { checked: v.X.now(), quote: q.id! }, "grace").ok, true); assert.equal(o.state, "placed"); assert.equal(v.X.fromApp("none", o.payee, "Sample Books").why, "no_price"); assert.equal(v.X.fromApp("none", o.payee, " ").why, "not_allowed");
+});
 test("saving one limit never clears another", () => {
   const V = open(), was = { ...V.X.rules }; V.who = "grace"; V.draw("xd_rules"); V.input("of:xd:f:daymax", "30000"); V.act("of:xd:rules");
   assert.equal(V.X.rules.approve_over, was.approve_over); assert.equal(V.X.rules.each, was.each); assert.equal(V.X.rules.day, 3_000_000);

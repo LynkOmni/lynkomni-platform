@@ -1,5 +1,5 @@
 """LynkAPI: what each permission answers for a real business, from the services that own the records. Every figure is worked by hand beside it."""
-import base64, json, os, sys, time, unittest
+import base64, json, os, sys, time, unittest, uuid
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
@@ -44,6 +44,9 @@ class Base(unittest.TestCase):
         s = p.survey; s.add_role(m, "boss", "owner"); sv = s.create(m, "boss", "satisfaction", [{"id": "visit", "type": "rating", "text": "How was your visit?"}, {"id": "why", "type": "short", "text": "Why?"}], place=s.add_place(m, "boss", now=T), now=T); s.set_state(m, sv, "boss", "open", now=T)
         [s.answer(sv, "smartphone", [{"q": "visit", "number": r}, {"q": "why", "text": f"Because {NAMES[0]}"}], seconds=30, now=T + 60 * n) for n, r in enumerate((5, 4, 5, 3, 5))]
         x = p.exchange_office; x.add_payee(m, "a", NAMES[0], "IBAN 1"); y = x.quote(m, "USD", "EUR", 100_00, practice=True); x.place(m, y["quote_id"], "owner"); p.stats.schedule_export(m, "week", "csv", "2027-02-01", "own")
+        p.exchange_cloud.rate("USD", "EUR", [92, 100], p.exchange_cloud.now()); g, G = p.gate, [str(uuid.UUID(int=n + (7 << 76) + (8 << 60))) for n in range(1, 5)]; g.site(m, G[0])
+        for t_, x in (("GatePassageRecorded", {"passage_id": G[1], "lane_id": G[2], "direction": "in", "opened_by": "paid", "flags": ["plate_unsure"]}), ("TollCharged", {"charge_id": G[3], "passage_id": G[1], "amount": 500, "currency": "RWF"})): p.c.store.append(m, "gate", t_, x)
+        self.ok("gate:passes.write", "POST", body={"site": G[0], "kind": "visitor", "days": 1})
         self.ok("documents:documents.write", "POST", body=Shape.F["samples"]["documents:documents.write"]); self.ok("voting:votes.write", "POST", body=Shape.F["samples"]["voting:votes.write"]); self.d.create_app(m, "Own", ["pos:sales.read"], own_business=m, now=T); return {"place": at, "person": w, "survey": sv, "listing": i, "order": o}
 
 
@@ -195,6 +198,31 @@ class Shape(Base):
         for i in range(1, 8): log(100, T - i * day - 10)
         log(499, T - 50); self.assertEqual(self.d.unusual(T), []); log(501, T - 40); u = self.d.unusual(T); self.assertEqual((u[0]["why"], u[0]["calls"], u[0]["usual"]), ("much_more", 1000, 100)); self.assertEqual(self.d.unusual(T + 60), [])      # 1,000 is 10 times the usual 100
         self.assertEqual([e["payload"]["kind"] for e in self.p.c.store.of("m1", "AlertSent")], ["dev_unusual_use"]); self.assertEqual(self.ask("pos:sales.read")[0], 200)
+
+
+class Abroad(Base):
+    biz = "01a00000-0000-7000-8000-0000000000b1"
+    def test_an_app_prepares_a_payment_and_only_a_person_sends_it(self):
+        """100.00 dollars at 0.92 x 0.995 less LynkOmni's part. The app's payment waits; nothing is placed until a person says yes at a fresh price."""
+        x, c = self.p.exchange_office, self.p.exchange_cloud; q = {"currency": "USD", "to_currency": "EUR", "amount_minor": 100_00}; self.assertEqual(self.ask("exchange:quotes.write", "POST", body=q)[1]["error"]["code"], "coming_soon", "no partner is signed yet")
+        with mock.patch("providers.availability", return_value={"state": "available"}):
+            v = self.ok("exchange:quotes.write", "POST", body=q); x.add_payee(self.biz, "a", NAMES[0], "IBAN 1"); to = self.ok("exchange:recipients.read")["records"][0]["id"]; w = self.ok("exchange:transfers.write", "POST", body={"quote": v["id"], "recipient": to})
+            self.assertEqual((w["state"], w["to_amount_minor"], len(x.orders.items())), ("waiting", v["to_amount_minor"], 0)); self.assertEqual(self.ask("exchange:transfers.write", "POST", body={"quote": v["id"]})[0], 404, "a price is used once")
+            wrong = x.quote(self.biz, "USD", "EUR", 200_00)["quote_id"]
+            with self.assertRaises(ValueError): c.app_send(self.biz, w["id"], "ama", wrong)
+            with self.assertRaises(KeyError): c.app_send("m2", w["id"], "ama", wrong)
+            self.p.billing.set_plan(self.biz, "lynkexchange", "max"); x.set_approval(self.biz, 50_00); again = x.quote(self.biz, "USD", "EUR", 100_00)["quote_id"]
+            with self.assertRaises(PermissionError): c.app_send(self.biz, w["id"], "ama", again)
+            c.app_send(self.biz, w["id"], "ama", again, approver="kojo"); r = self.ok("exchange:transfers.read", tail=f"/{w['id']}"); self.assertEqual((r["id"], r["state"], len(self.ok("exchange:transfers.read")["records"])), (w["id"], "placed", 1), "the app keeps its one number")
+            self.assertEqual(self.ask("exchange:transfers.write", "PATCH", f"/{w['id']}", {"state": "cancelled"})[0], 422, "a person sent it"); two = self.ok("exchange:transfers.write", "POST", body={"quote": self.ok("exchange:quotes.write", "POST", body=q)["id"]})
+            self.assertEqual(self.ok("exchange:transfers.write", "PATCH", f"/{two['id']}", {"state": "cancelled"})["state"], "cancelled"); three = self.ok("exchange:transfers.write", "POST", body={"quote": self.ok("exchange:quotes.write", "POST", body=q)["id"]})["id"]; later = x.now() + 8 * 86400; x.now = lambda: later
+            self.assertEqual(self.ok("exchange:transfers.read", tail=f"/{three}")["state"], "over"); c.rate("USD", "EUR", [92, 100], int(later) - 86400 * 2); self.assertEqual(self.ok("exchange:rates.read")["records"], [], "an old rate is not shown")
+    def test_gates_are_read_and_never_opened(self):
+        u = [str(uuid.UUID(int=n + (7 << 76) + (8 << 60))) for n in range(1, 9)]; ev = lambda t_, x: self.p.c.store.append(self.biz, "gate", t_, x); self.p.gate.site(self.biz, u[0]); self.p.gate.site("m2", u[1])
+        ev("GatePassageRecorded", {"passage_id": u[2], "lane_id": u[3], "direction": "in", "opened_by": "paid"}); ev("TollCharged", {"charge_id": u[4], "passage_id": u[2], "amount": 750, "currency": "RWF"}); ev("GatePassageRecorded", {"passage_id": u[5], "lane_id": u[3], "direction": "out", "opened_by": "exempt", "flags": ["overstay"]}); ev("LaneClosed", {"lane_id": u[3], "valid_from": "2026-12-24T10:00:00Z"})
+        self.assertEqual([(x["passages"], x["state"], x["direction"]) for x in self.ok("gate:lanes.read")["records"]], [(2, "closed", "out")]); self.assertEqual([(x["charged_minor"], x["flags"]) for x in self.ok("gate:passages.read")["records"]], [(750, []), (None, ["overstay"])])
+        b = {"site": u[0], "kind": "visitor", "days": 2}; g = self.ok("gate:passes.write", "POST", body=b); self.assertEqual((g["state"], g["site"], g["ends_at"] - g["made_at"]), ("sent", u[0], 2 * 86400)); self.assertEqual([self.ask("gate:passes.write", "POST", body={**b, **k})[0] for k in ({"site": u[1]}, {"days": 0}, {"days": 367}, {"kind": "king"})], [404, 422, 422, 422])
+        self.assertEqual(self.ok("gate:passes.write", "PATCH", f"/{g['id']}", {"state": "cancelled"})["state"], "cancelled"); self.assertEqual([x["id"] for x in self.ok("gate:sites.read")["records"]], [u[0]]); self.assertFalse(any(s.startswith("gate:") and "open" in s for s in self.scopes))
 
 
 if __name__ == "__main__": unittest.main()

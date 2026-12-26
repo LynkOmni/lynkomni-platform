@@ -886,6 +886,7 @@
    "usage": "plan_limits",
    "build_section": 9,
    "scopes": [
+    "sites.read",
     "lanes.read",
     "passages.read",
     "passes.write",

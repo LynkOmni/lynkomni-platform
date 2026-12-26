@@ -1,5 +1,57 @@
 # What changed
 
+## 2026-12-26
+
+| New |
+|---|
+| exchange:quotes.write:amount_minor |
+| exchange:quotes.write:currency |
+| exchange:quotes.write:to_currency |
+| exchange:rates.read:at |
+| exchange:rates.read:currency |
+| exchange:rates.read:id |
+| exchange:rates.read:over |
+| exchange:rates.read:times |
+| exchange:rates.read:to_currency |
+| exchange:transfers.write:quote |
+| exchange:transfers.write:recipient |
+| gate:lanes.read:closed_until |
+| gate:lanes.read:direction |
+| gate:lanes.read:id |
+| gate:lanes.read:last_at |
+| gate:lanes.read:passages |
+| gate:lanes.read:state |
+| gate:passages.read:at |
+| gate:passages.read:charged_minor |
+| gate:passages.read:currency |
+| gate:passages.read:direction |
+| gate:passages.read:flags |
+| gate:passages.read:id |
+| gate:passages.read:lane |
+| gate:passages.read:opened_by |
+| gate:passes.read:ends_at |
+| gate:passes.read:id |
+| gate:passes.read:kind |
+| gate:passes.read:made_at |
+| gate:passes.read:site |
+| gate:passes.read:state |
+| gate:passes.write:days |
+| gate:passes.write:kind |
+| gate:passes.write:site |
+| ExchangeOrderFailed |
+| ExchangeOrderHeld |
+| ExchangeOrderPaid |
+| ExchangeOrderPlaced |
+| ExchangeRefundDue |
+| ExchangeRefunded |
+| ExchangeSettled |
+| GatePassageRecorded |
+| LaneClosed |
+| LaneDirectionChanged |
+| LaneOpened |
+| PassIssued |
+| TollCharged |
+
 ## 2026-12-25
 
 | New |

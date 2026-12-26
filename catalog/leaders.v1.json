@@ -4305,9 +4305,9 @@
     {
      "id": "api",
      "leader": "Open links for other systems",
-     "lynkomni": "The LynkGate API: lanes, passages, passes, permits and toll records, with notices; it never opens a gate",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The LynkGate API: sites, lanes, passages with what was charged, and passes an app makes and takes back, with notices; permits, disputes and bills by their steps; never a plate, a name or a code, and it never opens a gate",
+     "built": true,
+     "where": "services/api_routes.py (tests/test_api_routes.py)"
     },
     {
      "id": "satellite_charging",
@@ -4904,9 +4904,9 @@
     {
      "id": "api",
      "leader": "API",
-     "lynkomni": "The business API and its notices, with section 11",
-     "built": false,
-     "build_in": "10"
+     "lynkomni": "The business API: today's rates, the one full price, payments an app prepares and only a person sends at a fresh price they see, saved recipients by number, every state with notices, and a practice shop that answers the same way; never a name, bank details or a way to move money by itself",
+     "built": true,
+     "where": "services/api_routes.py, services/exchange_cloud.py from_app and app_send, ts/src/xclive.ts fromApp (tests/test_api_routes.py)"
     }
    ],
    "tasks_target": 20,
