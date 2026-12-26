@@ -98,6 +98,33 @@ class Together(Base):
         self.p.booking_auto.follow("ann", f"{self.m}/{sv}", ask, 17000, "USD"); self.b.engine(self.m).s["services"][sv]["price"] = 8500; self.p.flow.tick("hourly", ["ann"], now=self.t); self.assertIn(("booking_price_fell", "ann"), self.sent)      # 2 nights at 85.00 are 170.00
 
 
+class PassesGiftsAndReviews(Base):
+    """A cut costs 50.00. A pass of two cuts for 80.00, a gift of 80.00, and stars of 5 and 4."""
+    def went(self, h=24, who="cu1"): return self.ok(who, "hold", service=self.cut, ask=self.at(h))["id"]
+
+    def test_a_pass_pays_and_gives_its_use_back_and_brings_no_new_money_into_the_log(self):
+        self.assertEqual(self.do("cu1", "pass_sell", name="Two", services=[self.cut], uses=2, days=90, price=8000, customer="cu1")["why"], "not_allowed"); p = self.ok("dee", "pass_sell", name="Two", services=[self.cut], uses=2, days=90, price=8000, customer="cu1")["id"]
+        a = self.went(); self.assertEqual(self.do("cu1", "use_pass", booking=a, **{"pass": p})["why"], "not_allowed", "a name typed at the desk is nobody's account"); self.p.bookings.engine(self.m).s["plus"]["passes"][p]["customer"] = "cu1"
+        self.assertEqual(self.do("cu1", "use_pass", booking=a, **{"pass": p})["why"], "pay_first"); self.assertTrue(self.b.pass_paid(self.m, p, 8000, "PAY-1", self.t)["ok"]); r = self.ok("cu1", "use_pass", booking=a, **{"pass": p}); self.assertTrue(r["code"]); self.assertEqual(self.ok("cu1", "passes")["passes"][0]["left"], 1)
+        self.b.live.clear(); self.assertEqual(self.ok("cu1", "passes")["passes"][0]["left"], 1, "kept"); self.assertEqual(self.ok("cu2", "passes")["passes"], []); self.assertNotIn("BookingPaid", self.types()); self.ok("cu1", "cancel", booking=a); self.assertEqual(self.ok("cu1", "passes")["passes"][0]["left"], 2)
+
+    def test_a_gift_pays_its_rest_comes_on_a_new_code_and_goes_back_as_a_gift(self):
+        g = self.ok("dee", "gift_sell", amount=8000, days=365); a = self.went(); self.assertEqual(self.do("cu1", "use_gift", booking=a, code=g["gift_code"])["why"], "no_gift", "not paid yet"); self.ok("dee", "gift_cash", gift=g["id"], amount=8000, ref="1")
+        r = self.ok("cu1", "use_gift", booking=a, code=g["gift_code"].lower()); self.assertEqual(r["rest"], 3000); b = self.went(26, "cu2"); self.assertEqual(self.do("cu2", "use_gift", booking=b, code=g["gift_code"])["why"], "used"); self.ok("cu2", "use_gift", booking=b, code=r["gift"])
+        self.assertEqual([x["state"] for x in self.ok("cu2", "mine")["bookings"]], ["held"], "30.00 of 50.00"); self.ok("cu1", "cancel", booking=a); back = self.ok("cu1", "gift_back", booking=a)["gift"]; self.assertEqual(self.do("cu1", "gift_back", booking=a)["why"], "nothing_owed"); c = self.went(40); self.assertEqual(self.ok("cu1", "use_gift", booking=c, code=back).get("rest"), 0)
+        self.assertFalse({"BookingPaid", "BookingRefunded"} & set(self.types())); self.assertNotIn(g["gift_code"], json.dumps([dict(v) for _, v in self.b.more.items()]))
+
+    def test_only_who_came_reviews_once_and_words_stay_in_the_vault(self):
+        for who, h, n, words in (("cu1", 24, 5, "Very kind, call me on 555"), ("cu2", 26, 4, "")):
+            i = self.went(h, who); code = self.ok(who, "book", booking=i)["code"]; self.assertEqual(self.do(who, "review", booking=i, stars=n)["why"], "not_there"); self.t = T0 + h * H; self.ok("dee", "door", code=code, place=self.place); self.ok(who, "review", booking=i, stars=n, words=words); self.assertEqual(self.do(who, "review", booking=i, stars=1)["why"], "already")
+        self.assertEqual(self.ok("cu9", "look")["more"]["stars"][self.cut], {"n": 2, "tenths": 45}); self.assertEqual(self.do("cu1", "reviews")["why"], "not_allowed"); l = self.ok("dee", "reviews")["reviews"]; self.assertEqual((l[0]["words"], l[0]["reply"], l[1]["words"]), ("Very kind, call me on 555", None, None)); self.assertNotIn("555", json.dumps(self.do("cu9", "look")))
+        self.ok("dee", "reply", booking=l[0]["booking"], words="Thank you"); self.assertEqual(self.ok("dee", "reviews")["reviews"][0]["reply"], "Thank you"); self.assertNotIn("Very kind", json.dumps([dict(v) for _, v in self.b.more.items()]))
+
+    def test_rules_questions_and_the_same_time_again(self):
+        self.ok("max", "rules", service=self.cut, rules={"notice_s": 2 * H}); self.assertEqual(self.do("cu1", "hold", service=self.cut, ask=self.at(1))["why"], "too_soon"); self.assertEqual(self.do("dee", "rules", service=self.cut, rules={})["why"], "not_allowed"); self.ok("max", "form", service=self.cut, form=[{"q": "Allergies?", "must": True}])
+        r = self.ok("cu1", "repeat", service=self.cut, ask=self.at(24), every=7, times=3); self.assertEqual((len(r["made"]), len(r["made"][0]), r["missed"]), (3, 36, [])); self.assertEqual(self.ok("cu1", "answers", booking=r["made"][0], list=[[0, "Nuts"]])["missing"], []); self.assertNotIn("Nuts", json.dumps([dict(v) for _, v in self.b.more.items()]))
+
+
 class OnTheShelf(Base):
     def test_what_a_business_put_on_lynkbooking_is_found_and_lynkassist_books_nothing_by_itself(self):
         r = self.ok(self.m, "unit", place=self.place, name="Room", kind="room", fits=2)["id"]; sv = self.ok(self.m, "service", place=self.place, name="Room", way="nights", kind="stay", price=9000, currency="USD", more={"needs": [[r]]})["id"]
@@ -135,7 +162,7 @@ class AtTheDesk(unittest.TestCase):
         sys.path.insert(0, os.path.join(ROOT, "tools")); import desk_door_vectors as V
         def look(p, b, l, x):
             ev = [(e["type"], e["payload"]) for e in p.c.store.since(V.M, 0) if e["type"].startswith("Booking")]; n = [k for k, _ in ev]
-            self.assertEqual((n.count("BookingConfirmed"), n.count("BookingCheckedIn"), n.count("BookingPaid")), (4, 2, 0), "two phones, two at the desk; cash is the device's own record")
+            self.assertEqual((n.count("BookingConfirmed"), n.count("BookingCheckedIn"), n.count("BookingPaid")), (6, 2, 0), "two phones, four at the desk; cash is the device's own record")
             for no in ("Rosa", "Bo Li", "cu1", "pii_"): self.assertNotIn(no, json.dumps(ev))
             self.assertNotIn("Rosa", json.dumps([dict(r) for _, r in b.rows.items()])); self.assertEqual([y["customer"] for y in b.call("dee", V.M, "desk", {}, V.T + 4 * H)["bookings"]], ["cu1", "cu2", "Rosa Diaz", "Bo Li"])
             again = b.call("dee", V.M, "acts", {"list": l}, V.T + 5 * H); self.assertEqual([y["id"] for y in again["done"]][0], x["sold"]); self.assertEqual(len([1 for e in p.c.store.since(V.M, 0) if e["type"] == "BookingConfirmed"]), 4, "sent again after a bad connection: nothing twice")

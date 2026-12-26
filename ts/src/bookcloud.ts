@@ -4,20 +4,23 @@
  *  booked later, and a payment counts only when the cloud says the provider confirmed it. */
 import type { BfListing, BfNeed, BfSvc } from "./bookfind.js";
 import { LiveBooking } from "./booklive.js";
+import { LiveBookingPlus } from "./bookplus.js";
+import type { BpRules } from "./bookplus.js";
 import type { Bk, BkAsk, BkBusy, BkPlace, BkService, BkSession, BkUnit } from "./booklive.js";
 
 export type BdAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
 /** One call to the cloud; the person comes from the signed-in session, never from the page. It throws when there is no connection. */
 export type BdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export interface BdHost { me: string; /** Something changed: draw again. */ after: () => void; /** Why the cloud did not do it: a short reason, or "offline". */ refused: (why: string) => void; /** The code of a ticket, given once: kept on the person's own device. */ code: (booking: string, code: string) => void; key?: () => string }
-interface BdLook { places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
+interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]> }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
-interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string }
+interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"] }
 export interface BdPart { who: string; amount: number; paid: boolean }
 export class BookCloud {
   /** Asked, and not yet answered: the page shows that it waits, and a second press does nothing. */ busy = false; /** Who paid their part of a booking that several people pay. */ parts = new Map<string, BdPart[]>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
-  constructor(private call: BdCall, private h: BdHost, readonly book: LiveBooking) {}
+  /** The business's own rules and last-minute offers, so the page and the cloud give the same price and the same free times. */ readonly plus: LiveBookingPlus;
+  constructor(private call: BdCall, private h: BdHost, readonly book: LiveBooking) { this.plus = new LiveBookingPlus(book, () => ""); }
   draw(): void { this.h.after(); }
   private of(id: string): string { return id.slice(0, id.indexOf(".")); }
   private own(m: string, id: string): string { return id.startsWith(`${m}.`) ? id.slice(m.length + 1) : id; }
@@ -34,7 +37,9 @@ export class BookCloud {
       places: L.places.map((x) => ({ ...x, id: p(x.id) })), units: L.units.map((u) => ({ ...u, id: p(u.id), place: p(u.place) })), sessions: L.sessions.map((s) => ({ id: p(s.id), service: p(s.service), from: s.from, to: s.to, room: s.room, seats: s.seats, stopped: s.stopped })),
       services: L.services.map((s) => ({ ...s, id: p(s.id), place: p(s.place), needs: s.needs.map((n) => n.map(p)), joins: s.joins.map((n) => n.map(p)) })), busy: L.busy.map((b): BkBusy => ({ ...b, unit: p(b.unit), why: "", outside: null })),
       bookings: [...others, ...own.map(({ shared, ...b }) => { this.at.set(b.id, m); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
-    }); return true;
+    });
+    for (const s of L.services) { const id = p(s.id), r = L.more?.rules[s.id], o = L.more?.last[s.id], f = L.more?.forms[s.id]; if (r) this.plus.rules.set(id, r); else this.plus.rules.delete(id); if (o) this.plus.last.set(id, o); else this.plus.last.delete(id); if (f) this.plus.forms.set(id, f); else this.plus.forms.delete(id); }
+    return true;
   }
   /** Everything on LynkBooking of one kind (or of every kind), as listings for ts/src/bookfind.ts, with what each business has and what is taken. Only businesses whose identity check is done
    *  are in the answer. Null when it could not be asked: what was found before stays. A business that does not answer is left out and never shown as free. */
@@ -42,7 +47,7 @@ export class BookCloud {
     const r = await this.ask("", "shelf", svc ? { svc } : {}, true); if (!r) return null; const rows = r["rows"] as BdOffer[], all = [...new Set(rows.map((x) => x.business))], there = new Set<string>();
     for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map(async (m) => { if (await this.open(m)) there.add(m); }));
     const twin = (x: BdOffer): boolean => rows.some((y) => y !== x && y.business === x.business && y.svc === x.svc);
-    return { more: !!r["more"], listings: rows.filter((x) => there.has(x.business)).map((x): BfListing => ({ id: x.listing.replace("/", "."), svc: x.svc, service: `${x.business}.${x.service}`, name: twin(x) ? `${x.name} · ${x.what}` : x.name, handle: x.handle, metres: null, stars: { n: 0, tenths: null }, source: "direct", checked: true, needs: x.needs })) };
+    return { more: !!r["more"], listings: rows.filter((x) => there.has(x.business)).map((x): BfListing => ({ id: x.listing.replace("/", "."), svc: x.svc, service: `${x.business}.${x.service}`, name: twin(x) ? `${x.name} · ${x.what}` : x.name, handle: x.handle, metres: null, stars: x.stars, source: "direct", checked: true, needs: x.needs })) };
   }
   /** What a page found, by kind ("" is every kind): there, being asked, or not reached. */ sought = new Map<string, "asking" | "here" | "lost">(); more = false; private asks = 0;
   /** Looks on LynkBooking and puts what it finds into the page's list. What was found before shows meanwhile; only the newest look changes the page. */

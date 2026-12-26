@@ -42,6 +42,13 @@ def build(also=None):
         clash = next(x["id"] for x in first["done"] if x["clash"]); sold = first["done"][0]["id"]
         ask("acts", {"list": [act(T + 3 * H, "max", "clash", {"id": clash, "how": {"move": {"start": T + 7 * H}}}, 4)]}, T + 3 * H); ask("desk", {}, T + 3 * H)
         ask("acts", {"list": [act(T + 3 * H + 60, "dee", "door", {"digest": digest(2), "place": pl})]}, T + 3 * H + 60); ask("desk", {}, T + 3 * H + 60)
+        # passes and gifts at the desk: a pass sold for cash pays for a place, a gift of 80.00 pays for one of 50.00 and 30.00 stays on a new code; a rule holds from now on
+        q = T + 4 * H; gd = lambda c: hashlib.sha256(f"{M}|{c}".encode()).hexdigest()
+        ask("acts", {"list": [act(q, "dee", "pass_sell", {"name": "Ten cuts", "services": [cut], "uses": 10, "days": 90, "price": 40000, "currency": "USD", "customer": "Rosa Diaz"}), act(q, "dee", "pass_cash", {"pass": f"key:k{n['k']}", "amount": 40000, "ref": "cash:ps1"}),
+                              act(q, "dee", "sell", {"service": cut, "ask": {"start": T + 28 * H, "guests": 1}, "customer": "Rosa Diaz"}, 5), act(q, "dee", "use_pass", {"id": f"key:k{n['k']}", "pass": f"key:k{n['k'] - 2}"}),
+                              act(q, "dee", "gift_sell", {"amount": 8000, "currency": "USD", "days": 365, "code": gd("GIFT0001")}), act(q, "dee", "gift_cash", {"gift": f"key:k{n['k']}", "amount": 8000, "ref": "cash:gf2"}),
+                              act(q, "dee", "sell", {"service": cut, "ask": {"start": T + 30 * H, "guests": 1}, "customer": "Bo Li"}, 6), act(q, "dee", "use_gift", {"id": f"key:k{n['k']}", "code": gd("GIFT0001"), "rest": gd("GIFT0002")}),
+                              act(q, "max", "rules", {"service": cut, "rules": {"notice_s": 7200}})]}, q); ask("desk", {}, q)
         if also: also(p, b, l, {"guest": guest, "phone": phone, "clash": clash, "sold": sold})
     finally:
         S.uuid4, S.uuid7 = was

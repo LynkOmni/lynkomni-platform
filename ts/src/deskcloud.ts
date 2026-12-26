@@ -2,6 +2,8 @@
  *  bookings of services/bookings.py. The device runs the same engine on its own copy, so selling, letting in, moving and cancelling go on without internet. Each act is kept here in
  *  its order, with its time and who did it, until the cloud has it; the same act sent twice counts once. The cloud answers each one, and then its own list takes the place of the copy.
  *  A sale that met another one is never dropped: it waits for a manager. A name typed here goes to the cloud's vault, never into an event. */
+import { LiveBookingPlus } from "./bookplus.js";
+import type { BpGift, BpPass, BpReview, BpRules } from "./bookplus.js";
 import type { BdAnswer } from "./bookcloud.js";
 import { LiveBooking } from "./booklive.js";
 import type { Bk, BkAsk, BkDoor, BkDoors, BkQuote, BkRes, BkSource } from "./booklive.js";
@@ -36,7 +38,12 @@ export class DeskBooking extends LiveBooking {
   /** A sale, once it is one: with the money that was taken for it. */
   private sold(id: string, by: string): void {
     const b = this.get(id); if (!b || b.state === "held" || b.state === "released" || !this.fresh.delete(id)) return;
-    this.tell("sell", by, { service: b.service, ask: b.ask, customer: b.customer }, id, b.digest); for (const p of b.paid) this.tell("cash", by, { id, amount: p.amount, ref: p.ref });
+    this.tell("sell", by, { service: b.service, ask: b.ask, customer: b.customer }, id, b.digest); for (const f of this.later.get(id) ?? []) f(); this.later.delete(id); for (const p of b.paid) if (!/^(pass|gift):/.test(p.ref)) this.tell("cash", by, { id, amount: p.amount, ref: p.ref });
+  }
+  private later = new Map<string, (() => void)[]>();
+  /** An act of ts/src/bookplus.ts on this desk. On a place that is held here and not sold yet it is told right after the sale. */
+  more<T extends BkRes>(op: string, by: string, a: Record<string, unknown>, f: () => T, id?: string): T {
+    return this.one(f, (r) => { if (!r.ok) return; const say = (): void => this.tell(op, by, a, id ? undefined : r.id); if (id && this.fresh.has(id)) { this.later.set(id, [...(this.later.get(id) ?? []), say]); this.sold(id, by); } else say(); });
   }
   /** Who stands at this desk now: acts the engine itself needs nobody for are still somebody's. */
   by = "";
@@ -69,10 +76,34 @@ export class DeskBooking extends LiveBooking {
   override arrive(id: string, place: string, by: string): DkIn { return this.came(() => super.arrive(id, place, by), by, place); }
 }
 
+/** Passes, gifts, rules, questions and answers at a desk: the page's engine, each act told to the cloud. A gift's code leaves only as its digest; words go as they are and are kept in the vault. */
+export class DeskPlus extends LiveBookingPlus {
+  /** The averages the cloud counted: a desk has only the newest reviews. */ counted: Record<string, { n: number; tenths: number | null }> = {}; /** Uses left as the cloud counted them, with the uses this desk knew then. */ private left = new Map<string, number>();
+  constructor(private at: DeskBooking, private dg: (code: string) => string) { super(at, dg); }
+  whole(x: DkMore): void {
+    const map = <T>(o: Record<string, T>): Map<string, T> => new Map(Object.entries(o)); this.rules = map(x.rules); this.last = map(x.last); this.forms = map(x.forms); this.gifts = x.gifts; this.reviews = x.reviews; this.counted = x.stars; this.passes = x.passes; this.left.clear();
+    for (const p of x.passes) this.left.set(p.id, p.left - super.usesLeft(p.id)); this.answers = new Map(Object.entries(x.answers).map(([b, a]) => [b, new Map(Object.entries(a).map(([n, r]) => [Number(n), r]))]));
+  }
+  override usesLeft(id: string): number { return Math.max(0, super.usesLeft(id) + (this.left.get(id) ?? 0)); }
+  override stars(service: string): { n: number; tenths: number | null } { return this.counted[service] ?? { n: 0, tenths: null }; }
+  override setRules(service: string, rules: BpRules, by: string): BkRes { return this.at.more("rules", by, { service, rules }, () => super.setRules(service, rules, by)); }
+  override setLast(service: string, within_s: number, bp: number, by: string): BkRes { return this.at.more("last", by, { service, within_s, bp }, () => super.setLast(service, within_s, bp, by)); }
+  override setForm(service: string, form: readonly { q: string; must: boolean }[], by: string): BkRes { return this.at.more("form", by, { service, form }, () => super.setForm(service, form, by)); }
+  override sellPass(x: Parameters<LiveBookingPlus["sellPass"]>[0]): BkRes { const { by, ...a } = x; return this.at.more("pass_sell", by, a, () => super.sellPass(x)); }
+  override passPaid(id: string, amount: number, ref: string): BkRes { return this.at.more("pass_cash", this.at.by, { pass: id, amount, ref }, () => super.passPaid(id, amount, ref), undefined); }
+  override usePass(id: string, pass: string): BkRes & { code?: string } { return this.at.more("use_pass", this.at.by, { id, pass }, () => super.usePass(id, pass), id); }
+  override gift(x: { amount: number; currency: string; days: number; code: string }): BkRes { return this.at.more("gift_sell", this.at.by, { amount: x.amount, currency: x.currency, days: x.days, code: this.dg(x.code) }, () => super.gift(x)); }
+  override giftPaid(id: string, amount: number, ref: string): BkRes { return this.at.more("gift_cash", this.at.by, { gift: id, amount, ref }, () => super.giftPaid(id, amount, ref)); }
+  override useGift(id: string, code: string, rest?: string): BkRes & { code?: string; rest?: number } { return this.at.more("use_gift", this.at.by, { id, code: this.dg(code), ...(rest?.trim() ? { rest: this.dg(rest) } : {}) }, () => super.useGift(id, code, rest), id); }
+  override giftBack(id: string, code: string): BkRes { return this.at.more("gift_back", this.at.by, { id, code: this.dg(code) }, () => super.giftBack(id, code), id); }
+  override answer(id: string, n: number, words: string, who: string): BkRes { return this.at.more("answer_for", this.at.by, { id, n, words }, () => super.answer(id, n, words, who), id); }
+  override reply(id: string, words: string, by: string): BkRes { return this.at.more("reply", by, { id, words }, () => super.reply(id, words, by), id); }
+}
+interface DkMore { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes: (BpPass & { left: number })[]; gifts: BpGift[]; reviews: BpReview[]; answers: Record<string, Record<string, string>>; stars: Record<string, { n: number; tenths: number | null }> }
 export class DeskCloud {
-  jobs: DkAct[] = []; loaded = false; /** The identity check of the owner is done: paid offers are shown to customers. */ checked = false; private busy = false; readonly book: DeskBooking;
+  jobs: DkAct[] = []; loaded = false; /** The identity check of the owner is done: paid offers are shown to customers. */ checked = false; private busy = false; readonly book: DeskBooking; readonly plus: DeskPlus;
   constructor(business: string, people: readonly { id: string; role: string }[], code: () => string, private call: DkCall, private h: DkHost) {
-    this.book = new DeskBooking(people, h.now, { code, digest: dkDigest(business) }, (op, by, a, digest) => { const key = (h.key ?? dkKey)(); this.jobs.push({ key, t: h.now(), by, op, a, ...(digest ? { digest } : {}) }); this.store(); queueMicrotask(() => void this.flush()); return key; });
+    this.book = new DeskBooking(people, h.now, { code, digest: dkDigest(business) }, (op, by, a, digest) => { const key = (h.key ?? dkKey)(); this.jobs.push({ key, t: h.now(), by, op, a, ...(digest ? { digest } : {}) }); this.store(); queueMicrotask(() => void this.flush()); return key; }); this.plus = new DeskPlus(this.book, dkDigest(business));
     try { const l = JSON.parse(h.kept?.() ?? "[]") as DkAct[]; if (Array.isArray(l)) this.jobs = l.filter((j) => j && typeof j.op === "string" && typeof j.key === "string"); } catch { /* unreadable: nothing waits */ }
   }
   get waits(): number { return this.jobs.length; }
@@ -89,7 +120,7 @@ export class DeskCloud {
         for (const j of l) { const x = done.get(j.key); if (!x) continue; this.book.known(j.key, x.id); if (!x.ok) this.h.refused(j.op, x.why ?? ""); else if (x.clash) this.h.refused(j.op, "clash"); }
       }
       const x = await this.call("desk", {}); if (!x.ok) { this.h.refused("", x.why ?? ""); return false; }
-      if (!this.jobs.length) { this.book.whole(x as unknown as Parameters<LiveBooking["whole"]>[0], this.book.selling); this.loaded = true; } this.checked = x["checked"] === true; return true;
+      if (!this.jobs.length) { this.book.whole(x as unknown as Parameters<LiveBooking["whole"]>[0], this.book.selling); this.plus.whole(x["plus"] as DkMore); this.loaded = true; } this.checked = x["checked"] === true; return true;
     } catch { return false; } finally { this.busy = false; this.h.after(); }
   }
 }

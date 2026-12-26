@@ -8,6 +8,7 @@ import type { DeskCloud } from "./deskcloud.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
 import { LiveBookingPlus } from "./bookplus.js";
+import type { BpReview } from "./bookplus.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -59,7 +60,7 @@ export class BookView {
   private make(): void {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
     this.B = this.c.desk?.cloud.book ?? new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });
-    this.X = new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
+    this.X = this.c.desk?.cloud.plus ?? new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
     this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
     this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
     this.ly = new LiveLayouts(this.people, () => this.now);
@@ -231,7 +232,7 @@ export class BookView {
 
   private reviewsPage(): string {
     const X = this.X, avg = this.B.services.flatMap((s) => { const a = X.stars(s.id); return a.n ? [[boEsc(s.name), boEsc(`${a.tenths! / 10} / ${BOOKINGS.plus.review.stars}`), boEsc(a.n)]] : []; });
-    const list = X.reviews.map((r) => { const b = this.B.get(r.booking)!; return `<li><span><strong>${boEsc(b.customer)}</strong> · ${boEsc(this.sName(b.service))} · ${boEsc(this.t("bo_stars_n", { n: r.stars }))}${r.words ? `<br>${boEsc(r.words)}` : ""}${r.reply ? `<br><span class="note">${boEsc(this.t("bo_your_answer", { text: r.reply }))}</span>` : ""}</span></li>${r.reply ? "" : `<li class="acl-form">${this.field(`rp_${r.booking}`, "pt_reply", this.t("bo_eg_reply"))}<span class="acl-acts">${this.btn(`reply:${r.booking}`, "acl_save")}</span></li>`}`; }).join("");
+    const list = X.reviews.map((r) => { const b = this.B.get(r.booking) ?? (r as BpReview & { service: string; customer: string }); return `<li><span><strong>${boEsc(b.customer)}</strong> · ${boEsc(this.sName(b.service))} · ${boEsc(this.t("bo_stars_n", { n: r.stars }))}${r.words ? `<br>${boEsc(r.words)}` : ""}${r.reply ? `<br><span class="note">${boEsc(this.t("bo_your_answer", { text: r.reply }))}</span>` : ""}</span></li>${r.reply ? "" : `<li class="acl-form">${this.field(`rp_${r.booking}`, "pt_reply", this.t("bo_eg_reply"))}<span class="acl-acts">${this.btn(`reply:${r.booking}`, "acl_save")}</span></li>`}`; }).join("");
     const id = this.sel("qs", this.svcs().map((x) => x[0])), form = X.forms.get(id) ?? [];
     const qs = this.section(this.t("bo_questions"), `<div class="acl-form">${this.select("qs", "bo_what", this.svcs())}${this.field("qq", "pl_col_question", this.t("bo_eg_question"))}</div>${form.length ? `<ul class="rows">${form.map((f, i) => `<li><span>${boEsc(f.q)}</span>${this.btn(`unask:${i}`, "bo_remove", "link")}</li>`).join("")}</ul>` : ""}${this.acts(this.btn("askq", "bo_add_question", "primary"))}`, "bo_questions_rule");
     return `${this.top("bk_reviews")}${avg.length ? this.table(["bo_what", "bo_stars", "bo_reviews"], avg, [1, 2]) : ""}${list ? `<ul class="rows">${list}</ul>` : this.none()}${qs}`;
