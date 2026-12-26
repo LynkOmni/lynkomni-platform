@@ -37,6 +37,10 @@ class Ears:
             self.shelves[model] = Shelf(os.path.join(self.folder, model), self.public)
         return self.shelves[model]
 
+    def shelves_all(self):
+        """Every speech model's shelf, for the shop's other computers to copy from."""
+        return [self._shelf(m) for m in [SPEECH["model"]["id"], *(o["id"] for o in SPEECH["others"])] if languages(m)]
+
     def _offered(self):
         out = {}
         for m in self.lists():
@@ -51,7 +55,7 @@ class Ears:
         """One row for each speech model: {"model", "languages", "size", "left": bytes still to fetch, "state": "none", "coming", "ready" or "newer", "busy"}."""
         out = []
         offered = self._offered()
-        kept = [n for n in os.listdir(self.folder) if languages(n)]
+        kept = [n for n in os.listdir(self.folder) if languages(n) and self._shelf(n).current()]
         for model in sorted(set(offered) | set(kept), key=lambda x: (-len(languages(x)), x)):
             shelf, m = self._shelf(model), offered.get(model)
             now, look = shelf.current(), shelf.offer(m) if m else {"ok": False}
@@ -108,8 +112,12 @@ class Ears:
                 return {"ok": False, "why": "busy"}
             if not languages(model) or not os.path.isdir(os.path.join(self.folder, model)):
                 return {"ok": False, "why": "unknown"}
-            shutil.rmtree(os.path.join(self.folder, model))
-            self.shelves.pop(model, None)
+            if self._shelf(model).current() is None and not os.listdir(self._shelf(model).folder):
+                return {"ok": False, "why": "unknown"}
+            for n in os.listdir(self._shelf(model).folder):
+                if n.startswith("open-"):
+                    shutil.rmtree(os.path.join(self.folder, model, n))
+            self._shelf(model).remove()
         return {"ok": True}
 
     def files(self):

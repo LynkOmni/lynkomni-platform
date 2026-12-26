@@ -4585,6 +4585,21 @@
    "why_not_now": "Each store (npm, PyPI, RubyGems, Packagist, Maven Central, NuGet) needs an account in CruxOmni Group's name (owner action). The kits work today as files with their marks.",
    "placeholders": [],
    "done_when": "Each kit is published from the build by the store's own signed way, without a key kept in the repository, and the documentation shows the one command for each language."
+  },
+  {
+   "id": "rian_own_computer_installer",
+   "name": "Installer of LynkRian for a business's own computer (Windows, macOS, Linux)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "It is signed and packed with the desktop apps (section 14). Until then services/rian_shop.py runs from the code, and its two secret keys lie in a file only its own user may read.",
+   "placeholders": [
+    {
+     "file": "services/rian_shop.py",
+     "token": "class FileKeys"
+    }
+   ],
+   "done_when": "The installer brings llama.cpp and whisper.cpp with their licences, keeps the keys in the computer's own key store and encrypts shop.db (core/devicedb.py), and one real computer of each kind has passed the trial.",
+   "blocks_note": "LynkRian on a business's own computer only"
   }
  ],
  "user_actions": [

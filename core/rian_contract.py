@@ -10,6 +10,7 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-contract.v1.json"), encoding="utf-8") as _f:
     RULES = json.load(_f)
 _CODE = re.compile(r"(?<![A-Z])(%s)(?![A-Z])" % "|".join(sorted(money.CURRENCIES)))
+_STOP = re.compile(r"(?<!\s[0-9])(?<!\s[0-9]{2})(?<!^[0-9])(?<!^[0-9]{2})" "[.!?\u061f\u0964](?= )|[\u3002\uff01\uff1f]")                      # "1. The" and "1.250" end no sentence, "2027. The" does
 _SIGNS = {"\u20ac": "EUR"}                                                    # $ and the rest stand for several currencies: never guessed
 # A longer unit word may carry a case ending of up to two letters (Tag, Tagen).
 _UNIT = {u: re.compile("|".join(rian._start(w) + ("" if rian._UNSPACED.search(w) else r"\w{0,2}(?!\w)" if len(w) > 2 else r"(?!\w)") for w in sorted(ws, key=lambda w: (-len(w), w)))) for u, ws in RULES["units"].items()}
@@ -95,14 +96,40 @@ def start(text, title, us):
         return {"ok": False, "why": "too_long"}
     shown = [p for p in ps if not rian.orders_in(p["text"])]
     return {"ok": True, "state": "reading" if shown else "done", "text": text, "title": title.strip()[:RULES["title_chars_max"]], "us": us, "decimal": rian.own_decimal([p["text"] for p in ps]),
-            "passages": shown, "reading": 0, "at": 0, "found": [], "party": []}
+            "passages": shown, "reading": 0, "at": 0, "found": [], "party": [], "asked": [], "doubt": []}
 
 
 def _part(job):
     return job["passages"][job["at"]:job["at"] + RULES["part_passages"]]
 
 
+def _sentence(text, quote):
+    """The whole sentence of a passage that holds the quote: what stands beside a number says what it is."""
+    whole = rian._SPACES.sub(" ", text)
+    at = whole.index(quote)
+    a = max((m.end() for m in _STOP.finditer(whole, 0, at)), default=0)
+    b = next((m.start() + 1 for m in _STOP.finditer(whole, max(at, at + len(quote) - 1))), len(whole))
+    return whole[a:b].strip()
+
+
+def _to_check(job):
+    """The terms both readings agree on, each with its sentences."""
+    out = []
+    for term in RULES["check"]["asks"]:
+        found = [f for f in job["found"] if f["term"] == term]
+        if _agreed(found):
+            out.append({"term": term, "words": " / ".join(dict.fromkeys(f["sentence"] for f in found))})
+    return out
+
+
+def _agreed(found):
+    return len({json.dumps(f["value"]) for f in found}) == 1 and {f["reading"] for f in found} == set(range(RULES["readings"]))
+
+
 def ask_model(job):
+    if job["state"] == "checking":
+        lines = "\n".join(f"{i + 1}. {json.dumps(x['words'], ensure_ascii=False)} {RULES['check']['asks'][x['term']]}" for i, x in enumerate(job["asked"]))
+        return {"system": RULES["prompt"]["system"], "user": RULES["check"]["prompt"].replace("{{lines}}", lines)}
     if job["state"] != "reading":
         return None
     ps = _part(job) if not job["reading"] else _part(job)[::-1]              # the second reading meets the passages in another order
@@ -111,6 +138,12 @@ def ask_model(job):
 
 
 def take(job, reply):
+    if job["state"] == "checking":
+        got = rian._json(reply).get("answers")
+        yes = {x["n"] for x in got if isinstance(x, dict) and type(x.get("n")) is int and x.get("answer") == "yes"} if isinstance(got, list) else set()
+        job["doubt"] = [x["term"] for i, x in enumerate(job["asked"]) if i + 1 not in yes]
+        job["state"] = "done"
+        return job
     if job["state"] != "reading":
         return job
     got = rian._json(reply).get("terms")
@@ -131,12 +164,13 @@ def take(job, reply):
         elif x["term"] in RULES["fields"]:
             v = value_of(x["term"], q, x.get("value"), job["decimal"])
             if v is not None:
-                job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q})
+                job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q, "sentence": _sentence(p["text"], q)})
     job["at"] += RULES["part_passages"]
     if job["at"] >= len(job["passages"]):
         job.update(at=0, reading=job["reading"] + 1)
         if job["reading"] >= RULES["readings"]:
-            job["state"] = "done"
+            job["asked"] = _to_check(job)
+            job["state"] = "checking" if job["asked"] else "done"
     return job
 
 
@@ -150,7 +184,7 @@ def result(job):
         values = [json.dumps(f["value"]) for f in found]
         best = max(dict.fromkeys(values), key=values.count)
         one = next(f for f in found if json.dumps(f["value"]) == best)
-        sure = len(set(values)) == 1 and {f["reading"] for f in found} == set(range(RULES["readings"])) and term not in RULES["always_a_person"]
+        sure = _agreed(found) and term not in RULES["always_a_person"] and term not in job["doubt"]
         bp = RULES["sure_bp"] if sure else RULES["unsure_bp"]
         if term == "value":
             fields["value"], fields["currency"] = ({"value": v, "sure": bp, "quote": one["quote"]} for v in one["value"])

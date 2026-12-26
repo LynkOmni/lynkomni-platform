@@ -2,6 +2,7 @@
 import json, os, subprocess, sys, unittest
 
 from core import rian as R
+from services.rian_chat_runner import request  # noqa: E402
 from services.rian_runner import LocalModel, Pair
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -200,7 +201,7 @@ class Rian(unittest.TestCase):
         m.open = Slow(); self.assertEqual(m({"kind": "sum", "try": 2, "careful": True, "system": "", "user": ""}), "")
 
     def test_the_runner_calls_only_this_computer(self):
-        self.assertTrue(LocalModel(8080).url.startswith("http://127.0.0.1:8080/"))
+        self.assertTrue(request(LocalModel(8080), {}).full_url.startswith("http://127.0.0.1:8080/"))
         for bad in ("8080/@evil.example", 80, 70000):
             with self.assertRaises(ValueError): LocalModel(bad)
 

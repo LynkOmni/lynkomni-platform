@@ -9,18 +9,25 @@ from core import rian, rian_chat
 from services.assist_partners import AssistModel, clean_prompt
 
 
+def request(model, body):
+    """To this very computer only, with the key of the program that runs there."""
+    return urllib.request.Request(f"http://127.0.0.1:{model.program.port if model.program else model.port}/v1/chat/completions", json.dumps(body).encode("utf-8"),
+                                  model.program.headers() if model.program else {"Content-Type": "application/json"})
+
+
 class ChatModel:
     retention = "zero"
 
-    def __init__(self, port=8080, max_tokens=900, timeout=120):
+    def __init__(self, port=8080, max_tokens=900, timeout=120, program=None):
+        """program: services/rian_program.py Program, whose port and key change when it starts again."""
         if type(port) is not int or not 1024 <= port <= 65535:
             raise ValueError("not a port of this computer")
-        self.url, self.max_tokens, self.timeout = f"http://127.0.0.1:{port}/v1/chat/completions", max_tokens, timeout
+        self.port, self.max_tokens, self.timeout, self.program = port, max_tokens, timeout, program
         self.open = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # never through a proxy
 
     def ask(self, prompt, more=None):
         body = {"messages": ([{"role": "system", "content": prompt["system"]}] if prompt["system"] else []) + prompt["messages"], "temperature": 0.3, "max_tokens": self.max_tokens, "stream": True, "chat_template_kwargs": {"enable_thinking": False}, **(more or {})}
-        req = urllib.request.Request(self.url, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
+        req = request(self, body)
         with self.open.open(req, timeout=self.timeout) as r:
             for line in r:
                 line = line.decode("utf-8").strip()

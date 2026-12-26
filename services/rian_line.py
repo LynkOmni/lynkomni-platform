@@ -129,6 +129,11 @@ class Line:
         return (r[0], json.loads(r[1])) if r else None
 
     @_alone
+    def waiting(self, minute):
+        """Whether a question may run at this minute."""
+        return self.db.execute("select 1 from rian_line where state='waiting' and (urgent=1 or ?) limit 1", (open_now(self._get("hours"), minute),)).fetchone() is not None
+
+    @_alone
     def save(self, computer, i, job, now):
         """Keeps a finished step. False when the job was stopped, deleted or taken over: the computer then leaves it."""
         done = job["state"] == "done"

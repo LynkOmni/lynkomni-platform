@@ -3,6 +3,7 @@ address). It only ever calls this computer itself, so no document leaves it; no 
 import json, urllib.request
 
 from core import rian
+from services.rian_chat_runner import request
 
 
 class Pair:
@@ -23,10 +24,10 @@ class Pair:
 class LocalModel:
     retention = "zero"
 
-    def __init__(self, port=8080, max_tokens=1200, timeout=900, think=False):
+    def __init__(self, port=8080, max_tokens=1200, timeout=900, think=False, program=None):
         if not isinstance(port, int) or not 1024 <= port <= 65535:
             raise ValueError("not a port of this computer")
-        self.url = f"http://127.0.0.1:{port}/v1/chat/completions"
+        self.port, self.program = port, program
         self.max_tokens, self.timeout, self.think = max_tokens, timeout, think     # think: the model's own long thinking, only for a strong server
         self.tokens = {"in": 0, "out": 0}
         self.open = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # never through a proxy
@@ -38,7 +39,7 @@ class LocalModel:
                 "chat_template_kwargs": {"enable_thinking": self.think and bool(prompt.get("careful"))}}
         if not prompt.get("careful"):                                         # a careful try writes its notes first, then gives its object
             body["response_format"] = {"type": "json_object"}
-        req = urllib.request.Request(self.url, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
+        req = request(self, body)
         try:
             with self.open.open(req, timeout=self.timeout) as r:
                 out = json.load(r)

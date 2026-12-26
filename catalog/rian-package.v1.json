@@ -1,7 +1,7 @@
 {
  "version": 1,
  "note": "How a LynkRian model travels and changes on a customer's own computer or device (LynkRian improvements 4, 6, 26 and 27; owner, 25 December 2026). Rules: services/rian_package.py. For the phone apps once they exist; whether each model's licence lets LynkOmni pass it on is one of the lawyer's points.",
- "models": ["flex", "volt", "crux"],
+ "models": ["flex", "volt", "crux", "crux_careful"],
  "licences": ["apache-2.0", "mit"],
  "part_bytes": 1048576,
  "folder_files": ["model.bin", "config.json", "vocabulary.json", "vocabulary.txt", "tokenizer.json", "preprocessor_config.json"],

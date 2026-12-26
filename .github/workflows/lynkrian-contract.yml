@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["lynkomni-rian-**"]
-    paths: [core/rian_contract.py, catalog/rian-contract.v1.json, tools/assist/contract_try.py, .github/workflows/lynkrian-contract.yml]
+    paths: [core/rian_contract.py, catalog/rian-contract.v1.json, tools/assist/contract_try.py, services/rian_program.py, tools/assist/program_try.py, .github/workflows/lynkrian-contract.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-contract-${{ github.ref }}", cancel-in-progress: true}
 jobs:
@@ -30,9 +30,11 @@ jobs:
           ls; for f in *.tar.gz; do [ -e "$f" ] && tar xzf "$f"; done; for f in *.zip; do [ -e "$f" ] && unzip -q "$f"; done
           BIN=$(find . -name llama-server -type f | head -1); chmod +x "$BIN"
           cat "$MODEL_DIR/model.json"
-          LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --jinja > /tmp/llama.log 2>&1 &
+          LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --jinja --cache-ram 0 > /tmp/llama.log 2>&1 &
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
+      - name: the starter of a shop's own computer, on the real program (key, crash, memory)
+        run: PATH="$(dirname "$(find /tmp/llama -name llama-server -type f | head -1)"):$PATH" LD_LIBRARY_PATH="$(dirname "$(find /tmp/llama -name llama-server -type f | head -1)")" python tools/assist/program_try.py "$MODEL_DIR/model.gguf"
       - name: contracts with days and amounts that are easy to mistake
         run: python tools/assist/contract_try.py 8080 "en,fr,es,sw"
       - if: always()

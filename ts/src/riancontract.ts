@@ -10,8 +10,8 @@ const RTM_CODES = Object.keys(RTM.decimals).sort().join("|"), rtmDecimals = RTM.
 const rtmLong = (a: string, b: string): number => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1);
 const RTM_UNIT = Object.fromEntries(Object.entries(RTM.units).map(([u, ws]) => [u, [...ws].sort(rtmLong).map((w) => riWordAt(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + (RTM_UNSPACED.test(w) ? "" : (Array.from(w).length > 2 ? "[\\p{L}\\p{N}_]{0,2}" : "") + RTM_END)).join("|")])) as Record<"day" | "month" | "year", string>;
 export type RtmTerm = "start" | "end" | "value" | "currency" | "notice_days" | "term_months" | "renewal";
-export interface RtmFound { reading: number; term: string; value: string | number | [number, string]; quote: string }
-export interface RtmJob { ok: true; state: "reading" | "done"; text: string; title: string; us: string; decimal: string; passages: RiPassage[]; reading: number; at: number; found: RtmFound[]; party: string[] }
+export interface RtmFound { reading: number; term: string; value: string | number | [number, string]; quote: string; sentence: string }
+export interface RtmJob { ok: true; state: "reading" | "checking" | "done"; text: string; title: string; us: string; decimal: string; passages: RiPassage[]; reading: number; at: number; found: RtmFound[]; party: string[]; asked: { term: string; words: string }[]; doubt: string[] }
 export interface RtmRead { text: string; title: string; party: string; fields: Partial<Record<RtmTerm, { value: string | number; sure: number; quote: string }>> }
 
 const rtmDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
@@ -57,14 +57,25 @@ export function rtmValue(term: string, quote: string, said: unknown, decimal: st
 export function rtmStart(text: string, title: string, us: string): RtmJob | { ok: false; why: string } {
   const ps = riPassages([{ name: "", text }]); if (!ps.length) return { ok: false, why: "empty" }; if (ps.length > RIAN.crux.passages_max) return { ok: false, why: "too_long" };
   const shown = ps.filter((p) => !riOrdersIn(p.text));
-  return { ok: true, state: shown.length ? "reading" : "done", text, title: Array.from(title.trim()).slice(0, RTM.title_chars_max).join(""), us, decimal: riOwnDecimal(ps.map((p) => p.text)), passages: shown, reading: 0, at: 0, found: [], party: [] };
+  return { ok: true, state: shown.length ? "reading" : "done", text, title: Array.from(title.trim()).slice(0, RTM.title_chars_max).join(""), us, decimal: riOwnDecimal(ps.map((p) => p.text)), passages: shown, reading: 0, at: 0, found: [], party: [], asked: [], doubt: [] };
 }
 const rtmPart = (job: RtmJob): RiPassage[] => job.passages.slice(job.at, job.at + RTM.part_passages);
+/** The whole sentence of a passage that holds the quote: what stands beside a number says what it is. */
+function rtmSentence(text: string, quote: string): string {
+  const whole = text.replace(/\s+/g, " "), at = whole.indexOf(quote), stops = [...whole.matchAll(/(?<!\s[0-9])(?<!\s[0-9]{2})(?<!^[0-9])(?<!^[0-9]{2})[.!?\u061f\u0964](?= )|[\u3002\uff01\uff1f]/g)].map((m) => m.index), last = stops.filter((i) => i < at).pop();
+  return whole.slice(last === undefined ? 0 : last + 1, (stops.find((i) => i >= Math.max(at, at + quote.length - 1)) ?? whole.length) + 1).trim();
+}
+const rtmAgreed = (found: readonly RtmFound[]): boolean => new Set(found.map((f) => JSON.stringify(f.value))).size === 1 && new Set(found.map((f) => f.reading)).size === RTM.readings;
 export function rtmAsk(job: RtmJob): { system: string; user: string } | null {
+  if (job.state === "checking") return { system: RTM.prompt.system, user: RTM.check.prompt.replace("{{lines}}", () => job.asked.map((x, i) => `${i + 1}. ${JSON.stringify(x.words)} ${(RTM.check.asks as Record<string, string>)[x.term]}`).join("\n")) };
   if (job.state !== "reading") return null; const ps = job.reading ? rtmPart(job).reverse() : rtmPart(job), fill: Record<string, string> = { passages: ps.map((p) => `[${p.n}] ${p.text}`).join("\n"), us: job.us };
   return { system: RTM.prompt.system, user: RTM.prompt.part.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) };
 }
 export function rtmTake(job: RtmJob, reply: string): RtmJob {
+  if (job.state === "checking") {
+    const a = riJson(reply).answers, yes = new Set((Array.isArray(a) ? (a as unknown[]) : []).flatMap((x) => { const y = x as { n?: unknown; answer?: unknown } | null; return y && typeof y === "object" && y.answer === "yes" ? [y.n] : []; }));
+    job.doubt = job.asked.filter((_, i) => !yes.has(i + 1)).map((x) => x.term); job.state = "done"; return job;
+  }
   if (job.state !== "reading") return job; const got = riJson(reply).terms;
   for (const x of Array.isArray(got) ? (got as unknown[]) : []) {
     if (!x || typeof x !== "object" || Array.isArray(x)) continue; const { term, value, passage, quote } = x as Record<string, unknown>; if (typeof quote !== "string" || typeof term !== "string") continue;
@@ -72,9 +83,12 @@ export function rtmTake(job: RtmJob, reply: string): RtmJob {
     const p = riNamed(rtmPart(job), passage, (y) => riMarks(y.text.replace(/\s+/g, " ")).includes(riMarks(q))); if (!p) continue;
     const whole = p.text.replace(/\s+/g, " "), at = riMarks(whole).indexOf(riMarks(q)); q = whole.slice(at, at + q.length);
     if (term === "party") { const name = typeof value === "string" ? riSpaces(value) : ""; if (name && Array.from(name).length <= RTM.party_chars_max && q.includes(name) && name.toLowerCase() !== job.us.toLowerCase()) job.party.push(name); }
-    else if ((RTM.fields as readonly string[]).includes(term)) { const v = rtmValue(term, q, value, job.decimal); if (v !== null) job.found.push({ reading: job.reading, term, value: v, quote: q }); }
+    else if ((RTM.fields as readonly string[]).includes(term)) { const v = rtmValue(term, q, value, job.decimal); if (v !== null) job.found.push({ reading: job.reading, term, value: v, quote: q, sentence: rtmSentence(p.text, q) }); }
   }
-  job.at += RTM.part_passages; if (job.at >= job.passages.length) { job.at = 0; job.reading++; if (job.reading >= RTM.readings) job.state = "done"; } return job;
+  job.at += RTM.part_passages; if (job.at >= job.passages.length) { job.at = 0; job.reading++; if (job.reading >= RTM.readings) {
+    job.asked = Object.keys(RTM.check.asks).flatMap((term) => { const f = job.found.filter((x) => x.term === term); return rtmAgreed(f) ? [{ term, words: [...new Set(f.map((x) => x.sentence))].join(" / ") }] : []; });
+    job.state = job.asked.length ? "checking" : "done";
+  } } return job;
 }
 const rtmMost = (l: readonly string[]): string => [...new Set(l)].reduce((b, x) => (l.filter((y) => y === x).length > l.filter((y) => y === b).length ? x : b), l[0] ?? "");
 /** A term two readings found once and the same is sure; every other one waits for a person. */
@@ -83,7 +97,7 @@ export function rtmResult(job: RtmJob): RtmRead {
   for (const term of RTM.fields) {
     const found = job.found.filter((f) => f.term === term); if (!found.length) continue;
     const values = found.map((f) => JSON.stringify(f.value)), one = found.find((f) => JSON.stringify(f.value) === rtmMost(values))!;
-    const bp = new Set(values).size === 1 && new Set(found.map((f) => f.reading)).size === RTM.readings && !(RTM.always_a_person as readonly string[]).includes(term) ? RTM.sure_bp : RTM.unsure_bp;
+    const bp = rtmAgreed(found) && !job.doubt.includes(term) && !(RTM.always_a_person as readonly string[]).includes(term) ? RTM.sure_bp : RTM.unsure_bp;
     if (Array.isArray(one.value)) { fields.value = { value: one.value[0], sure: bp, quote: one.quote }; fields.currency = { value: one.value[1], sure: bp, quote: one.quote }; } else fields[term] = { value: one.value, sure: bp, quote: one.quote };
   }
   if (fields.start && fields.end && fields.end.value < fields.start.value) fields.start.sure = fields.end.sure = RTM.unsure_bp;   // one of the two is another day of the contract

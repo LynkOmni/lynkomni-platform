@@ -2601,6 +2601,192 @@
    ],
    "working": "5,000 - (1,200 + 8 x 250)",
    "set": "fourteenth"
+  },
+  {
+   "id": "coffee_dry",
+   "question": "Combien de kilos de café sec l'agricultrice vend-elle ?",
+   "docs": [
+    {
+     "name": "Récolte",
+     "text": "Elle cueille 640 kg de cerises de café. Il faut 5 kg de cerises pour obtenir 1 kg de café sec."
+    },
+    {
+     "name": "Vente",
+     "text": "Elle garde 8 kg de café sec pour sa famille et vend le reste."
+    }
+   ],
+   "expect": [
+    "120"
+   ],
+   "working": "640 / 5 - 8",
+   "set": "fifteenth"
+  },
+  {
+   "id": "night_guard_15",
+   "question": "How much does the guard earn for these nights?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "The guard works from 7 pm to 6 am. He earns 900 RWF an hour. A Sunday night is paid double."
+    },
+    {
+     "name": "Week",
+     "text": "He worked four nights this week; one of them was a Sunday night."
+    }
+   ],
+   "expect": [
+    "49500"
+   ],
+   "working": "11 x 900 = 9,900; 3 x 9,900 + 2 x 9,900",
+   "set": "fifteenth"
+  },
+  {
+   "id": "paletten_15",
+   "question": "Wie viele Paletten braucht die Lieferung?",
+   "docs": [
+    {
+     "name": "Verpackung",
+     "text": "In einen Karton passen 24 Flaschen. Auf eine Palette passen 40 Kartons."
+    },
+    {
+     "name": "Bestellung",
+     "text": "Der Kunde bestellt 2.900 Flaschen."
+    }
+   ],
+   "expect": [
+    "4"
+   ],
+   "working": "2,900 / 24 = 120.8, so 121 cartons; 121 / 40 = 3.03, so 4",
+   "set": "fifteenth"
+  },
+  {
+   "id": "gym_year",
+   "question": "¿Cuánto paga la clienta por el primer año completo?",
+   "docs": [
+    {
+     "name": "Tarifas",
+     "text": "La cuota es de 18 euros al mes. Los dos primeros meses cuestan la mitad. La inscripción cuesta 25 euros y se paga una sola vez."
+    }
+   ],
+   "expect": [
+    "223"
+   ],
+   "working": "25 + 2 x 9 + 10 x 18",
+   "set": "fifteenth"
+  },
+  {
+   "id": "tank_empty",
+   "question": "After how many hours is the tank empty?",
+   "docs": [
+    {
+     "name": "Tank",
+     "text": "The tank holds 5,000 litres and is three quarters full in the morning."
+    },
+    {
+     "name": "Use",
+     "text": "The clinic uses 300 litres an hour. A pump brings 50 litres an hour back in."
+    }
+   ],
+   "expect": [
+    "15"
+   ],
+   "working": "5,000 x 3/4 = 3,750; 3,750 / (300 - 50)",
+   "set": "fifteenth"
+  },
+  {
+   "id": "vendedora_15",
+   "question": "Quanto recebe a vendedora este mês, no total?",
+   "docs": [
+    {
+     "name": "Contrato",
+     "text": "O salário fixo é de 700 euros. A vendedora recebe 4% das vendas acima de 10.000 euros."
+    },
+    {
+     "name": "Vendas",
+     "text": "Em junho vendeu 16.500 euros. Dois clientes devolveram mercadoria no valor de 1.500 euros, que não conta."
+    }
+   ],
+   "expect": [
+    "900"
+   ],
+   "working": "16,500 - 1,500 = 15,000; 5,000 x 4% = 200; 700 + 200",
+   "set": "fifteenth"
+  },
+  {
+   "id": "mayai_wiki",
+   "question": "Mkulima anapata faida ya shilingi ngapi kwa wiki?",
+   "docs": [
+    {
+     "name": "Kuku",
+     "text": "Kuku 90 hutaga mayai 60 kwa siku. Trei moja ina mayai 30 na inauzwa shilingi 9,000."
+    },
+    {
+     "name": "Gharama",
+     "text": "Chakula cha kuku kinagharimu shilingi 11,000 kwa siku."
+    }
+   ],
+   "expect": [
+    "49000"
+   ],
+   "working": "60 / 30 = 2 trays x 9,000 = 18,000; (18,000 - 11,000) x 7",
+   "set": "fifteenth"
+  },
+  {
+   "id": "fence_wire",
+   "question": "How much does the wire cost?",
+   "docs": [
+    {
+     "name": "Field",
+     "text": "The field is 45 metres long and 30 metres wide. The gate is 4 metres wide and needs no wire. The fence has three lines of wire."
+    },
+    {
+     "name": "Shop",
+     "text": "Wire is sold only in rolls of 50 metres, at 6,500 RWF a roll."
+    }
+   ],
+   "expect": [
+    "58500"
+   ],
+   "working": "2 x (45 + 30) - 4 = 146; x 3 = 438 m; 9 rolls x 6,500",
+   "set": "fifteenth"
+  },
+  {
+   "id": "borg_terug",
+   "question": "Hoeveel krijgt de huurder van de borg terug?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "De borg is twee maanden huur. De huur is 850 euro per maand."
+    },
+    {
+     "name": "Vertrek",
+     "text": "De huurder had nog 320 euro huur te betalen. Een kapotte deur kost 140 euro; de helft daarvan betaalt de verzekering van de verhuurder."
+    }
+   ],
+   "expect": [
+    "1310"
+   ],
+   "working": "1,700 - 320 - 70",
+   "set": "fifteenth"
+  },
+  {
+   "id": "bus_trips_fuel",
+   "question": "How many full trips can the bus make before it must buy fuel?",
+   "docs": [
+    {
+     "name": "Bus",
+     "text": "The tank holds 180 litres and is full. The driver must always keep 20 litres in the tank. The bus uses 25 litres for every 100 kilometres."
+    },
+    {
+     "name": "Route",
+     "text": "One trip is 85 kilometres out and 85 kilometres back."
+    }
+   ],
+   "expect": [
+    "3"
+   ],
+   "working": "160 / 25 x 100 = 640 km; 640 / 170 = 3.8, so 3",
+   "set": "fifteenth"
   }
  ]
 }

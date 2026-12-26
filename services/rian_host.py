@@ -60,6 +60,7 @@ class Host:
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
         self.speech, self.shelves, self.minute, self.ears = speech, tuple(shelves), minute, ears
         self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
+        self.crux_here = True                                                 # services/rian_shop.py: whether this computer itself can do hard questions
         if line is not None:
             line.lock = self.lock
         self.priv, self.pub = sealing.generate_keypair()                      # in production both keys live in the computer's own key store
@@ -206,7 +207,7 @@ class Host:
         who, do, a = body["person"], body["do"], body["args"]
         me = self.people[who]
         if do == "ready":
-            return reply(last=True, ok=True, models=sorted(self.models) + (["crux"] if self.line else []))
+            return reply(last=True, ok=True, models=sorted(self.models) + (["crux"] if self.line and (self.crux_here or self.computers()) else []))
         if do.startswith("crux_") and self.line:
             line = self.line
             with self.lock:
