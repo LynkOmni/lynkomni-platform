@@ -223,6 +223,8 @@ class QueryCloud:
         s.near = QueryNear(s)                           # its places: query_near.MapDoor(platform.map_cloud)
         from services.query_market import QueryMarket
         s.shop = QueryMarket(s)                         # its shop: query_market.MarketDoor(platform.market)
+        from services.query_google import QueryGoogle
+        s.google = QueryGoogle(s)
         from services.query_leave import QueryLeave
         s.leave = QueryLeave(s)
         from services.query_guests import QueryGuests
@@ -279,11 +281,16 @@ class QueryCloud:
         if ok: s.db.execute("update qy_site set proven=1 where owner=? and site=?", (owner, site))
 
     def connect_google(s, owner, site, role, consent, secret_ref):
+        s.check_google(owner, site, role, consent, secret_ref)
+        old = s._site(owner, site)["google_ref"]
+        if old and old != secret_ref: s.let_go(old)
+        s.db.execute("update qy_site set google_ref=? where owner=? and site=?", (secret_ref, owner, site)); s.db.commit()
+
+    def check_google(s, owner, site, role, consent, secret_ref):
         if role != "owner": raise PermissionError("only the owner connects")
         if not consent: raise PermissionError("no_consent")
         if not s._site(owner, site)["proven"]: raise PermissionError("not_yours")
         if not str(secret_ref).startswith("secret://"): raise ValueError("a key is only a reference to the secret store")
-        s.db.execute("update qy_site set google_ref=? where owner=? and site=?", (secret_ref, owner, site)); s.db.commit()
 
     def end_google(s, owner, site, role):
         if role != "owner": raise PermissionError("only the owner ends it")
@@ -291,7 +298,7 @@ class QueryCloud:
 
     def _end_google(s, owner, site):
         """What came through the connection goes with it, and the secret store forgets the key."""
-        ref = s._site(owner, site)["google_ref"]; s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.keep.end_google(owner, site); s.desk.end_google(owner, site)
+        ref = s._site(owner, site)["google_ref"]; s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.keep.end_google(owner, site); s.desk.end_google(owner, site); s.google.end(owner, site)
         if ref: s.let_go(ref)
 
     def _site(s, owner, site):
@@ -674,6 +681,11 @@ class QueryAutomations:
     def fix_proof(s, subject, payload, now=None):
         n = sum(s.q.prove_fixes(subject, x, _now(now)) for x in s.q.sites(subject)); return {"proofs": n} if n else None
 
+    def google(s, subject, payload, now=None):
+        out, stopped = s.q.google.step(subject, now)
+        for x in stopped: s._tell(subject, "query_source_stopped", x, "query-google")
+        return {"days": out, "stopped": stopped} if out or stopped else None
+
     def source_stopped(s, subject, payload, now=None):
         """An own account that answers no more (its key was refused, or its month is used), told once until it works again."""
         out, t = [], _now(now)
@@ -691,7 +703,7 @@ class QueryAutomations:
             if r and s.q.once(subject, x, "paid", time.strftime("%Y-%m", time.gmtime(t)), t): s.q.draft(subject, "free_and_paid", {"website": x, **r}, t); out += 1
         s.q.db.commit(); return {"drafts": out} if out else None
 
-    def handlers(s): return {"query-own-searches": s.own_searches, "query-branches": s.branches, "query-free-and-paid": s.free_and_paid, "query-fall": s.fall, "query-lost-links": s.lost_links, "query-before-publish": s.before_publish, "query-fix-proof": s.fix_proof, "query-source-stopped": s.source_stopped, "query-links-attack": s.links_attack, "query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def handlers(s): return {"query-google": s.google, "query-own-searches": s.own_searches, "query-branches": s.branches, "query-free-and-paid": s.free_and_paid, "query-fall": s.fall, "query-lost-links": s.lost_links, "query-before-publish": s.before_publish, "query-fix-proof": s.fix_proof, "query-source-stopped": s.source_stopped, "query-links-attack": s.links_attack, "query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

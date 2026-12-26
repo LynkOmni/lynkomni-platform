@@ -2822,6 +2822,23 @@
    "consent": "opt_in"
   },
   {
+   "id": "query-google",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Read the days that became final in the business's own Google search figures, each once, newest first",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py google"
+  },
+  {
    "id": "query-source-stopped",
    "area": "Growth",
    "build_section": "12",
@@ -3369,6 +3386,14 @@
   "rounds": 5,
   "kept_bytes": 4194304,
   "answers_kept": 100000
+ },
+ "google": {
+  "history_days": 480,
+  "days_a_run": 10,
+  "rows_a_day": 5000,
+  "page_rows": 25000,
+  "quiet_days": 10,
+  "rule": "A business's own figures from Google's search console come in only after the owner agreed on Google's own page, only for a proven website that this Google account may read, and serve that business alone: never pooled, not even as totals. Each day is read once, when Google says it is final, the newest first and then back to history_days; of each day the rows_a_day most shown rows. A search that could name a person is not kept. A fall is never worked out over days that were not read. When the key is refused the old figures stay with their days, and the owner is told once."
  },
  "guests": {
   "days": 7,

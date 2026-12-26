@@ -56,6 +56,10 @@ class QueryJoin:
 
     def businesses(s, person): return [{"business": o, "name": s.p.market.shop_name(o)} for o in s.q.guests.where(person)]
 
+    def google(s, person, business, site, consent, ref):
+        """After Google's own page: ref is where the platform's secret store keeps the key. Only the owner; raises with the reason."""
+        s.q.google.connect(business, s._people(business).get(person, ("", ""))[1], site, consent, ref)
+
     # ---- without signing in
     def public(s, method, path, headers, body=b"", now=None):
         """The one public route for customers' websites and servers (services/query_public.py): status, headers, body."""

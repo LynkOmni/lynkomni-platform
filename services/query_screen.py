@@ -27,7 +27,9 @@ def _side(shows, clicks, counted): return {"shows": shows, "clicks": clicks, "po
 
 def drops(c, owner, site, t, most):
     """Own pages in the last 28 days beside the 28 before, those that lost most first, and how many lost anything."""
-    db = c.db; d = dt.date.fromisoformat(_today(t)); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
+    db = c.db; until = c.google.until(owner, site, _today(t))
+    if until is None: return [], 0
+    d = dt.date.fromisoformat(until); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
     seen = lambda a, b: {p: (x, y) for p, x, y in db.execute("select page, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (owner, site, a, b))}
     counted = lambda a, b: dict(db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and source='search' group by page", (owner, site, a, b)))
     was, new, cold, cnew = seen(day(56), day(29)), seen(day(28), day(1)), counted(day(56), day(29)), counted(day(28), day(1)); drop = []
@@ -64,7 +66,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     going = {} if me else c.leave.waits(owner)
     for x in sites:
         key = db.execute("select site_key from qy_key where owner=? and site=?", (owner, x["id"])).fetchone()
-        x.update(goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, logs=not me and db.execute("select 1 from qy_log_key where owner=? and site=?", (owner, x["id"])).fetchone() is not None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
+        x.update(gstate=c.google.state(owner, x["id"]) if not me else "soon", goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, logs=not me and db.execute("select 1 from qy_log_key where owner=? and site=?", (owner, x["id"])).fetchone() is not None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
     month = today[:7]; used = db.execute("select pages from qy_used where owner=? and month=?", (owner, month)).fetchone(); drafted = sum(_today(a)[:7] == month for a, in db.execute("select at from qy_text where owner=? and at>=?", (owner, t - 32 * Q.DAY)))
     words = {}
     for w, x in db.execute("select site, word from qy_word where owner=? order by site, at, rowid", (owner,)):
@@ -110,7 +112,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     mine = words.get(site, []); had = {w: (a or 0, b or 0) for w, a, b in c.keep.known(owner, site, "month", today, lambda: db.execute("select word, sum(shows), sum(clicks) from qy_place where owner=? and site=? and day>? group by word", (owner, site, day(28))).fetchall())}
     most = dict(db.execute("select word, max(value) from (select word, value, max(day) from qy_fig where owner=? group by word, source, country) group by word", (owner,)))
     use = lambda w: (-had.get(w, (0, 0))[0], -most.get(w, 0)); ranked = sorted(mine, key=use); top_words = set(ranked[:S["words"]]); own = set(mine)
-    more = [] if me else sorted((w for w in most if w not in own), key=lambda w: (-most[w], w))[:S["words_more"]]          # brought in from a file, not followed yet
+    more = [] if me else sorted((w for w in {*most, *had} if w not in own), key=lambda w: (*use(w), w))[:S["words_more"]]          # people already find the website for them, or they came from a file; not followed yet
     asked, rows = {o["word"]: [x["address"] for x in o["results"]] for o in outlines}, []
     for w in [w for w in mine if w in top_words] + more:
         a, b = had.get(w, (0, 0)); rows.append({"word": w, "figs": c.keep.figures(owner, w), "click_bp": (2 * b * 10_000 + a) // (2 * a) if a else 0, "price": 0, "now": c.keep._place(owner, site, w) or 0, "before": c.keep._place(owner, site, w, day(28)) or 0, "results": asked.get(w, [])})

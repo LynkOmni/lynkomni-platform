@@ -14,7 +14,7 @@ TS = os.path.join(ROOT, "ts", "src", "query.generated.ts")
 EMBED = os.path.join(ROOT, "ts", "src", "queryembed.generated.ts")
 WORDS = os.path.join(ROOT, "web", "querychecks", "strings.en.json")
 MIN_CHECKS = 350
-CLOUD = {"automations", "connections", "rule", "agreed", "version", "counter", "groups", "open", "search_box", "offline", "assist", "writing", "draw", "shop", "front_door"}
+CLOUD = {"google", "automations", "connections", "rule", "agreed", "version", "counter", "groups", "open", "search_box", "offline", "assist", "writing", "draw", "shop", "front_door"}
 RULES = ("pays no data supplier", "obeys each website's robots file", "never slows a website", "never reads a search engine's result pages", "never pooled, not even as totals",
          "nothing under 5", "never mixed with Google data", "missing data says no data", "an estimate is always called one", "a person approves it", "it can be undone",
          "No link is bought", "nobody who said no is written to", "never sends, publishes, spends or approves", "First place is never promised")

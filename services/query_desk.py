@@ -10,7 +10,7 @@ import urllib.parse
 
 from services import query as Q
 from services.query_see import OPEN
-from services.query_keep import Refused, _day, _today, _whole, norm
+from services.query_keep import Refused, _day, _today, _whole, fault, norm
 
 R, L = Q.REG["answers"], Q.REG["links"]
 
@@ -221,7 +221,10 @@ class QueryDesk:
     def shown(s, owner, site, rows):
         """How often each page was shown and opened in search, from the business's own connected account; a second reading of a day replaces the first."""
         if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
-        s.db.executemany("insert or replace into qy_shown values(?,?,?,?,?,?,?)", [(owner, site, p, norm(w), day, a, b) for p, w, day, a, b in rows if s.q.host_of(p) == site and _day(day) and _whole(a) and _whole(b)]); s.db.commit()
+        s._shown(owner, site, rows); s.db.commit()
+
+    def _shown(s, owner, site, rows):
+        s.db.executemany("insert or replace into qy_shown values(?,?,?,?,?,?,?)", [(owner, site, p, norm(w), day, a, b) for p, w, day, a, b in rows if s.q.host_of(p) == site and _day(day) and _whole(a) and _whole(b) and fault(w) is None])
 
     def old_pages(s, owner, site, now=None, most=None):
         """Every page that answers, in the shape of QyOldPage. Sales are not known here, and links only from the business's own list; what is not known is null.

@@ -44,3 +44,7 @@ test("a business that begins on Free finds no button that leads nowhere", async 
 test("a word that is let go is gone, with its label and its goal", async () => {
   const d = device("Ama", "owner", undefined, undefined, "desk-9"); await d.link.sync(); const v = view(d.link.world!, d.link); v.page = "setup"; const w = d.link.world!.live.followed(S)[0]!; v.f["ufword"] = w; v.act("unfollow"); assert.equal(v.note!.text, W["qy_said_out"]); await d.link.sync(); assert.ok(!d.link.world!.live.followed(S).includes(w));
 });
+test("when Google lets LynkQuery in no more, Set up says so and how to put it right", async () => {
+  await say({ sql: "update qy_site set google_ref='secret://g' where site='ama-cafe.example'" }); await say({ sql: "insert or replace into qy_google values('m','ama-cafe.example','sc-domain:ama-cafe.example','key','2026-12-20')" });
+  const d = device("Ama", "owner", undefined, undefined, "desk-google", doors); await d.link.sync(); const v = view(d.link.world!, d.link); v.page = "setup"; assert.ok(v.draw().includes(W["qy_ai_key"]!.replace("{me}", "LynkQuery")));
+});

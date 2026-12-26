@@ -4649,7 +4649,7 @@
   },
   {
    "id": "lynkquery_outside_sources",
-   "name": "LynkQuery's outside sources: the free public web copy, the free list of most visited websites, rising topics, telling search engines about a changed page, a browser of our own for pages built by scripts, the customer's own AI account, and the writer of first drafts",
+   "name": "LynkQuery's outside sources: the business's own Google search figures, the free public web copy, the free list of most visited websites, rising topics, telling search engines about a changed page, a browser of our own for pages built by scripts, the customer's own AI account, and the writer of first drafts",
    "blocks": [],
    "status": "pending",
    "why_not_now": "The build has no server that may read the open web, and no customer has connected an account yet. Every part runs on its sandbox behind its interface (services/query_partners.py).",
@@ -4669,6 +4669,10 @@
     {
      "file": "services/query_partners.py",
      "token": "SandboxTopicInterest"
+    },
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxSearchFigures"
     },
     {
      "file": "services/query_partners.py",

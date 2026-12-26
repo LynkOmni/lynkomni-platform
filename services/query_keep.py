@@ -275,7 +275,10 @@ class QueryKeep:
         """Places from the business's own connected account; a second reading of the same day replaces the first, never adds."""
         s._own(owner, site)
         if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
-        s.db.executemany("insert or replace into qy_place values(?,?,?,?,?,?,?,?)", [(owner, site, norm(w), dev, day, x10, shows, clicks) for w, dev, day, x10, shows, clicks in rows if fault(w) is None]); s.anew(owner, site); s.db.commit()
+        s._places(owner, site, rows); s.anew(owner, site); s.db.commit()
+
+    def _places(s, owner, site, rows):
+        s.db.executemany("insert or replace into qy_place values(?,?,?,?,?,?,?,?)", [(owner, site, norm(w), dev, day, x10, shows, clicks) for w, dev, day, x10, shows, clicks in rows if fault(w) is None])
 
     def end_google(s, owner, site):
         """What came through the connection goes with it."""

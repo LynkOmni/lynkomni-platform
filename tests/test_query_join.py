@@ -94,15 +94,26 @@ class On(Joined):
             if a.startswith("query-"): self.p.flow.handlers[a] = lambda f, m, p, t, a=a, fn=fn: (ran.append(a), fn(f, m, p, t))[1]
         self.j.q.keep.apply(self.m, "Ama", "owner", "p", [{"seq": 1, "at": T, "kind": "word", "data": {"site": S, "word": "rye", "on": True}}], T)
         for a in ("query-client-reports", "query-own-reports"): self.p.flow.set_on(self.m, a)          # off until somebody wants them
-        for kind in ("minutely", "daily", "weekly", "monthly"): self.p.flow.tick(kind, [self.m], now=T)
+        for kind in ("minutely", "hourly", "daily", "weekly", "monthly"): self.p.flow.tick(kind, [self.m], now=T)
         clocks = {a["id"] for a in Q.REG["automations"] if a["trigger"].startswith("schedule:")}; self.assertEqual(clocks - set(ran), {"query-three-things"}, "that one is the device's own")
-        self.assertEqual({a["trigger"] for a in Q.REG["automations"] if a["id"] in clocks}, {f"schedule:{k}" for k in ("minutely", "daily", "weekly", "monthly")})
+        self.assertEqual({a["trigger"] for a in Q.REG["automations"] if a["id"] in clocks}, {f"schedule:{k}" for k in ("minutely", "hourly", "daily", "weekly", "monthly")})
         n = len(self.j.q.drafts(self.m)); self.p.flow.tick("monthly", [self.m], now=T + 2 * Q.DAY); self.assertEqual(len(self.j.q.drafts(self.m)), n)
 
     def test_the_published_lists_of_robots_are_read_once_for_everybody(self):
         self.begin(); asked, was = Counter(), self.j.q.visit; self.j.q.visit = lambda a: (asked.update([a]), was(a))[1]
         from services.query_see import LISTS
         self.p.flow.tick("weekly", [self.m, "other", "third"], now=T); self.assertEqual({u: asked[u] for u in LISTS.values()}, dict(Counter(LISTS.values())), "one website publishes one list for two robots")
+
+    def test_googles_own_figures_come_by_themselves_and_show_on_the_page(self):
+        from services.query_partners import SandboxSearchFigures
+        self.begin(); q = self.j.q; src = q.google.source = SandboxSearchFigures(S); q.db.execute("update qy_site set proven=1"); self.p.flow.tick("hourly", [self.m], now=T); self.assertEqual(src.asked, [], "nothing before the owner agreed")
+        with self.assertRaises(PermissionError): self.j.google("joel", self.m, S, True, "secret://google")
+        with self.assertRaises(PermissionError): self.j.google("nobody", self.m, S, True, "secret://google")
+        self.j.google("ama", self.m, S, True, "secret://google"); self.p.flow.tick("hourly", [self.m, "other"], now=T + 3600); self.assertEqual(q.db.execute("select owner, count(*) from qy_gday group by owner").fetchall(), [(self.m, 10)])
+        x = self.page("ama")["screen"]; self.assertEqual((x["kept"]["sites"][0]["gstate"], x["kept"]["sites"][0]["google"]), ("on", True)); self.assertEqual([(w["word"], w["now"], w["click_bp"]) for w in x["world"]["words"]], [("birthday cake", 50, 1000), ("fresh bread", 30, 1000), ("rye bread", 40, 1000)], "what people already find the website for shows before anything is followed"); self.assertNotIn("secret://", str(x))
+        src.why = "key"
+        for h in (2, 3): self.p.flow.tick("hourly", [self.m], now=T + h * 3600)
+        self.assertEqual(self.page("ama")["screen"]["kept"]["sites"][0]["gstate"], "key"); told = [e for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"].get("kind") == "query_source_stopped"]; self.assertEqual(len(told), 1); self.assertNotIn("bread", str(told))
 
     def test_the_owner_ends_every_connection_also_offline_and_the_key_is_forgotten(self):
         self.begin(); q = self.j.q; gone = []; q.let_go = gone.append; q.db.execute("update qy_site set proven=1"); q.connect_google(self.m, S, "owner", True, "secret://google"); q.db.execute("insert into qy_ai values(?,'a','A','secret://ai','ama',?,10,'on')", (self.m, T)); key = q.logs.make_key(self.m, "owner", "ama", S, T)
