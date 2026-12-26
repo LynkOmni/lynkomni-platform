@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Không có internet. Điện thoại này chỉ biết những vé do chính nó kiểm tra.",
   "bh_already": "Vé này đã nhận chỗ rồi.",
@@ -40,6 +40,15 @@
   "bh_room": "Phòng của bạn: {name}",
   "bh_scan": "Quét vé",
   "bh_started": "Đã bắt đầu",
+  "bh_tr_alone": "Không có internet. Điện thoại này có danh sách của chuyến.",
+  "bh_tr_at": "Chúng ta đang ở",
+  "bh_tr_off": "Xuống ở đây: {n}",
+  "bh_tr_on": "Trên xe: {n}",
+  "bh_tr_open": "Vé trên chuyến",
+  "bh_tr_other": "Vé này dành cho chuyến khác.",
+  "bh_tr_seat": "Ghế {seat}, đến {stop}",
+  "bh_tr_stop": "Vé này không dành cho đoạn đường này.",
+  "bh_tr_wait": "Còn lên ở đây: {n}",
   "bh_wait": "Sai mã quá nhiều lần. Hãy chờ {n} giây.",
   "bh_wait_how": "Sau đó kiểm tra mã rồi thử lại."
  }

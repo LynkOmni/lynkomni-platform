@@ -359,3 +359,8 @@ button, input, select { font: inherit; color: inherit; }
 .ms .ck-r { flex-wrap: wrap; } .ms .ck-r .main { flex: 1 1 11rem; } .ms .ck-r button { flex: 0 1 auto; inline-size: auto; white-space: normal; }
 .ms-lines .kv { flex-wrap: wrap; } .ms-lines .kv > strong { flex: 0 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
 .ms-lines .kv > :first-child { flex: 1 1 6rem; }
+/* The office pages' lists of facts, drawn here as in the browser: a line for each, the word at one side and the value at the other. */
+.of-phone .rows { list-style: none; margin: 0; padding: 0; }
+.of-phone .rows li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
+.of-phone .rows li > span:first-child { flex: 1; min-inline-size: 8em; overflow-wrap: anywhere; }
+.of-phone .rows em { font-style: normal; color: var(--status-warning-text); inline-size: 100%; font-size: 13px; }

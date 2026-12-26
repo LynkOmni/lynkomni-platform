@@ -38,9 +38,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "07cc64d4fb81113d81142081e514870f6bc135e05359a1ed40dcc979db7e3c1d",
+   "fingerprint": "ebeaaf0111a642315f6cfc35eb8d1322eb3a16fc6cf533e4f470023a805507ad",
    "retranslated": 0,
-   "texts": 529
+   "texts": 650
   },
   "assist": {
    "checks": [
@@ -79,10 +79,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "b36c0198a277a1143f601f2be6b188f06dd19aedd861f83b25e4618f9364b145",
-   "retranslated": 0,
-   "texts": 311
+   "date": "2026-12-25",
+   "fingerprint": "a124f2a7e0b2ce3b3189f892066df9459ff2143678d8179bdd7b7bab076df556",
+   "retranslated": 3,
+   "texts": 314
   },
   "blog-desk": {
    "checks": [
@@ -108,9 +108,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "797db9593269f990c477c216b88979e92fa7540b699a4993c7a6087e92a2e8f8",
-   "retranslated": 1,
-   "texts": 276
+   "fingerprint": "1ea2c4103e65c8703ca2e50c9f9dc85bd45d93fc6a8a641042084d56db0e8fde",
+   "retranslated": 169,
+   "texts": 445
   },
   "browser-frame": {
    "checks": [
@@ -207,7 +207,7 @@
    ],
    "date": "2026-12-25",
    "fingerprint": "015152433d959fe63ed4ab8c14ab9511269150222b477eb3fd58cfb7e9ca33d0",
-   "retranslated": 0,
+   "retranslated": 4,
    "texts": 82
   },
   "fields": {
@@ -219,10 +219,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "954cbe35f4aeb86ae429a4bcab3bdeec18441ece3e38b7a2cd64cafbb1dc0a96",
-   "retranslated": 1,
-   "texts": 45
+   "date": "2026-12-25",
+   "fingerprint": "90dc8e72f2694490807ee20c2264069df3bd6d30727138d71d63fe89878035cc",
+   "retranslated": 3,
+   "texts": 48
   },
   "files-signing": {
    "checks": [
@@ -359,10 +359,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "4193f92d0bd6233441b61b8f6ead611eb5ccd28d6f1d4b62702027eff15a9f07",
-   "retranslated": 3,
-   "texts": 456
+   "date": "2026-12-25",
+   "fingerprint": "86a4bf33741de269905ec91138466c450ffc6e5a57631bfbb28dafe13323a711",
+   "retranslated": 17,
+   "texts": 473
   },
   "market": {
    "checks": [
@@ -374,9 +374,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "ce8196acd189e91b0af5bd86014eb86c33f289d5d939a17663bc5330780d3b31",
-   "retranslated": 1,
-   "texts": 346
+   "fingerprint": "f94418852d398e87eda424b67fd075419e238e56982f9e5c672c436bf5150f55",
+   "retranslated": 11,
+   "texts": 357
   },
   "menuorder": {
    "checks": [
@@ -402,9 +402,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "3c489f06a270251c0cd122c1305319c3623d273be165c19c27545a2036888cc9",
-   "retranslated": 0,
-   "texts": 804
+   "fingerprint": "061296c5fb91622e77450d0ccf5cb6211929d35a82baeb0bf87c75d8878349ca",
+   "retranslated": 1,
+   "texts": 805
   },
   "mesh-relay": {
    "checks": [
@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "44995d16848b6febf71a92fe61d7763950f13312c27be078ec459e7faba7db26",
-   "retranslated": 0,
-   "texts": 302
+   "fingerprint": "be58d7dd89c321e9873de1565b8c35a87e50894e265f4b406e8adf58d9c1d7b5",
+   "retranslated": 3,
+   "texts": 305
   },
   "permissions": {
    "checks": [
@@ -542,9 +542,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "b7b4dddbc9276bd45467b99665f25f54b089c9565e5ca0cefce540f12a22fc8d",
-   "retranslated": 0,
-   "texts": 32
+   "fingerprint": "e0aefef753513a46d61257e7a774fa1c09205da147d90175b101d77519e8167e",
+   "retranslated": 1,
+   "texts": 33
   },
   "plans": {
    "checks": [
@@ -556,9 +556,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "2d2299fd619a099b1d36e1c09343372cf40c5756d01413c15f4c98c5f0f7733d",
-   "retranslated": 0,
-   "texts": 758
+   "fingerprint": "391e6235771667f5427b402251d6b85fd9eaccbbc6dc0d0a07118058cf414721",
+   "retranslated": 3,
+   "texts": 761
   },
   "portal": {
    "checks": [
@@ -570,9 +570,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "8c02d13850bae8c090c898c9350e902304c4a44a2d4b9e7036de65b90cf5b042",
-   "retranslated": 1,
-   "texts": 406
+   "fingerprint": "6d0411306f8dd559095e702903be423b687e6db074afd895b35b1222c0f459f3",
+   "retranslated": 32,
+   "texts": 438
   },
   "pos": {
    "checks": [
@@ -668,9 +668,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "788761d934693f374a3505280f189acee5fab32cef35f3937b8570b07be7751d",
+   "fingerprint": "c8dc06ae792ff3d0bbca6f39974363295f1dbfcfe6a90d3c338c1887146d22f8",
    "retranslated": 0,
-   "texts": 1585
+   "texts": 1588
   },
   "status-page": {
    "checks": [
@@ -724,8 +724,8 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "5a46445a3960ec7a42f3e32e43c5f29b526436dd9c82832f9b9b42dd9e0dcd6e",
-   "retranslated": 7,
+   "fingerprint": "069dd55e1f3826392056a695e523095a4c692bb420734f640545d33f44c8afae",
+   "retranslated": 5,
    "texts": 296
   },
   "support-page": {
@@ -738,8 +738,8 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "2521960c04f7e59e2859cd2589033bef55a67774571d35261512c1393a44bebf",
-   "retranslated": 3,
+   "fingerprint": "d3f7ad3cf79b2075cb7734e923dfaa4f54e062ab8a4a663c1ab7810a1931cb9d",
+   "retranslated": 12,
    "texts": 245
   },
   "survey-page": {
@@ -780,9 +780,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "9593efef32963bc84d6902605760f103ae923d20aa27c03274360949d997d7f7",
-   "retranslated": 1,
-   "texts": 306
+   "fingerprint": "d74a5525e0103c46a258a414b93ce1485b047c21da233f56c3fd82127f8d4284",
+   "retranslated": 10,
+   "texts": 316
   },
   "vcard-card": {
    "checks": [
@@ -822,9 +822,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "596f7ffdf170136701d8fd6d64b2e07d2e9e9968fb95dd606d2649db344324c9",
-   "retranslated": 1,
-   "texts": 426
+   "fingerprint": "e158b61f4c88908fe44457323d9620d968f38389cf7cecd9f58951eae7b0a8c2",
+   "retranslated": 9,
+   "texts": 433
   },
   "website": {
    "checks": [
@@ -836,9 +836,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "e72a945caeed2a46bd35e48d8c9cd0c6c6607137de3f37f74ae181148d54a46b",
-   "retranslated": 2,
-   "texts": 1222
+   "fingerprint": "5eb96fbe7cffaf438dbe56faf4e1134cbc0c8a48a59805c10bf9bc29a97d5ec9",
+   "retranslated": 1,
+   "texts": 1225
   },
   "work": {
    "checks": [

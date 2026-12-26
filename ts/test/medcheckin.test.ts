@@ -40,3 +40,4 @@ test("the kiosk may do nothing else, and what leaves it names nobody", () => {
   const { M, C, known, match } = desk(), p = known("Alma", "1990"); ok(C.withName(match, "Alma", "1990", "v", EN)); assert.deepEqual(ok(M.view("kio", p)).parts, {}, "it sees nothing of the record"); assert.equal(why(M.signs("kio", p, { pulse: 1 })), "role"); assert.equal(why(M.allergy("kio", p, "x")), "role");
   for (const o of M.log.all()) { const e = medEvent(o, () => "T1"); assert.deepEqual(medPrivate(e), []); assert.equal(JSON.stringify(e).includes("Alma"), false); }
 });
+test("midnight never drops somebody who waits", () => { const { c, C } = desk(); c.t = DAY0 + 1430; ok(C.withoutName(EN)); c.t = DAY0 + 1450; assert.equal(C.arrivals().length, 1); c.t = DAY0 + 1430 + 720; assert.equal(C.arrivals().length, 0); });

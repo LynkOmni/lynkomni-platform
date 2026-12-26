@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Prvo dodajte artikl u korpu.",
   "fd_ask_manager": "Menadžer ili vlasnik može pomoći.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Upišite cijeli iznos koji je kupac dao.",
   "fd_error": "Greška",
   "fd_example": "Primjer: {sample}",
+  "fd_eye_caps": "Uključena su velika slova.",
+  "fd_eye_hide": "Sakrij",
+  "fd_eye_show": "Prikaži",
   "fd_find": "Pronađi",
   "fd_find_none": "Ništa ne odgovara. Pokušajte s manje slova.",
   "fd_go_online": "Povežite se na internet, pa pokušajte ponovo.",

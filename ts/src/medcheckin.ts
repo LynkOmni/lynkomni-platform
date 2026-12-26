@@ -20,6 +20,8 @@ export class LiveCheckIn {
   private tries = 0;
   constructor(readonly M: LiveMed, private readonly kiosk: string, private readonly rule: MedKioskRule) {}
   private today(at: number): boolean { return this.rule.midnight(at) === this.rule.midnight(this.M.clock()); }
+  /** Midnight never drops somebody who is waiting: the line keeps today's people and everybody who came in the last 12 hours. */
+  private still(at: number): boolean { return this.today(at) || this.M.clock() - at < 720; }
   private next(): string { const last = this.M.kinds("check_in").map((o) => String(o.d.code)).sort().at(-1) ?? this.rule.after; const c = nextCode(last); if (!c) throw new Error("no number left"); return c; }
 
   // ---- the clinic gives a code for one visit
@@ -58,7 +60,7 @@ export class LiveCheckIn {
     for (const o of this.M.kinds("check_in_answered")) said.set(String(o.d.number), [...(said.get(String(o.d.number)) ?? []), { t: o.at, by: o.by, what: o.d.what as AlertDo, ...(o.d.to ? { to: String(o.d.to) } : {}), ...(o.d.text ? { text: String(o.d.text) } : {}) }]);
     const rule = { step: CI.help_again_minutes, each: 1, round: true, quiet: CI.help_quiet_minutes };
     const st = (o: { at: number; d: Record<string, unknown> }): AlertState | null => (o.d.ask ? alertState(rule, [{ t: o.at, by: this.kiosk, what: "raised" }, ...(said.get(String(o.d.number)) ?? [])], line, this.M.clock(), o.d.ask === "help") : null);
-    for (const o of this.M.kinds("check_in")) { const p = this.M.id(o.p); if (!wait.has(p) || !this.today(o.at)) continue; out.set(p, { number: String(o.d.number), p, at: o.at, way: String(o.d.way), ask: o.d.ask as MedArrival["ask"], st: st(o), needs: o.d.needs as MedNeed[], lang: String(o.d.lang), known: o.d.known === true, visit_at: (o.d.visit_at as number | null) ?? null }); }
+    for (const o of this.M.kinds("check_in")) { const p = this.M.id(o.p); if (!wait.has(p) || !this.still(o.at)) continue; out.set(p, { number: String(o.d.number), p, at: o.at, way: String(o.d.way), ask: o.d.ask as MedArrival["ask"], st: st(o), needs: o.d.needs as MedNeed[], lang: String(o.d.lang), known: o.d.known === true, visit_at: (o.d.visit_at as number | null) ?? null }); }
     return [...out.values()];
   }
   /** Asked for help first, then a sign of danger, then the clinic's own order. Whoever is being helped keeps the clinic's place; when the

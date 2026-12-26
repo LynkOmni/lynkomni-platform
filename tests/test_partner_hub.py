@@ -34,7 +34,7 @@ class PartnerHubConnect(unittest.TestCase):
         self.assertIn("staff.lynkomni.com/partner-hub/connect", APP)
 
     def test_keys_are_never_kept_or_shown(self):
-        self.assertIn('type="password"', APP)
+        self.assertIn("eyeFieldHtml(t, { id: `hubKey-", APP, "a key is typed as dots, with the one eye (ts/src/eye.ts)")
         self.assertIn("S.typed = {}", APP, "a typed key is dropped as soon as it is saved")
         self.assertNotRegex(PART, r"refs\[name\]\s*=\s*value", "only the secret store reference is kept")
         self.assertIn("secretRef(", PART)

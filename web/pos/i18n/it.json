@@ -98,7 +98,7 @@
   "ch_menu_stock": "{n}. Scorte",
   "ch_menu_today": "{n}. Vendite di oggi",
   "ch_more": "{n}. Altro",
-  "ch_pick_product": "Scegli un prodotto:",
+  "ch_pick_product": "Scelga un prodotto:",
   "ch_pin": "Venda {qty} {name}. Inserisca il PIN per confermare:",
   "ch_product_line": "{n}. {name} {price}",
   "ch_q_called": "Tocca a lei. Biglietto {number}, {counter}.",

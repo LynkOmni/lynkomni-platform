@@ -756,5 +756,8 @@
  "pf_conversation_reviews": "Conversation reviews and coaching",
  "pf_conversations_per_month": "Conversations a month",
  "pf_extra_1000_conversations_cents": "Each extra 1,000 conversations",
- "pf_chat_history_months": "Chat history kept (months)"
+ "pf_chat_history_months": "Chat history kept (months)",
+ "pf_found_report": "How people find you",
+ "pv_month_total": "Monthly total",
+ "pv_daily": "Daily"
 }

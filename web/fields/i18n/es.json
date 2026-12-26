@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Añada primero un artículo a la cesta.",
   "fd_ask_manager": "Un encargado o el propietario puede ayudar.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Escriba el importe completo que dio el cliente.",
   "fd_error": "Error",
   "fd_example": "Ejemplo: {sample}",
+  "fd_eye_caps": "Las mayúsculas están activadas.",
+  "fd_eye_hide": "Ocultar",
+  "fd_eye_show": "Mostrar",
   "fd_find": "Buscar",
   "fd_find_none": "No hay coincidencias. Pruebe con menos letras.",
   "fd_go_online": "Conéctese a internet y vuelva a intentarlo.",

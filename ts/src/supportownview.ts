@@ -8,7 +8,7 @@ import { spHas, spLimit, spLook, spMonth, spMove, spPage } from "./supportplan.j
 import type { SpBad, SpLimit, SpLook, SpTier } from "./supportplan.js";
 import { newSvState, visitorHtml } from "./supportvisit.js";
 import type { SvState } from "./supportvisit.js";
-import { avatarHtml } from "./brandview.js";
+import { avatarHtml } from "./avatar.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Mode, Palette } from "./branding.js";
 

@@ -319,7 +319,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved", "names", "ideas", "cards", "expenses", "device", "work", "documents", "learning", "shopping"]
 
     def walk(self, pg, lang="en"):
         found = {}
@@ -380,7 +380,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
             pg.click(f'[data-act="wy:su:next:{stp}"]'); check(f"signup after {stp}")
         # PASSWORD UPDATE 107: the password step with its meter and every problem shown, then the optional passkey
         pg.fill("#wyPwsu", "password123"); check("signup password typing"); pg.click('[data-act="wy:su:next:password"]'); check("signup password errors")
-        pg.fill("#wyPwsu", "copper kettle on a windy hill"); pg.fill("#wyPwsu2", "copper kettle on a windy hill"); pg.click('[data-act="wy:pw:show"]'); check("signup password shown")
+        pg.fill("#wyPwsu", "copper kettle on a windy hill"); pg.fill("#wyPwsu2", "copper kettle on a windy hill"); pg.click('[data-eye="wyPwsu"]'); check("signup password shown")
         pg.click('[data-act="wy:su:next:password"]'); check("signup passkey optional")
         pg.click('[data-act="wy:su:next:passkey"]'); check("signup recovery codes")
         pg.click('[data-act="wy:su:next:recovery"]'); check("signup done")
@@ -419,7 +419,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
-        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.fill("#tdAddr", "4111 1111 1111 1111"); pg.click('[data-act="td:addradd"]'); check("address refused")
+        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.fill("#ad-text", "4111 1111 1111 1111"); pg.click('[data-act="ad:save"]'); check("address refused"); pg.click('#stateButtons button[data-state="privacy"]')
         pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")
@@ -475,6 +475,7 @@ DEVICES = {
     "trace-rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-drone-pilot": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-crew-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "property-care-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "school-staff-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-bridge": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-monitoring-wall": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
@@ -490,17 +491,20 @@ DEVICES = {
     "booking-ticket-checker": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-check-in-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-arrivals-board": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "check-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-clinic": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # MED (blueprint 121)
     "health-laboratory": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-pharmacy": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-cover": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-supply": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-ward": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-community": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-checkin": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-board": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-my": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "school-family": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "property-home": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
@@ -528,6 +532,7 @@ DEVICES = {
     "support-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 6: the support team's desk
     "control-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 12: LynkOmni's Control Center
     "lynk-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 3B
+    "order-board": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 13
     "lynk-dscreen": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "lynk-cdisplay": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "queue-page": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
@@ -811,7 +816,7 @@ class NonTouchVersions(unittest.TestCase):
         import glob
         sel = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex='0']"
         usable = (f"[...document.querySelector('[data-touch=\"no\"]').querySelectorAll(\"{sel}\")].filter((e) => {{ const b = e.getBoundingClientRect();"
-                  " return b.width > 0 && b.height > 0 && !e.closest('[hidden]') && e.getAttribute('tabindex') !== '-1' && !e.closest('[aria-hidden=\"true\"]'); })")
+                  " return b.width > 0 && b.height > 0 && !e.closest('[hidden]') && e.getAttribute('tabindex') !== '-1' && !e.closest('[aria-hidden=\"true\"]') && e.checkVisibility(); })")
         name = "(e, i) => e.dataset.act || e.id || e.name || ('#' + i)"
         reach = f"() => {usable}.map({name})"
         who = f"() => {{ const all = {usable}, a = document.activeElement, i = all.indexOf(a); return i < 0 ? null : ({name})(a, i); }}"

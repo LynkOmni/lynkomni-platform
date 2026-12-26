@@ -15,6 +15,7 @@
 .primary, .secondary { min-height: 48px; padding: 0 16px; border-radius: var(--radius-control); font: 600 15px var(--font-body); cursor: pointer; }
 .primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
 .secondary { border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); }
+.primary:lang(ta), .secondary:lang(ta) { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }   /* Tamil joins several words into one: such a word turns inside its button */
 .primary:disabled, .secondary:disabled { opacity: .55; cursor: default; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
 .muted { margin: 0 0 4px; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
@@ -100,3 +101,5 @@
 .fv-top .bc-price { max-inline-size: none; } .fv-top .bc-price strong { white-space: nowrap; }
 .bc textarea[dir="ltr"] { overflow-wrap: anywhere; word-break: break-all; }
 .fv-help { display: grid; gap: 6px; } .fv-help ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; } .fv-help li { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .fv-asks { display: grid; gap: 8px; }
+.bc-file { position: relative; } .bc-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; } .bc-file label { min-block-size: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px dashed var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); font-weight: 600; font-size: 14px; text-align: center; }
+.bc-file input:focus-visible + label { outline: 3px solid var(--focus-ring, currentColor); outline-offset: 2px; }

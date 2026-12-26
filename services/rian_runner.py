@@ -1,0 +1,32 @@
+"""LynkRian's model runner: asks an open model that runs on this very computer (llama.cpp's server, or any other with the same open chat
+address). It only ever calls this computer itself, so no document leaves it; no provider, no key. core/rian.py checks everything it says."""
+import json, urllib.request
+
+
+class LocalModel:
+    retention = "zero"
+
+    def __init__(self, port=8080, max_tokens=1200, timeout=900, think=False):
+        if not isinstance(port, int) or not 1024 <= port <= 65535:
+            raise ValueError("not a port of this computer")
+        self.url = f"http://127.0.0.1:{port}/v1/chat/completions"
+        self.max_tokens, self.timeout, self.think = max_tokens, timeout, think     # think: the model's own long thinking, only for a strong server
+        self.tokens = {"in": 0, "out": 0}
+        self.open = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # never through a proxy
+
+    def __call__(self, prompt):
+        # the first try is the model's steadiest answer; later tries are drawn separately, so agreeing means something
+        body = {"messages": [{"role": "system", "content": prompt["system"]}, {"role": "user", "content": prompt["user"]}],
+                "temperature": 0 if prompt["try"] == 0 else 0.5, "seed": 1000 + prompt["try"], "max_tokens": int(self.max_tokens * ((4 if self.think else 1.25) if prompt.get("careful") else 2 if prompt["kind"] == "read" else 1)),
+                "chat_template_kwargs": {"enable_thinking": self.think and bool(prompt.get("careful"))}}
+        if not prompt.get("careful"):                                         # a careful try writes its notes first, then gives its object
+            body["response_format"] = {"type": "json_object"}
+        req = urllib.request.Request(self.url, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
+        try:
+            with self.open.open(req, timeout=self.timeout) as r:
+                out = json.load(r)
+        except TimeoutError:
+            return ""                                                          # too slow: a try without an answer, never the end of the job
+        for k, name in (("in", "prompt_tokens"), ("out", "completion_tokens")):
+            self.tokens[k] += out.get("usage", {}).get(name, 0)
+        return out["choices"][0]["message"].get("content") or ""

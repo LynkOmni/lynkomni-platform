@@ -8,6 +8,13 @@
  "texts": {
   "bp_agree": "{n}. Accetto",
   "bp_alert": "Avviso di sicurezza in attesa. Apra Messaggi per leggerlo.",
+  "bp_app_asks": "{app} chiede di farla accedere.",
+  "bp_app_done": "Guarda l'altro schermo. Se non si è aperto, ricomincia da lì.",
+  "bp_app_gets": "Riceve: {facts}",
+  "bp_app_line": "{n}. Accesso a un'app ({count})",
+  "bp_app_no": "{n}. No, non sono io",
+  "bp_app_number": "Scriva il numero su quello schermo: {numbers}",
+  "bp_app_x_fact": "Il suo nome visibile",
   "bp_birth_confirm": "Giorno {d}, mese {m}, anno {y}. È corretto?",
   "bp_birth_day": "Scriva il giorno in cui è nato (da 1 a 31):",
   "bp_birth_forget": "Verifichiamo la sua età, poi dimentichiamo la data.",
@@ -42,10 +49,10 @@
   "bp_messages": "{n}. Messaggi ({count})",
   "bp_msg_line": "{n}. {title}",
   "bp_msg_read": "{title}",
-  "bp_new_pin": "Scegli un PIN da 4 a 8 cifre:",
+  "bp_new_pin": "Scelga un PIN da 4 a 8 cifre:",
   "bp_new_sign_in": "Nuovo accesso al suo account",
   "bp_no_messages": "Nessun nuovo messaggio.",
-  "bp_pin_again": "Inserisci di nuovo lo stesso PIN:",
+  "bp_pin_again": "Inserisca di nuovo lo stesso PIN:",
   "bp_pin_help": "Il PIN di un dipendente lo reimposta il titolare o un responsabile sul dispositivo. Per il PIN del suo account, scelga Reimposta il mio PIN.",
   "bp_pin_mismatch": "I PIN non coincidevano.",
   "bp_pin_reset": "Reimposti il PIN dell'account:",
@@ -87,13 +94,6 @@
   "ch_text": "Invia un SMS",
   "ch_voice": "Chiama il menu vocale",
   "ch_working": "Un momento, ci stiamo lavorando.",
-  "title": "LynkPOS su un telefono a tasti",
-  "bp_app_asks": "{app} chiede di farti accedere.",
-  "bp_app_done": "Guarda l'altro schermo. Se non si è aperto, ricomincia da lì.",
-  "bp_app_gets": "Riceve: {facts}",
-  "bp_app_line": "{n}. Accesso a un'app ({count})",
-  "bp_app_no": "{n}. No, non sono io",
-  "bp_app_number": "Scrivi il numero su quello schermo: {numbers}",
-  "bp_app_x_fact": "Il tuo nome visibile"
+  "title": "LynkPOS su un telefono a tasti"
  }
 }

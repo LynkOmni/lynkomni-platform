@@ -8,6 +8,13 @@
  "texts": {
   "bp_agree": "{n}. Acepto",
   "bp_alert": "Alerta de seguridad pendiente. Abra Mensajes para leerla.",
+  "bp_app_asks": "{app} pide iniciar su sesión.",
+  "bp_app_done": "Mire la otra pantalla. Si no se abrió, empiece allí de nuevo.",
+  "bp_app_gets": "Recibe: {facts}",
+  "bp_app_line": "{n}. Entrar en una app ({count})",
+  "bp_app_no": "{n}. Ese no soy yo",
+  "bp_app_number": "Escriba el número de esa pantalla: {numbers}",
+  "bp_app_x_fact": "Su nombre visible",
   "bp_birth_confirm": "Día {d}, mes {m}, año {y}. ¿Es correcto?",
   "bp_birth_day": "Escriba el día en que nació (1 a 31):",
   "bp_birth_forget": "Comprobamos su edad y luego olvidamos la fecha.",
@@ -36,7 +43,7 @@
   "bp_kind_button": "Teléfono de teclas con la aplicación",
   "bp_kind_feature": "Teléfono sencillo (aplicación ligera)",
   "bp_limits": "Añada un correo en la aplicación o en una tienda para usar pagos recibidos, tarjetas y cambio de divisas.",
-  "bp_link_sent": "Le enviamos un enlace por SMS. Ábrelo en cualquier teléfono con internet.",
+  "bp_link_sent": "Le enviamos un enlace por SMS. Ábralo en cualquier teléfono con internet.",
   "bp_locked": "Demasiados PIN incorrectos. Su cuenta está bloqueada, no se borró nada. Recupérela en línea o pida ayuda al dueño.",
   "bp_low_rice": "Stock bajo: arroz 1 kg",
   "bp_messages": "{n}. Mensajes ({count})",
@@ -87,13 +94,6 @@
   "ch_text": "Enviar un SMS",
   "ch_voice": "Llamar al menú de voz",
   "ch_working": "Un momento, estamos en ello.",
-  "title": "LynkPOS en un teléfono de teclas",
-  "bp_app_asks": "{app} pide iniciar tu sesión.",
-  "bp_app_done": "Mira la otra pantalla. Si no se abrió, empieza allí de nuevo.",
-  "bp_app_gets": "Recibe: {facts}",
-  "bp_app_line": "{n}. Entrar en una app ({count})",
-  "bp_app_no": "{n}. Ese no soy yo",
-  "bp_app_number": "Escribe el número de esa pantalla: {numbers}",
-  "bp_app_x_fact": "Tu nombre visible"
+  "title": "LynkPOS en un teléfono de teclas"
  }
 }
