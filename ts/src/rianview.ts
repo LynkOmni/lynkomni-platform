@@ -7,7 +7,7 @@ import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { RIAN_ZAP } from "./rianzap.generated.js";
 import { rcChoose, rcControl, rcCount, rcMeter } from "./rianchoice.js";
 import type { RcKind, RcMeter, RcNow, RcPerson, RcPlan, RcRules } from "./rianchoice.js";
-import { rhAgain, rhAsked, rhChange, rhDelete, rhDoubt, rhFile, rhFinish, rhHistory, rhNew, rhPrompt, rhRename, rhSay, rhStop, rhTurnInto, rhWhere, rhWrite, rhWriting } from "./rianchat.js";
+import { rhAgain, rhAsked, rhChange, rhDelete, rhDoubt, rhFile, rhFinish, rhHistory, rhNew, rhPrompt, rhRemembered, rhRename, rhSay, rhStop, rhToRemember, rhTurnInto, rhWhere, rhWrite, rhWriting } from "./rianchat.js";
 import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzTaskSave } from "./rianzap.js";
 import { rsTopic } from "./riansafe.js";
@@ -46,6 +46,8 @@ export interface RnHost {
   flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, file: RfResult) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
   /** The business's own records for the one-tap tasks; without them a task is asked like any question. */
   tasks?: RkHost["tasks"];
+  /** What the person asked LynkAssist to remember, on the page What LynkAssist remembers. keep gives the word that says what happened. */
+  memory?: { lines: () => readonly string[]; keep: (text: string) => "rn_mem_done" | "rn_mem_off" | "rn_mem_secret" | "rn_mem_no" };
   /** The voice that reads aloud; the device's own when not given. */
   voice?: RaVoice;
   /** Speaking instead of typing: listen asks the person first (the shared card) and gives null when there is no microphone; hear turns the sound into words
@@ -90,7 +92,9 @@ export class RianView {
     const may = rzTasksFor(h.trade, h.me.role, h.canRead).filter((k) => k !== "price_change" && rkCan(k, { tasks: h.tasks! })); if (!may.length) return null;
     const m = rzMatch(rzIndex(may.map((k) => ({ id: k, qs: [h.t(`rn_task_${k}`), ...(k === "chase_late" ? [h.t("rn_hint")] : []), ...(k === "rent_due" ? [] : h.t(`rn_tq_${k}`).split(", "))], a: k, source: "records" }))), text, plain); return m.kind === "sure" ? m.ids[0]! : null;
   }
+  private remember(text: string): void { const r = this.h.memory!.keep(text); this.note = this.h.t(r) + (r === "rn_mem_done" ? ` ${text}` : ""); this.h.change(); }
   async send(text: string): Promise<void> {
+    const keep = this.h.memory && this.changing === null ? rhToRemember(text, [this.h.t("rn_mem_lead"), this.h.t("rn_mem_short")]) : null; if (keep) { this.text = ""; this.ask = ""; this.remember(keep); return; }
     const start = this.starts(text); if (start) { this.text = ""; this.ask = ""; this.note = ""; this.startTask(start); this.h.change(); return; }
     const said = this.changing === null ? rhSay(this.chat, text, this.h.day(), this.h.me.adult, this.h.flags(text)) : rhChange(this.chat, this.changing, text, this.h.day(), this.h.me.adult, this.h.flags(text));
     this.heard = []; this.note = said.ok ? "" : this.h.t(`rn_why_${said.why}`); if (!said.ok) { this.h.change(); return; }
@@ -104,6 +108,9 @@ export class RianView {
     if (own) return { ...zap, kind: "sure", from: "business", id: "records", q: own.q, a: own.a, source: "records", options: [] }; const f = rpFind(q, h.t, rzCommon(this.pack)); if (!f) return zap;
     const said = rpTell(f, h.t, h.lang, h.pack.find((e) => e.id === `where-${f.family}`)?.a ?? ""); return { ...zap, kind: "sure", from: "pack", id: `plan-${f.family}`, q: said.q, a: said.a, source: "services/billing.py", options: [] };
   }
+  /** What the person asked to remember and stands near this question. */
+  private mem(q: string): string[] { const l = this.h.memory?.lines() ?? []; return rhRemembered(q, l, rzCommon(this.pack)).map((i) => l[i]!); }
+  private recordsOf(q: string): RhSource[] { const mem = this.mem(q); return [...this.h.records(q), ...(mem.length ? [{ name: this.h.t("rn_mem_title"), text: mem.join("\n") }] : [])]; }
   /** skipZap: the person saw Zap's choices and wants the model. */
   private async reply(unsure: string[], skipZap: boolean, askedBack: boolean): Promise<void> {
     const h = this.h, q = this.question(), at = this.chat.turns.length - 1, b = this.side(at), n = h.now(), zap = this.plans(q, rzAsk(q, rzIndex(rzOwnEntries(h.own)), rzIndex(h.business()), this.pack, { ai: true, online: n.online, tasks: true }));
@@ -113,8 +120,11 @@ export class RianView {
     }
     const pick = rcChoose({ zap: "none", kind: this.kind(), pages: this.chat.files.reduce((s, f) => s + Math.ceil(f.passages.join("").length / 3000), 0), lang: h.lang, country: h.country, clear: rzWords(q).length > 1, asked_back: askedBack || this.chat.turns.length > 2, unsure, crux: false }, this.nowOf());
     const model = pick.model === "flex" || pick.model === "volt" ? h.models[pick.model] : undefined;
+    if ((pick.do === "stop" || pick.do === "answer" && !model) && this.mem(q).length) {                                  // no model answers now: what the person asked to remember still does
+      b.zap = { ...zap, kind: "sure", from: "memory", id: "memory", q: h.t("rn_mem_title"), a: this.mem(q).join("\n"), source: "memory", options: [] }; const t = this.last(); t.text = b.zap.a!; t.state = "done"; t.model = "zap"; t.place = "device"; t.check = "checked"; h.change(); return;
+    }
     if (pick.do !== "answer" || !model) { const t = this.last(); t.state = "done"; t.check = "checked"; b.back = pick.do === "ask_back"; b.why = pick.do === "stop" ? pick.why : pick.do === "answer" ? "busy" : null; h.change(); return; }
-    this.halt = false; const records = h.records(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();
+    this.halt = false; const records = this.recordsOf(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();
     if (subject === "records") rhDoubt(chat, h.t("rn_rq_gain"), h.t("rn_rq_costs"), records);
     try { for await (const piece of rxmLooks(model, q, h.lang)(rhPrompt(chat, h.langName, records, undefined, rwTell(h.trade, h.lang, (x) => h.t(`rn_w_${x}`))), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
     catch (e) {
@@ -197,6 +207,7 @@ export class RianView {
     else if (k === "easy") easyAct("ra-easy");
     else if (k === "save") { const l = this.chat.turns[Number(x)]; if (l?.who === "person") { this.ask = "save"; this.keeping = Number(x); this.typed = Array.from(l.text.replace(/\s+/g, " ")).slice(0, 40).join("").trim(); this.share = false; this.note = ""; } }
     else if (k === "share") this.share = !this.share;
+    else if (k === "mem") { const l = this.chat.turns[Number(x)]; if (h.memory && l?.who === "person") { this.remember(l.text.slice(0, 200)); return true; } }
     else if (k === "saveit") { const l = this.chat.turns[this.keeping], r = l?.who === "person" ? rzTaskSave(this.saved(), h.plan, h.me.id, this.typed, l.text, this.share && !this.alone) : null; if (r?.ok) { this.ask = ""; this.note = t("rn_file_added", { name: this.typed.trim() }); } else if (r) this.note = t(r.why === "plan_full" ? "rn_ts_full" : r.why === "same_title" ? "rn_ts_same" : "rn_why_empty", { n: String(RIAN_ZAP.tasks.saved[h.plan] ?? "") }); }
     else if (k === "mine") { const s = this.saved()[Number(x)]; if (s && (s.shared || s.by === h.me.id)) void this.send(s.ask); }
     else if (k === "unsave") { const all = this.saved(), s = all[Number(x)]; if (s && (s.by === h.me.id || h.me.role === "owner")) all.splice(Number(x), 1); }
@@ -290,7 +301,7 @@ export class RianView {
   }
   private meHtml(text: string, i: number, busy: boolean): string {
     const t = this.h.t, card = this.ask === "save" && this.keeping === i ? `<div class="rn-card">${this.field("typed", t("rn_ts_save"), t("rn_title_hint"), this.typed)}${this.alone ? "" : `<label class="rn-tick" for="rn-share"><input type="checkbox" id="rn-share" data-act="rn:share"${this.share ? " checked" : ""}><span>${esc(t("rn_ts_share"))}</span></label>`}<div class="rn-row">${this.b("saveit", "rn_ts_save", { cls: "rn-go" })}${this.b("ask:save", "rn_back", { cls: "rn-plain" })}</div></div>` : "";
-    return `<div class="rn-me">${busy ? "" : this.iconB(`save:${i}`, "ui-bolt", "rn_ts_save") + this.iconB(`change:${i}`, "ui-edit", "rn_change")}<p dir="auto">${esc(text)}</p></div>${card}`;
+    return `<div class="rn-me">${busy ? "" : this.iconB(`save:${i}`, "ui-bolt", "rn_ts_save") + (this.h.memory ? this.iconB(`mem:${i}`, "ui-checklist", "rn_mem_keep") : "") + this.iconB(`change:${i}`, "ui-edit", "rn_change")}<p dir="auto">${esc(text)}</p></div>${card}`;
   }
   /** What this person saved, and what the team shares: one tap asks it again. */
   private savedHtml(): string {
@@ -307,10 +318,10 @@ export class RianView {
     if (z?.kind === "close") out.push(`<p>${esc(t("rn_mean"))}</p><div class="rn-chips" data-order="fixed" data-why="most_used">${z.options.map((o) => `<button type="button" data-act="rn:pick:${esc(o.id)}">${esc(o.q)}</button>`).join("")}${last ? this.b("ai", "rn_ask_ai", { cls: "rn-plain" }) : ""}</div>`);
     if (b.back) out.push(`<p>${esc(t("rn_back_q"))}</p>`);
     if (x.doubt && x.state !== "writing") out.push(this.say(t("rn_no_costs"), "", "ui-info")); else if (x.state === "held") out.push(this.say(t("rn_held"), "warn", "ui-warning"));
-    if (last && !z && x.state === "done" && !old) for (const f of rhAsked(this.chat, i, this.h.records(this.chat.turns[i - 1]?.text ?? ""))) out.push(this.say(t(f.line === undefined ? "rn_asked_none" : "rn_asked_here", { figure: f.value }) + (f.line === undefined ? "" : ` ${f.line}`), "", "ui-info")); if (x.state === "stopped" && !b.why) out.push(this.say(t("rn_stopped"))); if (b.why) out.push(this.say(t(`rn_why_${b.why}`), "", "ui-info"));
+    if (last && !z && x.state === "done" && !old) for (const f of rhAsked(this.chat, i, this.recordsOf(this.chat.turns[i - 1]?.text ?? ""))) out.push(this.say(t(f.line === undefined ? "rn_asked_none" : "rn_asked_here", { figure: f.value }) + (f.line === undefined ? "" : ` ${f.line}`), "", "ui-info")); if (x.state === "stopped" && !b.why) out.push(this.say(t("rn_stopped"))); if (b.why) out.push(this.say(t(`rn_why_${b.why}`), "", "ui-info"));
     if (b.why && last) out.push(`<div class="rn-chips">${b.next.includes("keep") ? this.b("keep", "rn_keep") : ""}${b.next.includes("person") ? this.b("person", "rn_person") : ""}</div>`);
     if (x.state !== "writing" && versions[v] && !b.why) {
-      const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
+      const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : z.from === "memory" ? "rn_mem_title" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
       out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? this.figures(i, "ui-check", "rn_checked", "rn-ok") : !old && fig && x.check === "not_checked" ? this.figures(i, "ui-warning", "rn_not_checked", "") : !old && fig && x.check === "yours" ? this.figures(i, "ui-info", "rn_yours", "") : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
     }
     if (this.looked === i && !z && !old && x.state !== "writing") out.push(this.whereHtml(i));
@@ -325,7 +336,7 @@ export class RianView {
   private figures(i: number, icon: string, word: string, cls: string): string { return `<button type="button" class="rn-fig ${cls}" data-act="rn:where:${i}" aria-expanded="${this.looked === i}">${this.ic(icon)}<span>${this.h.t(word)}</span>${this.ic("ui-chevron-down")}</button>`; }
   private whereHtml(i: number): string {
     const t = this.h.t, q = this.chat.turns[i - 1]?.text ?? "", name = (n: string): string => (n === "you" ? t("rn_crux_q") : n === "earlier" ? t("rn_ck_earlier") : n);
-    return `<section class="rn-card" aria-label="${esc(t("rn_figures_from"))}"><p class="rn-lab">${esc(t("rn_figures_from"))}</p><dl class="rn-where">${rhWhere(this.chat, i, this.h.records(q)).map((w) => `<div><dt>${esc(this.h.number(w.value))}</dt><dd dir="auto">${w.name !== undefined ? `<strong>${esc(name(w.name))}</strong> ${esc(w.line!)}` : w.sum !== undefined ? `<strong>${esc(t("rn_how_worked"))}</strong> ${esc(w.sum.replace(/[0-9]+(?:\.[0-9]+)?/g, (m) => this.h.number(m)).replace(/\*/g, "\u00d7").replace(/\//g, "\u00f7"))}` : `${this.ic("ui-warning")}${esc(t("rn_ck_none"))}`}</dd></div>`).join("")}</dl></section>`;
+    return `<section class="rn-card" aria-label="${esc(t("rn_figures_from"))}"><p class="rn-lab">${esc(t("rn_figures_from"))}</p><dl class="rn-where">${rhWhere(this.chat, i, this.recordsOf(q)).map((w) => `<div><dt>${esc(this.h.number(w.value))}</dt><dd dir="auto">${w.name !== undefined ? `<strong>${esc(name(w.name))}</strong> ${esc(w.line!)}` : w.sum !== undefined ? `<strong>${esc(t("rn_how_worked"))}</strong> ${esc(w.sum.replace(/[0-9]+(?:\.[0-9]+)?/g, (m) => this.h.number(m)).replace(/\*/g, "\u00d7").replace(/\//g, "\u00f7"))}` : `${this.ic("ui-warning")}${esc(t("rn_ck_none"))}`}</dd></div>`).join("")}</dl></section>`;
   }
   private draftHtml(): string {
     const t = this.h.t, d = this.draft!, need = Object.keys(d.fields).filter((f) => !d.fields[f]!.trim());

@@ -364,5 +364,13 @@
  "rn_tq_chase_late": "who has not paid, who is late, unpaid invoices",
  "rn_tq_tomorrow_stock": "what must I order, what is running out",
  "rn_tq_week_summary": "how was this week, how is business",
- "rn_tq_tomorrow_bookings": "who is coming tomorrow, what is booked tomorrow"
+ "rn_tq_tomorrow_bookings": "who is coming tomorrow, what is booked tomorrow",
+ "rn_mem_lead": "Remember that…",
+ "rn_mem_done": "Remembered.",
+ "rn_mem_off": "Memory is off.",
+ "rn_mem_secret": "Not kept: it looks like a card number or a code.",
+ "rn_mem_no": "Not kept.",
+ "rn_mem_title": "What LynkAssist remembers",
+ "rn_mem_keep": "Remember",
+ "rn_mem_short": "Remember"
 }

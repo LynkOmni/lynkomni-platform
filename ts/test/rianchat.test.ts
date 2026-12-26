@@ -14,6 +14,10 @@ test("whole chats agree step by step", () => {
 test("every figure of an answer is looked up once more, and a changed record shows", () => {
   for (const [k, i, records, want] of V.where) assert.deepEqual(R.rhWhere(V.ends[k], i, records), want, `${k} ${i}`); assert.ok(V.where.length > 6);
 });
+test("what the person asks to remember is kept word for word, and stands beside a question about it", () => {
+  const M = V.memory; for (const [k, t, want] of M.said) assert.equal(R.rhToRemember(t, M.leads[k]), want, t); for (const [q, u, want] of M.asks) assert.deepEqual(R.rhRemembered(q, M.lines, new Set(u)), want, q);
+  assert.equal(M.said[0][2], "our supplier delivers on Tuesdays"); assert.equal(M.said[3][2], null); assert.deepEqual(M.asks[0][2], [0, 4]);
+});
 test("a figure of the question is never passed over, and no profit is worked out without costs", () => {
   for (const [k, i, want] of V.asked) assert.deepEqual(R.rhAsked(V.ends[k], i, V.records), want, `${k} ${i}`);
   assert.deepEqual(V.asked.find((x: unknown[]) => x[0] === "asked")[2], [{ value: "230000", name: "Kivu Paper", line: "Owes 230,000 RWF since 12 May." }, { value: "400000" }]);

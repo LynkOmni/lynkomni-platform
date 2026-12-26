@@ -1,5 +1,5 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
-import { RianView } from "../src/rianview.js"; import type { RnHost } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
+import { RianView } from "../src/rianview.js"; import type { RnHost, RnModel } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
 const W = Object.assign({}, ...["plans", "shell", "rian"].map((f) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${f}/strings.en.json`, import.meta.url)), "utf8")) as Record<string, string>)) as Record<string, string>;
 const make = (reply: string, over: Partial<RnHost> = {}): { v: RianView; asked: string[] } => {
   const asked: string[] = [], say = (who: string) => async function* () { asked.push(who); for (const w of reply.split(/(?<=\s)/)) yield w; };
@@ -38,4 +38,11 @@ test("a figure of the question that stands nowhere is said so, and a bare yes sh
   const one = make("Yes.", { records }); await one.v.send("We sold 500,000 RWF yesterday, right?"); assert.match(one.v.html(), /500000 stands nowhere in your files or records/);
   const two = make("Yes.", { records }); await two.v.send("Jean still owes 31,000 RWF?"); assert.match(two.v.html(), /31000 stands here: Invoice INV-109 for Jean 31,000 RWF, paid\./);
   const three = make("Your profit is {{186500 - 31000}} RWF.", { records }); await three.v.send("What profit did we make?"); assert.match(three.v.html(), /No costs stand in these records/); assert.doesNotMatch(three.v.html(), /155,500/);
+});
+test("the chat remembers when asked, uses it with its place shown, and answers from it when no model works", async () => {
+  const kept: string[] = [], memory = { lines: () => kept, keep: (x: string) => (/[0-9]{12}/.test(x) ? "rn_mem_secret" as const : (kept.push(x), "rn_mem_done" as const)) };
+  const asked: string[] = [], model: RnModel = async function* (p) { asked.push(JSON.stringify(p.messages)); yield "On Tuesdays."; }, { v } = make("", { memory, models: { flex: model, volt: model } }); await v.send("Remember that our supplier delivers on Tuesdays"); assert.deepEqual(kept, ["our supplier delivers on Tuesdays"]); assert.match(v.html(), /Remembered\. our supplier/); assert.equal(asked.length, 0);
+  await v.send("Remember 4111111111111111"); assert.equal(kept.length, 1); assert.match(v.html(), /Not kept/);
+  await v.send("When does the supplier deliver the goods?"); assert.equal(asked.length, 1); assert.match(asked[0]!, /What LynkAssist remembers\) our supplier delivers on Tuesdays/);
+  const off = make("", { memory, models: {} }); await off.v.send("When does the supplier deliver the goods?"); assert.match(off.v.html(), /our supplier delivers on Tuesdays/);
 });

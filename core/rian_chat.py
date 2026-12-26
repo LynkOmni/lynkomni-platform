@@ -3,7 +3,7 @@ sentence and only once its figures are checked, a long chat that keeps an early 
 every store, and Turn this into a draft.
 
 The Python reference; ts/src/rianchat.ts must agree on every case of contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py)."""
-import datetime, json, os, re
+import datetime, json, os, re, unicodedata
 
 from core import rian, rian_choice, rian_safe, rian_zap
 
@@ -176,6 +176,30 @@ def asked_figures(chat, i, records=()):
             if found is None or bare:
                 out.append({"value": rian.shown(v)[0]} if found is None else {"value": rian.shown(v)[0], "name": found[0], "line": found[1].strip()[:CHAT["where_chars"]]})
     return out[:CHAT["asked_max"]]
+
+
+def to_remember(text, leads):
+    """What the person asks to remember ("Remember that our supplier comes on Tuesday"), or None. leads: rn_mem_lead and rn_mem_short in their
+    language; a question is never kept."""
+    un = lambda c: any(x <= ord(c) <= y for x, y in rian_zap._UNSPACED)  # noqa: E731
+    t = " ".join(unicodedata.normalize("NFC", text).split())
+    for lead in leads:
+        start = unicodedata.normalize("NFC", lead).rstrip(" .\u2026,")
+        near = t[len(start):len(start) + 1]
+        if start and t[:len(start)].lower() == start.lower() and (not near or unicodedata.category(near)[0] not in "LMN" or un(near) and un(start[-1])):
+            rest = t[len(start):].strip(" ,:;.-\u060c\uff0c\uff1a\u3001\u2026")
+            link = leads[0].rstrip(" .\u2026").split(" ")[-1].lower()
+            if " " in leads[0] and rest.lower().startswith(link + " "):         # the linking word ("that") is not part of it
+                rest = rest[len(link):].strip()
+            return None if not rest or t[-1] in "?\uff1f\u061f" else rest[:CHAT["remembered"]["chars"]]
+    return None
+
+
+def remembered(question, lines, usual=()):
+    """Which remembered lines stand beside a question: the places of those that share a telling word with it, most shared first."""
+    asked = [w for w in dict.fromkeys(rian_zap.words(question)) if len(w) > 1 and w not in usual]
+    points = [sum(any(rian_zap._same(w, x) for x in rian_zap.words(line)) for w in asked) for line in lines]
+    return [i for i in sorted(range(len(lines)), key=lambda i: (-points[i], i)) if points[i]][:CHAT["remembered"]["max"]]
 
 
 def _says(text, phrases):

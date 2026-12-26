@@ -10,7 +10,7 @@ import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { rcCheck } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
 import { rzForm } from "./rianzap.js";
-import { rzSame, rzWords } from "./rianfind.js";
+import { rzSame, rzUnspaced, rzWords } from "./rianfind.js";
 import type { RzFormKind } from "./rianzap.js";
 
 export type RhState = "writing" | "done" | "stopped" | "held" | "help";
@@ -98,6 +98,23 @@ export function rhAsked(chat: RhChat, i: number, records: readonly RhSource[] = 
     out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : { value });
   }
   return out.slice(0, RIAN_CHAT.asked_max);
+}
+/** What the person asks to remember ("Remember that our supplier comes on Tuesday"), or null. leads: rn_mem_lead and rn_mem_short in their language; a question is never kept. */
+export function rhToRemember(text: string, leads: readonly string[]): string | null {
+  const t = text.normalize("NFC").trim().split(/\s+/).join(" "), link = leads[0]!.replace(/[ .\u2026]+$/, "").split(" ").pop()!.toLowerCase();
+  for (const lead of leads) {
+    const start = lead.normalize("NFC").replace(/[ .,\u2026]+$/, ""), near = Array.from(t.slice(start.length))[0] ?? "";
+    if (!start || t.slice(0, start.length).toLowerCase() !== start.toLowerCase() || /[\p{L}\p{M}\p{N}]/u.test(near) && !(rzUnspaced(near) && rzUnspaced(Array.from(start).pop()!))) continue;
+    let rest = t.slice(start.length).replace(/^[ ,:;.\-\u060c\uff0c\uff1a\u3001\u2026]+|[ ,:;.\-\u060c\uff0c\uff1a\u3001\u2026]+$/g, "");
+    if (leads[0]!.includes(" ") && rest.toLowerCase().startsWith(link + " ")) rest = rest.slice(link.length).trim();   // the linking word ("that") is not part of it
+    return !rest || /[?\uff1f\u061f]$/.test(t) ? null : Array.from(rest).slice(0, RIAN_CHAT.remembered.chars).join("");
+  }
+  return null;
+}
+/** Which remembered lines stand beside a question: the places of those that share a telling word with it, most shared first. */
+export function rhRemembered(question: string, lines: readonly string[], usual: ReadonlySet<string> = new Set()): number[] {
+  const asked = [...new Set(rzWords(question))].filter((w) => rhLen(w) > 1 && !usual.has(w)), points = lines.map((l) => { const has = rzWords(l); return asked.filter((w) => has.some((x) => rzSame(w, x))).length; });
+  return lines.map((_, i) => i).filter((i) => points[i]).sort((a, b) => points[b]! - points[a]! || a - b).slice(0, RIAN_CHAT.remembered.max);
 }
 /** Whether one of these words or phrases ("profit, margin") stands in a text, with another ending too. */
 function rhSays(text: string, phrases: string): boolean { const ws = rzWords(text); return phrases.split(", ").map(rzWords).some((p) => p.length > 0 && p.every((x) => ws.some((y) => rzSame(x, y)))); }

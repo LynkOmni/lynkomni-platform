@@ -74,7 +74,8 @@ import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import type { RianDemo } from "../../../ts/src/riandemo.js";
 import type { rpEntry } from "../../../ts/src/rianplans.js";
-import { chatDigest, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
+import { mask } from "../../../ts/src/chat.js";
+import { chatDigest, chatPictureHtml, chatToEnd, codeWords, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
@@ -395,7 +396,7 @@ function notificationSettings(): string {
 /** LynkAssist's chat (ts/src/rianview.ts) for a person, from the page's later part; its models are a sample here, its ready answers are the real ones. */
 const RO: RianDemo = madeLater<RianDemo>((): RianDemo => new (late<typeof RianDemo>("RianDemo"))({ t, icon, picture: (place) => chatPictureHtml(CHAT, "assistant", place), day: new Date(T_NOW() * 1000).toISOString().slice(0, 10),
   number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang,
-  country: () => S.country, online: () => S.link !== "offline", redraw: () => roDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledge(), role: () => "person", plan: "free", trade: () => "person", canRead: ["message"] }));
+  country: () => S.country, online: () => S.link !== "offline", redraw: () => roDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledge(), role: () => "person", memory: { lines: () => (MDP.memoryOn ? MD_MEM.map((m) => (m.own ? m.what : t(m.what))) : []), keep: (text) => mdKeep(text) }, plan: "free", trade: () => "person", canRead: ["message"] }));
 function roDraw(): void { const f = document.activeElement as HTMLTextAreaElement | null, id = f?.id ?? "", at = f && "selectionStart" in f ? f.selectionStart : null; draw(); if (!id.startsWith("rn-")) return; const n = document.getElementById(id) as HTMLTextAreaElement | null; n?.focus({ preventScroll: true }); if (n && at !== null) n.setSelectionRange(at, at); }
 const roHtml = (): string => { if (lateReady()) return RO.html(); whenLate(() => { if (S.screen === "assist") draw(); }); return skeletonHtml("list", t("loading")); };
 const ASSIST_DEMO: Record<string, string> = { change_language: "ah_demo_lang", lock_everything: "lock_title" };
@@ -489,12 +490,17 @@ const MCD: MyCards = madeLater((): MyCards => new (late<typeof MyCards>("MyCards
   late<typeof kdSample>("kdSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100, (n) => late<typeof rwAddDays>("rwAddDays")(lvDay(), -n)), (name, last4) => { const [g = "", tier = ""] = name.split(":"); return t("card_line", { name: cardPlanName(g, tier), last4 }); }));
 const MRP: MyPapers = madeLater((): MyPapers => new (late<typeof MyPapers>("MyPapers"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mrp:", online: () => S.link !== "offline" }, late<typeof rwPapers>("rwPapers")(lvDay())));
 // LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
-let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
+let MD_MEM: { id: string; what: string; at: number; own?: boolean }[] = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
+/** "Remember that…" in LynkAssist's chat: kept on the page What LynkOmni keeps, never a card number or a code. */
+function mdKeep(text: string): "rn_mem_done" | "rn_mem_off" | "rn_mem_secret" | "rn_mem_no" {
+  const what = text.trim(); if (!MDP.memoryOn) return "rn_mem_off"; if (!what || MD_MEM.length >= 200) return "rn_mem_no"; if (mask(CHAT, what, codeWords(t)).found.length) return "rn_mem_secret";
+  if (!MD_MEM.some((m) => m.own && m.what === what)) MD_MEM = [{ id: `own${T_NOW()}-${MD_MEM.length}`, what, at: T_NOW(), own: true }, ...MD_MEM]; return "rn_mem_done";
+}
 const mdSafe = (m: { id: string }): boolean => { const l = S.lines.find((x) => m.id.startsWith(`${x.nid}-`)); return !!l && !l.read && ["security", "safety"].includes(MESSAGES.kinds[l.kind]?.area ?? ""); };   // a safety message not read yet stays
 const mdDrop = <T,>(list: T[], keep: (x: T) => boolean): boolean => { const n = list.length, left = list.filter(keep); list.splice(0, n, ...left); return left.length < n; };
 const MDP = new MyDataPage({
   assist: { lines: () => S.history.map((h) => ({ id: String(h.at), what: t(ASSIST_DEMO[h.action] ?? h.action), at: h.at / 1000 })), drop: (id) => mdDrop(S.history, (h) => String(h.at) !== id) },
-  memory: { lines: () => MD_MEM.map((m) => ({ ...m, what: t(m.what) })), drop: (id) => { const n = MD_MEM.length; MD_MEM = MD_MEM.filter((m) => m.id !== id); return MD_MEM.length < n; } },
+  memory: { lines: () => MD_MEM.map((m) => ({ id: m.id, at: m.at, what: m.own ? m.what : t(m.what) })), drop: (id) => { const n = MD_MEM.length; MD_MEM = MD_MEM.filter((m) => m.id !== id); return MD_MEM.length < n; } },
   messages: { lines: () => [...S.sent].sort((a, b) => b.at - a.at).map((m) => ({ id: m.id.replace(/:/g, "."), what: t(m.title), at: m.at / 1000, stays: mdSafe(m) })), drop: (id) => mdDrop(S.sent, (m) => m.id.replace(/:/g, ".") !== id || mdSafe(m)) },
   searches: { clear: () => clearKept("recent_searches") }, checks: { count: () => MCK.list.length }, votes: { count: () => MV.list.length }, sign_ins: { count: () => S.sessions.length }, orders: {},
 }, (step, page) => {

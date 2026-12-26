@@ -53,7 +53,13 @@ def files():
     doubt = C.new_chat("d", "ama", "2026-12-25")
     C.say(doubt, "Our margin?", "2026-12-25", True)
     C.doubt(doubt, "profit, margin", "cost", REC)
-    cases = {"asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
+    LEADS = {"en": ["Remember that…", "Remember"], "fr": ["Se souvenir que…", "Souviens-toi"], "de": ["Merke dir, dass…", "Merke dir"], "zh": ["记住…", "记住"], "he": ["לזכור ש…", "תזכור"], "tr": ["Şunu hatırla…", "Şunu hatırla"]}
+    SAID = [("en", "Remember that our supplier delivers on Tuesdays."), ("en", "remember:  the till opens at 7"), ("en", "REMEMBER THAT"), ("en", "Remember that Ama is off?"), ("en", "Remembered it"), ("en", "Do you remember that"), ("fr", "Souviens-toi que le livreur vient mardi"), ("de", "merke dir, dass Ama kommt"),
+            ("de", "Merke dir dass Ama kommt"), ("zh", "记住我们周二收货"), ("he", "תזכור הספק מגיע"), ("tr", "Şunu yaz"), ("en", "Remember that " + "x" * 300)]
+    LINES = ["Our supplier delivers on Tuesdays", "The shop opens at 7", "Ama is off on Fridays", "我们周二收货", "The supplier is Kivu Paper"]
+    ASKS = [("When does our supplier deliver?", ["does", "our", "when"]), ("什么时候收货", []), ("Tell me a joke", []), ("supplier", []), ("", [])]
+    memory = {"leads": LEADS, "said": [[k, t, C.to_remember(t, LEADS[k])] for k, t in SAID], "lines": LINES, "asks": [[q, u, C.remembered(q, LINES, u)] for q, u in ASKS]}
+    cases = {"memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],
              "stores": stores, "deletes": deletes, "gone": gone, "expired": [[p, C.expired(stores, {"ama": p, "joe": "free"}, "2026-12-25")] for p in ("free", "max")],
