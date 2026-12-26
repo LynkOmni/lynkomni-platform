@@ -43,7 +43,11 @@ def case(seed, zone, day0, steps):
         elif m < .82:
             i = r.choice([j for j in codes if L[j]["state"] == "confirmed"] or ["bk0"])
             if i in L: act("door", [codes[i], "pl1", "dee"], L[i]["from"] if r.random() < .6 else None); act("review", [i, r.randrange(0, 7), r.choice([None, "ref-2"]), L[i]["customer"]]); act("reply", [i, r.choice(["ref-3", " "]), r.choice(["dee", "sam"])])
-        elif m < .84: act("stars", [svc])
+        elif m < .82 + .015: act("stars", [svc])
+        elif m < .855:
+            d = lambda n: B.day_plus(B.date_of(c.t, zone), n).replace("-", ""); n = r.randrange(1, 9); E = "BEGIN:VEVENT\r\n%s\r\nEND:VEVENT\r\n"
+            rows = [f"UID:a{n}\r\nDTSTART;VALUE=DATE:{d(n)}\r\nDTEND;VALUE=DATE:{d(n + 2)}", f"UID:b{n}\r\nDTSTART:{d(n)}T101500Z\r\nDURATION:PT1H30M", f"UID:c\r\nDTSTART;TZID=Asia/Tokyo:{d(3)}T080000\r\nDTEND;TZID=\"Asia/Tokyo\":{d(3)}T0930\r\n 00", "UID:d\r\nDTSTART:20270231T100000Z\r\nDURATION:P1D", f"UID:e\r\nSTATUS:CANCELLED\r\nDTSTART:{d(1)}T080000Z\r\nDURATION:P1W", f"DTSTART;TZID=No/Where:{d(2)}T080000\r\nDURATION:P1D"]
+            act("read_calendar", [r.choice(["un5", "un2", "un6", "un99"]), "other.example", ("BEGIN:VCALENDAR\r\n" if r.random() < .9 else "") + "".join(E % x for x in r.sample(rows, r.randrange(0, 6))) + "END:VCALENDAR\r\n", r.choice(["dee", "max", "sam"])])
         else:
             got = act("hold", [svc, ask_for(r, svc, c.t, zone), cu, "lynkbooking", False, None])
             if got["ok"]:
@@ -52,7 +56,7 @@ def case(seed, zone, day0, steps):
                 elif y < .65 and good: act("use_gift", [got["id"], r.choice(good), r.choice([f"rest{k}", f"rest{k}", None])]); gifts.append(f"rest{k}")
                 elif y < .7: act("paid", [got["id"], max(1, got["quote"]["total"]), f"p{k}"])
                 elif y < .9: act("book", [got["id"]])
-        if k % 30 == 29 or k == steps - 1: done[-1]["all"] = {"bookings": [[b["id"], b["state"], b["pass"], b["owed_back"], e.paid_in(b)] for b in L.values()], "left": [[i, x.uses_left(i)] for i in x.s["passes"]], "gifts": [[g["id"], g["amount"], g["paid"], g["used"], g["until"]] for g in x.s["gifts"].values()], "stars": [x.stars(v) for v in sorted(e.s["services"])]}
+        if k % 30 == 29 or k == steps - 1: done[-1]["all"] = {"bookings": [[b["id"], b["state"], b["pass"], b["owed_back"], e.paid_in(b)] for b in L.values()], "left": [[i, x.uses_left(i)] for i in x.s["passes"]], "busy": len(e.s["busy"]), "gifts": [[g["id"], g["amount"], g["paid"], g["used"], g["until"]] for g in x.s["gifts"].values()], "stars": [x.stars(v) for v in sorted(e.s["services"])]}
     return {"zone": zone, "steps": done}
 
 

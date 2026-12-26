@@ -59,7 +59,7 @@ class LiveBookings:
                  "pass_on": s._pass_on, "pay": s._pay, "share": s._share, "day": s._day, "door": s._door, "answer": s._answer, "no_show": s._no_show, "settle": s._settle, "clash": s._clash, "back": s._back, "join": s._join, "units": s._units, "setup": s._setup, "place": s._place, "unit": s._unit, "service": s._service, "session": s._session, "block": s._block, "offer": s._offer, "desk": s._desk, "acts": s._acts}
         s.done, s.more = Table(db, "bk_acts"), Table(db, "bk_plus")
         s.plus = {"rules": s._rules, "last": s._last, "form": s._form, "pass_sell": s._pass_sell, "pass_cash": s._pass_cash, "gift_sell": s._gift_sell, "gift_cash": s._gift_cash, "reply": s._reply,                      # the business
-                  "use_pass": s._use_pass, "use_gift": s._use_gift, "gift_back": s._gift_back, "answers": s._answers, "review": s._review, "repeat": s._repeat}                                                              # the customer
+                  "use_pass": s._use_pass, "use_gift": s._use_gift, "gift_back": s._gift_back, "answers": s._answers, "review": s._review, "repeat": s._repeat, "calendar": s._calendar}                                                              # the customer
         s.ops |= {**s.plus, "passes": s._passes, "reviews": s._reviews, "prices": s._prices}
         s.does = {"add_place": s._a_place, "add_unit": lambda e, m, by, a: e.add_unit(a["place"], a["name"], a["kind"], by, a.get("fits", 1), a.get("hours")), "add_service": lambda e, m, by, a: e.add_service(by, **a), "add_session": lambda e, m, by, a: e.add_session(by, a["service"], a["from"], a.get("minutes"), a.get("room", 0), a.get("seats")),
                   "block": lambda e, m, by, a: e.block(by, a["unit"], a["from"], a["to"], a.get("why") or "", a.get("outside")), "sell": s._a_sell, "book": lambda e, m, by, a: e.book(a["id"]), "cash": lambda e, m, by, a: e.paid(a["id"], a["amount"], CASH + a["ref"]), "cash_back": lambda e, m, by, a: e.refunded(a["id"], a["amount"], CASH + a["ref"]),
@@ -67,7 +67,7 @@ class LiveBookings:
                   "units": lambda e, m, by, a: e.to_units(a["id"], a["units"], by), "ends_at": lambda e, m, by, a: e.ends_at(a["id"], a["to"], a["quote"], by), "less": lambda e, m, by, a: e.less(a["id"], a["amount"], a["tag"], by), "wait": lambda e, m, by, a: e.wait(a["service"], s._ask(a), s._named(e, m, a["customer"])), "leave_wait": lambda e, m, by, a: e.leave_wait(a["id"], e.s["waits"][a["id"]]["customer"]),
                   "in": lambda e, m, by, a: e.self_in(a["id"], e.get(a["id"])["customer"]), "door": s._a_door, "pass_sell": lambda e, m, by, a: s._pass_sell(e, m, by, a), "pass_cash": s._pass_cash, "use_pass": lambda e, m, by, a: e.plus.use_pass(a["id"], a["pass"], s._shown(e.get(a["id"])["customer"]) == s._shown(e.s["plus"]["passes"][a["pass"]]["customer"])),
                   "gift_sell": lambda e, m, by, a: e.plus.gift(a["amount"], a["currency"], a["days"], GIVEN + str(a["code"])), "gift_cash": s._gift_cash, "use_gift": lambda e, m, by, a: e.plus.use_gift(a["id"], GIVEN + str(a["code"]), GIVEN + str(a["rest"]) if a.get("rest") else None), "gift_back": lambda e, m, by, a: e.plus.gift_back(a["id"], GIVEN + str(a["code"])),
-                  "rules": s._rules, "last": s._last, "form": s._form, "answer_for": lambda e, m, by, a: e.plus.answer(a["id"], a["n"], s._keep(m, "booking_answer", str(a["words"])), by), "reply": lambda e, m, by, a: e.plus.reply(a["id"], s._keep(m, "booking_reply", str(a["words"])), by), "offer": lambda e, m, by, a: s._offer(e, m, by, a)}
+                  "rules": s._rules, "last": s._last, "calendar": s._calendar, "form": s._form, "answer_for": lambda e, m, by, a: e.plus.answer(a["id"], a["n"], s._keep(m, "booking_answer", str(a["words"])), by), "reply": lambda e, m, by, a: e.plus.reply(a["id"], s._keep(m, "booking_reply", str(a["words"])), by), "offer": lambda e, m, by, a: s._offer(e, m, by, a)}
 
     # ---- kept and written
     def engine(s, m):
@@ -291,6 +291,10 @@ class LiveBookings:
     def _passes(s, e, m, who, a):
         """The person's own passes; at the desk every pass, with the name it was sold to."""
         desk = e.may(who, "desk"); return {"ok": True, "passes": [{**{k: p[k] for k in ("id", "name", "services", "uses", "price", "currency")}, "left": e.plus.uses_left(p["id"]), "until": p["paid"]["t"] + p["days"] * B.DAY if p["paid"] else None, **({"customer": s._shown(p["customer"])} if desk else {})} for p in e.s["plus"]["passes"].values() if desk or p["customer"] == who]}
+
+    def _calendar(s, e, m, who, a):
+        """Another site's calendar file for one unit: what is taken there is taken here."""
+        r = e.plus.read_calendar(a["unit"], str(a["site"])[:80], str(a["text"])[:2_000_000], who); return {**r, "clash": [e.get(i)["told"]["id"] for i in r["clash"]]} if r.get("clash") else r
 
     def _prices(s, e, m, who, a): return {"ok": True, **e.plus.prices(a["service"], a["date"], a["days"], a["nights"], a["guests"])}
 

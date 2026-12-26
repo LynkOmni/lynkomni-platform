@@ -2,6 +2,9 @@
 offers, the same time again, passes, gifts, questions before the visit and reviews. It must agree with ts/src/bookplus.ts on every case of
 contract/vectors/booking-plus.v1.json (python3 tools/booking_plus_vectors.py after a change). Only the provider's answer, or cash taken at the desk, makes a pass
 or a gift paid; codes are kept only as digests; words people write are only references. Everything is plain dicts inside the engine's own state ("plus")."""
+import re
+from datetime import datetime
+
 from core import bookings as B
 
 P = B.R["plus"]
@@ -152,6 +155,22 @@ class Plus:
         until = max(G[p["ref"][5:]]["until"] for p in by); r = s.b.refunded(booking, amount, f"back:{booking}")
         return {"ok": True, "id": s._new(code, amount, b["quote"]["currency"], until, f"back:{booking}")} if r["ok"] else r
 
+    # ---- calendars kept in step with other sites: each event blocks the unit once, and one that is gone from the file frees it again
+    def read_calendar(s, unit, site, text, by):
+        u = s.b.s["units"].get(unit)
+        if not s.b.may(by, "desk"): return B.no("not_allowed")
+        if not u or not site.strip() or "BEGIN:VCALENDAR" not in text or "END:VCALENDAR" not in text: return B.no("file")
+        zone, keys, clash, added, bad = s.b.s["places"][u["place"]]["zone"], set(), [], 0, 0
+        for ev in events(text, zone):
+            if ev is None: bad += 1; continue
+            key = f"{site}|{unit}|{ev['uid']}|{ev['from']}|{ev['to']}"; keys.add(key)
+            if any(b["outside"] == key for b in s.b.s["busy"]): continue
+            r = s.b.block(by, unit, ev["from"], ev["to"], site, key)
+            if r["ok"]: added += 1; clash += r.get("clash") or []
+            else: bad += 1
+        was = len(s.b.s["busy"]); s.b.s["busy"] = [b for b in s.b.s["busy"] if not (b["outside"] or "").startswith(f"{site}|{unit}|") or b["outside"] in keys or b["to"] <= s.b.now()]
+        return {"ok": True, "added": added, "gone": was - len(s.b.s["busy"]), "bad": bad, "clash": clash}
+
     # ---- questions before the visit; an answer is only a reference to where it is kept
     def set_form(s, service, form, by):
         if not s.b.may(by, "set_up"): return B.no("not_allowed")
@@ -189,3 +208,31 @@ class Plus:
     def stars(s, service):
         l = [r["stars"] for r in s.s["reviews"].values() if s.b.get(r["booking"])["service"] == service]; n = len(l)
         return {"n": n, "tenths": (sum(l) * 20 + n) // (2 * n) if n else None}
+
+
+def events(text, zone):
+    """The events of a calendar file, or None for one that cannot be read. Cancelled and "free" events are left out."""
+    def when(x):
+        m = x and re.fullmatch(r"([0-9]{4})([0-9]{2})([0-9]{2})(?:T([0-9]{2})([0-9]{2})([0-9]{2})(Z?))?", x[1])
+        if not m: return None
+        date = f"{m[1]}-{m[2]}-{m[3]}"
+        if not B.good_date(date): return None
+        if not m[4]: return B.at(date, 0, zone)
+        if m[7]:
+            try: return int(datetime.fromisoformat(f"{date}T{m[4]}:{m[5]}:{m[6]}+00:00").timestamp())
+            except ValueError: return None
+        tz = re.search(r'TZID="?([^;:"]+)"?', x[0])
+        try: return B.at(date, int(m[4]) * 60 + int(m[5]), tz[1] if tz else zone) + int(m[6])
+        except Exception: return None
+    ev = None
+    for l in re.split(r"\r?\n", re.sub(r"\r?\n[ \t]", "", text)):
+        if l == "BEGIN:VEVENT": ev = {}; continue
+        if l == "END:VEVENT" and ev is not None:
+            a = when(ev.get("DTSTART")); d = re.fullmatch(r"P(?:([0-9]+)W)?(?:([0-9]+)D)?(?:T(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)S)?)?", ev.get("DURATION", ("", "-"))[1]); z = None
+            if "DTEND" in ev: z = when(ev["DTEND"])
+            elif a is not None and d: w, y, h, m, c = (int(x or 0) for x in d.groups()); z = a + ((w * 7 + y) * 24 + h) * 3600 + m * 60 + c
+            if ev.get("STATUS", ("", ""))[1] != "CANCELLED" and ev.get("TRANSP", ("", ""))[1] != "TRANSPARENT":
+                uid = ev.get("UID", ("", ""))[1]; yield {"uid": uid, "from": a, "to": z} if a is not None and z is not None and z > a and uid else None
+            ev = None; continue
+        m = re.fullmatch(r"([A-Z-]+)((?:;[^:]*)?):(.*)", l) if ev is not None else None
+        if m: ev[m[1]] = (m[2], m[3].strip())

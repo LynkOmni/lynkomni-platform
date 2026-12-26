@@ -88,6 +88,7 @@ export class DeskPlus extends LiveBookingPlus {
   override stars(service: string): { n: number; tenths: number | null } { return this.counted[service] ?? { n: 0, tenths: null }; }
   override setRules(service: string, rules: BpRules, by: string): BkRes { return this.at.more("rules", by, { service, rules }, () => super.setRules(service, rules, by)); }
   override setLast(service: string, within_s: number, bp: number, by: string): BkRes { return this.at.more("last", by, { service, within_s, bp }, () => super.setLast(service, within_s, bp, by)); }
+  override readCalendar(unit: string, site: string, text: string, by: string): ReturnType<LiveBookingPlus["readCalendar"]> { return this.at.more("calendar", by, { unit, site, text }, () => super.readCalendar(unit, site, text, by)); }
   override setForm(service: string, form: readonly { q: string; must: boolean }[], by: string): BkRes { return this.at.more("form", by, { service, form }, () => super.setForm(service, form, by)); }
   override sellPass(x: Parameters<LiveBookingPlus["sellPass"]>[0]): BkRes { const { by, ...a } = x; return this.at.more("pass_sell", by, a, () => super.sellPass(x)); }
   override passPaid(id: string, amount: number, ref: string): BkRes { return this.at.more("pass_cash", this.at.by, { pass: id, amount, ref }, () => super.passPaid(id, amount, ref), undefined); }

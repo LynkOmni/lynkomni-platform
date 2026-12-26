@@ -120,6 +120,12 @@ class PassesGiftsAndReviews(Base):
         self.assertEqual(self.ok("cu9", "look")["more"]["stars"][self.cut], {"n": 2, "tenths": 45}); self.assertEqual(self.do("cu1", "reviews")["why"], "not_allowed"); l = self.ok("dee", "reviews")["reviews"]; self.assertEqual((l[0]["words"], l[0]["reply"], l[1]["words"]), ("Very kind, call me on 555", None, None)); self.assertNotIn("555", json.dumps(self.do("cu9", "look")))
         self.ok("dee", "reply", booking=l[0]["booking"], words="Thank you"); self.assertEqual(self.ok("dee", "reviews")["reviews"][0]["reply"], "Thank you"); self.assertNotIn("Very kind", json.dumps([dict(v) for _, v in self.b.more.items()]))
 
+    def test_another_sites_calendar_takes_the_time_here_and_gives_it_back(self):
+        """Ann is taken on the other site from 10:00 to 12:00 UTC on 10 December, 49 hours from now."""
+        f = lambda *l: "BEGIN:VCALENDAR\r\n" + "".join(f"BEGIN:VEVENT\r\nUID:{u}\r\nDTSTART:{a}\r\nDTEND:{z}\r\nSUMMARY:Jane\r\nEND:VEVENT\r\n" for u, a, z in l) + "END:VCALENDAR"
+        i = self.went(49); self.ok("cu1", "book", booking=i); r = self.ok("dee", "calendar", unit=self.ann, site="other", text=f(("a", "20261210T100000Z", "20261210T120000Z"))); self.assertEqual((r["added"], r["clash"]), (1, [i])); self.assertEqual(self.do("cu2", "hold", service=self.cut, ask=self.at(50))["why"], "full"); self.assertNotIn("Jane", json.dumps([dict(v) for _, v in self.b.setup.items()]))
+        self.assertEqual(self.ok("dee", "calendar", unit=self.ann, site="other", text=f())["gone"], 1); self.ok("cu2", "hold", service=self.cut, ask=self.at(50)); self.assertEqual(self.do("cu2", "calendar", unit=self.ann, site="x", text=f())["why"], "not_allowed")
+
     def test_rules_questions_and_the_same_time_again(self):
         self.ok("max", "rules", service=self.cut, rules={"notice_s": 2 * H}); self.assertEqual(self.do("cu1", "hold", service=self.cut, ask=self.at(1))["why"], "too_soon"); self.assertEqual(self.do("dee", "rules", service=self.cut, rules={})["why"], "not_allowed"); self.ok("max", "form", service=self.cut, form=[{"q": "Allergies?", "must": True}])
         r = self.ok("cu1", "repeat", service=self.cut, ask=self.at(24), every=7, times=3); self.assertEqual((len(r["made"]), len(r["made"][0]), r["missed"]), (3, 36, [])); self.assertEqual(self.ok("cu1", "answers", booking=r["made"][0], list=[[0, "Nuts"]])["missing"], []); self.assertNotIn("Nuts", json.dumps([dict(v) for _, v in self.b.more.items()]))
