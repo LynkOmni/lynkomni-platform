@@ -1352,7 +1352,7 @@
    "trigger": "schedule:daily",
    "action": "A saved layout nobody used is told 7 days and 1 day before it goes, moved to Deleted Layouts for 30 days, and only then removed; what is still needed is never touched",
    "level": "auto",
-   "assist": "none",
+   "assist": null,
    "touches": [],
    "customer_message": false,
    "offline": false,
