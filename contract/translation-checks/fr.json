@@ -168,6 +168,20 @@
    "retranslated": 15,
    "texts": 162
   },
+  "control-center": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-26",
+   "fingerprint": "b955de06304efed28f4fbf81cf466336b0fa6321e423402f61adc02f965e07fd",
+   "retranslated": 0,
+   "texts": 383
+  },
   "counter-tablet": {
    "checks": [
     "counts",
