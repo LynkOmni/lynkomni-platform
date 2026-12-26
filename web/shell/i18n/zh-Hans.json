@@ -702,7 +702,7 @@
   "ppl_at_billing": "本月计入的内容",
   "ppl_at_by_hand": "手动签到",
   "ppl_at_camera_needed": "此人需要摄像头。",
-  "ppl_at_cert_code": "核验编码",
+  "ppl_at_cert_code": "核验码",
   "ppl_at_cert_note": "任何人都可以凭证书编码核实其真伪。",
   "ppl_at_cert_tier": "LynkAttend Pro 和 Max 提供证书。",
   "ppl_at_certificates": "出勤证书",

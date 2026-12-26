@@ -702,7 +702,7 @@
   "ppl_at_billing": "이번 달에 집계되는 항목",
   "ppl_at_by_hand": "수동으로 출근 기록",
   "ppl_at_camera_needed": "이 사람에게는 카메라가 필요합니다.",
-  "ppl_at_cert_code": "코드 확인",
+  "ppl_at_cert_code": "확인 코드",
   "ppl_at_cert_note": "누구나 코드로 증명서가 진짜인지 확인할 수 있습니다.",
   "ppl_at_cert_tier": "증명서는 LynkAttend Pro와 Max에서 제공됩니다.",
   "ppl_at_certificates": "출석 증명서",

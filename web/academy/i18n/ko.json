@@ -47,7 +47,7 @@
   "ac_cards": "기억할 카드",
   "ac_cards_due": "오늘 복습할 카드: {n}",
   "ac_cards_rule": "아는 카드는 나중에 다시 나옵니다. 나머지는 내일 다시 나옵니다.",
-  "ac_cert_code": "코드 확인",
+  "ac_cert_code": "확인 코드",
   "ac_cert_expired": "끝남",
   "ac_cert_expiring": "곧 끝남",
   "ac_cert_rule": "누구나 코드로 수료증을 확인할 수 있습니다. 점수는 절대 표시되지 않습니다.",

@@ -702,7 +702,7 @@
   "ppl_at_billing": "Vad som räknas den här månaden",
   "ppl_at_by_hand": "Checka in för hand",
   "ppl_at_camera_needed": "En kamera behövs för den här personen.",
-  "ppl_at_cert_code": "Kontrollera kod",
+  "ppl_at_cert_code": "Kontrollkod",
   "ppl_at_cert_note": "Vem som helst kan kontrollera att ett intyg är äkta med dess kod.",
   "ppl_at_cert_tier": "Intyg ingår i LynkAttend Pro och Max.",
   "ppl_at_certificates": "Närvarointyg",

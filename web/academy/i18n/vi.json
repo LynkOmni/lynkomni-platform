@@ -47,7 +47,7 @@
   "ac_cards": "Thẻ ghi nhớ",
   "ac_cards_due": "Thẻ cần ôn hôm nay: {n}",
   "ac_cards_rule": "Thẻ bạn đã biết sẽ quay lại sau. Các thẻ khác quay lại vào ngày mai.",
-  "ac_cert_code": "Kiểm tra mã",
+  "ac_cert_code": "Mã kiểm tra",
   "ac_cert_expired": "Hết hạn",
   "ac_cert_expiring": "Sắp hết hạn",
   "ac_cert_rule": "Ai cũng có thể kiểm tra chứng chỉ bằng mã của nó. Điểm của bạn không bao giờ hiện ra.",

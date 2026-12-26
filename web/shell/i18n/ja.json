@@ -702,7 +702,7 @@
   "ppl_at_billing": "今月の集計対象",
   "ppl_at_by_hand": "手動で出勤記録",
   "ppl_at_camera_needed": "この人にはカメラが必要です。",
-  "ppl_at_cert_code": "コードを確認",
+  "ppl_at_cert_code": "確認コード",
   "ppl_at_cert_note": "証明書が本物かどうかは、誰でもコードで確認できます。",
   "ppl_at_cert_tier": "証明書は LynkAttend Pro と Max で使えます。",
   "ppl_at_certificates": "出席証明書",

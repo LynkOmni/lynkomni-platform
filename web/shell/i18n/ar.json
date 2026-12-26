@@ -702,7 +702,7 @@
   "ppl_at_billing": "ما يُحتسب هذا الشهر",
   "ppl_at_by_hand": "تسجيل الحضور يدويًا",
   "ppl_at_camera_needed": "يحتاج هذا الشخص إلى كاميرا.",
-  "ppl_at_cert_code": "التحقق من الرمز",
+  "ppl_at_cert_code": "رمز التحقق",
   "ppl_at_cert_note": "يستطيع أي شخص التحقق من صحة الشهادة برمزها.",
   "ppl_at_cert_tier": "الشهادات متاحة مع LynkAttend Pro و Max.",
   "ppl_at_certificates": "شهادات الحضور",

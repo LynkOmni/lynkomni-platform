@@ -702,7 +702,7 @@
   "ppl_at_billing": "Ce qui est compté ce mois-ci",
   "ppl_at_by_hand": "Pointer à la main",
   "ppl_at_camera_needed": "Une caméra est nécessaire pour cette personne.",
-  "ppl_at_cert_code": "Vérifier le code",
+  "ppl_at_cert_code": "Code de vérification",
   "ppl_at_cert_note": "Chacun peut vérifier qu'une attestation est vraie grâce à son code.",
   "ppl_at_cert_tier": "Les attestations sont incluses dans LynkAttend Pro et Max.",
   "ppl_at_certificates": "Attestations de présence",
