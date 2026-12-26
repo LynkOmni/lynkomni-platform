@@ -3431,9 +3431,16 @@
     {
      "id": "organiser_screens",
      "leader": "The organiser runs elections of any size alone once trained",
-     "lynkomni": "Not yet: the organiser's side in full in the Business app",
+     "lynkomni": "The organiser prepares a vote, adds and locks the voters, sees every key holder's part, makes and gives voting sheets, tests the ballot, opens, watches turnout that points at nobody, closes later only with a second person, opens the count together and makes it official, on the computer and in the Business app; what is wrong is told before it opens, checked against the organisation's own rules",
+     "built": true,
+     "where": "catalog/vote.v1.json desk, core/vote_desk.py, services/vote_desk.py, ts/src/votedesk.ts, ts/src/voteorg.ts, ts/src/voteorgview.ts"
+    },
+    {
+     "id": "polling_places",
+     "leader": "Polling places and paper run beside the online vote",
+     "lynkomni": "Not yet: polling places that work without internet, mobile boxes, the observers' room, paper audits and recounts, printing sheets, the election calendar, candidates' papers, election staff and archives",
      "built": false,
-     "build_in": "14"
+     "build_in": "13"
     },
     {
      "id": "proven_in_public_elections",
@@ -3472,7 +3479,14 @@
     "VOT-25",
     "VOT-26",
     "VOT-27",
-    "VOT-28"
+    "VOT-28",
+    "VOT-29",
+    "VOT-30",
+    "VOT-31",
+    "VOT-32",
+    "VOT-33",
+    "VOT-34",
+    "VOT-35"
    ],
    "status": "compared",
    "compared": "2026-12-22"
