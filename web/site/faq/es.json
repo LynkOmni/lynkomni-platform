@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Una persona comprobó que incumplía una regla. Le decimos cuál y por qué."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo encuentro un lugar y obtengo indicaciones?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra LynkMap, escriba una calle, una ciudad, un código de lugar o coordenadas y toque «Buscar». Luego toque «Ir aquí»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Funciona LynkMap sin internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Mientras tenga internet, acerque el mapa al lugar adonde va, toque «Más» y luego «Guardar esta zona»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo informo de un error en el mapa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Toque el lugar. Si el nombre está mal, abra «Aquí ha cambiado un nombre». Si hay una inundación o una carretera cerrada, abra «Informar sobre la carretera»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo envío a alguien un lugar exacto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Toque el lugar, abra «Guardar este lugar» y escriba en qué fijarse, por ejemplo una puerta azul. Luego toque «Compartir este lugar»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap no muestra dónde estoy. ¿Qué puedo hacer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Toque «Mi posición». Si no se le puede localizar, LynkMap dice por qué y qué hacer."
+   }
   }
  ]
 }

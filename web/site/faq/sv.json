@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "En person fann att den bröt mot en regel. Vi berättar vilken och varför."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur hittar jag en plats och får en vägbeskrivning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna LynkMap, skriv en gata, en ort, en platskod eller koordinater och tryck på ”Hitta”. Tryck sedan på ”Åk hit”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Fungerar LynkMap utan internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Medan du har internet zoomar du in på platsen du ska till, trycker på ”Mer” och sedan på ”Spara det här området”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur rapporterar jag ett fel på kartan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tryck på platsen. Vid fel namn öppnar du ”Ett namn har ändrats här”. Vid översvämning eller avstängd väg öppnar du ”Rapportera vägen”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur skickar jag en exakt plats till någon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tryck på platsen, öppna ”Spara den här platsen” och skriv vad man ska titta efter, till exempel en blå grind. Tryck sedan på ”Dela den här platsen”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap visar inte var jag är. Vad kan jag göra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tryck på ”Min position”. Om du inte kan hittas säger LynkMap varför och vad du ska göra."
+   }
   }
  ]
 }

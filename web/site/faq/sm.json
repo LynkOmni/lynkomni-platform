@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Na iloa e se tagata ua solia ai se tulafono. Matou te taʻu atu po o le fea ma le māfuaʻaga."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou maua se nofoaga ma ona faʻatonuga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala le LynkMap, tusi se auala, se taulaga, se code o le nofoaga po o faʻamaopoopoga, ona oomi lea o le “Suʻe”. Ona oomi lea o le “Alu iinei”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E galue le LynkMap e aunoa ma le initaneti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. A o i ai le initaneti, faʻalatalata mai le mea e te alu i ai, oomi le “Isi mea” ona sosoʻo lea ma le “Teu lenei vaega”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou lipotia se mea sese i le faʻafanua?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oomi le nofoaga. Mo se igoa sese, tatala le “Ua sui se igoa iinei”. Mo se lologa po o se auala tapunia, tatala le “Lipoti le auala”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou lafo atu i se tasi se nofoaga saʻo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oomi le nofoaga, tatala le “Teu lenei nofoaga” ma tusi le mea e vaʻai i ai, e pei o se faitotoʻa lanu moana. Ona oomi lea o le “Faʻasoa lenei nofoaga”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E lē faʻaalia e le LynkMap po o fea ou te i ai. O le ā se mea e mafai ona ou faia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oomi le “O loʻu tulaga”. Afai e lē maua oe, e taʻu atu e le LynkMap pe aiseā ma le mea e fai."
+   }
   }
  ]
 }

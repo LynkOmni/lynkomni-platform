@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "May taong nakakita na lumabag ito sa patakaran. Sinasabi namin kung alin at bakit."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako maghahanap ng lugar at kukuha ng direksyon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang LynkMap, mag-type ng kalye, bayan, code ng lugar o coordinates at pindutin ang “Hanapin”. Pagkatapos, pindutin ang “Pumunta rito”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gumagana ba ang LynkMap nang walang internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Habang may internet, i-zoom ang pupuntahan ninyo, pindutin ang “Higit pa” at saka ang “I-save ang lugar na ito”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako mag-uulat ng mali sa mapa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pindutin ang lugar. Kung mali ang pangalan, buksan ang “May nagbagong pangalan dito”. Kung may baha o saradong kalsada, buksan ang “Iulat ang kalsada”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako magpapadala ng eksaktong lugar sa iba?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pindutin ang lugar, buksan ang “I-save ang lugar na ito” at isulat kung ano ang hahanapin, gaya ng asul na gate. Pagkatapos, pindutin ang “Ibahagi ang lugar na ito”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hindi ipinapakita ng LynkMap kung nasaan ako. Ano ang magagawa ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pindutin ang “Posisyon ko”. Kung hindi kayo mahanap, sasabihin ng LynkMap kung bakit at ano ang gagawin."
+   }
   }
  ]
 }

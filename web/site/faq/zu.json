@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Umuntu uthole ukuthi sephule umthetho. Sikutshela ukuthi yimuphi nokuthi kungani."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngiyithola kanjani indawo nemikhombandlela?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula i-LynkMap, bhala umgwaqo, idolobha, ikhodi yendawo noma izixhumanisi bese uthepha “Thola”. Bese uthepha “Iya lapha”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ingabe i-LynkMap iyasebenza ngaphandle kwe-inthanethi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Usenayo i-inthanethi, sondeza lapho uya khona, thepha “Okuningi” bese uthepha “Londoloza le ndawo”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngilibika kanjani iphutha emephini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Thepha indawo. Uma igama lingalungile, vula “Igama lishintshile lapha”. Uma kunezikhukhula noma umgwaqo uvaliwe, vula “Bika umgwaqo”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngimthumela kanjani umuntu indawo enembile?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Thepha indawo, vula “Londoloza le ndawo” bese ubhala okufanele akubheke, njengesango eliluhlaza okwesibhakabhaka. Bese uthepha “Yabelana ngale ndawo”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I-LynkMap ayiboni lapho ngikhona. Yini engingayenza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Thepha “Lapho ngikhona”. Uma ungatholakali, i-LynkMap isho isizathu nokufanele ukwenze."
+   }
   }
  ]
 }

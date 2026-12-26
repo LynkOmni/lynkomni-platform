@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "A person found that it broke a rule. We tell you which one and why."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find a place and get directions?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open LynkMap, type a street, town, place code or coordinates and tap “Find”. Then tap “Go here”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does LynkMap work without internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. While you have internet, zoom to where you are going, tap “More” and then “Save this area”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I report a mistake on the map?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tap the place. For a wrong name, open “A name has changed here”. For a flood or a closed road, open “Report the road”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I send someone an exact place?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tap the place, open “Save this place” and write what to look for, such as a blue gate. Then tap “Share this place”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap does not show where I am. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tap “My position”. If you cannot be found, LynkMap says why and what to do."
+   }
   }
  ]
 }

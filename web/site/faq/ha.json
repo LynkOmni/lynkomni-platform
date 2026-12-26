@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Wani mutum ya gano ya karya doka. Muna gaya maka wacce da dalili."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta yaya zan nemo wuri kuma in sami hanya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ku buɗe LynkMap, ku rubuta titi, gari, lambar wuri ko daidaitawar wuri sannan ku taɓa “Nemo”. Sannan ku taɓa “Je nan”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin LynkMap yana aiki ba tare da intanet ba?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Eh. Yayin da kuke da intanet, ku matso da wurin da za ku je, ku taɓa “Ƙari” sannan “Ajiye wannan yanki”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta yaya zan ba da rahoton kuskure a taswira?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ku taɓa wurin. Idan suna ba daidai ba ne, ku buɗe “Wani suna ya canza a nan”. Idan ambaliya ko rufaffiyar hanya ce, ku buɗe “Ba da rahoton hanya”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta yaya zan aika wa wani ainihin wuri?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ku taɓa wurin, ku buɗe “Ajiye wannan wuri” ku rubuta abin da za a duba, kamar ƙofa mai shuɗi. Sannan ku taɓa “Raba wannan wurin”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap ba ya nuna inda nake. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ku taɓa “Inda nake”. Idan ba a iya gano ku ba, LynkMap yana faɗin dalili da abin da za ku yi."
+   }
   }
  ]
 }

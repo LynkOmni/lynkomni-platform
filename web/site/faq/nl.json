@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Een mens stelde vast dat er een regel is overtreden. Wij zeggen welke en waarom."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe vind ik een plaats en krijg ik een routebeschrijving?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open LynkMap, typ een straat, stad, plaatscode of coördinaten en tik op ‘Zoeken’. Tik daarna op ‘Hierheen’."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Werkt LynkMap zonder internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Zoom, zolang u internet hebt, in op uw bestemming, tik op ‘Meer’ en daarna op ‘Dit gebied opslaan’."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe meld ik een fout op de kaart?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tik op de plaats. Klopt een naam niet, open dan ‘Hier is een naam veranderd’. Bij een overstroming of afgesloten weg opent u ‘Weg melden’."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe stuur ik iemand een precieze plaats?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tik op de plaats, open ‘Deze plaats bewaren’ en schrijf waarop men moet letten, bijvoorbeeld een blauwe poort. Tik daarna op ‘Deel deze plaats’."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap toont niet waar ik ben. Wat kan ik doen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tik op ‘Mijn positie’. Als u niet gevonden kunt worden, zegt LynkMap waarom en wat u kunt doen."
+   }
   }
  ]
 }

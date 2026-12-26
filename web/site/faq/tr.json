@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Bir kişi, reklamın bir kuralı çiğnediğini gördü. Hangisi olduğunu ve nedenini size söyleriz."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir yeri nasıl bulur ve yol tarifi alırım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkMap'i açın, bir sokak, şehir, yer kodu ya da koordinat yazın ve “Bul” düğmesine dokunun. Ardından “Buraya git” düğmesine dokunun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap internet olmadan çalışır mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. İnternetiniz varken gideceğiniz yeri yakınlaştırın, “Daha fazla” ve ardından “Bu alanı kaydet” düğmesine dokunun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Haritadaki bir hatayı nasıl bildiririm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O yere dokunun. Yanlış bir ad için “Burada bir ad değişti” bölümünü açın. Sel ya da kapalı yol için “Yolu bildir” bölümünü açın."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Birine tam bir yeri nasıl gönderirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O yere dokunun, “Bu yeri kaydet” bölümünü açın ve neye bakılacağını yazın, örneğin mavi bir kapı. Ardından “Bu yeri paylaş” düğmesine dokunun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap nerede olduğumu göstermiyor. Ne yapabilirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "“Konumum” düğmesine dokunun. Yeriniz bulunamazsa LynkMap nedenini ve ne yapacağınızı söyler."
+   }
   }
  ]
 }

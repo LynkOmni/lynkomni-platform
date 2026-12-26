@@ -53,6 +53,21 @@ class HelpRegister(unittest.TestCase):
         self.assertNotIn("{", "".join(q["name"] + q["acceptedAnswer"]["text"] for q in en["mainEntity"]))
 
 
+class HelpOfLynkMap(unittest.TestCase):
+    """LynkMap's articles (MAP, build section 6) name each button exactly as LynkMap's own page names it, in every language."""
+    BUTTONS = {"way_s": ["mp_find", "mp_go_here"], "offline_s": ["mp_more", "mp_o_save"], "mistake_s": ["mp_renamed", "mp_report"], "send_s": ["mp_save", "mp_s_share"], "here_s": ["mp_me"], "here_b1": ["mp_start_here"]}
+
+    def test_every_button_is_named_as_it_is_on_the_map(self):
+        for path in sorted(os.listdir(os.path.join(ROOT, "web", "map", "i18n"))):
+            with open(os.path.join(ROOT, "web", "map", "i18n", path), encoding="utf-8") as f:
+                on_map = json.load(f)["texts"]
+            with open(os.path.join(ROOT, REG["articles_from"], "i18n", path), encoding="utf-8") as f:
+                said = json.load(f)["texts"]
+            for part, names in self.BUTTONS.items():
+                for n in names:
+                    self.assertIn(on_map[n], said[f"hp_a_map_{part}"], (path, part, n))
+
+
 class HelpOffline(unittest.TestCase):
     """The public articles in the signed offline pack, on the pages the register names and on the basic phone's help menu."""
 

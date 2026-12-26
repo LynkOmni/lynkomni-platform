@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Osoba je utvrdila da krši pravilo. Kažemo vam koje i zašto."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da pronađem mjesto i dobijem upute?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite LynkMap, upišite ulicu, grad, kod mjesta ili koordinate i dodirnite „Pronađi“. Zatim dodirnite „Idi ovdje“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Radi li LynkMap bez interneta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Dok imate internet, uvećajte mjesto na koje idete, dodirnite „Više“, a zatim „Sačuvaj ovo područje“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da prijavim grešku na karti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dodirnite mjesto. Za pogrešan naziv otvorite „Ovdje se promijenio naziv“. Za poplavu ili zatvoren put otvorite „Prijavi put“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da nekome pošaljem tačno mjesto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dodirnite mjesto, otvorite „Sačuvaj ovo mjesto“ i napišite šta treba tražiti, na primjer plavu kapiju. Zatim dodirnite „Podijeli ovo mjesto“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap ne prikazuje gdje sam. Šta mogu učiniti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dodirnite „Moj položaj“. Ako vas nije moguće pronaći, LynkMap kaže zašto i šta da uradite."
+   }
   }
  ]
 }

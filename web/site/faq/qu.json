@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Huk runa kamachiyta p’akisqanta tarirqan. Mayqin kasqanta, imarayku kasqantapas niykiku."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatataq huk mayta tarini, ñantapas yachani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkMapta kichay, callita, llaqtata, maypa codigonta utaq coordenadasta qillqaspa “Maskay” nisqata ñit'iy. Chaymanta “Kayman riy” nisqata ñit'iy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿LynkMap internet mana kaptin llamk'anchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arí. Internet kachkaptin, maymanchus rinki chayta hatunyachiy, “Astawan” nisqata, chaymanta “Kay kitita waqaychay” nisqata ñit'iy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatataq mapapi pantayta willani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chay mayta ñit'iy. Suti pantasqa kaptinqa “Kaypi huk suti t'ikrakun” nisqata kichay. Lluqlla utaq ñan wichqasqa kaptinqa “Ñanmanta willay” nisqata kichay."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatataq pimanpas chiqan mayta apachini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chay mayta ñit'iy, “Kay mayta waqaychay” nisqata kichay, ima maskanapaqpas qillqay, anqas punku hina. Chaymanta “Kay kitita rakiy” nisqata ñit'iy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap mana maypi kasqayta rikuchinchu. ¿Imatataq ruwayman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "“Maypi kasqay” nisqata ñit'iy. Mana tarikuptiykiqa LynkMap imaraykuchus, ima ruwanatapas willan."
+   }
   }
  ]
 }

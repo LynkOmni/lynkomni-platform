@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "O persoană a constatat că încalcă o regulă. Vă spunem care și de ce."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum găsesc un loc și primesc indicații?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți LynkMap, scrieți o stradă, un oraș, un cod de loc sau coordonate și atingeți „Găsiți”. Apoi atingeți „Mergeți aici”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap funcționează fără internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Cât timp aveți internet, măriți harta la locul unde mergeți, atingeți „Mai mult” și apoi „Salvați această zonă”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum raportez o greșeală de pe hartă?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Atingeți locul. Pentru un nume greșit, deschideți „Un nume s-a schimbat aici”. Pentru o inundație sau un drum închis, deschideți „Raportați drumul”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum trimit cuiva un loc exact?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Atingeți locul, deschideți „Salvați acest loc” și scrieți ce trebuie căutat, de exemplu o poartă albastră. Apoi atingeți „Distribuiți acest loc”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap nu arată unde sunt. Ce pot face?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Atingeți „Poziția mea”. Dacă nu puteți fi găsit, LynkMap spune de ce și ce este de făcut."
+   }
   }
  ]
 }

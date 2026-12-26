@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Umuntu yasanze ryarenze ku itegeko. Tukubwira iryo ari ryo n’impamvu."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Nabona nte ahantu n'inzira ijyayo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura LynkMap, wandike umuhanda, umujyi, kode y'ahantu cyangwa imirongo ngengamerekezo, ukande kuri “Shaka”. Hanyuma ukande kuri “Jya hano”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap ikora nta interineti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Mu gihe ufite interineti, egereza aho ugiye, ukande kuri “Ibindi” hanyuma kuri “Bika aka gace”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Menyekanisha nte ikosa riri ku ikarita?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kanda aho hantu. Niba izina ari ribi, fungura “Hari izina ryahindutse hano”. Niba ari umwuzure cyangwa umuhanda ufunze, fungura “Menyesha iby'umuhanda”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nohereza nte umuntu ahantu nyahantu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kanda aho hantu, ufungure “Bika aha hantu” wandike icyo yashaka, urugero urugi rw'ubururu. Hanyuma ukande kuri “Sangiza aha hantu”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap ntiyerekana aho ndi. Nakora iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kanda kuri “Aho ndi”. Niba utabonetse, LynkMap ikubwira impamvu n'icyo wakora."
+   }
   }
  ]
 }

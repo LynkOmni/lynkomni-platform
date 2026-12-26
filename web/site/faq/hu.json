@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Egy ember megállapította, hogy szabályt sért. Megmondjuk, melyiket és miért."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan találok meg egy helyet, és hogyan kapok útvonalat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a LynkMap alkalmazást, írjon be egy utcát, várost, helykódot vagy koordinátákat, és koppintson erre: „Keresés”. Ezután koppintson erre: „Menjünk ide”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Működik a LynkMap internet nélkül?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. Amíg van internet, nagyítson arra a helyre, ahová megy, koppintson erre: „Továbbiak”, majd erre: „Terület mentése”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan jelentek egy hibát a térképen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Koppintson a helyre. Hibás névnél nyissa meg ezt: „Itt megváltozott egy név”. Árvíznél vagy lezárt útnál nyissa meg ezt: „Út jelentése”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan küldök el valakinek egy pontos helyet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Koppintson a helyre, nyissa meg ezt: „Hely mentése”, és írja le, mit kell keresni, például egy kék kaput. Ezután koppintson erre: „Hely megosztása”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A LynkMap nem mutatja, hol vagyok. Mit tehetek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Koppintson erre: „Saját helyzetem”. Ha nem található, a LynkMap megmondja, miért, és mit tegyen."
+   }
   }
  ]
 }

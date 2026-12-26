@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Ènìyàn kan rí i pé ó rú òfin. A máa ń sọ èyí tó jẹ́ àti ìdí rẹ̀."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè rí ibì kan kí n sì gba ìtọ́sọ́nà?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ ṣí LynkMap, ẹ tẹ orúkọ òpópónà, ìlú, kóòdù ibi tàbí àmì ìpínlẹ̀, kí ẹ sì fọwọ́ kan “Wá”. Lẹ́yìn náà, ẹ fọwọ́ kan “Lọ síbí”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé LynkMap ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bẹ́ẹ̀ ni. Nígbà tí ẹ ní íńtánẹ́ẹ̀tì, ẹ sún mọ́ ibi tí ẹ ń lọ, ẹ fọwọ́ kan “Síi” lẹ́yìn náà “Fi agbègbè yìí pamọ́”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè ròyìn àṣìṣe lórí máàpù?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ fọwọ́ kan ibẹ̀. Bí orúkọ kò bá tọ́, ẹ ṣí “Orúkọ kan ti yí padà níbí”. Bí omi bá kún tàbí bí ọ̀nà bá di, ẹ ṣí “Ròyìn ọ̀nà”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè fi ibi pàtó ránṣẹ́ sí ẹnìkan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ fọwọ́ kan ibẹ̀, ẹ ṣí “Fi ibí yìí pamọ́” kí ẹ sì kọ ohun tí a máa wò, bíi ẹnu-ọ̀nà aláwọ̀ búlúù. Lẹ́yìn náà, ẹ fọwọ́ kan “Pín ibí yìí”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap kò fi ibi tí mo wà hàn. Kí ni mo lè ṣe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ fọwọ́ kan “Ibi tí mo wà”. Bí a kò bá rí yín, LynkMap máa sọ ìdí rẹ̀ àti ohun tí ẹ máa ṣe."
+   }
   }
  ]
 }

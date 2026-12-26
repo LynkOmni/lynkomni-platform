@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Seseorang mendapati iklan itu melanggar peraturan. Kami memberitahu anda yang mana dan sebabnya."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana saya mencari tempat dan mendapat arah?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka LynkMap, taip jalan, bandar, kod tempat atau koordinat dan ketik “Cari”. Kemudian ketik “Pergi ke sini”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah LynkMap berfungsi tanpa internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Semasa ada internet, zum ke tempat yang anda tuju, ketik “Lagi” dan kemudian “Simpan kawasan ini”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana saya melaporkan kesilapan pada peta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ketik tempat itu. Untuk nama yang salah, buka “Ada nama yang berubah di sini”. Untuk banjir atau jalan yang ditutup, buka “Laporkan jalan”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana saya menghantar tempat yang tepat kepada seseorang?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ketik tempat itu, buka “Simpan tempat ini” dan tulis apa yang perlu dicari, seperti pagar biru. Kemudian ketik “Kongsi tempat ini”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap tidak menunjukkan di mana saya berada. Apa yang boleh saya lakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ketik “Kedudukan saya”. Jika anda tidak dapat dikesan, LynkMap memberitahu sebabnya dan apa yang perlu dilakukan."
+   }
   }
  ]
 }

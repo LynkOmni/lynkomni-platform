@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Ein Mensch hat festgestellt, dass sie eine Regel verletzt. Wir sagen Ihnen, welche und warum."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie finde ich einen Ort und den Weg dorthin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öffnen Sie LynkMap, geben Sie eine Straße, eine Stadt, einen Ortscode oder Koordinaten ein und tippen Sie auf „Finden“. Tippen Sie dann auf „Hierher“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Funktioniert LynkMap ohne Internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Solange Sie Internet haben, zoomen Sie auf Ihr Ziel, tippen Sie auf „Mehr“ und dann auf „Diesen Bereich speichern“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie melde ich einen Fehler auf der Karte?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tippen Sie auf den Ort. Bei einem falschen Namen öffnen Sie „Hier hat sich ein Name geändert“. Bei einer Überschwemmung oder gesperrten Straße öffnen Sie „Straße melden“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie schicke ich jemandem einen genauen Ort?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tippen Sie auf den Ort, öffnen Sie „Diesen Ort speichern“ und schreiben Sie, woran man ihn erkennt, zum Beispiel ein blaues Tor. Tippen Sie dann auf „Diesen Ort teilen“."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap zeigt nicht, wo ich bin. Was kann ich tun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tippen Sie auf „Meine Position“. Wenn Sie nicht gefunden werden, sagt LynkMap, warum und was zu tun ist."
+   }
   }
  ]
 }

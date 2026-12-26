@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ninawezaje kupata mahali na maelekezo ya njia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua LynkMap, andika barabara, mji, msimbo wa mahali au viwianishi kisha gusa “Tafuta”. Kisha gusa “Nenda hapa”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, LynkMap hufanya kazi bila intaneti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Ukiwa na intaneti, kuza mahali unapokwenda, gusa “Zaidi” kisha “Hifadhi eneo hili”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ninaripotije kosa kwenye ramani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gusa mahali hapo. Kwa jina lisilo sahihi, fungua “Jina limebadilika hapa”. Kwa mafuriko au barabara iliyofungwa, fungua “Ripoti barabara”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ninamtumiaje mtu mahali kamili?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gusa mahali hapo, fungua “Hifadhi eneo hili” na uandike cha kutafuta, kama lango la bluu. Kisha gusa “Shiriki mahali hapa”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap haionyeshi nilipo. Nifanye nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gusa “Mahali pangu”. Usipopatikana, LynkMap husema kwa nini na la kufanya."
+   }
   }
  ]
 }

@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Có người xác định quảng cáo đã vi phạm một quy tắc. Chúng tôi cho bạn biết quy tắc nào và vì sao."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để tìm một địa điểm và xem đường đi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở LynkMap, nhập tên đường, thành phố, mã địa điểm hoặc tọa độ rồi chạm “Tìm”. Sau đó chạm “Đi đến đây”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap có hoạt động khi không có internet không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Khi còn internet, hãy phóng to nơi bạn sẽ đến, chạm “Thêm” rồi chạm “Lưu khu vực này”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để báo lỗi trên bản đồ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chạm vào địa điểm. Nếu sai tên, hãy mở “Một cái tên ở đây đã đổi”. Nếu ngập nước hoặc đường bị đóng, hãy mở “Báo tình trạng đường”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để gửi cho ai đó một địa điểm chính xác?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chạm vào địa điểm, mở “Lưu địa điểm này” và ghi dấu hiệu nhận biết, ví dụ cổng màu xanh. Sau đó chạm “Chia sẻ địa điểm này”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap không cho thấy tôi đang ở đâu. Tôi có thể làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chạm “Vị trí của tôi”. Nếu không tìm được bạn, LynkMap cho biết lý do và việc cần làm."
+   }
   }
  ]
 }

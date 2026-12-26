@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "담당자가 규칙 위반을 확인했습니다. 어떤 규칙인지, 왜인지 알려 드립니다."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "장소를 찾고 길 안내를 받으려면 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkMap을 열고 거리, 도시, 장소 코드 또는 좌표를 입력한 뒤 ‘찾기’를 누르세요. 그런 다음 ‘여기로 가기’를 누르세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap은 인터넷 없이도 작동하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 인터넷이 될 때 갈 곳을 확대하고 ‘더 보기’, 이어서 ‘이 지역 저장’을 누르세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "지도의 오류는 어떻게 신고하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "그 장소를 누르세요. 이름이 틀렸으면 ‘이곳의 이름이 바뀌었어요’를 여세요. 침수나 막힌 길이면 ‘도로 신고’를 여세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "정확한 장소를 다른 사람에게 어떻게 보내나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "그 장소를 누르고 ‘이 장소 저장’을 연 다음 파란 대문처럼 찾을 표시를 적으세요. 그런 다음 ‘이 장소 공유’를 누르세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap에 제 위치가 보이지 않습니다. 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "‘내 위치’를 누르세요. 위치를 찾을 수 없으면 LynkMap이 이유와 할 일을 알려 줍니다."
+   }
   }
  ]
 }

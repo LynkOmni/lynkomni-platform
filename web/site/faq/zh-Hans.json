@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "如何查找地点并获取路线？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "打开 LynkMap，输入街道、城市、地点代码或坐标，然后点按“查找”。接着点按“去这里”。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap 没有网络也能用吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。有网络时，放大您要去的地方，点按“更多”，再点按“保存此区域”。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何报告地图上的错误？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "点按该地点。名称有误时，打开“这里的名称变了”。遇到积水或道路封闭时，打开“报告路况”。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何把准确地点发给别人？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "点按该地点，打开“保存此地点”，写下可辨认的标志，例如蓝色大门。然后点按“分享这个地点”。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap 没有显示我在哪里。我该怎么办？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "点按“我的位置”。如果无法找到您，LynkMap 会说明原因和处理办法。"
+   }
   }
  ]
 }

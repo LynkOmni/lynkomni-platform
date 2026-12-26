@@ -1,7 +1,7 @@
 /** LynkStatus signals, figures and notices (build section 6). Every figure is worked by hand. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LiveStatus } from "../src/statuslive.js";
+import { LiveStatus, stWorks } from "../src/statuslive.js";
 import { StatusSignals } from "../src/statussignals.js";
 import type { SgReading } from "../src/statussignals.js";
 
@@ -36,4 +36,9 @@ test("those who asked are told once per step, by their own way, and the webhook 
   S.confirm("eng", id, D + 2); assert.deepEqual(G.notices(id), [{ account: "ama", channel: "email", incident: id, kind: "payments_waiting", step: "investigating", state: "partly_down", works: ["offline", "cash", "queued"], stop: "service:pos" }]); assert.deepEqual(G.notices(id), []);
   S.update("eng", id, "resolved", D + 9); assert.equal(G.notices(id)[0]!.state, "normal"); assert.deepEqual(G.hook(id), { event: "status.incident", incident: id, kind: "payments_waiting", step: "resolved", state: "normal", services: ["lynkpos"], countries: ["RW"], at: D + 9 });
   S.unfollow("ama", "service", "pos"); S.unfollow("ama", "country", "RW"); assert.deepEqual(G.notices(id), []);
+});
+test("maps that do not load are suggested as partly down, and the maps kept on the device still work (MAP 66)", () => {
+  const { S, G } = make(), m = (value: number, at: number) => G.read(slow(value, at, { metric: "map_source_failed_bp", services: ["map"] }));       // one piece in five failing is the line, not over it
+  assert.equal(m(2000, 1), null); assert.equal(m(2001, 2), null); assert.equal(m(2001, 3), null); const id = m(2001, 4)!; assert.equal(S.incidents[0]!.kind, "map_source"); assert.equal(S.stateOf("map", "RW", D + 4), "normal", "only a person makes it public");
+  S.confirm("eng", id, D + 5); assert.equal(S.stateOf("map", "RW", D + 5), "partly_down"); assert.deepEqual(stWorks("map_source"), ["offline", "cash", "kept_maps"]);
 });

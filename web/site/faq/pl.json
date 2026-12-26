@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Człowiek stwierdził, że łamie zasadę. Mówimy, którą i dlaczego."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak znaleźć miejsce i wskazówki dojazdu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz LynkMap, wpisz ulicę, miasto, kod miejsca lub współrzędne i dotknij „Znajdź”. Potem dotknij „Jedź tutaj”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy LynkMap działa bez internetu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Póki masz internet, przybliż miejsce, do którego jedziesz, dotknij „Więcej”, a potem „Zapisz ten obszar”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zgłosić błąd na mapie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dotknij miejsca. Przy błędnej nazwie otwórz „Zmieniła się tu nazwa”. Przy powodzi lub zamkniętej drodze otwórz „Zgłoś drogę”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak wysłać komuś dokładne miejsce?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dotknij miejsca, otwórz „Zapisz to miejsce” i napisz, czego szukać, na przykład niebieskiej bramy. Potem dotknij „Udostępnij to miejsce”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap nie pokazuje, gdzie jestem. Co mogę zrobić?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dotknij „Moja pozycja”. Jeśli nie da się ustalić, gdzie jesteś, LynkMap powie dlaczego i co zrobić."
+   }
   }
  ]
 }

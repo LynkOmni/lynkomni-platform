@@ -250,6 +250,46 @@
     "@type": "Answer",
     "text": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment trouver un lieu et obtenir l'itinéraire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvrez LynkMap, saisissez une rue, une ville, un code de lieu ou des coordonnées et touchez « Trouver ». Touchez ensuite « Aller ici »."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap fonctionne-t-il sans internet ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Tant que vous avez internet, zoomez sur votre destination, touchez « Plus », puis « Enregistrer cette zone »."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment signaler une erreur sur la carte ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Touchez le lieu. Pour un nom erroné, ouvrez « Un nom a changé ici ». Pour une inondation ou une route fermée, ouvrez « Signaler un problème de route »."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment envoyer un lieu exact à quelqu'un ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Touchez le lieu, ouvrez « Enregistrer ce lieu » et écrivez ce qu'il faut chercher, par exemple un portail bleu. Touchez ensuite « Partager ce lieu »."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkMap n'indique pas où je suis. Que faire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Touchez « Ma position ». Si votre position est introuvable, LynkMap dit pourquoi et ce qu'il faut faire."
+   }
   }
  ]
 }

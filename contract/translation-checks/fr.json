@@ -275,10 +275,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "4edd594e6993d5eef400a5d020d3fbda42471dc7736e3be91552a90daf97fadf",
-   "retranslated": 9,
-   "texts": 224
+   "date": "2026-12-26",
+   "fingerprint": "863e75ac05ea487d289a6a45edc893fc85f67caa3a0c2d304d24101808ca777d",
+   "retranslated": 239,
+   "texts": 239
   },
   "ideas": {
    "checks": [
@@ -681,10 +681,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "4367d1c8d77a38e7866d9a71b3c2e807a77a85bfb6a8ef7a479e075068d2bc36",
-   "retranslated": 0,
-   "texts": 102
+   "date": "2026-12-26",
+   "fingerprint": "f0e3d4c1d07fc1eebdc2e60398987cdaf4934cf73b99fdad79ccfccb5ba9a00b",
+   "retranslated": 104,
+   "texts": 104
   },
   "stock-scanner": {
    "checks": [

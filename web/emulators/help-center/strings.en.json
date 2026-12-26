@@ -222,5 +222,20 @@
  "ah_log_sure": "It says how sure it is and shows how a figure was worked out.",
  "ah_log_across": "Owners can ask one question across several services.",
  "ah_log_wrong": "You can say that an answer is wrong, and a person checks it.",
- "ah_log_people": "People at LynkOmni read a small sample of answers from public help, without seeing who asked, and can switch any part of LynkAssist off at once."
+ "ah_log_people": "People at LynkOmni read a small sample of answers from public help, without seeing who asked, and can switch any part of LynkAssist off at once.",
+ "hp_a_map_way_t": "How do I find a place and get directions?",
+ "hp_a_map_way_s": "Open LynkMap, type a street, town, place code or coordinates and tap “Find”. Then tap “Go here”.",
+ "hp_a_map_way_b1": "You can also tap the map itself. LynkMap shows the ways, how long each takes and when you arrive.",
+ "hp_a_map_offline_t": "Does LynkMap work without internet?",
+ "hp_a_map_offline_s": "Yes. While you have internet, zoom to where you are going, tap “More” and then “Save this area”.",
+ "hp_a_map_offline_b1": "Search and directions there then work on the device alone. LynkMap shows the day the area was saved.",
+ "hp_a_map_mistake_t": "How do I report a mistake on the map?",
+ "hp_a_map_mistake_s": "Tap the place. For a wrong name, open “A name has changed here”. For a flood or a closed road, open “Report the road”.",
+ "hp_a_map_mistake_b1": "Nobody changes the map alone: other people or a checker must say the same first.",
+ "hp_a_map_send_t": "How do I send someone an exact place?",
+ "hp_a_map_send_s": "Tap the place, open “Save this place” and write what to look for, such as a blue gate. Then tap “Share this place”.",
+ "hp_a_map_send_b1": "The link works without a street name or house number, and it ends by itself.",
+ "hp_a_map_here_t": "LynkMap does not show where I am. What can I do?",
+ "hp_a_map_here_s": "Tap “My position”. If you cannot be found, LynkMap says why and what to do.",
+ "hp_a_map_here_b1": "The map works without your position too: tap the place you start from, then “Start here”."
 }

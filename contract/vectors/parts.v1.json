@@ -42333,6 +42333,41 @@
     "q": "Why was my ad stopped?",
     "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_way",
+    "topic": "how_to",
+    "q": "How do I find a place and get directions?",
+    "a": "Open LynkMap, type a street, town, place code or coordinates and tap “Find”. Then tap “Go here”. You can also tap the map itself. LynkMap shows the ways, how long each takes and when you arrive.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "Does LynkMap work without internet?",
+    "a": "Yes. While you have internet, zoom to where you are going, tap “More” and then “Save this area”. Search and directions there then work on the device alone. LynkMap shows the day the area was saved.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_mistake",
+    "topic": "how_to",
+    "q": "How do I report a mistake on the map?",
+    "a": "Tap the place. For a wrong name, open “A name has changed here”. For a flood or a closed road, open “Report the road”. Nobody changes the map alone: other people or a checker must say the same first.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_send",
+    "topic": "how_to",
+    "q": "How do I send someone an exact place?",
+    "a": "Tap the place, open “Save this place” and write what to look for, such as a blue gate. Then tap “Share this place”. The link works without a street name or house number, and it ends by itself.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_here",
+    "topic": "how_to",
+    "q": "LynkMap does not show where I am. What can I do?",
+    "a": "Tap “My position”. If you cannot be found, LynkMap says why and what to do. The map works without your position too: tap the place you start from, then “Start here”.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "ar": [
@@ -43720,6 +43755,41 @@
     "topic": "how_to",
     "q": "لماذا أُوقف إعلاني؟",
     "a": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا. يمكنك أن تطلب نظرة أخرى مرة واحدة، ويجيبك شخص مختلف. إذا طلبنا تغييرًا، فأرسل النص الجديد وسننظر فيه من جديد.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_way",
+    "topic": "how_to",
+    "q": "كيف أجد مكانًا وأحصل على الاتجاهات؟",
+    "a": "افتح LynkMap واكتب شارعًا أو مدينة أو رمز مكان أو إحداثيات واضغط «البحث». ثم اضغط «اذهب إلى هنا». يمكنك أيضًا الضغط على الخريطة نفسها. يعرض LynkMap الطرق ومدة كل منها ووقت وصولك.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "هل يعمل LynkMap من دون إنترنت؟",
+    "a": "نعم. ما دام لديك إنترنت، قرّب الخريطة إلى وجهتك واضغط «المزيد» ثم «حفظ هذه المنطقة». بعدها يعمل البحث والاتجاهات هناك على الجهاز وحده. ويعرض LynkMap يوم حفظ المنطقة.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_mistake",
+    "topic": "how_to",
+    "q": "كيف أبلّغ عن خطأ في الخريطة؟",
+    "a": "اضغط على المكان. لاسم خاطئ افتح «تغيّر اسم هنا». ولفيضان أو طريق مغلق افتح «الإبلاغ عن الطريق». لا أحد يغيّر الخريطة وحده: يجب أن يقول أشخاص آخرون أو مدقّق الشيء نفسه أولًا.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_send",
+    "topic": "how_to",
+    "q": "كيف أرسل إلى شخص مكانًا بدقة؟",
+    "a": "اضغط على المكان وافتح «احفظ هذا المكان» واكتب ما يُستدل به، مثل بوابة زرقاء. ثم اضغط «شارك هذا المكان». يعمل الرابط من دون اسم شارع أو رقم منزل، وينتهي من تلقاء نفسه.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_here",
+    "topic": "how_to",
+    "q": "لا يعرض LynkMap مكاني. ماذا أفعل؟",
+    "a": "اضغط «موقعي». إذا تعذّر تحديد موقعك، يخبرك LynkMap بالسبب وبما يمكنك فعله. تعمل الخريطة من دون موقعك أيضًا: اضغط على مكان انطلاقك ثم «ابدأ من هنا».",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -45109,6 +45179,41 @@
     "q": "私の広告はなぜ停止されたのですか？",
     "a": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。 再確認は1回求めることができ、別の担当者が答えます。変更をお願いした場合は、新しい文面を送ってください。もう一度確認します。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_way",
+    "topic": "how_to",
+    "q": "場所を探して道順を調べるには？",
+    "a": "LynkMap を開き、通り、町、場所コード、または座標を入力して「探す」をタップします。次に「ここへ行く」をタップします。 地図を直接タップすることもできます。LynkMap は道順、それぞれの所要時間、到着時刻を表示します。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "LynkMap はインターネットなしで使えますか？",
+    "a": "はい。インターネットにつながっている間に行き先を拡大し、「その他」、次に「この範囲を保存」をタップします。 その後、その範囲の検索と道順は端末だけで動きます。LynkMap は範囲を保存した日を表示します。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_mistake",
+    "topic": "how_to",
+    "q": "地図の間違いを報告するには？",
+    "a": "その場所をタップします。名前が違う場合は「ここの名前が変わった」を開きます。浸水や通行止めの場合は「道路を報告」を開きます。 一人だけで地図が変わることはありません。先にほかの人か確認担当者が同じことを言う必要があります。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_send",
+    "topic": "how_to",
+    "q": "正確な場所を人に送るには？",
+    "a": "その場所をタップし、「この場所を保存」を開いて、青い門などの目印を書きます。次に「この場所を共有」をタップします。 リンクは通りの名前や番地がなくても使え、自動的に終了します。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_here",
+    "topic": "how_to",
+    "q": "LynkMap に自分の居場所が表示されません。どうすればよいですか？",
+    "a": "「現在地」をタップします。見つからない場合は、LynkMap が理由と対処を伝えます。 地図は現在地がなくても使えます。出発する場所をタップし、次に「ここから出発」をタップします。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "fr": [
@@ -46496,6 +46601,41 @@
     "topic": "how_to",
     "q": "Pourquoi ma publicité a-t-elle été arrêtée ?",
     "a": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi. Vous pouvez demander une fois un nouvel examen, et une autre personne répond. Si nous avons demandé une modification, envoyez le nouveau texte et nous l’examinons à nouveau.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_way",
+    "topic": "how_to",
+    "q": "Comment trouver un lieu et obtenir l'itinéraire ?",
+    "a": "Ouvrez LynkMap, saisissez une rue, une ville, un code de lieu ou des coordonnées et touchez « Trouver ». Touchez ensuite « Aller ici ». Vous pouvez aussi toucher la carte elle-même. LynkMap montre les trajets, la durée de chacun et l'heure d'arrivée.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "LynkMap fonctionne-t-il sans internet ?",
+    "a": "Oui. Tant que vous avez internet, zoomez sur votre destination, touchez « Plus », puis « Enregistrer cette zone ». La recherche et l'itinéraire y fonctionnent ensuite sur l'appareil seul. LynkMap indique le jour où la zone a été enregistrée.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_mistake",
+    "topic": "how_to",
+    "q": "Comment signaler une erreur sur la carte ?",
+    "a": "Touchez le lieu. Pour un nom erroné, ouvrez « Un nom a changé ici ». Pour une inondation ou une route fermée, ouvrez « Signaler un problème de route ». Personne ne modifie la carte seul : d'autres personnes ou un vérificateur doivent d'abord dire la même chose.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_send",
+    "topic": "how_to",
+    "q": "Comment envoyer un lieu exact à quelqu'un ?",
+    "a": "Touchez le lieu, ouvrez « Enregistrer ce lieu » et écrivez ce qu'il faut chercher, par exemple un portail bleu. Touchez ensuite « Partager ce lieu ». Le lien fonctionne sans nom de rue ni numéro de maison, et il prend fin tout seul.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_here",
+    "topic": "how_to",
+    "q": "LynkMap n'indique pas où je suis. Que faire ?",
+    "a": "Touchez « Ma position ». Si votre position est introuvable, LynkMap dit pourquoi et ce qu'il faut faire. La carte fonctionne aussi sans votre position : touchez le lieu d'où vous partez, puis « Partir d'ici ».",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -47885,6 +48025,41 @@
     "q": "Kwa nini tangazo langu lilisimamishwa?",
     "a": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini. Unaweza kuomba mara moja liangaliwe tena, na mtu mwingine atajibu. Kama tuliomba mabadiliko, tuma maneno mapya nasi tutaangalia tena.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_way",
+    "topic": "how_to",
+    "q": "Ninawezaje kupata mahali na maelekezo ya njia?",
+    "a": "Fungua LynkMap, andika barabara, mji, msimbo wa mahali au viwianishi kisha gusa “Tafuta”. Kisha gusa “Nenda hapa”. Unaweza pia kugusa ramani yenyewe. LynkMap huonyesha njia, muda wa kila moja na wakati utakaofika.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "Je, LynkMap hufanya kazi bila intaneti?",
+    "a": "Ndiyo. Ukiwa na intaneti, kuza mahali unapokwenda, gusa “Zaidi” kisha “Hifadhi eneo hili”. Baada ya hapo utafutaji na maelekezo ya hapo hufanya kazi kwenye kifaa pekee. LynkMap huonyesha siku eneo lilipohifadhiwa.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_mistake",
+    "topic": "how_to",
+    "q": "Ninaripotije kosa kwenye ramani?",
+    "a": "Gusa mahali hapo. Kwa jina lisilo sahihi, fungua “Jina limebadilika hapa”. Kwa mafuriko au barabara iliyofungwa, fungua “Ripoti barabara”. Hakuna anayebadilisha ramani peke yake: kwanza watu wengine au mkaguzi lazima waseme vivyo hivyo.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_send",
+    "topic": "how_to",
+    "q": "Ninamtumiaje mtu mahali kamili?",
+    "a": "Gusa mahali hapo, fungua “Hifadhi eneo hili” na uandike cha kutafuta, kama lango la bluu. Kisha gusa “Shiriki mahali hapa”. Kiungo hufanya kazi bila jina la barabara au namba ya nyumba, na huisha chenyewe.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_here",
+    "topic": "how_to",
+    "q": "LynkMap haionyeshi nilipo. Nifanye nini?",
+    "a": "Gusa “Mahali pangu”. Usipopatikana, LynkMap husema kwa nini na la kufanya. Ramani hufanya kazi hata bila mahali ulipo: gusa mahali unapoanzia, kisha “Anzia hapa”.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "zh-Hans": [
@@ -49273,6 +49448,41 @@
     "q": "我的广告为什么被停止？",
     "a": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。 您可以请求再次审核一次，由另一位工作人员答复。如果我们要求修改，请发送新文案，我们会再看一次。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_way",
+    "topic": "how_to",
+    "q": "如何查找地点并获取路线？",
+    "a": "打开 LynkMap，输入街道、城市、地点代码或坐标，然后点按“查找”。接着点按“去这里”。 您也可以直接点按地图。LynkMap 会显示各条路线、每条路线所需的时间以及您的到达时间。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "LynkMap 没有网络也能用吗？",
+    "a": "可以。有网络时，放大您要去的地方，点按“更多”，再点按“保存此区域”。 之后，那里的搜索和路线只在设备上运行。LynkMap 会显示该区域的保存日期。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_mistake",
+    "topic": "how_to",
+    "q": "如何报告地图上的错误？",
+    "a": "点按该地点。名称有误时，打开“这里的名称变了”。遇到积水或道路封闭时，打开“报告路况”。 没有人能独自更改地图：须先有其他人或审核员说法一致。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_send",
+    "topic": "how_to",
+    "q": "如何把准确地点发给别人？",
+    "a": "点按该地点，打开“保存此地点”，写下可辨认的标志，例如蓝色大门。然后点按“分享这个地点”。 链接无需街道名称或门牌号即可使用，并会自动失效。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_here",
+    "topic": "how_to",
+    "q": "LynkMap 没有显示我在哪里。我该怎么办？",
+    "a": "点按“我的位置”。如果无法找到您，LynkMap 会说明原因和处理办法。 没有您的位置，地图也能使用：点按您出发的地点，再点按“从这里出发”。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "hi": [
@@ -50660,6 +50870,41 @@
     "topic": "how_to",
     "q": "मेरा विज्ञापन क्यों बंद हुआ?",
     "a": "एक व्यक्ति ने पाया कि इसने एक नियम तोड़ा। हम बताते हैं कि कौन सा और क्यों। आप एक बार दोबारा जाँच माँग सकते हैं, और कोई दूसरा व्यक्ति जवाब देता है। अगर हमने बदलाव माँगा हो, तो नया पाठ भेजें और हम फिर से देखेंगे।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_way",
+    "topic": "how_to",
+    "q": "मैं कोई जगह कैसे खोजूँ और रास्ता कैसे पाऊँ?",
+    "a": "LynkMap खोलें, सड़क, शहर, जगह का कोड या निर्देशांक लिखें और “खोजें” दबाएँ। फिर “यहाँ जाएँ” दबाएँ। आप सीधे नक्शे पर भी दबा सकते हैं। LynkMap रास्ते, हर एक में लगने वाला समय और आपके पहुँचने का समय दिखाता है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_offline",
+    "topic": "how_to",
+    "q": "क्या LynkMap बिना इंटरनेट के चलता है?",
+    "a": "हाँ। इंटरनेट हो तब अपनी मंज़िल पर ज़ूम करें, “और” दबाएँ, फिर “यह इलाका सहेजें”। इसके बाद वहाँ खोज और रास्ता सिर्फ़ डिवाइस पर चलते हैं। LynkMap दिखाता है कि इलाका किस दिन सहेजा गया था।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_mistake",
+    "topic": "how_to",
+    "q": "नक्शे की गलती की सूचना कैसे दूँ?",
+    "a": "उस जगह पर दबाएँ। गलत नाम के लिए “यहाँ एक नाम बदल गया है” खोलें। बाढ़ या बंद सड़क के लिए “सड़क की सूचना दें” खोलें। कोई अकेले नक्शा नहीं बदलता: पहले दूसरे लोगों या किसी जाँचने वाले को वही बात कहनी होती है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_send",
+    "topic": "how_to",
+    "q": "मैं किसी को सही जगह कैसे भेजूँ?",
+    "a": "उस जगह पर दबाएँ, “यह जगह सहेजें” खोलें और लिखें कि क्या देखना है, जैसे नीला गेट। फिर “यह जगह साझा करें” दबाएँ। लिंक सड़क के नाम या मकान नंबर के बिना चलता है और अपने आप खत्म हो जाता है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-map_here",
+    "topic": "how_to",
+    "q": "LynkMap नहीं दिखाता कि मैं कहाँ हूँ। क्या करूँ?",
+    "a": "“मेरी जगह” दबाएँ। अगर आपका पता न चले, तो LynkMap बताता है कि क्यों और क्या करें। नक्शा आपकी स्थिति के बिना भी चलता है: जहाँ से निकलना है वहाँ दबाएँ, फिर “यहाँ से शुरू करें”।",
     "source": "catalog/help.v1.json"
    }
   ]
