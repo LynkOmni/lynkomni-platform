@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-O6wNQt7teK+j/KYvhS/V5kAtNP8OUoerAe0JUZpLl4c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-b5ULvfNCtt7RCpU8tU7mMSlMBbutUzI6lvdwf1OxFpE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Front Desk</title>
 <meta name="description" content="Interactive emulator of the tablet or computer at the desk with LynkBooking: sign in with your own PIN, see who is still to come today and who is here, check a ticket, take cash, mark someone who did not come, and book a guest who walks in from what is really free, with or without internet.">
@@ -9188,8 +9188,9 @@ function wireDevice(mode, o) {
                 return false; // a key the screen sent itself (padPress inside an open list)
             if (e.defaultPrevented)
                 return true; // the focused control used it already (an open drop-down list)
-            if (e.target?.closest?.(".panel, aside"))
-                return false; // the emulator's own panel keeps its keys
+            const at = e.target;
+            if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at))
+                return false; // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
             const w = keyMeaning(e.key);
             if (!w)
                 return false;

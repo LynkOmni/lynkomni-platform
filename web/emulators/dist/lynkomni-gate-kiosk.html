@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-D9N5HyaJ0VWfdr6F0IIk7VjYfYLAFlO+jOkUxCD2cQ0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WWN8Y2luYzihnRJQlPyN5Dg8Ui6gLSjgIQqBTK8slRI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Pay Kiosk on LynkKiosk</title>
 <meta name="description" content="Interactive emulator of the pay kiosk of a car park with LynkGate: scan the ticket or type the plate, see what is due, pay in cash, by card or by mobile money, take the change and the receipt, and call for help from any screen. Cash works with no connection.">
@@ -9206,8 +9206,9 @@ function wireDevice(mode, o) {
                 return false; // a key the screen sent itself (padPress inside an open list)
             if (e.defaultPrevented)
                 return true; // the focused control used it already (an open drop-down list)
-            if (e.target?.closest?.(".panel, aside"))
-                return false; // the emulator's own panel keeps its keys
+            const at = e.target;
+            if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at))
+                return false; // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
             const w = keyMeaning(e.key);
             if (!w)
                 return false;

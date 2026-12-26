@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9dm1hhFQIsVfnzVs2M01cdMJt8fdgxvD2izugkTOWho='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/vw87XMS57OH2b5o3pcT2jDx7YgDCjyRIIfRNml59+A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGuard Patrol App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a guard carries with LynkGuard: sign in with your own PIN, walk the round and scan each point, mark a point by hand with a reason when its code cannot be read, report a problem, take an alarm and call for help. The round works with no connection, and no position is kept.">
@@ -9508,8 +9508,9 @@ function wireDevice(mode, o) {
                 return false; // a key the screen sent itself (padPress inside an open list)
             if (e.defaultPrevented)
                 return true; // the focused control used it already (an open drop-down list)
-            if (e.target?.closest?.(".panel, aside"))
-                return false; // the emulator's own panel keeps its keys
+            const at = e.target;
+            if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at))
+                return false; // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
             const w = keyMeaning(e.key);
             if (!w)
                 return false;

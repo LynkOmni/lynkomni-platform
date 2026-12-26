@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MyqMl+vcSQdSOLd+SpBTrwpni0Bwl/e+YktguY5r3Wo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ctWHNy84UwM3xGGIRWWbgPAwbVnxCkOkwwJ0EElpJHw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -10864,8 +10864,9 @@ function wireDevice(mode, o) {
                 return false; // a key the screen sent itself (padPress inside an open list)
             if (e.defaultPrevented)
                 return true; // the focused control used it already (an open drop-down list)
-            if (e.target?.closest?.(".panel, aside"))
-                return false; // the emulator's own panel keeps its keys
+            const at = e.target;
+            if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at))
+                return false; // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
             const w = keyMeaning(e.key);
             if (!w)
                 return false;
@@ -17087,7 +17088,7 @@ function vpManageHtml(s, people, L) {
       ${s.paper ? vpBtn("vp:paper", t("vp_need"), "ghost small", `aria-pressed="${f.paper}"`) : ""}${vpBtn("vp:save", t("vp_invite"), "primary", "data-saves")}</div>` : vpBtn("vp:open", `+ ${t("vp_invite")}`, "ghost");
     const card = (item, title, body) => `<section class="card ph-card vp-card" data-item="${item}"><h2>${vpE(title)}</h2>${body}</section>`, none = `<p class="sub">${vpE(t("ppl_at_no_visitors"))}</p>`;
     const P = s.pform, N = s.nform;
-    return card("visits_expected", t("vp_expected"), `${rows ? `<ul class="vp-list">${rows}</ul>` : none}${form}`) + (L.boss ? card("visits_paper", t("vp_paper"), `${vpField("vp-pt", t("vp_f_title"), `<input id="vp-pt" aria-label="${vpE(t("vp_f_title"))}" type="text" data-in="vp:ptitle" placeholder="${vpE(t("vp_paper"))}" value="${vpE(P.title)}">`)}${vpField("vp-px", t("vp_f_text"), `<textarea id="vp-px" aria-label="${vpE(t("vp_f_text"))}" rows="5" data-in="vp:ptext" data-draft="vp:ptext" placeholder="${vpE(t("vp_k_agree"))}">${vpE(P.text)}</textarea>`)}${vpBtn("vp:psave", t("ppl_sv_save"), "primary", "data-saves")}`)
+    return card("visits_expected", t("vp_expected"), `${rows ? `<ul class="vp-list">${rows}</ul>` : none}${form}`) + (L.boss ? card("visits_paper", t("vp_paper"), `${vpField("vp-pt", t("vp_f_title"), `<textarea id="vp-pt" aria-label="${vpE(t("vp_f_title"))}" rows="2" data-in="vp:ptitle" placeholder="${vpE(t("vp_paper"))}">${vpE(P.title)}</textarea>`)}${vpField("vp-px", t("vp_f_text"), `<textarea id="vp-px" aria-label="${vpE(t("vp_f_text"))}" rows="5" data-in="vp:ptext" data-draft="vp:ptext" placeholder="${vpE(t("vp_k_agree"))}">${vpE(P.text)}</textarea>`)}${vpBtn("vp:psave", t("ppl_sv_save"), "primary", "data-saves")}`)
         + card("visits_check", t("vp_list"), `<p class="sub">${vpE(t("vp_list_help"))}</p>${s.list.length ? `<ul class="vp-list">${s.list.map((x) => `<li class="vp-item"><p><strong dir="auto">${vpE(x.name)}</strong></p><p class="sub" dir="auto">${vpE(x.reason)}</p><div class="vp-acts">${vpBtn(`vp:forget:${x.id}`, t("ppl_sv_remove"))}</div></li>`).join("")}</ul>` : ""}<div class="vp-two">${vpField("vp-nn", t("ppl_at_name"), `<input id="vp-nn" aria-label="${vpE(t("ppl_at_name"))}" type="text" autocomplete="off" data-in="vp:nname" placeholder="${vpE(t("hint_name"))}" value="${vpE(N.name)}">`)}${vpField("vp-nr", t("vp_reason"), `<input id="vp-nr" aria-label="${vpE(t("vp_reason"))}" type="text" autocomplete="off" data-in="vp:nreason" placeholder="${vpE(t("vp_reason"))}" value="${vpE(N.reason)}">`)}</div>${vpBtn("vp:nadd", t("vp_add"), "ghost", "data-saves")}`) : "");
 }
 function vpKioskHtml(s, people, L) {
@@ -17159,7 +17160,7 @@ function vpInput(key, value, s) {
     if (x === "names" || x === "host" || x === "from" || x === "until" || x === "start" || x === "end")
         f[x] = value;
     else if (x === "ptitle")
-        s.pform.title = value;
+        s.pform.title = value.replace(/\s*\n\s*/g, " ");
     else if (x === "ptext")
         s.pform.text = value;
     else if (x === "nname")

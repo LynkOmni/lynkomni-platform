@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jwAd92FLh/7iO2uwkzwmLt7jFEIXJagsQgMBFGUcwdM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-BFWHZpvpBrUsKuho2hQh7r0zILqzGPV3pupMX1tS2oY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -9177,8 +9177,9 @@ function wireDevice(mode, o) {
                 return false; // a key the screen sent itself (padPress inside an open list)
             if (e.defaultPrevented)
                 return true; // the focused control used it already (an open drop-down list)
-            if (e.target?.closest?.(".panel, aside"))
-                return false; // the emulator's own panel keeps its keys
+            const at = e.target;
+            if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at))
+                return false; // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
             const w = keyMeaning(e.key);
             if (!w)
                 return false;

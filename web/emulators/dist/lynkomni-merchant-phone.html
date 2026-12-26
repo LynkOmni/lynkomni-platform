@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-EKUOo97BOkZMGe7ph+dbDDyF7+F8cqcJIfLzDN2NuCY=' 'sha256-Ylg+qEE4G9j2y9OQ06jeSt2Kzn0VScSkdK1UVlnZtls='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7E/m69lhprDCeXH7YtDvLxylbWLMs4GQRAkAoppceLY=' 'sha256-Ylg+qEE4G9j2y9OQ06jeSt2Kzn0VScSkdK1UVlnZtls='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -672,7 +672,7 @@ button.lo-eye:not(.lo-eyebox > *):is(.lo-eye, #lo-eye-strong) { flex: none; disp
 .mp-res p { margin: 0; padding: 12px 16px; }
 .mp small { display: block; color: var(--text-secondary); font-size: 13px; font-weight: 400; }
 .mp-tools { position: absolute; inset-block-start: 76px; inset-inline-end: 10px; z-index: 2; display: grid; grid-template-columns: auto auto; gap: 6px; justify-items: stretch; }
-:is(#screen, .mp) .mp-tools button { min-inline-size: min-content; }   /* more weight than the 44 px touch rule: a long word keeps its room */
+:is(#screen, .mp) .mp-tools button[data-act] { min-inline-size: min-content; }   /* more weight than the 44 px touch rule: a long word keeps its room */
 .mp .mp-tools button { padding: 2px 6px; font-size: 13px; line-height: 1.2; hyphens: auto; }
 .mp-tools button, .mp-xy, .mp-credit { box-shadow: 0 1px 6px color-mix(in srgb, var(--device-glass) 30%, transparent); }
 .mp-xy { position: absolute; inset-block-start: 76px; inset-inline-start: 10px; z-index: 2; max-inline-size: calc(100% - 150px); padding: 5px 10px; border-radius: var(--radius-small); background: var(--bg-base); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -12773,8 +12773,9 @@ function wireDevice(mode, o) {
                 return false; // a key the screen sent itself (padPress inside an open list)
             if (e.defaultPrevented)
                 return true; // the focused control used it already (an open drop-down list)
-            if (e.target?.closest?.(".panel, aside"))
-                return false; // the emulator's own panel keeps its keys
+            const at = e.target;
+            if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at))
+                return false; // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
             const w = keyMeaning(e.key);
             if (!w)
                 return false;
@@ -26519,7 +26520,7 @@ function vpManageHtml(s, people, L) {
       ${s.paper ? vpBtn("vp:paper", t("vp_need"), "ghost small", `aria-pressed="${f.paper}"`) : ""}${vpBtn("vp:save", t("vp_invite"), "primary", "data-saves")}</div>` : vpBtn("vp:open", `+ ${t("vp_invite")}`, "ghost");
     const card = (item, title, body) => `<section class="card ph-card vp-card" data-item="${item}"><h2>${vpE(title)}</h2>${body}</section>`, none = `<p class="sub">${vpE(t("ppl_at_no_visitors"))}</p>`;
     const P = s.pform, N = s.nform;
-    return card("visits_expected", t("vp_expected"), `${rows ? `<ul class="vp-list">${rows}</ul>` : none}${form}`) + (L.boss ? card("visits_paper", t("vp_paper"), `${vpField("vp-pt", t("vp_f_title"), `<input id="vp-pt" aria-label="${vpE(t("vp_f_title"))}" type="text" data-in="vp:ptitle" placeholder="${vpE(t("vp_paper"))}" value="${vpE(P.title)}">`)}${vpField("vp-px", t("vp_f_text"), `<textarea id="vp-px" aria-label="${vpE(t("vp_f_text"))}" rows="5" data-in="vp:ptext" data-draft="vp:ptext" placeholder="${vpE(t("vp_k_agree"))}">${vpE(P.text)}</textarea>`)}${vpBtn("vp:psave", t("ppl_sv_save"), "primary", "data-saves")}`)
+    return card("visits_expected", t("vp_expected"), `${rows ? `<ul class="vp-list">${rows}</ul>` : none}${form}`) + (L.boss ? card("visits_paper", t("vp_paper"), `${vpField("vp-pt", t("vp_f_title"), `<textarea id="vp-pt" aria-label="${vpE(t("vp_f_title"))}" rows="2" data-in="vp:ptitle" placeholder="${vpE(t("vp_paper"))}">${vpE(P.title)}</textarea>`)}${vpField("vp-px", t("vp_f_text"), `<textarea id="vp-px" aria-label="${vpE(t("vp_f_text"))}" rows="5" data-in="vp:ptext" data-draft="vp:ptext" placeholder="${vpE(t("vp_k_agree"))}">${vpE(P.text)}</textarea>`)}${vpBtn("vp:psave", t("ppl_sv_save"), "primary", "data-saves")}`)
         + card("visits_check", t("vp_list"), `<p class="sub">${vpE(t("vp_list_help"))}</p>${s.list.length ? `<ul class="vp-list">${s.list.map((x) => `<li class="vp-item"><p><strong dir="auto">${vpE(x.name)}</strong></p><p class="sub" dir="auto">${vpE(x.reason)}</p><div class="vp-acts">${vpBtn(`vp:forget:${x.id}`, t("ppl_sv_remove"))}</div></li>`).join("")}</ul>` : ""}<div class="vp-two">${vpField("vp-nn", t("ppl_at_name"), `<input id="vp-nn" aria-label="${vpE(t("ppl_at_name"))}" type="text" autocomplete="off" data-in="vp:nname" placeholder="${vpE(t("hint_name"))}" value="${vpE(N.name)}">`)}${vpField("vp-nr", t("vp_reason"), `<input id="vp-nr" aria-label="${vpE(t("vp_reason"))}" type="text" autocomplete="off" data-in="vp:nreason" placeholder="${vpE(t("vp_reason"))}" value="${vpE(N.reason)}">`)}</div>${vpBtn("vp:nadd", t("vp_add"), "ghost", "data-saves")}`) : "");
 }
 function vpKioskHtml(s, people, L) {
@@ -26591,7 +26592,7 @@ function vpInput(key, value, s) {
     if (x === "names" || x === "host" || x === "from" || x === "until" || x === "start" || x === "end")
         f[x] = value;
     else if (x === "ptitle")
-        s.pform.title = value;
+        s.pform.title = value.replace(/\s*\n\s*/g, " ");
     else if (x === "ptext")
         s.pform.text = value;
     else if (x === "nname")
