@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Chi può vedere i dati scolastici di mio figlio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Il personale della scuola che ne ha bisogno, e i genitori o tutori autorizzati dalla scuola e dalla legge."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Come incontro in sicurezza chi compra o vende?",
    "acceptedAnswer": {
     "@type": "Answer",

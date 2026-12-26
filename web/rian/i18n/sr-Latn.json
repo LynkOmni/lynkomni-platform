@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljan.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Šta dobijam uz {plan}?",
   "rn_plan_has": "Da li {plan} uključuje {feature}?",
   "rn_plan_many": "Koliko {feature} mogu da imam uz {plan}?",
+  "rn_plan_verbs": "koristiti, dodati, dozvoljava, podržava, nudi, dostupno, treba, želim, moguće, radi",
   "rn_plan_which": "Koji plan ima {feature}?",
   "rn_private": "Ćaskajte bez čuvanja",
   "rn_ps_credit": "kredit, dug, veresija",

@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Qui peut voir le dossier scolaire de mon enfant ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le personnel de l'école qui en a besoin, et les parents ou tuteurs que l'école et la loi autorisent."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",
    "acceptedAnswer": {
     "@type": "Answer",

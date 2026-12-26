@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Adicionar um ficheiro",
   "rn_agreed": "{n} tentativas separadas concordam, uma delas cuidadosa.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "O que recebo com {plan}?",
   "rn_plan_has": "{plan} inclui {feature}?",
   "rn_plan_many": "Quantos {feature} posso ter com {plan}?",
+  "rn_plan_verbs": "usar, adicionar, permite, suporta, oferece, disponível, preciso, quero, possível, funciona",
   "rn_plan_which": "Qual plano tem {feature}?",
   "rn_private": "Conversar sem guardar",
   "rn_ps_credit": "crédito, dívida, fiado",

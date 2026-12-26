@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Wa zai iya ganin bayanan makarantar yarona?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ma'aikatan makaranta da suke buƙatarsu, da iyaye ko masu kula da makaranta da doka suka ba izini."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Yaya zan haɗu da mai saye ko mai sayarwa lafiya?",
    "acceptedAnswer": {
     "@type": "Answer",

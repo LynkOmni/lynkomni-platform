@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "파일 추가",
   "rn_agreed": "독립된 계산 {n}회가 일치했으며, 그중 하나는 꼼꼼한 계산입니다.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "{plan}에서는 무엇을 이용할 수 있나요?",
   "rn_plan_has": "{plan}에 {feature}이(가) 포함되나요?",
   "rn_plan_many": "{plan}에서는 {feature}을(를) 몇 개까지 쓸 수 있나요?",
+  "rn_plan_verbs": "사용, 추가, 허용, 지원, 제공, 이용, 필요, 원해요, 가능, 되나요",
   "rn_plan_which": "어떤 요금제에 {feature}이(가) 있나요?",
   "rn_private": "보관하지 않고 채팅",
   "rn_ps_credit": "외상, 빚",

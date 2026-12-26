@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "زیادکردنی پەڕگە",
   "rn_agreed": "{n} هەوڵی جیاواز هاوڕا بوون، یەکێکیان بە وردی.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "لەگەڵ {plan} چیم دەست دەکەوێت؟",
   "rn_plan_has": "ئایا {plan} {feature} لەخۆدەگرێت؟",
   "rn_plan_many": "لەگەڵ {plan} چەند {feature} دەتوانم هەبێت؟",
+  "rn_plan_verbs": "بەکارهێنان, زیادکردن, ڕێگە, پشتگیری, پێشکەش, بەردەست, پێویستە, دەمەوێت, دەکرێت, کار",
   "rn_plan_which": "کام پلان {feature} هەیە؟",
   "rn_private": "گفتوگۆ بەبێ هەڵگرتن",
   "rn_ps_credit": "قەرز, بە قەرز",

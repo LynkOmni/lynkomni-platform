@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Добавяне на файл",
   "rn_agreed": "Отделни опити с еднакъв отговор: {n}, един от тях внимателен.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Какво получавам с {plan}?",
   "rn_plan_has": "Включва ли {plan} {feature}?",
   "rn_plan_many": "Колко {feature} мога да имам с {plan}?",
+  "rn_plan_verbs": "използвам, добавям, позволява, поддържа, предлага, налично, нужно, искам, възможно, работи",
   "rn_plan_which": "Кой план има {feature}?",
   "rn_private": "Чат без запазване",
   "rn_ps_credit": "кредит, дълг, вересия",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Engeza ifayela",
   "rn_agreed": "Imizamo ehlukene engu-{n} iyavumelana, omunye wayo ngowokucophelela.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Ngitholani nge-{plan}?",
   "rn_plan_has": "Ingabe i-{plan} ihlanganisa {feature}?",
   "rn_plan_many": "Mangaki ama-{feature} engingaba nawo nge-{plan}?",
+  "rn_plan_verbs": "ukusebenzisa, ukwengeza, ivumela, isekela, inikeza, iyatholakala, ngidinga, ngifuna, kungenzeka, iyasebenza",
   "rn_plan_which": "Iyiphi iplani ene-{feature}?",
   "rn_private": "Xoxa ngaphandle kokugcina",
   "rn_ps_credit": "isikweletu, ukukweleta",

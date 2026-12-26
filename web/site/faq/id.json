@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Siapa yang bisa melihat catatan sekolah anak saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Staf sekolah yang memerlukannya, serta orang tua atau wali yang diizinkan sekolah dan hukum."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimana bertemu pembeli atau penjual dengan aman?",
    "acceptedAnswer": {
     "@type": "Answer",

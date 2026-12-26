@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "{plan} ile ne elde ederim?",
   "rn_plan_has": "{plan} planında {feature} var mı?",
   "rn_plan_many": "{plan} ile kaç {feature} kullanabilirim?",
+  "rn_plan_verbs": "kullanmak, kullanabilir, eklemek, izin, destekler, sunar, mevcut, gerekli, istiyorum, mümkün, çalışır",
   "rn_plan_which": "Hangi planda {feature} var?",
   "rn_private": "Saklamadan sohbet et",
   "rn_ps_credit": "veresiye, borç, kredi",

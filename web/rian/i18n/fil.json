@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Magdagdag ng file",
   "rn_agreed": "Nagkasundo ang {n} magkakahiwalay na pagsubok, isa rito ang masusi.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Ano ang makukuha ko sa {plan}?",
   "rn_plan_has": "Kasama ba sa {plan} ang {feature}?",
   "rn_plan_many": "Ilang {feature} ang puwede kong magkaroon sa {plan}?",
+  "rn_plan_verbs": "gamitin, magdagdag, pinapayagan, suportado, nag-aalok, available, kailangan, gusto, puwede, gumagana",
   "rn_plan_which": "Aling plan ang may {feature}?",
   "rn_private": "Mag-chat nang hindi itinatago",
   "rn_ps_credit": "utang, pautang",

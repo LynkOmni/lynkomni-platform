@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Aggiungi un file",
   "rn_agreed": "{n} tentativi separati concordano, uno dei quali accurato.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Che cosa ottengo con {plan}?",
   "rn_plan_has": "{plan} include {feature}?",
   "rn_plan_many": "Quanti {feature} posso avere con {plan}?",
+  "rn_plan_verbs": "usare, aggiungere, permette, supporta, offre, disponibile, serve, voglio, possibile, funziona",
   "rn_plan_which": "Quale piano ha {feature}?",
   "rn_private": "Chat senza conservare",
   "rn_ps_credit": "credito, debito",

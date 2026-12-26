@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "เพิ่มไฟล์",
   "rn_agreed": "การคำนวณแยกกัน {n} ครั้งได้ผลตรงกัน หนึ่งในนั้นเป็นการคำนวณอย่างละเอียด",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "ฉันจะได้อะไรจาก {plan}?",
   "rn_plan_has": "{plan} มี {feature} ไหม?",
   "rn_plan_many": "ฉันมี {feature} ได้กี่รายการใน {plan}?",
+  "rn_plan_verbs": "ใช้, เพิ่ม, อนุญาต, รองรับ, เสนอ, พร้อม, ต้องการ, อยาก, เป็นไปได้, ทำงาน",
   "rn_plan_which": "แพ็กเกจไหนมี {feature}?",
   "rn_private": "แชทโดยไม่เก็บไว้",
   "rn_ps_credit": "เงินเชื่อ, หนี้",

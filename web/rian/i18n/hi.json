@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "फ़ाइल जोड़ें",
   "rn_agreed": "{n} अलग कोशिशें सहमत हुईं, जिनमें एक सावधानी वाली थी।",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "{plan} के साथ मुझे क्या मिलता है?",
   "rn_plan_has": "क्या {plan} में {feature} शामिल है?",
   "rn_plan_many": "{plan} के साथ मैं कितने {feature} रख सकता हूँ?",
+  "rn_plan_verbs": "इस्तेमाल, उपयोग, जोड़ना, अनुमति, समर्थन, उपलब्ध, चाहिए, चाहता, संभव, काम",
   "rn_plan_which": "किस प्लान में {feature} है?",
   "rn_private": "बिना सहेजे चैट करें",
   "rn_ps_credit": "उधार, कर्ज",

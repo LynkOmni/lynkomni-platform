@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Tôi nhận được gì với {plan}?",
   "rn_plan_has": "{plan} có bao gồm {feature} không?",
   "rn_plan_many": "Tôi có thể có bao nhiêu {feature} với {plan}?",
+  "rn_plan_verbs": "dùng, thêm, cho phép, hỗ trợ, cung cấp, sẵn, cần, muốn, được, hoạt động",
   "rn_plan_which": "Gói nào có {feature}?",
   "rn_private": "Trò chuyện mà không giữ lại",
   "rn_ps_credit": "mua chịu, nợ",

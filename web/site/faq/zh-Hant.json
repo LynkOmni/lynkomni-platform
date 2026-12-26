@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "誰能看到我孩子的學校紀錄？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "需要這些紀錄的學校人員，以及學校和法律允許的父母或監護人。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "如何安全地與買家或賣家見面？",
    "acceptedAnswer": {
     "@type": "Answer",

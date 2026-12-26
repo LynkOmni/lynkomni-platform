@@ -43,6 +43,7 @@
   {"id": "order_missing", "kind": "money", "audience": "everyone", "body": 1, "topic": "money", "service": "market"},
   {"id": "exchange_money", "kind": "money", "audience": "everyone", "body": 1, "topic": "money", "service": "exchange"},
   {"id": "map_offline", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "map"},
+  {"id": "child_records", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "school"},
   {"id": "meet_buyer", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "market"},
   {"id": "fake_job", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "jobs"},
   {"id": "rent_home", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "property"},

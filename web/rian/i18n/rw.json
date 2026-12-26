@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Ongeraho dosiye",
   "rn_agreed": "Igerageza {n} ritandukanye ryemeranyije, rimwe muri yo ryitondewe.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Mbona iki kuri {plan}?",
   "rn_plan_has": "Ese {plan} irimo {feature}?",
   "rn_plan_many": "Nshobora kugira {feature} zingahe kuri {plan}?",
+  "rn_plan_verbs": "gukoresha, kongeraho, yemera, ishyigikira, itanga, biboneka, nkeneye, ndashaka, birashoboka, ikora",
   "rn_plan_which": "Ni iyihe gahunda ifite {feature}?",
   "rn_private": "Ganira utabibika",
   "rn_ps_credit": "ideni, umwenda, inguzanyo",

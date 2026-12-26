@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "Wat krijg ik met {plan}?",
   "rn_plan_has": "Bevat {plan} {feature}?",
   "rn_plan_many": "Hoeveel {feature} kan ik hebben met {plan}?",
+  "rn_plan_verbs": "gebruiken, toevoegen, toestaan, ondersteunt, biedt, beschikbaar, nodig, wil, mogelijk, werkt",
   "rn_plan_which": "Welk abonnement heeft {feature}?",
   "rn_private": "Chatten zonder bewaren",
   "rn_ps_credit": "krediet, schuld",

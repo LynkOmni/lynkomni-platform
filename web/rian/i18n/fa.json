@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "افزودن پرونده",
   "rn_agreed": "{n} تلاش جداگانه هم‌نظر بودند، یکی از آن‌ها تلاش دقیق.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "با {plan} چه چیزی دریافت می‌کنم؟",
   "rn_plan_has": "آیا {plan} شامل {feature} است؟",
   "rn_plan_many": "با {plan} چند {feature} می‌توانم داشته باشم؟",
+  "rn_plan_verbs": "استفاده, افزودن, اجازه, پشتیبانی, ارائه, موجود, نیاز, می‌خواهم, ممکن, کار",
   "rn_plan_which": "کدام طرح {feature} دارد؟",
   "rn_private": "گفتگو بدون نگه‌داشتن",
   "rn_ps_credit": "نسیه, بدهی, اعتبار",

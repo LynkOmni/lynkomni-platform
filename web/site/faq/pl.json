@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Kto może zobaczyć szkolne dane mojego dziecka?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pracownicy szkoły, którym są potrzebne, oraz rodzice lub opiekunowie, którym pozwalają na to szkoła i prawo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Jak bezpiecznie spotkać się z kupującym lub sprzedającym?",
    "acceptedAnswer": {
     "@type": "Answer",

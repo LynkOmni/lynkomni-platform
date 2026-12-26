@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Çocuğumun okul kayıtlarını kim görebilir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bunlara ihtiyaç duyan okul çalışanları ile okulun ve yasanın izin verdiği anne, baba veya veliler."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bir alıcı veya satıcıyla nasıl güvenle buluşurum?",
    "acceptedAnswer": {
     "@type": "Answer",

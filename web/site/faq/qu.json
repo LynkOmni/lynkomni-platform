@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "¿Pitaq wawaypa yachay wasi qillqasqankunata rikunman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yachay wasipi llamk'aqkuna necesitaqkuna, hinaspa yachay wasipa kamachiypapas saqisqan tayta mama utaq uywaqkuna."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Imaynatam rantiqwan utaq rantikuqwan mana mancharikuspa tupasaq?",
    "acceptedAnswer": {
     "@type": "Answer",

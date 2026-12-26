@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Ai có thể xem hồ sơ học tập của con tôi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nhân viên nhà trường cần đến hồ sơ, và cha mẹ hoặc người giám hộ được nhà trường và pháp luật cho phép."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Làm sao gặp người mua hoặc người bán một cách an toàn?",
    "acceptedAnswer": {
     "@type": "Answer",

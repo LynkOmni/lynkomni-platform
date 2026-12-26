@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Qillqasqata yapay",
   "rn_agreed": "{n} sapaq yupaykuna kaqllata lluqsirqan, hukninqa allin qhawarisqa.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "¿Imatataq {plan} nisqawan chaskini?",
   "rn_plan_has": "¿{plan} nisqapi {feature} kanchu?",
   "rn_plan_many": "¿Hayk'a {feature} nisqata {plan} nisqawan charikuyman?",
+  "rn_plan_verbs": "apaykachay, yapay, saqin, yanapan, qun, kachkan, necesitani, munani, atikunman, llamk'an",
   "rn_plan_which": "¿Mayqin planpitaq {feature} kan?",
   "rn_private": "Mana waqaychaspa rimanakuy",
   "rn_ps_credit": "manu, manukuy",

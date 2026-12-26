@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "子どもの学校の記録は誰が見られますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "必要とする学校の職員と、学校と法律が認めた保護者だけです。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "買い手や売り手と安全に会うには?",
    "acceptedAnswer": {
     "@type": "Answer",

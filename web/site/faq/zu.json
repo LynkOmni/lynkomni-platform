@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Ubani ongabona amarekhodi esikole engane yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abasebenzi besikole abawadingayo, nabazali noma abanakekeli abavunyelwe yisikole nomthetho."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Ngihlangana kanjani nomthengi noma umthengisi ngokuphepha?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "O ai e mafai ona vaʻai i faʻamaumauga a laʻu tama i le aʻoga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O tagata faigaluega a le aʻoga e manaʻomia, ma mātua po o tausi tamaiti e faʻatagaina e le aʻoga ma le tulafono."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "E faapefea ona ou feiloaʻi saogalemu ma se tagata faatau?",
    "acceptedAnswer": {
     "@type": "Answer",

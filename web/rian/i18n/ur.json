@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "فائل شامل کریں",
   "rn_agreed": "{n} الگ کوششیں متفق ہوئیں، جن میں ایک محتاط تھی۔",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "{plan} کے ساتھ مجھے کیا ملتا ہے؟",
   "rn_plan_has": "کیا {plan} میں {feature} شامل ہے؟",
   "rn_plan_many": "{plan} کے ساتھ میں کتنے {feature} رکھ سکتا ہوں؟",
+  "rn_plan_verbs": "استعمال, شامل, اجازت, سپورٹ, پیش, دستیاب, ضرورت, چاہتا, ممکن, کام",
   "rn_plan_which": "کس پلان میں {feature} ہے؟",
   "rn_private": "محفوظ کیے بغیر چیٹ کریں",
   "rn_ps_credit": "ادھار, قرض",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "فائل شامل ڪريو",
   "rn_agreed": "{n} الڳ ڪوششون متفق ٿيون، جن مان هڪ محتاط هئي.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "{plan} سان مون کي ڇا ملندو؟",
   "rn_plan_has": "ڇا {plan} ۾ {feature} شامل آهي؟",
   "rn_plan_many": "{plan} سان مان ڪيترا {feature} رکي سگهان ٿو؟",
+  "rn_plan_verbs": "استعمال, شامل ڪرڻ, اجازت, سهائتا, پيشڪش, موجود, ضرورت, چاهيان, ممڪن, ڪم",
   "rn_plan_which": "ڪهڙي پلان ۾ {feature} آهي؟",
   "rn_private": "رکڻ کان سواءِ چيٽ ڪريو",
   "rn_ps_credit": "اوڌر, قرض",

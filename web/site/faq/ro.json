@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Cine poate vedea datele școlare ale copilului meu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Personalul școlii care are nevoie de ele și părinții sau tutorii cărora școala și legea le permit."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Cum mă întâlnesc în siguranță cu un cumpărător sau vânzător?",
    "acceptedAnswer": {
     "@type": "Answer",

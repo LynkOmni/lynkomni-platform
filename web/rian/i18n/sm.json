@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "O le ā ou te maua i le {plan}?",
   "rn_plan_has": "E aofia ai {feature} i le {plan}?",
   "rn_plan_many": "E fia {feature} e mafai ona ou maua i le {plan}?",
+  "rn_plan_verbs": "faʻaaoga, faʻaopoopo, faʻataga, lagolago, ofoina, avanoa, manaʻomia, manaʻo, mafai, galue",
   "rn_plan_which": "O le fea fuafuaga e iai {feature}?",
   "rn_private": "Talanoa e aunoa ma le teuina",
   "rn_ps_credit": "nono, aitalafu",

@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Hvem kan se skoleopplysningene til barnet mitt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De ansatte på skolen som trenger dem, og foreldre eller foresatte som skolen og loven tillater."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hvordan møter jeg en kjøper eller selger trygt?",
    "acceptedAnswer": {
     "@type": "Answer",

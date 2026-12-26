@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Ta ló lè rí àkọsílẹ̀ ilé ìwé ọmọ mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Àwọn òṣìṣẹ́ ilé ìwé tó nílò rẹ̀, àti àwọn òbí tàbí alágbàtọ́ tí ilé ìwé àti òfin gbà láàyè."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Báwo ni mo ṣe lè pàdé olùrà tàbí olùtà láìléwu?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Who can see my child's school records?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The school staff who need them, and the parents or guardians whom the school and the law allow."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "How do I meet a buyer or seller safely?",
    "acceptedAnswer": {
     "@type": "Answer",

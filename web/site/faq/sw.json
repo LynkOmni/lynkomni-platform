@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Nani anaweza kuona rekodi za shule za mtoto wangu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wafanyakazi wa shule wanaozihitaji, na wazazi au walezi walioruhusiwa na shule na sheria."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",
    "acceptedAnswer": {
     "@type": "Answer",

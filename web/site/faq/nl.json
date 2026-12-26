@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Wie kan de schoolgegevens van mijn kind zien?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Het schoolpersoneel dat ze nodig heeft, en de ouders of voogden aan wie de school en de wet dat toestaan."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hoe ontmoet ik een koper of verkoper veilig?",
    "acceptedAnswer": {
     "@type": "Answer",

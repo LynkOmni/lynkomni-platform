@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "ファイルを追加",
   "rn_agreed": "{n} 回の独立した計算が一致しました。うち 1 回は念入りな計算です。",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "{plan}では何が使えますか？",
   "rn_plan_has": "{plan}に{feature}は含まれていますか？",
   "rn_plan_many": "{plan}では{feature}をいくつ使えますか？",
+  "rn_plan_verbs": "使う, 追加, 許可, 対応, 提供, 利用, 必要, したい, 可能",
   "rn_plan_which": "{feature}があるのはどのプランですか？",
   "rn_private": "残さずにチャットする",
   "rn_ps_credit": "掛け売り, ツケ",

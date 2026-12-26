@@ -38,9 +38,9 @@ export function rpFind(question: string, t: T, usual: ReadonlySet<string>): RpFo
   const asking = new Set([t("rn_plan_gives", { plan: " " }), t("rn_plan_has", { plan: " ", feature: " " }), t("rn_plan_which", { feature: " " }), t("rn_plan_many", { plan: " ", feature: " " })].flatMap(rzWords)), list = RP_LISTS[family]!, keys = featureKeys(list);
   const rest = [...there].filter((x) => !own.has(x) && !asking.has(x) && rpSize(x) > 1 && !RZ_NUMBER.test(x)), labels = new Map(keys.map((k) => [k, rpSaid(k, list, t)]));
   const hits = new Map(rest.map((x) => [x, keys.filter((k) => labels.get(k)!.some((one) => one.some((y) => rpLike(x, y))))])), telling = rest.filter((x) => hits.get(x)!.length && !usual.has(x)), known = telling.length ? telling : rest.filter((x) => hits.get(x)!.length && hits.get(x)!.length <= RIAN_PLANS.usual_hits), beside = rpBeside(said, new Set(known));
-  const stray = rest.filter((x) => !known.includes(x) && !usual.has(x) && !beside.has(x));
+  const verbs = new Set(rzWords(t("rn_plan_verbs"))), stray = rest.filter((x) => !known.includes(x) && !usual.has(x) && !beside.has(x)), odd = stray.filter((x) => !verbs.has(x));   // use, add, allow: beside a known feature they only ask
   if (known.length) {
-    if (stray.length >= known.length || stray.length && !tiers.length) return null;                                        // one word that says something else needs at least two known ones beside it
+    if (odd.length >= known.length || odd.length && !tiers.length) return null;                                        // one word that says something else needs at least two known ones beside it
     const near = (y: string): boolean => known.some((x) => rpLike(x, y));
     const points = keys.map((k) => { return Math.max(...labels.get(k)!.map((one) => { const tell = one.filter((y) => !(asking.has(y) || usual.has(y)) || near(y)), got = tell.filter(near).length; return got ? Math.floor(known.reduce((s, x) => s + (one.some((y) => rpLike(x, y)) ? Math.floor(1000 / hits.get(x)!.length) : 0), 0) * 100 * got / tell.length) : 0; })); });
     const top = Math.max(...points), best = keys.filter((_, i) => points[i]! && points[i]! * 10 >= top * 7);

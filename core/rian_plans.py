@@ -101,8 +101,10 @@ def find(question, w, usual=()):
     hits = {x: [k for k in keys if any(_like(x, y) for one in labels[k] for y in one)] for x in rest}
     known = [x for x in rest if hits[x] and x not in usual] or [x for x in rest if hits[x] and len(hits[x]) <= USUAL_HITS]
     beside = _beside(said, set(known))
+    verbs = set(Z.words(w.get("rn_plan_verbs", "")))                          # use, add, allow: beside a known feature they only ask
     stray = [x for x in rest if x not in known and x not in usual and x not in beside]
     if known:
+        stray = [x for x in stray if x not in verbs]
         if len(stray) >= len(known) or stray and not tiers:                                         # one word that says something else needs at least two known ones beside it
             return None
         def score(k):

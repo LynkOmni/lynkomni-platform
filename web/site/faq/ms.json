@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Siapa boleh melihat rekod sekolah anak saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kakitangan sekolah yang memerlukannya, serta ibu bapa atau penjaga yang dibenarkan oleh sekolah dan perundangan."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimana bertemu pembeli atau penjual dengan selamat?",
    "acceptedAnswer": {
     "@type": "Answer",

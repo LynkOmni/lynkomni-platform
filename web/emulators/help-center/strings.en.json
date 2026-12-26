@@ -278,5 +278,9 @@
  "hp_a_map_offline_t": "Does the map work without internet?",
  "hp_a_map_offline_s": "Yes. Download the area to your phone while you still have internet.",
  "hp_a_map_offline_b1": "The last area you looked at stays on the phone too. An older map still works and says how old it is.",
- "hp_a_map_offline_w": "use the map offline / download a map / maps with no data / navigation without a signal"
+ "hp_a_map_offline_w": "use the map offline / download a map / maps with no data / navigation without a signal",
+ "hp_a_child_records_t": "Who can see my child's school records?",
+ "hp_a_child_records_s": "The school staff who need them, and the parents or guardians whom the school and the law allow.",
+ "hp_a_child_records_b1": "Each parent or guardian sees only their own children. School records are never used for ads.",
+ "hp_a_child_records_w": "who sees my child's marks / can other parents see my child's report card / my son's grades / is my child's school data private / my daughter's school data"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "e9dcb3441ae9a2a0b104827078e9c5355cf047e579cad91aa96280475215a931",
+ "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
  "texts": {
   "rn_add_file": "فایل ورزیات کړئ",
   "rn_agreed": "{n} جلا هڅې سره یوې وې، یوه یې ځیره هڅه وه.",
@@ -171,6 +171,7 @@
   "rn_plan_gives": "له {plan} سره څه ترلاسه کوم؟",
   "rn_plan_has": "ایا په {plan} کې {feature} شامل دي؟",
   "rn_plan_many": "له {plan} سره څو {feature} لرلی شم؟",
+  "rn_plan_verbs": "کارول, زیاتول, اجازه, ملاتړ, وړاندې, شته, اړتیا, غواړم, ممکن, کار",
   "rn_plan_which": "کوم پلان {feature} لري؟",
   "rn_private": "بې ساتلو چټ وکړئ",
   "rn_ps_credit": "پور, اعتبار",

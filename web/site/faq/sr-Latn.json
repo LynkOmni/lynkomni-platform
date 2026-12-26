@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Ko može da vidi školske podatke mog deteta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Školsko osoblje kojem su potrebni i roditelji ili staratelji kojima škola i zakon to dozvoljavaju."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Kako da se bezbedno nađem sa kupcem ili prodavcem?",
    "acceptedAnswer": {
     "@type": "Answer",

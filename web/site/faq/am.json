@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "የልጄን የትምህርት ቤት መዝገብ ማን ማየት ይችላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የሚያስፈልጋቸው የትምህርት ቤት ሰራተኞች እና ትምህርት ቤቱና ሕጉ የሚፈቅዱላቸው ወላጆች ወይም አሳዳጊዎች።"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "ገዢ ወይም ሻጭን በደህና እንዴት ላግኝ?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -41237,6 +41237,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-child_records",
+    "topic": "how_to",
+    "q": "Who can see my child's school records?",
+    "also": [
+     "who sees my child's marks",
+     "can other parents see my child's report card",
+     "my son's grades",
+     "is my child's school data private",
+     "my daughter's school data"
+    ],
+    "a": "The school staff who need them, and the parents or guardians whom the school and the law allow. Each parent or guardian sees only their own children. School records are never used for ads.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "How do I meet a buyer or seller safely?",
@@ -42844,6 +42858,17 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-child_records",
+    "topic": "how_to",
+    "q": "من يمكنه رؤية سجلات طفلي المدرسية؟",
+    "also": [
+     "من يرى درجات طفلي",
+     "هل يرى آباء آخرون شهادة طفلي"
+    ],
+    "a": "موظفو المدرسة الذين يحتاجون إليها، والوالدان أو الأوصياء الذين تسمح لهم المدرسة والقانون. كل والد أو وصي يرى أطفاله فقط. سجلات المدرسة لا تُستخدم أبدًا للإعلانات.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "كيف ألتقي بمشترٍ أو بائع بأمان؟",
@@ -44438,6 +44463,17 @@
      "地図をダウンロード"
     ],
     "a": "はい。インターネットがあるうちに、その地域をスマートフォンにダウンロードしてください。 最後に見た地域もスマートフォンに残ります。古い地図も使えて、どのくらい古いかが表示されます。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-child_records",
+    "topic": "how_to",
+    "q": "子どもの学校の記録は誰が見られますか？",
+    "also": [
+     "子どもの成績は誰が見ますか",
+     "ほかの保護者に通知表が見えますか"
+    ],
+    "a": "必要とする学校の職員と、学校と法律が認めた保護者だけです。 保護者が見られるのは自分の子どもの記録だけです。学校の記録が広告に使われることはありません。",
     "source": "catalog/help.v1.json"
    },
    {
@@ -46047,6 +46083,17 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-child_records",
+    "topic": "how_to",
+    "q": "Qui peut voir le dossier scolaire de mon enfant ?",
+    "also": [
+     "qui voit les notes de mon enfant",
+     "d'autres parents peuvent-ils voir le bulletin de mon enfant"
+    ],
+    "a": "Le personnel de l'école qui en a besoin, et les parents ou tuteurs que l'école et la loi autorisent. Chaque parent ou tuteur ne voit que ses propres enfants. Les dossiers scolaires ne servent jamais à la publicité.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",
@@ -47650,6 +47697,17 @@
      "ramani bila data"
     ],
     "a": "Ndiyo. Pakua eneo kwenye simu yako ukiwa bado una intaneti. Eneo la mwisho ulilotazama pia hubaki kwenye simu. Ramani ya zamani bado hufanya kazi na husema ina umri gani.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-child_records",
+    "topic": "how_to",
+    "q": "Nani anaweza kuona rekodi za shule za mtoto wangu?",
+    "also": [
+     "nani anaona alama za mtoto wangu",
+     "je, wazazi wengine huona ripoti ya mtoto wangu"
+    ],
+    "a": "Wafanyakazi wa shule wanaozihitaji, na wazazi au walezi walioruhusiwa na shule na sheria. Kila mzazi au mlezi huona watoto wake tu. Rekodi za shule hazitumiki kamwe kwa matangazo.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -49259,6 +49317,17 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-child_records",
+    "topic": "how_to",
+    "q": "谁能看到我孩子的学校记录？",
+    "also": [
+     "谁能看到我孩子的成绩",
+     "其他家长能看到我孩子的成绩单吗"
+    ],
+    "a": "需要这些记录的学校工作人员，以及学校和法律允许的父母或监护人。 每位父母或监护人只能看到自己的孩子。学校记录绝不会用于广告。",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-meet_buyer",
     "topic": "how_to",
     "q": "如何安全地与买家或卖家见面？",
@@ -50853,6 +50922,17 @@
      "नक्शा डाउनलोड करना"
     ],
     "a": "हाँ। जब तक इंटरनेट है, इलाके को अपने फ़ोन पर डाउनलोड कर लें। आपने जो इलाका आखिर में देखा, वह भी फ़ोन पर रहता है। पुराना नक्शा भी चलता है और बताता है कि वह कितना पुराना है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-child_records",
+    "topic": "how_to",
+    "q": "मेरे बच्चे के स्कूल रिकॉर्ड कौन देख सकता है?",
+    "also": [
+     "मेरे बच्चे के अंक कौन देखता है",
+     "क्या दूसरे माता-पिता रिपोर्ट कार्ड देख सकते हैं"
+    ],
+    "a": "स्कूल के वे कर्मचारी जिन्हें इनकी जरूरत है, और वे माता-पिता या अभिभावक जिन्हें स्कूल और कानून अनुमति देते हैं। हर माता-पिता या अभिभावक सिर्फ अपने बच्चों को देखता है। स्कूल रिकॉर्ड का विज्ञापनों में कभी उपयोग नहीं होता।",
     "source": "catalog/help.v1.json"
    },
    {

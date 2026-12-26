@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Quem pode ver os registos escolares do meu filho?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Os funcionários da escola que precisam deles, e os pais ou responsáveis que a escola e a lei autorizam."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Como me encontro em segurança com um comprador ou vendedor?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Ni nde ushobora kureba inyandiko z'ishuri z'umwana wanjye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abakozi b'ishuri bazikeneye, n'ababyeyi cyangwa abarera umwana ishuri n'amategeko byemerera."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nahura nte n’umuguzi cyangwa umugurisha mu mutekano?",
    "acceptedAnswer": {
     "@type": "Answer",

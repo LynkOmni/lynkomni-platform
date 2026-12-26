@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "谁能看到我孩子的学校记录？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "需要这些记录的学校工作人员，以及学校和法律允许的父母或监护人。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "如何安全地与买家或卖家见面？",
    "acceptedAnswer": {
     "@type": "Answer",

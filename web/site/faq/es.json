@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "¿Quién puede ver los registros escolares de mi hijo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "El personal de la escuela que los necesita, y los padres o tutores a quienes la escuela y la ley lo permiten."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿Cómo quedo con un comprador o vendedor de forma segura?",
    "acceptedAnswer": {
     "@type": "Answer",

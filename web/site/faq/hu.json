@@ -141,6 +141,14 @@
   },
   {
    "@type": "Question",
+   "name": "Ki láthatja a gyermekem iskolai adatait?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Az iskola azon dolgozói, akiknek szükségük van rá, és azok a szülők vagy gondviselők, akiknek az iskola és a törvény megengedi."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hogyan találkozzam biztonságosan vevővel vagy eladóval?",
    "acceptedAnswer": {
     "@type": "Answer",
