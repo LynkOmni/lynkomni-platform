@@ -82,6 +82,8 @@ export class LiveSaver {
     items.forEach((x, i) => { const mine = lines.map((_, j) => j).filter((j) => of[j] === i); let run = 0, done = 0; for (const j of mine) { run += lines[j]!.price; const now = x.price ? Number((BigInt(p.lines[i]!) * BigInt(run)) / BigInt(x.price)) : 0; out[j] = now - done; done = now; } });
     return { p, lines: out };
   }
+  /** What these things cost by a rule kept with an earlier sale: what is kept after a return is priced by the rule of that day. */
+  under(r: StRule, lines: readonly StLine[]): number { return lines.length ? this.priceWith(r, lines).p.pay : 0; }
   given(id: string, day: string): { day: number; month: number } { const of = this.sales.filter((s) => s.rule?.id === id); return { day: stSum(of.filter((s) => s.day === day).map((s) => s.saved)), month: stSum(of.filter((s) => s.day.slice(0, 7) === day.slice(0, 7)).map((s) => s.saved)) }; }
   /** The basket's price: the best rule that may be used, never two together. Why the others were not used is always said. */
   quote(day: string, branch: string, lines: readonly StLine[]): StQuote {
