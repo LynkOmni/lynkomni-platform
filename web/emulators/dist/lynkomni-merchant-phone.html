@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-g8341IR5nqd1PGVFJoJxoyorqyH5FpVJ8pEquFjpXhQ=' 'sha256-wHFjfdBsa3uiM+5mE0V3eSAeo54Upl20yvyOjdey1tM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-g8341IR5nqd1PGVFJoJxoyorqyH5FpVJ8pEquFjpXhQ=' 'sha256-jusFBSaoJB24WHIwNEZlflawmW5RfLHSAB1w0Es3p4I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -63839,6 +63839,230 @@ class RnDesk {
         this.f[k] = v;
     else
         this.grid.input(k, v); }
+}
+
+// ---- ts/src/badges.js
+
+const BA = CHECKS_REG.badges;
+const baLuhn = (p) => [...p].reverse().reduce((s, c, i) => { const d = Number(c) * (i % 2 ? 1 : 2); return s + (d > 9 ? d - 9 : d); }, 0);
+function baTidy(text) {
+    let out = "";
+    for (const c of text.replace(/[\s-]/gu, "")) {
+        if (!/\p{Nd}/u.test(c))
+            return null;
+        let z = c.codePointAt(0), n = 0;
+        while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) {
+            z -= 1;
+            n += 1;
+        }
+        out += /\d/.test(c) ? c : String(n);
+    }
+    return out || null;
+}
+function baNumber(n) { const d = BA.number_digits - 1, p = String(10 ** (d - 1) + (n % (9 * 10 ** (d - 1)))); return p + String((10 - (baLuhn(p) % 10)) % 10); }
+const baRight = (n) => n !== null && n.length === BA.number_digits && (baLuhn(n.slice(0, -1)) + Number(n.at(-1))) % 10 === 0;
+const baAnswer = (works, proof) => (!works ? "not_here" : proof === null ? "number_only" : proof ? "here" : "wrong_proof");
+const baCopied = (wrong) => wrong >= BA.copied_after;
+function baSampleProof(number, now) {
+    const c = BA.change_seconds, step = Math.floor(now / c);
+    let h = 2166136261;
+    for (const x of `${number}:${step}`)
+        h = Math.imul(h ^ x.charCodeAt(0), 16777619) >>> 0;
+    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+    h = (h ^ (h >>> 13)) >>> 0;
+    return { numbers: String(h % 10 ** BA.proof_digits).padStart(BA.proof_digits, "0"), left: c - (now % c) };
+}
+const BA_SAMPLE = { business: "Mama's Kitchen", rows: [
+        { id: "b1", name: "Grace K.", kind: "agent", number: baNumber(3_716_402), on: true, copied: false }, { id: "b2", name: "Paul N.", kind: "rider", number: baNumber(5_230_917), on: true, copied: true },
+        { id: "b3", name: "Tom W.", kind: "guard", number: baNumber(1_904_355), on: false, copied: false }
+    ] };
+function baAsk(rows, business, number, proof, now, asks = 1) {
+    const n = baTidy(number), no = (native) => ({ native, business: null, kind: null });
+    if (!baRight(n))
+        return no("mistyped");
+    if (asks > BA.asks_per_day)
+        return no("too_many");
+    const b = rows.find((x) => x.number === n && x.on), typed = proof === null ? null : baTidy(proof), a = baAnswer(!!b, proof === null ? null : !!b && Array.from({ length: BA.typed_late_steps + 1 }, (_, i) => baSampleProof(b.number, now - i * BA.change_seconds).numbers).includes(typed ?? ""));
+    return b && (a === "here" || a === "number_only") ? { native: a, business, kind: b.kind } : no(a);
+}
+
+// ---- ts/src/badgemine.js
+
+const bgEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const bgSplit = (n, by) => n.replace(new RegExp(`(\\d{${by}})(?=\\d)`, "g"), "$1 ");
+function bgMineHtml(l, b, business) {
+    const { t } = l, p = baSampleProof(b.number, l.now());
+    return `<div class="bg-mine"><p><strong><bdi>${bgEsc(business)}</bdi></strong> · ${bgEsc(t(`kg_k_${b.kind}`))}</p><dl class="kc-facts"><div><dt>${bgEsc(t("kg_f_number"))}</dt><dd><bdi dir="ltr">${bgSplit(b.number, 4)}</bdi></dd></div><div><dt>${bgEsc(t("kg_f_now"))}</dt><dd><bdi class="bg-now" dir="ltr" data-badge="${b.number}">${bgSplit(p.numbers, 3)}</bdi></dd></div></dl><p class="note">${bgEsc(t("kg_mine_how", { n: BA.change_seconds }))}</p></div>`;
+}
+let bgTimer = 0;
+function bgWatch(root, now) {
+    if (!bgTimer && typeof window !== "undefined")
+        bgTimer = window.setInterval(() => { for (const e of root().querySelectorAll("[data-badge]")) {
+            const x = bgSplit(baSampleProof(e.dataset["badge"], now()).numbers, 3);
+            if (e.textContent !== x)
+                e.textContent = x;
+        } }, 1000);
+}
+
+// ---- ts/src/badgeask.js
+
+
+
+
+const BG_ICON = { passed: "ui-check", not_passed: "ui-close", please_check: "ui-user", waiting: "ui-sync" };
+class BadgeAsk {
+    l;
+    prefix;
+    rows;
+    business;
+    number = "";
+    proof = "";
+    said = null;
+    bad = "";
+    asks = 0;
+    constructor(l, prefix, rows = () => BA_SAMPLE.rows, business = BA_SAMPLE.business) {
+        this.l = l;
+        this.prefix = prefix;
+        this.rows = rows;
+        this.business = business;
+    }
+    reset() { this.number = this.proof = this.bad = ""; this.said = null; }
+    field(id, key, label, hint) {
+        const { t } = this.l;
+        return `<label class="of-field" for="${id}"><span>${bgEsc(t(label))}</span><input id="${id}" data-in="${this.prefix}${key}" dir="ltr" inputmode="numeric" autocomplete="off" value="${bgEsc(key === "n" ? this.number : this.proof)}" ${hint ? `placeholder="${bgEsc(t("of_grid_eg", { x: hint }))}"` : "data-sensitive"}${this.bad ? ' aria-invalid="true"' : ""}></label>`;
+    }
+    html() {
+        const { t } = this.l, s = this.said, more = !!s && (s.native === "number_only" || s.native === "wrong_proof");
+        const card = s ? `<div class="kc-answer" data-result="${checkOutcome("person.works_here", s.native).result}" role="status">${this.l.icon(BG_ICON[checkOutcome("person.works_here", s.native).result])}<strong>${bgEsc(t(`kg_n_${s.native}`, { name: s.business ?? "" }))}</strong>${s.kind ? `<p>${bgEsc(t(`kg_k_${s.kind}`))}</p>` : ""}</div>` : "";
+        const err = this.bad ? noticeHtml(t, { level: "error", text: t(this.bad), how: t(this.bad === "kc_r_needs_internet" ? "fd_go_online" : "fd_type_again") }) : "";
+        const box = !s || more ? `<div class="acl-form">${more ? this.field("bgProof", "p", "kg_proof", null) : this.field("bgNo", "n", "kg_number", bgSplit(baNumber(2_345_678), 4))}</div>${err}<div class="acl-acts"><button type="button" class="primary" data-act="${this.prefix}go">${bgEsc(t("kc_check"))}</button>${more ? this.next("secondary") : ""}</div>` : `<div class="acl-acts">${this.next("primary")}</div>`;
+        return `<section class="of-form kc" data-item="badge">${card}${box}<p class="note">${bgEsc(t("kg_rule"))}</p></section>`;
+    }
+    next(cls) { return `<button type="button" class="${cls}" data-act="${this.prefix}next">${bgEsc(this.l.t("kc_next"))}</button>`; }
+    sample() { const b = this.rows().find((x) => x.on) ?? BA_SAMPLE.rows[0]; return { number: b.number, proof: baSampleProof(b.number, this.l.now()).numbers }; }
+    act(a) {
+        this.bad = "";
+        if (a === "next") {
+            this.reset();
+            return;
+        }
+        if (a === "try") {
+            const x = this.sample();
+            if (this.said?.native === "number_only")
+                this.proof = x.proof;
+            else {
+                this.reset();
+                this.number = x.number;
+            }
+        }
+        if (a !== "go" && a !== "try")
+            return;
+        const more = this.said?.native === "number_only" || this.said?.native === "wrong_proof", typed = more ? this.proof : this.number;
+        if (!this.l.online()) {
+            this.bad = "kc_r_needs_internet";
+            return;
+        }
+        if (more ? baTidy(typed)?.length !== BA.proof_digits : !baRight(baTidy(typed))) {
+            this.bad = more ? "kg_err_proof" : "kg_n_mistyped";
+            return;
+        }
+        this.asks += 1;
+        this.said = baAsk(this.rows(), this.business, this.number, more ? this.proof : null, this.l.now(), this.asks);
+        this.proof = "";
+    }
+    input(k, v) { if (k === "n")
+        this.number = v;
+    else if (k === "p")
+        this.proof = v; this.bad = ""; }
+}
+
+// ---- ts/src/badgesview.js
+
+
+
+
+class BgDesk {
+    l;
+    role;
+    draw;
+    rows = [];
+    n = 0;
+    name = "";
+    kind = BA.kinds[0];
+    open = "";
+    note = null;
+    sampleOn = false;
+    ask;
+    constructor(l, role, draw) {
+        this.l = l;
+        this.role = role;
+        this.draw = draw;
+        this.ask = new BadgeAsk(l, "of:kd:bg:ask:", () => this.rows);
+    }
+    reset() { this.note = null; this.open = ""; this.ask.reset(); }
+    loadSample() { this.rows = BA_SAMPLE.rows.map((r) => ({ ...r })); this.sampleOn = true; this.n = this.rows.length; }
+    clear() { this.rows = []; this.sampleOn = false; this.reset(); }
+    b(act, word, cls = "secondary") { return `<button type="button" class="${cls}" data-act="of:kd:bg:${bgEsc(act)}">${bgEsc(this.l.t(word))}</button>`; }
+    html() {
+        const { t } = this.l, no = ["pro", "max"].includes(this.l.tier?.() ?? "free") || this.rows.length > 0, note = this.note, heads = ["crl_f_name", "acl_col_journal_kind", "kg_f_number", "of_col_state"].map((k) => t(k)), tr = (r) => [`<bdi>${bgEsc(r.name)}</bdi>`, bgEsc(t(`kg_k_${r.kind}`)), `<bdi dir="ltr">${bgSplit(r.number, 4)}</bdi>`, r.on ? `<span class="acl-acts"><button type="button" class="secondary" data-act="of:kd:bg:show:${r.id}" aria-expanded="${this.open === r.id}">${bgEsc(t("kg_show"))}</button>${this.b(`stop:${r.id}`, "ag_stop")}</span>` : bgEsc(t("ag_state_stopped"))].map((x, i) => `<td data-label="${bgEsc(heads[i])}">${x}</td>`).join("");
+        const mine = this.rows.find((r) => r.id === this.open && r.on), copies = this.rows.filter((r) => r.on && r.copied);
+        if (mine)
+            bgWatch(() => document, this.l.now);
+        const list = this.rows.length ? `<div class="dg-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${heads.map((h) => `<th>${bgEsc(h)}</th>`).join("")}</tr></thead><tbody>${this.rows.map((r) => `<tr>${tr(r)}</tr>`).join("")}</tbody></table></div>` : `<div class="of-empty"><p>${bgEsc(t("kg_none"))}</p><div class="acl-acts">${this.b("sample", "so_load_sample")}</div></div>`;
+        const give = no ? `<section class="of-form"><h2>${bgEsc(t("kg_give"))}</h2><div class="acl-form"><label class="of-field" for="bgName"><span>${bgEsc(t("crl_f_name"))}</span><input id="bgName" data-in="of:kd:bg:name" data-draft autocomplete="off" value="${bgEsc(this.name)}" placeholder="${bgEsc(t("of_grid_eg", { x: "Ana K." }))}"></label><label class="of-field" for="bgKind"><span>${bgEsc(t("acl_col_journal_kind"))}</span><select id="bgKind" data-in="of:kd:bg:kind">${BA.kinds.map((k) => `<option value="${k}"${k === this.kind ? " selected" : ""}>${bgEsc(t(`kg_k_${k}`))}</option>`).join("")}</select></label></div><p class="note">${bgEsc(t("kg_new_ends"))}</p><div class="acl-acts">${this.b("give", "kg_give", "primary")}</div></section>` : `<p class="note">${bgEsc(t("kg_plan_what"))}</p>`;
+        return `${note ? noticeHtml(t, note.ok ? { level: "success", text: t(note.word) } : { level: "error", text: t(note.word), how: t(note.word === "kd_err_role" ? "fd_ask_manager" : "acl_fix_and_save") }) : ""}${copies.map((r) => noticeHtml(t, { level: "warning", text: `${r.name}: ${t("kg_copied")}`, how: t("kg_new_ends") })).join("")}
+      <p class="note">${bgEsc(t("kg_rule"))}</p>${list}${mine ? `<section class="of-form"><h2><bdi>${bgEsc(mine.name)}</bdi></h2>${bgMineHtml(this.l, mine, BA_SAMPLE.business)}</section>` : ""}${give}<h2>${bgEsc(t("kg_title"))}</h2>${this.ask.html()}`;
+    }
+    act(who, a) {
+        const [k = "", v = ""] = a.split(":");
+        this.note = null;
+        if (k === "ask") {
+            this.ask.act(v);
+            return;
+        }
+        if (k === "sample") {
+            this.loadSample();
+            return;
+        }
+        if (k === "show") {
+            this.open = this.open === v ? "" : v;
+            return;
+        }
+        if (!["owner", "manager"].includes(this.role(who))) {
+            this.note = { ok: false, word: "kd_err_role" };
+            return;
+        }
+        const r = this.rows.find((x) => x.id === v);
+        if (k === "stop" && r) {
+            r.on = false;
+            this.note = { ok: true, word: "kg_ok_stopped" };
+            return;
+        }
+        if (k !== "give")
+            return;
+        const name = this.name.trim();
+        if (!name) {
+            this.note = { ok: false, word: "kg_err_name" };
+            return;
+        }
+        for (const x of this.rows)
+            if (x.name === name)
+                x.on = false;
+        let number = baNumber(this.draw());
+        while (this.rows.some((x) => x.number === number))
+            number = baNumber(this.draw());
+        this.n += 1;
+        this.rows.push({ id: `b${this.n}`, name, kind: this.kind, number, on: true, copied: false });
+        this.name = "";
+        this.open = `b${this.n}`;
+        this.note = { ok: true, word: "ex_ok_line" };
+    }
+    input(k, v) { if (k === "name")
+        this.name = v;
+    else if (k === "kind")
+        this.kind = v;
+    else if (k.startsWith("ask:"))
+        this.ask.input(k.slice(4), v); }
 }
 
 // ---- ts/src/yesno.generated.js
