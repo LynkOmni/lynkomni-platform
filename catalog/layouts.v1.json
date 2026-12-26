@@ -848,6 +848,15 @@
   "booked_free_months": 12,
   "needed": ["sale", "coming", "present", "organiser", "booked", "offline"]
  },
+ "needs": {
+  "$comment": "LL F2 to F4, F10 and E16 (owner, 26 December 2026). What a layout needs that can be hired or bought: counted from the layout itself, never guessed. Kinds whose seats are built in need nothing. A cover for each table; plates for the people at tables; a wheelchair place needs no chair. ts/src/plancount.ts and ts/src/supplycal.ts.",
+  "kinds": ["concert", "wedding", "birthday", "conference", "restaurant", "exam", "empty"],
+  "items": ["round_table", "long_table", "chair", "sofa", "cover", "plate", "stage", "screen", "dance", "bar", "food", "cake", "music"],
+  "sizes": [4, 6, 8, 10, 12],
+  "days_most": 60,
+  "gap_most": 14,
+  "hold_min": 30
+ },
  "in_use": {
   "$comment": "ts/src/layoutlive.ts. A layout of something that was built with its seats is locked as soon as it is used; changing it needs an owner or a manager and a reason. What an organiser may change in a hired hall is what its owner allows. One hall has many layouts, each for its own hours, with time to set up in between.",
   "built": [

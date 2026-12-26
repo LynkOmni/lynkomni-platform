@@ -158,6 +158,9 @@ class Platform(_Base):
         s.layouts = Layouts(s)                                # LynkLayout: which layout of seats, tables or places is used where, for every service (SEAT, section 8)
         from services.saved_layouts import SavedLayouts
         s.saved_layouts = SavedLayouts(s)                     # layouts somebody saved: as many as they want, each with the day it goes (LL, section 8)
+        from services.supply_calendar import SupplyCalendar
+        s.supply = SupplyCalendar(s)                          # what suppliers hire out and how many are free on each day (LL, E16)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.supply.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])
         from services.booking_automations import register as register_booking_8
         register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
