@@ -251,5 +251,11 @@
   "months": 6,
   "ready_day": 3,
   "rule": "A business sees how others in its field do only while it shares its own totals, by the owner's own yes, and it can stop at any time: what it gave is deleted at once, and only the comparison already finished for this month stays until the month ends. What is shared is one month's totals of one kind of result (good, bad and all answers), from answers_min answers up: never an answer, a comment, a place, a customer or the business's name. Each business counts once, whatever its size, with its result over the last months. A comparison is worked out once a month, on its third day when the month before is in, and kept, so nobody can find a business by asking before and after it joined or left; it shows the middle and the half of the businesses around it, never the best, the worst or a place in a list, first for the business's own country and else for the whole world, and only from businesses_min other businesses up. The number of businesses is told in tens."
+ },
+ "website": {
+  "share_percent": {"normal": 20, "least": 1, "most": 100},
+  "after_s": {"normal": 30, "least": 5, "most": 600},
+  "rest_days": {"normal": 90, "least": 30, "most": 365},
+  "rule": "On a business's own website a small card asks a share of the visitors once, after a while, and Yes opens the survey. It never covers the page, waits while somebody types, never shows beside a password, a card field or a one-time code, and No is as large as Yes. It sets no cookie, sends nothing and knows nobody; it keeps only the day until which it does not ask again (sdk/ask)."
  }
 }

@@ -4668,10 +4668,9 @@
     {
      "id": "intercepts",
      "leader": "Website and app intercepts, SMS distribution",
-     "lynkomni": "Not built here; LynkSurvey's own ways (kiosk, POS, basic phone, LynkChat) exist; programme invitations by message come with the message register",
-     "built": false,
-     "where": "LynkSurvey home section",
-     "build_in": "7"
+     "lynkomni": "A small card on the business's own website asks a share of the visitors once, after a while: No as large as Yes, never beside a password or a card field, no cookie, nothing sent and nobody known; the business's own code may ask at its own moment. LynkSurvey's other ways are the kiosk, the till, basic phones and LynkChat, and invitations go by message",
+     "built": true,
+     "where": "sdk/ask (tests/ask_on_site.py), ts/src/feedview.ts sitePart, people/survey.py invite"
     },
     {
      "id": "benchmarks",

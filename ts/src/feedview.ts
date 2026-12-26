@@ -11,6 +11,7 @@ import { FEEDBACK } from "./feedback.generated.js";
 import { LiveFeedback } from "./feedlive.js";
 import type { FbFigure, FbFollow, FbMetric, FbOutcome, FbReason, FbRole, FbSurvey, FbTextKey, FbPlan } from "./feedlive.js";
 import { dayNumber, fromDayNumber } from "./books.js";
+import { ASK_TAG } from "./asktag.generated.js";
 import { fnBeside, type FnRow } from "./feedbench.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -99,7 +100,7 @@ export class FbView {
     const h = head.map((x) => this.t(x));
     return `<div class="dg-wrap${h.length >= 3 ? " acl-wrap acl-wide" : ""}"><table class="of-table${h.length >= 3 ? " of-stack" : ""}"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${fbEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${fbEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
-  private section(title: string, body: string, rule?: string): string { return `<section class="of-form"><h2>${fbEsc(this.t(title))}</h2>${rule ? `<p class="note">${fbEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
+  private section(title: string, body: string, rule?: string): string { return `<section class="of-form"><h2>${fbEsc(this.t(title))}</h2>${rule ? `<p class="note">${fbEsc(this.t(rule, { n: FDV.website.rest_days.normal }))}</p>` : ""}${body}</section>`; }
   private none(): string { return `<p class="note">${fbEsc(this.t("sd_none"))}</p>`; }
   private said(r: { ok: boolean; why?: string }, okWord: string, vars: Record<string, string | number> = {}): boolean {
     const why = r.why ?? "";
@@ -186,7 +187,7 @@ export class FbView {
     const cur = draft.find((s) => s.id === this.f["wsurvey"]) ?? draft[0];
     const write = cur ? `<div class="acl-form">${this.select("fbWs", "wsurvey", "fb_f_survey", draft.map((s) => [s.id, s.name] as [string, string]))}</div>${this.wrGrid(cur).html(this.c.t, fbEsc, "of:fb:grid", this.wrWhy)}<div class="acl-acts">${this.btn("write", "fb_save_text", "primary")}</div>` : "";   // every language's wording at once, typed or pasted
     return `${this.top("fb_surveys")}${rows.length ? this.section("of_page_fb_surveys", this.table(["fb_col_survey", "fb_col_measure", "fb_col_languages", "fb_col_to_write", "of_col_state", "of_col_action"], rows, [3])) : `<div class="of-empty"><p>${fbEsc(this.t("fb_empty"))}</p><p class="note">${fbEsc(this.t("fb_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}
-      ${todo.length ? this.section("fb_to_write", this.table(["fb_col_survey", "fb_col_language", "fb_col_question", "fb_col_why"], todo)) : ""}${cur ? this.section("fb_write", write) : ""}${this.section("fb_build", build)}`;
+      ${todo.length ? this.section("fb_to_write", this.table(["fb_col_survey", "fb_col_language", "fb_col_question", "fb_col_why"], todo)) : ""}${cur ? this.section("fb_write", write) : ""}${this.sitePart()}${this.section("fb_build", build)}`;
   }
   /** Beside others in the same field: the cloud works it out once a month (people/benchmarks.py); the sample shows one by the same rule. */
   private besidePart(metric: FbMetric): string {
@@ -197,6 +198,14 @@ export class FbView {
     const body = s.state === "waits" ? `<p class="note">${fbEsc(this.t("fb_b_waits", { n: B.answers_min }))}</p>` : s.state === "few" ? `<p class="note">${fbEsc(this.t("fb_b_few", { n: s.needs }))}</p>`
       : `<p><strong>${fbEsc(this.t(FB_STANDS[s.stands]))}</strong></p><p>${fbEsc(this.t("fb_b_line", { a: this.num(metric, s.mine), b: this.num(metric, s.mid), c: this.num(metric, s.low), d: this.num(metric, s.high) }))}</p><p class="note">${fbEsc(this.t(s.where === "country" ? "fb_b_country" : "fb_b_world", { n: s.businesses }))}</p>`;
     return this.section("fb_b_title", `<p class="note">${fbEsc(this.t("fb_b_field"))}: ${fbEsc(this.t(FB_FIELDS[this.shares]!))}</p>${body}${own ? `<div class="acl-acts">${this.btn("unshare", "fb_b_leave")}</div>` : ""}`, "fb_b_rule");
+  }
+  /** The line a business puts in its own website (sdk/ask): the card's words are in the reader's language and are theirs to change. */
+  private sitePart(): string {
+    const W = FDV.website, live = this.X.surveys.filter((s) => s.state === "live"); if (!live.length) return "";
+    const n = (k: string, r: { normal: number; least: number; most: number }): number => { const x = Number(this.f[k]); return Number.isInteger(x) && x >= r.least && x <= r.most ? x : r.normal; }, id = live.some((s) => s.id === this.f["site"]) ? this.f["site"]! : live[0]!.id;
+    const at = `https://shop.lynkomni.com/yourshop/surveys/${id}`, tag = "scr" + "ipt", code = `<${tag} src="${ASK_TAG.src}" integrity="${ASK_TAG.integrity}" crossorigin="anonymous" defer data-survey="${at}" data-ask="${fbEsc(this.t("fb_w_ask"))}" data-yes="${fbEsc(this.t("fb_yes"))}" data-no="${fbEsc(this.t("fb_no"))}" data-share="${n("share", W.share_percent)}" data-after="${n("after", W.after_s)}"></${tag}>`;   // written in two parts: this page is itself inside such a tag
+    const num = (id2: string, key: string, word: string, r: { normal: number; least: number; most: number }): string => `<label class="of-field" for="${id2}"><span>${fbEsc(this.t(word))}</span><input id="${id2}" data-in="of:fb:f:${key}" type="number" inputmode="numeric" min="${r.least}" max="${r.most}" value="${n(key, r)}" placeholder="${r.normal}"></label>`;
+    return this.section("fb_w_title", `<div class="acl-form">${this.select("fbSite", "site", "fb_f_survey", live.map((s) => [s.id, s.name] as [string, string]))}${num("fbShare", "share", "fb_w_share", W.share_percent)}${num("fbAfter", "after", "fb_w_after", W.after_s)}</div><p class="note">${fbEsc(this.t("fb_w_code"))}</p><p class="xd-code" dir="ltr" data-names="off"><bdi>${fbEsc(code)}</bdi></p>`, "fb_w_rule");
   }
   private resultsPage(): string {
     const X = this.X, units = this.unitOpts();

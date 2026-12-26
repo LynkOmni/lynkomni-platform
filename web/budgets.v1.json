@@ -20,8 +20,8 @@
   },
   "merchant-phone": {
    "first_tap": "[data-act=\"wy:si:via:email\"]",
-   "file_kb": 25230,
-   "file_kb_reason": "Raised from 25215 to 25230 KB on 26 December 2026 (lane M5): LynkSurvey's comparison with others in the same field, in every language",
+   "file_kb": 25250,
+   "file_kb_reason": "Raised from 25230 to 25250 KB on 26 December 2026 (lane M5): LynkSurvey's comparison with others in the same field and its card for the business's own website, in every language",
    "first_screen_ms": 1950,
    "first_screen_ms_reason": "Raised to 1800 on 19 November 2026 for build section 3B (v0.46.0): the Business app demo file carries LynkAttend, LynkQueue and LynkSurvey with all their words in 38 languages (about 2.6 MB), and reading that file on a four-times-slower CPU now takes about 1570 to 1710 ms here (the version before took 1410 to 1500 ms) before the first screen; the survey engine is made only when a survey screen opens. A real app downloads one language at a time, so the real first screen stays under the default. Raised to 1950 on 2 December 2026 (v0.157.0): the Business app demo now also carries LynkAcc's receivables, fixed asset register and group consolidation with the statement and file readers they use and about 290 more words in all 38 languages (the file grew by about 470 KB); CI measured 1869 to 1920 ms on the four-times-slower CPU. A real app downloads one language at a time and opens LynkAcc as its own module (LITE UPDATE), so the real first screen stays under the default."
   },
@@ -92,8 +92,8 @@
   "owner-web": {
    "first_tap": "[data-act=\"go:sales\"]",
    "root": "#screen",
-   "file_kb": 22810,
-   "file_kb_reason": "Raised from 22780 to 22810 KB on 26 December 2026 (lane M5): LynkSurvey's comparison with others in the same field, in every language"
+   "file_kb": 22830,
+   "file_kb_reason": "Raised from 22810 to 22830 KB on 26 December 2026 (lane M5): LynkSurvey's comparison with others in the same field and its card for the business's own website, in every language"
   },
   "track-page": {
    "first_tap": "[data-act=\"notify:sms\"]",

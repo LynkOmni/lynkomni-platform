@@ -12089,5 +12089,11 @@
  "fb_b_above": "Your result is higher than three quarters of them.",
  "fb_b_among": "Your result is in the middle half.",
  "fb_b_below": "Your result is lower than three quarters of them.",
- "fb_b_off": "Sharing has stopped. What you gave is deleted."
+ "fb_b_off": "Sharing has stopped. What you gave is deleted.",
+ "fb_w_title": "Ask on your website",
+ "fb_w_rule": "A small card asks some of your visitors once. No is as easy as Yes, and the same visitor is not asked again for {n} days.",
+ "fb_w_share": "Visitors to ask, out of 100",
+ "fb_w_after": "Seconds before it asks",
+ "fb_w_code": "Put your shop's handle in place of yourshop, then paste this line at the end of your page.",
+ "fb_w_ask": "May we ask you one question?"
 }

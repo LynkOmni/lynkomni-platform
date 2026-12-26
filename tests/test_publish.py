@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import publish_site as P  # noqa: E402
 from tests.own_window import Files as OwnWindowFiles, InABrowser as OwnWindow  # noqa: E402,F401  (LynkOmni in its own window over another website: published beside the site)
+from tests.ask_on_site import Files as AskFiles, InABrowser as AskOnSite  # noqa: E402,F401  (LynkSurvey's card on another website: published beside the site)
 SOME = {"/", "/pricing", "/pos", "/pos/pricing", "/blog", "/feedback", "/templates/invoice", "/glossary/margin", "/download", "/legal/terms"}
 
 

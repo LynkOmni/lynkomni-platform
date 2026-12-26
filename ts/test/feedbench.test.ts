@@ -14,3 +14,7 @@ test("only the owner shares, the sample is among the middle half, and stopping t
   v.who = "owner"; v.act("of:fb:unshare"); h = v.draw("fb_results"); assert.match(h, /of:fb:share/); assert.doesNotMatch(h, /fb_b_among/);
   v.f["field"] = "services"; v.act("of:fb:share"); assert.match(v.draw("fb_results"), /fb_b_few/); v.who = "paul"; assert.doesNotMatch(v.draw("fb_results"), /fb_b_title/);
 });
+test("the line for the business's own website keeps to the numbers the rules allow and carries the reader's words safely", () => {
+  const v = new FbView({ t: (k) => (k === "fb_w_ask" ? 'One "question"?' : k), icon: () => "", today: "2026-12-26" }); assert.doesNotMatch(v.draw("fb_surveys"), /fb_w_title/); v.act("of:fb:sample"); v.f["share"] = "500"; v.f["after"] = "12";
+  const h = v.draw("fb_surveys"); assert.match(h, /fb_w_title/); assert.match(h, /data-share=&quot;20&quot; data-after=&quot;12&quot;/); assert.match(h, /data-ask=&quot;One &amp;quot;question&amp;quot;\?&quot;/); assert.match(h, /integrity=&quot;sha384-/);
+});
