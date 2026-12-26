@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} иска вашия съвет",
   "em_own_help_received": "Получихме заявката ви",
   "em_own_help_report": "Планираният отчет за помощта е готов",
-  "em_own_help_solved": "Заявката ви е решена"
+  "em_own_help_solved": "Заявката ви е решена",
+  "em_health_card_opened": "Картата ви за спешност беше отворена"
  }
 }

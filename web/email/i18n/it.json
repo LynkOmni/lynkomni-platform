@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} chiede il suo consiglio",
   "em_own_help_received": "Abbiamo ricevuto la sua richiesta",
   "em_own_help_report": "Un rapporto pianificato del tuo servizio di aiuto è pronto",
-  "em_own_help_solved": "La sua richiesta è risolta"
+  "em_own_help_solved": "La sua richiesta è risolta",
+  "em_health_card_opened": "La sua tessera di emergenza è stata aperta"
  }
 }

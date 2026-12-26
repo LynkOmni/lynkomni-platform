@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "再次開藥",
   "ma_answer": "您的回覆",
@@ -129,6 +129,7 @@
   "rx_s_waits": "等待網路",
   "rx_supplier": "範例供應商",
   "rx_unpack": "清點到貨",
-  "rx_unpack_how": "請清點每個批次。缺少或破損的會告知供應商。"
+  "rx_unpack_how": "請清點每個批次。缺少或破損的會告知供應商。",
+  "rx_soon": "即將在您的國家/地區推出。"
  }
 }

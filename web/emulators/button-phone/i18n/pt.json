@@ -95,6 +95,25 @@
   "ch_text": "Enviar um SMS",
   "ch_voice": "Ligar para o menu de voz",
   "ch_working": "Um momento, estamos a tratar disso.",
-  "title": "LynkPOS num telemóvel de teclas"
+  "title": "LynkPOS num telemóvel de teclas",
+  "ch_m_again": "{n} Ouvir de novo",
+  "ch_m_call": "Uma clínica liga sobre os seus medicamentos",
+  "ch_m_count": "Às {times}. Quantas vezes por dia são? Prima o número.",
+  "ch_m_due": "Está na hora de {name}.",
+  "ch_m_hello": "Aqui é {place}. A chamada é privada. É para si?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Sinto-me mal",
+  "ch_m_know": "Muito bem, já conhece o seu plano. Ligamos quando for a hora.",
+  "ch_m_later": "{n} Ligar mais tarde",
+  "ch_m_line": "Medicamento {i} de {of}: {name}.",
+  "ch_m_me": "{n} Sim, é para mim",
+  "ch_m_missed": "Ficou anotado. Nunca tome dois de uma vez para compensar.",
+  "ch_m_not": "{n} Agora não",
+  "ch_m_person": "Uma pessoa de {place} vai ligar-lhe.",
+  "ch_m_place": "Clínica do Norte",
+  "ch_m_serious": "Se for grave, vá já à clínica mais próxima ou peça ajuda.",
+  "ch_m_taken": "{n} Já tomei",
+  "ch_m_try": "Não está certo. Tente mais uma vez.",
+  "ch_m_wait": "Voltamos a ligar dentro de {minutes} minutos."
  }
 }

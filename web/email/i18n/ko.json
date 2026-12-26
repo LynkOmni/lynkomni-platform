@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name}에서 조언을 구합니다",
   "em_own_help_received": "요청을 접수했습니다",
   "em_own_help_report": "계획한 헬프 데스크 보고서가 준비되었습니다",
-  "em_own_help_solved": "요청이 해결되었습니다"
+  "em_own_help_solved": "요청이 해결되었습니다",
+  "em_health_card_opened": "회원님의 응급 카드가 열렸습니다"
  }
 }

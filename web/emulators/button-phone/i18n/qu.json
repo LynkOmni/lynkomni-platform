@@ -95,6 +95,25 @@
   "ch_text": "Willakuy qillqata kachay",
   "ch_voice": "Kunka menúta waqyay",
   "ch_working": "Huk ratulla, ruwachkani.",
-  "title": "LynkPOS botonniyuq telefonopi"
+  "title": "LynkPOS botonniyuq telefonopi",
+  "ch_m_again": "{n} Musuqmanta uyariy",
+  "ch_m_call": "Hampina wasi hampikunamanta waqyamuchkan",
+  "ch_m_count": "Kay pachapi: {times}. ¿Punchawpi hayka kutitaq? Yupayta ñitiy.",
+  "ch_m_due": "{name} hampipa pachanmi.",
+  "ch_m_hello": "Kayqa {place}. Kay waqyayqa sapallaykipaqmi. ¿Qampaqchu?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Unqusqam kachkani",
+  "ch_m_know": "Allinmi, ruwanaykita yachankiña. Pachan chayamuptin waqyamusaykiku.",
+  "ch_m_later": "{n} Qhipaman waqyamuy",
+  "ch_m_line": "Hampi {i}, llapan {of}: {name}.",
+  "ch_m_me": "{n} Arí, ñuqapaqmi",
+  "ch_m_missed": "Qillqasqañam. Ama haykappas iskaytaqa huklla upyaychu.",
+  "ch_m_not": "{n} Manam kunanchu",
+  "ch_m_person": "{place} ukhumanta huk runa waqyamusunki.",
+  "ch_m_place": "Chincha Clínica",
+  "ch_m_serious": "Sinchi kaptinqa kunan kaylla hampina wasiman riy utaq yanapayta mañakuy.",
+  "ch_m_taken": "{n} Upyarquniñam",
+  "ch_m_try": "Manam allinchu. Huk kutitawan malliy.",
+  "ch_m_wait": "{minutes} minutumanta hukmanta waqyamusaykiku."
  }
 }

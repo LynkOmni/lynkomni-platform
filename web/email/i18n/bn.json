@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} আপনার পরামর্শ চায়",
   "em_own_help_received": "আমরা আপনার অনুরোধ পেয়েছি",
   "em_own_help_report": "আপনার পরিকল্পিত সহায়তা ডেস্কের রিপোর্ট তৈরি",
-  "em_own_help_solved": "আপনার অনুরোধের সমাধান হয়েছে"
+  "em_own_help_solved": "আপনার অনুরোধের সমাধান হয়েছে",
+  "em_health_card_opened": "আপনার জরুরি কার্ড খোলা হয়েছে"
  }
 }

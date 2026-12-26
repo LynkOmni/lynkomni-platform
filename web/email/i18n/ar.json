@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name}: طلب لمشورتك",
   "em_own_help_received": "وصلنا طلبك",
   "em_own_help_report": "تقرير مكتب المساعدة الذي خططت له جاهز",
-  "em_own_help_solved": "حُلّ طلبك"
+  "em_own_help_solved": "حُلّ طلبك",
+  "em_health_card_opened": "تم فتح بطاقة الطوارئ الخاصة بك"
  }
 }

@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} ber om rådet ditt",
   "em_own_help_received": "Vi har fått forespørselen din",
   "em_own_help_report": "En planlagt rapport fra kundestøtten din er klar",
-  "em_own_help_solved": "Forespørselen din er løst"
+  "em_own_help_solved": "Forespørselen din er løst",
+  "em_health_card_opened": "Nødkortet ditt er åpnet"
  }
 }

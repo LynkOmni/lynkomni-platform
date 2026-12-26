@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} traži vaš savjet",
   "em_own_help_received": "Primili smo vaš zahtjev",
   "em_own_help_report": "Planirani izvještaj službe za pomoć je spreman",
-  "em_own_help_solved": "Vaš je zahtjev riješen"
+  "em_own_help_solved": "Vaš je zahtjev riješen",
+  "em_health_card_opened": "Vaša kartica za hitne slučajeve je otvorena"
  }
 }

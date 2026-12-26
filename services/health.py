@@ -12,16 +12,21 @@ an insurer or a supplier.
 - Letters: an insurer or a supplier gets a letter with listed fields only, never the record. Each side writes only its own answers, and
   only the payment partner says that a claim is paid.
 - The cloud never decides about care, and no event carries a name, an illness, a medicine or a result.
-- Real patients wait for the ledger's later item medix_first_patient and the country's own yes; until then every place is for practice."""
+- Real patients wait for the ledger's later item medix_first_patient and the country's own health lawyer (core/health_rules.py); until then
+  every place is for practice."""
+import datetime
 import hashlib
 import json
+import logging
 import os
 import secrets
 import time
 
 from contract.tools.validate_contract import uuid7
 from core import health_cloud as H
+from core import health_rules as HR
 from core.secrethash import lookup_digest
+from services import speech
 
 DAY = 86_400
 
@@ -45,25 +50,37 @@ class SandboxRail(Rail):
         return {"ok": bool(ref) and cents > 0, "state": "pending", "status": "sandbox"}
 
 
+def _day(t):
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).date().isoformat()
+
+
 def _h(x):
     return hashlib.sha256(x if isinstance(x, bytes) else x.encode()).hexdigest()
 
 
 class HealthCloud:
-    def __init__(s, p, key=None, now=time.time, rail=None, countries=None, first_patient=None):
+    def __init__(s, p, key=None, now=time.time, rail=None, countries=None, first_patient=None, stores=(), ears=None):
         s.p, s.db, s.now, s._key, s._cipher, s.rail = p, p.c.store.db, now, key, None, rail or SandboxRail()
-        s.countries = countries or {}                      # country -> {"keep_years": n} once its health lawyer has said yes
+        s.countries = countries                            # only for tests: country -> its confirmed answers; otherwise the country packs (core/health_rules.py)
+        s.on_erase = []
+        s.followers = []                                     # the health automations read what is new, after it is kept (services/health_automations.py)
+        s.ears = ears or speech.SandboxSpeech()            # LynkOmni's own speech engine once it is installed (ledger later item visit_speech_engine)
+        s.stores = frozenset(stores)                       # the countries in which LynkOmni keeps health records; none before the cloud account
         s._first = first_patient
         s.db.executescript("""
         create table if not exists hc_places(place text primary key, merchant text, country text, practice integer, code text unique);
         create table if not exists hc_staff(place text, person text, role text, starts integer, ends integer);
         create table if not exists hc_devices(device text primary key, place text, kind text, code text unique, starts integer, ends integer);
         create table if not exists hc_keys(owner text primary key, locked blob);
+        create table if not exists hc_fresh(n integer primary key autoincrement, owner text, box blob);
         create table if not exists hc_rows(place text, n integer, oid text, owner text, box blob, bh text, chain text, primary key(place, n), unique(place, oid));
-        create table if not exists hc_joined(place text, gone text, keep text, primary key(place, gone));
+        create table if not exists hc_names(place text, p text, box blob, primary key(place, p));
+        create table if not exists hc_joined(place text, gone text, keep text, at integer, dev text, num integer, primary key(place, gone));
+        create table if not exists hc_moved(place text, oid text, owner text, box blob, primary key(place, oid));
+        create table if not exists hc_parted(place text, p text, primary key(place, p));
         create table if not exists hc_aside(id text primary key, place text, device text, at integer, why text, box blob, settled text);
         create table if not exists hc_codes(code text primary key, place text, p text, ends integer);
-        create table if not exists hc_links(account text, place text, p text, primary key(account, place, p));
+        create table if not exists hc_links(account text, place text, p text, guardian integer, primary key(account, place, p));
         create table if not exists hc_shares(account text, place text, ends integer, topics text, primary key(account, place));
         create table if not exists hc_cards(code text primary key, account text);
         create table if not exists hc_looks(place text, person text, role text, owner text, account text, at integer, what text, why blob);
@@ -118,7 +135,25 @@ class HealthCloud:
         if s._first is None:
             import providers
             s._first = any(x["id"] == "medix_first_patient" and x["status"] == "done" for x in providers.registry()["later"])
-        return s._first and country in s.countries
+        return s._first and HR.may_open(s._law(country), country in s.stores) is None
+
+    def _law(s, country):
+        return HR.of_country(country) if s.countries is None else s.countries.get(country, {})
+
+    def allows(s, place, what):
+        """Whether this place's country lets it use this part. A practice place has every part, on invented people only."""
+        pl = s._place(place)
+        return HR.allows(None if pl["practice"] else s._law(pl["country"]), what)
+
+    def _need(s, place, what):
+        if not s.allows(place, what):
+            raise PermissionError("Coming to your country soon.")
+
+    def rules_for(s, device, now=None):
+        """What a place's own device may use, for its work with no internet: None in a practice place, else the confirmed answers."""
+        dev = s._device(device, s._t(now))
+        pl = s._place(dev["place"])
+        return None if pl["practice"] else {k: v for k, v in s._law(pl["country"]).items()}
 
     def open_place(s, merchant, country, practice=True):
         if not practice and not s.real_ok(country):
@@ -195,13 +230,78 @@ class HealthCloud:
 
     def _add(s, place, op):
         owner, text = s._owner(place, op["p"]), H.text(op)
-        box = s._lock(owner, text)
+        whose = s._whose(place, op)                            # after two records were parted, an entry may belong to the other one
+        box = s._lock(whose or owner, text)
         last = s.db.execute("select n, chain from hc_rows where place=? order by n desc limit 1", (place,)).fetchone() or (0, "")
         n, bh = last[0] + 1, _h(box)
-        s.db.execute("insert into hc_rows values(?,?,?,?,?,?,?)", (place, n, op["id"], owner, box, bh, _h(f"{last[1]}|{n}|{op['id']}|{bh}")))
-        if op["kind"] == "joined":
-            s.db.execute("insert or replace into hc_joined values(?,?,?)", (place, op["d"].get("gone"), op["p"]))
+        s.db.execute("insert into hc_rows values(?,?,?,?,?,?,?)", (place, n, op["id"], owner, None if whose else box, bh, _h(f"{last[1]}|{n}|{op['id']}|{bh}")))
+        if whose:
+            s.db.execute("insert or replace into hc_moved values(?,?,?,?)", (place, op["id"], whose, box))
+        if op["kind"] in ("joined", "parted"):
+            gone, key = str(op["d"].get("gone")), H.order(op)
+            old = s.db.execute("select at, dev, num from hc_joined where place=? and gone=?", (place, gone)).fetchone()
+            if not old or tuple(old) < key:                    # a tablet that was offline for days never undoes what a person did later
+                s.db.execute("insert or replace into hc_joined values(?,?,?,?,?,?)", (place, gone, op["p"] if op["kind"] == "joined" else None, *key))
+            if op["kind"] == "parted":
+                s._part(place, op, gone)
+        s._new(place, "entry", place, op)
         return n
+
+    def _new(s, owner, *what):
+        """Written in the same step as the entry itself, so that a dangerous result is still told when the server stops in between."""
+        if s.followers:
+            s.db.execute("insert into hc_fresh(owner, box) values(?,?)", (owner, s._lock(f"fresh/{owner}", json.dumps(what))))
+
+    def flush(s, now=None):
+        """Tells whoever follows what is new. One that fails is kept and tried again each minute; it never harms the record or the others."""
+        t = s._t(now)
+        for n, owner, box in s.db.execute("select n, owner, box from hc_fresh order by n").fetchall():
+            try:
+                for f in s.followers:
+                    f(*json.loads(s._open(f"fresh/{owner}", box)), now=t)
+            except Exception:                                 # noqa: BLE001 - reported by number only: the words may be somebody's record
+                logging.getLogger("lynkomni.health").error("a follower failed on new item %s; it is tried again", n)
+                continue
+            s.db.execute("delete from hc_fresh where n=?", (n,))
+        s.db.commit()
+
+    def _whose(s, place, op):
+        """None, or the owner a new entry belongs to instead: named when two records were parted, or by the entry it refers to."""
+        r = s.db.execute("select owner from hc_moved where place=? and oid=?", (place, op["id"])).fetchone()
+        if r:
+            return r[0]
+        if not s.db.execute("select 1 from hc_parted where place=? and p=?", (place, op["p"])).fetchone():
+            return None
+        for v in op["d"].values():
+            r = s.db.execute("select coalesce(m.owner, r.owner) from hc_rows r left join hc_moved m on m.place=r.place and m.oid=r.oid where r.place=? and r.oid=?", (place, v)).fetchone() if isinstance(v, str) else None
+            if r and s.db.execute("select 1 from hc_parted where place=? and p=?", (place, r[0].rsplit("/", 1)[1])).fetchone():
+                return r[0] if r[0] != s._owner(place, op["p"]) else None
+        return None
+
+    def _part(s, place, op, gone):
+        """Every entry goes under the key of the person it belongs to, so that erasing one of the two never touches the other."""
+        two = {p: s._owner(place, p) for p in (op["p"], gone)}
+        for p in two:
+            s.db.execute("insert or ignore into hc_parted values(?,?)", (place, p))
+        said = {**{i: gone for i in op["d"].get("gone_too", [])}, **{i: op["p"] for i in op["d"].get("keep_too", [])}}
+        rows = [(json.loads(x), o) for p, o in two.items() for _, _, x in s._raw(place, o) if x is not None]
+        whose = {}
+        for e, o in sorted(rows, key=lambda r: H.order(r[0])):
+            now = o.rsplit("/", 1)[1]
+            p = said.get(e["id"]) or H.follows(e, whose) or now
+            whose[e["id"]] = p
+            if p != now:
+                s.db.execute("insert or replace into hc_moved values(?,?,?,?)", (place, e["id"], two[p], s._lock(two[p], H.text(e))))
+                s.db.execute("update hc_rows set box=null where place=? and oid=?", (place, e["id"]))
+        for i, p in said.items():                              # an entry another tablet has not brought yet
+            if i not in whose:
+                s.db.execute("insert or replace into hc_moved values(?,?,?,null)", (place, i, two[p]))
+        calls = getattr(s.p, "plan_calls", None)
+        if calls:
+            for p in two:                                      # a call must never read one person's medicines to the other
+                calls.parted(place, p, op["at"] * 60)
+        linked = s.db.execute("select count(*) from hc_links where place=? and p in (?,?)", (place, *two)).fetchone()[0]
+        s._say(s._place(place)["merchant"], "records_parted", place=place, seen_by_a_person=bool(linked))
 
     def _aside(s, place, device, op, why, t):
         text = json.dumps(op, ensure_ascii=False, sort_keys=True, default=str)[: 2 * H.ENTRY["most_bytes"]]
@@ -236,6 +336,7 @@ class HealthCloud:
         s.db.commit()
         if added or aside:
             s._say(s._place(place)["merchant"], "entries_taken", place=place, added=added, set_aside=len(aside))
+        s.flush(t)
         ahead = max((op["at"] for op in entries if isinstance(op, dict) and isinstance(op.get("at"), int)), default=0) - t // 60
         return {"got": got, "aside": aside, "clock_ahead": ahead > H.ENTRY["clock_ahead_minutes"]}
 
@@ -254,7 +355,7 @@ class HealthCloud:
         return n
 
     def _why(s, place, dev, op, known):
-        r = s.db.execute("select owner, box from hc_rows where place=? and oid=?", (place, op["id"])).fetchone()
+        r = s.db.execute("select coalesce(m.owner, r.owner), case when m.oid is null then r.box else m.box end from hc_rows r left join hc_moved m on m.place=r.place and m.oid=r.oid where r.place=? and r.oid=?", (place, op["id"])).fetchone()
         if r:
             return "same" if s._open(r[0], r[1]) in (H.text(op), None) else "changed"
         # the writing device must be, or have been, one of this place; a colleague's tablet may carry its entries here
@@ -266,6 +367,31 @@ class HealthCloud:
         if H.KINDS[op["kind"]].get("by") == "person":
             return "not_the_person"
         return None if H.may_write(op, w[0], s.role_at(place, op["by"], op["at"] * 60)) else "role"
+
+    def listen(s, device, by, lang, said_yes, sound, now=None):
+        """A piece of a visit's sound becomes sentences for the clinician's own device. The sound and the words are kept nowhere here; only
+        how many seconds were heard is counted, for the plan. The device forgets the words when the note is signed (ts/src/medjourney.ts)."""
+        t = s._t(now)
+        dev = s._device(device, t)
+        if dev["kind"] != "staff" or s.role_at(dev["place"], by, t) not in H.CARE["can"]["note"]:
+            raise PermissionError("role")
+        s._need(dev["place"], "listening")
+        if said_yes is not True:
+            raise PermissionError("needs_a_yes")
+        if not speech.may_listen(lang, s._place(dev["place"])["practice"]):
+            raise PermissionError("language")
+        seconds = -(-len(sound) // (2 * speech.RATE))
+        if not seconds or len(sound) % 2 or seconds > speech.REG["sound"]["most_at_once_s"]:
+            raise ValueError("sound")
+        out = s.ears.sentences(sound, lang)
+        s.db.execute("insert into hc_count values(?,?) on conflict(what) do update set n=n+?", (f"heard/{dev['place']}/{_day(t)[:7]}", seconds, seconds))
+        s.db.commit()
+        return out
+
+    def heard_minutes(s, place, month):
+        """Whole minutes listened to in one month (YYYY-MM), for the plan and its extras."""
+        r = s.db.execute("select n from hc_count where what=?", (f"heard/{place}/{month}",)).fetchone()
+        return -(-(r[0] if r else 0) // 60)
 
     def set_aside(s, place, by, now=None):
         """For the clinical lead: what did not fit, and why. The oldest first."""
@@ -293,11 +419,16 @@ class HealthCloud:
 
     # ---- entries out
     def _rows(s, place, after=0, most=None, owner=None):
-        q, a = "select n, owner, box from hc_rows where place=? and n>?", [place, after]
         if owner:
-            q, a = q + " and owner=?", a + [owner]
-        q += " order by n" + (f" limit {int(most)}" if most else "")
-        return [(n, json.loads(x)) for n, o, b in s.db.execute(q, a).fetchall() if (x := s._open(o, b)) is not None]
+            return sorted(((n, json.loads(x)) for n, _, x in s._raw(place, owner) if x is not None and n > after), key=lambda r: r[0])
+        q = "select r.n, coalesce(m.owner, r.owner), case when m.oid is null then r.box else m.box end from hc_rows r left join hc_moved m on m.place=r.place and m.oid=r.oid where r.place=? and r.n>? order by r.n" + (f" limit {int(most)}" if most else "")
+        return [(n, json.loads(x)) for n, o, b in s.db.execute(q, (place, after)).fetchall() if (x := s._open(o, b)) is not None]
+
+    def _raw(s, place, owner):
+        """(number, entry id, text) of everything that belongs to this owner now; the text is None once it was erased."""
+        rows = s.db.execute("select n, oid, box from hc_rows r where owner=? and place=? and not exists(select 1 from hc_moved m where m.place=r.place and m.oid=r.oid)", (owner, place)).fetchall()
+        rows += s.db.execute("select r.n, r.oid, m.box from hc_moved m join hc_rows r on r.place=m.place and r.oid=m.oid where m.place=? and m.owner=?", (place, owner)).fetchall()
+        return [(n, i, s._open(owner, b)) for n, i, b in rows]
 
     def give(s, device, after=0, now=None):
         """Everything of its own place that the device does not have yet, in the cloud's order. Kiosks and screens get nothing."""
@@ -311,17 +442,20 @@ class HealthCloud:
         return {"entries": [op for _, op in rows], "at": at, "more": at < end}
 
     def verify(s, place):
-        """True while nothing in the place's log was changed, taken out or put in between."""
+        """True while nothing in the place's log was changed, taken out or put in between. An entry that went to its right person when two
+        records were parted stands under that person's key, and is missed when it is gone."""
         last = ""
-        for i, (n, oid, box, bh, chain) in enumerate(s.db.execute("select n, oid, box, bh, chain from hc_rows where place=? order by n", (place,)), 1):
-            if n != i or chain != _h(f"{last}|{n}|{oid}|{bh}") or (box is not None and _h(box) != bh):
+        moved = {i for i, in s.db.execute("select oid from hc_moved where place=?", (place,))}
+        keys = {o for o, in s.db.execute("select owner from hc_keys")}
+        for i, (n, oid, owner, box, bh, chain) in enumerate(s.db.execute("select n, oid, owner, box, bh, chain from hc_rows where place=? order by n", (place,)).fetchall(), 1):
+            if n != i or chain != _h(f"{last}|{n}|{oid}|{bh}") or (box is not None and _h(box) != bh) or (box is None and oid not in moved and owner in keys):
                 return False
             last = chain
         return True
 
     def _record(s, place, p):
         """Everything of one person here. Records that a named person joined are one record."""
-        up = dict(s.db.execute("select gone, keep from hc_joined where place=?", (place,)).fetchall())
+        up = dict(s.db.execute("select gone, keep from hc_joined where place=? and keep is not null", (place,)).fetchall())
 
         def root(x):
             seen = set()
@@ -330,7 +464,50 @@ class HealthCloud:
                 x = up[x]
             return x
         same = {p} | {x for x in set(up) | set(up.values()) if root(x) == root(p)}
-        return [op for _, op in sorted((r for x in same for r in s._rows(place, owner=s._owner(place, x))), key=lambda r: r[0])]
+        return [op for _, op in sorted(((n, dict(op, p=x)) for x in same for n, op in s._rows(place, owner=s._owner(place, x))), key=lambda r: r[0])]
+
+    # ---- names, beside the record and never in it
+    def hand_name(s, device, p, name, born="", now=None):
+        """A device hands in the name of a person it registered. The answer is always the same, so a kiosk never learns who is known. When
+        somebody here may be the same person, the place's desk is asked; nothing is joined by itself."""
+        t = s._t(now)
+        dev = s._device(device, t)
+        place, name = dev["place"], " ".join(str(name or "").split())
+        if dev["kind"] == "screen" or (dev["kind"] == "kiosk" and not str(p).startswith(dev["code"] + "-")):
+            raise PermissionError("device")
+        if not name or len(name) > H.REG["names"]["longest"]:
+            raise ValueError("name")
+        ops = s._record(place, p)
+        if not ops:
+            raise KeyError("unknown")
+        first = not s.db.execute("select 1 from hc_names where place=? and p=?", (place, p)).fetchone()
+        if not first and dev["kind"] == "kiosk":
+            return {"ok": True}                            # a kiosk writes a name once and never changes one
+        s.db.execute("insert or replace into hc_names values(?,?,?)", (place, p, s._lock(s._owner(place, p), name)))
+        mine, same = (name, s._born(place, p) or born), {op["p"] for op in ops}
+        like = [] if not first else [q for q, n in s._names(place).items() if q not in same and H.may_be_same(mine, (n, s._born(place, q)))][: H.REG["names"]["most"]]
+        if like:
+            s._own(place, "machine", p, "maybe_same", {"with": sorted(like)}, t)
+        s.db.commit()
+        return {"ok": True}
+
+    def _names(s, place):
+        up = dict(s.db.execute("select gone, keep from hc_joined where place=? and keep is not null", (place,)).fetchall())
+        out = {}
+        for p, b in sorted(s.db.execute("select p, box from hc_names where place=? order by p", (place,)).fetchall(), key=lambda r: r[0] in up):
+            x = s._open(s._owner(place, p), b)
+            while p in up:
+                p = up[p]
+            if x is not None:
+                out.setdefault(p, x)                       # the name of the record that was kept comes first
+        return out
+
+    def names(s, device, now=None):
+        """The names of the place's own people, for its staff devices only."""
+        dev = s._device(device, s._t(now))
+        if dev["kind"] != "staff":
+            raise PermissionError("device")
+        return s._names(dev["place"])
 
     # ---- the person
     def person_code(s, place, by, p, now=None):
@@ -346,25 +523,39 @@ class HealthCloud:
         s.db.commit()
         return code
 
-    def link(s, account, code, now=None):
-        """The person's own LynkOmni account and this place's record of them belong together from now on."""
+    def _born(s, place, p):
+        """The birth day staff wrote last, or None."""
+        return next((op["d"].get("value") for op in reversed(s._record(place, p)) if op["kind"] == "field" and op["d"].get("field") == "born"), None)
+
+    def _decides_alone(s, place, p, t):
+        pl = s._place(place)
+        return HR.decides_alone({} if pl["practice"] else s._law(pl["country"]), s._born(place, p), _day(t), HR.adult_age(pl["country"]))
+
+    def link(s, account, code, guardian=False, now=None):
+        """The person's own LynkOmni account and this place's record of them belong together from now on. A parent or guardian holds a
+        child's record only until the child decides alone; then it is the young person's, with a code of their own."""
         d = lookup_digest(str(code).strip().upper())
         r = s.db.execute("select place, p, ends from hc_codes where code=?", (d,)).fetchone()
         s.db.execute("delete from hc_codes where code=?", (d,))
         if not r or r[2] < s._t(now):
             s.db.commit()
             raise PermissionError("this code does not work")
-        s.db.execute("insert or ignore into hc_links values(?,?,?)", (account, r[0], r[1]))
+        if guardian and s._decides_alone(r[0], r[1], s._t(now)):
+            s.db.commit()
+            raise PermissionError("decides_alone")
+        s.db.execute("insert or ignore into hc_links values(?,?,?,?)", (account, r[0], r[1], int(bool(guardian))))
         s.db.commit()
         return r[0]
 
-    def _links(s, account):
-        return s.db.execute("select place, p from hc_links where account=? order by rowid", (account,)).fetchall()
+    def _links(s, account, t):
+        """t is None only when a life is at risk: then a grown child's record still answers."""
+        return [(a, p) for a, p, g in s.db.execute("select place, p, guardian from hc_links where account=? order by rowid", (account,)).fetchall()
+                if not g or t is None or not s._decides_alone(a, p, t)]
 
-    def mine(s, account):
+    def mine(s, account, now=None):
         """The person's own record from every place that is linked. A dangerous result says that a person will call, until one has."""
         out = []
-        for place, p in s._links(account):
+        for place, p in s._links(account, s._t(now)):
             ops = s._record(place, p)
             wait = H.not_told(ops)
             out.append({"place": place, "p": p, "entries": [x for op in ops if (x := H.for_person(op, wait)) is not None]})
@@ -375,6 +566,10 @@ class HealthCloud:
         s._add(place, op)
         return op
 
+    def _may_cross(s, place, to):
+        """A real record is read in another country only where the law of the country it was written in says yes."""
+        return s._place(place)["country"] == s._place(to)["country"] or s.allows(place, "records_abroad")
+
     def share(s, account, to, until, topics=(), now=None):
         """Only the person lets another place read, until a day, and may stop it at any time. Extra-locked notes need their own yes."""
         t = s._t(now)
@@ -383,10 +578,12 @@ class HealthCloud:
             raise ValueError("needs_an_end")
         if set(topics) - set(H.CARE["locked_topics"]):
             raise ValueError("unknown topic")
-        if not s._links(account):
+        if not s._links(account, t):
             raise KeyError("no record is linked")
+        if not all(s._may_cross(place, to) for place, _ in s._links(account, t)):
+            raise PermissionError("Coming to your country soon.")
         s.db.execute("insert or replace into hc_shares values(?,?,?,?)", (account, to, int(until), json.dumps(sorted(topics))))
-        for place, p in s._links(account):
+        for place, p in s._links(account, t):
             if place != to:
                 s._own(place, f"person:{p}", p, "share", {"place": to, "until": int(until) // 60}, t)
         s.db.commit()
@@ -395,7 +592,7 @@ class HealthCloud:
     def stop(s, account, to, now=None):
         t = s._t(now)
         if s.db.execute("delete from hc_shares where account=? and place=?", (account, to)).rowcount:
-            for place, p in s._links(account):
+            for place, p in s._links(account, t):
                 if place != to:
                     s._own(place, f"person:{p}", p, "unshare", {"place": to}, t)
         s.db.commit()
@@ -414,8 +611,8 @@ class HealthCloud:
         if not parts - {"admin"} or not r:
             raise PermissionError("not_shared" if parts else "role")
         topics, out = json.loads(r[1]), []
-        for other, q in s._links(r[0]):
-            if other != place:
+        for other, q in s._links(r[0], t):
+            if other != place and s._may_cross(other, place):
                 out.append({"place": other, "p": q, "entries": [op for op in s._record(other, q) if H.for_other_place(op, topics) and
                                                                ("locked" if H.locked(op) else H.KINDS[op["kind"]]["part"]) in parts]})
         s._look(place, by, role, p, r[0], t, "elsewhere")
@@ -443,7 +640,7 @@ class HealthCloud:
         if not r:
             raise KeyError("unknown")
         E, allergies, medicines, facts = H.REG["emergency"], set(), set(), {}
-        for other, q in s._links(r[0]):
+        for other, q in s._links(r[0], None):
             for op in s._record(other, q):
                 if op["kind"] == "allergy":
                     allergies.add(op["d"]["to"])
@@ -453,13 +650,24 @@ class HealthCloud:
                     facts.setdefault(op["d"]["field"], set()).add(op["d"]["value"])
         s._look(place, by, role, None, r[0], t, "emergency", str(why).strip())
         s.db.commit()
+        s._tell_opened(r[0], t)
         s._say(s._place(place)["merchant"], "emergency_look", place=place)
         return {"allergies": sorted(allergies), "medicines": sorted(medicines), **{k: sorted(v) for k, v in facts.items()}}
 
-    def looks(s, account):
+    def _tell_opened(s, account, t):
+        """The person hears at once that their card was opened: not who, where or what, which only the page Who looked says. A message that
+        does not go out never stops the help."""
+        msgs = getattr(s.p, "messages", None) or getattr(s.p, "notifier", None)
+        if hasattr(msgs, "notify"):
+            try:
+                msgs.notify("health_card_opened", account, f"health_card|{_h(account)[:16]}|{t}", t)
+            except Exception:
+                s._say("lynkomni", "message_failed", kind="health_card_opened")
+
+    def looks(s, account, now=None):
         """Everybody who looked: in the person's own places, from another place, and in an emergency with its reason. The newest first."""
         out = []
-        for place, p in s._links(account):
+        for place, p in s._links(account, s._t(now)):
             out += [{"place": place, "by": op["by"], "at": op["at"] * 60, "what": "emergency" if op["d"].get("glass") else "record", "why": op["d"].get("glass")} for op in s._record(place, p) if op["kind"] == "look"]
         out += [{"place": r[0], "by": r[1], "at": r[2], "what": r[3], "why": s._open(f"look/{account}", r[4]) if r[4] else None}
                 for r in s.db.execute("select place, person, at, what, why from hc_looks where account=?", (account,))]
@@ -476,15 +684,19 @@ class HealthCloud:
         if asked == approved:
             raise PermissionError("another_person")
         if not pl["practice"]:
-            years = (s.countries.get(pl["country"]) or {}).get("keep_years")
             last = max((op["at"] for op in s._record(place, p)), default=0) * 60
-            if not years or t < last + years * 366 * DAY:
+            until = HR.keep_until(s._law(pl["country"]), _day(last), s._born(place, p))
+            if until is None or _day(t) < until:
                 raise PermissionError("kept_by_law")
         owners = {s._owner(place, op["p"]) for op in s._record(place, p)}
         for o in owners:
             s.db.execute("update hc_rows set box=null where owner=?", (o,))
+            s.db.execute("update hc_moved set box=null where owner=?", (o,))
             s.db.execute("delete from hc_keys where owner=?", (o,))
+            s.db.execute("delete from hc_names where place=? and p=?", (place, o.rsplit("/", 1)[1]))
         s.db.execute("delete from hc_links where place=? and p=?", (place, p))
+        for f in s.on_erase:
+            f(place, {o.rsplit("/", 1)[1] for o in owners} | {p})
         s.db.commit()
         s._say(pl["merchant"], "record_erased", place=place)
         return len(owners)
@@ -526,6 +738,7 @@ class HealthCloud:
     def _write(s, kind, lid, sender, receiver, state, x, t):
         text = H.text({"body": x["body"], "history": x["history"]})
         s.db.execute("insert or replace into hc_letters values(?,?,?,?,?,?,?,?)", (kind, lid, sender, receiver, state, s._lock(f"letter/{sender}", text), _h(text), s._next("letter")))
+        s._new(sender, "letter", kind, lid, sender, receiver, state, x)
         s._say(sender, "letter_moved", kind=kind, state=state)
 
     def send(s, sender, kind, receiver, body, now=None):
@@ -537,6 +750,8 @@ class HealthCloud:
         L = H.LETTERS[kind]
         s._side(sender, L["from"], t)
         s._side(receiver, L["to"], t)
+        if kind != "recall":                                  # a warning about a bad batch always arrives
+            s._need(sender if L["from"] == "place" else receiver, "insurer_link" if "insurer" in (L["from"], L["to"]) else "supplier_link")
         old = s._letter(kind, body["id"], sender, receiver)
         if old:
             if old["body"] != body:
@@ -544,6 +759,7 @@ class HealthCloud:
             return {"state": old["state"], "again": True}
         s._write(kind, body["id"], sender, receiver, L["start"], {"body": body, "history": [{"state": L["start"], "at": t, "by": None, "d": {}}]}, t)
         s.db.commit()
+        s.flush(t)
         return {"state": L["start"], "again": False}
 
     def answer(s, org, kind, lid, other, to, d, now=None):
@@ -565,6 +781,7 @@ class HealthCloud:
         x["history"].append({"state": to, "at": t, "by": d.get("by"), "d": d})
         s._write(kind, lid, sender, receiver, to, x, t)
         s.db.commit()
+        s.flush(t)
         return {"state": to, "again": False}
 
     def inbox(s, org, after=0, now=None):

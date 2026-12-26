@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} ber om ditt råd",
   "em_own_help_received": "Vi har fått ditt ärende",
   "em_own_help_report": "En planerad rapport från din kundtjänst är klar",
-  "em_own_help_solved": "Ditt ärende är löst"
+  "em_own_help_solved": "Ditt ärende är löst",
+  "em_health_card_opened": "Ditt nödkort har öppnats"
  }
 }

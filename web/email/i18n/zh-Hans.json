@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} 想听取您的建议",
   "em_own_help_received": "我们已收到您的请求",
   "em_own_help_report": "您计划的服务台报告已准备好",
-  "em_own_help_solved": "您的请求已解决"
+  "em_own_help_solved": "您的请求已解决",
+  "em_health_card_opened": "您的急救卡已被打开"
  }
 }

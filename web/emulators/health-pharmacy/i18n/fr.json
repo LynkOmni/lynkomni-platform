@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "Prescrire à nouveau",
   "ma_answer": "Votre réponse",
@@ -129,6 +129,7 @@
   "rx_s_waits": "En attente d’Internet",
   "rx_supplier": "Fournisseur d’exemple",
   "rx_unpack": "Compter la livraison",
-  "rx_unpack_how": "Comptez chaque lot. Ce qui manque ou est cassé est signalé au fournisseur."
+  "rx_unpack_how": "Comptez chaque lot. Ce qui manque ou est cassé est signalé au fournisseur.",
+  "rx_soon": "Bientôt dans votre pays."
  }
 }

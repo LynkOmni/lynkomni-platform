@@ -4,15 +4,17 @@ Reception never sees an allergy; an allergy stops a prescription until the docto
 clinicians until one of them says what was done; patients nobody has checked yet are counted in a warning; the duress PIN shows nobody;
 the emergency card's code carries plain words; a person stops a place in one tap, offline too; and no page shows the product's
 name before its clearance (ledger item medix_name_clearance). Needs Playwright with Chromium (CI's layout job)."""
-import json, os, unittest
+import json, os, re, unittest
 
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:  # pragma: no cover
     sync_playwright = None
 
+from tests.health_steps import Register, Steps  # noqa: F401  (MED-27: the ten everyday tasks run here, with their limits)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937"}
+PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937", "cleo": "5937"}
 
 
 def shared(part, lang="en"):
@@ -80,16 +82,253 @@ class HealthScreens(unittest.TestCase):
         self.tap(pg, f"staff:pick:{who}")
         return True
 
+    def test_a_country_without_its_lawyers_answer_shows_coming_soon_and_care_goes_on(self):
+        """MED-02: the sample country is a practice place with every part; no real country has an answer yet."""
+        def country(pg, code):
+            pg.eval_on_selector('#panel select:has(option[value="RW"])', "(el, v) => { el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }", code)
+        pg = self.page("health-pharmacy")
+        pg.click('#stateButtons [data-state="packed"]')
+        self.sign(pg, "paul")
+        soon, door = "Coming to your country soon.", '#screen [data-act^="door:"]'
+        self.assertGreater(pg.locator(door).count(), 0)
+        country(pg, "RW")
+        self.assertEqual(pg.locator(door).count(), 0)
+        self.assertIn(soon, pg.inner_text("#screen"))
+        self.assertGreater(pg.locator('#screen [data-act^="hand:"]').count(), 0, "handing over in the pharmacy never waits")
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="cover"]')
+        if pg.locator('#screen [data-act="staff:change"], #screen [data-act="staff:pick:rosa"]').count():
+            self.sign(pg, "rosa")
+        self.assertNotIn(soon, pg.inner_text("#screen"))
+        country(pg, "RW")
+        self.assertIn(soon, pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
+    def test_listening_needs_a_yes_and_puts_only_what_is_kept_in_the_note(self):
+        """MED-26 on the screen (sample sentences, no microphone in the demo)."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="visit"]')
+        if pg.locator('#screen [data-act="staff:change"], #screen [data-act="staff:pick:ama"]').count():
+            self.sign(pg, "ama")
+        text = lambda: pg.inner_text("#screen")
+        self.tap(pg, "ls_start")
+        self.assertIn("Ask the person first.", text())
+        pg.check('#screen [data-field="ls_yes"]')
+        self.tap(pg, "ls_start")
+        self.assertIn("Listening. The sound is not kept.", text())
+        pg.locator("#screen .heard li").nth(4).wait_for(timeout=20000)
+        self.assertEqual(pg.locator('#screen [data-act^="ls_keep:"]').count(), 0, "nothing is chosen while people still talk")
+        self.tap(pg, "ls_end")
+        self.assertEqual([x for x in pg.locator("#screen .heard mark").all_inner_texts()], ["three", "no", "two"])
+        self.assertEqual(pg.locator('#screen [data-act="ls_sign"]').count(), 0)
+        self.tap(pg, "ls_keep:2")
+        self.tap(pg, "ls_first:3")
+        self.tap(pg, "ls_sign")
+        t = text()
+        self.assertIn("What was heard is deleted.", t)
+        self.assertIn("person: I have no fever. [2]", t)
+        self.assertIn("person: It gets worse at night. [3]", t)
+        self.assertNotIn("worse at nine", t)
+        self.assertNotIn("cough for three days", t)
+        pg.check('#screen [data-field="ls_yes"]')
+        self.tap(pg, "ls_start")
+        pg.locator("#screen .heard li").first.wait_for(timeout=20000)
+        self.tap(pg, "ls_stop")
+        self.assertEqual(pg.locator("#screen .heard li").count(), 0, "stop deletes at once")
+        pg.check('#screen [data-field="ls_yes"]')
+        self.tap(pg, "ls_start")
+        self.tap(pg, "gate:lock")
+        self.sign(pg, "nia")
+        self.assertNotIn("Listening. The sound is not kept.", text())
+        self.assertEqual(self.errors, [])
+
+    def test_the_tablet_asks_the_cloud_and_forgets_at_lock(self):
+        """Taking in what did not fit, reading other places, a code for the person, the emergency card, and no internet."""
+        pg = self.page("health-clinic")
+        text = lambda: pg.inner_text("#screen")
+        pg.click('#stateButtons [data-state="set_aside"]')
+        self.sign(pg, "nia")
+        self.assertNotIn("Did not fit in the record", text())
+        self.sign(pg, "cleo")
+        self.tap(pg, "view:open")
+        pg.wait_for_selector('#screen [data-act="as_in:A1"]')
+        self.assertEqual(pg.locator('#screen [data-act="as_in:A2"]').count(), 0, "a changed entry is never taken in")
+        self.tap(pg, "as_in:A1")
+        self.tap(pg, "as_out:A2")
+        pg.wait_for_function('!document.querySelector("#screen").innerText.includes("Did not fit in the record")')
+        pg.click('#stateButtons [data-state="elsewhere"]')
+        pg.wait_for_selector('#screen [data-act="el_add:ibuprofen"]')
+        self.assertEqual(pg.locator('#screen [data-act="el_add:penicillin"]').count(), 0)
+        self.tap(pg, "el_add:ibuprofen")
+        self.assertEqual(pg.locator('#screen [data-act="el_add:ibuprofen"]').count(), 0)
+        self.sign(pg, "rosa")
+        pg.click('#stateButtons [data-state="own_code"]')
+        code = pg.locator("#screen .pcode")
+        code.wait_for()
+        self.assertRegex(code.inner_text(), r"^[2-9A-HJ-NP-Z]{10}$")
+        self.assertNotIn("From other places", text())
+        self.sign(pg, "nia")
+        self.assertEqual(pg.locator("#screen .pcode").count(), 0)
+        self.tap(pg, "em_sample")
+        self.tap(pg, "em_open")
+        self.assertIn("Fill this in first.", text())
+        pg.fill('#screen [data-field="em_why"]', "Unconscious")
+        self.tap(pg, "em_open")
+        pg.wait_for_selector('#screen :text("Blood group: O+")')
+        self.sign(pg, "ama")
+        self.assertNotIn("Blood group: O+", text())
+        self.assertEqual(self.errors, [])
+
+    def test_the_desk_says_whether_it_is_the_same_person(self):
+        pg = self.page("health-clinic")
+        text = lambda: pg.inner_text("#screen")
+        pg.click('#stateButtons [data-state="same_person"]')
+        self.sign(pg, "rosa")
+        self.assertIn("Sam may already be here.", text())
+        self.assertIn("Sam · 1984 / Sam · 1984-05-30", text())
+        pg.click('#screen [data-act^="same:"]')
+        self.assertNotIn("Sam may already be here.", text())
+        self.assertEqual(pg.locator('#screen .line strong:text-is("Sam")').count(), 1)
+        pg.click('#stateButtons [data-state="same_person"]')
+        pg.click('#screen [data-act^="other:"]')
+        self.assertNotIn("Sam may already be here.", text())
+        self.sign(pg, "ama")
+        pg.click('#stateButtons [data-state="same_person"]')
+        self.assertIn("Sam may already be here.", text())
+        self.assertEqual(pg.locator('#screen [data-act^="same:"]').count(), 0, "only the desk joins two records")
+        self.assertEqual(self.errors, [])
+
+    def test_a_wrong_same_person_is_undone(self):
+        pg = self.page("health-clinic")
+        text = lambda: pg.inner_text("#screen")
+        pg.click('#stateButtons [data-state="parting"]')
+        self.sign(pg, "nia")
+        self.assertEqual(pg.locator('#screen [data-act^="un_open:"]').count(), 0, "a nurse does not part records")
+        self.sign(pg, "ama")
+        pg.click('#stateButtons [data-state="parting"]')
+        go = '#screen [data-act^="un_go:"]'
+        pg.click(go)
+        self.assertIn("Whose is each entry written since then?", text())
+        mine = pg.locator('#screen [data-act^="un_is:"][data-act$="|gone"]')
+        self.assertEqual(mine.count(), 3)
+        for i in range(3):
+            mine.nth(i).click()
+        pg.click(go)
+        self.assertIn("Fill this in first.", text())
+        pg.fill('#screen [data-field="un_why"]', "Another birth day on the card")
+        pg.click(go)
+        self.assertIn("This record was parted from another one.", text())
+        self.assertIn("Allergies: latex", text())
+        self.assertNotIn("Two records are one here", text())
+        pg.click('#screen [data-act^="un_seen:"]')
+        self.assertNotIn("This record was parted", text())
+        self.assertEqual(self.errors, [])
+
+    def test_a_passing_minute_keeps_the_keyboard_where_it_is(self):
+        """The waiting times are drawn again each minute; whoever uses the keyboard must not start at the top again (seen by SUPPORT, 25 December 2026)."""
+        for emu, state in (("health-clinic", "feels_ill"), ("health-ward", None)):
+            pg = self.page(emu)
+            pg.clock.install()
+            pg.reload()
+            pg.wait_for_selector("[data-ready]", state="attached")
+            pg.clock.run_for(3000)                                             # the first-use card comes and has its turn
+            pg.evaluate("window.__settle && window.__settle()")
+            if state:
+                pg.click(f'#stateButtons [data-state="{state}"]')
+            self.sign(pg, "nia")
+            b = pg.locator('#screen [data-act^="al:going:"]').first
+            b.focus()
+            act = b.get_attribute("data-act")
+            b.evaluate("(x) => { x.dataset.old = '1'; }")
+            pg.clock.run_for(61_000)
+            self.assertEqual(pg.locator('#screen [data-old]').count(), 0, "the page was drawn again")
+            self.assertEqual(pg.evaluate("document.activeElement.dataset.act"), act, emu)
+
+    def test_the_cloud_lists_fit_in_every_language(self):
+        """The clinical lead's list is not walked by the fit guard, which signs in as the doctor."""
+        pg = self.page("health-clinic")
+        self.sign(pg, "cleo")
+        langs = pg.eval_on_selector_all('#panel [data-ctl="lang"] option', "(l) => l.map((o) => o.value)")
+        self.assertGreaterEqual(len(langs), 50)
+        for lang in langs:
+            pg.eval_on_selector('#panel [data-ctl="lang"]', "(el, v) => { el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }", lang)
+            self.tap(pg, "view:open")
+            pg.wait_for_selector('#screen [data-act="as_in:A1"]')
+            wide = pg.evaluate("[...document.querySelectorAll('#screen .rbody *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline').map((e) => e.className || e.tagName)")
+            self.assertEqual(wide, [], lang)
+
+    def test_people_to_call_and_the_alert_for_i_feel_ill(self):
+        """MED-31: the alert stays until a person says what was done; the others wait in the list."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="feels_ill"]')
+        self.sign(pg, "nia")
+        text = lambda: pg.inner_text("#screen")
+        self.assertIn("Lina feels ill", text())
+        self.assertIn("Missed two doses in a row", text())
+        self.assertGreaterEqual(len(re.findall(r"\+\d{1,3} \d", text())), 2, "both numbers stand beside the names")
+        pg.click('#screen [data-act^="al:going:"]')
+        pg.click('#screen [data-act^="al:done:"]')
+        pg.click('#screen [data-act^="al:save:"]')
+        self.assertIn("Write what was done first.", text())
+        pg.fill('#screen [data-field="al_text"]', "Sent to the clinic")
+        pg.click('#screen [data-act^="al:save:"]')
+        self.assertNotIn("Lina feels ill", text())
+        pg.click('#screen [data-act^="cb_done:"]')
+        self.assertIn("Write what was done first.", text())
+        pg.fill('#screen [data-field^="cb_"]', "Went through the plan together")
+        pg.click('#screen [data-act^="cb_done:"]')
+        self.assertIn("Nobody is waiting.", text())
+        self.assertEqual(self.errors, [])
+
+    def test_a_plan_by_phone_is_written_on_the_tablet_and_heard_on_a_button_phone(self):
+        """MED-31 on the screens: sample medicines, and no phone rings."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="waiting"]')
+        self.sign(pg, "ama")
+        pg.locator('#screen .row:has(strong:text-is("Lina")) button').first.click()
+        pg.fill('#screen [data-phone="pcTel"] input.lf-in', "720123456")
+        self.tap(pg, "pc_start")
+        self.assertIn("Fill this in first.", pg.inner_text("#screen"))
+        pg.eval_on_selector('#screen select[data-field^="pc_"]', "(el) => { el.value = '3'; el.dispatchEvent(new Event('change', {bubbles: true})); }")
+        self.tap(pg, "pc_start")
+        self.assertIn("Ask the person first.", pg.inner_text("#screen"))
+        pg.check('#screen [data-field="pc_yes"]')
+        self.tap(pg, "pc_start")
+        t = pg.inner_text("#screen")
+        self.assertIn("Reminders start when the person shows that they understand the plan.", t)
+        self.assertRegex(t, r"8:00.AM, 2:00.PM, 8:00.PM")
+        self.tap(pg, "pc_stop")
+        self.assertEqual(pg.locator('#screen [data-act="pc_start"]').count(), 1)
+        self.assertEqual(self.errors, [])
+        pg = self.page("button-phone")
+        pg.eval_on_selector("#cKind", "(el) => { el.value = 'basic-phone'; el.dispatchEvent(new Event('change', {bubbles: true})); el.blur(); }")
+        press = lambda *k: [pg.keyboard.press(x) for x in k]
+        said = lambda: pg.inner_text("#screen .bussd")
+        press("8")
+        self.assertIn("Is it for you?", said())
+        self.assertNotIn("Paracetamol", said())
+        press("1", "Enter", "1", "9", "6", "1", "Enter")
+        self.assertIn("Medicine 1 of 2: Paracetamol.", said())
+        press("2", "Enter")
+        self.assertIn("That is not right.", said())
+        press("3", "Enter", "2", "Enter")
+        self.assertIn("you know your plan", said())
+        press("Enter", "8", "1", "Enter", "1", "9", "6", "1", "Enter")
+        self.assertIn("It is time for Paracetamol.", said())
+        press("3", "Enter")
+        self.assertIn("A person from North Clinic will call you.", said())
+        self.assertEqual(self.errors, [])
+
     def test_the_room_chooser_takes_only_the_clinics_own_rooms(self):
         """GitHub's security scan, 25 December 2026: what a page says a choice is never goes back into the page unchecked."""
         pg = self.page("health-clinic")
         pg.click('#stateButtons [data-state="waiting"]')
         self.sign(pg, "ama")
         room = '#screen [data-field="room"]'
-        change = """(el, v) => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.append(o); el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }"""
-        pg.eval_on_selector(room, change, '3"><b id="in">x</b>')
+        change = """([q, v]) => { const el = document.querySelector(q); const o = document.createElement('option'); o.value = v; o.textContent = v; el.append(o); el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }"""
+        pg.evaluate(change, [room, '3"><b id="in">x</b>'])
         self.assertEqual(pg.locator("#in").count(), 0)
-        pg.eval_on_selector(room, change, "2")
+        pg.evaluate(change, [room, "2"])   # found and changed in one step: the page may draw itself again each minute
         self.assertEqual(pg.input_value(room), "2")
         self.assertEqual(self.errors, [])
 

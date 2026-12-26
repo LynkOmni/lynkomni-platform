@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} pede seu conselho",
   "em_own_help_received": "Recebemos o seu pedido",
   "em_own_help_report": "Um relatório planeado do seu serviço de ajuda está pronto",
-  "em_own_help_solved": "O seu pedido está resolvido"
+  "em_own_help_solved": "O seu pedido está resolvido",
+  "em_health_card_opened": "O seu cartão de emergência foi aberto"
  }
 }

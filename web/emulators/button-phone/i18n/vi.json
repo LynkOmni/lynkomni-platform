@@ -95,6 +95,25 @@
   "ch_text": "Gửi tin nhắn",
   "ch_voice": "Gọi menu thoại",
   "ch_working": "Xin chờ một chút, đang xử lý.",
-  "title": "LynkPOS trên điện thoại bàn phím"
+  "title": "LynkPOS trên điện thoại bàn phím",
+  "ch_m_again": "{n} Nghe lại",
+  "ch_m_call": "Phòng khám gọi về thuốc của bạn",
+  "ch_m_count": "Lúc {times}. Vậy là mấy lần một ngày? Hãy bấm số.",
+  "ch_m_due": "Đã đến giờ dùng {name}.",
+  "ch_m_hello": "Đây là {place}. Cuộc gọi này riêng tư. Có phải dành cho bạn không?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Tôi thấy không khỏe",
+  "ch_m_know": "Rất tốt, bạn đã nắm được kế hoạch. Chúng tôi sẽ gọi khi đến giờ.",
+  "ch_m_later": "{n} Gọi lại sau",
+  "ch_m_line": "Thuốc {i} trong {of}: {name}.",
+  "ch_m_me": "{n} Đúng, dành cho tôi",
+  "ch_m_missed": "Đã ghi lại. Đừng bao giờ uống hai liều cùng lúc để bù.",
+  "ch_m_not": "{n} Chưa phải bây giờ",
+  "ch_m_person": "Một người từ {place} sẽ gọi cho bạn.",
+  "ch_m_place": "Phòng khám Bắc",
+  "ch_m_serious": "Nếu nghiêm trọng, hãy đến ngay phòng khám gần nhất hoặc gọi người giúp.",
+  "ch_m_taken": "{n} Tôi đã uống",
+  "ch_m_try": "Chưa đúng. Hãy thử thêm một lần.",
+  "ch_m_wait": "Chúng tôi gọi lại sau {minutes} phút."
  }
 }

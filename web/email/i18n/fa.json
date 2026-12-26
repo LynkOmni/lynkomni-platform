@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} نظر شما را می‌خواهد",
   "em_own_help_received": "درخواستتان به ما رسید",
   "em_own_help_report": "گزارش برنامه‌ریزی‌شدهٔ میز کمک شما آماده است",
-  "em_own_help_solved": "درخواستتان حل شد"
+  "em_own_help_solved": "درخواستتان حل شد",
+  "em_health_card_opened": "کارت اضطراری شما باز شد"
  }
 }

@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} ምክርዎን ይጠይቃል",
   "em_own_help_received": "ጥያቄዎ ደርሶናል",
   "em_own_help_report": "ያቀዱት የእገዛ ዴስክ ሪፖርት ዝግጁ ነው",
-  "em_own_help_solved": "ጥያቄዎ ተፈትቷል"
+  "em_own_help_solved": "ጥያቄዎ ተፈትቷል",
+  "em_health_card_opened": "የድንገተኛ ጊዜ ካርድዎ ተከፍቷል"
  }
 }

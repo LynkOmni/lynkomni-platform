@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name}: ζητά τη συμβουλή σας",
   "em_own_help_received": "Λάβαμε το αίτημά σας",
   "em_own_help_report": "Η προγραμματισμένη αναφορά βοήθειας είναι έτοιμη",
-  "em_own_help_solved": "Το αίτημά σας λύθηκε"
+  "em_own_help_solved": "Το αίτημά σας λύθηκε",
+  "em_health_card_opened": "Η κάρτα έκτακτης ανάγκης σας ανοίχτηκε"
  }
 }

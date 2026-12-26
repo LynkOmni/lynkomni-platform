@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} vă cere sfatul",
   "em_own_help_received": "Am primit cererea dumneavoastră",
   "em_own_help_report": "Un raport planificat al serviciului de ajutor este gata",
-  "em_own_help_solved": "Cererea dumneavoastră este rezolvată"
+  "em_own_help_solved": "Cererea dumneavoastră este rezolvată",
+  "em_health_card_opened": "Cardul dumneavoastră de urgență a fost deschis"
  }
 }

@@ -95,6 +95,25 @@
   "ch_text": "Kirim SMS",
   "ch_voice": "Telepon menu suara",
   "ch_working": "Sebentar, sedang diproses.",
-  "title": "LynkPOS di ponsel tombol"
+  "title": "LynkPOS di ponsel tombol",
+  "ch_m_again": "{n} Dengarkan lagi",
+  "ch_m_call": "Sebuah klinik menelepon tentang obat Anda",
+  "ch_m_count": "Pukul {times}. Berapa kali sehari itu? Tekan angkanya.",
+  "ch_m_due": "Sudah waktunya untuk {name}.",
+  "ch_m_hello": "Ini {place}. Panggilan ini pribadi. Apakah untuk Anda?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Saya merasa sakit",
+  "ch_m_know": "Bagus, Anda sudah tahu rencananya. Kami menelepon saat waktunya tiba.",
+  "ch_m_later": "{n} Telepon nanti",
+  "ch_m_line": "Obat {i} dari {of}: {name}.",
+  "ch_m_me": "{n} Ya, untuk saya",
+  "ch_m_missed": "Sudah dicatat. Jangan pernah minum dua sekaligus untuk mengejar.",
+  "ch_m_not": "{n} Jangan sekarang",
+  "ch_m_person": "Seseorang dari {place} akan menelepon Anda.",
+  "ch_m_place": "Klinik Utara",
+  "ch_m_serious": "Jika serius, pergilah sekarang ke klinik terdekat atau minta tolong.",
+  "ch_m_taken": "{n} Sudah saya minum",
+  "ch_m_try": "Itu tidak benar. Coba sekali lagi.",
+  "ch_m_wait": "Kami menelepon lagi dalam {minutes} menit."
  }
 }

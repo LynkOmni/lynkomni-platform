@@ -74,6 +74,14 @@ export class LiveCheckIn {
     if (what === "pass" && !this.M.can(o.to ?? "", "arrivals")) return ciNo("no_person"); const why = alertMay(what, a.st!, by, o); if (why) return ciNo(why);
     this.M.put(by, a.p, "check_in_answered", { number, what, ...(o.to ? { to: o.to } : {}), ...(o.text?.trim() ? { text: o.text.trim() } : {}) }); return { ok: true };
   }
+  /** Whom the cloud thinks somebody may be. It is only a question: a named person says whether it is the same person. */
+  maybe(p: string): string[] {
+    const said = new Set([...this.M.of(p, "not_same").map((o) => this.M.id(String(o.d.other))), ...this.M.partedFrom(p)]), me = this.M.id(p);
+    return [...new Set(this.M.of(p, "maybe_same").flatMap((o) => o.d.with as string[]).map((q) => this.M.id(q)))].filter((q) => q !== me && !said.has(q) && this.M.patients().includes(q));
+  }
+  /** The same person: today's arrival goes on under the record that was here first, and everything of both stays. */
+  same(by: string, p: string, known: string): MedR { return this.maybe(p).includes(this.M.id(known)) ? this.M.joinPatients(by, known, p, "check_in") : ciNo("unknown"); }
+  other(by: string, p: string, known: string): MedR { if (!this.M.can(by, "join")) return ciNo("role"); if (!this.maybe(p).includes(this.M.id(known))) return ciNo("unknown"); this.M.put(by, p, "not_same", { other: this.M.id(known) }); return { ok: true }; }
   /** The screen starts again for the next person. */
   clear(): void { this.tries = 0; }
 }

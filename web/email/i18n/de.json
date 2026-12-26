@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} bittet um Ihren Rat",
   "em_own_help_received": "Wir haben Ihre Anfrage",
   "em_own_help_report": "Ein geplanter Bericht Ihres Helpdesks ist bereit",
-  "em_own_help_solved": "Ihre Anfrage ist gelöst"
+  "em_own_help_solved": "Ihre Anfrage ist gelöst",
+  "em_health_card_opened": "Ihre Notfallkarte wurde geöffnet"
  }
 }

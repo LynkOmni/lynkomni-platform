@@ -95,6 +95,25 @@
   "ch_text": "Send en SMS",
   "ch_voice": "Ring talemenyen",
   "ch_working": "Et øyeblikk, jeg jobber med det.",
-  "title": "LynkPOS på en knappetelefon"
+  "title": "LynkPOS på en knappetelefon",
+  "ch_m_again": "{n} Hør igjen",
+  "ch_m_call": "En klinikk ringer om medisinene dine",
+  "ch_m_count": "Klokken {times}. Hvor mange ganger om dagen er det? Trykk på tallet.",
+  "ch_m_due": "Det er tid for {name}.",
+  "ch_m_hello": "Dette er {place}. Samtalen er privat. Er den til deg?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Jeg føler meg syk",
+  "ch_m_know": "Bra, du kan planen din. Vi ringer når det er tid.",
+  "ch_m_later": "{n} Ring senere",
+  "ch_m_line": "Medisin {i} av {of}: {name}.",
+  "ch_m_me": "{n} Ja, den er til meg",
+  "ch_m_missed": "Det er notert. Ta aldri to på en gang for å ta igjen.",
+  "ch_m_not": "{n} Ikke nå",
+  "ch_m_person": "Noen fra {place} ringer deg.",
+  "ch_m_place": "Nordklinikken",
+  "ch_m_serious": "Hvis det er alvorlig, gå til nærmeste klinikk nå eller ring etter hjelp.",
+  "ch_m_taken": "{n} Jeg har tatt den",
+  "ch_m_try": "Det stemmer ikke. Prøv en gang til.",
+  "ch_m_wait": "Vi ringer igjen om {minutes} minutter."
  }
 }

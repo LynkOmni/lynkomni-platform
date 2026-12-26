@@ -95,6 +95,25 @@
   "ch_voice": "撥打語音選單",
   "ch_working": "請稍候，正在處理。",
   "title": "按鍵手機上的 LynkPOS",
-  "bp_pay": "向服務商付款"
+  "bp_pay": "向服務商付款",
+  "ch_m_again": "{n} 再聽一遍",
+  "ch_m_call": "診所來電,關於您的藥",
+  "ch_m_count": "時間是 {times}。一天是幾次?請按數字。",
+  "ch_m_due": "該用{name}了。",
+  "ch_m_hello": "這裡是{place}。這是私人電話。是找您的嗎?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} 我不舒服",
+  "ch_m_know": "很好,您已了解用藥計畫。時間到了我們會打給您。",
+  "ch_m_later": "{n} 稍後再打",
+  "ch_m_line": "第 {i} 種藥,共 {of} 種:{name}。",
+  "ch_m_me": "{n} 是,找我的",
+  "ch_m_missed": "已記下。切勿為了補上而一次用兩份。",
+  "ch_m_not": "{n} 現在不用",
+  "ch_m_person": "{place}會有人打電話給您。",
+  "ch_m_place": "北方診所",
+  "ch_m_serious": "如果情況嚴重,請立即前往最近的診所或呼救。",
+  "ch_m_taken": "{n} 我已經用了",
+  "ch_m_try": "不對。請再試一次。",
+  "ch_m_wait": "我們 {minutes} 分鐘後再打。"
  }
 }

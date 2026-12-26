@@ -190,3 +190,52 @@ export function chSStep(state: ChSState, text: string, ctx: ChSCtx): [ChSState, 
 export function chRender(lines: ChLine[], words: (key: string) => string): string {
   return lines.map(([k, v]) => words(k).replace(/\{(\w+)\}/g, (m, n: string) => (n in v ? String(v[n]) : m))).join("\n");
 }
+
+// ---- A clinic's medicine plan by phone call (MED-31): the port of plan_start, plan_page and plan_step
+export const P_AGAIN = "9", P_TRIES = 2, P_SILENT = 3;
+export interface ChPLine { id: string; name: string; how: string; times: string[] }
+export interface ChPCtx { place: string; asks_year: boolean; year: (t: string) => boolean; plan: ChPLine[]; due: string[]; can_wait: boolean; minutes: number }
+export interface ChPState { screen: "hello" | "year" | "line" | "due" | "ill" | "know" | "person" | "later" | "wait" | "thanks" | "missed"; kind: "plan" | "dose"; i: number; wrong: number; silent: number }
+export type ChPAction = { later: true } | { no_answer: true } | { understood: true } | { person: "year" | "plan" | "ill" } | { taken: string } | { wait: string } | { not_taken: string };
+export const chPStart = (kind: "plan" | "dose" = "plan"): ChPState => ({ screen: "hello", kind, i: 0, wrong: 0, silent: 0 });
+const planFirst = (s: ChPState): ChPState => ({ ...s, screen: s.kind === "plan" ? "line" : "due", i: 0, wrong: 0, silent: 0 });
+export function chPPage(s: ChPState, ctx: ChPCtx): ChLine[] {
+  const again: ChLine[] = s.wrong ? [["ch_m_try", {}]] : [];
+  switch (s.screen) {
+    case "hello": return [["ch_m_hello", { place: ctx.place }], ["ch_m_me", { n: 1 }], ["ch_m_later", { n: 2 }]];
+    case "year": return [...again, ["bp_birth_year", {}]];
+    case "line": { const x = ctx.plan[s.i]!; return [...again, ["ch_m_line", { i: s.i + 1, of: ctx.plan.length, name: x.name }], ["ch_m_how", { how: x.how }], ["ch_m_count", { times: x.times.join(", ") }], ["ch_m_again", { n: P_AGAIN }]]; }
+    case "due": { const x = ctx.plan.find((y) => y.id === ctx.due[s.i])!; return [["ch_m_due", { name: x.name }], ["ch_m_how", { how: x.how }], ["ch_m_taken", { n: 1 }], ["ch_m_not", { n: 2 }], ["ch_m_ill", { n: 3 }]]; }
+    case "ill": return [["ch_m_serious", {}], ["ch_m_person", { place: ctx.place }]];
+    case "know": return [["ch_m_know", {}]];
+    case "person": return [["ch_m_person", { place: ctx.place }]];
+    case "later": return [["ch_bye", {}]];
+    case "wait": return [["ch_m_wait", { minutes: ctx.minutes }]];
+    case "thanks": return [["ch_bye", {}]];
+    case "missed": return [["ch_m_missed", {}]];
+  }
+}
+export function chPStep(state: ChPState, text: string, ctx: ChPCtx): [ChPState, boolean, ChPAction | null] {
+  const s: ChPState = { ...state }, t = text.trim();
+  if (["hello", "year", "line", "due"].includes(s.screen) && !digit(t)) { s.silent += 1; if (s.silent >= P_SILENT) return [{ ...s, screen: "later" }, true, { no_answer: true }]; return [s, false, null]; }
+  if (s.screen === "hello") {
+    if (t === "1") return [ctx.asks_year ? { ...s, screen: "year", silent: 0 } : planFirst(s), false, null];
+    return t === "2" ? [{ ...s, screen: "later" }, true, { later: true }] : [s, false, null];
+  }
+  if (s.screen === "year") {
+    if (ctx.year(t)) return [planFirst(s), false, null];
+    s.wrong += 1; return s.wrong >= P_TRIES ? [{ ...s, screen: "person" }, true, { person: "year" }] : [s, false, null];
+  }
+  if (s.screen === "line") {
+    if (t === P_AGAIN) return [s, false, null];
+    if (Number(t) === ctx.plan[s.i]!.times.length) { s.wrong = 0; if (s.i + 1 < ctx.plan.length) { s.i += 1; return [s, false, null]; } return [{ ...s, screen: "know" }, true, { understood: true }]; }
+    s.wrong += 1; return s.wrong >= P_TRIES ? [{ ...s, screen: "person" }, true, { person: "plan" }] : [s, false, null];
+  }
+  if (s.screen === "due" && (t === "1" || t === "2" || t === "3")) {
+    const x = ctx.due[s.i]!; if (t === "3") return [{ ...s, screen: "ill" }, true, { person: "ill" }];
+    const act: ChPAction = t === "1" ? { taken: x } : ctx.can_wait ? { wait: x } : { not_taken: x }; if (t === "2") s.wrong += 1;
+    if (s.i + 1 < ctx.due.length) { s.i += 1; return [s, false, act]; }
+    return [{ ...s, screen: !s.wrong ? "thanks" : ctx.can_wait ? "wait" : "missed" }, true, act];
+  }
+  return [s, s.screen !== "due", null];
+}

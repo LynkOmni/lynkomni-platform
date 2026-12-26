@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} prosi o Twoją radę",
   "em_own_help_received": "Mamy Twoje zgłoszenie",
   "em_own_help_report": "Zaplanowany raport działu pomocy jest gotowy",
-  "em_own_help_solved": "Twoje zgłoszenie jest rozwiązane"
+  "em_own_help_solved": "Twoje zgłoszenie jest rozwiązane",
+  "em_health_card_opened": "Otwarto Twoją kartę ratunkową"
  }
 }

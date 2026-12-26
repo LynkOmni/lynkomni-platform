@@ -95,6 +95,25 @@
   "ch_text": "Pošaljite SMS",
   "ch_voice": "Pozovite glasovni meni",
   "ch_working": "Trenutak, radim na tome.",
-  "title": "LynkPOS na telefonu sa tasterima"
+  "title": "LynkPOS na telefonu sa tasterima",
+  "ch_m_again": "{n} Poslušaj ponovo",
+  "ch_m_call": "Klinika zove zbog vaših lekova",
+  "ch_m_count": "U {times}. Koliko je to puta na dan? Pritisnite broj.",
+  "ch_m_due": "Vreme je za {name}.",
+  "ch_m_hello": "Ovde {place}. Poziv je privatan. Da li je za vas?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Loše mi je",
+  "ch_m_know": "Odlično, znate svoj plan. Zovemo vas kad bude vreme.",
+  "ch_m_later": "{n} Pozovite kasnije",
+  "ch_m_line": "Lek {i} od {of}: {name}.",
+  "ch_m_me": "{n} Da, za mene je",
+  "ch_m_missed": "Zapisano je. Nikad ne uzimajte dva odjednom da nadoknadite.",
+  "ch_m_not": "{n} Ne sada",
+  "ch_m_person": "Zvaće vas osoba iz {place}.",
+  "ch_m_place": "Severna klinika",
+  "ch_m_serious": "Ako je ozbiljno, odmah idite u najbližu kliniku ili pozovite pomoć.",
+  "ch_m_taken": "{n} Lek je uzet",
+  "ch_m_try": "To nije tačno. Probajte još jednom.",
+  "ch_m_wait": "Zovemo ponovo za {minutes} minuta."
  }
 }

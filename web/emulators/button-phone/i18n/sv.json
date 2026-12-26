@@ -95,6 +95,25 @@
   "ch_text": "Skicka ett sms",
   "ch_voice": "Ring röstmenyn",
   "ch_working": "Ett ögonblick, jag arbetar på det.",
-  "title": "LynkPOS på en knapptelefon"
+  "title": "LynkPOS på en knapptelefon",
+  "ch_m_again": "{n} Hör igen",
+  "ch_m_call": "En klinik ringer om dina mediciner",
+  "ch_m_count": "Klockan {times}. Hur många gånger om dagen är det? Tryck på siffran.",
+  "ch_m_due": "Det är dags för {name}.",
+  "ch_m_hello": "Det här är {place}. Samtalet är privat. Är det till dig?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Jag mår dåligt",
+  "ch_m_know": "Bra, du kan din plan. Vi ringer när det är dags.",
+  "ch_m_later": "{n} Ring senare",
+  "ch_m_line": "Medicin {i} av {of}: {name}.",
+  "ch_m_me": "{n} Ja, det är till mig",
+  "ch_m_missed": "Det är antecknat. Ta aldrig två på en gång för att ta igen.",
+  "ch_m_not": "{n} Inte nu",
+  "ch_m_person": "Någon från {place} ringer dig.",
+  "ch_m_place": "Norra kliniken",
+  "ch_m_serious": "Om det är allvarligt, gå till närmaste klinik nu eller ring efter hjälp.",
+  "ch_m_taken": "{n} Jag har tagit den",
+  "ch_m_try": "Det stämmer inte. Försök en gång till.",
+  "ch_m_wait": "Vi ringer igen om {minutes} minuter."
  }
 }

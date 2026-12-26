@@ -1482,6 +1482,43 @@
     "case_id"
    ],
    "note": "LynkRecover: a payment that did not go through took a step. Never the customer, the way to pay, the reason or an amount."
+  },
+  "HealthTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "record",
+    "channel",
+    "lang",
+    "held_until",
+    "at",
+    "early",
+    "late",
+    "ticket",
+    "by_automation"
+   ],
+   "note": "A person was told something neutral about their own appointment, order, cover or share, by the way they chose, in their language; held until quiet hours end. Never a name, an illness, a medicine or a result: 'You have a message' at most."
+  },
+  "HealthTask": {
+   "written_by": "automation",
+   "payload": [
+    "task",
+    "kind",
+    "role",
+    "record",
+    "due",
+    "calls",
+    "by_automation"
+   ],
+   "note": "Somebody at a health place must do something; it stays on their list until a person says it was done. The record is only its tracking word."
+  },
+  "HealthTaskDone": {
+   "written_by": "cloud",
+   "payload": [
+    "task",
+    "kind"
+   ],
+   "note": "A person of the place closed a task with a note; the note is never in the event."
   }
  }
 }

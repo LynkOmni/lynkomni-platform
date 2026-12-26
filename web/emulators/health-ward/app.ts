@@ -20,7 +20,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { AlertBell, alertListHtml, alertNoteHtml, alertRing, alertTagHtml } from "../../../ts/src/alertcard.js";
 import type { AlertCard } from "../../../ts/src/alertcard.js";
-import { medAlertAct } from "../../../ts/src/medalert.js";
+import { medAlertAct, medMinuteDraw } from "../../../ts/src/medalert.js";
 import type { MedAlertBox } from "../../../ts/src/medalert.js";
 import { feelFor } from "../../../ts/src/notify.js";
 import { loadPrefs } from "../../../ts/src/soundprefs.js";
@@ -143,7 +143,7 @@ let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || hidden()) return;
   const all = cards(), s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06, s === "critical" ? "danger" : "work");
-  if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && all.length) draw(); }
+  if (now() !== MINUTE) { MINUTE = now(); if (all.length) medMinuteDraw($("#screen"), draw); }
 }
 function beds(): string {
   const all = D.beds(), free = all.filter((b) => b.state === "free").map((b) => b.bed), nurse = M.can(me(), "bed");

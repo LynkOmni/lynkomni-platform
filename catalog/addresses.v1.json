@@ -652,7 +652,8 @@
   "/health/supply/report",
   "/property/care",
   "/business/adverts",
-  "/external/business/adverts"
+  "/external/business/adverts",
+  "/health/calls"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -1092,7 +1093,8 @@
    "/health/supply/arrived",
    "/health/supply/recalls",
    "/health/supply/report",
-   "/property/care"
+   "/property/care",
+   "/health/calls"
   ],
   "public": {
    "lists": [

@@ -95,6 +95,25 @@
   "ch_text": "Magpadala ng text",
   "ch_voice": "Tawagan ang voice menu",
   "ch_working": "Sandali lang, inaasikaso na.",
-  "title": "LynkPOS sa teleponong de-pindot"
+  "title": "LynkPOS sa teleponong de-pindot",
+  "ch_m_again": "{n} Pakinggan ulit",
+  "ch_m_call": "Tumatawag ang klinika tungkol sa gamot mo",
+  "ch_m_count": "Sa {times}. Ilang beses iyon sa isang araw? Pindutin ang numero.",
+  "ch_m_due": "Oras na para sa {name}.",
+  "ch_m_hello": "Ito ang {place}. Pribado ang tawag. Para sa iyo ba ito?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Masama ang pakiramdam ko",
+  "ch_m_know": "Magaling, alam mo na ang plano mo. Tatawag kami kapag oras na.",
+  "ch_m_later": "{n} Tumawag mamaya",
+  "ch_m_line": "Gamot {i} sa {of}: {name}.",
+  "ch_m_me": "{n} Oo, para sa akin",
+  "ch_m_missed": "Naitala na. Huwag kailanman uminom ng dalawa nang sabay para makahabol.",
+  "ch_m_not": "{n} Hindi ngayon",
+  "ch_m_person": "May taong tatawag sa iyo mula sa {place}.",
+  "ch_m_place": "Klinika sa Hilaga",
+  "ch_m_serious": "Kung malubha, pumunta na sa pinakamalapit na klinika o humingi ng tulong.",
+  "ch_m_taken": "{n} Nainom ko na",
+  "ch_m_try": "Hindi iyon tama. Subukan pa nang isang beses.",
+  "ch_m_wait": "Tatawag ulit kami pagkaraan ng {minutes} minuto."
  }
 }

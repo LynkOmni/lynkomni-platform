@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} просит вашего совета",
   "em_own_help_received": "Мы получили ваш запрос",
   "em_own_help_report": "Запланированный отчёт службы поддержки готов",
-  "em_own_help_solved": "Ваш запрос решён"
+  "em_own_help_solved": "Ваш запрос решён",
+  "em_health_card_opened": "Вашу экстренную карточку открыли"
  }
 }

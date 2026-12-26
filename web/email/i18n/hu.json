@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} a tanácsát kéri",
   "em_own_help_received": "Megkaptuk a kérését",
   "em_own_help_report": "Az ügyfélszolgálat tervezett jelentése elkészült",
-  "em_own_help_solved": "A kérése megoldódott"
+  "em_own_help_solved": "A kérése megoldódott",
+  "em_health_card_opened": "Megnyitották a vészhelyzeti kártyáját"
  }
 }

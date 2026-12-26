@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { USSD_MAX, chHeard as heardNames, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
-import type { ChQCtx, ChQState, ChSState } from "../src/channels.js";
+import { USSD_MAX, chPPage, chPStart, chPStep, chHeard as heardNames, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
+import type { ChPCtx, ChPState, ChQCtx, ChQState, ChSState } from "../src/channels.js";
 import type { ChState } from "../src/channels.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -53,6 +53,14 @@ test("answering a survey by basic phone gives the same pages, ends and answers a
       s = n; assert.deepEqual(chSPage(s, S.ctx), want.page, want.input);
       assert.equal(ends, want.ends); assert.deepEqual(action, want.action);
     }
+  }
+});
+
+test("a medicine plan by phone call gives the same pages, ends and actions as the Python reference (MED-31)", () => {
+  const P = V.plan;
+  for (const run of P.sessions) {
+    const ctx: ChPCtx = { ...P.ctx, ...run.more, year: (t: string) => t === P.year }; let s: ChPState = chPStart(run.kind); assert.deepEqual(chPPage(s, ctx), run.steps[0].page);
+    for (const want of run.steps.slice(1)) { const [n, ends, action] = chPStep(s, want.input, ctx); s = n; assert.deepEqual(chPPage(s, ctx), want.page, want.input); assert.equal(ends, want.ends); assert.deepEqual(action, want.action); }
   }
 });
 

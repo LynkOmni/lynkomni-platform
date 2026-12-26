@@ -95,6 +95,7 @@
   "em_own_help_asked": "{name} görüşünüzü istiyor",
   "em_own_help_received": "Talebiniz bize ulaştı",
   "em_own_help_report": "Planladığınız yardım masası raporu hazır",
-  "em_own_help_solved": "Talebiniz çözüldü"
+  "em_own_help_solved": "Talebiniz çözüldü",
+  "em_health_card_opened": "Acil durum kartınız açıldı"
  }
 }

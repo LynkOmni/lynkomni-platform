@@ -20,7 +20,7 @@ import { turnDevice } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { alertNoteHtml, alertTagHtml, AlertBell, alertRing } from "../../../ts/src/alertcard.js";
-import { medAlertAct, medAlertCards, medAlertsHtml } from "../../../ts/src/medalert.js";
+import { medAlertAct, medAlertCards, medAlertsHtml, medMinuteDraw } from "../../../ts/src/medalert.js";
 import type { MedAlertBox, MedAlertHost } from "../../../ts/src/medalert.js";
 import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { feelFor } from "../../../ts/src/notify.js";
@@ -131,7 +131,7 @@ let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || !(!hidden())) return;
   const s = BELL.due(medAlertCards(M, host())); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06, s === "critical" ? "danger" : "work");
-  if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && M.dangerous([]).length) draw(); }
+  if (now() !== MINUTE) { MINUTE = now(); if (M.dangerous([]).length) medMinuteDraw($("#screen"), draw); }
 }
 function todo(): string {
   const lab = role() === "laboratory", all = hidden() ? [] : L.waiting().filter((x) => lab || x.state === "to_take" || x.state === "taken"), tubes = lab ? L.waiting().filter((x) => x.state === "taken" || x.state === "here").map((x) => x.no!).slice(0, 2) : [];

@@ -95,6 +95,25 @@
   "ch_voice": "Sunați la meniul vocal",
   "ch_working": "O clipă, lucrez la asta.",
   "title": "LynkPOS pe un telefon cu butoane",
-  "bp_pay": "Plătiți un furnizor"
+  "bp_pay": "Plătiți un furnizor",
+  "ch_m_again": "{n} Ascultă din nou",
+  "ch_m_call": "O clinică sună despre medicamentele dvs.",
+  "ch_m_count": "La {times}. De câte ori pe zi înseamnă? Apăsați cifra.",
+  "ch_m_due": "Este ora pentru {name}.",
+  "ch_m_hello": "Aici {place}. Apelul este privat. Este pentru dvs.?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Mă simt rău",
+  "ch_m_know": "Foarte bine, vă cunoașteți planul. Vă sunăm când este ora.",
+  "ch_m_later": "{n} Sunați mai târziu",
+  "ch_m_line": "Medicamentul {i} din {of}: {name}.",
+  "ch_m_me": "{n} Da, este pentru mine",
+  "ch_m_missed": "S-a notat. Nu luați niciodată două odată ca să recuperați.",
+  "ch_m_not": "{n} Nu acum",
+  "ch_m_person": "O persoană de la {place} vă va suna.",
+  "ch_m_place": "Clinica de Nord",
+  "ch_m_serious": "Dacă este grav, mergeți acum la cea mai apropiată clinică sau cereți ajutor.",
+  "ch_m_taken": "{n} L-am luat",
+  "ch_m_try": "Nu este corect. Mai încercați o dată.",
+  "ch_m_wait": "Sunăm din nou peste {minutes} minute."
  }
 }

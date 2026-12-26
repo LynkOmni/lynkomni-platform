@@ -95,6 +95,25 @@
   "ch_voice": "Chiama il menu vocale",
   "ch_working": "Un momento, ci stiamo lavorando.",
   "title": "LynkPOS su un telefono a tasti",
-  "bp_pay": "Paga un fornitore"
+  "bp_pay": "Paga un fornitore",
+  "ch_m_again": "{n} Riascolta",
+  "ch_m_call": "Una clinica chiama per le sue medicine",
+  "ch_m_count": "Alle {times}. Quante volte al giorno sono? Prema il numero.",
+  "ch_m_due": "È l'ora di {name}.",
+  "ch_m_hello": "Qui è {place}. La chiamata è privata. È per lei?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Mi sento male",
+  "ch_m_know": "Molto bene, conosce il suo piano. Chiamiamo quando è l'ora.",
+  "ch_m_later": "{n} Richiamare più tardi",
+  "ch_m_line": "Medicina {i} di {of}: {name}.",
+  "ch_m_me": "{n} Sì, è per me",
+  "ch_m_missed": "È annotato. Non ne prenda mai due insieme per recuperare.",
+  "ch_m_not": "{n} Non ora",
+  "ch_m_person": "Una persona di {place} la chiamerà.",
+  "ch_m_place": "Clinica del Nord",
+  "ch_m_serious": "Se è grave, vada subito alla clinica più vicina o chieda aiuto.",
+  "ch_m_taken": "{n} L'ho presa",
+  "ch_m_try": "Non è giusto. Provi ancora una volta.",
+  "ch_m_wait": "Richiamiamo tra {minutes} minuti."
  }
 }

@@ -1621,6 +1621,10 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
+  },
+  {
+   "address": "/health/calls",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -3163,6 +3167,10 @@
   {
    "path": "/external/business/adverts",
    "kind": "mirrored"
+  },
+  {
+   "path": "/health/calls",
+   "kind": "workspace_only"
   }
  ],
  "twins": [

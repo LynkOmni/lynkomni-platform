@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "נאָך אַ מאָל פֿאַרשרײַבן",
   "ma_answer": "אײַער ענטפֿער",
@@ -105,6 +105,7 @@
   "rx_second_how": "אַן אַנדער מענטש שרײַבט אונטער מיטן אייגענעם פּין.",
   "rx_send": "שיקן",
   "rx_short": "נאָר {n} זענען דאָ. דער רעשט איז נאָך שולדיק.",
+  "rx_soon": "באַלד אין אײַער לאַנד.",
   "rx_stock": "לאַגער",
   "rx_stop_batch": "אָפּשטעלן די פּאַרטיע",
   "rx_supplier": "מוסטער־ליווערער",

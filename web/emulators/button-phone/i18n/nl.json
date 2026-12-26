@@ -95,6 +95,25 @@
   "ch_voice": "Het spraakmenu bellen",
   "ch_working": "Een moment, we zijn ermee bezig.",
   "title": "LynkPOS op een toetsentelefoon",
-  "bp_pay": "Een aanbieder betalen"
+  "bp_pay": "Een aanbieder betalen",
+  "ch_m_again": "{n} Nog eens horen",
+  "ch_m_call": "Een kliniek belt over uw medicijnen",
+  "ch_m_count": "Om {times}. Hoe vaak per dag is dat? Druk op het cijfer.",
+  "ch_m_due": "Het is tijd voor {name}.",
+  "ch_m_hello": "U spreekt met {place}. Dit gesprek is privé. Is het voor u?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Ik voel me ziek",
+  "ch_m_know": "Goed zo, u kent uw plan. We bellen als het tijd is.",
+  "ch_m_later": "{n} Later bellen",
+  "ch_m_line": "Medicijn {i} van {of}: {name}.",
+  "ch_m_me": "{n} Ja, het is voor mij",
+  "ch_m_missed": "Het is genoteerd. Neem er nooit twee tegelijk om in te halen.",
+  "ch_m_not": "{n} Nu niet",
+  "ch_m_person": "Iemand van {place} belt u.",
+  "ch_m_place": "Noordkliniek",
+  "ch_m_serious": "Is het ernstig, ga dan nu naar de dichtstbijzijnde kliniek of bel om hulp.",
+  "ch_m_taken": "{n} Ik heb het genomen",
+  "ch_m_try": "Dat klopt niet. Probeer het nog één keer.",
+  "ch_m_wait": "We bellen over {minutes} minuten weer."
  }
 }

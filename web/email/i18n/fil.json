@@ -95,6 +95,7 @@
   "em_own_help_asked": "Humihingi ng payo mo ang {name}",
   "em_own_help_received": "Natanggap namin ang hiling mo",
   "em_own_help_report": "Handa na ang nakaplanong ulat ng iyong help desk",
-  "em_own_help_solved": "Nalutas na ang hiling mo"
+  "em_own_help_solved": "Nalutas na ang hiling mo",
+  "em_health_card_opened": "Binuksan ang iyong emergency card"
  }
 }

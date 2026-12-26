@@ -95,6 +95,25 @@
   "ch_text": "Aika saƙon tes",
   "ch_voice": "Kira menu na murya",
   "ch_working": "Ɗan lokaci, ana aiki a kai.",
-  "title": "LynkPOS a wayar maɓalli"
+  "title": "LynkPOS a wayar maɓalli",
+  "ch_m_again": "{n} Sake ji",
+  "ch_m_call": "Asibiti yana kira game da magungunanka",
+  "ch_m_count": "Da ƙarfe {times}. Sau nawa ne a rana? Danna lambar.",
+  "ch_m_due": "Lokacin {name} ya yi.",
+  "ch_m_hello": "Nan {place} ne. Kiran na sirri ne. Naka ne?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Ba na jin daɗi",
+  "ch_m_know": "Da kyau, ka san tsarinka. Za mu kira idan lokaci ya yi.",
+  "ch_m_later": "{n} A kira daga baya",
+  "ch_m_line": "Magani {i} cikin {of}: {name}.",
+  "ch_m_me": "{n} Eh, nawa ne",
+  "ch_m_missed": "An rubuta. Kada ka taɓa shan biyu a lokaci guda don ramawa.",
+  "ch_m_not": "{n} Ba yanzu ba",
+  "ch_m_person": "Wani daga {place} zai kira ka.",
+  "ch_m_place": "Asibitin Arewa",
+  "ch_m_serious": "Idan yana da tsanani, je asibiti mafi kusa yanzu ko ka nemi taimako.",
+  "ch_m_taken": "{n} Na sha",
+  "ch_m_try": "Ba daidai ba ne. Sake gwadawa sau ɗaya.",
+  "ch_m_wait": "Za mu sake kira bayan minti {minutes}."
  }
 }

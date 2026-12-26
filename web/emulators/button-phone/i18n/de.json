@@ -95,6 +95,25 @@
   "ch_voice": "Sprachmenü anrufen",
   "ch_working": "Einen Moment, wird bearbeitet.",
   "title": "LynkPOS auf einem Tastentelefon",
-  "bp_pay": "Anbieter bezahlen"
+  "bp_pay": "Anbieter bezahlen",
+  "ch_m_again": "{n} Noch einmal hören",
+  "ch_m_call": "Eine Klinik ruft wegen Ihrer Medikamente an",
+  "ch_m_count": "Um {times}. Wie oft am Tag ist das? Drücken Sie die Zahl.",
+  "ch_m_due": "Es ist Zeit für {name}.",
+  "ch_m_hello": "Hier ist {place}. Der Anruf ist privat. Ist er für Sie?",
+  "ch_m_how": "{how}.",
+  "ch_m_ill": "{n} Mir geht es schlecht",
+  "ch_m_know": "Sehr gut, Sie kennen Ihren Plan. Wir rufen an, wenn es Zeit ist.",
+  "ch_m_later": "{n} Später anrufen",
+  "ch_m_line": "Medikament {i} von {of}: {name}.",
+  "ch_m_me": "{n} Ja, er ist für mich",
+  "ch_m_missed": "Es ist notiert. Nehmen Sie nie zwei auf einmal, um etwas nachzuholen.",
+  "ch_m_not": "{n} Jetzt nicht",
+  "ch_m_person": "Jemand von {place} ruft Sie an.",
+  "ch_m_place": "Nordklinik",
+  "ch_m_serious": "Wenn es ernst ist, gehen Sie jetzt zur nächsten Klinik oder rufen Sie Hilfe.",
+  "ch_m_taken": "{n} Ich habe es genommen",
+  "ch_m_try": "Das stimmt nicht. Versuchen Sie es noch einmal.",
+  "ch_m_wait": "Wir rufen in {minutes} Minuten wieder an."
  }
 }

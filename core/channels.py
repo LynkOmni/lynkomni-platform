@@ -700,6 +700,97 @@ def provider_step(state, text, ctx):
     return s, False, None
 
 
+# ---- A clinic's medicine plan by phone call, for a person with a button phone (MED-31): the clinic's own words are read aloud and the
+# person answers with the number keys. Nothing about a medicine is said before the person says it is their call and, on a phone others
+# use too, types the year they were born. The plan is read until they press back how many times a day; two wrong tries and a person calls.
+P_AGAIN = "9"
+P_TRIES = 2                                          # wrong tries before a person calls
+P_SILENT = 3                                         # replies that are no reply: an answering machine hears nothing private
+
+
+def plan_start(kind="plan"):
+    """kind: plan (hear it and show it is understood) or dose (it is time)."""
+    return {"screen": "hello", "kind": kind, "i": 0, "wrong": 0, "silent": 0}
+
+
+def _plan_first(s):
+    return {**s, "screen": "line" if s["kind"] == "plan" else "due", "i": 0, "wrong": 0, "silent": 0}
+
+
+def plan_page(state, ctx):
+    """ctx: place, asks_year, year(text) -> bool, plan [{id, name, how, times: [text]}], due [ids of the plan], can_wait, minutes."""
+    s, by = state["screen"], {x["id"]: x for x in ctx["plan"]}
+    if s == "hello":
+        return [("ch_m_hello", {"place": ctx["place"]}), ("ch_m_me", {"n": 1}), ("ch_m_later", {"n": 2})]
+    if s == "year":
+        return ([("ch_m_try", {})] if state["wrong"] else []) + [("bp_birth_year", {})]
+    if s == "line":
+        x = ctx["plan"][state["i"]]
+        return ([("ch_m_try", {})] if state["wrong"] else []) + [("ch_m_line", {"i": state["i"] + 1, "of": len(ctx["plan"]), "name": x["name"]}), ("ch_m_how", {"how": x["how"]}), ("ch_m_count", {"times": ", ".join(x["times"])}), ("ch_m_again", {"n": P_AGAIN})]
+    if s == "due":
+        x = by[ctx["due"][state["i"]]]
+        return [("ch_m_due", {"name": x["name"]}), ("ch_m_how", {"how": x["how"]}), ("ch_m_taken", {"n": 1}), ("ch_m_not", {"n": 2}), ("ch_m_ill", {"n": 3})]
+    if s == "ill":
+        return [("ch_m_serious", {}), ("ch_m_person", {"place": ctx["place"]})]
+    return {"know": [("ch_m_know", {})], "person": [("ch_m_person", {"place": ctx["place"]})], "later": [("ch_bye", {})], "wait": [("ch_m_wait", {"minutes": ctx["minutes"]})],
+            "thanks": [("ch_bye", {})], "missed": [("ch_m_missed", {})]}.get(s, [("ch_bye", {})])
+
+
+def plan_step(state, text, ctx):
+    """One key press (or none: ""). Returns (new state, ends, action or None): later, no_answer, understood, person (year, plan or ill),
+    taken, wait or not_taken with the id of the medicine."""
+    s, t = dict(state), (text or "").strip()
+    if s["screen"] in ("hello", "year", "line", "due") and not t.isdigit():
+        s["silent"] += 1
+        if s["silent"] >= P_SILENT:
+            s["screen"] = "later"
+            return s, True, {"no_answer": True}
+        return s, False, None
+    if s["screen"] == "hello":
+        if t == "1":
+            return ({**s, "screen": "year", "silent": 0} if ctx["asks_year"] else _plan_first(s)), False, None
+        if t == "2":
+            s["screen"] = "later"
+            return s, True, {"later": True}
+        return s, False, None
+    if s["screen"] == "year":
+        if ctx["year"](t):
+            return _plan_first(s), False, None
+        s["wrong"] += 1
+        if s["wrong"] >= P_TRIES:
+            s["screen"] = "person"
+            return s, True, {"person": "year"}
+        return s, False, None
+    if s["screen"] == "line":
+        if t == P_AGAIN:
+            return s, False, None
+        if int(t) == len(ctx["plan"][s["i"]]["times"]):
+            s["wrong"] = 0
+            if s["i"] + 1 < len(ctx["plan"]):
+                s["i"] += 1
+                return s, False, None
+            s["screen"] = "know"
+            return s, True, {"understood": True}
+        s["wrong"] += 1
+        if s["wrong"] >= P_TRIES:
+            s["screen"] = "person"
+            return s, True, {"person": "plan"}
+        return s, False, None
+    if s["screen"] == "due" and t in ("1", "2", "3"):
+        x = ctx["due"][s["i"]]
+        if t == "3":
+            s["screen"] = "ill"
+            return s, True, {"person": "ill"}
+        act = {"taken": x} if t == "1" else {"wait": x} if ctx["can_wait"] else {"not_taken": x}
+        s["wrong"] += t == "2"                                         # here: how many were not taken
+        if s["i"] + 1 < len(ctx["due"]):
+            s["i"] += 1
+            return s, False, act
+        s["screen"] = "thanks" if not s["wrong"] else "wait" if ctx["can_wait"] else "missed"
+        return s, True, act
+    return s, s["screen"] not in ("due",), None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

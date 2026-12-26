@@ -6,6 +6,7 @@ kind it is, keeps it, and hands it on. The devices and the cloud agree through c
 import json
 import os
 import re
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -72,9 +73,33 @@ def locked(op):
 
 def for_other_place(op, topics=()):
     """What another place may read while the person lets it. Extra-locked notes only where the person said yes to that topic too."""
-    if KINDS[op["kind"]]["part"] in REG["other_place"]["never"]:
+    if KINDS[op["kind"]]["part"] in REG["other_place"]["never"] or op["kind"] in REG["other_place"]["kinds_never"]:
         return False
     return not locked(op) or op["d"]["topic"] in topics
+
+
+def follows(op, whose):
+    """Whose the entry is that this one names (ts/src/medcare.ts medFollows): a result goes with its test, a pack with its prescription."""
+    return next((whose[v] for v in op["d"].values() if isinstance(v, str) and v in whose), None)
+
+
+def order(op):
+    """The one order every device and the cloud agree on: the time, then the entry's own id (ts/src/medcare.ts medOrder)."""
+    dev, n = op["id"].rsplit(":", 1)
+    return (op["at"], dev, int(n))
+
+
+def plain_name(name):
+    """One name written in two ways reads the same: small letters, no marks, and the parts in any order."""
+    x = "".join(c for c in unicodedata.normalize("NFD", str(name)) if not unicodedata.combining(c)).casefold()
+    return " ".join(sorted("".join(c if c.isalnum() else " " for c in x).split()))
+
+
+def may_be_same(a, b):
+    """`a` and `b` are (name, born). The same name, and the same birth day, or the same year where one of them knew only the year.
+    It is never more than a question to a person."""
+    x, y = str(a[1] or ""), str(b[1] or "")
+    return bool(plain_name(a[0])) and plain_name(a[0]) == plain_name(b[0]) and len(x) >= 4 and len(y) >= 4 and (x == y or (4 in (len(x), len(y)) and x[:4] == y[:4]))
 
 
 def for_person(op, waiting):

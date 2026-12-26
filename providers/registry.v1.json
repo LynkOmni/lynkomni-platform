@@ -5050,6 +5050,46 @@
    "why_not_now": "Needs the cloud key service of the production account (REMINDER 13) and the outside security review of sealing.",
    "placeholders": [],
    "done_when": "The master key and the signing key of services/mesh.py come from the key service, are rotated, and the review of passes, notices and sealing is closed."
+  },
+  {
+   "id": "health_country_rules",
+   "name": "Health rules per country (health lawyer)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Each country's health record, prescription, delivery, video, insurer and study rules need that country's own health lawyer (owner REMINDER item 9). Until then every pack's health answers are unknown and the safe settings of catalog/health-countries.v1.json apply.",
+   "placeholders": [],
+   "done_when": "Each country's questions are answered in writing by its health lawyer and marked confirmed in its pack (python3 tools/country_health.py --ask RW prints them).",
+   "blocks_note": "real patients in that country, and each part whose answer is missing"
+  },
+  {
+   "id": "visit_speech_engine",
+   "name": "LynkMedix's listening: LynkOmni's own speech engine on its own computer",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The engine works and is measured (catalog/speech.v1.json), but there is no server to run it on yet (owner action, Google Cloud account), and no language has been tried with real people. Until then the cloud answers with SandboxSpeech, and languages are for practice only.",
+   "placeholders": [
+    {
+     "file": "services/speech.py",
+     "token": "SANDBOX"
+    }
+   ],
+   "done_when": "The engine runs on LynkOmni's own server through services/speech.py OwnSpeech; and for each language real people of that language, in real rooms and with their written yes, were heard within the gate of catalog/speech.v1.json, and the clinical safety officer agreed.",
+   "blocks_note": "listening to a real visit"
+  },
+  {
+   "id": "plan_call_voice",
+   "name": "LynkMedix's medicine calls: a licensed voice partner and approved voices",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "No voice-call partner is signed in any country (ledger survey_voice_calls and svc_call_partner), and nobody has listened to the medicine words in each language yet. Until then services/plan_calls.py answers with SandboxPlanVoice: no phone rings.",
+   "placeholders": [
+    {
+     "file": "services/plan_calls.py",
+     "token": "SandboxPlanVoice"
+    }
+   ],
+   "done_when": "A licensed partner is connected through the Partner Hub and PlanVoice has its real adapter; a pharmacist and speakers of each language approved how the medicines and the numbers sound; and a real button phone was called in that country, with keys and sound working.",
+   "blocks_note": "a real medicine call to a person"
   }
  ],
  "user_actions": [

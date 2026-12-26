@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 import brand, providers, visuals  # noqa: E402
 from services import billing, translation  # noqa: E402
-from core import build_sections  # noqa: E402
+from core import build_sections, health_rules  # noqa: E402
 from core.money import CURRENCIES, USD_RATES  # noqa: E402
 
 SAMPLE = "XX"                                     # the neutral sample pack: the emulator opens on it, never on a real country (Step 0, blueprint 42 A)
@@ -573,7 +573,7 @@ def _phone(r):
     return {"code": r["code"], "prefix": r["prefix"], "main": r["main"], "mobile": kind(r["mobile"]), "any": kind(r["any"])}
 
 
-def country_packs(phone=True, safety=False):
+def country_packs(phone=True, safety=False, health=False):
     """Every country pack as the emulator's country chooser sees it, the sample pack first. What works in a country is read
     from the provider ledger, so a pack alone never switches a partner-backed method or service on."""
     ITEMS = {i["id"]: i for i in providers.items()}
@@ -598,6 +598,8 @@ def country_packs(phone=True, safety=False):
             # phone numbering rules (section 4C point 1, tools/country_phone.py): dialling code, lengths, groups and sample
             **({"ph": _phone(pack.get("phone"))} if phone else {}),
             # emergency numbers read from an official source (tools/country_safety.py), only on pages with the report form
+            # the health answers this country's lawyer confirmed (tools/country_health.py), only on the health pages
+            **({"hl": x} if health and (x := health_rules.law(pack.get("health"))) else {}),
             **({"em": pack["safety"]["emergency"]} if safety and pack["safety"]["confirmed"] else {}),
         }
     return {SAMPLE: out.pop(SAMPLE), **out}
@@ -842,7 +844,7 @@ def main(emulator):
         states = json.load(f)["states"]
     icons = {i: brand.icon_svg(i) for i in icons_used(emulator)}
     src = open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8").read()
-    packs = country_packs(phone="ts/src/fields.js" in src, safety="ts/src/safetyview.js" in src)
+    packs = country_packs(phone="ts/src/fields.js" in src, safety="ts/src/safetyview.js" in src, health="ts/src/medcare.js" in src)
     off = providers.when_off("payments")
     pic = {th: visuals.get(off["visual"], th) for th in ("light", "dark")}
     # every screen state's picture (blueprint 41 B: every state is designed), in both themes and the sunlight contrast set
