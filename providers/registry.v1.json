@@ -4776,6 +4776,36 @@
    "why_not_now": "Each store (npm, PyPI, RubyGems, Packagist, Maven Central, NuGet) needs an account in CruxOmni Group's name (owner action). The kits work today as files with their marks.",
    "placeholders": [],
    "done_when": "Each kit is published from the build by the store's own signed way, without a key kept in the repository, and the documentation shows the one command for each language."
+  },
+  {
+   "id": "essential_provider_connector",
+   "name": "The real connector behind Pay a provider (airtime, data, bills, fees and transfers)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The licensed partners of the svc_ items are not signed in any country yet; until then services/essential.py works with invented offers and answers in the sandbox only, and the screens label them Sample.",
+   "placeholders": [
+    {
+     "file": "services/essential_partners.py",
+     "token": "SandboxEssential"
+    }
+   ],
+   "done_when": "For each signed partner a class behind EssentialProvider gives its real offers, checks details and answers purchases, tested against the partner's own sandbox, and the invented one is used in tests only.",
+   "blocks_note": "selling airtime, data, bills and transfers to real users"
+  },
+  {
+   "id": "presence_record_stores",
+   "name": "Where the records of a LynkCheck round are kept in each country",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Which countries LynkOmni can keep records in is known only with the hosting contract of each country, and a public body's own rule on where its records stay needs the lawyer.",
+   "placeholders": [
+    {
+     "file": "services/check_rounds.py",
+     "token": "SANDBOX"
+    }
+   ],
+   "done_when": "services/check_rounds.py reads the places from the signed hosting contracts, and a round opens only where the organisation's chosen place is one of them.",
+   "blocks_note": "rounds that confirm everyone on a list for real organisations"
   }
  ],
  "user_actions": [

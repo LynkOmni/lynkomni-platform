@@ -514,7 +514,7 @@ class OpsRecordsNew(TypedDict):
     fields: dict[str, Any]
 class StorefrontListingsNew(TypedDict):
     name: str
-    category: Literal["restaurants", "bakery_and_sweets", "drinks", "fresh_food", "pantry", "household_supplies", "fashion", "electronics", "home_and_garden", "beauty_and_care", "baby_and_kids", "sports_and_outdoors", "books_and_stationery", "tools_and_building", "farm_and_garden_supplies", "vehicles_and_parts", "art_and_crafts", "pets", "home_services", "repairs", "beauty_services", "lessons", "professional_services", "events", "ebooks_and_guides", "music_and_sound", "software_and_templates", "courses"]
+    category: Literal["restaurants", "bakery_and_sweets", "drinks", "fresh_food", "pantry", "household_supplies", "fashion", "electronics", "home_and_garden", "beauty_and_care", "baby_and_kids", "sports_and_outdoors", "books_and_stationery", "tools_and_building", "farm_and_garden_supplies", "vehicles_and_parts", "art_and_crafts", "pets", "home_services", "repairs", "beauty_services", "lessons", "professional_services", "events", "ebooks_and_guides", "music_and_sound", "software_and_templates", "courses", "alcohol", "pharmacy"]
     price_minor: int
     text: NotRequired[str | None]
     ways: NotRequired[list[Any] | None]
