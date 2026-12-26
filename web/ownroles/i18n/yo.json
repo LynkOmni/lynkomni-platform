@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Fagilé",
+  "or_e_both": "Kò sí ẹni tó ń pèsè ohun kan tó tún ń fọwọ́ sí i. Yọ ọ̀kan nínú méjèèjì.",
+  "or_e_name": "Kọ orúkọ tí kò ju lẹ́tà {n} lọ tí ipò mìíràn kò ní.",
+  "or_e_nothing": "Yan ó kéré tán ohun kan tí ipò yìí lè ṣe.",
+  "or_from": "A kọ́ ọ láti inú",
+  "or_intro": "Ipò tí ẹ kọ́ láti inú ọ̀kan nínú márùn-ún. Ó lè ṣe díẹ̀, kò lè ṣe jù bẹ́ẹ̀ lọ láéláé.",
+  "or_name": "Orúkọ ipò",
+  "or_name_eg": "Olórí iṣẹ́",
+  "or_new": "Ipò tuntun",
+  "or_plan": "Ó wá pẹ̀lú ètò Max àti àdéhùn Enterprise.",
+  "or_remove": "Yọ kúrò",
+  "or_save": "Fi pamọ́",
+  "or_title": "Àwọn ipò tiyín",
+  "or_used": "Àwọn tó ní ipò yìí: {n}. Ẹ kọ́kọ́ fún wọn ní ipò mìíràn."
+ }
+}

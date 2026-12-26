@@ -35,7 +35,6 @@
  "nma_mesh": "Passes sales between nearby devices when there is no internet.",
  "nma_motion": "Follow deliveries, trips and your own things day to day.",
  "nma_mpay": "Take card, mobile money and other payments through licensed partners.",
- "nma_ops": "Accounting, invoicing, customers and analytics in one plan.",
  "nma_pos": "Sell at the counter, on a phone or online, even without internet.",
  "nma_prima": "Load money first, then spend it.",
  "nma_project": "Plan work, share tasks and follow progress.",
@@ -52,7 +51,6 @@
  "nma_stat": "See your sales, profit and trends in one view.",
  "nma_status": "See whether every service is running normally.",
  "nma_stock": "Know what you have, what is selling and what to reorder.",
- "nma_suite": "Every core service in one plan at one price.",
  "nma_support": "Get help from LynkOmni, or run a help desk for your own customers.",
  "nma_survey": "Ask questions and collect honest answers, online or offline.",
  "nma_trace": "Follow each order, delivery and request step by step.",
@@ -63,5 +61,6 @@
  "nma_market": "Find and buy from every Storefront: shops, sellers and suppliers in one place.",
  "nma_blog": "Articles, product stories and guides from LynkOmni.",
  "nma_check": "Check people, businesses, documents, tickets and products in one place.",
- "nma_map": "Find places, get directions and draw delivery areas, also without internet."
+ "nma_map": "Find places, get directions and draw delivery areas, also without internet.",
+ "nma_saver": "Save more with every plan you add."
 }

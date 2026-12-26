@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
  "texts": {
   "aq_acts": "Puwede itong kumilos matapos umoo ang tao.",
   "aq_all": "Lahat ng ginagawa ng LynkAssist",
@@ -375,6 +375,7 @@
   "si_x_stop": "Tatlong tao ang nagsabing nilinlang sila nito",
   "si_x_why": "Para handa na ang mga order mo pagdating mo",
   "si_yes": "Oo, puwedeng gamitin ng lahat",
-  "title": "Sentro ng kontrol"
+  "title": "Sentro ng kontrol",
+  "aq_s_office": "Opisina"
  }
 }

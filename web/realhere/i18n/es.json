@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Comprobar otra cosa",
+  "rh_box": "¿Qué quieres comprobar?",
+  "rh_code_mistyped": "Este código tiene un error. Escríbelo otra vez como está impreso.",
+  "rh_code_written_right": "El código está bien escrito. Su búsqueda abre pronto.",
+  "rh_email_look_alike": "Esta dirección imita a LynkOmni. No le respondas.",
+  "rh_email_ours": "LynkOmni usa esta dirección, pero un remitente se puede falsificar. Busca tu palabra secreta en el correo.",
+  "rh_email_outside": "LynkOmni no escribe desde esta dirección.",
+  "rh_go": "Comprobar",
+  "rh_how": "Acerque el código al lector o escriba lo que quiere comprobar.",
+  "rh_link_look_alike": "Esta dirección imita a LynkOmni. No la abras ni escribas nada allí.",
+  "rh_link_ours": "Esta dirección es de LynkOmni.",
+  "rh_link_outside": "Esta dirección no es de LynkOmni. Ábrela solo si confías en quien la envió.",
+  "rh_link_unsafe": "No es una dirección web segura. No la abras.",
+  "rh_none": "En este texto no hay enlace, correo ni código.",
+  "rh_none_how": "Compruébelo y escríbalo de nuevo, o pregunte al personal.",
+  "rh_private": "Nada de lo que compruebe aquí se guarda.",
+  "rh_r_not_passed": "No aprobado",
+  "rh_r_passed": "Aprobado",
+  "rh_r_please_check": "Por revisar",
+  "rh_r_waiting": "En espera",
+  "rh_sub": "Enlace, correo o código de LynkOmni",
+  "rh_title": "¿Es real?"
+ }
+}

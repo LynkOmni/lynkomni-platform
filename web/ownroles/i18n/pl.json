@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Anuluj",
+  "or_e_both": "Nikt nie przygotowuje i nie zatwierdza tego samego. Usuń jedno z dwóch.",
+  "or_e_name": "Wpisz nazwę do {n} liter, której nie ma inna rola.",
+  "or_e_nothing": "Wybierz co najmniej jedną rzecz, którą ta rola może robić.",
+  "or_from": "Na podstawie",
+  "or_intro": "Rola zbudowana na jednej z pięciu. Może mniej, nigdy więcej.",
+  "or_name": "Nazwa roli",
+  "or_name_eg": "Kierownik zmiany",
+  "or_new": "Nowa rola",
+  "or_plan": "Dostępne w planie Max z umową Enterprise.",
+  "or_remove": "Usuń",
+  "or_save": "Zapisz",
+  "or_title": "Własne role",
+  "or_used": "Osoby z tą rolą: {n}. Najpierw nadaj im inną."
+ }
+}

@@ -1,7 +1,6 @@
-"""Subscription families, bundles and billing rules (blueprint section 14).
-Rules: one subscription per product per account; the highest tier wins and tiers never stack; a bundle (LynkSuite, LynkOps)
-replaces its member products at the matching tier; a product held above a bundle's tier is billed only for the difference;
-LynkSuite also replaces LynkOps; add-on families are never inside LynkSuite; subscriptions never discount transaction fees;
+"""Subscription families and billing rules (blueprint section 14).
+Rules: one subscription per product per account; the highest tier wins and tiers never stack; a plan
+inside another plan is never billed twice; the whole set is priced by LynkSaver (core/saver.py); subscriptions never discount transaction fees;
 a subscriber is counted once per paid subscription.
 Prices are standard USD and LOCKED (version 3, 2026-11-08; pinned by tests/test_price_lock.py). They are not market-tested, so
 adjust them later on purpose, together with the blueprint and finance/revenue_model.py. Regional price index comes from the country pack."""
@@ -10,56 +9,54 @@ from core.money import to_minor
 # Every standard price in FAMILIES is in US dollars (the price list's own currency, never a guess about the customer).
 PRICE_CURRENCY = "USD"
 from core.regions import country
-from core import names
+from core import names, saver
 from services.control import COMPANY
 
 MT = ("free", "plus", "pro", "max")
-# id: full name, short name, tiers, standard USD price per tier, kind, inside LynkSuite?
+# id: full name, short name, tiers, standard USD price per tier, kind
 FAMILIES = {
- "lynkpos":      ("LynkOmni Point of Sale", "LynkPOS", MT, (0, 15, 35, 89), "merchant", True),      # PAYMENTS INTERNAL top-up 2026-11-29 (was 12, 29, 79): carries payments
- "lynkacc":      ("LynkOmni Accounting", "LynkAcc", MT, (0, 6, 19, 49), "merchant", True),       # took over LynkLedger (2026-11-07); OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
- "lynkinv":      ("LynkOmni Invoicing", "LynkInv", MT, (0, 7, 19, 48), "merchant", True),        # PAYMENTS INTERNAL top-up 2026-11-29 (was 5, 15, 39);        # moved out of LynkCart (2026-11-07); OFFICE UPDATE top-up (was 12, 32)
- "lynkcrm":      ("LynkOmni CRM", "LynkCRM", MT, (0, 6, 19, 49), "merchant", True),             # OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
- "lynkstock":    ("LynkOmni Inventory and Reordering", "LynkStock", MT, (0, 3, 9, 22), "merchant", True),
- "lynkrewards":  ("LynkOmni Loyalty", "LynkRewards", MT, (0, 3, 9, 22), "merchant", True),
- "lynkstat":     ("LynkOmni Analytics", "LynkStat", MT, (0, 12, 29, 79), "merchant", True),      # took over LynkDash (2026-11-08)
- "lynkgrow":     ("LynkOmni Growth Engine", "LynkGrow", MT, (0, 4, 12, 32), "merchant", True),
- "lynkchat":     ("LynkOmni Chat", "LynkChat", MT, (0, 4, 11, 27), "merchant", True),
- "lynksupport":  ("LynkOmni Support", "LynkSupport", MT, (0, 15, 49, 149), "merchant", False),    # SUPPORT (owner locked 2026-12-25): a business's own help desk, per organisation with its helpers, outside LynkSuite; LynkOmni's own help stays free for everyone
- "lynkassist":   ("LynkOmni Assistant", "LynkAssist", MT, (0, 6, 15, 35), "merchant", False),
- "lynkvcard":    ("LynkOmni Virtual Card", "LynkVCard", MT, (0, 4, 12, 30), "merchant", False),   # add-on family, never inside LynkSuite
- "lynkdev":      ("LynkOmni Developer Infrastructure", "LynkDev", ("free", "starter", "business", "enterprise"), (0, 500, 2500, 15000), "developer", False),
- "lynkbooking":  ("LynkOmni Bookings Membership", "LynkBooking", MT, (0, 1.99, 3.99, 7.99), "consumer", False),   # BOOKING UPDATE (2026-11-18): the customer membership, shown as LynkBooking Pass; was 4.99, 9.99, 19.99
- "lynkessential": ("LynkOmni Essentials Membership", "LynkEssential", MT, (0, 2.99, 5.99, 11.99), "consumer", False),
- # LOCATION UPDATE (owner approved 2026-11-26, blueprint 91): four products on one shared location core, each its own family outside
- # LynkSuite. LynkMotion has three ladders (Land, Sea, Air) that replace its earlier $0/$9/$29/$79; LynkGuard is unchanged.
- "lynkmotion_land": ("LynkOmni Motion Land", "LynkMotion Land", MT, (0, 15, 49, 149), "movement", False),   # everyday tracking: vehicles, things, workers on shift
- "lynkmotion_sea":  ("LynkOmni Motion Sea", "LynkMotion Sea", MT, (0, 19, 69, 199), "movement", False),     # vessels
- "lynkmotion_air":  ("LynkOmni Motion Air", "LynkMotion Air", MT, (0, 29, 99, 299), "movement", False),     # aircraft and drones
- "lynkmap":      ("LynkOmni Maps", "LynkMap", MT, (0, 9, 29, 79), "movement", False),            # MAP (owner approved and locked 2026-12-24): per organisation, free for people, outside LynkSuite
- "lynktrace":    ("LynkOmni Trace", "LynkTrace", MT, (0, 9, 29, 79), "movement", False),         # order and delivery tracking
- "lynkguard":    ("LynkOmni Guard", "LynkGuard", MT, (0, 15, 49, 149), "movement", False),    # NEW UPDATE 1 (2026-11-10): vehicle and asset protection
- "lynksentry":   ("LynkOmni Sentry", "LynkSentry", MT, (0, 9, 29, 79), "movement", False),       # theft and incident alerts; safety alerts free for everyone
- "lynkcctv":     ("LynkOmni CCTV", "LynkCCTV", MT, (0, 19, 59, 149), "security", False),         # CCTV UPDATE (owner approved 2026-11-26, blueprint 89)
- "lynkgate":     ("LynkOmni Gate", "LynkGate", MT, (0, 29, 89, 249), "security", False),         # GATE UPDATE (owner approved 2026-11-26, blueprint 90)
- "lynkattend":   ("LynkOmni Attendance", "LynkAttend", MT, (0, 49.5, 95, 179), "people", False),   # NEW UPDATE 4 (LynkA, 2026-11-11)
- "lynkqueue":    ("LynkOmni Queue", "LynkQueue", MT, (0, 55, 115, 249), "people", False),           # NEW UPDATE 4 (LynkQ, 2026-11-11)
- "lynksurvey":   ("LynkOmni Survey", "LynkSurvey", MT, (0, 59, 155, 249), "people", False),         # NEW UPDATE 4 (LynkS, 2026-11-11)
- # Section 4 part 1b (19 November 2026): the families agreed on 18 November (blueprint 65, 68 and 69). Each is outside LynkSuite,
+ "lynkpos":      ("LynkOmni Point of Sale", "LynkPOS", MT, (0, 15, 35, 89), "merchant"),      # PAYMENTS INTERNAL top-up 2026-11-29 (was 12, 29, 79): carries payments
+ "lynkacc":      ("LynkOmni Accounting", "LynkAcc", MT, (0, 6, 19, 49), "merchant"),       # took over LynkLedger (2026-11-07); OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
+ "lynkinv":      ("LynkOmni Invoicing", "LynkInv", MT, (0, 7, 19, 48), "merchant"),        # PAYMENTS INTERNAL top-up 2026-11-29 (was 5, 15, 39);        # moved out of LynkCart (2026-11-07); OFFICE UPDATE top-up (was 12, 32)
+ "lynkcrm":      ("LynkOmni CRM", "LynkCRM", MT, (0, 6, 19, 49), "merchant"),             # OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
+ "lynkstock":    ("LynkOmni Inventory and Reordering", "LynkStock", MT, (0, 3, 9, 22), "merchant"),
+ "lynkrewards":  ("LynkOmni Loyalty", "LynkRewards", MT, (0, 3, 9, 22), "merchant"),
+ "lynkstat":     ("LynkOmni Analytics", "LynkStat", MT, (0, 12, 29, 79), "merchant"),      # took over LynkDash (2026-11-08)
+ "lynkgrow":     ("LynkOmni Growth Engine", "LynkGrow", MT, (0, 4, 12, 32), "merchant"),
+ "lynkchat":     ("LynkOmni Chat", "LynkChat", MT, (0, 4, 11, 27), "merchant"),
+ "lynksupport":  ("LynkOmni Support", "LynkSupport", MT, (0, 15, 49, 149), "merchant"),    # SUPPORT (owner locked 2026-12-25): a business's own help desk, per organisation with its helpers; LynkOmni's own help stays free for everyone
+ "lynkassist":   ("LynkOmni Assistant", "LynkAssist", MT, (0, 6, 15, 35), "merchant"),
+ "lynkvcard":    ("LynkOmni Virtual Card", "LynkVCard", MT, (0, 4, 12, 30), "merchant"),   # add-on family
+ "lynkdev":      ("LynkOmni Developer Infrastructure", "LynkDev", ("free", "starter", "business", "enterprise"), (0, 500, 2500, 15000), "developer"),
+ "lynkbooking":  ("LynkOmni Bookings Membership", "LynkBooking", MT, (0, 1.99, 3.99, 7.99), "consumer"),   # BOOKING UPDATE (2026-11-18): the customer membership, shown as LynkBooking Pass; was 4.99, 9.99, 19.99
+ "lynkessential": ("LynkOmni Essentials Membership", "LynkEssential", MT, (0, 2.99, 5.99, 11.99), "consumer"),
+ # LOCATION UPDATE (owner approved 2026-11-26, blueprint 91): four products on one shared location core, each its own
+ # family. LynkMotion has three ladders (Land, Sea, Air) that replace its earlier $0/$9/$29/$79; LynkGuard is unchanged.
+ "lynkmotion_land": ("LynkOmni Motion Land", "LynkMotion Land", MT, (0, 15, 49, 149), "movement"),   # everyday tracking: vehicles, things, workers on shift
+ "lynkmotion_sea":  ("LynkOmni Motion Sea", "LynkMotion Sea", MT, (0, 19, 69, 199), "movement"),     # vessels
+ "lynkmotion_air":  ("LynkOmni Motion Air", "LynkMotion Air", MT, (0, 29, 99, 299), "movement"),     # aircraft and drones
+ "lynkmap":      ("LynkOmni Maps", "LynkMap", MT, (0, 9, 29, 79), "movement"),            # MAP (owner approved and locked 2026-12-24): per organisation, free for people
+ "lynktrace":    ("LynkOmni Trace", "LynkTrace", MT, (0, 9, 29, 79), "movement"),         # order and delivery tracking
+ "lynkguard":    ("LynkOmni Guard", "LynkGuard", MT, (0, 15, 49, 149), "movement"),    # NEW UPDATE 1 (2026-11-10): vehicle and asset protection
+ "lynksentry":   ("LynkOmni Sentry", "LynkSentry", MT, (0, 9, 29, 79), "movement"),       # theft and incident alerts; safety alerts free for everyone
+ "lynkcctv":     ("LynkOmni CCTV", "LynkCCTV", MT, (0, 19, 59, 149), "security"),         # CCTV UPDATE (owner approved 2026-11-26, blueprint 89)
+ "lynkgate":     ("LynkOmni Gate", "LynkGate", MT, (0, 29, 89, 249), "security"),         # GATE UPDATE (owner approved 2026-11-26, blueprint 90)
+ "lynkattend":   ("LynkOmni Attendance", "LynkAttend", MT, (0, 49.5, 95, 179), "people"),   # NEW UPDATE 4 (LynkA, 2026-11-11)
+ "lynkqueue":    ("LynkOmni Queue", "LynkQueue", MT, (0, 55, 115, 249), "people"),           # NEW UPDATE 4 (LynkQ, 2026-11-11)
+ "lynksurvey":   ("LynkOmni Survey", "LynkSurvey", MT, (0, 59, 155, 249), "people"),         # NEW UPDATE 4 (LynkS, 2026-11-11)
+ # Section 4 part 1b (19 November 2026): the families agreed on 18 November (blueprint 65, 68 and 69). Each is,
  # priced per organisation (never per user); the full services are built in their own build sections (4B, 8B, 9B, 10, 14).
- "lynkexchange": ("LynkOmni Exchange", "LynkExchange", MT, (0, 9, 29, 79), "money", False),         # EXCHANGE UPDATE (blueprint 65.6): business tiers
- "lynkvote":     ("LynkOmni Voting", "LynkVote", MT, (0, 9, 29, 99), "people", False),              # VOTE UPDATE (blueprint 68.11)
- "lynkcheck":    ("LynkOmni Check", "LynkCheck", MT, (0, 9, 29, 79), "people", False),             # CHECK UPDATE (owner approved 2026-12-23, blueprint 117.13): per organisation, outside LynkSuite
- "lynkhr":       ("LynkOmni People and HR", "LynkHR", MT, (0, 9, 29, 79), "office", False),        # SIX SERVICES UPDATE (blueprint 69.11)
- "lynkproject":  ("LynkOmni Projects", "LynkProj", MT, (0, 5, 15, 39), "office", False),
- "lynkschool":   ("LynkOmni School", "LynkSchool", MT, (0, 19, 55, 139), "office", False),   # Pro and Max topped up 2026-11-19 (blueprint 78.18)
- "lynkacademy":  ("LynkOmni Academy", "LynkAcademy", MT, (0, 19, 49, 129), "office", False),   # blueprint 78.12; per organisation, active learners only
- "lynkproperty": ("LynkOmni Property", "LynkProperty", MT, (0, 9, 29, 79), "office", False),
- "lynkfiles":     ("LynkOmni Files", "LynkFiles", MT, (0, 4, 11, 29), "office", False),
- "lynkjobs":     ("LynkOmni Jobs", "LynkJobs", MT, (0, 15, 45, 129), "office", False),            # employers; seekers' LynkJobs Pass: JOBS_PASS_PRICES
- "lynkbet":      ("LynkOmni Betting", "LynkBet", MT, (0, 7, 19, 45), "merchant", False),   # BETTING UPDATE (owner 2026-11-24, blueprint 86): per shop, add-on outside LynkSuite
- "lynkops":      ("LynkOmni Operations", "LynkOps", MT, (0, 21, 51, 133), "bundle", True),       # PAYMENTS INTERNAL top-up 2026-11-29 (was 20, 49, 129);       # a tier: LynkAcc, LynkInv, LynkCRM and LynkStat together
- "lynksuite":    ("LynkOmni Suite", "LynkSuite", MT, (0, 32, 81, 205), "suite", False),   # PAYMENTS INTERNAL top-up 2026-11-29 (was 29, 75, 195)
+ "lynkexchange": ("LynkOmni Exchange", "LynkExchange", MT, (0, 9, 29, 79), "money"),         # EXCHANGE UPDATE (blueprint 65.6): business tiers
+ "lynkvote":     ("LynkOmni Voting", "LynkVote", MT, (0, 9, 29, 99), "people"),              # VOTE UPDATE (blueprint 68.11)
+ "lynkcheck":    ("LynkOmni Check", "LynkCheck", MT, (0, 9, 29, 79), "people"),             # CHECK UPDATE (owner approved 2026-12-23, blueprint 117.13): per organisation
+ "lynkhr":       ("LynkOmni People and HR", "LynkHR", MT, (0, 9, 29, 79), "office"),        # SIX SERVICES UPDATE (blueprint 69.11)
+ "lynkproject":  ("LynkOmni Projects", "LynkProj", MT, (0, 5, 15, 39), "office"),
+ "lynkschool":   ("LynkOmni School", "LynkSchool", MT, (0, 19, 55, 139), "office"),   # Pro and Max topped up 2026-11-19 (blueprint 78.18)
+ "lynkacademy":  ("LynkOmni Academy", "LynkAcademy", MT, (0, 19, 49, 129), "office"),   # blueprint 78.12; per organisation, active learners only
+ "lynkproperty": ("LynkOmni Property", "LynkProperty", MT, (0, 9, 29, 79), "office"),
+ "lynkfiles":     ("LynkOmni Files", "LynkFiles", MT, (0, 4, 11, 29), "office"),
+ "lynkjobs":     ("LynkOmni Jobs", "LynkJobs", MT, (0, 15, 45, 129), "office"),            # employers; seekers' LynkJobs Pass: JOBS_PASS_PRICES
+ "lynkbet":      ("LynkOmni Betting", "LynkBet", MT, (0, 7, 19, 45), "merchant"),   # BETTING UPDATE (owner 2026-11-24, blueprint 86): per shop
 }
 # PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCart and LynkRecover are LynkOmni's internal payment engines, never products:
 # no plan, no price, no product page, no place in the website menus, footer or pricing. Each service that takes money uses them
@@ -79,10 +76,7 @@ PAYMENT_SERVICES = {          # service: the engines it uses; the engines' featu
     "lynkbet": ("lynkmpay",), "lynkessential": ("lynkmpay", "lynkrecover"),
 }
 
-BUNDLE_KINDS = ("bundle", "suite")
-OPS_MEMBERS = ["lynkacc", "lynkinv", "lynkcrm", "lynkstat"]          # the four services inside LynkOps (LynkStat joined 2026-11-08)
-SUITE_MEMBERS = [k for k, v in FAMILIES.items() if v[5] and v[4] not in BUNDLE_KINDS]   # the nine products inside LynkSuite
-BUNDLES = {"lynkops": OPS_MEMBERS, "lynksuite": SUITE_MEMBERS + ["lynkops"]}             # LynkSuite also replaces LynkOps
+# Several plans together are priced by LynkSaver (core/saver.py; SAVER, locked by the owner on 26 December 2026). There are no bundles.
 # A tier of one product that includes a tier of another (never billed twice): LynkPOS Pro and Max include LynkRewards Plus and Pro;
 # each LynkSchool tier includes the same LynkAcademy tier for that school's own enrolled learners and staff (blueprint 78.17).
 INCLUDES = {("lynkpos", "pro"): {"lynkrewards": "plus"}, ("lynkpos", "max"): {"lynkrewards": "pro"},
@@ -111,11 +105,6 @@ CHAT_LIMITS = {
                 look=dict(colours=None, any_colour=True, ready=None, welcome=None, footers=None, own_footer="free", powered_by="removable", buttons=None, own_addresses=None, before=None)),
 }
 
-def bundle_price(bundle, tier):
-    """What a bundle's members cost at this tier when bought separately (LynkOps counted at its own price inside LynkSuite)."""
-    i = MT.index(tier)
-    members = [m for m in BUNDLES[bundle] if not (bundle == "lynksuite" and m in OPS_MEMBERS)]
-    return sum(FAMILIES[m][3][i] for m in members)
 # What each tier adds. Higher tiers include everything below. None means unlimited.
 FEATURES = {
  "lynkpos": [dict(devices=1, users=1, products=100, history_months=3, ads=True, sales_per_month=None, agent_services=True, agent_partners=1, outlets=1,
@@ -186,7 +175,6 @@ FEATURES = {
                   dict(powered_by="removable", payment_links=True),
                   dict(powered_by="removable", branded_links=True, recurring=True),
                   dict(powered_by="removable", api=True, custom_domain=True)],   # invoicing moved to LynkInv (2026-11-07); powered_by: the small "Powered by LynkOmni" wordmark is required on Free and removable on paid tiers (DECIDED 2026-11-06: Plus is the first tier that removes it; pinned by tests/test_brand.py)
- "lynkops": [dict(contains="free"), dict(contains="plus"), dict(contains="pro"), dict(contains="max")],   # a tier: its members carry the features
  "lynkassist": [dict(ai_questions=10, custom_automations=0, drafts=True, explain=True, weekly_insight=False, automation_builder=False),
                 dict(ai_questions=100, custom_automations=3, weekly_insight=True),
                 dict(ai_questions=500, custom_automations=20, automation_builder=True, chat_suggested_replies=True),
@@ -478,7 +466,7 @@ SERVICE_FEES = {
     "payment_partner_share_bps": 30,   # LynkOmni's share of each electronic payment, taken by the licensed partner (an assumption)
     "standing_payment_share_bps": 30, "get_paid_early_referral_bps": 50, "delivery_share_bps": 1000, "extended_warranty_referral_cents": 100,
     "lease_margin_cents_per_month": 100, "registration_referral_cents": 500, "academy_certificate_cents": 1000,
-    "lynkstat_setup_cents": 9900,      # LynkOps Setup includes it, so it is never charged twice
+    "lynkstat_setup_cents": 9900,
     # LOCATION UPDATE (2026-11-26): extras are tier features (extra_unit_cents, extra_vessel_cents, extra_aircraft_cents, extra_shipment_cents,
     # LynkGuard's extra_asset_cents); the earlier LynkMotion extras per 1,000 tracked and per live share are gone.
     # CCTV UPDATE (2026-11-26, blueprint 89.6): all-day cloud recording per camera a month, by days kept.
@@ -592,8 +580,7 @@ APPROVED_PLANS = {
 }
 
 # Support level per tier (review P3, 2026-11-07): every family's Free is help center and chat, Plus priority, Pro higher
-# priority and Max a dedicated manager. A business with several plans gets its highest level; LynkSuite and LynkOps
-# give their members' levels through the bundle.
+# priority and Max a dedicated manager. A business with several plans gets its highest level; 
 SUPPORT_LEVELS = ("help", "priority", "higher", "dedicated")
 for _tiers in FEATURES.values():
     for _i, _d in enumerate(_tiers):
@@ -601,7 +588,7 @@ for _tiers in FEATURES.values():
 ADS_PRODUCT = {"pos": "lynkpos", "dash": "lynkstat", "stock": "lynkstock"}
 
 # BOOKING UPDATE (owner locked 2026-11-18, master blueprint section 64): the business side of LynkBooking. One price per
-# organisation, never per staff member; outside LynkSuite; commission only when LynkBooking brings the customer (0% on a
+# organisation, never per staff member;; commission only when LynkBooking brings the customer (0% on a
 # business's own link, QR, front desk and returning customers). LOCKED with the other prices (tests/test_price_lock.py). The
 # billing family, its features, places and screens are built from build section 4 onward (blueprint 64.11); until then these
 # numbers are the single source for the revenue model and the blueprint.
@@ -708,9 +695,30 @@ def vote_bundle_discount_cents(tiers):
         return (vote[0] * VOTE_BUNDLE_DISCOUNT_BPS + 5000) // 10000
     return 0
 
+# SAVER (owner locked 2026-12-26): the other deals between plans in the one form LynkSaver's sum reads (core/saver.py deal_of): off (whose
+# price goes down), with (what switches it on), others (how many of those), bps. On each plan the bigger discount wins, never two.
+# The percentages stay the ones above; nothing is typed again here. "kinds": the others are other products, one of them dearer.
+BOOKING_BUSINESS = "lynkbooking_business"   # LynkBooking's business tiers in this list (the family lynkbooking is the customer's Pass)
+_LOCATION_KIND = {f: kind for kind, fams in LOCATION_PRODUCTS.items() for f in fams}
+PLAN_DEALS = (
+    {"id": "people", "off": PEOPLE_FAMILIES, "with": PEOPLE_FAMILIES, "others": 1, "bps": PEOPLE_BUNDLE_DISCOUNT_BPS},
+    {"id": "six", "off": SIX_FAMILIES, "with": SIX_FAMILIES + ("lynkattend",), "others": 1, "bps": SIX_BUNDLE_DISCOUNT_BPS},
+    {"id": "booking", "off": (BOOKING_BUSINESS,), "with": PEOPLE_FAMILIES, "others": 1, "bps": BOOKING_BUNDLE_DISCOUNT_BPS},
+    {"id": "vote", "off": ("lynkvote",), "with": PEOPLE_FAMILIES + (BOOKING_BUSINESS,), "others": 1, "bps": VOTE_BUNDLE_DISCOUNT_BPS},
+    {"id": "bet", "off": ("lynkbet",), "with": ("lynkpos",), "others": 1, "bps": BET_BUNDLE_DISCOUNT_BPS},
+    {"id": "motion_two", "off": MOTION_FAMILIES, "with": MOTION_FAMILIES, "others": 1, "bps": MOTION_AREA_DISCOUNT_BPS[2]},
+    {"id": "motion_three", "off": MOTION_FAMILIES, "with": MOTION_FAMILIES, "others": 2, "bps": MOTION_AREA_DISCOUNT_BPS[3]},
+    {"id": "location_two", "off": MOVEMENT_FAMILIES, "with": MOVEMENT_FAMILIES, "others": 1, "bps": LOCATION_PAIR_DISCOUNT_BPS, "kinds": _LOCATION_KIND},
+    {"id": "location_many", "off": MOVEMENT_FAMILIES, "with": MOVEMENT_FAMILIES, "others": 2, "bps": LOCATION_MANY_DISCOUNT_BPS, "kinds": _LOCATION_KIND},
+    {"id": "cctv_gate", "off": ("lynkcctv",), "with": ("lynkgate",), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["cctv_with_gate"]},
+    {"id": "cctv_place", "off": ("lynkcctv",), "with": ("lynkstation", "lynkproperty", "lynkschool"), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["cctv_with_station_property_school"]},
+    {"id": "guard", "off": ("lynkguard",), "with": ("lynkcctv", "lynkgate"), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["guard_with_cctv_or_gate"]},
+)
+SECTOR_FAMILIES = ("lynkcctv", "lynkgate")   # 30% off for schools, hospitals, charities and rescue services: a deal the plan has anyway
+
 # Storefront plans (BIZZ & DEVICE, owner approved 2026-11-09): the external side of every service, where anyone offers to others
 # and earns. A plan type, not a product family: one Storefront plan per account covers every service's Storefront, the
-# highest plan wins and nothing is billed twice; outside LynkSuite. Workspace prices above never change. LOCKED with the
+# highest plan wins and nothing is billed twice;. Workspace prices above never change. LOCKED with the
 # other prices (tests/test_price_lock.py). Enterprise is by contract.
 STOREFRONT_TIERS = ("free", "plus", "pro", "max", "enterprise")
 STOREFRONT_PRICES = (0, 12, 29, 79)                # standard USD per month for free, plus, pro, max (the same ladder as the plans)
@@ -764,31 +772,21 @@ class Billing:
     def _idx(s, family, tier): return SERVICES[family].index(tier)
     def _usd(s, family, tier): return FAMILIES[family][3][s._idx(family, tier)]
     def _covered(s, held, fam):
-        """The tier of `fam` that bundles and inclusions already provide, from what the account holds."""
+        """The tier of `fam` that the other plans already carry, from what the account holds."""
         best = "free"
-        for b, members in BUNDLES.items():
-            t = held.get(b, "free")
-            if fam in members and s._idx(fam, t) > s._idx(fam, best):
-                best = t
-        if fam in OPS_MEMBERS:                                               # LynkSuite replaces LynkOps, so it covers LynkOps' members
-            t = held.get("lynksuite", "free")
-            if s._idx(fam, t) > s._idx(fam, best):
-                best = t
         for (src, src_tier), gives in INCLUDES.items():
             if fam in gives:
-                have = max(held.get(src, "free"), held.get("lynksuite", "free") if src in SUITE_MEMBERS else "free", key=lambda t: s._idx(src, t))
+                have = held.get(src, "free")
                 if s._idx(src, have) >= s._idx(src, src_tier) and s._idx(fam, gives[fam]) > s._idx(fam, best):
                     best = gives[fam]
         return best
     def effective(s, account):
-        """The highest of the product's own tier and the tier a bundle or inclusion provides. Tiers never stack."""
+        """The highest of the product's own tier and the tier another plan carries inside it. Tiers never stack."""
         held, out = s._held(account), {}
         for fam, v in FAMILIES.items():
-            if v[4] in BUNDLE_KINDS:
-                continue
             own, via = held.get(fam, "free"), s._covered(held, fam)
             top = own if s._idx(fam, own) > s._idx(fam, via) else via
-            out[fam] = {"tier": top, "source": "bundle" if (via != "free" and s._idx(fam, via) >= s._idx(fam, own)) else "standalone"}
+            out[fam] = {"tier": top, "source": "inside" if (via != "free" and s._idx(fam, via) >= s._idx(fam, own)) else "standalone"}
         return out
     def tier(s, account, family, service=None):
         """A product's tier. For an internal payment engine: the tier of the service using it (`service`), or, when no service is
@@ -809,7 +807,7 @@ class Billing:
     def support_level(s, account):
         """The highest support level across every plan the account has (help, priority, higher, dedicated), the Storefront
         plan included: the channel follows the side, the priority follows the highest plan (BIZZ & DEVICE)."""
-        levels = [s.entitlement(account, f)["support"] for f, v in FAMILIES.items() if v[4] not in BUNDLE_KINDS]
+        levels = [s.entitlement(account, f)["support"] for f, v in FAMILIES.items()]
         levels.append(s.storefront_entitlement(account)["support"])
         return max(levels, key=SUPPORT_LEVELS.index)
     def set_storefront_plan(s, account, tier):
@@ -835,15 +833,12 @@ class Billing:
         return cur if s.c.fx.has(cur) else PRICE_CURRENCY
     def bill(s, account):
         held, lines, credits = s._held(account), [], []
-        st = held.get("lynksuite", "free")
-        if st != "free":
-            lines.append({"family": "lynksuite", "tier": st, "amount_minor": s._money(account, "lynksuite", s._usd("lynksuite", st))})
         for fam in FAMILIES:
             own = held.get(fam, "free")
-            if fam == "lynksuite" or own == "free":
+            if own == "free":
                 continue
-            covered = st if fam == "lynkops" else s._covered(held, fam)
-            if s._idx(fam, own) > s._idx(fam, covered):  # only the difference above what a bundle or inclusion already provides
+            covered = s._covered(held, fam)
+            if s._idx(fam, own) > s._idx(fam, covered):  # only the difference above what another plan already carries
                 lines.append({"family": fam, "tier": own, "amount_minor": s._money(account, fam, s._usd(fam, own) - s._usd(fam, covered))})
             else:
                 credits.append(fam)
@@ -854,7 +849,20 @@ class Billing:
             pr = s.c.profile(account)
             usd = STOREFRONT_PRICES[STOREFRONT_TIERS.index(sf)] * country(pr["country"]).get("price_index", 1.0)
             lines.append({"family": "storefront", "tier": sf, "side": "external", "amount_minor": s.c.fx.convert(to_minor(usd, PRICE_CURRENCY), PRICE_CURRENCY, s.bill_currency(account))})
-        return {"currency": s.bill_currency(account), "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines)}
+        # LynkSaver (SAVER): the whole set is priced by the one sum of core/saver.py; each line keeps its own part of the saving, so
+        # refunds and books are exact. A plan by agreement is not counted.
+        things = []
+        for l in lines:
+            own = {l["tier"]: l["amount_minor"]}
+            if l["family"] in FAMILIES:
+                own = {t: s._money(account, l["family"], usd) for t, usd in zip(FAMILIES[l["family"]][2], FAMILIES[l["family"]][3])}
+            things.append({"id": l["family"], "tier": l["tier"], "tiers": own})
+        deal = [i for i, l in enumerate(lines) if l["tier"] != "enterprise"]
+        r = saver.plans([things[i] for i in deal], saver.REGISTER["own"]["plans"]["steps"], rules=PLAN_DEALS, includes=INCLUDES)
+        for k, i in enumerate(deal):
+            lines[i].update(amount_minor=r["lines"][k], normal_minor=r["prices"][k], saved_minor=r["prices"][k] - r["lines"][k])
+        return {"currency": s.bill_currency(account), "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines),
+                "saver": {"count": r["count"], "normal_minor": r["normal"], "saved_minor": r["saved"], "percent": saver.shown_percent(r), "next": r["next"]}}
     def invoice(s, account, period):
         """One invoice per account per period. Revenue is recorded once per paid line, by family."""
         if any(e["payload"]["period"] == period for e in s.c.store.of(account, "billing.invoiced")):
@@ -871,7 +879,7 @@ class Billing:
             l["name"], l["plain_key"] = n, (names.plain_key(n) if n else None)
         return {"status": "invoiced", "period": period, **b}
     def counts(s):
-        """Paid subscribers per family and tier. Each is counted once; LynkSuite Free and Free tiers are not paid."""
+        """Paid subscribers per family and tier. Each is counted once; Free tiers are not paid."""
         out = {}
         for acct in {e["merchant"] for e in s.c.store.all_of("subscription.set")}:
             for l in s.bill(acct)["lines"]:

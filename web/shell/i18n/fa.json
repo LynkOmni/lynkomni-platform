@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -1499,6 +1499,9 @@
   "sme_report": "گزارش دهید",
   "sme_sent": "LynkOmni این را در {when} برایتان فرستاده است.",
   "sme_title": "آیا LynkOmni این را برای من فرستاده است؟",
+  "sn_help": "صفحه‌های مشترک فقط نام کوچک یا نامی را که شخص برگزیده نشان می‌دهند، هرگز نام کامل را.",
+  "sn_initials": "فقط حروف اول",
+  "sn_title": "نام‌ها در صفحه‌های مشترک",
   "spm_again": "حل نشده؟ تا {days} روز دیگر دوباره بنویسید تا باز شود.",
   "spm_answered": "{name} به درخواستتان پاسخ داد",
   "spm_number": "شمارهٔ درخواستتان {id} است. یک انسان تا {when} پاسخ می‌دهد.",

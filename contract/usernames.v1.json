@@ -6,7 +6,7 @@
  "pattern": "^(?!\\.)(?!.*\\.\\.)(?!.*\\.$)[a-z0-9._]{3,30}$",
  "reserved_endings": [".com", ".net", ".org", ".app", ".io", ".co", ".ai", ".dev", ".africa", ".rw", ".ke", ".ng", ".tz", ".ug", ".gh", ".ae", ".uk", ".us", ".fr", ".de", ".in", ".za"],
  "reserved_words": [
-  "lynkomni", "cruxomni", "lynk", "lynkid", "lynkoid", "lynkcart", "cart", "lynkcheck", "check", "checks", "verify",
+  "lynkomni", "cruxomni", "lynk", "lynksuite", "suite", "lynkops", "ops", "lynkid", "lynkoid", "lynkcart", "cart", "lynkcheck", "check", "checks", "verify",
   "lynktrace", "lynkgps", "lynksentry", "tracking", "gps", "custody", "sentry", "protection", "lynkmotion", "motion",
   "admin", "administrator", "support", "security", "pay", "help", "official", "tables", "track", "reviews", "orders", "academy", "external", "explore", "storefront",
   "staff", "billing", "legal", "privacy", "safety", "abuse", "api", "app", "apps", "shop", "shops", "account", "accounts", "status",
@@ -14,7 +14,7 @@
   "sdk", "exchange", "booking", "bookings", "essential", "essentials", "developer", "developers", "enterprise", "agents", "agent",
   "suppliers", "supplier", "ads", "invoice", "invoices", "receipt", "receipts", "quote", "quotes", "standing", "verify", "verified",
   "cash", "refund", "refunds", "void", "fiscal", "tax", "government", "bank", "banks", "police", "test", "demo", "sample", "null", "undefined", "anonymous",
-    "lynkletter", "lynkblog", "lynkmarket", "market", "marketplace", "lynksupport", "lynkmedix", "medix", "lynkmedixcare", "lynkmedixcover", "lynkmedixsupply", "lynkhealth", "health"
+    "lynkletter", "lynkblog", "lynkmarket", "lynksaver", "market", "marketplace", "lynksupport", "lynkmedix", "medix", "lynkmedixcare", "lynkmedixcover", "lynkmedixsupply", "lynkhealth", "health"
   ],
  "look_alike_map": {"0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "9": "g", "_": "", ".": "", "i": "l", "j": "l", "rn": "m", "vv": "w"},
  "ownership": {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1499,6 +1499,9 @@
   "sme_report": "Kubike",
   "sme_sent": "I-LynkOmni ikuthumelele lokhu ngo-{when}.",
   "sme_title": "Ingabe iLynkOmni ingithumelele lokhu?",
+  "sn_help": "Izikrini ezabiwayo zibonisa igama lokuqala noma igama umuntu alikhethile kuphela, hhayi igama eligcwele nanini.",
+  "sn_initials": "Izinhlamvu zokuqala kuphela",
+  "sn_title": "Amagama ezikrinini ezabiwayo",
   "spm_again": "Asixazululwanga? Bhala futhi ezinsukwini ezingu-{days} bese siyavuleka futhi.",
   "spm_answered": "U-{name} usiphendulile isicelo sakho",
   "spm_number": "Inombolo yesicelo sakho ithi {id}. Umuntu uyaphendula ngaphambi kuka-{when}.",

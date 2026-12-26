@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "agreed": "owner, 27 and 29 November 2026 (DRIVER UPDATE, blueprint 95: D29, D47, D48, D50, D51, D59 to D66) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1",
+ "rule": "LynkDriver for a whole organisation: one place for every printer of every site. A paper is printed once and by the right printer; a private one waits until its owner stands there. Nothing that was printed is kept. An update goes to a few devices first and goes back by itself when it does harm. No screen and no app prints unless an owner or a manager allowed it. Every number here is a placeholder until it is measured on real sites.",
+ "may_change": ["owner", "manager"],
+ "documents": {
+  "receipt": {"private": false, "limited": false, "once": true},
+  "kitchen_ticket": {"private": false, "limited": false, "once": true},
+  "queue_ticket": {"private": false, "limited": false, "once": true},
+  "label": {"private": false, "limited": false, "once": false},
+  "invoice": {"private": false, "limited": true, "once": false},
+  "report": {"private": false, "limited": true, "once": false},
+  "contract": {"private": true, "limited": true, "once": false},
+  "payslip": {"private": true, "limited": false, "once": true},
+  "health": {"private": true, "limited": false, "once": true},
+  "identity": {"private": true, "limited": false, "once": true},
+  "other": {"private": true, "limited": true, "once": false}
+ },
+ "documents_note": "private: waits for its owner. limited: counts against a page limit; a sale, a safety label, pay and health never do. once: when the printer went away in the middle, a person looks before it is printed again.",
+ "waits": ["owner", "printer", "yes", "look"],
+ "waits_note": "Why a paper is still queued or sent: owner = until its owner is at the printer; printer = none of that role works; yes = over the page limit, somebody else says yes; look = the printer went away in the middle.",
+ "hold_hours": 24,
+ "pin": {"wrong": 5, "lock_minutes": 10},
+ "copies_max": 99,
+ "pages_max": 2000,
+ "report_people_from": 5,
+ "updates": {
+  "rings_percent": [5, 25, 100],
+  "wait_hours": {"normal": 24, "required": 12, "security": 2},
+  "stop_from_percent": 5,
+  "least_answers_percent": 80,
+  "never_during": ["payment", "cash_count", "signature", "printing"],
+  "battery_from_percent": 30,
+  "keep_versions": 2
+ },
+ "pieces": {"bytes": 65536, "metered_kinds": ["security"]},
+ "move_in": {"columns": ["name", "address", "model", "site", "role"], "rows_max": 5000}
+}

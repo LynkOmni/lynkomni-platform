@@ -12948,7 +12948,7 @@
   {
    "id": "OPS-13",
    "title": "A year of changing plans",
-   "does": "The four alone, the bundle, a higher LynkCRM, a higher bundle, then LynkSuite",
+   "does": "The four at LynkSaver's price, a higher LynkCRM, the till added and dropped, then all four higher",
    "products": [
     "lynkacc",
     "lynkinv",
@@ -12963,8 +12963,8 @@
   },
   {
    "id": "OPS-14",
-   "title": "Two hundred companies move to the bundle",
-   "does": "160 stay on the four plans, 40 move",
+   "title": "Two hundred companies, and forty add the till",
+   "does": "160 stay on the four plans, 40 add LynkPOS",
    "products": [
     "lynkacc",
     "lynkinv",
@@ -13306,8 +13306,8 @@
   },
   {
    "id": "SUI-12",
-   "title": "The bill of nine products and of the suite",
-   "does": "Every level, alone and as the suite",
+   "title": "The bill of nine products together",
+   "does": "Every level, at LynkSaver's price",
    "products": [
     "lynkpos",
     "lynkacc",
@@ -13492,6 +13492,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_sui.py; project doc claude/lynkomni-lynksuite-tasks.md"
+  },
+  {
+   "id": "DRV-01",
+   "title": "1,200 printers of 300 sites move in from the old print server",
+   "does": "Wrong rows are named and nothing joins; the same list is read twice",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "3 problems named; 1,200 added, then 0; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-02",
+   "title": "A payslip waits for its owner",
+   "does": "Printed at one site and fetched at another, with a PIN",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Nobody else gets it; nothing of it is kept; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-03",
+   "title": "Guessing a PIN at a printer",
+   "does": "5 wrong tries, then the right one",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Locked for exactly 10 minutes; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-04",
+   "title": "Papers nobody fetches",
+   "does": "60 pages wait for 24 hours",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Deleted at the 24th hour; 60 pages counted as saved; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-05",
+   "title": "A receipt printer dies in the middle",
+   "does": "6 receipts are on their way at the till",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "6 of 6 come out, none twice; the begun one is looked at by a person; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-06",
+   "title": "The same paper 50 times",
+   "does": "A nervous screen sends it again and again, then changes it",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1 page printed; the changed one refused; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-07",
+   "title": "A web page tries to print by itself",
+   "does": "An app before, while and after it is allowed",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Refused before and after, and written down; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-08",
+   "title": "A page limit that never stops a sale",
+   "does": "100 pages for a team, with receipts, labels and tickets beside it",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "101 waits for somebody else's yes; 100 does not; sales go on; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-09",
+   "title": "What printing costs, to the last cent",
+   "does": "10,000 papers of 2 pages at 12.5 cents a page",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "20,000 pages and 2,500.00 exactly; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-10",
+   "title": "Who printed what stays private",
+   "does": "Teams of 12, 6 and 2 people",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The small team shows nothing and cannot be worked out; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-11",
+   "title": "An update that breaks a till",
+   "does": "400 devices; 1 of the first 20 fails",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Stopped after 20 devices; 400 of 400 on the old version; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-12",
+   "title": "A good update in two days",
+   "does": "400 devices, 40 of them taking a payment",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "360, then 400; none during a payment; 48 hours; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-13",
+   "title": "A security update in an open shop",
+   "does": "Weak batteries, costly lines, a cash count",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Taken where it is safe, held in 4 of 4 kinds of work; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-14",
+   "title": "A line that breaks 40 times",
+   "does": "A pack of 41 pieces, 2 of them changed",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "2 pieces fetched instead of 41; without the old pack 41, none twice; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-15",
+   "title": "A shop without internet",
+   "does": "The pack comes from the till beside it, once with a changed piece",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The bad piece refused, the rest used, the whole checked; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-16",
+   "title": "A new shop like the best one",
+   "does": "3 printers copied, 3 other devices found",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "2 set up at once, 1 open, 1 spare; no serial number crosses; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-17",
+   "title": "A whole site loses its printers",
+   "does": "200 papers wait",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "200 of 200 come out when one is back, none at another site; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-18",
+   "title": "Printers that refuse a paper",
+   "does": "It is handed on twice; a private one never goes on by itself",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Third printer tried, then it waits; the private one waits for its owner; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-19",
+   "title": "A scale nobody ever heard of",
+   "does": "Its maker describes it; it weighs in pounds",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "340 grams for 0.75 pounds; an error line gives no weight; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
+  },
+  {
+   "id": "DRV-20",
+   "title": "A swap on a Friday evening",
+   "does": "The new printer takes the old one's work; it is then stolen",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Same place, role and rules; the stolen one is refused for good; works on LynkDriver alone, on practice hardware",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_drv.test.ts; project doc claude/lynkomni-lynkdriver-tasks.md"
   },
   {
    "id": "SUP-21",

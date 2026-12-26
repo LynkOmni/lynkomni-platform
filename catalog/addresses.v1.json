@@ -175,7 +175,6 @@
   "/motion/sea",
   "/names",
   "/newsroom",
-  "/ops",
   "/partners",
   "/partners/accountants",
   "/payments",
@@ -199,7 +198,6 @@
   "/solutions/suppliers",
   "/start",
   "/stock",
-  "/suite",
   "/suppliers",
   "/support",
   "/support-desk",
@@ -655,7 +653,9 @@
   "/rewards": "/loyalty",
   "/grow": "/marketing",
   "/ai": "/assistant",
-  "/bet": "/betting"
+  "/bet": "/betting",
+  "/ops": "/pricing",
+  "/suite": "/pricing"
  },
  "receipt_check": "https://pay.lynkomni.com/r/{LORCP}",
  "account_paths": [
@@ -1243,10 +1243,7 @@
    }
   ],
   "plans_not_words": {
-   "families": [
-    "lynkops",
-    "lynksuite"
-   ],
+   "families": [],
    "reason": "A bundle is a tier, never a service of its own: its website page is its plain word and in the app it opens the business's plans."
   },
   "languages": {

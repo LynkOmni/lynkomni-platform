@@ -178,7 +178,6 @@
    "icon": "product-acc",
    "spoken": "Link Ack",
    "similar": [
-    "LynkOps",
     "LynkInv",
     "LynkCRM",
     "LynkStat"
@@ -192,7 +191,6 @@
    "icon": "product-inv",
    "spoken": "Link Inv",
    "similar": [
-    "LynkOps",
     "LynkAcc",
     "LynkCRM",
     "LynkStat",
@@ -207,25 +205,9 @@
    "icon": "product-crm",
    "spoken": "Link C R M",
    "similar": [
-    "LynkOps",
     "LynkAcc",
     "LynkInv",
     "LynkStat"
-   ]
-  },
-  {
-   "name": "LynkOps",
-   "brand_first": "LynkOps (Office bundle)",
-   "plain_first": "Office bundle (LynkOps)",
-   "part_of": null,
-   "icon": "product-ops",
-   "spoken": "Link Ops",
-   "similar": [
-    "LynkAcc",
-    "LynkInv",
-    "LynkCRM",
-    "LynkStat",
-    "LynkSuite"
    ]
   },
   {
@@ -247,7 +229,6 @@
    "icon": "product-stat",
    "spoken": "Link Stat",
    "similar": [
-    "LynkOps",
     "LynkAcc",
     "LynkInv",
     "LynkCRM"
@@ -319,17 +300,6 @@
     "LynkSentry",
     "LynkCCTV",
     "LynkGate"
-   ]
-  },
-  {
-   "name": "LynkSuite",
-   "brand_first": "LynkSuite (All-in-one)",
-   "plain_first": "All-in-one (LynkSuite)",
-   "part_of": null,
-   "icon": "product-suite",
-   "spoken": "Link Suite",
-   "similar": [
-    "LynkOps"
    ]
   },
   {
@@ -693,6 +663,15 @@
    "similar": []
   },
   {
+   "name": "LynkSaver",
+   "brand_first": "LynkSaver (Discount for several plans)",
+   "plain_first": "Discount for several plans (LynkSaver)",
+   "part_of": null,
+   "icon": null,
+   "spoken": "Link Saver",
+   "similar": []
+  },
+  {
    "name": "LynkSafety",
    "brand_first": "LynkSafety (Safety & reporting)",
    "plain_first": "Safety & reporting (LynkSafety)",
@@ -1009,6 +988,14 @@
   {
    "old": "LynkCheckout",
    "expect": "LynkCart"
+  },
+  {
+   "old": "LynkOps",
+   "expect": "LynkSaver"
+  },
+  {
+   "old": "LynkSuite",
+   "expect": "LynkSaver"
   },
   {
    "old": "LynkShield",

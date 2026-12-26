@@ -50,6 +50,7 @@ APIS = {
     "ops": {"apps": "lg", "records": "lgmc"},
     "storefront": {"listings": "lgmc", "orders": "lg", "reviews": "lg", "returns": "lg", "problems": "lg"},
     "translation": {"texts": "m"},
+    "devices": {"devices": "lg", "connections": "lgmc"},
     "identity": {"identity": "lgmc"},
     "usernames": {"shops": "lg"},
     "documents": {"files": "lgm", "documents": "lgmc", "signatures": "mc"},

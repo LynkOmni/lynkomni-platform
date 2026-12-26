@@ -8,14 +8,14 @@ import { ageCheck } from "./waysin.js";
 import { CH_MAIN_MENU, CH_MORE } from "./channels.js";
 
 export type BpScreen = "welcome" | "pin" | "locked" | "age" | "age_month" | "age_day" | "age_confirm" | "too_young" | "username" | "new_pin" | "pin_again" | "terms" | "created" | "home"
-  | "messages" | "read" | "help" | "states" | "state" | "pin_help" | "pin_reset" | "pin_reset_sent" | "pin_reset_shop" | "link_sent" | "handed" | "articles" | "article" | "app" | "app_pin" | "app_done" | "bye";
+  | "messages" | "read" | "help" | "states" | "state" | "pin_help" | "pin_reset" | "pin_reset_sent" | "pin_reset_shop" | "link_sent" | "handed" | "articles" | "article" | "plans" | "app" | "app_pin" | "app_done" | "bye";
 export interface BpState { screen: BpScreen; signed_in: boolean; limited: boolean; username: string | null; pin: string | null; note: [string, Record<string, string | number>] | null; pick: number | null; back: BpScreen; birth: number[] | null; at: number; app: BpSignin | null }
 /** An app on another screen that waits for a yes: id, app, screen, the facts it needs in the person's language, the numbers to choose from. */
 export type BpSignin = readonly [string, string, string, string, readonly string[]];
 export type BpLine = [string, Record<string, string | number>];
 /** age: the age needed (never shown); today: [y, m, d]; age_blocked: this number came out under age and no ID check cleared it;
  *  security_unread: an unread security alert waits and is shown first on the home page. */
-export interface BpCtx { age: number; signins?: readonly BpSignin[]; today: [number, number, number]; age_blocked?: boolean; lines: [string, string][]; /** The public help articles in the person's language: id, title, short answer. */ articles?: [string, string, string][]; recovery?: string; case?: string; security_unread?: boolean }
+export interface BpCtx { age: number; signins?: readonly BpSignin[]; today: [number, number, number]; age_blocked?: boolean; lines: [string, string][]; /** The public help articles in the person's language: id, title, short answer. */ articles?: [string, string, string][]; recovery?: string; case?: string; security_unread?: boolean; /** Only for the owner or billing manager: LynkSaver, each figure already written for the person. */ plans?: { count: number; saves: boolean; saved: string; pct: string; up_to: string; next: [string, string] | null } }
 export type PinCheck = "ok" | "duress" | "locked" | ["wrong", number];
 export interface BpRules { pinCheck: (pin: string) => PinCheck; usernameCheck: (u: string) => string | null; taken: (u: string) => boolean }
 export type BpAction = { app_answer: { id: string; yes: boolean; number?: string; pin?: string }; duress?: true } | { sign_in: true; duress?: true } | { wrong_pin: number } | { create: { username: string; pin: string } } | { read: string } | { send_link: string } | { hand_over: "help" } | { pin_reset: "menu" } | { age_refused: true };
@@ -29,7 +29,7 @@ export const BP_ARTICLES_SHOWN = 2;
 export const bpStart = (): BpState => ({ screen: "welcome", signed_in: false, limited: false, username: null, pin: null, note: null, pick: null, back: "welcome", birth: null, at: 0, app: null });
 
 /** The menus with a Back line, which take 00 for the Main menu too (identity/basic_phone.py MENUS). */
-export const BP_MENUS: readonly string[] = ["terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app"];
+export const BP_MENUS: readonly string[] = ["terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app", "plans"];
 export function bpPage(state: BpState, ctx: BpCtx): BpLine[] {
   if (state.limited) ctx = { ...ctx, lines: [], signins: [] };                 // the duress home: the same pages, no messages
   const note: BpLine[] = state.note ? [state.note] : [];
@@ -48,7 +48,9 @@ export function bpPage(state: BpState, ctx: BpCtx): BpLine[] {
     case "pin_again": return [["bp_pin_again", {}]];
     case "terms": return [["bp_terms", {}], ["bp_agree", { n: 1 }], ...back];
     case "created": return [["bp_created", { username: state.username ?? "" }], ["bp_recovery", { code: ctx.recovery ?? "" }], ["bp_limits", {}]];
-    case "home": return [...(ctx.security_unread ? [["bp_alert", {}] as BpLine] : []), ["bp_home", {}], ["bp_messages", { n: 1, count: ctx.lines.length }], ["bp_help", { n: 2 }], ...(ctx.signins?.length ? [["bp_app_line", { n: 3, count: ctx.signins.length }] as BpLine] : []), ["ch_end", { n: 0 }]];
+    case "home": return [...(ctx.security_unread ? [["bp_alert", {}] as BpLine] : []), ["bp_home", {}], ["bp_messages", { n: 1, count: ctx.lines.length }], ["bp_help", { n: 2 }], ...(ctx.signins?.length ? [["bp_app_line", { n: 3, count: ctx.signins.length }] as BpLine] : []), ...(ctx.plans ? [["bp_plans", { n: 4 }] as BpLine] : []), ["ch_end", { n: 0 }]];
+    case "plans": { const p = ctx.plans!, n = state.limited ? 0 : p.count, next = state.limited ? null : p.next;   // the duress view shows no money
+      return [n > 1 && p.saves ? ["bp_pl_on", { n, amount: p.saved, pct: p.pct }] : n ? ["bp_pl_one", {}] : ["bp_pl_zero", { pct: p.up_to }], ...(next ? [["bp_pl_next", { date: next[0], price: next[1] }] as BpLine] : []), ...back]; }
     case "app": { const [, app, screen, facts, numbers] = state.app!; return [["bp_app_asks", { app }], ...(screen ? [["bp_msg_read", { title: screen }] as BpLine] : []), ...(facts ? [["bp_app_gets", { facts }] as BpLine] : []), ["bp_app_number", { numbers: numbers.join(" ") }], ["bp_app_no", { n: 1 }], ...back]; }
     case "app_pin": return [...note, ["bp_enter_pin", {}]];
     case "app_done": return [["bp_app_done", {}]];
@@ -134,8 +136,10 @@ export function bpStep(state: BpState, text: string, ctx: BpCtx, rules: BpRules)
       if (t === "0") return [to(s, "bye"), true, null];
       if (t === "1") return [to(s, "messages"), false, null];
       if (t === "2") return [to({ ...s, back: "home" }, "help"), false, null];
+      if (t === "4" && ctx.plans) return [to(s, "plans"), false, null];
       if (t === "3" && ctx.signins?.length && !s.limited) return [to({ ...s, app: ctx.signins[0]! }, "app"), false, null];
       return [s, false, null];
+    case "plans": return t === "0" ? [to(s, "home"), false, null] : [s, false, null];
     case "app": {
       const [id, , , , numbers] = s.app!;
       if (t === "0") return [to(s, "home"), false, null];

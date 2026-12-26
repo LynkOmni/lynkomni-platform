@@ -10,6 +10,7 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { APP_HOST } from "../../../ts/src/deviceshell.js";
 import { chooseInterface } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { LiveIdeas } from "../../../ts/src/ideaslive.js";
 import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
 import { mfPage, mfStart, mfStep } from "../../../ts/src/mapphone.js";
 import type { MfCtx, MfState } from "../../../ts/src/mapphone.js";
@@ -37,7 +38,7 @@ import type { Sound } from "../../../ts/src/keytones.js";
 import { SOUNDS } from "../../../ts/src/sounds.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 
-declare const DATA: Build;
+declare const DATA: Build & { saverShort: { count: number; saved: number; percent: number; up_to: number; next_day: string; next_amount: number } };
 /** Shell parts on a button phone (41 B, decided 9 November 2026): there is no touch screen, so "find or do" is the numbered menu
  *  itself (every action is one number away), and help, language and region, sync and the account are menu items. */
 type Screen = "menu" | "sell" | "qty" | "basket" | "done" | "today" | "stock" | "agent" | "help" | "locale" | "sync" | "account";
@@ -109,9 +110,12 @@ const xqCtx = (): XqCtx => { xqSeed(); const mine = XQ.rates.alerts.filter((a) =
 const ACCT_PIN = "4719";                 // the sample account's PIN
 const DURESS_PIN = "8642";               // the sample duress PIN (owner rule 2026-11-24): the same pages, and the cloud raises the alert silently
 const SAMPLE_USER = "ama.shop";          // "*" types it: a basic phone types letters by tapping a key several times
+/** The sample owner's LynkSaver on the basic phone: LynkPOS Pro, LynkInv Plus, LynkAcc Plus and LynkCRM Plus, from billing's prices and the plan clock. */
+const acctPlans = (): BpCtx["plans"] => { const l = DATA.saverShort, usd = (c: number): string => new Intl.NumberFormat(S.lang, { style: "currency", currency: "USD" }).format(c / 100), pct = (n: number): string => new Intl.NumberFormat(S.lang, { style: "percent" }).format(n / 100);
+  return { count: l.count, saves: l.saved > 0, saved: usd(l.saved), pct: pct(l.percent), up_to: pct(l.up_to), next: [new Intl.DateTimeFormat(S.lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${l.next_day}T00:00:00Z`)), usd(l.next_amount)] }; };
 /** Another screen asks for this person (Continue with LynkOmni; identity/elsewhere_phone.py): the sample screen shows this number. */
 const APP_SCREEN = { id: "r1", app: "Rota Board", screen: "Sample TV", number: "48", numbers: ["27", "48", "91"] };
-const acctCtx = (): BpCtx => { const d = new Date(); return { signins: PH.appDone ? [] : [[APP_SCREEN.id, APP_SCREEN.app, APP_SCREEN.screen, t("bp_app_x_fact"), APP_SCREEN.numbers]], age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042", articles: helpArticles(DATA.i18n[S.lang]?.texts ?? DATA.i18n["en"]?.texts ?? {}).map((x): [string, string, string] => [x.id, x.q, x.short]) }; };
+const acctCtx = (): BpCtx => { const d = new Date(); return { signins: PH.appDone ? [] : [[APP_SCREEN.id, APP_SCREEN.app, APP_SCREEN.screen, t("bp_app_x_fact"), APP_SCREEN.numbers]], age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042", plans: acctPlans(), articles: helpArticles(DATA.i18n[S.lang]?.texts ?? DATA.i18n["en"]?.texts ?? {}).map((x): [string, string, string] => [x.id, x.q, x.short]) }; };
 const acctRules = {
   pinCheck: (p: string): PinCheck => { if (p === ACCT_PIN) { PH.wrong = 0; return "ok"; } if (p === DURESS_PIN) { PH.wrong = 0; return "duress"; } PH.wrong += 1; return PH.wrong >= 10 ? "locked" : ["wrong", 10 - PH.wrong]; },
   usernameCheck: (u: string): string | null => { const r = check(u); return r.ok ? null : r.reason; },
@@ -169,6 +173,9 @@ function sellFromChannel(prod: number, qtyMilli: number): void {
   LOG.emit("SaleRecorded", sale, "server"); LOG.emit("PaymentRecorded", { payment_id: newId(), sale_id: sale.sale_id, method: "cash", amount: sale.total, status: "cash_received", currency: C.pack().currency }, "server");
   p.level -= qtyMilli; S.total += sale.total; S.count += 1; cart.clear();
 }
+/** An idea for LynkOmni (FEEDBACK UPDATE 115.2): the event carries a fingerprint, never the words. */
+const MY_IDEAS = new LiveIdeas();
+function ideaSent(text: string): void { const r = MY_IDEAS.suggest("you", { kind: "idea", service: "", title: text, text: "", lang: W.isTest() ? "en" : S.lang, country: C.pack().code, public: false }, Date.now()), e = MY_IDEAS.events[MY_IDEAS.events.length - 1]; if (r.ok && e) LOG.emit(e.type, { suggestion_id: e.ref, fingerprint: e.fingerprint }, "server"); }
 /** An SOS from a basic phone (LynkSentry, ts/src/sentryin.ts LiveSos.press): the cloud raises it once, whichever way it came. */
 const SOS_ME = newId();                  // the sample seller
 function sosFromChannel(): void { LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: SOS_ME, alert: "sos", level: "urgent" }, "server"); }
@@ -189,6 +196,7 @@ function channelAct(a: string): void {
       const c = parseSms(PH.sms);
       if (!c) PH.reply = t("ch_no_command");
       else if (c.command === "sell") { if (c.pin === PIN && PRODUCTS[c.product]) { sellFromChannel(c.product, c.qty_milli); PH.reply = chRender([["ch_sale_saved", { receipt: S.last }]], (k) => t(k)); } else PH.reply = t("ch_no_command"); }
+      else if (c.command === "suggest" && c.text) { ideaSent(c.text); PH.reply = t("ch_sg_saved"); }
       else { if (c.command === "sos_sent") sosFromChannel(); PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k)); }
       PH.sms = "";
     }
@@ -258,10 +266,11 @@ function channelAct(a: string): void {
     draw(); return;
   }
   if (n) PH.input = (PH.input + n[1]).slice(0, 4);
+  else if (a === "star" && PH.st.screen === "suggest") PH.input = t("ch_sg_sample");   // SANDBOX: a sample idea stands in for typed or spoken words
   else if (a === "call" || a === "soft:left") {
     const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx()); PH.input = "";   // a voice call: the spoken word back is 0
     if (action && "sos" in action) sosFromChannel();
-    else if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
+    else if (action && "suggest" in action) ideaSent(action.suggest); else if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
     PH.st = st; PH.ended = ends;
   }
   draw();

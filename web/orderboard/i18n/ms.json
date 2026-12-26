@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Panggil semula",
+  "ob_cancel": "Batalkan pesanan",
+  "ob_collected": "Diambil",
+  "ob_look": "Nombor anda ada pada resit anda",
+  "ob_mark_ready": "Sedia",
+  "ob_missed": "Sila tanya di kaunter",
+  "ob_new": "Pesanan baharu",
+  "ob_not_ready": "Belum siap",
+  "ob_page": "{n} daripada {total}",
+  "ob_prep_none": "Tiada pesanan menunggu",
+  "ob_preparing": "Sedang disediakan",
+  "ob_ready": "Sedia untuk diambil",
+  "ob_ready_none": "Belum ada yang siap",
+  "ob_say": "Pesanan {n} sudah siap. Sila ambil.",
+  "ob_stale": "Skrin ini tidak dikemas kini. Sila tanya di kaunter.",
+  "ob_undo": "Buat asal",
+  "ob_wait": "Lebih kurang {n} minit"
+ }
+}

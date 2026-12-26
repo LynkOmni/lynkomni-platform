@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Sekitar {d} dari sini",
+  "mw_help": "{name} perlu bantuan",
+  "mw_here": "Anda di sini",
+  "mw_map": "Peta tempat ini",
+  "mw_moving": "Dalam perjalanan",
+  "mw_needs": "Panggilan minta tolong",
+  "mw_none": "Belum ada kendaraan yang melapor.",
+  "mw_offline": "Anda sedang offline. Ini adalah tempat terakhir yang diketahui.",
+  "mw_parked": "Berhenti sejak {time}",
+  "mw_private": "Tidak ada pelanggan yang bisa melihat layar ini",
+  "mw_rule": "Menampilkan lokasi kendaraan Anda. Pakai hanya di tempat yang layarnya tidak terlihat pelanggan.",
+  "mw_silent": "Tidak ada laporan sejak {time}",
+  "mw_vehicles": "Kendaraan"
+ }
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "E aunoa ma loʻu igoa",
   "fk_back": "Toe foʻi i loʻu manatu",
@@ -59,6 +59,7 @@
   "fk_open_case": "Tatala se mataupu fesoasoani",
   "fk_private_note": "E na o le aufaigaluega a LynkOmni e vaʻai i fua. E lē faʻaalia lava i se isi.",
   "fk_public": "Faʻaali i le laupapa o manatu",
+  "fk_qr": "E iai sou manatu e faʻaleleia ai lenei mea? Sikeni i lau telefoni.",
   "fk_rate": "Fua le auaunaga lenei",
   "fk_rate_q": "E faʻapefea ona lelei {service} mo oe?",
   "fk_rated": "Faafetai mo lau fua.",

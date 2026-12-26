@@ -21,7 +21,7 @@
 | Company Control Center (revenue, costs, profit, acquisition, alerts) | services/control.py |
 | Providers and fiscal adapters (simulators) | core/providers.py, services/catalog.py |
 | Advertising structure (campaigns, review, serving, offline bundles, billing, merchant share) | services/ads.py |
-| Subscription families, LynkSuite, billing rules, entitlements (15 families) | services/billing.py |
+| Subscription families, LynkSaver on several plans, billing rules, entitlements | services/billing.py |
 | Developer platform: LynkHub apps, keys, consent scopes, metering, LynkAPI quotas and audit | services/devplatform.py |
 | Step-up verification for Exchange and credit | services/identity.py |
 | Everything wired together | services/platform.py |
@@ -52,10 +52,10 @@ still use their own events; bridging them to the contract (money in RWF, quantit
 Offline selling pauses after 14 days without sign-in (the contract default, configurable per device).
 
 ## v0.6 additions (blueprint sections 14, 20 and the developer infrastructure)
-- Billing follows the blueprint rules: one subscription per product, highest tier wins, LynkSuite replaces its seven products, a product above the
-  LynkSuite tier pays only the difference, add-on families (LynkMPay, LynkRecover, LynkCart, LynkAssist) are never inside LynkSuite, one invoice per
+- Billing follows the blueprint rules: one subscription per product, highest tier wins, several plans together get LynkSaver's price (core/saver.py), a plan that
+  comes inside another one is never paid twice, the payment engines (LynkMPay, LynkRecover, LynkCart) have no plan, one invoice per
   period, and each paid subscription is counted once. Prices are standard USD placeholders scaled by the country price index.
-- Ads show on POS, Dashboard and Inventory surfaces only while that product is on its Free tier. LynkSuite Free still shows ads.
+- Ads show on POS, Dashboard and Inventory surfaces only while that product is on its Free tier. A Free plan still shows ads.
 - Alternative Accommodation is the 25th sub-service. Insurance, credit and exchange need per-country terms. Exchange and credit need step-up verification.
 - Not built: real step-up (second factor), site sessions and the account.lynkomni.com sign-in, consumer recovery, add-ons billing (extra branches, AI packs),
   payment orchestration behind LynkCCBox (the old Payments class is still separate), and bridging v0.1-v0.4 modules to contract v1.
@@ -72,7 +72,7 @@ Offline selling pauses after 14 days without sign-in (the contract default, conf
 ## v0.8 additions (LynkVCard, consumer Max tiers, footer, naming fixes)
 - `services/vcard.py` and `contract/vcard.v1.json`: LynkOmni Virtual Card (LynkVCard) and its risk module LynkVCRBox. Issuer-hosted card display (no card number stored), idempotency keys on every request, freeze may queue offline (24h, nonce), 2% FX buffer released at settlement, chargeback tiers 0.3%/0.9%, issuance velocity limit, supplier scores need 3 or more merchants, signed webhooks. A sandbox issuer is included; real issuers plug in per country. Cards are off in every country until activated.
 - `contract/country-packs/*.json`: shared JSON country packs (currency, time zone, languages, providers, card networks, wallets, card block). A pack alone never enables cards.
-- `services/billing.py`: 16 families. LynkBooking and LynkEssential now have a Max tier; LynkVCard is an add-on family, never inside LynkSuite.
+- `services/billing.py`: 16 families. LynkBooking and LynkEssential now have a Max tier; LynkVCard is an add-on family.
 - `core/naming.py`: SDK = LynkOmni SDK / LynkSDK / sdk.lynkomni.com; booking.lynkomni.com; essential.lynkomni.com.
 - `services/newsletter.py` and `ts/src/footer.ts`: ecosystem footer model (fixed copyright text, year in the viewer's time zone, payment marks from the country pack, double opt-in newsletter). `ts/scripts/preview.mjs` renders a preview. Brand marks are placeholders and translations are drafts.
 - Not run in the build environment: Rust, Kotlin, Swift, PostgreSQL, Docker. `core/ids.py` now serialises access to its shared connection with a lock.

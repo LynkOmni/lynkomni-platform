@@ -82,6 +82,7 @@ type Apis struct {
 	Ops         OpsAPI
 	Storefront  StorefrontAPI
 	Translation TranslationAPI
+	Devices     DevicesAPI
 	Identity    IdentityAPI
 	Usernames   UsernamesAPI
 	Documents   DocumentsAPI
@@ -225,6 +226,10 @@ type StorefrontAPI struct {
 	Problems Records
 }
 type TranslationAPI struct{ Texts Records }
+type DevicesAPI struct {
+	Devices     Records
+	Connections Records
+}
 type IdentityAPI struct{ Identity Records }
 type UsernamesAPI struct{ Shops Records }
 type DocumentsAPI struct {
@@ -338,6 +343,7 @@ func apis(c *Client) Apis {
 		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
 		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
 		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
+		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 		Identity:    IdentityAPI{Identity: r("identity", "identity", "lgmc")},
 		Usernames:   UsernamesAPI{Shops: r("usernames", "shops", "lg")},
 		Documents:   DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},
@@ -807,6 +813,18 @@ type QueuePlaces struct {
 	Id       string `json:"id"`
 	Sections []any  `json:"sections"`
 }
+type DevicesDevices struct {
+	Id             string `json:"id"`
+	Kind           string `json:"kind"`
+	Online         bool   `json:"online"`
+	WaitingRecords int64  `json:"waiting_records"`
+}
+type DevicesConnections struct {
+	Id     string `json:"id"`
+	Device string `json:"device"`
+	Screen string `json:"screen"`
+	State  string `json:"state"`
+}
 type QueueWaits struct {
 	Id       string               `json:"id"`
 	Sections []QueueWaitsSections `json:"sections"`
@@ -1012,10 +1030,17 @@ type QueueTicketsNew struct {
 	Contact  string  `json:"contact"`
 	Language *string `json:"language,omitempty"`
 }
+type DevicesConnectionsNew struct {
+	Device string `json:"device"`
+	Screen string `json:"screen"`
+}
 type VotingVotesNew struct {
 	Kind    string `json:"kind"`
 	Method  string `json:"method"`
 	Choices []any  `json:"choices"`
+}
+type DevicesConnectionsChange struct {
+	State string `json:"state"`
 }
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`

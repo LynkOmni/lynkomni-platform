@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Yí ìgbésẹ̀ padà",
+  "sc_code": "Kóòdù oníbàárà",
+  "sc_count": "A ti sàmì sí {n}",
+  "sc_how": "Yan ìgbésẹ̀ náà lẹ́ẹ̀kan, lẹ́yìn náà ya ọ̀kan tẹ̀lé òmíràn.",
+  "sc_same": "A ti sàmì sí {item} tẹ́lẹ̀ bíi {step}.",
+  "sc_stop": "Kóòdù tí kò tọ́ pọ̀ jù. Béèrè lọ́wọ́ alákòóso.",
+  "sc_unknown": "Kóòdù yìí kì í ṣe ti ohun tí o lè sàmì sí níbí.",
+  "sc_wrong": "Kóòdù yìí kò tọ́. Gbìyànjú lẹ́ẹ̀kan sí i."
+ }
+}

@@ -136,23 +136,6 @@
    "section": 1
   },
   {
-   "id": "lynkops",
-   "kind": "product",
-   "places": [
-    "app_nav",
-    "footer",
-    "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
-   ],
-   "section": 1
-  },
-  {
    "id": "lynkstock",
    "kind": "product",
    "places": [
@@ -256,23 +239,6 @@
    "also_footer": [
     "ai"
    ]
-  },
-  {
-   "id": "lynksuite",
-   "kind": "product",
-   "places": [
-    "app_nav",
-    "footer",
-    "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
-   ],
-   "section": 1
   },
   {
    "id": "lynkdev",
@@ -3743,6 +3709,17 @@
    "id": "lynkmarket",
    "kind": "service",
    "what": "LynkMarket, the public marketplace of every Storefront, and its Delivery page (lynkomni.com/marketplace; it opens in build section 7)",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
+   "id": "lynksaver",
+   "kind": "service",
+   "what": "LynkSaver, the discount for several plans: the orbit in the top bar and on the home page, and Pricing",
    "places": [
     "help",
     "search",

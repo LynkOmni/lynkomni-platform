@@ -1,5 +1,5 @@
-/** Own apps and spaces (build section 11; catalog/studio.v1.json): a business makes its own small apps without code, one engine behind LynkOps and
- *  LynkSuite. Tables with checked fields, exact formulas and totals from linked records, steps with their own rights and approvals, versions that are
+/** Own apps and spaces (build section 11; catalog/studio.v1.json): a business makes its own small apps without code (one engine).
+ * Tables with checked fields, exact formulas and totals from linked records, steps with their own rights and approvals, versions that are
  *  tried and approved by someone else, a history of every change, and spaces that group what a team uses. It works alone; other services' records are
  *  read only through a door that is handed in, and nothing here gives anyone more than their role allows. */
 import { STUDIO } from "./studio.generated.js";

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Lúc đông nhất",
+  "oc_e_how": "Nhập một số nguyên hoặc để trống ô.",
+  "oc_e_room": "Đây không phải là số nguyên từ 1 đến {n}.",
+  "oc_enough": "Số cao nhất trong 9 trên 10 ngày",
+  "oc_few": "Chưa đủ số ngày. Trang này tự đầy lên từ các lượt vào và khách đã đăng ký.",
+  "oc_hour": "Giờ",
+  "oc_l_busy": "Đông",
+  "oc_l_full": "Đầy",
+  "oc_l_nearly": "Gần đầy",
+  "oc_l_over": "Vượt giới hạn",
+  "oc_l_quiet": "Vắng",
+  "oc_now": "Đang ở bên trong",
+  "oc_of": "{n} trên {most}",
+  "oc_open": "Người không ghi giờ ra được tính nhiều nhất {h} giờ.",
+  "oc_over_hours": "Số giờ vượt giới hạn",
+  "oc_room": "Số người tối đa cùng một lúc",
+  "oc_room_help": "Để trống nếu không có giới hạn. Cửa không bao giờ chặn ai; bạn chỉ thấy cảnh báo ở đây.",
+  "oc_sample": "Số liệu mẫu để thử trang. Hồ sơ của bạn sẽ hiện ở đây khi bạn dùng dịch vụ.",
+  "oc_title": "Nơi này đông đến mức nào",
+  "oc_top": "Số cao nhất đến nay",
+  "oc_total": "Ở đây chỉ lưu tổng số, không bao giờ lưu ai đã ở bên trong.",
+  "oc_week": "Một tuần thông thường",
+  "oc_week_help": "Số người thông thường vào lúc đông nhất của mỗi giờ, trong {n} tuần qua. Một giờ sẽ để trống cho đến khi có {d} ngày như vậy."
+ }
+}

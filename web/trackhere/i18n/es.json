@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Buscar otro número",
+  "kt_box": "Número de su recibo o turno",
+  "kt_go": "Mostrar",
+  "kt_how": "Acerque el código al lector o escriba el número que hay debajo.",
+  "kt_how_type": "Escriba el número que hay debajo del código.",
+  "kt_none": "No encontramos este número.",
+  "kt_none_how": "Compruébelo y escríbalo de nuevo, o pregunte al personal.",
+  "kt_offline": "Esta búsqueda necesita internet.",
+  "kt_offline_how": "Inténtelo de nuevo en un momento o pregunte al personal.",
+  "kt_phone": "Este código se abre en su propio teléfono.",
+  "kt_phone_how": "Escanéelo con la cámara de su teléfono.",
+  "kt_private": "Aquí solo se ven los pasos, nunca un nombre ni una dirección.",
+  "kt_sub": "Pedido, entrega o turno",
+  "kt_title": "Seguir un pedido"
+ }
+}

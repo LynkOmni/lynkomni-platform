@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Tiden med mest folk",
+  "oc_e_how": "Skriv et heltall, eller la feltet stå tomt.",
+  "oc_e_room": "Dette er ikke et heltall fra 1 til {n}.",
+  "oc_enough": "Høyeste antall 9 av 10 dager",
+  "oc_few": "Det er ikke nok dager ennå. Siden fylles av seg selv fra innsjekkinger og registrerte besøkende.",
+  "oc_hour": "Time",
+  "oc_l_busy": "Mye folk",
+  "oc_l_full": "Fullt",
+  "oc_l_nearly": "Nesten fullt",
+  "oc_l_over": "Over grensen",
+  "oc_l_quiet": "Rolig",
+  "oc_now": "Inne nå",
+  "oc_of": "{n} av {most}",
+  "oc_open": "Den som ikke sjekker ut, telles i høyst {h} timer.",
+  "oc_over_hours": "Timer over grensen",
+  "oc_room": "Høyeste antall personer samtidig",
+  "oc_room_help": "La det stå tomt hvis det ikke er noen grense. Døren stopper aldri noen; du ser bare en advarsel her.",
+  "oc_sample": "Eksempeltall for å prøve siden. Dine egne poster vises her når du bruker tjenesten.",
+  "oc_title": "Hvor fullt stedet er",
+  "oc_top": "Høyeste antall hittil",
+  "oc_total": "Her lagres bare summer, aldri hvem som var inne.",
+  "oc_week": "En vanlig uke",
+  "oc_week_help": "Det vanlige antallet personer når det er mest folk hver time, de siste {n} ukene. En time står tom til det finnes {d} slike dager."
+ }
+}

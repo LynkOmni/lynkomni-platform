@@ -38,6 +38,11 @@ import { tabsHtml } from "../../../ts/src/appshell.js";
 import { NAV } from "../../../ts/src/navigation.generated.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { CounterChats } from "../../../ts/src/placechat.js";
+import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import type { ChatRegister } from "../../../ts/src/chat.js";
+import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
@@ -99,6 +104,23 @@ const toast = (m: string): void => { S.flash = m; draw(); window.setTimeout(() =
 function onAccepted(e: { type: string; payload: unknown; n: number }): void {
   if (e.type === "SaleRecorded") for (const l of (e.payload as SalePayload).lines) if ((S.levels[l.product_id] ?? 0) < 0) LOG.emit("NegativeStockFlagged", { product_id: l.product_id, projected_milli: S.levels[l.product_id], as_of_cursor: e.n }, "server");
 }
+/** Counter mode (CHAT UPDATE 74.9): chats from the shop's own LynkKiosk come to this counter, and it rings until somebody opens them. */
+setChatPictures(DATA.brand.identity);
+const CC = new CounterChats({ now: Date.now, id: newId, online: () => S.online, reg: CHAT as unknown as ChatRegister, emit: (type, payload, origin) => { LOG.emit(type, payload, origin, origin === "server" ? "accepted" : undefined); }, print: () => { S.flash = t("pl_f_printed"); } });
+const mayRing = (): boolean => { const role = STAFF.find(WHO)?.role; return role === "owner" || role === "manager"; };
+const chatClock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
+const chatsScreen = (): string => CC.html({ t, icon, chip, clock: chatClock, reducedMotion: reducedMotion(), ring: { on: loadPrefs().counter !== false, may: mayRing() } });
+/** Paying, counting cash and typing a PIN are never disturbed; the quiet duress view shows and says nothing. */
+const quietScreen = (): string | undefined => (!S.unlocked ? (S.pin || PICKING ? "pin" : undefined) : ["pay", "cash", "waiting"].includes(S.view) ? "payment" : ["shift", "dayclose"].includes(S.view) ? "cash_count" : undefined);
+const chatLine = (): string => ((S.unlocked && LIMITED) || quietScreen() || (S.unlocked && S.view === "main" && S.tab === "chats") ? "" : CC.lineHtml({ t, icon }, S.unlocked ? "tab:chats" : null));
+function ringTick(): void {
+  if ((S.unlocked && LIMITED) || S.practice) return; const p = loadPrefs();
+  CC.ring(EMULATOR_REGISTER.sounds, { screen: quietScreen(), tones: KIT.user.tones !== false, vibration: KIT.user.vibration !== false, volume: loadPrefs().volume, ring: p.counter !== false });
+}
+/** The demo's kiosk: somebody writes there. */
+function kioskWrites(): void { CC.arrive(newId(), "LynkKiosk", newId(), t("pl_sample")); }
+/** The demo's phone sends two papers: one is safe, one is still being checked. */
+function phoneFiles(): void { const id = newId(); CC.file(id, "LynkKiosk", { id: newId(), type: "pdf", kb: 240, check: "safe" }); CC.file(id, "LynkKiosk", { id: newId(), type: "jpg", kb: 1830, check: "looking" }); CC.file(id, "LynkKiosk", { id: newId(), type: "docm", kb: 96, check: "held" }); }
 const asking = new Set<string>();
 function askProvider(s: Sale, p: PaymentPayload): void {
   asking.add(p.payment_id);
@@ -113,10 +135,11 @@ function askProvider(s: Sale, p: PaymentPayload): void {
 function tick(): void {
   S.ticks += 1;
   if (S.unlocked && Date.now() - S.lastInput > IDLE_LOCK_S * 1000 && !W.isTest()) { S.unlocked = false; S.view = "locked"; S.pin = ""; LOG.emit("DeviceLocked", { device_id: "tablet", after_s: IDLE_LOCK_S }, "device", "accepted"); draw(); }
+  ringTick();
   if (S.practice) return;                                   // a practice device never syncs
   const changed = LOG.tick(S.online, false, S.ticks, onAccepted);
   if (S.online) for (const s of S.sales) for (const p of s.payments) if (p.status === "pending_confirmation" && !asking.has(p.payment_id)) askProvider(s, p);
-  if (changed) draw();
+  if (CC.tick() || changed) { if (document.activeElement?.id !== "chIn") draw(); }
 }
 
 // ---- selling
@@ -173,7 +196,7 @@ const DSH = panelShell({
   run: (a) => { if (a === "role:cashier" || a.startsWith("role:") || a.startsWith("business:")) return; if (a.startsWith("ntf:")) { const nid = a.split(":")[2]; LINES.forEach((l) => { if (l.nid === nid || a === "ntf:allread") { l.read = true; l.acknowledged = true; } }); return; } act(a); }, redraw: () => { syncPanel(); draw(); }, firstRun: true,
   lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), packMade: () => packDay(C.locale()), crumbLabel: (p) => t(CRUMB[p] ?? "sample_shop"),
 });
-const CRUMB: Record<string, string> = { "/": "sample_shop", "/pos": "sell", "/stock": "stock", "/business": "business", "/pos/payment": "pay", "/pos/receipt": "receipt", "/pos/shifts": "count_cash", "/pos/tables": "tables", "/pos/kitchen": "kitchen", "/business/team": "staff", "/business/daily-close": "day_close", "/crm": "customers" };
+const CRUMB: Record<string, string> = { "/": "sample_shop", "/chat": "chats", "/pos": "sell", "/stock": "stock", "/business": "business", "/pos/payment": "pay", "/pos/receipt": "receipt", "/pos/shifts": "count_cash", "/pos/tables": "tables", "/pos/kitchen": "kitchen", "/business/team": "staff", "/business/daily-close": "day_close", "/crm": "customers" };
 function syncPanel(): void { ($("#cLang") as HTMLSelectElement).value = S.lang; ($("#cDark") as HTMLInputElement).checked = S.dark; ($("#cOnline") as HTMLInputElement).checked = S.online; }
 /** The counter tablet is a tablet on its side, fixed at the counter (catalog/devices.v1.json shapes). */
 let TURN: "upright" | "sideways" = "sideways";      // TURN UPDATE 76.8: on its side at the counter by default, tried upright too
@@ -186,7 +209,7 @@ function tabBar(): string {
 }
 function top(title: string): string {
   return `<header class="top">${brandMark(DATA.brand.places, "app-top-bar", S.dark, "brandmark")}<h1>${esc(title)}</h1>${S.practice ? `<span class="practice">${esc(t("practice"))}</span>` : ""}
-    ${S.unlocked ? DSH.bar() : DSH.bar({ search: false, account: false })}</header>${S.unlocked ? DSH.crumbs(false) + deviceBanners(LINES, t, (id) => icon(id)) : ""}`;
+    ${S.unlocked ? DSH.bar() : DSH.bar({ search: false, account: false })}</header>${S.unlocked ? chatLine() : ""}${S.unlocked ? DSH.crumbs(false) + deviceBanners(LINES, t, (id) => icon(id)) : ""}`;
 }
 function sellScreen(): string {
   const cats = ["all", "food", "drinks", "home"];
@@ -312,7 +335,7 @@ function voiceScreen(): string {
 function lockedScreen(): string {
   if (PICKING) return `<div class="lock">${staffPicker(STAFF.staff, t, (id) => icon(id))}</div>`;
   const me = STAFF.find(WHO);
-  return `<div class="lock">${brandMark(DATA.brand.places, "auth-onboarding", S.dark, "locklogo")}<p class="who">${lockWhoButton(me?.name ?? "", me?.role ?? "cashier", t, (id) => icon(id))}</p><h1>${esc(t("enter_pin"))}</h1>${PINNOTE ? noticeHtml(t, PINHARD ? { level: "error", text: PINNOTE, how: t("fd_ask_manager") } : { level: "warning", text: PINNOTE, how: t("fd_type_again") }) : S.idleTicks ? noticeHtml(t, { level: "info", text: t("locked_idle") }) : ""}<div class="dots">${Array.from({ length: STAFF.lengthOf(WHO) }, (_, i) => i).map((i) => `<i class="${S.pin.length > i ? "on" : ""}"></i>`).join("")}</div>
+  return `<div class="lock">${chatLine()}${brandMark(DATA.brand.places, "auth-onboarding", S.dark, "locklogo")}<p class="who">${lockWhoButton(me?.name ?? "", me?.role ?? "cashier", t, (id) => icon(id))}</p><h1>${esc(t("enter_pin"))}</h1>${PINNOTE ? noticeHtml(t, PINHARD ? { level: "error", text: PINNOTE, how: t("fd_ask_manager") } : { level: "warning", text: PINNOTE, how: t("fd_type_again") }) : S.idleTicks ? noticeHtml(t, { level: "info", text: t("locked_idle") }) : ""}<div class="dots">${Array.from({ length: STAFF.lengthOf(WHO) }, (_, i) => i).map((i) => `<i class="${S.pin.length > i ? "on" : ""}"></i>`).join("")}</div>
     <div class="soft">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button data-act="d${d}">${d}</button>`).join("")}<button data-act="clear" aria-label="${esc(t("cancel"))}">${icon("ui-arrow-left")}</button><button data-act="d0">0</button><button data-act="enter" aria-label="${esc(t("unlock"))}">${icon("ui-check")}</button></div><p class="hint">${esc(t("dk_pin_sample", { list: STAFF.staff.map((x) => `${t(`role_${x.role}`)} ${x.pin}`).join(", ") }))}</p>${me?.duress ? `<p class="hint">${esc(t("dk_duress_sample", { pin: me.duress }))}</p>` : ""}</div>`;
 }
 function page(): string {
@@ -333,6 +356,7 @@ function unlockedPage(): string {
   }
   switch (S.tab) {
     case "home": return homeScreen(); case "sell": return sellScreen(); case "stock": return stockScreen(); case "tables": return tablesScreen(); case "kitchen": return kitchenScreen();
+    case "chats": return chatsScreen();
     case "business": return businessScreen() + appShortFooter(C);   // the one-line short footer inside apps (26 C)
     default: return `<div class="paybox"><h2>${esc(t(S.tab))}</h2><p class="note">${esc(t("sandbox_note"))}</p></div>`;
   }
@@ -360,9 +384,10 @@ function drawScreen(): void {
   applyLayout(app, counterLayout()); document.querySelector(".counter")?.setAttribute("data-turn", TURN);
   app.innerHTML = `${top(t("sample_shop"))}<div class="mid">${S.unlocked && ["main", "shift", "dayclose"].includes(S.view) ? tabBar() : ""}<div class="body">${page()}</div></div>${S.flash ? `<div class="toast" role="status">${esc(S.flash)}</div>` : ""}${DSH.overlay()}`;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
-  cs.innerHTML = customerDisplay();
+  cs.innerHTML = customerDisplay(); chatToEnd(app);
 }
 function act(a: string): void {
+  if (S.unlocked && !LIMITED && CC.act(a, t)) { S.lastInput = Date.now(); draw(); return; }
   S.lastInput = Date.now();
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
@@ -446,9 +471,10 @@ function main(): void {
   bindPanel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const tg = e.target as HTMLElement, b = tg.closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("aria-disabled")) return;
     const a = b.dataset["act"] ?? ""; if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (DSH.act(a)) return; act(a); });
-  document.addEventListener("keydown", (e) => { if (S.unlocked || DSH.panel || DSH.firstRun) DSH.key(e); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target as HTMLElement).id === "chIn") { act("cc:send"); e.preventDefault(); return; } if (S.unlocked || DSH.panel || DSH.firstRun) DSH.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); const el = e.target as HTMLInputElement; if (el.dataset["filter"] === "counted") { S.counted = plain(el.value).replace(/\D/g, ""); } });
+  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); const el = e.target as HTMLInputElement; if (el.dataset["filter"] === "counted") { S.counted = plain(el.value).replace(/\D/g, ""); } CC.input(el.dataset["in"] ?? "", el.value); });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["plring"] === undefined || !mayRing()) return; savePrefs({ counter: el.checked }); draw(); });
   $("#cOnline").addEventListener("change", (e) => { S.online = (e.target as HTMLInputElement).checked; draw(); });
   $("#cFail").addEventListener("change", (e) => { S.fail = (e.target as HTMLInputElement).checked; });
   $("#cReal").addEventListener("change", (e) => { S.realUser = (e.target as HTMLInputElement).checked; draw(); });
@@ -464,10 +490,10 @@ function main(): void {
   $("#scanKey").addEventListener("click", () => { if (S.unlocked) scan(); });
   $("#tapzone").addEventListener("click", () => { if (S.unlocked && S.view === "pay") act("method:card"); });
   $("#tearBtn").addEventListener("click", () => { $("#paperWrap").classList.add("torn"); window.setTimeout(() => { $("#paperWrap").hidden = true; }, 500); });
-  $("#stateButtons").innerHTML = ["locked", "sell", "pay", "cash", "done", "tables", "kitchen", "shift", "dayclose", "stock", "business", "staff", "deliver", "group", "setup", "credit", "voice"].map((k) => `<button type="button" data-state="${k}">${esc(k)}</button>`).join("");
+  $("#stateButtons").innerHTML = ["locked", "sell", "pay", "cash", "done", "tables", "kitchen", "shift", "dayclose", "stock", "business", "staff", "deliver", "group", "setup", "credit", "voice", "chats", "chat-new", "chat-open", "chat-files"].map((k) => `<button type="button" data-state="${k}">${esc(k)}</button>`).join("");
   $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-state]"); if (!b) return; const k = b.dataset["state"] ?? ""; S.lastInput = Date.now(); DSH.settle();
     if (k === "locked") { S.unlocked = false; S.pin = ""; THEN = null; draw(); return; }
-    const go = (): void => { if (["sell", "stock", "tables", "kitchen", "business"].includes(k)) { if (k === "tables" || k === "kitchen") S.type = "restaurant"; S.tab = k as Tab; S.view = "main"; } else { if (!S.cart.lines().length && CATALOG[0]) S.cart.add(CATALOG[0]); if (k === "done") { S.view = "cash"; S.tendered = total(); pay("cash", S.tendered); return; } S.view = pick(["pay", "cash", "shift", "dayclose", "staff", "deliver", "group", "setup", "credit", "voice"] as View[], k, "main"); if (k === "cash") S.tendered = total(); } draw(); };
+    const go = (): void => { if (k.startsWith("chat")) { CC.threads = []; CC.open = ""; if (k === "chat-files") phoneFiles(); else kioskWrites(); S.view = "main"; S.tab = k === "chat-new" ? "sell" : "chats"; if (k === "chat-open" || k === "chat-files") CC.act(`cc:open:${CC.threads[0]!.id}`, t); draw(); return; } if (["sell", "stock", "tables", "kitchen", "business"].includes(k)) { if (k === "tables" || k === "kitchen") S.type = "restaurant"; S.tab = k as Tab; S.view = "main"; } else { if (!S.cart.lines().length && CATALOG[0]) S.cart.add(CATALOG[0]); if (k === "done") { S.view = "cash"; S.tendered = total(); pay("cash", S.tendered); return; } S.view = pick(["pay", "cash", "shift", "dayclose", "staff", "deliver", "group", "setup", "credit", "voice"] as View[], k, "main"); if (k === "cash") S.tendered = total(); } draw(); };
     if (S.unlocked && !LIMITED) { go(); return; }
     if (S.unlocked) lockNow();   // never out of the quiet duress view: lock, then a normal PIN
     S.view = "locked"; PICKING = false; THEN = go; draw(); });

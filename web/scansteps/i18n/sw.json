@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Badilisha hatua",
+  "sc_code": "Msimbo wa mteja",
+  "sc_count": "{n} zimewekwa alama",
+  "sc_how": "Chagua hatua mara moja, kisha skani kimoja baada ya kingine.",
+  "sc_same": "{item} tayari imewekwa alama {step}.",
+  "sc_stop": "Misimbo mingi si sahihi. Muulize meneja.",
+  "sc_unknown": "Msimbo huu si wa kitu unachoweza kuweka alama hapa.",
+  "sc_wrong": "Msimbo huu si sahihi. Jaribu tena."
+ }
+}

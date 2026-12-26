@@ -1,0 +1,92 @@
+/* The LynkSaver orbit (ts/src/orbit.ts). One theme at a time; colours only from the tokens; it never moves the page around it. */
+.ob-core { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; z-index: 2; display: grid; place-items: center; isolation: isolate; color: var(--text-primary); font-family: var(--font-heading); font-weight: 800; pointer-events: none; }
+.ob-core b { position: absolute; inset: 16%; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-subtle); }
+[dir="rtl"] .ob-core { translate: 50% -50%; }
+.ob-core.lit b { color: var(--on-brand); background: var(--brand-primary); box-shadow: 0 0 0 .22em var(--brand-glow), 0 0 1.4em var(--brand-glow); }
+.ob-core b { line-height: 1; }
+.ob-ring { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.ob-ring path { fill: none; stroke: var(--border-strong); stroke-width: 5; stroke-linecap: round; }
+.ob-ring path.on { stroke: var(--brand-ink); }
+.ob-path { position: absolute; left: 50%; top: 50%; border: 1.5px solid var(--brand-ink); opacity: .45; border-radius: 50%; pointer-events: none; }  /* hardware shape: an orbit is an ellipse */
+.ob-path.empty { border-style: dashed; }
+.ob-path { transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)); }
+.ob-path.p0 { --tilt: -8deg; } .ob-path.p1 { --tilt: 9.7deg; } .ob-path.p2 { --tilt: 1.1deg; }
+.c0 { --ob: var(--orbit-1); } .c1 { --ob: var(--orbit-2); } .c2 { --ob: var(--orbit-3); } .c3 { --ob: var(--orbit-4); } .c4 { --ob: var(--orbit-5); } .c5 { --ob: var(--orbit-6); } .c6 { --ob: var(--orbit-7); } .c7 { --ob: var(--orbit-8); }
+.ob-light { position: absolute; left: 50%; top: 50%; inline-size: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px solid var(--brand-ink); border-radius: 50%; opacity: 0; pointer-events: none; }  /* hardware shape: a ring of light */
+.ob-light.go { animation: ob-light 1.8s ease-out 1; }
+@keyframes ob-light { 0% { opacity: .8; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.7); } }
+/* small: the top bar */
+.ob-slot { display: inline-flex; min-inline-size: 52px; min-block-size: 48px; }
+.ob-small { display: inline-flex; align-items: center; gap: 10px; min-block-size: 48px; padding: 2px 14px 2px 4px; padding-inline: 4px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; }
+.ob-mini { position: relative; flex: none; inline-size: 44px; block-size: 44px; overflow: hidden; border-radius: var(--radius-pill); }
+.ob-mini .ob-core { inline-size: 30px; block-size: 30px; font-size: 13px; }
+.ob-mini .ob-path { inline-size: 42px; block-size: 18px; border-width: 1px; }
+.ob-dot { position: absolute; left: 50%; top: 50%; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--ob); }  /* hardware shape: a planet */
+.ob-dot.t0 { inline-size: 6px; block-size: 6px; } .ob-dot.t2 { inline-size: 10px; block-size: 10px; }
+.ob-words { display: grid; line-height: 1.2; } .ob-words small { font-size: 12px; color: var(--text-secondary); } .ob-words strong { font-size: 14px; white-space: nowrap; }
+/* large: the home page, Pricing and the plans page */
+.ob-large { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.ob-stage { position: relative; inline-size: 100%; max-inline-size: 760px; block-size: clamp(300px, 34cqi, 380px); overflow: hidden; }
+.ob-stage .ob-core { inline-size: 160px; block-size: 160px; font-size: 54px; }
+.ob-planet { position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 2px; min-inline-size: 48px; min-block-size: 48px; padding: 0; border: 0; background: none; color: var(--text-primary); font: 600 13px var(--font-body); cursor: pointer; }
+.ob-ball { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--ob); color: var(--on-orbit); box-shadow: 0 0 16px var(--brand-glow); }  /* hardware shape: a planet */
+.ob-ball svg { inline-size: 55%; block-size: 55%; }
+.ob-planet.t0 .ob-ball { inline-size: 36px; block-size: 36px; } .ob-planet.t2 .ob-ball { inline-size: 56px; block-size: 56px; }
+.ob-planet.ends .ob-ball { outline: 3px solid var(--status-warning-border); outline-offset: 2px; }
+.ob-name { display: grid; padding: 0 6px; border-radius: var(--radius-small); background: var(--bg-surface); white-space: nowrap; } .ob-name em { font-style: normal; font-weight: 500; color: var(--status-warning-text); }
+.ob-ghost .ob-ball { background: var(--bg-surface); color: var(--ob); border: 2px dashed var(--ob); font-size: 22px; box-shadow: none; }
+.ob-spark { position: absolute; left: 50%; top: 50%; inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--ob); pointer-events: none; }  /* hardware shape */
+.ob-cap h2, .ob-cap h3 { margin: 0; } .ob-cap p { margin: 6px 0 0; } .ob-said { min-block-size: 1.5em; font-weight: 600; } .ob-not { color: var(--text-secondary); font-size: 14px; }
+.ob-small:focus-visible, .ob-planet:focus-visible, .ob-x:focus-visible, .ob-go:focus-visible, .ob-why summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+/* the panel */
+.ob-panel { position: absolute; z-index: 30; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(420px, 100%); max-block-size: min(620px, 78vh); overflow: auto; box-sizing: border-box; padding: 20px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); box-shadow: 0 16px 40px var(--brand-glow); text-align: start; }
+.ob-phead { display: flex; justify-content: space-between; align-items: start; gap: 8px; } .ob-phead h2 { margin: 0; font-size: 20px; } .ob-panel p { margin: 8px 0; }
+.ob-x { flex: none; inline-size: 44px; block-size: 44px; border: 0; border-radius: var(--radius-control); background: none; color: var(--text-primary); font-size: 22px; cursor: pointer; }
+.ob-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0; padding: 0; } .ob-steps li { display: grid; gap: 4px; justify-items: center; padding-block-start: 8px; border-block-start: 8px solid var(--border-subtle); font-size: 13px; text-align: center; overflow-wrap: anywhere; } .ob-steps li.on { border-color: var(--brand-primary); }
+.ob-list { list-style: none; margin: 8px 0; padding: 0; } .ob-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-block-size: 48px; border-block-end: 1px solid var(--border-subtle); } .ob-list small { display: block; }
+.ob-key { inline-size: 14px; block-size: 14px; border-radius: 50%; background: var(--ob); }  /* hardware shape: the planet's colour */
+.ob-row { display: flex; justify-content: space-between; gap: 12px; padding-block: 4px; font-variant-numeric: tabular-nums; } .ob-row.ob-sum strong { font: 800 26px var(--font-heading); }
+.ob-why summary { min-block-size: 44px; display: flex; align-items: center; color: var(--brand-ink); font-weight: 600; cursor: pointer; }
+.ob-go { inline-size: 100%; min-block-size: 48px; border: 0; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: inherit; font-weight: 600; cursor: pointer; } .ob-still { display: flex; align-items: center; gap: 8px; min-block-size: 44px; }
+@container (max-width: 700px) { .ob-stage .ob-core { inline-size: 112px; block-size: 112px; font-size: 38px; } .ob-stage .ob-path.p0 { --tilt: -3.2deg; } .ob-stage .ob-path.p1 { --tilt: 3.9deg; } .ob-stage .ob-path.p2 { --tilt: .5deg; } .ob-words { display: none; } .ob-small { padding: 1px; } }
+@media (prefers-reduced-motion: reduce) { .ob-light.go { animation: none; } }
+[data-mode="lite"] .ob-light { display: none; }
+/* The top bar with one more thing in it: the menu keeps one row; LynkAssist's button keeps its picture and its spoken name. */
+.ws-bar:has(.ob-slot) { max-inline-size: 1400px; }
+@container (max-width: 1399px) { .ws-bar:has(.ob-slot) .ws-chatword { display: none; } .ws-bar:has(.ob-slot) .ws-chatbtn { inline-size: 44px; padding: 0; justify-content: center; } }
+@container (max-width: 1080px) { .ob-words { display: none; } .ob-small { padding: 1px; } }
+@container (max-width: 440px) { .ws-bar:has(.ob-slot) .ws-menubtn { inline-size: 44px; padding: 0; } .ws-bar:has(.ob-slot) .ws-menubtn > span:not([class]) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* the plan mixer on Pricing: the orbit and the total beside the services; one column where it is narrow */
+.ob-mixer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+.ob-mside { position: sticky; inset-block-start: 88px; }
+.ob-mmain h3 { margin: 0 0 8px; } .ob-mmain p { margin: 0 0 12px; } .ob-mixer .ws-ctas { margin-block: 16px; justify-content: center; }
+.ob-total { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: center; margin: 12px 0 0; } .ob-total strong { font: 800 34px var(--font-heading); } .ob-total s { color: var(--text-secondary); }
+.ob-field { display: grid; gap: 6px; font-weight: 600; } .ob-field input { min-block-size: 48px; box-sizing: border-box; inline-size: 100%; padding: 0 14px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
+.ob-budget { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; } .ob-found { min-block-size: 1.6em; font-weight: 600; margin-block: 12px !important; }
+.ob-group { border-block-start: 1px solid var(--border-subtle); } .ob-group summary { min-block-size: 52px; display: flex; align-items: center; font-weight: 700; color: var(--brand-ink); cursor: pointer; } .ob-group summary::before { content: ""; inline-size: 8px; block-size: 8px; margin-inline: 4px 12px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: -45deg; } .ob-group[open] summary::before { rotate: 45deg; }
+[dir="rtl"] .ob-group:not([open]) summary::before { rotate: 135deg; }
+.ob-group ul { list-style: none; margin: 0; padding: 0 0 12px; }
+.ob-mix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 8px 12px; align-items: center; padding-block: 8px; } .ob-mname { display: flex; align-items: center; gap: 8px; }
+.ob-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; } .ob-seg button { display: grid; justify-items: center; align-content: center; min-block-size: 52px; padding: 4px 2px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.25 var(--font-body); cursor: pointer; overflow-wrap: anywhere; } .ob-seg small { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; } .ob-seg button[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .ob-seg button:focus-visible, .ob-group summary:focus-visible, .ob-field input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ob-beside { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-block-end: 24px; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--brand-subtle); } .ob-beside p { margin: 0; font-weight: 600; } .ob-besidebox { min-block-size: 72px; }
+.mainfoot .fsaver { margin: -16px 0 24px; } .mainfoot .fsaver a { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 600; }
+@container (max-width: 900px) { .ob-mixer { grid-template-columns: minmax(0, 1fr); } .ob-mside { position: static; } }
+@container (max-width: 560px) { .ob-mix { grid-template-columns: minmax(0, 1fr); } .ob-besidebox { min-block-size: 120px; } }
+/* The Plans page of a business (ts/src/planspage.ts): the orbit and the bill beside the plans; one column where it is narrow */
+.ob-plans { container-type: inline-size; margin-block-end: 24px; } .pl-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+.ob-plans h2 { margin: 16px 0 8px; } .ob-plans h3 { margin: 16px 0 4px; color: var(--brand-ink); }
+.pl-list, .pl-days { list-style: none; margin: 0; padding: 0; } .pl-row { display: block; padding-block: 14px; border-block-end: 1px solid var(--border-subtle); }
+.pl-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; } .pl-name small { display: block; color: var(--text-secondary); font-size: 14px; } .pl-price { text-align: end; font-variant-numeric: tabular-nums; } .pl-price strong { display: block; font-size: 18px; } .ob-plans s { color: var(--text-secondary); }
+.ob-plans .pl-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.pl-add .pl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 32px; align-items: start; }
+.pl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-block-start: 10px; } .pl-seg button { display: grid; justify-items: center; align-content: center; min-block-size: 52px; padding: 4px 2px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; } .pl-seg button[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); opacity: 1; } .pl-seg small { font-size: 13px; }
+.pl-ask { margin-block-start: 12px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); } .ob-plans .pl-ask p { margin: 8px 0 0; } .pl-sum { margin: 8px 0 0; } .pl-sum div { display: flex; justify-content: space-between; gap: 12px; padding-block: 4px; } .pl-sum dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; } .pl-sum dd strong { font-size: 22px; } .pl-ask s { color: inherit; } .pl-small { font-size: 14px; } .ob-plans .pl-ask .pl-acts { margin-block-start: 14px; }
+.pl-bill { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .pl-bill th, .pl-bill td { padding: 8px 4px; text-align: end; vertical-align: top; border-block-end: 1px solid var(--border-subtle); } .pl-bill th:first-child { text-align: start; } .pl-bill thead th { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+.pl-why summary { min-block-size: 44px; display: flex; align-items: center; color: var(--brand-ink); font-weight: 600; cursor: pointer; } .pl-days li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); } .pl-days strong { font-variant-numeric: tabular-nums; }
+@container (max-width: 760px) { .pl-two { grid-template-columns: minmax(0, 1fr); } }
+.mhead .ob-slot { min-inline-size: 54px; min-block-size: 54px; margin-inline-end: auto; } .pl-home { min-block-size: 72px; } .pl-home .ob-words { display: grid; } .pl-home .ob-small { padding: 4px 14px 4px 4px; }
+/* in the app the panel lies over the screen: in the middle where there is room, from the bottom on a phone */
+.pl-over { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; container-type: size; } .pl-back { position: absolute; inset: 0; border: 0; background: color-mix(in srgb, var(--text-primary) 40%, transparent); cursor: pointer; }
+.pl-over .ob-panel { position: relative; inset: auto; inline-size: min(460px, 100%); max-block-size: calc(100cqh - 8px); }
+@container (max-width: 560px) { .pl-over .ob-panel { align-self: end; } }
+.ob-side { display: block; inline-size: 100%; min-block-size: 48px; padding: 8px 10px; border: 0; border-radius: var(--radius-control); background: none; color: var(--brand-ink); font: inherit; font-weight: 600; text-align: start; cursor: pointer; } .ob-side.card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 12px 16px; margin-block-end: 12px; } .ob-side p { margin: 0; }

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "キャンセル",
+  "or_e_both": "同じ人が準備と承認の両方を行うことはできません。どちらかを外してください。",
+  "or_e_name": "ほかの役割と重ならない {n} 文字以内の名前を書いてください。",
+  "or_e_nothing": "この役割にできることを一つ以上選んでください。",
+  "or_from": "もとになる役割",
+  "or_intro": "五つの役割のどれかをもとに作る役割です。できることは減らせますが、増やせません。",
+  "or_name": "役割の名前",
+  "or_name_eg": "シフトリーダー",
+  "or_new": "新しい役割",
+  "or_plan": "Max プランと Enterprise 契約に含まれます。",
+  "or_remove": "削除",
+  "or_save": "保存",
+  "or_title": "独自の役割",
+  "or_used": "この役割の人数：{n}。先に別の役割にしてください。"
+ }
+}

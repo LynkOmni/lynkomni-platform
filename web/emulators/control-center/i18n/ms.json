@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
  "texts": {
   "aq_acts": "Boleh bertindak selepas orang itu berkata ya.",
   "aq_all": "Semua yang LynkAssist lakukan",
@@ -375,6 +375,7 @@
   "si_x_stop": "Tiga orang berkata ia menipu mereka",
   "si_x_why": "Supaya pesanan anda siap apabila anda tiba",
   "si_yes": "Ya, semua orang boleh menggunakannya",
-  "title": "Pusat kawalan"
+  "title": "Pusat kawalan",
+  "aq_s_office": "Pejabat"
  }
 }

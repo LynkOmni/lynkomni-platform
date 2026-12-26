@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "Bez mojego imienia",
   "fk_back": "Wróć do mojego pomysłu",
@@ -59,6 +59,7 @@
   "fk_open_case": "Otwórz zgłoszenie do wsparcia",
   "fk_private_note": "Oceny widzi tylko personel LynkOmni. Nigdy nie są pokazywane nikomu innemu.",
   "fk_public": "Pokaż na tablicy pomysłów",
+  "fk_qr": "Masz pomysł, jak to ulepszyć? Zeskanuj telefonem.",
   "fk_rate": "Oceń tę usługę",
   "fk_rate_q": "Jak dobrze sprawdza się u ciebie {service}?",
   "fk_rated": "Dziękujemy za ocenę.",

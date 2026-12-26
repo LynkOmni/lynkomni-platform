@@ -40,7 +40,7 @@
   },
   {
    "n": 4,
-   "title": "LynkAcc, LynkInv, LynkCRM, LynkStat and LynkOps",
+   "title": "LynkAcc, LynkInv, LynkCRM and LynkStat",
    "status": "locked",
    "version": "v0.48.0 (part 1a: office top-up and LynkBooking prices), v0.49.0 (part 1b: eight new families), v0.50.0 (part 1c: build tables and a steadier layout check), v0.53.0 (part 1d: LynkAcademy and the LynkSchool price rise), v0.54.0 (step A1: connections register, journeys and the vote identifiers), v0.55.0 (step A2: contract version 9 and 21 tracker kinds), v0.57.0 (step B1: navigation and page-template registers, turning rules), v0.61.0 (step B2a: menu words in 38 languages and the app shell on the Business app), v0.62.0 (step B2b: the two-level side bar on a computer and turning the phone), v0.63.0 (step B2c: page parts, the part gallery and the speed targets), v0.64.0 to v0.67.0 (steps C1 to C3b: chat and LynkAssist's trust layer), v0.68.0 to v0.75.0 (steps D1 to D5: LynkAcc, LynkInv, LynkCRM and LynkStat), v0.76.0 to v0.83.0 (steps E1 to E4b and the leftover step: LynkVote, LynkFiles, LynkBooking and LynkExchange in the office services), v0.84.0 to v0.105.0 (the section 4 review rows: school, Move in, office money, partners, witnesses, turning, ads, hints, waiting, LynkBet, tracking, staff PIN, journeys, shared parts, messages), v0.106.0 (row 66.10: office pages in full; locked 25 November 2026)"
   },
@@ -288,8 +288,8 @@
    "id": "website",
    "title": "LynkOmni Website",
    "section": 5,
-   "what": "The public website on a phone and in a computer's browser: the home page with the moving network of every product and sample screens on three devices, a page with a walkthrough for every product, pricing with the LynkSuite comparison, and Getting paid, in 50 languages, light or dark, with what search engines see for each page.",
-   "try": "Scroll the home page; open a product and press Try it yourself, then Without internet; on Pricing choose Plus, Pro or Max to compare LynkSuite; open Getting paid to see Coming to your country soon with Notify me; turn on Dark screen and change the language; open LynkBlog from the footer, search the blog, open a post, ask a question about it and sign up for LynkLetter.",
+   "what": "The public website on a phone and in a computer's browser: the home page with the moving network of every product and sample screens on three devices, a page with a walkthrough for every product, pricing with LynkSaver, and Getting paid, in 50 languages, light or dark, with what search engines see for each page.",
+   "try": "Scroll the home page; open a product and press Try it yourself, then Without internet; on Pricing put plans together and watch the price in the LynkSaver orbit; open Getting paid to see Coming to your country soon with Notify me; turn on Dark screen and change the language; open LynkBlog from the footer, search the blog, open a post, ask a question about it and sign up for LynkLetter.",
    "url": "https://claude.ai/artifact/6hMkFuCh1oNLT44g7CxXdv"
   },
   {

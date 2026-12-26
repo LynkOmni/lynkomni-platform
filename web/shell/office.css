@@ -250,6 +250,8 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
 .hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */
+.mk-ok, .mk-no { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .mk-ok .ic, .mk-no .ic { flex: none; inline-size: 20px; block-size: 20px; } .mk-ok { color: var(--status-success-text); } .mk-no { color: var(--status-danger-text); }
+.mk-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
 /* Continue with LynkOmni on the developer's page: what is still to do, one line each */
 .dp-todo { list-style: none; margin: 0; padding: 0; }
 .dp-todo > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); }

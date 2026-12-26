@@ -36,6 +36,7 @@
         "stock-scanner",
         "lynk-kiosk",
         "lynk-dscreen",
+        "order-board",
         "lynk-cdisplay",
         "files-signing",
         "motion-driver-phone",
@@ -162,9 +163,10 @@
     },
     {
       "id": "queue_calling",
-      "what": "The chime and spoken call on the LynkQueue calling screen",
+      "what": "The chime and spoken call on the LynkQueue calling screen and the order board",
       "emulators": [
         "lynk-dscreen",
+        "order-board",
         "health-board"
       ],
       "switch": "The screen's sound switch (off until switched on) and Device settings",
@@ -187,12 +189,14 @@
     },
     {
       "id": "counter_mode_sounds",
-      "what": "Counter mode sounds on LynkKiosk and counter screens",
-      "emulators": [],
-      "switch": "Device settings",
+      "what": "Counter mode: a chat from the place's own LynkKiosk rings at the counter at once and again until somebody opens it; the line with the number of chats shows too; silent while paying, counting cash or typing a PIN",
+      "emulators": [
+        "counter-tablet"
+      ],
+      "switch": "Counter sound under Chats (the owner or a manager), and the device's key tones and vibration (Device settings)",
       "controls": "manager",
       "can_turn_off": true,
-      "status": "planned",
+      "status": "built",
       "build_section": "13"
     },
     {

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Başka numara ara",
+  "kt_box": "Fişinizdeki veya biletinizdeki numara",
+  "kt_go": "Göster",
+  "kt_how": "Kodu okuyucuya tutun veya altındaki numarayı yazın.",
+  "kt_how_type": "Kodun altındaki numarayı yazın.",
+  "kt_none": "Bu numarayı bulamıyoruz.",
+  "kt_none_how": "Kontrol edip yeniden yazın veya bir çalışana sorun.",
+  "kt_offline": "Bu arama internet gerektirir.",
+  "kt_offline_how": "Biraz sonra yeniden deneyin veya bir çalışana sorun.",
+  "kt_phone": "Bu kod kendi telefonunuzda açılır.",
+  "kt_phone_how": "Telefonunuzun kamerasıyla tarayın.",
+  "kt_private": "Burada yalnızca adımlar görünür, asla ad veya adres görünmez.",
+  "kt_sub": "Sipariş, teslimat veya bilet",
+  "kt_title": "Sipariş takip et"
+ }
+}

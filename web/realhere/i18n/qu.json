@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Huk imata qaway",
+  "rh_box": "Imata qhawayta munanki?",
+  "rh_code_mistyped": "Kay codigopi pantay kachkan. Watiqmanta qillqay, imaynam ch'ipasqa hinata.",
+  "rh_code_written_right": "Codigoqa allin qillqasqa. Maskhayqa pisi p'unchawllapi kichakunqa.",
+  "rh_email_look_alike": "Kay direcciónqa LynkOmni nisqata yachapayan. Ama kutichiychu.",
+  "rh_email_ours": "LynkOmni kay direccionta llamk'achin, ichaqa apachiqta yachapayayta atinku. Correopi pakasqa simiykita maskhay.",
+  "rh_email_outside": "LynkOmni mana kay direcciónmantachu qillqan.",
+  "rh_go": "Qhaway",
+  "rh_how": "Codigota ñawiriqpa ñawpaqninman churay, utaq qawayta munasqaykita qillqay.",
+  "rh_link_look_alike": "Kay direcciónqa LynkOmni nisqata yachapayan. Ama kichariychu, ama imatapas chaypi qillqaychu.",
+  "rh_link_ours": "Kay direcciónqa LynkOmni nisqap.",
+  "rh_link_outside": "Kay direcciónqa mana LynkOmni nisqapchu. Apachiqninpi iñiptiykilla kichariy.",
+  "rh_link_unsafe": "Kayqa mana amachasqa web direcciónchu. Ama kichariychu.",
+  "rh_none": "Kay qillqapi mana t'inki, correo nitaq código kanchu.",
+  "rh_none_how": "Qawarispa musuqmanta qillqay, utaq llamkaqta tapuy.",
+  "rh_private": "Kaypi qawasqaykikunaqa manam waqaychasqachu.",
+  "rh_r_not_passed": "Mana allinchu",
+  "rh_r_passed": "Allin",
+  "rh_r_please_check": "Qhawana",
+  "rh_r_waiting": "Suyachkan",
+  "rh_sub": "Tinki, email utaq LynkOmni codigo",
+  "rh_title": "Chiqapchu?"
+ }
+}

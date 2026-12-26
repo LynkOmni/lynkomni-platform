@@ -16,25 +16,22 @@ T0 = 1_797_000_000
 
 
 class PlanFinder(unittest.TestCase):
-    def test_the_bundle_of_four_beats_buying_the_four_apart(self):
-        # 6.00 + 7.00 + 6.00 + 12.00 = 31.00 apart; the bundle is 21.00; 10.00 saved
+    def test_the_four_office_services_get_lynksavers_price(self):
+        # 6.00 + 7.00 + 6.00 + 12.00 = 31.00; four plans, 20% off = 24.80; 6.20 saved
         r = pf.find({"lynkacc": "plus", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus"})
-        self.assertEqual((r["separate_cents"], r["total_cents"], r["saves_cents"]), (3100, 2100, 1000))
-        self.assertEqual([p["family"] for p in r["picks"]], ["lynkops"])
+        self.assertEqual((r["separate_cents"], r["total_cents"], r["saves_cents"], r["count"]), (3100, 2480, 620, 4))
+        self.assertEqual({p["family"]: p["cents"] for p in r["picks"]}, {"lynkacc": 480, "lynkcrm": 480, "lynkinv": 560, "lynkstat": 960})     # each 20% off
 
-    def test_the_whole_suite_wins_once_the_till_joins(self):
-        # the four (31.00) and the till at Plus (15.00) are 46.00 apart; bundle of four and the till 36.00; the suite 32.00
+    def test_the_fifth_plan_brings_the_highest_step(self):
+        # the four (31.00) and the till at Plus (15.00) are 46.00; five plans, 25% off = 34.50
         r = pf.find({"lynkacc": "plus", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus", "lynkpos": "plus"})
-        self.assertEqual((r["separate_cents"], r["total_cents"]), (4600, 3200))
-        self.assertEqual([p["family"] for p in r["picks"]], ["lynksuite"])
-        ops = [o for o in r["options"] if (o["bundle"], o["tier"]) == ("lynkops", "plus")][0]
-        self.assertEqual(ops["more_cents"], 400)                                      # 36.00 - 32.00
+        self.assertEqual((r["separate_cents"], r["total_cents"], r["count"]), (4600, 3450, 5))
 
     def test_an_included_plan_is_never_paid_twice_and_the_highest_tier_wins(self):
         self.assertEqual(pf.find({"lynkpos": "pro", "lynkrewards": "plus"})["total_cents"], 3500)      # the till at Pro includes loyalty at Plus
-        self.assertEqual(pf.find({"lynkpos": "pro", "lynkrewards": "max"})["total_cents"], 5700)       # 35.00 + 22.00: Max is above what is included
+        self.assertEqual(pf.find({"lynkpos": "pro", "lynkrewards": "max"})["total_cents"], 4860)       # 35.00 + (22.00 - 3.00) = 54.00; two plans, 10% off
         r = pf.find({"lynkacc": "max", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus"})
-        self.assertEqual(r["total_cents"], 7000)                                      # 49.00 beside the bundle at 21.00
+        self.assertEqual(r["total_cents"], 5930)                                      # (49.00 + 12.00 + 7.00) x 85% + a quarter of 6.00 = 59.30, more than 74.00 x 80% = 59.20
 
     def test_a_year_is_ten_months_and_free_needs_nothing(self):
         self.assertEqual(pf.find({"lynkacc": "plus"}, yearly=True)["total_cents"], 6000)               # 6.00 x 10
@@ -45,14 +42,8 @@ class PlanFinder(unittest.TestCase):
         r = pf.find({"lynksuite": "plus", "lynkacc": "gold", "nothing": "plus"})
         self.assertFalse(r["ok"]); self.assertEqual(len(r["problems"]), 3)
 
-    def test_the_shared_cases_are_current(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("pfv", os.path.join(ROOT, "tools", "plan_finder_vectors.py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-        on_disk = load("contract", "vectors", "plan-finder.v1.json")
-        self.assertEqual(json.loads(json.dumps(m.cases(), sort_keys=True)), on_disk, "run python3 tools/plan_finder_vectors.py")
-
     def test_no_money_is_a_float(self):
-        r = pf.find({f: "max" for f in billing.SUITE_MEMBERS}, yearly=True)
+        r = pf.find({f: "max" for f in ("lynkpos", "lynkacc", "lynkinv", "lynkcrm", "lynkstock", "lynkrewards", "lynkstat", "lynkgrow", "lynkchat")}, yearly=True)
         for k in ("total_cents", "separate_cents", "saves_cents"): self.assertIs(type(r[k]), int)
         self.assertTrue(all(type(p["cents"]) is int for p in r["picks"]))
 
@@ -103,7 +94,7 @@ class ApiPriceList(unittest.TestCase):
         self.assertEqual(sorted(r[2] for r in rows if r[2]), sorted(billing.API_FREE_MONTHLY))
         words = load("web", "emulators", "website", "strings.en.json")
         for _, label, _ in rows: self.assertIn(label, words)
-        self.assertNotRegex(src[src.index("function apiPricesHtml"):src.index("/** The plan finder on the Pricing page")], r"\$\d")   # no price typed in the page
+        self.assertNotRegex(src[src.index("function apiPricesHtml"):src.index("function", src.index("function apiPricesHtml") + 9)], r"\$\d")   # no price typed in the page
 
     def test_the_page_data_carries_billing_exactly(self):
         import sys
@@ -250,7 +241,7 @@ class OnLynkFlow(unittest.TestCase):
     def test_the_plan_finder_runs_from_the_pricing_page(self):
         ran = self.p.flow.user_action(self.v, "pricing", {"needs": {"lynkacc": "plus", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus"}}, now=T0)
         self.assertEqual(len(ran), 1)
-        self.assertEqual((ran[0]["automation"], ran[0]["level"], ran[0]["total_cents"], ran[0]["labelled"]), ("plan-finder", "inform", 2100, "suggestion"))
+        self.assertEqual((ran[0]["automation"], ran[0]["level"], ran[0]["total_cents"], ran[0]["labelled"]), ("plan-finder", "inform", 2480, "suggestion"))
 
     def test_a_question_is_answered_and_its_words_are_never_kept(self):
         q = "How much is LynkAcc? My name is Sample Person."

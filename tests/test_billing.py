@@ -1,6 +1,6 @@
 import os, unittest
 from core.money import to_minor
-from services.billing import FAMILIES, ENGINES, SUITE_MEMBERS, OPS_MEMBERS, bundle_price
+from services.billing import FAMILIES, ENGINES
 from services.devplatform import RateLimited
 from services.platform import Platform
 
@@ -14,45 +14,35 @@ class T(unittest.TestCase):
     def rwf(self, usd): return self.p.c.fx.convert(to_minor(usd * .35, "USD"), "USD", "RWF")   # Rwanda price index 0.35
 
     def test_families_names_and_tiers(self):
-        self.assertEqual(len(FAMILIES), 40); self.assertEqual(len(ENGINES), 3);   # PAYMENTS INTERNAL (2026-11-29): LynkMPay, LynkCart and LynkRecover became internal engines
-        self.assertEqual(len(SUITE_MEMBERS), 9)   # 24 + the eight of section 4 part 1b + LynkAcademy (2026-11-19) + LynkBet (2026-11-24) + the LOCATION, CCTV and GATE UPDATES (2026-11-26: LynkMotion three ladders for one, LynkTrace, LynkSentry, LynkCCTV, LynkGate); self.assertEqual(OPS_MEMBERS, ["lynkacc", "lynkinv", "lynkcrm", "lynkstat"])
+        self.assertEqual(len(FAMILIES), 38); self.assertEqual(len(ENGINES), 3);   # PAYMENTS INTERNAL (2026-11-29): LynkMPay, LynkCart and LynkRecover became internal engines
         self.assertEqual(ENGINES["lynkmpay"][:2], ("LynkOmni Merchant Payments", "LynkMPay")); self.assertNotIn("lynkmpay", FAMILIES)
-        self.assertEqual(FAMILIES["lynksuite"][2:4], (("free", "plus", "pro", "max"), (0, 32, 81, 205)))
+        self.assertNotIn("lynksuite", FAMILIES); self.assertNotIn("lynkops", FAMILIES)                      # SAVER (owner 2026-12-26): the two bundles are gone, LynkSaver takes their place
         self.assertEqual(FAMILIES["lynkdev"][2], ("free", "starter", "business", "enterprise"))
-        self.assertNotIn("lynkmpay", SUITE_MEMBERS); self.assertNotIn("lynkassist", SUITE_MEMBERS)     # add-on families are never inside LynkSuite
+        for gone in ("lynksuite", "lynkops"):
+            with self.assertRaises(ValueError): self.b.set_plan("a", gone, "plus")
         with self.assertRaises(ValueError): self.b.set_plan("a", "lynkdev", "plus")                        # developers use their own plan names
         self.b.set_plan("a", "lynkbooking", "max"); self.assertEqual(self.b.entitlement("a", "lynkbooking")["dedicated_concierge"], True)      # consumer families have Max too
         self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(7.99))
 
-    def test_suite_stays_a_real_bundle_discount_and_tiers_never_get_cheaper(self):
-        # A bundle must cost less than its parts (the point of a bundle) but not give them away. LynkSuite is compared with
-        # its products bought with the LynkOps tier; LynkOps with its three services bought one by one.
-        for i, tier in enumerate(("plus", "pro", "max"), start=1):
-            for bundle in ("lynksuite", "lynkops"):
-                parts, price = bundle_price(bundle, tier), FAMILIES[bundle][3][i]
-                self.assertLess(price, parts, (bundle, tier)); self.assertGreaterEqual(price, parts * 0.59, (bundle, tier))   # LynkSuite kept at $29/$75/$195 when LynkStat joined (2026-11-08): about 37% below; OFFICE UPDATE (owner 2026-11-18) kept LynkOps at $49/$129 after the top-up: about 40% below its four services
+    def test_a_higher_tier_never_costs_less(self):
         for k, v in FAMILIES.items():
             self.assertEqual(v[3][0], 0, k)                                           # Free is always free
             self.assertEqual(list(v[3]), sorted(v[3]), k)                             # a higher tier never costs less
 
-    def test_lynkops_replaces_its_four_services_and_suite_replaces_lynkops(self):
-        self.assertEqual([bundle_price("lynkops", t) for t in ("plus", "pro", "max")], [31, 86, 225])
-        self.assertEqual([bundle_price("lynksuite", t) for t in ("plus", "pro", "max")], [50, 127, 325])
+    def test_the_four_office_services_are_priced_by_lynksaver(self):
         self.b.set_plan("a", "lynkinv", "plus"); self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(7))      # one service on its own
-        self.b.set_plan("a", "lynkops", "plus"); self.b.set_plan("a", "lynkacc", "plus")
-        bill = self.b.bill("a"); self.assertEqual([l["family"] for l in bill["lines"]], ["lynkops"]); self.assertEqual(set(bill["credited"]), {"lynkinv", "lynkacc"})
-        self.assertEqual(self.b.effective("a")["lynkcrm"], {"tier": "plus", "source": "bundle"})
-        self.b.set_plan("a", "lynkacc", "pro")                                                              # one service above the tier: only its difference
-        self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(21) + self.rwf(19 - 6))
-        self.b.set_plan("a", "lynksuite", "pro")                                                            # LynkSuite replaces LynkOps and its services
-        bill = self.b.bill("a"); self.assertEqual([l["family"] for l in bill["lines"]], ["lynksuite"]); self.assertIn("lynkops", bill["credited"])
-        self.assertEqual(self.b.tier("a", "lynkcrm"), "pro")
+        for f in ("lynkacc", "lynkcrm", "lynkstat"): self.b.set_plan("a", f, "plus")
+        bill = self.b.bill("a"); whole = self.rwf(6) + self.rwf(7) + self.rwf(6) + self.rwf(12)              # four plans: 20% off
+        self.assertEqual((bill["saver"]["count"], bill["total_minor"]), (4, (whole * 80 + 50) // 100)); self.assertEqual(sum(l["amount_minor"] for l in bill["lines"]), bill["total_minor"])
+        self.b.set_plan("a", "lynkpos", "pro")                                                              # the till makes five: 25% off all of them
+        self.assertEqual(self.b.bill("a")["total_minor"], ((whole + self.rwf(35)) * 75 + 50) // 100)
 
     def test_pos_pro_and_max_include_rewards_without_billing_twice(self):
         self.b.set_plan("a", "lynkpos", "pro"); self.b.set_plan("a", "lynkrewards", "plus")
         self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(35)); self.assertEqual(self.b.tier("a", "lynkrewards"), "plus")
         self.b.set_plan("a", "lynkrewards", "max")                                                          # above what POS includes: only the difference
-        self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(35) + self.rwf(22 - 3))
+        bill = self.b.bill("a"); self.assertEqual(bill["saver"]["count"], 2)       # two plans: LynkSaver, 10% off what is paid
+        self.assertEqual(bill["total_minor"], ((self.rwf(35) + self.rwf(22) - self.rwf(3)) * 90 + 50) // 100)
 
     def test_each_school_tier_includes_the_same_academy_tier_without_billing_twice(self):
         """Blueprint 78.17: a LynkSchool tier includes the same LynkAcademy tier, at no extra price."""
@@ -75,40 +65,28 @@ class T(unittest.TestCase):
         self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(35))
         self.assertEqual(self.b.bill("b")["total_minor"], 0)                                                # Free costs nothing
 
-    def test_suite_replaces_products_without_double_billing(self):
-        self.b.set_plan("a", "lynksuite", "pro"); self.b.set_plan("a", "lynkpos", "pro"); self.b.set_plan("a", "lynkchat", "plus")
-        bill = self.b.bill("a")
-        self.assertEqual([l["family"] for l in bill["lines"]], ["lynksuite"]); self.assertEqual(bill["total_minor"], self.rwf(81))
-        self.assertEqual(set(bill["credited"]), {"lynkpos", "lynkchat"})
-        self.assertEqual(self.b.effective("a")["lynkchat"], {"tier": "pro", "source": "bundle"})              # the higher tier wins, tiers never stack
-        self.b.set_plan("a", "lynkpos", "max")                                                              # above the Suite tier: only the difference
-        self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(81) + self.rwf(89 - 35))
-
-    def test_addons_are_separate_and_suite_free_costs_nothing(self):
-        self.b.set_plan("a", "lynksuite", "plus"); self.b.set_plan("a", "lynkvcard", "plus"); self.b.set_plan("a", "lynkassist", "pro")
-        self.assertEqual(self.b.bill("a")["total_minor"], self.rwf(32) + self.rwf(4) + self.rwf(15))
+    def test_free_plans_and_engines_are_never_on_the_bill(self):
+        for f, t in (("lynkpos", "plus"), ("lynkvcard", "plus"), ("lynkassist", "pro"), ("lynkchat", "free")): self.b.set_plan("a", f, t)
+        self.assertEqual(self.b.bill("a")["total_minor"], ((self.rwf(15) + self.rwf(4) + self.rwf(15)) * 85 + 50) // 100)     # three paid plans: 15% off
         with self.assertRaises(ValueError): self.b.set_plan("a", "lynkmpay", "plus")                         # an internal engine has no plan
         self.assertEqual(self.b.tier("a", "lynkmpay", "lynkpos"), "plus")                                  # engines follow the tier of the service using them
         self.assertEqual(self.b.tier("a", "lynkmpay"), "plus")                                             # assist is not a payment service
         self.b.set_plan("a", "lynkschool", "max")
         self.assertEqual(self.b.tier("a", "lynkcheckout", "lynkschool"), "max"); self.assertEqual(self.b.tier("a", "lynkcheckout", "lynkpos"), "plus")
         with self.assertRaises(ValueError): self.b.tier("a", "lynkcheckout", "lynkbet")                     # LynkBet takes no pay links
-        self.b.set_plan("b", "lynksuite", "free"); self.b.set_plan("b", "lynkpos", "pro")
-        self.assertEqual(self.b.bill("b")["total_minor"], self.rwf(35))                                     # Suite Free replaces nothing
-        self.assertEqual(self.b.tier("b", "lynkchat"), "free")
 
     def test_one_invoice_per_period_and_counted_once(self):
-        self.b.set_plan("a", "lynksuite", "pro"); self.b.set_plan("a", "lynkpos", "pro"); self.b.set_plan("b", "lynksuite", "free"); self.b.set_plan("c", "lynkpos", "plus")
+        self.b.set_plan("a", "lynkrewards", "plus"); self.b.set_plan("a", "lynkpos", "pro"); self.b.set_plan("b", "lynkacc", "free"); self.b.set_plan("c", "lynkpos", "plus")
         self.assertEqual(self.b.invoice("a", "2026-11")["status"], "invoiced"); self.assertEqual(self.b.invoice("a", "2026-11")["status"], "already_invoiced")
         self.b.invoice("c", "2026-11")
         streams = [e["payload"]["stream"] for e in self.p.c.store.of("_company", "revenue.earned")]
-        self.assertEqual(sorted(streams), ["subscription:lynkpos", "subscription:lynksuite"])             # one revenue line per paid subscription
-        self.assertEqual(self.b.counts(), {"lynksuite": {"pro": 1}, "lynkpos": {"plus": 1}})            # Suite Free and credited POS are not counted
+        self.assertEqual(sorted(streams), ["subscription:lynkpos", "subscription:lynkpos"])             # one revenue line per paid subscription
+        self.assertEqual(self.b.counts(), {"lynkpos": {"pro": 1, "plus": 1}})            # a free plan and LynkRewards inside LynkPOS Pro are not counted
         self.assertEqual(self.p.control.funnel("2026-11-30T00:00:00Z")["paid"], 2)
 
     def test_entitlements_accumulate(self):
         self.assertEqual((self.b.entitlement("a", "lynkpos")["devices"], self.b.entitlement("a", "lynkpos")["ads"]), (1, True))
-        self.b.set_plan("a", "lynksuite", "pro"); e = self.b.entitlement("a", "lynkchat")
+        self.b.set_plan("a", "lynkpos", "pro"); self.b.set_plan("a", "lynkchat", "pro"); e = self.b.entitlement("a", "lynkchat")
         self.assertEqual((e["seats"], e["customer_messaging"], e["shared_inbox"], e["team_inbox"]), (5, True, True, True))
         self.assertEqual(self.b.entitlement("a", "lynkpos")["ads"], False); self.assertEqual(self.b.entitlement("a", "lynkpos")["devices"], 5)
 
@@ -120,9 +98,9 @@ class T(unittest.TestCase):
         self.assertIsNotNone(a.select("a", "receipt_footer")); self.assertIsNotNone(a.select("a", "dashboard_card"))
         self.b.set_plan("a", "lynkpos", "plus")
         self.assertIsNone(a.select("a", "receipt_footer")); self.assertIsNotNone(a.select("a", "dashboard_card"))    # only POS surfaces lose ads
-        self.b.set_plan("b", "lynksuite", "plus")
+        for f in ("lynkpos", "lynkstat", "lynkstock", "lynkacc", "lynkinv", "lynkcrm"): self.b.set_plan("b", f, "plus")
         self.assertIsNone(a.select("b", "pos_idle")); self.assertIsNone(a.select("b", "dashboard_card")); self.assertIsNone(a.select("b", "reorder_promoted"))
-        self.b.set_plan("c", "lynksuite", "free"); self.assertIsNotNone(a.select("c", "pos_idle"))             # LynkSuite Free still shows ads
+        self.b.set_plan("c", "lynkpos", "free"); self.assertIsNotNone(a.select("c", "pos_idle"))             # LynkPOS Free still shows ads
 
     def test_developer_platform_consent_scopes_quota_and_audit(self):
         d = self.p.dev; app = d.create_app("dev1", "Ledger sync", ["sales.read"])

@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Ha nem válaszol, ez a látogatás véget ér, és minden törlődik, amit beírt.",
+  "ve_end": "Látogatásom befejezése",
+  "ve_left": "Hátralévő másodpercek",
+  "ve_more": "Több időt kérek",
+  "ve_press": "Nyomja meg az OK gombot a kezdéshez",
+  "ve_still": "Itt van még?",
+  "ve_touch": "Érintse meg a képernyőt a kezdéshez",
+  "ve_welcome": "Üdvözlünk",
+  "ve_yes": "Igen, folytatás"
+ }
+}

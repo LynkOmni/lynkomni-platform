@@ -92,7 +92,7 @@
    "name": "LynkGate"
   },
   {
-   "name": "LynkOps"
+   "name": "Own apps"
   },
   {
    "name": "Storefront"
@@ -102,6 +102,9 @@
   },
   {
    "name": "Translation"
+  },
+  {
+   "name": "Devices"
   },
   {
    "name": "Identity check"
@@ -15658,7 +15661,7 @@
    "get": {
     "operationId": "ops_apps_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -15794,7 +15797,7 @@
    "get": {
     "operationId": "ops_apps_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -15912,7 +15915,7 @@
    "get": {
     "operationId": "ops_records_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16042,7 +16045,7 @@
    "post": {
     "operationId": "ops_records_make",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16127,7 +16130,7 @@
    "get": {
     "operationId": "ops_records_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16239,7 +16242,7 @@
    "patch": {
     "operationId": "ops_records_change",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -18038,6 +18041,620 @@
         "required": [
          "to",
          "texts"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/devices": {
+   "get": {
+    "operationId": "devices_devices_list",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:devices.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "online": {
+              "type": "boolean"
+             },
+             "waiting_records": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "online",
+             "waiting_records"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/devices/{record}": {
+   "get": {
+    "operationId": "devices_devices_get",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:devices.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "online": {
+           "type": "boolean"
+          },
+          "waiting_records": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "online",
+          "waiting_records"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/connections": {
+   "get": {
+    "operationId": "devices_connections_list",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "device": {
+              "type": "string"
+             },
+             "screen": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "device",
+             "screen",
+             "state"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "devices_connections_make",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "device": {
+          "type": "string"
+         },
+         "screen": {
+          "type": "string",
+          "enum": [
+           "pos.terminal",
+           "pos.counter_tablet",
+           "pos.merchant_phone",
+           "pos.kitchen_screen",
+           "pos.rider_phone",
+           "pos.customer_display",
+           "bet.counter",
+           "pos.order_board",
+           "stock.scanner",
+           "stock.receiving_station",
+           "rewards.till",
+           "rewards.stand",
+           "pay.till",
+           "pay.qr_stand",
+           "essential.agent_counter",
+           "attend.door",
+           "attend.reception",
+           "attend.visitor_kiosk",
+           "queue.kiosk",
+           "queue.reception",
+           "queue.counter",
+           "queue.counter_screen",
+           "queue.board",
+           "survey.rating_stand",
+           "survey.kiosk",
+           "survey.interviewer",
+           "booking.front_desk",
+           "booking.check_in_kiosk",
+           "booking.ticket_checker",
+           "booking.arrivals_board",
+           "motion.driver_phone",
+           "guard.patrol_phone",
+           "guard.gate_post",
+           "guard.monitoring_wall",
+           "hr.people",
+           "project.site_phone",
+           "files.documents",
+           "files.signing_tablet",
+           "motion.map",
+           "motion.tracker_phone",
+           "motion.dispatch_desk",
+           "motion.bridge",
+           "motion.crew_phone",
+           "motion.shore_office",
+           "motion.cockpit",
+           "motion.flight_ops",
+           "motion.drone_pilot",
+           "motion.hangar",
+           "sentry.control_room",
+           "trace.rider",
+           "gate.lane_booth",
+           "gate.guard",
+           "gate.kiosk",
+           "gate.sign",
+           "gate.operator_desk",
+           "school.staff_phone"
+          ]
+         }
+        },
+        "required": [
+         "device",
+         "screen"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/devices/connections/{record}": {
+   "get": {
+    "operationId": "devices_connections_get",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "device": {
+           "type": "string"
+          },
+          "screen": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "device",
+          "screen",
+          "state"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "devices_connections_change",
+    "tags": [
+     "Devices"
+    ],
+    "security": [
+     {
+      "key": [
+       "devices:connections.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "disconnected"
+          ]
+         }
+        },
+        "required": [
+         "state"
         ],
         "additionalProperties": false
        }
