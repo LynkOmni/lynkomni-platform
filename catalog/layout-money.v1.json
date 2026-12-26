@@ -1,0 +1,29 @@
+{
+ "$comment": "How a sale that began from a layout reaches LynkOmni's revenue (LL, owner locked 26 December 2026; claude/lynkomni-lynklayout-earnings.md). Read by core/layout_money.py and ts/src/layoutmoney.ts (python3 tools/layout_money_vectors.py after a change). No rate is written here: a rate is only named and comes from services/billing.py.",
+ "mark": "lynklayout",
+ "earnings": [
+  {"id": "E1h", "rate": "booking", "kind": "thing", "line": "booking", "done": "handed_over"},
+  {"id": "E1g", "rate": "storefront", "kind": "", "line": "storefront", "done": "delivered"},
+  {"id": "E2", "rate": "booking", "kind": "space", "line": "booking", "done": "used"},
+  {"id": "E3s", "rate": "booking", "kind": "stay", "line": "booking", "done": "checked_in"},
+  {"id": "E3r", "rate": "booking", "kind": "transfer", "line": "booking", "done": "ride_ended"},
+  {"id": "E3p", "rate": "contract", "kind": "", "line": "booking", "done": "statement"},
+  {"id": "E4", "rate": "booking", "kind": "space", "line": "booking", "done": "market_day"},
+  {"id": "E5e", "rate": "booking", "kind": "event", "line": "booking", "done": "event_day"},
+  {"id": "E5t", "rate": "booking", "kind": "table", "line": "booking", "done": "seated"},
+  {"id": "E6", "rate": "storefront", "kind": "", "line": "storefront", "done": "opened"},
+  {"id": "E7", "rate": "storefront", "kind": "", "line": "storefront", "done": "accepted"},
+  {"id": "E8", "rate": "offer", "kind": "", "line": "ads", "done": "offer_used"},
+  {"id": "E9", "rate": "ad", "kind": "", "line": "ads", "done": "clicked"},
+  {"id": "E10", "rate": "screen", "kind": "", "line": "ads", "done": "seen"},
+  {"id": "E11", "rate": "plan", "kind": "", "line": "dev", "done": "day_by_day"},
+  {"id": "E14", "rate": "delivery", "kind": "", "line": "delivery", "done": "handed_over"},
+  {"id": "E15", "rate": "storefront", "kind": "", "line": "storefront", "done": "work_done"},
+  {"id": "E16", "rate": "plan", "kind": "", "line": "plans", "done": "day_by_day"},
+  {"id": "E17", "rate": "plan", "kind": "", "line": "plans", "done": "day_by_day"}
+ ],
+ "lines": ["booking", "storefront", "delivery", "plans", "ads", "dev"],
+ "channels": {"online": 1, "cash": 2, "statement": 3, "ahead": 4, "bill": 5},
+ "states": ["expected", "earned", "received", "back"],
+ "bill": {"least_usd_cents": 500, "grace_days": 7, "stop_days": 30, "reminders": [7, 14, 21]}
+}
