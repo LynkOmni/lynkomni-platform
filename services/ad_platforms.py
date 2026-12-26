@@ -59,6 +59,10 @@ class AdPlatform:
         """The platform's own estimate for this money: {"seen": [low, high], "clicks": [low, high]}, or None where its connection gives none."""
         return None
 
+    def size(self, account_ref, who, goal):
+        """How many people the platform itself says this audience holds, [low, high], or None where its connection gives none: never worked out here."""
+        return None
+
     def look(self, ref):
         """What the platform says now: {"limit", "spent", "results", "claimed", "seen" and "clicks" where the platform says them, "state": "checking"|"running"|"refused"|"stopped"|"blocked", "why", "adverts": {format: reason code}};
         "without", "limited" (true when it spends a little in left-out places) and "areas": {area: {"seen", "clicks", "results", "spent"}} where the platform says them."""
@@ -260,6 +264,9 @@ class SandboxAdPlatform(AdPlatform):
     def running(self, account_ref):
         if self.down: raise AdPlatformDown(self.name)
         return [{"ref": ref, "name": c.get("name", ref), "limit": c["limit"], "spent": c["spent"], "results": c["results"]} for ref, c in self.camps.items() if c["state"] == "running"]
+
+    heads = None                                                                      # a test may say how many people an audience holds: a function of who sees it
+    def size(self, account_ref, who, goal): return self.heads(who) if self.heads else None
 
     says = None                                                                       # a test may give it an estimate: (low, high) seen and clicks for each dollar
     def guess(self, account_ref, adverts, limit): return {k: [n * limit // 100 for n in v] for k, v in self.says.items()} if self.says else None

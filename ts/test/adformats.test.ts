@@ -14,6 +14,7 @@ import { adInboxOrder } from "../src/adinboxview.js";
 import * as AA from "../src/adareas.js";
 import { AdLent } from "../src/adlent.js";
 import { adDiffers, adGuess, adGuessCheck, adKnees, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
+import { AdSizer, adFindPlace, adInside, adPasted, adPutPlace, adSizeSays, adWhereWho, adWhereWrong } from "../src/adwhere.js";
 import { adHints, adMisses, adOffered, adWay } from "../src/adchoices.js";
 import { adAvoid, adDoctor, adSeasons, adSite } from "../src/adready.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
@@ -158,4 +159,15 @@ test("what may be chosen at each platform is the same in both languages, and not
   const v = load("ad-choices") as unknown as { ways: any[]; offered: any[]; who: any[] };
   for (const [p, c, g, l, out] of v.ways) assert.deepEqual(adWay(p, c, g, l), out); for (const [a, out] of v.offered) assert.deepEqual(adOffered(a[0], a[1], a[2], a[3]), out); for (const [p, who, g, no, hint] of v.who) { assert.deepEqual(adMisses(p, who, g), no); assert.deepEqual(adHints(p, who, g), hint); }
   assert.deepEqual(Object.keys(adOffered(["lynkomni"])), ["country"]);
+});
+test("where an ad shows: finding, pasting, the list, an area and the size are the same in both languages", () => {
+  const v = load("ad-where") as unknown as Record<string, any[]>, ix = v["index"] as any;
+  for (const [t, c, out] of v["find"]!) assert.deepEqual(adFindPlace(ix, t, c), out, t); for (const [t, c, good, bad] of v["paste"]!) assert.deepEqual(adPasted(t, ix, c, ["CM", "DE", "FR", "GB", "NG"]), [good, bad], t);
+  for (const [steps, l, who, bad] of v["lists"]!) { let x: any[] = []; for (const s of steps) x = adPutPlace(x, s); assert.deepEqual(x, l); assert.deepEqual(adWhereWho(x), who); assert.deepEqual(adWhereWrong(x), bad); }
+  for (const [p, got, share] of v["inside"]!) assert.deepEqual(adInside(p), [got, share]); for (const [p, s, out] of v["size"]!) assert.equal(adSizeSays(p, s), out);
+});
+test("200 quick changes, answers in any order: only the last choice is ever shown", () => {
+  const open: [string, (x: any) => void][] = []; let drawn = 0; const z = new AdSizer((k, done) => open.push([k, done]), () => { drawn++; });
+  for (let i = 0; i < 200; i++) z.want(`c${i}`); for (let i = 0; i < 199; i++) open[(i * 83) % 199]![1]({ meta: [1, 2] }); assert.equal(z.now, null); assert.equal(drawn, 0);
+  open[199]![1]({ meta: [5, 9] }); assert.deepEqual(z.now, { meta: [5, 9] }); open[7]![1]({ meta: [1, 2] }); assert.deepEqual(z.now, { meta: [5, 9] }); assert.equal(drawn, 1); z.want("c199"); assert.equal(open.length, 200);
 });

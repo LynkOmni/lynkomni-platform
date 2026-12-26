@@ -30,9 +30,10 @@ def who_wrong(who):
     """What is wrong with who sees it; a part LynkAds does not know (an age group, an interest, a list of people) is refused, never ignored."""
     out = [["who", "personal"]] if set(who) - set(C["who"]) else []
     if not who.get("countries"): out.append(["who", "countries"])
-    n = who.get("near")
-    if n and (not n.get("place", "").strip() or not C["km"][0] <= n.get("km", 0) <= C["km"][1]): out.append(["who", "near"])
-    if n and len(who.get("countries", [])) != 1: out.append(["who", "near_one"])
+    n = who.get("near"); lands = who.get("countries", []); some = n if isinstance(n, list) else [n] if n else []; out_ = who.get("places_out") or []
+    if any(not x.get("place", "").strip() or not C["km"][0] <= (x.get("km") or 0) <= C["km"][1] for x in some + [x for x in out_ if x.get("kind") == "pin"]): out.append(["who", "near"])
+    if any(not x.get("cc") and len(lands) != 1 for x in some): out.append(["who", "near_one"])
+    if any(x.get("cc") and x["cc"] not in lands for f in ("regions", "cities", "postcodes") for x in who.get(f) or []) or any(x.get("cc") not in lands for x in out_) or any(x.get("cc") and x["cc"] not in lands for x in some): out.append(["who", "elsewhere"])
     return out
 
 

@@ -73,6 +73,12 @@ def together(a, b):
     return any(on_now(b, m) for m in starts(a)) or any(on_now(a, m) for m in starts(b))
 
 
+def one_place(who):
+    """The one point a group shows around, by name; "" when it has none, several, or other places too, so that nothing is ever taken to be far apart by guess."""
+    n = who.get("near") or []; n = n if isinstance(n, list) else [n]
+    return n[0].get("place", "") if len(n) == 1 and not any(who.get(f) for f in ("regions", "cities", "postcodes")) else ""
+
+
 def clashes(camps):
     """Own adverts that want the same place from the same people at the same time and so make each other dearer. camps: [{id, start, end, of (the
     test it belongs to, or ""), groups: [{places, countries, near, hours}]}]. Returns [[id, id, [places]]]."""

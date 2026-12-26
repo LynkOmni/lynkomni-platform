@@ -1,11 +1,12 @@
 /** Campaign, group, advert and LynkAds Spot (build section 12): the TypeScript twin of core/ad_campaign.py, checked against
  *  contract/vectors/ad-campaign.v1.json. Who sees an advert is never about a person. Money is whole US cents. */
+import type { AdWhereRow } from "./adwhere.js";
 import { adFormatFind, adFormatRow } from "./adformats.js";
 import { AD_FORMATS } from "./adformats.generated.js";
 import { adSplit } from "./adreach.js";
 
 export type AdHours = [number[], number, number][];
-export interface AdWho { countries: string[]; near?: { place: string; km: number } | null; languages?: string[]; adults?: boolean; lists?: string[] }
+export interface AdWho { countries: string[]; near?: { place: string; km: number } | AdWhereRow[] | null; regions?: AdWhereRow[]; cities?: AdWhereRow[]; postcodes?: AdWhereRow[]; places_out?: AdWhereRow[]; languages?: string[]; adults?: boolean; lists?: string[] }
 export interface AdGroup { name?: string; formats: string[]; weight: number; hours: AdHours; who: AdWho }
 export interface AdCampaign { name: string; goal: string; total: number; start: number; end: number; groups: AdGroup[] }
 const ADC = AD_FORMATS.campaign as unknown as { who: string[]; km: [number, number]; least: number; spot_each: number; longest: number; groups: number; own_first: string[]; own: Record<string, string> };
@@ -22,10 +23,11 @@ export function adOnNow(hours: AdHours, minute: number): boolean {
 }
 export const adHoursWrong = (h: AdHours): boolean => h.some(([d, a, b]) => !d.length || d.some((x) => x < 0 || x > 6) || !(a >= 0 && a < 1440 && b >= 0 && b <= 1440) || a === b);
 export function adWhoWrong(who: AdWho): [string, string][] {
-  const out: [string, string][] = Object.keys(who).some((k) => !ADC.who.includes(k)) ? [["who", "personal"]] : [], n = who.near;
+  const out: [string, string][] = Object.keys(who).some((k) => !ADC.who.includes(k)) ? [["who", "personal"]] : [], n = who.near, lands = who.countries ?? [], some: Partial<AdWhereRow>[] = Array.isArray(n) ? n : n ? [n] : [], no = who.places_out ?? [], away = (x: Partial<AdWhereRow>): boolean => Boolean(x.cc) && !lands.includes(x.cc!);
   if (!who.countries?.length) out.push(["who", "countries"]);
-  if (n && (!(n.place ?? "").trim() || !((n.km ?? 0) >= ADC.km[0] && (n.km ?? 0) <= ADC.km[1]))) out.push(["who", "near"]);
-  if (n && (who.countries ?? []).length !== 1) out.push(["who", "near_one"]);
+  if ([...some, ...no.filter((x) => x.kind === "pin")].some((x) => !(x.place ?? "").trim() || !((x.km ?? 0) >= ADC.km[0] && (x.km ?? 0) <= ADC.km[1]))) out.push(["who", "near"]);
+  if (some.some((x) => !x.cc && lands.length !== 1)) out.push(["who", "near_one"]);
+  if ([...(who.regions ?? []), ...(who.cities ?? []), ...(who.postcodes ?? []), ...some].some(away) || no.some((x) => !lands.includes(x.cc))) out.push(["who", "elsewhere"]);
   return out;
 }
 

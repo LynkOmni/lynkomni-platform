@@ -6,6 +6,7 @@ import secrets, time
 from contract.tools.validate_contract import uuid7
 from core import ad_campaign as K, ad_choices as CH, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
+from services.ad_audiences import AdAudiences
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_button import AdButton
 from services.ad_creators import AdCreators
@@ -22,7 +23,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -96,7 +97,7 @@ class AdOutside:
         by, of = {}, {}
         for n, g in enumerate(groups or [{"formats": good, "hours": [], "who": {}}]):
             for f in g["formats"]:
-                if f in good: by.setdefault(q := K.key(F.FORMAT[f]["platform"], n), []).append(f); of[q] = {"hours": g["hours"], "who": g["who"], "days": days}
+                if f in good: by.setdefault(q := K.key(F.FORMAT[f]["platform"], n), []).append(f); of[q] = {"hours": g["hours"], "who": g["who"], "days": days, **({"aud": g["aud"]} if g.get("aud") else {})}
         if shared: first = {k: n for k, n in shared.items() if k in by}                # the one button has shared it already (services/ad_button.py)
         elif groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
         else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
@@ -289,7 +290,7 @@ class AdOutside:
             if c["org"] != org or c["over"] or c["reach"].stopping: continue
             days = next(iter(c["of"].values()))["days"]; days = days or [first, first + n - 1]
             rows.append({"id": i, "start": days[0], "end": days[1], "of": c.get("test", ""), "total": c["whole"], "busy": c["busy"],
-                         "groups": [{"places": [K.platform_of(k)], "countries": g["who"].get("countries", []), "near": (g["who"].get("near") or {}).get("place", ""), "hours": g["hours"]} for k, g in c["of"].items()]})
+                         "groups": [{"places": [K.platform_of(k)], "countries": g["who"].get("countries", []), "near": P.one_place(g["who"]), "hours": g["hours"]} for k, g in c["of"].items()]})
         return {"days": P.ahead(rows, first, n), "clashes": P.clashes(rows)}
 
     def _adverts(self, i, k):

@@ -47,6 +47,7 @@ def misses(platform, who, goal=""):
         if w == "no": out.append([c, why]); continue
         e, v = entry(platform, c), who[CHOICES[c]["field"]]
         if isinstance(v, list) and len(v) > e.get("most", len(v)): out.append([c, "most"])
+        if c == "places_out" and (x := next((x for k in dict.fromkeys(q["kind"] for q in v) if (x := way(platform, k, goal, lands))[0] == "no" or entry(platform, k).get("in_only")), None)): out.append([c, x[1] or "platform"])
         if c == "pin" and "km" in e and not all(e["km"][0] <= x.get("km", 0) <= e["km"][1] for x in (v if isinstance(v, list) else [v])): out.append([c, "km"])
     return out
 
@@ -70,7 +71,7 @@ def problems():
             if c not in CHOICES: out.append([p, c, "choice"]); continue
             if e.get("how") not in R["ways"]: out.append([p, c, "way"])
             if e.get("source") not in R["sources"] or len(e.get("day", "")) != 10: out.append([p, c, "source"])
-            if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure"}: out.append([p, c, "field"])
+            if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure", "in_only"}: out.append([p, c, "field"])
             if p == "lynkomni" and CHOICES[c].get("person") and e["how"] != "no": out.append([p, c, "person"])
         out += [[p, c, "base"] for c in R["base"] if x.get(c, {}).get("how") != "exact"]
     if set(R["platforms"]["lynkomni"]) != set(CHOICES): out.append(["lynkomni", "", "all"])
