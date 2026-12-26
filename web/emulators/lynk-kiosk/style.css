@@ -43,3 +43,4 @@
 .kh { flex: 1; display: flex; flex-direction: column; gap: 8px; min-block-size: 0; } .kh .ch-head { margin-inline: 0; } .kh .ch-msgs { padding-inline: 0; }
 .kh-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .kh-foot .ghost { flex: 1 1 0; min-inline-size: 0; padding: 4px 8px; font-size: 14px; line-height: 1.25; } .kh-public { flex: 1 0 100%; display: flex; gap: 6px; align-items: flex-start; color: var(--text-secondary); font-size: 12px; }
 .kh-public .ic { inline-size: 16px; block-size: 16px; flex: none; }
+.khome .dl-head { margin-block-end: 4px; }

@@ -46,3 +46,5 @@
 .tvscreen .xb-foot { font-size: 12px; } .xb-none { align-items: center; justify-content: center; text-align: center; gap: 16px; } .tvscreen .xb-none h2 { font-size: 26px; } .tvscreen .xb-none .notice { font-size: 18px; padding: 14px 20px; }
 .tv[data-turn="sideways"] .xb-t th, .tv[data-turn="sideways"] .xb-t td { padding: 8px 4px; } .tv[data-turn="sideways"] .xb-t tbody th span { display: block; } .tv[data-turn="sideways"] .xb-t td { font-size: 18px; padding-inline-start: 10px; }
 .xb .notice { display: flex; gap: 8px; align-items: center; }
+/* The business's own name on top (106.9): its name stands there once, beside its logo */
+.tvscreen .dl-head { justify-content: flex-start; } .tvscreen .dl-head + .qscreen .qs-title { display: none; } .tvscreen .dl-head .own-name strong { font-size: 22px; }

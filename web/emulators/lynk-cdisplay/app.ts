@@ -13,6 +13,7 @@ import type { QuLook, QuPlan } from "../../../ts/src/queuedesk.js";
 import { SurveyDesk, svCDisplayView } from "../../../ts/src/surveydesk.js";
 import type { SvPlan } from "../../../ts/src/surveydesk.js";
 import type { AtTier } from "../../../ts/src/attenddesk.js";
+import { dressDevice } from "../../../ts/src/devicelook.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
@@ -31,6 +32,8 @@ SV.currency = () => C.pack().currency;
 const look = (): QuLook => ({ t, icon, clock: () => "", money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: "", powered: "" });
 const DM = new DeviceMode(DEVICES, "counter-display");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { S.setting = false; draw(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
+/** The business's own look on the screens above its counters (106.9): a sample shop's colour, switched on from the panel. */
+let OWN = false;
 let mine = Q.counters[0]?.id ?? "";
 
 /** One desk of the hall: the display on its arm above the counter. The first is this device; the others show the same queue. */
@@ -55,6 +58,7 @@ function drawScreen(): void {
   $("#desks").innerHTML = desk(mine, true) + others.map((c) => desk(c.id, false)).join("");
   const el = $("#screen"); DEV.draw(el); applyRoot(el, W);
   for (const o of document.querySelectorAll<HTMLElement>("#desks .cdscreen:not(#screen)")) applyRoot(o, W);
+  for (const o of document.querySelectorAll<HTMLElement>("#desks .cdscreen")) dressDevice(o, "queue_screen", S.rate ? "poll" : "queue", OWN && !S.setting ? { name: "", colour: "#15803D" } : null, S.dark ? "dark" : "light");
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = quDriver(Q, look());
 }
 function act(a: string): void {
@@ -64,14 +68,14 @@ function act(a: string): void {
   draw();
 }
 function panel(): void {
-  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
+  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + `<div class="ctl-extra"><label><input type="checkbox" data-kctl="own" ${OWN ? "checked" : ""}> <span>${esc(t("bd_title"))}</span></label></div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["next-please", "serving", "back-soon", "closed", "which-counter", "rate-us"], (k) => {
-    S.rate = k === "rate-us";
+  stateButtons($("#stateButtons"), ["next-please", "serving", "own-look", "back-soon", "closed", "which-counter", "rate-us"], (k) => {
+    OWN = k === "own-look"; S.rate = k === "rate-us";
     S.setting = k === "which-counter";
     for (const c of Q.counters) { if (c.serving) Q.finish(c.id, "served"); Q.counterState(c.id, "open"); }
     while (Q.waiting().length < 3) Q.issue("SRV", false, "reception");
-    if (k === "serving") Q.callNext(mine); else if (k === "back-soon") Q.counterState(mine, "paused"); else if (k === "closed") Q.counterState(mine, "closed");
+    if (k === "serving" || k === "own-look") Q.callNext(mine); else if (k === "back-soon") Q.counterState(mine, "paused"); else if (k === "closed") Q.counterState(mine, "closed");
     draw();
   });
 }
@@ -79,7 +83,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (DEV.change(el)) return; if (panelChange(el, S, DATA)) panel(); draw(); });
+  $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["kctl"] === "own") { OWN = (e.target as HTMLInputElement).checked; draw(); return; } if (DEV.change(el)) return; if (panelChange(el, S, DATA)) panel(); draw(); });
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#desks .flash")) draw(); }, 400);
   REFIT = fitRig($("#rig"), 600); turnNow();

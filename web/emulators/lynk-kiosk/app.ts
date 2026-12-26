@@ -12,7 +12,9 @@ import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import type { T } from "../../../ts/src/shell.js";
-import { brandMark } from "../../../ts/src/brand.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
+import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { dlHead, dressDevice } from "../../../ts/src/devicelook.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { PeopleHub } from "../../../ts/src/peoplehub.js";
@@ -53,6 +55,10 @@ const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel)
 const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+/** The business's own look on this device (106.9): a sample shop's name and colour, switched on from the panel. */
+setBrandPlaceholders({ person: "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
+let OWN = false;
+const own = (): { name: string; colour: string } | null => (OWN ? { name: t("k_place"), colour: "#15803D" } : null);
 const PH = new PeopleHub((type, payload, origin) => { LOG.emit(type, payload, origin); }, Date.now, DATA.people.attend, DATA.people.queue, DATA.people.survey);
 PH.currency = () => C.pack().currency;
 PH.q.ownPrinter = true;                                                 // the kiosk prints tickets from its own slot
@@ -123,7 +129,7 @@ const HELP: KioskHelp = new KioskHelp({ reg: CHAT, jobs: JOBS, online: () => S.o
     say: () => helpLater(2500, () => HELP.heard({ said: t("kh_x_answer") })), leave: helpOff } });
 function home(): string {
   const choice = (go: string, pic: string, title: string, sub: string): string => `<button type="button" class="kchoice" data-act="${go}">${icon(pic)}<span><strong>${esc(title)}</strong><span>${esc(sub)}</span></span></button>`;
-  return `<div class="khome" data-wait-area data-shape="tiles">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>
+  return `<div class="khome" data-wait-area data-shape="tiles">${dlHead("kiosk", "home", own()) || brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>
     ${JOBS().map((j) => choice(j.go, j.icon, j.title, j.sub)).join("")}${choice("go:help", "product-assist", t("kh_title"), "LynkAssist · LynkSupport")}</div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
@@ -161,7 +167,7 @@ function startTrail(): void {
 }
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "provider") wireFields($("#screen"), pvFields()); if (S.mode !== "check") CAM.off(); if (S.mode === "help") { wireNotices($("#screen")); if (HELP.msgs.length > 1) chatToEnd($("#screen")); } if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen();
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); dressDevice(el, "kiosk", S.mode, own(), S.dark ? "dark" : "light");
   $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
@@ -191,14 +197,15 @@ function act(a: string): void {
 }
 function panel(): void {
   const box = (id: string, on: boolean, label: string): string => `<label><input type="checkbox" data-kctl="${id}" ${on ? "checked" : ""}> <span>${esc(label)}</span></label>`;
-  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + `<div class="ctl-extra">${box("face", PH.att.readers.face, t("k_camera"))}${box("finger", PH.att.readers.finger, t("k_reader"))}</div>` + DEV.control();
+  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + `<div class="ctl-extra"><label><input type="checkbox" data-kctl="own" ${OWN ? "checked" : ""}> <span>${esc(t("bd_title"))}</span></label>${box("face", PH.att.readers.face, t("k_camera"))}${box("finger", PH.att.readers.finger, t("k_reader"))}</div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "badge", "badge-number", "badge-yes", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "help", "help-found", "help-card", "help-finding", "help-person", "help-passed", "help-left", "help-closed", "help-still"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "own-look", "own-ticket", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "badge", "badge-number", "badge-yes", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "help", "help-found", "help-card", "help-finding", "help-person", "help-passed", "help-left", "help-closed", "help-still"], (k) => {
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null; BF_SHOP = /bet/.test(k);                          // only a betting shop's own kiosk offers it
-    if (k === "home" || k === "home-bet") S.mode = "home";
+    OWN = k.startsWith("own-"); if (k === "own-ticket") { S.mode = "tickets"; act("qu:kiosk:SRV"); return; }
+    if (k === "home" || k === "home-bet" || k === "own-look") S.mode = "home";
     else if (k === "near") S.mode = "near";
     else if (k.startsWith("bet")) { act("go:bet"); if (k !== "bet") { const v = bfView(); v.staffOpened(); if (k === "bet-pause") v.k.waited(1800); else { v.doAct("bf:pick:g1:home"); v.doAct("bf:pick:g2:away"); if (k === "bet-code") v.doAct("bf:make"); } } draw(); return; }
     else if (k.startsWith("help")) {
@@ -236,6 +243,7 @@ function main(): void {
   $("#panel").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement & HTMLSelectElement;
     if (el.dataset["kctl"] === "face" || el.dataset["kctl"] === "finger") { PH.att.readers[el.dataset["kctl"] as "face" | "finger"] = el.checked; draw(); return; }
+    if (el.dataset["kctl"] === "own") { OWN = el.checked; draw(); return; }
     if (DEV.change(el)) return;
     if (panelChange(el, S, DATA)) panel(); draw();
   });
