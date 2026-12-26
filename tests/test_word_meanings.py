@@ -31,6 +31,8 @@ PAIRS = [
     ("gate:ga_p_move", "pos:change", ()),      # change it / coins back
     ("shell:ppl_qu_r_left", "office:bo_left_n", ()),      # left the line / still free
     ("emulators/merchant-phone:drv_title", "office:gd_driver", ("hi", "sd", "ur")),  # a device's software / a person who drives
+    ("office:of_acct_4000", "office:cs_role_sales", ("am", "ar", "be", "bg", "bs", "ckb", "el", "es", "fa", "fil", "fr", "ha", "he", "hi", "hr", "id", "it", "ms", "nb", "pl", "ps", "pt", "ro", "ru", "sd", "sr", "sr-Latn", "sv", "sw", "ta", "ug", "uk", "ur", "yo")),  # what was sold / the people who sell
+    ("office:of_col_rate", "office:acl_col_rate", ()),      # money of another country / a percentage
 ]
 
 

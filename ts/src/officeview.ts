@@ -454,7 +454,7 @@ export class OfficeView {
     const bp = this.c.taxBp();
     const line = taxLine(100000, [{ kind: "sales", rate_bp: bp }, { kind: "withholding", rate_bp: 300 }]);
     const rows = line.taxes.map((x) => [ofEsc(this.t(`of_tax_${x.kind}`)), ofEsc(`${(x.rate_bp / 100).toFixed(2)}%`), this.m(x.amount)]);
-    return `${this.head("acc_tax")}${this.rows([[ofEsc(this.t("of_net")), "", this.m(line.net)], ...rows, [ofEsc(this.t("of_customer_pays")), "", this.m(line.to_pay)]], ["of_col_line", "of_col_rate", "of_col_amount"])}<p class="note">${ofEsc(this.t("of_tax_rule"))}</p>`;
+    return `${this.head("acc_tax")}${this.rows([[ofEsc(this.t("of_net")), "", this.m(line.net)], ...rows, [ofEsc(this.t("of_customer_pays")), "", this.m(line.to_pay)]], ["of_col_line", "acl_col_rate", "of_col_amount"])}<p class="note">${ofEsc(this.t("of_tax_rule"))}</p>`;
   }
   private accCurrency(): string {
     const r = revalue([{ id: "LOINV-2001", foreign_minor: 10000, booked_minor: 1300000, side: "owed_to_us" }], 135, 1);

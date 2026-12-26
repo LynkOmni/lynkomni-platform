@@ -85,7 +85,7 @@ const FC_SAME: Record<string, string> = {
   fc_overlays: "cm_overlays",
   fc_refuse: "wh_n_refuse",
   fc_s_deal_4: "pl_hint_deal",
-  fc_s_pipeline: "of_fig_sales",
+  fc_s_pipeline: "cs_role_sales",
   fc_save_plan: "cm_save_plan",
   fc_save_rates: "acl_save_rates",
   fc_show: "sc_show",
