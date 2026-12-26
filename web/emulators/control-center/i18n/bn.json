@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "ব্যক্তি হ্যাঁ বলার পর কাজ করতে পারে।",
   "aq_all": "LynkAssist যা কিছু করে",
@@ -37,6 +37,7 @@
   "aq_s_menus": "পথ খুঁজে পাওয়া",
   "aq_s_money": "টাকা",
   "aq_s_notifications": "বিজ্ঞপ্তি",
+  "aq_s_office": "অফিস",
   "aq_s_orders": "অর্ডার",
   "aq_s_safety": "সুরক্ষা",
   "aq_s_security": "নিরাপত্তা",
@@ -150,6 +151,18 @@
   "cp_parts": "নিয়ন্ত্রণ কেন্দ্রের অংশ",
   "cp_revenue": "আয়",
   "cp_review": "সময়মতো নেওয়া সিদ্ধান্ত",
+  "cp_sv_apart": "ডলারের বিনিময় হার নেই: {list}",
+  "cp_sv_currency": "মুদ্রা",
+  "cp_sv_day": "দিন",
+  "cp_sv_month": "মাস",
+  "cp_sv_note": "আমাদের নিজেদের বিক্রি আগেই প্ল্যানে গোনা হয়েছে, তাই আবার যোগ করা হয় না।",
+  "cp_sv_own": "LynkSaver দিয়ে বিক্রি হওয়া আমাদের প্ল্যান",
+  "cp_sv_period": "সময়কাল",
+  "cp_sv_plans": "প্ল্যান",
+  "cp_sv_received": "প্রাপ্ত",
+  "cp_sv_share": "LynkOmni-র অংশ",
+  "cp_sv_week": "সপ্তাহ",
+  "cp_sv_year": "বছর",
   "cp_totals": "শুধু মোট। কোনো ব্যবসা বা ব্যক্তির নাম নেই।",
   "cp_trust": "ন্যায্যতা ও প্রতিবেদন",
   "cp_week": "এই সপ্তাহ",
@@ -375,7 +388,6 @@
   "si_x_stop": "তিনজন বলেছেন এটি তাদের ঠকিয়েছে",
   "si_x_why": "যাতে আপনি পৌঁছালে অর্ডার প্রস্তুত থাকে",
   "si_yes": "হ্যাঁ, সবাই ব্যবহার করতে পারে",
-  "title": "নিয়ন্ত্রণ কেন্দ্র",
-  "aq_s_office": "অফিস"
+  "title": "নিয়ন্ত্রণ কেন্দ্র"
  }
 }

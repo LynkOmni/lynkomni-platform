@@ -18,6 +18,7 @@ from core import market as M
 from core import regions
 from core.readable import item_id, item_part, readable
 from core.reservations import Reservations
+from core.saver_areas import MARKET_GOODS
 from core.secrethash import code_hash, code_matches, lookup_digest
 
 O = M.ORDERS
@@ -145,16 +146,27 @@ class Market:
             if not M.whole(i["qty_milli"]) or not i["qty_milli"]: raise ValueError("a quantity is a positive whole number of thousandths")
             free = s._free(x, t)
             if free is not None and free < i["qty_milli"]: return {"why": "out_of_stock", "listing": x["id"], "left_milli": max(0, free)}
-            lines.append((x if not _off else {**x, "price": M.regular_price(x["price"], _off)}, i["qty_milli"]))
+            lines.append((x, i["qty_milli"]))
+        lines, saver, off = s._saved(m, lines, _off, t)
         if way not in M.basket_ways([x for x, _ in lines])["ways"]: return {"why": "other_way"}
         picked = None
         if way == "delivery":
-            goods = sum(M.half_up(x["price"] * q, 1000) for x, q in lines)
+            goods = sum(M.half_up(x["price"] * q, 1000) - f for (x, q), f in zip(lines, off))
             d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, offers, regions_share())
             picked = next((c for c in d["choices"] if c["id"] == choice), None) if choice else (d["choices"] or [None])[0]
             if not picked: return {"why": "no_delivery", "closed": d["closed"]}
-        t_ = M.totals([{"price": x["price"], "qty_milli": q} for x, q in lines], way, picked)
-        return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], "price": x["price"], "qty_milli": q} for x, q in lines]}
+        t_ = M.totals([{"price": x["price"], "qty_milli": q, "off": f} for (x, q), f in zip(lines, off)], way, picked)
+        return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "saver": {k: saver["q"][k] for k in ("count", "saved", "percent", "next")} if saver else None, "_saver": saver,
+                "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], "price": x["price"], "qty_milli": q, **({"off": f} if f else {})} for (x, q), f in zip(lines, off)]}
+
+    def _saved(s, m, lines, _off, t):
+        """LynkSaver on one shop's basket: (the lines at their price, the cloud's answer, what comes off each line). A regular order's own
+        discount never adds up with it: the bigger one counts."""
+        S = s.p.saver_tool; rows = [{"id": x["id"], "price": M.half_up(x["price"] * q, 1000), **({"goods": MARKET_GOODS[x["category"]]} if x["category"] in MARKET_GOODS else {})} for x, q in lines]
+        q = S.quote(m, "market.basket", rows, S.day(m, t)); less = [({**x, "price": M.regular_price(x["price"], _off)}, n) for x, n in lines] if _off else lines
+        plain = sum(M.half_up(x["price"] * n, 1000) for x, n in less)
+        if q and q["rule"] and q["pay"] < plain: return lines, {"q": q, "rows": rows}, [r["price"] - p for r, p in zip(rows, q["lines"])]
+        return less, None if not q or _off else {"q": {**q, "rule": None, "saved": 0, "percent": 0}, "rows": rows}, [0] * len(lines)
 
     # ---- ordering
     def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None):
@@ -171,7 +183,7 @@ class Market:
         oid = uuid7()
         o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"],
              "currency": q["currency"], "choice": q["choice"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
-             "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
+             "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "saver": q["_saver"] if q["_saver"] and q["_saver"]["q"]["rule"] else None, "sent_back": [], "returns": (s.shops.get(m) or {}).get("returns")}
         for n, l in enumerate(q["lines"]):
             x = s.listings[l["listing"]]
             if x["on_hand_milli"] is None: continue
@@ -186,6 +198,7 @@ class Market:
 
     def _placed(s, o, t):
         o["placed_at"] = t
+        if o["saver"]: s.p.saver_tool.sold(o["merchant"], o["id"], "market.basket", o["saver"]["rows"], o["saver"]["q"], s.p.saver_tool.day(o["merchant"], t), o["pay"] == "cash", t)
         s._signal(o["merchant"], "MarketOrderPlaced", {"state": "placed", "order_id": o["id"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "lines": len(o["lines"])}, t)
 
     def _take(s, o):
@@ -249,6 +262,7 @@ class Market:
 
     def _end(s, o, to, why, t):
         s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None
+        if o["saver"] and o["placed_at"]: s.p.saver_tool.give_back(o["merchant"], o["id"], [], t)          # nothing was sold: LynkOmni keeps no share
         s._signal(o["merchant"], "MarketOrderMoved", {"state": "cancelled" if to == "lapsed" else "failed" if to == "payment_failed" else to, "order_id": o["id"], "to": to, **({"reason": why} if why else {})}, t)
         s._owe(o, t)
 
@@ -338,10 +352,17 @@ class Market:
         if not amount: return None
         o["back"] += amount; o["given"] = M.spread_back(o["lines"], picked, amount, o["given"]); bid = uuid7(); by_hand = o["pay"] == "cash"
         everything = o["back"] == o["total"]
+        if o["saver"]: s._kept(o, t)
         if everything: o["share"] = 0                                            # LynkOmni keeps nothing of a delivery that was given back
         s.backs[bid] = {"order": o["id"], "amount": amount, "state": "due", "by_hand": by_hand}
         s._signal(o["merchant"], "MarketBackDue", {"state": "requested", "refund_id": bid, "order_id": o["id"], "back_id": bid, "amount": amount, "currency": o["currency"], "why": why, "by_hand": by_hand, "delivery_share": o["share"]}, t)
         return bid
+
+    def _kept(s, o, t):
+        """LynkOmni's share goes back in step: only what the buyer still has, and has not been paid back for, counts."""
+        gone = set(o["sent_back"]) | {l["listing"] for l in o["lines"] if o["given"].get(l["listing"], 0) >= M.line_value(l)} if o["back"] < o["total"] else {l["listing"] for l in o["lines"]}
+        kept = [r for r in o["saver"]["rows"] if r["id"] not in gone]
+        if len(kept) < len(s.p.saver_tool.sales[o["merchant"]][o["id"]]["lines"]): s.p.saver_tool.give_back(o["merchant"], o["id"], kept, t)
 
     def give_back(s, m, bid, now=None):
         """Asks the provider to return it. Cash is handed over by the shop and counts only when the buyer says so (`got_back`)."""
@@ -446,7 +467,11 @@ class Market:
         s._signal(r["merchant"], "MarketReturnMoved", {"state": to, "return_id": rid, "order_id": r["order"], "to": to, **({"reason": reason} if reason else {})}, t)
         if to != "back": return None
         line = next(l for l in o["lines"] if l["listing"] == r["listing"]); s._stock(s.listings[r["listing"]], line["qty_milli"])
-        return s._give(o, min(M.line_value(line) - o["given"].get(r["listing"], 0), o["total"] - o["back"]), "return", t, {r["listing"]})      # the item's price, less what already went back for it; the delivery was done
+        worth = M.line_value(line)
+        if o["saver"]:                                                               # with LynkSaver: what was paid, less the price of what is kept
+            left = [x for x in o["saver"]["rows"] if x["id"] not in o["sent_back"]]; o["sent_back"].append(r["listing"]); S = s.p.saver_tool
+            worth = S.price_of(o["merchant"], o["id"], left) - S.price_of(o["merchant"], o["id"], [x for x in left if x["id"] != r["listing"]])
+        return s._give(o, max(0, min(worth - o["given"].get(r["listing"], 0), o["total"] - o["back"])), "return", t, {r["listing"]})      # the item's price, less what already went back for it; the delivery was done
 
     # ---- reviews, only from people who received the item
     def review(s, buyer, oid, listing, stars, text="", now=None):
@@ -529,7 +554,7 @@ class Market:
         s._biz(m); t = _now(now); name = lambda i: s.listings[i]["name"]
         orders = [{"id": o["id"], "code": o["code"], "step": o["step"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "at": o["placed_at"], "why": o["why"], "refund": o["refund"],
                    "answer_by": o["placed_at"] + M.ANSWER_S if o["step"] == "placed" else None, "next": M.shop_next(o["step"], o["way"]),
-                   "lines": [{"listing": l["listing"], "name": l["name"], "qty_milli": l["qty_milli"], "price": l["price"]} for l in o["lines"]]} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
+                   "lines": [{"listing": l["listing"], "name": l["name"], "qty_milli": l["qty_milli"], "price": l["price"], "off": l.get("off", 0)} for l in o["lines"]]} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
         problems = [{"id": i, "order": s.orders[p["order"]]["code"], "kind": p["kind"], "want": p["want"], "text": p["text"], "step": p["step"], "offer": p["offer"], "outcome": p["outcome"], "reason": p.get("reason"), "items": sorted(name(x) for x in p["picked"]),
                      "most": s.most_back(i) if p["step"] == "open" else 0, "currency": s.orders[p["order"]]["currency"], "answer_by": p["at"] + 3600 * M.PROBLEMS["answer_hours"] if p["step"] == "open" else None} for i, p in s.problems.items() if p["merchant"] == m]
         returns = [{"id": i, "order": s.orders[r["order"]]["code"], "item": name(r["listing"]), "step": r["step"], "who_pays": r["who_pays"], "why": r["why"],

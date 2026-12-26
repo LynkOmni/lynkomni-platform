@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Il peut agir, une fois que la personne a dit oui.",
   "aq_all": "Tout ce que fait LynkAssist",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Trouver son chemin",
   "aq_s_money": "Argent",
   "aq_s_notifications": "Notifications",
+  "aq_s_office": "Bureau",
   "aq_s_orders": "Commandes",
   "aq_s_safety": "Sûreté",
   "aq_s_security": "Sécurité",
@@ -150,6 +151,18 @@
   "cp_parts": "Parties du centre de contrôle",
   "cp_revenue": "Revenus",
   "cp_review": "Contrôles décidés à temps",
+  "cp_sv_apart": "Pas de taux en dollars : {list}",
+  "cp_sv_currency": "Devise",
+  "cp_sv_day": "Jour",
+  "cp_sv_month": "Mois",
+  "cp_sv_note": "Nos propres ventes sont déjà comptées dans les formules : elles ne sont jamais ajoutées une seconde fois.",
+  "cp_sv_own": "Nos formules vendues avec LynkSaver",
+  "cp_sv_period": "Période",
+  "cp_sv_plans": "Formules",
+  "cp_sv_received": "Reçu",
+  "cp_sv_share": "Part de LynkOmni",
+  "cp_sv_week": "Semaine",
+  "cp_sv_year": "Année",
   "cp_totals": "Totaux seulement. Aucune entreprise ni personne n’est nommée.",
   "cp_trust": "Équité et rapports",
   "cp_week": "Cette semaine",
@@ -375,7 +388,6 @@
   "si_x_stop": "Trois personnes disent avoir été trompées",
   "si_x_why": "Pour que vos commandes soient prêtes à votre arrivée",
   "si_yes": "Oui, tout le monde peut l'utiliser",
-  "title": "Centre de contrôle",
-  "aq_s_office": "Bureau"
+  "title": "Centre de contrôle"
  }
 }

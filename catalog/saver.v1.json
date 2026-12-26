@@ -148,7 +148,12 @@
     "ceiling_usd_cents": 2500,
     "free_days": 30
   },
-  "tool": {
+  "revenue": {
+  "about": "LynkSaver's own revenue line (SAVER everywhere, part 12): days are LynkOmni's own days, from midnight to midnight; weeks run from Monday to Sunday and are never added into months.",
+  "zone": "Africa/Kigali",
+  "views": ["day", "week", "month", "year"]
+ },
+ "tool": {
     "rule": "The tool businesses use for their own customers (SAVER part 8 of the everywhere document, locked). No monthly price: LynkOmni earns through the cut. Off until an owner or manager says yes after seeing the cut and the effect on profit.",
     "tiers": {
       "free": {

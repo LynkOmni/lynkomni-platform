@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "E mafai ona galue pe a uma ona fai mai le tagata ioe.",
   "aq_all": "Mea uma e fai e LynkAssist",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Sailia o le ala",
   "aq_s_money": "Tupe",
   "aq_s_notifications": "Faʻamatalaga",
+  "aq_s_office": "Ofisa",
   "aq_s_orders": "Oka",
   "aq_s_safety": "Saogalemu",
   "aq_s_security": "Saogalemu",
@@ -150,6 +151,18 @@
   "cp_parts": "Vaega o le nofoaga autu",
   "cp_revenue": "Tupe maua",
   "cp_review": "Siaki na faia i le taimi",
+  "cp_sv_apart": "E leai se fua faatatau o le tala: {list}",
+  "cp_sv_currency": "Tupe",
+  "cp_sv_day": "Aso",
+  "cp_sv_month": "Masina",
+  "cp_sv_note": "Ua uma ona faitau a matou lava faatauga i fuafuaga, o lea e lē toe faaopoopoina ai lava.",
+  "cp_sv_own": "A matou lava fuafuaga na faatau atu ma le LynkSaver",
+  "cp_sv_period": "Vaitaimi",
+  "cp_sv_plans": "Fuafuaga",
+  "cp_sv_received": "Ua maua",
+  "cp_sv_share": "Vaega a LynkOmni",
+  "cp_sv_week": "Vaiaso",
+  "cp_sv_year": "Tausaga",
   "cp_totals": "Na o aofaʻi. E leai se pisinisi poʻo se tagata e taʻua.",
   "cp_trust": "Amiotonu ma lipoti",
   "cp_week": "Lenei vaiaso",
@@ -375,7 +388,6 @@
   "si_x_stop": "Fai mai tagata e toʻatolu na faʻaseseina i latou",
   "si_x_why": "Ina ia sauni au oka pe a e taunuʻu",
   "si_yes": "Ioe, e mafai ona faʻaaogā e tagata uma",
-  "title": "Nofoaga autu o le pulea",
-  "aq_s_office": "Ofisa"
+  "title": "Nofoaga autu o le pulea"
  }
 }

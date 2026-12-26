@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-eVNz/tdO0thWURLMCUqZkcpIFTqmln/FLsPVGwToGlw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kx8zy71O2BcwqPiu7LVKNJrMSJbF1Cmdi/H8jB4G5/s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Pay Page</title>
 <meta name="description" content="Interactive emulator of the page a person opens from a pay link, with no account (pay.lynkomni.com/link): a payment request paid in parts, a basket, a group collection, a donation page and digital goods, then the Fix my payment page and the download page. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -10887,7 +10887,16 @@ function visible(visibility, viewer) {
     return false;
 }
 
+// ---- ts/src/saverline.js
+function saverLineHtml(o, shop, sv, on, code = false) {
+    if (!sv)
+        return "";
+    const { t, esc } = o, pct = (n) => new Intl.NumberFormat(o.lang ?? "en", { style: "percent", maximumFractionDigits: 2 }).format(n);
+    return `${on ? `<p class="ck-saver" role="status" data-names="off"><strong>${esc(shop)}</strong> · ${esc(t("ck_c_sv_on", { n: sv.count, amount: o.money(sv.saved), pct: pct(sv.percent / 100) }))}</p>` : ""}${sv.next ? `<p class="ck-note">${esc(t("ck_c_sv_next", { n: sv.next.more, pct: pct(sv.next.up_to_bps / 10_000) }))}</p>` : ""}${on && code ? `<p class="ck-note" data-names="off">${esc(t("ck_c_sv_code"))}</p>` : ""}`;
+}
+
 // ---- ts/src/cartview.js
+
 
 
 const caRow = (o, label, value, cls = "") => `<div${cls ? ` class="${cls}"` : ""}><dt>${o.esc(label)}</dt><dd>${o.esc(value)}</dd></div>`;
@@ -10904,8 +10913,7 @@ function caBasketHtml(v, o) {
     const ways = v.ways?.length ? `<fieldset class="ck-ways" data-order="fixed" data-why="most_used"><legend>${esc(t("ck_c_way"))}</legend>${v.ways.map((w) => `<label class="ck-check"><input type="radio" name="ckWay" data-act="toggle:ck:way:${w.id}"${w.id === v.way ? " checked" : ""}><span>${esc(t(w.id === "pickup" ? "ck_c_pickup" : "ck_c_delivery"))}${w.fee ? `: <strong>${esc(m(w.fee))}</strong>` : ""}</span></label>`).join("")}</fieldset>` : "";
     const tip = !v.tip ? "" : s.tip ? `<div class="ck-used"><span>${esc(t("tip"))}</span><span class="ck-line">${esc(m(s.tip))}</span><button type="button" class="ck-text" data-act="ck:c:notip">${esc(t("ck_c_remove"))}</button></div>`
         : box("ckTip", "tip", "tip", v.tip.typed, "ck:c:tip", v.tip.bad ? noticeHtml(t, { level: "error", text: t("ck_e_bad_amount"), how: t("ck_e_bad_how"), field: "ckTip" }) : "", v.tip.hint, ' inputmode="decimal"').replace(t("ck_c_use"), t("ck_c_add_b"));
-    const pct = (n) => new Intl.NumberFormat(v.lang ?? "en", { style: "percent", maximumFractionDigits: 2 }).format(n), sv = v.saver, svOn = s.by_saver && sv ? t("ck_c_sv_on", { n: sv.count, amount: m(sv.saved), pct: pct(sv.percent / 100) }) : "";
-    const saver = !sv ? "" : `${svOn ? `<p class="ck-saver" role="status" data-names="off"><strong>${esc(v.shop)}</strong> · ${esc(svOn)}</p>` : ""}${sv.next ? `<p class="ck-note">${esc(t("ck_c_sv_next", { n: sv.next.more, pct: pct(sv.next.up_to_bps / 10_000) }))}</p>` : ""}${svOn && v.code.on ? `<p class="ck-note" data-names="off">${esc(t("ck_c_sv_code"))}</p>` : ""}`;
+    const saver = saverLineHtml({ t, esc, lang: v.lang, money: m }, v.shop, v.saver, s.by_saver, !!v.code.on);
     const sums = `<dl class="ck-sums">${caRow(o, t("ck_c_goods"), m(s.goods))}${s.discount ? caRow(o, t("ck_c_discount"), m(-s.discount)) : ""}${s.delivery ? caRow(o, t("ck_c_delivery"), m(s.delivery)) : ""}${s.tip ? caRow(o, t("tip"), m(s.tip)) : ""}${s.tax && !s.included ? caRow(o, t("ck_c_tax"), m(s.tax)) : ""}${caRow(o, t("ck_total"), m(s.total), "ck-total")}${s.tax && s.included ? caRow(o, t("ck_c_tax_in"), m(s.tax)) : ""}${v.cards.length ? `${caRow(o, t("ck_c_card"), m(v.rest - s.total))}${caRow(o, t("ck_due"), m(v.rest), "ck-due")}` : ""}</dl>`;
     const own = v.own && v.rest > 0 ? `<div class="ck-ownrate"><label class="ck-check"><input type="checkbox" data-act="toggle:ck:own"${v.own.on ? " checked" : ""}><span>${esc(t("ck_c_pay_in", { currency: v.own.currency }))}: <strong>${esc(v.own.amount)}</strong></span></label><p class="ck-note">${esc(t("ck_c_rate", { source: v.own.source, time: v.own.time }))}</p></div>` : "";
     return `<section class="ck-card${caDress(v.colour, v.dark)}"><header class="ck-head"><p class="ck-from" data-names="off">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_k_basket"))}</h1></header>${v.layout === "b" ? `${saver}${sums}${own}${items}${offers}${ways}${code}${card}${tip}` : `${items}${offers}${ways}${code}${card}${tip}${saver}${sums}${own}`}

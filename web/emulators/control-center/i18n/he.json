@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "יכול לפעול אחרי שהאדם אומר כן.",
   "aq_all": "כל מה ש-LynkAssist עושה",
@@ -37,6 +37,7 @@
   "aq_s_menus": "למצוא את הדרך",
   "aq_s_money": "כסף",
   "aq_s_notifications": "התראות",
+  "aq_s_office": "משרד",
   "aq_s_orders": "הזמנות",
   "aq_s_safety": "בטיחות",
   "aq_s_security": "אבטחה",
@@ -150,6 +151,18 @@
   "cp_parts": "חלקי מרכז הבקרה",
   "cp_revenue": "הכנסה",
   "cp_review": "בדיקות שהוכרעו בזמן",
+  "cp_sv_apart": "אין שער דולר: {list}",
+  "cp_sv_currency": "מטבע",
+  "cp_sv_day": "יום",
+  "cp_sv_month": "חודש",
+  "cp_sv_note": "המכירות שלנו כבר נספרו בתוכניות, ולכן הן לעולם אינן מתווספות שוב.",
+  "cp_sv_own": "התוכניות שלנו שנמכרו עם LynkSaver",
+  "cp_sv_period": "תקופה",
+  "cp_sv_plans": "תוכניות",
+  "cp_sv_received": "התקבלה",
+  "cp_sv_share": "החלק של LynkOmni",
+  "cp_sv_week": "שבוע",
+  "cp_sv_year": "שנה",
   "cp_totals": "רק סכומים. שום עסק או אדם אינו מוזכר.",
   "cp_trust": "הוגנות ודוחות",
   "cp_week": "השבוע",
@@ -375,7 +388,6 @@
   "si_x_stop": "שלושה אנשים אמרו שהיא רימתה אותם",
   "si_x_why": "כדי שההזמנות יהיו מוכנות כשתגיעו",
   "si_yes": "כן, כולם יכולים להשתמש",
-  "title": "מרכז הבקרה",
-  "aq_s_office": "משרד"
+  "title": "מרכז הבקרה"
  }
 }

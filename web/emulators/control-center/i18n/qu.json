@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Runa arí niptin ruwayta atin.",
   "aq_all": "LynkAssist tukuy ruwasqan",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Ñanta tariy",
   "aq_s_money": "Qullqi",
   "aq_s_notifications": "Willakuykuna",
+  "aq_s_office": "Oficina",
   "aq_s_orders": "Mañakuykuna",
   "aq_s_safety": "Allin kay",
   "aq_s_security": "Amachay",
@@ -150,6 +151,18 @@
   "cp_parts": "Kamachina wasip rakinkuna",
   "cp_revenue": "Yaykuq qullqi",
   "cp_review": "Pachanpi kamachisqa qhawaykuna",
+  "cp_sv_apart": "Dolarpa chaninqa manam kanchu: {list}",
+  "cp_sv_currency": "Qullqi",
+  "cp_sv_day": "P'unchaw",
+  "cp_sv_month": "Killa",
+  "cp_sv_note": "Kikiykup rantikusqaykuqa ñam plankunapi yupasqa, chayrayku manam wakmanta yapakunchu.",
+  "cp_sv_own": "LynkSaverwan rantikusqa planniykuna",
+  "cp_sv_period": "Pacha",
+  "cp_sv_plans": "Plankuna",
+  "cp_sv_received": "Chaskisqa kachkan",
+  "cp_sv_share": "LynkOmni rakin",
+  "cp_sv_week": "Semana",
+  "cp_sv_year": "Wata",
   "cp_totals": "Hunt’a yupaykunalla. Mana ima qhatupas runapas sutichasqachu.",
   "cp_trust": "Chanin kay, willakuykuna",
   "cp_week": "Kay semana",
@@ -375,7 +388,6 @@
   "si_x_stop": "Kimsa runa nirqa: llullakuwarqa",
   "si_x_why": "Chayamuptiyki mañakusqaykikuna listo kananpaq",
   "si_yes": "Arí, llapan llamkachiyta atin",
-  "title": "Kamachina wasi",
-  "aq_s_office": "Oficina"
+  "title": "Kamachina wasi"
  }
 }

@@ -7,22 +7,26 @@
   LynkOmni never holds the money. No event says who bought or what."""
 import copy
 import json
-from core.secrethash import lookup_digest
+import time
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from core import regions, saver_tool as R
 from core.money import NoRate
+from core.secrethash import lookup_digest
 
 
 class SaverTool:
-    def __init__(s, platform): s.p, s.rules, s.sales, s.first = platform, {}, {}, {}      # merchant -> {rule id: rule}; -> {sale id: sale}; -> the day of the first yes
+    def __init__(s, platform): s.p, s.rules, s.sales, s.first, s.cash, s.billed = platform, {}, {}, {}, {}, {}      # merchant -> {rule id: rule}; -> {sale id: sale}; -> the day of the first yes; -> what waits for the monthly bill
 
     # ---- the seller's side
     def _may(s, m, by): return s.p.shared.role(m, by) in R.TOOL["may"]
     def _emit(s, m, type_, payload, now=None): return s.p.cloud.signal(m, type_, payload, now=now)
     def _country(s, m): return s.p.c.profile(m)["country"]
-    def tier(s, m, area): return s.p.billing.tier(m, area.split(".")[0])
+    def tier(s, m, area):
+        """The seller's plan for that service; LynkMarket goes by the Storefront plan."""
+        if area.startswith("market."): t = s.p.billing.storefront_tier(m); return "max" if t == "enterprise" else t
+        return s.p.billing.tier(m, area.split(".")[0])
     def day(s, m, now): return datetime.fromtimestamp(now, timezone.utc).astimezone(ZoneInfo(regions.country(s._country(m))["tz"])).date().isoformat()
     def _print(s, r): return lookup_digest(json.dumps({k: r[k] for k in R.FIELDS if k != "name"}, sort_keys=True))
 
@@ -86,8 +90,15 @@ class SaverTool:
         if sale in mine: return mine[sale]
         x = mine[sale] = {"id": sale, "day": day, "area": area, "tier": s.tier(m, area), "rule": copy.deepcopy(s.rules[m][q["rule"]]) if q and q["rule"] else None, "lines": copy.deepcopy(list(lines)),
                           "pay": q["pay"] if q else sum(l["price"] for l in lines), "saved": q["saved"] if q else 0, "cut": q["cut"] if q else 0, "rate": q["rate"] if q else 0, "cash": bool(cash)}
+        s._share(m, x, x["cut"], day, now)
         if x["rule"]: s._emit(m, "SaverGiven", {"sale": sale, "rule": x["rule"]["id"], "area": area, "count": q["count"], "saved": x["saved"], "share": x["cut"], "taken_by": "bill" if cash else "partner"}, now)
         return x
+
+    def price_of(s, m, sale, kept):
+        """What the things that are kept cost by the rule of that day; nothing changes."""
+        x = s.sales[m][sale]
+        if not kept: return 0
+        return min(R.price_with(x["rule"], kept, x["tier"])[0]["pay"] if x["rule"] else sum(l["price"] for l in kept), x["pay"])
 
     def give_back(s, m, sale, kept, now=None):
         """What is returned for the things that came back: what was paid, less the price of what is kept, by the rule of that day."""
@@ -102,8 +113,30 @@ class SaverTool:
         else: pay, cut, saved = sum(l["price"] for l in kept), 0, 0
         pay = min(pay, x["pay"]); refund, back = x["pay"] - pay, x["cut"] - cut
         x.update(lines=copy.deepcopy(list(kept)), pay=pay, cut=cut, saved=saved)
+        s._share(m, x, -back, s.day(m, time.time() if now is None else now), now)
         if x["rule"]: s._emit(m, "SaverGivenBack", {"sale": sale, "rule": x["rule"]["id"], "refund": refund, "share_back": back}, now)
         return {"refund": refund, "pay": pay, "share_back": back}
+
+    # ---- LynkOmni's share: earned at the sale, less on the day something comes back
+    def _share(s, m, x, amount, day, now):
+        if not amount: return
+        pr = s.p.c.profile(m)
+        if x["cash"]: s.cash.setdefault(m, []).append({"day": day, "area": x["area"], "amount": amount})
+        s.p.control.saver_share(m, x["area"], amount, pr["currency"], pr["country"], not x["cash"], now)
+
+    def bill_line(s, m, period, most_off, take=False):
+        """What the month's bill asks for cash sales up to that month, or gives back: never more off than the bill holds; the rest waits.
+        `take` closes it, so the same sale is never billed twice."""
+        mine = s.cash.get(m, []); due = [e for e in mine if e["day"][:7] <= period]; total = sum(e["amount"] for e in due); line = max(total, -most_off)
+        if take and due:
+            rest = {**due[-1], "amount": total - line}; s.billed[(m, period)] = due + ([{**rest, "amount": -rest["amount"]}] if total != line else [])
+            s.cash[m] = [e for e in mine if e["day"][:7] > period] + ([rest] if total != line else [])
+        return line
+
+    def bill_paid(s, m, period, now=None):
+        """The payment partner confirmed that month's bill: only now is the share received; a repeat changes nothing."""
+        pr = s.p.c.profile(m)
+        for e in s.billed.pop((m, period), []): s.p.control.saver_received(m, e["area"], e["amount"], pr["currency"], pr["country"], now)
 
     def month(s, m, month):
         """The seller's month: what it gave, and LynkOmni's share taken by the partner and still to come on the bill."""

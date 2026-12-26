@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Boleh bertindak setelah orangnya bilang ya.",
   "aq_all": "Semua yang dilakukan LynkAssist",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Menemukan jalan",
   "aq_s_money": "Uang",
   "aq_s_notifications": "Notifikasi",
+  "aq_s_office": "Kantor",
   "aq_s_orders": "Pesanan",
   "aq_s_safety": "Keselamatan",
   "aq_s_security": "Keamanan",
@@ -150,6 +151,18 @@
   "cp_parts": "Bagian pusat kendali",
   "cp_revenue": "Pendapatan",
   "cp_review": "Pemeriksaan yang diputuskan tepat waktu",
+  "cp_sv_apart": "Tidak ada kurs dolar: {list}",
+  "cp_sv_currency": "Mata uang",
+  "cp_sv_day": "Hari",
+  "cp_sv_month": "Bulan",
+  "cp_sv_note": "Penjualan kami sendiri sudah dihitung di paket, jadi tidak pernah ditambahkan lagi.",
+  "cp_sv_own": "Paket kami yang terjual dengan LynkSaver",
+  "cp_sv_period": "Periode",
+  "cp_sv_plans": "Paket",
+  "cp_sv_received": "Diterima",
+  "cp_sv_share": "Bagian LynkOmni",
+  "cp_sv_week": "Minggu",
+  "cp_sv_year": "Tahun",
   "cp_totals": "Hanya total. Tidak ada usaha atau orang yang disebut.",
   "cp_trust": "Keadilan dan laporan",
   "cp_week": "Minggu ini",
@@ -375,7 +388,6 @@
   "si_x_stop": "Tiga orang berkata aplikasi ini menipu mereka",
   "si_x_why": "Agar pesanan Anda siap saat Anda tiba",
   "si_yes": "Ya, semua orang boleh memakainya",
-  "title": "Pusat kendali",
-  "aq_s_office": "Kantor"
+  "title": "Pusat kendali"
  }
 }

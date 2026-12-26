@@ -369,5 +369,17 @@
  "si_why_asks": "Why it asks",
  "si_needs": "Needed to sign in",
  "si_wants": "Optional",
- "aq_s_office": "Office"
+ "aq_s_office": "Office",
+ "cp_sv_day": "Day",
+ "cp_sv_week": "Week",
+ "cp_sv_month": "Month",
+ "cp_sv_year": "Year",
+ "cp_sv_currency": "Currency",
+ "cp_sv_period": "Period",
+ "cp_sv_received": "Received",
+ "cp_sv_share": "LynkOmni's share",
+ "cp_sv_plans": "Plans",
+ "cp_sv_own": "Own plans sold with LynkSaver",
+ "cp_sv_note": "Own sales are already counted under plans, so they are never added again.",
+ "cp_sv_apart": "No dollar rate: {list}"
 }

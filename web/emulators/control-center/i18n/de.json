@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Darf handeln, nachdem die Person zugestimmt hat.",
   "aq_all": "Alles, was LynkAssist tut",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Den Weg finden",
   "aq_s_money": "Geld",
   "aq_s_notifications": "Benachrichtigungen",
+  "aq_s_office": "Büro",
   "aq_s_orders": "Bestellungen",
   "aq_s_safety": "Schutz",
   "aq_s_security": "Sicherheit",
@@ -150,6 +151,18 @@
   "cp_parts": "Bereiche des Kontrollzentrums",
   "cp_revenue": "Einnahmen",
   "cp_review": "Prüfungen rechtzeitig entschieden",
+  "cp_sv_apart": "Kein Dollarkurs: {list}",
+  "cp_sv_currency": "Währung",
+  "cp_sv_day": "Tag",
+  "cp_sv_month": "Monat",
+  "cp_sv_note": "Eigene Verkäufe sind schon bei den Tarifen gezählt und werden nie noch einmal addiert.",
+  "cp_sv_own": "Eigene Tarife, mit LynkSaver verkauft",
+  "cp_sv_period": "Zeitraum",
+  "cp_sv_plans": "Tarife",
+  "cp_sv_received": "Eingegangen",
+  "cp_sv_share": "Anteil von LynkOmni",
+  "cp_sv_week": "Woche",
+  "cp_sv_year": "Jahr",
   "cp_totals": "Nur Summen. Kein Unternehmen und kein Mensch wird genannt.",
   "cp_trust": "Fairness und Berichte",
   "cp_week": "Diese Woche",
@@ -375,7 +388,6 @@
   "si_x_stop": "Drei Personen sagten, sie seien getäuscht worden",
   "si_x_why": "Damit Ihre Bestellungen bei Ankunft bereit sind",
   "si_yes": "Ja, alle dürfen sie nutzen",
-  "title": "Kontrollzentrum",
-  "aq_s_office": "Büro"
+  "title": "Kontrollzentrum"
  }
 }

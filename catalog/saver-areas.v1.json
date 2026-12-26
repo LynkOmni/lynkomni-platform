@@ -76,6 +76,14 @@
    "why": "Airtime, bills and gift cards have the provider's price"
   }
  ],
+ "market_categories": {
+  "alcohol": "alcohol",
+  "pharmacy": "medicines",
+  "books_and_stationery": "books",
+  "ebooks_and_guides": "books",
+  "baby_and_kids": "infant_formula"
+ },
+ "market_categories_note": "LynkMarket categories that hold goods of the never-list. Nobody can tell from the category which item it is, so the whole category stays out: what is not clear stays off.",
  "law_checked": {},
  "law_note": "The lawyer's list: country code to the areas checked there, for example \"RW\": [\"lynkpos.sale\"]. A country or an area that is not here stays off; the practice mode may be tried everywhere.",
  "services": {

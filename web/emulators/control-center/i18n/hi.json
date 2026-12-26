@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "व्यक्ति के हाँ कहने के बाद काम कर सकता है।",
   "aq_all": "LynkAssist जो कुछ करता है",
@@ -37,6 +37,7 @@
   "aq_s_menus": "रास्ता ढूँढना",
   "aq_s_money": "पैसा",
   "aq_s_notifications": "सूचनाएँ",
+  "aq_s_office": "दफ़्तर",
   "aq_s_orders": "ऑर्डर",
   "aq_s_safety": "हिफ़ाज़त",
   "aq_s_security": "सुरक्षा",
@@ -150,6 +151,18 @@
   "cp_parts": "नियंत्रण केंद्र के हिस्से",
   "cp_revenue": "आय",
   "cp_review": "समय पर तय की गई जाँचें",
+  "cp_sv_apart": "डॉलर की दर नहीं है: {list}",
+  "cp_sv_currency": "मुद्रा",
+  "cp_sv_day": "दिन",
+  "cp_sv_month": "महीना",
+  "cp_sv_note": "हमारी अपनी बिक्री प्लान में पहले ही गिनी जा चुकी है, इसलिए दोबारा कभी नहीं जोड़ी जाती।",
+  "cp_sv_own": "LynkSaver के साथ बिके हमारे प्लान",
+  "cp_sv_period": "अवधि",
+  "cp_sv_plans": "प्लान",
+  "cp_sv_received": "मिली",
+  "cp_sv_share": "LynkOmni का हिस्सा",
+  "cp_sv_week": "हफ़्ता",
+  "cp_sv_year": "साल",
   "cp_totals": "सिर्फ़ कुल। किसी कारोबार या व्यक्ति का नाम नहीं।",
   "cp_trust": "निष्पक्षता और रिपोर्ट",
   "cp_week": "इस सप्ताह",
@@ -375,7 +388,6 @@
   "si_x_stop": "तीन लोगों ने कहा कि इसने उन्हें धोखा दिया",
   "si_x_why": "ताकि आपके पहुँचने पर ऑर्डर तैयार हों",
   "si_yes": "हाँ, सभी इस्तेमाल कर सकते हैं",
-  "title": "नियंत्रण केंद्र",
-  "aq_s_office": "दफ़्तर"
+  "title": "नियंत्रण केंद्र"
  }
 }

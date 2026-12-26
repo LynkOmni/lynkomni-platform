@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Får agera när personen har sagt ja.",
   "aq_all": "Allt som LynkAssist gör",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Hitta rätt",
   "aq_s_money": "Pengar",
   "aq_s_notifications": "Aviseringar",
+  "aq_s_office": "Kontor",
   "aq_s_orders": "Beställningar",
   "aq_s_safety": "Säkerhet",
   "aq_s_security": "Säkerhet",
@@ -150,6 +151,18 @@
   "cp_parts": "Kontrollcentrets delar",
   "cp_revenue": "Intäkter",
   "cp_review": "Kontroller avgjorda i tid",
+  "cp_sv_apart": "Ingen dollarkurs: {list}",
+  "cp_sv_currency": "Valuta",
+  "cp_sv_day": "Dag",
+  "cp_sv_month": "Månad",
+  "cp_sv_note": "Vår egen försäljning är redan räknad under abonnemangen, så den läggs aldrig till igen.",
+  "cp_sv_own": "Våra egna abonnemang sålda med LynkSaver",
+  "cp_sv_period": "Period",
+  "cp_sv_plans": "Abonnemang",
+  "cp_sv_received": "Mottagen",
+  "cp_sv_share": "LynkOmnis del",
+  "cp_sv_week": "Vecka",
+  "cp_sv_year": "År",
   "cp_totals": "Bara summor. Inget företag och ingen person nämns.",
   "cp_trust": "Rättvisa och rapporter",
   "cp_week": "Den här veckan",
@@ -375,7 +388,6 @@
   "si_x_stop": "Tre personer sa att de blev lurade",
   "si_x_why": "Så att dina beställningar är klara när du kommer",
   "si_yes": "Ja, alla får använda den",
-  "title": "Kontrollcenter",
-  "aq_s_office": "Kontor"
+  "title": "Kontrollcenter"
  }
 }

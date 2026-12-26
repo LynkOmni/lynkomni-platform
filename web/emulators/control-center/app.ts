@@ -19,8 +19,8 @@ import { LiveIdeas } from "../../../ts/src/ideaslive.js";
 import type { IdKind, IdStatus } from "../../../ts/src/ideaslive.js";
 import { ccDeskAct, ccDeskHtml, ccDeskInput, ccLoad, ccMayWeek, newCcView } from "../../../ts/src/ideasdesk.js";
 import type { CcLook } from "../../../ts/src/ideasdesk.js";
-import { cpAct, cpBarHtml, cpFindsHtml, cpHealthHtml, cpNamesHtml, cpParts } from "../../../ts/src/controlview.js";
-import type { CpData, CpLook } from "../../../ts/src/controlview.js";
+import { cpAct, cpBarHtml, cpFindsHtml, cpHealthHtml, cpNamesHtml, cpParts, cpSaverAct, cpSaverHtml } from "../../../ts/src/controlview.js";
+import type { CpBy, CpData, CpLook, CpSaver, CpSaverLook, CpView } from "../../../ts/src/controlview.js";
 import { cwTotals } from "../../../ts/src/controlwatch.js";
 import type { CwPart, CwRow } from "../../../ts/src/controlwatch.js";
 import { LiveQuality } from "../../../ts/src/assistquality.js";
@@ -45,7 +45,7 @@ import { tokens } from "../../../ts/src/tokens.js";
 import { SignInDesk, newSiView, signInDeskAct, signInDeskHtml, signInDeskInput, siSample } from "../../../ts/src/signindesk.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "saver", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -83,10 +83,22 @@ const V = newCcView("noor");
 let PART: CwPart = "feedback", DATA2: CpData = { names: [], finds: [], rows: [], min: 5 };
 const role = (): string => GATE.me()?.role ?? "";
 const plook = (): CpLook => ({ t, esc, lang: C.locale(), name: (id) => nameById(id) ?? id, plain: (id) => plainOf(nameById(id) ?? id, t), language: (code) => { try { return new Intl.DisplayNames([S.lang], { type: "language" }).of(code) ?? code; } catch { return code; } } });
+let SVL: CpSaverLook = { view: "month", by: "service" };
+/** Sample sales of the last weeks, added up as services/control.py saver_line does it. Too few sellers in a country stay hidden. */
+function saverLine(view: CpView, by: CpBy): CpSaver[] {
+  const S1: [number, string, string, string, number, number, number][] = [[1, "pos", "KE", "KES", 0, 18_40, 6_10], [2, "market", "KE", "KES", 0, 22_75, 22_75], [3, "checkout", "RW", "RWF", 0, 9_30, 9_30], [4, "plans", "RW", "RWF", 41_65, 0, 0], [9, "pos", "KE", "KES", 0, 31_20, 12_00], [12, "market", "RW", "RWF", 0, -1_70, -1_70], [33, "plans", "KE", "KES", 63_00, 0, 0], [35, "checkout", "KE", "KES", 0, 27_45, 27_45], [36, "pos", "GH", "GHS", 0, 12_05, 12_05]];
+  const out = new Map<string, CpSaver>();
+  for (const [ago, service, country, currency, own, earned, received] of S1) {
+    const d = new Date(NOW - ago * DAYMS), iso = d.toISOString().slice(0, 10), th = new Date(d.getTime() + (3 - ((d.getUTCDay() + 6) % 7)) * DAYMS), y = th.getUTCFullYear(), wk = 1 + Math.floor((th.getTime() - Date.UTC(y, 0, 1)) / (7 * DAYMS));
+    const period = view === "day" ? iso : view === "month" ? iso.slice(0, 7) : view === "year" ? iso.slice(0, 4) : `${y}-W${String(wk).padStart(2, "0")}`, group = { service, country, currency }[by], id = `${period} ${group}`, x = out.get(id) ?? { period, group, own: 0, earned: 0, received: 0, apart: [] };
+    if (by === "country" && country === "GH") out.set(id, { ...x, own: null, earned: null, received: null }); else out.set(id, { ...x, own: x.own! + own, earned: x.earned! + earned, received: x.received! + received });
+  }
+  return [...out.values()];
+}
 function totals(k: Stage): CpData {
   const day = (ago: number): string => new Date(NOW - ago * DAYMS).toISOString().slice(0, 10), since = day(30);
   const rate = (kind: "delivery" | "email" | "review" | "partner", id: string, good: number, all: number, g: number, a: number): CwRow => ({ kind, id, now: { good, all }, before: { good: g, all: a } }), fell = k === "something_fell";
-  return { min: 5, names: cwTotals({ [day(40)]: { flow: 90 }, [day(12)]: { stat: 21, mesh: 9, crm: 3 }, [day(2)]: { stat: 13, mesh: 8, proof: 6, crm: 1 } }, since, 5),
+  return { min: 5, saver: saverLine, names: cwTotals({ [day(40)]: { flow: 90 }, [day(12)]: { stat: 21, mesh: 9, crm: 3 }, [day(2)]: { stat: 13, mesh: 8, proof: 6, crm: 1 } }, since, 5),
     finds: cwTotals({ [day(9)]: { "en\tpayroll": 14, "sw\tmshahara": 6, "fr\tfiche de paie": 4 }, [day(1)]: { "en\tpayroll": 5, "sw\tmshahara": 5, "fr\tfiche de paie": 3, "en\tbarcode": 2 } }, since, 5),
     rows: [{ kind: "revenue", id: "all", now: { cents: fell ? 1_310_000 : 1_890_000, businesses: 240 }, before: { cents: 1_820_000, businesses: 236 } }, rate("delivery", "all", 1_962, 1_980, 1_890, 1_905), rate("email", "all", fell ? 4_610 : 5_020, 5_060, 4_900, 4_940),
       rate("review", "all", 118, 122, 109, 112), rate("partner", t("cp_x_partner", { n: 1 }), 968, 1_000, 971, 1_000), rate("partner", t("cp_x_partner", { n: 2 }), 11, 12, 0, 0)] };
@@ -177,7 +189,7 @@ const ASSIST_STAGE: Partial<Record<Stage, true>> = { answers_to_read: true, answ
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
   S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); SI = new SignInDesk(siSample(t("si_x_why"), t("si_x_stop"))); SIV = newSiView(); SIV.open = k === "app_open" ? "wait/night-bus" : k === "app_reported" ? "rep/prize-club" : k === "app_stopped" ? "off/fast-gifts" : "";
-  PART = k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
+  PART = k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "saver" ? "saver" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
   CASES = { n: 38, average100: 442 };
   const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
     const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
@@ -203,6 +215,7 @@ function signedIn(): void { const p = GATE.me()?.person ?? "noor"; if (p !== V.m
 
 function act(a: string): void {
   if (GATE.act(a)) return;
+  const sl = cpSaverAct(SVL, a); if (sl) { SVL = sl; draw(); return; }
   const p = cpAct(role(), a); if (p) { PART = p; V.msg = null; draw(); return; }
   if (PART === "assist" && !GATE.limited && qualityAct(AQ, AQV, qlook(), GATE.me()?.person ?? "", role(), S.online, NOW, a, (answer, reason) => { TOLD.push({ answer, reason }); LOG.emit("assist.answer_read", { answer, verdict: reason }, "server"); })) { if (/^aq:o/.test(a) && AQV.msg?.level === "success") LOG.emit("assist.switched", { on: a.startsWith("aq:on") }, "server"); draw(); return; }
   if (PART === "checks" && !GATE.limited && checkDeskAct(CD, CDV, t, GATE.me()?.person ?? "", S.online, AT, LESSONS, a)) { if (a === "crv:decide" && CDV.msg?.level === "success") LOG.emit("check.desk_decided", {}, "server"); draw(); return; }
@@ -221,7 +234,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "saver" ? cpSaverHtml(L, DATA2, SVL) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -238,7 +251,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // a part that belongs to one role asks for that person's PIN; any other page asks for Noor's again
-    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
+    const whose = (x: string): string => (x === "saver" || x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = whose(k); }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped

@@ -151,10 +151,10 @@ export function mkDeliveryChoices(shop: MkShop, goods: number, metres: number | 
   return { choices: out, closed };
 }
 /** The full amount before paying, or null when a line or the way is not whole and clear. */
-export function mkTotals(lines: readonly { price: number; qty_milli: number }[], way: string, choice: MkChoice | null = null): { goods: number; delivery: number; total: number; cash: boolean } | null {
+export function mkTotals(lines: readonly { price: number; qty_milli: number; off?: number }[], way: string, choice: MkChoice | null = null): { goods: number; delivery: number; total: number; cash: boolean } | null {
   const w = (MARKET.ways as Record<string, { cash: boolean; fee: boolean }>)[way];
-  if (!w || !lines.length || (choice !== null) !== w.fee || lines.some((x) => !mkWhole(x.price) || !mkWhole(x.qty_milli) || !x.qty_milli)) return null;
-  const goods = lines.reduce((s, x) => s + mkHalfUp(BigInt(x.price) * BigInt(x.qty_milli), 1000n), 0), delivery = choice?.buyer_pays ?? 0;
+  if (!w || !lines.length || (choice !== null) !== w.fee || lines.some((x) => !mkWhole(x.price) || !mkWhole(x.qty_milli) || !x.qty_milli || !mkWhole(x.off ?? 0) || mkLineValue(x) < 0)) return null;
+  const goods = lines.reduce((s, x) => s + mkLineValue(x), 0), delivery = choice?.buyer_pays ?? 0;
   return { goods, delivery, total: goods + delivery, cash: w.cash };
 }
 
@@ -187,10 +187,12 @@ export const mkOwedBack = (paid: number, step: MkStep): number => (!STEPS[step]!
 export const mkShownState = (step: MkStep): string => STEPS[step]!.state;
 
 // ---- problems, returns and reviews: the same rules as core/market.py
-export interface MkLine { listing: string; price: number; qty_milli: number }
+/** `off`: what LynkSaver took off the line. */
+export interface MkLine { listing: string; price: number; qty_milli: number; off?: number }
 export interface MkReturnRule { days: number; who_pays: string }
 const CONTACT = /[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|(?:\p{Nd}[\s().-]*){7,}/u, MK_HOUR = 3600;
-export const mkLineValue = (l: MkLine): number => mkHalfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n);
+/** What the buyer pays for one line: its price, less what LynkSaver took off it. */
+export const mkLineValue = (l: { price: number; qty_milli: number; off?: number }): number => mkHalfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n) - (l.off ?? 0);
 /** What a buyer may report now. `since` is when it was received, or placed while it is still to come. */
 export function mkProblemKinds(step: MkStep, since: number, now: number): string[] {
   if (step === "received" && now >= since + MARKET.problems.days * MK_DAY) return [];

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "본인이 예라고 한 뒤에 실행할 수 있습니다.",
   "aq_all": "LynkAssist가 하는 모든 일",
@@ -37,6 +37,7 @@
   "aq_s_menus": "길 찾기",
   "aq_s_money": "자금",
   "aq_s_notifications": "알림",
+  "aq_s_office": "사무실",
   "aq_s_orders": "주문",
   "aq_s_safety": "안전",
   "aq_s_security": "보안",
@@ -150,6 +151,18 @@
   "cp_parts": "관리 센터 항목",
   "cp_revenue": "수입",
   "cp_review": "기한 안에 결정한 확인",
+  "cp_sv_apart": "달러 환율 없음: {list}",
+  "cp_sv_currency": "통화",
+  "cp_sv_day": "날짜",
+  "cp_sv_month": "월",
+  "cp_sv_note": "자사 판매는 이미 요금제에 집계되어 있으므로 다시 더하지 않습니다.",
+  "cp_sv_own": "LynkSaver로 판매된 자사 요금제",
+  "cp_sv_period": "기간",
+  "cp_sv_plans": "요금제",
+  "cp_sv_received": "받음",
+  "cp_sv_share": "LynkOmni 몫",
+  "cp_sv_week": "주",
+  "cp_sv_year": "년",
   "cp_totals": "합계만 표시합니다. 사업체나 사람 이름은 나오지 않습니다.",
   "cp_trust": "공정성과 보고서",
   "cp_week": "이번 주",
@@ -375,7 +388,6 @@
   "si_x_stop": "세 사람이 속았다고 말함",
   "si_x_why": "도착했을 때 주문이 준비되도록",
   "si_yes": "예, 모두 사용할 수 있음",
-  "title": "관리 센터",
-  "aq_s_office": "사무실"
+  "title": "관리 센터"
  }
 }

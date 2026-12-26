@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "本人が「はい」と言った後に実行できます。",
   "aq_all": "LynkAssistのすべての動作",
@@ -37,6 +37,7 @@
   "aq_s_menus": "道を見つける",
   "aq_s_money": "お金",
   "aq_s_notifications": "通知",
+  "aq_s_office": "事務所",
   "aq_s_orders": "注文",
   "aq_s_safety": "安全",
   "aq_s_security": "セキュリティ",
@@ -150,6 +151,18 @@
   "cp_parts": "コントロールセンターの項目",
   "cp_revenue": "収入",
   "cp_review": "期限内に判断した確認",
+  "cp_sv_apart": "ドルの換算レートなし：{list}",
+  "cp_sv_currency": "通貨",
+  "cp_sv_day": "日付",
+  "cp_sv_month": "月",
+  "cp_sv_note": "自社の売上はすでにプランに含まれているため、二重に加算されることはありません。",
+  "cp_sv_own": "LynkSaverで販売した自社プラン",
+  "cp_sv_period": "期間",
+  "cp_sv_plans": "プラン",
+  "cp_sv_received": "受領",
+  "cp_sv_share": "LynkOmni の取り分",
+  "cp_sv_week": "週",
+  "cp_sv_year": "年",
   "cp_totals": "合計のみです。事業者名や個人名は出ません。",
   "cp_trust": "公平さと報告",
   "cp_week": "今週",
@@ -375,7 +388,6 @@
   "si_x_stop": "3人がだまされたと言っています",
   "si_x_why": "到着時に注文が用意されているように",
   "si_yes": "はい、全員が利用できます",
-  "title": "コントロールセンター",
-  "aq_s_office": "事務所"
+  "title": "コントロールセンター"
  }
 }

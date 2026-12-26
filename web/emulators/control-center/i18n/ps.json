@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "کولی شي کار وکړي، وروسته له دې چې کس هو ووایي.",
   "aq_all": "هر څه چې LynkAssist یې کوي",
@@ -37,6 +37,7 @@
   "aq_s_menus": "د لارې موندل",
   "aq_s_money": "پیسې",
   "aq_s_notifications": "خبرتیاوې",
+  "aq_s_office": "دفتر",
   "aq_s_orders": "فرمایشونه",
   "aq_s_safety": "ساتنه",
   "aq_s_security": "خوندیتوب",
@@ -150,6 +151,18 @@
   "cp_parts": "د کنټرول مرکز برخې",
   "cp_revenue": "عاید",
   "cp_review": "پر وخت پرېکړل شوې کتنې",
+  "cp_sv_apart": "د ډالر نرخ نشته: {list}",
+  "cp_sv_currency": "اسعار",
+  "cp_sv_day": "ورځ",
+  "cp_sv_month": "میاشت",
+  "cp_sv_note": "زموږ خپل پلور لا دمخه په پلانونو کې شمېرل شوی، نو هېڅکله بیا نه ورزیاتېږي.",
+  "cp_sv_own": "زموږ خپل پلانونه چې له LynkSaver سره وپلورل شول",
+  "cp_sv_period": "دوره",
+  "cp_sv_plans": "پلانونه",
+  "cp_sv_received": "ترلاسه شو",
+  "cp_sv_share": "د LynkOmni ونډه",
+  "cp_sv_week": "اونۍ",
+  "cp_sv_year": "کال",
   "cp_totals": "یوازې ټولټال. د هېڅ کاروبار یا کس نوم نه اخیستل کېږي.",
   "cp_trust": "انصاف او راپورونه",
   "cp_week": "دا اونۍ",
@@ -375,7 +388,6 @@
   "si_x_stop": "درې کسانو وویل چې تېر یې ایستل",
   "si_x_why": "څو ستاسو فرمایشونه د رسېدو پر مهال چمتو وي",
   "si_yes": "هو، ټول یې کارولی شي",
-  "title": "د کنټرول مرکز",
-  "aq_s_office": "دفتر"
+  "title": "د کنټرول مرکز"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Può agire, dopo che la persona dice di sì.",
   "aq_all": "Tutto ciò che fa LynkAssist",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Trovare la strada",
   "aq_s_money": "Denaro",
   "aq_s_notifications": "Notifiche",
+  "aq_s_office": "Ufficio",
   "aq_s_orders": "Ordini",
   "aq_s_safety": "Protezione",
   "aq_s_security": "Sicurezza",
@@ -150,6 +151,18 @@
   "cp_parts": "Parti del centro di controllo",
   "cp_revenue": "Entrate",
   "cp_review": "Controlli decisi in tempo",
+  "cp_sv_apart": "Nessun cambio in dollari: {list}",
+  "cp_sv_currency": "Valuta",
+  "cp_sv_day": "Giorno",
+  "cp_sv_month": "Mese",
+  "cp_sv_note": "Le nostre vendite sono già contate nei piani, quindi non vengono mai aggiunte di nuovo.",
+  "cp_sv_own": "I nostri piani venduti con LynkSaver",
+  "cp_sv_period": "Periodo",
+  "cp_sv_plans": "Piani",
+  "cp_sv_received": "Ricevuta",
+  "cp_sv_share": "Quota di LynkOmni",
+  "cp_sv_week": "Settimana",
+  "cp_sv_year": "Anno",
   "cp_totals": "Solo totali. Nessuna attività o persona è nominata.",
   "cp_trust": "Equità e rapporti",
   "cp_week": "Questa settimana",
@@ -375,7 +388,6 @@
   "si_x_stop": "Tre persone dicono di essere state ingannate",
   "si_x_why": "Così i tuoi ordini sono pronti quando arrivi",
   "si_yes": "Sì, possono usarla tutti",
-  "title": "Centro di controllo",
-  "aq_s_office": "Ufficio"
+  "title": "Centro di controllo"
  }
 }

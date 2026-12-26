@@ -140,7 +140,7 @@ def tool_cases():
 
 
 def main():
-    reg = {k: v for k, v in s.REGISTER.items() if k not in ("about", "if_costs_above_bps")}
+    reg = {k: v for k, v in s.REGISTER.items() if k not in ("about", "if_costs_above_bps", "revenue")}
     reg["cut"] = {k: v for k, v in reg["cut"].items() if k != "rule"}
     reg["tool"] = {k: v for k, v in reg["tool"].items() if k != "rule"}
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
@@ -157,6 +157,7 @@ def main():
     with open(os.path.join(ROOT, "ts", "src", "savertool.generated.ts"), "w", encoding="utf-8") as f:
         f.write("// Written by tools/saver_vectors.py from catalog/saver-areas.v1.json. Do not edit.\n"
                 'import type { SvGroup, SvSteps } from "./saver.js";\n'
+                '/** LynkMarket categories that may hold goods LynkSaver never touches. */\nexport const SAVER_MARKET_GOODS: Readonly<Record<string, string>> = ' + j(areas.MARKET_GOODS) + ";\n"
                 'export const SAVER_AREAS: Readonly<Record<string, { group: SvGroup; when: "sale" | "day" | "visit" | "month"; steps: SvSteps }>> = ' + j(tools) + ";\n"
                 "/** Goods that never take part, in any country. */\nexport const SAVER_NEVER_GOODS: readonly string[] = " + j(sorted(areas.NEVER_GOODS)) + ";\n"
                 "/** The lawyer's list: country to the areas checked there. A country that is not here stays off. */\nexport const SAVER_LAW: Readonly<Record<string, readonly string[]>> = " + j(areas.REGISTER["law_checked"]) + ";\n")

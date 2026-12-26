@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "ሰውየው አዎ ካለ በኋላ ሊሠራ ይችላል።",
   "aq_all": "LynkAssist የሚሠራው ሁሉ",
@@ -37,6 +37,7 @@
   "aq_s_menus": "መንገድ ማግኘት",
   "aq_s_money": "ገንዘብ",
   "aq_s_notifications": "ማሳወቂያዎች",
+  "aq_s_office": "ቢሮ",
   "aq_s_orders": "ትዕዛዞች",
   "aq_s_safety": "ጥበቃ",
   "aq_s_security": "ደህንነት",
@@ -150,6 +151,18 @@
   "cp_parts": "የቁጥጥር ማዕከሉ ክፍሎች",
   "cp_revenue": "ገቢ",
   "cp_review": "በጊዜው የተወሰኑ ፍተሻዎች",
+  "cp_sv_apart": "የዶላር ምንዛሪ የለም፦ {list}",
+  "cp_sv_currency": "ገንዘብ",
+  "cp_sv_day": "ቀን",
+  "cp_sv_month": "ወር",
+  "cp_sv_note": "የራሳችን ሽያጭ አስቀድሞ በዕቅዶች ሥር ተቆጥሯል፤ ስለዚህ ዳግመኛ አይደመርም።",
+  "cp_sv_own": "በLynkSaver የተሸጡ የራሳችን ዕቅዶች",
+  "cp_sv_period": "ወቅት",
+  "cp_sv_plans": "ዕቅዶች",
+  "cp_sv_received": "ደርሷል",
+  "cp_sv_share": "የLynkOmni ድርሻ",
+  "cp_sv_week": "ሳምንት",
+  "cp_sv_year": "ዓመት",
   "cp_totals": "ድምሮች ብቻ። ማንም ንግድ ወይም ሰው አይጠቀስም።",
   "cp_trust": "ፍትሐዊነትና ሪፖርቶች",
   "cp_week": "በዚህ ሳምንት",
@@ -375,7 +388,6 @@
   "si_x_stop": "ሦስት ሰዎች እንዳታለላቸው ተናግረዋል",
   "si_x_why": "ሲደርሱ ትዕዛዝዎ ዝግጁ እንዲሆን",
   "si_yes": "አዎ፣ ሁሉም ሊጠቀሙበት ይችላሉ",
-  "title": "የቁጥጥር ማዕከል",
-  "aq_s_office": "ቢሮ"
+  "title": "የቁጥጥር ማዕከል"
  }
 }

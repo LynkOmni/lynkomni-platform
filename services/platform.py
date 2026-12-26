@@ -204,7 +204,7 @@ class Platform(_Base):
         from services.cart import Cart
         from services.domains import Domains
         s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
-        s.saver_tool = SaverTool(s)                           # LynkSaver for a business's own customers (SAVER everywhere)
+        s.saver_tool = s.billing.saver_tool = SaverTool(s)                           # LynkSaver for a business's own customers (SAVER everywhere)
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)

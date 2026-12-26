@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Mag iets doen nadat de persoon ja zegt.",
   "aq_all": "Alles wat LynkAssist doet",
@@ -37,6 +37,7 @@
   "aq_s_menus": "De weg vinden",
   "aq_s_money": "Geld",
   "aq_s_notifications": "Meldingen",
+  "aq_s_office": "Kantoor",
   "aq_s_orders": "Bestellingen",
   "aq_s_safety": "Veiligheid",
   "aq_s_security": "Beveiliging",
@@ -150,6 +151,18 @@
   "cp_parts": "Delen van het controlecentrum",
   "cp_revenue": "Inkomsten",
   "cp_review": "Controles op tijd beslist",
+  "cp_sv_apart": "Geen dollarkoers: {list}",
+  "cp_sv_currency": "Valuta",
+  "cp_sv_day": "Dag",
+  "cp_sv_month": "Maand",
+  "cp_sv_note": "Onze eigen verkopen zijn al meegeteld bij de abonnementen en worden nooit nog eens opgeteld.",
+  "cp_sv_own": "Onze eigen abonnementen verkocht met LynkSaver",
+  "cp_sv_period": "Periode",
+  "cp_sv_plans": "Abonnementen",
+  "cp_sv_received": "Ontvangen",
+  "cp_sv_share": "Deel van LynkOmni",
+  "cp_sv_week": "Week",
+  "cp_sv_year": "Jaar",
   "cp_totals": "Alleen totalen. Geen bedrijf of persoon wordt genoemd.",
   "cp_trust": "Eerlijkheid en rapporten",
   "cp_week": "Deze week",
@@ -375,7 +388,6 @@
   "si_x_stop": "Drie mensen zeiden dat ze zijn misleid",
   "si_x_why": "Zodat uw bestellingen klaarstaan als u aankomt",
   "si_yes": "Ja, iedereen mag de app gebruiken",
-  "title": "Controlecentrum",
-  "aq_s_office": "Kantoor"
+  "title": "Controlecentrum"
  }
 }

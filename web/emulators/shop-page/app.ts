@@ -12,11 +12,13 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
 import { mkFirstDay, mkAct, mkAddress, mkHtml, mkInput, mkReceive, mkStart } from "../../../ts/src/marketview.js";
-import type { MkLook, MkPlace, MkShopInfo, MkState, MkWorld } from "../../../ts/src/marketview.js";
+import type { MkSaved, MkLook, MkPlace, MkShopInfo, MkState, MkWorld } from "../../../ts/src/marketview.js";
 import { pfFix, pfRead } from "../../../ts/src/picturefile.js";
 import type { PfRead } from "../../../ts/src/picturefile.js";
 import { tokens } from "../../../ts/src/tokens.js";
 import { MARKET } from "../../../ts/src/market.generated.js";
+import { svPrice, svPercent } from "../../../ts/src/saver.js";
+import { SAVER_AREAS, SAVER_MARKET_GOODS } from "../../../ts/src/savertool.generated.js";
 import { MarketOrders } from "../../../ts/src/marketorders.js";
 import type { MoOrder } from "../../../ts/src/marketorders.js";
 import type { MkStep } from "../../../ts/src/market.js";
@@ -47,7 +49,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "basket_saver", "receive_saver", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -90,11 +92,17 @@ function chosen(r: PfRead): void {
   if (!r.problems.length && f.pics.length < MARKET.reviews.pictures.most) f.pics = [...f.pics, { id: newId(), src: r.src, state: "queued", print: r.print, name: r.name }];
   draw();
 }
+/** The sample shop's own rule, answered as the cloud would (services/saver_tool.py): the steps every new rule starts with. */
+function saverOf(shop: string, lines: readonly { id: string; price: number }[]): MkSaved | null {
+  if (shop !== "kitchen") return null;
+  const p = svPrice(lines.map((l) => ({ ...l, counts: !SAVER_MARKET_GOODS[world().listings.find((x) => x.id === l.id)?.category ?? ""] })), SAVER_AREAS["market.basket"]!.steps);
+  return { count: p.count, saved: p.saved, percent: svPercent(p), next: p.next, off: lines.map((l, i) => l.price - p.lines[i]!) };
+}
 function world(): MkWorld {
   const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
   const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), slug: DATA.slugs[S.lang]?.[name] ?? "", ...(ITEM_PICS[k] ? { pic: ITEM_PICS[k] } : {}), ...(ITEM_LOOKS[k] ? { looks: [ITEM_LOOKS[k]] } : {}), ...more });
   const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, returns: RULES[id] ?? null, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
-  return { currency: cur(), tracker, decimals: decimals(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
+  return { currency: cur(), tracker, saver: saverOf, decimals: decimals(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
       L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
       L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), code: "4006381333931", unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
@@ -145,7 +153,7 @@ const tracker = (id: string): string => { const v = TRK.view("market_order", id,
 /** Puts a placed order among the person's own and takes it out of the basket. */
 function keepOrder(run: MoOrder, shop: string): void {
   const r = mkReceive(M, world(), shop); if (!r.lines.length) return;
-  M.past = [{ order: run.id, shop, step: run.step, since: run.placedAt ?? run.at, delivery: r.totals?.delivery ?? 0, back: 0, cash: run.cash, rule: RULES[shop] ?? null, problem: null, rets: {}, revs: {}, owed: null, run, when: new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium" }).format(new Date()), lines: r.lines.map(({ x, qty }) => ({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty })) }, ...M.past]; delete M.baskets[shop];
+  M.past = [{ order: run.id, shop, step: run.step, since: run.placedAt ?? run.at, delivery: r.totals?.delivery ?? 0, back: 0, cash: run.cash, rule: RULES[shop] ?? null, problem: null, rets: {}, revs: {}, owed: null, run, when: new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium" }).format(new Date()), lines: r.lines.map(({ x, qty }, i) => ({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty, off: r.off[i]! })) }, ...M.past]; delete M.baskets[shop];
 }
 /** The sample shop at work: it accepts, prepares and sends out, one step at a time, and takes the code once the buyer has shown it. */
 function shopWorks(o: MoOrder): void {
@@ -273,7 +281,8 @@ function load(k: Sample): void {
   if (k === "basket") { put("chicken", "chicken", "rice"); go({ at: "basket" }); }
   if (k === "basket_empty") go({ at: "basket" });
   if (k === "basket_split") { put("headphones", "lesson"); go({ at: "basket" }); }
-  if (k.startsWith("receive") || k === "too_far" || k.startsWith("pay_")) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); if (k !== "receive") M.way = "delivery"; }
+  if (k === "basket_saver") { put("chicken", "juice", "rice5"); go({ at: "basket" }); }
+  if (k.startsWith("receive") || k === "too_far" || k.startsWith("pay_")) { const own = k === "receive_saver"; put(...(own ? ["chicken", "juice", "rice5"] : ["rice", "oil"])); go({ at: "receive", shop: own ? "kitchen" : "corner" }); if (k !== "receive") M.way = "delivery"; }
   if (k.startsWith("pay_")) { P.step = k.slice(4) as PayStep; if (k === "pay_done") P.at = Date.now(); }
   if (k.startsWith("saved")) {
     if (k === "saved_two") { M.newList = t("mk_g_groceries"); mkAct(M, world(), "newlist"); mkAct(M, world(), `keep:l1~${ID["oil"]}`); }

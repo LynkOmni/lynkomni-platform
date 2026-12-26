@@ -9,7 +9,7 @@ import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./bran
 import type { PicProblem } from "./brandview.js";
 import { pictureHtml, uploadHtml } from "./placeholder.js";
 
-export interface McLine { id: string; name: string; category: string; price: number; currency: string; qty: number }
+export interface McLine { id: string; name: string; category: string; price: number; currency: string; qty: number; off?: number }
 /** A picture in a review: a small copy to show, and where it stands. Others see it only once the cloud's own scan is clean. */
 export interface McPic { id: string; src: string; state: "queued" | "confirmed" | "held"; print?: string; name?: string }
 /** What people see of a review: never who wrote it. */
@@ -26,7 +26,7 @@ export interface McForm { kind: string; picked: string[]; want: string; text: st
 export interface McLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; online: boolean }
 export const mcForm = (): McForm => ({ kind: "", picked: [], want: "refund", text: "", stars: 0, tried: false, pics: [], why: null });
 
-export const MC_LINES = (p: McOrder) => p.lines.map((l) => ({ listing: l.id, price: l.price, qty_milli: l.qty * 1000 }));
+export const MC_LINES = (p: McOrder) => p.lines.map((l) => ({ listing: l.id, price: l.price, qty_milli: l.qty * 1000, off: l.off ?? 0 }));
 const mcPicked = (p: McOrder, f: McForm): string[] => (f.kind === "not_arrived" ? p.lines.map((l) => l.id) : f.picked);
 /** Why the form cannot go yet, or null. */
 export function mcMissing(what: "report" | "return" | "review", p: McOrder, f: McForm, now: number): string | null {
@@ -55,7 +55,7 @@ function mcRunHtml(p: McOrder, o: McLook): string {
 }
 export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook, tracker = ""): string {
   const { t, esc } = o, b = p.problem, cur = p.lines[0]?.currency ?? "";
-  const items = p.lines.map((l) => { const bits = [p.rets[l.id] ? t(RET_WORD[p.rets[l.id]!] ?? "mk_ret_asked") : "", p.revs[l.id] ? t("mk_your_stars", { stars: o.num(p.revs[l.id]!) }) : ""].filter(Boolean); return `<li${bits.length ? "" : ` class="mk-plain"`}><span class="mk-lname">${esc(mcName(l, o))}</span>${bits.length ? `<span class="mk-sub">${esc(bits.join(" · "))}</span>` : ""}<span class="mk-line">${esc(o.money(mkLineValue({ listing: l.id, price: l.price, qty_milli: l.qty * 1000 }), l.currency))}</span></li>`; }).join("");
+  const items = p.lines.map((l) => { const bits = [p.rets[l.id] ? t(RET_WORD[p.rets[l.id]!] ?? "mk_ret_asked") : "", p.revs[l.id] ? t("mk_your_stars", { stars: o.num(p.revs[l.id]!) }) : ""].filter(Boolean); return `<li${bits.length ? "" : ` class="mk-plain"`}><span class="mk-lname">${esc(mcName(l, o))}</span>${bits.length ? `<span class="mk-sub">${esc(bits.join(" · "))}</span>` : ""}<span class="mk-line">${esc(o.money(mkLineValue({ price: l.price, qty_milli: l.qty * 1000, off: l.off ?? 0 }), l.currency))}</span></li>`; }).join("");
   const problem = !b ? "" : b.step === "open" ? noticeHtml(t, { level: "info", text: t("mk_p_open", { n: o.num(MARKET.problems.answer_hours) }), how: t("mk_p_fair") })
     : b.step === "with_support" ? noticeHtml(t, { level: "info", text: t("mk_p_support") })
     : b.step === "settled" ? noticeHtml(t, { level: "success", text: t("mk_p_settled") })

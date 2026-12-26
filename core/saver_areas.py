@@ -54,4 +54,5 @@ def open_in(area, country, checked=None):
     return bool(a) and decide(a)["state"] == "tool" and (a["law"] == "free" or area in checked.get(country, ()))
 
 
+MARKET_GOODS = REGISTER["market_categories"]                                    # LynkMarket category -> the never-goods it may hold
 NEVER_GOODS = {g["id"]: g["why"] for g in REGISTER["never_goods"]}

@@ -1,8 +1,10 @@
 """Company Control Center (internal). Aggregates only: no raw merchant records. Online only.
 Management view, not statutory accounts: reconcile monthly to bank and provider statements."""
 import datetime as dt
+from zoneinfo import ZoneInfo
+
+from core import control_watch, saver
 from core.locale import FMT, local_dt
-from core import control_watch
 
 COMPANY = "_company"
 ROLE_VIEWS = {"founder": {"revenue", "profit", "acquisition", "reliability", "volume", "alerts", "health"},
@@ -19,6 +21,41 @@ class ControlCenter:
     def record_revenue(s, merchant, stream, amount_minor, currency, country_code, ts=None):
         s.c.store.append(COMPANY, "server", "revenue.earned", {"merchant": merchant, "stream": stream, "amount_minor": amount_minor,
                          "currency": currency, "country": country_code, "usd_minor": s.c.fx.try_convert(amount_minor, currency, REPORT_CURRENCY)}, ts=ts)
+    def saver_share(s, merchant, area, amount_minor, currency, country_code, received, now=None):
+        """LynkOmni's share of a sale under a seller's own LynkSaver rule: new money, once. Something returned is a minus on its own day."""
+        ts = None if now is None else dt.datetime.fromtimestamp(now, dt.timezone.utc).strftime(FMT)
+        s.record_revenue(merchant, f"saver:{area}", amount_minor, currency, country_code, ts)
+        if received: s.saver_received(merchant, area, amount_minor, currency, country_code, now)
+    def _saver_side(s, type_, merchant, what, amount_minor, currency, country_code, now):
+        if amount_minor: s.c.store.append(COMPANY, "server", type_, {"merchant": merchant, "stream": f"saver:{what}", "amount_minor": amount_minor, "currency": currency, "country": country_code,
+                                          "usd_minor": s.c.fx.try_convert(amount_minor, currency, REPORT_CURRENCY)}, ts=None if now is None else dt.datetime.fromtimestamp(now, dt.timezone.utc).strftime(FMT))
+    def saver_received(s, merchant, area, amount_minor, currency, country_code, now=None):
+        """The payment partner took the share, or the seller's bill with it was paid."""
+        s._saver_side("saver.received", merchant, area, amount_minor, currency, country_code, now)
+    def saver_own(s, merchant, what, amount_minor, currency, country_code, now=None):
+        """What was paid for LynkOmni's own things sold with LynkSaver, without the dearest: already counted under plans, only shown beside."""
+        s._saver_side("saver.own", merchant, what, amount_minor, currency, country_code, now)
+    def saver_line(s, view="month", by="service"):
+        """LynkSaver's own revenue line (SAVER everywhere, part 12): each period with its own side (already counted elsewhere), the share
+        earned and the share received. Amounts are turned into dollars at the day's rate; one without a rate stays apart in its own money."""
+        zone = ZoneInfo(saver.REGISTER["revenue"]["zone"]); out = {}
+        if view not in saver.REGISTER["revenue"]["views"]: raise ValueError("choose day, week, month or year")
+        for type_, side in (("revenue.earned", "earned"), ("saver.received", "received"), ("saver.own", "own")):
+            for e in s.c.store.of(COMPANY, type_):
+                p = e["payload"]
+                if not p["stream"].startswith("saver:"): continue
+                d = dt.datetime.strptime(e["ts"], FMT).replace(tzinfo=dt.timezone.utc).astimezone(zone).date(); w = d.isocalendar()
+                per = {"day": d.isoformat(), "week": f"{w[0]}-W{w[1]:02d}", "month": d.isoformat()[:7], "year": d.isoformat()[:4]}[view]
+                key = {"service": p["stream"][6:].split(".")[0], "country": p["country"], "currency": p["currency"]}[by]
+                r = out.setdefault((per, key), {"period": per, "group": key, "own": 0, "earned": 0, "received": 0, "sellers": set(), "not_converted": {}})
+                r["sellers"].add(p["merchant"])
+                if p["usd_minor"] is None: n = r["not_converted"].setdefault(side, {}); n[p["currency"]] = n.get(p["currency"], 0) + p["amount_minor"]
+                else: r[side] += p["usd_minor"]
+        rows = []
+        for k in sorted(out):
+            r = out[k]; n = len(r["sellers"]); hide = by == "country" and n < s.MIN_GROUP
+            rows.append({**r, "sellers": n, "suppressed": hide, **({"own": None, "earned": None, "received": None, "not_converted": {}} if hide else {})})
+        return rows
     def record_cost(s, category, amount_minor, currency, country_code=None, channel=None, ts=None):
         s.c.store.append(COMPANY, "server", "cost.recorded", {"category": category, "amount_minor": amount_minor, "currency": currency,
                          "country": country_code, "channel": channel, "usd_minor": s.c.fx.try_convert(amount_minor, currency, REPORT_CURRENCY)}, ts=ts)

@@ -1,6 +1,8 @@
 /** LynkMarket for buyers, on screen (MARKETPLACE UPDATE, blueprint 104 and 104.7; section 7 row 104.6): browse and search, one item,
  *  compare, the baskets (one for each shop) and how an order is received, with the full amount before paying. Every rule is
  *  ts/src/market.ts; the payment itself is the shared pay focus frame (ts/src/personframe.ts). Words: web/market (prefix mk_). */
+import { saverLineHtml } from "./saverline.js";
+import type { SaverSaid } from "./saverline.js";
 import { MARKET } from "./market.generated.js";
 import { mkItemPart, mkMayRepeat, mkRegularMost, mkRegularPrice, mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkStars, mkTotals, mkUnitPrice, mkWays } from "./market.js";
 import type { MkCategory, MkReturnRule, MkAlert, MkChoice, MkFilters, MkListing, MkOffer, MkShop } from "./market.js";
@@ -29,7 +31,10 @@ export interface MkState {
   lists: MkList[]; newList: string; alerts: (MkAlert & { item: string })[]; past: MkPast[]; care: McForm; help: MhState; look: MlRead | null; lookBad: boolean; regulars: McRegular[]; often: string; mostPct: number; reported: string[];
   way: string; choice: string; told: { level: "success" | "info" | "error"; word: string; how?: string; vars?: Record<string, string | number> } | null;
 }
-export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; decimals?: number; tracker?: (order: string) => string; now?: number; said?: Record<string, McSaid[]> }
+export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; decimals?: number; tracker?: (order: string) => string; now?: number; said?: Record<string, McSaid[]>;
+  /** The seller's own LynkSaver rule on this basket, as the cloud answers it; null when none is on. */
+  saver?: (shop: string, lines: readonly { id: string; price: number }[]) => MkSaved | null }
+export interface MkSaved extends SaverSaid { off: number[] }
 
 export const mkStart = (): MkState => ({ place: { at: "home" }, query: "", filters: {}, priceText: "", sort: "best", compare: [], baskets: {}, lists: [{ id: "first", name: "", items: [], share: "" }], newList: "", alerts: [], past: [], care: mcForm(), help: mhStart(), look: null, lookBad: false, regulars: [], often: "", mostPct: 10, reported: [], way: "", choice: "", told: null });
 const GROUP_ICON: Record<string, string> = { food_and_drink: "ui-cart", groceries: "ui-cart", goods: "ui-grid", services: "ui-user", digital: "ui-doc" };
@@ -68,10 +73,13 @@ const goodsOf = (lines: readonly { x: MkListing; qty: number }[]): number => lin
 export function mkReceive(s: MkState, w: MkWorld, shopId: string) {
   const lines = linesOf(s, w, shopId), shop = shopOf(w, shopId), { ways, split } = mkBasketWays(lines.map((l) => l.x));
   const repeat = s.often !== "" && typeof shop?.regular_off_bps === "number" && mkMayRepeat(lines.map((l) => l.x));
-  if (repeat) for (const l of lines) l.x = { ...l.x, price: mkRegularPrice(l.x.price, shop!.regular_off_bps!) };          // the shop's discount, only when it repeats
-  const way = ways.includes(s.way) ? s.way : ways[0] ?? "", d = shop && way === "delivery" ? mkDeliveryChoices(shop, goodsOf(lines), shop.metres, null, repeat ? [] : w.offers, w.shareBps) : { choices: [] as MkChoice[], closed: null };
+  const said = w.saver?.(shopId, lines.map((l) => ({ id: l.x.id, price: l.x.price * l.qty }))) ?? null, less = repeat ? lines.map((l) => ({ ...l, x: { ...l.x, price: mkRegularPrice(l.x.price, shop!.regular_off_bps!) } })) : lines;
+  const on = !!said && said.saved > 0 && goodsOf(lines) - said.saved < goodsOf(less), saver = said && (on || !repeat) ? said : null, before = goodsOf(on ? lines : less);          // the shop's discount for a regular order or LynkSaver: the bigger one, never both
+  if (!on) lines.splice(0, lines.length, ...less);
+  const off = lines.map((_, i) => (on ? said!.off[i] ?? 0 : 0)), goods = before - (on ? said!.saved : 0);
+  const way = ways.includes(s.way) ? s.way : ways[0] ?? "", d = shop && way === "delivery" ? mkDeliveryChoices(shop, goods, shop.metres, null, repeat ? [] : w.offers, w.shareBps) : { choices: [] as MkChoice[], closed: null };
   const choice = d.choices.find((c) => c.id === s.choice) ?? d.choices[0] ?? null;
-  return { repeat, lines, shop, ways, split, way, choices: d.choices, closed: d.closed, choice, totals: mkTotals(lines.map((l) => ({ price: l.x.price, qty_milli: l.qty * 1000 })), way, choice) };
+  return { repeat, lines, off, before, saver, on, shop, ways, split, way, choices: d.choices, closed: d.closed, choice, totals: mkTotals(lines.map((l, i) => ({ price: l.x.price, qty_milli: l.qty * 1000, off: off[i]! })), way, choice) };
 }
 
 function starsHtml(x: MkListing, o: MkLook): string {
@@ -203,12 +211,15 @@ function mkCompareHtml(s: MkState, w: MkWorld, o: MkLook): string {
     <div><dt>${esc(t("mk_way"))}</dt><dd>${esc(r.ways.map((y) => t(`mk_w_${y}`)).join(" · "))}</dd></div></dl>
     <div class="mk-acts"><button type="button" class="${o.btn.primary}" data-act="mk:item:${esc(x.id)}">${esc(t("mk_open"))}</button><button type="button" class="${o.btn.secondary}" data-act="mk:uncompare:${esc(x.id)}">${esc(t("mk_remove"))}</button></div></li>`; }).join("")}</ul>`;
 }
+type MkReceived = ReturnType<typeof mkReceive>;
+const savedRow = (r: MkReceived, o: MkLook, cur: string): string => (r.on ? `<div data-names="off"><dt>LynkSaver</dt><dd>${o.esc(o.money(-r.saver!.saved, cur))}</dd></div>` : "");
+const saverSaid = (r: MkReceived, o: MkLook, shop: string, cur: string): string => saverLineHtml({ t: o.t, esc: o.esc, lang: o.lang, money: (n) => o.money(n, cur) }, shop, r.saver, r.on);
 function basketHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const { t, esc } = o, shops = w.shops.filter((x) => linesOf(s, w, x.id).length);
   if (!shops.length) return `<h1>${esc(t("mk_basket"))}</h1><div class="mk-empty">${o.icon("ui-cart")}<p><strong>${esc(t("mk_empty"))}</strong></p><button type="button" class="${o.btn.primary}" data-act="mk:home">${esc(t("mk_browse"))}</button></div>`;
   return `<h1>${esc(t("mk_basket"))}</h1>${shops.map((shop) => { const r = mkReceive(s, w, shop.id), cur = r.lines[0]!.x.currency;
     return `<section class="mk-box"><h2>${esc(t("mk_from", { shop: shop.name }))}</h2><ul class="mk-lines" data-order="fixed" data-why="time_size">${r.lines.map(({ x, qty }) => `<li><span class="mk-lname">${esc(x.name)}</span><span class="mk-qty"><button type="button" class="mk-q" data-act="mk:less:${esc(x.id)}" aria-label="${esc(`${t("mk_less")}: ${x.name}`)}">${o.icon("ui-minus")}</button><span aria-live="polite">${esc(o.num(qty))}</span><button type="button" class="mk-q" data-act="mk:more:${esc(x.id)}" aria-label="${esc(`${t("mk_more")}: ${x.name}`)}">${o.icon("ui-plus")}</button></span><span class="mk-line">${esc(o.money(x.price * qty, x.currency))}</span></li>`).join("")}</ul>
-    <dl class="mk-sums"><div><dt>${esc(t("products"))}</dt><dd>${esc(o.money(goodsOf(r.lines), cur))}</dd></div></dl>${r.split ? noticeHtml(t, { level: "warning", text: t("mk_split"), how: t("mk_split_how") }) : `<button type="button" class="${o.btn.primary}" data-act="mk:receive:${esc(shop.id)}">${esc(t("mk_continue"))}</button>`}</section>`; }).join("")}`;
+    <dl class="mk-sums"><div><dt>${esc(t("products"))}</dt><dd>${esc(o.money(r.before, cur))}</dd></div>${savedRow(r, o, cur)}</dl>${saverSaid(r, o, shop.name, cur)}${r.split ? noticeHtml(t, { level: "warning", text: t("mk_split"), how: t("mk_split_how") }) : `<button type="button" class="${o.btn.primary}" data-act="mk:receive:${esc(shop.id)}">${esc(t("mk_continue"))}</button>`}</section>`; }).join("")}`;
 }
 /** The first day a regular order may come: there is always time to tell the person first. */
 export const mkFirstDay = (w: MkWorld): number => Math.floor((w.now ?? Date.now() / 1000) / 86_400) + MARKET.regular.tell_days;
@@ -219,7 +230,7 @@ function receiveHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
   const named = (c: MkChoice): string => t(c.by === "matched" ? "mk_partner" : "mk_own");
   const from = r.way !== "delivery" ? "" : `${r.closed ? noticeHtml(t, { level: "info", text: t("mk_too_far") }) : ""}${r.choices.length ? `<fieldset class="mk-choose" data-order="fixed" data-why="time_size"><legend>${esc(t("mk_who_brings"))}</legend>${r.choices.map((c) => `<label><input type="radio" name="mkBy" data-act="toggle:mk:by:${esc(c.id)}"${c.id === r.choice?.id ? " checked" : ""}><span class="mk-by"><strong>${esc(named(c))}</strong><span class="mk-fee">${esc(fee(c.buyer_pays))}</span>
     ${c.minutes === null ? "" : `<span class="mk-sub">${esc(t("mk_minutes", { n: o.num(c.minutes) }))}</span>`}${c.stars === null ? "" : `<span class="mk-sub">${esc(t("mk_out_of", { stars: o.num(c.stars / 10, 1) }))}</span>`}${c.seller_pays ? `<span class="mk-sub">${esc(t("mk_shop_pays", { amount: o.money(c.seller_pays, cur) }))}</span>` : ""}</span></label>`).join("")}</fieldset>` : ""}`;
-  const sums = r.totals ? `<dl class="mk-sums"><div><dt>${esc(t("products"))}</dt><dd>${esc(o.money(r.totals.goods, cur))}</dd></div>${r.choice ? `<div><dt>${esc(t("mk_fee"))}</dt><dd>${esc(fee(r.totals.delivery))}</dd></div>` : ""}<div class="mk-total"><dt>${esc(t("mk_full"))}</dt><dd>${esc(o.money(r.totals.total, cur))}</dd></div></dl>` : "";
+  const sums = r.totals ? `<dl class="mk-sums"><div><dt>${esc(t("products"))}</dt><dd>${esc(o.money(r.before, cur))}</dd></div>${savedRow(r, o, cur)}${r.choice ? `<div><dt>${esc(t("mk_fee"))}</dt><dd>${esc(fee(r.totals.delivery))}</dd></div>` : ""}<div class="mk-total"><dt>${esc(t("mk_full"))}</dt><dd>${esc(o.money(r.totals.total, cur))}</dd></div></dl>${saverSaid(r, o, r.shop.name, cur)}` : "";
   const off = w.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`;
   return `<h1>${esc(t("mk_from", { shop: r.shop.name }))}</h1><section class="mk-box">${ways}${from}${mcRepeatHtml(r.lines.map((l) => l.x), r.shop.regular_off_bps, r.repeat ? s.often : "", s.mostPct, (p) => mkRegularMost(r.totals?.total ?? 0, p), cur, mkFirstDay(w), o.lang, { ...o, online: w.online })}${sums}${w.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}
     <div class="mk-acts"><button type="button" class="${o.btn.primary}" data-act="mk:pay"${r.totals ? off : " disabled"}>${esc(t(r.repeat ? "mk_reg_online" : "mk_to_pay"))}</button>${r.totals?.cash ? `<button type="button" class="${o.btn.secondary}" data-act="mk:cash"${off}>${esc(t("mk_cash"))}</button>` : ""}</div><p class="mk-note">${esc(t("mk_track_note"))}</p></section>`;

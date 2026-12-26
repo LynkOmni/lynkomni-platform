@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "Cselekedhet, miután az illető igent mond.",
   "aq_all": "Minden, amit a LynkAssist tesz",
@@ -37,6 +37,7 @@
   "aq_s_menus": "Eligazodás",
   "aq_s_money": "Pénz",
   "aq_s_notifications": "Értesítések",
+  "aq_s_office": "Iroda",
   "aq_s_orders": "Rendelések",
   "aq_s_safety": "Biztonság",
   "aq_s_security": "Biztonság",
@@ -150,6 +151,18 @@
   "cp_parts": "Az irányítóközpont részei",
   "cp_revenue": "Bevétel",
   "cp_review": "Időben eldöntött ellenőrzések",
+  "cp_sv_apart": "Nincs dollárárfolyam: {list}",
+  "cp_sv_currency": "Pénznem",
+  "cp_sv_day": "Nap",
+  "cp_sv_month": "Hónap",
+  "cp_sv_note": "A saját eladásainkat a csomagoknál már beszámítottuk, ezért soha nem adjuk hozzá újra.",
+  "cp_sv_own": "Saját csomagjaink a LynkSaver kedvezményével",
+  "cp_sv_period": "Időszak",
+  "cp_sv_plans": "Csomagok",
+  "cp_sv_received": "Megérkezett",
+  "cp_sv_share": "A LynkOmni része",
+  "cp_sv_week": "Hét",
+  "cp_sv_year": "Év",
   "cp_totals": "Csak összesítés. Sem céget, sem személyt nem nevezünk meg.",
   "cp_trust": "Méltányosság és jelentések",
   "cp_week": "Ezen a héten",
@@ -375,7 +388,6 @@
   "si_x_stop": "Hárman mondták, hogy becsapta őket",
   "si_x_why": "Hogy a rendelései készen várják",
   "si_yes": "Igen, mindenki használhatja",
-  "title": "Irányítóközpont",
-  "aq_s_office": "Iroda"
+  "title": "Irányítóközpont"
  }
 }

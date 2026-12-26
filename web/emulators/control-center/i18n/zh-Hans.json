@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "1138404ad2e42e4145d808334f21c511fd99b6ba9e92d17809fcbd9c6ed6d90b",
+ "source_sha256": "39d4f4dd16f8e9faaf004112cc6fdc9dfa9ccc5db1116e2d847eec9bd1c6bb55",
  "texts": {
   "aq_acts": "对方同意后可以执行操作。",
   "aq_all": "LynkAssist 所做的一切",
@@ -37,6 +37,7 @@
   "aq_s_menus": "查找路径",
   "aq_s_money": "资金",
   "aq_s_notifications": "通知",
+  "aq_s_office": "办公室",
   "aq_s_orders": "订单",
   "aq_s_safety": "人身安全",
   "aq_s_security": "安全",
@@ -150,6 +151,18 @@
   "cp_parts": "控制中心的各部分",
   "cp_revenue": "收入",
   "cp_review": "按时决定的核查",
+  "cp_sv_apart": "没有美元汇率：{list}",
+  "cp_sv_currency": "币种",
+  "cp_sv_day": "日期",
+  "cp_sv_month": "月份",
+  "cp_sv_note": "自有销售已计入套餐，因此绝不会重复相加。",
+  "cp_sv_own": "通过 LynkSaver 售出的自有套餐",
+  "cp_sv_period": "期间",
+  "cp_sv_plans": "套餐",
+  "cp_sv_received": "已收到",
+  "cp_sv_share": "LynkOmni 的份额",
+  "cp_sv_week": "周",
+  "cp_sv_year": "年",
   "cp_totals": "仅为总数，不显示任何商家或个人的名字。",
   "cp_trust": "公平与报告",
   "cp_week": "本周",
@@ -375,7 +388,6 @@
   "si_x_stop": "三个人说自己受骗了",
   "si_x_why": "让您到达时订单已准备好",
   "si_yes": "是,所有人都可以使用",
-  "title": "控制中心",
-  "aq_s_office": "办公室"
+  "title": "控制中心"
  }
 }
