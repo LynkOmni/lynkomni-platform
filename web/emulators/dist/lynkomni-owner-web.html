@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SnMf9Xk43CwVD2s9aUY4ddqgy86qN2AYVR+jLQv1UDQ=' 'sha256-D0yZb7kcET+tXBUoLi2Xx9DUHasJLu21hITCacoKUZ4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SnMf9Xk43CwVD2s9aUY4ddqgy86qN2AYVR+jLQv1UDQ=' 'sha256-cN5c9CdmDnwBI7Y5g8/fQ99SQ8britLkjbBkiR9Hfj8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -42014,6 +42014,9 @@ class OfficeView {
             if (prices.length)
                 out.prices = prices.map((p) => { const h = there.get(p.sku); return { id: p.sku, name: S.items.find((i) => i.sku === p.sku)?.name ?? p.sku, currency: cur, price: p.price, cost: h && h.qty > 0 && h.value >= 0 ? Number((2000n * BigInt(h.value) + BigInt(h.qty)) / (2n * BigInt(h.qty))) : null }; });
         }
+        const booked = this.bo.forTomorrow();
+        if (booked)
+            out.bookings = booked;
         return out;
     }
     takeJump() { const w = this.ow.jump; this.ow.jump = ""; if (w)
@@ -68373,10 +68376,13 @@ function rtWeekSummary(sales, costs, today) {
 function rtTomorrowBookings(bookings, today) {
     const tomorrow = rtDay(today) + 1, rows = bookings.filter((b) => rtDay(b.day) === tomorrow && b.state !== "cancelled").sort((a, b) => a.start - b.start || a.end - b.end || rtText(a.id, b.id)), clash = new Set();
     rows.forEach((a, n) => { for (const b of rows.slice(n + 1))
-        if (a.with && a.with === b.with && b.start < a.end && a.start < b.end) {
+        if (a.clash === undefined && b.clash === undefined && a.with && a.with === b.with && b.start < a.end && a.start < b.end) {
             clash.add(a.id);
             clash.add(b.id);
         } });
+    for (const b of rows)
+        if (b.clash)
+            clash.add(b.id);
     return { rows: rows.map((b) => ({ id: b.id, start: b.start, end: b.end, with: b.with, clash: clash.has(b.id), to_confirm: b.state !== "confirmed" })), clashes: clash.size };
 }
 function rtRentDue(rents, today) {
@@ -81260,6 +81266,34 @@ class BookView {
         this.day = c.today;
         this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000;
         this.make();
+    }
+    forTomorrow() {
+        const B = this.B, out = [];
+        if (!B.bookings.length)
+            return null;
+        for (const p of B.places) {
+            const day = bkDay(bkDate(this.now, p.zone), 1), from = bkAt(day, 0, p.zone), shared = new Map();
+            for (const d of B.day(p.id, day, this.who) ?? []) {
+                if (d.from < from || d.state === "held" || d.state === "cancelled" || d.state === "no_show")
+                    continue;
+                const b = B.get(d.booking), name = B.service(d.service).name, row = { id: d.booking, day, start: bkMinute(d.from, p.zone), end: Math.min(1440, bkMinute(d.from, p.zone) + Math.round((d.to - d.from) / 60)), with: [name, d.units.map((u) => B.units.find((x) => x.id === u)?.name ?? "").filter(Boolean).join(", ")].filter(Boolean).join(" \u00b7 "), state: d.state === "asked" ? "booked" : "confirmed", clash: d.clash }, s = b.session ? shared.get(b.session) : undefined;
+                if (s) {
+                    s.guests += d.guests;
+                    s.row.with = `${s.name} (${s.guests})`;
+                    if (d.clash)
+                        s.row.clash = true;
+                    if (row.state === "booked")
+                        s.row.state = "booked";
+                    continue;
+                }
+                if (b.session) {
+                    row.with = `${name} (${d.guests})`;
+                    shared.set(b.session, { row, name, guests: d.guests });
+                }
+                out.push(row);
+            }
+        }
+        return out;
     }
     make() {
         const dg = (x) => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));

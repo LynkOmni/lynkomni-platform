@@ -33,6 +33,14 @@ test("the tasks read the business's own invoices, stock and prices once it has a
   const r = read(); assert.deepEqual(r.items, [{ id: "RICE", name: "Rice", on_hand: 9000 }]); assert.equal(r.prices![0]!.cost, 24000);
   const k = new RkTask({ ...host(r), number: (x) => x }, "tomorrow_stock"); assert.match(text(k.html()), /Rice To order: 1\.334 Needed tomorrow: 10\.334\. There: 9\./);
 });
+test("tomorrow's bookings come from LynkBooking once there are any, without a name", async () => {
+  const { OfficeView } = await import("../src/officeview.js"), { NAV } = await import("../src/navigation.generated.js");
+  const v = new OfficeView({ t: (k: string) => k, money: String, icon: () => "", chip: (x: string) => x, nav: NAV, role: "owner", user: "u-owner", today: "2026-12-25", taxBp: () => 0 } as never), read = (): RkRecords => (v as unknown as { chatRecords: () => RkRecords }).chatRecords();
+  assert.equal(read().bookings, undefined); (v.bo as unknown as { loadSample: () => void }).loadSample();
+  const B = (v.bo as unknown as { B: import("../src/booklive.js").LiveBooking }).B, got = read().bookings!, day = got.map((b) => b.day);
+  assert.deepEqual(got.map((b) => [b.start, b.end, b.state, b.clash]), [[600, 660, "confirmed", false]]);   // ten to eleven; stays that began before and holds are left out
+  assert.ok(day.every((d) => d === "2026-12-26")); assert.ok(got.every((b) => b.start < b.end && b.with && !B.bookings.some((x) => x.customer && b.with.includes(x.customer))));
+});
 test("two documents on screen: every difference in words, figures apart, never without both texts", async () => {
   const { RvCompare } = await import("../src/riancompareview.js"), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: (got) => got("b.txt", { ok: true, text: "Rent is 165 USD. Water is paid. New <b>line</b>.", pages: 1, left_out: 0 }), change: () => undefined, lang: "en", langName: "English", pick: () => ({ why: "busy" }) });
   v.act("go"); assert.match(v.html(), /role="status"/); v.input("cmpa", "Rent is 150 USD. Water is paid. Pets are fine."); v.act("fileb"); v.act("go");

@@ -60,11 +60,12 @@ export function rtWeekSummary(sales: readonly RtAmount[], costs: readonly RtAmou
   return { weeks: [...out.values()].sort((a, b) => rtText(a.currency, b.currency)), left_out };
 }
 
-export interface RtBooking { id: string; day: string; start: number; end: number; with: string; state: "booked" | "confirmed" | "cancelled" }
+export interface RtBooking { id: string; day: string; start: number; end: number; with: string; state: "booked" | "confirmed" | "cancelled"; /** Where the booking service knows it itself: several people may well share one class or one kind of room. */ clash?: boolean }
 /** Tomorrow's bookings in time order, with clashes and what nobody has confirmed. */
 export function rtTomorrowBookings(bookings: readonly RtBooking[], today: string): { rows: { id: string; start: number; end: number; with: string; clash: boolean; to_confirm: boolean }[]; clashes: number } {
   const tomorrow = rtDay(today)! + 1, rows = bookings.filter((b) => rtDay(b.day) === tomorrow && b.state !== "cancelled").sort((a, b) => a.start - b.start || a.end - b.end || rtText(a.id, b.id)), clash = new Set<string>();
-  rows.forEach((a, n) => { for (const b of rows.slice(n + 1)) if (a.with && a.with === b.with && b.start < a.end && a.start < b.end) { clash.add(a.id); clash.add(b.id); } });
+  rows.forEach((a, n) => { for (const b of rows.slice(n + 1)) if (a.clash === undefined && b.clash === undefined && a.with && a.with === b.with && b.start < a.end && a.start < b.end) { clash.add(a.id); clash.add(b.id); } });
+  for (const b of rows) if (b.clash) clash.add(b.id);
   return { rows: rows.map((b) => ({ id: b.id, start: b.start, end: b.end, with: b.with, clash: clash.has(b.id), to_confirm: b.state !== "confirmed" })), clashes: clash.size };
 }
 

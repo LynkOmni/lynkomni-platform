@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2JVOt02JKbW8mQUmUtwidhcQkC4x73MXgmUgHdEMGkk=' 'sha256-2vWc5htFwnyz/wt/AAraZ2LWiiMjfquhe7bhbWtwsEk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2JVOt02JKbW8mQUmUtwidhcQkC4x73MXgmUgHdEMGkk=' 'sha256-Ku5phX+lentxUwzvQ1uWAzdsy7Hp1QhZrEBIlbQJnYY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -25900,10 +25900,13 @@ function rtWeekSummary(sales, costs, today) {
 function rtTomorrowBookings(bookings, today) {
     const tomorrow = rtDay(today) + 1, rows = bookings.filter((b) => rtDay(b.day) === tomorrow && b.state !== "cancelled").sort((a, b) => a.start - b.start || a.end - b.end || rtText(a.id, b.id)), clash = new Set();
     rows.forEach((a, n) => { for (const b of rows.slice(n + 1))
-        if (a.with && a.with === b.with && b.start < a.end && a.start < b.end) {
+        if (a.clash === undefined && b.clash === undefined && a.with && a.with === b.with && b.start < a.end && a.start < b.end) {
             clash.add(a.id);
             clash.add(b.id);
         } });
+    for (const b of rows)
+        if (b.clash)
+            clash.add(b.id);
     return { rows: rows.map((b) => ({ id: b.id, start: b.start, end: b.end, with: b.with, clash: clash.has(b.id), to_confirm: b.state !== "confirmed" })), clashes: clash.size };
 }
 function rtRentDue(rents, today) {

@@ -102,10 +102,11 @@ def _half_away(n, d):
 
 
 def tomorrow_bookings(bookings, today):
-    """bookings: [{"id", "day", "start", "end" (minutes of the day), "with", "state": "booked" | "confirmed" | "cancelled"}]."""
+    """bookings: [{"id", "day", "start", "end" (minutes of the day), "with", "state": "booked" | "confirmed" | "cancelled"}]; "clash" where the booking service knows it itself
+    (several people may well share one class or one kind of room), otherwise two at once with the same one clash."""
     tomorrow = _day(today) + 1
     rows = sorted((b for b in bookings if _day(b.get("day")) == tomorrow and b["state"] != "cancelled"), key=lambda b: (b["start"], b["end"], b["id"]))
-    clash = {x for n, a in enumerate(rows) for b in rows[n + 1:] if a["with"] and a["with"] == b["with"] and b["start"] < a["end"] and a["start"] < b["end"] for x in (a["id"], b["id"])}
+    clash = {x for n, a in enumerate(rows) for b in rows[n + 1:] if "clash" not in a and "clash" not in b and a["with"] and a["with"] == b["with"] and b["start"] < a["end"] and a["start"] < b["end"] for x in (a["id"], b["id"])} | {b["id"] for b in rows if b.get("clash")}
     return {"rows": [{"id": b["id"], "start": b["start"], "end": b["end"], "with": b["with"], "clash": b["id"] in clash, "to_confirm": b["state"] != "confirmed"} for b in rows], "clashes": len(clash)}
 
 
