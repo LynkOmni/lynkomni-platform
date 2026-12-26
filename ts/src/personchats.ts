@@ -50,11 +50,11 @@ export function pcInboxHtml(reg: ChatRegister, rows: readonly PcShown[], blocked
   return `<ul class="list pc-inbox" role="list" data-order="fixed" data-why="time_size">${order.list.map(row).join("")}</ul>${none}${gone}<p class="pc-note">${o.icon("ui-lock")}<span>${o.esc(o.t("ch_protected_note"))}</span></p>`;
 }
 /** Above a conversation with a business: who it is (verified, in words), the look-alike warning and the first-contact notice. */
-export function pcHeadHtml(b: PcBusiness, o: PcLook, x: { lookAlike: PcBusiness | null; firstContact: boolean }): string {
+export function pcHeadHtml(b: PcBusiness, o: PcLook, x: { lookAlike: PcBusiness | null; firstContact: boolean; /** Who is there, with the ring, drawn by the shared chat header; it holds the business's name. */ whoHtml?: string }): string {
   const mark = b.verified ? `<span class="pc-verified">${o.icon("ui-check")}<span>${o.esc(o.t("pc_verified"))}</span></span>` : "";
   const warn = x.lookAlike ? noticeHtml(o.t, { level: "warning", text: o.t("pc_lookalike", { name: `${x.lookAlike.name} (@${x.lookAlike.username})` }) }) : "";
   const first = x.firstContact ? noticeHtml(o.t, { level: "info", text: o.t("pc_first") }) : "";
-  return `<header class="pc-head"><span class="pc-who"><span class="pc-name" data-names="off">${o.esc(b.name)}</span><span class="pc-user" dir="ltr">@${o.esc(b.username)}</span></span>${mark}</header>${warn}${first}`;
+  return `<header class="pc-head"><span class="pc-who">${x.whoHtml || `<span class="pc-name" data-names="off">${o.esc(b.name)}</span>`}<span class="pc-user" dir="ltr">@${o.esc(b.username)}</span></span>${mark}</header>${warn}${first}`;
 }
 export interface PcState { muted: string | null; stopped: boolean; blocked: boolean; reportOpen: boolean; reported: boolean }
 /** The person's choices for one conversation: mute, stop its offers, block, report with a reason. LynkSupport offers mute only. */

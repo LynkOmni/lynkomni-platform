@@ -1276,6 +1276,25 @@ class OwnHelp:
             s.waits.remove(w)
         s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports", "times", "views", "partners")}})
 
+    def finding(s, id_, at):
+        """How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is
+        being looked for and nobody is there now, so the page says only the promised time. Never says somebody is there who is not."""
+        t = s.find(id_)
+        if not t: return {"state": ""}
+        if not s._is_open(t): return {"state": "solved"}
+        cal = s._of(t)[1]; p = s.person(t["helper"]) if t["helper"] else None; free = lambda x: x["online"] and "lost" not in x
+        nobody = lambda: {"state": "closed", "opens": bizcal.add(cal, at, 1) - 1} if bizcal.minutes(cal, at, at + 1) == 0 else {"state": ""}
+        if p:
+            if "lost" in p: return {"state": "back", "name": p["name"]}
+            if not p["online"]: return nobody()
+            said = any(m["from"] == "helper" and m["who"] == p["id"] for m in t["messages"]); return {"state": "reading" if not said else "supervisor" if t["kept"] else "online", "name": p["name"]}
+        if not any(free(x) for x in s._who(t)): return nobody()
+        last = t["steps"][-1]
+        if last["what"] == "back_in_line" and last.get("why") == "helper_lost":
+            g = [x["to"] for x in t["steps"] if x["what"] == "given" and x.get("to")]; h = s.person(g[-1]) if g else None
+            if h and h["name"]: return {"state": "lost", "name": h["name"]}
+        if last["what"] == "passed": return {"state": "team", "team": (s._in(s.teams, t["team"]) or {"name": ""})["name"]}
+        return {"state": "next" if s.line(t["team"], at)[0] is t else "looking"}
     def for_customer(s, customer, id_):
         """What a customer sees of their own ticket: no notes, no reasons between staff, no other customer."""
         t = s.find(id_)

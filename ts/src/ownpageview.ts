@@ -15,7 +15,7 @@ import { uploadHtml } from "./placeholder.js";
 import { newSvState, visitorHtml } from "./supportvisit.js";
 import type { SvState } from "./supportvisit.js";
 import { threadHtml } from "./chatview.js";
-import type { ChatLook, ChatMsg } from "./chatview.js";
+import type { ChatLook, ChatMsg, ThreadView } from "./chatview.js";
 import type { ChatRegister } from "./chat.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
@@ -65,11 +65,16 @@ function owpTalk(L: OwpLook, st: OwpState, T: OhTicket, messages: readonly OhMes
   });
   return out;
 }
+/** Who is there, round the business's own logo: the ring turns only while somebody is really looked for (chat register, identity.finding). */
+export function owpWho(L: OwpLook, st: OwpState, T: OhTicket): NonNullable<ThreadView["identity"]> {
+  const f = st.D.finding(T.id, st.now), name = owpWhole(st).look.name || st.looks.now.get("main")!.look.name, logoHtml = olvLogo(name, st.logos.get(st.brand) ?? ""), state = st.online || f.state === "solved" ? f.state : "offline";
+  return { who: "business", business: name, ...(logoHtml ? { logoHtml } : {}), ...(state ? { state, values: { ...(f.name ? { name: f.name } : {}), ...(f.team ? { team: f.team } : {}), ...(f.opens === undefined ? {} : { when: L.when(f.opens) }) } } : {}) };
+}
 /** One's own ticket: the conversation, the business's words for this moment, and the rating once it is solved. */
 function owpTicket(L: OwpLook, st: OwpState, T: OhTicket): string {
   const { t, esc } = L, m = owpWhole(st).more, seen = st.D.forCustomer(st.me!.id, T.id)!, words = T.step === "waiting" ? olWord(m, owpMoment(st).open ? "waiting" : "away", L.lang) : T.step === "solved" ? olWord(m, "solved", L.lang) : "", rates = olvRates(L, m);
   const rate = T.solved === null ? "" : T.stars !== null ? `<p dir="auto">${esc(olWord(m, "thanks", L.lang) || t("owp_thanks"))}</p>` : `<p dir="auto"><strong>${esc(olSay(m.rating.ask, L.lang) || t("olv_r_hint"))}</strong></p><div class="owp-rate" role="group" aria-label="${esc(t(`olv_r_${m.rating.style}`))}">${rates.map((r) => `<button type="button" data-act="owp:rate:${r.stars}" aria-label="${esc(`${r.word ? `${r.word}, ` : ""}${L.num(r.stars)} / ${L.num(5)}`)}">${r.svg}</button>`).join("")}</div>`;
-  return `<div class="sup-btns">${owpBtn(L, "owp:back", "back")}</div><section class="sup-card ohv-talk"><p><strong>${esc(owpStep(L, T))}</strong> <span class="sup-ref"><bdi>${esc(T.ref)}</bdi></span></p>${words ? `<p dir="auto">${esc(words)}</p>` : ""}${threadHtml(L.reg, L.chat, { id: T.id, kind: "customer_business", title: owpWhole(st).look.name, side: "internal", msgs: owpTalk(L, st, T, seen.messages), online: st.online, draft: st.draft, draftHint: t("sup_is_delivery_late"), warning: st.warn, readerShowsSeen: true, act: "ch", ...(st.details ? { details: st.details } : {}) })}<input type="file" id="owpFile" class="ohv-file" data-in="owp:file" tabindex="-1" aria-label="${esc(t("ohv_f_add"))}">${seen.messages.filter((x) => x.from === "customer" && x.file?.state === "checking").map((x) => uploadHtml(x.file!.name, st.online ? 100 : 0, st.online ? "sent" : "queued", t)).join("")}</section>${rate ? `<section class="sup-card">${rate}${T.step === "solved" ? `<p>${esc(t("owp_reopen", { when: L.when(T.solved! + SUPPORT_PLANS.desk.reopen_minutes) }))}</p>` : ""}</section>` : ""}`;
+  return `<div class="sup-btns">${owpBtn(L, "owp:back", "back")}</div><section class="sup-card ohv-talk"><p><strong>${esc(owpStep(L, T))}</strong> <span class="sup-ref"><bdi>${esc(T.ref)}</bdi></span></p>${words ? `<p dir="auto">${esc(words)}</p>` : ""}${threadHtml(L.reg, L.chat, { id: T.id, kind: "customer_business", title: owpWhole(st).look.name, side: "internal", msgs: owpTalk(L, st, T, seen.messages), identity: owpWho(L, st, T), online: st.online, draft: st.draft, draftHint: t("sup_is_delivery_late"), warning: st.warn, readerShowsSeen: true, act: "ch", ...(st.details ? { details: st.details } : {}) })}<input type="file" id="owpFile" class="ohv-file" data-in="owp:file" tabindex="-1" aria-label="${esc(t("ohv_f_add"))}">${seen.messages.filter((x) => x.from === "customer" && x.file?.state === "checking").map((x) => uploadHtml(x.file!.name, st.online ? 100 : 0, st.online ? "sent" : "queued", t)).join("")}</section>${rate ? `<section class="sup-card">${rate}${T.step === "solved" ? `<p>${esc(t("owp_reopen", { when: L.when(T.solved! + SUPPORT_PLANS.desk.reopen_minutes) }))}</p>` : ""}</section>` : ""}`;
 }
 export function ownPageHtml(L: OwpLook, st: OwpState): string {
   const T = st.open ? owpMine(st).find((x) => x.id === st.open) : undefined, said = st.msg ? noticeHtml(L.t, st.msg) : "", off = st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sow_offline") });

@@ -85,7 +85,7 @@ import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { RianDemo } from "../../../ts/src/riandemo.js";
-import { chatDigest, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
+import { chatDigest, chatHeaderHtml, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import { chatWords } from "../../../ts/src/chatlinks.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
@@ -658,7 +658,7 @@ const statePic = (kind: StateKind): Pic | null => {
 };
 // ---- Chats (CHAT UPDATE 74; section 7 row 74.9): a person's one inbox with businesses and LynkSupport, on the shared chat part ----
 /** A sample conversation. Its business words are the business's own; a text that is a word name is translated when drawn. */
-interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; startedBy: "me" | "business"; orders: number; unread: number; msgs: ChatMsg[] }
+interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; /** The helper who is in this chat now. */ helper?: string; startedBy: "me" | "business"; orders: number; unread: number; msgs: ChatMsg[] }
 const PC_AGO = (minutes: number): number => Date.now() - minutes * 60_000;
 const pcSample = (id: string, out: boolean, author: string, text: string, minutes: number): ChatMsg => { const at = PC_AGO(minutes);
   return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
@@ -668,7 +668,7 @@ setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profil
 const PC = {
   threads: [
     { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
-    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90), pcSample("k3", false, "business", "https://mamas-kitchen.example/menu", 89)] },
+    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, helper: "Ama", startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90), pcSample("k3", false, "business", "https://mamas-kitchen.example/menu", 89)] },
     { id: "coop", business: "hillside.coop", name: "Hillside Cooperative", startedBy: "business", orders: 1, unread: 1, msgs: [{ ...pcSample("h1", false, "business", "", 40), card: { kind: "vote_invitation", label: "v1" } }] },
     { id: "copy", business: "mamas_kitchen", name: "Mamas Kitchen", startedBy: "business", orders: 0, unread: 1, msgs: [pcSample("c1", false, "business", "pc_sample_open", 30), pcSample("c2", false, "business", "https://lynk-omni.example/pay", 29)] },
   ] as PcThread[],
@@ -723,6 +723,11 @@ function pcAct(rest: string): void {
       PC.reported.add(th.business); PC.blocked.add(th.business); S.pcReport = false; record("BusinessReported", "server", { business: th.business, reason: id, desk }); draw(); return; }
   }
 }
+/** Who is there at a business: its helper by name while they are in this chat, looking while the person waits for a first answer, else nothing. */
+function pcWho(th: PcThread): { state?: string; values?: Record<string, string> } {
+  const last = th.msgs[th.msgs.length - 1]; if (!pcOnline()) return { state: "offline" };
+  return th.helper ? { state: "online", values: { name: th.helper } } : last?.out && last.state !== "queued" ? { state: "looking" } : {};
+}
 /** The Chats part of Messages: the one inbox, or one conversation with who it is, the warnings and the person's choices. */
 function pcPage(): string {
   const look = pcLook(), th = pcOpen();
@@ -734,7 +739,7 @@ function pcPage(): string {
   const known = PC.threads.filter((x) => x.verified).map((x) => ({ username: x.business, name: x.name, verified: true }));
   const me = { username: th.business, name: th.name, verified: th.verified }, like = th.support ? null : pcLookAlike(me, known);
   const blocked = !th.support && PC.blocked.has(th.business);
-  const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
+  const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, whoHtml: th.support ? "" : chatHeaderHtml(CHAT, look, { who: "business", business: th.name, ...pcWho(th) }), firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
   const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
     warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", ...(th.support ? { identity: { who: "assistant" as const } } : {}) });

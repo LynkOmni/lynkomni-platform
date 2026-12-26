@@ -48,6 +48,14 @@ def needs(topic, service="", issue=None):
     return {"skill": skill, "right": (i or {}).get("right")}
 
 
+def shop_first(topic, side="internal", asks="person", asked=None, at=0):
+    """A buyer's order is the shop's first. "shop": ask it now; "wait": it still has time, until the minute given; "ours": LynkOmni helps. asked and at are minutes since 1970."""
+    x = R["shop_first"]
+    if topic != x["topic"] or side != x["side"] or asks != x["asks"]: return ("ours", None)
+    if asked is None: return ("shop", None)
+    until = asked + x["days"] * 1440; return ("wait", until) if at < until else ("ours", None)
+
+
 def can_solve(t, h):
     """Skill and right, and none of the people a ticket is closed to. A helper without a skill list knows their own desk's issues."""
     if h["id"] in t.get("about", ()) or t["account"] == h["id"] or t["account"] in h.get("knows", ()):

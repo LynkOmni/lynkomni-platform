@@ -86,7 +86,7 @@ def walk(seed, tier, steps):
             lambda: ("setSignIn", [lead(), {"domain": pick(["Kivu.example", "kivu", "a.b.example "]), "only": pick([True, False]), "team": ids(d.teams)}, at]), lambda: ("removeSignIn", [by, at]) if rnd.random() < .3 else ("letIn", [by, False]), lambda: ("signInAnswer", [pick([True, True, False]), at]), lambda: ("letIn", [by, pick([True, False])]),
             *[lambda: ("fromCompany", [{"change": pick(["add", "add", "update", "suspend", "remove"]), "user": pick(["p1", "p5", "p6", "ama"]), "name": pick(["Zoe", "Max", ""]), "langs": pick([["fr"], []])}, at])] * 2,
             lambda: ("setStrict", [lead(), strict(), at]), lambda: ("askData", [lead(), at]), *[lambda: ("agree", [by, ids(d.waits), pick([True, True, False]), at])] * 2, lambda: ("needsWhy", [by, t, at]), lambda: ("look", [by, t, pick(["She called about it", ""]), at]), lambda: ("clear", [at]), lambda: ("takeData", [lead(), at]),
-            lambda: ("forecast", [by, at]), lambda: ("advice", [by, at]), lambda: ("useAdvice", [by, tip(), at]), *([lambda: ("hush", [by, tip(), at])] if rnd.random() < .2 else []), lambda: ("forCustomer", [cust(), t]),
+            *[lambda: ("finding", [t, at + pick([0, 0, 900])])] * 4, lambda: ("forecast", [by, at]), lambda: ("advice", [by, at]), lambda: ("useAdvice", [by, tip(), at]), *([lambda: ("hush", [by, tip(), at])] if rnd.random() < .2 else []), lambda: ("forCustomer", [cust(), t]),
             *([lambda: ("tryStart", [lead(), at])] if not d.practice or rnd.random() < .1 else []), *([tried] * 8 if d.practice else []), lambda: ("tryChanges", []), *[lambda: ("tryRun", [lead(), at])] * (4 if d.practice else 1), *[lambda: ("goLive", ["ama", at])] * (6 if d.practice and d.practice["tried"] else 1), lambda: ("goLive", [by, at]), lambda: ("takeBack", [lead(), at]), lambda: ("tryStop", [by, at]) if rnd.random() < .3 else ("tryChanges", [])])()
         out.append([op, args, run(d, op, args)])
     return {"tier": tier, "offset": first_offset(seed), "steps": out, "end": print_of(d.state())}
@@ -148,6 +148,20 @@ def falling():
     return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
 
 
+def ring():
+    """The ring round the business's logo, moment by moment, on a small desk of two helpers and the owner."""
+    d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON
+    def go(op, *args): r = run(d, op, list(args)); out.append([op, list(args), r]); return r
+    for i in ("ana", "ben"): go("addPerson", "ama", {"id": i, "name": i.title(), "role": "helper", "teams": ["t1"], "langs": ["en"]}, at); go("setOnline", i, True, at)
+    go("setOnline", "ama", False, at)
+    # the ring round the business's logo, moment by moment: next, looking, reading, online, back, lost, another team, a lead, solved, closed, and nobody there
+    now = at + 40; m = go("addTeam", "ama", {"name": "Repairs", "hours": d.hours[0]["id"]}, now)["id"]; one, two = (go("open", {"customer": f"r{i}", "name": "Jean", "way": "chat", "text": "The printer", "lang": "en", "at": now + i, "brand": "main", "origin": f"r{i}"})["id"] for i in (1, 2)); see = lambda t, w: go("finding", t, w)
+    see(one, now + 2); see(two, now + 2); go("assign", now + 2); see(one, now + 2); h = d.find(one)["helper"]; go("say", h, one, "Hello", now + 3, 9, "ring1"); see(one, now + 3); go("write", "r1", one, "And now?", now + 4, "ring2"); go("dropped", h, now + 4); see(one, now + 4); go("tick", now + 9); see(one, now + 9); go("assign", now + 9)
+    h = d.find(two)["helper"]; go("pass", h, two, m, "a repair", now + 10); see(two, now + 10); go("setPerson", "ama", h, {"name": "Ben", "teams": ["t1", m], "langs": ["en"]}, now + 10); see(two, now + 10); go("assign", now + 10); h = d.find(two)["helper"] or h; go("pass", h, two, "t1", "not ours", now + 11); go("setOnline", "ama", True, now + 11); go("assign", now + 11); see(two, now + 11)
+    go("say", "ama", two, "I am the lead", now + 12, 99, "ring3"); see(two, now + 12); go("solve", "ama", two, now + 13); see(two, now + 13); go("setOnline", "ama", False, now + 14); [go("setOnline", x, False, now + 14) for x in ("ana", "ben")]; three = go("open", {"customer": "r3", "name": "Jean", "way": "chat", "text": "Hi", "lang": "en", "at": now + 14, "brand": "main", "origin": "r3"})["id"]; see(three, now + 14); see(three, now + 900); see("none", now)
+    return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
+
+
 def shop():
     """A shop on Max tries its set-up: refunds go straight to Money, and are 40 of its 60 past tickets. Worked by hand in tests/test_own_help.py."""
     d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON
@@ -201,7 +215,7 @@ def print_of(state):
 
 
 def text():
-    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), falling(), hotel()]
+    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), falling(), ring(), hotel()]
     return json.dumps({"about": "GENERATED by tools/own_help_vectors.py from core/own_help.py. Do not edit by hand.", "desks": desks}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

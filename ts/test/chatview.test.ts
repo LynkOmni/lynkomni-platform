@@ -126,3 +126,10 @@ test("a business's staff and its own assistant, and LynkAssist's help for the ag
   has(team, /Suggest: offer a refund/); has(team, /ch_id_suggest_only/);
   setChatPictures(null);
 });
+test("a business's own chat has the same ring round its own logo, its own name and never LynkSupport's mark; nothing is said when a value is missing", () => {
+  setChatPictures(PICS); const head = (x: Record<string, unknown>): string => chatHeaderHtml(CHAT, look(), { who: "business", business: "Kivu <b>Fresh", ...x } as never);
+  let h = head({ state: "looking" }); has(h, /ring-turning/); has(h, /ch_find_looking/); has(h, /Kivu &lt;b&gt;Fresh/); hasNot(h, /ch-verified|data-who="support"|LynkSupport/); has(h, /ch-shop/); has(h, /role="status"/);
+  h = head({ state: "online", values: { name: "Ama" }, logoHtml: '<i class="logo"></i>' }); has(h, /ring-closing/); has(h, /class="logo"/); has(h, /ch_id_live\{&quot;name&quot;:&quot;Ama&quot;\}/); hasNot(h, /ch-shop/);
+  for (const x of [{ state: "online" }, {}]) { h = head(x); has(h, /ring-none/); hasNot(h, /ch_id_live|ch-dot|role="status"/); }
+  assert.equal(chatHeaderHtml(CHAT, look(), { who: "business", state: "looking" }), ""); setChatPictures(null);
+});

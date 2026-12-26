@@ -34,3 +34,10 @@ test("a time the helper promised is the time the customer reads, and never a lat
   const st = start(); st.D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT }); const T = st.D.tickets[0]!; T.brand = st.brand; st.D.setOnline("ama", true, AT); st.D.assign(AT); assert.equal(T.helper, "ama"); st.open = T.id; assert.ok(page(st).includes(`owp_by ${T.promise}`));
   assert.ok(st.D.giveWord("ama", T.id, AT + 60, AT).ok); assert.ok(page(st).includes(`owp_by ${Math.min(AT + 60, T.promise)}`));
 });
+test("the ring on a business's own page: it turns only while somebody is looked for, and says who is there only when they are", () => {
+  const st = start(), D = st.D, on = (id: string, x: boolean): void => { D.setOnline(id, x, AT); }, state = (): string => /data-who="business"(?: data-state="([a-z]*)")?/.exec(page(st))?.[1] ?? "none"; D.addPerson("ama", { id: "ben", name: "Ben", role: "helper", teams: ["t1"], langs: ["en"] }, AT); on("ama", false); on("ben", false);
+  D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT, brand: st.brand }); const T = D.tickets[0]!; st.open = T.id;
+  assert.equal(state(), "none"); on("ben", true); assert.equal(state(), "next"); D.assign(AT); assert.equal(state(), "reading"); D.say("ben", T.id, "Hello", AT + 1, 9); assert.equal(state(), "online"); assert.ok(page(st).includes("ch_id_live Ben")); assert.equal(page(st).includes("LynkSupport"), false);
+  D.dropped("ben", AT + 2); assert.equal(state(), "back"); D.back("ben"); st.online = false; assert.equal(state(), "offline"); st.online = true; D.write("jean", T.id, "And?", AT + 3); D.dropped("ben", AT + 3); on("ama", true); D.tick(AT + 9); assert.equal(state(), "lost"); D.assign(AT + 9); assert.equal(state(), "reading");
+  D.say("ama", T.id, "I have it", AT + 10, 9); D.solve("ama", T.id, AT + 11); assert.equal(state(), "solved"); D.write("jean", T.id, "Still late", AT + 12); on("ama", false); const night = AT + 14 * 60; st.now = night; assert.equal(state(), "closed"); assert.ok(page(st).includes(`ch_find_closed ${AT + 24 * 60}`));
+});

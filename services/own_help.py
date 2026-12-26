@@ -244,7 +244,7 @@ class OwnHelpDesks:
         d = s._desk(business); r = d.rate(customer, ticket, stars, said)
         if r["ok"]: s._keep(business, "rated", s._number(d, ticket), now)
         return r
-    def seen_by_customer(s, business, customer): d = s._desk(business); return [{"id": t["id"], **d.for_customer(customer, t["id"])} for t in d.tickets if t["customer"] == customer]
+    def seen_by_customer(s, business, customer, now=None): d, at = s._desk(business), minute(time.time() if now is None else now); return [{"id": t["id"], **d.for_customer(customer, t["id"]), "finding": d.finding(t["id"], at)} for t in d.tickets if t["customer"] == customer]
     def search(s, business, text, lang): return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in s._desk(business).search(text, lang)]
 
     # ---- the business's own apps (LynkSupport API): by a ticket's public number, never with a name, a note or a contact

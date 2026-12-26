@@ -102,7 +102,7 @@ export interface ThreadView {
   /** LynkAssist answers on the reader's own device and nothing is sent (the website's chat): no states, files, voice or sending note */
   local?: boolean;
   /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
-  identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean;
+  identity?: { who: "assistant" | "support" | "business"; /** A business's own name, and its logo already drawn; the ring stands round its logo as it does round LynkSupport's picture. */ business?: string; logoHtml?: string; name?: string; supervisor?: boolean;
     /** How the search for a person stands (chat register, identity.finding); the ring turns only while someone is really looked for. */ state?: string; values?: Record<string, string> };
 }
 
@@ -215,14 +215,15 @@ export function messageHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: Th
 /** The chat header: the picture at its header size, the name (LynkSupport carries the verified mark), and under it
  *  'Assistant, not a person' or who is on now ('Daniel · Live chat', 'Grace · Supervisor · Live chat'). */
 export function chatHeaderHtml(reg: ChatRegister, look: ChatLook, id: NonNullable<ThreadView["identity"]>): string {
-  const h = identityHeader(reg, id.who, id.name, id.supervisor);
-  if (!h) return "";
-  const f = id.who === "support" && id.state ? identityFinding(reg, id.state, { ...(id.name ? { name: id.name } : {}), ...id.values }) : null;
+  const own = id.who === "business", h = own ? { title: id.business ?? "", under: null, vars: {}, verified: false } : identityHeader(reg, id.who, id.name, id.supervisor);
+  if (!h || !h.title) return "";
+  const pic = id.who === "business" ? (id.logoHtml ? `<span class="ch-pic ch-logo" data-who="business" data-place="header" aria-hidden="true">${id.logoHtml}</span>` : `<span class="ch-pic ch-logo ch-shop" data-who="business" data-place="header" aria-hidden="true">${look.icon("ui-home")}</span>`) : chatPictureHtml(reg, id.who, "header");
+  const f = id.who !== "assistant" && id.state ? identityFinding(reg, id.state, { ...(id.name ? { name: id.name } : {}), ...id.values }) : null;
   const verified = h.verified ? `<span class="ch-verified" role="img" aria-label="${chEsc(look.t("ch_id_verified"))}">${look.icon("ui-check")}</span>` : "";
   if (f) {
-    return `<div class="ch-head" data-who="support" data-state="${chEsc(f.state)}" data-names="off"><span class="ch-ring ring-${f.ring}">${chatPictureHtml(reg, "support", "header")}${f.dot === "none" ? "" : `<span class="ch-dot dot-${f.dot}" aria-hidden="true"></span>`}</span><span class="ch-head-main"><span class="ch-head-name"><span>${chEsc(h.title)}</span>${verified}</span><span class="ch-head-sub" role="status">${chEsc(look.t(f.words, f.vars))}</span></span></div>`;
+    return `<div class="ch-head" data-who="${id.who}" data-state="${chEsc(f.state)}" data-names="off"><span class="ch-ring ring-${f.ring}">${pic}${f.dot === "none" ? "" : `<span class="ch-dot dot-${f.dot}" aria-hidden="true"></span>`}</span><span class="ch-head-main"><span class="ch-head-name"><span${own ? ' dir="auto"' : ""}>${chEsc(h.title)}</span>${verified}</span><span class="ch-head-sub" role="status">${chEsc(look.t(f.words, f.vars))}</span></span></div>`;
   }
-  return `<div class="ch-head" data-who="${id.who}" data-names="off">${chatPictureHtml(reg, id.who, "header")}<span class="ch-head-main"><span class="ch-head-name"><span>${chEsc(h.title)}</span>${verified}</span>${h.under ? `<span class="ch-head-sub">${chEsc(look.t(h.under, h.vars))}</span>` : ""}</span></div>`;
+  return `<div class="ch-head" data-who="${id.who}" data-names="off">${own ? `<span class="ch-ring ring-none">${pic}</span>` : pic}<span class="ch-head-main"><span class="ch-head-name"><span${own ? ' dir="auto"' : ""}>${chEsc(h.title)}</span>${verified}</span>${h.under ? `<span class="ch-head-sub">${chEsc(look.t(h.under, h.vars))}</span>` : ""}</span></div>`;
 }
 
 /** Message details: when it was written, sent, reached them, seen and edited. */

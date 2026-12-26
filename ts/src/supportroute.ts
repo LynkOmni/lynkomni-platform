@@ -19,6 +19,11 @@ export const srRegion = (country: string): string | null => Object.entries(SUPPO
 export function srNeeds(topic: string, service = "", issue?: string): { skill: string; right: string | null } {
   const i = srIssue(issue); return { skill: i?.skill || (SRR.topic_skill as Readonly<Record<string, string>>)[topic] || srFamily(service) || topic, right: i?.right ?? null };
 }
+/** A buyer's order is the shop's first. "shop": ask it now; "wait": it still has time, until this minute; "ours": LynkOmni helps. */
+export function srShopFirst(topic: string, side: string, asks: string, asked: number | null, at: number): ["shop" | "wait" | "ours", number | null] {
+  const x = SRR.shop_first; if (topic !== x.topic || side !== x.side || asks !== x.asks) return ["ours", null]; if (asked === null) return ["shop", null];
+  const until = asked + x.days * 1440; return at < until ? ["wait", until] : ["ours", null];
+}
 /** Skill and right, and none of the people a ticket is closed to. */
 export function srCanSolve(t: SrTicket, h: Pick<SrHelper, "id" | "desk" | "skills" | "rights" | "knows" | "refreshed">): boolean {
   if (t.about?.includes(h.id) || t.account === h.id || h.knows?.includes(t.account)) return false;

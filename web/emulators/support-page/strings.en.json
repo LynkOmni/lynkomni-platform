@@ -243,5 +243,11 @@
  "sow_v_sign": "Questions about an account need a sign-in. We cannot say here whether an account exists.",
  "sow_v_text": "What do you need help with?",
  "sow_v_email": "Your email",
- "sow_saved": "Saved."
+ "sow_saved": "Saved.",
+ "sup_shop_q": "When did you ask the shop?",
+ "sup_shop_first": "Ask the shop first. It has your order and can help you fastest. If it is not solved in {n} days, we step in.",
+ "sup_shop_wait": "The shop has until {when}. If it is not solved by then, write to us here.",
+ "sup_shop_go": "Ask the shop",
+ "sup_shop_earlier": "Earlier",
+ "sup_shop_no": "Not yet"
 }

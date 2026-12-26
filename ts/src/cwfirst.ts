@@ -4,6 +4,7 @@
 import { CHAT } from "./chat.generated.js";
 import { identityFinding } from "./chat.js";
 import { fiChoose, fiGive, fiPass, fiState } from "./chatfirst.js";
+import { chatHeaderHtml } from "./chatview.js";
 import { CwCall } from "./cwcall.js";
 import { cwEsc } from "./cwview.js";
 
@@ -16,8 +17,8 @@ export class CwFirst extends CwCall {
   /** The business's own header as its customer sees it: its picture, its name, the ring and the words. */
   private asSeen(conv: string): string {
     const s = fiState(this.c.inbox(), conv, this.c.now(), { person: this.person, group: (g) => this.t(`cc_group_${g}`) }); if (!s) return "";
-    const f = identityFinding(CHAT, s.state, { ...s.values, ...(s.opens === undefined ? {} : { when: cwClock(s.opens) }) }); if (!f) return "";
-    return `<div class="ch-head" data-who="business" data-state="${cwEsc(f.state)}" data-names="off"><span class="ch-ring ring-${f.ring}"><span class="ch-pic ch-logo cw-shop" aria-hidden="true">${this.c.icon("ui-home")}</span>${f.dot === "none" ? "" : `<span class="ch-dot dot-${f.dot}" aria-hidden="true"></span>`}</span><span class="ch-head-main"><span class="ch-head-name"><span>${cwEsc(this.c.business())}</span></span><span class="ch-head-sub" role="status">${cwEsc(this.t(f.words, f.vars))}</span></span></div>`;
+    const values = { ...s.values, ...(s.opens === undefined ? {} : { when: cwClock(s.opens) }) }; if (!identityFinding(CHAT, s.state, values)) return "";
+    return chatHeaderHtml(CHAT, { t: this.t, icon: this.c.icon, chip: () => "", clock: cwClock, reducedMotion: false }, { who: "business", business: this.c.business(), state: s.state, values });
   }
   private firstPage(): string {
     const X = this.c.inbox(), names = this.chats().filter(([id]) => X.conv(id)?.state !== "solved"), head = this.top("cht_first"); if (!names.length) return `${head}${this.section("cc_conversations", this.none())}`;

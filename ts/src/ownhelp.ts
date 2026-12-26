@@ -688,6 +688,16 @@ export class OwnHelpDesk {
   /** Everything the business wrote and received, for the owner, on every plan. */
   takeData(by: string, at: number): { made: number; hours: OhHours[]; teams: OhTeam[]; people: OhPerson[]; kinds: OhKind[]; ready: OhReady[]; articles: OhArticle[]; rules: OhRule[]; tickets: OhTicket[]; reports: OhOwn[]; times: OhTime[]; views: OhView[]; partners: OhPartner[] } | null { if (!this.may(by, "take_data")) return null; if (this.strict.second_person) { const i = this.waits.findIndex((w) => w.what === "take_data" && w.by === by && w.yes !== "" && w.till >= at); if (i < 0) return null; this.waits.splice(i, 1); } this.did(by, "data_taken", "", at); return structuredClone({ made: at, hours: this.hours, teams: this.teams, people: this.people, kinds: this.kinds, ready: this.ready, articles: this.articles, rules: this.rules, tickets: this.tickets, reports: this.reports, times: this.times, views: this.views, partners: this.partners }); }
   /** What a customer sees of their own ticket: no notes, no reasons between staff, no other customer. */
+  /** How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is
+   *  being looked for and nobody is there now, so the page says only the promised time. Never says somebody is there who is not. */
+  finding(id: string, at: number): { state: string; name?: string; team?: string; opens?: number } {
+    const t = this.find(id); if (!t) return { state: "" }; if (!this.isOpen(t)) return { state: "solved" };
+    const cal = this.of(t).cal, p = t.helper ? this.person(t.helper) : undefined, nobody = (): { state: string; opens?: number } => (bizMinutes(cal, at, at + 1) === 0 ? { state: "closed", opens: bizAdd(cal, at, 1) - 1 } : { state: "" });
+    if (p) return p.lost !== undefined ? { state: "back", name: p.name } : !p.online ? nobody() : { state: !t.messages.some((m) => m.from === "helper" && m.who === p.id) ? "reading" : t.kept ? "supervisor" : "online", name: p.name };
+    if (!this.who(t).some((x) => x.online && x.lost === undefined)) return nobody(); const last = t.steps[t.steps.length - 1]!;
+    if (last.what === "back_in_line" && last.why === "helper_lost") { const g = t.steps.filter((s) => s.what === "given" && s.to).pop(), name = g ? this.person(g.to!)?.name ?? "" : ""; if (name) return { state: "lost", name }; }
+    if (last.what === "passed") return { state: "team", team: this.teams.find((m) => m.id === t.team)?.name ?? "" }; return { state: this.line(t.team, at)[0] === t ? "next" : "looking" };
+  }
   forCustomer(customer: string, id: string): { ref: string; step: OhStep; helper: string; promise: number; /** The time their helper promised themself. */ word?: number; messages: OhMessage[] } | null { const t = this.find(id); if (!t || t.customer !== customer) return null; return { ref: t.ref, step: t.step, helper: t.helper ? this.person(t.helper)?.name ?? "" : "", promise: t.promise, ...(t.word ? { word: t.word.until } : {}), messages: t.messages.filter((m) => m.from !== "note" && (!m.file || m.from === "customer" || ohSeen(m.file))).map((m) => ({ ...m })) }; }
 }
 /** The stricter rules, all off unless said. */
