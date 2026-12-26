@@ -716,27 +716,6 @@ def vote_bundle_discount_cents(tiers):
         return (vote[0] * VOTE_BUNDLE_DISCOUNT_BPS + 5000) // 10000
     return 0
 
-# SAVER (owner locked 2026-12-26): the other deals between plans in the one form LynkSaver's sum reads (core/saver.py deal_of): off (whose
-# price goes down), with (what switches it on), others (how many of those), bps. On each plan the bigger discount wins, never two.
-# The percentages stay the ones above; nothing is typed again here. "kinds": the others are other products, one of them dearer.
-BOOKING_BUSINESS = "lynkbooking_business"   # LynkBooking's business tiers in this list (the family lynkbooking is the customer's Pass)
-_LOCATION_KIND = {f: kind for kind, fams in LOCATION_PRODUCTS.items() for f in fams}
-PLAN_DEALS = (
-    {"id": "people", "off": PEOPLE_FAMILIES, "with": PEOPLE_FAMILIES, "others": 1, "bps": PEOPLE_BUNDLE_DISCOUNT_BPS},
-    {"id": "six", "off": SIX_FAMILIES, "with": SIX_FAMILIES + ("lynkattend",), "others": 1, "bps": SIX_BUNDLE_DISCOUNT_BPS},
-    {"id": "booking", "off": (BOOKING_BUSINESS,), "with": PEOPLE_FAMILIES, "others": 1, "bps": BOOKING_BUNDLE_DISCOUNT_BPS},
-    {"id": "vote", "off": ("lynkvote",), "with": PEOPLE_FAMILIES + (BOOKING_BUSINESS,), "others": 1, "bps": VOTE_BUNDLE_DISCOUNT_BPS},
-    {"id": "bet", "off": ("lynkbet",), "with": ("lynkpos",), "others": 1, "bps": BET_BUNDLE_DISCOUNT_BPS},
-    {"id": "motion_two", "off": MOTION_FAMILIES, "with": MOTION_FAMILIES, "others": 1, "bps": MOTION_AREA_DISCOUNT_BPS[2]},
-    {"id": "motion_three", "off": MOTION_FAMILIES, "with": MOTION_FAMILIES, "others": 2, "bps": MOTION_AREA_DISCOUNT_BPS[3]},
-    {"id": "location_two", "off": MOVEMENT_FAMILIES, "with": MOVEMENT_FAMILIES, "others": 1, "bps": LOCATION_PAIR_DISCOUNT_BPS, "kinds": _LOCATION_KIND},
-    {"id": "location_many", "off": MOVEMENT_FAMILIES, "with": MOVEMENT_FAMILIES, "others": 2, "bps": LOCATION_MANY_DISCOUNT_BPS, "kinds": _LOCATION_KIND},
-    {"id": "cctv_gate", "off": ("lynkcctv",), "with": ("lynkgate",), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["cctv_with_gate"]},
-    {"id": "cctv_place", "off": ("lynkcctv",), "with": ("lynkstation", "lynkproperty", "lynkschool"), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["cctv_with_station_property_school"]},
-    {"id": "guard", "off": ("lynkguard",), "with": ("lynkcctv", "lynkgate"), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["guard_with_cctv_or_gate"]},
-)
-SECTOR_FAMILIES = ("lynkcctv", "lynkgate")   # 30% off for schools, hospitals, charities and rescue services: a deal the plan has anyway
-
 # Storefront plans (BIZZ & DEVICE, owner approved 2026-11-09): the external side of every service, where anyone offers to others
 # and earns. A plan type, not a product family: one Storefront plan per account covers every service's Storefront, the
 # highest plan wins and nothing is billed twice; outside LynkSuite. Workspace prices above never change. LOCKED with the
