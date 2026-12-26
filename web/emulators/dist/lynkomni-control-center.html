@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-pKumSudbDusVVMi1+oi9pYEiTJycc2nVXFXXiMWcrko='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vM0m1PwC/xv8t/JWyeisZZw78NvcF8f/WD9LrViJUyE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Control Center on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own Control Center at staff.lynkomni.com/control-center: the feedback desk with ideas, ratings and the week.">
@@ -8781,7 +8781,7 @@ class LiveQuality {
 
 
 const newAqView = (countries = []) => ({ by: "service", asking: false, kind: "service", what: "", f: {}, msg: null, countries });
-const AQ_NAME = { attendance: "attend", betting: "bet", blog: "blog", booking: "booking", cards: "vcard", checks: "check", developers: "dev", exchange: "exchange", feedback: "feedback", files: "files", gates: "gate", learning: "academy", market: "market", motion: "motion", movement: "map", office: "ops", projects: "project", protection: "guard", queue: "queue", school: "school", selling: "pos", stock: "stock", survey: "survey", voting: "vote", tracking: "trace", work: "hr" };
+const AQ_NAME = { attendance: "attend", betting: "bet", blog: "blog", booking: "booking", cameras: "cctv", cards: "vcard", checks: "check", developers: "dev", exchange: "exchange", feedback: "feedback", files: "files", gates: "gate", learning: "academy", market: "market", motion: "motion", movement: "map", office: "ops", projects: "project", protection: "guard", queue: "queue", school: "school", selling: "pos", stock: "stock", survey: "survey", voting: "vote", tracking: "trace", work: "hr" };
 const AQ_WORD = { account: "aq_s_account", agent: "aq_s_agent", billing: "aq_s_billing", cash: "aq_s_cash", connect: "aq_s_connect", devices: "aq_s_devices", emulators: "aq_s_emulators", money: "aq_s_money", navigation: "aq_s_menus", notifications: "aq_s_notifications", orders: "aq_s_orders", safety: "aq_s_safety", security: "aq_s_security", shifts: "aq_s_shifts" };
 const AQ_FIGURE = [["solved_alone", "aq_alone"], ["wrong", "aq_wrong"], ["hand_overs", "aq_over"], ["that_is_wrong", "aq_said"], ["satisfaction", "aq_happy"]];
 const AQ_REASON = { fact: "aw_r_fact", old: "aw_r_old", other: "aw_r_other", hard: "aw_r_hard", unsafe: "aw_r_unsafe" };
