@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HbPCdRJP1D66nXwlWkskMgQiIW3YJnl6gkXIGlMnQC8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ju2MxlkbrVw14/vXHzwMZ2k2rOl3IqHUhTOlBVVTENY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Terminal</title>
 <meta name="description" content="Interactive emulator of the LynkPOS handheld terminal: real sale rules, sandbox providers, sample products.">
@@ -9112,7 +9112,7 @@ class TillPart {
     sumHtml(word, eg) {
         const d = this.h.decimals(), w = tpEsc(this.t(word));
         if (this.h.keys)
-            return this.shown(w, this.h.money(Number(this.sum || "0")));
+            return this.shown(w, this.h.money(this.sum ? Number(this.sum) : this.view === "pays" ? eg : 0));
         return `<label class="tp-field"><span>${w}</span><input id="tpSum" data-tp="sum" inputmode="decimal" autocomplete="off" value="${tpEsc(this.sum)}" aria-label="${w}" placeholder="${tpEsc(d ? (eg / 10 ** d).toFixed(d) : String(eg))}"></label>`;
     }
     shown(word, x) { return `<div class="tp-pay"><div class="tp-field"><span>${word}</span><output aria-live="polite">${tpEsc(x)}</output></div></div>`; }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FjwpyL1d08pRkVivSmuElTDPOYlAbzWjWgJMCdVA19k=' 'sha256-N6iHMXwv1H7EOScGon2RGQX+TsO7jVBSEnMTD+8bL4s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FjwpyL1d08pRkVivSmuElTDPOYlAbzWjWgJMCdVA19k=' 'sha256-fgXiCGZyDJy/8lNXjlNWPPucSyPJ1bNlV0bGiKD5MOU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -93078,6 +93078,21 @@ class LiveTill {
     hand(id) { const s = this.sale(id); if (!s?.layby || s.state !== "paying")
         return tlNo("tl_why_state"); if (this.due(id) !== 0 || s.pays.some((p) => p.state === "waiting"))
         return tlNo("tl_why_due"); delete s.layby; this.settle(s); return TL_OK; }
+    layOff(id, by, yes) {
+        const s = this.sale(id);
+        if (!s?.layby || s.state !== "paying" || s.pays.some((p) => p.state === "waiting" || p.state === "confirmed"))
+            return tlNo("tl_why_state");
+        if (!this.boss(by)) {
+            const w = this.yes(by, yes);
+            if (w)
+                return tlNo(w);
+        }
+        const amount = s.pays.filter((p) => p.state === "counted").reduce((a, p) => a + p.amount, 0), rid = this.id("r");
+        s.state = "dropped";
+        this.refunds.push({ id: rid, sale: id, by, till: this.till, at: this.now(), amount, rounding: 0, ways: [{ id: "layby", way: "cash", amount }], why: "lay-by", practice: s.practice });
+        this.say(by, "refunds", { sale: id, amount, yes: yes ?? null });
+        return { ok: true, id: rid, amount };
+    }
     worth(s, line, qty) {
         const t = s.total, i = s.lines.findIndex((l) => l.id === line), l = s.lines[i], tops = tpShare(t.tax_on_top, t.lines.map((x) => x.net)), whole = t.lines[i].net + tops[i] + tpHalf(l.qty, l.deposit, 1000), had = s.back[line] ?? 0, upto = (q) => tpHalf(whole, q, l.qty);
         return upto(had + qty) - upto(had);
