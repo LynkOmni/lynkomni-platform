@@ -53,6 +53,19 @@ class Words(Base):
         self.v.hear = None; self.assertEqual("no_reader", why("v1")); self.assertIsNone(self.v.words.get("v1"))
         self.send("v3", "long.wav", wav(301)); self.v.hear = lambda *a: self.fail("a long one is never read"); self.assertEqual("too_long", why("v3"))
 
+    def test_the_shops_own_computer_is_asked_first(self):
+        log = []
+
+        def way(name, why=None):
+            def hear(samples, lang):
+                log.append(name)
+                if why == "gone": raise OSError
+                return {"ok": False, "why": why} if why else {"ok": True, "text": name, "look": []}
+            return hear
+        self.assertEqual("server", V.first_of(way("own", "gone"), way("server"))([1], "ja")["text"]); self.assertEqual("own", V.first_of(way("own"), way("server"))([1], "ja")["text"])
+        self.assertEqual("nothing", V.first_of(way("own", "nothing"), way("server"))([1], "ja")["why"]); self.assertEqual("paused", V.first_of(way("own", "busy"), way("server", "paused"))([1], "ja")["why"])
+        self.assertEqual(["own", "server", "own", "own", "own", "server"], log)
+
     def test_another_kind_of_recording_is_read_too(self):
         if not V.shutil.which("ffmpeg"): self.skipTest("ffmpeg is not installed here")
         self.assertEqual(16000, len(V.samples_of(wav(1, 48000, 2)))); self.assertIsNone(V.samples_of(b"not a sound"))

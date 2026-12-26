@@ -6,7 +6,7 @@ It keeps no word of a chat. The money: core/rian_desk.py Ceiling; the switches: 
 import json, os, re, threading
 
 from core import rian_chat, rian_choice, rian_desk
-from services import rian_chat_runner
+from services import rian_chat_runner, rian_speech
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-server.v1.json"), encoding="utf-8") as _f:
@@ -42,6 +42,7 @@ class Server:
     def __init__(self, db, model, ceiling, switches, clock, today, volt=(), rules=SERVER, guard=None):
         self.db, self.model, self.ceiling, self.switches, self.clock, self.today, self.volt, self.rules = db, _Clean(model), ceiling, switches, clock, today, tuple(volt), rules
         self.guard = guard
+        self.hearing = 0
         self.ring, self.running, self.line, self.held, self.n = threading.Condition(), 0, [], {}, 0
         self.awake_since, self.counted, self.last, self.rest = None, None, None, 0
         db.execute("create table if not exists rian_use(account text primary key, meter text not null)")
@@ -153,6 +154,30 @@ class Server:
         if found:                                                             # a sign of self-harm is never refused: the page with people who can help comes instead of an answer
             return {"ok": False, "why": "help" if "self_harm" in found else "harmful"}
         return {"ok": r["answered"], "why": r["why"] if not r["answered"] else None}
+
+    # ---- a voice message ----
+    def hear(self, samples, lang, models):
+        """For services/voice_words.py: writes a voice message down on this server, only in a place no chat needs and only below the month's limit.
+        Nothing is counted and nothing is kept here. models: {speech model: its file}."""
+        with self.ring:
+            self._tick()
+            now = self.ceiling.now(self.today(None)[:7])
+            if now["limit"] is None or now["used"] >= now["limit"]:
+                return {"ok": False, "why": "paused"}
+            if self.line or self.running >= self.rules["at_once"] or self.hearing >= self.rules["voice"]["at_once"]:
+                return {"ok": False, "why": "busy"}
+            self._wake()
+            self.running += 1
+            self.hearing += 1
+        try:
+            return rian_speech.hear(samples, lang, models)
+        finally:
+            with self.ring:
+                self.running -= 1
+                self.hearing -= 1
+                self.last = self.clock()
+                self._tick()
+                self.ring.notify_all()
 
     def _leave(self, account, question_id):
         mine = self.held.get(account, set())
