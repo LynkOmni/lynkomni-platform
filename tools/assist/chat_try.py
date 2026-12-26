@@ -10,13 +10,15 @@ from core import rian_chat as C  # noqa: E402
 from services.rian_chat_runner import ChatModel, answer  # noqa: E402
 
 
-def _words(code):
+def _words(code, *keys):
     with open(os.path.join(ROOT, "web", "rian", "strings.en.json" if code == "en" else f"i18n/{code}.json"), encoding="utf-8") as f:
         d = json.load(f)
-    return [d.get("texts", d)[k] for k in ("rn_rq_gain", "rn_rq_costs")]
+    return [d.get("texts", d)[k] for k in keys or ("rn_rq_gain", "rn_rq_costs")]
 
 
-DOUBT = {n: _words(c) for n, c in (("English", "en"), ("French", "fr"), ("Spanish", "es"), ("German", "de"), ("Portuguese", "pt"), ("Swahili", "sw"), ("Arabic", "ar"), ("Hindi", "hi"))}
+LANGS = (("English", "en"), ("French", "fr"), ("Spanish", "es"), ("German", "de"), ("Portuguese", "pt"), ("Swahili", "sw"), ("Arabic", "ar"), ("Hindi", "hi"))
+DOUBT = {n: _words(c) for n, c in LANGS}
+YESTERDAY = {n: ", ".join(_words(c, "rn_rq_yesterday") + _words("en", "rn_rq_yesterday")) for n, c in LANGS}   # the trial's records are in English
 
 
 class Told(ChatModel):
@@ -51,7 +53,8 @@ def main(port, name, path, bank="chat_tasks.v1.json"):
             r = answer(chat, model, "records" if records or q.get("file") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
         t = chat["turns"][-1]
         ok = r["why"] is None and all(re.search(n, t["text"]) for n in q["need"]) and not any(re.search(n, t["text"]) for n in q["never"])
-        for f in C.asked_figures(chat, len(chat["turns"]) - 1, records):
+        other = C.other_day(chat, len(chat["turns"]) - 1, YESTERDAY.get(q.get("lang", "English"), YESTERDAY["English"]), records)
+        for f in C.asked_figures(chat, len(chat["turns"]) - 1, records) + ([other] if other else []):
             print("      LynkOmni adds:", f.get("line") or "stands nowhere", f["value"])
         rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "said": model.said, "never": bool(t["text"]) and any(re.search(n, t["text"]) for n in q["never"])})
         print("OK " if ok else "LOOK", q["id"], t["state"], t["check"], r["why"] or "", f"first words {rows[-1]['first']} s, all {rows[-1]['seconds']} s\n     ", t["text"].replace("\n", " / ")[:600], flush=True)

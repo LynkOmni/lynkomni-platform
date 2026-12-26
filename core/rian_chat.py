@@ -5,7 +5,7 @@ every store, and Turn this into a draft.
 The Python reference; ts/src/rianchat.ts must agree on every case of contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py)."""
 import datetime, json, os, re, unicodedata
 
-from core import rian, rian_choice, rian_safe, rian_zap
+from core import rian, rian_choice, rian_digest, rian_safe, rian_zap
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-chat.v1.json"), encoding="utf-8") as _f:
@@ -176,6 +176,31 @@ def asked_figures(chat, i, records=()):
             if found is None or bare:
                 out.append({"value": rian.shown(v)[0]} if found is None else {"value": rian.shown(v)[0], "name": found[0], "line": found[1].strip()[:CHAT["where_chars"]]})
     return out[:CHAT["asked_max"]]
+
+
+def other_day(chat, i, yesterday, records=()):
+    """An answer about yesterday, or about one day of the week, whose figures all stand beside another day: {"value", "name", "line"} the line about
+    the day that was asked for, or None. yesterday: rn_rq_yesterday in the person's language. Only lines about the same thing are held side by
+    side, and it only says where the other figure stands; the person decides."""
+    t = chat["turns"][i]
+    asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
+    names = lambda s: rian_digest.named(s)[0] | ({-1} if _says(s, yesterday) else set())  # noqa: E731
+    days = names(t["text"]) or names(asked)
+    if len(days) != 1:
+        return None
+    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+    lines = [(s["name"], x.strip(), rian.numbers_in(x)) for s in stands for x in re.split(_LINE + r"|[;\uff1b\u061b]\s*", s["text"]) if x.strip()]
+    said = rian.numbers_in(" ".join([t["text"], *(s for s, _ in t.get("sums", []))]))
+    right = [x for x in lines if x[2] and days <= names(x[1])]
+    if any(v in x[2] for x in right for v in said):
+        return None
+    usual = {w for p in yesterday.split(", ") for w in rian_zap.words(p)}
+    about = lambda s: {w for w in rian_zap.words(re.sub(r"\b[A-Z]{3}\b", " ", s)) if len(w) > 1 and w not in usual and not rian_zap._number(w)}  # noqa: E731
+    for wrong in (x for x in lines if any(v in x[2] for v in said)):
+        near = max(right, key=lambda x: len(about(x[1]) & about(wrong[1])), default=None)
+        if near and about(near[1]) & about(wrong[1]):
+            return {"value": rian.shown(near[2][0])[0], "name": near[0], "line": near[1][:CHAT["where_chars"]]}
+    return None
 
 
 def to_remember(text, leads):

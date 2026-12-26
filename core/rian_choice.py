@@ -198,10 +198,17 @@ def check(text, sources, subject, known=None, decimal="."):
     theirs = [v for n, vs in stands if n != "you" for v in vs]
     look = any(s["name"] not in ("you", "earlier", "answer") for s in sources)
     yours = lambda vs: look and any(v in mine and v not in theirs and v not in worked for v in vs)  # noqa: E731
-    given = [False]
+    given, end = [False], [None]
 
     def work(m):
+        step, end[0] = end[0] is not None and text[end[0]:m.start()].strip() == "=", m.end()
         v, unit = _sum_in(m.group(1), known or {}, allowed + worked + parts, decimal)   # a figure just worked out may be used again
+        if step and worked:                                                  # the same sum written out once more, a step further ("= {{186500 - 18650}}")
+            if v is None:
+                v = _sum_in(m.group(1), known or {}, allowed + worked + parts + rian.numbers_in(m.group(1), decimal), decimal)[0]
+                v = v if v == worked[-1] else None                           # good only when it comes to what was just worked out
+            if v == worked[-1]:
+                return "\0"
         if v is None:
             bad[0] = True
             return ""
@@ -211,7 +218,7 @@ def check(text, sources, subject, known=None, decimal="."):
         sums.append([" ".join(m.group(1).split("=")[0].split()), rian.shown(v)[0]])
         return said
     left = _SUM.sub(" ", text)
-    show = _SUM.sub(work, text)
+    show = re.sub(r"\s*=\s*\0", "", _SUM.sub(work, text))
     left = re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", left)                     # the numbers of a list are not figures
     figures = [{"value": rian.shown(v)[0], "from": [n for n, vs in stands if v in vs] + (["sum"] if v in worked else [])} for v in rian.numbers_in(left, decimal)]
     flat = [(s["name"], rian._plain_marks(rian._SPACES.sub(" ", s["text"]))) for s in sources]

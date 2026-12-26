@@ -86,10 +86,15 @@ function rcPercents(text: string, decimal: string): RiFrac[] {
 }
 /** Works out the sums a model wrote between double braces and looks up every other figure and quote in the sources the answer stands on. */
 export function rcCheck(text: string, sources: readonly { name: string; text: string }[], subject: string, known: Readonly<Record<string, RiFrac>> = {}, decimal = "."): RcCheck {
-  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g, parts = sources.flatMap((s) => rcPercents(s.text, decimal)); let bad = false, given = false; const worked: RiFrac[] = [], sums: [string, string][] = [];
+  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g, parts = sources.flatMap((s) => rcPercents(s.text, decimal)); let bad = false, given = false, end = -1; const worked: RiFrac[] = [], sums: [string, string][] = [];
   const has = (vs: readonly RiFrac[], v: RiFrac) => vs.some((x) => riSame(x, v)), mine = stands.filter((s) => s.name === "you").flatMap((s) => s.has), theirs = stands.filter((s) => s.name !== "you").flatMap((s) => s.has);
   const look = sources.some((s) => !["you", "earlier", "answer"].includes(s.name)), yours = (vs: readonly RiFrac[]): boolean => look && vs.some((v) => has(mine, v) && !has(theirs, v) && !has(worked, v));
-  const show = text.replace(SUM, (_, s: string) => { const r = rcSumIn(s, known, [...allowed, ...worked, ...parts], decimal); if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(s, decimal)); worked.push(r.v); sums.push([s.split("=")[0]!.trim().replace(/\s+/g, " "), riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : ""); });
+  const show = text.replace(SUM, (m: string, s: string, at: number) => {
+    const step = end >= 0 && text.slice(end, at).trim() === "=" && worked.length > 0, last = worked[worked.length - 1]; end = at + m.length; const r = rcSumIn(s, known, [...allowed, ...worked, ...parts], decimal);
+    // the same sum written out once more, a step further ("= {{186500 - 18650}}"): good only when it comes to what was just worked out
+    if (step) { const v = (r ?? rcSumIn(s, known, [...allowed, ...worked, ...parts, ...riNumbersIn(s, decimal)], decimal))?.v; if (v && riSame(v, last!)) return "\0"; }
+    if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(s, decimal)); worked.push(r.v); sums.push([s.split("=")[0]!.trim().replace(/\s+/g, " "), riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : "");
+  }).replace(/\s*=\s*\0/g, "");
   const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
   const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: [...stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name), ...(worked.some((x) => riSame(x, v)) ? ["sum"] : [])] }));
   const quotes = [...left.matchAll(/"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»/g)].map((m) => { const q = riMarks(riSpaces((m[1] ?? m[2] ?? m[3])!)).replace(/^[ .,;:]+|[ .,;:]+$/g, ""); return { value: q, from: stands.filter((s) => s.flat.includes(q)).map((s) => s.name) }; });

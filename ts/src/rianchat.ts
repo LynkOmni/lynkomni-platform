@@ -8,6 +8,7 @@ import { riNumbersIn, riOrdersIn, riPassages, riSame, riShown } from "./rian.js"
 import type { RiFrac } from "./rian.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { rcCheck } from "./rianchoice.js";
+import { rgNamed } from "./riandigest.js";
 import type { RcPlan } from "./rianchoice.js";
 import { rzForm } from "./rianzap.js";
 import { rzSame, rzUnspaced, rzWords } from "./rianfind.js";
@@ -98,6 +99,21 @@ export function rhAsked(chat: RhChat, i: number, records: readonly RhSource[] = 
     out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : { value });
   }
   return out.slice(0, RIAN_CHAT.asked_max);
+}
+/** An answer about yesterday, or about one day of the week, whose figures all stand beside another day: the line about the day that was asked for, or null. yesterday:
+ *  rn_rq_yesterday in the person's language. It only says where the other figure stands; the person decides. */
+export function rhOtherDay(chat: RhChat, i: number, yesterday: string, records: readonly RhSource[] = []): RhWhere | null {
+  const t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "";
+  const names = (s: string): Set<number> => { const d = new Set(rgNamed(s)[0]); if (rhSays(s, yesterday)) d.add(-1); return d; }, own = names(t.text), days = own.size ? own : names(asked); if (days.size !== 1) return null;
+  const day = [...days][0]!, stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], cut = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
+  const lines = stands.flatMap((s) => s.text.split(cut).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l) }))), said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" ")), holds = (l: { has: RiFrac[] }): boolean => said.some((v) => l.has.some((x) => riSame(x, v)));
+  const right = lines.filter((l) => l.has.length && names(l.line).has(day)); if (right.some(holds)) return null;
+  const usual = new Set(yesterday.split(", ").flatMap((p) => rzWords(p))), about = (s: string): Set<string> => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
+  for (const wrong of lines.filter(holds)) {
+    const mine = about(wrong.line), points = right.map((l) => [...about(l.line)].filter((w) => mine.has(w)).length), most = Math.max(0, ...points); if (!most) continue;
+    const near = right[points.indexOf(most)]!; return { value: riShown(near.has[0]!).text, name: near.name, line: Array.from(near.line).slice(0, RIAN_CHAT.where_chars).join("") };
+  }
+  return null;
 }
 /** What the person asks to remember ("Remember that our supplier comes on Tuesday"), or null. leads: rn_mem_lead and rn_mem_short in their language; a question is never kept. */
 export function rhToRemember(text: string, leads: readonly string[]): string | null {
