@@ -8,7 +8,7 @@ import time
 from core import layout_money as LM
 from core import layout_order as LO
 from services.improvements import Table
-from services.layouts import Refused
+from services.layouts import MAY, Refused
 
 
 class LayoutOrders:
@@ -43,7 +43,7 @@ class LayoutOrders:
         """A hall that a business lets: how many people, its size in centimetres, its price for a day, how long cancelling is free and what is kept after that."""
         s.p.layout_money._may(m, by)
         if any(isinstance(x.get(k), bool) or not isinstance(x.get(k), int) or x[k] < 0 for k in ("most", "w", "h", "price", "free_days", "keep_bp")) or x["keep_bp"] > 10000 or not x["price"]: raise Refused("number")
-        s.h.put(f"{m}|{i}", {**{k: x[k] for k in ("most", "w", "h", "price", "free_days", "keep_bp")}, "m": m, "days": {}, "metres": x.get("metres", 0), "stars": x.get("stars", 0)}); return f"{m}|{i}"
+        s.h.put(f"{m}|{i}", {**{k: x[k] for k in ("most", "w", "h", "price", "free_days", "keep_bp")}, "m": m, "days": {}, "metres": x.get("metres", 0), "stars": x.get("stars", 0), "try": bool(x.get("try"))}); return f"{m}|{i}"
 
     def halls(s, need, day):
         """Find A Hall For This Layout: where it fits on that day, in the usual order. Nobody pays to stand higher."""
@@ -89,7 +89,9 @@ class LayoutOrders:
         if not s.verified(x["seller"], now): raise Refused("not_verified")
         r["extra"] = {**r["extra"], i: {k: v for k, v in x.items() if k != "pay"}}; p = s._ask("price", r, i, now)
         if not p: raise Refused("cannot")
-        return LO.part(i, x["earning"], x["seller"], p["amount"], x.get("pay", "online"), max(0, r["day"] - p["free_days"]), p["keep_bp"], x.get("of", ""), instead)
+        if p.get("yes"): r["ahead"] = {**r.get("ahead", {}), i: p["yes"]}                 # the seller said yes when it listed this, to the share that it saw there
+        r["counts"] = {**r.get("counts", {}), i: {"guests": p.get("guests", 0), "tickets": p.get("tickets", 0)}}
+        return LO.part(i, x["earning"], x["seller"], p["amount"], x.get("pay", "online") if p["amount"] else "cash", max(0, r["day"] - p["free_days"]), p["keep_bp"], x.get("of", ""), instead)
 
     def make(s, ref, who, day, need, area, parts, cur="USD", last=None, layout=None, now=None):
         """parts: {id: {"earning", "seller", "pay", "of", and "things" or "hall" or what its door needs}}. need: people, w, h."""
@@ -107,8 +109,13 @@ class LayoutOrders:
             for i in held: s._ask("release", r, i, t)
             raise
         for p in o["parts"]:
-            if p["id"] in new: s.p.layout_money.offer(f"{ref}|{p['id']}", p["seller"], p["earning"], p["amount"], o["cur"], p["pay"], now=t)
-        r["order"] = o; return dict(o)
+            if p["id"] in new: s.p.layout_money.offer(f"{ref}|{p['id']}", p["seller"], p["earning"], p["amount"], o["cur"], p["pay"], r["extra"][p["id"]].get("source", "lynkbooking"), now=t, **r.get("counts", {}).get(p["id"], {}))
+        r["order"] = o
+        for i in new:
+            if i in r.get("ahead", {}):
+                k = f"{ref}|{i}"; m = LO._get(r["order"], i)["seller"]
+                if s.p.shared.role(m, r["ahead"][i]) in MAY: s.reply(m, r["ahead"][i], k, s.p.layout_money.o.get(k)["share"], True, t)
+        return dict(s._get(ref)["order"])
 
     def asked(s, m, by):
         """What a seller sees of the orders that came to it: counts, date, area and its own figures. Nobody's name."""

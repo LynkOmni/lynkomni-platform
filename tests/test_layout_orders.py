@@ -67,7 +67,7 @@ class Orders(unittest.TestCase):
         self.make(day=D + 10); self.agree(); self.O.pay("w", "ama", 243000, T); self.O.paid("w", "p", 243000, T); o = self.O.cancel("w", "ama", "hall", T); self.assertEqual(self.O.owed("w"), [["hall", 70000]]); self.O.given_back("w", "hall", "r", 70000, T + 5); self.assertEqual((self.M.state("w|hall"), self.M.count()["USD"]["income"]), ("earned", 1800)); self.assertEqual(o["parts"][0]["state"], "cancelled")
 
     def test_what_has_no_seller_or_no_check_is_said(self):
-        self.refused("soon", self.O.make, "x", "ama", D + 9, NEED, "", {"p": {"earning": "E7", "seller": "cake"}}, now=T); self.refused("cannot", self.O.make, "x", "ama", D + 9, NEED, "", {"p": {"earning": "E14", "seller": "rides"}}, now=T); self.O.verified = lambda m, now=None: m != "cake"; self.refused("not_verified", self.make); self.refused("days", self.make, day=D - 1)
+        self.refused("soon", self.O.make, "x", "ama", D + 9, NEED, "", {"p": {"earning": "E3p", "seller": "cake"}}, now=T); self.refused("cannot", self.O.make, "x", "ama", D + 9, NEED, "", {"p": {"earning": "E14", "seller": "rides"}}, now=T); self.O.verified = lambda m, now=None: m != "cake"; self.refused("not_verified", self.make); self.refused("days", self.make, day=D - 1)
 
     def test_paid_in_person_is_booked_by_the_yes(self):
         self.O.make("c", "ama", D + 9, NEED, "", {"p": {"earning": "E1h", "seller": "chairs", "things": {self.ch: 10}, "pay": "cash"}}, now=T); self.O.send("c", "ama", T); self.O.reply("chairs", "own", "c|p", 180, now=T); self.assertEqual(self.O.pay("c", "ama", 3000, T), 0); self.assertEqual(self.O._get("c")["order"]["parts"][0]["state"], "booked"); self.assertEqual(self.p.supply.free(self.ch, D + 9, D + 9, T + 86400), 190)

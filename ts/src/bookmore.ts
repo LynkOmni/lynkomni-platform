@@ -8,7 +8,7 @@ import { menuOrder } from "./navigation.js";
 
 export interface MpHost { look: () => BcLook; me: string; by: string; online: () => boolean; now: () => number; zone: () => string; currency: () => string; unit: () => number; code: () => string;
   /** LynkBooking's own search and bookings, for an order of several services. */ find?: () => LiveFind; open?: (svc: string) => boolean; keep?: (id: string, code: string) => void }
-export type MpAsked = { do: "pay"; order: string; amount: number } | { do: "back"; order: string; amount: number } | { do: "mine" } | { do: "ticket"; id: string } | { do: "home" } | null;
+export type MpAsked = { do: "pay"; order: string; amount: number } | { do: "back"; order: string; amount: number } | { do: "mine" } | { do: "ticket"; id: string } | { do: "home" } | /** Another service, or the way to a place. */ { do: "open"; svc: string } | null;
 /** What was asked for and paid; the ticket itself is in the service's own engine. */
 export interface MpOrder { id: string; svc: string; /** Who sells it, as the payment step names them. */ by: { name: string; handle: string }; title: string; what: string; at: number; total: number; paid: number; back: number; back_done: boolean; until: number; codes: { name: string; code: string }[]; state: "held" | "booked" | "cancelled"; /** The bookings inside one order of several services. */ parts?: { id: string; svc: string; at: number; guests: number; total: number }[] }
 export abstract class MpPart<S extends { at: string; id: string; why: string; did: string; open: string }> {
@@ -74,7 +74,7 @@ export class MoreHub {
   start(svc: string, day = ""): void { this.now = svc; this.part().start(svc, day); }
   of(order: string): MpPart<{ at: string; id: string; why: string; did: string; open: string }> | null { return this.parts.find((p) => p.orders.has(order)) ?? null; }
   order(id: string): MpOrder | null { return this.of(id)?.orders.get(id) ?? null; }
-  act(a: string): MpAsked { if (a.startsWith("order:")) { const id = a.slice(6), o = this.order(id); if (!o) return { do: "home" }; this.now = o.svc; const S = this.part().S; S.at = "order"; S.id = id; S.open = ""; S.why = ""; S.did = ""; return null; } return this.part().act(a); }
+  act(a: string): MpAsked { if (a.startsWith("order:")) { const id = a.slice(6), o = this.order(id); if (!o) return { do: "home" }; this.now = o.svc; const S = this.part().S; S.at = "order"; S.id = id; S.open = ""; S.why = ""; S.did = ""; return null; } const r = this.part().act(a); if (r?.do === "open" && this.has(r.svc)) { this.start(r.svc); return null; } return r; }
   input(f: string, v: string, on = false): void { this.part().input(f, v, on); }
   /** A typed sentence with several services in it opens as one order. */
   read(text: string): boolean { const p = this.part("mix"); if (!("read" in p) || !(p as { read(t: string): boolean }).read(text)) return false; this.now = "mix"; return true; }

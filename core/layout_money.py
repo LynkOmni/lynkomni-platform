@@ -45,10 +45,10 @@ def share(R, earning, amount, source="lynkbooking", tier="free", cur="USD", fixe
     raise Bad("rate")
 
 
-def terms(amount, part, charge=0):
-    """What the seller sees before the yes: the price, the partner's own charge, LynkOmni's share and what is left."""
-    if not _whole(amount) or not _whole(part) or not _whole(charge) or part + charge > amount: raise Bad("number")
-    return {"price": amount, "charge": charge, "share": part, "gets": amount - part - charge}
+def terms(amount, part, charge=0, later=False):
+    """What the seller sees before the yes: the price, the partner's own charge, LynkOmni's share and what is left. later: guests pay their meal at the table, so only the share is known."""
+    if not _whole(amount) or not _whole(part) or not _whole(charge) or (part + charge > amount and not later): raise Bad("number")
+    return {"price": amount, "charge": charge, "share": part, "gets": max(0, amount - part - charge)}
 
 
 def entry(ref, earning, how, cur, amount, part, at, land=""):

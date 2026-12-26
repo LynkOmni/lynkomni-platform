@@ -172,6 +172,9 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ways.tick(now), [])[1])
         from services.layout_orders import LayoutOrders
         s.layout_orders = LayoutOrders(s)                      # one order with several sellers, begun from a layout (LL)
+        from services.layout_sellers import LayoutSellers
+        s.layout_sellers = LayoutSellers(s)                    # stalls, free places, templates, planners, workers, a hall's own page (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_sellers.tick(now), [])[1])
         s.supply = SupplyCalendar(s)                          # what suppliers hire out and how many are free on each day (LL, E16)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.supply.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])

@@ -25,7 +25,7 @@ export function lmShare(earning: string, amount: number, m: LmMore = {}): number
 }
 export interface LmTerms { price: number; charge: number; share: number; gets: number }
 /** What the seller sees before the yes. */
-export function lmTerms(amount: number, share: number, charge = 0): LmTerms { if (!lmWhole(amount) || !lmWhole(share) || !lmWhole(charge) || share + charge > amount) throw new LmBad("number"); return { price: amount, charge, share, gets: amount - share - charge }; }
+export function lmTerms(amount: number, share: number, charge = 0, later = false): LmTerms { if (!lmWhole(amount) || !lmWhole(share) || !lmWhole(charge) || (share + charge > amount && !later)) throw new LmBad("number"); return { price: amount, charge, share, gets: Math.max(0, amount - share - charge) }; }
 
 export interface LmEntry { ref: string; earning: string; channel: number; cur: string; amount: number; share: number; at: number; refunded: number; back: number; back_at: [number, number][]; earned_at: number; received: number; received_at: [number, number][]; land: string }
 export function lmEntry(ref: string, earning: string, how: string, cur: string, amount: number, share: number, at: number, land = ""): LmEntry { const c = (LAYOUT_MONEY.channels as Record<string, number>)[how]; if (!lmRow(earning) || c === undefined) throw new LmBad("earning"); if (!lmWhole(amount) || !lmWhole(share) || !ref) throw new LmBad("number"); return { ref, earning, channel: c, cur, amount, share, at, refunded: 0, back: 0, back_at: [], earned_at: 0, received: 0, received_at: [], land }; }

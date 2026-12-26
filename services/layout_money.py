@@ -31,7 +31,7 @@ class LayoutMoney:
     def offer(s, ref, seller, earning, amount, cur, how="online", source="lynkbooking", charge=0, guests=0, tickets=0, now=None):
         """The four figures the seller sees. The same order asked again gives the same offer; a different one under the same number is refused."""
         t = int(time.time() if now is None else now); was = s.o.get(ref)
-        try: part = LM.share(s.R, earning, amount, source, s.p.billing.storefront_tier(seller), cur, s._fixed(seller), guests, tickets); terms = LM.terms(amount, part, charge)
+        try: part = LM.share(s.R, earning, amount, source, s.p.billing.storefront_tier(seller), cur, s._fixed(seller), guests, tickets); terms = LM.terms(amount, part, charge, how == "cash" and LM.EARN[earning]["kind"] == "table")
         except LM.Bad as e: raise Refused(str(e))
         if how not in ("online", "cash"): raise Refused("how")
         x = {"ref": ref, "m": seller, "earning": earning, "cur": cur, "how": how, "mark": LM.LM["mark"], **terms}
