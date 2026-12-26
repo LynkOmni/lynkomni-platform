@@ -38,6 +38,9 @@
 | gate:passes.write:days |
 | gate:passes.write:kind |
 | gate:passes.write:site |
+| gate:sites.read:heard_at |
+| gate:sites.read:id |
+| gate:sites.read:quiet |
 | ExchangeOrderFailed |
 | ExchangeOrderHeld |
 | ExchangeOrderPaid |
@@ -51,6 +54,7 @@
 | LaneOpened |
 | PassIssued |
 | TollCharged |
+| gate:sites.read |
 
 ## 2026-12-25
 

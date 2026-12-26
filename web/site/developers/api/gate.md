@@ -55,6 +55,14 @@ curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
   -d '{"site":"sample-14","kind":"visitor","days":1}'
 ```
 
+## gate:sites.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| heard_at | time | Yes |
+| quiet | yesno | No |
+
 ## gate:lanes.read
 
 | Field | Type | Optional |

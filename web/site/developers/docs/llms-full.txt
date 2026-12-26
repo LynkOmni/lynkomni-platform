@@ -453,6 +453,9 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | gate:passes.write:days |
 | gate:passes.write:kind |
 | gate:passes.write:site |
+| gate:sites.read:heard_at |
+| gate:sites.read:id |
+| gate:sites.read:quiet |
 | ExchangeOrderFailed |
 | ExchangeOrderHeld |
 | ExchangeOrderPaid |
@@ -466,6 +469,7 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | LaneOpened |
 | PassIssued |
 | TollCharged |
+| gate:sites.read |
 
 ## 2026-12-25
 
@@ -2343,6 +2347,14 @@ curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"site":"sample-14","kind":"visitor","days":1}'
 ```
+
+## gate:sites.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| heard_at | time | Yes |
+| quiet | yesno | No |
 
 ## gate:lanes.read
 

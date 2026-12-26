@@ -15135,7 +15135,44 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "heard_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "quiet": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "heard_at",
+             "quiet"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15206,7 +15243,26 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "heard_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "quiet": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "heard_at",
+          "quiet"
+         ]
         }
        }
       }
