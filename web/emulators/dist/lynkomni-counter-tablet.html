@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yos3k3jXvAMUO5xtQyhDHaYxvzlEfrpJc5yB4Di695Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-21q7ei6TsxBZGYfEejkQSN7m8wdgex/YhdlPih7Ev78='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -10629,7 +10629,7 @@ class TillPart {
         const C = this.cart, s = C.sale(), had = s?.pays.filter((p) => p.state !== "failed") ?? [], due = C.due(), d = this.h.decimals(), plain = d ? (due / 10 ** d).toFixed(d) : String(due);
         if (!s || due <= 0)
             return "";
-        return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(`method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${this.fixed ? "</div>" : this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" placeholder="${tpEsc(plain)}"></label></div>`}`;
+        return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(`method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${this.fixed ? "</div>" : this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" aria-label="${tpEsc(this.t("tp_part"))}" placeholder="${tpEsc(plain)}"></label></div>`}`;
     }
     takes() {
         if (this.fixed)
