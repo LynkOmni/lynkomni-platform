@@ -16,6 +16,7 @@ import { LiveFamilies } from "../src/schoolfamilies.js";
 import { LiveRota } from "../src/schoolrota.js";
 import { LiveSchoolLife } from "../src/schoollife.js";
 import { LiveSchoolPaths } from "../src/schoolpaths.js";
+import { LiveSchoolBetter, sbtAverages } from "../src/schoolbetter.js";
 import { LiveTeaching } from "../src/schoolteach.js";
 
 const OFFICE: ScStaff[] = ([["johnny", "head"], ["own", "owner"], ["off", "office"], ["bur", "bursar"], ["nur", "nurse"], ["cou", "counsellor"], ["dri", "driver"]] as const).map(([id, role]) => ({ id, name: id, role }));
@@ -314,4 +315,28 @@ test("SCH-29: 300 students want 200 places, 40 leave, and who finishes comes onl
   for (const l of K) P.choose("off", x, l); assert.equal(P.courses[0]!.wait.length, 100); for (const l of K.slice(200, 210)) assert.ok(P.choose("off", z, l).ok, "ten who wait take another course at that time"); for (const l of K.slice(0, 40)) P.drop("off", x, l);
   const c1 = P.courses[0]!; assert.equal(c1.in.length, 200); assert.equal(c1.wait.length, 60); assert.deepEqual(c1.in.slice(-40), K.slice(210, 250), "the ten in the other course are passed over, the next forty come in their order"); assert.deepEqual(c1.wait.slice(0, 10), K.slice(200, 210), "and they keep their place in the line");
   for (const l of c1.in.slice(0, 150)) P.finish("t0", x, l); let in2 = 0; for (const l of c1.in) if (P.choose("off", y, l).ok) in2++; assert.equal(in2, 150); for (const l of P.courses[2]!.in.slice(0, 90)) P.finish("t0", y, l); const aim = P.addAim("johnny", "Law, first year", 20, ["LAW1", "LAW2"]).id!, f = P.finishList("off", aim).id!; assert.equal(P.finishes[0]!.who.length, 90); assert.ok(P.approveFinish("johnny", f).ok); assert.equal(P.finishList("off", aim).why, "nobody");
+});
+
+test("SCH-30: a grant for 1,160 learners in three payments, one paper sent twice, and 58,000 that never came", () => {
+  const { c, s, cls, kids } = world(8, 150), B = new LiveSchoolBetter(s), K = kids.flat(); c.day = "2026-10-02"; for (const [i, l] of K.slice(0, 60).entries()) assert.ok(s.leave("off", l, i < 40 ? "2026-09-28" : "2026-10-02", "Moved").ok); for (let i = 0; i < 10; i++) s.enrol("off", { name: `Late ${i}`, adult: false, cls: cls[0]!, since: "2026-10-02" });
+  const d = { name: "Books", each: 2_500, day: "2026-10-01", classes: [] }, g = B.addGrant("bur", d).id!; assert.deepEqual(B.grant(g), { due: 2_900_000, came: 0, open: 2_900_000 }, "1,200 less the 40 who left before; the 20 who left the day after still count, the 10 new ones do not: 1,160 x 2,500"); assert.equal(B.addGrant("bur", d).why, "name", "the same grant is not counted twice");
+  for (const [n, paper] of [[1_160_000, "TR-1"], [870_000, "TR-2"], [870_000, "tr-2 "], [812_000, "TR-3"]] as const) assert.equal(B.got("bur", g, n, "2026-10-02", paper).why, paper === "tr-2 " ? "same_paper" : undefined);
+  for (const l of K.slice(60, 100)) s.leave("off", l, "2026-10-02", "Moved"); assert.deepEqual(B.grant(g), { due: 2_900_000, came: 2_842_000, open: 58_000 }, "the count does not move with later leavers"); assert.equal(B.closeGrant("bur", g, "x").why, "not_allowed"); assert.equal(B.closeGrant("johnny", g, " ").why, "reason_missing"); assert.ok(B.closeGrant("johnny", g, "The last part was cut by 2 %").ok); assert.equal(B.got("bur", g, 58_000, "2026-10-02", "TR-4").why, "state");
+});
+
+test("SCH-31: a fund with 100 learners, 70 families who said yes, and what the fund may read about each", () => {
+  const { c, s, cls, kids } = world(1, 100), B = new LiveSchoolBetter(s), K = kids[0]!, days = Array.from({ length: 10 }, (_, d) => new Date(Date.UTC(2026, 8, 7 + d + (d > 4 ? 2 : 0))).toISOString().slice(0, 10));
+  for (const [d, day] of days.entries()) { c.day = day; for (const [i, l] of K.entries()) assert.ok(s.tick("t0", cls[0]!, day, l, d < i % 5 ? "absent" : "present", d < i % 5 ? "Ill" : "").ok); }      // learner i misses i mod 5 of the ten days
+  const S = K.map((l) => B.addSponsor("bur", { sponsor: "Hope Fund", learner: l, amount: 30_000, from: days[0]!, to: "2026-12-18" }).id!); for (const [i, l] of K.slice(0, 70).entries()) assert.ok(B.agree(`g${l}`, S[i]!, true).ok); assert.equal(B.agree(`g${K[0]}`, S[80]!, true).why, "not_allowed", "nobody says yes for another family");
+  const R = S.map((id) => B.draftReport("t0", id, days[0]!, days[9]!, "Works with care")); assert.equal(R.filter((r) => r.ok).length, 70); assert.ok(R.slice(70).every((r) => r.why === "no_yes")); for (const r of R.slice(0, 70)) { assert.equal(B.approveReport("t0", r.id!).why, "not_allowed"); assert.ok(B.approveReport("johnny", r.id!).ok); }
+  for (const [i, l] of K.slice(0, 5).entries()) B.agree(`g${l}`, S[i]!, false); const read = S.map((id) => B.forSponsor(id)); assert.equal(read.filter((x) => x.length).length, 65, "70 less the five who took it back"); assert.deepEqual(read.slice(5, 10).map((x) => x[0]!.here_bp), [10_000, 9_000, 8_000, 7_000, 6_000]); assert.deepEqual(Object.keys(read[5]![0]!).sort(), ["from", "here_bp", "to", "words"], "no name, no mark, no reason");
+  for (const id of S.slice(0, 70)) B.gave("bur", id, 15_000, c.day); assert.equal(sum(B.sponsors.map((x) => sum(x.got.map((g) => g.amount)))), 1_050_000); assert.equal(sum(B.sponsors.map((x) => x.amount)), 3_000_000);
+});
+
+test("SCH-32: the school's plan over a term, and its place beside schools nobody names", () => {
+  const { c, s, t1, cls, kids } = world(6, 40), B = new LiveSchoolBetter(s), K = kids.flat(); c.day = "2026-09-07"; for (const [i, l] of K.entries()) s.tick(`t${Math.floor(i / 40)}`, cls[Math.floor(i / 40)]!, c.day, l, i % 10 ? "present" : "absent", i % 10 ? "" : "Ill");
+  const d = { name: "Fewer days missed", unit: "days", start: 480, target: 240, due: "2026-12-01", who: "t0", steps: ["Call on the first day", "Breakfast club", "Talk with families"] }, g = B.addGoal("off", d).id!; assert.equal(B.stepDone("t0", g, 0).why, "state", "nothing starts before a head said yes"); assert.equal(B.approveGoal("off", g).why, "not_allowed"); B.approveGoal("johnny", g);
+  for (const [day, n, bp] of [["2026-09-30", 420, 2_500], ["2026-10-31", 510, 0], ["2026-11-30", 250, 9_583]] as const) { c.day = day; assert.ok(B.measure("t0", g, n, "").ok); assert.equal(B.progress(g), bp, "60, nothing, then 230 of 240"); } assert.equal(B.measure("t1", g, 240, "").why, "not_allowed"); c.day = "2026-12-02"; assert.equal(B.late().length, 1); assert.ok(B.endGoal("johnny", g, "Ten days short").ok); assert.equal(B.late().length, 0); assert.equal(B.goals[0]!.looks.length, 3, "a bad month stays written");
+  assert.deepEqual(B.own(t1), { here_bp: 9_000, class_size_x10: 400, learners_per_teacher_x10: 400 }, "216 of 240 here; 240 in 6 classes with 6 teachers"); assert.equal(B.send(t1), null); B.setShare("johnny", true); const all = [{ here_bp: 8_800, class_size_x10: 300, learners_per_teacher_x10: 200 }, { here_bp: 9_100, class_size_x10: 320, learners_per_teacher_x10: 210 }, { here_bp: 9_300, class_size_x10: 350, learners_per_teacher_x10: 220 }, { here_bp: 9_500, class_size_x10: 380 }, { here_bp: 9_050 }, B.send(t1)!];
+  assert.deepEqual(sbtAverages(all), [{ figure: "here_bp", avg: 9_125, schools: 6 }, { figure: "class_size_x10", avg: 350, schools: 5 }], "54,750 / 6 and 1,750 / 5; learners for each teacher came from four schools and stays hidden"); B.setShare("johnny", false); assert.equal(B.send(t1), null);
 });
