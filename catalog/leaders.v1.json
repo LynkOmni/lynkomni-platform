@@ -2730,7 +2730,7 @@
     {
      "id": "street_data",
      "leader": "Own street maps of nearly every country, updated daily",
-     "lynkomni": "Not yet: LynkOmni's own street map from open data, updated every day",
+     "lynkomni": "Not yet: LynkOmni's own street map and open place data for every country, updated every day",
      "built": false,
      "build_in": "7B"
     },
