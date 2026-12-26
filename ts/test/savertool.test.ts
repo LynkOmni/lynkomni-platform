@@ -1,5 +1,5 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
-import { LiveSaver, stStart, type StLine } from "../src/savertool.js"; import type { SvTier } from "../src/saver.js";
+import { readFileSync } from "node:fs"; import { LiveSaver, stStart, type StKept, type StLine } from "../src/savertool.js"; import type { SvTier } from "../src/saver.js";
 const ROLE = (p: string): string => ({ ana: "owner", ben: "manager", cy: "cashier" })[p] ?? "";
 const make = (tier: SvTier = "pro", x: Partial<ConstructorParameters<typeof LiveSaver>[0]> = {}): LiveSaver => new LiveSaver({ country: "RW", tier, practice: true, role: ROLE, ceiling: 2500, ...x });
 const l = (id: string, price: number, more: Partial<StLine> = {}): StLine => ({ id, price, ...more });
@@ -49,4 +49,12 @@ test("offline tills meet later: each sale once, never refused, and the ceiling's
 test("after 60 days without more big baskets it asks, and never stops by itself", () => {
   const e = make(); const id = on(e); const before = Array.from({ length: 5 }, (_, i) => ({ day: `2026-12-1${i}`, things: 3 })); for (let i = 0; i < 4; i++) e.sell(`w${i}`, `2027-02-0${i + 1}`, "", three);
   assert.equal(e.worth(id, "2027-02-20", before), null); assert.deepEqual(e.worth(id, "2027-03-02", before), { given: 2400, before: 5, after: 4, ask: true }); assert.equal(e.rules[0]!.on, true); assert.equal(e.worth(id, "2027-03-02", before.slice(0, 2))!.ask, false);
+});
+test("the cloud and the device give the same price, share and reasons for the same basket", () => {
+  const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/saver-tool.v1.json", import.meta.url).pathname, "utf8")) as { cases: Record<string, any>[] }; assert.ok(V.cases.length >= 400);   // eslint-disable-line
+  for (const [n, c] of V.cases.entries()) {
+    const e = new LiveSaver({ country: "XX", tier: c["tier"], practice: true, role: ROLE, ceiling: c["ceiling"], coin: c["coin"] }); e.first = c["first"];
+    e.rules = (c["rules"] as Record<string, any>[]).map((r) => ({ ...r, ceilDay: r["ceil_day"], ceilMonth: r["ceil_month"], since: "", agreed: 0, seen: "", by_whom: "" }) as unknown as StKept);
+    const q = e.quote(c["day"], "", c["lines"] as StLine[]), x = c["expect"]; assert.deepEqual({ rule: q.rule?.id ?? null, pay: q.pay, normal: q.normal, saved: q.saved, percent: q.percent, count: q.count, rate: q.rate, cut: q.cut, lines: q.lines, why: q.why, next: q.next }, x, `case ${n}`);
+  }
 });

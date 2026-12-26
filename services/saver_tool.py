@@ -1,0 +1,111 @@
+"""LynkSaver for a business's own customers, in the cloud (SAVER everywhere, parts 4, 7, 8 and 11), on the sums of core/saver_tool.py.
+
+- An owner or a manager keeps a rule, sees what it does to the profit and LynkOmni's share, and only then says yes. A changed rule goes
+  off again. Every seller is off until that yes, and every area until the lawyer's list has the country.
+- A sale keeps the rule of its day, so what comes back is worked out by the same rule. The same sale counts once, from whichever till.
+- LynkOmni's share: online the licensed payment partner takes it at the sale; for cash it joins the seller's own monthly LynkOmni bill.
+  LynkOmni never holds the money. No event says who bought or what."""
+import copy
+import json
+from core.secrethash import lookup_digest
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+from core import regions, saver_tool as R
+from core.money import NoRate
+
+
+class SaverTool:
+    def __init__(s, platform): s.p, s.rules, s.sales, s.first = platform, {}, {}, {}      # merchant -> {rule id: rule}; -> {sale id: sale}; -> the day of the first yes
+
+    # ---- the seller's side
+    def _may(s, m, by): return s.p.shared.role(m, by) in R.TOOL["may"]
+    def _emit(s, m, type_, payload, now=None): return s.p.cloud.signal(m, type_, payload, now=now)
+    def _country(s, m): return s.p.c.profile(m)["country"]
+    def tier(s, m, area): return s.p.billing.tier(m, area.split(".")[0])
+    def day(s, m, now): return datetime.fromtimestamp(now, timezone.utc).astimezone(ZoneInfo(regions.country(s._country(m))["tz"])).date().isoformat()
+    def _print(s, r): return lookup_digest(json.dumps({k: r[k] for k in R.FIELDS if k != "name"}, sort_keys=True))
+
+    def ceiling(s, m):
+        """The highest share of one sale in the seller's own money; None when no rate is known, and then no share is taken."""
+        try: return s.p.c.fx.convert(R.CUT["ceiling_usd_cents"], "USD", s.p.c.profile(m)["currency"])
+        except NoRate: return None
+
+    def keep(s, m, by, rule, now=None):
+        """Why it cannot be kept, or an empty list. A changed rule waits for a new look at its effect and a new yes."""
+        if not s._may(m, by): return ["not_allowed"]
+        mine = s.rules.setdefault(m, {}); r = {k: copy.deepcopy(rule[k]) for k in R.FIELDS}
+        bad = R.problems(r, s.tier(m, r["area"]), sum(1 for k in mine if k != r["id"]))
+        if bad: return bad
+        old = mine.get(r["id"]); same = old is not None and s._print(old) == s._print(r)
+        mine[r["id"]] = {**r, **({k: old[k] for k in ("on", "since", "seen", "agreed")} if same else {"on": False, "since": "", "seen": "", "agreed": 0})}
+        s._emit(m, "SaverRuleKept", {"rule": r["id"], "area": r["area"], "steps": len(r["steps"])}, now); return []
+
+    def effect(s, m, by, id_, baskets):
+        """What the rule does to these sales (typed examples, or last month's from Pro): given, share and profit before and after. Changes no sale."""
+        r = s.rules.get(m, {}).get(id_)
+        if not r or not s._may(m, by): return None
+        tier = s.tier(m, r["area"]); bps, top = R.full_rate(r["area"], tier), s.ceiling(m)
+        out = {"sales": len(baskets), "touched": 0, "given": 0, "cut": 0, "profit_before": 0, "profit_after": 0, "cost_known": True, "rate": bps}
+        for b in baskets:
+            p, _ = R.price_with(r, b, tier); hit = p["count"] >= r["steps"][0][0] and p["pay"] < p["without_saver"]; pay = p["pay"] if hit else p["without_saver"]; cut = R.cut_of(p, bps, top) if hit else 0
+            if hit: out["touched"] += 1; out["given"] += p["without_saver"] - pay; out["cut"] += cut
+            if any(l.get("cost") is None for l in b): out["cost_known"] = False
+            else: cost = sum(l["cost"] for l in b); out["profit_before"] += p["without_saver"] - cost; out["profit_after"] += pay - cut - cost
+        r["seen"] = s._print(r); return out
+
+    def switch_on(s, m, by, id_, agreed_rate, day, now=None):
+        """The yes, to the rate that applies after the free days; "" when it is on, else why not."""
+        r = s.rules.get(m, {}).get(id_)
+        if not s._may(m, by): return "not_allowed"
+        if not r: return "no_such_rule"
+        if not R.is_open(r["area"], s._country(m)): return "law"
+        if r["seen"] != s._print(r): return "see_effect"
+        if agreed_rate != R.full_rate(r["area"], s.tier(m, r["area"])): return "see_cut"
+        s.first.setdefault(m, day); r.update(on=True, since=day, agreed=agreed_rate); s._emit(m, "SaverSwitched", {"rule": id_, "on": True, "rate_bps": agreed_rate}, now); return ""
+
+    def switch_off(s, m, by, id_, now=None):
+        r = s.rules.get(m, {}).get(id_)
+        if not r or not r["on"] or not s._may(m, by): return False
+        r["on"] = False; s._emit(m, "SaverSwitched", {"rule": id_, "on": False, "rate_bps": r["agreed"]}, now); return True
+
+    # ---- the sale
+    def given(s, m, id_, day):
+        of = [x for x in s.sales.get(m, {}).values() if x["rule"] and x["rule"]["id"] == id_]
+        return sum(x["saved"] for x in of if x["day"] == day), sum(x["saved"] for x in of if x["day"][:7] == day[:7])
+
+    def quote(s, m, area, lines, day, branch=""):
+        """The best price under the seller's own rules for this area, or None when none is on: the ordinary price then simply stays."""
+        mine = [r for r in s.rules.get(m, {}).values() if r["area"] == area and r["on"]]
+        if not mine: return None
+        return R.quote(mine, lines, day=day, tier=s.tier(m, area), country=s._country(m), branch=branch, first=s.first.get(m, ""), ceiling=s.ceiling(m), given=lambda i, d: s.given(m, i, d))
+
+    def sold(s, m, sale, area, lines, q, day, cash, now=None):
+        """The sale at the price that was shown, once. `cash`: the share joins the seller's own bill; else the payment partner takes it."""
+        mine = s.sales.setdefault(m, {})
+        if sale in mine: return mine[sale]
+        x = mine[sale] = {"id": sale, "day": day, "area": area, "tier": s.tier(m, area), "rule": copy.deepcopy(s.rules[m][q["rule"]]) if q and q["rule"] else None, "lines": copy.deepcopy(list(lines)),
+                          "pay": q["pay"] if q else sum(l["price"] for l in lines), "saved": q["saved"] if q else 0, "cut": q["cut"] if q else 0, "rate": q["rate"] if q else 0, "cash": bool(cash)}
+        if x["rule"]: s._emit(m, "SaverGiven", {"sale": sale, "rule": x["rule"]["id"], "area": area, "count": q["count"], "saved": x["saved"], "share": x["cut"], "taken_by": "bill" if cash else "partner"}, now)
+        return x
+
+    def give_back(s, m, sale, kept, now=None):
+        """What is returned for the things that came back: what was paid, less the price of what is kept, by the rule of that day."""
+        x = s.sales.get(m, {}).get(sale)
+        if not x: raise ValueError("unknown sale")
+        was = {}
+        for l in x["lines"]: was[l["id"]] = was.get(l["id"], 0) + l["price"]
+        now_kept = {}
+        for l in kept: now_kept[l["id"]] = now_kept.get(l["id"], 0) + l["price"]
+        if any(v > was.get(k, 0) for k, v in now_kept.items()): raise ValueError("more is kept than was bought")
+        if x["rule"] and kept: p, _ = R.price_with(x["rule"], kept, x["tier"]); pay, cut, saved = p["pay"], R.cut_of(p, x["rate"], s.ceiling(m), x["cut"]), p["normal"] - p["pay"]
+        else: pay, cut, saved = sum(l["price"] for l in kept), 0, 0
+        pay = min(pay, x["pay"]); refund, back = x["pay"] - pay, x["cut"] - cut
+        x.update(lines=copy.deepcopy(list(kept)), pay=pay, cut=cut, saved=saved)
+        if x["rule"]: s._emit(m, "SaverGivenBack", {"sale": sale, "rule": x["rule"]["id"], "refund": refund, "share_back": back}, now)
+        return {"refund": refund, "pay": pay, "share_back": back}
+
+    def month(s, m, month):
+        """The seller's month: what it gave, and LynkOmni's share taken by the partner and still to come on the bill."""
+        of = [x for x in s.sales.get(m, {}).values() if x["rule"] and x["day"].startswith(month)]
+        return {"sales": len(of), "given": sum(x["saved"] for x in of), "partner": sum(x["cut"] for x in of if not x["cash"]), "bill": sum(x["cut"] for x in of if x["cash"])}

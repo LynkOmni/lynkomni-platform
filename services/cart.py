@@ -41,6 +41,10 @@ class Cart:
     # ---- the seller's side
     def _emit(s, m, type_, payload, now=None): return s.p.cloud.signal(m, type_, payload, now=now)
 
+    def _saver_lines(s, c):
+        """The basket as LynkSaver counts it: each item is one thing, with what the seller said of it (its group, its cost, its lowest price, or goods the law shuts out)."""
+        return [{"id": l["ref"], "price": K.goods_of(l), **c["about"].get(l["ref"], {})} for l in c["lines"]]
+
     def make(s, m, by, lines, included=False, delivery=0, offers=(), ref=None, ways=None, days=None, now=None):
         """A basket link. lines and offers: [{ref, price, qty, tax_bp}]; offers are shown beside the order and never ticked. `ways`: the
         ways to receive it, {id: fee}, the buyer's choice (else `delivery` is the one fee)."""
@@ -49,7 +53,8 @@ class Cart:
         delivery = min(ways.values()) if ways else delivery; total = K.summary(rows, included, None, delivery)["total"]
         got = s.co.make(m, "basket", by, items=[{"ref": r["ref"], "price": r["price"], "qty": r["qty"]} for r in rows], ref=ref, days=days, side="external", now=now)
         link = s.co.links[got["link"]]; link["total"] = C.whole(total)
-        link["cart"] = {"lines": rows, "included": bool(included), "delivery": delivery, "offers": {str(o["ref"]): {"ref": str(o["ref"]), "price": o["price"], "qty": o["qty"], "tax_bp": o.get("tax_bp", 0)} for o in offers}, "code": None, "stored": [], "buyer": None, "tip": 0, "ways": dict(ways) if ways else None, "way": min(ways, key=ways.get) if ways else None}
+        about = {str(l["ref"]): {k: l[k] for k in ("group", "goods", "cost", "min", "deal", "partner") if l.get(k) is not None} for l in [*lines, *offers]}
+        link["cart"] = {"about": about, "lines": rows, "included": bool(included), "delivery": delivery, "offers": {str(o["ref"]): {"ref": str(o["ref"]), "price": o["price"], "qty": o["qty"], "tax_bp": o.get("tax_bp", 0)} for o in offers}, "code": None, "stored": [], "buyer": None, "tip": 0, "ways": dict(ways) if ways else None, "way": min(ways, key=ways.get) if ways else None}
         return got
 
     def set_code(s, m, text, now=None, **rule):
@@ -80,7 +85,10 @@ class Cart:
         """Everything worked out again: the summary, what the cards pay and what another way pays."""
         c = link["cart"]; promo = s.promos.get(c["code"]) if c["code"] else None
         if promo and s._why(link, c["code"], c["buyer"], now): c["code"], promo = None, None      # it stopped fitting: taken off, never silently kept
-        m = K.summary(c["lines"], c["included"], promo, c["delivery"], c["tip"]); link["total"] = m["total"]
+        rows = s._saver_lines(c); q = s.p.saver_tool.quote(link["merchant"], "lynkcheckout.basket", rows, s.p.saver_tool.day(link["merchant"], now))
+        m = K.summary(c["lines"], c["included"], promo, c["delivery"], c["tip"], [r["price"] - x for r, x in zip(rows, q["lines"])] if q and q["rule"] else None); link["total"] = m["total"]
+        link["saver"] = {"q": q if m["by_saver"] else None, "rows": rows}
+        m["saver"] = {k: q[k] for k in ("count", "saved", "percent", "next")} if q else None
         held = [{"id": v, "held": s.p.office_money.balance(link["merchant"], v) - s._waiting(v)} for v in c["stored"]]
         return m, K.split(m["total"], held)
 
@@ -95,7 +103,7 @@ class Cart:
 
     def view(s, code, now=None):
         t = _now(now); link, c = s._cart(code, t); m, sp = s._work(link, t)
-        return {**m, "currency": link["currency"], "parts": sp["parts"], "rest": sp["rest"], "code_on": bool(c["code"]), "ways": c["ways"], "way": c["way"], "offers": [c["offers"][r] for r in K.offers(list(c["offers"]), [l["ref"] for l in c["lines"]], "basket")]}
+        return {**m, "currency": link["currency"], "parts": sp["parts"], "rest": sp["rest"], "code_on": bool(c["code"]) and not m["by_saver"], "code_smaller": bool(c["code"]) and m["by_saver"], "ways": c["ways"], "way": c["way"], "offers": [c["offers"][r] for r in K.offers(list(c["offers"]), [l["ref"] for l in c["lines"]], "basket")]}
 
     def add_offer(s, code, ref, on=True, now=None):
         """The buyer adds an item offered beside the order, or takes it off again; nothing else can be added here."""
@@ -221,7 +229,7 @@ class Cart:
         link["held"] = sum(p["amount"] for p in sp["parts"])
         try: pid = s.co._ask(link, sp["rest"], None, None, None, lang, False, False, t)
         except Exception: link["held"] = 0; s._settle(link, False, t); raise
-        s.co.pays[pid].update(way=way, buyer=buyer or c["buyer"], stored=sp["parts"], saved=saved, code=c["code"], charged={"amount": q["amount"], "currency": q["currency"]} if q else None)
+        s.co.pays[pid].update(way=way, buyer=buyer or c["buyer"], stored=sp["parts"], saved=saved, code=None if m["by_saver"] else c["code"], saver=link["saver"], charged={"amount": q["amount"], "currency": q["currency"]} if q else None)
         s._step(link, "asked", way, t); return {"payment": pid, "rest": sp["rest"], **({"charged": s.co.pays[pid]["charged"]} if q else {})}
 
     def _use(s, link, parts, buyer, t):
@@ -230,7 +238,8 @@ class Cart:
         for x in parts:
             s.p.c.store.append(link["merchant"], "server", "VoucherRedeemed", {"redemption_id": uuid7(), "voucher_id": x["id"], "amount": x["amount"], "currency": link["currency"], "side": "external"})
             link["paid"] += x["amount"]
-        k = link["cart"]["code"]
+        k = None if (link.get("saver") or {}).get("q") else link["cart"]["code"]; sv = link.get("saver")      # a code that LynkSaver beat was not used
+        if sv and sv["q"]: s.p.saver_tool.sold(link["merchant"], link["id"], "lynkcheckout.basket", sv["rows"], sv["q"], s.p.saver_tool.day(link["merchant"], t), False, t)
         if k: s.uses.setdefault(k, {}); s.uses[k][buyer] = s.uses[k].get(buyer, 0) + 1
         s._emit(link["merchant"], "CartPaid", {"link": link["id"], "total": link["total"], "currency": link["currency"], "by_cards": sum(x["amount"] for x in parts)}, t)
 

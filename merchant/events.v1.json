@@ -1401,6 +1401,47 @@
     "by_automation"
    ],
    "note": "LynkSchool: a guardian the school and a court allow was told that a learner was marked absent, or that the mark was put right. Never a name, a contact, a reason or that a limit exists."
+  },
+  "SaverRuleKept": {
+   "written_by": "cloud",
+   "payload": [
+    "rule",
+    "area",
+    "steps"
+   ],
+   "note": "LynkSaver for a business's own customers: a rule was kept or changed; it stays off until its effect was seen and somebody said yes."
+  },
+  "SaverSwitched": {
+   "written_by": "cloud",
+   "payload": [
+    "rule",
+    "on",
+    "rate_bps"
+   ],
+   "note": "LynkSaver: an owner or a manager switched a rule on (after seeing LynkOmni's share) or off."
+  },
+  "SaverGiven": {
+   "written_by": "cloud",
+   "payload": [
+    "sale",
+    "rule",
+    "area",
+    "count",
+    "saved",
+    "share",
+    "taken_by"
+   ],
+   "note": "LynkSaver: a sale got the discount. What was given and LynkOmni's share, taken by the payment partner or joined to the seller's bill; never who bought or what."
+  },
+  "SaverGivenBack": {
+   "written_by": "cloud",
+   "payload": [
+    "sale",
+    "rule",
+    "refund",
+    "share_back"
+   ],
+   "note": "LynkSaver: things came back; the refund and the share follow the rule of that day."
   }
  }
 }

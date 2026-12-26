@@ -12,7 +12,7 @@ const caFloor = (a: number, b: number, bottom: number): number => Number((BigInt
 
 export interface CaLine { price: number; qty: number; tax_bp?: number }
 export interface CaPromo { off_bp?: number; off?: number; least?: number; ends_at?: number | null; most_uses?: number | null; each_once?: boolean }
-export interface CaSummary { lines: { goods: number; discount: number; tax: number; total: number }[]; goods: number; discount: number; tax: number; included: boolean; delivery: number; tip: number; total: number }
+export interface CaSummary { lines: { goods: number; discount: number; tax: number; total: number }[]; goods: number; discount: number; by_saver: boolean; tax: number; included: boolean; delivery: number; tip: number; total: number }
 /** Shares an amount over whole numbers in proportion, adding up exactly. */
 export function caSpread(amount: number, over: readonly number[]): number[] {
   const total = over.reduce((a, b) => a + b, 0); if (!amount || !total) return over.map(() => 0);
@@ -21,12 +21,14 @@ export function caSpread(amount: number, over: readonly number[]): number[] {
   return out;
 }
 export const caOff = (goods: number, p: CaPromo | null | undefined): number => (!p ? 0 : Math.min(goods, p.off_bp !== undefined ? caHalf(goods, p.off_bp, 10000) : p.off ?? 0));
-/** Every line rounds once, half up; the discount is shared over the lines so each line's tax is right. Null where the reference refuses. */
-export function caSummary(lines: readonly CaLine[], included: boolean, promo: CaPromo | null = null, delivery = 0, tip = 0): CaSummary | null {
+/** Every line rounds once, half up; the discount is shared over the lines so each line's tax is right. `saver`: what LynkSaver takes off each line; the bigger discount counts, never both. Null where the reference refuses. */
+export function caSummary(lines: readonly CaLine[], included: boolean, promo: CaPromo | null = null, delivery = 0, tip = 0, saver: readonly number[] | null = null): CaSummary | null {
   if (!lines.length || lines.length > CART.most_lines || !caInt(delivery, 0) || !caInt(tip, 0) || !lines.every((l) => caInt(l.price, 0) && caInt(l.qty) && caInt(l.tax_bp ?? 0, 0) && (l.tax_bp ?? 0) <= 10000)) return null;
-  const goods = lines.map((l) => caHalf(l.price, l.qty, 1000)), sum = (x: readonly number[]): number => x.reduce((a, b) => a + b, 0), cut = caSpread(caOff(sum(goods), promo), goods);
+  const goods = lines.map((l) => caHalf(l.price, l.qty, 1000)), sum = (x: readonly number[]): number => x.reduce((a, b) => a + b, 0), code = caOff(sum(goods), promo), by_saver = !!saver && sum(saver) > code;
+  if (by_saver && (saver!.length !== goods.length || !saver!.every((d, i) => caInt(d, 0) && d <= goods[i]!))) return null;
+  const cut = by_saver ? [...saver!] : caSpread(code, goods);
   const out = lines.map((l, i) => { const net = goods[i]! - cut[i]!, bp = l.tax_bp ?? 0, tax = included ? net - caHalf(net, 10000, 10000 + bp) : caHalf(net, bp, 10000); return { goods: goods[i]!, discount: cut[i]!, tax, total: included ? net : net + tax }; });
-  return { lines: out, goods: sum(goods), discount: sum(cut), tax: sum(out.map((x) => x.tax)), included, delivery, tip, total: sum(out.map((x) => x.total)) + delivery + tip };
+  return { lines: out, goods: sum(goods), discount: sum(cut), by_saver, tax: sum(out.map((x) => x.tax)), included, delivery, tip, total: sum(out.map((x) => x.total)) + delivery + tip };
 }
 /** A typed code as it is compared: capitals, no spaces or hyphens; null when it cannot be one. */
 export function caCode(text: string | null | undefined): string | null { const x = (text ?? "").replace(/[\s-]/g, "").toUpperCase(); return x.length >= CART.codes.shortest && x.length <= CART.codes.longest && /^[A-Z0-9]+$/.test(x) ? x : null; }

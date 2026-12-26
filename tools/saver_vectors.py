@@ -114,6 +114,31 @@ def clocks():
     return {"about": "Shared cases for LynkSaver over time (tools/saver_vectors.py)", "deals": rules(), "includes": includes(), "clocks": out}
 
 
+def tool_cases():
+    """Baskets under a seller's own rules, the cloud's answer (core/saver_tool.py); the device must give the same."""
+    from core import saver_tool as R
+    r, out = random.Random(20261226), []
+    for n in range(400):
+        tier, coin, ceiling, day = r.choice(["free", "plus", "pro", "max"]), r.choice([1, 1, 5, 100]), r.choice([2500, 40, None]), r.choice(["2027-01-10", "2027-03-05"]); rules_ = []
+        for i in range(r.choice([1, 1, 2])):
+            at = sorted(r.sample(range(2, 9), r.choice([1, 2, 3]))); off = sorted(r.sample(range(100, 5000, 50), len(at)))
+            rules_.append({**R.start("lynkcheckout.basket", f"r{i}", "Sample"), "steps": [list(x) for x in zip(at, off)], "by": r.choice(["item", "group"]), "least": r.choice([2500, 4000]), "guard": r.random() < .7, "margin": r.choice([0, 500, 1500]),
+                           "not": r.choice([[], ["i1"]]), "from": r.choice(["", "2027-02-01"]), "ceil_day": r.choice([0, 0, 3000]), "on": r.random() < .9})
+        lines = []
+        for j in range(r.randint(1, 9)):
+            p = r.randint(1, 90) * 100 if coin == 100 else r.randint(20, 9000); l = {"id": f"i{r.randint(0, 7)}", "price": p}
+            if r.random() < .5: l["cost"] = p * r.randint(20, 100) // 100
+            if r.random() < .4: l["group"] = r.choice(["g1", "g2"])
+            if r.random() < .15: l["deal"] = r.choice([500, 2000])
+            if r.random() < .1: l["goods"] = r.choice(["medicines", "tobacco"])
+            if r.random() < .1: l["partner"] = True
+            if r.random() < .1: l["min"] = p * 9 // 10
+            lines.append(l)
+        out.append({"tier": tier, "coin": coin, "ceiling": ceiling, "day": day, "first": "2027-01-01", "rules": rules_, "lines": lines,
+                    "expect": R.quote(rules_, lines, day=day, tier=tier, country="XX", practice=True, first="2027-01-01", ceiling=ceiling, coin=coin)})
+    return {"about": "Shared cases for a business's own LynkSaver (tools/saver_vectors.py)", "cases": out}
+
+
 def main():
     reg = {k: v for k, v in s.REGISTER.items() if k not in ("about", "if_costs_above_bps")}
     reg["cut"] = {k: v for k, v in reg["cut"].items() if k != "rule"}
@@ -137,6 +162,8 @@ def main():
                 "/** The lawyer's list: country to the areas checked there. A country that is not here stays off. */\nexport const SAVER_LAW: Readonly<Record<string, readonly string[]>> = " + j(areas.REGISTER["law_checked"]) + ";\n")
     with open(os.path.join(ROOT, "contract", "vectors", "saver.v1.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(cases(), ensure_ascii=False, separators=(",", ":")) + "\n")
+    with open(os.path.join(ROOT, "contract", "vectors", "saver-tool.v1.json"), "w", encoding="utf-8") as f:
+        f.write(json.dumps(tool_cases(), ensure_ascii=False, separators=(",", ":")) + "\n")
     with open(os.path.join(ROOT, "contract", "vectors", "plan-clock.v1.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(clocks(), ensure_ascii=False, separators=(",", ":")) + "\n")
 

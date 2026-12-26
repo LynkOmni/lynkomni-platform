@@ -6,6 +6,7 @@ from services.catalog import ServiceCatalog
 from services.ads import Ads
 from services.vcard import VCard
 from services.plans import PlanDesk
+from services.saver_tool import SaverTool
 from services.billing import Billing
 from services.emulator_panel import EmulatorPanel
 from services.identity import StepUp
@@ -203,6 +204,7 @@ class Platform(_Base):
         from services.cart import Cart
         from services.domains import Domains
         s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
+        s.saver_tool = SaverTool(s)                           # LynkSaver for a business's own customers (SAVER everywhere)
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
