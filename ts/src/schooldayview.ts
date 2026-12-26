@@ -1,4 +1,4 @@
-/** The school's day at a glance and plain questions (build section 9B; blueprint 80.16; rules in catalog/school.v1.json assist), drawn on
+/** The school's day at a glance and plain questions (build section 9B; blueprint 80.16; rules in catalog/school.v1.json asking), drawn on
  *  LynkSchool's first page. What is about a person now is a live alert (ts/src/alertcard.ts): a roll call with someone missing, a learner
  *  still on the bus, words on the private line for those who may read them. The rest is LynkAssist's list of what waits for somebody, each
  *  with the page it is done on, and answers counted from the school's records. Nothing here decides or changes anything. */

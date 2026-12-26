@@ -87,7 +87,7 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in w9[part]["rule"]]
     if w9["houses"]["least"] < 5 or "teacher" in w9["entries"]["write"] + w9["letters"]["write"]:
         out.append("a house with fewer than five learners shows no points, and a teacher writes no exam list and no official letter")
-    p10 = r["assist"]
+    p10 = r["asking"]
     out += [f"the questions rule says: {w}" for w in ("only with figures counted", "never guesses", "never says why", "never touches a health note", "only their own classes", "at least five learners") if w not in p10["rule"]]
     if p10["least"] < 5 or any(not set(q["roles"]) <= roles for q in p10["asks"].values()) or any("teacher" in p10["asks"][q]["roles"] or "office" in p10["asks"][q]["roles"] for q in ("fees_late", "fees_soon")):
         out.append("an average needs five learners, only roles of this register ask, and a teacher or the office never asks about the school's money")

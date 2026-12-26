@@ -66,16 +66,16 @@ export function saRevision(exams: readonly SaExam[], today: string, rest: readon
   return out;
 }
 
-export type SaAsk = keyof typeof SCHOOL.assist.asks;
+export type SaAsk = keyof typeof SCHOOL.asking.asks;
 export interface SaAnswer { q: SaAsk; /** What the rows count: learners, basis points, money in minor units, days, or nothing (a list of names). */ unit: "people" | "bp" | "money" | "days" | "none";
   /** One figure that answers the question, with what it is out of; null when the rows are the answer. */ n: number | null; of: number | null; open: number;
   /** A row's figure is null when too few learners stand behind it. */ rows: { about: string; more: string; n: number | null }[]; day: string; /** The records it was read from. */ source: string }
-/** The questions this person may ask, from catalog/school.v1.json assist. */
-export const saMay = (E: LiveSchool, who: string): SaAsk[] => (Object.keys(SCHOOL.assist.asks) as SaAsk[]).filter((q) => E.can(who, SCHOOL.assist.asks[q].roles));
+/** The questions this person may ask, from catalog/school.v1.json asking. */
+export const saMay = (E: LiveSchool, who: string): SaAsk[] => (Object.keys(SCHOOL.asking.asks) as SaAsk[]).filter((q) => E.can(who, SCHOOL.asking.asks[q].roles));
 /** A plain question, answered only with figures counted from the records now, never guessed. A teacher gets their own classes; money only goes
  *  to those who may see money, and only as totals; an average or a share needs enough learners. Null when this person may not ask it. */
 export function saAnswer(E: LiveSchool, K: LiveSchoolCare, T: LiveTimetable | null, F: LiveFees, who: string, q: SaAsk): SaAnswer | null {
-  if (!saMay(E, who).includes(q)) return null; const R = SCHOOL.assist, day = E.today(), all = E.can(who, R.whole_school), role = E.role(who);
+  if (!saMay(E, who).includes(q)) return null; const R = SCHOOL.asking, day = E.today(), all = E.can(who, R.whole_school), role = E.role(who);
   const mine = E.classes.filter((c) => all || (role === "teacher" && (c.teacher === who || c.subjects.some((s) => s.teacher === who)))), term = E.terms.find((t) => t.from <= day && day <= t.to), last = (c: string, l: string) => E.session(c, day)?.ticks[l]?.at(-1)?.mark;
   const out = (unit: SaAnswer["unit"], rows: SaAnswer["rows"], source: string, n: number | null = null, of: number | null = null, open = 0): SaAnswer => ({ q, unit, n, of, open, rows, day, source }), avg = (l: number[]): number | null => (l.length < R.least ? null : Math.floor((l.reduce((a, b) => a + b, 0) * 2 + l.length) / (2 * l.length)));
   if (q === "here_today" || q === "away_today") {
