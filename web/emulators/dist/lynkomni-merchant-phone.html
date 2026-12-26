@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+S3/oVC5DmGKDXwziEYtodAjHbwMWaNswrp9c4TR3Wk=' 'sha256-LhmqHP56EelLg5fiaTZWW9s38AR/JMjAwvRseVcYDJY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+S3/oVC5DmGKDXwziEYtodAjHbwMWaNswrp9c4TR3Wk=' 'sha256-gjiuNoDcMxgTopZHD/dKtppWKsXarAdtGXM2uZQ2IAo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -39223,6 +39223,10 @@ class LiveBillsIn {
 
 
 
+
+
+
+
 const BN_PAGES = ["ap_bills_in"];
 const bnEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BN_LABEL = { supplier: "acl_f_supplier", number: "bi_f_number", date: "acl_f_date", currency: "gl_f_currency", net: "bi_f_net", tax_bp: "acl_f_tax", total: "bi_f_total" };
@@ -39241,7 +39245,8 @@ class BnView {
     inbox = new SandboxEInvoiceInbox();
     E = null;
     of = null;
-    shots = 0; /** The file each photographed draft came from, by draft id. */
+    shots = 0; /** This file was read here, or by the shop's own computer. */
+    ready = false; /** The file each photographed draft came from, by draft id. */
     names = new Map();
     constructor(c) {
         this.c = c;
@@ -39251,7 +39256,7 @@ class BnView {
         const ap = this.c.ap();
         if (!this.E || this.of !== ap) {
             this.of = ap;
-            this.E = new LiveBillsIn(ACC_PEOPLE, ap, this.c.sups(), this.reader, { receive: () => [...this.inbox.receive(), ...(this.c.supplierBills?.() ?? [])] }, () => this.c.today, () => this.sampleOn || !!this.c.readerOn?.());
+            this.E = new LiveBillsIn(ACC_PEOPLE, ap, this.c.sups(), this.reader, { receive: () => [...this.inbox.receive(), ...(this.c.supplierBills?.() ?? [])] }, () => this.c.today, () => this.sampleOn || this.ready || !!this.c.readerOn?.());
         }
         return this.E;
     }
@@ -39342,10 +39347,22 @@ class BnView {
         if (r.ok)
             this.names.set(r.id, `sample-bill-${n}.png`);
     }
-    fileIn(key, bytes, name = "") {
+    async readHere(bytes) {
+        if (!BILLS_IN.photo_types.includes(sniffType(bytes)) || bytes.length > BILLS_IN.photo_max_bytes)
+            return false;
+        const file = sniffType(bytes) === "pdf" ? await rfRead(bytes) : null, rows = file?.ok ? rpRows(file.text) : await this.c.photo?.()?.(bytes);
+        if (!rows?.length)
+            return false;
+        const got = rpBill(rows, INV_DECIMALS);
+        this.reader.put(bytes, got.fields, got.sure);
+        return Object.keys(got.fields).length > 0;
+    }
+    async fileIn(key, bytes, name = "") {
         if (key !== "of:bn:photo")
             return false;
+        this.ready = await this.readHere(bytes).catch(() => false);
         const r = this.X.photo(bytes, this.who);
+        this.ready = false;
         this.note = r.ok ? { ok: true, text: this.t("bi_ok_photo") } : { ok: false, text: this.t(r.why ?? "bi_why_type") };
         if (r.ok) {
             this.open = r.id;
@@ -50203,8 +50220,8 @@ class OfficeView {
         this.vr = new VrView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, tax: () => this.sales.tax, invoices: () => this.sales.sales.invoices, ...(c.country ? { country: c.country } : {}) });
         this.bf = new BfView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
         this.ei = new EiView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, inv: () => this.inv.L, sampleInvoices: () => this.inv.loadSample(), ...(c.country ? { country: c.country } : {}) });
-        this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive() });
-        this.acc.otherFiles = (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : this.bn.fileIn(key, bytes, name) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name));
+        this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive(), ...(c.billPhoto ? { photo: c.billPhoto } : {}) });
+        this.acc.otherFiles = async (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : (await this.bn.fileIn(key, bytes, name)) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name));
         this.wh = new StockView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
         this.sc = new SourceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, sups: () => this.buy.sups }); // sourcing joins the supplier list
         this.exp = new ExpView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
@@ -68061,7 +68078,7 @@ function rwTell(trade, lang, say) {
 }
 
 // ---- ts/src/rianphoto.generated.js
-const RIAN_PHOTO = { "picture": { "paper": 235, "ink": 170, "blocks": 60, "block_min": 8, "tilt_most": 36, "tilt_size": 600 }, "sure": { "word": 60, "figure": 75 }, "proof": { "least": 100, "near_digits": 2, "sum_rows_least": 2, "sum_rows_most": 60, "rows_for_doubt": 2 }, "unclear_over_percent": 50, "unread": "[?]", "bill": { "rule": "A bill's own fields, read from the rows for LynkAcc's draft (ts/src/billsinlive.ts). The supplier and the number are always looked at by the person; a day that can be read two ways too. A field that is not there is left out, never guessed.", "both_bp": 9500, "sum_bp": 10000, "look_bp": 5000, "net": ["subtotal", "sub-total", "sub total", "sous-total", "zwischensumme", "nettobetrag", "netto", "total ht", "montant ht", "base imponible", "subtotale", "imponibile", "subtotaal", "промежуточн", "без ндс", "小計", "小计", "소계", "ara toplam", "المجموع الفرعي", "jumla ndogo"], "total": ["total", "totale", "totaal", "gesamt", "summe", "итого", "всего", "к оплате", "разом", "усього", "разам", "всичко", "общо", "ukupno", "укупно", "razem", "do zapłaty", "összesen", "toplam", "totalt", "summa", "σύνολο", "المجموع", "الإجمالي", "جمع کل", "مجموع", "סך הכל", "סה\"כ", "कुल", "মোট", "மொத்தம்", "รวม", "tổng", "jumlah", "kabuuan", "合計", "합계", "总计", "合计", "總計", "jumla", "byose", "ጠቅላላ", "jimla", "àpapọ̀", "isamba", "aofaiga"], "tax": ["tax", "vat", "tva", "iva", "mwst", "ust", "btw", "moms", "mva", "pdv", "пдв", "ддс", "ндс", "φπα", "kdv", "ضريبة", "מע\"מ", "जीएसटी", "ภาษี", "thuế", "ppn", "税", "稅", "부가세", "áfa", "kodi"], "number": ["no", "no.", "n°", "nº", "nr", "nr.", "#", "number", "num", "numéro", "número", "numero", "nummer", "№", "番号", "号", "號", "رقم"] } };
+const RIAN_PHOTO = { "picture": { "paper": 235, "ink": 170, "blocks": 60, "block_min": 8, "tilt_most": 36, "tilt_size": 600 }, "sure": { "word": 60, "figure": 75 }, "proof": { "least": 100, "near_digits": 2, "sum_rows_least": 2, "sum_rows_most": 60, "rows_for_doubt": 2 }, "unclear_over_percent": 50, "unread": "[?]", "bill": { "rule": "A bill's own fields, read from the rows for LynkAcc's draft (ts/src/billsinlive.ts). The supplier and the number are always looked at by the person; a day that can be read two ways too. A field that is not there is left out, never guessed.", "both_bp": 9500, "sum_bp": 10000, "look_bp": 5000, "net": ["subtotal", "sub-total", "sub total", "sous-total", "zwischensumme", "nettobetrag", "netto", "total ht", "montant ht", "base imponible", "subtotale", "imponibile", "subtotaal", "промежуточн", "без ндс", "小計", "小计", "소계", "ara toplam", "المجموع الفرعي", "jumla ndogo"], "total": ["amount due", "balance due", "amount payable", "net à payer", "montant dû", "zu zahlen", "zahlbetrag", "te betalen", "a pagar", "da pagare", "de plată", "ödenecek", "total", "totale", "totaal", "gesamt", "summe", "итого", "всего", "к оплате", "разом", "усього", "разам", "всичко", "общо", "ukupno", "укупно", "razem", "do zapłaty", "összesen", "toplam", "totalt", "summa", "σύνολο", "المجموع", "الإجمالي", "جمع کل", "مجموع", "סך הכל", "סה\"כ", "कुल", "মোট", "மொத்தம்", "รวม", "tổng", "jumlah", "kabuuan", "合計", "합계", "总计", "合计", "總計", "jumla", "byose", "ጠቅላላ", "jimla", "àpapọ̀", "isamba", "aofaiga"], "tax": ["tax", "vat", "tva", "iva", "mwst", "ust", "btw", "moms", "mva", "pdv", "пдв", "ддс", "ндс", "φπα", "kdv", "ضريبة", "מע\"מ", "जीएसटी", "ภาษี", "thuế", "ppn", "税", "稅", "부가세", "áfa", "kodi"], "number": ["no", "no.", "n°", "nº", "nr", "nr.", "#", "number", "invoice", "facture", "factura", "fatura", "fattura", "rechnung", "faktura", "factuur", "num", "numéro", "número", "numero", "nummer", "№", "番号", "号", "號", "رقم"] } };
 
 // ---- ts/src/rianphoto.js
 
@@ -68211,6 +68228,20 @@ function rpRead(first, second) {
 }
 const rpToCheck = (rows) => rows.flatMap((row, r) => row.flatMap((w, i) => w.why === "check" ? [[r, i]] : []));
 const rpText = (rows, answers) => rows.map((row, r) => row.map((w, i) => w.why !== "check" ? w.text : (answers[`${r}.${i}`] ?? "").trim() || RP.unread).join(" ")).join("\n");
+function rpRows(text) {
+    return text.split("\n").flatMap((raw) => {
+        const row = [], cells = raw.replace(/(?<=[0-9])[\u00a0\u202f](?=[0-9]{3}(?![0-9]))/g, "").trim().split(/ {2,}|\t/); // the reader leaves two spaces between columns: one column holds one number
+        for (const cell of cells)
+            cell.split(/\s+/).filter(Boolean).forEach((w, i) => {
+                const p = i ? row[row.length - 1] : undefined;
+                if (p && (p.part ? /^[0-9]+$/ : /^[0-9]{1,3}$/).test(p.text) && /^[0-9]{3}(?:[.,][0-9]{2})?$/.test(w))
+                    row[row.length - 1] = { text: p.text + w, why: cells.length > 1 ? "both" : "check", part: true };
+                else
+                    row.push({ text: w, why: "both" });
+            });
+        return row.length ? [row.map(({ text: t, why }) => ({ text: t, why }))] : [];
+    });
+}
 function rpDay(word) {
     const t = rpDigits(word).replace(/^[()[\],;:]+|[()[\],;:]+$/g, ""), m = /^(20[0-9]{2})[-/.]([0-9]{1,2})[-/.]([0-9]{1,2})$/.exec(t), n = m ? null : /^([0-9]{1,2})([-/.])([0-9]{1,2})\2(20[0-9]{2})$/.exec(t);
     if (!m && !n)

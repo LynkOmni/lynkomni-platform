@@ -50,6 +50,7 @@ import { VR_PAGES, VrView } from "./taxreturnview.js";
 import { DR_PAGES, DrView } from "./dealroomview.js";
 import { EI_PAGES, EiView } from "./einvview.js";
 import { BN_PAGES, BnView } from "./billsinview.js";
+import type { BnCtx } from "./billsinview.js";
 import { EXP_PAGES, ExpView } from "./expview.js";
 import { COM_PAGES, ComView } from "./comview.js";
 import { RV_PAGES, RevView } from "./revview.js";
@@ -114,6 +115,8 @@ export interface OfficeCtx {
   portfolio?: () => LivePortfolio | null;
   /** LynkHR's people, handed in so controlling reads head count by cost centre (ts/src/coview.ts). */
   workforce?: () => LiveWorkforce | null;
+  /** Reads a photographed bill on the shop's own computer or LynkOmni's server (ts/src/billsinview.ts); a PDF with real text needs neither. */
+  billPhoto?: BnCtx["photo"];
   /** LynkRian for reading contracts (ts/src/readview.ts), on a page that reaches the shop's own computer or LynkOmni's server. */
   contractModel?: () => ((p: { system: string; user: string }) => Promise<string>) | null;
   /** What LynkAssist's chat needs from the page (ts/src/riandemo.ts): the reader's language, the ready answers, places to open and a redraw. */
@@ -254,8 +257,8 @@ export class OfficeView {
     this.vr = new VrView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, tax: () => this.sales.tax, invoices: () => this.sales.sales.invoices, ...(c.country ? { country: c.country } : {}) });
     this.bf = new BfView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
     this.ei = new EiView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, inv: () => this.inv.L, sampleInvoices: () => this.inv.loadSample(), ...(c.country ? { country: c.country } : {}) });
-    this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive() });
-    this.acc.otherFiles = (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : this.bn.fileIn(key, bytes, name) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name));
+    this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive(), ...(c.billPhoto ? { photo: c.billPhoto } : {}) });
+    this.acc.otherFiles = async (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : (await this.bn.fileIn(key, bytes, name)) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name));
     this.wh = new StockView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
     this.sc = new SourceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, sups: () => this.buy.sups });   // sourcing joins the supplier list
     this.exp = new ExpView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });

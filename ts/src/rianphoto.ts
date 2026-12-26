@@ -90,6 +90,17 @@ export const rpToCheck = (rows: readonly (readonly RpPiece[])[]): [number, numbe
 /** The text that may be used. An unconfirmed figure is never in it: [?] stands in its place. */
 export const rpText = (rows: readonly (readonly RpPiece[])[], answers: Readonly<Record<string, string>>): string => rows.map((row, r) => row.map((w, i) => w.why !== "check" ? w.text : (answers[`${r}.${i}`] ?? "").trim() || RP.unread).join(" ")).join("\n");
 
+/** The words of a file that holds real text, as rows for rpBill. Only 12 500 with an ordinary space may also be 12 pieces at 500: the person looks at it. */
+export function rpRows(text: string): RpPiece[][] {
+  return text.split("\n").flatMap((raw) => {
+    const row: (RpPiece & { part?: boolean })[] = [], cells = raw.replace(/(?<=[0-9])[\u00a0\u202f](?=[0-9]{3}(?![0-9]))/g, "").trim().split(/ {2,}|\t/);   // the reader leaves two spaces between columns: one column holds one number
+    for (const cell of cells) cell.split(/\s+/).filter(Boolean).forEach((w, i) => {
+      const p = i ? row[row.length - 1] : undefined;
+      if (p && (p.part ? /^[0-9]+$/ : /^[0-9]{1,3}$/).test(p.text) && /^[0-9]{3}(?:[.,][0-9]{2})?$/.test(w)) row[row.length - 1] = { text: p.text + w, why: cells.length > 1 ? "both" : "check", part: true }; else row.push({ text: w, why: "both" });
+    });
+    return row.length ? [row.map(({ text: t, why }) => ({ text: t, why }))] : [];
+  });
+}
 /** The day a word names, and whether it can be read only one way. */
 function rpDay(word: string): [string, boolean] | null {
   const t = rpDigits(word).replace(/^[()[\],;:]+|[()[\],;:]+$/g, ""), m = /^(20[0-9]{2})[-/.]([0-9]{1,2})[-/.]([0-9]{1,2})$/.exec(t), n = m ? null : /^([0-9]{1,2})([-/.])([0-9]{1,2})\2(20[0-9]{2})$/.exec(t); if (!m && !n) return null;

@@ -168,6 +168,27 @@ def text(rows, answers):
     return "\n".join(out)
 
 
+def rows_of(text):
+    """The words of a file that holds real text (a PDF from an invoice program), as rows for bill(). Nothing in it was read from a picture, so
+    a figure is sure; only 12 500 with an ordinary space may also be 12 pieces at 500, and is left for the person to look at."""
+    out = []
+    for line in text.split("\n"):
+        line = re.sub("(?<=[0-9])[\u00a0\u202f](?=[0-9]{3}(?![0-9]))", "", line)
+        row, cells = [], re.split(" {2,}|\t", line.strip())                   # the reader leaves two spaces between columns: one column holds one number
+        for cell in cells:
+            new = True
+            for w in cell.split():
+                p = row[-1] if row and not new else None
+                if p and re.fullmatch(r"[0-9]{1,3}" if "part" not in p else "[0-9]+", p["text"]) and re.fullmatch(r"[0-9]{3}(?:[.,][0-9]{2})?", w):
+                    row[-1] = {"text": p["text"] + w, "why": "both" if len(cells) > 1 else "check", "part": True}
+                else:
+                    row.append({"text": w, "why": "both"})
+                new = False
+        if row:
+            out.append([{"text": w["text"], "why": w["why"]} for w in row])
+    return out
+
+
 def _day(word):
     """(yyyy-mm-dd, sure) from 2026-12-14, 14.12.2026 or 14/12/2026; sure is False when day and month could be changed round."""
     t = "".join(str(unicodedata.digit(c)) if c.isdecimal() else c for c in word).strip("()[],;:")
