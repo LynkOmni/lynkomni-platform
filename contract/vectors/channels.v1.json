@@ -7008,6 +7008,696 @@
    ]
   ]
  },
+ "hire": {
+  "ctx": {
+   "requests": [
+    {
+     "what": "Tables and chairs",
+     "day": "19 Jan",
+     "area": "Lakeside",
+     "people": 200,
+     "price": "$600.00",
+     "share": "$36.00",
+     "gets": "$564.00"
+    },
+    {
+     "what": "Cake",
+     "day": "2 Feb",
+     "area": "Old Town",
+     "people": 40,
+     "price": "$150.00",
+     "share": "$12.00",
+     "gets": "$138.00"
+    }
+   ]
+  },
+  "pin": "1234",
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_h_title",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 1,
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 2,
+        "what": "Cake",
+        "day": "2 Feb",
+        "people": 40
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ch_h_title",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 1,
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 2,
+        "what": "Cake",
+        "day": "2 Feb",
+        "people": 40
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_h_ask",
+       {
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "area": "Lakeside",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_money",
+       {
+        "price": "$600.00",
+        "share": "$36.00",
+        "gets": "$564.00"
+       }
+      ],
+      [
+       "ch_h_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_h_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_h_ask",
+       {
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "area": "Lakeside",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_money",
+       {
+        "price": "$600.00",
+        "share": "$36.00",
+        "gets": "$564.00"
+       }
+      ],
+      [
+       "ch_h_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_h_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_h_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1111",
+     "page": [
+      [
+       "ch_h_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ch_h_said_yes",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "reply": [
+       0,
+       true
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_h_title",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 1,
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 2,
+        "what": "Cake",
+        "day": "2 Feb",
+        "people": 40
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_h_ask",
+       {
+        "what": "Cake",
+        "day": "2 Feb",
+        "area": "Old Town",
+        "people": 40
+       }
+      ],
+      [
+       "ch_h_money",
+       {
+        "price": "$150.00",
+        "share": "$12.00",
+        "gets": "$138.00"
+       }
+      ],
+      [
+       "ch_h_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_h_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_h_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_h_ask",
+       {
+        "what": "Cake",
+        "day": "2 Feb",
+        "area": "Old Town",
+        "people": 40
+       }
+      ],
+      [
+       "ch_h_money",
+       {
+        "price": "$150.00",
+        "share": "$12.00",
+        "gets": "$138.00"
+       }
+      ],
+      [
+       "ch_h_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_h_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "ch_h_title",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 1,
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 2,
+        "what": "Cake",
+        "day": "2 Feb",
+        "people": 40
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_h_ask",
+       {
+        "what": "Cake",
+        "day": "2 Feb",
+        "area": "Old Town",
+        "people": 40
+       }
+      ],
+      [
+       "ch_h_money",
+       {
+        "price": "$150.00",
+        "share": "$12.00",
+        "gets": "$138.00"
+       }
+      ],
+      [
+       "ch_h_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_h_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_h_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ch_h_said_no",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "reply": [
+       1,
+       false
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_h_title",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 1,
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 2,
+        "what": "Cake",
+        "day": "2 Feb",
+        "people": 40
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_h_ask",
+       {
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "area": "Lakeside",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_money",
+       {
+        "price": "$600.00",
+        "share": "$36.00",
+        "gets": "$564.00"
+       }
+      ],
+      [
+       "ch_h_yes",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_h_no",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_h_title",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 1,
+        "what": "Tables and chairs",
+        "day": "19 Jan",
+        "people": 200
+       }
+      ],
+      [
+       "ch_h_one",
+       {
+        "n": 2,
+        "what": "Cake",
+        "day": "2 Feb",
+        "people": 40
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ]
+  ],
+  "empty": [
+   [
+    "ch_h_none",
+    {}
+   ],
+   [
+    "ch_end",
+    {
+     "n": 0
+    }
+   ]
+  ]
+ },
  "main_menu": "00",
  "heard": [
   {

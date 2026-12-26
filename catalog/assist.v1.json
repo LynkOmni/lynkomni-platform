@@ -2049,7 +2049,10 @@
    "note": "Finds what is really free in LynkBooking with the full price; nothing is held",
    "offline": "never"
   },
-  {
+  {"id": "layout_find_sellers", "area": "booking", "class": "A", "touches": [], "roles": ["person", "owner", "manager"], "limits": {"per_day": 100}, "verify": "none", "undo": null, "build_section": 8, "status": "built", "note": "Finds the halls and sellers that can do a layout on its day, with the full price; nobody hears of it", "offline": "never"},
+    {"id": "layout_prepare_order", "area": "booking", "class": "B", "touches": [], "roles": ["person", "owner", "manager"], "limits": {"per_day": 100}, "verify": "read_back", "undo": null, "build_section": 8, "status": "built", "note": "Prepares one order from a layout after the person's yes. It is not sent and not paid: the person presses Send and Pay", "offline": "never"},
+    {"id": "layout_explain_bill", "area": "booking", "class": "A", "touches": [], "roles": ["person", "owner", "manager"], "limits": {"per_day": 100}, "verify": "none", "undo": null, "build_section": 8, "status": "built", "note": "Explains a line of the seller's LynkOmni bill from the bill itself", "offline": "never"},
+    {
    "id": "booking_plan",
    "area": "booking",
    "class": "A",

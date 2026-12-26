@@ -81,5 +81,9 @@
  "em_idea_shipped_thanks": "Thank you: your idea is live",
  "em_seller_bill_ready": "Your LynkOmni bill for the month is ready",
  "em_seller_bill_late": "Your LynkOmni bill is waiting to be paid",
- "em_layout_part_missed": "A payment for your event did not go through"
+ "em_layout_part_missed": "A payment for your event did not go through",
+ "em_layout_answer_waits": "A request from your layout still waits for an answer",
+ "em_layout_fill_places": "Tomorrow's event still has free places",
+ "em_layout_work_good": "Was the work for your event done well?",
+ "em_layout_things_back": "Hired things that go back after your event"
 }

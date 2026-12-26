@@ -26,6 +26,7 @@ class LayoutAds:
 
     def may(s, earning, m, kind, answers=None, step="", category="", country_on=True):
         """Whether it may stand there now. m: the business whose layout or whose screen it is."""
+        if not s.p.layout_links.on(m, "ads"): return False
         pr = s.p.c.profile(m); allowed = LM_country(pr["country"]).get("allowed_ad_categories", ())
         return LA.may_show(earning, kind, answers, step, s.p.saved_layouts.tier(m), bool((s.h.get(m) or {}).get("on")), category, allowed, False, country_on)
 

@@ -1793,7 +1793,8 @@
    "consent": "person",
    "build_section": "7B"
   },
-  {
+  {"id": "booking-dev", "from": "lynkbooking", "to": "lynkdev", "what": "A business's own layouts of seats and tables on its own website, without guests, through the API", "events": [], "planned_events": [], "consent": "merchant", "build_section": "8"},
+    {
    "id": "booking-map",
    "from": "lynkbooking",
    "to": "lynkmap",

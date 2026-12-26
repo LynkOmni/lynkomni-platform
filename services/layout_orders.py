@@ -86,6 +86,7 @@ class LayoutOrders:
 
     def _part(s, r, i, x, now, instead=""):
         if x["earning"] not in s.doors: raise Refused("soon")                            # no service or partner there yet: said so, never invented
+        if not s.p.layout_links.may(r["layout"][0] if r["layout"] else None, x["earning"]) or not s.p.layout_links.may(x["seller"], x["earning"]): raise Refused("off")     # the business switched this off
         if not s.verified(x["seller"], now): raise Refused("not_verified")
         r["extra"] = {**r["extra"], i: {k: v for k, v in x.items() if k != "pay"}}; p = s._ask("price", r, i, now)
         if not p: raise Refused("cannot")

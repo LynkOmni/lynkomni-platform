@@ -365,6 +365,49 @@ def seats_step(state, text, ctx):
     return s, True, None
 
 
+# ---- requests from a layout for a seller with a basic phone (LL piece 11, build section 8): what, when, where and how many, and the seller's own figures;
+# its yes needs the PIN, and is written by the cloud. Nobody's name is in it.
+HIRE_PAGE = 6
+
+
+def hire_start():
+    return {"screen": "list", "i": -1, "yes": False}
+
+
+def hire_page(state, ctx):
+    """ctx: requests [{what, day, area, people, price, share, gets}], already written for the person; pin_ok(text)."""
+    s, l = state["screen"], ctx["requests"][:HIRE_PAGE]
+    if s == "list":
+        return ([("ch_h_title", {"n": len(ctx["requests"])})] + [("ch_h_one", {"n": i + 1, "what": x["what"], "day": x["day"], "people": x["people"]}) for i, x in enumerate(l)] if l else [("ch_h_none", {})]) + [("ch_end", {"n": 0})]
+    if s == "one":
+        x = l[state["i"]]
+        return [("ch_h_ask", {k: x[k] for k in ("what", "day", "area", "people")}), ("ch_h_money", {k: x[k] for k in ("price", "share", "gets")}), ("ch_h_yes", {"n": 1}), ("ch_h_no", {"n": 2}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "pin":
+        return [("ch_h_pin", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "said":
+        return [("ch_h_said_yes" if state["yes"] else "ch_h_said_no", {})]
+    return [("ch_bye", {})]
+
+
+def hire_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None); the action {"reply": [which, yes]} goes to the cloud with the share that was read out."""
+    s, t = dict(state), (text or "").strip(); at = s["screen"]
+    if at == "list":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t.isdigit() and 1 <= int(t) <= len(ctx["requests"][:HIRE_PAGE]): s.update(screen="one", i=int(t) - 1)
+        return s, False, None
+    if at in ("one", "pin") and t == MAIN_MENU: return hire_start(), False, None
+    if at == "one":
+        if t == "0": return hire_start(), False, None
+        if t in ("1", "2"): s.update(screen="pin", yes=t == "1")
+        return s, False, None
+    if at == "pin":
+        if t == "0": s["screen"] = "one"; return s, False, None
+        if ctx["pin_ok"](t): s["screen"] = "said"; return s, True, {"reply": [s["i"], s["yes"]]}
+        return s, False, None
+    return s, True, None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

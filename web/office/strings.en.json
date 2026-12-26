@@ -11651,5 +11651,17 @@
  "pp_o_offers_how": "The brand pays. Take one only if you want it.",
  "pp_o_gift": "Free drinks for {n} people",
  "pp_o_gift_take": "Take It",
- "pp_o_gift_has": "Taken"
+ "pp_o_gift_has": "Taken",
+ "pp_l_h": "What this layout works with",
+ "pp_l_how": "Switch off what you do not want. Making, saving and printing always work alone.",
+ "pp_l_sellers": "Halls and sellers",
+ "pp_l_guests": "Rooms and rides for guests",
+ "pp_l_delivery": "Delivery",
+ "pp_l_offered": "Offering your free places",
+ "pp_l_ads": "Ads and offers",
+ "pp_l_phone": "Basic phones",
+ "pp_o_offline": "This waits until you are online. The layout itself works now.",
+ "pp_o_q": "Ask In LynkChat",
+ "pp_o_q_eg": "Can you come at 9?",
+ "pp_o_q_sent": "Sent. The answer comes in LynkChat."
 }

@@ -1360,7 +1360,11 @@
    "standing_instruction": false,
    "implemented_by": "services/seller_bill.py tick"
   },
-  {
+  {"id": "layout-answer-waits", "area": "Bookings", "build_section": 8, "family": "lynkbooking", "min_tier": "free", "trigger": "schedule:hourly", "action": "A seller that has not answered a request from a layout for a day is asked once more, and the host is told that it still waits", "level": "inform", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/layout_automations.py tick"},
+    {"id": "layout-fill-places", "area": "Bookings", "build_section": 8, "family": "lynkbooking", "min_tier": "free", "trigger": "schedule:hourly", "action": "The day before an event that still has free places, the business is asked whether to offer them to people looking for something that day; nothing is offered without its yes", "level": "draft", "assist": "suggest", "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/layout_automations.py tick"},
+    {"id": "layout-work-good", "area": "Bookings", "build_section": 8, "family": "lynkbooking", "min_tier": "free", "trigger": "schedule:hourly", "action": "Three days after the day itself the host is asked once whether the planner's or the workers' work was done well; only the host's own word completes it", "level": "inform", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/layout_automations.py tick"},
+    {"id": "layout-things-back", "area": "Bookings", "build_section": 8, "family": "lynkbooking", "min_tier": "free", "trigger": "schedule:hourly", "action": "The day after an event the host gets the list of hired things that go back, and to whom", "level": "inform", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/layout_automations.py tick"},
+    {
    "id": "layout-part-missed",
    "area": "Bookings",
    "build_section": 8,

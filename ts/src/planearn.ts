@@ -17,10 +17,10 @@ type EnWay = "stalls" | "fill" | "tmpl" | "hall" | "screen";
 const EN_FILL: readonly PpReady[] = ["cinema", "concert", "theatre", "conference", "stadium", "restaurant"], EN_HALL: readonly PpReady[] = ["wedding", "birthday", "conference", "concert", "theatre"], EN_SCREEN: readonly PpReady[] = ["cinema", "concert", "theatre", "conference", "stadium", "wedding", "birthday"];
 export class PlanEarn {
   open = false; private on = new Map<EnWay, string[]>(); private got = new Map<EnWay, number>(); private f = new Map<string, string>(); private readies: string[] | null = null;
-  constructor(private h: GtHost & { minor: (s: string) => number | null }) {}
+  constructor(private h: GtHost & { minor: (s: string) => number | null; off: () => ReadonlySet<string> }) {}
   clean(): void { this.on.clear(); this.got.clear(); this.f.clear(); this.open = false; }
   private get P(): PlacePlan { return this.h.P(); }
-  private ways(): EnWay[] { const k = this.P.kind; return [...(k === "market" ? ["stalls" as const] : []), ...(EN_FILL.includes(k) && !this.P.priv ? ["fill" as const] : []), ...(EN_HALL.includes(k) ? ["hall" as const] : []), ...(EN_SCREEN.includes(k) && laMayShow("E10", k, { answers: this.P.answers, hosting: true }) ? ["screen" as const] : []), "tmpl"]; }
+  private ways(): EnWay[] { const k = this.P.kind, off = this.h.off(); return [...(k === "market" && !off.has("offered") ? ["stalls" as const] : []), ...(!off.has("offered") && EN_FILL.includes(k) && !this.P.priv ? ["fill" as const] : []), ...(EN_HALL.includes(k) ? ["hall" as const] : []), ...(!off.has("ads") && EN_SCREEN.includes(k) && laMayShow("E10", k, { answers: this.P.answers, hosting: true }) ? ["screen" as const] : []), "tmpl"]; }
   /** Every place with its price; a restaurant has none, because the guests pay their meal at the table. */
   private places(): { name: string; price: number; access: boolean }[] { return this.P.places().filter((x) => x.mark !== "closed").map((x) => ({ name: x.id, price: x.price, access: x.mark === "wheelchair" })); }
   /** The ready templates of this kind, once, so that a copy of one is never sold. */

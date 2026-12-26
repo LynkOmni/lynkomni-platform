@@ -32,7 +32,7 @@
  "sell": {
   "$comment": "More sellers (LL piece 9: E4 stalls, E5 places still free, E6 templates by designers, E7 a planner, E15 workers for the day, E17 Try Our Hall). A business says yes once, when it switches this on, to the share that it saw there; nothing is offered before. day_done: earned when the day has passed, unless the business said something else.",
   "roles": ["setup", "waiter", "security"], "most_people": 500, "most_quarters": 96, "least_quarters": 4, "quarters": 4,
-  "day_done": ["E4", "E5e"], "own_first": ["E4", "E5e", "E5t", "E17"], "most_places": 5000, "work_ends_days": 3
+  "day_done": ["E4", "E5e"], "own_first": ["E4", "E5e", "E5t", "E17"], "most_places": 5000
  },
  "ads": {
   "$comment": "Ads and offers around a layout (LL piece 10: E8, E9, E10). The prices are the locked ones of LynkOmni's price list (blueprint 93.6): services/billing.py AD_PRICES once LynkAds' own branch is in main; until then these same floors, and tests/test_layout_ads.py fails if the two ever differ. The places are in catalog/ads.v1.json. never_kinds: a layout of this kind shows no ad and no offer at all; never_when: also not when the answer is yes.",
@@ -40,6 +40,13 @@
   "places": {"E8": "layout_brand_offer", "E9": "layout_suppliers", "E10": "layout_entrance"},
   "never_kinds": ["exam", "ward"], "never_when": {"birthday": "play"}, "adult_only": ["alcohol"]
  },
+ "links": {
+  "$comment": "What LynkLayout works with (LL piece 11). A business or a host may switch each one off; the layout itself, saving, the lists and printing always work alone. earnings: which kinds of order stop with it.",
+  "list": [
+   {"id": "sellers", "earnings": ["E1h", "E1g", "E2", "E6", "E7", "E15"]}, {"id": "guests", "earnings": ["E3s", "E3r"]}, {"id": "delivery", "earnings": ["E14"]}, {"id": "offered", "earnings": ["E4", "E5e", "E5t"]},
+   {"id": "ads", "earnings": ["E8", "E9", "E10"]}, {"id": "chat", "earnings": []}, {"id": "map", "earnings": []}, {"id": "assist", "earnings": []}, {"id": "phone", "earnings": []}]
+ },
+ "helps": {"answer_hours": 24, "good_days": 3, "fill_hours": 24, "back_days": 1},
  "day_zone_seconds": 7200,
  "accounts": {"$comment": "LynkOmni's own books (services/layout_books.py). M gives each line its own income account; until then every line is on 4000.", "booking": "4000", "storefront": "4000", "delivery": "4000", "plans": "4000", "ads": "4000", "dev": "4000", "clearing": "1010", "unbilled": "1160", "bank": "1020", "invoiced": "4000"},
  "bill": {"least_usd_cents": 500, "grace_days": 7, "stop_days": 30, "reminders": [7, 14, 21]}

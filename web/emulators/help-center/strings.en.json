@@ -222,5 +222,13 @@
  "ah_log_sure": "It says how sure it is and shows how a figure was worked out.",
  "ah_log_across": "Owners can ask one question across several services.",
  "ah_log_wrong": "You can say that an answer is wrong, and a person checks it.",
- "ah_log_people": "People at LynkOmni read a small sample of answers from public help, without seeing who asked, and can switch any part of LynkAssist off at once."
+ "ah_log_people": "People at LynkOmni read a small sample of answers from public help, without seeing who asked, and can switch any part of LynkAssist off at once.",
+ "hp_a_layout_make_t": "How do I make a layout of seats and tables?",
+ "hp_a_layout_make_s": "Choose what it is for, take a ready layout and change what you want.",
+ "hp_a_layout_make_b1": "Open LynkBooking and choose the layout page. Pull a table or a row to move it, or use the buttons. Everything you make by hand can be undone.",
+ "hp_a_layout_make_b2": "You can save as many layouts as you like. One that nobody uses is deleted after a while, and you are told before that.",
+ "hp_a_layout_costs_t": "What does a layout cost me?",
+ "hp_a_layout_costs_s": "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout.",
+ "hp_a_layout_costs_b1": "When you order a hall, tables or a cake through your layout, you pay the seller's own price and see all of it first. LynkOmni takes its part from the seller.",
+ "hp_a_layout_costs_b2": "A business pays a part only for a customer that LynkOmni brought. Its own customers cost it nothing."
 }

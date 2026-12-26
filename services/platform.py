@@ -170,11 +170,16 @@ class Platform(_Base):
         from services.layout_ways import LayoutWays
         s.layout_ways = LayoutWays(s)                          # each country's own way: if a supplier fails, and pay in parts (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ways.tick(now), [])[1])
+        from services.layout_links import LayoutLinks
+        s.layout_links = LayoutLinks(s)                        # what LynkLayout works with, each to be switched off (LL)
         from services.layout_orders import LayoutOrders
         s.layout_orders = LayoutOrders(s)                      # one order with several sellers, begun from a layout (LL)
         from services.layout_sellers import LayoutSellers
         s.layout_sellers = LayoutSellers(s)                    # stalls, free places, templates, planners, workers, a hall's own page (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_sellers.tick(now), [])[1])
+        from services.layout_automations import LayoutAutomations
+        s.layout_auto = LayoutAutomations(s)                   # what is told or asked around a layout, once each (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_auto.tick(now), [])[1])
         from services.layout_ads import LayoutAds
         s.layout_ads = LayoutAds(s)                            # ads paid ahead, travel partners' statements and plans that come through a layout (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ads.tick(now), [])[1])

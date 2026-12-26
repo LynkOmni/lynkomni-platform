@@ -3018,7 +3018,11 @@
    "build_section": 8,
    "note": "LynkLayout (LL): a saved layout nobody used goes soon. The person opens it, keeps it free of charge, downloads it or switches No Deletion on (services/saved_layouts.py)"
   },
-  {
+  {"id": "layout_answer_waits", "area": "bookings", "trigger": "a request from a layout has no answer for a day", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): the seller is asked once more and the host is told that it still waits (services/layout_automations.py)"},
+    {"id": "layout_fill_places", "area": "bookings", "trigger": "an event tomorrow still has free places", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): the business may offer them to people looking for something that day; nothing is offered without its yes (services/layout_automations.py)"},
+    {"id": "layout_work_good", "area": "bookings", "trigger": "three days after a day with a planner or workers", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): the host says whether the work was done well; only that completes it (services/layout_automations.py)"},
+    {"id": "layout_things_back", "area": "bookings", "trigger": "the day after an event with hired things", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): which hired things go back, and to whom (services/layout_automations.py)"},
+    {
    "id": "layout_part_missed",
    "area": "bookings",
    "trigger": "a part of a price agreed in parts was not paid on its day",
