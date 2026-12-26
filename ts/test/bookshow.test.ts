@@ -48,3 +48,8 @@ test("the hall takes away a guest's places: others at the same price or the mone
   assert.equal(P.E.scan(was[0]!, "garden").ok, true);
   const w = make(); w.H.start("event"); assert.deepEqual(w.P.sample("show_gone_back"), { do: "back", order: w.P.S.id, amount: 5600 }); assert.equal(w.P.E.events.get("garden")!.sections.reduce((n, s) => n + w.P.E.taken("garden", s.id), 0), 0);
 });
+test("food to the guest's own place: paid now or when it comes, it follows a moved guest, and what cannot be brought comes back", () => {
+  const { H, P } = make(); H.start("event"); P.sample("show_food"); const o = H.order(P.S.id)!; H.input("popcorn", "1"); H.input("water", "2"); assert.ok(H.html().includes("bc_g_food")); assert.deepEqual(H.act("snacks"), { do: "pay", order: o.id, amount: 500 }); assert.ok(P.paid(o.id, 500, "f1"));   // 3.00 and 2 x 1.00
+  assert.equal(P.food[0]!.place, "West Wing E5"); assert.ok(H.html().includes("bc_m_brought(West Wing E5)")); H.act("open:snacks"); H.input("popcorn", "0"); H.input("water", "1"); H.act("snackscash"); assert.equal(o.paid, 6100); assert.ok(H.html().includes("bc_g_f_take($1.00)")); assert.equal(P.snacks.stock.get("water"), 57);
+  P.brings("f1", "making"); assert.ok(H.html().includes("bc_g_f_making")); P.brings("f1", "given"); P.brings("f2", "back"); assert.ok(H.html().includes("bc_g_f_none") && H.html().includes("bc_g_f_given")); assert.equal(P.snacks.stock.get("water"), 58);
+});

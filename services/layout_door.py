@@ -26,7 +26,7 @@ class LayoutDoor:
         s.ops = {"list": s._list, "save": s._save, "open": s._open, "use": s._use, "drop": s._drop, "restore": s._restore, "file": s._file, "forever": s._forever, "stop": s._stop, "share": s._share, "end": s._end,
                  "put": s._put, "shown": s._shown, "lost": s._lost, "choose": s._choose, "offers": s._offers, "plans": s._plans, "replace": s._replace, "by_hand": s._by_hand, "make": s._make, "send": s._send, "see": s._see, "asked": s._asked, "reply": s._reply, "pay": s._pay, "cancel": s._cancel,
                  "withdraw": s._withdraw, "dispute": s._dispute, "answer": s._answer, "take": s._take, "outside": s._outside, "good": s._good, "earning": s._earning, "earn": s._earn, "earn_off": s._earn_off, "votes": s._votes, "links": s._links, "link": s._link,
-                 "things": s._things, "thing": s._thing, "month": s._month, "hire": s._hire}
+                 "things": s._things, "thing": s._thing, "month": s._month, "hire": s._hire, "menu": s._menu, "offer": s._offer, "order": s._order, "mine": s._mine_orders, "bring": s._bring, "bring_step": s._bring_step}
 
     def public(s, op, a=None, now=None):
         """The family who got a link: no account, and nobody asks who they are. Only what stands behind the code of the link."""
@@ -202,6 +202,14 @@ class LayoutDoor:
     def _votes(s, who, m, a, t): s.p.saved_layouts._may(m, who); return {"votes": s.p.saved_layouts.look(a["code"], t)["votes"]}
     def _links(s, who, m, a, t): s.p.saved_layouts._may(m, who); return {"off": [x for x in LINKS if not s.p.layout_links.on(m, x)]}
     def _link(s, who, m, a, t): s.p.layout_links.set(m, who, a["link"], a.get("on") is True); return s._links(who, m, a, t)
+
+    # ---- food and drinks to a place
+    def _menu(s, who, m, a, t): return {"menu": s.p.seat_orders.menu(a.get("of") or m, a["service"], a["ref"])}
+    def _offer(s, who, m, a, t): s.p.seat_orders.offer(m, who, a["service"], a["ref"], a["items"]); return s._menu(who, m, {**a, "of": m}, t)
+    def _order(s, who, m, a, t): return {"order": s.p.seat_orders.order(a["of"], a["service"], a["ref"], who, a["ticket"], a["want"], a["pay"], a["key"], t)}
+    def _mine_orders(s, who, m, a, t): return {"orders": s.p.seat_orders.mine(who)}
+    def _bring(s, who, m, a, t): return {"bring": s.p.seat_orders.bring(m, who, a["service"], a["ref"])}
+    def _bring_step(s, who, m, a, t): s.p.seat_orders.step(m, who, a["id"], a["to"]); return s._bring(who, m, a, t)
 
     # ---- the suppliers' calendar
     def _things(s, who, m, a, t): s.p.supply._may(m, who); return {"things": [{**x, "id": i.split("|", 1)[1]} for i, x in s.p.supply.x.items() if x["by"] == m]}

@@ -881,5 +881,6 @@
    "walkway",
    "wall"
   ]
- }
+ },
+ "seat_orders": {"note": "Food and drinks brought to a place of a LynkLayout (47; owner 25 December 2026; build section 8; core/seat_orders.py, ts/src/seatorder.ts, services/seat_orders.py)", "most_items": 20, "stop_before_end_min": 15, "states": ["waiting", "paid", "making", "given", "back", "ended"], "pay": ["online", "cash"]}
 }

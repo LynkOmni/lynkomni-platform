@@ -876,5 +876,12 @@
  "bc_g_gone": "{name} changed its layout. These places are no longer there: {seats}",
  "bc_g_how": "Choose {n} other free places. You pay nothing more. Or take your money back.",
  "bc_g_new": "Your new places: {seats}",
+ "bc_g_food": "Food to my place",
+ "bc_g_f_cash": "Pay when it comes",
+ "bc_g_f_take": "Have {amount} ready when it comes.",
+ "bc_g_f_making": "Being made now. It comes to {seat}.",
+ "bc_g_f_given": "Brought to you. Enjoy!",
+ "bc_g_f_back": "It cannot be brought. {amount} comes back to you.",
+ "bc_g_f_none": "It cannot be brought. You pay nothing.",
  "bc_g_w_chair": "A wheelchair place is only for someone who had one."
 }
