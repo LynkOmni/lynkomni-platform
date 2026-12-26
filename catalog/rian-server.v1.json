@@ -4,5 +4,6 @@
  "at_once": 8,
  "line": {"rule": "A question that finds every place taken waits in line, paid plans first and then the oldest. Nobody waits longer than wait_most_s, a line that is full says so at once, and one account cannot fill it. A question that got no answer is not counted.", "most": 400, "each_account": {"free": 1, "plus": 3, "pro": 6, "max": 12}, "wait_most_s": 20},
  "cost": {"rule": "The server costs money while it is awake, whether it answers or not. It sleeps when nobody asks.", "cents_an_hour": 250, "sleep_after_s": 300},
+ "voice": {"rule": "Voice messages are written down in places left over from chats: at most this many at once, never while a chat waits in line, and not at all once the month's limit is reached. Nobody is charged for it and nothing is counted.", "at_once": 2},
  "keeps": "Nothing of a chat: only that a question was answered, for the allowance. Email addresses, phone numbers and card numbers are taken out before the model sees a word."
 }

@@ -16,6 +16,22 @@ from services.translation import ContentTranslator
 M, RATE = rian_speech.SPEECH["messages"], rian_speech.SPEECH["rate"]
 
 
+def first_of(*ways):
+    """One hear() out of several, in order: the business's own computer, then LynkOmni's server. The next one is asked only when one has no reader, no
+    place or stopped; what a reader said about the sound itself ("nothing", "language") stands."""
+    def hear(samples, lang):
+        said = {"ok": False, "why": "no_reader"}
+        for way in ways:
+            try:
+                said = way(samples, lang)
+            except (OSError, ValueError):                                     # switched off, or out of the shop's Wi-Fi
+                said = {"ok": False, "why": "machine"}
+            if said["ok"] or said["why"] not in ("no_reader", "busy", "paused", "machine"):
+                break
+        return said
+    return hear
+
+
 def samples_of(data, program="ffmpeg"):
     """The sound of a recording as 16-bit samples at 16,000 a second, one channel; None when it holds none or cannot be read. It is passed
     through memory only. One second more than allowed is read, so a longer one is seen as too long."""

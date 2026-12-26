@@ -130,6 +130,25 @@ class RianServer(unittest.TestCase):
         self.assertGreater(sum(r["ok"] for r in out.values()), 900)
         self.assertEqual((0, [], {}), (s.running, s.line, s.held))
 
+    def test_a_voice_message_never_takes_a_place_from_a_chat_and_stops_at_the_limit(self):
+        from unittest import mock
+        from services import rian_speech
+        s, inside, go_on = server(Model(), rules={"at_once": 3}), threading.Semaphore(0), threading.Event()
+
+        def slow(samples, lang, models):
+            inside.release(); go_on.wait(5)
+            return {"ok": True, "text": "ok", "look": []}
+        with mock.patch.object(rian_speech, "hear", slow):
+            t = [threading.Thread(target=s.hear, args=([1], "ja", {})) for _ in range(2)]
+            for x in t: x.start(); inside.acquire()
+            self.assertEqual("busy", s.hear([1], "ja", {})["why"])                                     # two at once at most
+            self.assertTrue(go(s)["ok"])                                                               # the third place answers a chat meanwhile
+            go_on.set()
+            for x in t: x.join()
+            self.assertTrue(s.hear([1], "ja", {})["ok"]); self.assertEqual((0, 0), (s.running, s.hearing))
+            self.assertEqual("paused", server(Model(), limit=0).hear([1], "ja", {})["why"])
+        self.assertEqual(1, s.use("shop", "plus", "RW")[0]["used"])                                    # the chat counted, no voice message did
+
     def test_the_load_test_counts_by_hand(self):
         from tools.assist import load_try as T
         self.assertEqual((3, 4, None), (T.part([1, 2, 3, 4], 5000), T.part([4, 3, 2, 1], 9500), T.part([], 5000)))
