@@ -113,4 +113,6 @@ class ChatAutomations:
 def register(flow, platform):
     a = platform.chat_auto = ChatAutomations(platform)
     for aid, fn in {"chat-assistant-answer": a.answer, "chat-announcement": a.news_draft, "chat-rating": a.ask_rating}.items(): flow.handle(aid, fn)
+    # paid advice (61): the clock ends talks that are used up and finds what is owed back; no automation, so nothing to switch off
+    flow.on_tick.append(lambda kind, subjects, now: platform.chat_world.advice_tick(minute(now)) and [] if kind == "minutely" else [])
     flow.on_tick.append(lambda kind, subjects, now: [a.boxes[m].tick(minute(now)) for m in subjects if m in a.boxes] and [] if kind == "hourly" else [])

@@ -2622,19 +2622,25 @@
    "needed_from_provider": [
     "licensed voice calls in each country",
     "call recording only where the law allows it",
+    "speech written out with how clearly it was heard, for voice messages and live captions, keeping no copy and training on nothing",
+    "sign language interpreters where the partner offers them, with the price first",
     "sandbox and live API keys"
    ],
    "placeholders": [
     {
      "file": "services/services_partners.py",
      "token": "SandboxCallPartner"
+    },
+    {
+     "file": "services/services_partners.py",
+     "token": "SandboxSpeech"
     }
    ],
    "when_off": {
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "SERVICES UPDATE 67.7 and 67.18: voice calls in LynkChat.",
+   "notes": "SERVICES UPDATE 67.7 and 67.18: voice calls in LynkChat. CHAT 22 to 24 and 26: their words too (services.services_partners:SpeechPartner).",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",

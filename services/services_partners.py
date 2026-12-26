@@ -61,6 +61,32 @@ class SandboxCallPartner(CallPartner):
         return _pending(call_id=call_id, connected=False, recording=bool(recording))
 
 
+class SpeechPartner:
+    """Words from a voice (CHAT 22 to 24 and 26): the call partner's speech service writes out a voice message or a live line and finds an
+    interpreter. It keeps no copy and trains on nothing. sure is how clearly it heard, in basis points; what it did not hear is never guessed."""
+    def write(self, note_id, voice_ref):
+        raise NotImplementedError
+
+    def interpreter(self, call_id, sign_language):
+        raise NotImplementedError
+
+
+class SandboxSpeech(SpeechPartner):
+    """SANDBOX: gives back only the words a test put in for that voice; any other voice is still waiting. An interpreter costs what a test set."""
+    def __init__(self):
+        self.said, self.free = {}, None
+
+    def put(self, voice_ref, words, lang, sure):
+        self.said[voice_ref] = {"words": words, "lang": lang, "sure": sure}
+
+    def write(self, note_id, voice_ref):
+        got = self.said.get(voice_ref)
+        return {"ok": True, "status": "sandbox", **got} if got else _pending(note_id=note_id)
+
+    def interpreter(self, call_id, sign_language):
+        return {"ok": True, "status": "sandbox", **self.free} if self.free else _refused("nobody_free")
+
+
 class PayInPartsLender:
     """Pay in parts through a licensed lender (67.8): the lender alone decides and pays the shop; LynkOmni never lends or holds money."""
     def apply(self, application_id, amount_minor, currency, customer_ref, consent_id):

@@ -391,3 +391,173 @@ def nearest_look(x, limits):
             "footer": {"kind": limits["own_footer"], "text": x["name"]} if FOOT.index(x["footer"]["kind"]) > FOOT.index(limits["own_footer"]) else dict(x["footer"]),
             "poweredBy": x["poweredBy"] or limits["powered_by"] == "required", "button": 0 if limits["buttons"] is not None and x["button"] >= limits["buttons"] else x["button"],
             "before": cut(x["before"], limits["before"]), "address": None if limits["own_addresses"] == 0 else x["address"]}
+
+
+# ---- paid advice (improvement 61) ---------------------------------------------------------------------------------------------------
+ADVICE = RULES["advice"]
+
+
+def advice_offer(o, paid_plan, may=lambda kind, adviser: False):
+    """Why an offer of advice cannot stand, or ''. may: is this licensed kind open in the country and the adviser's licence checked?"""
+    if not paid_plan: return "plan"
+    if not o["adviser"] or not o["what"].strip(): return "empty"
+    if not whole(o["price"], 1) or not re.fullmatch(r"[A-Z]{3}", o["currency"]): return "money"
+    if o["by"] == "time":
+        if not whole(o["minutes"]) or not ADVICE["minutes"][0] <= o["minutes"] <= ADVICE["minutes"][1]: return "time"
+    elif o["by"] != "question" or not whole(o["hours"], 1) or o["hours"] > ADVICE["answer_hours_max"]: return "time"
+    if o["licensed"] and (o["licensed"] not in ADVICE["licensed"] or not may(o["licensed"], o["adviser"])): return "licence"
+    return ""
+
+
+class Advice:
+    """One sale of advice, by time or by question. Nothing starts before the payment partner confirmed; the clock counts only while both are
+    there; what was not given is owed back and counts as given back only when the partner says so (ts/src/chatadvice.ts)."""
+    def __init__(s, d): s.d = d
+
+    @classmethod
+    def buy(cls, o, customer, yes, at, start=None, question="", child=False):
+        """The time itself is held by who keeps the calendar, after this said ''."""
+        if child: return None, "child"
+        if yes is not True: return None, "yes"
+        if not customer or customer == o["adviser"]: return None, "own"
+        q = question.strip()
+        if o["by"] == "question":
+            if not q or len(q) > ADVICE["question_chars"]: return None, "empty"
+        elif not whole(start) or start <= at: return None, "time"
+        return cls({"adviser": o["adviser"], "customer": customer, "price": o["price"], "currency": o["currency"], "by": o["by"], "minutes": o["minutes"] if o["by"] == "time" else 0, "hours": o["hours"] if o["by"] == "question" else 0,
+                    "start": start if o["by"] == "time" else None, "due": None, "question": q, "answer": None, "cleared": 0, "state": "paying", "paid": None, "here": [], "came": [], "runs": None, "used": 0, "owed": 0, "back": 0, "why": "", "seen": []}), ""
+
+    def _end(s, state, why): s.d.update(state=state, why=why, runs=None)
+
+    def _run(s, at):
+        d = s.d
+        if d["runs"] is not None: d["used"] = min(d["minutes"], d["used"] + at - d["runs"]); d["runs"] = None
+
+    def _rest(s): d = s.d; return -(-d["price"] * (d["minutes"] - d["used"]) // d["minutes"])
+
+    def left(s, at): d = s.d; return max(0, d["minutes"] - d["used"] - (0 if d["runs"] is None else max(0, at - d["runs"])))
+
+    def partner(s, ref, paid, amount, at, kept=True):
+        """Only the payment partner's own answer. kept: is the time still held? The same answer twice changes nothing."""
+        d = s.d
+        if not ref: return "missing"
+        if ref in d["seen"]: return ""
+        if paid and amount != d["price"]: return "amount"
+        d["seen"].append(ref)
+        if d["state"] != "paying":
+            if paid and not d["paid"]: d.update(paid=ref, owed=d["price"])
+            return ""
+        if not paid: s._end("stopped", "not_paid"); return ""
+        d["paid"] = ref
+        if d["by"] == "question": d.update(state="waiting_answer", due=at + d["hours"] * 60)
+        elif not kept: d["owed"] = d["price"]; s._end("stopped", "taken")
+        elif d["start"] + ADVICE["absent_minutes"] <= at: d["owed"] = d["price"]; s._end("stopped", "too_late")
+        else: d["state"] = "ready"
+        return ""
+
+    def arrive(s, who, at):
+        d = s.d; side = "adviser" if who == d["adviser"] else "customer" if who == d["customer"] else None
+        if not side: return "missing"
+        s.tick(at)
+        if d["state"] not in ("ready", "talking") or at < d["start"] - ADVICE["absent_minutes"]: return "time"
+        for k in ("here", "came"): d[k] = sorted({*d[k], side})
+        if len(d["here"]) == 2 and d["runs"] is None: d.update(state="talking", runs=max(at, d["start"]))
+        return ""
+
+    def away(s, who, at):
+        d = s.d
+        if d["state"] not in ("ready", "talking"): return ""
+        s._run(at if d["runs"] is None else max(at, d["runs"])); d["here"] = [x for x in d["here"] if who != d[x]]
+        if d["used"] >= d["minutes"]: s._end("done", "")
+        return ""
+
+    def finish(s, who, at):
+        d = s.d; s.tick(at)
+        if d["state"] != "talking" or who not in (d["adviser"], d["customer"]): return "missing"
+        s._run(at if d["runs"] is None else max(at, d["runs"]))
+        if who == d["adviser"]: d["owed"] = s._rest()
+        s._end("done", "left_early" if d["owed"] else ""); return ""
+
+    def answer(s, who, text, at):
+        d = s.d; s.tick(at)
+        if who != d["adviser"]: return "missing"
+        if d["state"] != "waiting_answer": return "late"
+        if not text.strip(): return "empty"
+        d["answer"] = text.strip() if d["answer"] is None else d["answer"] + "\n\n" + text.strip(); s._end("done", ""); return ""
+
+    def clear_up(s, who, text, at):
+        d = s.d
+        if who != d["customer"] or d["state"] != "done" or d["by"] != "question" or d["answer"] is None: return "missing"
+        if d["cleared"] >= ADVICE["clearing_up"]: return "once"
+        if not text.strip() or len(text) > ADVICE["question_chars"]: return "empty"
+        d.update(cleared=d["cleared"] + 1, question=d["question"] + "\n\n" + text.strip(), state="waiting_answer", due=at + d["hours"] * 60); return ""
+
+    def cancel(s, who, at):
+        d = s.d; s.tick(at)
+        if who != d["customer"] or d["state"] not in ("paying", "ready") or (d["start"] is not None and at >= d["start"]): return "time"
+        d["owed"] = d["price"] if d["paid"] else 0; s._end("stopped", "cancelled"); return ""
+
+    def tick(s, at):
+        """The clock: a talk that is used up ends, whoever did not come decides what is owed, and a question past its time is owed back."""
+        d = s.d
+        if d["state"] == "talking" and s.left(at) == 0: s._run(at); s._end("done", "")
+        elif d["state"] == "ready" and at >= d["start"] + ADVICE["absent_minutes"] and len(d["came"]) < 2:
+            if "adviser" not in d["came"]: d["owed"] = d["price"]; s._end("stopped", "adviser_absent")
+            else: s._end("stopped", "customer_absent")
+        elif d["state"] in ("ready", "talking") and d["runs"] is None and at >= d["start"] + d["minutes"] + TEAM["call_break_minutes"]:
+            if "adviser" not in d["here"]: d["owed"] = s._rest()
+            s._end("done", "left_early" if d["owed"] else "")
+        elif d["state"] == "waiting_answer" and at >= d["due"]:
+            if d["answer"] is None: d["owed"] = d["price"]; s._end("stopped", "not_answered")
+            else: s._end("done", "")
+        return ""
+
+    def returned(s, ref, amount):
+        d = s.d
+        if not ref: return "missing"
+        if ref in d["seen"]: return ""
+        if not whole(amount, 1) or d["back"] + amount > d["owed"]: return "amount"
+        d["seen"].append(ref); d["back"] += amount; return ""
+
+    def view(s, who):
+        """What one side may read: the adviser sees a question only once it is paid; nobody else sees anything."""
+        d = s.d
+        if who not in (d["adviser"], d["customer"]): return None
+        return {k: d[k] for k in ("price", "currency", "by", "minutes", "start", "due", "answer", "state", "used", "owed", "back", "why")} | {"question": d["question"] if who == d["customer"] or d["paid"] else None}
+
+
+# ---- small apps inside the chat (improvement 10) -------------------------------------------------------------------------------------
+APPS = RULES["apps"]
+_LINK = re.compile(r"https?:|www\.|\b[\w-]+\.(?:com|net|org|io|app|co|info|xyz|me|link|shop|site|online)\b", re.I)
+
+
+def _text(v, most): return isinstance(v, str) and 0 < len(v.strip()) and len(v) <= most
+
+
+def small_screen(x, lang="en"):
+    """Why a screen an outside app sent may not be shown, or None (ts/src/chatapps.ts smallScreen). It is plain data drawn from LynkChat's
+    own parts; anything not on the list is refused. A word for a PIN, password or code, in the reader's
+    language or in English, stops it."""
+    from core.chat import has_word, mask
+    from core.inbox import WORDS
+    if not isinstance(x, dict) or not _text(x.get("title"), APPS["label_max"]) or not isinstance(x.get("parts"), list) or not 0 < len(x["parts"]) <= APPS["parts_max"]: return "shape"
+    words, ids, pays, secret = [x["title"]], set(), 0, [*WORDS.get(lang, WORDS.get(lang.split("-")[0], [])), *WORDS["en"]]
+    for p in x["parts"]:
+        if not isinstance(p, dict) or p.get("kind") not in APPS["parts"]: return "part"
+        k = p["kind"]
+        if k in ("text", "done"):
+            if not _text(p.get("text"), APPS["text_max"]): return "part"
+            words.append(p["text"]); continue
+        if not _text(p.get("label"), APPS["label_max"]) or not isinstance(p.get("id"), str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,19}", p["id"]) or p["id"] in ids: return "part"
+        ids.add(p["id"]); words.append(p["label"])
+        if k == "choice":
+            o = p.get("options")
+            if not isinstance(o, list) or not 2 <= len(o) <= APPS["choices_max"] or not all(_text(y, APPS["label_max"]) for y in o) or len(set(o)) != len(o): return "part"
+            words += o
+        if k == "share" and p.get("what") not in APPS["share"]: return "part"
+        if k == "pay":
+            pays += 1
+            if pays > 1 or not whole(p.get("price"), 1) or not isinstance(p.get("currency"), str) or not re.fullmatch(r"[A-Z]{3}", p["currency"]): return "part"
+    if any(_LINK.search(w) for w in words): return "link"
+    if any(mask(w)["found"] or any(has_word(w, c) for c in secret) for w in words): return "secret"
+    return "name" if skeleton("lynkomni") in skeleton(x["title"]) else None

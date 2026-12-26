@@ -68,7 +68,7 @@ import { EB_PAGES, EbView } from "./essentialbulk.js";
 import { BX_PAGES, BxView } from "./betview.js";
 import { RC_PAGES, RecoveryView } from "./recoveryview.js";
 import { MQ_PAGES, MoneyView } from "./moneyview.js";
-import { CwScreens } from "./cwscreens.js";
+import { CwMoney } from "./cwmoney.js";
 import { cdRoad } from "./chatdoors.js";
 import { FB_PAGES, FbView } from "./feedview.js";
 import { AG_PAGES, AgView } from "./agentview.js";
@@ -240,7 +240,7 @@ export class OfficeView {
   /** LynkBet's office pages (ts/src/betview.ts). */
   readonly bx: BxView; readonly rcv: RecoveryView; readonly mq: MoneyView;
   /** LynkChat's CHAT pages (ts/src/cwview.ts): links and codes, what was agreed, shared chats, safe chats and the look. */
-  cw: CwScreens;
+  cw: CwMoney;
   /** LynkSurvey's global feedback programme (ts/src/feedview.ts on LynkSurvey's engine): results by place and language, surveys in many languages and closing the loop. */
   fb: FbView;
   /** LynkAssist's agents (ts/src/agentview.ts on LynkAssist's engine): scoped agents, runs, the evaluation, the kill switch and the log. */
@@ -328,7 +328,7 @@ export class OfficeView {
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
     if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => c.lang?.() ?? "en", redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
     this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.business ? { business: c.business } : {}) });
-    this.cw = new CwScreens({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
+    this.cw = new CwMoney({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
     this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.fb = new FbView({ places: this.places, t: c.t, icon: c.icon, today: c.today });

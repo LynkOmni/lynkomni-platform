@@ -192,6 +192,8 @@ class Platform(_Base):
         from services.own_look import OwnLooks, register as register_own_look
         s.own_look = OwnLooks(s)                              # Your look: the page of a business's own help desk (core/own_look.py)
         register_own_look(s.flow, s)
+        from services.leaders_watch import register as register_leaders
+        register_leaders(s.flow, s)                           # the quarterly comparison with the leader, for staff (CHAT 75)
         from services.studio import OwnApps
         from services.outside_goods import OutsideGoods
         s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)

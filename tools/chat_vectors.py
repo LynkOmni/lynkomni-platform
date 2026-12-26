@@ -17,7 +17,7 @@ TEXTS = [
     ("5500 0000 0000 0004 and pin 4821", ["pin"]), ("PIN: 1234", ["pin"]), ("spinach costs 1234", ["pin"]),
     ("Your CODE is 902211", ["code"]), ("mon code est 4433", ["code"]), ("密码是123456", ["密码"]), ("call +250 788 123 456 about order 12345", ["pin"]),
     ("I paid 5000 RWF", []), ("password 12 and 123456789", ["password"]), ("378282246310005 has fifteen digits", []), ("", ["pin"]),
-    ("пин-код 5521", ["пин-код"]), ("code1234", ["code"]), ("الرمز 7788", ["الرمز"]),
+    ("пин-код 5521", ["пин-код"]), ("code1234", ["code"]), ("PINは1234です", ["PIN"]), ("PIN은 4821", ["PIN"]), ("رقم PINالجديد 5521", ["PIN"]), ("spinach 4821", ["pin"]), ("الرمز 7788", ["الرمز"]),
 ]
 HELPERS = [
     {"id": "h1", "available": True, "on_shift": True, "open": 2, "topics": ["orders", "payments"], "languages": ["en", "fr"]},

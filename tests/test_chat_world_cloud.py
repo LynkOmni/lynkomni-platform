@@ -102,7 +102,7 @@ class Cloud(unittest.TestCase):
         ag = self.c.propose("ana", "ben", {**RICE, "what": "Kingfisher (sample)"}, "2027-01-20", "Africa/Kigali", T)["id"]; self.assertTrue(ag)
         db = self.p.c.store.db
         for (t,) in db.execute("select name from sqlite_master where type='table' and name<>'pii_vault'").fetchall(): self.assertNotIn("Kingfisher", json.dumps(db.execute(f'select * from "{t}"').fetchall(), default=str), t)
-        self.assertEqual(self.c.forget(SHOP, conv), {"ok": True, "words": 2}); self.assertEqual({m["text"] for m in self.c.read(SHOP, conv)}, {""}); self.assertEqual(self.c.forget(SHOP, "cv-x")["why"], "conversation")
+        self.assertEqual(self.c.forget(SHOP, conv), {"ok": True, "words": 2, "voices": []}); self.assertEqual({m["text"] for m in self.c.read(SHOP, conv)}, {""}); self.assertEqual(self.c.forget(SHOP, "cv-x")["why"], "conversation")
 
     # ---- what we agreed ----
     def test_a_yes_to_older_words_never_counts_and_a_price_exists_only_once_both_agree(self):

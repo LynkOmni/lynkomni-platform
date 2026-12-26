@@ -8469,6 +8469,23 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/layout_ways.py tick"
+  },
+  {
+   "id": "chat-leaders-check",
+   "area": "Staff",
+   "build_section": 14,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:quarterly",
+   "action": "Tell LynkOmni's own team when LynkChat's comparison with its field's leader is older than a quarter",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/leaders_watch.py register"
   }
  ],
  "careful": [
