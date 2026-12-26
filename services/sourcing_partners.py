@@ -25,3 +25,28 @@ class SandboxSupplierScreening(SupplierScreening):
         if not (isinstance(country, str) and len(country) == 2 and country.isupper()):
             return {"ok": False, "reason": "country_needed"}
         return {"ok": True, "request_id": request_id, "state": "pending", "status": "sandbox"}
+
+
+class ListScreening(SupplierScreening):
+    """The connector for a screening list that answers at once (providers/connectors.v1.json opensanctions): off until its ledger entry is
+    signed for the country. name_of gives the registered name from the vault for this one call; neither the name nor the list's own entries
+    are kept, only "clear" or "possible_match", which the cloud then writes. A match is never decided here."""
+    def __init__(self, connection, name_of):
+        self.c, self.name_of, self.answers = connection, name_of, {}
+
+    def start(self, request_id, country, fingerprint):
+        first = SandboxSupplierScreening().start(request_id, country, fingerprint)
+        if not first["ok"]:
+            return first
+        name = self.name_of(fingerprint)
+        if not name:
+            return {"ok": False, "reason": "request_needed"}
+        r = self.c.run("check", key=request_id, name=name, country=country)
+        if r["state"] != "sent" or not isinstance(r.get("answer"), list):
+            return {"ok": False, "reason": "partner_down"}                       # no answer is never "clear"
+        self.answers[request_id] = "possible_match" if any(x.get("match") for x in r["answer"]) else "clear"
+        return {"ok": True, "request_id": request_id, "state": "pending"}
+
+    def answer(self, request_id):
+        """What the list said, once, for the cloud to write; None when nothing was asked."""
+        return self.answers.pop(request_id, None)

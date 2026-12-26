@@ -2929,7 +2929,8 @@
     "RU",
     "BY"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "airwallex"
   },
   {
    "id": "thunes",
@@ -3017,7 +3018,8 @@
     "RU",
     "BY"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "currencycloud"
   },
   {
    "id": "modern_treasury",
@@ -3353,7 +3355,8 @@
    "ask_for": [
     "application token and admin access token"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "marqeta"
   },
   {
    "id": "thredd",
@@ -10995,7 +10998,8 @@
     "API key (business sign-up)",
     "commercial data licence for screening"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "opensanctions"
   },
   {
    "id": "adp_global_payroll",

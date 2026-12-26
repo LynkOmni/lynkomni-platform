@@ -137,6 +137,38 @@ class Connectors(unittest.TestCase):
         self.assertEqual(body["Amount"], 100)
         self.assertEqual(base64.b64decode(body["Password"]).decode(), "174379pk" + body["Timestamp"])
 
+    def test_currency_partners_sign_in_quote_and_convert_and_a_repeat_is_never_told_as_failed(self):
+        c, t = conn("currencycloud", answers={("POST", "https://devapi.currencycloud.com/v2/authenticate/api"): (200, {"auth_token": "tok"}), ("GET", "https://devapi.currencycloud.com/v2/rates/detailed"): (200, {"client_buy_amount": "8059.00"}),
+                                              ("POST", "https://devapi.currencycloud.com/v2/conversions/create"): (200, {"id": "conv-1", "status": "awaiting_funds"}), ("GET", "https://devapi.currencycloud.com/v2/conversions/conv-1"): (200, {"status": "trade_settled"})})
+        q = c.run("quote", amount_minor=1000000, currency="USD", target_currency="EUR", key="q1")
+        self.assertEqual((q["state"], q["answer"]), ("sent", "8059.00")); self.assertIn("amount=10000.00", t.calls[-1]["url"]); self.assertEqual(t.calls[-1]["headers"]["X-Auth-Token"], "tok")
+        a, b = (c.run("order", amount_minor=1000000, currency="USD", target_currency="EUR", key="o1") and urllib.parse.parse_qs(t.calls[-1]["body"].decode()) for _ in range(2))
+        self.assertEqual(a["unique_request_id"], b["unique_request_id"]); self.assertEqual(a["amount"], ["10000.00"])
+        self.assertEqual(c.status("conv-1")["state"], "confirmed")
+        self.assertEqual(sum(x["url"].endswith("/authenticate/api") for x in t.calls), 1)          # one sign-in serves all of it
+        d, _ = conn("airwallex", answers={("POST", "https://api.sandbox.airwallex.com/api/v1/authentication/login"): (201, {"token": "tok"}), ("POST", "https://api.sandbox.airwallex.com/api/v1/fx/conversions/create"): (400, {"code": "duplicate_request"})})
+        r = d.run("order", amount_minor=500, currency="USD", target_currency="EUR", key="o1", quote_ref="q"); self.assertEqual((r["state"], r["detail"]), ("sent", "asked_before"))
+
+    def test_a_notice_signed_with_its_time_is_checked_and_an_old_one_refused(self):
+        import hashlib, hmac, time
+        c, _ = conn("airwallex"); now = str(int(c.clock() * 1000)); sig = hmac.new(b"value-of-webhook_secret", now.encode() + b"{}", hashlib.sha256).hexdigest()
+        self.assertTrue(c.verify_notice({"X-Timestamp": now, "x-signature": sig}, b"{}")); self.assertFalse(c.verify_notice({"x-timestamp": now, "x-signature": sig}, b"{ }"))
+        old = str(int(now) - 900_000); self.assertFalse(c.verify_notice({"x-timestamp": old, "x-signature": hmac.new(b"value-of-webhook_secret", old.encode() + b"{}", hashlib.sha256).hexdigest()}, b"{}"))
+
+    def test_a_card_is_active_only_when_the_issuer_says_so(self):
+        c, t = conn("marqeta", answers={("POST", "https://sandbox-api.marqeta.com/v3/cards"): (201, {"token": "card-1", "state": "UNACTIVATED"}), ("GET", "https://sandbox-api.marqeta.com/v3/cards/card-1"): (200, {"state": "SUSPENDED"})})
+        self.assertEqual(c.run("order", key="k", holder_ref="h1", product_ref="p1")["ref"], "card-1"); self.assertNotIn("pan", t.calls[-1]["body"].decode().lower())
+        self.assertEqual(c.status("card-1")["state"], "accepted")
+
+    def test_a_list_that_does_not_answer_is_never_clear(self):
+        from services.sourcing_partners import ListScreening
+        yes = {"responses": {"q": {"results": [{"id": "x", "score": 0.4, "match": False}, {"id": "y", "score": 0.9, "match": True}]}}}
+        for said, want in ((yes, "possible_match"), ({"responses": {"q": {"results": []}}}, "clear")):
+            c, t = conn("opensanctions", answers={("POST", "https://api.opensanctions.org/match/default"): (200, said)}); s = ListScreening(c, lambda f: "Sample Trading")
+            self.assertEqual(s.start("r1", "KE", "f" * 64)["state"], "pending"); self.assertEqual(t.calls[-1]["headers"]["Authorization"], "ApiKey value-of-api_key"); self.assertEqual(s.answer("r1"), want); self.assertIsNone(s.answer("r1")); self.assertNotIn("Sample", json.dumps(vars(s), default=str))
+        c, _ = conn("opensanctions", answers={("POST", "https://api.opensanctions.org/match/default"): (500, {})}); s = ListScreening(c, lambda f: "Sample Trading")
+        self.assertEqual(s.start("r1", "KE", "f" * 64), {"ok": False, "reason": "partner_down"}); self.assertIsNone(s.answer("r1"))
+
     def test_status_alone_decides_confirmed(self):
         c, t = conn("paystack", answers={("GET", "https://api.paystack.co/transaction/verify/"): (200, {"data": {"status": "success"}})})
         self.assertEqual(c.status("ref", key="abc")["state"], "confirmed")

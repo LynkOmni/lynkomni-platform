@@ -37,7 +37,7 @@ def key_names(cid):
     """The names of the keys staff must add for this connector (never their values)."""
     a = manifest(cid)["auth"]
     names = [a[k] for k in ("user", "client_id", "secret", "subscription_key", "partner") if a.get(k)]
-    names += a.get("extra", [])
+    names += list(a.get("login", {}).values()) + a.get("extra", [])
     w = manifest(cid)["webhook"]
     names += [w[k] for k in ("secret", "public_key") if w.get(k) and w[k] not in names]
     return list(dict.fromkeys(names))
@@ -179,6 +179,12 @@ class Connector:
         elif scheme == "daraja_token":
             basic = base64.b64encode(f"{self._key(a['client_id'])}:{self._key(a['secret'])}".encode()).decode()
             status, _, body = self.transport("GET", self.base() + a["token_path"], {"Authorization": "Basic " + basic}, None)
+        elif scheme == "token_login":                          # a sign-in call with the provider's own field names, as a form or as headers
+            sent = {field: self._key(name) for field, name in a["login"].items()}
+            if a["login_as"] == "headers":
+                status, _, body = self.transport("POST", self.base() + a["token_path"], {"Content-Type": "application/json", **sent}, b"")
+            else:
+                status, _, body = self.transport("POST", self.base() + a["token_path"], {"Content-Type": "application/x-www-form-urlencoded"}, urllib.parse.urlencode(sent).encode())
         else:
             url = a.get("token_url") or (self.base() + a["token_path"])
             fields = {"client_id": self._key(a["client_id"]), "client_secret": self._key(a["secret"]), "grant_type": "client_credentials"}
@@ -191,10 +197,10 @@ class Connector:
         if status >= 300:
             raise PermissionError(f"{self.cid}: the provider refused the keys (HTTP {status})")
         data = json.loads(body or b"{}")
-        tok = data.get("access_token") or _get_path(data, "data.access_token")
+        tok = data.get(a.get("token_field", "access_token")) or _get_path(data, "data.access_token")
         if not tok:
             raise PermissionError(f"{self.cid}: no access token came back")
-        ttl = int(data.get("expires_in") or _get_path(data, "data.expires_in") or 300)
+        ttl = int(data.get("expires_in") or _get_path(data, "data.expires_in") or a.get("token_s", 300))
         self._token = (tok, now + ttl)
         return tok
 
@@ -213,6 +219,8 @@ class Connector:
             h[a["header"]] = a["prefix"] + self._key(a["secret"])
         elif s in ("oauth2_client_credentials", "daraja_token"):
             h["Authorization"] = "Bearer " + self._token_for(a)
+        elif s == "token_login":
+            h[a.get("header", "Authorization")] = a.get("prefix", "") + self._token_for(a)
         elif s == "momo_token":
             h["Authorization"] = "Bearer " + self._token_for(a)
             h["Ocp-Apim-Subscription-Key"] = self._key(a["subscription_key"])
@@ -286,16 +294,22 @@ class Connector:
         return {"ok": bool(ok), "status": status, "detail": "keys_accepted" if ok else ("keys_refused" if status in (401, 403) else "provider_error")}
 
     def run(self, op, **params):
-        """Send one operation. The answer is 'sent' with the provider's reference; it is never 'confirmed' here."""
+        """Send one operation. The answer is 'sent' with the provider's reference; it is never 'confirmed' here. A plain question
+        (a rate, a list check) also brings back what the provider said, unread."""
         spec = self.m["ops"][op]
         method, url, h, body, ctx = self.request(spec, params)
         status, _, raw = self.transport(method, url, h, body)
         if status >= 300:
+            if any(w in (raw or b"").decode("utf-8", "replace").lower() for w in spec.get("repeat_says", ())):
+                return {"state": "sent", "http": status, "ref": None, "detail": "asked_before"}      # the first one went through: a repeat is never told as failed
             return {"state": "failed", "http": status, "ref": None}
         data = json.loads(raw or b"{}") if raw else {}
         rf = spec.get("ref", "id")
         ref = ctx["key_uuid"] if rf == "@reference" else (ctx.get("key") if rf == "@key" else _get_path(data, rf))
-        return {"state": "sent", "http": status, "ref": ref}
+        out = {"state": "sent", "http": status, "ref": ref}
+        if spec.get("answer"):                                       # a question the provider answers at once (a rate, a list check): its answer as it came
+            out["answer"] = _get_path(data, spec["answer"])
+        return out
 
     def status(self, ref, **params):
         """Ask the provider for the true state. Only this (or a checked notice followed by this) gives confirmed or failed."""
@@ -344,6 +358,11 @@ def verify(w, hdr, body, url=None, params=None, key=None, now=None):
         return "lookup"
     if s in ("stripe_signature", "timestamped_hmac"):
         return _timestamped(hdr.get(w["header"].lower(), ""), body, key(w["secret"]), now or time.time(), w.get("tolerance_s", 300))
+    if s == "timestamp_header_hmac":                            # the time (in milliseconds) and the body, signed together
+        t, sig = hdr.get(w["time_header"].lower(), ""), hdr.get(w["header"].lower(), "")
+        if not t.isdigit() or abs((now or time.time()) - int(t) / 1000) > w.get("tolerance_s", 300):
+            return False
+        return hmac.compare_digest(hmac.new(key(w["secret"]).encode(), t.encode() + body, hashlib.sha256).hexdigest(), sig)
     if s == "hmac_sha512_hex":
         return hmac.compare_digest(hmac.new(key(w["secret"]).encode(), body, hashlib.sha512).hexdigest(), hdr.get(w["header"].lower(), ""))
     if s == "hmac_sha256_hex":

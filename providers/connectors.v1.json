@@ -871,6 +871,256 @@
     }
    },
    "confirm": "status"
+  },
+  "currencycloud": {
+   "base": {
+    "test": "https://devapi.currencycloud.com",
+    "live": "https://api.currencycloud.com"
+   },
+   "auth": {
+    "scheme": "token_login",
+    "token_path": "/v2/authenticate/api",
+    "login": {
+     "login_id": "login_id",
+     "api_key": "api_key"
+    },
+    "login_as": "form",
+    "token_field": "auth_token",
+    "token_s": 1500,
+    "header": "X-Auth-Token"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/v2/reference/currencies"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "quote": {
+     "method": "GET",
+     "path": "/v2/rates/detailed?buy_currency={target_currency}&sell_currency={currency}&fixed_side=sell&amount={amount}",
+     "amount": "major_string",
+     "ref": "@key",
+     "answer": "client_buy_amount"
+    },
+    "order": {
+     "method": "POST",
+     "path": "/v2/conversions/create",
+     "encode": "form",
+     "amount": "major_string",
+     "body": {
+      "buy_currency": "{target_currency}",
+      "sell_currency": "{currency}",
+      "fixed_side": "sell",
+      "amount": "{amount}",
+      "term_agreement": "true",
+      "unique_request_id": "{key_uuid}"
+     },
+     "ref": "id",
+     "repeat_says": [
+      "duplicate",
+      "already"
+     ]
+    },
+    "status": {
+     "method": "GET",
+     "path": "/v2/conversions/{ref}",
+     "state_field": "status",
+     "confirmed": [
+      "trade_settled"
+     ],
+     "failed": [
+      "closed"
+     ]
+    }
+   },
+   "confirm": "status"
+  },
+  "airwallex": {
+   "base": {
+    "test": "https://api.sandbox.airwallex.com",
+    "live": "https://api.airwallex.com"
+   },
+   "auth": {
+    "scheme": "token_login",
+    "token_path": "/api/v1/authentication/login",
+    "login": {
+     "x-client-id": "client_id",
+     "x-api-key": "api_key"
+    },
+    "login_as": "headers",
+    "token_field": "token",
+    "token_s": 1500,
+    "prefix": "Bearer "
+   },
+   "health": {
+    "method": "GET",
+    "path": "/api/v1/balances/current"
+   },
+   "webhook": {
+    "scheme": "timestamp_header_hmac",
+    "header": "x-signature",
+    "time_header": "x-timestamp",
+    "secret": "webhook_secret",
+    "tolerance_s": 300
+   },
+   "ops": {
+    "quote": {
+     "method": "POST",
+     "path": "/api/v1/fx/quotes/create",
+     "amount": "major_string",
+     "body": {
+      "buy_currency": "{target_currency}",
+      "sell_currency": "{currency}",
+      "sell_amount": "{amount}",
+      "validity": "MIN_15"
+     },
+     "ref": "quote_id",
+     "answer": "buy_amount"
+    },
+    "order": {
+     "method": "POST",
+     "path": "/api/v1/fx/conversions/create",
+     "amount": "major_string",
+     "body": {
+      "request_id": "{key_uuid}",
+      "quote_id": "{quote_ref}",
+      "buy_currency": "{target_currency}",
+      "sell_currency": "{currency}",
+      "sell_amount": "{amount}"
+     },
+     "ref": "conversion_id",
+     "repeat_says": [
+      "duplicate",
+      "already"
+     ]
+    },
+    "status": {
+     "method": "GET",
+     "path": "/api/v1/fx/conversions/{ref}",
+     "state_field": "status",
+     "confirmed": [
+      "SETTLED"
+     ],
+     "failed": [
+      "CANCELLED"
+     ]
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "marqeta": {
+   "base": {
+    "test": "https://sandbox-api.marqeta.com/v3",
+    "live": "https://{api_host}/v3"
+   },
+   "auth": {
+    "scheme": "basic",
+    "user": "application_token",
+    "secret": "admin_access_token",
+    "extra": [
+     "api_host"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/ping"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "order": {
+     "method": "POST",
+     "path": "/cards",
+     "body": {
+      "token": "{key_uuid}",
+      "user_token": "{holder_ref}",
+      "card_product_token": "{product_ref}"
+     },
+     "ref": "token"
+    },
+    "freeze": {
+     "method": "POST",
+     "path": "/cardtransitions",
+     "body": {
+      "token": "{key_uuid}",
+      "card_token": "{ref}",
+      "channel": "API",
+      "state": "SUSPENDED",
+      "reason_code": "01"
+     },
+     "ref": "token"
+    },
+    "unfreeze": {
+     "method": "POST",
+     "path": "/cardtransitions",
+     "body": {
+      "token": "{key_uuid}",
+      "card_token": "{ref}",
+      "channel": "API",
+      "state": "ACTIVE",
+      "reason_code": "01"
+     },
+     "ref": "token"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/cards/{ref}",
+     "state_field": "state",
+     "confirmed": [
+      "ACTIVE"
+     ],
+     "failed": [
+      "TERMINATED"
+     ]
+    }
+   },
+   "confirm": "status"
+  },
+  "opensanctions": {
+   "base": {
+    "test": "https://api.opensanctions.org",
+    "live": "https://api.opensanctions.org"
+   },
+   "auth": {
+    "scheme": "token_header",
+    "header": "Authorization",
+    "prefix": "ApiKey ",
+    "secret": "api_key"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/entities/Q7747"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "check": {
+     "method": "POST",
+     "path": "/match/default",
+     "body": {
+      "queries": {
+       "q": {
+        "schema": "Company",
+        "properties": {
+         "name": [
+          "{name}"
+         ],
+         "jurisdiction": [
+          "{country}"
+         ]
+        }
+       }
+      }
+     },
+     "ref": "@key",
+     "answer": "responses.q.results"
+    }
+   },
+   "confirm": "status"
   }
  }
 }
