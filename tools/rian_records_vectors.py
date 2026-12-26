@@ -25,6 +25,10 @@ OF = {"price": ("A-1", "a"), "stock": ("Sugar", "s"), "owes": ("Contoso", "Conto
 DAYS = {"en": ["How much did we sell yesterday?", "sales on Monday", "What were our costs on Friday?", "How much did we sell today?", "How much rice did we sell yesterday?", "sales yesterday and on Monday", "Costs and sales yesterday", "Yesterday", "how much did we sell on saturday", "How much did we sell last week?", "costs last month", "What are our sales this month?", "sales this week", "sales in November", "costs in December", "sales last month and yesterday", "sales in November and December", "last week", "How much did we sell last year?", "sales in November 2024"], "fr": ["Combien avons-nous vendu hier ?", "ventes de lundi", "Combien avons-nous vendu la semaine dernière ?", "Ventes du mois dernier", "Combien avons-nous vendu ce mois-ci ?", "ventes de novembre"], "zh-Hans": ["昨天卖了多少？", "上周卖了多少？", "上个月卖了多少？", "本月销售额"], "ja": ["昨日の売上は？", "先週の売上は？", "今月の売上"], "th": ["เมื่อวานขายได้เท่าไร", "เดือนที่แล้วขายได้เท่าไร"], "sw": ["Jana tuliuza kiasi gani?", "Wiki iliyopita tuliuza kiasi gani?"], "ar": ["كم بعنا أمس؟"], "de": ["Was haben wir am Dienstag verkauft?", "Umsatz gestern", "Was haben wir letzte Woche verkauft?", "Umsatz im November"], "ko": ["어제 매출", "지난주 매출", "이번 달 매출"], "ru": ["Сколько мы продали на прошлой неделе?"], "id": ["Berapa penjualan minggu lalu?"], "vi": ["Hôm qua bán được bao nhiêu?"]}
 
 
+SOLD = {"en": ["How much rice did we sell last week?", "How many A-1 did we sell yesterday?", "sales of sugar this month", "Rice 5 kg sales in November", "How much sugar did we sell?", "How much did we sell last week?", "How much did we sell to Contoso last week?", "sugar traders sales last week", "costs of sugar last week", "How much flour did we sell last week?", "sales of 5 last week",
+               "Did we sell cooking oil on Monday?"], "fr": ["Combien de Sugar avons-nous vendu hier ?"], "de": ["Wie viel Sugar haben wir letzte Woche verkauft?"], "zh-Hans": ["上周卖了多少大米？"], "ko": ["어제 쌀 매출"], "sw": ["Jana tuliuza sugar kiasi gani?"], "ar": ["كم بعنا من Sugar أمس؟"]}
+
+
 def words(lang):
     w = PV.words(lang)
     return {k: w[k] for k in w if k.startswith(("rn_rq_", "rn_rx_"))}
@@ -37,7 +41,7 @@ def files():
         w = words(lang)
         qs = [q for q, _ in asked] + [w[f"rn_rx_{k}"].replace("{name}", n) for k, (n, _) in OF.items()]
         cases.append({"lang": lang, "asked": [[q, R.find(q, w, RECORDS)] for q in qs]})
-    return {"contract/vectors/rian-records.v1.json": json.dumps({"days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+    return {"contract/vectors/rian-records.v1.json": json.dumps({"sold": [[l, q, R.sold_asked(q, words(l), "2026-12-26", [[i, n] for k, i, n in RECORDS if k == "item"])] for l, qs in SOLD.items() for q in qs], "days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 if __name__ == "__main__":

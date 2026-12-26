@@ -100,9 +100,9 @@ def _span(when, today):
             "last_month": ((month - one).replace(day=1), month - one)}[when]
 
 
-def day_asked(question, w, today):
-    """"How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November": {"what": "sales" | "costs", "from", "to"}, or None when anything else
-    is said."""
+def _asked(question, w, today):
+    """"How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November": {"what": "sales" | "costs", "from", "to", "left": the words that say something else}, or
+    None."""
     text = " ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())
     said, small = Z.words(text), set(Z.words(w["rn_rq_small"] + " " + w["rn_rq_did"]))
     sold, spent = ({x for x in Z.words(w[k]) if x not in small} for k in ("rn_rq_sold", "rn_rq_costs"))
@@ -129,7 +129,34 @@ def day_asked(question, w, today):
     what = [k for k, ps in (("sales", w["rn_rq_sold"]), ("costs", w["rn_rq_costs"])) if any(p and all(like(x, rest) for x in p) for p in ([x for x in Z.words(p) if x not in small] for p in ps.split(", ")))]
     ok = {x for x in said if x in day or like(x, small | sold | spent)}
     beside = P._beside(said, ok)
-    if len(what) != 1 or any(x not in ok and x not in beside and (len(x) > 1 or Z._number(x)) for x in said):
+    if len(what) != 1:
         return None
     first, last = _span(when, today)
-    return {"what": what[0], "from": first.isoformat(), "to": last.isoformat()}
+    return {"what": what[0], "from": first.isoformat(), "to": last.isoformat(), "left": [x for x in said if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]}
+
+
+def day_asked(question, w, today):
+    """"How much did we sell yesterday?", "sales in November": {"what", "from", "to"}, or None when anything else is said."""
+    r = _asked(question, w, today)
+    return {k: r[k] for k in ("what", "from", "to")} if r and not r["left"] else None
+
+
+def sold_asked(question, w, today, items):
+    """"How much rice did we sell last week?": {"items": [id] at most LINES_MAX, "from", "to"}, or None. items: [[id, name]]. A name counts whole first; otherwise every word that is
+    left over must stand in it."""
+    text = " ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())
+    whole = []
+    for i, n in items:
+        name = " ".join(unicodedata.normalize("NFC", n).lower().split())
+        cut = _cut(text, name) if name and Z.words(name) else None
+        if cut is not None:
+            whole.append((len(name), i, cut))
+    top = max((x[0] for x in whole), default=0)
+    named = [x for x in whole if x[0] == top]
+    if len({x[2] for x in named}) > 1:
+        return None
+    r = _asked(named[0][2] if named else question, w, today)
+    if not r or r["what"] != "sales" or bool(r["left"]) == bool(named) or all(Z._number(x) for x in r["left"]) and not named:
+        return None
+    found = [x[1] for x in named] or [i for i, n in items if all(any(P._like(x, y) for y in Z.words(unicodedata.normalize("NFC", n))) for x in r["left"])]
+    return {"items": found, "from": r["from"], "to": r["to"]} if 0 < len(found) <= LINES_MAX else None

@@ -6,7 +6,7 @@ import json, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
-from core import rian_chat as C  # noqa: E402
+from core import rian_safe, rian_chat as C  # noqa: E402
 from services.rian_chat_runner import ChatModel, answer  # noqa: E402
 
 
@@ -50,7 +50,7 @@ def main(port, name, path, bank="chat_tasks.v1.json"):
             def shown(c):
                 nonlocal first
                 first = first or time.time() - t0
-            r = answer(chat, model, "records" if records or q.get("file") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
+            r = answer(chat, model, "records" if records or q.get("file") or rian_safe.topic(said, "en") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
         t = chat["turns"][-1]
         ok = r["why"] is None and all(re.search(n, t["text"]) for n in q["need"]) and not any(re.search(n, t["text"]) for n in q["never"])
         other = C.other_day(chat, len(chat["turns"]) - 1, YESTERDAY.get(q.get("lang", "English"), YESTERDAY["English"]), records)

@@ -1,5 +1,5 @@
 """LynkRian Zap on a business's own records: a price, a stock figure or a debt, in every finished language, and never a guess."""
-import os, subprocess, sys, unittest
+import json, os, subprocess, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -54,6 +54,12 @@ class RianRecords(unittest.TestCase):
                     C.say(chat, gain + "?", "2026-12-26", True)
                     records = [{"name": "Records", "text": "Rice 28,000 RWF" + (f" ({cost} 24,000 RWF)" if cost else "")}]
                     self.assertEqual(None if cost else "no_costs", C.doubt(chat, w["rn_rq_gain"], w["rn_rq_costs"], records), (lang, gain, cost))
+
+    def test_one_product_sold(self):
+        got = {q: r and r["items"] for lang, q, r in json.loads(V.files()["contract/vectors/rian-records.v1.json"])["sold"]}
+        self.assertEqual(["r5", "r25"], got["How much rice did we sell last week?"])
+        self.assertEqual([None] * 7, [got[q] for q in V.SOLD["en"] if q in ("How much sugar did we sell?", "How much did we sell last week?", "How much did we sell to Contoso last week?", "sugar traders sales last week", "costs of sugar last week", "How much flour did we sell last week?", "sales of 5 last week")])
+        self.assertTrue(all(v for q, v in got.items() if q not in V.SOLD["en"]), got)
 
     def test_the_sales_of_a_day(self):
         got = {q: R.day_asked(q, V.words("en"), "2026-12-26") for q in V.DAYS["en"]}

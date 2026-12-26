@@ -18,7 +18,8 @@ const RQ_LINES = 5, RQ_TAIL = 3, RQ_KINDS: readonly RqWhat[] = ["price", "stock"
 const RQ_OF: Readonly<Record<RqRecord[0], readonly RqWhat[]>> = { item: ["price", "stock"], customer: ["owes"], invoice: ["owes"], track: ["where"] };
 /** Who may ask for the sales and costs of a day: the same people as the week in short. */
 const RQ_OWNER = RIAN_ZAP.tasks.ready.find((x) => x.id === "week_summary")!.roles;
-/** Who may ask what a customer owes: the same people as the one-tap task for late invoices. */
+/** Who may ask how many of an item were sold (Plan tomorrow's stock), and what a customer owes (Chase late payers): the same people as the one-tap task. */
+const RQ_SOLD = RIAN_ZAP.tasks.ready.find((x) => x.id === "tomorrow_stock")!.roles;
 const RQ_MONEY = RIAN_ZAP.tasks.ready.find((x) => x.id === "chase_late")!.roles;
 const rqPlain = (x: string): string => x.normalize("NFC").toLowerCase().trim().split(/\s+/u).join(" "), rqSize = (x: string): number => Array.from(x).length;
 /** Whether a name may end here: at a space, a mark, another script, or in writing without spaces. */
@@ -67,8 +68,8 @@ function rqSpan(when: RqWhen, today: string): [string, string] {
   const spans: Record<(typeof RQ_TIMES)[number], [string, string]> = { yesterday: [back(1), back(1)], today: [today, today], this_week: [back(dow), today], last_week: [back(dow + 7), back(dow + 1)], this_month: [iso(Date.UTC(y, m, 1)), today], last_month: [iso(Date.UTC(y, m - 1, 1)), iso(Date.UTC(y, m, 0))] };
   return spans[when];
 }
-/** "How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November", or null when anything else is said. */
-export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string } | null {
+/** "How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November", or null. left: the words that say something else. */
+function rqAsked(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string; left: string[] } | null {
   const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text), small = new Set(rzWords(`${t("rn_rq_small")} ${t("rn_rq_did")}`)), own = (k: string): string[] => rzWords(t(k)).filter((x) => !small.has(x));
   const phrases: Record<(typeof RQ_TIMES)[number], string> = { yesterday: t("rn_rq_yesterday"), today: t("rn_rq_today"), this_week: t("rn_rq_this_week"), last_week: t("rn_rq_last_week"), this_month: t("rn_rq_this_month"), last_month: t("rn_rq_last_month") };
   const all = RQ_TIMES.flatMap((k) => phrases[k].split(", ").map((p) => ({ k, p, ws: rzWords(p) }))).filter((x) => x.ws.length > 0 && x.ws.every((y) => said.includes(y))), most = Math.max(0, ...all.map((x) => x.ws.length)), times = all.filter((x) => x.ws.length === most);   // the longest one: "kunan" alone is no "kunan punchaw"
@@ -82,17 +83,32 @@ export function rqDay(question: string, t: T, today: string): { what: "sales" | 
   const like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y)), rest = said.filter((x) => !day.has(x));   // a phrase ("tau o le faʻatau") counts only whole
   const what = (["sales", "costs"] as const).filter((k) => t(k === "sales" ? "rn_rq_sold" : "rn_rq_costs").split(", ").some((p) => { const ws = rzWords(p).filter((x) => !small.has(x)); return ws.length > 0 && ws.every((x) => like(x, rest)); }));
   const known = [...small, ...own("rn_rq_sold"), ...own("rn_rq_costs")], ok = new Set(said.filter((x) => day.has(x) || like(x, known))), beside = rpBeside(said, ok);
-  if (what.length !== 1 || said.some((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x)))) return null;
-  const [from, to] = rqSpan(when, today); return { what: what[0]!, from, to };
+  if (what.length !== 1) return null;
+  const [from, to] = rqSpan(when, today); return { what: what[0]!, from, to, left: said.filter((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x))) };
+}
+/** The same, only when nothing else is said. */
+export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string } | null { const r = rqAsked(question, t, today); return r && !r.left.length ? { what: r.what, from: r.from, to: r.to } : null; }
+/** "How much rice did we sell last week?", or null. A name counts whole first; otherwise every word that is left over must stand in it. At most five items. */
+export function rqSold(question: string, t: T, today: string, items: readonly (readonly [id: string, name: string])[]): { items: string[]; from: string; to: string } | null {
+  const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), whole = items.flatMap(([id, n]) => { const name = rqPlain(n), cut = name && rzWords(name).length ? rqCut(text, name) : null; return cut === null ? [] : [{ size: rqSize(name), id, cut }]; });
+  const top = Math.max(0, ...whole.map((x) => x.size)), named = whole.filter((x) => x.size === top); if (new Set(named.map((x) => x.cut)).size > 1) return null;
+  const r = rqAsked(named[0]?.cut ?? question, t, today); if (!r || r.what !== "sales" || r.left.length > 0 === named.length > 0 || (!named.length && r.left.every((x) => RZ_NUMBER.test(x)))) return null;
+  const found = named.length ? named.map((x) => x.id) : items.filter(([, n]) => { const ws = rzWords(n.normalize("NFC")); return r.left.every((x) => ws.some((y) => rpLike(x, y))); }).map(([id]) => id);
+  return found.length > 0 && found.length <= RQ_LINES ? { items: found, from: r.from, to: r.to } : null;
 }
 export interface RqCtx { t: T; money: (minor: number, currency: string) => string; count: (n: number) => string; day: (iso: string) => string; today: string; canRead: readonly string[]; role: string }
 /** The answer in the reader's own language, or null. A cost is never told, and what is in dispute or on a payment plan is counted apart. */
 export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string; a: string } | null {
-  const t = c.t, may = (x: string): boolean => c.canRead.includes(x), asked = rqDay(question, t, c.today);
+  const t = c.t, may = (x: string): boolean => c.canRead.includes(x), span = (a: { from: string; to: string }): string => (a.from === a.to ? c.day(a.from) : `${c.day(a.from)} – ${c.day(a.to)}`), asked = rqDay(question, t, c.today);
   if (asked) {
     const rows = all[asked.what] ?? []; if (!rows.length || !may(asked.what) || !(RQ_OWNER as readonly string[]).includes(c.role) || rows.every((r) => r.day > asked.to)) return null;   // nothing that far back: that is not a zero
     const sums = new Map<string, number>(); for (const r of rows) sums.set(r.currency, (sums.get(r.currency) ?? 0) + (r.day >= asked.from && r.day <= asked.to ? r.amount : 0));
-    return { q: `${t(asked.what === "sales" ? "rn_tk_sales" : "rn_tk_costs")} · ${asked.from === asked.to ? c.day(asked.from) : `${c.day(asked.from)} – ${c.day(asked.to)}`}`, a: [...sums].map(([cur, n]) => c.money(n, cur)).join("\n") };
+    return { q: `${t(asked.what === "sales" ? "rn_tk_sales" : "rn_tk_costs")} · ${span(asked)}`, a: [...sums].map(([cur, n]) => c.money(n, cur)).join("\n") };
+  }
+  const sold = may("stock") && may("sales") && (RQ_SOLD as readonly string[]).includes(c.role) ? all.sold ?? [] : [], of = sold.length ? rqSold(question, t, c.today, (all.items ?? []).map((i) => [i.id, i.name] as const)) : null;
+  if (of) {
+    if (sold.every((r) => r.day > of.to)) return null; const many = (id: string): string => c.count(sold.reduce((n, r) => n + (r.item === id && r.day >= of.from && r.day <= of.to ? r.quantity : 0), 0) / 1000), name = (id: string): string => all.items!.find((i) => i.id === id)!.name;
+    return of.items.length === 1 ? { q: `${name(of.items[0]!)} · ${t("rn_tk_sales")} · ${span(of)}`, a: many(of.items[0]!) } : { q: `${t("rn_tk_sales")} · ${span(of)}`, a: of.items.map((id) => `${name(id)}: ${many(id)}`).join("\n") };
   }
   const prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [];
   const names = new Map([...prices, ...items].map((x) => [x.id, x.name])), f = rqFind(question, t, [...[...names].map(([id, n]): RqRecord => ["item", id, n]), ...[...new Set(open.map((i) => i.customer))].filter((x) => x).map((n): RqRecord => ["customer", n, n]), ...open.map((i): RqRecord => ["invoice", i.id, i.id])]);
