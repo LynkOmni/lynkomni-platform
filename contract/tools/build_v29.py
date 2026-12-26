@@ -6,7 +6,8 @@ Nothing older changes: one new event, and three lists grow.
   LynkCCTV       three more kinds of alarm (what the owner wrote, a place not opened, a place not closed) and the tracker of a person's request about video
   LynkGate       the control room's emulator
   LynkEssential  the tracker of a purchase from a provider
-More events join here until this version is on main: LynkMedix, LynkChat for people and LynkLayout have asked for theirs.
+  LynkChat       voice messages, paid advice and small apps stopped in a chat: never who, never a word
+More events join here until this version is on main: LynkMedix and LynkLayout have asked for theirs.
 
 The lists below are frozen (a published version never reads a later register change).
 
@@ -33,9 +34,34 @@ def one_of(values): return {"enum": list(values)}
 
 
 SRV, DEV = ["server"], ["device", "server"]
+U7, MONEY, CURRENCY = ({"$ref": f"#/$defs/{x}"} for x in ("uuid7", "money", "currency"))
+KEY = {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$", "description": "The service's own reference of a record; never a name, and it opens nothing by itself."}
+LANGUAGE = {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"}
+ADVICE_ENDS = ["given", "left_early", "adviser_absent", "customer_absent", "not_answered", "cancelled", "not_paid", "taken", "too_late"]
+CHAT = "125 CHAT UPDATE"
 EVENTS = {
     "OwnTicketMoved": ev(SRV, "124 SUPPORT", "A ticket of a business's own help desk moved. Never who, never a word of it.",
         ["ticket", "step"], {"ticket": TICKET, "step": one_of(TICKET_STEPS)}),
+    "VoiceMessageLeft": ev(SRV, CHAT, "A voice message joined a conversation: how long, never its words or who spoke.",
+        ["conversation_id", "message", "seconds", "side_of"], {"conversation_id": U7, "message": KEY, "seconds": {"type": "integer", "minimum": 1, "maximum": 180}, "side_of": one_of(["customer", "business"])}),
+    "VoiceMessageWritten": ev(SRV, CHAT, "The speech partner wrote a voice message out: its language and whether it was clear. Never the words.",
+        ["conversation_id", "message", "language", "clear"], {"conversation_id": U7, "message": KEY, "language": LANGUAGE, "clear": {"type": "boolean"}}),
+    "AdviceOffered": ev(SRV, CHAT, "A business offered paid advice, by time or by question, at a price.",
+        ["offer", "by", "amount", "currency"], {"offer": KEY, "by": one_of(["time", "question"]), "amount": MONEY, "currency": CURRENCY}),
+    "AdviceOfferStopped": ev(SRV, CHAT, "An offer of paid advice is no longer sold.",
+        ["offer"], {"offer": KEY}),
+    "AdviceBought": ev(SRV, CHAT, "Somebody said yes to the whole price. Nothing starts before it is paid. Never who.",
+        ["sale", "offer", "amount", "currency"], {"sale": KEY, "offer": KEY, "amount": MONEY, "currency": CURRENCY}),
+    "AdvicePaid": ev(SRV, CHAT, "The payment partner confirmed the price of paid advice. late: the sale was over already, so all of it is owed back.",
+        ["sale", "amount", "currency", "late"], {"sale": KEY, "amount": MONEY, "currency": CURRENCY, "late": {"type": "boolean"}}),
+    "AdviceEnded": ev(SRV, CHAT, "Paid advice ended: how, and what is owed back. Never a word of it.",
+        ["sale", "how", "owed", "currency"], {"sale": KEY, "how": one_of(ADVICE_ENDS), "owed": MONEY, "currency": CURRENCY}),
+    "AdviceMoneyReturned": ev(SRV, CHAT, "The payment partner gave money for paid advice back.",
+        ["sale", "amount", "currency"], {"sale": KEY, "amount": MONEY, "currency": CURRENCY}),
+    "ChatAppStopped": ev(SRV, CHAT, "A small app in a chat asked for a secret, carried a link or took LynkOmni's name, and was stopped in this business.",
+        ["app", "reason"], {"app": KEY, "reason": one_of(["secret", "link", "name"])}),
+    "ChatAppAllowed": ev(SRV, CHAT, "The owner or a manager let a stopped small app back in.",
+        ["app"], {"app": KEY}),
 }
 
 
@@ -50,7 +76,7 @@ def grow(prop, more): prop["enum"] = prop["enum"] + [x for x in more if x not in
 def build():
     v = copy.deepcopy(load("event-payloads.v28.json"))
     v["$id"] = "lynkomni/event-payloads.v29"
-    v["description"] = ("Contract version 29 (master blueprint sections 85, 89 and 124): version 28, with a business's own help desk, three more kinds of camera alarm, "
+    v["description"] = ("Contract version 29 (master blueprint sections 85, 89, 124 and 125): version 28, with a business's own help desk, LynkChat's voice messages, paid advice and small apps, three more kinds of camera alarm, "
                         "one emulator id and two tracking kinds. Upcaster 28 to 29 only raises the version.")
     for e in v["events"].values():
         e["schema_version"] = VERSION

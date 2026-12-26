@@ -226,7 +226,8 @@ class ChatWorld:
         SpeechPartner; None until one is signed in the country). The voice itself is only its LynkFiles reference."""
         if type(seconds) is not int or not 0 < seconds <= W.RULES["team"]["voicemail_seconds"]: return {"ok": False, "why": "length"}
         if not file or not s._thread(business, conv): return {"ok": False, "why": "missing"}
-        with s.db: s.db.execute("insert or ignore into cw_voice(business, ref, conv, customer, file, seconds, at) values(?,?,?,?,?,?,?)", (business, ref, conv, int(customer), file, seconds, at))
+        with s.db: new = s.db.execute("insert or ignore into cw_voice(business, ref, conv, customer, file, seconds, at) values(?,?,?,?,?,?,?)", (business, ref, conv, int(customer), file, seconds, at)).rowcount
+        if new: s.p.cloud.fact(business, "VoiceMessageLeft", {"conversation_id": conv, "message": _key(ref), "seconds": seconds, "side_of": "customer" if customer else "business"})
         return {"ok": True, "written": s.voice_words(business, ref, door.write(ref, file)) if door else False}
 
     def voice_words(s, business, ref, got):
@@ -234,9 +235,10 @@ class ChatWorld:
         row = s._one("select conv, words from cw_voice where business=? and ref=?", business, ref)
         if not row or row[1] or not isinstance(got, dict): return False
         words, lang, sure = got.get("words"), got.get("lang"), got.get("sure")
-        if not isinstance(words, str) or not words.strip() or not isinstance(lang, str) or not lang or type(sure) is not int or not 0 <= sure <= 10000: return False
+        if not isinstance(words, str) or not words.strip() or not isinstance(lang, str) or not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*", lang) or type(sure) is not int or not 0 <= sure <= 10000: return False
         kept = s.p.vault.put(row[0], "chat_words", mask(words, [*WORDS.get(lang.split("-")[0], []), *WORDS["en"]])["text"])
         with s.db: s.db.execute("update cw_voice set words=?, lang=?, sure=? where business=? and ref=?", (kept, lang, sure, business, ref))
+        s.p.cloud.fact(business, "VoiceMessageWritten", {"conversation_id": row[0], "message": _key(ref), "language": lang, "clear": sure >= W.RULES["team"]["speech"]["sure_from_bp"]})
         return True
 
     def voices(s, business, conv, lang):
@@ -587,13 +589,16 @@ class ChatWorld:
         why = J.small_screen(screen, lang)
         if why in ("secret", "link", "name"):
             with s.db: s.db.execute("insert or ignore into cw_app_stop values(?,?,?,?)", (business, app, why, at))
+            s.p.cloud.fact(business, "ChatAppStopped", {"app": _key(app), "reason": why})
         return {"ok": not why, **({"why": why} if why else {})}
 
     def apps_stopped(s, business): return [{"app": a, "why": w, "at": t} for a, w, t in s.db.execute("select app, why, at from cw_app_stop where business=? order by at, app", (business,))]
 
     def app_allow(s, business, role, app):
         if role not in ("owner", "manager"): return {"ok": False, "why": "not_allowed"}
-        with s.db: return {"ok": s.db.execute("delete from cw_app_stop where business=? and app=?", (business, app)).rowcount == 1}
+        with s.db: done = s.db.execute("delete from cw_app_stop where business=? and app=?", (business, app)).rowcount == 1
+        if done: s.p.cloud.fact(business, "ChatAppAllowed", {"app": _key(app)})
+        return {"ok": done}
 
     @staticmethod
     def app_ref(business, app, person, secret):
@@ -605,10 +610,14 @@ class ChatWorld:
         """may: is this licensed kind open in the country, and was the adviser's licence checked by LynkCheck? Asked again at every sale."""
         o = {k: offer.get(k) for k in ("adviser", "what", "by", "price", "currency", "minutes", "hours", "licensed")}
         why = J.advice_offer(o, CHAT_LIMITS[s._plan(business)]["paid_advice"], may)
-        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("advice", business, "", o)}
+        if why: return {"ok": False, "why": why}
+        i = s._new("advice", business, "", o); s.p.cloud.fact(business, "AdviceOffered", {"offer": _own(i), "by": o["by"], "amount": o["price"], "currency": o["currency"]})
+        return {"ok": True, "id": i}
 
     def advice_stop(s, business, offer):
-        with s.db: return {"ok": s.db.execute("update cw_job set open=0 where id=? and kind='advice' and business=?", (offer, business)).rowcount == 1}
+        with s.db: done = s.db.execute("update cw_job set open=0 where id=? and kind='advice' and business=? and open=1", (offer, business)).rowcount == 1
+        if done: s.p.cloud.fact(business, "AdviceOfferStopped", {"offer": _own(offer)})
+        return {"ok": done}
 
     def advice_buy(s, offer, customer, yes, at, start=None, question="", child=False, may=lambda kind, adviser: False):
         row, o = s._one("select business from cw_job where id=? and kind='advice' and open=1", offer), s._job(offer, "advice")[1]
@@ -620,10 +629,17 @@ class ChatWorld:
         i = s._new("sale", row[0], offer, x.d)
         if x.d["start"] is not None:
             with s.db: s.db.execute("insert into cw_time values(?,?,?,?,?)", (i, row[0], o["adviser"], x.d["start"], x.d["start"] + x.d["minutes"]))
+        s.p.cloud.fact(row[0], "AdviceBought", {"sale": _own(i), "offer": _own(offer), "amount": x.d["price"], "currency": x.d["currency"]})
         return {"ok": True, "id": i, "price": x.d["price"], "currency": x.d["currency"]}
 
     def _sale(s, i, act):
-        r = s._do(i, "sale", J.Advice, act); d = s._job(i, "sale")[1]
+        """One step, and what it changed told as facts: paid, ended (once, also when something was cleared up later) and given back."""
+        was = s._job(i, "sale")[1]; r = s._do(i, "sale", J.Advice, act); d = s._job(i, "sale")[1]
+        if d:
+            over, tell = ("done", "stopped"), lambda kind, **x: s.p.cloud.fact(s._one("select business from cw_job where id=?", i)[0], kind, {"sale": _own(i), **x, "currency": d["currency"]})
+            if d["paid"] and not was["paid"]: tell("AdvicePaid", amount=d["price"], late=was["state"] in over)
+            if d["state"] in over and was["state"] not in over and not d["cleared"]: tell("AdviceEnded", how=d["why"] or "given", owed=d["owed"])
+            if d["back"] > was["back"]: tell("AdviceMoneyReturned", amount=d["back"] - was["back"])
         if d and d["state"] in ("done", "stopped"):
             with s.db:
                 s.db.execute("update cw_job set open=? where id=?", (2 if d["owed"] > d["back"] else 0, i))      # 2: over, with money still to give back
