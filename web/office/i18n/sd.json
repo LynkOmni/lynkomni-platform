@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "ڪهڙي ماڙ تي",
   "pp_floors": "ماڙون",
   "pp_floors_how": "بالڪني يا ٻئي سطح لاءِ ماڙ شامل ڪريو.",
+  "pp_fm_again": "ٻيهر هلايو",
+  "pp_fm_n": "فلم {n}",
   "pp_food": "کاڌي جي ميز",
   "pp_found": "توهان جي جاءِ: {table}.",
   "pp_friends": "توهان جا دوست",

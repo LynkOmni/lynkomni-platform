@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "On which floor",
   "pp_floors": "Floors",
   "pp_floors_how": "Add a floor for a balcony or another level.",
+  "pp_fm_again": "Play again",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Food table",
   "pp_found": "You are at {table}.",
   "pp_friends": "Your friends",

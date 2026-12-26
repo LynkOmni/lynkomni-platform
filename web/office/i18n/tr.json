@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Hangi katta",
   "pp_floors": "Katlar",
   "pp_floors_how": "Balkon veya başka bir seviye için kat ekleyin.",
+  "pp_fm_again": "Yeniden oynat",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Yemek masası",
   "pp_found": "Yeriniz: {table}.",
   "pp_friends": "Arkadaşlarınız",

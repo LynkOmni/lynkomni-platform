@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "どの階",
   "pp_floors": "階",
   "pp_floors_how": "バルコニーや別の高さのために階を追加します。",
+  "pp_fm_again": "もう一度再生",
+  "pp_fm_n": "動画 {n}",
   "pp_food": "料理台",
   "pp_found": "あなたの席は{table}です。",
   "pp_friends": "お友だち",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "เพิ่ม {n} บัญชีแล้ว",
   "acl_accounts_how": "เพิ่มบัญชีได้มากเท่าที่ต้องการ: พิมพ์บรรทัดละหนึ่งบัญชี เพิ่มแถว หรือวางจากสเปรดชีต",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "อยู่ชั้นไหน",
   "pp_floors": "ชั้น",
   "pp_floors_how": "เพิ่มชั้นสำหรับระเบียงหรือระดับอื่น",
+  "pp_fm_again": "เล่นอีกครั้ง",
+  "pp_fm_n": "ภาพยนตร์ {n}",
   "pp_food": "โต๊ะอาหาร",
   "pp_found": "ที่ของคุณคือ {table}",
   "pp_friends": "เพื่อนของคุณ",

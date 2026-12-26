@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "I hvilken etasje",
   "pp_floors": "Etasjer",
   "pp_floors_how": "Legg til en etasje for en balkong eller et annet nivå.",
+  "pp_fm_again": "Spill av igjen",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Matbord",
   "pp_found": "Du sitter ved {table}.",
   "pp_friends": "Vennene dine",

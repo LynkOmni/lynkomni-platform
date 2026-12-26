@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Kusiphi isitezi",
   "pp_floors": "Izitezi",
   "pp_floors_how": "Engeza isitezi sikavulandi noma elinye izinga.",
+  "pp_fm_again": "Phinda udlale",
+  "pp_fm_n": "Ifilimu {n}",
   "pp_food": "Itafula lokudla",
   "pp_found": "Indawo yakho iku-{table}.",
   "pp_friends": "Abangani bakho",

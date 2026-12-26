@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Di lantai mana",
   "pp_floors": "Lantai",
   "pp_floors_how": "Tambahkan lantai untuk balkon atau tingkat lain.",
+  "pp_fm_again": "Putar lagi",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Meja makanan",
   "pp_found": "Tempat Anda di {table}.",
   "pp_friends": "Teman Anda",

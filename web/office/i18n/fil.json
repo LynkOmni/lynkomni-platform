@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Sa aling palapag",
   "pp_floors": "Mga palapag",
   "pp_floors_how": "Magdagdag ng palapag para sa balkonahe o ibang antas.",
+  "pp_fm_again": "I-play muli",
+  "pp_fm_n": "Pelikula {n}",
   "pp_food": "Mesa ng pagkain",
   "pp_found": "Nasa {table} ka.",
   "pp_friends": "Mga kaibigan mo",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
+ "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-about-facts": "このページの数字はすべて当社の記録に基づいています。このページは引用できます。",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "必要でもあなたの選択でもないものは、あなたが同意するまでオフのままです。",
   "ws_ck_kind_your_choice": "あなた自身の選択",
   "ws_ck_kind_your_choice_about": "あなたの選択を覚え、この端末でまた選ばずに済むようにします。設定を消去で削除できます。",
+  "ws_ck_layout_films": "配置図の短い動画を見たかどうか",
   "ws_ck_layouts_waiting": "自分で作った配置図。クラウドが受け取るまでこの端末に保存されます",
   "ws_ck_lead": "LynkOmni は誰も追跡しないので、Cookie のバナーはありません。LynkOmni が端末に保存するものと、その理由をすべて示します。",
   "ws_ck_map": "地図の色、距離の単位、音声の選択",

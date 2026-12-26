@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "À quel étage",
   "pp_floors": "Étages",
   "pp_floors_how": "Ajoutez un étage pour un balcon ou un autre niveau.",
+  "pp_fm_again": "Revoir",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Table des plats",
   "pp_found": "Vous êtes à {table}.",
   "pp_friends": "Vos amis",

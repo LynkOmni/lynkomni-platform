@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} هەژمار زیادکران.",
   "acl_accounts_how": "هەر ئەوەندە هەژمار کە پێویستتە زیاد بکە: هەر یەکێک لە ڕیزێکدا بنووسە، ڕیز زیاد بکە، یان لە خشتەیەکەوە بیلکێنە.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "لە کام نهۆم",
   "pp_floors": "نهۆمەکان",
   "pp_floors_how": "نهۆمێک بۆ باڵکۆن یان ئاستێکی دیکە زیاد بکە.",
+  "pp_fm_again": "دووبارە لێی بدەوە",
+  "pp_fm_n": "فیلمی {n}",
   "pp_food": "مێزی خواردن",
   "pp_found": "شوێنت لە {table}ە.",
   "pp_friends": "هاوڕێکانت",

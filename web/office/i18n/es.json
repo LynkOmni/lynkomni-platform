@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "En qué planta",
   "pp_floors": "Plantas",
   "pp_floors_how": "Añada una planta para un balcón u otro nivel.",
+  "pp_fm_again": "Verla otra vez",
+  "pp_fm_n": "Película {n}",
   "pp_food": "Mesa de comida",
   "pp_found": "Su lugar es {table}.",
   "pp_friends": "Sus amigos",

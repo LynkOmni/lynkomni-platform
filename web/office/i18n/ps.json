@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "پر کوم پوړ",
   "pp_floors": "پوړونه",
   "pp_floors_how": "د بالکن یا بلې کچې لپاره پوړ زیات کړئ.",
+  "pp_fm_again": "بیا یې وچلوه",
+  "pp_fm_n": "فلم {n}",
   "pp_food": "د خوړو مېز",
   "pp_found": "ستاسو ځای: {table}.",
   "pp_friends": "ستاسو ملګري",

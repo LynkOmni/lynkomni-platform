@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "قايسى قەۋەتتە",
   "pp_floors": "قەۋەتلەر",
   "pp_floors_how": "بالكون ياكى باشقا ئېگىزلىك ئۈچۈن قەۋەت قوشۇڭ.",
+  "pp_fm_again": "قايتا قوي",
+  "pp_fm_n": "فىلىم {n}",
   "pp_food": "تاماق ئۈستىلى",
   "pp_found": "سىزنىڭ ئورنىڭىز: {table}.",
   "pp_friends": "دوستلىرىڭىز",

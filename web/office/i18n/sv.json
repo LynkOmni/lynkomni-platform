@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "På vilken våning",
   "pp_floors": "Våningar",
   "pp_floors_how": "Lägg till en våning för en balkong eller en annan nivå.",
+  "pp_fm_again": "Spela igen",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Matbord",
   "pp_found": "Du sitter vid {table}.",
   "pp_friends": "Dina vänner",

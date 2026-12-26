@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "কোন তলায়",
   "pp_floors": "তলা",
   "pp_floors_how": "বারান্দা বা অন্য স্তরের জন্য তলা যোগ করুন।",
+  "pp_fm_again": "আবার চালান",
+  "pp_fm_n": "ফিল্ম {n}",
   "pp_food": "খাবারের টেবিল",
   "pp_found": "আপনার জায়গা {table}-এ।",
   "pp_friends": "আপনার বন্ধুরা",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "באיזו קומה",
   "pp_floors": "קומות",
   "pp_floors_how": "הוסיפו קומה ליציע או למפלס אחר.",
+  "pp_fm_again": "להפעיל שוב",
+  "pp_fm_n": "סרטון {n}",
   "pp_food": "שולחן האוכל",
   "pp_found": "המקום שלכם: {table}.",
   "pp_friends": "החברים שלכם",

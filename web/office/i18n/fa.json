@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "در کدام طبقه",
   "pp_floors": "طبقه‌ها",
   "pp_floors_how": "برای بالکن یا سطح دیگر یک طبقه اضافه کنید.",
+  "pp_fm_again": "دوباره پخش کن",
+  "pp_fm_n": "فیلم {n}",
   "pp_food": "میز غذا",
   "pp_found": "جای شما سر {table} است.",
   "pp_friends": "دوستان شما",

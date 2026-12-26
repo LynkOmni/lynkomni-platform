@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "በየትኛው ፎቅ",
   "pp_floors": "ፎቆች",
   "pp_floors_how": "ለሰገነት ወይም ለሌላ ደረጃ ፎቅ ይጨምሩ።",
+  "pp_fm_again": "እንደገና አጫውት",
+  "pp_fm_n": "ፊልም {n}",
   "pp_food": "የምግብ ጠረጴዛ",
   "pp_found": "እርስዎ በ{table} ነዎት።",
   "pp_friends": "ጓደኞችዎ",

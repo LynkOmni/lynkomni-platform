@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "A wane bene",
   "pp_floors": "Benaye",
   "pp_floors_how": "Ƙara bene don baranda ko wani mataki.",
+  "pp_fm_again": "Sake kunnawa",
+  "pp_fm_n": "Fim na {n}",
   "pp_food": "Teburin abinci",
   "pp_found": "Wurinka yana {table}.",
   "pp_friends": "Abokanka",

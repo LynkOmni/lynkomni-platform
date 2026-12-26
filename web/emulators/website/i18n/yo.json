@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
+ "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
  "texts": {
   "seo_desc_www-about": "LynkOmni ń ràn ọ́ lọ́wọ́ láti ṣàkóso iṣẹ́ òwò rẹ, owó rẹ àti ìgbésí ayé rẹ, gbogbo rẹ̀ láti inú áàpù kan, lórí ayélujára tàbí láìsí. CruxOmni Group ló ṣe é.",
   "seo_desc_www-about-facts": "Gbogbo nọ́ńbà ojú ìwé yìí wá láti inú àkọsílẹ̀ wa. O lè fa ọ̀rọ̀ yọ láti ojú ìwé yìí.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Ohunkóhun tí kò pọn dandan tí kì í sì ṣe àṣàyàn tìrẹ máa wà ní pípa títí o fi gbà.",
   "ws_ck_kind_your_choice": "Àwọn àṣàyàn tìrẹ",
   "ws_ck_kind_your_choice_about": "Wọ́n ń rántí àwọn àṣàyàn tí o ṣe, kí o má ṣe wọ́n mọ́ lórí ẹ̀rọ yìí. Pa àwọn ètò mi rẹ́ ń yọ wọ́n kúrò.",
+  "ws_ck_layout_films": "Pé o ti wo àwọn fíìmù kúkúrú nípa àwọn ètò",
   "ws_ck_layouts_waiting": "Àwọn ètò tí o ṣe, tí a tọ́jú sórí ẹ̀rọ yìí títí ìkùukùu yóò fi gbà wọ́n",
   "ws_ck_lead": "LynkOmni kì í tọpinpin ẹnikẹ́ni, nítorí náà kò sí ìkéde kúkì. Gbogbo ohun tí LynkOmni ń tọ́jú sórí ẹ̀rọ rẹ nìyí, àti ìdí rẹ̀.",
   "ws_ck_map": "Àwọ̀ máàpù yín, jíjìnnà àti ohùn tí ẹ yàn",

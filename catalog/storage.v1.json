@@ -333,6 +333,21 @@
    "status": "in_use"
   },
   {
+   "id": "layout_films",
+   "place": "local_storage",
+   "key": "lynkomni.layouts.films.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/planview.ts",
+   "keep": "until_cleared",
+   "max_bytes": 8,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "menu_pins",
    "place": "local_storage",
    "key": "lynkomni.menu.pins.v1",

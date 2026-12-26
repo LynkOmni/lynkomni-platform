@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Na kojem spratu",
   "pp_floors": "Spratovi",
   "pp_floors_how": "Dodajte sprat za balkon ili drugi nivo.",
+  "pp_fm_again": "Pusti ponovo",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Sto s hranom",
   "pp_found": "Vaše mjesto: {table}.",
   "pp_friends": "Vaši prijatelji",

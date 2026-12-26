@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "На каком этаже",
   "pp_floors": "Этажи",
   "pp_floors_how": "Добавьте этаж для балкона или другого уровня.",
+  "pp_fm_again": "Показать ещё раз",
+  "pp_fm_n": "Ролик {n}",
   "pp_food": "Стол с едой",
   "pp_found": "Ваше место: {table}.",
   "pp_friends": "Ваши друзья",

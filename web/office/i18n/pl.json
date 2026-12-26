@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Na którym piętrze",
   "pp_floors": "Piętra",
   "pp_floors_how": "Dodaj piętro na balkon lub inny poziom.",
+  "pp_fm_again": "Odtwórz ponownie",
+  "pp_fm_n": "Film {n}",
   "pp_food": "Stół z jedzeniem",
   "pp_found": "Twoje miejsce: {table}.",
   "pp_friends": "Twoi znajomi",

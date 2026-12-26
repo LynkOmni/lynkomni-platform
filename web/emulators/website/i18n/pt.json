@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
+ "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
  "texts": {
   "seo_desc_www-about": "A LynkOmni ajuda-o a gerir o seu negócio, o seu dinheiro e a sua vida, tudo numa só aplicação, com ou sem ligação. Criada pelo CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada número desta página vem dos nossos próprios registos. Pode citar esta página.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Tudo o que não é necessário nem escolha sua fica desligado até você dizer sim.",
   "ws_ck_kind_your_choice": "Suas próprias escolhas",
   "ws_ck_kind_your_choice_about": "Lembram escolhas que você fez, para não repeti-las neste dispositivo. Limpar minhas configurações as remove.",
+  "ws_ck_layout_films": "Que já viu os pequenos filmes sobre as plantas",
   "ws_ck_layouts_waiting": "As plantas que fez, guardadas neste dispositivo até a nuvem as ter",
   "ws_ck_lead": "A LynkOmni não rastreia ninguém, por isso não há aviso de cookies. Veja tudo o que a LynkOmni guarda no seu dispositivo, e porquê.",
   "ws_ck_map": "As suas cores do mapa, distâncias e escolha de voz",

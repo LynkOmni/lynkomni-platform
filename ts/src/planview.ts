@@ -4,6 +4,8 @@
  *  input back to it and draws again. Styles web/shell/plan.css, words pp_ (web/office). */
 import { noticeHtml } from "./errorbox.js";
 import { LAYOUTS } from "./layouts.generated.js";
+import { pfFilm } from "./planfilm.js";
+import { keepValue, keptValue } from "./storage.js";
 import { PL_KINDS, PL_SIZE, plKind, plObject, plPut, plQuestion, plStart, plTidy } from "./placekinds.js";
 import type { PlAsk } from "./placekinds.js";
 import { PlacePlan, ppAround, ppTable } from "./placeplan.js";
@@ -67,7 +69,7 @@ export class PlanView {
   readonly G: PlanGet;
   /** What a business may earn with this layout. */
   readonly W: PlanEarn;
-  marking: PvMark | null = null; more = false; menu = true; renaming = false; tip = 0; tall = false; picked = ""; found = ""; private typed = ""; private finding = "";
+  marking: PvMark | null = null; more = false; menu = true; renaming = false; tip = 0; private film = 0; tall = false; picked = ""; found = ""; private typed = ""; private finding = "";
   private pull: PvPull | null = null; private skip = false; private last = { id: "", t: 0 }; private scroll = { x: 0, y: 0 }; private pinch: { d: number; z: number } | null = null; private away: (() => void) | null = null; private to: [number, number] | null = null; private wide = 340;
   /** Floors, photo, guests' answers, papers, the day itself. */
   readonly M: PlanMore; private before = ""; cash = 0; private sampled: Set<string> | null = null;
@@ -129,7 +131,10 @@ export class PlanView {
     const note = this.note ? `<div class="pp-toast" role="status">${noticeHtml(this.t, { level: this.note.level, text: this.note.text })}</div>` : "", side = see ? (this.P.priv ? this.findHtml() : this.see().side()) + this.walkHtml() : this.tab === "day" ? this.M.dayHtml() : this.tab === "guests" ? `${this.M.guest()}${this.guests()}${this.M.papers()}` : F ? this.fixedHtml() : `${this.details()}${this.looks()}${this.Q.html()}${this.walkHtml()}${this.getHtml()}${this.keptHtml()}`;
     return `<div class="pp${see ? " pp-see" : this.tab === "day" ? " pp-day" : ""}" data-pp-root="${this.me}"><button type="button" hidden data-pp-again data-act="${this.h.act}:drawn"></button><div class="pp-head"><p class="note">${this.e(this.t("pp_intro"))}</p><div class="pp-bar">${this.btn("tip:1", "pp_how")}${this.h.sample && laid && !F && !this.two && this.tab === "build" ? this.btn("trytwo", "pp_b_try") : ""}${laid ? `<div class="pp-tabs" role="tablist">${tabs}</div>` : ""}</div></div>${this.tipHtml()}${this.two?.html() ?? ""}${this.tab === "build" ? this.wizard() : ""}${laid ? `<div class="pp-main"><section class="of-form pp-work${this.tall ? " pp-full" : ""}">${this.bar()}${see || F || this.tab === "day" ? "" : this.tray()}${this.M.floors()}${this.picture()}${this.tab === "build" ? this.quick() : ""}${this.tab === "day" ? this.M.key() : pdKey(this.P, this.look(), this.h.money)}${see || this.tab === "day" ? "" : this.totals()}</section><div class="pp-side">${side}</div></div>` : ""}${note}</div>`;
   }
-  private tipHtml(): string { return this.tip ? `<section class="of-form pp-tip"><p><strong>${this.e(this.t(`pp_tip_${this.tip}`))}</strong></p><div class="acl-acts"><span class="note">${this.e(this.t("gv_of", { a: this.n(this.tip), b: this.n(PV_TIPS) }))}</span>${this.tip < PV_TIPS ? this.btn(`tip:${this.tip + 1}`, "bu_col_next", "primary") : ""}${this.btn("tip:0", "gr_close")}</div></section>` : ""; }
+  /** The films open by themselves once, when the first layout stands there to be changed; afterwards only when asked. */
+  private firstTime(): void { if (typeof document === "undefined" || this.tip || this.tab !== "build" || this.step !== 5 || this.P.fixed || this.two || keptValue("lynkomni.layouts.films.v1")) return; keepValue("lynkomni.layouts.films.v1", "1"); this.play(1); }
+  private play(n: number): void { this.tip = n; this.film = Date.now(); }
+  private tipHtml(): string { this.firstTime(); return this.tip ? `<section class="of-form pp-tip">${pfFilm(this.tip, Date.now() - this.film, this.t("pp_fm_n", { n: this.n(this.tip) }), this.e)}<p><strong>${this.e(this.t(`pp_tip_${this.tip}`))}</strong></p><div class="acl-acts"><span class="note">${this.e(this.t("gv_of", { a: this.n(this.tip), b: this.n(PV_TIPS) }))}</span>${this.tip < PV_TIPS ? this.btn(`tip:${this.tip + 1}`, "bu_col_next", "primary") : ""}${this.btn(`tip:${this.tip}`, "pp_fm_again")}${this.btn("tip:0", "gr_close")}</div></section>` : ""; }
   private count(P: PlacePlan): string { const T = P.totals(); return [this.t("pp_n_places", { n: this.n(T.places) }), T.tables ? this.t("pp_n_tables", { n: this.n(T.tables) }) : ""].filter(Boolean).join(" · "); }
   /** A flight comes from the airline, so only the sample shows one. */
   private kinds(): readonly PpReady[] { return (this.h.kinds ?? PL_KINDS).filter((k) => !plKind(k).fixed || this.sample); }
@@ -254,7 +259,7 @@ export class PlanView {
   act(a: string): void {
     if (a === "trytwo") { this.trytwo(); return; } if (a.startsWith("both:")) { if (this.two?.act(a.slice(5))) this.two = null; return; }
     const [k = "", ...r] = a.split(":"), v = r.join(":"), P = this.P, p = this.one(), ids = [...this.on]; if (k === "drawn") return; if (k !== "tip") this.note = null; const F = P.fixed;
-    if (k === "walk") { if (v === "go") this.K.start(); else if (v === "end") this.K.open = false; else this.K.step(v as "fwd" | "back" | "left" | "right"); return; } if (k === "see") { this.see().act(v); return; } if (k === "cash") { this.cash = this.cash === Number(v) ? 0 : Number(v); this.on.clear(); return; } if (k === "tab") { this.asked = ""; this.cash = 0; this.M.clean(); this.tab = v as PlanView["tab"]; this.shown = null; this.on.clear(); this.picked = this.found = ""; this.many = false; this.marking = null; return; } if (k === "tip") { this.tip = Number(v); return; } if (k === "zoom") { this.zoom = v === "0" ? 100 : Math.max(100, Math.min(600, Math.round(this.zoom * (v === "1" ? 1.35 : 1 / 1.35)))); if (this.shown) this.shown.zoom = this.zoom; return; } if (k === "tall") { this.tall = !this.tall; this.zoom = 100; return; } if (k === "hide") { this.menu = false; return; } if (k === "none") { this.on.clear(); this.marking = null; this.picked = ""; return; }
+    if (k === "walk") { if (v === "go") this.K.start(); else if (v === "end") this.K.open = false; else this.K.step(v as "fwd" | "back" | "left" | "right"); return; } if (k === "see") { this.see().act(v); return; } if (k === "cash") { this.cash = this.cash === Number(v) ? 0 : Number(v); this.on.clear(); return; } if (k === "tab") { this.asked = ""; this.cash = 0; this.M.clean(); this.tab = v as PlanView["tab"]; this.shown = null; this.on.clear(); this.picked = this.found = ""; this.many = false; this.marking = null; return; } if (k === "tip") { this.play(Number(v)); return; } if (k === "zoom") { this.zoom = v === "0" ? 100 : Math.max(100, Math.min(600, Math.round(this.zoom * (v === "1" ? 1.35 : 1 / 1.35)))); if (this.shown) this.shown.zoom = this.zoom; return; } if (k === "tall") { this.tall = !this.tall; this.zoom = 100; return; } if (k === "hide") { this.menu = false; return; } if (k === "none") { this.on.clear(); this.marking = null; this.picked = ""; return; }
     // the four steps
     if (k === "go") { this.step = Number(v) as 1 | 2 | 3; this.tab = "build"; return; } if (k === "back") { this.step = P.ok ? 5 : 4; return; } if (k === "say") { if (!this.say(this.words)) this.note = { level: "info", text: this.t("pp_say_help") }; return; } if (k === "make") { this.make(); return; }
     if (k === "kind") { const q = v as PpReady; this.begin(q, {}); if (q === "empty") { this.make(); return; } this.step = 2; return; }

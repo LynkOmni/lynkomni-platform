@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
+ "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
  "texts": {
   "seo_desc_www-about": "LynkOmni igufasha gucunga ubucuruzi bwawe, amafaranga yawe n’ubuzima bwawe, byose muri porogaramu imwe, ufite murandasi cyangwa utayifite. Ikorwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Umubare wose uri kuri uru rupapuro uva mu nyandiko zacu bwite. Ushobora gusubiramo ibiri kuri uru rupapuro.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Ikintu cyose kidakenewe kandi kitari amahitamo yawe kiguma kizimye kugeza wemeye.",
   "ws_ck_kind_your_choice": "Amahitamo yawe bwite",
   "ws_ck_kind_your_choice_about": "Byibuka amahitamo wakoze, kugira ngo utongera kuyakora kuri iki gikoresho. Siba igenamiterere ryanjye birabikuraho.",
+  "ws_ck_layout_films": "Ko mwabonye filime ngufi zerekeye ibishushanyo",
   "ws_ck_layouts_waiting": "Ibishushanyo wakoze, bibitswe kuri iki gikoresho kugeza igicu kibibonye",
   "ws_ck_lead": "LynkOmni ntikurikirana umuntu n'umwe, bityo nta itangazo rya kuki rihari. Dore ibyo LynkOmni ibika byose ku gikoresho cyawe, n'impamvu.",
   "ws_ck_map": "Amabara y'ikarita, intera n'ijwi wahisemo",

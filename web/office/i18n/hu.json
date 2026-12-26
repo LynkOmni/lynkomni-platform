@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Melyik szinten",
   "pp_floors": "Szintek",
   "pp_floors_how": "Adjon hozzá egy szintet erkélynek vagy más magasságnak.",
+  "pp_fm_again": "Lejátszás újra",
+  "pp_fm_n": "{n}. film",
   "pp_food": "Ételasztal",
   "pp_found": "Az Ön helye: {table}.",
   "pp_friends": "A barátai",

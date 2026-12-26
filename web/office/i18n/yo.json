@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Ní àjà wo",
   "pp_floors": "Àwọn àjà",
   "pp_floors_how": "Fi àjà kan kún un fún bákónì tàbí ìpele mìíràn.",
+  "pp_fm_again": "Tún un ṣe",
+  "pp_fm_n": "Fíìmù {n}",
   "pp_food": "Tábìlì oúnjẹ",
   "pp_found": "Àyè rẹ wà ní {table}.",
   "pp_friends": "Àwọn ọ̀rẹ́ rẹ",

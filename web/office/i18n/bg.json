@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "Добавени сметки: {n}.",
   "acl_accounts_how": "Добавете колкото сметки са ви нужни: напишете всяка на ред, добавете редове или ги поставете от електронна таблица.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "На кой етаж",
   "pp_floors": "Етажи",
   "pp_floors_how": "Добавете етаж за балкон или друго ниво.",
+  "pp_fm_again": "Пусни отново",
+  "pp_fm_n": "Филмче {n}",
   "pp_food": "Маса с храна",
   "pp_found": "Вие сте на {table}.",
   "pp_friends": "Вашите приятели",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "کس منزل پر",
   "pp_floors": "منزلیں",
   "pp_floors_how": "بالکنی یا دوسری سطح کے لیے منزل شامل کریں۔",
+  "pp_fm_again": "دوبارہ چلائیں",
+  "pp_fm_n": "فلم {n}",
   "pp_food": "کھانے کی میز",
   "pp_found": "آپ کی جگہ: {table}۔",
   "pp_friends": "آپ کے دوست",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "На ком спрату",
   "pp_floors": "Спратови",
   "pp_floors_how": "Додајте спрат за балкон или други ниво.",
+  "pp_fm_again": "Пусти поново",
+  "pp_fm_n": "Филм {n}",
   "pp_food": "Сто са храном",
   "pp_found": "Ваше место: {table}.",
   "pp_friends": "Ваши пријатељи",

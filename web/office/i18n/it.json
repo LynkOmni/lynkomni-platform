@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Su quale piano",
   "pp_floors": "Piani",
   "pp_floors_how": "Aggiunga un piano per un balcone o un altro livello.",
+  "pp_fm_again": "Rivedi",
+  "pp_fm_n": "Filmato {n}",
   "pp_food": "Tavolo del cibo",
   "pp_found": "Il suo posto è {table}.",
   "pp_friends": "I suoi amici",

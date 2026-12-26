@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
+ "source_sha256": "10768b636cb0bf1bd96a00d2c0177e429e62be4676c8b07d7b42d98dd988220b",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Lahat ng hindi kailangan at hindi mo sariling pili ay nakapatay hanggang pumayag ka.",
   "ws_ck_kind_your_choice": "Sarili mong mga pili",
   "ws_ck_kind_your_choice_about": "Inaalala nito ang mga pinili mo, para hindi mo na ulitin sa device na ito. Inaalis ito ng Burahin ang aking mga setting.",
+  "ws_ck_layout_films": "Na napanood mo na ang maiikling pelikula tungkol sa mga ayos",
   "ws_ck_layouts_waiting": "Mga ayos na ginawa mo, nakatago sa device na ito hanggang makuha ng cloud",
   "ws_ck_lead": "Walang sinusubaybayan ang LynkOmni, kaya walang paalala tungkol sa cookies. Narito ang lahat ng itinatago ng LynkOmni sa device mo, at kung bakit.",
   "ws_ck_map": "Ang mga kulay ng mapa, distansiya at pinili mong boses",

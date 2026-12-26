@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "bf0769130d702fc29c6635b46d74cfde61dbbf0ed1e2a802a4023608f5a1a804",
+ "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8539,6 +8539,8 @@
   "pp_floor_to": "Ở tầng nào",
   "pp_floors": "Các tầng",
   "pp_floors_how": "Thêm tầng cho ban công hoặc một mức khác.",
+  "pp_fm_again": "Phát lại",
+  "pp_fm_n": "Phim {n}",
   "pp_food": "Bàn thức ăn",
   "pp_found": "Chỗ của bạn ở {table}.",
   "pp_friends": "Bạn bè của bạn",
