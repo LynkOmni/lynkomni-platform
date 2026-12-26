@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Brak internetu. Ten telefon zna tylko bilety, które sam sprawdził.",
   "bh_already": "Ten bilet jest już zameldowany.",
@@ -40,6 +40,15 @@
   "bh_room": "Pokój: {name}",
   "bh_scan": "Zeskanuj bilet",
   "bh_started": "Już się zaczęło",
+  "bh_tr_alone": "Brak internetu. Ten telefon ma listę tego kursu.",
+  "bh_tr_at": "Jesteśmy na przystanku",
+  "bh_tr_off": "Wysiadają tutaj: {n}",
+  "bh_tr_on": "Na pokładzie: {n}",
+  "bh_tr_open": "Bilety na kurs",
+  "bh_tr_other": "Ten bilet jest na inny kurs.",
+  "bh_tr_seat": "Miejsce {seat}, do {stop}",
+  "bh_tr_stop": "Ten bilet nie jest na ten odcinek trasy.",
+  "bh_tr_wait": "Mają jeszcze tu wsiąść: {n}",
   "bh_wait": "Za dużo błędnych kodów. Poczekaj {n} s.",
   "bh_wait_how": "Potem sprawdź kod i spróbuj ponownie."
  }

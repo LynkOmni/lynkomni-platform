@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "90e9da379b21d15271af35a9f9787f28796479602f5af0375fa94b0de261ad41",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -72,6 +72,7 @@
   "em_recovery_started": "Някой започна да възстановява профила ви",
   "em_renewal_reminder": "Планът ви скоро се подновява",
   "em_review_cycle_opened": "Започна оценка на работата",
+  "em_side_question": "Въпрос към Вас: просто отговорете на този имейл",
   "em_signature_completed": "Всички подписаха",
   "em_signature_declined": "Някой отказа да подпише",
   "em_staff_document_expiring": "Служебен документ скоро изтича",

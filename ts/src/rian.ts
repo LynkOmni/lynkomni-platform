@@ -1,0 +1,241 @@
+/** LynkRian Crux: the port of core/rian.py. An open model points at figures and words in a person's own documents and writes the sum; this
+ *  checks that each one stands there, works the sum out exactly and wants several separate tries to agree. A job is plain data, saved after
+ *  every step. Rules: catalog/rian.v1.json; cases: contract/vectors/rian.v1.json (python3 tools/rian_vectors.py). */
+import { RIAN } from "./rian.generated.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
+import { mqDigits } from "./mapask.js";
+
+const RD = RIAN.crux, RN = /[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g;
+export interface RiFrac { n: bigint; d: bigint }
+export interface RiPassage { n: number; doc: string; text: string }
+export interface RiTry { key: string; sum?: string; quote?: string; say?: string }
+export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null }
+export interface RiFact { name: string; value: string; passage: number }
+export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
+export interface RiKept { print: string; facts: RiFact[] }
+export interface RiPack { id: string; questions: number; used: number; running: number }
+export interface RiPrompt { kind: string; try: number; careful: boolean; system: string; user: string }
+export interface RiRow { ask: string; outcome: string; why: string | null; agreed: number; tries: number; value?: string; rounded?: boolean; sum?: string; facts?: (RiFact & { id: string })[]; passages?: number[]; quote?: string; say?: string }
+
+const riAbs = (a: bigint): bigint => (a < 0n ? -a : a);
+const riGcd = (a: bigint, b: bigint): bigint => { a = riAbs(a); b = riAbs(b); while (b) [a, b] = [b, a % b]; return a || 1n; };
+export const riFrac = (n: bigint, d = 1n): RiFrac => { const g = riGcd(n, d) * (d < 0n ? -1n : 1n); return { n: n / g, d: d / g }; };
+const riSame = (a: RiFrac, b: RiFrac): boolean => a.n === b.n && a.d === b.d;
+const riSpaces = (s: string): string => s.replace(/\s+/g, " ").trim();
+export const riParse = (s: string): RiFrac => { if (s.includes("/")) { const [a, b] = s.split("/"); return riFrac(BigInt(a!), BigInt(b!)); } const neg = s[0] === "-", [w, p = ""] = s.replace("-", "").split("."); const v = riFrac(BigInt(w! + p), 10n ** BigInt(p.length)); return neg ? riFrac(-v.n, v.d) : v; };
+
+export function riMayRun(member: string, place: string, testing = false, pack: RiPack | null = null): { ok: boolean; why: string | null } {
+  const p = (RIAN.places as Record<string, { paid_by: string; users: boolean }>)[place], m = (RIAN.members as Record<string, { runs_on: readonly string[] }>)[member];
+  if (!p || !m) return { ok: false, why: "unknown" };
+  if (!p.users) return testing ? { ok: true, why: null } : { ok: false, why: "tests_only" };
+  if (!m.runs_on.includes(place)) return { ok: false, why: "too_weak" };
+  return member === "crux" && p.paid_by === "lynkomni" && riLeft(pack) < 1 ? { ok: false, why: "pack_needed" } : { ok: true, why: null };
+}
+// ---- who pays ----
+export function riEarns(pack: { questions: number; cents: number }): { price: number; server: number; payment: number; profit: number; margin_bp: number; ok: boolean } {
+  const s = RIAN.selling, c = s.costs, price = pack.cents * 100;
+  const server = Math.ceil(pack.questions * (100 + c.given_back_per_100) * s.server_seconds_max * c.server_cents_per_hour * 100 / 360000);
+  const payment = Math.ceil(price * c.payment_bp / 10000) + c.payment_fixed_cents * 100, profit = price - server - payment, margin_bp = Math.floor(profit * 10000 / price);
+  return { price, server, payment, profit, margin_bp, ok: margin_bp >= s.margin_min_bp };
+}
+export function riNewPack(id: string): RiPack { const p = RIAN.selling.packs.find((x) => x.id === id); if (!p || !riEarns(p).ok) throw new Error("this pack is not sold"); return { id: p.id, questions: p.questions, used: 0, running: 0 }; }
+export const riLeft = (p: RiPack | null): number => (p ? p.questions - p.used - p.running : 0);
+export function riSettlePack(pack: RiPack, job: RiJob): boolean {
+  if (pack.running < 1 || !["done", "stopped"].includes(job.state) || job.settled) throw new Error("nothing to settle");
+  job.settled = true; pack.running--;
+  const counts = job.state === "stopped" || (job.asks ?? []).some((a) => a.outcome === "answered" || a.outcome === "not_in_documents");
+  if (counts) pack.used++; return counts;
+}
+// ---- text and numbers ----
+export function riPassages(docs: readonly { name: string; text: string }[]): RiPassage[] {
+  const out: [string, string][] = [];
+  for (const doc of docs) {
+    let held = "";
+    for (const raw of doc.text.replace(/\r/g, "").split("\n")) {
+      let line = Array.from(riSpaces(raw));
+      while (line.length) {
+        const h = Array.from(held).length, room = RD.passage_chars - (h ? h + 1 : 0);
+        if (line.length <= room) { held = held ? held + "\n" + line.join("") : line.join(""); line = []; }
+        else if (held) { out.push([doc.name, held]); held = ""; }
+        else { let cut = room - 1; while (cut > 0 && line[cut] !== " ") cut--; if (cut <= 0) cut = room; out.push([doc.name, line.slice(0, cut).join("")]); line = Array.from(line.slice(cut).join("").trim()); }
+      }
+    }
+    if (held) out.push([doc.name, held]);
+  }
+  return out.map(([doc, text], i) => ({ n: i + 1, doc, text }));
+}
+export const riOrdersIn = (text: string): boolean => { const t = text.toLowerCase().replace(/\s+/g, " "); return RD.hidden_order_signs.some((s) => t.includes(s)); };
+export function riNumber(text: string, decimal = "."): RiFrac | null {
+  let t = mqDigits(text).trim(); const neg = t[0] === "-" || t[0] === "−"; if (neg) t = t.slice(1).trim();
+  if (!/^[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?$/.test(t)) return null;
+  const at = t.indexOf(decimal), part = at < 0 ? "" : t.slice(at + 1); let whole = at < 0 ? t : t.slice(0, at);
+  if (at >= 0 && !/^[0-9]+$/.test(part)) return null;
+  const marks = new Set(whole.replace(/[0-9]/g, ""));
+  if (marks.size) {
+    const m = [...marks][0]!; if (marks.size > 1 || ![decimal === "," ? "." : ",", "'", "’", "\u00a0", "\u202f", " "].includes(m)) return null;
+    const bits = whole.split(m), last = bits[bits.length - 1]!;
+    if (bits[0]!.length < 1 || bits[0]!.length > 3 || last.length !== 3 || bits.slice(1, -1).some((b) => b.length !== 2 && b.length !== 3)) return null;
+    whole = bits.join("");
+  }
+  if (!whole) return null;
+  const v = riFrac(BigInt(whole + part), 10n ** BigInt(part.length)); return neg ? riFrac(-v.n, v.d) : v;
+}
+export function riNumbersIn(text: string, decimal = "."): RiFrac[] {
+  const out: RiFrac[] = [];
+  for (const m of mqDigits(text).match(RN) ?? []) for (const bit of riNumber(m, decimal) ? [m] : m.split(/[ \u00a0\u202f]+/)) { const v = riNumber(bit.replace(/^[.,'’]+|[.,'’]+$/g, ""), decimal); if (v) out.push(v); }
+  return out;
+}
+// ---- the exact sum ----
+export function riWorkOut(sum: unknown, known: Readonly<Record<string, RiFrac>>, allowed: readonly RiFrac[] = []): RiFrac | null {
+  if (typeof sum !== "string" || Array.from(sum).length > RD.sum_chars) return null;
+  const parts = sum.match(/[A-Z][0-9]+|up|down|[0-9]+(?:\.[0-9]+)?|[-+*/()]/g) ?? [];
+  if (!parts.length || parts.join("") !== sum.replace(/\s+/g, "") || /[0-9.]\s+[0-9.]/.test(sum) && !sum.trim().split(/\s+/).join("|").split("|").every((w) => (w.match(/[A-Z][0-9]+|up|down|[0-9]+(?:\.[0-9]+)?|[-+*/()]/g) ?? []).join("") === w)) return null;
+  const ok = [...RD.constants.map((c) => riFrac(BigInt(c))), ...allowed]; let at = 0; const BAD = new Error("bad");
+  const atom = (): RiFrac => {
+    const t = parts[at++]; if (t === undefined) throw BAD;
+    if (t === "-") { const v = atom(); return riFrac(-v.n, v.d); }
+    if (t === "(") { const v = plus(); if (parts[at++] !== ")") throw BAD; return v; }
+    if (t === "up" || t === "down") { if (parts[at] !== "(") throw BAD; const v = atom(), low = v.n >= 0n || v.n % v.d === 0n ? v.n / v.d : v.n / v.d - 1n; return riFrac(t === "up" && low * v.d !== v.n ? low + 1n : low); }
+    if (Object.hasOwn(known, t)) return known[t]!;
+    if (/^[0-9]/.test(t)) { const v = riParse(t); if (ok.some((o) => riSame(o, v))) return v; }
+    throw BAD;
+  };
+  const times = (): RiFrac => { let v = atom(); while (parts[at] === "*" || parts[at] === "/") { const op = parts[at++], w = atom(); if (op === "/" && w.n === 0n) throw BAD; v = op === "*" ? riFrac(v.n * w.n, v.d * w.d) : riFrac(v.n * w.d, v.d * w.n); } return v; };
+  const plus = (): RiFrac => { let v = times(); while (parts[at] === "+" || parts[at] === "-") { const s = parts[at++] === "+" ? 1n : -1n, w = times(); v = riFrac(v.n * w.d + s * w.n * v.d, v.d * w.d); } return v; };
+  try { const v = plus(); return at === parts.length ? v : null; } catch (e) { if (e === BAD) return null; throw e; }
+}
+export function riShown(v: RiFrac, places: number = RD.places_shown): { text: string; rounded: boolean } {
+  const p = 10n ** BigInt(places), a = riAbs(v.n), q = (2n * a * p + v.d) / (2n * v.d), whole = q / p;
+  const text = v.d === 1n || !places ? String(whole) : `${whole}.${String(q % p).padStart(places, "0")}`;
+  return { text: (v.n < 0n && q ? "-" : "") + text, rounded: q * v.d !== a * p };
+}
+/** The fingerprint of documents: one changed letter gives another. */
+const riPrint = (ps: readonly RiPassage[], decimal: string): string => shaHex(sha256(shaUtf8([decimal, ...ps.map((p) => p.doc + "\n" + p.text)].join("\x00"))));
+/** Read once: the checked figures of these documents, to hand to riStart for the next question about them. */
+export function riKeep(job: RiJob, kept: RiKept | null = null): RiKept {
+  const print = riPrint(job.passages, job.decimal), facts = kept && kept.print === print ? [...kept.facts] : [];
+  for (const f of job.facts) if (!facts.some((x) => x.name === f.name && x.value === f.value && x.passage === f.passage)) facts.push(f);
+  return { print, facts: facts.slice(0, RD.facts_max) };
+}
+// ---- the job ----
+export function riStart(question: string, docs: readonly { name: string; text: string }[], place: string, o: { member?: string; decimal?: string; testing?: boolean; pack?: RiPack | null; kept?: RiKept | null } = {}): RiJob | { ok: false; why: string } {
+  const member = o.member ?? "crux", may = riMayRun(member, place, o.testing, o.pack ?? null); if (!may.ok) return { ok: false, why: may.why! };
+  if (!question.trim()) return { ok: false, why: "question_needed" };
+  const ps = riPassages(docs); if (!ps.length) return { ok: false, why: "documents_needed" }; if (ps.length > RD.passages_max) return { ok: false, why: "too_long" };
+  if (place === "lynkomni_server" && member === "crux") o.pack!.running++;
+  const decimal = o.decimal ?? ".", kept = !!o.kept?.facts.length && o.kept.print === riPrint(ps, decimal);
+  return { ok: true, state: "reading", question: question.trim(), decimal, passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, kept, read_to: 0, calls: 0, ms: 0, facts: kept ? o.kept!.facts.map((f) => ({ ...f })) : [], asks: null };
+}
+function riJson(text: string): Record<string, unknown> {                       // the last whole object; notes may stand before it
+  const j = text.lastIndexOf("}");
+  for (let i = j < 0 ? -1 : text.lastIndexOf("{", j); i >= 0; i = i ? text.lastIndexOf("{", i - 1) : -1) { try { const v: unknown = JSON.parse(text.slice(i, j + 1)); return v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {}; } catch { /* not a whole object yet */ } }
+  return {};
+}
+/** See before you use: what Crux would do, before anything starts or counts. */
+export function riPreview(question: string, docs: readonly { name: string; text: string }[], place: string, pack: RiPack | null = null): { ok: boolean; why: string | null; uses: number; left_after: number | null; documents: number; passages: number; left_out: number[]; flex: boolean } {
+  const trial = pack ? { ...pack } : null, job = riStart(question, docs, place, { pack: trial }), paid = place === "lynkomni_server";
+  return { ok: job.ok, why: job.ok ? null : job.why, uses: job.ok && paid ? 1 : 0, left_after: paid ? riLeft(trial) : null, documents: docs.length, passages: job.ok ? job.passages.length : 0, left_out: job.ok ? job.left_out : [], flex: true };
+}
+const riOpen = (job: RiJob): RiPassage[] => job.passages.filter((p) => !job.left_out.includes(p.n));
+const riShow = (ps: readonly RiPassage[]): string => ps.map((p) => `[${p.n}] ${p.text}`).join("\n");
+const riWords = (s: string): Set<string> => new Set(s.toLowerCase().match(/[\p{L}\p{N}_]{4,}/gu) ?? []);
+const riFill = (t: string, v: Record<string, string | number>): string => t.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(v[k]));
+function riNear(job: RiJob, a: { ask: string }): RiPassage[] {
+  let ps = riOpen(job);
+  if (ps.length > RD.chunk_passages) { const want = riWords(a.ask + " " + job.question), hits = new Map(ps.map((p) => [p.n, [...riWords(p.text)].filter((w) => want.has(w)).length])); ps = [...ps].sort((x, y) => hits.get(y.n)! - hits.get(x.n)! || x.n - y.n).slice(0, RD.chunk_passages).sort((x, y) => x.n - y.n); }
+  return ps;
+}
+/** The passage a reply names; a wrong number is put right only when exactly one passage holds what was given. */
+function riNamed(ps: readonly RiPassage[], n: unknown, holds: (p: RiPassage) => boolean): RiPassage | null {
+  const want = typeof n === "string" && /^[0-9]{1,6}$/.test(n) ? Number(n) : n, p = ps.find((x) => x.n === want); if (p && holds(p)) return p;
+  const found = ps.filter(holds); return found.length === 1 ? found[0]! : null;
+}
+const riMarks = (t: string): string => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+export function riAskModel(job: RiJob): RiPrompt | null {
+  if (job.state === "done" || job.state === "stopped") return null;
+  const T = RIAN.prompts, say = (kind: "plan" | "read" | "sum" | "words", n: number, v: Record<string, string | number>): RiPrompt => { const slow = (kind === "sum" || kind === "words") && n >= RD.quick; return { kind, try: n, careful: slow, system: T.system, user: riFill(T[kind], { question: job.question, ...v }) + (slow ? T.careful : "") }; };
+  if (!job.asks) return say("plan", 0, { asks_max: RD.asks_max });
+  if (job.state === "reading") return say("read", 0, { passages: riShow(riOpen(job).slice(job.read_to, job.read_to + RD.chunk_passages)) });
+  const a = job.asks.find((x) => x.outcome === null)!;
+  if (a.kind === "number") return say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`).join("\n") || "(none)" });
+  return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
+}
+const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
+function riOneNumber(text: string, decimal: string): RiFrac | null { const v = riNumber(text, decimal), found = v ? [] : riNumbersIn(text, decimal); return v ?? (found.length === 1 ? found[0]! : null); }
+/** When the model read no figure at all: every number of the passages, named by the line it stands in. */
+function riOwnReading(job: RiJob): RiFact[] {
+  const out: RiFact[] = [];
+  for (const p of riNear(job, { ask: "" })) for (const line of p.text.split("\n")) for (const v of riNumbersIn(line, job.decimal)) {
+    const f = { name: Array.from(line).slice(0, 120).join(""), value: riPlain(v), passage: p.n };
+    if (out.length < RD.facts_max && !out.some((x) => x.name === f.name && x.value === f.value && x.passage === f.passage)) out.push(f);
+  }
+  return out;
+}
+function riTrySum(job: RiJob, r: Record<string, unknown>): RiTry {
+  const s = typeof r.sum === "string" ? r.sum.trim() : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
+  const v = riWorkOut(s, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => riNumbersIn(t, job.decimal)));
+  return v ? { key: `${v.n}/${v.d}`, sum: s } : { key: "bad" };
+}
+function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
+  let q = typeof r.quote === "string" ? riSpaces(r.quote).replace(/^[ .,;:…"'“”‘’]+|[ .,;:…"'“”‘’]+$/g, "") : ""; if (!q) return { key: "quote" in r ? "missing" : "bad" };
+  const p = riNamed(riNear(job, job.asks!.find((x) => x.outcome === null)!), r.passage, (x) => riMarks(riSpaces(x.text)).includes(riMarks(q))); if (!p) return { key: "bad" };
+  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)); q = whole.slice(at, at + q.length);
+  let say = typeof r.say === "string" ? riSpaces(r.say) : ""; const stands = riNumbersIn(p.text, job.decimal);
+  if (riNumbersIn(say, job.decimal).some((v) => !stands.some((s) => riSame(s, v)))) say = "";
+  return { key: `p${p.n}`, quote: q, say };
+}
+/** A careful try counts double. */
+const riWeight = (i: number): number => (i < RD.quick ? 1 : RD.careful_counts);
+function riCount(a: RiAsk): Map<string, number> { const c = new Map<string, number>(); a.tries.forEach((t, i) => { if (t.key !== "bad") c.set(t.key, (c.get(t.key) ?? 0) + riWeight(i)); }); return c; }
+const riBest = (c: Map<string, number>): string | null => { let b: string | null = null; for (const [k, n] of c) if (b === null || n > c.get(b)!) b = k; return b; };
+function riSettle(a: RiAsk): void {
+  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, slow = a.tries.slice(RD.quick).some((t) => t.key === b);
+  let every = 0, left = 0; for (let i = 0; i < RD.quick + RD.careful; i++) { if (i < n) every += riWeight(i); else left += riWeight(i); }
+  if (slow && 2 * top - every >= RD.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
+  else if (!left || (2 * top - every + left < RD.lead && 2 * left - (every + left) < RD.lead)) { a.outcome = "unsure"; a.why = "tries_differ"; }
+}
+export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
+  const want = riAskModel(job); if (!want) return job; job.calls++; job.ms += ms; const r = riJson(reply);
+  if (want.kind === "plan") {
+    let asks = (Array.isArray(r.asks) ? r.asks : []).filter((x): x is { ask: string; kind?: unknown } => !!x && typeof x === "object" && typeof (x as { ask?: unknown }).ask === "string" && !!(x as { ask: string }).ask.trim()).slice(0, RD.asks_max);
+    if (!asks.length) asks = [{ ask: job.question, kind: "words" }];
+    job.asks = asks.map((x) => ({ ask: x.ask.trim(), kind: x.kind === "number" ? "number" : "words", tries: [], outcome: null }));
+    if (job.kept || !job.asks.some((a) => a.kind === "number") || !riOpen(job).length) job.state = "working";
+  } else if (want.kind === "read") {
+    const chunk = riOpen(job).slice(job.read_to, job.read_to + RD.chunk_passages);
+    for (const f of (Array.isArray(r.facts) ? r.facts : []) as { name?: unknown; value?: unknown; passage?: unknown }[]) {
+      if (job.facts.length >= RD.facts_max || !f || typeof f !== "object" || typeof f.name !== "string") continue;
+      const v = typeof f.value === "string" || typeof f.value === "number" ? riOneNumber(String(f.value), job.decimal) : null, p = v ? riNamed(chunk, f.passage, (x) => riNumbersIn(x.text, job.decimal).some((s) => riSame(s, v))) : null;
+      if (!v || !p) continue;
+      const fact = { name: Array.from(riSpaces(f.name)).slice(0, 120).join(""), value: riPlain(v), passage: p.n };
+      if (!job.facts.some((x) => x.name === fact.name && x.value === fact.value && x.passage === fact.passage)) job.facts.push(fact);
+    }
+    job.read_to += RD.chunk_passages; if (job.read_to >= riOpen(job).length) { job.state = "working"; if (!job.facts.length) job.facts = riOwnReading(job); }
+  } else { const a = job.asks!.find((x) => x.outcome === null)!; a.tries.push(a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r)); riSettle(a);
+    if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; }
+  }
+  if (job.calls >= RD.calls_max || job.place === "lynkomni_server" && job.ms >= RIAN.selling.server_seconds_max * 1000) {
+    job.asks ??= [{ ask: job.question, kind: "words", tries: [], outcome: null }];
+    for (const a of job.asks) if (a.outcome === null) { a.outcome = "unsure"; a.why = "budget"; }
+  }
+  if (job.asks?.every((a) => a.outcome)) job.state = "done";
+  return job;
+}
+export function riStop(job: RiJob): RiJob { if (job.state !== "done") { for (const a of job.asks ?? []) if (a.outcome === null) { a.outcome = "unsure"; a.why = "stopped"; } job.state = "stopped"; } return job; }
+/** The passages that hold a number the sum wrote out itself; plain constants such as 100 need none. */
+function riWrittenOut(job: RiJob, s: string): number[] {
+  const own = [...s.matchAll(/(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?/g)].map((m) => riParse(m[0])).filter((v) => !(v.d === 1n && (RD.constants as readonly number[]).includes(Number(v.n))));
+  return riOpen(job).filter((p) => { const has = riNumbersIn(p.text, job.decimal); return own.some((v) => has.some((h) => riSame(h, v))); }).map((p) => p.n);
+}
+export function riAnswer(job: RiJob): { state: string; asks: RiRow[]; left_out: number[]; calls: number } {
+  const asks = (job.asks ?? []).map((a): RiRow => {
+    const row: RiRow = { ask: a.ask, outcome: a.outcome ?? "unsure", why: a.why ?? null, agreed: 0, tries: a.tries.length }; if (a.outcome !== "answered") return row;
+    const c = riCount(a), b = riBest(c)!, same = a.tries.filter((t) => t.key === b); row.agreed = same.length;
+    if (a.kind === "number") {
+      const t = same[0]!, s = riShown(riParse(b)), used = [...new Set([...t.sum!.matchAll(/F([0-9]+)/g)].map((m) => Number(m[1])))].sort((x, y) => x - y), facts = used.map((i) => ({ ...job.facts[i - 1]!, id: `F${i}` }));
+      return { ...row, value: s.text, rounded: s.rounded, sum: t.sum!, facts, passages: [...new Set([...facts.map((f) => f.passage), ...riWrittenOut(job, t.sum!)])].sort((x, y) => x - y) };
+    }
+    const t = same.find((x) => x.say) ?? same[0]!; return { ...row, quote: t.quote!, say: t.say!, passages: [Number(b.slice(1))] };
+  });
+  return { state: job.state, asks, left_out: job.left_out, calls: job.calls };
+}

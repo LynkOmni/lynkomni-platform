@@ -202,6 +202,38 @@
     "default": "none",
     "count": 4,
     "note": "Lane M3, LynkMarket (section 7): pictures a buyer adds to their own review. for_id is the review. It is no part of a business's look and writes no brand event: services/market.py signals it. The review never says who wrote it, and location and camera data are removed like every picture's."
+   },
+   "ad_photo": {
+    "who": "advertiser",
+    "shape": "any",
+    "best": [
+     1920,
+     1920
+    ],
+    "min": [
+     600,
+     600
+    ],
+    "max": [
+     6000,
+     6000
+    ],
+    "max_ratio": 4,
+    "max_bytes": 8388608,
+    "ratio": [
+     1,
+     1
+    ],
+    "whole": true,
+    "sizes": [
+     480,
+     1080,
+     1920
+    ],
+    "default": "none",
+    "count": 60,
+    "needs_description": true,
+    "note": "Owner, 2026-12-25: photos in adverts (LynkAds Studio). One photo of any shape is kept whole; core/ad_media.py cuts it for each place by the shapes of catalog/ad-sales.v1.json media. It is no part of a business's look and writes no brand event."
    }
   },
   "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.",
@@ -308,6 +340,16 @@
      "watermark",
      "code",
      "duplicate"
+    ],
+    "ad_photo": [
+     "blank",
+     "too_dark",
+     "too_bright",
+     "blurry",
+     "frame",
+     "text",
+     "watermark",
+     "code"
     ]
    },
    "logo_note": "A logo's own lettering (up to two lines, like the business name) is part of the mark and allowed; small writing in a corner, faint writing over it and codes are still refused.",

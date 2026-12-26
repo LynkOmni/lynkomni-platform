@@ -73,6 +73,11 @@ export class EmKit extends PageWait {
   /** The condition of each piece of this device's hardware, set by the tester's Hardware control (DRIVER UPDATE D13). */
   hw: HwSim;
   lastWay = "";
+  /** "To their LynkOmni account" (70.16): a device that can draw a code shows one the customer scans; it works once, for an hour, and the shop never learns who kept it (services/person_side.py offer). */
+  keepQr: ((address: string, label: string) => string) | null = null;
+  private keepCode = "";
+  /** Opens the delivery menu on a fresh one-time code for the customer's own account. */
+  toAccount(): void { this.sheet = "delivery"; this.lastWay = "account"; this.keepCode = [...crypto.getRandomValues(new Uint8Array(18))].map((b) => b.toString(16).padStart(2, "0")).join(""); }
   readonly deviceId = newId();
   constructor(private reg: EmulatorRegister, private o: KitOptions, private emit: Emit) { super(); this.hwKind = o.hardware[0] ?? ""; this.hw = new HwSim(o.hardware); }
 
@@ -133,7 +138,7 @@ export class EmKit extends PageWait {
       case "deny": this.answer(false, L.online); break;
       case "ask": this.ask(L.online); this.press("confirm"); break;
       case "home": this.homeAdded = true; this.press("confirm"); break;
-      case "sheet": this.sheet = (["settings", "access", "hardware", "delivery", ""] as const).includes(v as never) ? (v as EmKit["sheet"]) : ""; this.press("key"); break;
+      case "sheet": this.sheet = (["settings", "access", "hardware", "delivery", ""] as const).includes(v as never) ? (v as EmKit["sheet"]) : ""; this.keepCode = ""; this.press("key"); break;
       case "tones": this.setTone("tones", v === "on"); break;
       case "vibration": this.setTone("vibration", v === "on"); break;
       case "volume": this.setTone("volume", v); break;
@@ -147,7 +152,7 @@ export class EmKit extends PageWait {
       case "fxcheck": this.press(this.hw.recheck() ? "confirm" : "error"); break;
       case "fxreport": this.hw.report(L.online); this.press("confirm"); break;
       case "ficlose": this.hw.close(); this.press("key"); break;
-      case "way": this.lastWay = v; this.press(v === "print" ? "printer" : "confirm"); break;
+      case "way": this.lastWay = v; if (v === "account") this.toAccount(); this.press(v === "print" ? "printer" : "confirm"); break;
       default: return false;
     }
     return true;
@@ -207,6 +212,8 @@ export class EmKit extends PageWait {
       body = `<h2>${esc(t("emk_hw_title"))}</h2><div class="emk-choices">${this.o.hardware.map((h) => `<button type="button" class="emk-choice" data-act="emk:hw:${h}" aria-pressed="${this.hwKind === h}"><strong>${esc(t(`emk_hw_${h}`))}</strong></button>`).join("") || `<p class="emk-note">${esc(t("emk_hw_none"))}</p>`}</div>
         ${this.hwKind ? (adv.ways.length ? `<p>${esc(t("emk_hw_ways"))}</p><ol class="emk-ways">${adv.ways.map((w) => `<li>${esc(t(`emk_way_${w}`))}</li>`).join("")}</ol>`
           : `<p role="status">${esc(t("emk_hw_another"))}</p>`) : ""}<p class="emk-note">${esc(t("emk_hw_note"))}</p>`;
+    } else if (this.keepCode && this.keepQr) {   // the code fills the sheet, so a small screen shows it whole
+      return `<div class="emk-sheet" role="dialog" aria-label="${esc(t("emk_send_account"))}"><div class="emk-keep"><h2>${esc(t("emk_send_account"))}</h2>${this.keepQr(`https://account.lynkomni.com/keep#${this.keepCode}`, t("emk_send_account"))}<p>${esc(t("emk_keep_how"))}</p>${L.online ? "" : `<p class="emk-note">${esc(t("emk_keep_wait"))}</p>`}<div class="emk-tabs"><button type="button" class="emk-btn" data-act="emk:sheet:">${esc(t("emk_close"))}</button><button type="button" class="emk-btn" data-act="emk:sheet:delivery">${esc(t("emk_send_title"))}</button></div></div></div>`;
     } else {
       const ways: Way[] = deliveryWays(this.o.caps, L.online, Boolean(this.o.caps.device_print), true, true);
       body = `<h2>${esc(t("emk_send_title"))}</h2><div class="emk-choices">${ways.map((w) => `<button type="button" class="emk-choice" data-act="emk:way:${w.way}" aria-pressed="${this.lastWay === w.way}"><strong>${esc(t(`emk_send_${w.way}`))}</strong>${w.state === "queued" ? `<span>${esc(t("st_queued"))}</span>` : ""}</button>`).join("")}</div>
