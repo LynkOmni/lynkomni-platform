@@ -71,6 +71,11 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in r["life"][part]["rule"]]
     if not set(r["life"]["boarding"]["allow"]) <= set(c["lead"]) or "office" in r["life"]["wallet"]["undo"]:
         out.append("a head allows a leave pass, and whoever stands at the counter never takes a sale back")
+    for part, words in (("skills", ("does not teach that subject", "once a teacher said yes")), ("courses", ("in the order they asked",)), ("papers", ("looks and decides", "never called copying by itself")), ("appeals", ("does not teach that work",)),
+                        ("finish", ("did not make it approves",)), ("recite", ("compared with another",)), ("therapy", ("LynkAssist see nothing",)), ("packs", ("never loses them unsaid",))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r["paths"][part]["rule"]]
+    if "teacher" in r["paths"]["therapy"]["write"]:
+        out.append("a teacher never reads the notes of a therapy session")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out

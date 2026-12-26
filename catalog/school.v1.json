@@ -745,5 +745,91 @@
    ],
    "rule": "Money a guardian pays ahead for a learner is held by the payment provider and only counted here; it counts once the provider confirms it. The guardian sets how much may be spent in a day, and before that nothing is. The person at the counter is told only yes or no. A meal is never refused because of money. What is left goes back to the family through the provider."
   }
+ },
+ "paths": {
+  "skills": {
+   "test": [
+    "owner",
+    "head",
+    "teacher"
+   ],
+   "minutes": [
+    5,
+    720
+   ],
+   "day_minutes": 720,
+   "rule": "A practical skill has a name and what must be seen. The subject's own teacher signs what they saw; not yet needs a word on what is missing, and the last signature counts. Hours in the logbook that a learner or a guardian wrote count once a teacher said yes. A trade test comes only after every skill was shown and is judged by somebody who does not teach that subject to that class."
+  },
+  "courses": {
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "credits": [
+    1,
+    60
+   ],
+   "places": [
+    1,
+    2000
+   ],
+   "term_credits": 40,
+   "rule": "A course has its credits, its places, its times and what must be finished before it. Somebody chooses it when nothing clashes and what comes before is finished; with no place left they wait in the order they asked, and a free place goes to the first who still can. The course's own teacher says who finished it."
+  },
+  "papers": {
+   "run": 8,
+   "look_bp": 2000,
+   "rule": "A paper handed in is compared with the other papers of this school. What stands there word for word is shown to the course's teacher, who looks and decides; it is never called copying by itself, and nothing is taken away by itself."
+  },
+  "appeals": {
+   "days": 30,
+   "answer": [
+    "owner",
+    "head",
+    "teacher"
+   ],
+   "rule": "A mark may be asked about again once, within thirty days, with a reason. Somebody who does not teach that work answers, with a reason. A change is made by the teacher in the marks."
+  },
+  "finish": {
+   "credits": [
+    1,
+    600
+   ],
+   "rule": "What a programme needs is written before. The list of who finishes comes from the records, and a head who did not make it approves it. When something changed since, the list is made again."
+  },
+  "recite": {
+   "write": [
+    "owner",
+    "head",
+    "teacher"
+   ],
+   "parts": [
+    1,
+    2000
+   ],
+   "rule": "What is learned by heart is heard part by part by a teacher. The parts not heard for longest come first to say again. No learner is compared with another."
+  },
+  "therapy": {
+   "write": [
+    "owner",
+    "head",
+    "counsellor",
+    "nurse"
+   ],
+   "minutes": [
+    5,
+    240
+   ],
+   "rule": "Notes of a therapy session are read only by whoever gives therapy and a head. A guardian who may see the record, or the grown learner, sees the day, the kind and the goal. Teachers and LynkAssist see nothing of it."
+  },
+  "packs": {
+   "lessons": [
+    1,
+    200
+   ],
+   "warn_days": 14,
+   "rule": "A lesson counts when it was given, from the pack that ends first. A lesson counted by mistake is given back with a reason. The family is told before lessons run out of time, and never loses them unsaid."
+  }
  }
 }
