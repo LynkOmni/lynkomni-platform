@@ -754,7 +754,10 @@
    "what": "A leak, gas or fire at a property",
    "word": "urgent",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "property-home",
+    "property-care-phone"
+   ],
    "section": "9B",
    "session": "M4"
   },
@@ -1132,6 +1135,103 @@
    ],
    "section": "9B",
    "session": "M4"
+  },
+  {
+   "id": "order_to_look_at",
+   "service": "lynkmedix",
+   "what": "An order has something the supplier should look at before answering",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "supply_late",
+   "service": "lynkmedix",
+   "what": "An order is later than the supplier promised",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_problem",
+   "service": "lynkmedix",
+   "what": "Medicines arrived short, broken, warm or too many",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "recall_no_answer",
+   "service": "lynkmedix",
+   "what": "A place has not yet answered a recall",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "batch_called_back",
+   "service": "lynkmedix",
+   "what": "The supplier calls a batch back that this place received",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "gate_emergency",
+   "service": "lynkgate",
+   "what": "Lanes are open for an emergency",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "gate-lane-booth"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_look",
+   "service": "lynkgate",
+   "what": "Something at a lane does not fit; a person looks before it opens",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-lane-booth",
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_child_not_listed",
+   "service": "lynkgate",
+   "what": "Someone who is not on the list came for a child",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "M5"
   }
  ]
 }

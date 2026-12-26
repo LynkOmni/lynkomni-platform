@@ -11,7 +11,7 @@ APPS = ("merchant-phone", "owner-web")
 ACCOUNT = "account-site"        # its later part: learning, wallet, cards, names, picture and ideas
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 # Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
-OTHERS = {"booking-page": ("bwOpen, fpOpen", ("class BookWay", "class FlightView"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
+OTHERS = {"booking-page": ("bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
 LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
 
@@ -49,10 +49,11 @@ class LaterParts(unittest.TestCase):
 
     def test_a_page_with_its_own_later_part_keeps_it_out_of_the_first_screen(self):
         for app, (names, held) in OTHERS.items():
-            self.assertFalse(re.search(r'^import (?!type )[^;]*from "[^"]*/(bookway|bookwaypage|flightview|flightlive|flightpage)\.js";', read("web", "emulators", app, "app.ts"), re.M), app)
+            self.assertFalse(re.search(r'^import (?!type )[^;]*from "[^"]*/(bookway|bookwaypage|flightview|flightlive|flightpage|bookstay|homelive|bookride|linelive|bookcar|carlive|bookcab|cablive|xferlive)\.js";', read("web", "emulators", app, "app.ts"), re.M), app)
             scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", f"lynkomni-{app}.html"), re.S | re.I)
             first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
-            self.assertIn(f"globalThis.__lynkLate = {{ {names} }}", later, app)
+            handed = {x.strip() for m in re.findall(r"globalThis\.__lynkLate = \{([^}]*)\}", later) for x in m.split(",")}
+            self.assertLessEqual({x.strip() for x in names.split(",")}, handed, app)      # the names, in whatever order they were joined
             for part in held:
                 self.assertNotIn(part, first, app); self.assertIn(part, later, app)
 

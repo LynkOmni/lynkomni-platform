@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Nta interineti. Iyi telefoni izi gusa amatike yigenzuriye.",
   "bh_already": "Iyi tike yamaze kwandikwa.",
@@ -40,6 +40,15 @@
   "bh_room": "Icyumba cyawe: {name}",
   "bh_scan": "Sikana itike",
   "bh_started": "Byatangiye",
+  "bh_tr_alone": "Nta interineti. Iyi telefone ifite urutonde rw’uru rugendo.",
+  "bh_tr_at": "Turi kuri",
+  "bh_tr_off": "Abavira hano: {n}",
+  "bh_tr_on": "Mu kinyabiziga: {n}",
+  "bh_tr_open": "Amatike y’urugendo",
+  "bh_tr_other": "Iyi tike ni iy’urundi rugendo.",
+  "bh_tr_seat": "Umwanya {seat}, kugera {stop}",
+  "bh_tr_stop": "Iyi tike si iy’iki gice cy’urugendo.",
+  "bh_tr_wait": "Abataragera bagomba kuririra hano: {n}",
   "bh_wait": "Kode nyinshi zitari zo. Tegereza amasegonda {n}.",
   "bh_wait_how": "Hanyuma urebe kode wongere ugerageze."
  }

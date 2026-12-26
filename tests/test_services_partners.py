@@ -2,6 +2,7 @@
 stays off until signed, takes people only as vault references, never uses WhatsApp, and never claims a delivery, a listing, a loan,
 a payment or stocked goods."""
 import json, os, unittest
+from unittest import mock
 
 from services import services_partners as S
 
@@ -9,6 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class ServicesPartners(unittest.TestCase):
+    def setUp(self):
+        e = mock.patch.dict(os.environ); e.start(); self.addCleanup(e.stop); os.environ.pop("LYNK_MODE", None)      # real rules, whatever file ran before
+
     def test_every_partner_is_in_the_ledger_and_off_until_signed(self):
         from providers import availability
         ledger = json.load(open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8"))

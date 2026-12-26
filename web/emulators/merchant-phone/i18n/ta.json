@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -325,6 +325,7 @@
   "it_profit": "லாபம்",
   "it_profit_loss": "லாப நட்டம்",
   "it_projects": "திட்டங்கள்",
+  "it_property": "சொத்து",
   "it_protect": "என் பொருட்களைப் பாதுகா",
   "it_protection": "பாதுகாப்பு",
   "it_qr": "கடை QR",
