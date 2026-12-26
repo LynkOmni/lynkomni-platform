@@ -1,5 +1,5 @@
 """LynkMap in the cloud (MAP, section 7B): places on every device, links and shares that end, road news, corrections, changed names, and
-the eight automations. Every expected figure is worked by hand."""
+the nine automations. Every expected figure is worked by hand."""
 import json
 import os
 import unittest
@@ -133,6 +133,20 @@ class OnThePlatform(unittest.TestCase):
                 with mock.patch.object(P, "rain", lambda *a, bad=bad: bad): self.assertIsNone(self.c.rain("KE", line, 1_200, P, now=T0))
             self.assertIsNone(self.c.rain("KE", line[:1], 1_200, P, now=T0))
         self.assertFalse(P.rain([], T0, T0 + 1)["ok"]); self.assertFalse(P.rain([(99_000_000, 0)], T0, T0 + 1)["ok"])
+
+    def test_a_late_delivery_brings_what_the_business_promised_and_a_credit_only_after_it_came(self):
+        for who, role in (("ada", "owner"), ("ben", "manager"), ("cy", "cashier")): self.p.shared.roles.put(f"{self.m}|{who}", {"role": role})
+        c, m = self.c, self.m; cid = str(uuid.uuid4()); c.promise(m, "ada", 15, "message", now=T0); r = c.promise(m, "ada", 60, "credit", 500, "USD", 800, now=T0)
+        with self.assertRaises(PermissionError): c.promise(m, "cy", 20, "message", now=T0)
+        with self.assertRaises(PermissionError): c.promise_approve(m, "ada", r, now=T0)
+        for bad in ((4, "message"), (20, "gift"), (30, "credit", 500, "EUR", 800), (30, "credit", 900, "USD", 800), (15, "message")):
+            with self.assertRaises(ValueError): c.promise(m, "ada", *bad, now=T0)
+        P = T0 + 1_000; self.assertEqual(c.late(m, "o0", T0 + 1, P, arrived=P + 3_600, now=P + 3_600), [], "not approved yet")
+        c.promise_approve(m, "ben", r, now=T0 + 10); go = lambda o, made=T0 + 20, **k: [(x["kind"], x["minor"]) for x in c.late(m, o, made, P, now=P + 9_000, **k)]
+        self.assertEqual(go("o1", expected=P + 899), []); self.assertEqual(go("o1", expected=P + 7_200), [("message", 0)], "a forecast never brings money"); self.assertEqual(go("o1", arrived=P + 3_600), [("message", 0), ("credit", 500)]); self.assertEqual(len(go("o1", arrived=P + 3_600)), 2, "once")
+        self.assertEqual(go("o2", arrived=P + 3_600), [], "500 + 500 is over the 800 of the month"); self.assertEqual(go("o3", made=T0 + 5, arrived=P + 3_600), [], "promised before the rule"); self.assertEqual(go("o4", expected=P + 7_200, by_customer=True), [])
+        self.assertIsNone(c.take_credit(m, "o2", cid, now=P)); got = c.take_credit(m, "o1", cid, now=P + 9_100); self.assertTrue(got); self.assertIsNone(c.take_credit(m, "o1", cid, now=P + 9_200)); self.assertEqual(self.p.office_money.balance(m, got), 500)
+        self.assertEqual([x["offered"] for x in self.ran(m, "map-late-offer")][-1:], [[{"kind": "credit", "minor": 500, "currency": "USD"}]]); self.assertTrue(c.promise_end(m, "ben", r, now=T0 + 50)); self.assertFalse(c.promise_end(m, "ben", r, now=T0 + 60))
 
     def test_how_exact_a_country_is_is_said_only_from_enough_trips_of_enough_people(self):
         self.assertFalse(self.c.finished("p0", "KE", 1_000, 1_050, now=T0))

@@ -5350,6 +5350,25 @@
    "implemented_by": "services/map_cloud.py new_way"
   },
   {
+   "id": "map-late-offer",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "event:DeliveryLate",
+   "action": "When a delivery is late, offer what the business wrote beforehand: the new time, another time to choose, or a credit that a second owner or manager approved, only after it really came late and only when the customer takes it",
+   "level": "auto_undo",
+   "assist": null,
+   "touches": [
+    "books"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py late_offer"
+  },
+  {
    "id": "map-share-ends",
    "area": "Movement",
    "build_section": "7B",

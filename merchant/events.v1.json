@@ -778,6 +778,18 @@
    ],
    "note": "Two people or a checker say a road on LynkMap is closed or slow (catalog/map.v1.json reports). Never who said it."
   },
+  "DeliveryLate": {
+   "written_by": "cloud",
+   "payload": [
+    "order",
+    "made",
+    "promised_to",
+    "expected",
+    "arrived",
+    "by_customer"
+   ],
+   "note": "A delivery is or came late against what was promised, so LynkMap offers what the business wrote beforehand (catalog/map.v1.json remedy). Times and the order's reference only, never a name, an address or a position."
+  },
   "MapCorrectionSent": {
    "written_by": "cloud",
    "payload": [

@@ -1,5 +1,6 @@
 """LynkMap's rules as the cloud needs them (MAP; catalog/map.v1.json). Pure functions on whole numbers; the device's own rules are
 ts/src/mapnet.ts, maplive.ts and mapnames.ts, read from the same register, and tests/test_map_cloud.py runs the same cases by hand."""
+import datetime
 import json
 import os
 
@@ -140,3 +141,23 @@ def area_for(areas, at, currency=None):
         return min(no, key=lambda a: a["id"])
     d = [a for a in here if a["kind"] == "delivery" and currency in (None, a["currency"])]
     return min(d, key=lambda a: (a["price_minor"], a["id"])) if d and len({a["currency"] for a in d}) == 1 else None
+
+
+# ---- a promise with a remedy (MAP 55): what a customer gets when a delivery is late; the same rules as ts/src/mapremedy.ts
+def month(t):
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m")
+
+
+def remedies_due(rules, offers, case, now):
+    """What is offered now for one delivery. A message and another time follow the forecast; a credit only a delivery that really came late,
+    the highest rule reached, once for a delivery and never past the month's most. A promise keeps the rules of the day it was made."""
+    late = (case["arrived"] if case.get("arrived") is not None else case.get("expected") or 0) - case["promised_to"]
+    if case.get("by_customer") or late <= 0: return []
+    here = [r for r in rules if r["start"] is not None and r["start"] <= case["made"] and (r["stop"] is None or r["stop"] > case["made"]) and late >= r["late_min"] * 60]
+    had = lambda r: any(o["order"] == case["order"] and (o["kind"] == "credit" if r["kind"] == "credit" else o["rule"] == r["rule"]) for o in offers)
+    if case.get("arrived") is None: pick = [r for r in here if r["kind"] != "credit" and not had(r)]
+    else:
+        pick = sorted((r for r in here if r["kind"] == "credit"), key=lambda r: -r["late_min"])[:1]
+        given = lambda c: sum(o["minor"] for o in offers if o["kind"] == "credit" and o["currency"] == c and month(o["t"]) == month(now))
+        pick = [r for r in pick if not had(r) and given(r["currency"]) + r["minor"] <= r["most"]]
+    return [{"order": case["order"], "rule": r["rule"], "kind": r["kind"], "late_s": late, "minor": r["minor"], "currency": r["currency"], "t": now} for r in pick]

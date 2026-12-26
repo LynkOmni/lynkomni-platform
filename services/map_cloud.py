@@ -44,6 +44,8 @@ class MapCloud:
         create table if not exists map_use(owner text, service text, record text, paper text, place text, primary key(owner, service, record));
         create table if not exists map_shape(area_id text primary key, owner text, kind text, ref text, minor integer, currency text, state text, version integer, made integer);
         create table if not exists map_told(n integer primary key autoincrement, change_id text unique);
+        create table if not exists map_promise(rule text primary key, owner text, late_min integer, kind text, minor integer, currency text, most integer, by_digest text, start integer, stop integer);
+        create table if not exists map_offer(owner text, "order" text, rule text, kind text, late_s integer, minor integer, currency text, t integer, taken text, primary key(owner, "order", rule));
         create table if not exists map_area(owner text, area_id text, saved integer, primary key(owner, area_id));""")
 
     # ---- places and lists, on every device of their owner
@@ -255,6 +257,53 @@ class MapCloud:
         if any(type(h["um"]) is not int or h["um"] < 0 or type(h["t"]) is not int for c in a["cells"] for h in c["hours"]): return None
         return {"source": a["source"], "made": a["made"], "cells": a["cells"]}
 
+    # ---- a promise with a remedy (MAP 55): the business's own rules, offered by themselves
+    RULE = ("rule", "late_min", "kind", "minor", "currency", "most", "by_digest", "start", "stop")
+
+    def promises(s, owner):
+        return [dict(zip(s.RULE, r)) for r in s.db.execute(f"select {', '.join(s.RULE)} from map_promise where owner=? order by late_min, rule", (owner,))]
+
+    def _decides(s, owner, who):
+        if s.p.shared.role(owner, who) not in R.MAP["remedy"]["who"]: raise PermissionError("only an owner or a manager")
+
+    def promise(s, owner, by, late_min, kind, minor=0, currency="", most=0, alone=False, now=None):
+        """A new rule. A credit waits for a second owner or manager; alone: the business has only one person who could approve."""
+        s._decides(owner, by); lo, hi = R.MAP["remedy"]["late_min"]; money = kind == "credit"
+        if kind not in R.MAP["remedy"]["kinds"]: raise ValueError("kind")
+        if type(late_min) is not int or not lo <= late_min <= hi: raise ValueError("minutes")
+        if money and (type(minor) is not int or type(most) is not int or not 0 < minor <= most or currency != s.p.c.profile(owner)["currency"]): raise ValueError("money")
+        if any(r["stop"] is None and (r["kind"], r["late_min"]) == (kind, late_min) for r in s.promises(owner)): raise ValueError("twice")
+        rid = str(uuid.uuid4()); s.db.execute("insert into map_promise values(?,?,?,?,?,?,?,?,?,?)", (rid, owner, late_min, kind, minor if money else 0, currency if money else "", most if money else 0, lookup_digest(by), _now(now) if not money or alone else None, None)); s.db.commit()
+        return rid
+
+    def promise_approve(s, owner, by, rule, now=None):
+        s._decides(owner, by); r = next((r for r in s.promises(owner) if r["rule"] == rule and r["start"] is None and r["stop"] is None), None)
+        if not r: raise LookupError("no such rule waits")
+        if r["by_digest"] == lookup_digest(by): raise PermissionError("someone else approves")
+        s.db.execute("update map_promise set start=? where rule=?", (_now(now), rule)); s.db.commit()
+
+    def promise_end(s, owner, by, rule, now=None):
+        """Ended for new promises; deliveries promised before keep it."""
+        s._decides(owner, by); n = s.db.execute("update map_promise set stop=? where rule=? and owner=? and stop is null", (_now(now), rule, owner)).rowcount; s.db.commit(); return bool(n)
+
+    def late(s, owner, order, made, promised_to, expected=None, arrived=None, by_customer=False, now=None):
+        """A service says how a delivery goes; the automation offers what the business promised. No name, address or position."""
+        if any(x is not None and type(x) is not int for x in (made, promised_to, expected, arrived)): raise ValueError("time")
+        s.p.cloud.signal(owner, "DeliveryLate", {"order": order, "made": made, "promised_to": promised_to, "expected": expected, "arrived": arrived, "by_customer": bool(by_customer)}, now=now)
+        return s.offers(owner, order)
+
+    def offers(s, owner, order=None):
+        K = ("order", "rule", "kind", "late_s", "minor", "currency", "t", "taken")
+        return [dict(zip(K, r)) for r in s.db.execute('select "order", rule, kind, late_s, minor, currency, t, taken from map_offer where owner=? order by rowid', (owner,)) if order in (None, r[0])]
+
+    def take_credit(s, owner, order, customer_id, now=None):
+        """The customer takes the credit offered: store credit in the business's own books, once."""
+        o = next((o for o in s.offers(owner, order) if o["kind"] == "credit" and not o["taken"]), None)
+        if not o or not customer_id: return None
+        cid = str(uuid.uuid4()); s.db.execute('update map_offer set taken=? where owner=? and "order"=? and rule=?', (cid, owner, order, o["rule"])); s.db.commit()
+        s.p.cloud.event(owner, "StoreCreditIssued", {"credit_id": cid, "customer_id": customer_id, "amount": o["minor"], "currency": o["currency"], "reason": "late_delivery"}, now=now)
+        return cid
+
     # ---- how exact the map is, published for every country
     def finished(s, who, country, planned_s, took_s, now=None):
         """A finished trip of somebody who shares their speed: the country, the time said and the time it took. No way, no place, only the day."""
@@ -429,7 +478,8 @@ class MapCloud:
 
 
 class MapAutomations:
-    """The eight automations of LynkMap (catalog/automations.v1.json map-*). None moves money or writes to a customer."""
+    """The nine automations of LynkMap (catalog/automations.v1.json map-*). None moves money or writes to a customer: an offer waits until the
+    customer takes it."""
     def __init__(s, platform): s.p, s.m = platform, platform.map_cloud
 
     def names_follow(s, f, subject, p, now):
@@ -476,9 +526,16 @@ class MapAutomations:
         due = s.m.due_areas(subject, True, True, now)
         return {"areas": due, "only_on": ["wifi", "charging"], "why": "these saved areas are more than thirty days old; the device fetches them on Wi-Fi while it charges"} if due else None
 
+    def late_offer(s, f, subject, p, now):
+        if subject == DESK: return None
+        out = R.remedies_due(s.m.promises(subject), s.m.offers(subject), p, int(now))
+        for o in out: s.m.db.execute("insert or ignore into map_offer values(?,?,?,?,?,?,?,?,null)", (subject, o["order"], o["rule"], o["kind"], o["late_s"], o["minor"], o["currency"], o["t"]))
+        s.m.db.commit()
+        return {"order": p["order"], "offered": [{k: o[k] for k in ("kind", "minor", "currency")} for o in out], "why": "this delivery is late, and the business wrote beforehand what the customer then gets"} if out else None
+
 
 def register(flow, platform):
     a = MapAutomations(platform)
     for aid, fn in {"map-names-follow": a.names_follow, "map-names-due": a.names_due, "map-address-draft": a.address_draft, "map-road-news-fade": a.road_fade, "map-new-way": a.new_way,
-                    "map-share-ends": a.share_ends, "map-corrections-due": a.corrections_due, "map-area-refresh": a.area_refresh}.items(): flow.handle(aid, fn)
+                    "map-share-ends": a.share_ends, "map-corrections-due": a.corrections_due, "map-area-refresh": a.area_refresh, "map-late-offer": a.late_offer}.items(): flow.handle(aid, fn)
     return a
