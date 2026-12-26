@@ -15,6 +15,13 @@ def request(model, body):
                                   model.program.headers() if model.program else {"Content-Type": "application/json"})
 
 
+class Harmful(ValueError):
+    """The computer that was asked found harm in the message: why is "help" (a sign of self-harm: the page with people who can help comes) or "harmful"."""
+    def __init__(self, why):
+        super().__init__(why)
+        self.why = why
+
+
 class ChatModel:
     retention = "zero"
 
@@ -54,6 +61,9 @@ def answer(chat, model, subject, lang_name, name, place, records=(), stopped=lam
                 shown(chat)
             if not go_on:
                 break
+    except Harmful as e:
+        why = e.why
+        rian_chat.stop(chat)
     except (OSError, ValueError):
         why = "machine"
         rian_chat.stop(chat)

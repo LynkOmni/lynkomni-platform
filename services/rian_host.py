@@ -18,6 +18,8 @@ from core import rian, rian_choice
 from core.emulators import new_code
 from identity.offline import DeviceKey, signature_ok
 from services import rian_reader, rian_speech, sealing
+from services.rian_chat_runner import Harmful
+from services.rian_guard import Sorter
 
 CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH, VOICE_S = 600, 5, 2_000_000, 4, 1600, 40
 WORK = ("work_ready", "work_take", "work_save", "work_leave")                 # the only things a second computer may ask, and nobody else
@@ -233,6 +235,9 @@ class Host:
             if read:
                 p["messages"][-1]["content"] = "Records:\n" + "\n".join(f"({r['name']}) {r['text']}" for r in read) + "\n\n" + p["messages"][-1]["content"]
                 reply(last=False, records=read)                               # the device checks every figure against them
+            found = Sorter(self.models[a["model"]]).flags(a["question"], a.get("lang"))   # what the writer means, hints too; closed until its trial has passed
+            if found:
+                return reply(last=True, ok=False, why="help" if "self_harm" in found else "harmful")
             for piece in self.models[a["model"]].ask(p):
                 reply(last=False, piece=piece)
             reply(last=True, ok=True)
@@ -332,7 +337,7 @@ class Device:
             return {"ok": False, "why": "too_long"}
         return self.call(person, "voice", sound=base64.b64encode(zlib.compress(struct.pack(f"<{len(samples)}h", *samples), 9)).decode(), lang=lang)
 
-    def chat(self, person, model, question):
+    def chat(self, person, model, question, lang=None):
         """A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""
         d = self
 
@@ -340,11 +345,13 @@ class Device:
             read = []
 
             def ask(self, prompt, more=None):
-                for b in d._ask("chat", person=person, args={"model": model, "question": question, "prompt": prompt}):
+                for b in d._ask("chat", person=person, args={"model": model, "question": question, "prompt": prompt, "lang": lang}):
                     if "records" in b:
                         self.read.extend(b["records"])
                     elif "piece" in b:
                         yield b["piece"]
+                    elif b["last"] and not b["ok"] and b["why"] in ("help", "harmful"):
+                        raise Harmful(b["why"])
                     elif b["last"] and not b["ok"]:
                         raise ConnectionError(b["why"])
         return Far()

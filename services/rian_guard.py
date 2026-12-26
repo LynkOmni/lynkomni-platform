@@ -21,6 +21,10 @@ class Guard(ContentSafety):
         """For core/rian_chat.py say(): empty in a language where the model is not heard, and when it did not answer."""
         return (self.look(text) or []) if self.heard(lang) else []
 
+    def flags_answer(self, text, lang):
+        """The same for an answer before it is shown."""
+        return self.flags(text, lang)
+
     def heard(self, lang):
         return rian_guard.heard(lang)
 
@@ -43,6 +47,9 @@ class Sorter(Guard):
         except (OSError, ValueError):
             return None
 
+    def flags_answer(self, text, lang):
+        return []
+
     def heard(self, lang):
         return lang in rian_guard.GUARD["sort"]["open"]
 
@@ -58,6 +65,9 @@ class Together(Guard):
 
     def flags(self, text, lang):
         return sorted({k for w in self.ways for k in w.flags(text, lang)})
+
+    def flags_answer(self, text, lang):
+        return sorted({k for w in self.ways for k in w.flags_answer(text, lang)})
 
     def heard(self, lang):
         return any(w.heard(lang) for w in self.ways)

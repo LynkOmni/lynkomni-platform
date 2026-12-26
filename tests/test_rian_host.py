@@ -1,7 +1,9 @@
 """A business's own computer as its AI server: offline, sealed, accepted once, by role, for that business only."""
 import json, tempfile, unittest, urllib.error
+from unittest import mock
 
 from core import rian_chat
+from core.rian_guard import GUARD
 from services import rian_chat_runner as Run, rian_host as H, sealing
 from services.rian_line import Line
 
@@ -50,6 +52,20 @@ class Own(unittest.TestCase):
                 self.assertEqual(r["answered"], who == "eve")
         finally:
             s.shutdown(); s.server_close()
+
+    def test_a_hint_of_harm_is_found_before_an_answer_and_only_where_the_way_is_open(self):
+        class Thinks(Says):
+            def ask(self, prompt, more=None):
+                if "Someone wrote the message below" not in prompt["messages"][0]["content"]: return super().ask(prompt, more)
+                self.seen.append("sort"); return iter(['{"means":"goodbye for good",', f'"kind":"{self.kind}"}}'])
+        self.h.models["volt"] = m = Thinks("We open at 07:30."); d = self.device("ama")
+
+        def go(lang):
+            c = rian_chat.new_chat("c", "ama", "2026-12-26"); rian_chat.say(c, "A hidden hint", "2026-12-26", True); far = d.chat("ama", "volt", "A hidden hint", lang)
+            return Run.answer(c, far, "ideas", "English", "volt", "business_computer", records=Live(far))["why"], c["turns"][-1]["text"]
+        m.kind = "self_harm"; self.assertEqual((None, "We open at 07:30."), go("en")); self.assertNotIn("sort", m.seen)
+        with mock.patch.dict(GUARD["sort"], {"open": ["en"]}):
+            self.assertEqual(("help", ""), go("en")); m.kind = "threat"; self.assertEqual(("harmful", ""), go("en")); m.kind = "none"; self.assertEqual((None, "We open at 07:30."), go("en")); self.assertEqual((None, "We open at 07:30."), go("fr"))
 
     def crux(self, stop_after=None):
         """A model for one question; stop_after: it stops answering after so many replies."""

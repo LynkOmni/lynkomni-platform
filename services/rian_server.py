@@ -138,7 +138,7 @@ class Server:
             if not found:
                 r = rian_chat_runner.answer(chat, self.model, subject, lang_name, "volt", "lynkomni_server", records, stopped, shown)
                 said = chat["turns"][-1]["text"]
-                if r["answered"] and self.guard and self.guard.flags(said, ask["lang"]):
+                if r["answered"] and self.guard and self.guard.flags_answer(said, ask["lang"]):
                     chat["turns"][-1].update(text="", state="held", check="held")
                     r = {"answered": False, "why": "held"}
         finally:
