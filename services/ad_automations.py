@@ -306,7 +306,7 @@ class AdAutomations:
         def ends_soon(f, shop, pl, now):
             out = [{"platform": k, "in_days": a["until"] - _day(now)} for o in self.orgs(shop) for k, a in x._row(o)["accounts"].items() if a.get("until") is not None and a["until"] - _day(now) <= ENDS_IN and self._once("ends", o, k, a["until"])]
             kinds = [e for o in self.orgs(shop) for e in x.ending(o) if e["day"] - _day(now) <= ENDS_IN and self._once("format", e["campaign"], e["platform"], e["format"], e["day"])]
-            wide = [e for o in self.orgs(shop) for e in x.watch.touched(o) if self._once("choice", e["campaign"], e["platform"], e["choice"], e["day"])]
+            wide = [e for o in self.orgs(shop) for e in x.changed.touched(o) if self._once("choice", e["campaign"], e["platform"], e["choice"], e["day"])]
             if not out and not kinds and wide: return {"choices": wide, "why": "the platform takes this choice away: say what your ad does without it, or it stops there on that day; it is never shown to more people by itself"}
             if not out and not kinds: return None
             return {"connections": out, "formats": kinds, **({"choices": wide} if wide else {}), "why": "this connection ends soon: renew it so that no ad stops" if out else "the platform ends this kind of ad soon: choose what takes its place, or the nearest kind does on that day"}
@@ -332,7 +332,7 @@ class AdAutomations:
             return {"campaigns": out, "why": "what a sale leaves has changed, so what one sale may cost here has changed with it; your budget is the same"} if out else None
 
         def looked(f, shop, pl, now):
-            new = x.watch.look(_day(now)); return {"drafts": new, "why": "a platform's own list is not the same as ours any more: a person at LynkOmni looks at it"} if new else None
+            new = x.changed.look(_day(now)); return {"drafts": new, "why": "a platform's own list is not the same as ours any more: a person at LynkOmni looks at it"} if new else None
 
         def cancel_days(f, shop, pl, now):
             out = [r for o in self.orgs(shop) for r in x.booked.follow(o, _day(now)) + x.booked.tell(o, _day(now))]

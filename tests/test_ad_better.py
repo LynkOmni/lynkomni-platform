@@ -64,11 +64,11 @@ class Better(Base):
     # ---- 228
     def test_a_weekly_look_makes_drafts_that_a_person_decides(self):
         mine = sorted(c for c, e in CH.R["platforms"]["x"].items() if e["how"] != "no"); fs = [f for f, v in F.FORMAT.items() if v["platform"] == "x"]
-        self.w["x"].lists_now = {"choices": [c for c in mine if c != "fans"] + ["left_out"], "formats": [f for f in fs if f != "x_poll"]}; got = self.x.watch.look(D0)
-        self.assertEqual([(d["kind"], d["id"], d["what"]) for d in got], [("choice", "left_out", "new"), ("choice", "fans", "gone"), ("format", "x_poll", "gone")]); self.assertEqual(self.x.watch.look(D0 + 6), []); self.assertEqual(self.x.watch.look(D0 + 7), [])       # once a week, and nothing twice
-        with self.assertRaises(PermissionError): self.x.watch.decide("una", 2, True, D0 + 20, D0)
-        self.assertEqual(self.x.watch.going, {}); self.assertEqual(self.x.watch.decide("lea", 1, True, today=D0), ""); self.assertEqual(self.x.watch.decide("lea", 2, True, D0 + 20, D0), ""); self.assertEqual(self.x.watch.decide("lea", 3, True, D0 + 20, D0), "")
-        self.assertEqual((self.x.watch.going, self.x.leaving), ({("x", "fans"): D0 + 20}, {"x_poll": D0 + 20})); self.w["x"].down = True; self.assertEqual(self.x.watch.look(D0 + 99), [])
+        self.w["x"].lists_now = {"choices": [c for c in mine if c != "fans"] + ["left_out"], "formats": [f for f in fs if f != "x_poll"]}; got = self.x.changed.look(D0)
+        self.assertEqual([(d["kind"], d["id"], d["what"]) for d in got], [("choice", "left_out", "new"), ("choice", "fans", "gone"), ("format", "x_poll", "gone")]); self.assertEqual(self.x.changed.look(D0 + 6), []); self.assertEqual(self.x.changed.look(D0 + 7), [])       # once a week, and nothing twice
+        with self.assertRaises(PermissionError): self.x.changed.decide("una", 2, True, D0 + 20, D0)
+        self.assertEqual(self.x.changed.going, {}); self.assertEqual(self.x.changed.decide("lea", 1, True, today=D0), ""); self.assertEqual(self.x.changed.decide("lea", 2, True, D0 + 20, D0), ""); self.assertEqual(self.x.changed.decide("lea", 3, True, D0 + 20, D0), "")
+        self.assertEqual((self.x.changed.going, self.x.leaving), ({("x", "fans"): D0 + 20}, {"x_poll": D0 + 20})); self.w["x"].down = True; self.assertEqual(self.x.changed.look(D0 + 99), [])
         _, bad = self.one(["x_video"], {"fans": ["@kofare"]}, last=D0 + 19); self.assertEqual(bad, [])
         _, bad = self.one(["x_video"], {"fans": ["@kofare"]}, last=D0 + 20); self.assertEqual(bad, [[0, "who", "choice", "x", "fans", "gone"]])
 
@@ -82,18 +82,18 @@ class Better(Base):
                 f, all_ = kinds[p]; who = {k: v for k, v in all_.items() if r.random() < 0.5}; groups.append({"formats": [f], "weight": 1, "hours": [], "who": {**RW, **who}})
             i, bad = self.one([], groups=groups, total=6_000); self.assertEqual(bad, []); ads[i] = groups
             for m, g in enumerate(groups): p = F.FORMAT[g["formats"][0]]["platform"]; k = p if not m else f"{p}.{m + 1}"; hand |= {(i, k, c) for c in g["who"] if (p, c) in gone}
-        self.x.watch.going.update(gone); org = self.x._org("una"); rows = self.x.watch.touched(org); self.assertEqual({(x["campaign"], x["platform"], x["choice"]) for x in rows}, hand); self.assertEqual(len(rows), len(hand)); self.assertGreater(len(hand), 150)
+        self.x.changed.going.update(gone); org = self.x._org("una"); rows = self.x.changed.touched(org); self.assertEqual({(x["campaign"], x["platform"], x["choice"]) for x in rows}, hand); self.assertEqual(len(rows), len(hand)); self.assertGreater(len(hand), 150)
         self.assertEqual({tuple(x["fix"]) for x in rows}, {("without", "stop")}); self.assertEqual([x["day"] for x in rows], sorted(x["day"] for x in rows))
         yes = [x for n, x in enumerate(rows) if n % 5 == 0]; fixed = {}
-        for x in yes: self.assertEqual(self.x.watch.fix("una", x["campaign"], x["platform"], x["choice"], "without"), ""); fixed.setdefault((x["campaign"], x["platform"]), set()).add(x["choice"])
+        for x in yes: self.assertEqual(self.x.changed.fix("una", x["campaign"], x["platform"], x["choice"], "without"), ""); fixed.setdefault((x["campaign"], x["platform"]), set()).add(x["choice"])
         whole = {i: self.x.camps[i]["whole"] for i in ads}
         for day in range(D0 + 19, D0 + 25):
-            for i in ads: self.x.watch.ended(i, day)
+            for i in ads: self.x.changed.ended(i, day)
         for i, groups in ads.items():
             for m, g in enumerate(groups):
                 p = F.FORMAT[g["formats"][0]]["platform"]; k = p if not m else f"{p}.{m + 1}"; hit = {c for c in g["who"] if (p, c) in gone}; c = self.x.camps[i]; ok = fixed.get((i, k), set()); live = c["reach"]._live(k)
                 self.assertEqual(live, hit <= ok, (i, k)); w = c["of"][k]["who"]; self.assertEqual(w, {f: v for f, v in g["who"].items() if f not in ok})                    # what still runs is as chosen, or as a person said
-        self.assertEqual(self.x.watch.touched(org), []); self.assertEqual({i: self.x.camps[i]["whole"] for i in ads}, whole)
+        self.assertEqual(self.x.changed.touched(org), []); self.assertEqual({i: self.x.camps[i]["whole"] for i in ads}, whole)
 
     # ---- 229
     def test_the_last_day_to_cancel_is_told_at_each_step_once(self):

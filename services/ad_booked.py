@@ -60,7 +60,7 @@ class AdBooked:
                     if e["id"] == event and [e["start"], e["end"]] != [start, end]: was = was or [e["start"], e["end"]]
                 if was and platform_of(k) == platform: c["of"][k] = {**g, "who": {**g["who"], "events": [{**e, "start": start, "end": end} if e["id"] == event else e for e in g["who"]["events"]]}}; shut = not self._runs(c, k)
                 else: continue
-                if shut: self.x.watch._leave(i, k); c["notes"].append({"what": "event_out", "platform": k})
+                if shut: self.x.changed._leave(i, k); c["notes"].append({"what": "event_out", "platform": k})
                 elif k in c["refs"]: self.x.steady.due(i, k)
             if not was: continue
             for (n, k), r in self.rows.items():
@@ -83,6 +83,6 @@ class AdBooked:
         if how == "keep": r["off"] = None; r["told"] = [r["cancel_by"]]; return ""
         s = self.x.world[platform_of(k)].unbook(c["refs"].get(k), f"unbook:{i}:{k}")
         if not s.get("ok"): return "late" if s.get("refused") == "late" else "waits"
-        r["state"] = "cancelled"; self.x.watch._leave(i, k); self.x.control._keep(c["org"], who, "unbooked", i, "", k, platform=k); self.x._log("adbooked.cancelled", campaign=i, platform=k)
+        r["state"] = "cancelled"; self.x.changed._leave(i, k); self.x.control._keep(c["org"], who, "unbooked", i, "", k, platform=k); self.x._log("adbooked.cancelled", campaign=i, platform=k)
         for _ in range(2): self.x.turn(i)
         return ""

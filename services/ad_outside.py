@@ -33,7 +33,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.watch = AdWatch(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -153,7 +153,7 @@ class AdOutside:
         out = {}
         for n, g in enumerate(c["groups"]):
             for p in sorted({F.FORMAT[f]["platform"] for f in g["formats"]}):
-                if x := self.lists.turned(org, p, {**g["who"], **CH.money(c), **({"run": [c["start"], c["end"]], "gone": self.watch.gone(p, c["end"])} if "start" in c else {})}, c["goal"])[2]: out.setdefault(n, {})[p] = x
+                if x := self.lists.turned(org, p, {**g["who"], **CH.money(c), **({"run": [c["start"], c["end"]], "gone": self.changed.gone(p, c["end"])} if "start" in c else {})}, c["goal"])[2]: out.setdefault(n, {})[p] = x
         return out
 
     def offers(self, who, formats, countries, total):
@@ -537,7 +537,7 @@ class AdOutside:
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
         self.button.day(i); self.detail.follow(i); self.extras.follow(i, day)
         m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")}, {k: Q.lately(c["by_day"], k) for k in c["refs"] if any(k in v for v in c["by_day"].values())})
-        today_ = int(time.time()) // 86400 if day is None else day; self._ended(i, today_); self.watch.ended(i, today_); self.better.note(i, today_)
+        today_ = int(time.time()) // 86400 if day is None else day; self._ended(i, today_); self.changed.ended(i, today_); self.better.note(i, today_)
         self.advance(c["org"], day, i)
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m
