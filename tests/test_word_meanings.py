@@ -30,6 +30,7 @@ PAIRS = [
     ("work:wk_col_left", "shell:ppl_at_vstate_left", ()),      # what remains / has gone
     ("gate:ga_p_move", "pos:change", ()),      # change it / coins back
     ("shell:ppl_qu_r_left", "office:bo_left_n", ()),      # left the line / still free
+    ("emulators/merchant-phone:drv_title", "office:gd_driver", ("hi", "sd", "ur")),  # a device's software / a person who drives
 ]
 
 
