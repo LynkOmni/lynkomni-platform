@@ -116,6 +116,7 @@
   {"id": "meta_stories_photo", "platform": "meta", "family": "photo", "shapes": ["v"], "words": {"text": [5, 125], "headline": [5, 40], "description": [5, 30]}, "buy": "self", "opens": ["page"]},
   {"id": "meta_reels", "platform": "meta", "family": "short", "shapes": ["v"], "words": {"text": [5, 125], "headline": [5, 40], "description": [5, 30]}, "buy": "self", "opens": ["page"], "seconds": [1, 90]},
   {"id": "meta_stories", "platform": "meta", "family": "short", "shapes": ["v"], "words": {"text": [5, 125], "headline": [5, 40], "description": [5, 30]}, "buy": "self", "opens": ["page"], "seconds": [1, 60]},
+  {"id": "meta_trending", "platform": "meta", "family": "short", "shapes": ["v"], "words": {"text": [5, 125], "headline": [5, 40], "description": [5, 30]}, "buy": "booked", "opens": ["page"], "seconds": [1, 60], "tier": "max"},
   {"id": "meta_feed_video", "platform": "meta", "family": "video", "shapes": ["p45", "sq"], "words": {"text": [5, 125], "headline": [5, 40], "description": [5, 30]}, "buy": "self", "opens": ["page"], "seconds": [1, 14460]},
   {"id": "meta_instream", "platform": "meta", "family": "video", "shapes": ["w", "sq"], "words": {"text": [5, 125], "headline": [5, 40], "description": [5, 30]}, "buy": "self", "opens": ["page"], "seconds": [5, 600]},
   {"id": "meta_cards", "platform": "meta", "family": "cards", "shapes": ["sq"], "words": {"text": [5, 125], "headline": [5, 40], "description": [5, 30]}, "buy": "self", "opens": ["page"], "cards": [2, 10]},

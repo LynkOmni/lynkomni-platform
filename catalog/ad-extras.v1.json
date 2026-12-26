@@ -1,0 +1,23 @@
+{
+ "version": 1, "agreed": "Owner, 26 December 2026 (ADS, piece 8; improvements 177 and 178)",
+ "rule": "What a business can add to an ad at one platform beyond its photo, video and words: tags on products, a reminder, more links, the tag of an offer. Each stands in the kinds of ad named in formats and nowhere else; the ad runs without it elsewhere. kind says what is asked for: products (the shop's own, in stock), event (its name and when it begins), links (pages of the same website), offer (one the shop really has, so that no discount is made up). An extra whose product is sold out or whose offer ends leaves by itself, at once. letters counts a wide sign, as in Chinese, Japanese and Korean, as wide says. Every entry names its source and the day it was read; unsure marks what could not be confirmed. Working values.",
+ "kinds": ["products", "event", "links", "offer"],
+ "name": 60,
+ "sources": {
+  "ig_tags": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/product-tagging",
+  "ig_tags_ads": "https://help.instagram.com/iphone-app/772817050237551",
+  "ig_reminder": "https://developers.facebook.com/documentation/ads-commerce/instagram/marketing-api/guides/reminder-ads",
+  "ig_reminder_help": "https://help.instagram.com/ipad-app/608516284521755",
+  "yt_products": "https://support.google.com/google-ads/answer/10430643",
+  "yt_links": "https://support.google.com/google-ads/answer/2375416",
+  "yt_links_form": "https://support.google.com/displayvideo/answer/9346107",
+  "yt_offer": "https://ppc.land/google-demand-gen-ads-can-now-show-discount-tags-on-youtube-shorts/"
+ },
+ "extras": [
+  {"id": "ig_tags", "platform": "meta", "kind": "products", "formats": ["meta_feed", "meta_feed_video", "meta_cards"], "least": 1, "most": 20, "each": 5, "source": "ig_tags", "day": "2026-12-26"},
+  {"id": "ig_reminder", "platform": "meta", "kind": "event", "formats": ["meta_feed", "meta_feed_video", "meta_stories", "meta_stories_photo", "meta_reels", "meta_cards"], "goals": ["seen", "watch", "event", "sales"], "ends_after": true, "remind": ["15min", "1day", "3day", "7day"], "source": "ig_reminder", "day": "2026-12-26"},
+  {"id": "yt_products", "platform": "google", "kind": "products", "formats": ["youtube_shorts", "youtube_skip", "youtube_feed", "google_demand"], "least": 4, "most": 50, "source": "yt_products", "day": "2026-12-26"},
+  {"id": "yt_links", "platform": "google", "kind": "links", "formats": ["youtube_skip", "youtube_no_skip"], "least": 2, "most": 4, "letters": 25, "wide": 2, "source": "yt_links", "day": "2026-12-26", "unsure": true},
+  {"id": "yt_offer", "platform": "google", "kind": "offer", "formats": ["youtube_shorts", "youtube_skip"], "with": "yt_products", "source": "yt_offer", "day": "2026-12-26", "unsure": true}
+ ]
+}
