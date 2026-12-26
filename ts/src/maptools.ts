@@ -57,7 +57,7 @@ export class MapTools {
   /** While an area is drawn: its points, its size, and from the third point on its name. */
   drawHtml(): string {
     const P = this.points, size = P.length > 2 ? `<p class="mp-sub">${this.h.esc(this.square(mpAreaM2(P)))}</p><label for="mp-x-name">${this.X("mp_name")}</label><input id="mp-x-name" class="mp-inp" data-in="map:x-name" maxlength="${DRAWN_NAME}" value="${this.h.esc(this.name)}" placeholder="${this.X("mp_d_x")}">` : "";
-    return `<p class="mp-sub">${this.X("mp_k_draw_s")}</p>${size}${this.draw_says ? `<p role="alert" class="mp-said">${this.h.esc(this.draw_says)}</p>` : ""}<div class="mp-row">${P.length > 2 ? this.h.btn("x-dsave", this.h.t("mp_k_save_area"), { main: true }) : ""}${P.length ? this.h.btn("x-undo", this.h.t("mp_k_undo")) : ""}${this.h.btn("x-clear", this.h.t("mp_k_cancel"))}</div>`;
+    return `<p class="mp-sub">${this.X("mp_k_draw_s")}</p>${size}${this.draw_says ? `<p role="status" class="mp-said">${this.h.esc(this.draw_says)}</p>` : ""}<div class="mp-row">${P.length > 2 ? this.h.btn("x-dsave", this.h.t("mp_k_save_area"), { main: true }) : ""}${P.length ? this.h.btn("x-undo", this.h.t("mp_k_undo")) : ""}${this.h.btn("x-clear", this.h.t("mp_k_cancel"))}</div>`;
   }
   inside(a: MtDrawn, o: MtInside): MtInside["items"] { return o.items.filter((x) => locInZone(x.at, { shape: "polygon", points: a.pts })); }
   /** The person's own areas: how many of the page's things are in each, and all of them chosen with one press where the page can. */
