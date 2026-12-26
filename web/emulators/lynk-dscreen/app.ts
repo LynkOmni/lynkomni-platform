@@ -14,6 +14,9 @@ import type { QuLook, QuPlan } from "../../../ts/src/queuedesk.js";
 import { SurveyDesk, svScreenView } from "../../../ts/src/surveydesk.js";
 import type { SvPlan } from "../../../ts/src/surveydesk.js";
 import type { AtTier } from "../../../ts/src/attenddesk.js";
+import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { markFor } from "../../../ts/src/brand.js";
+import { dlHead, dressDevice } from "../../../ts/src/devicelook.js";
 import { ckBoardHtml } from "../../../ts/src/scanview.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
@@ -32,6 +35,10 @@ const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel)
 const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+/** The business's own look on this device (106.9): a sample shop's name and colour, switched on from the panel. */
+setBrandPlaceholders({ person: "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
+let OWN = false;
+const own = (): { name: string; colour: string } | null => (OWN ? { name: t("ds_place"), colour: "#15803D" } : null);
 const Q = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue);
 /** LynkSurvey on the same wall: the live poll builds up as people answer (never below 5 answers) with the QR to answer. */
 const SV = new SurveyDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.survey);
@@ -73,9 +80,10 @@ function drawScreen(): void {
   if (S.bet) {   // LynkBet's board inside the shop (blueprint 86): the operator's odds and results, a sample
     const now = Math.floor(Date.now() / 1000); el.innerHTML = bfBoardHtml(bfSample(() => now, 100, betAdultAge(null)), { t, hour: (x) => clock(x * 1000), online: () => S.online }, now); $("#till").innerHTML = ""; return;
   }
-  if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
-  el.innerHTML = quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
+  if (S.poll) { el.innerHTML = dlHead("queue_screen", "poll", own()) + svScreenView(SV, look()); dressDevice(el, "queue_screen", "poll", own(), S.dark ? "dark" : "light"); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
+  el.innerHTML = dlHead("queue_screen", "queue", own()) + quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
     + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:again" ${top ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
+  dressDevice(el, "queue_screen", "queue", own(), S.dark ? "dark" : "light");
   const key = top ? `${top.id}:${top.calls}` : "";
   if (top && key !== S.said) chime(quVoice(Q, top, t), W.htmlLang());
   S.said = key;
@@ -93,10 +101,10 @@ function panel(): void {
   const langs = Object.keys(DATA.i18n);
   $("#panel").innerHTML = panelHtml(["online", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS })
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
-      <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label></div>` + DEV.control();
+      <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label></div>` + `<div class="ctl-extra"><label><input type="checkbox" data-kctl="own" ${OWN ? "checked" : ""}> <span>${esc(t("bd_title"))}</span></label></div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "check-board", "check-answer", "bet-board"], (k) => {
-    S.poll = k === "live-poll"; S.bet = k === "bet-board"; S.check = k === "check-board" ? "" : k === "check-answer" ? "real" : undefined;
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "own-look", "back-soon", "live-poll", "check-board", "check-answer", "bet-board"], (k) => {
+    OWN = k === "own-look"; S.poll = k === "live-poll"; S.bet = k === "bet-board"; S.check = k === "check-board" ? "" : k === "check-answer" ? "real" : undefined;
     for (const c of Q.counters) { if (c.serving) Q.finish(c.id, "served"); Q.counterState(c.id, "open"); }
     while (Q.waiting().length < 4) Q.issue("SRV", false, "reception");
     const [c1, c2] = Q.counters;
@@ -114,6 +122,7 @@ function main(): void {
     const el = e.target as HTMLInputElement & HTMLSelectElement;
     if (el.dataset["kctl"] === "second") { S.second = el.value; draw(); return; }
     if (el.dataset["kctl"] === "only") { Q.joinFrom = el.checked ? "only_at_the_place" : "anywhere"; draw(); return; }
+    if (el.dataset["kctl"] === "own") { OWN = el.checked; draw(); return; }
     if (DEV.change(el)) return;
     if (panelChange(el, S, DATA, { tiers: TIERS })) panel(); draw();
   });

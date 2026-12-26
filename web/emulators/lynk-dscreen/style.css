@@ -39,3 +39,5 @@
 .tv[data-turn="sideways"] { inline-size: 420px; } .tv[data-turn="sideways"] .tvscreen { block-size: 700px; overflow-y: auto; }
 .tv[data-turn="sideways"] .tvscreen .qscreen { grid-template-columns: minmax(0, 1fr); } .tv[data-turn="sideways"] .tvscreen .qscreen > * { grid-column: 1; grid-row: auto; }
 .tv[data-turn="sideways"] .tvscreen .qs-list { max-block-size: none; }
+/* The business's own name on top (106.9): its name stands there once, beside its logo */
+.tvscreen .dl-head { justify-content: flex-start; } .tvscreen .dl-head + .qscreen .qs-title { display: none; } .tvscreen .dl-head .own-name strong { font-size: 22px; }

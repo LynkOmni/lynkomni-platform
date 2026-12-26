@@ -131,9 +131,10 @@ class TranslationLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act="tile:reports"]'); check("sales")
         pg.keyboard.press("Escape"); pg.click('[data-act="tile:settings"]'); check("settings")
         # REAL NAME UPDATE 103.9: a customer changes a name with help at a shop or agent point
-        pg.click('[data-act="go:namehelp"]'); check("name help code"); pg.fill("#nhCode", "222222"); pg.evaluate("document.querySelector('[data-act=\"nh:code\"]').click()"); check("name help wrong code")
-        pg.fill("#nhCode", "4MN8RT"); pg.evaluate("document.querySelector('[data-act=\"nh:code\"]').click()"); check("name help name"); pg.fill("#nhName", "Ama Serwaa Mensah")
-        pg.evaluate("document.querySelector('[data-act=\"nh:ask\"]').click()"); check("name help asked"); pg.click('.keypad [data-act="menu"]'); pg.click('[data-act="tile:settings"]')
+        pg.click('[data-act="go:namehelp"]'); check("name help code")
+        for box, value, go, name in (("nhCode", "222222", "nh:code", "wrong code"), ("nhCode", "4MN8RT", "nh:code", "name"), ("nhName", "Ama Serwaa Mensah", "nh:ask", "asked")):
+            pg.evaluate("([b, v, a]) => { const e = document.getElementById(b); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector(`[data-act='${a}']`).click(); }", [box, value, go]); check(f"name help {name}")
+        pg.click('.keypad [data-act="menu"]'); pg.click('[data-act="tile:settings"]')
         pg.click('[data-act="go:count"]')
         for k in "5000":
             pg.keyboard.press(k)

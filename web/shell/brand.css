@@ -74,3 +74,5 @@
 .bd-marked-pic .ph-pic { display: block; inline-size: 100%; }
 .bd-mark { position: absolute; border: 2px solid var(--status-danger-text); border-radius: var(--radius-small); box-shadow: 0 0 0 2px var(--bg-surface); pointer-events: none; }
 .own-head { display: flex; align-items: center; gap: 10px; min-inline-size: 0; } .own-name { display: grid; min-inline-size: 0; overflow-wrap: anywhere; } .own-name strong { font-size: 16px; }
+/* On the devices customers stand in front of (ts/src/devicelook.ts, 106.9): the business on top of its own step */
+.dl-head { display: flex; justify-content: center; } .dl-head .own-head { gap: 12px; text-align: start; }
