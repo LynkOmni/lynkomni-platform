@@ -48,6 +48,7 @@ class ChatWorld:
         create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
         create table if not exists cw_write(guest text, at int);
         create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, unique(business, ref));
+        create table if not exists cw_voice(business text, ref text, conv text, customer int, file text, seconds int, at int, words text, lang text, sure int, primary key(business, ref));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
         create table if not exists cw_agree(id text primary key, state text, a text, words text, business text, conv text);
@@ -217,12 +218,49 @@ class ChatWorld:
                 rows[i].update(text=text, translated=True)
         return rows
 
+    # ---- voice messages in words (22 and 24) ------------------------------------------------------------------------------------------
+    def voice(s, business, conv, ref, customer, file, seconds, at, door=None):
+        """A voice message joins the conversation at once; its words follow when the speech partner sends them (door, services_partners.py
+        SpeechPartner; None until one is signed in the country). The voice itself is only its LynkFiles reference."""
+        if type(seconds) is not int or not 0 < seconds <= W.RULES["team"]["voicemail_seconds"]: return {"ok": False, "why": "length"}
+        if not file or not s._thread(business, conv): return {"ok": False, "why": "missing"}
+        with s.db: s.db.execute("insert or ignore into cw_voice(business, ref, conv, customer, file, seconds, at) values(?,?,?,?,?,?,?)", (business, ref, conv, int(customer), file, seconds, at))
+        return {"ok": True, "written": s.voice_words(business, ref, door.write(ref, file)) if door else False}
+
+    def voice_words(s, business, ref, got):
+        """The partner's own answer, written by the cloud alone, once. Card numbers and codes are hidden before anything is kept."""
+        row = s._one("select conv, words from cw_voice where business=? and ref=?", business, ref)
+        if not row or row[1] or not isinstance(got, dict): return False
+        words, lang, sure = got.get("words"), got.get("lang"), got.get("sure")
+        if not isinstance(words, str) or not words.strip() or not isinstance(lang, str) or not lang or type(sure) is not int or not 0 <= sure <= 10000: return False
+        kept = s.p.vault.put(row[0], "chat_words", mask(words, [*WORDS.get(lang.split("-")[0], []), *WORDS["en"]])["text"])
+        with s.db: s.db.execute("update cw_voice set words=?, lang=?, sure=? where business=? and ref=?", (kept, lang, sure, business, ref))
+        return True
+
+    def voices(s, business, conv, lang):
+        """Each voice message for one reader: its words in their language with the original beside them, or the state in a word: waiting (no
+        words yet), unclear (not heard well, never translated) or original (no safe translation). The voice is always there."""
+        from services import translation
+        out = []
+        for ref, cust, file, sec, at, words, source, sure in s.db.execute("select ref, customer, file, seconds, at, words, lang, sure from cw_voice where business=? and conv=? order by at, ref", (business, conv)).fetchall():
+            text = s.p.vault.get(words) if words else None
+            m = {"ref": ref, "customer": bool(cust), "voice": file, "seconds": sec, "at": at, "text": text, "original": None, "lang": source, "state": None}
+            if text is None: m["state"] = "waiting"
+            elif sure < W.RULES["team"]["speech"]["sure_from_bp"]: m["state"] = "unclear"
+            elif source.split("-")[0] != lang.split("-")[0]:
+                try: got = translation.run(s.words, [text], source, lang)[0][0] if s.words else None
+                except Exception: got = None
+                if got: m.update(text=got, original=text, lang=lang)
+                else: m["state"] = "original"
+            out.append(m)
+        return out
+
     def forget(s, business, conv):
-        """A person asked for the chat to be deleted: the words go for good, the counts stay."""
+        """A person asked for the chat to be deleted: the words go for good, the counts stay. voices are the LynkFiles recordings to delete."""
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
-        n = s.p.vault.delete_subject(conv)
-        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
-        return {"ok": True, "words": n}
+        n, voices = s.p.vault.delete_subject(conv), [f for f, in s.db.execute("select file from cw_voice where business=? and conv=?", (business, conv))]
+        with s.db: s.db.execute("delete from cw_voice where business=? and conv=?", (business, conv)); s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        return {"ok": True, "words": n, "voices": voices}
 
     # ---- the month's conversations ---------------------------------------------------------------------------------------------------
     @staticmethod

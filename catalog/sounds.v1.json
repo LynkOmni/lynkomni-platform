@@ -238,9 +238,11 @@
     },
     {
       "id": "read_aloud",
-      "what": "Read this aloud: help and safety articles read by the device's own voice",
+      "what": "Read this aloud: help and safety articles, and a customer's voice message in LynkChat, read by the device's own voice",
       "emulators": [
         "help-center",
+        "merchant-phone",
+        "owner-web",
         "safety-page"
       ],
       "switch": "Silent until the person presses Read this aloud; the same button stops it, at the volume of Sounds and vibration",

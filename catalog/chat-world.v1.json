@@ -575,6 +575,13 @@
   ],
   "practice_min": 100,
   "calls_never_recorded_without": "a yes from everyone on the call",
+  "speech": {
+   "sure_from_bp": 8000,
+   "captions_shown": 6,
+   "line_chars": 600,
+   "picture_spots": 9,
+   "rule": "The first words of a caption show as they are said and a finished line never changes. A line that was not heard clearly says so and is never guessed. A translation counts only when its numbers, dates and names are the same as in the original, and the original always stands beside it. Card numbers and codes are hidden. Captions are kept only for the time a recording was on, with everyone's yes; the rest is gone when the call ends. An interpreter is someone more on the call: the price is agreed first, and recording stops until they said yes too."
+  },
   "week_top": 10,
   "rating": {
    "scale": 5,
@@ -803,29 +810,29 @@
    "n": 21,
    "name": "Call from the chat",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts call (call partner on a test version); practice page cht_calls"
+   "state": "screen",
+   "where": "chatteam.ts call; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 22,
    "name": "Voicemail in writing",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts voicemail (speech partner on a test version); practice page cht_calls"
+   "state": "screen",
+   "where": "chatspeech.ts VoiceNotes; services/chat_world.py voice, voice_words, voices; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 23,
    "name": "Show it live",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts draw, record"
+   "state": "screen",
+   "where": "chatteam.ts draw, record; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 24,
    "name": "Speak your language, hear theirs",
    "group": "team",
-   "state": "partner",
-   "where": "speech partner"
+   "state": "screen",
+   "where": "chatspeech.ts VoiceNotes, read aloud by readaloud.ts; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 25,
@@ -838,8 +845,8 @@
    "n": 26,
    "name": "Live captions",
    "group": "team",
-   "state": "partner",
-   "where": "speech partner"
+   "state": "screen",
+   "where": "chatspeech.ts LiveCaptions, Interpreters; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 27,
@@ -915,8 +922,8 @@
    "n": 37,
    "name": "The call desk",
    "group": "team",
-   "state": "partner",
-   "where": "chatteam.ts call, voicemail; practice page cht_calls"
+   "state": "screen",
+   "where": "chatteam.ts call, voicemail; page cht_calls; real calls and words wait for the call partner (svc_call_partner)"
   },
   {
    "n": 38,
