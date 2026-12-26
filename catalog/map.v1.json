@@ -417,6 +417,16 @@
   ],
   "rule": "Best time to leave comes only from at least five finished trips on the same way, near the same hour, on the same kind of day. A usual wait comes only from five different vehicles in the last day. A person's own trips are kept only after they ask, on their device. Said as usual, never as a promise."
  },
+ "rain": {
+  "wet_um": 100,
+  "walk_s": 300,
+  "near_m": 40000,
+  "step_min": 30,
+  "ahead_min": 720,
+  "worth_s": 300,
+  "old_s": 21600,
+  "rule": "The driest time to leave comes only from a forecast with its source and its time. A forecast older than six hours, or one that does not reach every part of the way, is not known, and that is said. Leaving later is proposed only when it saves at least five minutes of rain. Said as expected, never as a promise, and never as safe."
+ },
  "screen": {
   "cell_px": 64,
   "max_marks": 2000,

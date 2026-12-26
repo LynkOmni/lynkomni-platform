@@ -3419,7 +3419,7 @@
    "sandbox": "services.movement_partners:SandboxWeather",
    "needed_from_provider": [
     "commercial weather data agreement",
-    "hourly wind and wave forecasts by place",
+    "hourly wind, wave and rain forecasts by place",
     "attribution rules",
     "price inside the plan or shown first"
    ],
@@ -3433,7 +3433,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Sea and Air. Read against the owner's own limits; an old or missing forecast is unknown and nothing is ever called safe.",
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Sea and Air. LynkMap asks it for the rain on a way (MAP 46): a few rounded places and hours, never a person. Read against the owner's own limits; an old or missing forecast is unknown and nothing is ever called safe.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",

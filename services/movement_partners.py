@@ -130,8 +130,12 @@ class SandboxIotSim(IotSim):
 class WeatherData:
     """Wind and wave forecasts along a planned way, hour by hour, for LynkMotion Sea and Air. Whole numbers only: seconds,
     millimetres a second and millimetres. The answer always carries its source and the time it was made; LynkMotion reads it
-    against the owner's own limits and never calls anything safe."""
+    against the owner's own limits and never calls anything safe. LynkMap asks for the rain (MAP 46) at places of a way, in
+    thousandths of a millimetre for each hour: only places and hours are asked about, never a person or a vehicle."""
     def forecast(self, way, from_t, to_t):
+        raise NotImplementedError
+
+    def rain(self, places, from_t, to_t):
         raise NotImplementedError
 
 
@@ -147,6 +151,15 @@ class SandboxWeather(WeatherData):
         hours = min(self.MAX_HOURS, (to_t - from_t + 3599) // 3600)
         return {"ok": True, "source": "Sample", "made": from_t, "status": "sandbox",
                 "hours": [{"t": from_t + h * 3600, "wind_mms": 4000, "wave_mm": 500} for h in range(hours + 1)]}
+
+    def rain(self, places, from_t, to_t):
+        if not places or to_t <= from_t:
+            return {"ok": False, "reason": "nothing_asked"}
+        if any(not (isinstance(a, int) and isinstance(b, int) and abs(a) <= 90_000_000 and abs(b) <= 180_000_000) for a, b in places):
+            return {"ok": False, "reason": "place"}
+        first = from_t - from_t % 3600; hours = min(self.MAX_HOURS, (to_t - first + 3599) // 3600)
+        return {"ok": True, "source": "Sample", "made": from_t, "status": "sandbox",
+                "cells": [{"at": [a, b], "hours": [{"t": first + h * 3600, "um": 2000 if h < 2 else 0} for h in range(hours)]} for a, b in places]}
 
 
 class DroneZones:

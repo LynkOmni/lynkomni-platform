@@ -119,6 +119,21 @@ class OnThePlatform(unittest.TestCase):
         with mock.patch.object(M, "enabled", lambda c, x: x == "traffic_data"): got = self.c.traffic("KE", box, ["e1", "e2"], P, now=T0 + 5)
         self.assertEqual({k: (v["mms"], v["source"]) for k, v in got.items()}, {"e1>big": (6_000, "LynkOmni"), "e2>big": (4_000, "Sample")}); self.assertFalse(P.speeds(5, 0, 1, 1, ["e1"], T0)["ok"])
 
+    def test_the_rain_on_a_way_comes_only_from_the_signed_weather_partner(self):
+        from unittest import mock
+        from services import map_cloud as M
+        from services.movement_partners import SandboxWeather
+        P, line = SandboxWeather(), [[-1_284_300, 36_821_500], [-1_290_000, 36_800_000], [-1_300_000, 36_780_000]]
+        self.assertIsNone(self.c.rain("KE", line, 1_200, P, now=T0)); self.assertIsNone(self.c.rain("KE", line, 1_200, now=T0))      # nobody signed, nobody asked
+        with mock.patch.object(M, "enabled", lambda c, x: x == "weather_data"):
+            got = self.c.rain("KE", line, 1_200, P, now=T0); self.assertEqual((got["source"], got["made"]), ("Sample", T0))
+            self.assertEqual([c["at"] for c in got["cells"]], [[-1_300_000, 36_800_000]], "rounded places, each once: the exact way never leaves")
+            self.assertEqual([h["um"] for h in got["cells"][0]["hours"]][:3], [2_000, 2_000, 0]); self.assertTrue(all(type(h["um"]) is int for h in got["cells"][0]["hours"]))
+            for bad in ({"ok": False}, {"ok": True, "source": "", "made": T0, "cells": []}, {"ok": True, "source": "x", "made": T0 - 21_601, "cells": []}, {"ok": True, "source": "x", "made": T0, "cells": [{"at": [0, 0], "hours": [{"t": T0, "um": 1.5}]}]}):
+                with mock.patch.object(P, "rain", lambda *a, bad=bad: bad): self.assertIsNone(self.c.rain("KE", line, 1_200, P, now=T0))
+            self.assertIsNone(self.c.rain("KE", line[:1], 1_200, P, now=T0))
+        self.assertFalse(P.rain([], T0, T0 + 1)["ok"]); self.assertFalse(P.rain([(99_000_000, 0)], T0, T0 + 1)["ok"])
+
     def test_how_exact_a_country_is_is_said_only_from_enough_trips_of_enough_people(self):
         self.assertFalse(self.c.finished("p0", "KE", 1_000, 1_050, now=T0))
         for i in range(5): self.c.share_speed(f"p{i}")

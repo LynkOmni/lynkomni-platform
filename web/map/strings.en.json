@@ -563,5 +563,12 @@
  "mp_v_other": "Tolls, parking and other costs ({currency})",
  "mp_v_people": "People sharing the cost",
  "mp_v_all": "All together: about {cost}.",
- "mp_v_each": "For each person: about {cost}."
+ "mp_v_each": "For each person: about {cost}.",
+ "mp_rn_now": "If you leave now: about {time} of rain on the way.",
+ "mp_rn_dry": "If you leave now: no rain expected on the way.",
+ "mp_rn_best": "Least rain: leave at {at}, about {time} of rain.",
+ "mp_rn_best_dry": "Least rain: leave at {at}, no rain expected.",
+ "mp_rn_same": "Waiting does not avoid the rain.",
+ "mp_rn_unknown": "The rain on this way is not known.",
+ "mp_rn_from": "Rain forecast: {source}, {time}."
 }

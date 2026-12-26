@@ -34,6 +34,8 @@ import type { LocPlace } from "./location.js";
 import { LiveTimes, mtDay, mtWay } from "./maptime.js";
 import type { MtDay } from "./maptime.js";
 import { MtfTeacher } from "./maptraffic.js";
+import { mdDriest } from "./mapdry.js";
+import type { MdForecast } from "./mapdry.js";
 import { LiveDays } from "./mapday.js";
 import { mbAsked, mbFind } from "./mapshops.js";
 import type { MbFound, MbShop } from "./mapshops.js";
@@ -48,6 +50,8 @@ export interface MvHost extends MfHost {
   /** How often arrival times were right in a country, as the cloud publishes it; null where it is not measured yet. */
   /** Businesses that put themselves on the map; left out, the page shows its sample. */
   shops?: () => readonly MbShop[];
+  /** The rain expected around a way, from the signed weather partner; left out or null, the rain is said to be not known. */
+  rain?: (line: readonly LocPlace[]) => MdForecast | null;
   exact?: (country: string) => { within: number; trips: number } | null;
   /** A finished trip of a person who shares their speed. */
   finished?: (country: string, planned_s: number, took_s: number) => void;
@@ -363,7 +367,14 @@ export class MapView extends MapFrame<MvHost> {
     const now = this.h.now(), key = mtWay(this.from.at, this.to.at, this.mode), d = this.localDay(this.from.at, now), b = this.times.best(key, d.day, d.min, w.r.s), n = this.times.count(key, d.day), said = (x: string): string => `<p role="status" class="mp-said">${this.h.esc(x)}</p>`;
     const now_says = b.now ? this.dot(this.T("mp_w_now", { time: this.long(b.now.s) })) : "", best = b.best ? this.dot(this.T("mp_w_best", { at: this.clock(this.from.at, now + b.best.in_min * 60), time: this.long(b.best.s) })) : b.now ? this.T("mp_w_same") : "";
     const known = now_says || best ? `${said([now_says, best].filter(Boolean).join(" "))}<p class="mp-sub">${this.X("mp_w_from", { n: this.num(b.best?.trips ?? b.now!.trips) })}${this.pretend ? ` ${this.X("mp_w_sample")}` : ""}</p>` : `<p class="mp-sub">${this.X("mp_w_few", { n: this.num(Math.min(n, MAP_REG.times.min_trips)), all: this.num(MAP_REG.times.min_trips) })}</p>`;
-    return `<details id="mpWhen"${this.market || this.pretend ? " open" : ""}><summary>${this.X("mp_w_h")}</summary>${known}<div class="mp-row">${this.btn("market", this.T("mp_w_market"), { on: this.market })}${this.btn("x-keep", this.T("mp_y_on"), { on: this.mx.history.on })}</div></details>`;
+    return `<details id="mpWhen"${this.market || this.pretend ? " open" : ""}><summary>${this.X("mp_w_h")}</summary>${known}${this.dryHtml(w)}<div class="mp-row">${this.btn("market", this.T("mp_w_market"), { on: this.market })}${this.btn("x-keep", this.T("mp_y_on"), { on: this.mx.history.on })}</div></details>`;
+  }
+  /** The driest time to leave, from the forecast alone; without one it is said to be not known. */
+  private dryHtml(w: Way): string {
+    const now = this.h.now(), h0 = now - (now % 3600), f = this.pretend ? { source: this.T("mp_tr_sample"), made: h0, cells: [{ at: w.line[w.line.length >> 1]!, hours: Array.from({ length: 16 }, (_, i) => ({ t: h0 + i * 3600, um: i < 2 ? 2_000 : 0 })) }] } : this.h.rain?.(w.line) ?? null, d = mdDriest(f, w.line, w.r.s, now);
+    if (!d) return `<p class="mp-sub">${this.X("mp_rn_unknown")}</p>`;
+    const said = [d.now.wet_s ? this.T("mp_rn_now", { time: this.long(d.now.wet_s) }) : this.T("mp_rn_dry"), d.best ? this.T(d.best.rain.wet_s ? "mp_rn_best" : "mp_rn_best_dry", { at: this.clock(this.from.at, now + d.best.in_min * 60), time: this.long(d.best.rain.wet_s) }) : d.now.wet_s ? this.T("mp_rn_same") : ""].filter(Boolean).map((x) => this.dot(x)).join(" ");
+    return `<p role="status" class="mp-said">${this.h.esc(said)}</p><p class="mp-sub">${this.X("mp_rn_from", { source: f!.source, time: this.clock(this.from.at, f!.made) })}</p>`;
   }
   // ---- the map on another day: what is planned for it, and a way that leaves then
   readonly days = new LiveDays(); private later: { day: number; hour: number } | null = null; private planned = "";

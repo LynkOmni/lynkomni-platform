@@ -242,6 +242,19 @@ class MapCloud:
                 if type(x["mms"]) is int and x["mms"] > 0: out.setdefault(k, {"mms": x["mms"], "vehicles": None, "age_s": max(0, t - a["made"]), "source": a["source"]})
         return out
 
+    # ---- the rain on a way (MAP 46), only from the signed weather partner
+    def rain(s, country, line, took_s, partner=None, now=None):
+        """The forecast around a way for the next hours, or None when it is not known. The partner is asked about a few rounded places, never
+        about a person; an answer without its source, too old, or not in whole numbers is thrown away."""
+        N, t = R.MAP["rain"], _now(now)
+        if partner is None or len(line) < 2 or type(took_s) is not int or took_s <= 0 or not enabled(country, "weather_data"): return None
+        near = lambda x: round(x / 100_000) * 100_000
+        step = max(1, len(line) // 24); places = list(dict.fromkeys((near(a), near(b)) for a, b in [*line[::step], line[-1]]))
+        a = partner.rain(places, t, t + N["ahead_min"] * 60 + took_s)
+        if not a.get("ok") or not a.get("source") or not -60 <= t - a["made"] <= N["old_s"]: return None
+        if any(type(h["um"]) is not int or h["um"] < 0 or type(h["t"]) is not int for c in a["cells"] for h in c["hours"]): return None
+        return {"source": a["source"], "made": a["made"], "cells": a["cells"]}
+
     # ---- how exact the map is, published for every country
     def finished(s, who, country, planned_s, took_s, now=None):
         """A finished trip of somebody who shares their speed: the country, the time said and the time it took. No way, no place, only the day."""
