@@ -23,6 +23,22 @@ def plan_items():
     return out
 
 
+def includes():
+    return [{"plan": p, "tier": t, "gives": g} for (p, t), g in b.INCLUDES.items()]
+
+
+def sets():
+    """Sets of plans where one carries another inside it."""
+    r, out, plans = random.Random(7), [], plan_items()
+    some = ["lynkpos", "lynkrewards", "lynkschool", "lynkacademy"]
+    for _ in range(400):
+        fams = r.sample(some, r.randint(1, 4)) + r.sample([f for f in sorted(plans) if f not in some], r.randint(0, 5))
+        r.shuffle(fams)
+        held = [{"id": f, "tier": r.choice(sorted(plans[f])), "tiers": plans[f]} for f in fams]
+        out.append({"held": held, "price": s.plans(held, s.REGISTER["own"]["plans"]["steps"], rules=rules(), includes=b.INCLUDES)})
+    return out
+
+
 def cases():
     r, out, plans, deals = random.Random(20261226), [], plan_items(), rules()
     own = s.REGISTER["own"]["plans"]["steps"]
@@ -58,7 +74,7 @@ def cases():
         c["cuts"] = [s.cut(p, g, t, 2500) for g in ("goods", "regular") for t in ("free", "plus", "pro", "max")]
     more = [{"n": n, "each": e, "steps": s.REGISTER["own"]["extra_units"]["steps"], "units": s.units(n, e, s.REGISTER["own"]["extra_units"]["steps"])} for n in (0, 1, 9, 10, 11, 24, 25, 26, 49, 50, 51, 400) for e in (1, 99, 300, 1000)]
     bad = [{"steps": x, "least": l, "problems": s.problems(x, l)} for x, l in [([], 2500), ([[2, 1000]], 2500), ([[1, 500]], 2500), ([[3, 500], [3, 900]], 2500), ([[2, 900], [4, 500]], 2500), ([[2, 8000]], 2500), ([[2, 500]], 1000), ([[2, 5000]], 6000)]]
-    return {"about": "Shared cases for LynkSaver (tools/saver_vectors.py)", "deals": deals, "cases": out, "units": more, "problems": bad}
+    return {"about": "Shared cases for LynkSaver (tools/saver_vectors.py)", "deals": deals, "cases": out, "includes": includes(), "sets": sets(), "units": more, "problems": bad}
 
 
 def main():
@@ -67,11 +83,12 @@ def main():
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(ROOT, "ts", "src", "saver.generated.ts"), "w", encoding="utf-8") as f:
         f.write("// Written by tools/saver_vectors.py from catalog/saver.v1.json and services/billing.py. Do not edit.\n"
-                'import type { SvRule, SvSteps } from "./saver.js";\n'
+                'import type { SvIncludes, SvRule, SvSteps } from "./saver.js";\n'
                 'type OwnKind = "plans" | "ads_places" | "dev_apis" | "extra_units" | "jobs_featured";\n'
                 'type Rates = { free: number; plus: number; pro: number; max: number };\n'
                 "export const SAVER_REGISTER: { name: string; least_share_bps: number; largest_together_bps: number; own: Record<OwnKind, { kind: string; counts: string; steps: SvSteps; open: boolean; waits?: string }>; cut: { rates_bps: { goods: Rates; regular: Rates }; ceiling_usd_cents: number; free_days: number } } = " + j(reg) + ";\n"
-                "/** The other deals between LynkOmni's plans, from billing. */\nexport const SAVER_PLAN_DEALS: readonly SvRule[] = " + j(rules()) + ";\n")
+                "/** The other deals between LynkOmni's plans, from billing. */\nexport const SAVER_PLAN_DEALS: readonly SvRule[] = " + j(rules()) + ";\n"
+                "/** What a plan carries inside it, from billing. */\nexport const SAVER_INCLUDES: SvIncludes = " + j(includes()) + ";\n")
     with open(os.path.join(ROOT, "contract", "vectors", "saver.v1.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(cases(), ensure_ascii=False, separators=(",", ":")) + "\n")
 
