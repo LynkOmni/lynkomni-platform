@@ -431,6 +431,8 @@ def take(job, reply, ms=0):
                 a.update(outcome="answered" if a["back"][-1] else "unsure", why=None if a["back"][-1] else "tries_differ")
         elif want["kind"] == "rest":
             key = _rounded_like(_best_tries(a), _one_sum(job, r))
+            if key == _best_tries(a)[0]["key"] and not _weighed(job, a, r):
+                key = "bad"                                                  # "nothing is missing" without a word about each number says nothing
             a["rest"].append(key)
             if key == _best_tries(a)[0]["key"]:
                 a.update(outcome="answered", why=None)
@@ -1008,6 +1010,14 @@ def _rest(job, a):
                     out.append((v, line.strip()[:120]))
     out += [(word, line) for word, n, line in _parts(job, a) if not all(_takes_part(job, t["sum"], n) for t in tries)]
     return out[:D["rest_max"]]
+
+
+def _weighed(job, a, r):
+    """Whether a reply that keeps the agreed sum says something about every number that sum leaves out."""
+    why = r.get("why")
+    text = _plain_marks(json.dumps(why, ensure_ascii=False).lower()) if why else ""
+    said = set(map(_plain, numbers_in(text, job["decimal"]))) | (_used(job, [{"sum": r["sum"]}]) if isinstance(r.get("sum"), str) else set())
+    return all(v in said or _plain_marks(v.lower()) in text or v[:1].isdigit() and _said_in_words(Fraction(v), text) for v, _ in _rest(job, a))
 
 
 def _right_prices(job, a):

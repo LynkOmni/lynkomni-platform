@@ -457,6 +457,11 @@ function riRest(job: RiJob, a: RiAsk): [string, string][] {
   for (const [w, n, line] of riParts(job, a)) if (!tries.every((t) => riTakesPart(job, t.sum!, n))) out.push([w, line]);
   return out.slice(0, RIR.rest_max);
 }
+/** Whether a reply that keeps the agreed sum says something about every number that sum leaves out. */
+function riWeighed(job: RiJob, a: RiAsk, r: Record<string, unknown>): boolean {
+  const why = r.why, text = why ? riMarks(JSON.stringify(why).toLowerCase()) : "", said = new Set([...riNumbersIn(text, job.decimal).map(riPlain), ...(typeof r.sum === "string" ? riUsed(job, [{ key: "", sum: r.sum }]) : [])]);
+  return riRest(job, a).every(([v]) => said.has(v) || text.includes(riMarks(v.toLowerCase())) || /^[0-9]/.test(v) && riSaidInWords(riParse(v), text));
+}
 function riRightPrices(job: RiJob, a: RiAsk): boolean {
   const b = riTop(a), tries = a.tries.filter((x) => x.key === b), used = riUsed(job, tries), gain = riGain(job, a, tries);
   let s = a.sides!; const third = s[2]; if (third !== undefined && s.slice(0, 2).some((x) => JSON.stringify(x) === JSON.stringify(third)) && a.tries.every((t) => t.key === b)) s = [third];
@@ -508,7 +513,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     if (want.kind === "side" || want.kind === "side_shop") riSide(job, a, r);
     else if (want.kind === "choose") riChoose(job, a, riOneSum(job, r));
     else if (want.kind === "back") { const said = String(r.right ?? "").trim().toUpperCase(), read = /^[^A-Z]*([ABCD])(?![A-Z])/.exec(said), fits = !!read && riTurned(job, a)["ABCD".indexOf(read[1]!)] === riTop(a); a.back!.push(fits); if (read || a.back!.length > 1) { a.outcome = fits ? "answered" : "unsure"; a.why = fits ? null : "tries_differ"; } }
-    else if (want.kind === "rest") { const key = riRoundedLike(riBestTries(a), riOneSum(job, r));
+    else if (want.kind === "rest") { let key = riRoundedLike(riBestTries(a), riOneSum(job, r)); if (key === riBestTries(a)[0]!.key && !riWeighed(job, a, r)) key = "bad";   // "nothing is missing" without a word about each number says nothing
       a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
     else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } const step = riOnlyAStep(a, t); delete a.step; if (step) { a.step = t.sum!; a.stepped = true; } else { a.tries.push(t); riSameButRounded(a); riSettle(a); } riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
     riPutBack(job, a); riRuleFirst(job, a); riWordsBack(job, a); riTwice(job, a);

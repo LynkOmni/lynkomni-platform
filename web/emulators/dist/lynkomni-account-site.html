@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kdLIkkLl2S9WWcXZ6kQtxQHOpt2PJfEVWLJ7ej3g+Cc=' 'sha256-DS6os99OtyuE0QJmthTmI0KncGmkJ8K53XC4AmxvvKM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kdLIkkLl2S9WWcXZ6kQtxQHOpt2PJfEVWLJ7ej3g+Cc=' 'sha256-lBAHTfjwknujB0hjwxaaOyz/nb4gHX/LL68zpkGjHdQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -25109,6 +25109,10 @@ function riRest(job, a) {
             out.push([w, line]);
     return out.slice(0, RIR.rest_max);
 }
+function riWeighed(job, a, r) {
+    const why = r.why, text = why ? riMarks(JSON.stringify(why).toLowerCase()) : "", said = new Set([...riNumbersIn(text, job.decimal).map(riPlain), ...(typeof r.sum === "string" ? riUsed(job, [{ key: "", sum: r.sum }]) : [])]);
+    return riRest(job, a).every(([v]) => said.has(v) || text.includes(riMarks(v.toLowerCase())) || /^[0-9]/.test(v) && riSaidInWords(riParse(v), text));
+}
 function riRightPrices(job, a) {
     const b = riTop(a), tries = a.tries.filter((x) => x.key === b), used = riUsed(job, tries), gain = riGain(job, a, tries);
     let s = a.sides;
@@ -25225,7 +25229,9 @@ function riTake(job, reply, ms = 0) {
             }
         }
         else if (want.kind === "rest") {
-            const key = riRoundedLike(riBestTries(a), riOneSum(job, r));
+            let key = riRoundedLike(riBestTries(a), riOneSum(job, r));
+            if (key === riBestTries(a)[0].key && !riWeighed(job, a, r))
+                key = "bad"; // "nothing is missing" without a word about each number says nothing
             a.rest.push(key);
             if (key === riBestTries(a)[0].key) {
                 a.outcome = "answered";
@@ -28954,7 +28960,7 @@ class RianView {
         if (b.why && last)
             out.push(`<div class="rn-chips">${b.next.includes("keep") ? this.b("keep", "rn_keep") : ""}${b.next.includes("person") ? this.b("person", "rn_person") : ""}</div>`);
         if (x.state !== "writing" && versions[v] && !b.why) {
-            const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : z.from === "remembered" ? "rn_mem_title" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
+            const from = z ? (z.from === "own" || z.source === "approved_answers" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : z.from === "remembered" ? "rn_mem_title" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
             out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? this.figures(i, "ui-check", "rn_checked", "rn-ok") : !old && fig && x.check === "not_checked" ? this.figures(i, "ui-warning", "rn_not_checked", "") : !old && fig && x.check === "yours" ? this.figures(i, "ui-info", "rn_yours", "") : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
         }
         if (this.looked === i && !z && !old && x.state !== "writing")
@@ -29091,7 +29097,7 @@ class RianDemo {
                 roToNewest();
             else
                 roBack(top); }, me: { id: c.me ?? "me", adult: true, role, branch: "main", today: 0 }, plan: c.plan ?? "max", lang, langName: c.langName(), country: c.country(),
-            get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
+            get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
             now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
             models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
             records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),

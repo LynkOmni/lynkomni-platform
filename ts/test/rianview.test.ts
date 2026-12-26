@@ -47,3 +47,10 @@ test("the chat remembers when asked, uses it with its place shown, and answers f
   v.act("rn:go:use"); assert.match(v.html(), /What LynkAssist remembers[^]*our supplier delivers[^]*rn:memoff:0/); v.act("rn:memoff:0"); assert.equal(kept.length, 0); assert.match(v.html(), /Nothing remembered yet/); kept.push("our supplier delivers on Tuesdays");
   const off = make("", { memory, models: {} }); await off.v.send("When does the supplier deliver the goods?"); assert.match(off.v.html(), /our supplier delivers on Tuesdays/);
 });
+test("the shop's own approved answers are given with no model: opening hours, in the reader's language", async () => {
+  const { CaPart } = await import("../src/caview.js"), { CcView } = await import("../src/ccview.js"); assert.ok(CaPart);
+  const cc = new CcView({ t: (k: string) => k, icon: () => "", today: "2026-12-26", chip: () => "" } as unknown as ConstructorParameters<typeof CcView>[0]), A = cc.assistant.A; (cc as unknown as { draw: (p: string) => string }).draw("cht_board");
+  if (!A.live) cc.assistant.sample("ana", "max", 0);
+  assert.ok(A.approved("en").length >= 3); assert.match(A.approved("fr")[0]!.a, /Nous ouvrons/); assert.deepEqual(A.approved("sw"), []);
+  const { v, asked } = make("x", { business: () => A.approved("en") }); await v.send("When do you open?"); assert.match(v.html(), /We open from 9:00 to 17:00/); assert.match(v.html(), /Your business&#39;s own answer|Your business's own answer/); assert.equal(asked.length, 0);
+});

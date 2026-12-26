@@ -13,7 +13,7 @@ READ = '{"facts":[{"name":"sales","value":"4,850,000","passage":1},{"name":"cost
 
 def again(p, job):
     """The second look at the numbers a sum leaves out finds nothing new."""
-    return json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else json.dumps({"right": R.agreed_letter(job)}) if p["kind"] == "back" else None
+    return json.dumps({"why": p["user"].split("numbers of the passages: ")[1].split("\n")[0], "sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else json.dumps({"right": R.agreed_letter(job)}) if p["kind"] == "back" else None
 
 
 class Rian(unittest.TestCase):

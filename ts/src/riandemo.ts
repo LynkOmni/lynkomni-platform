@@ -3,6 +3,7 @@
  *  later part: the first screen never waits for it. */
 import { RianView } from "./rianview.js";
 import type { RnHost, RnModel } from "./rianview.js";
+import type { RzEntry } from "./rianfind.js";
 import { rcNewMeter } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
 import { riDigits } from "./rian.js";
@@ -25,6 +26,8 @@ export interface RoCtx {
   currency?: () => string; locale?: () => string; records?: () => RkRecords;
   /** Asks for the microphone on the page's own shared card (ts/src/permissions.ts AccessGate). */
   mic?: () => Promise<boolean>;
+  /** The answers this business wrote and approved for its customers (LynkChat's assistant): opening hours, returns, delivery. */
+  answers?: () => readonly RzEntry[];
   /** What the person asked LynkAssist to remember, where the page keeps it. */
   memory?: RnHost["memory"];
   /** The owner's page for the business's own computer, on the page that runs there. */
@@ -64,7 +67,7 @@ export class RianDemo {
     const host: RnHost = {
       t: c.t, icon: c.icon, picture: c.picture, number: (p) => { const [w = "0", d = ""] = p.replace("-", "").split("."); return (p.startsWith("-") ? "−" : "") + c.number(Number(w)) + (/[1-9]/.test(d) ? `.${d}` : ""); },
       day: () => c.day, dayText: c.dayText, change: () => { const near = roNear(), top = roLog()?.scrollTop ?? 0; c.redraw(); if (view.screen !== "chat") return; if (near) roToNewest(); else roBack(top); }, me: { id: c.me ?? "me", adult: true, role, branch: "main", today: 0 }, plan: c.plan ?? "max", lang, langName: c.langName(), country: c.country(),
-      get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
+      get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
       records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),

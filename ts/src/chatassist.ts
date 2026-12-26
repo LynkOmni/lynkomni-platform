@@ -85,6 +85,10 @@ export class LiveChatAssist {
   constructor(private I: LiveInbox, private articles: CaArticles | null = null) {}
   /** The language it answers in: the customer's own, or the same language without its region (en-GB is served by en). */
   private L(c: { lang: string }): string { const w = this.live?.words, base = c.lang.split("-")[0]!; return w && !w[c.lang] && w[base] ? base : c.lang; }
+  /** The approved answers in one language, for LynkAssist's own chat: only what someone else approved, and never one whose article has changed since. */
+  approved(lang: string): { id: string; qs: string[]; a: string; source: string }[] {
+    const l = this.L({ lang }); return (this.live?.cards ?? []).filter((x) => x.texts[l] && !caStale(x, l, this.articles)).map((x) => ({ id: `answer:${x.id}`, qs: [x.title, ...x.texts[l]!.ask], a: x.texts[l]!.answer, source: "approved_answers" }));
+  }
   private role(who: string): string { return this.I.agent(who)?.role ?? ""; }
   private writes(who: string): boolean { return (AF.write as readonly string[]).includes(this.role(who)); }
   private leads(who: string): boolean { return (AF.approve as readonly string[]).includes(this.role(who)); }
