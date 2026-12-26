@@ -1236,7 +1236,7 @@
    "name": "The leaders are checked every quarter",
    "group": "team",
    "state": "engine",
-   "where": "catalog/leaders.v1.json next_check"
+   "where": "services/leaders_watch.py, for LynkOmni's own team only, because leaders' names stay inside; no screen for businesses"
   }
  ]
 }

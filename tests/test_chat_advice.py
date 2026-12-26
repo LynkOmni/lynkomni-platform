@@ -32,6 +32,10 @@ class ChatAdvice(unittest.TestCase):
         db = self.p.c.store.db
         for (t,) in db.execute("select name from sqlite_master where type='table' and name<>'pii_vault'").fetchall(): self.assertNotIn("Kingfisher", json.dumps(db.execute(f'select * from "{t}"').fetchall(), default=str), t)
 
+    def test_the_clock_ends_a_talk_by_itself(self):
+        s = self.sale()["id"]; self.w.advice_paid(s, "p", True, 3000, T); self.p.flow.tick("hourly", ["shop"], (T + 75) * 60); self.assertEqual(self.w.advice_view(s, "ben")["state"], "ready"); self.p.flow.tick("minutely", ["shop"], (T + 75) * 60)
+        self.assertEqual((self.w.advice_view(s, "ben")["why"], self.w.advice_view(s, "ben")["owed"]), ("adviser_absent", 3000))
+
 
 if __name__ == "__main__":
     unittest.main()

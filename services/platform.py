@@ -180,6 +180,8 @@ class Platform(_Base):
         register_contact_11(s.flow, s)
         from services.chat_automations import register as register_chat
         register_chat(s.flow, s)                              # LynkChat's assistant, news draft and rating (CHAT; platform.chat_auto)
+        from services.leaders_watch import register as register_leaders
+        register_leaders(s.flow, s)                           # the quarterly comparison with the leader, for staff (CHAT 75)
         from services.studio import OwnApps
         from services.outside_goods import OutsideGoods
         s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)
