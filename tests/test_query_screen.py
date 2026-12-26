@@ -24,7 +24,7 @@ def web(a):
     base = {"address": a, "hops": [], "headers": {"content-type": "text/html; charset=utf-8"}, "body": b"", "ms": 80, "loop": False}
     p = PAGES.get(a.removeprefix(F)) if a.startswith(F) else None
     if a.endswith("/robots.txt"): return {**base, "status": 200, "headers": {"content-type": "text/plain"}, "body": b"User-agent: *\nAllow: /\n"}
-    if a.startswith("https://good-oven.example"): return {**base, "status": 200, "body": b"<html lang=en><title>Rye bread from 3,200</title><h1>Rye bread</h1><h2>Prices</h2><p>" + b"bread " * 300 + b"</p></html>"}
+    if Q.urllib.parse.urlsplit(a).hostname == "good-oven.example": return {**base, "status": 200, "body": b"<html lang=en><title>Rye bread from 3,200</title><h1>Rye bread</h1><h2>Prices</h2><p>" + b"bread " * 300 + b"</p></html>"}
     return {**base, "status": 200, "body": f'<!doctype html><html lang="en"><head><title>{p[0]}</title></head><body><h1>{p[0]}</h1>{p[1]}</body></html>'.encode()} if p else {**base, "status": 404}
 
 
