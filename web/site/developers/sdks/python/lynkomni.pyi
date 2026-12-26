@@ -28,6 +28,10 @@ class MapAreasPointsNew(TypedDict):
 class MapAreasPoints(TypedDict):
     latitude_udeg: int
     longitude_udeg: int
+class SupportTicketsMessages(TypedDict):
+    by: str
+    text: str
+    at: int
 class ChatConversationsMessages(TypedDict):
     id: str
     by: str
@@ -245,6 +249,31 @@ class TracePasses(TypedDict):
     known: list[Any]
     record: dict[str, Any]
     changed_at: int
+class SupportTickets(TypedDict):
+    id: str
+    state: str
+    kind: str | None
+    team: str
+    channel: str
+    lang: str
+    customer: str | None
+    urgent: bool
+    with_person: bool
+    asked_at: int
+    promised_at: int
+    answered_at: int | None
+    solved_at: int | None
+    in_time: bool | None
+    passed: int
+    stars: int | None
+    messages: list[SupportTicketsMessages] | None
+class SupportArticles(TypedDict):
+    id: str
+    title: dict[str, Any]
+    text: dict[str, Any]
+    live: bool
+    helped: int
+    did_not_help: int
 class ChatConversations(TypedDict):
     id: str
     channel: str
@@ -492,6 +521,16 @@ class TracePassesNew(TypedDict):
     cold_low_tenths: NotRequired[int | None]
     cold_high_tenths: NotRequired[int | None]
     record: NotRequired[dict[str, Any] | None]
+class SupportTicketsNew(TypedDict):
+    customer: str
+    text: str
+    lang: NotRequired[str | None]
+    kind: NotRequired[str | None]
+    ref: NotRequired[str | None]
+class SupportArticlesNew(TypedDict):
+    title: dict[str, Any]
+    text: dict[str, Any]
+    live: NotRequired[bool | None]
 class ChatConversationsNew(TypedDict):
     channel: Literal["chat", "email", "portal", "phone", "text", "in_app"]
     customer: str
@@ -602,6 +641,14 @@ class TracePassesChange(TypedDict):
     epcis: NotRequired[dict[str, Any] | None]
 class ProjectsProjectsChange(TypedDict):
     calendar: str
+class SupportTicketsChange(TypedDict):
+    text: NotRequired[str | None]
+    note: NotRequired[str | None]
+    ref: NotRequired[str | None]
+class SupportArticlesChange(TypedDict):
+    title: NotRequired[dict[str, Any] | None]
+    text: NotRequired[dict[str, Any] | None]
+    live: NotRequired[bool | None]
 class ChatConversationsChange(TypedDict):
     state: NotRequired[str | None]
     tags: NotRequired[list[Any] | None]
@@ -781,17 +828,17 @@ class _Chat:
     queues: _ChatQueues
     statuses: _ChatStatuses
 class _SupportTickets:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[SupportTickets]: ...
+    def each(self, **query: Any) -> Iterator[SupportTickets]: ...
+    def get(self, id: str, **query: Any) -> SupportTickets: ...
+    def make(self, fields: SupportTicketsNew, repeat_key: str | None = None) -> SupportTickets: ...
+    def change(self, id: str, fields: SupportTicketsChange, repeat_key: str | None = None) -> SupportTickets: ...
 class _SupportArticles:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[SupportArticles]: ...
+    def each(self, **query: Any) -> Iterator[SupportArticles]: ...
+    def get(self, id: str, **query: Any) -> SupportArticles: ...
+    def make(self, fields: SupportArticlesNew, repeat_key: str | None = None) -> SupportArticles: ...
+    def change(self, id: str, fields: SupportArticlesChange, repeat_key: str | None = None) -> SupportArticles: ...
 class _Support:
     tickets: _SupportTickets
     articles: _SupportArticles

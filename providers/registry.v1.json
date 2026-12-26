@@ -4286,6 +4286,15 @@
    "done_when": "The six names are cleared or replaced."
   },
   {
+   "id": "own_page_hosting",
+   "name": "A business's own web address for its help page: looking up the record at its domain, and a certificate for the address",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Needs the cloud hosting of build section 14. Until then services/own_look.py looks nothing up, so no own address is ever on and customers use shop.lynkomni.com.",
+   "placeholders": [],
+   "done_when": "services/own_look.py records is set to the cloud's own look-up, and an address that is on answers with its own certificate."
+  },
+  {
    "id": "map_hosting",
    "name": "LynkOmni's own map tiles, geocoding and offline region packs",
    "blocks": [],

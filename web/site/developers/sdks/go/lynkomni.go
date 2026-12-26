@@ -390,6 +390,11 @@ type MapAreasPoints struct {
 	LatitudeUdeg  int64 `json:"latitude_udeg"`
 	LongitudeUdeg int64 `json:"longitude_udeg"`
 }
+type SupportTicketsMessages struct {
+	By   string `json:"by"`
+	Text string `json:"text"`
+	At   int64  `json:"at"`
+}
 type ChatConversationsMessages struct {
 	Id   string `json:"id"`
 	By   string `json:"by"`
@@ -634,6 +639,33 @@ type TracePasses struct {
 	Known     []any          `json:"known"`
 	Record    map[string]any `json:"record"`
 	ChangedAt int64          `json:"changed_at"`
+}
+type SupportTickets struct {
+	Id         string                   `json:"id"`
+	State      string                   `json:"state"`
+	Kind       *string                  `json:"kind,omitempty"`
+	Team       string                   `json:"team"`
+	Channel    string                   `json:"channel"`
+	Lang       string                   `json:"lang"`
+	Customer   *string                  `json:"customer,omitempty"`
+	Urgent     bool                     `json:"urgent"`
+	WithPerson bool                     `json:"with_person"`
+	AskedAt    int64                    `json:"asked_at"`
+	PromisedAt int64                    `json:"promised_at"`
+	AnsweredAt *int64                   `json:"answered_at,omitempty"`
+	SolvedAt   *int64                   `json:"solved_at,omitempty"`
+	InTime     *bool                    `json:"in_time,omitempty"`
+	Passed     int64                    `json:"passed"`
+	Stars      *int64                   `json:"stars,omitempty"`
+	Messages   []SupportTicketsMessages `json:"messages,omitempty"`
+}
+type SupportArticles struct {
+	Id         string         `json:"id"`
+	Title      map[string]any `json:"title"`
+	Text       map[string]any `json:"text"`
+	Live       bool           `json:"live"`
+	Helped     int64          `json:"helped"`
+	DidNotHelp int64          `json:"did_not_help"`
 }
 type ChatConversations struct {
 	Id         string                      `json:"id"`
@@ -922,6 +954,18 @@ type TracePassesNew struct {
 	ColdHighTenths *int64         `json:"cold_high_tenths,omitempty"`
 	Record         map[string]any `json:"record,omitempty"`
 }
+type SupportTicketsNew struct {
+	Customer string  `json:"customer"`
+	Text     string  `json:"text"`
+	Lang     *string `json:"lang,omitempty"`
+	Kind     *string `json:"kind,omitempty"`
+	Ref      *string `json:"ref,omitempty"`
+}
+type SupportArticlesNew struct {
+	Title map[string]any `json:"title"`
+	Text  map[string]any `json:"text"`
+	Live  *bool          `json:"live,omitempty"`
+}
 type ChatConversationsNew struct {
 	Channel  string  `json:"channel"`
 	Customer string  `json:"customer"`
@@ -1055,6 +1099,16 @@ type TracePassesChange struct {
 }
 type ProjectsProjectsChange struct {
 	Calendar string `json:"calendar"`
+}
+type SupportTicketsChange struct {
+	Text *string `json:"text,omitempty"`
+	Note *string `json:"note,omitempty"`
+	Ref  *string `json:"ref,omitempty"`
+}
+type SupportArticlesChange struct {
+	Title map[string]any `json:"title,omitempty"`
+	Text  map[string]any `json:"text,omitempty"`
+	Live  *bool          `json:"live,omitempty"`
 }
 type ChatConversationsChange struct {
 	State *string `json:"state,omitempty"`

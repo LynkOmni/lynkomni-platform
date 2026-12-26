@@ -215,6 +215,40 @@
 | storefront:reviews.read:listing |
 | storefront:reviews.read:stars |
 | storefront:reviews.read:text |
+| support:articles.read:did_not_help |
+| support:articles.read:helped |
+| support:articles.read:id |
+| support:articles.read:live |
+| support:articles.read:text |
+| support:articles.read:title |
+| support:articles.write:live |
+| support:articles.write:text |
+| support:articles.write:title |
+| support:tickets.read messages:at |
+| support:tickets.read messages:by |
+| support:tickets.read messages:text |
+| support:tickets.read:answered_at |
+| support:tickets.read:asked_at |
+| support:tickets.read:channel |
+| support:tickets.read:customer |
+| support:tickets.read:id |
+| support:tickets.read:in_time |
+| support:tickets.read:kind |
+| support:tickets.read:lang |
+| support:tickets.read:messages |
+| support:tickets.read:passed |
+| support:tickets.read:promised_at |
+| support:tickets.read:solved_at |
+| support:tickets.read:stars |
+| support:tickets.read:state |
+| support:tickets.read:team |
+| support:tickets.read:urgent |
+| support:tickets.read:with_person |
+| support:tickets.write:customer |
+| support:tickets.write:kind |
+| support:tickets.write:lang |
+| support:tickets.write:ref |
+| support:tickets.write:text |
 | survey:answers.read answers:choice |
 | survey:answers.read answers:number |
 | survey:answers.read answers:question |

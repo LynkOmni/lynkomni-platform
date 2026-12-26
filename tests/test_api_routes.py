@@ -172,6 +172,7 @@ class Shape(Base):
         t.ok("stock:holds.write", "POST", body={"product": "p1", "quantity_thousandths": 1, "order": "w1"})
         for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write"): t.ok(scope, "POST", body=F["samples"][scope])
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
+        t.p.billing.set_plan(t.biz, "lynksupport", "max"); t.p.shared.set_role(t.biz, "ama", "owner", "boss"); t.p.own_help.start(t.biz, "ama", "Ama", ["en"], "Help", "Shop", 0, 1_800_000_000); t.ok("support:tickets.write", "POST", body=F["samples"]["support:tickets.write"]); t.ok("support:articles.write", "POST", body=F["samples"]["support:articles.write"])
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
         t.everything()
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})

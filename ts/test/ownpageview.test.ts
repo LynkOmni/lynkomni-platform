@@ -1,0 +1,36 @@
+/** A business's help page as its customers use it: every press works on the real desk, a customer meets only their own tickets, and the page never says more than it may. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { CHAT } from "../src/chat.generated.js";
+import { OwnHelpDesk, ohStrict } from "../src/ownhelp.js";
+import { OwnLooks, newOlMore } from "../src/ownlook.js";
+import { newOwpState, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../src/ownpageview.js";
+import type { OwpLook, OwpState } from "../src/ownpageview.js";
+import type { ChatRegister } from "../src/chat.js";
+
+const AT = Date.UTC(2027, 0, 4, 9) / 60_000, t = (k: string, v: Record<string, string | number> = {}): string => [k, ...Object.values(v)].join(" "), esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const L: OwpLook = { t, esc, lang: "en", num: String, when: String, reg: CHAT as unknown as ChatRegister, chat: { t, icon: () => "", chip: () => "", clock: String, reducedMotion: true } as OwpLook["chat"] };
+const look = (brand: string, name: string) => ({ brand, name, colour: "#0F766E", welcome: { en: `Hello from ${name}` }, footer: [], address: "", powered: true, assistant: "" });
+function start(): OwpState { const D = new OwnHelpDesk("max", { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: 0 }), more = newOlMore(); more.questions = [{ id: "q1", ask: { en: "What is it?" }, kind: "choice", choices: ["Order", "Other"], must: true }, { id: "q2", ask: { en: "Order number?" }, kind: "number", choices: [], must: true, after: { id: "q1", is: "Order" } }]; const st = newOwpState(D, new OwnLooks("max", [{ look: look("main", "Kivu"), more }]), AT); st.me = { id: "jean", name: "Jean" }; return st; }
+const page = (st: OwpState): string => ownPageHtml(L, st);
+test("from the questions to the rating: what is missing is said at its box, the answers reach only the helpers, and the business is named", () => {
+  const st = start(), press = (a: string): boolean => ownPageAct(L, st, a); assert.equal(page(st).includes("Order number?"), false); press("owp:send"); assert.deepEqual(st.bad, ["q1", "text"]); assert.ok(page(st).includes("owp_q1")); assert.equal(st.D.tickets.length, 0);
+  assert.equal(ownPageInput(st, "owp:q:q1", "Order"), "chosen"); assert.ok(page(st).includes("Order number?")); ownPageInput(st, "owp:q:q2", "2101"); ownPageInput(st, "owp:text", "Late <script>"); press("owp:send"); const T = st.D.tickets[0]!; assert.equal(st.open, T.id); assert.equal(T.way, "help_page"); assert.deepEqual(T.messages.filter((m) => m.from === "note").map((m) => m.text), ["What is it? Order\nOrder number? 2101"]);
+  let h = page(st); assert.equal(h.includes("2101"), false); assert.equal(h.includes("<script>"), false); assert.ok(h.includes("sow_behind Kivu")); assert.equal(h.includes("LynkSupport"), false); assert.equal(h.includes("owp:rate"), false);
+  st.D.say("ama", T.id, "It leaves now", AT + 1, 9); st.D.solve("ama", T.id, AT + 2); h = page(st); assert.ok(h.includes("It leaves now")); assert.ok(h.includes("owp_reopen")); press("owp:rate:4"); assert.equal(T.stars, 4); assert.ok(page(st).includes("owp_thanks")); assert.equal(page(st).includes("owp:rate"), false);
+  st.now = AT + 60; assert.equal(ownPageSay(st, "Still late").ok, true); assert.equal(T.step === "solved", false);
+});
+test("nobody reads another customer's ticket, another brand's, or anything without an account", () => {
+  const st = start(); st.D.open({ customer: "kofi", name: "Kofi", way: "chat", text: "My secret order", lang: "en", at: AT }); const id = st.D.tickets[0]!.id; ownPageAct(L, st, `owp:open:${id}`); assert.equal(st.open, ""); st.open = id; assert.equal(page(st).includes("My secret order"), false);
+  st.open = ""; st.D.open({ customer: "jean", name: "Jean", way: "chat", text: "Hill question", lang: "en", at: AT, brand: "b2" }); assert.equal(page(st).includes("Hill question"), false); const b = st.looks.addBrand("main", "Hill").id!; st.D.tickets[1]!.brand = b; st.brand = b; assert.ok(page(st).includes("Hill question")); assert.ok(page(st).includes("sow_behind Kivu"));
+  st.brand = "main"; st.me = null; const h = page(st); assert.equal(h.includes("owp_cases"), false); assert.ok(h.includes("svEmail")); assert.ok(h.includes("owp:signin")); assert.equal(ownPageAct(L, st, "owp:send"), false); assert.equal(ownPageSay(st, "x").ok, false); assert.equal(st.D.tickets.length, 2);
+});
+test("help articles: only shown ones, found by the customer's words, each answered once", () => {
+  const st = start(); assert.equal(page(st).includes("owpFind"), false); const a = st.D.addArticle("ama", { title: { en: "Late delivery" }, text: { en: "Wait <b>two</b> days" }, live: true }, AT).id!; st.D.addArticle("ama", { title: { en: "Late secret" }, text: { en: "Hidden" }, live: false }, AT);
+  ownPageInput(st, "owp:find", "delivery late"); const h = page(st); assert.ok(h.includes("Late delivery")); assert.equal(h.includes("Late secret"), false); assert.equal(h.includes("<b>two"), false); ownPageAct(L, st, `owp:yes:${a}`); ownPageAct(L, st, `owp:no:${a}`); assert.deepEqual([st.D.articles[0]!.yes, st.D.articles[0]!.no], [1, 0]); ownPageInput(st, "owp:find", "zebra"); assert.ok(page(st).includes("owp_nomatch"));
+  st.D.strict = ohStrict({ warn: true }); assert.ok(page(st).includes("ohx_warn_text"));
+});
+test("a time the helper promised is the time the customer reads, and never a later one than the desk's own", () => {
+  const st = start(); st.D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT }); const T = st.D.tickets[0]!; T.brand = st.brand; st.D.setOnline("ama", true, AT); st.D.assign(AT); assert.equal(T.helper, "ama"); st.open = T.id; assert.ok(page(st).includes(`owp_by ${T.promise}`));
+  assert.ok(st.D.giveWord("ama", T.id, AT + 60, AT).ok); assert.ok(page(st).includes(`owp_by ${Math.min(AT + 60, T.promise)}`));
+});

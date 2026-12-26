@@ -75,19 +75,111 @@
 .sow-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .sow-tab { flex: 1 1 auto; min-height: 44px; padding: 6px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.25 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
 .sow-tab[aria-current="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
-.sow-set { border: 0; margin: 0; padding: 0; min-width: 0; } .sow-set legend { padding: 0; margin-block-end: 8px; font: 600 14px var(--font-body); }
+.sow-set { border: 0; margin: 0; padding: 0; min-width: 0; } .sow-stack > .sup-field + .sup-field { margin-block-start: 12px; } .sow-set legend { padding: 0; margin-block-end: 8px; font: 600 14px var(--font-body); }
 .sow-colours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .sow-dot { block-size: 44px; border: 2px solid var(--bg-surface); outline: 1px solid var(--border-input); border-radius: var(--radius-control); cursor: pointer; }
 .sow-dot[aria-pressed="true"] { outline: 3px solid var(--text-primary); }
 .sow-dot:focus-visible, .sow-tab:focus-visible, .sow-tick input:focus-visible, .sup-field input:focus-visible { outline: 3px solid var(--focus-ring); }
 .sow-from { display: inline-block; font: 600 12px var(--font-body); color: var(--brand-ink); }
 .sow-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 14px/1.4 var(--font-body); } .sow-tick input { flex: none; inline-size: 24px; block-size: 24px; }
-.sow-pv { --sow-fill: var(--brand-primary); --sow-on: var(--on-brand); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; }
-.sow-pv p { margin: 0; padding-inline: 12px; overflow-wrap: anywhere; }
 .sow-bar { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--sow-fill, var(--bg-subtle)); color: var(--sow-on, var(--text-primary)); font: 700 16px var(--font-heading); min-width: 0; } .sow-bar strong { overflow-wrap: anywhere; min-width: 0; }
-.sow-says { font: 600 16px/1.4 var(--font-body); color: var(--text-primary); } .sow-who { font-size: 13px; color: var(--text-primary); } .sow-foot { font-size: 13px; color: var(--text-secondary); }
+.sow-who { font-size: 13px; color: var(--text-primary); } .sow-foot { font-size: 13px; color: var(--text-secondary); }
 .sow-rows { margin: 0; display: flex; flex-direction: column; } .sow-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; } .sow-row + .sow-row { border-block-start: 1px solid var(--border-subtle); } .sow-row dt { flex: 1 1 50%; overflow-wrap: anywhere; min-width: 0; } .sow-row dd { margin: 0; font-weight: 600; text-align: end; overflow-wrap: anywhere; min-width: 0; }
 .sup-btns button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .sup-field input:disabled { background: var(--bg-subtle); }
 
 .sup-field .sow-long { min-height: 64px; } .sup-field textarea:disabled { background: var(--bg-subtle); }
+/* the desk its helpers work on (ts/src/ownhelpview.ts) */
+.ohv-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--text-primary); }
+.sud-chip { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 12px var(--font-body); }
+.sud-chip.sud-met { background: var(--status-success-bg); border-color: var(--status-success-border); }
+.ohv-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; }
+.ohv-day { min-height: 44px; padding: 4px 8px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.ohv-day[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.ohv-day:focus-visible { outline: 3px solid var(--focus-ring); }
+.ohv-talk .ch-msg.out .ch-meta, .ohv-talk .ch-msg.out .ch-more, .ohv-talk .ch-help .lpl { color: var(--text-primary); }
+.sup-btns button:disabled { background: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-secondary); cursor: default; }
+.out-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .out-row .out-label { inline-size: 100%; font-size: 13px; color: var(--text-primary); }
+.out-row button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.out-row button:focus-visible { outline: 3px solid var(--focus-ring); }
+/* a voice message comes with the recorder every chat will share; until then no button promises it */
+.ohv-talk [data-act="ch:record"] { display: none; }
+.ohv-file { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+/* the rest of Your look (ts/src/ownlookview.ts): the choices, and the page a customer will see, in light or in dark */
+.olv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.olv-card { min-height: 64px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 500 13px/1.25 var(--font-body); text-align: center; cursor: pointer; overflow-wrap: anywhere; min-width: 0; }
+.olv-card[aria-pressed="true"] { background: var(--brand-subtle); border: 2px solid var(--brand-ink); }
+.olv-card:focus-visible { outline: 3px solid var(--focus-ring); }
+.olv-swatch { inline-size: 100%; block-size: 14px; border-radius: var(--radius-small); }
+.olv-letters { font-size: 16px; overflow-wrap: anywhere; max-inline-size: 100%; }
+.olv-foot { display: flex; flex-direction: column; gap: 4px; inline-size: 44px; } .olv-foot i { block-size: 3px; background: var(--text-primary); border-radius: var(--radius-pill); }
+.olv-q { display: flex; flex-direction: column; gap: 10px; } .olv-q + .olv-q { border-block-start: 1px solid var(--border-subtle); padding-block-start: 14px; }
+.olv-btn { --olv-ink-line: var(--brand-ink); --olv-btn: var(--brand-primary); --olv-on-btn: var(--on-brand); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-inline-size: 48px; min-block-size: 48px; padding: 8px 12px; background: var(--olv-btn); color: var(--olv-on-btn); border: 2px solid transparent; font: 600 14px var(--font-body); font-family: inherit; overflow-wrap: anywhere; }
+.olv-btn svg { flex: none; inline-size: 22px; block-size: 22px; }
+.olv-size-small { min-inline-size: 40px; min-block-size: 40px; padding: 6px 8px; } .olv-size-large { min-inline-size: 60px; min-block-size: 60px; font-size: 16px; } .olv-size-large svg { inline-size: 28px; block-size: 28px; }
+.olv-round, .olv-round_line, .olv-pill, .olv-pill_line { border-radius: var(--radius-pill); } .olv-soft, .olv-soft_line { border-radius: var(--radius-card); }
+.olv-pill, .olv-pill_line { padding-inline: 18px; }
+.olv-round_line, .olv-soft_line, .olv-pill_line { background: var(--bg-surface); color: var(--olv-ink-line); border-color: currentColor; }
+.olv-side_tab { border-start-start-radius: var(--radius-card); border-start-end-radius: var(--radius-card); } .olv-leaf { border-start-start-radius: var(--radius-card); border-end-end-radius: var(--radius-card); } .olv-place .olv-bar { inline-size: 100%; }
+.olv-place { display: flex; padding-inline: 12px; } .olv-start { justify-content: flex-start; } .olv-end { justify-content: flex-end; }
+.olv-rate { display: flex; flex-direction: column; gap: 8px; color: var(--text-primary); } .olv-rate span { display: flex; gap: 8px; color: var(--brand-ink); } .olv-rate svg { inline-size: 32px; block-size: 32px; }
+/* a code is printed: dark on white paper in both themes, or a phone cannot read it */
+.olv-code { --olv-code: var(--on-device-paper); --olv-ink: var(--olv-code); margin: 0 auto; inline-size: 200px; max-inline-size: 100%; display: flex; flex-direction: column; gap: 8px; color: var(--olv-ink); } .olv-code svg { inline-size: 100%; block-size: auto; display: block; } .olv-code .qr-bg { fill: var(--device-paper); }
+.olv-code-framed { padding: 12px; border: 4px solid var(--olv-ink); border-radius: var(--radius-card); background: var(--device-paper); } .olv-code figcaption { text-align: center; font: 700 16px var(--font-heading); color: var(--on-device-paper); overflow-wrap: anywhere; }
+.olv-pv { --olv-line: var(--brand-ink); --sow-fill: var(--brand-primary); --sow-on: var(--on-brand); --olv-second: var(--sow-fill); --olv-msg: var(--sow-fill); --olv-on-msg: var(--sow-on); --olv-main: var(--sow-fill); --olv-on-main: var(--sow-on); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); display: flex; flex-direction: column; gap: 10px; padding-block-end: 12px; color: var(--text-primary); }
+.olv-pv p { margin: 0; overflow-wrap: anywhere; } .olv-pv > .sow-who, .olv-ask { padding-inline: 12px; } .olv-pv .sow-bar, .olv-pv .sow-bar strong { font-family: inherit; }
+.olv-pv .sow-bar { border-block-end: 4px solid var(--olv-second); }
+.olv-pv .olv-msg { margin-inline: 12px; padding: 10px 12px; border-radius: var(--radius-card); background: var(--olv-msg); color: var(--olv-on-msg); }
+.olv-ask { font-weight: 600; } .olv-feet { padding: 10px 12px 0; border-block-start: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 4px; }
+.olv-pv .olv-btn { --olv-ink-line: var(--olv-line); --olv-ink-line: var(--brand-ink); --olv-btn: var(--olv-main); --olv-on-btn: var(--olv-on-main); }
+/* linking tickets (ts/src/ownhelpview.ts) */
+.ohv-tie { display: flex; flex-direction: column; gap: 8px; } .ohv-tie .ohv-day { text-align: start; font-weight: 400; padding: 8px 12px; }
+.sup-k > .sup-card { margin-block-start: 6px; }
+/* somebody else's ticket, or a solved one, is read and not written in */
+.ohv-read .ch-compose { display: none; }
+/* a name in another script keeps its own direction and stands where the page begins */
+.pscreen [dir="auto"]:not(button) { text-align: -webkit-match-parent; text-align: match-parent; }
+.ohr-wide { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.ohr-rows, .ohr-days { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; } .ohr-rows { gap: 12px; margin-block-start: 12px; } .ohr-more { margin: 0 0 12px; padding-inline-start: 20px; } .ohr-rows .sow-row { padding: 6px 0; } .ohr-rows li + li { border-block-start: 1px solid var(--border-subtle); padding-block-start: 12px; }
+.ohr-days li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 4px 12px; overflow-wrap: anywhere; hyphens: auto; align-items: center; padding: 10px 0; border-block-start: 1px solid var(--border-subtle); font-size: 14px; }
+.ohr-days li > :last-child { text-align: end; font-weight: 600; } .ohr-days .ohr-head { font-size: 13px; font-weight: 600; border: 0; } .ohr-days .short > :last-child { color: var(--status-warning-text); }
+.ohr-n { display: flex; flex-direction: column; gap: 4px; } .ohr-track { block-size: 6px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .ohr-track i { display: block; block-size: 100%; background: var(--brand-ink); }
+.ohx-rules { display: flex; flex-direction: column; gap: 8px; } .ohx-switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: start; padding: 8px 12px; } .ohx-switch > :last-child { flex: none; font-weight: 400; }
+.olw-trial { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--radius-control); background: var(--bg-subtle); } .olw-trial p { margin: 0; color: var(--text-primary); }
+.ohp-table li { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) minmax(0, 1fr); }
+/* the help page its customers use (ts/src/ownpageview.ts), in the business's colours */
+.owp .owp-body { display: flex; flex-direction: column; gap: 12px; padding: 12px; } .owp .sup-card { margin: 0; } .owp .sup-btns .sup-primary { background: var(--olv-main); border-color: var(--olv-main); color: var(--olv-on-main); }
+.owp-find { display: flex; flex-direction: column; gap: 10px; align-items: stretch; } .owp-find button { align-self: flex-start; min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.owp-art { border-block-start: 1px solid var(--border-subtle); padding-block-start: 12px; display: flex; flex-direction: column; gap: 8px; } .owp-art h3 { margin: 0; font-size: 16px; }
+/* the arrangements of the page: a small drawing to choose from, and the head as it will be */
+.olv-lay { display: flex; flex-direction: column; gap: 4px; inline-size: 56px; block-size: 64px; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); }
+.olv-lay b { block-size: 10px; background: var(--brand-ink); border-radius: var(--radius-small); } .olv-lay-centre b { inline-size: 60%; align-self: center; } .olv-lay-tall b { block-size: 20px; }
+.olv-lay i { flex: 1; border: 1px solid var(--border-strong); border-radius: var(--radius-small); } .olv-lay .olv-lay-ask { flex: 2; background: var(--brand-subtle); } .olv-lay .olv-lay-search { flex: .7; }
+.olv-head-centre .sow-bar { flex-direction: column; text-align: center; } .olv-head-tall .sow-bar { min-block-size: 112px; align-items: flex-end; font-size: 20px; }
+.owp-send { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; }
+.owp .sup-card h2, .owp .sup-card h3 { color: var(--text-primary); } .owp .sup-ref bdi { white-space: nowrap; }
+.owp-rate { display: flex; flex-wrap: wrap; gap: 6px; } .owp-rate button { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--olv-line); cursor: pointer; } .owp-rate svg { inline-size: 30px; block-size: 30px; }
+.owp button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.owp .ch-msgs { min-height: 260px; }
+/* the email a customer gets, as it will look */
+.olv-mail .sow-bar { border-block-end: 0; border-radius: var(--radius-card); margin: 12px 12px 0; } .olv-mail-t, .olv-mail-x { padding-inline: 24px; } .olv-mail-t { font: 700 18px/1.35 var(--font-heading); } .olv-plain .sow-bar { background: none; color: var(--text-primary); }
+.olv-own { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .olv-own .olv-swatch { inline-size: 32px; block-size: 32px; flex: none; } .olv-own strong { flex: 1 1 120px; overflow-wrap: anywhere; }
+.olv-icon { display: inline-flex; flex: none; }
+.sow-set > .olv-q { margin-block-end: 12px; }
+.twait p { overflow-wrap: anywhere; }
+/* a greeting that comes in beside the button once, and the foot in two columns */
+.olv-hello { max-inline-size: 200px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); animation: olv-in .4s ease-out 1; } @keyframes olv-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .olv-hello { animation: none; } }
+.olv-place { gap: 8px; align-items: center; flex-wrap: wrap; } .olv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 4px 12px; } .olv-code .sow-mark { align-self: center; }
+.olv-face { display: inline-flex; vertical-align: middle; }
+.olv-shows { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 0; }
+.olv-mark { font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; } .olv-rate span:has(.olv-mark) { flex-wrap: wrap; } .olv-rate .olv-mark { padding: 6px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); } .owp-rate button:has(.olv-mark) { inline-size: auto; min-inline-size: 44px; block-size: auto; min-block-size: 44px; max-inline-size: 100%; padding: 6px 12px; }
+/* the preview as a phone, a tablet or a computer: drawn at its own width and made smaller until it fits */
+.olv-room { container-type: inline-size; } .olv-screen { overflow-x: auto; max-inline-size: 100%; } .olv-on-phone .olv-pv { max-inline-size: 360px; }
+.olv-on-tablet .olv-pv { inline-size: 562px; zoom: 0.48; } @container (min-width: 320px) { .olv-on-tablet .olv-pv { zoom: 0.56; } } @container (min-width: 380px) { .olv-on-tablet .olv-pv { zoom: 0.67; } } @container (min-width: 440px) { .olv-on-tablet .olv-pv { zoom: 0.77; } } @container (min-width: 500px) { .olv-on-tablet .olv-pv { zoom: 0.88; } } @container (min-width: 560px) { .olv-on-tablet .olv-pv { zoom: 0.99; } } @container (min-width: 640px) { .olv-on-tablet .olv-pv { zoom: 1; } }
+.olv-on-computer .olv-pv { inline-size: 762px; zoom: 0.35; } @container (min-width: 320px) { .olv-on-computer .olv-pv { zoom: 0.41; } } @container (min-width: 380px) { .olv-on-computer .olv-pv { zoom: 0.49; } } @container (min-width: 440px) { .olv-on-computer .olv-pv { zoom: 0.57; } } @container (min-width: 500px) { .olv-on-computer .olv-pv { zoom: 0.65; } } @container (min-width: 560px) { .olv-on-computer .olv-pv { zoom: 0.73; } } @container (min-width: 640px) { .olv-on-computer .olv-pv { zoom: 0.83; } } @container (min-width: 700px) { .olv-on-computer .olv-pv { zoom: 0.91; } } @container (min-width: 760px) { .olv-on-computer .olv-pv { zoom: 0.99; } }
+.olv-on-tablet .olv-feet, .olv-on-computer .olv-feet { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 4px 16px; } .olv-on-computer .sow-bar { padding-inline: 24px; } .olv-on-computer .olv-msg { max-inline-size: 480px; }
+.olv-own + .olv-own { margin-block-start: 10px; }
+/* the ticket board: a column for each step beside each other where there is room, under each other on a phone */
+.ohw-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; align-items: start; } .ohw-col { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; } .ohw-col h3 { margin: 0; font: 700 14px var(--font-heading); color: var(--text-primary); padding-block-end: 6px; border-block-end: 3px solid var(--brand-primary); overflow-wrap: anywhere; } .ohw-col p { margin: 0; color: var(--text-secondary); }
+.ohv-by > * + * { margin-block-start: 10px; }

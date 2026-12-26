@@ -22331,6 +22331,7 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
+    "/{username}/help",
     "/{username}/map",
     "/{username}/booking"
    ]
@@ -22410,6 +22411,7 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
+    "/{username}/help",
     "/{username}/map",
     "/{username}/booking"
    ]
@@ -22428,6 +22430,7 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
+    "/{username}/help",
     "/{username}/map",
     "/{username}/booking"
    ]
@@ -22487,6 +22490,7 @@
     "/{username}/scan-and-pay",
     "/{username}/check",
     "/{username}/chat",
+    "/{username}/help",
     "/{username}/map",
     "/{username}/booking"
    ]
@@ -22515,6 +22519,7 @@
     "/{username}/scan-and-pay",
     "/{username}/betting",
     "/{username}/chat",
+    "/{username}/help",
     "/{username}/map",
     "/{username}/booking"
    ]
@@ -22533,9 +22538,40 @@
     "/{username}/scan-and-pay",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/help",
     "/{username}/map",
     "/{username}/booking"
    ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/help",
+   "trail": [
+    "/{username}",
+    "/{username}/help"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/map",
+    "/{username}/booking"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/help/{brand}",
+   "trail": [
+    "/{username}",
+    "/{username}/help",
+    "/{username}/help/{brand}"
+   ],
+   "up": "/{username}/help",
+   "siblings": []
   },
   {
    "host": "shop.lynkomni.com",
@@ -22552,6 +22588,7 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
+    "/{username}/help",
     "/{username}/booking"
    ]
   },
@@ -22570,6 +22607,7 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
+    "/{username}/help",
     "/{username}/map"
    ]
   },
