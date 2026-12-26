@@ -62,6 +62,16 @@ class OnThePlatform(unittest.TestCase):
         for bad in (("", AT), ("x", [91_000_000, 0]), ("x", [1.5, 2])):
             with self.assertRaises(ValueError): self.c.put("ama", "home", *bad, now=T0)
 
+    def test_a_photo_of_the_gate_goes_with_the_link_and_with_the_place(self):
+        from services.images import PictureRefused
+        from tools import picture_samples as S
+        good = S.png_bytes(S.product(800))
+        a = self.c.put("ama", "home", "Home", AT, "Blue gate", now=T0)["place_id"]; code = self.c.link("ama", a, 2, now=T0)["url"].split("#")[1]; self.assertNotIn("photo", self.c.open_link(code, now=T0))
+        one = self.c.photo("ama", a, good); self.assertEqual(self.c.open_link(code, now=T0)["photo"], one["picture_id"]); two = self.c.photo("ama", a, good); self.assertEqual(self.c.open_link(code, now=T0)["photo"], two["picture_id"])
+        with self.assertRaises(LookupError): self.c.photo("eve", a, good)
+        with self.assertRaises(PictureRefused): self.c.photo("ama", a, b"not a picture")
+        self.c.remove("ama", a); self.assertEqual(self.p.images.shown("ama", "gate_photo", a), [])
+
     def test_a_link_ends_by_itself_and_its_code_is_never_kept(self):
         a = self.c.put("ama", "home", "Home", AT, "Blue gate", now=T0); l = self.c.link("ama", a["place_id"], 2, now=T0); code = l["url"].split("#")[1]
         self.assertEqual(l["ends"], T0 + 172_800); self.assertEqual(self.c.open_link(code, now=T0 + 172_799), {"name": "Home", "at": AT, "landmark": "Blue gate"}); self.assertIsNone(self.c.open_link(code, now=T0 + 172_800))

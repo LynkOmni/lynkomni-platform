@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Waqaychay",
   "mp_a_collection": "Qhatukunata pallay",
@@ -370,6 +370,9 @@
   "mp_per": "{price} kay hinapaq {n}",
   "mp_pf": "Imataq aswan chaniyuq",
   "mp_pf_note": "Kay mapaqa manaraqmi kaypi k'anchaykunata, ñanpa pampanta nitaq ñan paguta yachanchu. Qampuni kay ñanta qaway.",
+  "mp_ph": "Punkupa rikch'aynin",
+  "mp_ph_of": "Punku: {name}",
+  "mp_ph_why": "Chuferta yanapan punkuta tarinanpaq. Ama runakunata, karrupa yupaynintapas rikuchiychu. Qamlla, kay kitita apachisqayki runakunapas rikunku.",
   "mp_places": "Maykunayki",
   "mp_plan_note": "Chaninkunaqa Estados Unidos dolarpim. Wakin LynkOmni yanapakuykunapi mapa mana yapa qullqiyuqchu. Manaraqmi imapas rantikunchu.",
   "mp_plans_h": "LynkMap qukuykuna",

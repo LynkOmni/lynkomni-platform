@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Bestilling",
   "mp_a_collection": "Hente varer",
@@ -370,6 +370,9 @@
   "mp_per": "{price} for {n}",
   "mp_pf": "Det viktigste",
   "mp_pf_note": "Dette kartet kjenner ikke gatelys, veidekke eller bompenger her ennå. Sjekk veien selv.",
+  "mp_ph": "Bilde av porten",
+  "mp_ph_of": "Porten: {name}",
+  "mp_ph_why": "Det hjelper sjåføren å finne døren. Ikke vis personer eller bilskilt. Bare du og de du sender stedet til, ser det.",
   "mp_places": "Stedene dine",
   "mp_plan_note": "Priser i amerikanske dollar. Kartet i andre LynkOmni tjenester koster ikke noe ekstra. Ingenting er til salgs ennå.",
   "mp_plans_h": "Planer for LynkMap",

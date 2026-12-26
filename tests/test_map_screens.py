@@ -579,6 +579,43 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_a_photo_of_the_gate(self):
+        """A driver finds the door by its photo: a picture that breaks a rule is refused with its reason, a good one shows and can be taken away."""
+        import tempfile
+        from tools import picture_samples as S
+        errs = []
+        with sync_playwright() as p, tempfile.TemporaryDirectory() as d:
+            good, bad = os.path.join(d, "gate.png"), os.path.join(d, "bad.png")
+            for path, im in ((good, S.product(800)), (bad, S.blurred(S.product(800), 12))):
+                with open(path, "wb") as f:
+                    f.write(S.png_bytes(im))
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='place']`).click()")
+            pg.wait_for_timeout(1000)
+            pg.click("#mpDoor > summary")
+            pg.fill("#mp-name", "Home")
+            pg.fill("#mp-mark", "Blue gate")
+            pg.click('[data-act="map:save"]')
+            pg.wait_for_timeout(500)
+            pg.click("#mpPhoto > summary")
+            self.assertIn("Show no people and no number plates.", pg.inner_text("#mpPhoto"))
+            pg.set_input_files("#mpGate", bad)
+            pg.wait_for_timeout(1500)
+            self.assertIn("blurry", pg.inner_text("#mpPhoto").lower())
+            self.assertEqual(pg.locator("#mpPhoto img").count(), 0)
+            pg.set_input_files("#mpGate", good)
+            pg.wait_for_selector("#mpPhoto img")
+            self.assertEqual(pg.get_attribute("#mpPhoto .ph-pic", "aria-label"), "The gate: Home")
+            pg.click('#mpPhoto [data-act^="map:gate-off:"]')
+            pg.wait_for_timeout(400)
+            self.assertEqual(pg.locator("#mpPhoto img").count(), 0)
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

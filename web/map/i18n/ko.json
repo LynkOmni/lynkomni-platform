@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -370,6 +370,9 @@
   "mp_per": "{n}회에 {price}",
   "mp_pf": "가장 중요한 것",
   "mp_pf_note": "이 지도는 아직 이곳의 가로등, 노면, 통행료를 모릅니다. 이 길은 직접 확인하세요.",
+  "mp_ph": "대문 사진",
+  "mp_ph_of": "대문: {name}",
+  "mp_ph_why": "운전자가 문을 찾는 데 도움이 됩니다. 사람이나 번호판은 보이지 않게 하세요. 본인과 이 장소를 받은 사람만 볼 수 있습니다.",
   "mp_places": "내 장소",
   "mp_plan_note": "가격은 미국 달러입니다. 다른 LynkOmni 서비스 안의 지도는 추가 비용이 없습니다. 아직 판매 중인 것은 없습니다.",
   "mp_plans_h": "LynkMap 요금제",

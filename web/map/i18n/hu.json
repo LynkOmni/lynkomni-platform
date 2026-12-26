@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Foglalás",
   "mp_a_collection": "Áru átvétele",
@@ -370,6 +370,9 @@
   "mp_per": "{price} / {n}",
   "mp_pf": "Mi a legfontosabb",
   "mp_pf_note": "Ez a térkép itt még nem ismeri a világítást, az útburkolatot és az útdíjat. Ellenőrizze saját maga.",
+  "mp_ph": "Fotó a kapuról",
+  "mp_ph_of": "A kapu: {name}",
+  "mp_ph_why": "Segít a sofőrnek megtalálni az ajtót. Ne látsszanak emberek és rendszámok. Csak Ön látja, és az, akinek elküldi ezt a helyet.",
   "mp_places": "Az Ön helyei",
   "mp_plan_note": "Az árak amerikai dollárban vannak. A többi LynkOmni szolgáltatásban a térkép nem kerül többe. Még semmi sem eladó.",
   "mp_plans_h": "LynkMap csomagok",

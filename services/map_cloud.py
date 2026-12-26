@@ -78,9 +78,16 @@ class MapCloud:
         """What a customer sees of a business: only what it chose to show."""
         return [{k: p[k] for k in ("place_id", "kind", "name", "at", "landmark")} for p in s.places(owner) if p["public"]]
 
+    def photo(s, owner, place_id, data):
+        """A photo of the gate, by the picture rules of the whole platform (services/images.py); a new one takes the place of the old. None takes it away."""
+        if not s._row(owner, place_id): raise LookupError("no such place")
+        if data is not None: return s.p.images.add(owner, "gate_photo", data, for_id=place_id)
+        for i in s.p.images.shown(owner, "gate_photo", place_id): s.p.images.remove(owner, i)
+
     def remove(s, owner, place_id):
         r = s._row(owner, place_id)
         if not r: return False
+        s.photo(owner, place_id, None)
         for q in ("delete from map_place where place_id=?", "delete from map_list where place_id=?", "delete from map_link where place_id=?"): s.db.execute(q, (place_id,))
         s.db.execute("delete from pii_vault where ref=?", (r["ref"],)); s.db.commit()
         return True
@@ -143,7 +150,7 @@ class MapCloud:
     def open_link(s, code, now=None):
         r = s.db.execute("select owner, place_id, ends, off from map_link where digest=?", (lookup_digest(code or ""),)).fetchone()
         p = s.get(r[0], r[1]) if r and not r[3] and r[2] > _now(now) else None
-        return {k: p[k] for k in ("name", "at", "landmark")} if p else None
+        return {**{k: p[k] for k in ("name", "at", "landmark")}, **({"photo": ph[0]} if (ph := s.p.images.shown(r[0], "gate_photo", r[1])) else {})} if p else None
 
     def stop_links(s, owner, place_id):
         n = s.db.execute("update map_link set off=1 where owner=? and place_id=? and off=0", (owner, place_id)).rowcount; s.db.commit()

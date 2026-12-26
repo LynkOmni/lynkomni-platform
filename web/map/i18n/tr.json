@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Rezervasyon",
   "mp_a_collection": "Mal teslim alma",
@@ -370,6 +370,9 @@
   "mp_per": "{n} için {price}",
   "mp_pf": "En önemlisi ne",
   "mp_pf_note": "Bu harita burada sokak aydınlatmasını, yol yüzeyini ve ücretleri henüz bilmiyor. Bu yolu kendiniz kontrol edin.",
+  "mp_ph": "Kapının fotoğrafı",
+  "mp_ph_of": "Kapı: {name}",
+  "mp_ph_why": "Sürücünün kapıyı bulmasına yardım eder. İnsan ve araç plakası göstermeyin. Yalnızca siz ve bu yeri gönderdiğiniz kişiler görür.",
   "mp_places": "Yerleriniz",
   "mp_plan_note": "Fiyatlar ABD doları cinsindendir. Diğer LynkOmni hizmetlerindeki harita ek ücret gerektirmez. Henüz hiçbir şey satışta değil.",
   "mp_plans_h": "LynkMap planları",

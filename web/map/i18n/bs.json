@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Rezervacija",
   "mp_a_collection": "Preuzimanje robe",
@@ -370,6 +370,9 @@
   "mp_per": "{price} za {n}",
   "mp_pf": "Šta je najvažnije",
   "mp_pf_note": "Ova mapa ovdje još ne poznaje rasvjetu, podlogu ni putarine. Sami provjerite ovaj put.",
+  "mp_ph": "Slika kapije",
+  "mp_ph_of": "Kapija: {name}",
+  "mp_ph_why": "Pomaže vozaču da nađe vrata. Ne pokazujte ljude ni registarske tablice. Vidite je samo vi i oni kojima pošaljete ovo mjesto.",
   "mp_places": "Vaša mjesta",
   "mp_plan_note": "Cijene su u američkim dolarima. Karta u drugim LynkOmni uslugama ne košta ništa dodatno. Još ništa nije u prodaji.",
   "mp_plans_h": "Planovi za LynkMap",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Tempahan",
   "mp_a_collection": "Mengambil barang",
@@ -370,6 +370,9 @@
   "mp_per": "{price} untuk {n}",
   "mp_pf": "Yang paling penting",
   "mp_pf_note": "Peta ini belum mengetahui lampu jalan, permukaan jalan atau tol di sini. Periksa jalan ini sendiri.",
+  "mp_ph": "Foto pagar",
+  "mp_ph_of": "Pagar: {name}",
+  "mp_ph_why": "Membantu pemandu mencari pintu. Jangan tunjukkan orang atau plat nombor. Hanya anda dan mereka yang anda hantar tempat ini boleh melihatnya.",
   "mp_places": "Tempat anda",
   "mp_plan_note": "Harga dalam dolar AS. Peta dalam perkhidmatan LynkOmni lain tiada kos tambahan. Belum ada yang dijual.",
   "mp_plans_h": "Pelan LynkMap",

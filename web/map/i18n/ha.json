@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Ajiyar wuri",
   "mp_a_collection": "Ɗaukar kaya",
@@ -370,6 +370,9 @@
   "mp_per": "{price} ga {n}",
   "mp_pf": "Abin da ya fi muhimmanci",
   "mp_pf_note": "Wannan taswira ba ta san fitilun titi, yanayin hanya ko kuɗin hanya a nan ba tukuna. Duba wannan hanya da kanka.",
+  "mp_ph": "Hoton ƙofar shiga",
+  "mp_ph_of": "Ƙofar shiga: {name}",
+  "mp_ph_why": "Yana taimaka wa direba ya gano ƙofar. Kada a nuna mutane ko lambar mota. Kai da waɗanda ka aika musu wannan wuri kaɗai ke ganinsa.",
   "mp_places": "Wurarenku",
   "mp_plan_note": "Farashi da dalar Amurka. Taswirar cikin sauran ayyukan LynkOmni ba ta da ƙarin kuɗi. Babu abin sayarwa tukuna.",
   "mp_plans_h": "Tsare-tsaren LynkMap",

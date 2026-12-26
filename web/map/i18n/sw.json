@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Kuhifadhi nafasi",
   "mp_a_collection": "Kuchukua bidhaa",
@@ -370,6 +370,9 @@
   "mp_per": "{price} kwa {n}",
   "mp_pf": "Jambo muhimu zaidi",
   "mp_pf_note": "Ramani hii bado haijui taa za barabarani, hali ya barabara au ada hapa. Kagua njia hii mwenyewe.",
+  "mp_ph": "Picha ya geti",
+  "mp_ph_of": "Geti: {name}",
+  "mp_ph_why": "Humsaidia dereva kupata mlango. Usionyeshe watu wala namba za magari. Wewe na unaowatumia mahali hapa pekee ndio mnaiona.",
   "mp_places": "Maeneo yako",
   "mp_plan_note": "Bei ni kwa dola za Marekani. Ramani ndani ya huduma nyingine za LynkOmni haina gharama ya ziada. Bado hakuna kinachouzwa.",
   "mp_plans_h": "Mipango ya LynkMap",

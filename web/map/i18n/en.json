@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Collecting goods",
@@ -370,6 +370,9 @@
   "mp_per": "{price} for {n}",
   "mp_pf": "What matters most",
   "mp_pf_note": "This map does not know street lights, road surface or tolls here yet. Check this way yourself.",
+  "mp_ph": "Photo of the gate",
+  "mp_ph_of": "The gate: {name}",
+  "mp_ph_why": "It helps a driver find the door. Show no people and no number plates. Only you and those you send this place to see it.",
   "mp_places": "Your places",
   "mp_plan_note": "Prices in US dollars. The map inside other LynkOmni services costs nothing extra. Nothing is on sale yet.",
   "mp_plans_h": "LynkMap plans",

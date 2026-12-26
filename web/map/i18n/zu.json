@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Ukubhukha",
   "mp_a_collection": "Ukulanda izimpahla",
@@ -370,6 +370,9 @@
   "mp_per": "{price} nge {n}",
   "mp_pf": "Okubaluleke kakhulu",
   "mp_pf_note": "Le mephu ayikazazi izibani zomgwaqo, ubuso bomgwaqo noma imali yomgwaqo lapha. Zihlolele le ndlela.",
+  "mp_ph": "Isithombe sesango",
+  "mp_ph_of": "Isango: {name}",
+  "mp_ph_why": "Sisiza umshayeli athole umnyango. Ungabonisi abantu noma izinombolo zezimoto. Nguwe nalabo obathumelela le ndawo kuphela abasibonayo.",
   "mp_places": "Izindawo zakho",
   "mp_plan_note": "Amanani angamadola aseMelika. Imephu ngaphakathi kwezinye izinsizakalo ze LynkOmni ayibizi okwengeziwe. Akukho okudayiswayo okwamanje.",
   "mp_plans_h": "Izinhlelo ze LynkMap",

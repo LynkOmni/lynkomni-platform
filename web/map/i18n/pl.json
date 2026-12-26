@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -370,6 +370,9 @@
   "mp_per": "{price} za {n}",
   "mp_pf": "Co jest najważniejsze",
   "mp_pf_note": "Ta mapa nie zna tu jeszcze oświetlenia, nawierzchni ani opłat. Sprawdź tę trasę samodzielnie.",
+  "mp_ph": "Zdjęcie bramy",
+  "mp_ph_of": "Brama: {name}",
+  "mp_ph_why": "Pomaga kierowcy znaleźć drzwi. Nie pokazuj ludzi ani tablic rejestracyjnych. Widzisz je tylko Ty i osoby, którym wyślesz to miejsce.",
   "mp_places": "Twoje miejsca",
   "mp_plan_note": "Ceny w dolarach amerykańskich. Mapa w innych usługach LynkOmni nic dodatkowo nie kosztuje. Na razie nic nie jest w sprzedaży.",
   "mp_plans_h": "Plany LynkMap",

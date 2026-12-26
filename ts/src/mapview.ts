@@ -11,6 +11,7 @@ import type { MpHere, MpPack } from "./mapgeo.js";
 import { MpGuide } from "./mapnet.js";
 import type { MpAsk, MpChoice, MpMode, MpNow, MpReportKind, MpRoute, MpStep, MpVehicle } from "./mapnet.js";
 import { LiveMap } from "./maplive.js";
+import type { MpSpot } from "./maplive.js";
 import { MapMore } from "./mapmore.js";
 import type { MwDoor, MwSays } from "./mapwhere.js";
 import { msDaylight } from "./mapsave.js";
@@ -34,6 +35,10 @@ import { LiveTimes, mtDay, mtWay } from "./maptime.js";
 import type { MtDay } from "./maptime.js";
 import { MtfTeacher } from "./maptraffic.js";
 import { LiveDays } from "./mapday.js";
+import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
+import { pfFix, pfRead } from "./picturefile.js";
+import type { PfRead } from "./picturefile.js";
+import { pictureHtml, showPictures } from "./placeholder.js";
 
 export interface MvFacts { currency: string; tz: string; name: string; locale: string }
 export interface MvPlan { tier: string; name: string; cents: number; gives: string }
@@ -141,7 +146,7 @@ export class MapView extends MapFrame<MvHost> {
   protected panel(top = false): void {
     const b = this.q(".mp-body"), at = b.scrollTop, had = (document.activeElement as HTMLElement | null)?.id, opened = [...b.querySelectorAll("details[open]")].map((d) => d.id); this.q(".mp-panel").classList.toggle("tall", this.tab === "plans"); this.q(".mp-panel").classList.toggle("low", this.low); this.el.dataset["visit"] = String(this.tab === "track" && this.team.page === "visit"); this.q(".mp-grab").setAttribute("aria-expanded", String(!this.low));
     b.innerHTML = (this.trip?.shown ? "" : this.whereHtml()) + (this.trip ? (this.trip.shown ? this.arrivedHtml() : this.guideHtml()) : this.styles ? this.stylesHtml() : this.tab === "explore" ? (this.chosen ? this.placeHtml(this.chosen) : this.exploreHtml()) : this.tab === "route" ? this.routeHtml() : this.tab === "track" ? this.trackHtml() : this.plansHtml());
-    if (!top) { for (const id of opened) if (id) b.querySelector<HTMLDetailsElement>(`#${id}`)?.setAttribute("open", ""); b.scrollTop = at; if (had) b.querySelector<HTMLElement>(`#${CSS.escape(had)}`)?.focus({ preventScroll: true }); } else b.scrollTop = 0; if (this.trip) this.numbers(); this.tool("look", this.styles);
+    if (!top) { for (const id of opened) if (id) b.querySelector<HTMLDetailsElement>(`#${id}`)?.setAttribute("open", ""); b.scrollTop = at; if (had) b.querySelector<HTMLElement>(`#${CSS.escape(had)}`)?.focus({ preventScroll: true }); } else b.scrollTop = 0; if (this.trip) this.numbers(); this.tool("look", this.styles); showPictures(b);
   }
 
   // ---- looking around
@@ -176,9 +181,20 @@ export class MapView extends MapFrame<MvHost> {
     const cc = this.land.country(p), f = cc ? this.h.facts(cc) : null; if (!cc || !f) return ""; const L = f.locale, safe = (x: () => string | undefined): string | null => { try { return x() ?? null; } catch { return null; } }, day = new Date(Date.UTC(2026, 11, 31, 14, 30));
     return `<details id="mpLocal"><summary>${this.X("mp_local")}</summary>${this.rows([[this.T("mp_called"), safe(() => new Intl.DisplayNames([L], { type: "region" }).of(cc))], [this.T("mp_money"), safe(() => new Intl.NumberFormat(L, { style: "currency", currency: f.currency }).format(1234567.5))], [this.T("mp_numbers"), safe(() => new Intl.NumberFormat(L).format(1234567.89))], [this.T("mp_date"), safe(() => new Intl.DateTimeFormat(L, { dateStyle: "short", timeStyle: "short", timeZone: "UTC" }).format(day))], ...this.living(p, cc), [this.T("mp_ex"), this.exactly(cc)]])}<p class="mp-sub">${this.X("mp_c_given")}</p><p class="mp-sub">${this.X("mp_unconfirmed")}</p></details>`;
   }
+  // ---- a photo of the gate: checked on the device, shown to the owner, to whoever gets the place's link, and on arrival
+  private refused: PfRead | null = null;
+  private photoHtml(p: MpSpot): string {
+    const why = this.refused ? `${markedPictureHtml(this.h.t, this.refused.src, this.refused.problems)}${pictureProblemsHtml(this.h.t, this.refused.problems, "map:gate", "mpGate")}` : "";
+    return `<details id="mpPhoto"${p.photo || this.refused ? " open" : ""}><summary>${this.X("mp_ph")}</summary>${p.photo ? `${pictureHtml(p.photo, this.T("mp_ph_of", { name: p.name }), "4 / 3")}<div class="mp-row">${this.btn(`gate-off:${p.id}`, this.T("mp_remove"))}</div>` : ""}${why}${p.photo ? "" : `<p class="mp-sub">${this.X("mp_ph_why")}</p>${pictureRulesHtml(this.h.t, "gate_photo")}`}<label class="mp-file"><span>${this.X(p.photo ? "bd_change" : "bd_add")}</span><input type="file" id="mpGate" accept="image/png,image/jpeg,image/webp" capture="environment" data-map-photo aria-describedby="mpGate-msg"></label></details>`;
+  }
+  private photographed(r: PfRead): void {
+    const mine = this.chosen && this.live.places.find((x) => x.at[0] === this.chosen!.at[0] && x.at[1] === this.chosen!.at[1]); if (!mine) return;
+    this.refused = r.problems.length ? r : null; if (!r.problems.length) this.live.change(mine.id, { photo: r.src }, "me", mine.v); this.panel();
+  }
+  photo(f: Blob, name: string): void { pfRead("gate_photo", f, name, [], (r) => this.photographed(r)); }
   private placeHtml(c: End): string {
     const p = c.at, mine = this.live.places.find((x) => x.at[0] === p[0] && x.at[1] === p[1]), onland = !!this.land.country(p), hit = this.nameHere(c);
-    const door = mine ? `<details id="mpDoor" open><summary>${this.X("mp_yours")}</summary><p>${this.h.esc(mine.landmark ?? "")}</p><div class="mp-row">${this.btn(`share:${mine.id}`, this.T("mp_s_share"))}${this.btn(`forget:${mine.id}`, this.T("mp_remove"))}</div></details>` : `<details id="mpDoor"><summary>${this.X("mp_save")}</summary>${this.field("name", this.T("mp_name"), this.T("mp_name_x"))}${this.field("mark", this.T("mp_mark"), this.T("mp_mark_x"))}<div class="mp-row">${this.btn("save", this.T("mp_save"), { main: true })}</div></details>`;
+    const door = mine ? `<details id="mpDoor" open><summary>${this.X("mp_yours")}</summary><p>${this.h.esc(mine.landmark ?? "")}</p><div class="mp-row">${this.btn(`share:${mine.id}`, this.T("mp_s_share"))}${this.btn(`forget:${mine.id}`, this.T("mp_remove"))}</div></details>${this.photoHtml(mine)}` : `<details id="mpDoor"><summary>${this.X("mp_save")}</summary>${this.field("name", this.T("mp_name"), this.T("mp_name_x"))}${this.field("mark", this.T("mp_mark"), this.T("mp_mark_x"))}<div class="mp-row">${this.btn("save", this.T("mp_save"), { main: true })}</div></details>`;
     const news = this.land.inCity(p) ? `<details id="mpNews"><summary>${this.X("mp_report")}</summary><div class="mp-row">${ROAD.map((k) => this.btn(`report:${k}`, this.T(`mp_r_${k}`))).join("")}</div>${this.road ? `<div class="mp-row">${this.btn("second", this.T("mp_second"))}</div>` : ""}</details>${this.comingHtml(p)}` : "";
     const what = this.typed["what"] ?? "renamed";
     const renamed = hit.length ? `<details id="mpName"><summary>${this.X("mp_renamed")}</summary>${this.select("which", this.T("mp_which"), hit, this.typed["which"] ?? hit[0]![0])}${this.select("what", this.T("mp_e_what"), MAP_REG.names.what_happened.map((k) => [k, this.T(`mp_e_${k}_now`)] as const), what)}${what === "removed" ? "" : this.field("now", this.T(what === "split" ? "mp_e_names" : what === "merged" ? "mp_e_into" : "mp_new_name"), what === "split" ? "" : this.T("mp_new_name_x"))}<div class="mp-row">${this.btn("rename", this.T("mp_tell"), { main: true })}</div></details>` : "";
@@ -363,8 +379,9 @@ export class MapView extends MapFrame<MvHost> {
   private arrivingHtml(w: Way): string {
     const a = this.arrival(w), v = a.view(this.leaves()), at = a.end.at; return `<details id="mpArrive"${this.use === "person" ? "" : " open"}><summary>${this.X("mp_arriving", { place: this.to.name })}</summary>${this.select("use", this.T("mp_for"), USES.map((u): [string, string] => [u, this.T(`mp_a_${u}`)]), this.use)}${this.rows([[this.T("mp_between"), `${this.clock(at, v.early!)} – ${this.clock(at, v.late!)}`], [this.T("mp_look_for"), v.shows["landmark"]], [this.T("mp_told"), this.told(a)], [this.T("mp_missing"), this.miss(v)]])}</details>`;
   }
+  private gate(at: LocPlace): string { const p = this.live.places.find((x) => x.photo && locDistanceM(x.at, at) < 60); return p ? pictureHtml(p.photo!, this.T("mp_ph_of", { name: p.name }), "4 / 3") : ""; }
   private arrivedHtml(): string {
-    const T = this.trip!, a = T.arr, v = a.view(Math.floor(T.t)), at = a.end.at, cc = this.land.country(at), code = a.rule.proof === "handover_code"; return `<h2>${this.X("mp_arrived_at", { place: a.end.name })}</h2>${this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : ""}${this.rows([[this.T("mp_time"), this.both(at, Math.floor(T.t))], [this.T("mp_country"), cc && this.land_name(cc)], [this.T("mp_look_for"), v.shows["landmark"]], [this.T("mp_told"), this.told(a)], [this.T("mp_missing"), this.miss(v)]])}${v.stage === "done" ? "" : `${code ? this.field("code", this.T("mp_code"), "K7Q2") : ""}<div class="mp-row">${this.btn("finish", this.T(code ? "mp_hand" : "mp_done"), { main: true })}</div>`}<div class="mp-row">${this.btn("stop", this.T("mp_close"))}</div>`;
+    const T = this.trip!, a = T.arr, v = a.view(Math.floor(T.t)), at = a.end.at, cc = this.land.country(at), code = a.rule.proof === "handover_code"; return `<h2>${this.X("mp_arrived_at", { place: a.end.name })}</h2>${this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : ""}${this.rows([[this.T("mp_time"), this.both(at, Math.floor(T.t))], [this.T("mp_country"), cc && this.land_name(cc)], [this.T("mp_look_for"), v.shows["landmark"]], [this.T("mp_told"), this.told(a)], [this.T("mp_missing"), this.miss(v)]])}${this.gate(at)}${v.stage === "done" ? "" : `${code ? this.field("code", this.T("mp_code"), "K7Q2") : ""}<div class="mp-row">${this.btn("finish", this.T(code ? "mp_hand" : "mp_done"), { main: true })}</div>`}<div class="mp-row">${this.btn("stop", this.T("mp_close"))}</div>`;
   }
 
   // ---- being guided. A position every second goes to the engine, which decides where the traveller is
@@ -496,6 +513,8 @@ export class MapView extends MapFrame<MvHost> {
     else if (k === "forget" && c) { this.live.remove(v, "me"); this.mx.mine(); this.blank(); this.said = ""; this.chosen = { name: "", at: c.at }; this.panel(true); }
     else if (k === "report" && c) { this.road = `${this.roadAt(c.at)}:${v}`; this.live.report({ road: this.road.split(":")[0]!, kind: v as MpReportKind, by: "me" }); this.said = this.T("mp_reported", { what: this.T(`mp_r_${v}`), road: this.streetAt(c.at) }); this.ways = []; this.panel(true); }
     else if ((k === "closing" || k === "closing2" || k === "marketday") && c) this.dayAct(k, c);
+    else if (k === "gate" && this.refused) pfFix("gate_photo", v, this.refused, [], (r) => this.photographed(r));
+    else if (k === "gate-off") { const x = this.live.places.find((q) => q.id === v); if (x) this.live.change(x.id, { photo: null }, "me", x.v); this.panel(); }
     else if (k === "second" && this.road) { const [road = "", kind = ""] = this.road.split(":"); this.live.report({ road, kind: kind as MpReportKind, by: `sample-${this.who++}` }); this.road = ""; this.said = this.T("mp_agreed"); this.panel(true); }
     else if (k === "ask" && c) this.ask(v, c); else if (k === "asked") this.asked(this.typed["ask"] ?? "");
     else if (k === "rename" && c) this.rename(c);

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Pagkuha ng paninda",
@@ -370,6 +370,9 @@
   "mp_per": "{price} para sa {n}",
   "mp_pf": "Ang pinakamahalaga",
   "mp_pf_note": "Hindi pa alam ng mapang ito ang ilaw sa kalye, uri ng kalsada, o toll dito. Suriin mo mismo ang daang ito.",
+  "mp_ph": "Larawan ng tarangkahan",
+  "mp_ph_of": "Ang tarangkahan: {name}",
+  "mp_ph_why": "Tumutulong ito sa drayber na mahanap ang pinto. Huwag magpakita ng tao o plaka. Ikaw lang at ang mga pinadalhan mo ng lugar na ito ang makakakita.",
   "mp_places": "Mga lugar mo",
   "mp_plan_note": "Nasa dolyar ng US ang mga presyo. Walang dagdag na bayad ang mapa sa loob ng ibang serbisyo ng LynkOmni. Wala pang ibinebenta.",
   "mp_plans_h": "Mga plano ng LynkMap",

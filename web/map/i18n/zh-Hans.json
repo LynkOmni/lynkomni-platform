@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "预订",
   "mp_a_collection": "取货",
@@ -370,6 +370,9 @@
   "mp_per": "{price} / {n}",
   "mp_pf": "最重要的是什么",
   "mp_pf_note": "此地图还不了解这里的路灯、路面或通行费。请自行确认这条路。",
+  "mp_ph": "大门照片",
+  "mp_ph_of": "大门：{name}",
+  "mp_ph_why": "帮助司机找到入口。请不要拍到人或车牌。只有您和您发送此地点的人能看到。",
   "mp_places": "您的地点",
   "mp_plan_note": "价格以美元计。其他 LynkOmni 服务中的地图不另收费。目前尚未开售。",
   "mp_plans_h": "LynkMap 套餐",

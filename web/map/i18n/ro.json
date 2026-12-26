@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Rezervare",
   "mp_a_collection": "Ridicare de marfă",
@@ -370,6 +370,9 @@
   "mp_per": "{price} pentru {n}",
   "mp_pf": "Ce contează cel mai mult",
   "mp_pf_note": "Această hartă nu cunoaște încă aici iluminatul, suprafața sau taxele. Verificați singur acest drum.",
+  "mp_ph": "Fotografia porții",
+  "mp_ph_of": "Poarta: {name}",
+  "mp_ph_why": "Ajută șoferul să găsească ușa. Nu arătați persoane sau numere de înmatriculare. O vedeți doar dumneavoastră și cei cărora le trimiteți acest loc.",
   "mp_places": "Locurile dvs.",
   "mp_plan_note": "Prețuri în dolari americani. Harta din alte servicii LynkOmni nu costă nimic în plus. Încă nu este nimic de vânzare.",
   "mp_plans_h": "Planuri LynkMap",

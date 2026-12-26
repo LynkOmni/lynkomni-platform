@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Tusi o le nofoaga",
   "mp_a_collection": "Aoina o oloa",
@@ -370,6 +370,9 @@
   "mp_per": "{price} mo le {n}",
   "mp_pf": "O le ā le mea e sili ona tāua",
   "mp_pf_note": "E leʻi iloa e lenei faafanua molī o auala, foliga o le auala po o totogi iinei. Siaki lava e oe lenei ala.",
+  "mp_ph": "Ata o le faitotoʻa i luma",
+  "mp_ph_of": "Le faitotoʻa: {name}",
+  "mp_ph_why": "E fesoasoani i le avetaʻavale e maua ai le faitotoʻa. Aua le faʻaalia ni tagata po o ni laʻau numera. Naʻo oe ma i latou e te lafo i ai lenei nofoaga e vaʻai i ai.",
   "mp_places": "Ou nofoaga",
   "mp_plan_note": "O tau i tala Amerika. O le faafanua i isi auaunaga a LynkOmni e leai se tau faaopoopo. E lei faatauina atu se mea.",
   "mp_plans_h": "Fuafuaga a LynkMap",

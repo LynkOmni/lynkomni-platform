@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Ìfipamọ́ àyè",
   "mp_a_collection": "Gbígba ẹrù",
@@ -370,6 +370,9 @@
   "mp_per": "{price} fún {n}",
   "mp_pf": "Ohun tó ṣe pàtàkì jùlọ",
   "mp_pf_note": "Máàpù yìí kò tíì mọ iná òpópónà, ojú ọ̀nà tàbí owó ọ̀nà níbí. Ẹ yẹ ọ̀nà yìí wò fúnra yín.",
+  "mp_ph": "Fọ́tò ẹnu ọ̀nà ọgbà",
+  "mp_ph_of": "Ẹnu ọ̀nà ọgbà: {name}",
+  "mp_ph_why": "Ó ń ran awakọ̀ lọ́wọ́ láti rí ilẹ̀kùn. Má fi ènìyàn tàbí nọ́mbà ọkọ̀ hàn. Ìwọ àti àwọn tí o bá fi ibi yìí ránṣẹ́ sí nìkan ló ń rí i.",
   "mp_places": "Àwọn ibi yín",
   "mp_plan_note": "Iye owó wà ní dọ́là Amẹ́ríkà. Máàpù nínú àwọn iṣẹ́ LynkOmni mìíràn kò ní àfikún owó. Kò tíì sí ohun tí a ń tà.",
   "mp_plans_h": "Ètò LynkMap",

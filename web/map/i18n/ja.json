@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -370,6 +370,9 @@
   "mp_per": "{n} 回で {price}",
   "mp_pf": "最も大切なこと",
   "mp_pf_note": "この地図は、ここの街灯、路面、通行料をまだ知りません。この道はご自分で確かめてください。",
+  "mp_ph": "門の写真",
+  "mp_ph_of": "門：{name}",
+  "mp_ph_why": "運転手が入口を見つける助けになります。人やナンバープレートを写さないでください。見られるのはあなたと、この場所を送った相手だけです。",
   "mp_places": "あなたの場所",
   "mp_plan_note": "料金は米ドルです。ほかの LynkOmni サービスの中の地図に追加料金はありません。まだ販売していません。",
   "mp_plans_h": "LynkMap のプラン",

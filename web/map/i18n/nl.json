@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Reservering",
   "mp_a_collection": "Goederen ophalen",
@@ -370,6 +370,9 @@
   "mp_per": "{price} voor {n}",
   "mp_pf": "Wat het belangrijkst is",
   "mp_pf_note": "Deze kaart kent hier nog geen verlichting, wegdek of tol. Controleer deze route zelf.",
+  "mp_ph": "Foto van de poort",
+  "mp_ph_of": "De poort: {name}",
+  "mp_ph_why": "Zo vindt een chauffeur de deur. Laat geen mensen of kentekens zien. Alleen u en wie deze plek van u krijgt, zien de foto.",
   "mp_places": "Uw plaatsen",
   "mp_plan_note": "Prijzen in Amerikaanse dollars. De kaart in andere LynkOmni diensten kost niets extra. Er is nog niets te koop.",
   "mp_plans_h": "LynkMap plannen",

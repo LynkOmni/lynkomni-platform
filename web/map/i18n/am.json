@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "ቦታ ማስያዝ",
   "mp_a_collection": "ዕቃ መረከብ",
@@ -370,6 +370,9 @@
   "mp_per": "{price} ለ {n}",
   "mp_pf": "በጣም አስፈላጊው",
   "mp_pf_note": "ይህ ካርታ እዚህ ያለውን የመንገድ መብራት፣ የመንገድ ገጽ ወይም ክፍያ ገና አያውቅም። ይህን መንገድ ራስዎ ያረጋግጡ።",
+  "mp_ph": "የበሩ ፎቶ",
+  "mp_ph_of": "በሩ፦ {name}",
+  "mp_ph_why": "አሽከርካሪ በሩን እንዲያገኝ ይረዳል። ሰዎችንና የሰሌዳ ቁጥሮችን አያሳዩ። እርስዎና ይህን ቦታ የሚልኩላቸው ብቻ ያዩታል።",
   "mp_places": "የእርስዎ ቦታዎች",
   "mp_plan_note": "ዋጋዎች በአሜሪካ ዶላር ናቸው። በሌሎች የ LynkOmni አገልግሎቶች ውስጥ ያለው ካርታ ተጨማሪ ክፍያ የለውም። እስካሁን የሚሸጥ ነገር የለም።",
   "mp_plans_h": "የ LynkMap ዕቅዶች",

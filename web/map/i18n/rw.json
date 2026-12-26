@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Gufata umwanya",
   "mp_a_collection": "Gufata ibicuruzwa",
@@ -370,6 +370,9 @@
   "mp_per": "{price} kuri {n}",
   "mp_pf": "Icy'ingenzi cyane",
   "mp_pf_note": "Iyi karita ntiramenya amatara yo ku muhanda, uko umuhanda umeze cyangwa amahoro hano. Igenzurire iyi nzira.",
+  "mp_ph": "Ifoto y'irembo",
+  "mp_ph_of": "Irembo: {name}",
+  "mp_ph_why": "Ifasha umushoferi kubona umuryango. Ntugaragaze abantu cyangwa pulake z'imodoka. Ni wowe n'abo woherereje aha hantu gusa bayibona.",
   "mp_places": "Ahantu hawe",
   "mp_plan_note": "Ibiciro biri mu madolari ya Amerika. Ikarita iri mu zindi serivisi za LynkOmni nta kindi yishyuzwa. Nta kiragurishwa.",
   "mp_plans_h": "Ifatabuguzi rya LynkMap",

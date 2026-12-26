@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Réservation",
   "mp_a_collection": "Retrait de marchandises",
@@ -370,6 +370,9 @@
   "mp_per": "{price} pour {n}",
   "mp_pf": "Le plus important pour vous",
   "mp_pf_note": "Cette carte ne connaît pas encore l'éclairage, le revêtement ni les péages ici. Vérifiez ce trajet vous-même.",
+  "mp_ph": "Photo du portail",
+  "mp_ph_of": "Le portail : {name}",
+  "mp_ph_why": "Elle aide un chauffeur à trouver la porte. Ne montrez ni personne ni plaque d'immatriculation. Vous seul et ceux à qui vous envoyez ce lieu la voyez.",
   "mp_places": "Vos lieux",
   "mp_plan_note": "Prix en dollars américains. La carte dans les autres services LynkOmni ne coûte rien de plus. Rien n'est encore en vente.",
   "mp_plans_h": "Formules LynkMap",

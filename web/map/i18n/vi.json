@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Đặt chỗ",
   "mp_a_collection": "Lấy hàng",
@@ -370,6 +370,9 @@
   "mp_per": "{price} cho {n}",
   "mp_pf": "Điều quan trọng nhất",
   "mp_pf_note": "Bản đồ này chưa biết đèn đường, mặt đường hay phí đường ở đây. Hãy tự kiểm tra đường này.",
+  "mp_ph": "Ảnh cổng",
+  "mp_ph_of": "Cổng: {name}",
+  "mp_ph_why": "Giúp tài xế tìm thấy cửa. Đừng để lộ người hay biển số xe. Chỉ bạn và những người bạn gửi địa điểm này mới thấy.",
   "mp_places": "Địa điểm của bạn",
   "mp_plan_note": "Giá bằng đô la Mỹ. Bản đồ trong các dịch vụ LynkOmni khác không tính thêm phí. Chưa có gì được bán.",
   "mp_plans_h": "Các gói LynkMap",

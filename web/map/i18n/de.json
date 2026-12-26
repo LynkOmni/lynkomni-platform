@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Buchung",
   "mp_a_collection": "Waren abholen",
@@ -370,6 +370,9 @@
   "mp_per": "{price} für {n}",
   "mp_pf": "Was am wichtigsten ist",
   "mp_pf_note": "Diese Karte kennt hier Beleuchtung, Belag und Maut noch nicht. Prüfen Sie diesen Weg selbst.",
+  "mp_ph": "Foto des Tors",
+  "mp_ph_of": "Das Tor: {name}",
+  "mp_ph_why": "Es hilft beim Finden der Tür. Zeigen Sie keine Personen und keine Kennzeichen. Nur Sie und wer diesen Ort von Ihnen bekommt, sehen es.",
   "mp_places": "Ihre Orte",
   "mp_plan_note": "Preise in US-Dollar. Die Karte in anderen LynkOmni Diensten kostet nichts extra. Noch ist nichts im Verkauf.",
   "mp_plans_h": "LynkMap Tarife",

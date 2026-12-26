@@ -99,3 +99,4 @@
 .mp-jam { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 4px 10px; border-radius: var(--radius-small); background: var(--bg-base); font-size: 12px; } .mp-jam span { display: inline-flex; align-items: center; gap: 6px; } .mp-jam em { font-style: normal; color: var(--text-secondary); }
 .mp-jam i { inline-size: 18px; block-size: 3px; background: var(--jam); } .mp-jam i[data-jam="slow"] { block-size: 5px; } .mp-jam i[data-jam="heavy"] { block-size: 6px; background: repeating-linear-gradient(90deg, var(--jam) 0 5px, transparent 5px 7px); }
 .mp-plain { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.mp #mpPhoto > :is(.ph-pic, .bd-rules, .bd-marked) { margin-block: 8px 12px; }

@@ -531,5 +531,8 @@
  "mp_dy_twice": "A closure is already planned there on these days.",
  "mp_ex": "How exact arrival times are",
  "mp_ex_yes": "Right within {w}% on {p}% of {n} trips.",
- "mp_ex_no": "Not measured in this country yet."
+ "mp_ex_no": "Not measured in this country yet.",
+ "mp_ph": "Photo of the gate",
+ "mp_ph_of": "The gate: {name}",
+ "mp_ph_why": "It helps a driver find the door. Show no people and no number plates. Only you and those you send this place to see it."
 }

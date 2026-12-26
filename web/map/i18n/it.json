@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Prenotazione",
   "mp_a_collection": "Ritiro merci",
@@ -370,6 +370,9 @@
   "mp_per": "{price} per {n}",
   "mp_pf": "Cosa conta di più",
   "mp_pf_note": "Questa mappa non conosce ancora qui illuminazione, fondo stradale o pedaggi. Controlli lei questo percorso.",
+  "mp_ph": "Foto del cancello",
+  "mp_ph_of": "Il cancello: {name}",
+  "mp_ph_why": "Aiuta chi guida a trovare la porta. Non mostri persone né targhe. La vedono solo Lei e chi riceve da Lei questo luogo.",
   "mp_places": "I suoi luoghi",
   "mp_plan_note": "Prezzi in dollari USA. La mappa negli altri servizi LynkOmni non costa nulla in più. Per ora nulla è in vendita.",
   "mp_plans_h": "Piani LynkMap",

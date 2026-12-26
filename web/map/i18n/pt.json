@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Reserva",
   "mp_a_collection": "Recolher mercadoria",
@@ -370,6 +370,9 @@
   "mp_per": "{price} por {n}",
   "mp_pf": "O que mais importa",
   "mp_pf_note": "Este mapa ainda não conhece a iluminação, o piso nem os pedágios aqui. Confira este caminho você mesmo.",
+  "mp_ph": "Foto do portão",
+  "mp_ph_of": "O portão: {name}",
+  "mp_ph_why": "Ajuda o condutor a encontrar a porta. Não mostre pessoas nem matrículas. Só a veem o próprio e quem receber este lugar.",
   "mp_places": "Os seus lugares",
   "mp_plan_note": "Preços em dólares americanos. O mapa dentro de outros serviços LynkOmni não custa mais nada. Ainda nada está à venda.",
   "mp_plans_h": "Planos do LynkMap",

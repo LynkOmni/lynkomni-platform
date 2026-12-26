@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
+ "source_sha256": "e96c5f2c23ac1fea16c43cde512a816e4acd317e65f83b0f189d6b8ded2ffadf",
  "texts": {
   "mp_a_booking": "Bokning",
   "mp_a_collection": "Hämta varor",
@@ -370,6 +370,9 @@
   "mp_per": "{price} för {n}",
   "mp_pf": "Det viktigaste",
   "mp_pf_note": "Kartan känner inte till belysning, vägyta eller avgifter här än. Kontrollera vägen själv.",
+  "mp_ph": "Bild på grinden",
+  "mp_ph_of": "Grinden: {name}",
+  "mp_ph_why": "Den hjälper föraren att hitta dörren. Visa inga personer eller registreringsskyltar. Bara du och de du skickar platsen till ser den.",
   "mp_places": "Dina platser",
   "mp_plan_note": "Priser i amerikanska dollar. Kartan i andra LynkOmni tjänster kostar inget extra. Inget är till salu än.",
   "mp_plans_h": "Planer för LynkMap",
