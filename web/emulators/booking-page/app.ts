@@ -164,7 +164,7 @@ function cabBack(id: string, n: number): void { const V = cabs(); window.setTime
 
 // ---- LynkMap (ts/src/bookway.ts): it arrives after the first screen and is opened when a map is first shown
 let WAY: BookWay | null = null, HERE: LocPlace | null = null, SITE: AccessState = "ask";
-const mapHost: FmHost = { t: { in: () => t("bc_map_in"), out: () => t("bc_map_out"), all: () => t("bc_map_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches };
+const mapHost: FmHost = { t: (k, v) => t(k, v), all: () => t("bc_map_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }) };
 const mapOpen = (): BookWay | null => (WAY ??= lateReady() ? late<typeof bwOpen>("bwOpen")(mapHost) : null);
 const needsMap = (): boolean => !P.step && (B.place.at === "map" || B.place.at === "way");
 /** The start the person chose, or null. Their position is only in HERE, on this page, and goes with it. */

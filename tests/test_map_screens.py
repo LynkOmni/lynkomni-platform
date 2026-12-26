@@ -216,6 +216,10 @@ class WhenLocationIsOff(unittest.TestCase):
             txt = lambda q: pg.evaluate("q=>[...document.querySelectorAll('#screen '+q)].map(e=>e.innerText).join(' | ')", q).replace("\u00a0", " ")
             home = pg.evaluate("()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>o.value==='RW'));s.value='RW';s.dispatchEvent(new Event('change',{bubbles:true}));return s.value}")
             self.assertEqual(home, "RW")
+            pg.wait_for_timeout(600)
+            fares = pg.evaluate("()=>document.querySelector('#mpTaxi')?.textContent??''").replace("\u00a0", " ")
+            self.assertRegex(fares, r"KES [\d.,]+.*RWF|KES [\d.,]+.*RF", "shared taxi fares show the reader's own money too")
+            self.assertEqual(fares.count("Sample rate"), 1, "the rate is said once")
 
             def find(q):
                 pg.fill("#mp-q", q)
@@ -280,14 +284,14 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.wait_for_timeout(500)
             self.assertEqual(pg.evaluate("()=>document.activeElement.getAttribute('aria-label')"), group[1], "the keyboard stays on the mark")
             for _ in range(8):
-                pg.click('#fcmMap [data-fm="in"]')
+                pg.click('#fcmMap [data-act="map:in"]')
                 pg.wait_for_timeout(400)
                 near = marks()
                 if not any(m[1] == group[1] for m in near):
                     break
             self.assertTrue(near and not any(m[1] == group[1] for m in near), f"the group came apart: {near}")
             self.assertTrue(all(m[2] == "true" for m in near if any(n in group[1] for n in m[1].split(" · ")[0].split(", "))), f"each of them is chosen: {near}")
-            pg.click('#fcmMap [data-fm="all"]')
+            pg.click('#fcmMap [data-act="map:whole"]')
             pg.wait_for_timeout(900)
             pg.evaluate("()=>document.querySelector('[data-act=\"of:fc:view\"]').click()")
             pg.wait_for_timeout(300)
@@ -295,6 +299,143 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.evaluate("()=>document.querySelector('[data-act=\"of:fc:none\"]').click()")
             pg.wait_for_timeout(300)
             self.assertTrue(all(m[2] == "false" for m in marks()), "none is chosen")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_the_services_stand_on_the_same_map(self):
+        """LynkCRM's visits in the order of arrival, LynkTrace's shipments where each was last seen, LynkStock's warehouses and LynkSurvey's results by place; never where a person is."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1400, "height": 1000})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")
+            pg.wait_for_timeout(500)
+            pg.context.set_offline(True)
+            for page, slot, act, sample in (("crm_visits", "sdMap", "of:sd:mspot", "of:sd:sample"), ("tc_shipments", "tcMap", "of:tc:mspot", "of:tc:sample"),
+                                            ("st_warehouses", "whMap", "of:wh:mspot", "of:wh:sample"), ("fb_results", "fbMap", "of:fb:mspot", "of:fb:sample")):
+                with self.subTest(page):
+                    pg.evaluate("s=>document.querySelector(`#stateButtons [data-state='${s}']`).click()", page)
+                    pg.wait_for_timeout(700)
+                    if not pg.query_selector(f"#{slot}"):
+                        pg.evaluate("a=>document.querySelector(`[data-act='${a}']`).click()", sample)
+                    pg.wait_for_timeout(1500)
+                    marks = lambda: pg.evaluate("s=>[...document.querySelectorAll(`#${s} button.fm-mark`)].filter(e=>e.style.visibility!=='hidden').map(e=>[e.textContent,e.getAttribute('aria-label'),e.getAttribute('aria-pressed'),e.dataset.act])", slot)
+                    seen = marks()
+                    self.assertGreaterEqual(len(seen), 1, page)
+                    self.assertTrue(all(m[3].startswith(act + ":") for m in seen), seen)
+                    self.assertTrue(pg.evaluate("s=>[...document.querySelectorAll(`#${s} button.fm-mark`)].every(b=>{const r=b.getBoundingClientRect(),f=document.getElementById(s).getBoundingClientRect();return r.width===0||(r.left>=f.left-1&&r.right<=f.right+1&&r.top>=f.top-1&&r.bottom<=f.bottom+1)})", slot), "every mark is inside the map")
+                    pg.evaluate("a=>[...document.querySelectorAll('button.fm-mark')].find(e=>e.dataset.act===a).click()", seen[0][3])
+                    pg.wait_for_timeout(600)
+                    self.assertTrue(any(m[2] in ("true", "mixed") for m in marks()), marks())
+                    self.assertTrue(pg.evaluate("()=>document.querySelector('#screen [aria-live=polite] strong')?.textContent"), "the pressed place is named")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_every_service_has_the_full_map(self):
+        """The owner's rule "One map everywhere": the five colours, the aids and the tools of LynkMap on a service's own screen; a colour chosen once holds on every map; full screen and back; search; all with no internet."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            ctx = b.new_context(viewport={"width": 1400, "height": 1000})
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")
+            pg.wait_for_timeout(500)
+            ctx.set_offline(True)
+
+            def go(page, slot, sample):
+                pg.evaluate("s=>document.querySelector(`#stateButtons [data-state='${s}']`).click()", page)
+                pg.wait_for_timeout(600)
+                if not pg.query_selector(f"#{slot}"):
+                    pg.evaluate("a=>document.querySelector(`[data-act='${a}']`).click()", sample)
+                pg.wait_for_timeout(1500)
+
+            def press(slot, act, wait=500):
+                pg.evaluate("([s,a])=>{const e=document.querySelector(`#${s} [data-act='${a}']`)??document.querySelector(`.mp-full [data-act='${a}']`);if(!e)throw Error('no '+a);e.click()}", [slot, act])
+                pg.wait_for_timeout(wait)
+            middle = lambda slot: pg.evaluate("s=>{const c=document.querySelector(`#${s} canvas`),g=c.getContext('2d'),n={};const d=g.getImageData(0,Math.floor(c.height*.45),c.width,Math.floor(c.height*.3)).data;for(let i=0;i<d.length;i+=4000){const k=[d[i]>>4,d[i+1]>>4,d[i+2]>>4].join();n[k]=(n[k]||0)+1}return Object.entries(n).sort((a,b)=>b[1]-a[1])[0][0]}", slot)
+            go("st_warehouses", "whMap", "of:wh:sample")
+            tools = pg.evaluate("()=>[...document.querySelectorAll('#whMap .mp-tools [data-act]')].map(e=>e.dataset.act)")
+            self.assertEqual(sorted(tools), sorted(f"map:{k}" for k in ("me", "look", "globe", "tilt", "grid", "night", "north", "in", "out", "whole", "full", "more")))
+            press("whMap", "map:look")
+            styles = pg.evaluate("()=>[...document.querySelectorAll('#whMap [data-act^=\"map:style:\"]')].map(e=>e.dataset.act.slice(10))")
+            self.assertEqual(styles, ["standard", "light", "dark", "satellite", "terrain", ""])
+            seen = {}
+            for k in styles[:5]:
+                press("whMap", f"map:style:{k}", 700)
+                seen[k] = middle("whMap")
+            self.assertEqual(len(set(seen[k] for k in ("standard", "dark", "satellite"))), 3, seen)
+            press("whMap", "map:style:dark")
+            press("whMap", "map:aid:contrast")
+            press("whMap", "map:look")
+            # the same colour and aid on another service's map, chosen nowhere again
+            go("fb_results", "fbMap", "of:fb:sample")
+            press("fbMap", "map:look")
+            self.assertEqual(pg.evaluate("()=>[...document.querySelectorAll('#fbMap [aria-pressed=\"true\"]')].map(e=>e.dataset.act).filter(a=>/style|aid/.test(a))"), ["map:style:dark", "map:aid:contrast"])
+            press("fbMap", "map:look")
+            # full screen covers the device's screen; Escape gives the page back
+            press("fbMap", "map:full", 700)
+            self.assertTrue(pg.evaluate("()=>{const f=document.querySelector('.mp-full').getBoundingClientRect(),s=document.querySelector('.mp-full').parentElement.getBoundingClientRect();return Math.abs(f.width-s.width)<6&&f.height>s.height*.95}"))
+            pg.keyboard.press("Escape")
+            pg.wait_for_timeout(500)
+            self.assertTrue(pg.evaluate("()=>!document.querySelector('.mp-full')&&!!document.querySelector('#fbMap .mp-pane')"))
+            # search finds a town and the map goes there
+            pg.fill("#fbMap .mp-q", "Kigali")
+            pg.wait_for_timeout(400)
+            press("fbMap", "map:hit:0", 2200)
+            self.assertRegex(pg.evaluate("()=>document.querySelector('#fbMap .mp-xy').textContent"), r"-1\.9\d+, 30\.0")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_the_settings_all_maps_share(self):
+        """Measuring, near me (only after a tap), a heat map without squares of fewer than five, an area kept once for every map, and layers off and on."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            ctx = b.new_context(viewport={"width": 1400, "height": 1000}, geolocation={"latitude": -1.2921, "longitude": 36.8219}, permissions=["geolocation"])
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")
+            pg.wait_for_timeout(500)
+            ctx.set_offline(True)
+
+            def go(page, slot, sample):
+                pg.evaluate("s=>document.querySelector(`#stateButtons [data-state='${s}']`).click()", page)
+                pg.wait_for_timeout(600)
+                if not pg.query_selector(f"#{slot}"):
+                    pg.evaluate("a=>document.querySelector(`[data-act='${a}']`).click()", sample)
+                pg.wait_for_timeout(1300)
+                pg.locator(f"#{slot}").scroll_into_view_if_needed()
+
+            def press(slot, act, wait=500):
+                pg.evaluate("([s,a])=>document.querySelector(`#${s} [data-act='${a}']`).click()", [slot, act])
+                pg.wait_for_timeout(wait)
+            body = lambda slot: pg.evaluate("s=>document.querySelector(`#${s} .mp-body`).innerText", slot)
+            go("st_warehouses", "whMap", "of:wh:sample")
+            press("whMap", "map:more")
+            self.assertNotIn("City store", body("whMap"), "no distance before the person asked for their position")
+            press("whMap", "map:x-near", 1800)
+            got = body("whMap")
+            self.assertRegex(got, r"City store[\s\S]*Main warehouse", "the nearer one first")
+            press("whMap", "map:x-measure")
+            box = pg.locator("#whMap canvas").bounding_box()
+            for fx, fy in ((.2, .42), (.45, .38), (.5, .5)):
+                pg.mouse.click(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy)
+                pg.wait_for_timeout(450)
+            self.assertRegex(body("whMap"), r"\d m\s+[\d,]+ m²")
+            press("whMap", "map:x-clear")
+            press("whMap", "map:x-area")
+            self.assertIn("Roads:", body("whMap"))
+            press("whMap", "map:more")
+            go("fb_results", "fbMap", "of:fb:sample")
+            press("fbMap", "map:more")
+            self.assertIn("Roads:", pg.evaluate("()=>document.querySelector('#fbMap .mp-body').textContent"), "an area kept on one map is there on every map")
+            press("fbMap", "map:x-heat")
+            self.assertIn("fewer than 5", body("fbMap"))
             b.close()
         self.assertEqual(errs, [])
 

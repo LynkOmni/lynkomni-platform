@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Ungefär {min} min, {far}",
   "bc_advert": "Annons",
@@ -252,8 +252,6 @@
   "bc_m_phone": "Det här meddelandet vill att du fortsätter någon annanstans.",
   "bc_map": "Karta",
   "bc_map_all": "Visa alla",
-  "bc_map_in": "Zooma in",
-  "bc_map_out": "Zooma ut",
   "bc_mine": "Mina bokningar",
   "bc_mine_none": "Du har inga bokningar än",
   "bc_more": "Fler val",

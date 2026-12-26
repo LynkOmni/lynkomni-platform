@@ -5,9 +5,10 @@
  *  (ts/src/forecastlive.ts). Words live in web/office (prefix fc_). The host binds data-act (of:fc:...) and data-in (of:fc:...). */
 import { LiveForecast, FcStaffList, fcQuotaDoor, fcPartnersFrom, fcQuarterOf, fcQuarterStart, fcSubtree, FC_OPEN_CATEGORIES, FC_KINDS, FC_REASONS, FC_SCENARIOS } from "./forecastlive.js";
 import { LiveTerrMap, tmPlace } from "./terrmap.js";
-import { FleetMap, fmGroups } from "./fleetmap.js";
-import type { FmMark } from "./fleetmap.js";
-import { mwScene } from "./mapworld.js";
+import { pbKey } from "./placebook.js";
+import type { LocPlace } from "./location.js";
+import { PageMap } from "./pagemap.js";
+import type { PmShow } from "./pagemap.js";
 import type { FcStaff, FcRow, Territory, TerritoryModel } from "./forecastlive.js";
 import { SALES_PLAN } from "./forecast.generated.js";
 import type { LiveCRM } from "./crmlive.js";
@@ -114,7 +115,7 @@ export class FcView {
   f: Record<string, string> = {}; probs: Record<string, (string | null)[]> = {}; model = ""; plan = ""; snap = "";
   private grids: Record<string, DataGrid> = {};
   /** The customer map: the engine, the customers chosen, and LynkMap's map part (made when the page is first shown). */
-  private tm!: LiveTerrMap; picked: string[] = []; private fm: FleetMap | null = null; private fmLang = ""; /** The mark pressed last: zooming in goes there, and the keyboard stays on it. */ private last: string[] = []; private back = false;
+  private tm!: LiveTerrMap; picked: string[] = []; private map = new PageMap((k, v) => this.t(k, v), "fcmMap", () => this.mapWhat());
   private boundTo: LiveDeals | null = null; private E!: LiveForecast; private list = new FcStaffList();
   constructor(private c: FcCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(FC_SAME[k] ?? k, v);
@@ -273,9 +274,7 @@ export class FcView {
   private mapSection(open: TerritoryModel | undefined): string {
     const X = this.X, M = this.tm, dots = M.dots(open), missing = M.missing(), geo = (open?.territories ?? []).filter((t) => t.kind !== "overlay");
     const no = this.numbers(geo), say = (ids: readonly string[]): string => ids.map((a) => this.accName(a)).join(", "), chosen = this.chosenOn(dots);
-    // The page is put on the screen right after this text is made, and before anything is painted: then the map takes its place.
-    if (dots.length && typeof document !== "undefined") queueMicrotask(() => this.mapShow());
-    const map = dots.length ? `<div class="fcm-map" id="fcmMap"></div><div class="acl-acts">${this.btn("view", "fcm_view")}${chosen.length ? this.btn("none", "acl_choose_none") : ""}</div>` : "";
+    const map = dots.length ? `${this.map.html()}<div class="acl-acts">${this.btn("view", "fcm_view")}${chosen.length ? this.btn("none", "acl_choose_none") : ""}</div>` : "";
     const pick = !dots.length ? "" : chosen.length ? `<p aria-live="polite"><strong>${fcEsc(this.t("fcm_chosen", { n: chosen.length }))}</strong> ${fcEsc(say(chosen))}</p>` : `<p class="note">${fcEsc(this.t("fcm_pick"))}</p>`;
     const give = !chosen.length || !this.can("plan") ? "" : open?.state === "planning" ? `<div class="acl-form">${this.select("fcMg", "mgive", "fc_col_territory", this.takers(geo).map((t) => [t.code, `${t.code} · ${t.name}`] as [string, string]))}</div><div class="acl-acts">${this.btn("give", "fcm_give", "primary")}</div>` : this.why("fcm_why_planning");
     const rows = open ? this.treeRows(geo, (t, depth) => { const b = M.balance(open).find((x) => x.territory === t.code)!; return [`<span class="co-tree" data-depth="${Math.min(depth, 6)}"><span class="fcm-n">${no.get(t.code)}</span> ${this.terrCell(geo, t.code)}</span>`, `${b.customers}${b.unplaced ? `<br><span class="note">${fcEsc(this.t("fcm_col_missing"))}: ${b.unplaced}</span>` : ""}`, b.across_m === null ? "—" : fcEsc(this.t("fcm_km", { n: Math.round(b.across_m / 1000).toLocaleString("en") }))]; }) : [];
@@ -285,26 +284,14 @@ export class FcView {
       ${known && X.crm.liveAccounts().length ? `<h3>${fcEsc(this.t("fcm_places"))}</h3><p class="note">${fcEsc(this.t("fcm_places_rule"))}</p>${this.gridHtml("fcg_m")}<div class="acl-acts">${this.btn("places", "fcm_save")}</div>` : ""}`, "fcm_rule");
   }
   private numbers(geo: readonly Territory[]): Map<string, number> { return new Map(this.treeRows(geo, (t) => [t.code]).map((r, i) => [r[0]!, i + 1])); }
-  /** The map in its place on the page, with its marks put together for how near it is. Called after each drawing and each move. */
-  private mapShow(): void {
-    const slot = document.getElementById("fcmMap"); if (!slot) return;
-    const lang = slot.closest<HTMLElement>("[lang]")?.lang || "en";
-    if (!this.fm || this.fmLang !== lang) {
-      this.fmLang = lang; let names: Intl.DisplayNames | null = null; try { names = new Intl.DisplayNames([lang, "en"], { type: "region" }); } catch { /* the country's code stays */ }
-      this.fm = new FleetMap({ t: { in: () => this.t("fcm_in"), out: () => this.t("fcm_out"), all: () => this.t("of_show_all") }, dark: () => !!document.querySelector("#fcmMap")?.closest(".dark"), locale: () => lang, font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches, world: () => mwScene((cc) => names?.of(cc) ?? cc), moved: () => this.mapShow() }, null);
-    }
-    const m = this.openModel(), dots = this.tm.dots(m), at = dots.map((d) => d.at), key = dots.map((d) => d.account + d.at.join()).join(";");
-    if (!this.fm.ready(slot, key, at)) return;
-    const no = this.numbers((m?.territories ?? []).filter((t) => t.kind !== "overlay")), num = (t: string | null): string => (t ? String(no.get(t) ?? "–") : "–");
-    const marks = fmGroups(this.fm.spots(at)).map((g): FmMark => {
-      const all = g.map((i) => dots[i]!), ids = all.map((d) => d.account), one = all.length === 1;
-      return { id: `c${ids[0]}`, at: one ? all[0]!.at : [Math.round(all.reduce((n, d) => n + d.at[0], 0) / all.length), all[0]!.at[1]], text: one ? num(all[0]!.territory) : `×${all.length}`, look: one ? "moving" : "many",
-        press: { act: `of:fc:cust:${ids.join("+")}`, name: `${ids.map((a) => this.accName(a)).join(", ")}${one && all[0]!.territory ? ` · ${all[0]!.territory}` : ""}`, on: ids.every((a) => this.picked.includes(a)) || (ids.some((a) => this.picked.includes(a)) ? "mixed" : false) } };
-    });
-    this.fm.show(slot, { key, label: this.t("fcm_title"), marks, fit: at, toward: dots.filter((d) => this.last.includes(d.account)).map((d) => d.at) });
-    if (this.back) { this.back = false; [...slot.querySelectorAll<HTMLElement>("button.fm-mark")].find((b) => (b.dataset["act"] ?? "").split(":")[3]!.split("+").includes(this.last[0] ?? ""))?.focus({ preventScroll: true }); }
+  /** What stands on the map: every placed customer with its territory's number. */
+  private mapWhat(): PmShow {
+    const m = this.openModel(), no = this.numbers((m?.territories ?? []).filter((t) => t.kind !== "overlay"));
+    const dots = this.tm.dots(m); return { offer: { near: true, heat: dots.map((d) => ({ at: d.at })) }, label: this.t("fcm_title"), act: "of:fc:cust", items: dots.map((d) => ({ id: d.account, at: d.at, text: d.territory ? String(no.get(d.territory) ?? "–") : "–", name: `${this.accName(d.account)}${d.territory ? ` · ${d.territory}` : ""}`, on: this.picked.includes(d.account) })) };
   }
   /** The territories that can take chosen customers: those with countries or a list of their own (terrmap.ts give). */
+  /** Where LynkCRM's own customer with this name is, for the other pages of the office. */
+  placeOfName(name: string): LocPlace | null { const k = pbKey(name); void this.X; const a = this.c.crm().liveAccounts().find((x) => pbKey(x.name) === k); return a ? this.tm.placeOf(a.id)?.at ?? null : null; }
   private takers(ts: readonly Territory[]): Territory[] { return ts.filter((t) => t.kind !== "overlay" && (t.countries.length || t.accounts.length)); }
   private chosenOn(dots: readonly { account: string }[]): string[] { return dots.map((d) => d.account).filter((a) => this.picked.includes(a)); }
   private openModel(): TerritoryModel | undefined { const X = this.X; return X.model(this.model) ?? X.models.find((m) => m.state === "planning") ?? X.modelOn(this.c.today); }
@@ -486,9 +473,9 @@ export class FcView {
       if (n && this.note?.ok !== false) this.note = { ok: true, text: this.t("fcm_ok_places", { n }) };
       this.picked = [];
     }
-    else if (k === "cust") { const ids = v.split("+"); this.last = ids; this.back = true; const all = ids.every((a) => this.picked.includes(a)); this.picked = all ? this.picked.filter((a) => !ids.includes(a)) : [...new Set([...this.picked, ...ids])]; }
-    else if (k === "view") { const d = this.tm.dots(this.openModel()), at = this.fm?.spots(d.map((x) => x.at)) ?? []; this.picked = [...new Set([...this.picked, ...d.filter((_, i) => at[i]).map((x) => x.account)])]; }
-    else if (k === "none") { this.picked = []; this.last = []; }
+    else if (k === "cust") { const ids = v.split("+"); this.map.pressed(ids); const all = ids.every((a) => this.picked.includes(a)); this.picked = all ? this.picked.filter((a) => !ids.includes(a)) : [...new Set([...this.picked, ...ids])]; }
+    else if (k === "view") { const d = this.tm.dots(this.openModel()), at = this.map.inView(d.map((x) => x.at)); this.picked = [...new Set([...this.picked, ...d.filter((_, i) => at[i]).map((x) => x.account)])]; }
+    else if (k === "none") { this.picked = []; this.map.forget(); }
     else if (k === "give") {
       const m = this.openModel(), code = f["mgive"] || (this.takers(m?.territories ?? [])[0]?.code ?? ""), r = this.tm.give(m?.id ?? "", code, this.chosenOn(this.tm.dots(m)), who);
       if (this.said(r, "fcm_ok_given", { n: r.value ?? 0, name: m?.territories.find((t) => t.code === code)?.name ?? code })) this.picked = [];

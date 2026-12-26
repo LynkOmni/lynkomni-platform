@@ -12,7 +12,7 @@ import type { BcLook, BcWorld } from "../src/bookcust.js";
 import { checkResult } from "../src/checks.js";
 import { bfMessage } from "../src/bookfind.js";
 
-const host = { t: { in: () => "", out: () => "", all: () => "" }, dark: () => false, locale: () => "en", font: "x", still: () => true };
+const host = { t: (k: string) => k, all: () => "", dark: () => false, locale: () => "en" };
 const W = new BookWay(MOTION_STREETS, "2026-12-24", host);
 
 test("the way follows real streets, is never shorter than the straight line and is refused where no road is near", () => {

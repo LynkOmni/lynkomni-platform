@@ -1,7 +1,7 @@
 /** A typed question about the map (MAP; catalog/assist.v1.json map_ask and map_area_draft): what a person's own words name. It reads
  *  only places, ways of travelling, a clock time, lengths and amounts, in the words and units of the person's language, and never
  *  guesses the rest: what it did not find stays empty, and the answer names the places it used. The question is never kept. */
-import { mpFold } from "./maplive.js";
+import { mpFold } from "./mapgeo.js";
 
 export interface MqHow { locale: string; modes: readonly (readonly [string, string])[]; name: (text: string) => string | null }
 export interface MqRead { places: string[]; mode: string | null; clock_min: number | null; m: number | null; s: number | null; numbers: number[] }

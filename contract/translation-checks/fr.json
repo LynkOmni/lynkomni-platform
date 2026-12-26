@@ -108,9 +108,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "1ea2c4103e65c8703ca2e50c9f9dc85bd45d93fc6a8a641042084d56db0e8fde",
-   "retranslated": 169,
-   "texts": 445
+   "fingerprint": "8c9ac8e276c34d72e43516b19fed71e2b8669ed809720c2872f97e4b3cd8dcc9",
+   "retranslated": 443,
+   "texts": 443
   },
   "browser-frame": {
    "checks": [
@@ -360,9 +360,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "86a4bf33741de269905ec91138466c450ffc6e5a57631bfbb28dafe13323a711",
-   "retranslated": 17,
-   "texts": 473
+   "fingerprint": "a523b07a4da4056acdfdedf0b1087239b5746e95efc80b9cccaceb37a007fd89",
+   "retranslated": 488,
+   "texts": 488
   },
   "market": {
    "checks": [
@@ -556,8 +556,8 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "391e6235771667f5427b402251d6b85fd9eaccbbc6dc0d0a07118058cf414721",
-   "retranslated": 3,
+   "fingerprint": "9e3a827128bc66e56a07e2b2e7668b883dd1034b6c61ecb0d0ff4b8555a2400d",
+   "retranslated": 761,
    "texts": 761
   },
   "portal": {

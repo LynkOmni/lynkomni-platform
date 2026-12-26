@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Khoảng {min} phút, {far}",
   "bc_advert": "Quảng cáo",
@@ -252,8 +252,6 @@
   "bc_m_phone": "Tin nhắn này muốn bạn tiếp tục ở nơi khác.",
   "bc_map": "Bản đồ",
   "bc_map_all": "Hiện tất cả",
-  "bc_map_in": "Phóng to",
-  "bc_map_out": "Thu nhỏ",
   "bc_mine": "Đặt chỗ của tôi",
   "bc_mine_none": "Bạn chưa có đặt chỗ nào",
   "bc_more": "Thêm lựa chọn",
