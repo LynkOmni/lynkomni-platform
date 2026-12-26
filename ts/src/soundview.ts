@@ -4,7 +4,7 @@
 import { noticeHtml } from "./errorbox.js";
 import { SOUND_CHOICE, SOUND_EDIT } from "./soundchoice.generated.js";
 import { alike, applyRecipe, joinSounds, loudnessDb, mixDown, soundMs, soundPicture, toRate, vibrationFrom, wavFile } from "./soundedit.js";
-import { pickSound, recipeProblems, soundProblem, withSet } from "./sounds.js";
+import { wordsLang, pickSound, recipeProblems, soundProblem, withSet } from "./sounds.js";
 import type { SoundPick, SoundPlan, SoundPrefsFor, SoundRecipe, SoundRepeat, SoundSet, SoundSource } from "./sounds.js";
 import { readSoundsFile, soundsFile } from "./soundmove.js";
 import { dropFile, keepFile, keepValue, keptFile, keptFileNames } from "./storage.js";
@@ -196,7 +196,7 @@ export function soundNow(h: SoundHost, row: SoundRow, t: T): string {
   return t(p.source === "file" || p.source === "recording" ? "sy_own" : `sy_${p.source}`);
 }
 export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): string {
-  const E = (k: string, v?: Record<string, string | number>): string => syEsc(t(k, v)), n = (ms: number): string => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
+  const E = (k: string, v?: Record<string, string | number>): string => syEsc(t(k, v)), n = (ms: number): string => new Intl.NumberFormat(wordsLang(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
   const chip = (act: string, on: boolean, label: string): string => `<button type="button" class="sy-chip${on ? " on" : ""}" aria-pressed="${on}" data-act="${act}">${label}</button>`;
   const slide = (k: string, label: string, lo: number, hi: number, v: number, step: number, shown: string, ms = false): string => `<label class="sy-slide"><span>${label}</span><input type="range" data-sy="${k}" min="${lo}" max="${hi}" step="${step}" value="${v}"${ms ? ` aria-valuetext="${syEsc(shown)}"` : ""}><output${ms ? ` data-ms="${E("sy_seconds")}"` : ""}>${syEsc(shown)}</output></label>`;
   const editor = (row: SoundRow): string => {
@@ -205,7 +205,7 @@ export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): st
     const sources = [...(row === "all" ? [] : ["same"]), "device", "lynk", "vibrate", "silent"].map((s) => chip(`sy:src:${s}`, !own && (s === "same" ? false : d.source === s), E(`sy_${s}`))).join("") + (own ? chip(`sy:src:${d.source}`, true, E("sy_own")) : "");
     const pic = x ? soundPicture(x, 60) : [], top = Math.max(...pic, 1), gone = r.cuts?.[0], bars = x ? pic.map((v0, i) => { const at = ((i + 0.5) * all) / 60, v = (v0 * 94) / top; return `<rect x="${i * 5 + 1}" y="${50 - Math.max(1, v / 2)}" width="3" height="${Math.max(2, v)}"${at < start || at > end || (gone && at >= gone[0] && at <= gone[1]) ? ' class="off"' : ""}/>`; }).join("") : "";
     const lim = SOUND_EDIT.limits as Record<string, readonly [number, number]>;
-    const more = d.more && x ? `<div class="sy-more">${Object.entries(lim).map(([k, [lo, hi]]) => { const ms = k.endsWith("_ms"), v = (r as Record<string, number | undefined>)[k] ?? (k === "speed_pct" ? 100 : 0); return slide(k, E(`sy_${k}`), lo, hi, v, ms ? 100 : k === "speed_pct" ? 5 : 1, ms ? t("sy_seconds", { n: n(v) }) : new Intl.NumberFormat(lang, k === "speed_pct" ? { style: "percent" } : { signDisplay: "exceptZero" }).format(k === "speed_pct" ? v / 100 : v), ms); }).join("")}
+    const more = d.more && x ? `<div class="sy-more">${Object.entries(lim).map(([k, [lo, hi]]) => { const ms = k.endsWith("_ms"), v = (r as Record<string, number | undefined>)[k] ?? (k === "speed_pct" ? 100 : 0); return slide(k, E(`sy_${k}`), lo, hi, v, ms ? 100 : k === "speed_pct" ? 5 : 1, ms ? t("sy_seconds", { n: n(v) }) : new Intl.NumberFormat(wordsLang(lang), k === "speed_pct" ? { style: "percent" } : { signDisplay: "exceptZero" }).format(k === "speed_pct" ? v / 100 : v), ms); }).join("")}
       ${SOUND_EDIT.switches.map((k) => `<label class="sy-tick"><input type="checkbox" data-sy="${k}"${(r as Record<string, unknown>)[k] ? " checked" : ""}><span>${E(`sy_${k}`)}</span></label>`).join("")}</div>` : "";
     const wrong = d.problem ? noticeHtml(t, { level: "error", text: t(`sy_e_${d.problem}`), how: t(`sy_f_${d.problem}`) }) : "";
     const edit = x ? `<svg class="sy-wave" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="${E("sy_picture")}">${bars}</svg>
@@ -219,7 +219,7 @@ export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): st
     return `<div class="sy-edit" role="group" aria-label="${E(`sy_g_${row}`)}"><div class="sy-row" role="group" aria-label="${E("sy_sound")}">${sources}</div>
       <div class="sy-row"><label class="sy-btn sy-file">${icon("ui-plus")}<span>${E("sy_pick")}</span><input type="file" accept="audio/*" data-sy="file"></label><button type="button" class="sy-btn" data-act="sy:rec:" aria-pressed="${h.recording}">${E(h.recording ? "sy_rec_stop" : "sy_record")}</button></div>
       ${h.recording ? `<p class="sy-note" role="status">${E("sy_rec_on")}</p>` : ""}${wrong}${edit}
-      ${sounds ? slide("volume", E("sy_volume"), 0, 100, d.volume, 5, new Intl.NumberFormat(lang).format(d.volume)) : ""}
+      ${sounds ? slide("volume", E("sy_volume"), 0, 100, d.volume, 5, new Intl.NumberFormat(wordsLang(lang)).format(d.volume)) : ""}
       ${sounds ? `<div class="sy-row" role="group" aria-label="${E("sy_repeat")}"><span class="sy-lead">${E("sy_repeat")}</span>${rep.map((k) => chip(`sy:rep:${k}`, d.repeat === k, E(`sy_${k}`))).join("")}</div>` : ""}
       <div class="sy-row sy-end">${heard ? `<button type="button" class="sy-btn" data-act="sy:listen:">${E(h.playing ? "sy_stop" : "sy_listen")}</button>` : ""}${x ? `<button type="button" class="sy-btn" data-act="sy:undo:">${E("sy_undo_all")}</button>` : ""}<button type="button" class="sy-btn" data-act="sy:shut:">${E("sy_cancel")}</button><button type="button" class="sy-btn primary" data-act="sy:use:"${d.problem || (own && !x) ? " disabled" : ""}>${E("sy_use")}</button></div></div>`;
   };

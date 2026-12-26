@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gN31om0o9wBLXka5W+mi1F7SbBe0+TrzcdBpocx/xv8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aaKOGF+EBVZB2RJ+TS+A9W9+GmyMalVgiNtXeTVfJHY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -2051,6 +2051,7 @@ class AskDesk {
 // ---- ts/src/sounds.js
 
 
+const wordsLang = (l) => (l !== undefined && /^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en");
 const SO_NEVER = SOUND_CHOICE.never_silent, SO_NONE = SOUND_CHOICE.without_sound, SO_ON = SOUND_CHOICE.repeat_until_for;
 const soFile = (s) => s === "file" || s === "recording";
 const deviceSound = (group) => SOUND_CHOICE.device_sound[group] ?? SOUND_CHOICE.device_sound.other;
@@ -3148,7 +3149,7 @@ function soundNow(h, row, t) {
     return t(p.source === "file" || p.source === "recording" ? "sy_own" : `sy_${p.source}`);
 }
 function soundChoiceHtml(h, t, icon, lang = "en") {
-    const E = (k, v) => syEsc(t(k, v)), n = (ms) => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
+    const E = (k, v) => syEsc(t(k, v)), n = (ms) => new Intl.NumberFormat(wordsLang(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
     const chip = (act, on, label) => `<button type="button" class="sy-chip${on ? " on" : ""}" aria-pressed="${on}" data-act="${act}">${label}</button>`;
     const slide = (k, label, lo, hi, v, step, shown, ms = false) => `<label class="sy-slide"><span>${label}</span><input type="range" data-sy="${k}" min="${lo}" max="${hi}" step="${step}" value="${v}"${ms ? ` aria-valuetext="${syEsc(shown)}"` : ""}><output${ms ? ` data-ms="${E("sy_seconds")}"` : ""}>${syEsc(shown)}</output></label>`;
     const editor = (row) => {
@@ -3159,7 +3160,7 @@ function soundChoiceHtml(h, t, icon, lang = "en") {
         const sources = [...(row === "all" ? [] : ["same"]), "device", "lynk", "vibrate", "silent"].map((s) => chip(`sy:src:${s}`, !own && (s === "same" ? false : d.source === s), E(`sy_${s}`))).join("") + (own ? chip(`sy:src:${d.source}`, true, E("sy_own")) : "");
         const pic = x ? soundPicture(x, 60) : [], top = Math.max(...pic, 1), gone = r.cuts?.[0], bars = x ? pic.map((v0, i) => { const at = ((i + 0.5) * all) / 60, v = (v0 * 94) / top; return `<rect x="${i * 5 + 1}" y="${50 - Math.max(1, v / 2)}" width="3" height="${Math.max(2, v)}"${at < start || at > end || (gone && at >= gone[0] && at <= gone[1]) ? ' class="off"' : ""}/>`; }).join("") : "";
         const lim = SOUND_EDIT.limits;
-        const more = d.more && x ? `<div class="sy-more">${Object.entries(lim).map(([k, [lo, hi]]) => { const ms = k.endsWith("_ms"), v = r[k] ?? (k === "speed_pct" ? 100 : 0); return slide(k, E(`sy_${k}`), lo, hi, v, ms ? 100 : k === "speed_pct" ? 5 : 1, ms ? t("sy_seconds", { n: n(v) }) : new Intl.NumberFormat(lang, k === "speed_pct" ? { style: "percent" } : { signDisplay: "exceptZero" }).format(k === "speed_pct" ? v / 100 : v), ms); }).join("")}
+        const more = d.more && x ? `<div class="sy-more">${Object.entries(lim).map(([k, [lo, hi]]) => { const ms = k.endsWith("_ms"), v = r[k] ?? (k === "speed_pct" ? 100 : 0); return slide(k, E(`sy_${k}`), lo, hi, v, ms ? 100 : k === "speed_pct" ? 5 : 1, ms ? t("sy_seconds", { n: n(v) }) : new Intl.NumberFormat(wordsLang(lang), k === "speed_pct" ? { style: "percent" } : { signDisplay: "exceptZero" }).format(k === "speed_pct" ? v / 100 : v), ms); }).join("")}
       ${SOUND_EDIT.switches.map((k) => `<label class="sy-tick"><input type="checkbox" data-sy="${k}"${r[k] ? " checked" : ""}><span>${E(`sy_${k}`)}</span></label>`).join("")}</div>` : "";
         const wrong = d.problem ? noticeHtml(t, { level: "error", text: t(`sy_e_${d.problem}`), how: t(`sy_f_${d.problem}`) }) : "";
         const edit = x ? `<svg class="sy-wave" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="${E("sy_picture")}">${bars}</svg>
@@ -3173,7 +3174,7 @@ function soundChoiceHtml(h, t, icon, lang = "en") {
         return `<div class="sy-edit" role="group" aria-label="${E(`sy_g_${row}`)}"><div class="sy-row" role="group" aria-label="${E("sy_sound")}">${sources}</div>
       <div class="sy-row"><label class="sy-btn sy-file">${icon("ui-plus")}<span>${E("sy_pick")}</span><input type="file" accept="audio/*" data-sy="file"></label><button type="button" class="sy-btn" data-act="sy:rec:" aria-pressed="${h.recording}">${E(h.recording ? "sy_rec_stop" : "sy_record")}</button></div>
       ${h.recording ? `<p class="sy-note" role="status">${E("sy_rec_on")}</p>` : ""}${wrong}${edit}
-      ${sounds ? slide("volume", E("sy_volume"), 0, 100, d.volume, 5, new Intl.NumberFormat(lang).format(d.volume)) : ""}
+      ${sounds ? slide("volume", E("sy_volume"), 0, 100, d.volume, 5, new Intl.NumberFormat(wordsLang(lang)).format(d.volume)) : ""}
       ${sounds ? `<div class="sy-row" role="group" aria-label="${E("sy_repeat")}"><span class="sy-lead">${E("sy_repeat")}</span>${rep.map((k) => chip(`sy:rep:${k}`, d.repeat === k, E(`sy_${k}`))).join("")}</div>` : ""}
       <div class="sy-row sy-end">${heard ? `<button type="button" class="sy-btn" data-act="sy:listen:">${E(h.playing ? "sy_stop" : "sy_listen")}</button>` : ""}${x ? `<button type="button" class="sy-btn" data-act="sy:undo:">${E("sy_undo_all")}</button>` : ""}<button type="button" class="sy-btn" data-act="sy:shut:">${E("sy_cancel")}</button><button type="button" class="sy-btn primary" data-act="sy:use:"${d.problem || (own && !x) ? " disabled" : ""}>${E("sy_use")}</button></div></div>`;
     };
@@ -11091,6 +11092,7 @@ class AccessGate {
 
 
 
+
 const LINKS = ["connected", "request", "disconnected", "asked", "lost", "reapproval"];
 function play(reg, kind, s) { playSound(reg.sounds, kind, s); }
 class EmKit extends PageWait {
@@ -11523,7 +11525,7 @@ function wireKit(k, o) {
             if (ih)
                 screen.insertAdjacentHTML("beforeend", ih);
             if (k.outside !== "open") {
-                const now = Date.now(), at = new Intl.DateTimeFormat(look().lang ?? "en", { hour: "2-digit", minute: "2-digit" });
+                const now = Date.now(), at = new Intl.DateTimeFormat(wordsLang(look().lang), { hour: "2-digit", minute: "2-digit" });
                 screen.insertAdjacentHTML("beforeend", outsideHtml(k.outside, outsideNotes(o.t, now), o.t, o.icon, { shared: k.role !== null, clock: outsideClock((ms) => at.format(ms)), now, undo: k.answered && now - k.answered.at < NOTICE_PERSON.undo_s * 1000 ? { nid: k.answered.nid, left: Math.ceil(NOTICE_PERSON.undo_s - (now - k.answered.at) / 1000) } : null }));
             }
         },

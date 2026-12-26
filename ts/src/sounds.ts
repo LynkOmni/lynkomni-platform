@@ -4,6 +4,9 @@
 import { presentNotice } from "./notice.js";
 import { SOUND_CHOICE, SOUND_EDIT } from "./soundchoice.generated.js";
 
+/** The language for dates and numbers: a tag the browser does not know (the made-up test languages) counts as English. */
+export const wordsLang = (l: string | undefined): string => (l !== undefined && /^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en");
+
 export type SoundSource = keyof typeof SOUND_CHOICE.sources;
 export type SoundRepeat = (typeof SOUND_CHOICE.repeat)[number];
 export type SoundLevel = (typeof SOUND_CHOICE.order)[number];

@@ -17,6 +17,7 @@ import { NOTICE_PERSON } from "./notice.generated.js";
 import type { Access } from "./permissions.js";
 import type { Volume } from "./soundprefs.js";
 import { esc } from "./shell.js";
+import { wordsLang } from "./sounds.js";
 import type { Icon, T } from "./shell.js";
 import { newId } from "./emulator.js";
 import { canRun, deliveryWays, fitScreen, hardwareAdvice, tones } from "./emulators.js";
@@ -346,7 +347,7 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       const ih = locked ? "" : intakeSheetHtml(o.t, k.hw) + fixSheetHtml(o.t, k.hw, k.emulatorId);                         // sending a file, photo or paper form instead (D19 to D21)
       if (ih) screen.insertAdjacentHTML("beforeend", ih);
       if (k.outside !== "open") {
-        const now = Date.now(), at = new Intl.DateTimeFormat(look().lang ?? "en", { hour: "2-digit", minute: "2-digit" });
+        const now = Date.now(), at = new Intl.DateTimeFormat(wordsLang(look().lang), { hour: "2-digit", minute: "2-digit" });
         screen.insertAdjacentHTML("beforeend", outsideHtml(k.outside, outsideNotes(o.t, now), o.t, o.icon, { shared: k.role !== null, clock: outsideClock((ms) => at.format(ms)), now, undo: k.answered && now - k.answered.at < NOTICE_PERSON.undo_s * 1000 ? { nid: k.answered.nid, left: Math.ceil(NOTICE_PERSON.undo_s - (now - k.answered.at) / 1000) } : null }));
       }
     },

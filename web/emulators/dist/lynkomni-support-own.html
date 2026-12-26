@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wT0FgsNET2aOgQsn1kEuLcgiCJl54OH2PDHjs+aySqE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nKxnu0IAuwVzEDP0IwwlNd2GhtoCB8EmSmbTREH96gg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business Help Desk</title>
 <meta name="description" content="Interactive emulator of a business's own help desk: its name and colours, its plan, and the page its customers see.">
@@ -2047,6 +2047,7 @@ class AskDesk {
 // ---- ts/src/sounds.js
 
 
+const wordsLang = (l) => (l !== undefined && /^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en");
 const SO_NEVER = SOUND_CHOICE.never_silent, SO_NONE = SOUND_CHOICE.without_sound, SO_ON = SOUND_CHOICE.repeat_until_for;
 const soFile = (s) => s === "file" || s === "recording";
 const deviceSound = (group) => SOUND_CHOICE.device_sound[group] ?? SOUND_CHOICE.device_sound.other;
