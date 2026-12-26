@@ -1,6 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RkTask, rkCan } from "../src/riantaskview.js"; import type { RkHost, RkRecords } from "../src/riantaskview.js"; import { RianDemo } from "../src/riandemo.js";
-const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("shell"), ...read("chat"), ...read("rian") };
+const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("shell"), ...read("plans"), ...read("chat"), ...read("rian") };
 const t = (k: string, v: Record<string, string | number> = {}): string => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} ${x}`); return String(v[x]); }); };
 const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const host = (r: RkRecords, copied: string[] = []): RkHost => ({ t, icon: () => "", day: () => "2026-12-25", dayText: (d) => d, number: (x) => x, copy: (x) => void copied.push(x), tasks: { records: () => r, money: (n, c) => `${n} ${c}`, minor: (x) => (/^\d+$/.test(x) ? Number(x) : null) } });

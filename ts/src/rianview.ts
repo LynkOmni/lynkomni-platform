@@ -28,6 +28,8 @@ import { rzIndex, rzWords } from "./rianfind.js";
 import type { RzEntry, RzIndex } from "./rianfind.js";
 import { riAnswer, riAskModel, riHomeDecimal, riNewPack, riNumbersIn, riPlain, riPreview, riStart, riStop, riTake } from "./rian.js";
 import type { RiJob, RiPack, RiPrompt } from "./rian.js";
+import { rzCommon } from "./rianfind.js";
+import { rpFind, rpTell } from "./rianplans.js";
 import type { RfResult } from "./riandocs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -87,9 +89,14 @@ export class RianView {
     if (said.help) { this.h.change(); return; }
     await this.reply([], false, false);
   }
+  /** A question about what a plan of LynkOmni gives, answered from the price list itself; the business's own approved answer comes first. */
+  private plans(q: string, zap: RzAnswer): RzAnswer {
+    if (zap.kind === "sure" && zap.from !== "pack") return zap; const h = this.h, f = rpFind(q, h.t, rzCommon(this.pack)); if (!f) return zap;
+    const said = rpTell(f, h.t, h.lang, h.pack.find((e) => e.id === `where-${f.family}`)?.a ?? ""); return { ...zap, kind: "sure", from: "pack", id: `plan-${f.family}`, q: said.q, a: said.a, source: "services/billing.py", options: [] };
+  }
   /** skipZap: the person saw Zap's choices and wants the model. */
   private async reply(unsure: string[], skipZap: boolean, askedBack: boolean): Promise<void> {
-    const h = this.h, q = this.question(), at = this.chat.turns.length - 1, b = this.side(at), n = h.now(), zap = rzAsk(q, rzIndex(rzOwnEntries(h.own)), rzIndex(h.business()), this.pack, { ai: true, online: n.online, tasks: true });
+    const h = this.h, q = this.question(), at = this.chat.turns.length - 1, b = this.side(at), n = h.now(), zap = this.plans(q, rzAsk(q, rzIndex(rzOwnEntries(h.own)), rzIndex(h.business()), this.pack, { ai: true, online: n.online, tasks: true }));
     Object.assign(b, { zap: null, why: null, next: zap.next, back: false, tried: unsure }); const subject = this.kind() === "document" || h.records(q).length || /\p{N}/u.test(q) ? "records" : "ideas";
     if (!skipZap && !unsure.length && zap.kind !== "none") {
       b.zap = zap; const t = this.last(); t.state = "done"; t.model = "zap"; t.place = "device"; t.check = "checked"; if (zap.kind === "sure") t.text = zap.a!; h.change(); return;

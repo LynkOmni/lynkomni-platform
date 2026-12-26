@@ -14,12 +14,15 @@ Z = ZAP["match"]
 _UNSPACED = ((0x0E00, 0x0EFF), (0x1000, 0x109F), (0x1780, 0x17FF), (0x3040, 0x30FF), (0x3400, 0x9FFF))
 
 
+_MIXED = re.compile(r"(?<=[A-Za-z0-9])(?=[\u0370-\u0482\u048a-\u058f\u05d0-\u05ea\u0620-\u064a\u0671-\u06d3\u0900-\u1cff\uac00-\ud7af])|(?<=[\u0370-\u0482\u048a-\u058f\u05d0-\u05ea\u0620-\u064a\u0671-\u06d3\u0900-\u1cff\uac00-\ud7af])(?=[A-Za-z])")   # LynkPOS에서, በLynkPOS: a name with an ending or a small word of another script glued to it
+
+
 # ---- finding the answer ----
 def words(text):
     """The words of a text in any script, in small letters; a run written without spaces gives its pairs of letters. A name or a number
     glued to such a run (LynkStat多少钱) is a word of its own."""
     out, held, glued = [], "", False
-    for c in list(text) + [" "]:
+    for c in list(_MIXED.sub(" ", text)) + [" "]:
         kind = unicodedata.category(c)[0]
         here = any(a <= ord(c) <= b for a, b in _UNSPACED)
         if held and (kind not in "LMN" or kind != "M" and here != glued):

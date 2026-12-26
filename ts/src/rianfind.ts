@@ -12,10 +12,14 @@ export interface RzMatch { kind: "sure" | "close" | "none"; ids: string[]; score
 // ---- finding the answer ----
 /** The words of a text in any script, in small letters; a run written without spaces gives its pairs of letters. A name or a number glued to
  *  such a run is a word of its own. */
+const RZ_OTHER = "\\u0370-\\u0482\\u048a-\\u058f\\u05d0-\\u05ea\\u0620-\\u064a\\u0671-\\u06d3\\u0900-\\u1cff\\uac00-\\ud7af";
+/** LynkPOS에서, በLynkPOS: a name with an ending or a small word of another script glued to it. */
+const RZ_MIXED = new RegExp(`(?<=[A-Za-z0-9])(?=[${RZ_OTHER}])|(?<=[${RZ_OTHER}])(?=[A-Za-z])`, "g");
+export const rzUnspaced = (c: string): boolean => RZ_UNSPACED.some(([a, b]) => a <= c.codePointAt(0)! && c.codePointAt(0)! <= b);
 export function rzWords(text: string): string[] {
   const out: string[] = []; let held: string[] = [], glued = false;
-  for (const c of [...Array.from(text), " "]) {
-    const letter = RZ_LETTER.test(c), mark = /\p{M}/u.test(c), here = RZ_UNSPACED.some(([a, b]) => a <= c.codePointAt(0)! && c.codePointAt(0)! <= b);
+  for (const c of [...Array.from(text.replace(RZ_MIXED, " ")), " "]) {
+    const letter = RZ_LETTER.test(c), mark = /\p{M}/u.test(c), here = rzUnspaced(c);
     if (held.length && (!letter || !mark && here !== glued)) {
       if (!glued) out.push(held.join("")); else if (held.length === 1) out.push(held[0]!); else for (let i = 0; i + 1 < held.length; i++) out.push(held[i]! + held[i + 1]!);
       held = [];
@@ -41,7 +45,7 @@ export function rzIndex(entries: readonly RzEntry[]): RzIndex {
 const rzBits = (n: number): number => (n < 1 ? 0 : 32 - Math.clz32(n));
 /** The words so many ready questions share that they tell nothing apart (how, much, is). */
 export const rzCommon = (ix: RzIndex): Set<string> => new Set([...ix.seen].filter(([k, n]) => k[0] === "=" && n >= RZ.common_rows && !k.startsWith("=lynk") && !RZ_NUMBER.test(k)).map(([k]) => k.slice(1)));
-function rzSame(x: string, y: string): boolean {
+export function rzSame(x: string, y: string): boolean {
   if (x === y) return true; const [a, b] = [Array.from(x), Array.from(y)].sort((p, q) => p.length - q.length) as [string[], string[]];
   return !RZ_NUMBER.test(b.join("")) && a.length >= RZ.same_word_min && b.length - a.length <= RZ.same_word_ending && b.join("").startsWith(a.join(""));
 }
