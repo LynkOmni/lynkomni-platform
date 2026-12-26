@@ -18,3 +18,13 @@ test("offline and for staff nothing can be changed", () => {
   const p = make(); p.act("pl:see:lynkqueue:plus", { ...L, online: false }); assert.equal(p.ask, null); assert.match(p.page({ ...L, online: false }), /sb_offline/);
   assert.doesNotMatch(p.page({ ...L, may: false }), /\$/);
 });
+test("a pause costs nothing until the plan is back, and it can be woken before", () => {
+  // LynkInv is paid to 10 December; two months of pause: back on 10 February 2027
+  const p = make(); p.act("pl:pause:lynkinv:4", L); assert.equal(p.ask, null); p.act("pl:pause:lynkinv:2", L); assert.deepEqual([p.ask!.from, p.ask!.back, p.ask!.month, p.ask!.now], ["2026-12-10", "2027-02-10", 3500, 0]); p.act("pl:yes", L);
+  assert.match(p.page(L), /sb_pause_says/); assert.deepEqual(p.clock.look("2026-11-25").paused, ["lynkinv"]); p.act("pl:keep:lynkinv", L); assert.deepEqual(p.clock.look("2026-11-25").paused, []);
+  const q = new PlansPage(P, "2026-12-20", [["2026-11-05", "lynkpos", "pro"], ["2026-11-10", "lynkinv", "plus"]], () => true); q.act("pl:pause:lynkinv:1", L); q.act("pl:yes", L); q.clock.run("2027-01-12"); assert.ok(q.clock.asleep["lynkinv"]);
+});
+test("a swap shows the difference first and keeps the number of plans", () => {
+  const p = make(), n = p.clock.look("2026-11-25").count; p.act("pl:open:lynkinv", L); p.act("pl:swapping:lynkinv", L); assert.match(p.page(L), /pl:see:lynkcrm:plus/); p.act("pl:see:lynkcrm:pro", L); assert.deepEqual([p.ask!.act, p.ask!.old], ["swap", "lynkinv"]); const now = p.ask!.now, was = p.clock.charged; assert.ok(now > 0);
+  assert.equal(p.act("pl:yes", L), "wait"); p.answer(true); assert.equal(p.clock.charged - was, now); assert.equal(p.clock.plans["lynkinv"], undefined); assert.equal(p.clock.look("2026-11-25").count, n); assert.equal(p.swapping, "");
+});

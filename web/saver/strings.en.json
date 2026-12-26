@@ -130,5 +130,9 @@
  "sx_p_plan": "Discounts in your plan: {n}. Remove one, or choose a higher plan.",
  "sx_p_dates": "The last day comes before the first day.",
  "sx_p_whole": "One of the numbers cannot be read.",
- "sx_p_ceil": "The limit for the month is lower than the limit for the day."
+ "sx_p_ceil": "The limit for the month is lower than the limit for the day.",
+ "sb_pause": "Pause {plan}",
+ "sb_pause_says": "{plan} pauses on {date} and is back on {back}. It costs nothing in between.",
+ "sb_wake": "Start {plan} again now",
+ "sb_swap": "Swap {plan} for another plan"
 }

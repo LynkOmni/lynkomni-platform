@@ -55,7 +55,7 @@ class Plans(unittest.TestCase):
         d.run(a, D(2027, 2, 1)); self.assertEqual((self.p.billing.tier(a, "lynkgate"), d.look(a, "ana", D(2027, 2, 1))["paused"]), ("free", ["lynkgate"])); d.run(a, D(2027, 4, 1)); self.assertEqual((self.p.billing.tier(a, "lynkgate"), d.look(a, "ana", D(2027, 4, 1))["count"]), ("plus", 2))
 
     def test_a_planned_change_that_would_cost_more_asks_again(self):
-        a, d = self.shop("more", "US"), self.d; self.do(a, "buy", "lynkqueue", "pro"); d.plan_for(a, "ana", D(2027, 1, 20), D(2027, 1, 2), "buy", "lynkgate", "plus"); self.do(a, "buy", "lynkstat", "plus", day=D(2027, 1, 10))          # beside one plan it adds 14.60, beside two 18.30
+        a, d = self.shop("more", "US"), self.d; self.do(a, "buy", "lynkqueue", "pro"); d.plan_for(a, "ana", D(2027, 1, 20), D(2027, 1, 2), "buy", "lynkgate", "plus"); self.do(a, "give_back", "lynkqueue", day=D(2027, 1, 10))          # alone LynkGate has no discount any more
         self.assertEqual(d.planned_day(a, D(2027, 1, 20))[0]["state"], "ask_again"); self.assertEqual((d.planned(a), self.p.billing.tier(a, "lynkgate")), ([], "free"))
 
     def test_10_five_currencies_and_three_tax_rules(self):
