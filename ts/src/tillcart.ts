@@ -62,7 +62,7 @@ export class TillCart extends Cart {
   /** The drawer was counted and closed on this device. */
   shut(counted: number, why = "-"): void { this.till.count(counted, this.who(), why); }
   hold(): boolean { const s = this.sale(), r = this.till.hold(s?.id ?? ""); this.why = r.why ?? ""; if (r.ok) this.id = ""; return r.ok; }
-  fetch(id: string): boolean { if (this.sale()?.lines.length && !this.hold()) return false; const r = this.till.fetch(id, this.who()); this.why = r.why ?? ""; if (r.ok) this.id = id; return r.ok; }
+  pickUp(id: string): boolean { if (this.sale()?.lines.length && !this.hold()) return false; const r = this.till.pickUp(id, this.who()); this.why = r.why ?? ""; if (r.ok) this.id = id; return r.ok; }
   /** What is still to pay: what waits for its provider is already taken, what failed is not. */
   due(): number { const s = this.sale(); return s?.lines.length ? this.till.due(s.id) : 0; }
   /** The device recorded a payment (the contract's own payload): cash counts at once, everything else waits for the provider's answer. */
