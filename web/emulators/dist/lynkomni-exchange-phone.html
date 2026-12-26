@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MMiS2y1UHJxZ0Dp3ChmhEUNgd2NbewCm3A+tooaNVuI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-tnMmCglCuaV+vD6S2hCRIVutv4EdJKuZCBXB32BTNwI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkExchange on Your Phone</title>
 <meta name="description" content="Interactive emulator of LynkExchange on a person's own phone: change money or send it abroad at one full price, see what the price is made of, add a person safely, follow a payment, set a rate alert and protect yourself.">
@@ -11059,6 +11059,33 @@ class LiveExchange {
         if (!second)
             this.flag(o);
         return { ok: true, id: o.id, state: o.state, check };
+    }
+    fromApp(quote, payee, app) {
+        const q = this.quotes.find((k) => k.id === quote), name = app.trim();
+        if (!name)
+            return xcNo("not_allowed");
+        if (!this.online)
+            return xcNo("no_connection");
+        if (!q || q.practice)
+            return xcNo("no_price");
+        if (this.now() >= q.until)
+            return xcNo("price_over");
+        const p = this.payee(payee);
+        if (p && (p.currency !== q.to || p.country !== q.country))
+            return xcNo("payee_other");
+        const bar = this.bar(q, [payee]);
+        if (bar) {
+            this.note("refused", null, bar);
+            return xcNo(bar);
+        }
+        if (this.partners.find((k) => k.id === q.partner)?.needs(q.country, q.purpose)?.papers.length)
+            return xcNo("papers"); // an app cannot add the papers the law asks for: a person prepares this one
+        const { until: _u, ...rest } = q;
+        this.quotes = this.quotes.filter((k) => k !== q);
+        const o = { ...rest, id: this.id("xo"), state: "waiting", payee, by: `app:${name}`, approved: null, t: this.now(), seen_to: q.to_amount, paid: null, expects: null, settled: null, arrived: null, ref: "", papers: [], shares: [], got: [], batch: null, instruction: null, usd: 0, fee_back: null, why: "", check: this.doubles(q, [payee]) };
+        this.orders.push(o);
+        this.note("prepared", null, o.id);
+        return { ok: true, id: o.id };
     }
     second(q, to) { const cap = this.rules.approve_over; if (cap === null)
         return false; let sum = this.worth(q.amount, q.from); if (sum === null)
