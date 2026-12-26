@@ -11593,5 +11593,17 @@
  "pp_o_stop": "Stop the later parts",
  "pp_o_stopped": "Stopped. You pay the later parts yourself, on the same days.",
  "pp_o_try_next": "Sample: the next payment day",
- "pp_o_debt": "This seller itself owes you {amount}."
+ "pp_o_debt": "This seller itself owes you {amount}.",
+ "pp_o_b_h": "Your LynkOmni bill",
+ "pp_o_b_how": "LynkOmni's share of sales that customers paid you directly. One bill a month, with every sale on its own line.",
+ "pp_o_b_due": "To pay now",
+ "pp_o_b_by": "Pay by {day}.",
+ "pp_o_b_late": "This bill is late. Pay before {day} to keep getting new customers through LynkOmni.",
+ "pp_o_b_stop": "No new customers through LynkOmni until this is paid. All your bookings are kept.",
+ "pp_o_b_ask": "This is not right",
+ "pp_o_b_why": "What is wrong?",
+ "pp_o_b_eg": "The customer cancelled",
+ "pp_o_b_wait": "Waiting for an answer. You pay the rest meanwhile.",
+ "pp_o_b_paid": "Paid. Thank you.",
+ "pp_o_b_try": "Sample: 20 days later"
 }

@@ -101,6 +101,15 @@ class LayoutWays:
                 if w == "over": r["ended"] = True; over.append([ref, i]); break
         return remind, over
 
+    def tick(s, now):
+        """Tells a host once about a missed part, and ends what stayed unpaid for three days by the rule that was shown before paying."""
+        remind, over = s.late(now)
+        for ref, i in remind: s.p.notifier.notify("layout_part_missed", s.a.get(ref)["who"], f"part:{ref}:{i}", now, record=ref, facts={"days": Y.W["miss_days"]})
+        for ref, _ in over:
+            order, part = ref.rsplit("|", 1)
+            if s.p.layout_orders.o.get(order) is not None: s.p.layout_orders.lapsed(order, part, now)
+        return len(remind) + len(over)
+
     def failed(s, ref):
         """The seller cannot do it: what the partner still keeps goes back at once, and what the seller already has is its own debt to the host."""
         r = s._a(ref); n = Y.safe([x for x in r["takes"] if x["state"] == "taken"], len(r["takes"])); r["ended"] = True; return n

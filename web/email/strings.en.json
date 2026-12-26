@@ -78,5 +78,8 @@
  "em_blog_review_due": "A post needs checking",
  "em_blog_check_flagged": "Something in a post needs a look",
  "em_idea_status_changed": "News about an idea you follow",
- "em_idea_shipped_thanks": "Thank you: your idea is live"
+ "em_idea_shipped_thanks": "Thank you: your idea is live",
+ "em_seller_bill_ready": "Your LynkOmni bill for the month is ready",
+ "em_seller_bill_late": "Your LynkOmni bill is waiting to be paid",
+ "em_layout_part_missed": "A payment for your event did not go through"
 }

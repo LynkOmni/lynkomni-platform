@@ -159,10 +159,14 @@ class Platform(_Base):
         from services.saved_layouts import SavedLayouts
         s.saved_layouts = SavedLayouts(s)                     # layouts somebody saved: as many as they want, each with the day it goes (LL, section 8)
         from services.supply_calendar import SupplyCalendar
+        from services.seller_bill import SellerBill
+        s.seller_bill = SellerBill(s)                          # a seller's one monthly LynkOmni bill, for every source (LL, SAVER)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.seller_bill.tick(now), [])[1])
         from services.layout_money import LayoutMoney
         s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
         from services.layout_ways import LayoutWays
         s.layout_ways = LayoutWays(s)                          # each country's own way: if a supplier fails, and pay in parts (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ways.tick(now), [])[1])
         from services.layout_orders import LayoutOrders
         s.layout_orders = LayoutOrders(s)                      # one order with several sellers, begun from a layout (LL)
         s.supply = SupplyCalendar(s)                          # what suppliers hire out and how many are free on each day (LL, E16)

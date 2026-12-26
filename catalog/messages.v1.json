@@ -3019,6 +3019,66 @@
    "note": "LynkLayout (LL): a saved layout nobody used goes soon. The person opens it, keeps it free of charge, downloads it or switches No Deletion on (services/saved_layouts.py)"
   },
   {
+   "id": "layout_part_missed",
+   "area": "bookings",
+   "trigger": "a part of a price agreed in parts was not paid on its day",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkLayout (LL): the partner could not take a part on its agreed day. The host pays it within 3 days, or the seller's own cancelling rule applies, as shown before paying (services/layout_ways.py)"
+  },
+  {
+   "id": "seller_bill_late",
+   "area": "bookings",
+   "trigger": "a seller's monthly LynkOmni bill is not paid after its first days",
+   "audience": "billing_owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkOmni's one monthly bill (LL, SAVER): reminded after 7, 14 and 21 days; after 30 days no new customers through LynkOmni, and every booking already made is kept (services/seller_bill.py)"
+  },
+  {
+   "id": "seller_bill_ready",
+   "area": "bookings",
+   "trigger": "a seller's monthly LynkOmni bill is ready",
+   "audience": "billing_owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkOmni's one monthly bill (LL, SAVER): the share of what customers paid the seller itself, every sale on its own line (services/seller_bill.py)"
+  },
+  {
    "id": "leave_request_waiting",
    "area": "work",
    "trigger": "LeaveRequested",

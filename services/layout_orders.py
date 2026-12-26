@@ -15,7 +15,7 @@ class LayoutOrders:
     def __init__(s, platform):
         db = platform.c.store.db; s.p, s.h, s.o = platform, Table(db, "lo_halls"), Table(db, "lo_orders"); s.doors = {"E1h": s._hire, "E2": s._hall}
         s.splits = lambda seller: False                                                  # Pay In Parts is switched on by the seller itself
-        s.verified = lambda seller: True                                                # LynkCheck's own answer is handed in; a seller it stopped gets no new order
+        s.verified = lambda seller, now=None: not platform.seller_bill.stopped(seller, now)                                                # LynkCheck's own answer is handed in; a seller it stopped gets no new order
 
     def door(s, earning, f):
         """f(what, part, order): what is price, hold, confirm or release. price gives {"amount", "free_days", "keep_bp"} or None when it cannot be done."""
@@ -86,7 +86,7 @@ class LayoutOrders:
 
     def _part(s, r, i, x, now, instead=""):
         if x["earning"] not in s.doors: raise Refused("soon")                            # no service or partner there yet: said so, never invented
-        if not s.verified(x["seller"]): raise Refused("not_verified")
+        if not s.verified(x["seller"], now): raise Refused("not_verified")
         r["extra"] = {**r["extra"], i: {k: v for k, v in x.items() if k != "pay"}}; p = s._ask("price", r, i, now)
         if not p: raise Refused("cannot")
         return LO.part(i, x["earning"], x["seller"], p["amount"], x.get("pay", "online"), max(0, r["day"] - p["free_days"]), p["keep_bp"], x.get("of", ""), instead)
@@ -189,6 +189,11 @@ class LayoutOrders:
 
     def cancel(s, ref, who, i, now=None):
         t = int(time.time() if now is None else now); o = s._ended(s._host(ref, who), LO.cancel, t, i, t // 86400); s.p.layout_ways.end(f"{ref}|{i}"); s._fee(ref, o, i, t); return o
+
+    def lapsed(s, ref, i, now):
+        """A part stayed unpaid for three days: the same as a cancelling on that day."""
+        t = int(now); r = s._get(ref)
+        if LO._get(r["order"], i)["state"] == "booked": o = s._ended(r, LO.cancel, t, i, t // 86400); s._fee(ref, o, i, t)
 
     def _fee(s, ref, o, i, now):
         """What a seller keeps after a late cancelling is its own from that day, and so is LynkOmni's part of it."""

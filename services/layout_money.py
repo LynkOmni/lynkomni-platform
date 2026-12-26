@@ -81,6 +81,7 @@ class LayoutMoney:
     def _earned(s, r):
         if r["live"] and r["done"] and not r["earned_at"]:
             e = LM.earn(dict(r), max(r["done"], r["at"])); r["earned_at"] = e["earned_at"]
+            if r["earned_at"] and r["channel"] == 2 and LM.left(r): s.p.seller_bill.add(r["m"], "layout", r["ref"], LM.left(r), r["cur"], r["earned_at"])     # the customer paid the seller itself
         return dict(r)
 
     def given_back(s, ref, answer, amount, now=None):
@@ -91,6 +92,7 @@ class LayoutMoney:
         try: e = LM.refund(dict(r), amount, int(time.time() if now is None else now))
         except LM.Bad as x: raise Refused(str(x))
         for k in ("refunded", "back", "back_at"): r[k] = e[k]
+        if r["channel"] == 2 and r["earned_at"] and e["back_at"][-1][1]: s.p.seller_bill.add(r["m"], "layout", f"{ref}|{answer}|back", -e["back_at"][-1][1], r["cur"], e["back_at"][-1][0])
         r["refs"] = {**r["refs"], answer: ["back", amount]}; return dict(r)
 
     def paid_out(s, payout, lines, now=None):
