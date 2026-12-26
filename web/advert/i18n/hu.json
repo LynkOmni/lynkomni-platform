@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "A módosításai együtt mennek ki: {n}. Így a tanulás csak egyszer kezdődik újra.",
   "adp_bd_stops": "{name}: ezt nem tudja megtenni, ezért leáll.",
   "adp_bd_yes": "Mentse, és ott állítsa le",
-  "adp_bd_now": "Küldés most"
+  "adp_bd_now": "Küldés most",
+  "adp_fa_title": "Ezek egyikéről szól a hirdetés?",
+  "adp_fa_none": "Egyikről sem",
+  "adp_fa_homes": "Lakás",
+  "adp_fa_jobs": "Állás",
+  "adp_fa_loans": "Kölcsön",
+  "adp_fa_politics": "Politika",
+  "adp_fa_looks": "A szavai ilyen hirdetésre hasonlítanak: {n}. Így van?",
+  "adp_fa_yes": "Igen, így van",
+  "adp_fa_no": "Nem, másról szól",
+  "adp_fa_all": "A lakás, az állás és a kölcsön mindenkié. Senkit sem szabad kizárni emiatt: {n}.",
+  "adp_fa_off": "Vegye ki",
+  "adp_fa_law": "A politikai hirdetések várnak, amíg a szabályokat megerősítik itt: {n}.",
+  "adp_fa_person": "Kérje, hogy valaki nézze meg",
+  "adp_fa_asked": "A LynkOmni egy munkatársa megnézi a szavait. Addig a hirdetés vár.",
+  "adp_fa_open": "Ez a hirdetés mindenki előtt nyitott, ezért az életkor, a nem, az irányítószámok és a kihagyott helyek zárva vannak.",
+  "adp_fa_km": "{name}: nagyobb távolságot kér a hely körül az ilyen hirdetéshez.",
+  "adp_fa_gender": "Nők vagy férfiak",
+  "adp_fa_postcode": "Irányítószámok",
+  "adp_fa_places": "Kihagyott helyek"
  }
 }

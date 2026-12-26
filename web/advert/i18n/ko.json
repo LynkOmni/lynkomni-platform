@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "변경 사항은 함께 전송됩니다: {n}. 그러면 학습은 한 번만 다시 시작됩니다.",
   "adp_bd_stops": "{name}은(는) 이것을 할 수 없어 멈춥니다.",
   "adp_bd_yes": "저장하고 그곳에서 중지",
-  "adp_bd_now": "지금 보내기"
+  "adp_bd_now": "지금 보내기",
+  "adp_fa_title": "광고가 다음 중 하나에 관한 것인가요?",
+  "adp_fa_none": "해당 없음",
+  "adp_fa_homes": "집",
+  "adp_fa_jobs": "일자리",
+  "adp_fa_loans": "대출",
+  "adp_fa_politics": "정치",
+  "adp_fa_looks": "문구가 다음에 관한 광고처럼 보입니다: {n}. 맞나요?",
+  "adp_fa_yes": "네, 맞습니다",
+  "adp_fa_no": "아니요, 다른 것입니다",
+  "adp_fa_all": "집, 일자리, 대출은 모두를 위한 것입니다. 다음 이유로 누구도 제외할 수 없습니다: {n}.",
+  "adp_fa_off": "그것을 빼기",
+  "adp_fa_law": "정치 광고는 다음 나라의 규칙이 확인될 때까지 기다립니다: {n}.",
+  "adp_fa_person": "사람에게 확인 요청",
+  "adp_fa_asked": "LynkOmni 담당자가 문구를 확인합니다. 그때까지 광고는 기다립니다.",
+  "adp_fa_open": "이 광고는 모두에게 열려 있으므로 나이, 성별, 우편번호, 제외한 장소는 닫혀 있습니다.",
+  "adp_fa_km": "{name}은(는) 이런 광고에 장소 주변의 더 넓은 거리를 요구합니다.",
+  "adp_fa_gender": "여성 또는 남성",
+  "adp_fa_postcode": "우편번호",
+  "adp_fa_places": "제외한 장소"
  }
 }

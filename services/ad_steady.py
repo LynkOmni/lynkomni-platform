@@ -83,7 +83,7 @@ class AdSteady:
     # ---- how to bid, and how often one person sees it
     def touches(self, who, i, new):
         """What a new bid or number would stop: {platform: [[choice, why]]} for every platform that cannot keep to it."""
-        c = self.x._mine(who, i); ask = CH.money({"goal": c.get("goal", ""), **new})
+        c = self.x._mine(who, i); ask = CH.money({**{f: c.get(f) for f in ("goal", "about", "looks")}, **new})
         return {k: m for k in c["of"] if c["reach"]._live(k) and (m := self.x.lists.turned(c["org"], platform_of(k), {**c["of"][k]["who"], **ask}, c.get("goal", ""))[2])}
 
     def bid(self, who, i, bid=None, often=None, yes=()):

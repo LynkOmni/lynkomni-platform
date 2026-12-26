@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Dine annonser",
   "adp_new": "Ny annonse",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Endringene dine sendes sammen: {n}. Slik starter læringen på nytt bare én gang.",
   "adp_bd_stops": "{name} kan ikke gjøre dette og stopper.",
   "adp_bd_yes": "Lagre og stopp der",
-  "adp_bd_now": "Send nå"
+  "adp_bd_now": "Send nå",
+  "adp_fa_title": "Handler annonsen om noe av dette?",
+  "adp_fa_none": "Ingen av disse",
+  "adp_fa_homes": "En bolig",
+  "adp_fa_jobs": "En jobb",
+  "adp_fa_loans": "Et lån",
+  "adp_fa_politics": "Politikk",
+  "adp_fa_looks": "Ordene dine ser ut som en annonse om: {n}. Stemmer det?",
+  "adp_fa_yes": "Ja, det stemmer",
+  "adp_fa_no": "Nei, noe annet",
+  "adp_fa_all": "En bolig, en jobb eller et lån er for alle. Ingen kan stenges ute på grunn av: {n}.",
+  "adp_fa_off": "Ta det bort",
+  "adp_fa_law": "Politiske annonser venter til reglene er bekreftet for: {n}.",
+  "adp_fa_person": "Be en person se på det",
+  "adp_fa_asked": "En person i LynkOmni ser på ordene dine. Annonsen venter til da.",
+  "adp_fa_open": "Denne annonsen er åpen for alle, så alder, kjønn, postnumre og utelatte steder er stengt.",
+  "adp_fa_km": "{name} krever større avstand rundt stedet for en slik annonse.",
+  "adp_fa_gender": "Kvinner eller menn",
+  "adp_fa_postcode": "Postnumre",
+  "adp_fa_places": "Utelatte steder"
  }
 }

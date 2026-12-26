@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Dina ändringar skickas tillsammans: {n}. Då startar inlärningen om bara en gång.",
   "adp_bd_stops": "{name} kan inte göra detta och stannar.",
   "adp_bd_yes": "Spara och stoppa där",
-  "adp_bd_now": "Skicka nu"
+  "adp_bd_now": "Skicka nu",
+  "adp_fa_title": "Handlar annonsen om något av detta?",
+  "adp_fa_none": "Inget av dessa",
+  "adp_fa_homes": "En bostad",
+  "adp_fa_jobs": "Ett jobb",
+  "adp_fa_loans": "Ett lån",
+  "adp_fa_politics": "Politik",
+  "adp_fa_looks": "Dina ord ser ut som en annons om: {n}. Stämmer det?",
+  "adp_fa_yes": "Ja, det stämmer",
+  "adp_fa_no": "Nej, något annat",
+  "adp_fa_all": "En bostad, ett jobb eller ett lån är för alla. Ingen får stängas ute genom: {n}.",
+  "adp_fa_off": "Ta bort det",
+  "adp_fa_law": "Politiska annonser väntar tills reglerna är bekräftade för: {n}.",
+  "adp_fa_person": "Be en person titta",
+  "adp_fa_asked": "En person på LynkOmni tittar på dina ord. Annonsen väntar till dess.",
+  "adp_fa_open": "Den här annonsen är öppen för alla, så ålder, kön, postnummer och utelämnade platser är stängda.",
+  "adp_fa_km": "{name} kräver ett större avstånd runt platsen för en sådan annons.",
+  "adp_fa_gender": "Kvinnor eller män",
+  "adp_fa_postcode": "Postnummer",
+  "adp_fa_places": "Utelämnade platser"
  }
 }

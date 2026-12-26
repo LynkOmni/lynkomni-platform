@@ -55,7 +55,7 @@ class AdWorld:
         return {**c, "name": f"{c['name']} {n + 1}", "total": cents[n], "start": start, "groups": [{**g, "who": WH.only(g["who"], waves[n]["countries"])} for g in c["groups"]]}
     def _bad(self, org, who, c, brief, link, today):
         out = K.problems(c, today) + self.wrong(org, brief, link, c["groups"][0]["who"]["countries"], c["total"])
-        return out + ([] if self.covers(who, org, c["groups"][0]["who"]["countries"]) else [[-1, "who", "country"]])
+        return out + self.x.fair.wrong(org, c, brief)[1] + ([] if self.covers(who, org, c["groups"][0]["who"]["countries"]) else [[-1, "who", "country"]])
 
     def _open(self, i, today):
         r = self.runs[i]; n = len(r["camps"]); c = self._camp(r["c"], r["waves"], r["cents"], n, max(today, r["c"]["start"] + r["waves"][n]["after"]))

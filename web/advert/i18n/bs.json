@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Vaše izmjene odlaze zajedno: {n}. Tako učenje počinje iznova samo jednom.",
   "adp_bd_stops": "{name} to ne može i zaustavlja se.",
   "adp_bd_yes": "Sačuvaj i zaustavi tamo",
-  "adp_bd_now": "Pošalji sada"
+  "adp_bd_now": "Pošalji sada",
+  "adp_fa_title": "Da li je oglas o nečemu od ovoga?",
+  "adp_fa_none": "Ništa od ovoga",
+  "adp_fa_homes": "Stan",
+  "adp_fa_jobs": "Posao",
+  "adp_fa_loans": "Kredit",
+  "adp_fa_politics": "Politika",
+  "adp_fa_looks": "Vaše riječi liče na oglas o sljedećem: {n}. Da li je to tačno?",
+  "adp_fa_yes": "Da, tako je",
+  "adp_fa_no": "Ne, nešto drugo",
+  "adp_fa_all": "Stan, posao ili kredit je za sve. Niko ne smije biti isključen zbog: {n}.",
+  "adp_fa_off": "Ukloni to",
+  "adp_fa_law": "Politički oglasi čekaju dok se pravila ne potvrde za: {n}.",
+  "adp_fa_person": "Zatraži da neko pogleda",
+  "adp_fa_asked": "Osoba u LynkOmni gleda vaše riječi. Oglas čeka do tada.",
+  "adp_fa_open": "Ovaj oglas je otvoren za sve, pa su dob, spol, poštanski brojevi i izostavljena mjesta zatvoreni.",
+  "adp_fa_km": "{name} traži veću udaljenost oko mjesta za ovakav oglas.",
+  "adp_fa_gender": "Žene ili muškarci",
+  "adp_fa_postcode": "Poštanski brojevi",
+  "adp_fa_places": "Izostavljena mjesta"
  }
 }

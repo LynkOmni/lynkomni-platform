@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Mabadiliko yako yanatumwa pamoja: {n}. Hivyo kujifunza kunaanza upya mara moja tu.",
   "adp_bd_stops": "{name} haiwezi kufanya hili na inasimama.",
   "adp_bd_yes": "Hifadhi na usimamishe huko",
-  "adp_bd_now": "Tuma sasa"
+  "adp_bd_now": "Tuma sasa",
+  "adp_fa_title": "Je, tangazo linahusu mojawapo ya haya?",
+  "adp_fa_none": "Hakuna kati ya haya",
+  "adp_fa_homes": "Nyumba",
+  "adp_fa_jobs": "Kazi",
+  "adp_fa_loans": "Mkopo",
+  "adp_fa_politics": "Siasa",
+  "adp_fa_looks": "Maneno yako yanafanana na tangazo kuhusu: {n}. Je, ni sahihi?",
+  "adp_fa_yes": "Ndiyo, ni hivyo",
+  "adp_fa_no": "Hapana, ni kitu kingine",
+  "adp_fa_all": "Nyumba, kazi au mkopo ni kwa kila mtu. Hakuna anayeweza kuzuiwa kwa: {n}.",
+  "adp_fa_off": "Ondoa hiyo",
+  "adp_fa_law": "Matangazo ya siasa yanasubiri hadi sheria zithibitishwe kwa: {n}.",
+  "adp_fa_person": "Omba mtu aangalie",
+  "adp_fa_asked": "Mtu wa LynkOmni anaangalia maneno yako. Tangazo linasubiri hadi hapo.",
+  "adp_fa_open": "Tangazo hili ni wazi kwa wote, kwa hiyo umri, jinsia, misimbo ya posta na maeneo yaliyoachwa yamefungwa.",
+  "adp_fa_km": "{name} inahitaji umbali mkubwa zaidi kuzunguka mahali kwa tangazo kama hili.",
+  "adp_fa_gender": "Wanawake au wanaume",
+  "adp_fa_postcode": "Misimbo ya posta",
+  "adp_fa_places": "Maeneo yaliyoachwa"
  }
 }

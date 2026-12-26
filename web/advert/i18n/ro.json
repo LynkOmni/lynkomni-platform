@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Anunțurile dvs.",
   "adp_new": "Anunț nou",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Modificările dumneavoastră pleacă împreună: {n}. Astfel învățarea se reia o singură dată.",
   "adp_bd_stops": "{name} nu poate face asta și se oprește.",
   "adp_bd_yes": "Salvați și opriți acolo",
-  "adp_bd_now": "Trimiteți acum"
+  "adp_bd_now": "Trimiteți acum",
+  "adp_fa_title": "Este reclama despre unul dintre acestea?",
+  "adp_fa_none": "Niciuna dintre acestea",
+  "adp_fa_homes": "O locuință",
+  "adp_fa_jobs": "Un loc de muncă",
+  "adp_fa_loans": "Un împrumut",
+  "adp_fa_politics": "Politică",
+  "adp_fa_looks": "Cuvintele dumneavoastră par o reclamă despre: {n}. Este corect?",
+  "adp_fa_yes": "Da, așa este",
+  "adp_fa_no": "Nu, altceva",
+  "adp_fa_all": "O locuință, un loc de muncă sau un împrumut este pentru toți. Nimeni nu poate fi exclus prin: {n}.",
+  "adp_fa_off": "Scoateți asta",
+  "adp_fa_law": "Reclamele politice așteaptă până când regulile sunt confirmate pentru: {n}.",
+  "adp_fa_person": "Cereți unei persoane să verifice",
+  "adp_fa_asked": "O persoană de la LynkOmni vă verifică textul. Până atunci reclama așteaptă.",
+  "adp_fa_open": "Această reclamă este deschisă tuturor, deci vârsta, genul, codurile poștale și locurile excluse sunt închise.",
+  "adp_fa_km": "{name} cere o distanță mai mare în jurul locului pentru o astfel de reclamă.",
+  "adp_fa_gender": "Femei sau bărbați",
+  "adp_fa_postcode": "Coduri poștale",
+  "adp_fa_places": "Locuri excluse"
  }
 }

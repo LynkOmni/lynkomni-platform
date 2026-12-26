@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Your ads",
   "adp_new": "New ad",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Your changes go out together: {n}. That way the learning starts again only once.",
   "adp_bd_stops": "{name} cannot do this and stops.",
   "adp_bd_yes": "Save and stop there",
-  "adp_bd_now": "Send now"
+  "adp_bd_now": "Send now",
+  "adp_fa_title": "Is the ad about one of these?",
+  "adp_fa_none": "None of these",
+  "adp_fa_homes": "A home",
+  "adp_fa_jobs": "A job",
+  "adp_fa_loans": "A loan",
+  "adp_fa_politics": "Politics",
+  "adp_fa_looks": "Your words look like an ad about: {n}. Is that right?",
+  "adp_fa_yes": "Yes, it is",
+  "adp_fa_no": "No, something else",
+  "adp_fa_all": "A home, a job or a loan is for everybody. Nobody may be shut out by: {n}.",
+  "adp_fa_off": "Take that off",
+  "adp_fa_law": "Ads about politics wait until the rules are confirmed for: {n}.",
+  "adp_fa_person": "Ask a person to look",
+  "adp_fa_asked": "A person at LynkOmni looks at your words. The ad waits until then.",
+  "adp_fa_open": "This ad is open to everybody, so age, gender, postcodes and left-out places are closed.",
+  "adp_fa_km": "{name} needs a wider distance around the place for such an ad.",
+  "adp_fa_gender": "Women or men",
+  "adp_fa_postcode": "Postcodes",
+  "adp_fa_places": "Places left out"
  }
 }

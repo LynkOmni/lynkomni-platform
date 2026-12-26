@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Uw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Uw wijzigingen gaan samen weg: {n}. Zo begint het leren maar één keer opnieuw.",
   "adp_bd_stops": "{name} kan dit niet en stopt.",
   "adp_bd_yes": "Opslaan en daar stoppen",
-  "adp_bd_now": "Nu versturen"
+  "adp_bd_now": "Nu versturen",
+  "adp_fa_title": "Gaat de advertentie over een van deze onderwerpen?",
+  "adp_fa_none": "Geen van deze",
+  "adp_fa_homes": "Een woning",
+  "adp_fa_jobs": "Een baan",
+  "adp_fa_loans": "Een lening",
+  "adp_fa_politics": "Politiek",
+  "adp_fa_looks": "Uw woorden lijken op een advertentie over: {n}. Klopt dat?",
+  "adp_fa_yes": "Ja, dat klopt",
+  "adp_fa_no": "Nee, iets anders",
+  "adp_fa_all": "Een woning, een baan of een lening is voor iedereen. Niemand mag worden uitgesloten door: {n}.",
+  "adp_fa_off": "Haal dat weg",
+  "adp_fa_law": "Politieke advertenties wachten tot de regels zijn bevestigd voor: {n}.",
+  "adp_fa_person": "Vraag iemand om te kijken",
+  "adp_fa_asked": "Iemand bij LynkOmni bekijkt uw woorden. Tot dan wacht de advertentie.",
+  "adp_fa_open": "Deze advertentie staat open voor iedereen, dus leeftijd, geslacht, postcodes en weggelaten plaatsen zijn gesloten.",
+  "adp_fa_km": "{name} wil voor zo’n advertentie een ruimere afstand rond de plaats.",
+  "adp_fa_gender": "Vrouwen of mannen",
+  "adp_fa_postcode": "Postcodes",
+  "adp_fa_places": "Weggelaten plaatsen"
  }
 }

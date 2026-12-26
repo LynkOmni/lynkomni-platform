@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Değişiklikleriniz birlikte gönderilir: {n}. Böylece öğrenme yalnızca bir kez yeniden başlar.",
   "adp_bd_stops": "{name} bunu yapamaz ve durur.",
   "adp_bd_yes": "Kaydet ve orada durdur",
-  "adp_bd_now": "Şimdi gönder"
+  "adp_bd_now": "Şimdi gönder",
+  "adp_fa_title": "Reklam bunlardan biriyle mi ilgili?",
+  "adp_fa_none": "Bunların hiçbiri",
+  "adp_fa_homes": "Bir konut",
+  "adp_fa_jobs": "Bir iş",
+  "adp_fa_loans": "Bir kredi",
+  "adp_fa_politics": "Siyaset",
+  "adp_fa_looks": "Sözleriniz şu konuda bir reklama benziyor: {n}. Doğru mu?",
+  "adp_fa_yes": "Evet, öyle",
+  "adp_fa_no": "Hayır, başka bir şey",
+  "adp_fa_all": "Konut, iş veya kredi herkes içindir. Kimse şu nedenle dışarıda bırakılamaz: {n}.",
+  "adp_fa_off": "Onu kaldır",
+  "adp_fa_law": "Siyasi reklamlar kurallar onaylanana kadar bekler: {n}.",
+  "adp_fa_person": "Bir kişiden bakmasını iste",
+  "adp_fa_asked": "LynkOmni’den bir kişi sözlerinize bakıyor. Reklam o zamana kadar bekler.",
+  "adp_fa_open": "Bu reklam herkese açıktır; bu yüzden yaş, cinsiyet, posta kodları ve dışarıda bırakılan yerler kapalıdır.",
+  "adp_fa_km": "{name} böyle bir reklam için yerin çevresinde daha geniş bir mesafe ister.",
+  "adp_fa_gender": "Kadınlar veya erkekler",
+  "adp_fa_postcode": "Posta kodları",
+  "adp_fa_places": "Dışarıda bırakılan yerler"
  }
 }

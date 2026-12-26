@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Àwọn ìpolówó yín",
   "adp_new": "Ìpolówó tuntun",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Àwọn àyípadà yín ń lọ pa pọ̀: {n}. Báyìí ẹ̀kọ́ á tún bẹ̀rẹ̀ lẹ́ẹ̀kan ṣoṣo.",
   "adp_bd_stops": "{name} kò lè ṣe èyí, yóò sì dúró.",
   "adp_bd_yes": "Ẹ fipamọ́ kí ẹ sì dá a dúró níbẹ̀",
-  "adp_bd_now": "Fi ránṣẹ́ báyìí"
+  "adp_bd_now": "Fi ránṣẹ́ báyìí",
+  "adp_fa_title": "Ṣé ìpolówó náà jẹ́ nípa ọ̀kan nínú ìwọ̀nyí?",
+  "adp_fa_none": "Kò sí ọ̀kan nínú ìwọ̀nyí",
+  "adp_fa_homes": "Ilé",
+  "adp_fa_jobs": "Iṣẹ́",
+  "adp_fa_loans": "Àwìn",
+  "adp_fa_politics": "Òṣèlú",
+  "adp_fa_looks": "Àwọn ọ̀rọ̀ yín jọ ìpolówó nípa: {n}. Ṣé ó tọ́?",
+  "adp_fa_yes": "Bẹ́ẹ̀ ni, òun ni",
+  "adp_fa_no": "Rárá, ohun mìíràn ni",
+  "adp_fa_all": "Ilé, iṣẹ́ tàbí àwìn wà fún gbogbo ènìyàn. A kò gbọdọ̀ yọ ẹnikẹ́ni kúrò nítorí: {n}.",
+  "adp_fa_off": "Ẹ yọ ìyẹn kúrò",
+  "adp_fa_law": "Ìpolówó òṣèlú ń dúró títí a ó fi fìdí òfin múlẹ̀ fún: {n}.",
+  "adp_fa_person": "Ẹ ní kí ènìyàn kan wò ó",
+  "adp_fa_asked": "Ènìyàn kan ní LynkOmni ń wo àwọn ọ̀rọ̀ yín. Ìpolówó náà ń dúró títí di ìgbà náà.",
+  "adp_fa_open": "Ìpolówó yìí ṣí sílẹ̀ fún gbogbo ènìyàn, nítorí náà ọjọ́ orí, akọ tàbí abo, kóòdù ìfìwéránṣẹ́ àti ibi tí a yọ kúrò ti wà ní títì.",
+  "adp_fa_km": "{name} nílò àyè tó gbòòrò sí i yí ibi náà ká fún irú ìpolówó bẹ́ẹ̀.",
+  "adp_fa_gender": "Obìnrin tàbí ọkùnrin",
+  "adp_fa_postcode": "Kóòdù ìfìwéránṣẹ́",
+  "adp_fa_places": "Ibi tí a yọ kúrò"
  }
 }

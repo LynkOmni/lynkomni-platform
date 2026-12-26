@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Vos changements partent ensemble : {n}. Ainsi, l’apprentissage ne recommence qu’une seule fois.",
   "adp_bd_stops": "{name} ne peut pas le faire et s’arrête.",
   "adp_bd_yes": "Enregistrer et arrêter là-bas",
-  "adp_bd_now": "Envoyer maintenant"
+  "adp_bd_now": "Envoyer maintenant",
+  "adp_fa_title": "La publicité parle-t-elle de l’un de ces sujets ?",
+  "adp_fa_none": "Aucun de ceux-ci",
+  "adp_fa_homes": "Un logement",
+  "adp_fa_jobs": "Un emploi",
+  "adp_fa_loans": "Un prêt",
+  "adp_fa_politics": "Politique",
+  "adp_fa_looks": "Vos mots ressemblent à une publicité sur : {n}. Est-ce juste ?",
+  "adp_fa_yes": "Oui, c’est cela",
+  "adp_fa_no": "Non, autre chose",
+  "adp_fa_all": "Un logement, un emploi ou un prêt est pour tout le monde. Personne ne peut être exclu par : {n}.",
+  "adp_fa_off": "Retirer cela",
+  "adp_fa_law": "Les publicités politiques attendent que les règles soient confirmées pour : {n}.",
+  "adp_fa_person": "Demander à une personne de regarder",
+  "adp_fa_asked": "Une personne de LynkOmni regarde vos mots. La publicité attend jusque-là.",
+  "adp_fa_open": "Cette publicité est ouverte à tous : âge, genre, codes postaux et lieux exclus sont donc fermés.",
+  "adp_fa_km": "{name} demande une distance plus large autour du lieu pour une telle publicité.",
+  "adp_fa_gender": "Femmes ou hommes",
+  "adp_fa_postcode": "Codes postaux",
+  "adp_fa_places": "Lieux exclus"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Perubahan anda dihantar bersama: {n}. Dengan itu pembelajaran bermula semula sekali sahaja.",
   "adp_bd_stops": "{name} tidak dapat melakukan ini lalu berhenti.",
   "adp_bd_yes": "Simpan dan hentikan di sana",
-  "adp_bd_now": "Hantar sekarang"
+  "adp_bd_now": "Hantar sekarang",
+  "adp_fa_title": "Adakah iklan ini tentang salah satu daripada ini?",
+  "adp_fa_none": "Tiada satu pun",
+  "adp_fa_homes": "Rumah",
+  "adp_fa_jobs": "Pekerjaan",
+  "adp_fa_loans": "Pinjaman",
+  "adp_fa_politics": "Politik",
+  "adp_fa_looks": "Perkataan anda kelihatan seperti iklan tentang: {n}. Betulkah?",
+  "adp_fa_yes": "Ya, betul",
+  "adp_fa_no": "Tidak, perkara lain",
+  "adp_fa_all": "Rumah, pekerjaan atau pinjaman adalah untuk semua orang. Tiada sesiapa boleh diketepikan kerana: {n}.",
+  "adp_fa_off": "Buang itu",
+  "adp_fa_law": "Iklan politik menunggu sehingga peraturan disahkan bagi: {n}.",
+  "adp_fa_person": "Minta seseorang melihatnya",
+  "adp_fa_asked": "Seorang di LynkOmni melihat perkataan anda. Iklan menunggu sehingga itu.",
+  "adp_fa_open": "Iklan ini terbuka kepada semua, jadi umur, jantina, poskod dan tempat yang ditinggalkan ditutup.",
+  "adp_fa_km": "{name} memerlukan jarak lebih luas di sekeliling tempat bagi iklan sebegini.",
+  "adp_fa_gender": "Wanita atau lelaki",
+  "adp_fa_postcode": "Poskod",
+  "adp_fa_places": "Tempat yang ditinggalkan"
  }
 }

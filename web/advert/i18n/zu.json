@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Izinguquko zakho zithunyelwa ndawonye: {n}. Ngaleyo ndlela ukufunda kuqala kabusha kanye kuphela.",
   "adp_bd_stops": "{name} ayikwazi ukwenza lokhu futhi iyama.",
   "adp_bd_yes": "Londoloza umise lapho",
-  "adp_bd_now": "Thumela manje"
+  "adp_bd_now": "Thumela manje",
+  "adp_fa_title": "Ingabe isikhangiso simayelana nokukodwa kwalokhu?",
+  "adp_fa_none": "Akukho kulokhu",
+  "adp_fa_homes": "Indawo yokuhlala",
+  "adp_fa_jobs": "Umsebenzi",
+  "adp_fa_loans": "Imali mboleko",
+  "adp_fa_politics": "Ezepolitiki",
+  "adp_fa_looks": "Amagama akho afana nesikhangiso esimayelana nalokhu: {n}. Ingabe kulungile?",
+  "adp_fa_yes": "Yebo, kunjalo",
+  "adp_fa_no": "Cha, okunye",
+  "adp_fa_all": "Indawo yokuhlala, umsebenzi noma imali mboleko ngokwawo wonke umuntu. Akekho ongavalelwa ngaphandle ngenxa yalokhu: {n}.",
+  "adp_fa_off": "Susa lokho",
+  "adp_fa_law": "Izikhangiso zezepolitiki zilinda kuze kuqinisekiswe imithetho ye-: {n}.",
+  "adp_fa_person": "Cela umuntu abheke",
+  "adp_fa_asked": "Umuntu waku-LynkOmni ubheka amagama akho. Isikhangiso silinda kuze kube yileso sikhathi.",
+  "adp_fa_open": "Lesi sikhangiso sivulekele wonke umuntu, ngakho iminyaka, ubulili, amakhodi eposi nezindawo ezishiyiwe kuvaliwe.",
+  "adp_fa_km": "{name} idinga ibanga elibanzi kakhudlwana ezungeze indawo ngesikhangiso esinjalo.",
+  "adp_fa_gender": "Abesifazane noma abesilisa",
+  "adp_fa_postcode": "Amakhodi eposi",
+  "adp_fa_places": "Izindawo ezishiyiwe"
  }
 }

@@ -3,7 +3,7 @@
 import { AD_CHOICES } from "./adchoices.generated.js";
 
 export type AdWay = "exact" | "hint" | "no";
-export type AdWhyNot = "" | "unknown" | "platform" | "goal" | "country" | "most" | "km" | "bands" | "kinds" | "list" | "subject";
+export type AdWhyNot = "" | "unknown" | "platform" | "goal" | "country" | "most" | "km" | "bands" | "kinds" | "list" | "subject" | "fair";
 export interface AdChoiceEntry { how: AdWay; source?: string; day?: string; km?: readonly [number, number]; most?: number; only?: readonly string[]; some?: boolean; goals_no?: readonly string[]; asks?: boolean; other?: boolean; unsure?: boolean; in_only?: boolean; bands?: readonly (readonly [number, number | null])[]; top?: number; kinds?: readonly (readonly string[])[]; base?: boolean }
 export interface AdChoice { id: string; kind: string; field: string; person?: boolean }
 /** Who sees an ad, by the fields of the register; every value is a list, a distance, or yes. */
@@ -42,13 +42,13 @@ export function adAges(platform: string, age: readonly [number, number | null]):
 }
 export interface AdBid { how: "most" | "each" | "top" | "back"; n?: number }
 export interface AdOften { times: number; days: number }
-export interface AdAsk { goal?: string; bid?: AdBid | null; often?: AdOften | null }
+export interface AdAsk { goal?: string; /** what it is about: a special kind, "none", or nothing said; looks: what the words look like while nothing or none was said */ about?: string | null; looks?: string; bid?: AdBid | null; often?: AdOften | null }
 const ACM = (AD_CHOICES as unknown as { money: { bids: readonly string[]; back: readonly [number, number]; times: readonly [number, number]; days: readonly number[] } }).money;
 const ACL = (AD_CHOICES as unknown as { learning: { budget_pct: number; gather_hours: number; platforms: Readonly<Record<string, { results?: number; days?: number }>> } }).learning;
 export const AD_MONEY = ACM, AD_LEARN = ACL;
 /** The goal, the bid and how often one person sees it, as fields of the register (core/ad_choices.py money). */
 export function adMoneyAsk(c: AdAsk): Record<string, unknown> {
-  const g = `goal_${c.goal ?? ""}`, b = c.bid; return { ...(ACH.choices.some((x) => x.id === g) ? { [g]: true } : {}), ...(b && b.how !== "most" ? { [`bid_${b.how}`]: b.n } : {}), ...(c.often ? { often: c.often } : {}) };
+  const g = `goal_${c.goal ?? ""}`, b = c.bid, a = c.about && ACF.kinds.includes(c.about) ? c.about : c.looks; return { ...(a ? { about: a } : {}), ...(ACH.choices.some((x) => x.id === g) ? { [g]: true } : {}), ...(b && b.how !== "most" ? { [`bid_${b.how}`]: b.n } : {}), ...(c.often ? { often: c.often } : {}) };
 }
 export function adMoneyWrong(c: AdAsk, total: number): string[] {
   const b = c.bid, o = c.often, out: string[] = [], n = b?.n;
@@ -88,9 +88,38 @@ function achWhere(platform: string, who: AdWho, goal: string, less: AdLess[]): R
   }
   const on = lands.filter((c) => !shut.has(c) && (!had.has(c) || got.has(c)) && adWay(platform, "country", goal, [c])[0] !== "no"), rest = out.filter((r) => on.includes(r.cc)); if (rest.length) own["places_out"] = rest; return { ...own, countries: on };
 }
+interface AcfRule { lands: readonly string[]; no: readonly string[]; km?: number }
+interface AcfAll { kinds: readonly string[]; everybody: readonly string[]; shut: readonly string[]; subjects: readonly string[]; platforms: Readonly<Record<string, readonly AcfRule[]>>; politics: Readonly<Record<string, { off: readonly string[] }>>; words: Readonly<Record<string, readonly string[]>> }
+const ACF = (AD_CHOICES as unknown as { fair: AcfAll }).fair;
+/** The special kinds of ads, and those that must be open to everybody (catalog/ad-choices.v1.json fair). */
+export const AD_KINDS = ACF.kinds, AD_EVERYBODY = ACF.everybody;
+/** The choices of this audience that shut out an age, a gender or an area: a home, a job or a loan may have none. */
+export function adShuts(who: AdWho): string[] {
+  const a = who["age"] as AdAge | undefined, wed = ((who["interests"] as string[] | undefined) ?? []).some((x) => ACF.subjects.includes(x));
+  return [...adChoicesUsed(who).filter((c) => ACF.shut.includes(c) && !(c === "age" && a![0] <= AD_PEOPLE.age[0] && a![1] === null)), ...(wed ? ["interests"] : [])];
+}
+/** What a special kind of ad (who.about) closes here. fair: LynkOmni's own rule, everywhere; platform and km: the platform's own. */
+export function adFair(platform: string, who: AdWho): [string, AdWhyNot][] {
+  const a = who["about"] as string | undefined, lands = achLands(who); if (!a) return [];
+  if (a === "politics") { const e = Object.hasOwn(ACF.politics, platform) ? ACF.politics[platform]! : null; return e && !lands.some((l) => e.off.includes(l)) ? [] : [["about", "platform"]]; }
+  if (!ACF.everybody.includes(a)) return [];
+  const shut = adShuts(who), out: [string, AdWhyNot][] = shut.map((c) => [c, "fair"]), v = who["near"] as AchRow | AchRow[] | undefined, near = Array.isArray(v) ? v : v ? [v] : [], on = adChoicesUsed(who);
+  for (const e of Object.hasOwn(ACF.platforms, platform) ? ACF.platforms[platform]! : []) {
+    if (!lands.some((l) => e.lands.includes(l))) continue;
+    for (const c of e.no) if (on.includes(c) && !shut.includes(c)) out.push([c, "platform"]);
+    if (near.some((r) => e.lands.includes(r.cc || (lands[0] ?? "")) && (r.km || 0) < (e.km ?? 0))) out.push(["pin", "km"]);
+  }
+  return out;
+}
+/** The special kind these words look like, or "": it only makes LynkAds ask. */
+export function adLooks(texts: readonly string[]): string {
+  const t = texts.map((x) => x.normalize("NFC")).join(" ").toLowerCase().replaceAll("\u2019", "'"), letter = /\p{L}$/u;
+  for (const k of ACF.kinds) for (const w of ACF.words[k]!) for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + 1)) { const n = w.codePointAt(0)!; if (!i || n > 0x3000 || (n >= 0xe00 && n < 0xe80) || !letter.test(t.slice(Math.max(0, i - 2), i))) return k; }
+  return "";
+}
 /** One audience in this platform's own choices (improvement 213): what it gets, what is less than was chosen, and what it cannot keep to at all. */
 export function adTurn(platform: string, who: AdWho, goal = ""): [(Record<string, unknown> & { countries: string[] }) | null, AdLess[], [string, AdWhyNot][]] {
-  const less: AdLess[] = [], no: [string, AdWhyNot][] = [], own = achWhere(platform, who, goal, less), lands = own.countries; if (!lands.length) return [null, [], less.length ? less.map(([c, w]) => [c, w as AdWhyNot]) : [["country", "platform"]]];
+  const less: AdLess[] = [], no: [string, AdWhyNot][] = adFair(platform, who), own = achWhere(platform, who, goal, less), lands = own.countries; if (!lands.length) return [null, [], less.length ? less.map(([c, w]) => [c, w as AdWhyNot]) : [["country", "platform"]]];
   for (const c of adChoicesUsed(who)) {
     const x = ACH.choices.find((y) => y.id === c)!; if (x.kind === "where") continue; let v = who[x.field]; const [w, why] = adWay(platform, c, goal, lands), e = adChoiceEntry(platform, c); if (w === "no") { no.push([c, why]); continue; }
     if (c === "age") { const a = v as AdAge, y = adAges(platform, a); if (!y) { no.push([c, "bands"]); continue; } if (y[0] !== a[0] || y[1] !== a[1]) less.push([c, "bands", y]); v = y; }

@@ -1,10 +1,10 @@
 """What a business may choose for its ads, for each platform, goal and country (ADS piece 1, improvements 212 and 214; catalog/ad-choices.v1.json).
 No page and no service holds such a list itself. The page's twin is ts/src/adchoices.ts (vectors contract/vectors/ad-choices.v1.json)."""
-import json, os, re
+import json, os, re, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "ad-choices.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
-CHOICES = {c["id"]: c for c in R["choices"]}; M, LEARN = R["money"], R["learning"]
+CHOICES = {c["id"]: c for c in R["choices"]}; M, LEARN, FAIR = R["money"], R["learning"], R["fair"]
 
 
 def entry(platform, choice):
@@ -77,10 +77,41 @@ def _where(platform, who, goal, less):
     return own
 
 
+def shuts(who):
+    """The choices of this audience that shut out an age, a gender or an area (or somebody by a list or a marriage): a home, a job or a loan may have none."""
+    out = [c for c in used(who) if c in FAIR["shut"] and not (c == "age" and who["age"][0] <= R["people"]["age"][0] and who["age"][1] is None)]
+    return out + (["interests"] if set(who.get("interests") or []) & set(FAIR["subjects"]) else [])
+
+
+def fair(platform, who):
+    """What a special kind of ad (who["about"]) closes here: [[choice, why]]. fair: LynkOmni's own rule, everywhere; platform and km: the platform's own."""
+    a, lands = who.get("about"), set(who.get("countries") or [])
+    if a == "politics": e = FAIR["politics"].get(platform); return [] if e and not lands & set(e["off"]) else [["about", "platform"]]
+    if a not in FAIR["everybody"]: return []
+    out = [[c, "fair"] for c in shuts(who)]; near = who.get("near") or []; near = [near] if isinstance(near, dict) else near; on = used(who)
+    for e in FAIR["platforms"].get(platform, []):
+        if not lands & set(e["lands"]): continue
+        out += [[c, "platform"] for c in e["no"] if c in on and [c, "fair"] not in out]
+        if any((r.get("cc") or next(iter(who.get("countries") or [""]))) in e["lands"] and (r.get("km") or 0) < e.get("km", 0) for r in near): out.append(["pin", "km"])
+    return out
+
+
+def looks(texts):
+    """The special kind these words look like, or "". A word counts where a word begins, with any ending; in writing without spaces, anywhere."""
+    t = " ".join(unicodedata.normalize("NFC", str(x)) for x in texts).lower().replace("\u2019", "'")
+    for k in FAIR["kinds"]:
+        for w in FAIR["words"][k]:
+            i = t.find(w)
+            while i >= 0:
+                if i == 0 or not t[i - 1].isalpha() or ord(w[0]) > 0x3000 or 0xE00 <= ord(w[0]) < 0xE80: return k
+                i = t.find(w, i + 1)
+    return ""
+
+
 def turn(platform, who, goal=""):
     """One audience in this platform's own choices (improvement 213): (what it gets, [[choice, why, what is left]] where that is less than was
     chosen, [[choice, why]] when it cannot keep to it at all and gets nothing). Less is always narrower, never wider."""
-    less, no = [], []; own = _where(platform, who, goal, less); lands = own["countries"]
+    less, no = [], fair(platform, who); own = _where(platform, who, goal, less); lands = own["countries"]
     if not lands: return None, [], [x[:2] for x in less] or [["country", "platform"]]
     for c in used(who):
         if CHOICES[c]["kind"] == "where": continue
@@ -109,7 +140,8 @@ def misses(platform, who, goal=""):
 def money(c):
     """The goal, the bid and how often one person sees it, as fields of the register: what a campaign asks of every platform beside who sees it."""
     b = c.get("bid") or {}; g = f"goal_{c.get('goal', '')}"
-    return {**({g: True} if g in CHOICES else {}), **({f"bid_{b['how']}": b["n"]} if b and b["how"] != "most" else {}), **({"often": c["often"]} if c.get("often") else {})}
+    a = c.get("about") if c.get("about") in FAIR["kinds"] else c.get("looks")
+    return {**({"about": a} if a else {}), **({g: True} if g in CHOICES else {}), **({f"bid_{b['how']}": b["n"]} if b and b["how"] != "most" else {}), **({"often": c["often"]} if c.get("often") else {})}
 
 
 def money_wrong(c, total):
@@ -200,6 +232,8 @@ def problems():
             if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure", "in_only", "bands", "top", "kinds"}: out.append([p, c, "field"])
             if p == "lynkomni" and CHOICES[c].get("person") and e["how"] != "no": out.append([p, c, "person"])
         out += [[p, c, "base"] for c in R["base"] if x.get(c, {}).get("how") != "exact"]
+    out += [[p, "fair", "source"] for p, es in [*FAIR["platforms"].items(), *((p, [e]) for p, e in FAIR["politics"].items())] for e in es if e.get("source") not in R["sources"] or p not in R["platforms"]]
+    out += [["", c, "fair"] for c in FAIR["shut"] if c not in CHOICES] + [["", w, "words"] for k in FAIR["kinds"] for w in FAIR["words"][k] if w != w.lower() or len(w) < 2]
     out += [[p, "learning", "source"] for p, e in LEARN["platforms"].items() if e.get("source") not in R["sources"] or p not in R["platforms"]]
     if set(R["platforms"]["lynkomni"]) != set(CHOICES): out.append(["lynkomni", "", "all"])
     return out

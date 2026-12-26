@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Canje-canjenka suna tafiya tare: {n}. Ta haka koyo zai sake farawa sau ɗaya kawai.",
   "adp_bd_stops": "{name} ba zai iya yin wannan ba kuma zai tsaya.",
   "adp_bd_yes": "Ajiye ka dakatar a can",
-  "adp_bd_now": "Aika yanzu"
+  "adp_bd_now": "Aika yanzu",
+  "adp_fa_title": "Shin tallan game da ɗaya daga cikin waɗannan ne?",
+  "adp_fa_none": "Babu ko ɗaya",
+  "adp_fa_homes": "Gida",
+  "adp_fa_jobs": "Aiki",
+  "adp_fa_loans": "Rance",
+  "adp_fa_politics": "Siyasa",
+  "adp_fa_looks": "Kalmominka sun yi kama da talla game da: {n}. Haka ne?",
+  "adp_fa_yes": "I, haka ne",
+  "adp_fa_no": "Ba haka ba, wani abin dabam",
+  "adp_fa_all": "Gida, aiki ko rance na kowa ne. Ba za a ware kowa ba saboda: {n}.",
+  "adp_fa_off": "Cire wannan",
+  "adp_fa_law": "Tallan siyasa yana jira har sai an tabbatar da dokoki na: {n}.",
+  "adp_fa_person": "Nemi wani ya duba",
+  "adp_fa_asked": "Wani mutum a LynkOmni yana duba kalmominka. Tallan zai jira har lokacin.",
+  "adp_fa_open": "Wannan tallan a buɗe yake ga kowa, don haka shekaru, jinsi, lambobin gidan waya da wuraren da aka bari a rufe suke.",
+  "adp_fa_km": "{name} yana buƙatar nisa mafi faɗi kewaye da wurin don irin wannan talla.",
+  "adp_fa_gender": "Mata ko maza",
+  "adp_fa_postcode": "Lambobin gidan waya",
+  "adp_fa_places": "Wuraren da aka bari"
  }
 }

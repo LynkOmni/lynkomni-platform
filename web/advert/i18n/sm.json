@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "E auina faʻatasi au suiga: {n}. O le ala lea e toe amata ai le aʻoaʻoina faʻatasi lava.",
   "adp_bd_stops": "E lē mafai e {name} ona faia lenei mea ma e taofi.",
   "adp_bd_yes": "Sefe ma taofi iina",
-  "adp_bd_now": "Lafo nei"
+  "adp_bd_now": "Lafo nei",
+  "adp_fa_title": "E faʻatatau le faʻasalalauga i se tasi o nei mea?",
+  "adp_fa_none": "Leai se tasi o nei",
+  "adp_fa_homes": "Se fale",
+  "adp_fa_jobs": "Se galuega",
+  "adp_fa_loans": "Se nonogatupe",
+  "adp_fa_politics": "Faiga faʻapolokiki",
+  "adp_fa_looks": "E pei au upu o se faʻasalalauga e uiga i le: {n}. E saʻo lea?",
+  "adp_fa_yes": "Ioe, e saʻo",
+  "adp_fa_no": "Leai, o se isi mea",
+  "adp_fa_all": "O le fale, galuega poʻo le nonogatupe e mo tagata uma. E lē mafai ona tuʻua se tasi i fafo ona o le: {n}.",
+  "adp_fa_off": "Aveese lena",
+  "adp_fa_law": "E faʻatali faʻasalalauga faʻapolokiki seʻia faʻamaonia tulafono mo: {n}.",
+  "adp_fa_person": "Talosaga i se tagata e vaʻai",
+  "adp_fa_asked": "O loʻo vaʻai se tagata i LynkOmni i au upu. E faʻatali le faʻasalalauga seʻia oʻo i lena taimi.",
+  "adp_fa_open": "E tatala lenei faʻasalalauga mo tagata uma, o lea ua tapunia ai tausaga, itupa, numera meli ma nofoaga ua tuʻua.",
+  "adp_fa_km": "E manaʻomia e {name} se mamao e lautele atu faataamilo i le nofoaga mo se faʻasalalauga faʻapea.",
+  "adp_fa_gender": "Tamaitaʻi poʻo aliʻi",
+  "adp_fa_postcode": "Numera meli",
+  "adp_fa_places": "Nofoaga ua tuʻua"
  }
 }

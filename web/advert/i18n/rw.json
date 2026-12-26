@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Impinduka zawe zoherezwa hamwe: {n}. Bityo kwiga gutangira bundi bushya rimwe gusa.",
   "adp_bd_stops": "{name} ntishobora kubikora maze igahagarara.",
   "adp_bd_yes": "Bika kandi uhagarike aho",
-  "adp_bd_now": "Ohereza nonaha"
+  "adp_bd_now": "Ohereza nonaha",
+  "adp_fa_title": "Ese itangazo rivuga kuri kimwe muri ibi?",
+  "adp_fa_none": "Nta na kimwe muri ibi",
+  "adp_fa_homes": "Inzu yo kubamo",
+  "adp_fa_jobs": "Akazi",
+  "adp_fa_loans": "Inguzanyo",
+  "adp_fa_politics": "Politiki",
+  "adp_fa_looks": "Amagambo yawe asa n’itangazo rivuga kuri: {n}. Ni byo?",
+  "adp_fa_yes": "Yego, ni byo",
+  "adp_fa_no": "Oya, ni ikindi",
+  "adp_fa_all": "Inzu, akazi cyangwa inguzanyo ni ibya buri wese. Nta muntu ushobora guhezwa kubera: {n}.",
+  "adp_fa_off": "Kuraho ibyo",
+  "adp_fa_law": "Amatangazo ya politiki ategereza ko amategeko yemezwa muri: {n}.",
+  "adp_fa_person": "Saba umuntu kubireba",
+  "adp_fa_asked": "Umuntu wo muri LynkOmni areba amagambo yawe. Itangazo ritegereza kugeza icyo gihe.",
+  "adp_fa_open": "Iri tangazo rifunguriye bose, bityo imyaka, igitsina, kode z’iposita n’ahantu hakuweho birafunze.",
+  "adp_fa_km": "{name} ikeneye intera nini kurushaho hafi y’aho hantu ku itangazo nk’iri.",
+  "adp_fa_gender": "Abagore cyangwa abagabo",
+  "adp_fa_postcode": "Kode z’iposita",
+  "adp_fa_places": "Ahantu hakuweho"
  }
 }

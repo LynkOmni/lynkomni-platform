@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "変更はまとめて送られます：{n}。こうすると学習のやり直しは一度だけです。",
   "adp_bd_stops": "{name}はこれができないため止まります。",
   "adp_bd_yes": "保存してそこで止める",
-  "adp_bd_now": "今すぐ送信"
+  "adp_bd_now": "今すぐ送信",
+  "adp_fa_title": "広告は次のどれかについてですか？",
+  "adp_fa_none": "どれでもない",
+  "adp_fa_homes": "住まい",
+  "adp_fa_jobs": "仕事",
+  "adp_fa_loans": "ローン",
+  "adp_fa_politics": "政治",
+  "adp_fa_looks": "あなたの言葉は次についての広告のようです：{n}。合っていますか？",
+  "adp_fa_yes": "はい、そうです",
+  "adp_fa_no": "いいえ、別のものです",
+  "adp_fa_all": "住まい、仕事、ローンはすべての人のためのものです。次の理由で誰も除外できません：{n}。",
+  "adp_fa_off": "それを外す",
+  "adp_fa_law": "政治の広告は、次の国の規則が確認されるまで待ちます：{n}。",
+  "adp_fa_person": "人に見てもらう",
+  "adp_fa_asked": "LynkOmniの担当者が言葉を確認します。それまで広告は待ちます。",
+  "adp_fa_open": "この広告は誰にでも開かれているため、年齢、性別、郵便番号、除外した場所は閉じています。",
+  "adp_fa_km": "{name}はこのような広告に、場所のまわりのより広い距離を求めます。",
+  "adp_fa_gender": "女性または男性",
+  "adp_fa_postcode": "郵便番号",
+  "adp_fa_places": "除外した場所"
  }
 }

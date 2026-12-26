@@ -91,7 +91,7 @@ class AdButton:
         return [sum(r), len(r)]
 
     # ---- sending
-    def send(self, who, brief, side, total, days, off=(), goal="visits", name="", category="other", media=None, lang="en", link="", country=None, much=(), tops=(), pace=False, today=None, seen=None):
+    def send(self, who, brief, side, total, days, off=(), goal="visits", name="", category="other", media=None, lang="en", link="", country=None, much=(), tops=(), pace=False, today=None, seen=None, about=None):
         """One press. Returns (its id, what is wrong). A choice that needs money paid ahead first says how much; nothing is sent then."""
         org = self.x._org(who); country = country or self.x._row(org)["country"]; today = int(time.time()) // 86400 if today is None else today
         if side not in B.SIDES: raise ValueError("side")
@@ -102,7 +102,7 @@ class AdButton:
         if not cents or pay or (sum(cents.values()) < total and not tops): return None, [[-1, "paid", pay or total]] if pay else [[-1, "total", "least"]]
         own = [f for f in self.x.plan(who, brief)["ready"] if f in CAMP["own"] and not self.x.plan(who, brief)["ready"][f]][:1]; formats = [f for k in cents for f in (own if k == "lynkomni" else sent[k]["formats"])]; text = brief["words"]["text"][0]
         button = {"side": side, "off": sorted(off), "past": [], "list": [dict(a) for a in self.list], "sent": sent, "later": later, "goal": goal, "country": country, "much": dict(much), "had": {}, "small": [], "why": {}, "tops": dict(tops), "seen": seen}
-        i, bad, _ = self.x.campaign(who, {"name": name or text[:40], "goal": goal, "total": total, "start": today, "end": today + days - 1, "pace": pace, "groups": [{"formats": formats, "weight": 1, "hours": [], "who": seen}]}, brief, link,
+        i, bad, _ = self.x.campaign(who, {"name": name or text[:40], "about": about, "goal": goal, "total": total, "start": today, "end": today + days - 1, "pace": pace, "groups": [{"formats": formats, "weight": 1, "hours": [], "who": seen}]}, brief, link,
                                     inside={"category": category, "words": {lang: text}, "media": media}, today=today, shared=cents, button=button)
         if i:
             r = self.x.camps[i]["reach"]

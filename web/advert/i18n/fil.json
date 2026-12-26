@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Magkakasamang ipinapadala ang mga pagbabago mo: {n}. Kaya isang beses lang mauulit ang pagkatuto.",
   "adp_bd_stops": "Hindi ito magagawa ng {name} kaya titigil ito.",
   "adp_bd_yes": "I-save at ihinto roon",
-  "adp_bd_now": "Ipadala ngayon"
+  "adp_bd_now": "Ipadala ngayon",
+  "adp_fa_title": "Tungkol ba ang ad sa isa sa mga ito?",
+  "adp_fa_none": "Wala sa mga ito",
+  "adp_fa_homes": "Tirahan",
+  "adp_fa_jobs": "Trabaho",
+  "adp_fa_loans": "Pautang",
+  "adp_fa_politics": "Politika",
+  "adp_fa_looks": "Mukhang ad ang mga salita mo tungkol sa: {n}. Tama ba?",
+  "adp_fa_yes": "Oo, ganoon nga",
+  "adp_fa_no": "Hindi, iba ito",
+  "adp_fa_all": "Para sa lahat ang tirahan, trabaho, o pautang. Walang puwedeng iwan dahil sa: {n}.",
+  "adp_fa_off": "Alisin iyon",
+  "adp_fa_law": "Naghihintay ang mga ad sa politika hanggang makumpirma ang mga tuntunin para sa: {n}.",
+  "adp_fa_person": "Ipatingin sa isang tao",
+  "adp_fa_asked": "Tinitingnan ng isang tao sa LynkOmni ang mga salita mo. Maghihintay ang ad hanggang noon.",
+  "adp_fa_open": "Bukas ang ad na ito sa lahat, kaya sarado ang edad, kasarian, postcode, at mga lugar na inalis.",
+  "adp_fa_km": "Kailangan ng {name} ng mas malawak na layo sa paligid ng lugar para sa ganitong ad.",
+  "adp_fa_gender": "Babae o lalaki",
+  "adp_fa_postcode": "Mga postcode",
+  "adp_fa_places": "Mga lugar na inalis"
  }
 }

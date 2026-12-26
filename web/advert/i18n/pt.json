@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Os seus anúncios",
   "adp_new": "Novo anúncio",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "As suas alterações saem juntas: {n}. Assim a aprendizagem recomeça só uma vez.",
   "adp_bd_stops": "{name} não consegue fazer isto e para.",
   "adp_bd_yes": "Guardar e parar lá",
-  "adp_bd_now": "Enviar agora"
+  "adp_bd_now": "Enviar agora",
+  "adp_fa_title": "O anúncio é sobre um destes temas?",
+  "adp_fa_none": "Nenhum destes",
+  "adp_fa_homes": "Uma casa",
+  "adp_fa_jobs": "Um emprego",
+  "adp_fa_loans": "Um empréstimo",
+  "adp_fa_politics": "Política",
+  "adp_fa_looks": "As suas palavras parecem um anúncio sobre: {n}. Está certo?",
+  "adp_fa_yes": "Sim, é isso",
+  "adp_fa_no": "Não, outra coisa",
+  "adp_fa_all": "Uma casa, um emprego ou um empréstimo é para todos. Ninguém pode ser excluído por: {n}.",
+  "adp_fa_off": "Retirar isso",
+  "adp_fa_law": "Os anúncios de política esperam até as regras serem confirmadas para: {n}.",
+  "adp_fa_person": "Pedir a uma pessoa que veja",
+  "adp_fa_asked": "Uma pessoa da LynkOmni vê as suas palavras. O anúncio espera até lá.",
+  "adp_fa_open": "Este anúncio está aberto a todos, por isso idade, género, códigos postais e lugares excluídos estão fechados.",
+  "adp_fa_km": "{name} precisa de uma distância maior à volta do lugar para um anúncio assim.",
+  "adp_fa_gender": "Mulheres ou homens",
+  "adp_fa_postcode": "Códigos postais",
+  "adp_fa_places": "Lugares excluídos"
  }
 }

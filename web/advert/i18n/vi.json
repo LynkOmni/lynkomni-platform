@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Các thay đổi của bạn được gửi cùng nhau: {n}. Nhờ vậy việc học chỉ bắt đầu lại một lần.",
   "adp_bd_stops": "{name} không làm được điều này và dừng lại.",
   "adp_bd_yes": "Lưu và dừng ở đó",
-  "adp_bd_now": "Gửi ngay"
+  "adp_bd_now": "Gửi ngay",
+  "adp_fa_title": "Quảng cáo có nói về một trong những điều này không?",
+  "adp_fa_none": "Không điều nào ở đây",
+  "adp_fa_homes": "Nhà ở",
+  "adp_fa_jobs": "Việc làm",
+  "adp_fa_loans": "Khoản vay",
+  "adp_fa_politics": "Chính trị",
+  "adp_fa_looks": "Từ ngữ của bạn giống quảng cáo về: {n}. Có đúng không?",
+  "adp_fa_yes": "Đúng vậy",
+  "adp_fa_no": "Không, chuyện khác",
+  "adp_fa_all": "Nhà ở, việc làm hay khoản vay là dành cho mọi người. Không ai được bị loại ra vì: {n}.",
+  "adp_fa_off": "Bỏ điều đó",
+  "adp_fa_law": "Quảng cáo chính trị phải chờ đến khi quy định được xác nhận cho: {n}.",
+  "adp_fa_person": "Nhờ một người xem",
+  "adp_fa_asked": "Một người ở LynkOmni đang xem từ ngữ của bạn. Quảng cáo chờ đến lúc đó.",
+  "adp_fa_open": "Quảng cáo này mở cho mọi người, nên tuổi, giới tính, mã bưu chính và nơi bị loại đều đóng.",
+  "adp_fa_km": "{name} cần khoảng cách rộng hơn quanh địa điểm cho quảng cáo như vậy.",
+  "adp_fa_gender": "Nữ hoặc nam",
+  "adp_fa_postcode": "Mã bưu chính",
+  "adp_fa_places": "Nơi bị loại"
  }
 }

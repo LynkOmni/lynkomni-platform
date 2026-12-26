@@ -11,6 +11,7 @@ from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatf
 from services.ad_button import AdButton
 from services.ad_creators import AdCreators
 from services.ad_control import AdControl
+from services.ad_fair import AdFair
 from services.ad_inbox import AdInbox
 from services.ad_letters import AdLetters
 from services.ad_lists import AdLists
@@ -24,7 +25,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -116,6 +117,7 @@ class AdOutside:
         """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
         it misses}); nothing starts while anything is wrong. prices: {platform: the id of the booked price that was seen and said yes to}."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
+        c, unfair = self.fair.wrong(self._org(who), c, brief); bad += unfair
         bad += self.lists.wrong(who, c) + [[-1, "busy", x] for x in P.busy_wrong(c.get("busy", []), c["start"], c["end"])]
         lands = list(dict.fromkeys(k for g in c["groups"] for k in g["who"].get("countries", []))); bad += self.waves.wrong(self._org(who), brief, link, lands, c["total"]) + ([] if self.waves.covers(who, self._org(who), lands) else [[-1, "who", "country"]])
         if not bad and (seen := self.offers(who, [f for g in c["groups"] for f in g["formats"]], lands, c["total"])):
@@ -130,7 +132,7 @@ class AdOutside:
         if bad: return None, bad, {}
         c = {**c, "groups": [{**g, "formats": [f for f in g["formats"] if F.FORMAT[f]["platform"] not in out.get(n, {})]} for n, g in enumerate(c["groups"])]}; gone = {f: x for f, x in gone.items() if not any(f in g["formats"] for g in c["groups"])}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
-        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={f: c.get(f) for f in ("goal", "bid", "often")})
+        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={f: c.get(f) for f in ("goal", "bid", "often", "about", "looks")})
         if i:
             x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
@@ -206,7 +208,7 @@ class AdOutside:
         if not L.T["days"][0] <= days <= min(L.T["days"][1], c["end"] - c["start"] + 1): bad.append([-1, "test", "days"])
         money = Q.split(c["total"], {0: 1, 1: 1}); bad += [x for x in K.problems({**c, "total": min(money.values())}, today)]
         for x in arms:
-            ready = self.plan(who, x["brief"])["ready"]
+            ready = self.plan(who, x["brief"])["ready"]; bad += [e for e in self.fair.wrong(org, {**c, "groups": x["groups"]}, x["brief"])[1] if e not in bad]
             if any(ready.get(f, 1) for g in x["groups"] for f in g["formats"]): bad.append([-1, "test", "fit"])
         n = F.limit(o["plan"], "running")
         if 0 <= n < 2 + sum(x["org"] == org and not x["over"] for x in self.camps.values()): bad.append([-1, "test", "plan"])
@@ -235,7 +237,7 @@ class AdOutside:
         if x["chosen"]: return "done"
         x["chosen"] = "ab"[side]; self._log("adtest.chosen", test=t, side=x["chosen"]); self.stop(who, x["arms"][1 - side]); return ""
 
-    def spot(self, who, words, total, days, lang="en", goal="visits", files=(), country="RW", category="other", media=None, link="", today=None):
+    def spot(self, who, words, total, days, lang="en", goal="visits", files=(), country="RW", category="other", media=None, link="", today=None, about=None):
         """LynkAds Spot: one advert from one screen. LynkAds picks the places that suit it, LynkOmni's own first; everything can be changed later."""
         o = self._row(self._org(who)); today = int(time.time()) // 86400 if today is None else today
         have = ["words"] + (["photo"] if any(not f.get("ms") for f in files) else []) + (["video"] if any(f.get("ms") for f in files) else [])
@@ -243,7 +245,7 @@ class AdOutside:
         brief = {"files": list(files), "words": {"text": [words], "headline": [words[:30]], "description": [words[:90]]}, "products": []}
         ready = [f for f, miss in self.plan(who, brief)["ready"].items() if not miss]
         chosen = [f for f in K.spot(goal, have, o["plan"], self.live(o["country"]), list(o["accounts"]), total, [f for f in own if f in ready]) if f in ready]
-        return self.campaign(who, {"name": words[:40], "goal": goal, "total": total, "start": today, "end": today + days - 1, "groups": [{"formats": chosen, "weight": 1, "hours": [], "who": {"countries": [country]}}]},
+        return self.campaign(who, {"name": words[:40], "about": about, "goal": goal, "total": total, "start": today, "end": today + days - 1, "groups": [{"formats": chosen, "weight": 1, "hours": [], "who": {"countries": [country]}}]},
                              brief, link, inside={"category": category, "words": {lang: words}, "media": media}, today=today)
 
     def _most(self, c): return sum(c["reach"].held(k) for k in c["reach"].p) if c["over"] else c["reach"].total
@@ -304,7 +306,7 @@ class AdOutside:
     def _wants(self, c, k, ask):
         """The goal, and the bid in the account's own money: rounded down, so it never asks for more than the business said."""
         a, b = self._rate(c, k); bid = next(({"how": h, "n": ask[f"bid_{h}"] if h == "back" else max(1, ask[f"bid_{h}"] * a // b)} for h in ("each", "top", "back") if f"bid_{h}" in ask), None)
-        return {**({"goal": c["goal"]} if c.get("goal") else {}), **({"bid": bid} if bid else {}), **({"often": ask["often"]} if "often" in ask else {})}
+        return {**({"about": c["about"]} if c.get("about") in CH.FAIR["kinds"] else {}), **({"goal": c["goal"]} if c.get("goal") else {}), **({"bid": bid} if bid else {}), **({"often": ask["often"]} if "often" in ask else {})}
 
     def _avoid(self, org): x = self._row(org).get("avoid", {"subjects": [], "sites": []}); return {"subjects": READY.avoid(x["subjects"]), "sites": list(x["sites"])}
 
@@ -583,6 +585,9 @@ class AdOutside:
         if self._row(org)["frozen"]: raise PermissionError("frozen")
         lands = {k for g in c["of"].values() for k in g["who"].get("countries", [])}
         if bad := [e for e in self.waves.wrong(org, brief, c["link"], sorted(lands), 0) if e[2] != "most"]: raise ValueError(bad[0][2])
+        seems = self.fair.seems(org, brief) if c.get("about") not in CH.FAIR["kinds"] else ""
+        if seems in CH.FAIR["everybody"] and any(CH.shuts(self.lists.as_choices(g["who"])) for g in c["of"].values()): raise ValueError("fair")
+        c["looks"] = seems if seems in CH.FAIR["everybody"] else c.get("looks", "")
         ready = self.plan(who, brief)["ready"]; out = {"again": [], "still": {}, "closed": [], "own": []}
         no = [k for k, x in r.p.items() if x["state"] == "failed" and k not in r.off]
         for k in no:

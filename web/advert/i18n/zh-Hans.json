@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "您的更改会一起发送：{n}。这样只会重新学习一次。",
   "adp_bd_stops": "{name}做不到这一点，会停止。",
   "adp_bd_yes": "保存并在那里停止",
-  "adp_bd_now": "立即发送"
+  "adp_bd_now": "立即发送",
+  "adp_fa_title": "广告是关于其中之一吗？",
+  "adp_fa_none": "都不是",
+  "adp_fa_homes": "住房",
+  "adp_fa_jobs": "工作",
+  "adp_fa_loans": "贷款",
+  "adp_fa_politics": "政治",
+  "adp_fa_looks": "您的文字看起来像关于{n}的广告。对吗？",
+  "adp_fa_yes": "是的",
+  "adp_fa_no": "不是，是别的",
+  "adp_fa_all": "住房、工作或贷款面向所有人。不得因以下原因排除任何人：{n}。",
+  "adp_fa_off": "去掉它",
+  "adp_fa_law": "政治广告要等到以下地方的规则得到确认：{n}。",
+  "adp_fa_person": "请人查看",
+  "adp_fa_asked": "LynkOmni 的工作人员正在查看您的文字。在此之前广告会等待。",
+  "adp_fa_open": "此广告向所有人开放，因此年龄、性别、邮政编码和排除的地点均已关闭。",
+  "adp_fa_km": "{name}要求这类广告在地点周围有更大的距离。",
+  "adp_fa_gender": "女性或男性",
+  "adp_fa_postcode": "邮政编码",
+  "adp_fa_places": "排除的地点"
  }
 }

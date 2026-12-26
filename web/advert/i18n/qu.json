@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "T’ikrasqaykikuna kuska rin: {n}. Hinaqa yachayqa huk kutilla musuqmanta qallarin.",
   "adp_bd_stops": "{name} kayta mana ruwayta atinchu, sayanmi.",
   "adp_bd_yes": "Waqaychay hinaspa chaypi sayachiy",
-  "adp_bd_now": "Kunan kachay"
+  "adp_bd_now": "Kunan kachay",
+  "adp_fa_title": "Kay willakuyqa kaykunamanta hukninmantachu?",
+  "adp_fa_none": "Manam mayqinpas",
+  "adp_fa_homes": "Huk wasi",
+  "adp_fa_jobs": "Huk llamk’ay",
+  "adp_fa_loans": "Huk manu",
+  "adp_fa_politics": "Política",
+  "adp_fa_looks": "Rimayniykikuna kaymanta willakuyman rikch’akun: {n}. Chiqaqchu?",
+  "adp_fa_yes": "Arí, chaymi",
+  "adp_fa_no": "Manam, huk imam",
+  "adp_fa_all": "Wasi, llamk’ay utaq manu llapa runapaqmi. Manam pipas kayrayku hawapi saqisqachu kanan: {n}.",
+  "adp_fa_off": "Chayta qichuy",
+  "adp_fa_law": "Política willakuykuna suyanku kamachiykuna takyasqa kanankama: {n}.",
+  "adp_fa_person": "Huk runata qhawananpaq mañakuy",
+  "adp_fa_asked": "LynkOmni nisqapi huk runa rimayniykikunata qhawachkan. Willakuyqa chaykama suyan.",
+  "adp_fa_open": "Kay willakuyqa llapa runapaq kichasqam, chayrayku wata, warmi qhari, código postal, saqisqa kitikunapas wisq’asqa.",
+  "adp_fa_km": "{name} kay hina willakuypaq kitipa muyuriqninpi aswan karuta munan.",
+  "adp_fa_gender": "Warmikuna utaq qharikuna",
+  "adp_fa_postcode": "Códigos postales",
+  "adp_fa_places": "Saqisqa kitikuna"
  }
 }

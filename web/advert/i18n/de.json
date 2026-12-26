@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Ihre Änderungen gehen zusammen hinaus: {n}. So beginnt das Lernen nur einmal von vorn.",
   "adp_bd_stops": "{name} kann das nicht und stoppt.",
   "adp_bd_yes": "Speichern und dort stoppen",
-  "adp_bd_now": "Jetzt senden"
+  "adp_bd_now": "Jetzt senden",
+  "adp_fa_title": "Geht es in der Anzeige um eines davon?",
+  "adp_fa_none": "Nichts davon",
+  "adp_fa_homes": "Eine Wohnung",
+  "adp_fa_jobs": "Eine Arbeitsstelle",
+  "adp_fa_loans": "Ein Kredit",
+  "adp_fa_politics": "Politik",
+  "adp_fa_looks": "Ihre Worte sehen nach einer Anzeige über dies aus: {n}. Stimmt das?",
+  "adp_fa_yes": "Ja, so ist es",
+  "adp_fa_no": "Nein, etwas anderes",
+  "adp_fa_all": "Wohnung, Arbeit oder Kredit sind für alle da. Niemand darf hierdurch ausgeschlossen werden: {n}.",
+  "adp_fa_off": "Das wegnehmen",
+  "adp_fa_law": "Politische Anzeigen warten, bis die Regeln bestätigt sind für: {n}.",
+  "adp_fa_person": "Eine Person schauen lassen",
+  "adp_fa_asked": "Eine Person bei LynkOmni schaut sich Ihre Worte an. Bis dahin wartet die Anzeige.",
+  "adp_fa_open": "Diese Anzeige ist offen für alle, daher sind Alter, Geschlecht, Postleitzahlen und ausgelassene Orte geschlossen.",
+  "adp_fa_km": "{name} braucht für eine solche Anzeige einen weiteren Umkreis um den Ort.",
+  "adp_fa_gender": "Frauen oder Männer",
+  "adp_fa_postcode": "Postleitzahlen",
+  "adp_fa_places": "Ausgelassene Orte"
  }
 }

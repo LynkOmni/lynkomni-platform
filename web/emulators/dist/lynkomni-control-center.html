@@ -1272,6 +1272,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .sv-rows.ad-offs > li { flex-wrap: nowrap; } .sv-rows.ad-offs > li > button { flex: 0 0 auto; max-inline-size: 60%; }
 .sv-rows.ad-places > li { align-items: flex-end; flex-wrap: wrap; } .ad-places .sv-main { flex: 1 1 100%; } .ad-places .ad-km { flex: 0 1 116px; margin: 0; } .ad-places .ad-km input { inline-size: 100%; box-sizing: border-box; } .ad-places .sv-btns { margin: 0; }
 .ad-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; align-items: end; } .ad-who { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 10px 12px; margin: 0 0 10px; } .ad-who-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 8px; } .ad-who-top strong { min-inline-size: 0; overflow-wrap: anywhere; } .ad-who .sv-chips + .sv-chips, .ad-who .sv-field + .sv-field, .ad-who .sv-chips + .sv-field { margin-block-start: 8px; }
+#adoFair { display: grid; gap: 8px; } #adoFair:empty { display: none; } #adoFair > * { margin: 0; }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }

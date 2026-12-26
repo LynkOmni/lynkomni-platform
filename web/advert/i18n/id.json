@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Iklan Anda",
   "adp_new": "Iklan baru",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Perubahan Anda dikirim bersama: {n}. Dengan begitu pembelajaran dimulai ulang sekali saja.",
   "adp_bd_stops": "{name} tidak dapat melakukan ini dan berhenti.",
   "adp_bd_yes": "Simpan dan hentikan di sana",
-  "adp_bd_now": "Kirim sekarang"
+  "adp_bd_now": "Kirim sekarang",
+  "adp_fa_title": "Apakah iklan ini tentang salah satu dari ini?",
+  "adp_fa_none": "Tidak satu pun",
+  "adp_fa_homes": "Rumah",
+  "adp_fa_jobs": "Pekerjaan",
+  "adp_fa_loans": "Pinjaman",
+  "adp_fa_politics": "Politik",
+  "adp_fa_looks": "Teks Anda tampak seperti iklan tentang: {n}. Benarkah?",
+  "adp_fa_yes": "Ya, benar",
+  "adp_fa_no": "Tidak, hal lain",
+  "adp_fa_all": "Rumah, pekerjaan, atau pinjaman adalah untuk semua orang. Tidak seorang pun boleh dikecualikan karena: {n}.",
+  "adp_fa_off": "Hapus itu",
+  "adp_fa_law": "Iklan politik menunggu sampai aturannya dipastikan untuk: {n}.",
+  "adp_fa_person": "Minta seseorang melihat",
+  "adp_fa_asked": "Seseorang di LynkOmni melihat teks Anda. Iklan menunggu sampai saat itu.",
+  "adp_fa_open": "Iklan ini terbuka untuk semua, jadi usia, gender, kode pos, dan tempat yang dikecualikan ditutup.",
+  "adp_fa_km": "{name} memerlukan jarak lebih luas di sekitar tempat untuk iklan seperti ini.",
+  "adp_fa_gender": "Wanita atau pria",
+  "adp_fa_postcode": "Kode pos",
+  "adp_fa_places": "Tempat yang dikecualikan"
  }
 }

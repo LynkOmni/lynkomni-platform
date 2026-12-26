@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "8a23918591a1283de4f041f5910735854a5ace85877dc899d87789518973da09",
+ "source_sha256": "afb482d28b3174ec55a4a7d4a3f9e957b997d258b4542eeabde7f0dfb7e4f847",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -756,6 +756,25 @@
   "adp_bd_wait": "Twoje zmiany wychodzą razem: {n}. Dzięki temu nauka zaczyna się od nowa tylko raz.",
   "adp_bd_stops": "{name} nie może tego zrobić i się zatrzymuje.",
   "adp_bd_yes": "Zapisz i zatrzymaj tam",
-  "adp_bd_now": "Wyślij teraz"
+  "adp_bd_now": "Wyślij teraz",
+  "adp_fa_title": "Czy reklama dotyczy jednego z tych tematów?",
+  "adp_fa_none": "Żaden z nich",
+  "adp_fa_homes": "Mieszkanie",
+  "adp_fa_jobs": "Praca",
+  "adp_fa_loans": "Pożyczka",
+  "adp_fa_politics": "Polityka",
+  "adp_fa_looks": "Twoje słowa wyglądają na reklamę na temat: {n}. Czy to się zgadza?",
+  "adp_fa_yes": "Tak, zgadza się",
+  "adp_fa_no": "Nie, coś innego",
+  "adp_fa_all": "Mieszkanie, praca i pożyczka są dla wszystkich. Nikogo nie wolno wykluczyć przez: {n}.",
+  "adp_fa_off": "Usuń to",
+  "adp_fa_law": "Reklamy polityczne czekają, aż zasady zostaną potwierdzone dla: {n}.",
+  "adp_fa_person": "Poproś człowieka o sprawdzenie",
+  "adp_fa_asked": "Osoba z LynkOmni sprawdza Twoje słowa. Do tego czasu reklama czeka.",
+  "adp_fa_open": "Ta reklama jest otwarta dla wszystkich, więc wiek, płeć, kody pocztowe i pominięte miejsca są zamknięte.",
+  "adp_fa_km": "{name} wymaga dla takiej reklamy większej odległości wokół miejsca.",
+  "adp_fa_gender": "Kobiety lub mężczyźni",
+  "adp_fa_postcode": "Kody pocztowe",
+  "adp_fa_places": "Pominięte miejsca"
  }
 }
