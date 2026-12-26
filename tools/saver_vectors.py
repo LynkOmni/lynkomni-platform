@@ -77,6 +77,45 @@ def cases():
     return {"about": "Shared cases for LynkSaver (tools/saver_vectors.py)", "deals": deals, "cases": out, "includes": includes(), "sets": sets(), "units": more, "problems": bad}
 
 
+def clocks():
+    """Invented months of buying, changing, dropping, late payment and returns: what is billed and what is shown on each day."""
+    from datetime import date, timedelta
+    from core.plan_clock import PlanClock
+    r, out, plans = random.Random(11), [], plan_items()
+    for n in range(60):
+        fams = r.sample(sorted(plans), 6) + (["lynkpos", "lynkrewards"] if n % 3 == 0 else [])
+        fams = sorted(set(fams))
+        k, day, acts = PlanClock({f: plans[f] for f in fams}, b.PLAN_DEALS, includes=b.INCLUDES), date(2027, r.randint(1, 12), r.randint(1, 28)), []
+        if n % 4 == 0:
+            day = date(2027, 1, 31)
+        for _ in range(28):
+            day += timedelta(days=r.choice([0, 0, 1, 5, 17, 31, 95 if n % 5 == 0 else 9]))
+            f = r.choice(fams)
+            fails = [x for x in fams if r.random() < .06]
+            k.run(day, fails=fails)
+            act = [day.isoformat(), "run", fails]
+            p = k.plans.get(f)
+            if p is None:
+                t, every = r.choice(sorted(plans[f])), r.choice(["month", "month", "year"])
+                k.buy(day, f, t, every); act += ["buy", f, t, every]
+            elif p["due"]:
+                k.pay_late(day, f); act += ["pay_late", f]
+            elif not p["on"]:
+                k.keep(day, f); act += ["keep", f]
+            else:
+                x = r.random()
+                if x < .4:
+                    k.drop(day, f); act += ["drop", f]
+                elif x < .5:
+                    k.give_back(day, f); act += ["give_back", f]
+                else:
+                    t = r.choice(sorted(plans[f])); k.change(day, f, t); act += ["change", f, t]
+            look = k.look(day)
+            acts.append({"act": act, "charged": k.charged, "look": {a: (v.isoformat() if hasattr(v, "isoformat") else v) for a, v in look.items()}})
+        out.append({"prices": {f: plans[f] for f in fams}, "acts": acts})
+    return {"about": "Shared cases for LynkSaver over time (tools/saver_vectors.py)", "deals": rules(), "includes": includes(), "clocks": out}
+
+
 def main():
     reg = {k: v for k, v in s.REGISTER.items() if k not in ("about", "if_costs_above_bps")}
     reg["cut"] = {k: v for k, v in reg["cut"].items() if k != "rule"}
@@ -91,6 +130,8 @@ def main():
                 "/** What a plan carries inside it, from billing. */\nexport const SAVER_INCLUDES: SvIncludes = " + j(includes()) + ";\n")
     with open(os.path.join(ROOT, "contract", "vectors", "saver.v1.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(cases(), ensure_ascii=False, separators=(",", ":")) + "\n")
+    with open(os.path.join(ROOT, "contract", "vectors", "plan-clock.v1.json"), "w", encoding="utf-8") as f:
+        f.write(json.dumps(clocks(), ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
