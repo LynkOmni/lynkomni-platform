@@ -470,6 +470,24 @@
   "source": "United States Environmental Protection Agency: 8,887 g of CO2 from a gallon of gasoline and 10,180 g from a gallon of diesel, divided by 3.785411784 litres (read 26 December 2026)",
   "rule": "What leaves the exhaust for the fuel of the trip, worked out from the person's own fuel figure, always said as about. Making the fuel, or the power of an electric vehicle, is not counted, and nothing is called clean or green."
  },
+ "busy": {
+  "kinds": [
+   "school",
+   "prayer",
+   "match",
+   "payday"
+  ],
+  "near_m": 500,
+  "most_min": 360,
+  "before_min": 0,
+  "min_trips": 5,
+  "name_max": 60,
+  "month_days": [
+   1,
+   31
+  ],
+  "rule": "Busy times come only from people who know the place: one tells, another confirms, and until then nothing counts. A place's own business tells about itself alone. How much longer a way takes then comes only from at least five finished trips at such times and five at other times of the same way; otherwise the map says a busy time is met and that the extra time is not known. A school's or a faith's calendar is never guessed."
+ },
  "screen": {
   "cell_px": 64,
   "max_marks": 2000,

@@ -161,3 +161,17 @@ def remedies_due(rules, offers, case, now):
         given = lambda c: sum(o["minor"] for o in offers if o["kind"] == "credit" and o["currency"] == c and month(o["t"]) == month(now))
         pick = [r for r in pick if not had(r) and given(r["currency"]) + r["minor"] <= r["most"]]
     return [{"order": case["order"], "rule": r["rule"], "kind": r["kind"], "late_s": late, "minor": r["minor"], "currency": r["currency"], "t": now} for r in pick]
+
+
+# ---- local life (MAP 45): busy times told by people who know a place; the same rules as ts/src/maplocal.ts
+def busy_problem(kind, name, weekdays, date, month_day, start, end):
+    """None when it can be true, otherwise what is wrong: kind, name, days or times."""
+    B = MAP["busy"]; whole = lambda x, lo, hi: type(x) is int and lo <= x <= hi
+    if kind not in B["kinds"]: return "kind"
+    if not (name or "").strip() or len(name.strip()) > B["name_max"]: return "name"
+    if kind == "payday": return None if whole(month_day, *B["month_days"]) else "days"
+    if kind == "match":
+        try: datetime.date.fromisoformat(date or "")
+        except ValueError: return "days"
+    elif not weekdays or not all(whole(d, 1, 7) for d in weekdays): return "days"
+    return None if whole(start, 0, 1439) and whole(end, 1, 1440) and 0 < end - start <= B["most_min"] else "times"

@@ -557,6 +557,40 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_busy_times_of_local_life_count_once_a_second_person_agrees(self):
+        """MAP 45: school hours, prayer times, matches and paydays told by people who know the place; the extra time is never guessed."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            tap = lambda act: (pg.evaluate("a=>document.querySelector(`#screen [data-act^='map:${a}']`).click()", act), pg.wait_for_timeout(500))
+            pg.evaluate("()=>document.querySelector(`#stateButtons [data-state='place']`).click()")
+            pg.wait_for_timeout(1000)
+            pg.click("#mpBusyNew > summary")
+            tap("busy")
+            self.assertIn("Type a beginning and an end such as 07:00 and 08:00", pg.inner_text("#screen"))
+            day = pg.evaluate("()=>String(Number(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',day:'2-digit'}).format(new Date())))")
+            pg.select_option("#mp-bu-kind", "payday")
+            pg.wait_for_timeout(300)
+            pg.select_option("#mp-bu-mday", day)
+            tap("busy")
+            self.assertRegex(pg.inner_text("#mpBusyNew"), r"Nairobi: Payday, all day\. Waiting for a second person")
+            tap("go:") if pg.locator("#screen [data-act^='map:go:']").count() else tap("go")
+            self.assertEqual(pg.locator("#mpBusy").count(), 0, "not agreed yet")
+            pg.evaluate("()=>document.querySelector(`#screen [data-act='map:tab:explore']`).click()")
+            pg.wait_for_timeout(500)
+            tap("busy2")
+            pg.evaluate("()=>document.querySelector(`#screen [data-act='map:tab:route']`).click()")
+            pg.wait_for_timeout(800)
+            said = pg.inner_text("#mpBusy")
+            self.assertIn("Nairobi: Payday, all day.", said)
+            self.assertIn("How much longer it takes then is not known yet.", said)
+            b.close()
+        self.assertEqual(errs, [])
+
     def test_the_best_time_to_leave_and_the_usual_wait(self):
         """MAP 45, 46 and 58: learned from finished trips on the same way and kind of day, never from too few, and said to be a sample on this page."""
         errs = []

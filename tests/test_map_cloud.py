@@ -134,6 +134,18 @@ class OnThePlatform(unittest.TestCase):
             self.assertIsNone(self.c.rain("KE", line[:1], 1_200, P, now=T0))
         self.assertFalse(P.rain([], T0, T0 + 1)["ok"]); self.assertFalse(P.rain([(99_000_000, 0)], T0, T0 + 1)["ok"])
 
+    def test_busy_times_are_agreed_by_another_or_told_by_the_places_own_business(self):
+        c, m = self.c, self.m; self.p.shared.roles.put(f"{m}|ada", {"role": "owner"}); box = (-1_300_000, 36_800_000, -1_270_000, 36_830_000); week = [1, 2, 3, 4, 5]
+        b = c.busy_tell("ama", "school", AT, "Kilimani School", week, start=420, end=480); self.assertEqual(c.busy_near(*box), [])
+        with self.assertRaises(PermissionError): c.busy_agree("ama", b)
+        c.busy_agree("kofi", b); self.assertEqual(c.busy_near(*box), [{"id": b, "kind": "school", "at": AT, "name": "Kilimani School", "weekdays": week, "date": "", "month_day": 0, "from": 420, "to": 480}]); self.assertEqual(c.busy_near(0, 0, 1, 1), [])
+        self.assertNotIn("ama", str(c.db.execute("select * from map_busy").fetchall()))
+        shop = c.put(m, "shop", "Stadium", [-1_290_000, 36_825_000], public=True, now=T0); c.busy_tell("ada", "match", shop["at"], "Stadium", date="2027-01-10", start=960, end=1_110, business=m); self.assertEqual([x["name"] for x in c.busy_near(*box)], ["Kilimani School", "Stadium"])
+        c.busy_tell("ada", "payday", [-1_291_000, 36_825_000], "Next door", month_day=25, business=m); self.assertEqual(len(c.busy_near(*box)), 2, "a business speaks alone only for its own place")
+        for bad, why in ((("school", AT, "x", []), "days"), (("prayer", AT, "x", [5], "", 0, 480, 420), "times"), (("match", AT, "x", [], "2026-13-40", 0, 1, 2), "days"), (("payday", AT, "x"), "days"), (("party", AT, "x"), "kind"), (("school", AT, " ", [1]), "name"), (("school", AT, "Kilimani School", week, "", 0, 420, 480), "twice")):
+            with self.assertRaisesRegex(ValueError, why): c.busy_tell("eve", *bad)
+        with self.assertRaises(PermissionError): c.busy_tell("eve", "school", AT, "y", [1], start=1, end=2, business=m)
+
     def test_a_late_delivery_brings_what_the_business_promised_and_a_credit_only_after_it_came(self):
         for who, role in (("ada", "owner"), ("ben", "manager"), ("cy", "cashier")): self.p.shared.roles.put(f"{self.m}|{who}", {"role": role})
         c, m = self.c, self.m; cid = str(uuid.uuid4()); c.promise(m, "ada", 15, "message", now=T0); r = c.promise(m, "ada", 60, "credit", 500, "USD", 800, now=T0)

@@ -44,6 +44,7 @@ class MapCloud:
         create table if not exists map_use(owner text, service text, record text, paper text, place text, primary key(owner, service, record));
         create table if not exists map_shape(area_id text primary key, owner text, kind text, ref text, minor integer, currency text, state text, version integer, made integer);
         create table if not exists map_told(n integer primary key autoincrement, change_id text unique);
+        create table if not exists map_busy(busy_id text primary key, kind text, lat integer, lon integer, name text, weekdays text, date text, month_day integer, start integer, stop integer, by_digest text, sure integer);
         create table if not exists map_promise(rule text primary key, owner text, late_min integer, kind text, minor integer, currency text, most integer, by_digest text, start integer, stop integer);
         create table if not exists map_offer(owner text, "order" text, rule text, kind text, late_s integer, minor integer, currency text, t integer, taken text, primary key(owner, "order", rule));
         create table if not exists map_area(owner text, area_id text, saved integer, primary key(owner, area_id));""")
@@ -256,6 +257,32 @@ class MapCloud:
         if not a.get("ok") or not a.get("source") or not -60 <= t - a["made"] <= N["old_s"]: return None
         if any(type(h["um"]) is not int or h["um"] < 0 or type(h["t"]) is not int for c in a["cells"] for h in c["hours"]): return None
         return {"source": a["source"], "made": a["made"], "cells": a["cells"]}
+
+    # ---- local life (MAP 45): when a place is busy, told by one and agreed by another, never who
+    def busy_tell(s, by, kind, at, name, weekdays=(), date="", month_day=0, start=0, end=1440, business=None):
+        """business: the business the person speaks for, when it is the one that checked and owns this place; then nobody else is needed."""
+        why = R.busy_problem(kind, name, list(weekdays), date, month_day, start, end)
+        if why or not R.place_ok(at): raise ValueError(why or "place")
+        if business is not None: s._decides(business, by)
+        own = business is not None and any(x["owner"] == business and x["at"] == list(at) for x in s._own_public(business))
+        pay, match = kind == "payday", kind == "match"
+        row = (kind, at[0], at[1], name.strip(), json.dumps([] if pay or match else sorted(set(weekdays))), date if match else "", month_day if pay else 0, 0 if pay else start, 1440 if pay else end)
+        if s.db.execute("select 1 from map_busy where kind=? and lat=? and lon=? and name=? and weekdays=? and date=? and month_day=? and start=? and stop=?", row).fetchone(): raise ValueError("twice")
+        bid = str(uuid.uuid4()); s.db.execute("insert into map_busy values(?,?,?,?,?,?,?,?,?,?,?,?)", (bid, *row, lookup_digest(by), int(own))); s.db.commit(); return bid
+
+    def _own_public(s, business):
+        return [{"owner": business, "at": s.get(business, r[0])["at"]} for r in s.db.execute("select place_id from map_place where owner=? and public=1", (business,)).fetchall()]
+
+    def busy_agree(s, by, busy_id):
+        r = s.db.execute("select by_digest, sure from map_busy where busy_id=?", (busy_id,)).fetchone()
+        if not r: raise LookupError("no such busy time")
+        if not r[1] and r[0] == lookup_digest(by): raise PermissionError("someone else agrees")
+        s.db.execute("update map_busy set sure=1 where busy_id=?", (busy_id,)); s.db.commit()
+
+    def busy_near(s, south, west, north, east):
+        """The agreed busy times of an area, for a device to work out what a way meets."""
+        K = ("id", "kind", "at", "name", "weekdays", "date", "month_day", "from", "to")
+        return [dict(zip(K, (r[0], r[1], [r[2], r[3]], r[4], json.loads(r[5]), *r[6:10]))) for r in s.db.execute("select * from map_busy where sure=1 and lat between ? and ? and lon between ? and ? order by name, start", (south, north, west, east))]
 
     # ---- a promise with a remedy (MAP 55): the business's own rules, offered by themselves
     RULE = ("rule", "late_min", "kind", "minor", "currency", "most", "by_digest", "start", "stop")
