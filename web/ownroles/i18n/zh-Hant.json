@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "取消",
+  "or_e_both": "同一件事不能由一人既準備又核准。請去掉其中一項。",
+  "or_e_name": "請寫一個不超過 {n} 個字、且其他角色未使用的名稱。",
+  "or_e_nothing": "請至少選擇此角色可以做的一件事。",
+  "or_from": "基於",
+  "or_intro": "以五種角色之一為基礎建立的角色。權限只能更少，絕不會更多。",
+  "or_name": "角色名稱",
+  "or_name_eg": "班組長",
+  "or_new": "新角色",
+  "or_plan": "Max 方案並簽訂 Enterprise 協議後提供。",
+  "or_remove": "移除",
+  "or_save": "儲存",
+  "or_title": "您自己的角色",
+  "or_used": "擁有此角色的人數：{n}。請先為他們更換角色。"
+ }
+}

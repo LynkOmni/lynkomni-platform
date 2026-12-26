@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Sjekk noe annet",
+  "rh_box": "Hva vil du sjekke?",
+  "rh_code_mistyped": "Koden har en feil. Skriv den på nytt slik den er trykt.",
+  "rh_code_written_right": "Koden er riktig skrevet. Oppslaget åpner snart.",
+  "rh_email_look_alike": "Adressen etterligner LynkOmni. Ikke svar.",
+  "rh_email_ours": "LynkOmni bruker adressen, men en avsender kan forfalskes. Se etter det hemmelige ordet ditt i e-posten.",
+  "rh_email_outside": "LynkOmni skriver ikke fra denne adressen.",
+  "rh_go": "Sjekk",
+  "rh_how": "Hold koden mot leseren, eller skriv det du vil sjekke.",
+  "rh_link_look_alike": "Adressen etterligner LynkOmni. Ikke åpne den eller skriv noe der.",
+  "rh_link_ours": "Adressen tilhører LynkOmni.",
+  "rh_link_outside": "Adressen tilhører ikke LynkOmni. Åpne den bare hvis du stoler på avsenderen.",
+  "rh_link_unsafe": "Dette er ikke en trygg nettadresse. Ikke åpne den.",
+  "rh_none": "Teksten har ingen lenke, e-postadresse eller kode.",
+  "rh_none_how": "Sjekk det og skriv på nytt, eller spør en ansatt.",
+  "rh_private": "Ingenting du sjekker her, blir lagret.",
+  "rh_r_not_passed": "Ikke godkjent",
+  "rh_r_passed": "Godkjent",
+  "rh_r_please_check": "Må ses på",
+  "rh_r_waiting": "Venter",
+  "rh_sub": "Lenke, e-post eller LynkOmni-kode",
+  "rh_title": "Er det ekte?"
+ }
+}

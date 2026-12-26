@@ -81,6 +81,17 @@ class Following(Base):
         with open(D.os.path.join(D.ROOT, "catalog", "storage.v1.json"), encoding="utf-8") as h: synced = {i["id"] for i in json.load(h)["items"] if i["synced"]}
         self.assertEqual({c["storage"] for c in D.FOLLOW.values()} - {None}, synced, "what a device marks as following the person really follows")
 
+    def test_a_place_without_a_street_name_is_kept_changed_and_used_first(self):
+        f = self.a.follow; pin = [1_950_000, 30_060_000]
+        for why, text, more in (("where", "", {"note": "x"}), ("look_for", "", {"pin": pin}), ("pin", "x", {"pin": [1.5, 2]}), ("wishes", "x", {"wishes": ["ring", "no_ring"]}), ("long_floor secret", "x", {"floor": "4111 1111 1111 1111 " * 3})):
+            with self.assertRaisesRegex(ValueError, f"^{why}$"): f.save_address(self.me, "home", text, T0, more)
+        a = f.save_address(self.me, "home", "", T0, {"pin": pin, "look_for": " blue  gate ", "wishes": ["call"]}); b = f.save_address(self.me, "work", "12 Market Street", T0 + 1)
+        self.assertEqual(f.addresses(self.me)[0]["look_for"], "blue gate"); self.assertNotIn("gate", json.dumps(self.events("SavedAddressesChanged")))
+        f.use_first(self.me, b); self.assertEqual([x["id"] for x in f.addresses(self.me)], [b, a])
+        self.assertEqual(f.save_address(self.me, "other", "12 Market Street", T0 + 2, {"floor": "2nd"}, change=b), b); self.assertEqual((f.addresses(self.me)[0]["label"], f.addresses(self.me)[0]["floor"], len(f.addresses(self.me))), ("other", "2nd", 2))
+        with self.assertRaises(ValueError): f.save_address(self.other, "home", "x", T0, change=b)
+        with self.assertRaises(ValueError): f.use_first(self.other, b)
+
     def test_addresses_live_in_the_vault_and_leave_with_the_person(self):
         f = self.a.follow; i = f.save_address(self.me, "home", " 12  Market Street ", T0); self.assertEqual(f.save_address(self.me, "work", "12 market street", T0), i); self.assertNotIn("Market", json.dumps(self.events("SavedAddressesChanged")))
         for l, x, why in (("moon", "x", "label"), ("home", " ", "empty"), ("home", "x" * 201, "long"), ("home", "4111 1111 1111 1111", "secret")):

@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ajung notificările la acest dispozitiv?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu a venit nimic? Verificați în setările dispozitivului notificările, modul de concentrare și economisirea bateriei."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Alegeți sunetele dumneavoastră",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni folosește sunetele acestui dispozitiv. Alegeți un sunet pentru fiecare grup și schimbați-l cum doriți. Sunetele rămân pe acest dispozitiv."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Cum aflu dacă un serviciu are o problemă?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Hotărâți înainte de a începe câți bani și cât timp vă permiteți să pierdeți și opriți-vă când ajungeți acolo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum fac o așezare de locuri și mese?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alegeți pentru ce este, luați o așezare gata făcută și schimbați ce doriți."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cât mă costă o așezare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Crearea și salvarea sunt gratuite. Vânzătorul plătește LynkOmni, niciodată persoana care face așezarea."
    }
   },
   {

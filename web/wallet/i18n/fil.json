@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Idagdag",
   "wl_again": "Mamili ulit",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Gatas",
   "wl_s_words": "Masiyahan sa kape!",
   "wl_sample_gift": "Halimbawang regalo",
+  "wl_say_from": "Sabihing galing ito sa akin",
   "wl_scan": "Mag-scan ng item",
   "wl_self": "Ikaw ang mag-scan at magbayad",
   "wl_self_why": "Mag-scan habang namimili, magbayad sa telepono at laktawan ang kahera.",

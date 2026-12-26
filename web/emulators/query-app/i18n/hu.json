@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV-fájl",
+  "of_out_docx": "Word-dokumentum",
+  "of_out_label": "Letöltés ebben a formában",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Nyomtatás",
+  "of_out_xlsx": "Excel-munkafüzet",
+  "of_send_email_note": "Az e-mail egy idővel lejáró biztonságos hivatkozást tartalmaz a fájlhoz; a fájl a LynkFilesban marad.",
+  "of_send_file": "Fájl",
+  "of_send_how": "A küldés módja",
+  "of_send_line_chat": "{file} a(z) {to} csevegésben",
+  "of_send_line_email": "{file} címzett: {to}",
+  "of_send_now": "Küldés most",
+  "of_send_open": "Küldés",
+  "of_send_queued": "Küldésre mentve. Amint online lesz, elmegy.",
+  "of_send_sent": "Elküldve. Elfogadottként jelenik meg, amint a LynkOmni szerverei átveszik.",
+  "of_send_to": "Címzett",
+  "of_send_way_chat": "Csevegésben egy vevővel",
+  "of_send_way_email": "E-mailben",
+  "of_send_why_chat": "Válassza ki a vevőt.",
+  "of_send_why_email": "Írja be a teljes e-mail-címet, például nev@example.com.",
+  "of_send_why_file": "Válasszon fájltípust.",
+  "title": "Kulcsszavak és helyezések kutatása"
+ }
+}

@@ -40,13 +40,30 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in k[part]["rule"]]
     if "teacher" in k["health"]["read"] or "driver" in k["health"]["read"] or not set(k["incidents"]["private"]) <= set(k["incidents"]["kinds"]):
         out.append("health notes in full are for the nurse and the head, and private kinds are kinds of incident")
-    for part, words in (("timetable", ("says which lesson did not fit", "a head confirms each one", "A head approves it")), ("exams", ("never says why", "two exams at once"))):
+    for part, words in (("timetable", ("says which lesson did not fit", "a head confirms each one", "A head approves it")), ("exams", ("never says why", "two exams at once")),
+                        ("bank", ("somebody else checks it", "never changes", "only a proposed mark until", "nobody loses a mark", "only after the teacher closed")),
+                        ("links", ("works in full without any of them", "who helped is never on them", "never marked absent by itself", "comes back as a proposed mark"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
     for part, words in (("year_end", ("a head decides", "proposes nothing")), ("transcript", ("never a mark or a name", "only as a fingerprint")), ("transfer", ("never fees owed", "agrees")),
                         ("returns", ("to none outside", "never changes")), ("early", ("decides nothing", "never among the reasons")), ("keeper", ("joins once", "never overwritten"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r["years"][part]["rule"]]
     if not set(r["admissions"]["decide"]) <= set(c["lead"]) or not set(r["fees"]["approve"]) <= set(c["lead"]):
         out.append("only an owner or a head admits a learner or approves help with fees")
+    b = r["bank"]
+    if "teacher" in b["check"] or not 0 < b["minutes"][0] < b["minutes"][1] or b["look_least"] < 5 or not 0 < b["look_bp"] < 10000:
+        out.append("the question bank: a head checks for any subject, minutes are a range, and a question is looked at only from 5 learners up")
+    h = r["teaching"]
+    for part, words in (("curriculum", ("never makes one up",)), ("lessons", ("not taught teaches nothing",)), ("homework", ("never a name", "takes no marks away")), ("catch_up", ("never on it",)),
+                        ("from_home", ("never marked absent",)), ("plans", ("only what to do, never why", "did not write it approved", "never writes")), ("head_report", ("names no learner", "compares no teacher"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in h[part]["rule"]]
+    if "teacher" in h["plans"]["approve"] + h["curriculum"]["write"] + h["head_report"]["read"] or not set(h["homework"]["night_set"]) <= set(c["lead"]):
+        out.append("a head approves a learning plan, keeps the curriculum and sets how much homework an evening holds")
+    y = r["families"]
+    for part, words in (("notices", ("did not write it", "gets nothing", "never shown as safe")), ("forms", ("No answer is never a yes", "answer is no until", "do not count for it")), ("card", ("never a name", "only as fingerprints")),
+                        ("merit", ("never taken as a punishment", "never listed or ranked")), ("portfolio", ("said yes to photos",)), ("group", ("none about a class or a learner", "is hidden"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in y[part]["rule"]]
+    if not set(y["notices"]["urgent"]) <= set(c["lead"]) or "office" in y["notices"]["approve"] or y["group"]["least"] < 5:
+        out.append("a head sends urgent words and approves the others, and a group never sees fewer than five learners")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out

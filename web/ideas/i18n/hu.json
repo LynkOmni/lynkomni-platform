@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
+ "source_sha256": "724607b0db86469974b0f7052dac1abc467dcf9dc38e70d3589a84ef9cf5723d",
  "texts": {
   "fk_anon": "A nevem nélkül",
   "fk_back": "Vissza az ötletemhez",
@@ -59,6 +59,7 @@
   "fk_open_case": "Ügyfélszolgálati ügy nyitása",
   "fk_private_note": "Az értékeléseket csak a LynkOmni munkatársai látják. Másnak soha nem mutatjuk meg őket.",
   "fk_public": "Megjelenítés az ötlettáblán",
+  "fk_qr": "Van ötlete, hogyan lehetne ez jobb? Olvassa be a telefonjával.",
   "fk_rate": "A szolgáltatás értékelése",
   "fk_rate_q": "Mennyire jó önnek a(z) {service}?",
   "fk_rated": "Köszönjük az értékelést.",

@@ -3895,5 +3895,923 @@
    "new_role": "staff",
    "out": "own_role"
   }
+ ],
+ "own": [
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:1",
+   "out": "own_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "staff",
+   "out": "own_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "owner",
+   "out": "own_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:1",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "staff",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "owner",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:1",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "staff",
+   "out": "same_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "owner",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:1",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "staff",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "owner",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:1",
+   "out": "same_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "staff",
+   "out": null
+  },
+  {
+   "actor": "p1",
+   "actor_role": "owner",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "owner",
+   "out": null
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:1",
+   "out": "owner_only"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "staff",
+   "out": "owner_only"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "owner",
+   "out": "owner_only"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:1",
+   "out": "own_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "staff",
+   "out": "own_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "owner",
+   "out": "own_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:1",
+   "out": null
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "staff",
+   "out": "same_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "owner",
+   "out": "owner_only"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:1",
+   "out": null
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "staff",
+   "out": null
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "owner",
+   "out": "owner_only"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:1",
+   "out": "same_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "staff",
+   "out": null
+  },
+  {
+   "actor": "p2",
+   "actor_role": "manager",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "owner",
+   "out": "owner_only"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "owner",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "owner",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:1",
+   "out": "own_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "staff",
+   "out": "own_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "owner",
+   "out": "own_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "owner",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p3",
+   "actor_role": "staff",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "owner",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p1",
+   "target_role": "owner",
+   "new_role": "owner",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p2",
+   "target_role": "manager",
+   "new_role": "owner",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p3",
+   "target_role": "staff",
+   "new_role": "owner",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:1",
+   "out": "own_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "staff",
+   "out": "own_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p4",
+   "target_role": "accountant",
+   "new_role": "owner",
+   "out": "own_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:1",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "own:2",
+   "out": "unknown_role"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "staff",
+   "out": "not_allowed"
+  },
+  {
+   "actor": "p4",
+   "actor_role": "accountant",
+   "target": "p5",
+   "target_role": "own:1",
+   "new_role": "owner",
+   "out": "not_allowed"
+  }
+ ],
+ "built": [
+  {
+   "role": {
+    "name": " Shift leader ",
+    "base": "manager",
+    "perms": {
+     "inv": [
+      "view",
+      "approve"
+     ],
+     "crm": [
+      "view"
+     ]
+    }
+   },
+   "taken": [],
+   "problems": [],
+   "rights": {
+    "acc": [],
+    "inv": [
+     "view",
+     "approve"
+    ],
+    "crm": [
+     "view"
+    ]
+   }
+  },
+  {
+   "role": {
+    "name": "shift LEADER",
+    "base": "accountant",
+    "perms": {
+     "acc": [
+      "view",
+      "export"
+     ]
+    }
+   },
+   "taken": [],
+   "problems": [],
+   "rights": {
+    "acc": [
+     "view",
+     "export"
+    ],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "",
+    "base": "owner",
+    "perms": {}
+   },
+   "taken": [],
+   "problems": [
+    "name",
+    "base"
+   ],
+   "rights": {
+    "acc": [],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "base": "staff",
+    "perms": {
+     "acc": [
+      "view"
+     ]
+    }
+   },
+   "taken": [],
+   "problems": [
+    "name",
+    "more"
+   ],
+   "rights": {
+    "acc": [],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "Both",
+    "base": "manager",
+    "perms": {
+     "acc": [
+      "prepare",
+      "approve"
+     ]
+    }
+   },
+   "taken": [],
+   "problems": [
+    "both"
+   ],
+   "rights": {
+    "acc": [
+     "prepare",
+     "approve"
+    ],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "Empty",
+    "base": "auditor",
+    "perms": {
+     "acc": []
+    }
+   },
+   "taken": [],
+   "problems": [
+    "nothing"
+   ],
+   "rights": {
+    "acc": [],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": " Shift leader ",
+    "base": "manager",
+    "perms": {
+     "inv": [
+      "view",
+      "approve"
+     ],
+     "crm": [
+      "view"
+     ]
+    }
+   },
+   "taken": [
+    "Shift leader"
+   ],
+   "problems": [
+    "name"
+   ],
+   "rights": {
+    "acc": [],
+    "inv": [
+     "view",
+     "approve"
+    ],
+    "crm": [
+     "view"
+    ]
+   }
+  },
+  {
+   "role": {
+    "name": "shift LEADER",
+    "base": "accountant",
+    "perms": {
+     "acc": [
+      "view",
+      "export"
+     ]
+    }
+   },
+   "taken": [
+    "Shift leader"
+   ],
+   "problems": [
+    "name"
+   ],
+   "rights": {
+    "acc": [
+     "view",
+     "export"
+    ],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "",
+    "base": "owner",
+    "perms": {}
+   },
+   "taken": [
+    "Shift leader"
+   ],
+   "problems": [
+    "name",
+    "base"
+   ],
+   "rights": {
+    "acc": [],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "base": "staff",
+    "perms": {
+     "acc": [
+      "view"
+     ]
+    }
+   },
+   "taken": [
+    "Shift leader"
+   ],
+   "problems": [
+    "name",
+    "more"
+   ],
+   "rights": {
+    "acc": [],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "Both",
+    "base": "manager",
+    "perms": {
+     "acc": [
+      "prepare",
+      "approve"
+     ]
+    }
+   },
+   "taken": [
+    "Shift leader"
+   ],
+   "problems": [
+    "both"
+   ],
+   "rights": {
+    "acc": [
+     "prepare",
+     "approve"
+    ],
+    "inv": [],
+    "crm": []
+   }
+  },
+  {
+   "role": {
+    "name": "Empty",
+    "base": "auditor",
+    "perms": {
+     "acc": []
+    }
+   },
+   "taken": [
+    "Shift leader"
+   ],
+   "problems": [
+    "nothing"
+   ],
+   "rights": {
+    "acc": [],
+    "inv": [],
+    "crm": []
+   }
+  }
  ]
 }

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Nǹkan bí {d} sí ibí",
+  "mw_help": "{name} nílò ìrànlọ́wọ́",
+  "mw_here": "O wà níbí",
+  "mw_map": "Máàpù ibí yìí",
+  "mw_moving": "Lójú ọ̀nà",
+  "mw_needs": "Ìpè fún ìrànlọ́wọ́",
+  "mw_none": "Kò sí ọkọ̀ tó tíì ròyìn.",
+  "mw_offline": "O kò sí lórí ayélujára. Ìwọ̀nyí ni àwọn ibi ìkẹyìn tí a mọ̀.",
+  "mw_parked": "Ó ti dúró láti {time}",
+  "mw_private": "Kò sí oníbàárà tó lè rí ojú ẹ̀rọ yìí",
+  "mw_rule": "Ó ń fi ibi tí àwọn ọkọ̀ yín wà hàn. Ẹ lò ó níbi tí oníbàárà kankan kò ti lè rí ojú ẹ̀rọ nìkan.",
+  "mw_silent": "Kò sí ìjábọ̀ láti {time}",
+  "mw_vehicles": "Àwọn ọkọ̀"
+ }
+}

@@ -11,6 +11,7 @@ import type { PayRun, Payslip, TimeLine, Suggested, WorkTime, WorkTimeField } fr
 import type { WorkforceView } from "./workforceview.js";
 import type { LiveBooks } from "./acclive.js";
 import { HR } from "./hr.generated.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -181,7 +182,7 @@ export class PayView {
   private suggestHtml(): string {
     const sg = this.suggestion;
     const list = sg ? (sg.list.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_why"], sg.list.map((x) => [pyEsc(this.name(x.person)), pyEsc(x.day), this.times(x), pyEsc(this.t(x.why))])) : this.none()) : "";
-    const unmet = sg?.unmet.length ? noticeHtml(this.t, { level: "warning", text: this.t("py_unmet", { hours: sg.unmet.map((h) => `${String(h).padStart(2, "0")}:00`).join(", ") }), how: this.t("py_unmet_fix") }) : "";
+    const unmet = sg?.unmet.length ? alertNoteHtml(this.t, { word: "please_check", text: this.t("py_unmet", { hours: sg.unmet.map((h) => `${String(h).padStart(2, "0")}:00`).join(", ") }), how: this.t("py_unmet_fix") }) : "";
     const out = sg ? `<h3>${pyEsc(this.t("py_suggestions"))}</h3>${noticeHtml(this.t, { level: "info", text: this.t("py_suggestion_label") })}${list}${unmet}${sg.list.length ? `<div class="acl-acts">${this.btn("plansg", "py_plan_these", "primary")}${this.btn("dropsg", "crl_cancel")}</div>` : ""}` : "";
     return this.section("py_suggest", `<div class="acl-form">${this.field("pySgD", "sgd", "wf_f_day", "of_hint_date")}${this.field("pySgN", "sgn", "py_f_needs", "py_hint_needs")}</div><div class="acl-acts">${this.btn("suggest", "py_do_suggest")}</div>${out}`, "py_suggest_rule");
   }

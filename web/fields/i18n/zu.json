@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Qala ufake into kubhasikidi.",
   "fd_ask_manager": "Umphathi noma umnikazi angasiza.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Bhala inani eliphelele elinikezwe yikhasimende.",
   "fd_error": "Iphutha",
   "fd_example": "Isibonelo: {sample}",
+  "fd_eye_caps": "Osonhlamvukazi bavuliwe.",
+  "fd_eye_hide": "Fihla",
+  "fd_eye_show": "Bonisa",
   "fd_find": "Thola",
   "fd_find_none": "Akukho okufanayo. Zama izinhlamvu ezimbalwa.",
   "fd_go_online": "Xhuma ku-inthanethi, bese uzama futhi.",

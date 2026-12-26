@@ -16,12 +16,17 @@ export interface CmRes { ok: boolean; why?: string; id?: string }
 /** What a country's confirmed law allows; null means nobody confirmed it yet, and the safe answer applies. */
 export interface CmLaw { keep_days: number | null; request_days: number | null; sound: boolean | null; faces: boolean | null }
 export interface CmSite { id: string; name: string; keep_days: number; two: boolean; closed: GtHours[]; mode: CmMode | null; staff_why: string; signs: boolean }
-export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean }
+/** What a camera can do besides seeing: speak, sound a siren, switch on lights. */
+export type CmTool = (typeof CCTV_RULES.tools.kinds)[number];
+export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean; tools: CmTool[]; blur: boolean; signer: CmSigner | null; trusts: string | null }
+/** Who signs a camera's own video: what the camera says about itself, the fingerprint of its certificate, and whether a maker the site trusts stands behind it. */
+export interface CmSigner { maker: string; serial: string; certificate: string; known: boolean }
+export type CmSigned = "right" | "changed" | "missing" | null;
 export interface CmRecorder { id: string; site: string; disk: number; used: number; room: number; spare: boolean; beat: number; back: number | null }
-export interface CmPiece { id: string; camera: string; start: number; end: number; bytes: number; digest: string; seal: string; from: "recorder" | "camera"; recorder: string | null; gone: "time" | "full" | "asked" | null }
+export interface CmPiece { id: string; camera: string; start: number; end: number; bytes: number; digest: string; seal: string; from: "recorder" | "camera"; recorder: string | null; gone: "time" | "full" | "asked" | null; signed: CmSigned }
 export interface CmGrant { id: string; who: string; cameras: string[] | null; live: boolean; recorded: boolean; export: boolean; hours: GtHours[] | null; until: number | null; by: string; ended: boolean }
 export interface CmLock { id: string; cameras: string[]; start: number; end: number; until: number; reason: string; by: string; ended: number | null }
-export interface CmPack { id: string; cameras: string[]; start: number; end: number; reason: string; blur: boolean; clear_why: string; by: string; second: string | null; t: number; pieces: { id: string; digest: string }[]; missing: { camera: string; from: number; to: number }[]; print: string; hands: { who: string; to: string; t: number }[] }
+export interface CmPack { id: string; cameras: string[]; start: number; end: number; reason: string; blur: boolean; clear_why: string; by: string; second: string | null; t: number; pieces: { id: string; digest: string }[]; missing: { camera: string; from: number; to: number }[]; print: string; signed: { right: number; wrong: number; none: number }; hands: { who: string; to: string; t: number }[] }
 export interface CmShare { id: string; pack: string; code: string; viewer: string; until: number; stopped: boolean; opened: number[] }
 export interface CmRequest { id: string; site: string; kind: (typeof CCTV_RULES.requests.kinds)[number]; cameras: string[]; start: number; end: number; asked: number; due: number; state: (typeof CCTV_RULES.requests.states)[number]; answer: string; by: string | null; left: number }
 
@@ -37,6 +42,8 @@ export class LiveCameras {
   grants: CmGrant[] = [];
   locks: CmLock[] = [];
   packs: CmPack[] = [];
+  /** Copies leave with content credentials (services/camera_proof.py): only once the business has its own certificate on the recorder. */
+  credentials = false;
   shares: CmShare[] = [];
   requests: CmRequest[] = [];
   /** Who did what and when. Never a face, a plate or a name. */
@@ -62,21 +69,39 @@ export class LiveCameras {
     const keep = x.keep_days ?? CCTV_RULES.keep.days_default; if (!cmOk(keep) || !keep) return cmNo("not_whole"); const id = this.id("cs"); this.sites.push({ id, name: x.name.trim(), keep_days: keep, two: x.two ?? false, closed: x.closed ?? [], mode: null, staff_why: "", signs: false }); this.note("site_added", by, id); return { ok: true, id };
   }
   /** extra: cameras paid for beyond the plan. A toilet or a changing room is refused, whoever asks. */
-  addCamera(x: { site: string; name: string; place: CmCamera["place"] | "toilet" | "changing_room"; kbps: number; share_bp?: number; ptz?: boolean; sound?: boolean; recorder?: string }, by: string, extra = 0): CmRes {
+  addCamera(x: { site: string; name: string; place: CmCamera["place"] | "toilet" | "changing_room"; kbps: number; share_bp?: number; ptz?: boolean; sound?: boolean; recorder?: string; tools?: CmTool[] }, by: string, extra = 0): CmRes {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (x.place === "toilet" || x.place === "changing_room") return cmNo("never_here"); if (!this.site(x.site)) return cmNo("no_site"); if (!x.name.trim()) return cmNo("name_missing");
     if (!cmOk(x.kbps) || !cmOk(x.share_bp ?? 10_000) || (x.share_bp ?? 0) > 10_000) return cmNo("not_whole"); if (this.cameras.length >= this.limit("cameras")! + extra) return cmNo("higher_plan"); if (x.sound && this.law.sound !== true) return cmNo("sound_not_allowed");
     const r = x.recorder ? this.recorders.find((q) => q.id === x.recorder) : undefined; if (x.recorder && (!r || r.site !== x.site)) return cmNo("no_recorder"); if (r && this.on(r.id) >= r.room) return cmNo("recorder_full");
-    const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false }); this.note("camera_added", by, id); return { ok: true, id };
+    const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false, tools: [...(x.tools ?? [])], blur: false, signer: null, trusts: null }); this.note("camera_added", by, id); return { ok: true, id };
   }
   /** One change to many cameras: all of them or none, so nothing is left half done. */
   change(ids: readonly string[], x: Partial<Pick<CmCamera, "kbps" | "share_bp" | "off">>, by: string): CmRes {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); const L = ids.map((i) => this.camera(i)); if (!L.length || L.some((c) => !c)) return cmNo("no_camera"); if ((x.kbps !== undefined && !cmOk(x.kbps)) || (x.share_bp !== undefined && (!cmOk(x.share_bp) || x.share_bp > 10_000))) return cmNo("not_whole");
     for (const c of L) { Object.assign(c!, x); this.note("camera_changed", by, c!.id); } return { ok: true };
   }
+  /** Brought in from another system: it records only once its picture came (ts/src/cammove.ts). */
+  waits(camera: string): void { const c = this.camera(camera); if (c) c.at = { state: "not_recording", t: this.now() }; }
+  arrived(camera: string, by: string): CmRes { const c = this.camera(camera); if (!c || c.at.state !== "not_recording") return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.at = { state: "ok", t: this.now() }; this.note("camera_changed", by, camera); return { ok: true }; }
+  /** The recorder gave this camera a new password (ts/src/camconnect.ts). */
+  /** A camera that came back with new software and a whole picture (services/camera_care.py update_software). */
+  renewed(camera: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.old_software = false; this.note("camera_changed", by, camera); return { ok: true }; }
+  strong(camera: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.weak_password = false; this.note("camera_changed", by, camera); return { ok: true }; }
   /** Areas nobody ever sees, live or recorded: a neighbour's window, a screen with PINs. Taking one away needs a manager and a reason. */
   mask(camera: string, shape: CvPoint[], by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); const w = cvShapeProblem(shape); if (w) return cmNo(w); c.masks.push(shape.map((p) => [p[0], p[1]] as const)); this.note("mask_set", by, camera); return { ok: true }; }
   unmask(camera: string, at: number, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c?.masks[at]) return cmNo("no_mask"); if (!this.may(by, "decide")) return cmNo("not_allowed"); if (!reason.trim()) return cmNo("reason_missing"); c.masks.splice(at, 1); this.note("mask_removed", by, camera); return { ok: true }; }
   hidden(camera: string, p: CvPoint): boolean { return !!this.camera(camera)?.masks.some((m) => cvInside(m, p)); }
+
+  // ---- people blurred first
+  private clear: { who: string; camera: string; until: number }[] = [];
+  /** Who lifted a blur, when, and why: for the owner to read. */
+  lifted: { who: string; camera: string; t: number; why: string }[] = [];
+  /** On by who sets cameras up; off again only by a manager or the owner, with a reason. */
+  setBlur(camera: string, on: boolean, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, on ? "set_up" : "decide")) return cmNo("not_allowed"); if (!on && !reason.trim()) return cmNo("reason_missing"); c.blur = on; this.note("blur_set", by, `${camera}:${on ? "on" : "off"}`); return { ok: true }; }
+  /** One person sees people clearly here for a few minutes, with a reason. For nobody else does anything change. */
+  clearly(camera: string, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "decide")) { this.note("refused", by, `${camera}:blur`); return cmNo("not_allowed"); } if (!reason.trim()) return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.lifted.push({ who: by, camera, t: this.now(), why: reason.trim() }); this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
+  /** Until when this person sees people clearly; 0: blurred; null: nothing is blurred here. */
+  clearUntil(who: string, camera: string): number | null { if (!this.camera(camera)?.blur) return null; const x = this.clear.find((q) => q.who === who && q.camera === camera); return x && x.until > this.now() ? x.until : 0; }
 
   // ---- open, closed, away
   mode(site: string): CmMode { const s = this.site(site)!; return s.mode ?? (s.closed.some((h) => gtInHours(h, this.now(), this.offset)) ? "closed" : "open"); }
@@ -109,12 +134,21 @@ export class LiveCameras {
   addRecorder(x: { site: string; disk: number; room: number; spare?: boolean }, by: string): CmRes { if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (!this.site(x.site)) return cmNo("no_site"); if (!cmOk(x.disk) || !cmOk(x.room) || !x.room) return cmNo("not_whole"); const id = this.id("cr"); this.recorders.push({ id, site: x.site, disk: x.disk, used: 0, room: x.room, spare: x.spare ?? false, beat: this.now(), back: null }); return { ok: true, id }; }
   private on(recorder: string): number { return this.cameras.filter((c) => c.recorder === recorder).length; }
   /** A piece of video that was written. The same piece again changes nothing; one from the camera's own card fills a gap later. */
-  piece(x: { camera: string; start: number; end: number; bytes: number; digest: string; from?: CmPiece["from"] }): CmRes {
+  piece(x: { camera: string; start: number; end: number; bytes: number; digest: string; from?: CmPiece["from"]; signed?: CmSigned; signer?: CmSigner | null }): CmRes {
     const c = this.camera(x.camera); if (!c) return cmNo("no_camera"); if (![x.start, x.end, x.bytes].every(cmOk) || x.end <= x.start || x.end > this.now()) return cmNo("times"); if (!/^[0-9a-f]{64}$/.test(x.digest)) return cmNo("fingerprint");
     const was = this.pieces.find((p) => p.camera === x.camera && p.digest === x.digest && p.start === x.start); if (was) return { ok: true, id: was.id };
     const id = this.id("cp"), before = this.tail.get(x.camera) ?? "", seal = cvSeal(this.key, before, x.camera, x.start, x.end, x.digest); this.tail.set(x.camera, seal);
-    this.pieces.push({ id, camera: x.camera, start: x.start, end: x.end, bytes: x.bytes, digest: x.digest, seal, from: x.from ?? "recorder", recorder: c.recorder, gone: null }); const r = this.recorders.find((q) => q.id === c.recorder); if (r) r.used += x.bytes; return { ok: true, id };
+    this.pieces.push({ id, camera: x.camera, start: x.start, end: x.end, bytes: x.bytes, digest: x.digest, seal, from: x.from ?? "recorder", recorder: c.recorder, gone: null, signed: x.signed ?? null }); if (x.signed === "changed") this.note("signature_wrong", null, x.camera); if (x.signer && /^[0-9a-f]{64}$/.test(x.signer.certificate)) { if (c.signer && c.signer.certificate !== x.signer.certificate) this.note("signer_changed", null, x.camera); c.signer = { maker: x.signer.maker.slice(0, 60), serial: x.signer.serial.slice(0, 60), certificate: x.signer.certificate, known: x.signer.known }; } const r = this.recorders.find((q) => q.id === c.recorder); if (r) r.used += x.bytes; return { ok: true, id };
   }
+  // ---- video a camera signed itself
+  /** What the camera's own signature says about the last day: nothing signed, all fits, or the first moment it does not. */
+  signature(camera: string): { state: "none" | "right" | "changed" | "missing" | "stopped"; at: number; signer: "maker" | "you" | "unknown" | "other" } {
+    const c = this.camera(camera)!, L = this.pieces.filter((p) => p.camera === camera && !p.gone && p.end > this.now() - CM_DAY), bad = L.find((p) => p.signed === "changed") ?? L.find((p) => p.signed === "missing"), had = L.some((p) => p.signed);
+    const state = !c.signer ? "none" : bad ? (bad.signed as "changed" | "missing") : had && !L.slice(-3).some((p) => p.signed) ? "stopped" : had ? "right" : "none";
+    return { state, at: bad?.start ?? 0, signer: !c.signer ? "unknown" : c.trusts ? (c.trusts === c.signer.certificate ? "you" : "other") : c.signer.known ? "maker" : "unknown" };
+  }
+  /** A person compared the certificate's fingerprint with the one on the camera's own page. From then on any other certificate is told. */
+  trustSigner(camera: string, certificate: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (c.signer?.certificate !== certificate) return cmNo("certificate"); c.trusts = certificate; this.note("signer_trusted", by, camera); return { ok: true, id: camera }; }
   missing(camera: string, from: number, until: number): [number, number][] { return cvGaps(this.pieces.filter((p) => p.camera === camera && !p.gone).map((p) => [p.start, p.end] as const), from, until); }
   /** Is the video of a camera as it was written? The first piece that was changed or taken out, or null. Video that
    *  was deleted leaves its fingerprint in the chain, so deleting is never mistaken for changing. */
@@ -152,6 +186,9 @@ export class LiveCameras {
   /** Before buying or changing anything: what a site writes in a day and how many days fit. */
   forecast(recorder: string): { daily: number; days: number | null; enough: boolean } { const r = this.recorders.find((q) => q.id === recorder)!, daily = this.cameras.filter((c) => c.recorder === recorder && !c.off).reduce((n, c) => n + cvBytesADay(c.kbps, 1440, c.share_bp), 0), days = cvDaysOnDisk(r.disk, daily); return { daily, days, enough: days === null || days >= this.keepDays(r.site) }; }
 
+  /** How many days a site keeps video: from one to the register's most, and never longer than the country allows. */
+  setKeep(site: string, days: number, by: string): CmRes { const s = this.site(site); if (!s) return cmNo("no_site"); if (!this.may(by, "manage")) return cmNo("not_allowed"); if (!cmOk(days) || !days || days > cvKeepDays(CCTV_RULES.keep.days_max, this.law.keep_days)) return cmNo("days"); s.keep_days = days; this.note("keep_set", by, site); return { ok: true }; }
+
   // ---- evidence
   lock(x: { cameras: string[]; start: number; end: number; days: number; reason: string }, by: string): CmRes {
     if (!this.may(by, "decide")) return cmNo("not_allowed"); if (!x.reason.trim()) return cmNo("reason_missing"); if (!x.cameras.length || x.cameras.some((c) => !this.camera(c))) return cmNo("no_camera"); if (![x.start, x.end, x.days].every(cmOk) || x.end <= x.start || !x.days || x.days > CCTV_RULES.evidence.lock_days_max) return cmNo("times");
@@ -167,7 +204,7 @@ export class LiveCameras {
     const clear = x.clear_why?.trim() ?? ""; if (clear && !this.may(by, "decide")) return cmNo("needs_manager"); if (x.cameras.some((c) => this.broken(c))) return cmNo("video_changed");
     const L = this.pieces.filter((p) => x.cameras.includes(p.camera) && !p.gone && p.start < x.end && x.start < p.end).sort((a, b) => a.start - b.start || (a.camera < b.camera ? -1 : 1)); if (!L.length) return cmNo("nothing_recorded");
     const id = this.id("ce"), pieces = L.map((p) => ({ id: p.id, digest: p.digest })), missing = x.cameras.flatMap((c) => this.missing(c, x.start, x.end).map(([from, to]) => ({ camera: c, from, to })));
-    this.packs.push({ id, cameras: [...x.cameras], start: x.start, end: x.end, reason: x.reason.trim(), blur: !clear, clear_why: clear, by, second, t: this.now(), pieces, missing, print: this.print(id, pieces, missing), hands: [] }); this.note("exported", by, id); return { ok: true, id };
+    this.packs.push({ id, cameras: [...x.cameras], start: x.start, end: x.end, reason: x.reason.trim(), blur: !clear, clear_why: clear, by, second, t: this.now(), pieces, missing, print: this.print(id, pieces, missing), signed: { right: L.filter((p) => p.signed === "right").length, wrong: L.filter((p) => p.signed === "changed" || p.signed === "missing").length, none: L.filter((p) => !p.signed).length }, hands: [] }); this.note("exported", by, id); return { ok: true, id };
   }
   private print(id: string, pieces: CmPack["pieces"], missing: CmPack["missing"]): string { return shaHex(sha256(shaUtf8(`${this.key}|${id}|${pieces.map((p) => p.digest).join(",")}|${missing.map((m) => `${m.camera}:${m.from}-${m.to}`).join(",")}`))); }
   /** Is a pack exactly as it was made? Anybody holding it may ask. */
@@ -194,6 +231,6 @@ export class LiveCameras {
 
   // ---- health
   health(camera: string, state: CmHealth): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (c.at.state !== state) c.at = { state, t: this.now() }; return { ok: true, id: camera }; }
-  problems(site: string): { camera: string; what: CvProblem }[] { return this.cameras.filter((c) => c.site === site && !c.off).flatMap((c) => [...(c.at.state === "ok" ? [] : [c.at.state]), ...(c.weak_password ? ["weak_password" as const] : []), ...(c.old_software ? ["old_software" as const] : [])].map((what) => ({ camera: c.id, what }))).sort((a, b) => CCTV_RULES.health.cost[b.what] - CCTV_RULES.health.cost[a.what]); }
+  problems(site: string): { camera: string; what: CvProblem }[] { return this.cameras.filter((c) => c.site === site && !c.off).flatMap((c) => [...(c.at.state === "ok" ? [] : [c.at.state]), ...(c.weak_password ? ["weak_password" as const] : []), ...(c.old_software ? ["old_software" as const] : []), ...(["changed", "stopped"].includes(this.signature(c.id).state) || this.signature(c.id).signer === "other" ? ["signature" as const] : [])].map((what) => ({ camera: c.id, what }))).sort((a, b) => CCTV_RULES.health.cost[b.what] - CCTV_RULES.health.cost[a.what]); }
   score(site: string): number { return cvScore(this.problems(site).map((p) => p.what), this.cameras.filter((c) => c.site === site && !c.off).length); }
 }

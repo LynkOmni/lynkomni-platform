@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Chercher un autre numéro",
+  "kt_box": "Numéro de votre reçu ou ticket",
+  "kt_go": "Afficher",
+  "kt_how": "Présentez le code devant le lecteur, ou saisissez le numéro écrit dessous.",
+  "kt_how_type": "Saisissez le numéro écrit sous le code.",
+  "kt_none": "Nous ne trouvons pas ce numéro.",
+  "kt_none_how": "Vérifiez-le et saisissez-le à nouveau, ou adressez-vous au personnel.",
+  "kt_offline": "Cette recherche a besoin d'Internet.",
+  "kt_offline_how": "Réessayez dans un moment, ou adressez-vous au personnel.",
+  "kt_phone": "Ce code s'ouvre sur votre propre téléphone.",
+  "kt_phone_how": "Scannez-le avec l'appareil photo de votre téléphone.",
+  "kt_private": "Seules les étapes s'affichent ici, jamais un nom ni une adresse.",
+  "kt_sub": "Commande, livraison ou ticket",
+  "kt_title": "Suivre une commande"
+ }
+}

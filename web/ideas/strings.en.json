@@ -99,5 +99,6 @@
  "fk_leave_not_needed": "I no longer need it",
  "fk_leave_something_else": "I use something else",
  "fk_leave_other": "Another reason",
- "fk_leave_thanks": "Thank you. LynkOmni staff see only a total, never who answered."
+ "fk_leave_thanks": "Thank you. LynkOmni staff see only a total, never who answered.",
+ "fk_qr": "An idea to make this better? Scan with your phone."
 }

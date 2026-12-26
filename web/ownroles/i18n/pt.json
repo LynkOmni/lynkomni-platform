@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Cancelar",
+  "or_e_both": "Ninguém prepara e aprova a mesma coisa. Retire uma das duas.",
+  "or_e_name": "Escreva um nome com até {n} letras que nenhuma outra função tenha.",
+  "or_e_nothing": "Escolha pelo menos uma coisa que a função pode fazer.",
+  "or_from": "Criada a partir de",
+  "or_intro": "Uma função que cria a partir de uma das cinco. Pode fazer menos, nunca mais.",
+  "or_name": "Nome da função",
+  "or_name_eg": "Chefe de turno",
+  "or_new": "Nova função",
+  "or_plan": "Vem com o plano Max e um acordo Enterprise.",
+  "or_remove": "Remover",
+  "or_save": "Guardar",
+  "or_title": "As suas próprias funções",
+  "or_used": "Pessoas com esta função: {n}. Dê-lhes primeiro outra função."
+ }
+}

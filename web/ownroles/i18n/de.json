@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Abbrechen",
+  "or_e_both": "Niemand bereitet etwas vor und gibt es selbst frei. Nehmen Sie eins von beiden heraus.",
+  "or_e_name": "Schreiben Sie einen Namen mit höchstens {n} Buchstaben, den keine andere Rolle hat.",
+  "or_e_nothing": "Wählen Sie mindestens eine Sache, die diese Rolle darf.",
+  "or_from": "Aufgebaut auf",
+  "or_intro": "Eine Rolle, die Sie aus einer der fünf bauen. Sie darf weniger, niemals mehr.",
+  "or_name": "Name der Rolle",
+  "or_name_eg": "Schichtleitung",
+  "or_new": "Neue Rolle",
+  "or_plan": "Im Max-Tarif mit einer Enterprise-Vereinbarung enthalten.",
+  "or_remove": "Entfernen",
+  "or_save": "Speichern",
+  "or_title": "Eigene Rollen",
+  "or_used": "Personen mit dieser Rolle: {n}. Geben Sie ihnen zuerst eine andere."
+ }
+}

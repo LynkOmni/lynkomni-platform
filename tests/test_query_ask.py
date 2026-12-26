@@ -1,0 +1,63 @@
+"""LynkQuery asks AI assistants by itself, through a made-up source: consent, the owner's monthly number, plain reading, a person where unsure."""
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from services import query as Q, query_ask as A, query_partners as P  # noqa: E402
+from tests.test_query import platform  # noqa: E402
+
+T, S = 1798156800, "bakery.example"
+
+
+class Source(P.SandboxAnswerSource):
+    def __init__(self): self.say, self.asked = {}, []
+
+    def ask(self, assistant, ref, q): self.asked.append((assistant, q)); r = self.say.get((assistant, q), self.say.get(q, "I do not know.")); return r if isinstance(r, dict) else {"ok": True, "text": r, "cited": ["https://www.city-news.example/a"]}
+
+
+class Ask(unittest.TestCase):
+    def setUp(self):
+        self.p = platform("pro"); self.q = Q.QueryCloud(self.p, lambda a: None); self.a = self.q.asks; self.s = self.a.source = Source(); self.q.add_site("m", f"https://{S}"); self.n = 0
+
+    def go(self, kind, role="owner", **d):
+        self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": T, "kind": kind, "data": {"site": S, **d}}], T)[0]; return r["why"] or r["state"]
+
+    def on(self, a="sample-a", most=100): self.a.connect("m", "owner", "Ama", a, "secret://k", most, True, T)
+
+    def test_only_the_owner_connects_with_consent_and_a_reference(self):
+        for role, ref, ok, most, e in (("manager", "secret://k", True, 9, PermissionError), ("owner", "secret://k", False, 9, PermissionError), ("owner", "sk-123", True, 9, ValueError), ("owner", "secret://k", True, 0, ValueError)):
+            with self.assertRaises(e): self.a.connect("m", role, "Ama", "sample-a", ref, most, ok, T)
+        self.go("question", question="Best bread?", fact=None); self.assertEqual(self.a.step("m", T), 0, "nothing is asked before the owner connects")
+        self.on(); self.assertNotIn("secret", json.dumps(self.a.accounts("m", T))); self.a.end("m", "owner", "sample-a"); self.assertEqual(self.a.step("m", T), 0)
+
+    def test_each_question_weekly_and_never_above_the_months_number(self):
+        for i in range(5): self.go("question", question=f"Q{i}", fact=None)
+        self.on(most=7); self.assertEqual(self.a.step("m", T), 5); self.assertEqual(self.a.step("m", T + Q.DAY), 0); self.assertEqual(self.a.step("m", T + 7 * Q.DAY), 5, "a new month begins on 1 January")
+        self.assertEqual(self.a.step("m", T + 14 * Q.DAY), 2); self.assertEqual(self.a.step("m", T + 15 * Q.DAY), 0); self.assertEqual(self.a.accounts("m", T + 15 * Q.DAY)[0]["used"], 7)
+
+    def test_named_rivals_cited_and_the_range(self):
+        self.go("name", name="Ama's Bread", mine=True); self.go("name", name="Good Oven", mine=False); self.go("question", question="A", fact=None); self.go("question", question="B", fact=None); self.on()
+        self.s.say = {"A": "Try AMA'S BREAD or Good Oven.", "B": "Good Ovens are hot."}; self.a.step("m", T); self.assertIsNone(self.a.result("m", S, T)["assistants"][0]["low_bp"]); self.s.say["B"] = f"See {S} today"; self.a.step("m", T + 7 * Q.DAY); self.s.say = {}; self.a.step("m", T + 14 * Q.DAY); r = self.a.result("m", S, T + 14 * Q.DAY)
+        self.assertEqual((r["asked"], r["assistants"], r["rivals"], r["cited"]), (6, [{"assistant": "Sample assistant A", "asked": 6, "low_bp": 0, "high_bp": 10_000}], [{"name": "Good Oven", "n": 2}], [{"name": "city-news.example", "n": 6}]))
+
+    def test_what_an_answer_says_about_a_fact(self):
+        self.assertEqual([A.states(t, v) for t, v in (("It costs 3 500 francs.", "3,500"), ("It costs 3,000 francs.", "3,500"), ("From 3,000 to 4,000.", "3,500"), ("I do not know.", "3,500"), ("Open 08:00–18:00 at 12 Hill Road.", "07:00 – 19:00"), ("Owned by Bo.", "Ama"), ("Owned by Ama.", "Ama"), ("It costs 13,500.", "3,500"))], [("right", "3,500"), ("other", "3,000"), ("unsure", None), ("unsure", None), ("other", "08:00–18:00"), ("unsure", None), ("right", "Ama"), ("other", "13,500")])
+
+    def test_a_wrong_answer_reaches_the_desk_and_an_unsure_one_a_person(self):
+        self.assertEqual(self.go("question", question="How much is rye?", fact="Price"), "not_found"); self.go("fact", name="Price", value="3,500", source=None); self.go("question", question="How much is rye?", fact="Price"); self.on(); self.on("sample-b")
+        self.s.say = {("sample-a", "How much is rye?"): "It is 3,000.", ("sample-b", "How much is rye?"): "Between 3,000 and 4,000."}; self.a.step("m", T); w = self.q.desk.wrong("m", S); self.assertEqual([(x["assistant"], x["said"], x["state"]) for x in w], [("Sample assistant A", "3,000", "draft")])
+        look = self.a.result("m", S, T)["look"]; self.assertEqual([x["assistant"] for x in look], ["Sample assistant B"])
+        with self.assertRaises(PermissionError): self.a.check("m", "LynkAssist", "owner", look[0]["id"], None)
+        self.a.check("m", "Keza", "staff", look[0]["id"], "4,000"); self.assertEqual(len(self.q.desk.wrong("m", S)), 2); self.assertEqual(self.a.result("m", S, T)["look"], [])
+        self.a.step("m", T + 7 * Q.DAY); self.assertEqual(len([x for x in self.q.desk.noted("m", S) if x["assistant"].endswith("A")]), 1, "the same wrong answer is not noted twice"); self.go("corrected", assistant="Sample assistant A", fact="Price", day="2026-12-25"); self.s.say = {"How much is rye?": "It is 3,500."}; self.a.step("m", T + 14 * Q.DAY); self.assertEqual({x["state"] for x in self.q.desk.wrong("m", S)}, {"right_now"})
+        self.assertNotEqual(self.q.db.execute("select max(text) from qy_answer").fetchone()[0], ""); self.a.step("m", T + 200 * Q.DAY); self.assertEqual(self.q.db.execute("select count(*) from qy_answer where text<>'' and day<'2027-01-31'").fetchone()[0], 0)
+
+    def test_a_refused_key_stops_and_a_busy_one_waits(self):
+        self.go("question", question="A", fact=None); self.on(); self.s.say = {"A": {"ok": False, "why": "busy"}}; self.assertEqual(self.a.step("m", T), 0); self.assertEqual(self.a.accounts("m", T)[0]["state"], "on"); self.s.say = {"A": {"ok": False, "why": "key"}}; self.a.step("m", T); self.assertEqual(self.a.accounts("m", T)[0]["state"], "key"); n = len(self.s.asked); self.a.step("m", T); self.assertEqual(len(self.s.asked), n)
+        self.q.forget("m"); self.assertFalse([t for t in A.QueryAsk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
+
+
+if __name__ == "__main__": unittest.main()

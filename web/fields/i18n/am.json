@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "መጀመሪያ ዕቃ ወደ ቅርጫቱ ያክሉ።",
   "fd_ask_manager": "ሥራ አስኪያጅ ወይም ባለቤቱ ሊረዱ ይችላሉ።",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "ደንበኛው የሰጠውን ሙሉ መጠን ይጻፉ።",
   "fd_error": "ስህተት",
   "fd_example": "ምሳሌ፦ {sample}",
+  "fd_eye_caps": "ትልልቅ ፊደል ማድረጊያው በርቷል።",
+  "fd_eye_hide": "ደብቅ",
+  "fd_eye_show": "አሳይ",
   "fd_find": "ፈልግ",
   "fd_find_none": "ምንም አልተገኘም። ያነሱ ፊደሎችን ይሞክሩ።",
   "fd_go_online": "ከበይነመረብ ጋር ይገናኙ፣ ከዚያ እንደገና ይሞክሩ።",

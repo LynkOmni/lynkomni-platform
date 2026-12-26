@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "আপনার মত দিন",
   "k_answer_sub": "জরিপ",
@@ -13,6 +13,7 @@
   "k_camera": "ক্যামেরা কাজ করছে",
   "k_choose": "যা দরকার তা বেছে নিন।",
   "k_home": "আবার শুরু করুন",
+  "k_pay": "প্রদানকারীকে টাকা দিন",
   "k_place": "নমুনা স্থান",
   "k_reader": "আঙুলের ছাপ পড়ার যন্ত্র যুক্ত আছে",
   "k_ticket": "টিকিট নিন",

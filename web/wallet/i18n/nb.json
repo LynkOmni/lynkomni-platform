@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Legg til",
   "wl_again": "Handle igjen",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Melk",
   "wl_s_words": "Kos deg med en kaffe!",
   "wl_sample_gift": "Eksempelgave",
+  "wl_say_from": "Si at det er fra meg",
   "wl_scan": "Skann en vare",
   "wl_self": "Skann og betal selv",
   "wl_self_why": "Skann varer mens du handler, betal på telefonen og slipp kassen.",

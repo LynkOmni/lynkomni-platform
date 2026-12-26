@@ -448,6 +448,8 @@
     "rw_programme",
     "rw_till",
     "rw_members",
+    "rw_offers",
+    "rw_results",
     "points",
     "coupons",
     "campaigns",
@@ -603,7 +605,10 @@
     "visitor_list",
     "sign_in_visitor",
     "ask_manager",
-    "fire_list"
+    "fire_list",
+    "visits_expected",
+    "visits_paper",
+    "visits_check"
    ],
    "path": "/attendance/visitors"
   },
@@ -664,6 +669,9 @@
    "id": "attendance_reports",
    "blueprint": "63 (NEW UPDATE 4, LynkAttend in full; build section 3B)",
    "items": [
+    "occupancy_now",
+    "occupancy_week",
+    "occupancy_room",
     "hours_report",
     "manager_history",
     "billing_count"
@@ -781,7 +789,10 @@
    "blueprint": "63 (NEW UPDATE 4, LynkQueue in full; build section 3B)",
    "items": [
     "calling_screen",
-    "counter_displays"
+    "arrivals_board",
+    "counter_displays",
+    "screen_plan",
+    "screen_show"
    ],
    "path": "/queue/screen"
   },
@@ -866,6 +877,7 @@
    "blueprint": "75, 112 (enterprise step 7, AST-01)",
    "service_section": 7,
    "items": [
+    "ag_agents",
     "ag_suggest",
     "ag_outlook",
     "ag_runs",
@@ -896,6 +908,7 @@
     "gr_audience",
     "gr_email",
     "gr_results",
+    "gr_found",
     "gr_pages",
     "gr_forms",
     "gr_abm",
@@ -920,6 +933,30 @@
     "cht_paths",
     "cht_news",
     "cht_day",
+    "cht_ask",
+    "cht_basket",
+    "cht_offline",
+    "cht_branches",
+    "cht_about",
+    "cht_devices",
+    "cht_closing",
+    "cht_movein",
+    "cht_find",
+    "cht_gift",
+    "cht_mine",
+    "cht_practice",
+    "cht_coach",
+    "cht_words",
+    "cht_doing",
+    "cht_strict",
+    "cht_tools",
+    "cht_card",
+    "cht_sale",
+    "cht_calls",
+    "cht_first",
+    "cht_screens",
+    "cht_own",
+    "cht_simple",
     "cht_safe",
     "cht_levels"
    ],
@@ -1430,6 +1467,7 @@
     "dev_try",
     "dev_agents",
     "dev_rules",
+    "dev_devices",
     "dev_file",
     "dev_signin",
     "dev_places",
@@ -1590,6 +1628,12 @@
     "sch_fees",
     "sch_times",
     "sch_exams",
+    "sch_bank",
+    "sch_teach",
+    "sch_homework",
+    "sch_plans",
+    "sch_messages",
+    "sch_proud",
     "sch_health",
     "sch_gate",
     "sch_bus",
@@ -1610,6 +1654,35 @@
     "bk_rooms",
     "bk_groups",
     "bk_close",
+    "bk_homes",
+    "bk_owners",
+    "bk_moves",
+    "bk_helpers",
+    "bk_trips",
+    "bk_bags",
+    "bk_onway",
+    "bk_boats",
+    "bk_cars",
+    "bk_fleet",
+    "bk_carbills",
+    "bk_rides",
+    "bk_drive",
+    "bk_transfers",
+    "bk_shuttle",
+    "bk_events",
+    "bk_gates",
+    "bk_films",
+    "bk_showmoney",
+    "bk_tours",
+    "bk_tables",
+    "bk_visits",
+    "bk_classes",
+    "bk_spaces",
+    "bk_hire",
+    "bk_plan",
+    "bk_drivers",
+    "bk_night",
+    "bk_lines",
     "bk_passes",
     "bk_reviews",
     "bk_prices",
@@ -1617,6 +1690,94 @@
     "bk_setup"
    ],
    "path": "/booking"
+  },
+  {
+   "id": "property",
+   "blueprint": "69.6 (SIX SERVICES UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "prp_places",
+    "prp_leases",
+    "prp_rent",
+    "prp_deposits",
+    "prp_owners",
+    "prp_repairs",
+    "prp_upkeep",
+    "prp_apply",
+    "prp_costs",
+    "prp_group",
+    "prp_ahead",
+    "prp_all"
+   ],
+   "path": "/property"
+  },
+  {
+   "id": "adverts",
+   "blueprint": "79.10 and 93.6 (build section 12)",
+   "items": [
+    "write",
+    "budget",
+    "results",
+    "invoices"
+   ],
+   "path": "/business/adverts"
+  },
+  {
+   "id": "till_office",
+   "blueprint": "14 (LynkPOS, POS-01 to POS-20)",
+   "service_section": 14,
+   "items": [
+    "tl_day",
+    "tl_items",
+    "tl_offers",
+    "tl_rules",
+    "tl_tables",
+    "tl_try"
+   ],
+   "path": "/pos/office"
+  },
+  {
+   "id": "buy_many",
+   "blueprint": "85.4 (section 9, buying for many people)",
+   "service_section": 9,
+   "items": [
+    "es_many"
+   ],
+   "path": "/essential"
+  },
+  {
+   "id": "betting",
+   "blueprint": "86 (section 9, LynkBet for the shop)",
+   "service_section": 9,
+   "items": [
+    "bx_day",
+    "bx_list",
+    "bx_statements",
+    "bx_shops",
+    "bx_rules"
+   ],
+   "path": "/betting"
+  },
+  {
+   "id": "assistant_chat",
+   "path": "/assistant/chat",
+   "items": [
+    "assistant_chat"
+   ]
+  },
+  {
+   "id": "card_office",
+   "blueprint": "14 (LynkVCard, VCC-01 to VCC-20)",
+   "service_section": 14,
+   "items": [
+    "kp_cards",
+    "kp_asks",
+    "kp_pays",
+    "kp_rules",
+    "kp_plans",
+    "kp_file"
+   ],
+   "path": "/cards/office"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

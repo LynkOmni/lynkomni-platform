@@ -55,8 +55,21 @@ export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
     <p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 
-export interface CkFixView { state: "open" | "ended" | "no_more_tries" | "used"; reason: string; shop: string; amount: number; triesLeft: number; online: boolean }
+export interface CkFixView { state: "open" | "ended" | "no_more_tries" | "used"; reason: string; shop: string; amount: number; triesLeft: number; online: boolean; choices?: CkChoices }
+/** What the customer may choose instead (LynkRecover, catalog/recovery.v1.json choices): the rules are ts/src/recoverylive.ts choose(). */
+export interface CkChoices { open: "" | "parts" | "day" | "pause" | "stop"; parts: readonly number[]; n: number; gaps: readonly number[]; gap: number; plan: readonly { day: string; amount: number }[]; days: readonly { day: number; label: string }[]; day: number; pauses: readonly number[]; pause: number; canPause: boolean; done: { what: "parts" | "day" | "pause" | "stop"; day: string } | null }
 /** Fix my payment: the plain reason, what to do, and Try again only where it can help. Never the provider's own code. */
+export function ckChoicesHtml(c: CkChoices, online: boolean, o: CkLook): string {
+  const { t, esc } = o, off = online ? "" : " disabled";
+  const plan = `<dl class="ck-sums">${c.plan.map((p) => row(o, p.day, esc(o.money(p.amount)))).join("")}</dl>`;
+  if (c.done) return `<div class="ck-choice">${noticeHtml(t, { level: "success", text: t(`ck_ch_done_${c.done.what}`, { day: c.done.day }) })}${c.done.what === "parts" ? plan + `<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:part"${off}>${esc(t("ck_continue"))}</button></div>` : ""}${c.done.what === "parts" || c.done.what === "day" ? `<div class="ck-acts"><button type="button" class="${o.btn.secondary}" data-act="ck:ch:again"${off}>${esc(t("ck_ch_again"))}</button></div>` : ""}</div>`;
+  const picks = (id: string, label: string, all: readonly number[], on: number, say: (n: number) => string): string => `<div class="ck-field"><span class="ck-lab" id="ck-${id}">${esc(label)}</span><div class="ck-picks" role="group" aria-labelledby="ck-${id}">${all.map((n) => `<button type="button" aria-pressed="${n === on}" data-act="ck:ch:${id}:${n}">${esc(say(n))}</button>`).join("")}</div></div>`;
+  const days = (n: number): string => t("ck_ch_days", { n }), note = (k: string): string => `<p class="ck-note">${esc(t(k))}</p>`;
+  const inside = { parts: () => picks("n", t("ck_ch_n"), c.parts, c.n, String) + picks("gap", t("ck_ch_gap"), c.gaps, c.gap, days) + plan, pause: () => picks("pause", t("ck_ch_long"), c.pauses, c.pause, days) + note("ck_ch_pause_note"), stop: () => note("ck_ch_stop_note"),
+    day: () => `<div class="ck-field"><label for="ck-day">${esc(t("ck_ch_when"))}</label><select id="ck-day" data-in="ck:day">${c.days.map((d) => `<option value="${d.day}"${d.day === c.day ? " selected" : ""}>${esc(d.label)}</option>`).join("")}</select></div>` };
+  const one = (id: "parts" | "day" | "pause" | "stop"): string => { const on = c.open === id; return `<li><button type="button" class="ck-open" aria-expanded="${on}" data-act="ck:ch:open:${id}"${off}><span>${esc(t(`ck_ch_${id}`))}</span>${o.icon("ui-chevron-down")}</button>${on ? `<div class="ck-in">${inside[id]()}<button type="button" class="${o.btn.primary}" data-act="ck:ch:choose"${off}>${esc(t(id === "stop" ? "ck_ch_stop" : "ck_ch_choose"))}</button></div>` : ""}</li>`; };
+  return `<div class="ck-choice"><h2>${esc(t("ck_ch_title"))}</h2><p class="ck-note">${esc(t("ck_ch_free"))}</p><ul role="list" data-order="fixed" data-why="most_used"><li><button type="button" class="ck-open" data-act="ck:other"${off}><span>${esc(t("ck_ch_way"))}</span>${o.icon("ui-chevron-right", "ic ck-go")}</button></li>${one("parts")}${c.days.length ? one("day") : ""}${c.canPause ? one("pause") : ""}${one("stop")}</ul></div>`;
+}
 export function ckFixHtml(v: CkFixView, o: CkLook): string {
   const { t, esc } = o, a = ckFixAdvice(v.reason);
   const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_fix_title"))}</h1></header><dl class="ck-sums">${row(o, t("ck_total"), esc(o.money(v.amount)), "ck-total")}</dl>`;
@@ -64,7 +77,8 @@ export function ckFixHtml(v: CkFixView, o: CkLook): string {
     return `<section class="ck-card">${head}${noticeHtml(t, { level: "info", text: t(v.state === "ended" ? "ck_fix_ended" : v.state === "used" ? "ck_fix_used" : "ck_fix_no_more") })}</section>`;
   const why = noticeHtml(t, { level: "warning", text: t(`ck_r_${a.reason}`), how: t(`ck_a_${a.advice}`) });
   const again = a.retry ? `<p class="ck-note">${esc(t("ck_tries_left", { n: v.triesLeft }))}</p>${v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:retry"${v.online ? "" : " disabled"}>${esc(t("fd_try_again"))}</button></div>` : "";
-  return `<section class="ck-card">${head}${why}${again}<p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
+  const own = v.choices ? ckChoicesHtml(v.choices, v.online, o) : "";
+  return `<section class="ck-card">${head}${v.choices?.done ? "" : why + again}${own}<p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 
 export interface CkDownloadView { state: "open" | "ended" | "used_up" | "unknown"; shop: string; files: number; left: number; online: boolean }

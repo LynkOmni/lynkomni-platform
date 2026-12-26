@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "여기서 약 {d}",
+  "mw_help": "{name}: 도움이 필요합니다",
+  "mw_here": "현재 위치",
+  "mw_map": "이곳의 지도",
+  "mw_moving": "이동 중",
+  "mw_needs": "도움 요청",
+  "mw_none": "아직 위치를 알린 차량이 없습니다.",
+  "mw_offline": "오프라인 상태입니다. 마지막으로 알려진 장소입니다.",
+  "mw_parked": "{time}부터 정차 중",
+  "mw_private": "어떤 고객도 이 화면을 볼 수 없습니다",
+  "mw_rule": "차량이 어디에 있는지 보여 줍니다. 고객이 화면을 볼 수 없는 곳에서만 사용하세요.",
+  "mw_silent": "{time}부터 보고 없음",
+  "mw_vehicles": "차량"
+ }
+}

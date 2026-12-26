@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "先に商品をかごに入れてください。",
   "fd_ask_manager": "マネージャーまたはオーナーが対応できます。",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "お客様から受け取った金額を全額入力してください。",
   "fd_error": "エラー",
   "fd_example": "例: {sample}",
+  "fd_eye_caps": "大文字の固定がオンです。",
+  "fd_eye_hide": "非表示",
+  "fd_eye_show": "表示",
   "fd_find": "検索",
   "fd_find_none": "一致するものがありません。文字を減らしてお試しください。",
   "fd_go_online": "インターネットに接続してから、もう一度お試しください。",

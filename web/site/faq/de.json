@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Kommen Benachrichtigungen auf diesem Gerät an?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nichts angekommen? Sehen Sie in den Einstellungen des Geräts nach Benachrichtigungen, Fokusmodus und Energiesparen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Eigene Töne wählen",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nutzt die Töne dieses Geräts. Wählen Sie für jede Gruppe einen Ton und ändern Sie ihn, wie Sie möchten. Ihre Töne bleiben auf diesem Gerät."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Wie erfahre ich, ob ein Dienst ein Problem hat?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Legen Sie vorher fest, wie viel Geld und Zeit Sie verlieren können, und hören Sie auf, wenn es erreicht ist."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie mache ich ein Layout für Sitze und Tische?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wählen Sie, wofür es ist, nehmen Sie ein fertiges Layout und ändern Sie, was Sie möchten."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was kostet mich ein Layout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Erstellen und Speichern ist kostenlos. Der Verkäufer zahlt LynkOmni, nie die Person, die das Layout macht."
    }
   },
   {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Прво додајте артикал у корпу.",
   "fd_ask_manager": "Менаџер или власник може да помогне.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Упишите цео износ који је купац дао.",
   "fd_error": "Грешка",
   "fd_example": "Пример: {sample}",
+  "fd_eye_caps": "Укључена су велика слова.",
+  "fd_eye_hide": "Сакриј",
+  "fd_eye_show": "Прикажи",
   "fd_find": "Пронађи",
   "fd_find_none": "Ништа не одговара. Покушајте са мање слова.",
   "fd_go_online": "Повежите се на интернет, па покушајте поново.",

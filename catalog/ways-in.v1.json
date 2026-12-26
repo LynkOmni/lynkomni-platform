@@ -253,6 +253,11 @@
     "confirm": true,
     "paste_allowed": true,
     "autofill_allowed": true,
+    "change_address": {
+      "well_known": "/.well-known/change-password",
+      "opens": "https://account.lynkomni.com/security",
+      "why": "Password managers open this standard address when a person wants to change a password."
+    },
     "show_button": true,
     "refused": [
       "too_short",

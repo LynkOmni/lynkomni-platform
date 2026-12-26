@@ -56,8 +56,12 @@
    "does": "LynkQuery"
   },
   "ALERTS": {
-   "name": "the LIVE ALERTS session",
-   "does": "The shared part of alerts about real life"
+   "name": "the LIVE ALERTS and NOTICE session",
+   "does": "Alerts about real life, notifications, pop-ups, sounds and installing"
+  },
+  "RIAN": {
+   "name": "the LynkRian session",
+   "does": "LynkRian, the AI model behind LynkAssist"
   }
  },
  "sections": {
@@ -175,7 +179,7 @@
   "lynktrace": "M4",
   "lynkguard": "M4",
   "lynksentry": "M4",
-  "lynkbooking": "BOOK",
+  "lynkbooking": "BOOK", "layout": "BOOK",
   "lynkschool": "M4",
   "lynkproperty": "M4",
   "mesh": "M4",
@@ -228,14 +232,6 @@
    "tasks": "QRY-01 to QRY-40",
    "leader_recorded_in": "claude/lynkomni-lynkquery.md",
    "waits_for": "the lawyer clears the name (ledger item lynkquery_name_clearance); its prices are locked in services/billing.py APPROVED_PLANS"
-  },
-  {
-   "name": "LynkRian",
-   "session": "M5",
-   "section": "14",
-   "tasks": "AST-21 to AST-40",
-   "leader_recorded_in": "claude/lynkomni-assist-own-ai.md",
-   "waits_for": "the lawyer clears the names (ledger item lynkrian_name_clearance); it is the model behind LynkAssist, never a product with a plan"
   },
   {
    "name": "LynkMedix",

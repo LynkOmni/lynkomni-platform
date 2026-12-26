@@ -1165,5 +1165,93 @@
   "paid_only_by_the_partner": true,
   "never_holds_money": true,
   "terms_and_money_before_a_card": true
+ },
+ "supply_desk": {
+  "note": "The medicine supplier's own desk (section 121.12, LynkMedix Supply). LynkOmni never sells, stores or moves a medicine: it carries the order, the supplier's answer and what the place counted. Items, prices, licences and days are handed in; the numbers here are samples until a pharmacist and each supplier set their own.",
+  "roles": {
+   "orders": [
+    "accept",
+    "answer"
+   ],
+   "warehouse": [
+    "pack",
+    "stock"
+   ],
+   "senior": [
+    "accept",
+    "answer",
+    "pack",
+    "stock",
+    "recall"
+   ]
+  },
+  "flags": [
+   "place_licence",
+   "controlled_licence",
+   "likely_double",
+   "more_than_usual",
+   "not_enough"
+  ],
+  "problems": [
+   "short",
+   "damaged",
+   "too_warm",
+   "too_many"
+  ],
+  "answers": [
+   "send_again",
+   "money_back",
+   "no"
+  ],
+  "double_days": 2,
+  "usual_after": 3,
+  "usual_times": 3,
+  "soon_days": 120,
+  "licence_stops": true,
+  "a_flag_is_a_question": true,
+  "ends_first_leaves_first": true,
+  "every_batch_read": true,
+  "two_people_for_controlled": true,
+  "courier_never_told_what": true,
+  "less_says_why": true,
+  "recall_open_until_all_answer": true
+ },
+ "plan_calls": {
+  "note": "A clinic's medicine plan read by phone call, for a person with a button phone (MED-31). The clinic writes the plan and the times; LynkMedix only reads them out and writes down the answers. The minutes are samples until the clinical safety officer approves them.",
+  "again_minutes": 30,
+  "tries": 3,
+  "window_minutes": 120,
+  "plan_from": 480,
+  "plan_to": 1200,
+  "plan_tries": 3,
+  "missed_in_a_row": 2,
+  "most_lines": 8,
+  "most_times": 4
+ },
+ "parting": {
+  "rule": "Two records joined by mistake are parted by a doctor or the clinical lead with a reason. What each record held before stays its own; a person says whose every entry written since is; an entry that refers to another one (a result to its test, a pack to its prescription) always goes with it; nothing is deleted, and both records ask for a check until somebody has done it.",
+  "never_asked": [
+   "patient",
+   "joined",
+   "parted",
+   "parted_seen",
+   "maybe_same",
+   "not_same",
+   "look",
+   "share",
+   "unshare",
+   "visit_code",
+   "arrived",
+   "check_in",
+   "check_in_answered",
+   "call",
+   "room",
+   "seen",
+   "call_stop",
+   "call_back",
+   "call_back_answered",
+   "plan_heard",
+   "dose_said"
+  ]
  }
 }

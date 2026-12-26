@@ -72,6 +72,8 @@
 .acl-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; min-block-size: 64px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-secondary); font: 13px var(--font-body); cursor: pointer; }
 .acl-card strong { font: 700 18px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
 .acl-card:hover { border-color: var(--border-strong); }
+div.acl-card { cursor: default; }
+div.acl-card:hover { border-color: var(--border-subtle); }
 .acl-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: end; }
 .acl-form .of-field { max-inline-size: none; }
 .acl-form > :not(.of-field) { grid-column: 1 / -1; }   /* notes, tables, lists and the paste box take the whole width; only single fields sit side by side */
@@ -228,13 +230,9 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */
 /* LynkCRM's customer map: 6 by 5 squares to scale; the numbers are the territories of the table below. It never turns round in a right-to-left language. */
-.fcm-map { position: relative; flex: none; direction: ltr; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px; inline-size: 100%; max-inline-size: 760px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); overflow: hidden; background: var(--bg-base); }
-.fcm-c { aspect-ratio: 1; min-inline-size: 0; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--border-subtle); background: none; }
-button.fcm-c { cursor: pointer; background: var(--bg-subtle); } button.fcm-c[aria-pressed="true"] { background: var(--brand-subtle); box-shadow: inset 0 0 0 3px var(--brand-primary); }
-button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
-.fcm-d { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.fcm-map { inline-size: 100%; }
 .fcm-n { vertical-align: middle; }
-.fcm-d, .fcm-n { box-sizing: border-box; min-inline-size: 22px; block-size: 22px; padding: 0 4px; display: inline-grid; place-items: center; border-radius: var(--radius-pill); border: 2px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
+.fcm-n { box-sizing: border-box; min-inline-size: 22px; block-size: 22px; padding: 0 4px; display: inline-grid; place-items: center; border-radius: var(--radius-pill); border: 2px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
 .sn-label { display: flex; gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); max-inline-size: 360px; }
 .sn-label .qr-code { flex: 0 0 120px; inline-size: 120px; block-size: 120px; }
 .sn-label p { margin: 4px 0 0; }
@@ -266,6 +264,14 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .cw-look-foot { border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); }
 .cw-table td { overflow-wrap: anywhere; } .of-table.cw-table td button.link { white-space: normal; word-break: normal; overflow-wrap: anywhere; text-align: start; max-inline-size: 100%; min-inline-size: 0; block-size: auto; }   /* long words in a cell turn onto a new line on a phone */
 .cw-table .acl-acts { flex-wrap: wrap; min-inline-size: 0; }
+.cw-list { inline-size: 100%; padding: 12px 14px; font: inherit; font-weight: 400; line-height: 1.5; resize: vertical; }   /* a list typed or pasted line by line, in the same letters as every other box */
+.cw-listbox { max-inline-size: none; }
+.cw-key { overflow-wrap: anywhere; }
+.cw-phone { max-inline-size: 420px; } .cw-presses { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; }
+.cw-press { display: flex; align-items: center; gap: 12px; min-block-size: 52px; padding: 8px 14px; border: 2px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; text-align: start; overflow-wrap: anywhere; }
+.cw-press .cw-digit { flex: none; min-inline-size: 28px; font-size: 1.25em; font-weight: 700; text-align: center; }   /* each number keeps its own colour, beside the number and the word, never alone */
+.cw-c1 { border-color: var(--status-success-border); background: var(--status-success-bg); color: var(--status-success-text); } .cw-c2 { border-color: var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); } .cw-c3 { border-color: var(--status-info-border); background: var(--status-info-bg); color: var(--status-info-text); }
+#cwDesk { display: contents; }
 /* LynkExchange for a business (ts/src/xcdesk.ts): a code that reads left to right, a second line under a name, and the card before a payment. */
 .of-sub { display: block; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; } .xd-code { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
 .xp { margin: 8px 0; display: grid; gap: 8px; } .xp div { display: grid; gap: 2px; } .xp dt { font-weight: 600; } .xp dd { margin: 0; overflow-wrap: anywhere; } .xp-note { display: block; color: var(--text-secondary); font-size: 13px; }
@@ -273,3 +279,44 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 /* LynkExchange: a money changer sees its own wall board as customers do (ts/src/xcboard.ts) */
 .xb { display: grid; gap: 6px; } .xb h2 { margin: 0; font: 700 16px/1.3 var(--font-heading); } .xb-top { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: space-between; } .xb-t { inline-size: 100%; border-collapse: collapse; } .xb-t th, .xb-t td { padding: 6px 4px; text-align: end; border-block-end: 1px solid var(--border-subtle); } .xb-t th:first-child { text-align: start; } .xb-t thead th { font-size: 12px; font-weight: 600; color: var(--text-secondary); } .xb-t td { font-feature-settings: var(--font-feature-tabular); white-space: nowrap; } .xb-foot { overflow-wrap: anywhere; } .xb .notice { display: flex; gap: 8px; align-items: center; margin: 0; }
 .xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
+.of-table:not(.of-stack) td:last-child:not(.dg-act):has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
+
+/* How people find you (ts/src/foundview.ts): groups as bars, the days as columns. */
+.hf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .hf-total strong { font: 700 34px/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }
+.hf-cols { columns: 300px 2; column-gap: 12px; } .hf-cols > section { break-inside: avoid; margin-block-end: 12px; }
+.hf-list, .hf-tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hf-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; } .hf-k { overflow-wrap: anywhere; } .hf-list .of-bar { grid-column: 1 / -1; block-size: 8px; }
+.hf-tips li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; overflow-wrap: anywhere; } .hf-tips svg { inline-size: 18px; block-size: 18px; margin-block-start: 2px; color: var(--brand-ink); }
+.hf-days { display: flex; align-items: flex-end; gap: 2px; block-size: 120px; border-block-end: 1px solid var(--border-strong); } .hf-day { flex: 1 1 0; min-inline-size: 0; block-size: 100%; display: flex; align-items: flex-end; }
+.hf-day i { inline-size: 100%; background: var(--brand-primary); border-start-start-radius: 2px; border-start-end-radius: 2px; } .hf-day i[data-few] { background: transparent; border: 1px dashed var(--border-strong); }
+.hf-ends { display: flex; justify-content: space-between; margin: 0; color: var(--text-secondary); font-size: 13px; }
+.sy-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 12px; } .sy-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .sy-wd { text-align: center; font-size: 12px; color: var(--text-secondary); overflow: hidden; } .sy-day { display: grid; justify-items: center; align-content: center; gap: 2px; min-block-size: 52px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); font-size: 12px; font-variant-numeric: tabular-nums; } .sy-day strong { font-size: 14px; } .sy-past { opacity: 0.6; border-style: dashed; } .sy-some { background: var(--brand-subtle); } .sy-none { background: var(--bg-subtle); border-style: dashed; }
+
+/* a supplier's questions (ts/src/fairpage.ts): every row takes the whole width, so its boxes line up */
+.rows li > .fr-line { flex: 1; min-inline-size: 0; }
+/* A quiz on screen (ts/src/schoolsheet.ts): the learner's choices as full buttons, the pressed one marked by its edge and a tick, never by colour alone. */
+.sch-sheet { display: grid; gap: 20px; padding-inline-start: 1.4em; margin-block: 12px; }
+.sch-sheet li > p { margin-block: 0 10px; }
+.sch-sheet textarea, .sch-sheet input { inline-size: 100%; max-inline-size: 40em; padding: 8px 12px; font: inherit; }
+.sch-wait { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); }
+.sch-wait p { margin-block: 0 4px; }
+.sch-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.sch-choices button[aria-pressed="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); background: var(--brand-subtle); }
+.sch-choices button[aria-pressed="true"]::before { content: "\2713"; margin-inline-end: 6px; }
+/* LynkSchool's paper sheets: a code for each learner, printed and cut apart (section 9B). The code stays dark on light so every scanner reads it. */
+.sch-slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-block: 12px; }
+.sch-slip { margin: 0; padding: 12px; border-radius: var(--radius-control); text-align: center; overflow-wrap: anywhere; background: var(--device-paper); color: var(--on-device-paper); }
+.sch-slip .qr-code { inline-size: 112px; block-size: 112px; }
+.sch-slip .qr-bg { fill: var(--device-paper); }
+.sch-day { white-space: nowrap; }
+.sch-card { display: grid; gap: 6px; max-inline-size: 320px; padding: 16px; margin-block: 8px; border: 1px solid var(--brand-ink); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
+/* LynkMPay: the pieces of proof of a dispute, one per line with its own step beside it */
+.mq-proof { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
+.mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
+.mk-ok, .mk-no { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .mk-ok .ic, .mk-no .ic { flex: none; inline-size: 20px; block-size: 20px; } .mk-ok { color: var(--status-success-text); } .mk-no { color: var(--status-danger-text); }
+.mk-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
+/* Where a card works (ts/src/cardview.ts). */
+.kp-ways { border: 0; margin: 0; padding: 0; }
+.kp-ways label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin: 0; }
+.kp-ways input { margin: 0; }

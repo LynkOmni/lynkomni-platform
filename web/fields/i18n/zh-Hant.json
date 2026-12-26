@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "請先在購物籃中加入商品。",
   "fd_ask_manager": "經理或擁有者可以幫忙。",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "請輸入顧客支付的全部金額。",
   "fd_error": "錯誤",
   "fd_example": "範例：{sample}",
+  "fd_eye_caps": "大寫鎖定已開啟。",
+  "fd_eye_hide": "隱藏",
+  "fd_eye_show": "顯示",
   "fd_find": "尋找",
   "fd_find_none": "沒有相符項目。請嘗試少輸入幾個字。",
   "fd_go_online": "請連上網際網路，然後重試。",

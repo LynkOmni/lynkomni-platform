@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "About {d} away",
+  "mw_help": "{name} needs help",
+  "mw_here": "You are here",
+  "mw_map": "Map of this place",
+  "mw_moving": "On the way",
+  "mw_needs": "Call for help",
+  "mw_none": "No vehicle has reported yet.",
+  "mw_offline": "You are offline. These are the last known places.",
+  "mw_parked": "Parked since {time}",
+  "mw_private": "No customer can see this screen",
+  "mw_rule": "This shows where your vehicles are. Use it only where no customer can see the screen.",
+  "mw_silent": "No report since {time}",
+  "mw_vehicles": "Vehicles"
+ }
+}

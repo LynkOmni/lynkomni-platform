@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "As notificações chegam a este dispositivo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Não chegou nada? Veja nas definições do dispositivo as notificações, o modo de concentração e a poupança de bateria."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Escolher os seus sons",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O LynkOmni usa os sons deste dispositivo. Escolha um som para cada grupo e altere-o como quiser. Os seus sons ficam neste dispositivo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Como sei se um serviço tem um problema?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Decida antes de começar quanto dinheiro e tempo pode perder, e pare quando lá chegar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como faço uma planta de lugares e mesas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Escolha para que serve, pegue numa planta pronta e mude o que quiser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quanto me custa uma planta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fazê-la e guardá-la é grátis. O vendedor paga à LynkOmni, nunca a pessoa que faz a planta."
    }
   },
   {

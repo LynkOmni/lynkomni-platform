@@ -164,6 +164,7 @@
  "seo_title_www-feedback": "LynkOmni: Ideas board",
  "seo_desc_www-feedback": "Tell us what LynkOmni is missing or how it can be better. Every idea is read, and you will see what happens to it.",
  "ws_ck_books": "Your business's books, kept on this device until the cloud has them",
+ "ws_ck_eye_money": "Which amounts you hid",
  "ws_ck_menu_pins": "Which items you pinned in long menus",
  "ws_ck_menu_seen": "Whether you have closed the notice about menus in A to Z order and its dots",
  "ws_nf_title": "We could not find that page",
@@ -1220,5 +1221,12 @@
  "ws_mv_traffic": "Live traffic",
  "seo_title_www-map-coverage": "What the map covers",
  "seo_desc_www-map-coverage": "See what is ready in your country.",
- "ws_ck_menu_recent": "Whether menus show what you opened recently"
+ "ws_ck_menu_recent": "Whether menus show what you opened recently",
+ "ws_ck_device_key": "A key that locks your waiting answers, so nobody else can read them",
+ "ws_ck_data_meter": "Your mobile data this month and your limit",
+ "ws_ck_coming": "What is coming, so that it rings without internet",
+ "ws_ck_notice_choices": "How much may reach you, your quiet times, and what you answered with Not now",
+ "ws_ck_sound_files": "Sounds you chose or recorded for your notifications",
+ "ws_ck_sound_picks": "Which sound each group of notifications plays",
+ "ws_wo_model": "Model"
 }

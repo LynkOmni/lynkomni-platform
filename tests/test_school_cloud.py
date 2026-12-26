@@ -52,6 +52,21 @@ class Absence(unittest.TestCase):
         self.assertEqual(sum(1 for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"]["kind"] == "automation_unusual"), 1, "the owner hears once that it is a lot")
 
 
+class Links(unittest.TestCase):
+    def test_what_the_links_did_is_written_once_and_holds_no_learner(self):
+        from services.platform import Platform
+        p = Platform(); m = str(uuid.uuid4()); p.business.create(m, "School", "shop", "XX", "USD", now=NOON)
+        told = [{"ref": "b1", "event": "FeeInvoiced", "refs": {"amount": 34500, "currency": "USD"}}, {"ref": "c1|1", "event": "ClassSynced", "refs": {"class": "4A", "learners": 25}},
+                {"ref": "w1|l1|5", "event": "MarkProposed", "refs": {"class": "4A", "proposal": "ab" * 32}}, {"ref": "c1|d|1|24", "event": "LessonAttended", "refs": {"class": "4A", "present": 24, "absent": 0}}]
+        self.assertEqual(p.school.linked(m, told), 4); self.assertEqual(p.school.linked(m, told), 0, "sent again, nothing twice")
+        with open(os.path.join(ROOT, "contract", "event-payloads.v27.json"), encoding="utf-8") as f: C = json.load(f)
+        types = C.get("events") or C
+        for x in told:
+            e = p.c.store.of(m, x["event"]); self.assertEqual(len(e), 1); self.assertEqual(set(e[0]["payload"]), set(types[x["event"]]["payload"]["required"]), "exactly what the contract asks for")
+        for bad in ({"ref": "x", "event": "LessonAttended", "refs": {"class": "4A", "present": 1, "absent": 0, "learner": "zoe"}}, {"ref": "x", "event": "SaleRecorded", "refs": {}}, {"ref": "x", "event": "ClassSynced", "refs": {"class": "4A", "learners": 1.5}}):
+            with self.assertRaises(ValueError): p.school.linked(m, [bad])
+
+
 class Comments(unittest.TestCase):
     def test_the_parts_of_a_comment(self):
         sub = lambda n, bp, miss=(): {"subject": n, "bp": bp, "missing": list(miss)}

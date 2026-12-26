@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Legen Sie zuerst einen Artikel in den Warenkorb.",
   "fd_ask_manager": "Eine Führungskraft oder der Inhaber kann helfen.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Geben Sie den vollen Betrag ein, den der Kunde gegeben hat.",
   "fd_error": "Fehler",
   "fd_example": "Beispiel: {sample}",
+  "fd_eye_caps": "Die Feststelltaste ist an.",
+  "fd_eye_hide": "Verbergen",
+  "fd_eye_show": "Anzeigen",
   "fd_find": "Suchen",
   "fd_find_none": "Keine Treffer. Versuchen Sie weniger Buchstaben.",
   "fd_go_online": "Verbinden Sie sich mit dem Internet und versuchen Sie es dann erneut.",

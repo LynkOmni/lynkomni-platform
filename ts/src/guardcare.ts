@@ -19,7 +19,7 @@ export interface GcHealth { service: string; unsafe: boolean }
 /** What the driver is shown before agreeing, and may look at again at any time. */
 export interface GcTold { unit: string; from: number; until: number; trackers: number; limits: GcLimits }
 
-const careNo = (why: string): GdRes => ({ ok: false, why });
+const gdCareNo = (why: string): GdRes => ({ ok: false, why });
 const careOdo = (n: number): boolean => Number.isSafeInteger(n) && n >= 0;
 
 export class LiveGuardCare {
@@ -35,16 +35,16 @@ export class LiveGuardCare {
   // ---- anything you own
   protectThing(x: { unit: string; type: GcThing; by: string; moved_m?: number; zone?: LocZone; hours?: GdItem["hours"]; trusted?: readonly string[] }): GdRes {
     const T = Object.hasOwn(GUARDING.things.types, x.type) ? GUARDING.things.types[x.type] : null;
-    if (!T) return careNo("not_a_thing");
-    if (x.zone && locZoneProblems(x.zone).length) return careNo("zone");
-    if (T.moved_m === null && !x.zone) return careNo("needs_zone");
+    if (!T) return gdCareNo("not_a_thing");
+    if (x.zone && locZoneProblems(x.zone).length) return gdCareNo("zone");
+    if (T.moved_m === null && !x.zone) return gdCareNo("needs_zone");
     const m = x.moved_m ?? T.moved_m;
     return this.guard.protect({ unit: x.unit, kind: T.kind, by: x.by, ...(m === null ? {} : { moved_m: m }), ...(x.zone ? { zone: x.zone } : {}), ...(x.hours ? { hours: x.hours } : {}), ...(x.trusted ? { trusted: x.trusted } : {}) });
   }
   /** A spot is watched for everything except an animal, which walks about inside its zone. */
   watchSpot(unit: string, place: LocPlace, by: string): GdRes {
-    if (this.guard.item(unit)?.kind === "animal") return careNo("needs_zone");
-    if (this.live(unit)) return careNo("lent_now");
+    if (this.guard.item(unit)?.kind === "animal") return gdCareNo("needs_zone");
+    if (this.live(unit)) return gdCareNo("lent_now");
     return this.guard.arm(unit, place, by);
   }
 
@@ -54,15 +54,15 @@ export class LiveGuardCare {
 
   lend(x: { unit: string; kind: GcLoan["kind"]; driver: string; adult: boolean; from: number; until: number; by: string; limits?: Partial<GcLimits> }): GdRes {
     const L: GcLimits = { hours: null, zone: null, max_mms: null, ...x.limits }, day = (n: number): boolean => Number.isSafeInteger(n) && n >= 0 && n <= 1440;
-    if (!this.guard.item(x.unit)) return careNo("not_protected");
-    if (!this.may(x.by, CARE_LOAN.lend)) return careNo("not_allowed");
-    if (!(CARE_LOAN.kinds as readonly string[]).includes(x.kind)) return careNo("kind");
-    if (!x.driver.trim() || !x.adult) return careNo("adult_only");
-    if (![x.from, x.until].every(Number.isSafeInteger) || x.until <= x.from || x.until <= this.guard.now() || x.until - x.from > CARE_LOAN.days_max * 86_400) return careNo("time");
-    if (L.hours && !(day(L.hours.from_min) && day(L.hours.to_min) && L.hours.from_min !== L.hours.to_min)) return careNo("hours");
-    if (L.zone && locZoneProblems(L.zone).length) return careNo("zone");
-    if (L.max_mms !== null && (!Number.isSafeInteger(L.max_mms) || L.max_mms <= 0)) return careNo("speed");
-    if (this.loans.some((l) => l.unit === x.unit && !l.back && !l.ended && (l.out ? true : l.from < x.until && x.from < l.until) && !(l.out && l.until <= x.from))) return careNo("lent_then");
+    if (!this.guard.item(x.unit)) return gdCareNo("not_protected");
+    if (!this.may(x.by, CARE_LOAN.lend)) return gdCareNo("not_allowed");
+    if (!(CARE_LOAN.kinds as readonly string[]).includes(x.kind)) return gdCareNo("kind");
+    if (!x.driver.trim() || !x.adult) return gdCareNo("adult_only");
+    if (![x.from, x.until].every(Number.isSafeInteger) || x.until <= x.from || x.until <= this.guard.now() || x.until - x.from > CARE_LOAN.days_max * 86_400) return gdCareNo("time");
+    if (L.hours && !(day(L.hours.from_min) && day(L.hours.to_min) && L.hours.from_min !== L.hours.to_min)) return gdCareNo("hours");
+    if (L.zone && locZoneProblems(L.zone).length) return gdCareNo("zone");
+    if (L.max_mms !== null && (!Number.isSafeInteger(L.max_mms) || L.max_mms <= 0)) return gdCareNo("speed");
+    if (this.loans.some((l) => l.unit === x.unit && !l.back && !l.ended && (l.out ? true : l.from < x.until && x.from < l.until) && !(l.out && l.until <= x.from))) return gdCareNo("lent_then");
     const id = `n${++this.n}`;
     this.loans.push({ id, unit: x.unit, kind: x.kind, driver: x.driver, from: x.from, until: x.until, by: x.by, limits: L, agreed: null, out: null, back: null, ended: null, breaches: [] });
     return { ok: true, id };
@@ -76,8 +76,8 @@ export class LiveGuardCare {
   }
   agree(id: string, who: string): GdRes {
     const l = this.loan(id);
-    if (!l || l.driver !== who || l.ended || l.back) return careNo("no_loan");
-    if (!this.guard.item(l.unit)) return careNo("not_protected");
+    if (!l || l.driver !== who || l.ended || l.back) return gdCareNo("no_loan");
+    if (!this.guard.item(l.unit)) return gdCareNo("not_protected");
     l.agreed ??= this.guard.now();
     return { ok: true };
   }
@@ -85,14 +85,14 @@ export class LiveGuardCare {
   /** Taking it: written down by one side, agreed by the other. The watch on its spot rests from here. */
   take(id: string, by: string, odo_km: number, note = ""): GdRes {
     const l = this.loan(id), t = this.guard.now();
-    if (!l || l.ended || l.out) return careNo("no_loan");
-    if (by !== l.driver && !this.may(by, CARE_LOAN.lend)) return careNo("not_allowed");
-    if (l.agreed === null) return careNo("not_agreed");
-    if (t < l.from) return careNo("too_early");
-    if (t >= l.until) return careNo("too_late");
-    if (this.live(l.unit)) return careNo("still_out");
-    if (this.health(l.unit)?.unsafe) return careNo("unsafe");
-    if (!careOdo(odo_km)) return careNo("odometer");
+    if (!l || l.ended || l.out) return gdCareNo("no_loan");
+    if (by !== l.driver && !this.may(by, CARE_LOAN.lend)) return gdCareNo("not_allowed");
+    if (l.agreed === null) return gdCareNo("not_agreed");
+    if (t < l.from) return gdCareNo("too_early");
+    if (t >= l.until) return gdCareNo("too_late");
+    if (this.live(l.unit)) return gdCareNo("still_out");
+    if (this.health(l.unit)?.unsafe) return gdCareNo("unsafe");
+    if (!careOdo(odo_km)) return gdCareNo("odometer");
     l.out = { t, by, odo_km, note: note.trim(), agreed: null };
     const i = this.guard.item(l.unit);
     if (i) i.armed = null;
@@ -101,9 +101,9 @@ export class LiveGuardCare {
   /** Giving it back. `place`: where it stands now, to watch that spot again at once. */
   giveBack(id: string, by: string, odo_km: number, note = "", place: LocPlace | null = null): GdRes & { km?: number } {
     const l = this.loan(id);
-    if (!l?.out || l.back || l.ended) return careNo("not_out");
-    if (by !== l.driver && !this.may(by, CARE_LOAN.lend)) return careNo("not_allowed");
-    if (!careOdo(odo_km) || odo_km < l.out.odo_km) return careNo("odometer");
+    if (!l?.out || l.back || l.ended) return gdCareNo("not_out");
+    if (by !== l.driver && !this.may(by, CARE_LOAN.lend)) return gdCareNo("not_allowed");
+    if (!careOdo(odo_km) || odo_km < l.out.odo_km) return gdCareNo("odometer");
     l.back = { t: this.guard.now(), by, odo_km, note: note.trim(), agreed: null };
     const i = this.guard.item(l.unit);
     if (i && place && i.kind !== "animal") i.armed = { t: this.guard.now(), place, by: l.by };
@@ -112,17 +112,17 @@ export class LiveGuardCare {
   /** The other side agrees with what was written when it was taken or given back. */
   confirm(id: string, which: "out" | "back", by: string): GdRes {
     const l = this.loan(id), x = l?.[which];
-    if (!l || !x) return careNo("nothing_written");
-    if (x.by === l.driver ? !this.may(by, CARE_LOAN.lend) || by === l.driver : by !== l.driver) return careNo("other_side");
+    if (!l || !x) return gdCareNo("nothing_written");
+    if (x.by === l.driver ? !this.may(by, CARE_LOAN.lend) || by === l.driver : by !== l.driver) return gdCareNo("other_side");
     x.agreed ??= by;
     return { ok: true };
   }
   /** Ended before it was taken, or when the vehicle came back without a note; always with a reason. */
   endLoan(id: string, by: string, reason: string): GdRes {
     const l = this.loan(id);
-    if (!l || l.ended || l.back) return careNo("no_loan");
-    if (!this.may(by, CARE_LOAN.end)) return careNo("not_allowed");
-    if (!reason.trim()) return careNo("reason_missing");
+    if (!l || l.ended || l.back) return gdCareNo("no_loan");
+    if (!this.may(by, CARE_LOAN.end)) return gdCareNo("not_allowed");
+    if (!reason.trim()) return gdCareNo("reason_missing");
     l.ended = { t: this.guard.now(), by, reason: reason.trim() };
     return { ok: true };
   }
@@ -160,10 +160,10 @@ export class LiveGuardCare {
 
   // ---- the second tracker
   pair(x: { unit: string; main: string; backup: string; every_s: number; hint: string; by: string }): GdRes {
-    if (!this.guard.item(x.unit)) return careNo("not_protected");
-    if (!this.may(x.by, GUARDING.guard.protect)) return careNo("not_allowed");
-    if (!x.main.trim() || !x.backup.trim() || x.main === x.backup || this.trackers.some((t) => t.unit !== x.unit && [t.main, t.backup].some((d) => d === x.main || d === x.backup))) return careNo("tracker");
-    if (!Number.isSafeInteger(x.every_s) || x.every_s < CARE_PAIR.every_s[0] || x.every_s > CARE_PAIR.every_s[1]) return careNo("pace");
+    if (!this.guard.item(x.unit)) return gdCareNo("not_protected");
+    if (!this.may(x.by, GUARDING.guard.protect)) return gdCareNo("not_allowed");
+    if (!x.main.trim() || !x.backup.trim() || x.main === x.backup || this.trackers.some((t) => t.unit !== x.unit && [t.main, t.backup].some((d) => d === x.main || d === x.backup))) return gdCareNo("tracker");
+    if (!Number.isSafeInteger(x.every_s) || x.every_s < CARE_PAIR.every_s[0] || x.every_s > CARE_PAIR.every_s[1]) return gdCareNo("pace");
     const t = this.guard.now();
     this.trackers = [...this.trackers.filter((y) => y.unit !== x.unit), { ...x, main_t: t, backup_t: t, battery: null, said: [] }];
     return { ok: true };

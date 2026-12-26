@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Tanga igitekerezo cyawe",
   "k_answer_sub": "Ubushakashatsi",
@@ -13,6 +13,7 @@
   "k_camera": "Kamera irakora",
   "k_choose": "Hitamo icyo ukeneye.",
   "k_home": "Tangira bundi bushya",
+  "k_pay": "Ishyura utanga serivisi",
   "k_place": "Ahantu h'icyitegererezo",
   "k_reader": "Icyuma gisoma igikumwe kirahujwe",
   "k_ticket": "Fata itike",

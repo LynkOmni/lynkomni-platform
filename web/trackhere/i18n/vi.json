@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Tìm số khác",
+  "kt_box": "Số trên biên lai hoặc phiếu của bạn",
+  "kt_go": "Hiển thị",
+  "kt_how": "Đưa mã trước đầu đọc, hoặc nhập số bên dưới mã.",
+  "kt_how_type": "Nhập số bên dưới mã.",
+  "kt_none": "Chúng tôi không tìm thấy số này.",
+  "kt_none_how": "Hãy kiểm tra và nhập lại, hoặc hỏi nhân viên.",
+  "kt_offline": "Tìm kiếm này cần internet.",
+  "kt_offline_how": "Thử lại sau giây lát, hoặc hỏi nhân viên.",
+  "kt_phone": "Mã này mở trên điện thoại của chính bạn.",
+  "kt_phone_how": "Quét bằng máy ảnh điện thoại của bạn.",
+  "kt_private": "Ở đây chỉ hiện các bước, không bao giờ hiện tên hay địa chỉ.",
+  "kt_sub": "Đơn hàng, giao hàng hoặc phiếu",
+  "kt_title": "Theo dõi đơn hàng"
+ }
+}

@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Bildirimler bu cihaza ulaşıyor mu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hiçbir şey gelmedi mi? Cihaz ayarlarında bildirimlere, odaklanma moduna ve pil tasarrufuna bakın."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seslerinizi seçin",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni bu cihazın kendi seslerini kullanır. Her grup için bir ses seçin ve istediğiniz gibi değiştirin. Sesleriniz bu cihazda kalır."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bir hizmette sorun olduğunu nasıl anlarım?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Başlamadan önce ne kadar para ve zaman kaybetmeyi göze alabileceğinize karar verin ve oraya ulaşınca durun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Koltuk ve masa yerleşimini nasıl yaparım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne için olduğunu seçin, hazır bir yerleşim alın ve istediğinizi değiştirin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir yerleşim bana kaça mal olur?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yapmak ve kaydetmek ücretsizdir. LynkOmni’ye satıcı öder, yerleşimi yapan kişi asla ödemez."
    }
   },
   {

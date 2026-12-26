@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "سەرەتا کاڵایەک بخەرە سەبەتەکەوە.",
   "fd_ask_manager": "بەڕێوەبەرێک یان خاوەن دەتوانن یارمەتی بدەن.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "تەواوی ئەو بڕەی کڕیار دای بنووسە.",
   "fd_error": "هەڵە",
   "fd_example": "نموونە: {sample}",
+  "fd_eye_caps": "پیتە گەورەکان چالاکن.",
+  "fd_eye_hide": "شاردنەوە",
+  "fd_eye_show": "پیشاندان",
   "fd_find": "گەڕان",
   "fd_find_none": "هیچ شتێک نەدۆزرایەوە. پیتی کەمتر تاقی بکەرەوە.",
   "fd_go_online": "ئینتەرنێت پەیوەست بکە، پاشان دووبارە هەوڵ بدەوە.",

@@ -20,7 +20,7 @@ export class BookWay {
   /** streets: one area of LynkMap as the device keeps it; made: the day it was made. */
   constructor(streets: string, made: string, host: FmHost) {
     this.roads = new MapLand({ world: '{"a":[],"l":[]}', towns: '{"z":[],"t":[]}', names: "", roads: "", streets, made }, () => null).city();
-    this.map = new FleetMap(host, this.roads);
+    this.map = new FleetMap(host);
   }
   /** Every named street with a place on it, for a person who chooses where they start by hand. */
   streets(): { name: string; at: LocPlace }[] {

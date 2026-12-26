@@ -116,5 +116,6 @@
  "ch_find_solved": "Solved",
  "ch_line_solved": "Marked as solved",
  "ch_line_reopened": "This ticket was opened again",
- "ch_line_supervisor_left": "{name} left the chat. {next} is still with you."
+ "ch_line_supervisor_left": "{name} left the chat. {next} is still with you.",
+ "ch_line_business_joined": "{name} joined the chat"
 }

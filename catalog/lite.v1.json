@@ -2,25 +2,46 @@
  "version": 1,
  "agreed": "2026-11-27 (LITE UPDATE, owner; master blueprint section 96)",
  "rule": "LynkOmni Lite is a light delivery of the same LynkOmni: one code base, one account, the same features, rules and prices, never a separate product or plan. The Lite web app installs from the browser, opens without internet and updates by itself; it keeps only the languages and fonts the person uses; light mode switches on by itself on a weak device, the person's own choice always wins and is remembered.",
- "choices": ["auto", "on", "off"],
+ "choices": [
+  "auto",
+  "on",
+  "off"
+ ],
  "weak": {
   "rule": "Checked in this order, on the device only and never sent: any one is enough. A fact the browser does not tell counts as fine. Few processors count only on a touch device that does not say its memory.",
-  "order": ["data", "memory", "network", "storage"],
+  "order": [
+   "data",
+   "memory",
+   "network",
+   "storage"
+  ],
   "memory_gb_max": 2,
   "touch_cores_max": 2,
-  "networks": ["slow-2g", "2g"],
+  "networks": [
+   "slow-2g",
+   "2g"
+  ],
   "storage_mb_min": 200
  },
  "light": {
   "rule": "What light mode leaves out. Nothing is out of reach: only movement, decoration and downloaded fonts go.",
-  "off": ["movement", "decorative_pictures", "downloaded_fonts"]
+  "off": [
+   "movement",
+   "decorative_pictures",
+   "downloaded_fonts"
+  ]
  },
  "web_app": {
   "cache": "lynkomni-app-",
   "update_check_minutes": 60,
   "update": "A new version downloads quietly beside the old one, only the files that changed, and takes over the next time the app is opened, never in the middle of something. When any file fails to arrive, the old version keeps working.",
   "never_kept": "Only the app's own public files are kept. A private page, an answer from LynkOmni's servers and anything from another address are never kept.",
-  "icons": ["pwa-192.png", "pwa-512.png", "pwa-maskable-512.png", "apple-touch-icon-180.png"]
+  "icons": [
+   "pwa-192.png",
+   "pwa-512.png",
+   "pwa-maskable-512.png",
+   "apple-touch-icon-180.png"
+  ]
  },
  "targets": {
   "status": "proposed",
@@ -30,5 +51,53 @@
   "memory_gb_min": 1,
   "android_min": "8",
   "ios_min": "16.4"
+ },
+ "modules": {
+  "rule": "The small core is always on the device. Every other service downloads the first time it is opened, with its size shown first, and can be removed; its records stay in the account. A service with something not sent yet is never removed. A download that stops half way starts again by itself and never shows a broken service.",
+  "core": [
+   "home",
+   "chats",
+   "pay",
+   "sign_in"
+  ],
+  "states": [
+   "away",
+   "coming",
+   "here"
+  ],
+  "moves": {
+   "away": {
+    "open": "coming"
+   },
+   "coming": {
+    "arrived": "here",
+    "stopped": "away"
+   },
+   "here": {
+    "remove": "away"
+   }
+  }
+ },
+ "meter": {
+  "rule": "Counted on the device only, by kind, for the calendar month where the person is, and never sent. A network the browser cannot name counts as mobile data. Past the person's own limit only messages they chose and security and safety alerts use mobile data; everything else waits for Wi-Fi, and the person can go on with one tap.",
+  "kinds": [
+   "pages",
+   "pictures",
+   "messages",
+   "updates"
+  ],
+  "limits_mb": [
+   50,
+   100,
+   250,
+   500,
+   1000
+  ],
+  "near_bp": 8000,
+  "past_limit": [
+   "security",
+   "safety",
+   "chosen_messages"
+  ]
  }
 }

@@ -100,7 +100,7 @@ const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: 
 const tag = (word: string): string => `<span class="tag">${esc(word)}</span>`;
 const dl = (rows: readonly (readonly [string, string])[]): string => `<dl class="cvdl">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
 const days = (n: number): string => t("cv_days", { n: num(n) });
-const row = (c: MedClaim, more: string, d: number): string => `<li><button class="jb" data-act="claim:${esc(c.id)}"><strong>${esc(`${codeWord(c.code)} · ${money(c.cents)}`)}</strong><span>${esc([c.member, placeWord(c.place), days(d)].join(" · "))}</span>${more}</button></li>`;
+const row = (c: MedClaim, more: string, d: number): string => `<li><button class="jb" data-act="claim:${esc(c.id)}"><strong>${esc(`${codeWord(c.code)} · ${money(c.cents)}`)}</strong><span>${esc([c.member, placeWord(c.place), day(today() - d)].join(" · "))}</span>${more}</button></li>`;
 function todo(): string {
   const all = hidden() ? [] : D.todo(INS), ap = hidden() || role() !== "senior" ? [] : D.openAppeals(INS);
   return `<h2>${esc(t("cv_claims"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}
@@ -121,7 +121,7 @@ function claim(): string {
 }
 function approvals(): string {
   const all = hidden() ? [] : D.waitingApprovals(INS);
-  return `<h2>${esc(t("cv_approvals"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${all.map((q) => card(q.id, `${codeWord(q.code)} · ${money(q.cents)}`, `${q.emergency ? alertNoteHtml(t, { word: "note", text: t("cv_emergency") }) : ""}<p class="sub">${esc([q.member, placeWord(q.place), days(today() - q.day)].join(" · "))}</p>${field(`n_${q.id}`, t("cv_reason"), t("cv_reason_hint"), { max: 200 })}<div class="acts">${btn(`yes:${q.id}`, t("cv_yes"), true)}${btn(`no:${q.id}`, t("cv_no"))}</div>`)).join("") || `<p class="sub">${esc(t("cv_none"))}</p>`}`;
+  return `<h2>${esc(t("cv_approvals"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}${all.map((q) => card(q.id, `${codeWord(q.code)} · ${money(q.cents)}`, `${q.emergency ? alertNoteHtml(t, { word: "note", text: t("cv_emergency") }) : ""}<p class="sub">${esc([q.member, placeWord(q.place), day(q.day)].join(" · "))}</p>${field(`n_${q.id}`, t("cv_reason"), t("cv_reason_hint"), { max: 200 })}<div class="acts">${btn(`yes:${q.id}`, t("cv_yes"), true)}${btn(`no:${q.id}`, t("cv_no"))}</div>`)).join("") || `<p class="sub">${esc(t("cv_none"))}</p>`}`;
 }
 function members(): string {
   const all = hidden() ? [] : D.openAsks(INS), late = hidden() ? [] : D.late(INS), nm = (m: string): string => `${NAMES[m] ?? ""} · ${m}`;

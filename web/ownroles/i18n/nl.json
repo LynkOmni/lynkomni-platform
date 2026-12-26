@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Annuleren",
+  "or_e_both": "Niemand bereidt iets voor en keurt het ook goed. Haal een van de twee weg.",
+  "or_e_name": "Schrijf een naam van hoogstens {n} letters die geen andere rol heeft.",
+  "or_e_nothing": "Kies minstens één ding dat deze rol mag doen.",
+  "or_from": "Gebouwd vanuit",
+  "or_intro": "Een rol die u bouwt vanuit een van de vijf. Die mag minder, nooit meer.",
+  "or_name": "Naam van de rol",
+  "or_name_eg": "Ploegleider",
+  "or_new": "Nieuwe rol",
+  "or_plan": "Hoort bij het Max-abonnement met een Enterprise-overeenkomst.",
+  "or_remove": "Verwijderen",
+  "or_save": "Opslaan",
+  "or_title": "Uw eigen rollen",
+  "or_used": "Mensen met deze rol: {n}. Geef hun eerst een andere rol."
+ }
+}

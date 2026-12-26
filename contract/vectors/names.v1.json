@@ -862,6 +862,24 @@
    "icon": null,
    "spoken": "Link C Display",
    "similar": []
+  },
+  {
+   "name": "LynkLayout",
+   "brand_first": "LynkLayout (Seat & table layouts)",
+   "plain_first": "Seat & table layouts (LynkLayout)",
+   "part_of": "LynkBooking",
+   "icon": null,
+   "spoken": "Link Layout",
+   "similar": []
+  },
+  {
+   "name": "LynkRian",
+   "brand_first": "LynkRian (AI brain)",
+   "plain_first": "AI brain (LynkRian)",
+   "part_of": "LynkAssist",
+   "icon": "product-assist",
+   "spoken": "Link Rian",
+   "similar": []
   }
  ],
  "speakable": [

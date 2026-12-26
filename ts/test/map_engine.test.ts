@@ -3,9 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash, createHmac } from "node:crypto";
-import { mpAreaM2, mpBorder, mpHere, mpMoney, mpSun } from "../src/mapgeo.js";
+import { mpAreaM2, mpBorder, mpHere, mpMinorRate, mpMoney, mpSun } from "../src/mapgeo.js";
 import type { MpWorld } from "../src/mapgeo.js";
-import { LiveMap, MpHistory, mpDiffer, mpFold, mpOpen } from "../src/maplive.js";
+import { LiveMap, MpHistory, mpDiffer, mpOpen } from "../src/maplive.js";
+import { mpFold } from "../src/mapgeo.js";
 import { MpGuide, MpNet, mpNews } from "../src/mapnet.js";
 import { mpFlow, mpIn, mpNewRoads, mpOut, mpPass, mpRideTo, mpSay, mpUsual } from "../src/mapwork.js";
 import { MAP_REG } from "../src/map.generated.js";
@@ -140,4 +141,14 @@ test("a real jump is believed after three positions that agree, a stray one neve
   const net = new MpNet([0, 1, 2, 3].map((i) => ({ id: i, at: [0, i * 40 * E] as LocPlace })), [0, 1, 2].map((i) => ({ id: `r${i}`, a: i, b: i + 1, m: 40_000, kind: "main" as const, name: "Coast Road" }))), g = new MpGuide(net, { from: 0, to: 3, mode: "car", at: T }), fix = (s: number, km: number) => g.fix({ t: T + s, at: [0, Math.round(km * E)], acc_m: 5, speed_mms: 15_000 });
   fix(0, 1); assert.deepEqual(fix(2, 70).doubts, ["jump"]); assert.deepEqual(fix(4, 1.06).doubts, []); assert.ok(Math.abs(fix(6, 1.09).left_m - 118_910) <= 5, "one stray position changes nothing");
   assert.deepEqual([fix(8, 70).doubts, fix(10, 70.03).doubts, fix(12, 70.06).doubts], [["jump"], ["jump"], []]); assert.ok(Math.abs(fix(14, 70.09).left_m - 49_910) <= 10, "120 km less 70.09");
+});
+
+test("a rate as people read it becomes right between currencies with and without cents", () => {
+  // 1 KES is 11.24 RWF; KES has two digits behind the comma and RWF none. 1,000 KES is 100,000 cents: 100,000 x 11.24 / 100 = 11,240 RWF.
+  const r = { num: 1_124, den: 100, t: 1_000, source: "S" };
+  assert.equal(mpMoney(100_000, "KES", "RWF", mpMinorRate(r, "KES", "RWF"), 1_000).mine!.minor, 11_240);
+  // The other way: 1 RWF is 0.09 KES, so 11,240 RWF is 1,011.60 KES, which is 101,160 cents.
+  assert.equal(mpMoney(11_240, "RWF", "KES", mpMinorRate({ ...r, num: 9 }, "RWF", "KES"), 1_000).mine!.minor, 101_160);
+  // Dinars have three digits: 1 USD is 0.31 KWD, so 20.00 USD is 6.200 KWD, 6,200 thousandths.
+  assert.equal(mpMoney(2_000, "USD", "KWD", mpMinorRate({ ...r, num: 31 }, "USD", "KWD"), 1_000).mine!.minor, 6_200);
 });

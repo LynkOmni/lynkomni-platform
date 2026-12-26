@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Más ellenőrzése",
+  "rh_box": "Mit szeretne ellenőrizni?",
+  "rh_code_mistyped": "Hiba van a kódban. Írja be újra úgy, ahogy nyomtatva van.",
+  "rh_code_written_right": "A kód helyesen van írva. A keresés hamarosan indul.",
+  "rh_email_look_alike": "Ez a cím a LynkOmni nevét utánozza. Ne válaszoljon rá.",
+  "rh_email_ours": "A LynkOmni használja ezt a címet, de a feladó hamisítható. Keresse a titkos szavát az e-mailben.",
+  "rh_email_outside": "A LynkOmni nem ír erről a címről.",
+  "rh_go": "Ellenőrzés",
+  "rh_how": "Tartsa a kódot az olvasó elé, vagy írja be, mit szeretne ellenőrizni.",
+  "rh_link_look_alike": "Ez a cím a LynkOmni nevét utánozza. Ne nyissa meg, és ne írjon be ott semmit.",
+  "rh_link_ours": "Ez a cím a LynkOmni tulajdona.",
+  "rh_link_outside": "Ez a cím nem a LynkOmni tulajdona. Csak akkor nyissa meg, ha bízik a küldőben.",
+  "rh_link_unsafe": "Ez nem biztonságos webcím. Ne nyissa meg.",
+  "rh_none": "A szövegben nincs link, e-mail-cím vagy kód.",
+  "rh_none_how": "Ellenőrizze, és írja be újra, vagy kérdezzen meg egy munkatársat.",
+  "rh_private": "Semmit nem őrzünk meg abból, amit itt ellenőriz.",
+  "rh_r_not_passed": "Nem felelt meg",
+  "rh_r_passed": "Megfelelt",
+  "rh_r_please_check": "Meg kell nézni",
+  "rh_r_waiting": "Várakozik",
+  "rh_sub": "Hivatkozás, e-mail vagy LynkOmni-kód",
+  "rh_title": "Valódi ez?"
+ }
+}

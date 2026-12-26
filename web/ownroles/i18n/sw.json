@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Ghairi",
+  "or_e_both": "Hakuna anayeandaa na kuidhinisha kitu kilekile. Ondoa kimoja kati ya hivyo viwili.",
+  "or_e_name": "Andika jina la herufi zisizozidi {n} ambalo jukumu lingine halina.",
+  "or_e_nothing": "Chagua angalau kitu kimoja ambacho jukumu hili linaweza kufanya.",
+  "or_from": "Limeundwa kutoka",
+  "or_intro": "Jukumu unalounda kutoka moja ya matano. Linaweza kufanya machache, kamwe si zaidi.",
+  "or_name": "Jina la jukumu",
+  "or_name_eg": "Kiongozi wa zamu",
+  "or_new": "Jukumu jipya",
+  "or_plan": "Huja na mpango wa Max na makubaliano ya Enterprise.",
+  "or_remove": "Ondoa",
+  "or_save": "Hifadhi",
+  "or_title": "Majukumu yako mwenyewe",
+  "or_used": "Watu wenye jukumu hili: {n}. Wape jukumu lingine kwanza."
+ }
+}

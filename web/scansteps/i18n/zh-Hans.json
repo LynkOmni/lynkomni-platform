@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "更换步骤",
+  "sc_code": "顾客的代码",
+  "sc_count": "已标记{n}个",
+  "sc_how": "选择一次步骤，然后逐个扫描。",
+  "sc_same": "{item}已标记为{step}。",
+  "sc_stop": "错误代码过多，请询问经理。",
+  "sc_unknown": "此代码不属于您可以在这里标记的项目。",
+  "sc_wrong": "此代码不正确，请重试。"
+ }
+}

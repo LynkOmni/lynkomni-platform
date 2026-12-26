@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Batal",
+  "or_e_both": "Tiada sesiapa menyediakan dan meluluskan perkara yang sama. Buang satu daripada dua itu.",
+  "or_e_name": "Tulis nama sehingga {n} huruf yang belum digunakan peranan lain.",
+  "or_e_nothing": "Pilih sekurang-kurangnya satu perkara yang boleh dibuat peranan ini.",
+  "or_from": "Dibina daripada",
+  "or_intro": "Peranan yang anda bina daripada salah satu daripada lima. Boleh buat lebih sedikit, tidak sekali-kali melebihinya.",
+  "or_name": "Nama peranan",
+  "or_name_eg": "Ketua syif",
+  "or_new": "Peranan baharu",
+  "or_plan": "Disertakan dalam pelan Max dengan perjanjian Enterprise.",
+  "or_remove": "Buang",
+  "or_save": "Simpan",
+  "or_title": "Peranan anda sendiri",
+  "or_used": "Orang dengan peranan ini: {n}. Beri mereka peranan lain dahulu."
+ }
+}

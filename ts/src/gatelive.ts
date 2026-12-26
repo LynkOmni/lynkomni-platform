@@ -396,6 +396,8 @@ export class LiveGate {
     const l = this.lane(lane); if (!l) return gtNo("no_lane"); if (!this.may(by, "remote")) return gtNo("not_allowed"); if (!gtOk(from) || !gtOk(until) || until <= from) return gtNo("times"); if (!note.trim()) return gtNo("reason_missing");
     l.shut = { from, until, note: note.trim() }; this.note("lane_closed", by, lane); return { ok: true };
   }
+  /** Opens a closed lane before its time. A lane that is being turned stays closed. */
+  openAgain(lane: string, by: string): GtRes { const l = this.lane(lane); if (!l) return gtNo("no_lane"); if (!this.may(by, "remote")) return gtNo("not_allowed"); if (!l.shut) return gtNo("nothing"); l.shut = null; this.note("lane_opened", by, lane); return { ok: true }; }
   /** Another open lane of the same site in the same direction, for the sign at a closed one. */
   other(lane: string): string | null { const l = this.lane(lane)!; return this.lanes.find((x) => x.id !== lane && x.site === l.site && x.dir === l.dir && x.people === l.people && this.isOpen(x.id))?.id ?? null; }
   /** Step 1: the lane closes. From here it stays closed until every step is done. */
@@ -413,6 +415,9 @@ export class LiveGate {
   }
   /** Steps 4 and 5: the lights change, and only then the lane opens the other way. If the lights fail, it stays closed. */
   turnDone(lane: string, lights: boolean): GtRes { const l = this.lane(lane), x = l?.turn; if (!l || !x || x.step !== "confirmed") return gtNo("order"); if (!lights) return gtNo("lights"); l.dir = x.to; l.turn = null; this.note("lane_turned", x.second, lane); return { ok: true }; }
+
+  /** Gives the turning up before the lights have changed: the lane opens again the way it was. */
+  turnStop(lane: string, by: string): GtRes { const l = this.lane(lane); if (!l?.turn) return gtNo("nothing"); if (!this.may(by, "remote")) return gtNo("not_allowed"); l.turn = null; this.note("lane_opened", by, lane); return { ok: true }; }
 
   // ---- disputes and checking the income
   dispute(passed: string, by: string, text: string): GtRes {

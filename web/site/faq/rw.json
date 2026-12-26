@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ese imenyesha rigera kuri iki gikoresho?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nta cyaje? Reba imenyesha, uburyo bwo kwibanda no kuzigama batiri mu igenamiterere ry'igikoresho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hitamo amajwi yawe",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ikoresha amajwi y'iki gikoresho ubwacyo. Hitamo ijwi rya buri tsinda urihindure uko ushaka. Amajwi yawe aguma kuri iki gikoresho."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nabwirwa n'iki ko serivisi ifite ikibazo?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Hitamo mbere yo gutangira amafaranga n’igihe ushobora gutakaza, kandi uhagarare nubigeraho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nakora nte igishushanyo cy’intebe n’ameza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hitamo icyo kigenewe, fata igishushanyo cyateguwe maze uhindure ibyo ushaka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Igishushanyo kintwara iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gukora no kubika ni ubuntu. Ugurisha ni we wishyura LynkOmni, si ukora igishushanyo."
    }
   },
   {

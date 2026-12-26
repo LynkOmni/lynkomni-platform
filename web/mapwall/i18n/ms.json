@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Lebih kurang {d} dari sini",
+  "mw_help": "{name} perlukan bantuan",
+  "mw_here": "Anda di sini",
+  "mw_map": "Peta tempat ini",
+  "mw_moving": "Dalam perjalanan",
+  "mw_needs": "Panggilan minta tolong",
+  "mw_none": "Belum ada kenderaan yang melapor.",
+  "mw_offline": "Anda di luar talian. Ini tempat terakhir yang diketahui.",
+  "mw_parked": "Berhenti sejak {time}",
+  "mw_private": "Tiada pelanggan dapat melihat skrin ini",
+  "mw_rule": "Menunjukkan lokasi kenderaan anda. Gunakan hanya di tempat pelanggan tidak dapat melihat skrin.",
+  "mw_silent": "Tiada laporan sejak {time}",
+  "mw_vehicles": "Kenderaan"
+ }
+}

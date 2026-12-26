@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Sanarwa tana isowa wannan na'ura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Babu abin da ya zo? Duba sanarwa, yanayin mayar da hankali da tanadin baturi a saitunan na'ura."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zaɓi sautinka",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni yana amfani da sautin wannan na'ura. Zaɓi sauti ga kowane rukuni ka canza shi yadda kake so. Sautinka yana zama a wannan na'ura."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Ta yaya zan san idan wani aiki yana da matsala?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Yanke shawara kafin ka fara nawa ne kuɗi da lokacin da za ka iya rasawa, kuma ka tsaya idan ka kai can."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan yi tsarin kujeru da tebura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zaɓi abin da za a yi da shi, ɗauki tsari da aka shirya ka canza abin da kake so."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nawa tsari yake ci mini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yin tsari da adana shi kyauta ne. Mai sayarwa ne yake biyan LynkOmni, ba mai yin tsarin ba."
    }
   },
   {

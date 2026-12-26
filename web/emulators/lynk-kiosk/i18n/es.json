@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Dé su opinión",
   "k_answer_sub": "Encuesta",
@@ -13,6 +13,7 @@
   "k_camera": "Cámara en funcionamiento",
   "k_choose": "Elija lo que necesita.",
   "k_home": "Empezar de nuevo",
+  "k_pay": "Pagar a un proveedor",
   "k_place": "Lugar de ejemplo",
   "k_reader": "Lector de huellas conectado",
   "k_ticket": "Sacar un turno",

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Batal",
+  "or_e_both": "Tidak ada yang menyiapkan sekaligus menyetujui hal yang sama. Hapus salah satunya.",
+  "or_e_name": "Tulis nama hingga {n} huruf yang belum dipakai peran lain.",
+  "or_e_nothing": "Pilih setidaknya satu hal yang boleh dilakukan peran ini.",
+  "or_from": "Dibuat dari",
+  "or_intro": "Peran yang Anda buat dari salah satu dari lima peran. Bisa berbuat lebih sedikit, tidak pernah lebih banyak.",
+  "or_name": "Nama peran",
+  "or_name_eg": "Kepala sif",
+  "or_new": "Peran baru",
+  "or_plan": "Termasuk dalam paket Max dengan perjanjian Enterprise.",
+  "or_remove": "Hapus",
+  "or_save": "Simpan",
+  "or_title": "Peran Anda sendiri",
+  "or_used": "Orang dengan peran ini: {n}. Beri mereka peran lain dulu."
+ }
+}
