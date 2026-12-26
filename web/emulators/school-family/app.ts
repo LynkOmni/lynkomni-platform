@@ -27,6 +27,8 @@ import { LiveTeaching } from "../../../ts/src/schoolteach.js";
 import { LiveFamilies } from "../../../ts/src/schoolfamilies.js";
 import { LiveSchoolLife } from "../../../ts/src/schoollife.js";
 import type { SlfKind } from "../../../ts/src/schoollife.js";
+import { LiveSchoolPaths } from "../../../ts/src/schoolpaths.js";
+import { LiveSchoolBetter } from "../../../ts/src/schoolbetter.js";
 import { sheetAnswer, sheetHtml, sheetPlace, sheetPress } from "../../../ts/src/schoolsheet.js";
 import type { SheetTyped } from "../../../ts/src/schoolsheet.js";
 
@@ -41,7 +43,9 @@ const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA
 const STAFF = ([["ama", "head"], ["omar", "office"], ["tia", "teacher"], ["ben", "teacher"], ["dan", "driver"], ["olu", "bursar"], ["olga", "owner"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role: role as ScRole }));
 const nowS = (): number => Math.floor(Date.now() / 1000), dayAt = (n: number): string => new Date((nowS() + n * 86_400) * 1000).toISOString().slice(0, 10);
 const REST = new Set<number>(); let ME = "Nadia", AGO = 0, NOTE: { ok: boolean; text: string } | null = null, FETCH = "", KIDS: string[] = [];
-let E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, KIN: LiveFamilies, LIFE: LiveSchoolLife, TERM = "";
+let E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, KIN: LiveFamilies, LIFE: LiveSchoolLife, PATHS: LiveSchoolPaths, HELP: LiveSchoolBetter, TERM = "";
+/** The mark the guardian asks about, and why. */
+let ASK = { work: "", why: "" };
 /** What the guardian is typing about days away and money paid ahead. */
 let AWAY = { from: "", to: "", why: "" }, PURSE = { add: "", limit: "" };
 /** Homework the child finished with no internet: it waits here with its own day and is sent later. */
@@ -76,6 +80,8 @@ function seed(k = ""): void {
   // a small child's day, a leave pass that waits for the guardian, and money paid ahead
   LIFE = new LiveSchoolLife(E, CARE); if (k === "small_child") { LIFE.write("ama", { learner: zoe, kind: "meal", at: 720, text: t("sch_l_eg") }); LIFE.write("ama", { learner: zoe, kind: "sleep", at: 780, text: "", minutes: 45 }); LIFE.write("ama", { learner: zoe, kind: "milestone", at: 900, text: t("sch_l_first_eg") }); }
   if (k === "leave_pass") { LIFE.addBeds("omar", "1", ["1"]); LIFE.give("omar", "1", "1", zoe); LIFE.askPass("omar", zoe, dayAt(2), dayAt(4), "Nadia"); } if (k === "money_ahead") { LIFE.answer(LIFE.payIn("Nadia", zoe, 5_000).id!, true); LIFE.setLimit("Nadia", zoe, 1_000); LIFE.spend("omar", zoe, 500, t("ex_meal_lunch")); }
+  // a sponsor who waits for the family's yes, and marks that may be asked about again
+  HELP = new LiveSchoolBetter(E); if (k === "sponsor") HELP.addSponsor("olu", { sponsor: t("sch_v_sp_eg"), learner: zoe, amount: 90_000, from: dayAt(0), to: dayAt(90) }); PATHS = new LiveSchoolPaths(E); ASK = { work: "", why: "" }; if (k === "mark_asked") { const w = E.works.find((x) => E.markOf(x.id, zoe)?.state === "final"); if (w) PATHS.appeal("Nadia", zoe, w.id, t("sch_z_answer_eg")); }
   // a maths quiz the teacher opened: started, or closed with the answers to look at
   BANK = new LiveBank(E, (l) => TIME.extra.get(l)?.bp ?? 0); if (!k.startsWith("quiz")) return;
   const one = (text: string, options: string[], right: number): string => BANK.add("tia", { subject: M, bank: "1", kind: "one", level: "easy", points: 2, text, options, right: [right] }).id!;
@@ -106,11 +112,22 @@ function today(): string {
   const word = m === "present" ? "sch_present" : m === "late" ? "sch_late" : m === "absent" ? "sch_absent" : m === "excused" ? "sch_excused" : "sch_unmarked", mates = CARE.collectors.filter((c) => c.learner === l);
   return `${letters()}${m === "absent" ? alertNoteHtml(t, { word: "please_check", text: t("fam_absent", { name: name(l) }), how: t("fam_absent_how") }) : ""}${card("reg", t("of_page_sch_register"), `<p>${esc(t(word))}</p>`)}
     ${rides ? card("bus", t("of_page_sch_bus"), `<p>${esc(off ? `${t("sch_off")} ${clock(off.t)}${off.to ? ` · ${t("sch_fetched_by")} ${off.to}` : ""}` : on ? `${t(x!.way === "home" ? "sch_way_home" : "sch_way_school")} · ${t("sch_on")} ${clock(on.t)}` : t("sch_not_on"))}</p><p class="note">${esc(t("fam_no_place"))}</p>`) : ""}
-    ${questions()}${passes()}${learning()}${daylog()}${awayForm()}${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
+    ${questions()}${sponsors()}${passes()}${learning()}${daylog()}${awayForm()}${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
       <label class="mfield" for="fetch"><span>${esc(t("crl_f_name"))}</span><input id="fetch" value="${esc(FETCH)}" placeholder="${esc(t("of_grid_eg", { x: "Marta" }))}" autocomplete="off"></label><button class="secondary" data-act="name">${esc(t("acl_save"))}</button>`)}
     ${card("agree", t("fam_agree"), ul((["bus", "health"] as const).map((w) => row(t(w === "bus" ? "of_page_sch_bus" : "sch_notes"), "", CARE.agreedTo(l, w) ? `<button class="secondary" data-act="stop:${w}">${esc(t("fam_stop"))}</button>` : `<button class="secondary" data-act="agree:${w}">${esc(t("fam_yes"))}</button>`))))}`;
 }
 const KINDS: Record<SlfKind, string> = { meal: "sch_l_meal", sleep: "sch_l_sleep", care: "sch_l_care", milestone: "sch_l_first" };
+/** A sponsor who would like to help: nothing about the child goes out before the family agrees, and the yes can be taken back. */
+function sponsors(): string {
+  const l = HELP.sponsors.filter((x) => x.learner === S.child && !x.ended); if (!l.length) return "";
+  return card("spon", t("sch_help_sponsor"), `${l.map((x) => `<p><bdi>${esc(t("fam_sponsor", { sponsor: x.sponsor, name: name(S.child) }))}</bdi></p><p class="note">${esc(t("fam_sponsor_how", { name: name(S.child) }))}</p>${x.yes ? `<p><span class="tag">${esc(t("of_agreed"))}</span></p><button class="secondary" data-act="spon:${x.id}:no"${offBtn()}>${esc(t("fam_stop"))}</button>` : `<button class="primary" data-act="spon:${x.id}:yes"${offBtn()}>${esc(t("fam_yes"))}</button>`}`).join("")}${later()}`);
+}
+/** Asking the school to look at a mark again, once for each mark; somebody who does not teach that work answers. */
+function askMark(): string {
+  const mineA = PATHS.appeals.filter((a) => a.learner === S.child), title = (w: string): string => { const x = E.works.find((y) => y.id === w); return x ? (x.title === x.subject ? x.title : `${x.title} · ${x.subject}`) : ""; }, open = E.works.filter((w) => E.markOf(w.id, S.child)?.state === "final" && !mineA.some((a) => a.work === w.id)); if (!open.length && !mineA.length) return "";
+  if (!open.some((w) => w.id === ASK.work)) ASK.work = open[0]?.id ?? "";
+  return card("askm", t("fam_mark"), `${mineA.length ? ul(mineA.map((a) => row(title(a.work), a.answer ? a.answer.note : t("fam_mark_wait")))) : ""}${open.length ? `<label class="mfield" for="am_w"><span>${esc(t("of_page_sch_marks"))}</span><select id="am_w" data-in="askm:work">${open.map((w) => `<option value="${w.id}"${w.id === ASK.work ? " selected" : ""}>${esc(title(w.id))}</option>`).join("")}</select></label><label class="mfield" for="am_y"><span>${esc(t("fam_mark_what"))}</span><input id="am_y" data-in="askm:why" value="${esc(ASK.why)}" placeholder="${esc(t("of_grid_eg", { x: t("sch_z_answer_eg") }))}" autocomplete="off"></label><button class="secondary" data-act="askm"${offBtn()}>${esc(t("fam_mark_ask"))}</button>${later()}` : ""}`);
+}
 /** What the nursery wrote about this child today. */
 function daylog(): string {
   const d = LIFE.dayOf(ME, S.child); if (!d?.notes.length) return "";
@@ -139,7 +156,7 @@ function report(): string {
   const good = may() ? pride() : ""; const v = E.view(ME, S.child), c = v?.cards.at(-1), p = c ? saCard(E, ME, S.child, c.term) : null; if (!c || !p) return `<p class="note">${esc(t("fam_no_card"))}</p>${good}`;
   const lines = [p.best ? t("fam_best", { subject: p.best }) : "", p.grow ? t("fam_grow", { subject: p.grow }) : "", ...p.up.map((x) => t("fam_up", { subject: x.subject, share: share(x.bp) })), ...p.down.map((x) => t("fam_down", { subject: x.subject, share: share(-x.bp) })), p.here_bp === null ? "" : t("sch_here", { share: share(p.here_bp) })].filter(Boolean);
   return `${card("words", E.term(c.term)?.name ?? "", lines.map((x) => `<p>${esc(x)}</p>`).join(""))}${card("marks", t("of_page_sch_marks"), ul(c.subjects.map((s) => row(s.subject, "", `<span class="tag">${esc(s.bp === null ? "–" : share(s.bp))}</span>`))))}
-    ${card("say", t("sch_comment"), `<p dir="auto">${esc(c.comment)}</p>`)}${good}`;
+    ${card("say", t("sch_comment"), `<p dir="auto">${esc(c.comment)}</p>`)}${may() ? askMark() : ""}${good}`;
 }
 /** The child's homework, what they missed while away and the days this class learns from home. */
 function homework(): string {
@@ -178,7 +195,7 @@ function quizzes(): string {
     const body = back ? `<p class="big"><bdi dir="ltr">${esc(`${s!.points ?? "–"} / ${w.max}`)}</bdi></p>${ul(back.map((b) => row(b.text, b.explain, `<span class="tag">${b.right ? "✓ " : ""}<bdi dir="ltr">${esc(`${b.points} / ${b.of}`)}</bdi></span>`)))}`
       : held ? `<p>${esc(t("fam_quiz_kept"))}</p>` : s?.sent ? `<p>${esc(t(s.points === null ? "sch_q_in" : "sch_proposed"))}</p>` : !s ? (p.closed || nowS() >= p.to ? `<p>${esc(t("sch_why_quiz_open"))}</p>` : `<p>${esc(`${all}${w.max} · ${t("tc_until", { time: clock(p.to) })}`)}</p><p class="note">${esc(t("fam_quiz_time", { n: BANK.minutesFor(p, l) }))}</p><button class="primary" data-act="qstart:${p.id}"${S.online ? "" : " disabled"}>${esc(t("ag_start"))}</button>${S.online ? "" : `<p class="note">${esc(t("fd_go_online"))}</p>`}`)
       : `<p>${esc(t("tc_until", { time: clock(s.ends) }))}</p>${sheetHtml({ t, esc: (x) => esc(String(x ?? "")), act: `qpress:${p.id}:`, input: `q:${p.id}:` }, BANK.sheet(p.id, l), TYPED)}<button class="primary" data-act="qhand:${p.id}">${esc(t("sch_q_hand_in"))}</button>`;
-    return card(`q${p.id}`, `${w.title} · ${w.subject}`, body);
+    return card(`q${p.id}`, w.title === w.subject ? w.title : `${w.title} · ${w.subject}`, body);
   }).join("");
 }
 function sendHeld(): boolean { if (!S.online) return false; for (const x of DONE) TEACH.handIn(x.work, x.learner, "online", x.day); DONE = []; if (!HELD.length) return false; for (const h of HELD) BANK.handIn(h.paper, h.learner, h.answers, nowS(), /,/.test((1.5).toLocaleString(C.locale())) ? "," : "."); HELD = []; return true; }
@@ -227,6 +244,8 @@ function act(a: string): void {
   else if (k === "unname") said(CARE.unname(ME, l, v));
   else if (k === "agree") said(CARE.agree(ME, l, v as "bus" | "health"));
   else if (k === "stop") said(CARE.stopAgree(ME, l, v as "bus" | "health"));
+  else if (k === "spon" && S.online) said(HELP.agree(ME, v, a.endsWith(":yes")));
+  else if (k === "askm" && S.online) { const r = PATHS.appeal(ME, l, ASK.work, ASK.why); NOTE = r.ok ? { ok: true, text: t("fam_mark_wait") } : { ok: false, text: t(r.why === "reason_missing" ? "ct_why_reason" : "sch_why_not_allowed") }; if (r.ok) ASK = { work: "", why: "" }; }
   else if (k === "sign" && S.online) said(LIFE.sign(ME, v));
   else if (k === "away" && S.online) { const from = AWAY.from || dayAt(0), to = AWAY.to && AWAY.to >= from ? AWAY.to : from, r = LIFE.sayAway(ME, l, from, to, AWAY.why); NOTE = r.ok ? { ok: true, text: t("acl_ok_kept") } : { ok: false, text: t(r.why === "reason_missing" ? "ct_why_reason" : "sch_why_not_allowed") }; if (r.ok) AWAY = { from: "", to: "", why: "" }; }
   else if ((k === "payin" || k === "limit") && S.online) { const n = minor(PURSE[k === "limit" ? "limit" : "add"]), r = n === null ? { ok: false } : k === "limit" ? LIFE.setLimit(ME, l, n) : LIFE.payIn(ME, l, n); NOTE = r.ok ? { ok: true, text: t(k === "limit" ? "acl_ok_kept" : "fam_pay_wait") } : { ok: false, text: t("sch_why_figure") }; if (r.ok) { PURSE[k === "limit" ? "limit" : "add"] = ""; S.ticks = 0; } }
@@ -241,17 +260,17 @@ function act(a: string): void {
   else if (k === "pay" && S.online) { FEES.pay(ME, E.guardians.find((g) => g.person === ME)!.household, Number(v), "link"); S.ticks = 0; }
   draw();
 }
-const STATES = ["today", "absent", "home", "limited", "card", "no_card", "plan", "no_exams", "quiz", "quiz_on", "quiz_back", "home_days", "learning_plan", "messages", "urgent", "small_child", "leave_pass", "fees", "money_ahead"];
+const STATES = ["today", "absent", "home", "limited", "card", "no_card", "plan", "no_exams", "quiz", "quiz_on", "quiz_back", "home_days", "learning_plan", "messages", "urgent", "small_child", "leave_pass", "sponsor", "mark_asked", "fees", "money_ahead"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
-  stateButtons($("#stateButtons"), STATES, (k) => { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; seed(k); S.view = k === "card" || k === "no_card" ? "card" : k === "plan" || k === "home_days" || k === "no_exams" || k.startsWith("quiz") ? "plan" : k === "fees" || k === "money_ahead" ? "fees" : "today"; draw(); });
+  stateButtons($("#stateButtons"), STATES, (k) => { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; seed(k); S.view = k === "card" || k === "no_card" || k === "mark_asked" ? "card" : k === "plan" || k === "home_days" || k === "no_exams" || k.startsWith("quiz") ? "plan" : k === "fees" || k === "money_ahead" ? "fees" : "today"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (!DEV.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { DEV.key(e); });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.id === "fetch") FETCH = plain(i.value).slice(0, 60);
-    const w = /^(away|purse):(\w+)$/.exec(i.dataset["in"] ?? ""); if (w) { if (w[1] === "away") AWAY[w[2] as "why"] = plain(i.value).slice(0, 200); else PURSE[w[2] as "add"] = plain(i.value).slice(0, 14); }
+    const w = /^(away|purse|askm):(\w+)$/.exec(i.dataset["in"] ?? ""); if (w) { if (w[1] === "askm") ASK[w[2] as "why"] = plain(i.value).slice(0, 300); else if (w[1] === "away") AWAY[w[2] as "why"] = plain(i.value).slice(0, 200); else PURSE[w[2] as "add"] = plain(i.value).slice(0, 14); }
     const q = /^q:([^:]+):([^:]+)(?::(\d+))?$/.exec(i.dataset["in"] ?? ""); if (q) { const x = BANK.sheet(q[1]!, S.child).find((y) => y.id === q[2]); if (x) { if (q[3] === undefined) TYPED[x.id] = plain(i.value).slice(0, 2_000); else sheetPlace(TYPED, x, Number(q[3]), i.value); AT[x.id] = nowS(); } } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(c, S, DATA)) panel(); if (c.dataset["ctl"] === "lang" || c.dataset["ctl"] === "country") seed(); if (c.dataset["ctl"] === "turn") turnNow(); sendHeld(); draw(); });
   // the sandbox provider answers a waiting payment after a moment, only while the phone is online

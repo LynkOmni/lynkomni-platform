@@ -1600,6 +1600,8 @@
     "sch_house",
     "sch_skills",
     "sch_courses",
+    "sch_support",
+    "sch_better",
     "sch_health",
     "sch_gate",
     "sch_bus",
