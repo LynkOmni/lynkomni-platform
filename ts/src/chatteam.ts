@@ -10,22 +10,24 @@ import { bizAdd } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { caDecide } from "./chatassist.js";
-import type { CaCard, CaPack, CaTest } from "./chatassist.js";
+import type { CaArticles, CaCard, CaPack, CaTest } from "./chatassist.js";
 
 const TE = CHAT_WORLD.team;
 
 // ---- 36. side threads ---------------------------------------------------------------------------------------------------------------
-export interface SideThread { id: string; conv: string; with: { kind: "team" | "supplier"; id: string }; lines: { id: string; by: string; text: string; file: string | null; at: number }[]; open: boolean }
+/** email: a supplier with no account; id is their address, and they answer by email. */
+export type SideKind = "team" | "supplier" | "email";
+export interface SideThread { id: string; conv: string; with: { kind: SideKind; id: string }; lines: { id: string; by: string; text: string; file: string | null; at: number }[]; open: boolean }
 export class SideThreads {
   all = new Map<string, SideThread>(); private n = 0; private byConv = new Map<string, SideThread[]>();
   constructor(public plan: CwPlan) {}
   /** Nothing of the customer's chat goes along by itself: the staff member writes what the other side needs to know. */
   open(conv: string, to: SideThread["with"]): CwRes {
-    const p = CHAT_WORLD.plans[this.plan]; if (!p.side_threads || (to.kind === "supplier" && !p.suppliers)) return { ok: false, why: "plan" };
+    const p = CHAT_WORLD.plans[this.plan]; if (!p.side_threads || (to.kind !== "team" && !p.suppliers)) return { ok: false, why: "plan" };
     const id = `sd-${++this.n}`, t: SideThread = { id, conv, with: { ...to }, lines: [], open: true }; this.all.set(id, t); (this.byConv.get(conv) ?? this.byConv.set(conv, []).get(conv)!).push(t); return { ok: true, id };
   }
   /** as says who speaks: one of the business's own people, or the other side of this very thread. */
-  write(id: string, as: "staff" | { kind: "team" | "supplier"; id: string }, by: string, text: string, at: number, file: string | null = null): CwRes {
+  write(id: string, as: "staff" | { kind: SideKind; id: string }, by: string, text: string, at: number, file: string | null = null): CwRes {
     const t = this.all.get(id); if (!t || !t.open || (as !== "staff" && (as.kind !== t.with.kind || as.id !== t.with.id))) return { ok: false, why: "missing" }; if (!text.trim() && !file) return { ok: false, why: "empty" };
     const m = `${id}.${t.lines.length + 1}`; t.lines.push({ id: m, by, text, file, at }); return { ok: true, id: m };
   }
@@ -63,11 +65,11 @@ export class CallDesk {
 
 // ---- 41. chat paths without code ----------------------------------------------------------------------------------------------------
 export interface PathStep { id: string; kind: (typeof TE.path_kinds)[number]; text: string; next?: string; choices?: { label: string; to: string }[] }
-export interface ChatPath { id: string; name: string; start: string; steps: PathStep[]; by: string; tried: string | null; live: string | null; approvedBy: string | null }
+export interface ChatPath { id: string; name: string; start: string; steps: PathStep[]; by: string; tried: string | null; live: string | null; approvedBy: string | null; /** What customers walk now: the last version someone else approved, kept while a newer one is written. */ running: { start: string; steps: PathStep[] } | null }
 export class ChatPaths {
   all: ChatPath[] = []; private n = 0;
   constructor(public plan: CwPlan) {}
-  save(o: { id?: string; name: string; start: string; steps: PathStep[] }, by: string): CwRes { const old = this.all.find((p) => p.id === o.id); if (!old) { const max = CHAT_WORLD.plans[this.plan].paths; if (max !== null && this.all.length >= max) return { ok: false, why: "plan" }; } if (!o.name.trim() || !o.steps.length || o.steps.length > TE.path_steps_max) return { ok: false, why: "steps" }; const id = old?.id ?? `pa-${++this.n}`, p: ChatPath = { id, name: o.name.trim(), start: o.start, steps: o.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })), by, tried: null, live: old?.live ?? null, approvedBy: old?.approvedBy ?? null }; if (old) this.all[this.all.indexOf(old)] = p; else this.all.push(p); return { ok: true, id }; }
+  save(o: { id?: string; name: string; start: string; steps: PathStep[] }, by: string): CwRes { const old = this.all.find((p) => p.id === o.id); if (!old) { const max = CHAT_WORLD.plans[this.plan].paths; if (max !== null && this.all.length >= max) return { ok: false, why: "plan" }; } if (!o.name.trim() || !o.steps.length || o.steps.length > TE.path_steps_max) return { ok: false, why: "steps" }; const id = old?.id ?? `pa-${++this.n}`, p: ChatPath = { id, name: o.name.trim(), start: o.start, steps: o.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })), by, tried: null, live: old?.live ?? null, approvedBy: old?.approvedBy ?? null, running: old?.running ?? null }; if (old) this.all[this.all.indexOf(old)] = p; else this.all.push(p); return { ok: true, id }; }
   static print(p: ChatPath): string { return shaHex(sha256(shaUtf8(JSON.stringify([p.start, p.steps])))); }
   /** What is wrong with a path, step by step: a step that leads nowhere, one nobody reaches, a circle no choice leaves, and no way to a person. */
   static problems(p: ChatPath): { step: string; why: "missing" | "empty" | "unreached" | "circle" | "no_person" | "double" }[] {
@@ -79,24 +81,24 @@ export class ChatPaths {
     if (![...seen].some((id) => by.get(id)!.kind === "person")) out.push({ step: "", why: "no_person" }); return out;
   }
   /** Tried with sample customers: each is a list of choices; nothing is sent. "person" typed anywhere always reaches a person. */
-  static walk(p: ChatPath, answers: readonly string[]): { steps: string[]; ends: "end" | "person" | "waiting" } {
+  static walk(p: Pick<ChatPath, "start" | "steps">, answers: readonly string[]): { steps: string[]; ends: "end" | "person" | "waiting" } {
     const by = new Map(p.steps.map((s) => [s.id, s])), steps: string[] = []; let id = p.start, i = 0;
     for (let guard = 0; guard < 1000; guard++) { const s = by.get(id); if (!s) return { steps, ends: "person" }; steps.push(id); if (s.kind === "end" || s.kind === "person") return { steps, ends: s.kind }; if (s.kind === "say") { id = s.next ?? ""; continue; } const a = answers[i++]; if (a === undefined) return { steps, ends: "waiting" }; if (a === "person") return { steps, ends: "person" }; if (s.kind === "ask") { id = s.next ?? ""; continue; } const c = s.choices!.find((x) => x.label === a); if (c) id = c.to; }
     return { steps, ends: "person" };
   }
   try(id: string): CwRes { const p = this.all.find((x) => x.id === id); if (!p) return { ok: false, why: "missing" }; const bad = ChatPaths.problems(p); if (bad.length) return { ok: false, why: bad[0]!.why }; p.tried = ChatPaths.print(p); return { ok: true }; }
-  switchOn(id: string, by: string): CwRes { const p = this.all.find((x) => x.id === id); if (!p) return { ok: false, why: "missing" }; if (by === p.by) return { ok: false, why: "own" }; if (p.tried !== ChatPaths.print(p)) return { ok: false, why: "try_first" }; p.live = p.tried; p.approvedBy = by; return { ok: true }; }
+  switchOn(id: string, by: string): CwRes { const p = this.all.find((x) => x.id === id); if (!p) return { ok: false, why: "missing" }; if (by === p.by) return { ok: false, why: "own" }; if (p.tried !== ChatPaths.print(p)) return { ok: false, why: "try_first" }; p.live = p.tried; p.approvedBy = by; p.running = { start: p.start, steps: p.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })) }; return { ok: true }; }
 }
 
 // ---- 43. practice conversations -------------------------------------------------------------------------------------------------------
 export interface Practice { asked: number; stopped: { card: string; lang: string; wrong: number; example: string }[]; go: string[] }
 /** expect is the answer's text written by hand beside the question, or "person". Every changed answer is tried in each language; an answer
  *  that says something else than expected, or that takes a question meant for another, is stopped. The others may go on by themselves. */
-export function practise(now: CaPack, changed: readonly CaCard[], tests: readonly (CaTest & { says?: string })[]): CwRes & { result?: Practice } {
+export function practise(now: CaPack, changed: readonly CaCard[], tests: readonly (CaTest & { says?: string })[], articles: CaArticles | null = null): CwRes & { result?: Practice } {
   if (tests.length < TE.practice_min) return { ok: false, why: "too_few_tests" }; const ids = new Set(changed.map((c) => c.id)), next: CaPack = { ...now, cards: [...now.cards.filter((c) => !ids.has(c.id)), ...changed] };
   for (const c of changed) for (const l of Object.keys(c.texts)) if (!tests.some((t) => t.expect === c.id && t.lang === l)) return { ok: false, why: "untested" };
   const bad = new Map<string, Practice["stopped"][number]>(), note = (card: string, lang: string, text: string): void => { const k = `${card}|${lang}`, b = bad.get(k); if (b) b.wrong++; else bad.set(k, { card, lang, wrong: 1, example: text }); };
-  for (const t of tests) { const d = caDecide(next, t.text, t.lang), got = d.do === "answer" ? d.card : "person"; if (got !== t.expect) { if (ids.has(got)) note(got, t.lang, t.text); else if (ids.has(t.expect)) note(t.expect, t.lang, t.text); } else if (ids.has(got) && t.says !== undefined && next.cards.find((c) => c.id === got)!.texts[t.lang]?.answer !== t.says) note(got, t.lang, t.text); }
+  for (const t of tests) { const d = caDecide(next, t.text, t.lang, articles), got = d.do === "answer" ? d.card : "person"; if (got !== t.expect) { if (ids.has(got)) note(got, t.lang, t.text); else if (ids.has(t.expect)) note(t.expect, t.lang, t.text); } else if (ids.has(got) && t.says !== undefined && next.cards.find((c) => c.id === got)!.texts[t.lang]?.answer !== t.says) note(got, t.lang, t.text); }
   const stopped = [...bad.values()], out = new Set(stopped.map((s) => s.card)); return { ok: true, result: { asked: tests.length, stopped, go: changed.map((c) => c.id).filter((id) => !out.has(id)) } };
 }
 
@@ -105,10 +107,10 @@ export interface Branch { id: string; brand: string; langs: readonly string[]; c
 export class Branches {
   all = new Map<string, Branch>(); private count = new Map<string, number>();
   add(b: Branch): void { this.all.set(b.id, b); }
-  /** The branch of the code, the order or the shop page a person came from. Only without one is it chosen: the same brand, their language, open first. Never another brand. */
+  /** The branch of the code, the order or the shop page a person came from. Only without one is it chosen: the same brand, with someone at work, their language, open first. Never another brand. */
   branchFor(o: { branch?: string; brand: string; lang: string }, at: number): { branch: string; why: "came_from" | "chosen" } | null {
     const b = o.branch ? this.all.get(o.branch) : undefined; if (b && b.brand === o.brand) { this.took(b.id); return { branch: b.id, why: "came_from" }; }
-    const pick = [...this.all.values()].filter((x) => x.brand === o.brand).sort((x, y) => Number(y.langs.includes(o.lang)) - Number(x.langs.includes(o.lang)) || bizAdd(x.cal, at, 1) - bizAdd(y.cal, at, 1) || (this.count.get(x.id) ?? 0) - (this.count.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1))[0]; if (!pick) return null; this.took(pick.id); return { branch: pick.id, why: "chosen" };
+    const same = [...this.all.values()].filter((x) => x.brand === o.brand), staffed = same.filter((x) => x.people > 0), pick = (staffed.length ? staffed : same).sort((x, y) => Number(y.langs.includes(o.lang)) - Number(x.langs.includes(o.lang)) || bizAdd(x.cal, at, 1) - bizAdd(y.cal, at, 1) || (this.count.get(x.id) ?? 0) - (this.count.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1))[0]; if (!pick) return null; this.took(pick.id); return { branch: pick.id, why: "chosen" };
   }
   private took(id: string): void { this.count.set(id, (this.count.get(id) ?? 0) + 1); }
   totals(): { all: number; brand: Record<string, number>; branch: Record<string, number> } { const t = { all: 0, brand: {} as Record<string, number>, branch: {} as Record<string, number> }; for (const [id, n] of this.count) { t.all += n; t.branch[id] = n; const b = this.all.get(id)!.brand; t.brand[b] = (t.brand[b] ?? 0) + n; } return t; }

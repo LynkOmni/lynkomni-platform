@@ -10,7 +10,7 @@ import { zip } from "./outputs.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 interface TdChoice { id: string; is: string; of?: readonly string[]; storage: string | null }
-export interface TdAddress { id: string; label: string; text: string }
+export interface TdAddress { id: string; label: string; text: string; look_for?: string }
 const TD_FOLLOW = MY_DATA.follow, TD_CHOICES = TD_FOLLOW.choices as readonly TdChoice[];
 export const TD_PARTS = MY_DATA.download.parts as readonly string[];
 export const TD_LABELS = TD_FOLLOW.addresses.labels as readonly string[];
@@ -64,7 +64,7 @@ export async function tdSettings(bytes: Uint8Array): Promise<Record<string, unkn
 
 export class TakeData {
   parts = new Set<string>(TD_PARTS); told: { level: "success" | "error"; word: string; how?: string; n?: number } | null = null;
-  storage: "none" | "asked" | "on" = "none"; copy: "" | "sent" | "confirmed" | "failed" = ""; apart = false; label = TD_LABELS[0]!; typed = ""; private n = 0;
+  storage: "none" | "asked" | "on" = "none"; copy: "" | "sent" | "confirmed" | "failed" = ""; apart = false;
   constructor(readonly addresses: TdAddress[] = []) {}
   say(word: string, how?: string, n?: number): void { this.told = { level: how ? "error" : "success", word, ...(how ? { how } : {}), ...(n === undefined ? {} : { n }) }; }
   /** One act of the person; the host makes and delivers the file when it says "make" or "send", after the fresh check. */
@@ -77,11 +77,6 @@ export class TakeData {
     if (what === "disconnect") { this.storage = "none"; this.copy = ""; }
     if (what === "apart") this.apart = !this.apart;
     if (what === "addrdrop") { const i = this.addresses.findIndex((v) => v.id === x); if (i >= 0) { this.addresses.splice(i, 1); this.say("pd_ok_deleted"); } }
-    if (what === "addradd") {
-      const text = this.typed.trim().replace(/\s+/g, " "), same = this.addresses.some((v) => v.text.toLowerCase() === text.toLowerCase()), bad = same ? null : tdAddressProblem(this.label, text, this.addresses.length);
-      if (bad) this.say(bad === "secret" ? "pd_err_secret" : "pd_err_empty", "pd_how_address");
-      else { if (!same) this.addresses.push({ id: `a${++this.n}`, label: this.label, text }); this.typed = ""; this.say("pd_ok_time"); }
-    }
     return "";
   }
   /** Only the storage's own answers, brought by the cloud. */
@@ -96,13 +91,12 @@ export function takeDataHtml(D: TakeData, L: TdLook): string {
   const tick = (act: string, on: boolean, text: string): string => `<label class="switch"><input type="checkbox" data-act="${e(p + act)}"${on ? " checked" : ""}><span>${e(text)}</span></label>`;
   const copy = L.soon ?? (D.storage === "on" ? `${D.copy ? `<p class="md-state" role="status">${L.icon(D.copy === "confirmed" ? "ui-check" : D.copy === "failed" ? "ui-close" : "ui-sync")}<span>${e(t(`pd_copy_${D.copy}`))}</span></p>` : ""}<div class="actions">${btn("send", "pd_send", "primary", "", D.parts.size ? " data-wait" : ` disabled data-why="${e(t("pd_how_parts"))}"`)}${btn("disconnect", "remove", "secondary", t("pd_copy"))}</div>`
     : D.storage === "asked" ? `<p class="md-state" role="status">${L.icon("ui-sync")}<span>${e(t("pd_copy_asked"))}</span></p>` : `<div class="actions">${btn("connect", "pd_connect")}</div>`);
-  const list = D.addresses.map((a) => `<li><span class="md-what">${e(t(`pd_l_${a.label}`))}<span class="note"><bdi>${e(a.text)}</bdi></span></span>${btn(`addrdrop:${a.id}`, "pd_delete", "secondary", a.text)}</li>`).join("");
+  const list = D.addresses.map((a) => `<li><span class="md-what">${e(t(`pd_l_${a.label}`))}<span class="note"><bdi>${e(a.text || a.look_for)}</bdi></span></span>${btn(`addrdrop:${a.id}`, "pd_delete", "secondary", a.text || a.look_for)}</li>`).join("");
   return `<section class="md md-take">${told}<ul class="md-list">
     <li data-item="take"><h2>${e(t("pd_take"))}</h2><p class="muted">${e(t("pd_take_note"))}</p>${L.held}<div class="md-ticks">${TD_PARTS.map((k) => tick(`part:${k}`, D.parts.has(k), t(tdPartWord(k)))).join("")}</div><div class="actions">${btn("make", "pd_make", "primary", "", D.parts.size ? " data-wait" : ` disabled data-why="${e(t("pd_how_parts"))}"`)}</div></li>
     <li data-item="copy"><h2>${e(t("pd_copy"))}</h2><p class="muted">${e(t("pd_copy_note"))}</p>${copy}</li>
     <li data-item="follow"><h2>${e(t("pd_follow"))}</h2><p class="muted">${e(t("pd_follow_note"))}</p>${tick("apart", D.apart, t("pd_apart"))}</li>
     <li data-item="back"><h2>${e(t("pd_back"))}</h2><p class="muted">${e(t("pd_back_note"))}</p><div class="bd-acts"><input class="bd-file" id="tdFile" type="file" accept=".zip" data-file="${e(p)}back"><label class="secondary bd-upload" for="tdFile">${L.icon("ui-plus")}<span>${e(t("pd_pick"))}</span></label></div></li>
     <li data-item="addresses"><h2>${e(t("pd_addr"))}</h2>${list ? `<ul class="md-lines">${list}</ul>` : ""}
-      ${D.addresses.length >= TD_FOLLOW.addresses.most ? `<p class="muted">${e(t("pd_err_full", { n: TD_FOLLOW.addresses.most }))}</p>` : `<label class="md-time" for="tdLabel"><span>${e(t("pd_addr_label"))}</span><select id="tdLabel" data-in="${e(p)}label">${TD_LABELS.map((l) => `<option value="${l}"${l === D.label ? " selected" : ""}>${e(t(`pd_l_${l}`))}</option>`).join("")}</select></label>
-      <label class="md-time" for="tdAddr"><span>${e(t("pd_addr_text"))}</span><input id="tdAddr" class="text" data-in="${e(p)}addr" data-draft autocomplete="street-address" maxlength="${TD_FOLLOW.addresses.most_letters}" value="${e(D.typed)}" placeholder="${e(t("pd_eg_addr"))}"></label><div class="actions">${btn("addradd", "pd_addr_add")}</div>`}</li></ul></section>`;
+      <div class="actions"><button type="button" class="secondary" data-act="go:addresses"><span>${e(t("ad_add"))}</span></button></div></li></ul></section>`;
 }

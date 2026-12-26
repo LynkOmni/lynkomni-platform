@@ -7,7 +7,7 @@ ever kept by a browser or a proxy; a word sent twice is refused; words LynkOmni 
 import base64, json
 from urllib.parse import parse_qsl, quote, unquote_plus, urlsplit
 
-from core import elsewhere as E
+from core import elsewhere as E, ways_in as W
 
 STATUS = {"invalid_client": 401, "invalid_token": 401, "slow_down": 400, "temporarily_unavailable": 503}
 PRIVATE = {"cache-control": "no-store", "pragma": "no-cache", "x-content-type-options": "nosniff"}
@@ -106,6 +106,9 @@ class Web:
     def _to(s, h, status, doc): return s._say(status, doc, {**PRIVATE, **({"access-control-allow-origin": h["origin"], "access-control-allow-credentials": "true", "vary": "origin"} if h.get("origin") else {})})
     @staticmethod
     def _own_cookie(h): return next((v for k, _, v in (c.strip().partition("=") for c in h.get("cookie", "").split(";")) if k == E.REG["window"]["cookie"]), None)
+    def change_password(s, u, **_):
+        """The standard address password managers open (catalog/ways-in.v1.json password.change_address): one step to the account's Security page."""
+        return 302, {"location": W.change_password_address(u.path), "cache-control": "no-store"}, ""
     def window_root(s, **_): return s._say(200, s.e.window.root(), OPEN)
     def window_config(s, **_): return s._say(200, s.e.window.config(), OPEN)
     def window_accounts(s, h, now, **_): return s._say(200, s.e.window.accounts(h, s._own_cookie(h), now))
@@ -136,5 +139,5 @@ class Web:
 
 
 ROUTES = {"/.well-known/openid-configuration": (("GET",), "discovery"), "/.well-known/oauth-authorization-server": (("GET",), "discovery"), "/keys": (("GET",), "keys"), "/authorize": (("GET", "POST"), "authorize"), "/par": (("POST",), "pushed"), "/token": (("POST",), "token"),
-          "/userinfo": (("GET", "POST"), "userinfo"), "/revoke": (("POST",), "revoke"), "/device": (("POST",), "device"), "/.well-known/web-identity": (("GET",), "window_root"), "/window/config.json": (("GET",), "window_config"), "/window/accounts": (("GET",), "window_accounts"),
+          "/userinfo": (("GET", "POST"), "userinfo"), "/revoke": (("POST",), "revoke"), "/device": (("POST",), "device"), "/.well-known/change-password": (("GET",), "change_password"), "/.well-known/web-identity": (("GET",), "window_root"), "/window/config.json": (("GET",), "window_config"), "/window/accounts": (("GET",), "window_accounts"),
           "/window/app": (("GET",), "window_app"), "/window/answer": (("POST",), "window_answer"), "/window/stop": (("POST",), "window_stop"), "/.well-known/openid-credential-issuer": (("GET",), "cards_issuer"), "/.well-known/jwt-vc-issuer": (("GET",), "cards_keys"), "/cards/card": (("POST",), "card"), "/cards/ask": (("GET", "POST"), "card_ask"), "/cards/answer": (("POST",), "card_answer"), "/cards/result": (("POST",), "card_result"), "/cards/status/": (("GET",), "card_status")}

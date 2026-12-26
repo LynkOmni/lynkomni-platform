@@ -123,3 +123,10 @@
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
+/* a business's own picture inside the ring, until its logo is there (LynkChat 35) */
+.cw-shop { inline-size: 44px; block-size: 44px; align-items: center; justify-content: center; background: var(--brand-subtle); color: var(--brand-ink); }
+.cw-shop > :first-child { inline-size: 24px; block-size: 24px; border-radius: 0; }
+/* a translated message in the team inbox: its language and the way to the original (LynkChat 27) */
+.cc-read { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 8px; }
+.ch-text a { display: inline-block; padding-block: 14px; margin-block: -10px; color: inherit; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
+.pc .lf-msg + .lf-msg { margin-block-start: 8px; }
