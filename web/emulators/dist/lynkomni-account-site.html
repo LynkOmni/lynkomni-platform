@@ -1480,6 +1480,9 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .kc-answer[data-result="waiting"] { background: var(--status-info-bg); color: var(--status-info-text); border-color: var(--status-info-border); }
 .kc-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr)); gap: 10px 16px; margin: 0; }
 .kc-facts dt { font: 600 13px var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
+.kc-facts .bg-now { font: 700 28px/1.2 var(--font-heading); font-variant-numeric: tabular-nums; }
+.bg-mine { display: grid; gap: 10px; }
+.bg-mine > * { margin: 0; }
 .kc-facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
 .kc-cam { inline-size: min(100%, 320px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: var(--radius-card); background: var(--bg-subtle); }
 .kc-cam video { inline-size: 100%; block-size: 100%; object-fit: cover; }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OvAPnUx1pkRCnjPiPE8KZL8XaqHwnzb/aD/JXmTaKd8=' 'sha256-h1HGwQ6GMGDfhyRk8OjXYyh3Z6hRqSxzooVXt3C0jPk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OvAPnUx1pkRCnjPiPE8KZL8XaqHwnzb/aD/JXmTaKd8=' 'sha256-HpKA1IxzNdvIRy+3pwiUeTP+ESu+VRizcP0WbYWPz+I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1497,6 +1497,9 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .kc-answer[data-result="waiting"] { background: var(--status-info-bg); color: var(--status-info-text); border-color: var(--status-info-border); }
 .kc-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr)); gap: 10px 16px; margin: 0; }
 .kc-facts dt { font: 600 13px var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
+.kc-facts .bg-now { font: 700 28px/1.2 var(--font-heading); font-variant-numeric: tabular-nums; }
+.bg-mine { display: grid; gap: 10px; }
+.bg-mine > * { margin: 0; }
 .kc-facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
 .kc-cam { inline-size: min(100%, 320px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: var(--radius-card); background: var(--bg-subtle); }
 .kc-cam video { inline-size: 100%; block-size: 100%; object-fit: cover; }
@@ -54113,7 +54116,7 @@ class BgDesk {
         const list = this.rows.length ? `<div class="dg-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${heads.map((h) => `<th>${bgEsc(h)}</th>`).join("")}</tr></thead><tbody>${this.rows.map((r) => `<tr>${tr(r)}</tr>`).join("")}</tbody></table></div>` : `<div class="of-empty"><p>${bgEsc(t("kg_none"))}</p><div class="acl-acts">${this.b("sample", "so_load_sample")}</div></div>`;
         const give = no ? `<section class="of-form"><h2>${bgEsc(t("kg_give"))}</h2><div class="acl-form"><label class="of-field" for="bgName"><span>${bgEsc(t("crl_f_name"))}</span><input id="bgName" data-in="of:kd:bg:name" data-draft autocomplete="off" value="${bgEsc(this.name)}" placeholder="${bgEsc(t("of_grid_eg", { x: "Ana K." }))}"></label><label class="of-field" for="bgKind"><span>${bgEsc(t("acl_col_journal_kind"))}</span><select id="bgKind" data-in="of:kd:bg:kind">${BA.kinds.map((k) => `<option value="${k}"${k === this.kind ? " selected" : ""}>${bgEsc(t(`kg_k_${k}`))}</option>`).join("")}</select></label></div><p class="note">${bgEsc(t("kg_new_ends"))}</p><div class="acl-acts">${this.b("give", "kg_give", "primary")}</div></section>` : `<p class="note">${bgEsc(t("kg_plan_what"))}</p>`;
         return `${note ? noticeHtml(t, note.ok ? { level: "success", text: t(note.word) } : { level: "error", text: t(note.word), how: t(note.word === "kd_err_role" ? "fd_ask_manager" : "acl_fix_and_save") }) : ""}${copies.map((r) => noticeHtml(t, { level: "warning", text: `${r.name}: ${t("kg_copied")}`, how: t("kg_new_ends") })).join("")}
-      <p class="note">${bgEsc(t("kg_rule"))}</p>${list}${mine ? `<section class="of-form"><h2><bdi>${bgEsc(mine.name)}</bdi></h2>${bgMineHtml(this.l, mine, BA_SAMPLE.business)}</section>` : ""}${give}<h2>${bgEsc(t("kg_title"))}</h2>${this.ask.html()}`;
+      ${list}${mine ? `<section class="of-form"><h2><bdi>${bgEsc(mine.name)}</bdi></h2>${bgMineHtml(this.l, mine, BA_SAMPLE.business)}</section>` : ""}${give}<h2>${bgEsc(t("kg_title"))}</h2>${this.ask.html()}`;
     }
     act(who, a) {
         const [k = "", v = ""] = a.split(":");
