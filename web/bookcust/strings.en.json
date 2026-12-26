@@ -883,5 +883,15 @@
  "bc_g_f_given": "Brought to you. Enjoy!",
  "bc_g_f_back": "It cannot be brought. {amount} comes back to you.",
  "bc_g_f_none": "It cannot be brought. You pay nothing.",
- "bc_g_w_chair": "A wheelchair place is only for someone who had one."
+ "bc_g_w_chair": "A wheelchair place is only for someone who had one.",
+ "bc_pass_left": "Visits left: {n}",
+ "bc_gift_over": "{amount} stays on a new gift code. Write it down: it shows only once.",
+ "bc_gift_paid": "The gift paid {amount}.",
+ "bc_gift_no": "This gift code does not work here. Check the code and its last day.",
+ "bc_extra_no": "That did not work. Nothing was changed.",
+ "bc_rate": "How was it?",
+ "bc_rate_more": "Tell the business more, if you like",
+ "bc_rate_eg": "The room was clean and quiet.",
+ "bc_rate_send": "Send my stars",
+ "bc_rate_thanks": "Thank you. Your stars are in."
 }

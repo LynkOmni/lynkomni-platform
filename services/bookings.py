@@ -165,7 +165,7 @@ class LiveBookings:
         """The person's own booking, as the page's engine keeps one (ts/src/booklive.ts Bk). The ticket's code is never here: it was given once."""
         keep = ("service", "units", "session", "seats", "from", "to", "guests", "source", "quote", "state", "until", "made", "owed_back", "cash", "asked", "coming", "fee", "first", "dispute", "clash", "ask", "pass")
         money = lambda l: [{"amount": x["amount"], "ref": f"{n}", "t": x["t"]} for n, x in enumerate(l)]
-        return {"id": b["told"]["id"], **{k: b[k] for k in keep}, "paid": money(b["paid"]), "back": money(b["back"]), "log": [{"t": x["t"], "what": x["what"], "by": ""} for x in b["log"]], "shared": s._parts(m, b["told"]["id"]) if b["state"] == "held" else []}
+        return {"id": b["told"]["id"], **{k: b[k] for k in keep}, "paid": money(b["paid"]), "back": money(b["back"]), "log": [{"t": x["t"], "what": x["what"], "by": ""} for x in b["log"]], "shared": s._parts(m, b["told"]["id"]) if b["state"] == "held" else [], "reviewed": b["id"] in s.engine(m).s["plus"]["reviews"]}
 
     def public(s, m, now=None):
         """What anybody may see of a business that takes bookings, also without an account."""
@@ -222,7 +222,7 @@ class LiveBookings:
         return i
 
     def _book(s, e, m, who, a): return s._out(e, e.book(s._mine_only(e, m, who, a)))
-    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(m, e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])], "waits": s._waits(e, m, who, a)["waits"]}
+    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(m, e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])], "waits": s._waits(e, m, who, a)["waits"], "passes": [x for x in s._passes(e, m, who, a)["passes"] if not e.may(who, "desk") and x["left"] and x["until"] > s.t]}
 
     def _cancel(s, e, m, who, a):
         i = s._mine_only(e, m, who, a); return e.cancel(i, "customer" if e.get(i)["customer"] == who else "business", who)

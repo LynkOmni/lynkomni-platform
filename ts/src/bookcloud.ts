@@ -18,7 +18,7 @@ const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map(
 interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"] }
 export interface BdPart { who: string; amount: number; paid: boolean }
 export class BookCloud {
-  /** Asked, and not yet answered: the page shows that it waits, and a second press does nothing. */ busy = false; /** Who paid their part of a booking that several people pay. */ parts = new Map<string, BdPart[]>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
+  /** Asked, and not yet answered: the page shows that it waits, and a second press does nothing. */ busy = false; /** The person's own passes with visits left, by business. */ private passes = new Map<string, { id: string; name: string; services: string[]; left: number; until: number }[]>(); private rated = new Set<string>(); /** Who paid their part of a booking that several people pay. */ parts = new Map<string, BdPart[]>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
   /** The business's own rules and last-minute offers, so the page and the cloud give the same price and the same free times. */ readonly plus: LiveBookingPlus;
   constructor(private call: BdCall, private h: BdHost, readonly book: LiveBooking) { this.plus = new LiveBookingPlus(book, () => ""); }
   draw(): void { this.h.after(); }
@@ -31,12 +31,12 @@ export class BookCloud {
   }
   /** What a business has and what is taken now, with the person's own bookings there. False when it could not be asked: what was shown before stays. */
   async open(m: string): Promise<boolean> {
-    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[] })[];
+    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[]; reviewed?: boolean })[]; this.passes.set(m, (mine["passes"] ?? []) as never);
     const others = L.sessions.filter((s) => s.taken).map((s): Bk => ({ id: p(`t-${s.id}`), service: p(s.service), units: [], session: p(s.id), seats: s.gone, from: s.from, to: s.to, guests: s.taken, customer: "", source: "own_link", quote: { lines: [], total: 0, currency: "", deposit: 0, late_fee: 0, no_show_fee: 0, rule: "flexible", free_until: null, start: s.from }, state: "confirmed", until: null, made: 0, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: false, log: [], dispute: null, clash: null, ask: { guests: s.taken }, pass: null }));
     this.book.mirror(`${m}.`, {
       places: L.places.map((x) => ({ ...x, id: p(x.id) })), units: L.units.map((u) => ({ ...u, id: p(u.id), place: p(u.place) })), sessions: L.sessions.map((s) => ({ id: p(s.id), service: p(s.service), from: s.from, to: s.to, room: s.room, seats: s.seats, stopped: s.stopped })),
       services: L.services.map((s) => ({ ...s, id: p(s.id), place: p(s.place), needs: s.needs.map((n) => n.map(p)), joins: s.joins.map((n) => n.map(p)) })), busy: L.busy.map((b): BkBusy => ({ ...b, unit: p(b.unit), why: "", outside: null })),
-      bookings: [...others, ...own.map(({ shared, ...b }) => { this.at.set(b.id, m); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
+      bookings: [...others, ...own.map(({ shared, reviewed, ...b }) => { this.at.set(b.id, m); if (reviewed) this.rated.add(b.id); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
     });
     for (const s of L.services) { const id = p(s.id), r = L.more?.rules[s.id], o = L.more?.last[s.id], f = L.more?.forms[s.id]; if (r) this.plus.rules.set(id, r); else this.plus.rules.delete(id); if (o) this.plus.last.set(id, o); else this.plus.last.delete(id); if (f) this.plus.forms.set(id, f); else this.plus.forms.delete(id); }
     return true;
@@ -68,6 +68,10 @@ export class BookCloud {
   async own_step(op: "book" | "cancel" | "change" | "coming" | "self_in" | "dispute" | "pass_on", booking: string, a: Record<string, unknown> = {}): Promise<BdAnswer | null> { const m = this.at.get(booking); return m ? this.step(m, op, { ...a, ...(a["ask"] ? { ask: this.bare(m, a["ask"] as Partial<BkAsk>) } : {}), booking }) : null; }
   /** How it is paid: the whole or the deposit by this person, or shared by n (1 is somebody else). The code of LynkCart's page, or null after it was said why not. */
   async pay(booking: string, how: { deposit?: boolean; share?: number } = {}): Promise<{ code: string; until: number; parts: BdPart[] } | null> { const m = this.at.get(booking), r = m ? await this.step(m, how.share ? "share" : "pay", { booking, ...(how.share ? { n: how.share } : { deposit: !!how.deposit }) }) : null; return r ? { code: r["pay"] as string, until: r["until"] as number, parts: r["parts"] as BdPart[] } : null; }
+  passesFor(b: Bk): { id: string; name: string; left: number }[] { const m = this.at.get(b.id); return m ? (this.passes.get(m) ?? []).filter((x) => x.services.includes(this.own(m, b.service)) && b.from < x.until) : []; }
+  reviewed(booking: string): boolean { return this.rated.has(booking); }
+  /** A pass, a gift's code, or stars for a visit: use_pass, use_gift, review. What a gift has over comes back as a new code, given once. */
+  async extra(op: "use_pass" | "use_gift" | "review", booking: string, a: Record<string, unknown>): Promise<BdAnswer | null> { const m = this.at.get(booking); return m ? this.step(m, op, { ...a, booking }) : null; }
   async wait(service: string, a: BkAsk): Promise<boolean> { const m = this.of(service); return !!(await this.step(m, "wait", { service: this.own(m, service), ask: this.bare(m, a) })); }
   /** After the payment partner's page: the cloud says whether it is booked. */
   async paid(booking: string): Promise<Bk | undefined> { const m = this.at.get(booking); if (m) await this.open(m); this.h.after(); return this.book.get(booking); }
