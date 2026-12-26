@@ -17,7 +17,7 @@
 .tp-list small { color: var(--text-secondary); }
 .tp-label { margin: 8px 0 0; font: 600 14px var(--font-body); }
 .tp-field { display: flex; flex-direction: column; gap: 4px; font: 600 14px var(--font-body); }
-.tp-field input { block-size: 48px; padding-inline: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
+.tp-field input { block-size: 48px; inline-size: min(100%, 260px); box-sizing: border-box; padding-inline: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
 .tp-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-block: 8px; }
 .tp-menu > button { min-block-size: 48px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-dots { position: relative; }

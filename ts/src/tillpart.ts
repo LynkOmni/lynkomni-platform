@@ -103,7 +103,7 @@ export class TillPart {
       const c = this.h.digits(this.typed).replace(/\D/g, ""), n = Math.min(T.stored[c] ?? 0, C.due()); if (!n) { bad("tl_why_card"); return; } const r = T.pay(C.id, "store_credit", n, { card: c }); if (!r.ok) { bad(r.why); return; }
       this.view = ""; this.typed = ""; this.part = ""; this.h.usedCredit?.(c, n);
     } else if (k === "keep") {
-      const id = C.id, n = this.typedSum(); if (!n) return; const r = T.layby(id, n, this.h.now() + this.days * 86_400); if (!r.ok) { bad(r.why); return; }
+      const id = C.id, n = this.typedSum(); if (!n) return; if (n >= C.due()) { bad("tl_why_over"); return; } const r = T.layby(id, n, this.h.now() + this.days * 86_400); if (!r.ok) { bad(r.why); return; }
       this.h.later?.took(id, n); C.id = ""; this.sum = ""; this.view = ""; this.note = { ok: true, text: this.t("tp_ok_later", { x: this.h.money(T.due(id)), d: this.day(T.sale(id)!.layby!.until) }) };
     } else if (k === "pays") { this.sale = v; this.view = "pays"; this.sum = ""; }
     else if (k === "layin") {
