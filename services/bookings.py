@@ -17,12 +17,14 @@ import time
 from contract.tools.validate_contract import uuid4, uuid7
 from core import bookings as B
 from merchant.cloud import REGISTRY
+from services.booking_automations import FIND
 from services.improvements import Table
 
 ROLES = {"owner": "owner", "manager": "manager", "staff": "desk", "accountant": "staff", "auditor": "staff"}         # a booking role for every base role (catalog/shared.v1.json)
 ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
 CART = "cart:"                                                       # paid through LynkCart by several people: services/booking_links.py writes those parts
 SETUP = ("n", "places", "units", "services", "sessions", "busy", "old")
+LOOK_DAYS = 120                                                      # how far ahead a page is told what is taken; the cloud itself looks as far as asked
 FIND_DAYS = 3                                                        # how far ahead another time is looked for
 
 
@@ -44,8 +46,8 @@ class LiveBookings:
         a, l = platform.booking_auto, platform.booking_links
         a.quote, a.options, a.fee, a.mover, l.paid_in_full = s._price_of, s._options, s._fee, s._move, s._all_paid
         platform.message_desk.on_yes["booking_reminder"] = s._yes
-        s.ops = {"find": s._find, "price": s._price, "hold": s._hold, "book": s._book, "mine": s._mine, "cancel": s._cancel, "change": s._change, "times": s._times, "coming": s._coming, "self_in": s._self_in, "wait": s._wait, "leave_wait": s._leave_wait, "waits": s._waits, "dispute": s._dispute,
-                 "pass_on": s._pass_on, "day": s._day, "door": s._door, "answer": s._answer, "no_show": s._no_show, "settle": s._settle, "clash": s._clash, "back": s._back, "join": s._join, "units": s._units, "setup": s._setup, "place": s._place, "unit": s._unit, "service": s._service, "session": s._session, "block": s._block}
+        s.ops = {"look": s._look, "find": s._find, "price": s._price, "hold": s._hold, "book": s._book, "mine": s._mine, "cancel": s._cancel, "change": s._change, "times": s._times, "coming": s._coming, "self_in": s._self_in, "wait": s._wait, "leave_wait": s._leave_wait, "waits": s._waits, "dispute": s._dispute,
+                 "pass_on": s._pass_on, "pay": s._pay, "share": s._share, "day": s._day, "door": s._door, "answer": s._answer, "no_show": s._no_show, "settle": s._settle, "clash": s._clash, "back": s._back, "join": s._join, "units": s._units, "setup": s._setup, "place": s._place, "unit": s._unit, "service": s._service, "session": s._session, "block": s._block, "offer": s._offer}
 
     # ---- kept and written
     def engine(s, m):
@@ -131,10 +133,36 @@ class LiveBookings:
         if r is None or r["m"] != m: raise KeyError("no such booking")
         return r["id"]
 
-    def _card(s, e, b):
-        v = e.service(b["service"])
-        return {"id": b["told"]["id"], "service": b["service"], "name": v["name"], "kind": v["kind"], "from": b["from"], "to": b["to"], "zone": e.zone(v), "guests": b["guests"], "seats": b["seats"], "state": b["state"], "until": b["until"], "quote": b["quote"], "paid": e.paid_in(b) - e.given_back(b), "owed_back": b["owed_back"],
-                "fee": b["fee"], "fee_now": e.fee_now(b) if b["state"] == "confirmed" else 0, "cash": b["cash"], "coming": b["coming"], "place": e.s["places"][v["place"]]["name"]}
+    def _card(s, m, e, b):
+        """The person's own booking, as the page's engine keeps one (ts/src/booklive.ts Bk). The ticket's code is never here: it was given once."""
+        keep = ("service", "units", "session", "seats", "from", "to", "guests", "source", "quote", "state", "until", "made", "owed_back", "cash", "asked", "coming", "fee", "first", "dispute", "clash", "ask", "pass")
+        money = lambda l: [{"amount": x["amount"], "ref": f"{n}", "t": x["t"]} for n, x in enumerate(l)]
+        return {"id": b["told"]["id"], **{k: b[k] for k in keep}, "paid": money(b["paid"]), "back": money(b["back"]), "log": [{"t": x["t"], "what": x["what"], "by": ""} for x in b["log"]], "shared": s._parts(m, b["told"]["id"]) if b["state"] == "held" else []}
+
+    def public(s, m, now=None):
+        """What anybody may see of a business that takes bookings, also without an account."""
+        s.t = int(time.time() if now is None else now); return s._look(s.engine(m), m, "", {})
+
+    def _look(s, e, m, who, a):
+        """Everything a page needs to show free times and full prices by itself, with the same rules: what there is, and which times are taken. Never by whom, never how many bookings, and
+        no discount code. The person's own bookings are left out: they come with "mine"."""
+        U, end, busy, theirs = e.s["units"], s.t + LOOK_DAYS * B.DAY, {}, [b for b in e.s["bookings"].values() if e.live(b) and not b["clash"] and not (who and b["customer"] == who)]
+        for b in theirs:
+            v = e.service(b["service"])
+            for u in b["units"]: busy.setdefault(u, []).append((b["from"] - v["before"] * 60, b["to"] + v["after"] * 60))
+        for x in e.s["busy"]: busy.setdefault(x["unit"], []).append((x["from"], x["to"]))
+        out = []
+        for u, l in busy.items():
+            last = None
+            for x, y in sorted(l):
+                if y <= s.t or x >= end: continue
+                if last and x <= last["to"]: last["to"] = max(last["to"], y)
+                else: last = {"unit": u, "from": x, "to": y}; out.append(last)
+        sessions = []
+        for x in e.s["sessions"].values():
+            if x["from"] <= s.t or x["from"] >= end: continue
+            on = [b for b in theirs if b["session"] == x["id"]]; sessions.append({**{k: x[k] for k in ("id", "service", "from", "to", "room", "seats", "stopped")}, "taken": sum(b["guests"] for b in on), "gone": sorted(y for b in on for y in b["seats"])})
+        return {"ok": True, "places": [{k: p[k] for k in ("id", "name", "zone")} for p in e.s["places"].values()], "units": [{**u, "name": u["name"] if u["kind"] == "person" else ""} for u in U.values()], "services": [{k: x for k, x in {**v, "codes": {}}.items() if k != "listed"} for v in e.s["services"].values()], "sessions": sessions, "busy": out, "now": s.t}
 
     # ---- the customer
     @staticmethod
@@ -165,7 +193,7 @@ class LiveBookings:
         return i
 
     def _book(s, e, m, who, a): return s._out(e, e.book(s._mine_only(e, m, who, a)))
-    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])]}
+    def _mine(s, e, m, who, a): return {"ok": True, "bookings": [s._card(m, e, b) for b in e.s["bookings"].values() if b["customer"] == who and b.get("told") and (b["state"] != "released" or b["owed_back"])], "waits": s._waits(e, m, who, a)["waits"]}
 
     def _cancel(s, e, m, who, a):
         i = s._mine_only(e, m, who, a); return e.cancel(i, "customer" if e.get(i)["customer"] == who else "business", who)
@@ -178,6 +206,33 @@ class LiveBookings:
     def _wait(s, e, m, who, a): return e.wait(a["service"], s._ask(a), who)
     def _leave_wait(s, e, m, who, a): return e.leave_wait(a["wait"], who)
     def _waits(s, e, m, who, a): return {"ok": True, "waits": [{"id": w["id"], "service": w["service"], "ask": w["ask"], "ended": w["ended"], "offer": {"booking": e.get(w["offer"]["booking"])["told"]["id"], "until": w["offer"]["until"]} if w["offer"] else None} for w in e.s["waits"].values() if w["customer"] == who]}
+
+    def _pay(s, e, m, who, a):
+        """What is due now, paid on LynkCart's own page; the code stands behind the # of its address. Only the provider's answer books the place."""
+        i = s._own(e, m, a); b = e.get(i); q, v = b["quote"], e.service(b["service"])
+        if b["customer"] != who: raise KeyError("another person's booking")
+        if b["state"] not in ("held", "confirmed") or (b["state"] == "held" and not e._held(b)): return B.no("hold_over")
+        due = (q["deposit"] if a.get("deposit") is True and v["cash"] and b["state"] == "held" and not e.paid_in(b) else q["total"]) - e.paid_in(b)
+        return s._link(m, b, due, None, b["until"] or b["from"], who) if due > 0 else B.no("nothing_due")
+
+    def _share(s, e, m, who, a):
+        """Several people each pay their part, or one other person pays it all; the place is kept as long as the business allows."""
+        i, n = s._own(e, m, a), a["n"]; b = e.get(i)
+        if not B.whole(n) or not 1 <= n <= B.R["plus"]["share_max"]: return B.no("guests")
+        if b["paid"]: return B.no("state")
+        k = e.keep(i, who); return k if not k["ok"] else s._link(m, b, b["quote"]["total"], [str(x + 1) for x in range(n)] if n > 1 else None, k["until"], who)
+
+    def _link(s, m, b, amount, people, until, who):
+        L = s.p.booking_links; pub = b["told"]["id"]
+        if not L.drop(m, pub, who, s.t): return B.no("state")
+        try: got = L.make(m, pub, amount, until, who, people=people, now=s.t)
+        except (ValueError, KeyError): return B.no("cannot_pay")
+        return {"ok": True, "id": pub, "code": None, "pay": got["code"], "until": until, "parts": s._parts(m, pub)}
+
+    def _parts(s, m, pub):
+        x = s.p.booking_links.state(m, pub); c = x and s.p.checkout.links.get(x["link"])
+        if not c or x["over"]: return []
+        return [{"who": k, "amount": n, "paid": c["paid_by"].get(k, 0) >= n} for k, n in c["shares"].items()] if c["kind"] == "collect" else [{"who": "1", "amount": x["amount"], "paid": x["paid"] >= x["amount"]}]
 
     # ---- the business
     def _day(s, e, m, who, a):
@@ -212,6 +267,42 @@ class LiveBookings:
 
     def _block(s, e, m, who, a):
         r = e.block(who, a["unit"], a["from"], a["to"], str(a.get("why") or ""), a.get("outside")); return {**r, "clash": [e.get(i)["told"]["id"] for i in r["clash"]]} if r.get("clash") else r
+
+    def _offer(s, e, m, who, a):
+        """A manager puts a service on LynkBooking, under the kind people look for, or takes it off again."""
+        if not e.may(who, "set_up"): return B.no("not_allowed")
+        v, k = e.service(a["service"]), next((x for x in FIND["services"] if x["id"] == a.get("svc")), None)
+        if v is None: return B.no("no_service")
+        if a.get("on") is False: v.pop("listed", None); return {"ok": True}
+        if k is None or k["way"] != v["way"] or set(a.get("needs") or []) - set(FIND["needs"]): return B.no("kind")
+        v["listed"] = {"svc": k["id"], "needs": list(a.get("needs") or [])}; return {"ok": True}
+
+    def shelf(s, svc=None, now=None):
+        """Everything businesses put on LynkBooking, for a page that finds: the business's own name and handle, and never what it pays or sells. The order is nobody's favour: by name."""
+        s.t = int(time.time() if now is None else now); out = []
+        for m, _ in s.setup.items():
+            e, b = s.engine(m), s.p.business.db.execute("select name, username, practice from biz where lynkoid=?", (m,)).fetchone()
+            if b and b[2]: continue                                                              # a practice copy is never shown to a customer
+            for v in e.s["services"].values():
+                x = v.get("listed")
+                if x and svc in (None, x["svc"]): out.append({"listing": f"{m}/{v['id']}", "business": m, "service": v["id"], "svc": x["svc"], "needs": x["needs"], "name": b[0] if b else "", "handle": (b[1] or "") if b else "", "what": v["name"]})
+        return sorted(out, key=lambda x: (x["name"].casefold(), x["listing"]))
+
+    # ---- LynkAssist's desk (services/assist_booking.py): what is free and what it costs, from here alone
+    def find(s, svc, ask):
+        rows = []
+        for x in s.shelf(svc, s.t or None):
+            if set(ask["needs"]) - set(x["needs"]): continue
+            q = s._price_of(x["listing"], ask)
+            if q: rows.append({"listing": x["listing"], "name": x["name"], "date": ask["date"], **q})
+        return sorted(rows, key=lambda r: (r["currency"], r["total"], r["name"].casefold()))          # two currencies are never compared
+
+    def plan(s, parts, ask): return [l[0] for l in (s.find(x, ask) for x in parts) if l]
+
+    def cancel(s, m, booking, person):
+        r = s.call(person, m, "cancel", {"booking": booking}, s.t or None)
+        if not r["ok"]: raise ValueError(r["why"])
+        return {"back_minor": r["owed_back"]}
 
     # ---- what the automations ask
     def _price_of(s, listing, ask):
@@ -261,4 +352,5 @@ class LiveBookings:
     def _all_paid(s, m, booking):
         """Several people paid one booking through LynkCart, each on the provider's own answer: the place is booked now."""
         e, b = s._at(m, booking)
-        if b: e.paid(b["id"], b["quote"]["total"] - e.paid_in(b), f"{CART}{booking}"); s._done(m, e)
+        x = s.p.booking_links.state(m, booking)
+        if b: e.paid(b["id"], x["amount"] if x else b["quote"]["total"] - e.paid_in(b), f"{CART}{x['link'] if x else booking}"); s._done(m, e)

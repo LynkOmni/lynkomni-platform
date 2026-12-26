@@ -1,0 +1,52 @@
+/** LynkBooking's customer page against the cloud (section 8; BOOKING UPDATE, master blueprint 64): the page's side of services/bookings.py, used by ts/src/bookcust.ts on a real page.
+ *  The page keeps a copy of what each business has and what is taken, so free times and full prices show at once, also without internet, by the same rules (ts/src/booklive.ts and
+ *  core/bookings.py give the same answers). Holding, booking, moving and cancelling are only ever the cloud's own answer: nothing is booked on the device, nothing waits here to be
+ *  booked later, and a payment counts only when the cloud says the provider confirmed it. */
+import { LiveBooking } from "./booklive.js";
+import type { Bk, BkAsk, BkBusy, BkPlace, BkService, BkSession, BkUnit } from "./booklive.js";
+
+export type BdAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
+/** One call to the cloud; the person comes from the signed-in session, never from the page. It throws when there is no connection. */
+export type BdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
+export interface BdHost { me: string; /** Something changed: draw again. */ after: () => void; /** Why the cloud did not do it: a short reason, or "offline". */ refused: (why: string) => void; /** The code of a ticket, given once: kept on the person's own device. */ code: (booking: string, code: string) => void; key?: () => string }
+interface BdLook { places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
+const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
+
+export interface BdPart { who: string; amount: number; paid: boolean }
+export class BookCloud {
+  /** Asked, and not yet answered: the page shows that it waits, and a second press does nothing. */ busy = false; /** Who paid their part of a booking that several people pay. */ parts = new Map<string, BdPart[]>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
+  constructor(private call: BdCall, private h: BdHost, readonly book: LiveBooking) {}
+  draw(): void { this.h.after(); }
+  private of(id: string): string { return id.slice(0, id.indexOf(".")); }
+  private own(m: string, id: string): string { return id.startsWith(`${m}.`) ? id.slice(m.length + 1) : id; }
+  /** An ask as the cloud knows it: its own ids, without the business in front. */
+  private bare(m: string, a: Partial<BkAsk>): Partial<BkAsk> { return { ...a, ...(a.session ? { session: this.own(m, a.session) } : {}), ...(a.prefer ? { prefer: this.own(m, a.prefer) } : {}) }; }
+  private async ask(m: string, op: string, a: Record<string, unknown> = {}, quiet = false): Promise<BdAnswer | null> {
+    try { const r = await this.call(m, op, a); if (r.ok) return r; if (!quiet) this.h.refused(r.why ?? ""); return null; } catch { if (!quiet) this.h.refused("offline"); return null; }
+  }
+  /** What a business has and what is taken now, with the person's own bookings there. False when it could not be asked: what was shown before stays. */
+  async open(m: string): Promise<boolean> {
+    const [x, mine] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !mine) return false; const L = x as unknown as BdLook, p = (id: string): string => `${m}.${id}`, own = mine["bookings"] as (Bk & { shared?: BdPart[] })[];
+    const others = L.sessions.filter((s) => s.taken).map((s): Bk => ({ id: p(`t-${s.id}`), service: p(s.service), units: [], session: p(s.id), seats: s.gone, from: s.from, to: s.to, guests: s.taken, customer: "", source: "own_link", quote: { lines: [], total: 0, currency: "", deposit: 0, late_fee: 0, no_show_fee: 0, rule: "flexible", free_until: null, start: s.from }, state: "confirmed", until: null, made: 0, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: false, log: [], dispute: null, clash: null, ask: { guests: s.taken }, pass: null }));
+    this.book.mirror(`${m}.`, {
+      places: L.places.map((x) => ({ ...x, id: p(x.id) })), units: L.units.map((u) => ({ ...u, id: p(u.id), place: p(u.place) })), sessions: L.sessions.map((s) => ({ id: p(s.id), service: p(s.service), from: s.from, to: s.to, room: s.room, seats: s.seats, stopped: s.stopped })),
+      services: L.services.map((s) => ({ ...s, id: p(s.id), place: p(s.place), needs: s.needs.map((n) => n.map(p)), joins: s.joins.map((n) => n.map(p)) })), busy: L.busy.map((b): BkBusy => ({ ...b, unit: p(b.unit), why: "", outside: null })),
+      bookings: [...others, ...own.map(({ shared, ...b }) => { this.at.set(b.id, m); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
+    }); return true;
+  }
+  /** One step the cloud decides. The copy is asked anew after it, whether it said yes or no: somebody else may have been faster. */
+  private async step(m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> {
+    if (this.busy) return null; this.busy = true; this.h.after(); const r = await this.ask(m, op, a); if (r?.["code"] && r["id"]) this.h.code(r["id"] as string, r["code"] as string); await this.open(m); this.busy = false; this.h.after(); return r;
+  }
+  /** Held while the person pays. The same try sent again after a bad connection is one place, never two. */
+  async hold(service: string, a: BkAsk, source: "own_link" | "lynkbooking" = "lynkbooking"): Promise<string | null> {
+    const m = this.of(service), k = JSON.stringify([service, a]), key = this.keys.get(k) ?? (this.h.key ?? bdKey)(); this.keys.set(k, key); const r = await this.step(m, "hold", { service: this.own(m, service), ask: this.bare(m, a), source, key }); if (r) this.keys.delete(k); return r ? (r["id"] as string) : null;
+  }
+  /** A step on the person's own booking: book, cancel, change, coming, self_in, dispute, pass_on. */
+  async own_step(op: "book" | "cancel" | "change" | "coming" | "self_in" | "dispute" | "pass_on", booking: string, a: Record<string, unknown> = {}): Promise<BdAnswer | null> { const m = this.at.get(booking); return m ? this.step(m, op, { ...a, ...(a["ask"] ? { ask: this.bare(m, a["ask"] as Partial<BkAsk>) } : {}), booking }) : null; }
+  /** How it is paid: the whole or the deposit by this person, or shared by n (1 is somebody else). The code of LynkCart's page, or null after it was said why not. */
+  async pay(booking: string, how: { deposit?: boolean; share?: number } = {}): Promise<{ code: string; until: number; parts: BdPart[] } | null> { const m = this.at.get(booking), r = m ? await this.step(m, how.share ? "share" : "pay", { booking, ...(how.share ? { n: how.share } : { deposit: !!how.deposit }) }) : null; return r ? { code: r["pay"] as string, until: r["until"] as number, parts: r["parts"] as BdPart[] } : null; }
+  async wait(service: string, a: BkAsk): Promise<boolean> { const m = this.of(service); return !!(await this.step(m, "wait", { service: this.own(m, service), ask: this.bare(m, a) })); }
+  /** After the payment partner's page: the cloud says whether it is booked. */
+  async paid(booking: string): Promise<Bk | undefined> { const m = this.at.get(booking); if (m) await this.open(m); this.h.after(); return this.book.get(booking); }
+}

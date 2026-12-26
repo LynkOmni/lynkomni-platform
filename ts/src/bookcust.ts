@@ -3,6 +3,7 @@
  *  a whole trip suggested by LynkAssist and the check of a message. Only drawing and the person's own steps: every rule is in
  *  ts/src/booklive.ts and ts/src/bookfind.ts, and the payment is the host's one pay step. Words bc_ (web/bookcust) and bo_ (web/office). */
 import { BOOKFIND } from "./bookfind.generated.js";
+import type { BookCloud } from "./bookcloud.js";
 import { BOOKINGS } from "./bookings.generated.js";
 import { bkDate, bkDay } from "./booklive.js";
 import type { Bk, BkAsk, BkQuote } from "./booklive.js";
@@ -29,7 +30,7 @@ export interface BcState {
   msg: string; signs: BfSign[] | null; /** The messages about each booking, drawn by the shared chat part. */ chats: Record<string, { from: "business" | "me"; text: string; t: number; waits?: boolean }[]>; draft: string; warn: string[]; details: string; /** The business whose own page this is, by its handle; its own page costs it no commission. */ shop: string; told: { level: "success" | "info" | "warning"; text: string } | null; notified: Set<string>;
   /** Where the way starts: "me", "b:" and a booking, or "s:" and a street. */ from: string; mode: "walk" | "car"; sharing: boolean; shareN: number; shares: Record<string, BcShare>; copied: boolean;
 }
-export interface BcWorld { F: LiveFind; me: string; online: boolean; decimals: number; currency: string; /** The person's own ticket codes, kept on their device. */ codes: ReadonlyMap<string, string>; /** Price alerts are in the person's LynkBooking Pass (services/billing.py). */ alerts: boolean; /** Whether a partner's service is switched on where the person is. */ open: (svc: BfSvc) => boolean; map: BcMap | null; /** What else belongs in My bookings, already drawn: the person's flights. */ trips: string; /** The guest's side of a home (ts/src/bookstay.ts), once it has arrived: the prices by the week and month, and what belongs under a ticket. */ stay: { prices: (service: string) => string; under: (id: string) => string; /** What the first host pays of a booking in an equal place. */ covers: (id: string) => number } | null; /** A new code for a link; it travels after the # and only its digest is kept by the cloud. */ linkCode: () => string }
+export interface BcWorld { /** On a real page: the cloud decides every step on a booking (ts/src/bookcloud.ts). Without it the page works on samples. */ cloud?: { C: BookCloud; did: (r: NonNullable<BcAsked>) => void }; F: LiveFind; me: string; online: boolean; decimals: number; currency: string; /** The person's own ticket codes, kept on their device. */ codes: ReadonlyMap<string, string>; /** Price alerts are in the person's LynkBooking Pass (services/billing.py). */ alerts: boolean; /** Whether a partner's service is switched on where the person is. */ open: (svc: BfSvc) => boolean; map: BcMap | null; /** What else belongs in My bookings, already drawn: the person's flights. */ trips: string; /** The guest's side of a home (ts/src/bookstay.ts), once it has arrived: the prices by the week and month, and what belongs under a ticket. */ stay: { prices: (service: string) => string; under: (id: string) => string; /** What the first host pays of a booking in an equal place. */ covers: (id: string) => number } | null; /** A new code for a link; it travels after the # and only its digest is kept by the cloud. */ linkCode: () => string }
 export interface BcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; money: (n: number, cur?: string) => string; num: (n: number, d?: number) => string; amountHint: string; chat: ChatLook; reg: ChatRegister; /** A business's own logo, or its placeholder. */ logo: (name: string) => string }
 /** What the host does: ask the provider, or write the event of a step the person took. */
 export type BcAsked = { do: "pay"; booking: string } | { do: "copy"; text: string } | { do: "booked" | "cancelled" | "changed" | "came"; booking: string } | null;
@@ -297,11 +298,40 @@ function hold(S: BcState, w: BcWorld, L: BcLook): string | null {
   if (!h.ok) { S.told = { level: "warning", text: L.t("bo_why_full") }; prepick(S, w); return null; }
   return h.id!;
 }
+const BC_CLOUD: readonly string[] = ["pay", "there", "paynow", "therenow", "coming", "in", "cancel", "cheaper", "move", "moveto", "fix", "keepall", "share"];
+/** The other time or seats meant by a step that moves a booking. */
+function movedTo(S: BcState, w: BcWorld, k: string, v: string): { id: string; ask: BkAsk } | null {
+  const B = w.F.book, cut = k === "moveto" ? v.indexOf(":") : v.indexOf("~"), id = cut < 0 ? v : v.slice(0, cut), to = cut < 0 ? "" : v.slice(cut + 1), b = B.get(id), l = b && bcListing(w, b); if (!b || !l) return null;
+  if (k === "move") return { id, ask: { ...b.ask, date: to } };
+  if (k === "moveto") return { id, ask: w.F.times(l, S.ask.date, { guests: b.guests, nights: 1 }).find((x) => (x.ask.session ?? String(x.from)) === to)?.ask ?? b.ask };
+  if (k === "fix" && S.place.at === "late") { const hit = B.get(S.place.id)!, x = w.F.broken(bcMine(w).map((y) => y.id), hit.id, hit.state === "cancelled" ? null : hit.to + S.lateMin * 60).find((y) => y.booking === id); return { id, ask: x?.options.find((o) => String(o.ask.session ?? o.ask.start ?? o.ask.date) === to)?.ask ?? b.ask }; }
+  return { id, ask: b.ask };
+}
+/** One step on a booking of a real page: asked of the cloud, and shown only as it answered. */
+async function cloudStep(S: BcState, w: BcWorld, k: string, v: string, L: BcLook): Promise<void> {
+  const { C, did } = w.cloud!, open = (id: string): void => { S.place = { at: "ticket", id }; S.cancelling = S.moving = S.sharing = S.copied = false; }, good = (word: string): void => { S.told = { level: "success", text: L.t(word) }; };
+  if (k === "pay" || k === "there") {
+    const l = S.place.at === "item" ? w.F.listing(S.place.id) : undefined; if (!l || !S.pick) return; const id = await C.hold(l.service, S.pick, S.shop && l.handle === S.shop ? "own_link" : "lynkbooking"); if (!id) { prepick(S, w); return; } open(id);
+    if (k === "pay" && w.F.book.get(id)?.quote.total) { did({ do: "pay", booking: id }); return; } v = id; k = "therenow";
+  }
+  if (k === "paynow") did({ do: "pay", booking: v });
+  else if (k === "therenow") { if (await C.own_step("book", v)) did({ do: "booked", booking: v }); }
+  else if (k === "coming") { if (await C.own_step("coming", v)) good("bc_coming_ok"); }
+  else if (k === "in") { if (await C.own_step("self_in", v)) { good("bc_in_done"); did({ do: "came", booking: v }); } }
+  else if (k === "cancel") { const r = await C.own_step("cancel", v); S.cancelling = false; if (r) did({ do: "cancelled", booking: v }); }
+  else if (k === "share") { const n = S.shareN, r = await C.pay(v, { share: n }); S.sharing = false; if (r) S.shares[v] = { kind: n > 1 ? "collect" : "pay_link", code: r.code, ends: r.until, parts: r.parts.map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })) }; }
+  else if (k === "keepall" && S.plan) {
+    const made: string[] = []; for (const r of S.plan.rows) { const id = await C.hold(r.listing.service, r.ask); if (!id) { for (const x of made) await C.own_step("cancel", x); S.plan = null; did({ do: "changed", booking: "" }); return; } made.push(id); }        // all or none
+    S.planned = { ids: made, until: Math.min(...made.map((x) => w.F.book.get(x)?.until ?? 0)) }; S.plan = null; S.place = { at: "mine" }; did({ do: "changed", booking: "" });
+  } else { const to = movedTo(S, w, k, v), r = to && (await C.own_step("change", to.id, { ask: to.ask })); if (r) { if (k !== "fix") open(to!.id); good("bc_moved"); did({ do: "changed", booking: to!.id }); } }
+  C.draw();
+}
 /** One step. Returns what the host has to do: ask the payment provider, or write the event. New codes go into `codes`. */
 export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<string, string>, amount: (s: string) => number | null): BcAsked {
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), B = w.F.book; S.told = null;
   const go = (p: BcPlace): null => { S.place = p; S.cancelling = S.moving = S.sharing = S.copied = false; return null; };
   const keep = (id: string, code?: string): void => { if (code) codes.set(id, code); };
+  if (w.cloud && BC_CLOUD.includes(k)) { if (w.online && !w.cloud.C.busy) void cloudStep(S, w, k, v, L); return null; }
   if (k === "go") S.shop = "";
   if (k === "go") return go(v === "home" ? { at: "home" } : { at: v as "mine" });
   if (k === "shop") { S.shop = v; return go({ at: "shop", id: v }); }
@@ -348,11 +378,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   if (k === "keep") { S.cancelling = S.sharing = false; return null; }
   if (k === "cancel") { const r = B.cancel(v, "customer", w.me); S.cancelling = false; return r.ok ? { do: "cancelled", booking: v } : null; }
   if (k === "cheaper" || k === "move" || k === "moveto" || k === "fix") {
-    const cut = k === "moveto" ? v.indexOf(":") : v.indexOf("~"), id = cut < 0 ? v : v.slice(0, cut), to = cut < 0 ? "" : v.slice(cut + 1), b = B.get(id), l = b && bcListing(w, b); if (!b || !l) return null;
-    let ask: BkAsk = b.ask;
-    if (k === "move") ask = { ...b.ask, date: to };
-    if (k === "moveto") ask = w.F.times(l, S.ask.date, { guests: b.guests, nights: 1 }).find((x) => (x.ask.session ?? String(x.from)) === to)?.ask ?? b.ask;
-    if (k === "fix" && S.place.at === "late") { const hit = B.get(S.place.id)!, x = w.F.broken(bcMine(w).map((y) => y.id), hit.id, hit.state === "cancelled" ? null : hit.to + S.lateMin * 60).find((y) => y.booking === id); ask = x?.options.find((o) => String(o.ask.session ?? o.ask.start ?? o.ask.date) === to)?.ask ?? b.ask; }
+    const to = movedTo(S, w, k, v); if (!to) return null; const { id, ask } = to;
     const r = w.F.move(id, ask, w.me); if (!r.ok) { S.told = { level: "warning", text: L.t("bo_why_full") }; return null; }
     keep(id, r.code); if (k !== "fix") go({ at: "ticket", id }); S.told = { level: "success", text: L.t("bc_moved") }; return { do: "changed", booking: id };
   }

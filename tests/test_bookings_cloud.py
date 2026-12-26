@@ -13,8 +13,8 @@ H, D = 3600, 86400
 
 class Base(unittest.TestCase):
     def setUp(self):
-        os.environ.pop("LYNK_MODE", None)
-        self.p = Platform(); self.m = uuid4(); self.p.register(self.m, "US"); self.b = self.p.bookings; self.t = T0; self.sent = []
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        self.p = Platform(); self.m = uuid4(); self.p.business.create(self.m, "Salon", "shop", "US", "USD", now=T0); self.b = self.p.bookings; self.t = T0; self.sent = []
         real = self.p.notifier.notify; self.p.notifier.notify = lambda kid, person, *a, **k: (self.sent.append((kid, person)), real(kid, person, *a, **k))[1]
         self.p.shared.set_role(self.m, "max", "manager", self.m); self.p.shared.set_role(self.m, "dee", "staff", self.m)
         self.place = self.ok(self.m, "place", name="Main", zone="America/New_York")["id"]
@@ -62,8 +62,16 @@ class Money(Base):
         a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); self.t += 700; b = self.ok("cu2", "hold", service=self.cut, ask=self.at(30)); self.ok("cu2", "book", booking=b["id"])
         r = self.b.paid(a["id"], 5000, "pr1", self.t); self.assertEqual((r["why"], r["owed_back"]), ("place_gone", 5000)); self.assertEqual(self.types(), ["BookingConfirmed"]); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["owed_back"], 5000)
 
-    def test_several_people_pay_one_booking(self):
-        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); self.p.booking_links.paid_in_full(self.m, a["id"]); self.assertEqual(self.types(), ["BookingConfirmed"], "each part is written by booking_links, once"); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["paid"], 5000)
+    def test_three_people_pay_one_booking_and_the_books_see_each_part_once(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); C = self.p.checkout; first = self.ok("cu1", "pay", booking=a["id"])["pay"]; x = self.ok("cu1", "share", booking=a["id"], n=3)              # another way chosen: the first link stops
+        with self.assertRaises(ValueError): C.ask(first, now=self.t + 1)
+        self.assertEqual([y["amount"] for y in x["parts"]], [1667, 1667, 1666], "5,000 in three; together 5,000"); self.assertEqual(self.do("cu2", "share", booking=a["id"], n=2)["why"], "not_allowed")
+        for n in "123": self.assertEqual(self.types(), []); C.provider_answer(C.ask(x["pay"], member=n, now=self.t + 5), True, reference=f"S-{n}", now=self.t + 6)
+        self.assertEqual(self.types(), ["BookingConfirmed"] + ["BookingPaid"] * 3); self.assertEqual([p["amount"] for t, p in self.log() if t == "BookingPaid"], [1667, 1667, 1666]); m = self.ok("cu1", "mine")["bookings"][0]; self.assertEqual((m["state"], sum(y["amount"] for y in m["paid"]), m["cash"]), ("confirmed", 5000, False))
+
+    def test_one_person_pays_on_lynkcarts_page(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); C = self.p.checkout; pay = self.ok("cu1", "pay", booking=a["id"])["pay"]; C.provider_answer(C.ask(pay, now=self.t + 5), True, reference="S-1", now=self.t + 6)
+        self.assertEqual(self.types(), ["BookingConfirmed", "BookingPaid"]); self.assertEqual(self.log()[1][1]["part"], "full"); self.assertEqual(self.do("cu1", "pay", booking=a["id"])["why"], "nothing_due"); self.assertNotIn(pay, json.dumps(self.p.c.store.since(self.m, 0)))
 
 
 class Together(Base):
@@ -90,11 +98,35 @@ class Together(Base):
         self.p.booking_auto.follow("ann", f"{self.m}/{sv}", ask, 17000, "USD"); self.b.engine(self.m).s["services"][sv]["price"] = 8500; self.p.flow.tick("hourly", ["ann"], now=self.t); self.assertIn(("booking_price_fell", "ann"), self.sent)      # 2 nights at 85.00 are 170.00
 
 
+class OnTheShelf(Base):
+    def test_what_a_business_put_on_lynkbooking_is_found_and_lynkassist_books_nothing_by_itself(self):
+        r = self.ok(self.m, "unit", place=self.place, name="Room", kind="room", fits=2)["id"]; sv = self.ok(self.m, "service", place=self.place, name="Room", way="nights", kind="stay", price=9000, currency="USD", more={"needs": [[r]]})["id"]
+        self.assertEqual(self.b.shelf(now=self.t), []); self.assertEqual(self.do("dee", "offer", service=sv, svc="hotel")["why"], "not_allowed"); self.assertEqual(self.do("max", "offer", service=self.cut, svc="hotel")["why"], "kind", "a haircut is not a hotel"); self.ok("max", "offer", service=sv, svc="hotel", needs=["wifi"])
+        x, = self.b.shelf("hotel", self.t); self.assertEqual((x["name"], x["what"], x["business"]), ("Salon", "Room", self.m)); ask = {"date": "2026-12-20", "nights": 2, "guests": 2, "needs": ["wifi"]}
+        self.assertEqual([y["total"] for y in self.b.find("hotel", ask)], [18000]); self.assertEqual(self.b.find("hotel", {**ask, "needs": ["parking"]}), []); self.assertEqual(self.b.find("hotel", {**ask, "guests": 3}), []); self.assertEqual(len(self.b.plan(["hotel", "tour"], ask)), 1)
+        a = self.ok("cu1", "hold", service=sv, ask={"date": "2026-12-20", "nights": 2, "guests": 2}); self.ok("cu1", "book", booking=a["id"]); self.assertEqual(self.b.find("hotel", ask), [], "the room is gone"); self.assertEqual(self.b.cancel(self.m, a["id"], "cu1"), {"back_minor": 0}); self.assertEqual(len(self.b.find("hotel", ask)), 1)
+        self.ok("max", "offer", service=sv, on=False); self.assertEqual(self.b.shelf(now=self.t), [])
+
+    def test_lynkassist_moves_a_booking_only_after_a_yes(self):
+        from services.assist_booking import BookingAssist
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(40)); self.ok("cu1", "book", booking=a["id"]); x = BookingAssist(self.p.account, self.p.booking_auto, self.b); o = self.p.booking_auto.options(self.m, a["id"], T0 + 41 * H)[0]["id"]
+        r = x.do("cu1", "booking_move", merchant=self.m, booking=a["id"], option=o, now=self.t); self.assertFalse(r["run"]); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["from"], T0 + 40 * H); r = x.do("cu1", "booking_move", confirmed=True, merchant=self.m, booking=a["id"], option=o, now=self.t); self.assertTrue(r["result"]["moved"]); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["from"], T0 + 41 * H)
+
+
 class Offline(Base):
     def test_two_desks_without_internet_and_nothing_is_dropped(self):
         x = {"service": self.cut, "ask": self.at(30), "customer": "walk-in 1", "t": T0 - 60, "digest": "d1", "key": "a"}; r = self.ok("dee", "join", list=[x, {**x, "key": "b", "t": T0 - 30, "digest": "d2"}, x]); self.assertEqual((len(r["added"]), len(r["clashes"]), r["again"]), (1, 1, 1))
         self.assertEqual(self.types(), ["BookingConfirmed"], "a clash is not booked before a manager settled it"); self.assertEqual(self.do("cu1", "join", list=[x])["why"], "not_allowed"); self.assertEqual(self.do("dee", "clash", booking=r["clashes"][0], ask=self.at(33))["why"], "not_allowed")
         self.ok("max", "clash", booking=r["clashes"][0], ask=self.at(33)); self.assertEqual(self.types(), ["BookingConfirmed", "BookingConfirmed"]); d = self.ok("dee", "day", place=self.place, date="2026-12-09")["day"]; self.assertEqual([y["from"] for y in d], [T0 + 30 * H, T0 + 33 * H]); self.assertNotIn("walk-in", json.dumps(d))
+
+
+class Shown(Base):
+    def test_a_page_sees_what_is_taken_and_never_by_whom(self):
+        for who, h in (("cu1", 30), ("cu2", 31)): self.ok(who, "book", booking=self.ok(who, "hold", service=self.cut, ask=self.at(h))["id"])
+        self.b.engine(self.m).s["services"][self.cut]["codes"]["SECRET"] = 1000
+        x = self.b.public(self.m, self.t); self.assertEqual(x["busy"], [{"unit": self.ann, "from": T0 + 30 * H, "to": T0 + 32 * H}], "two bookings are one stretch"); y = json.dumps(x)
+        for no in ("cu1", "cu2", "SECRET", "digest", "bk"): self.assertNotIn(no, y)
+        self.assertEqual(self.ok("cu1", "look")["busy"], [{"unit": self.ann, "from": T0 + 31 * H, "to": T0 + 32 * H}], "the person's own time comes with their own bookings"); self.assertNotIn("cu1", json.dumps(self.ok("cu1", "mine")))
 
 
 class Closed(Base):

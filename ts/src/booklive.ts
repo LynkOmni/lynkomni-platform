@@ -87,6 +87,14 @@ export class LiveBooking {
   get(id: string): Bk | undefined { return this.bookAt.get(id); }
   zone(s: BkService): string { return this.place(s.place)!.zone; }
 
+  // ---- a page's copy of what the cloud said (ts/src/bookcloud.ts): for showing free times and prices with the same rules; the cloud alone decides
+  /** Puts one business's part in the place of what was here from it. `mark` stands before each of its ids, so that several businesses stay apart. */
+  mirror(mark: string, x: { places: readonly BkPlace[]; units: readonly BkUnit[]; services: readonly BkService[]; sessions: readonly BkSession[]; busy: readonly BkBusy[]; bookings: readonly Bk[] }): void {
+    const other = (id: string): boolean => !id.startsWith(mark), theirs = new Set(this.services.filter((s) => !other(s.id)).map((s) => s.id));
+    this.places = [...this.places.filter((p) => other(p.id)), ...x.places]; this.units = [...this.units.filter((u) => other(u.id)), ...x.units]; this.services = [...this.services.filter((s) => other(s.id)), ...x.services]; this.sessions = [...this.sessions.filter((s) => other(s.id)), ...x.sessions];
+    this.busy = [...this.busy.filter((b) => other(b.unit)), ...x.busy]; this.bookings = [...this.bookings.filter((b) => !theirs.has(b.service) && other(b.service)), ...x.bookings]; this.unitAt.clear(); this.bookAt.clear(); this.byUnit.clear(); for (const u of this.units) this.unitAt.set(u.id, u); for (const b of this.bookings) this.index(b);
+  }
+
   // ---- setting up
   addPlace(name: string, zone: string, by: string): BkRes {
     if (!this.may(by, "set_up")) return bkRefuse("not_allowed");
