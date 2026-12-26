@@ -648,6 +648,16 @@
   "partner": "Built up to the partner's part, which runs on a test version until a partner is signed",
   "later": "Not built yet; where says who builds it"
  },
+ "screens": {
+  "rule": "The same chat on every screen, shown only as far as that screen is private and safe to look at. A screen others can see shows no words; a driver reads nothing; money, places and agreements need the person's own phone or computer.",
+  "watch": { "words": 120, "messages": 1, "quick": 3, "voice": true, "shared": false, "act": false },
+  "car": { "words": 0, "messages": 3, "quick": 3, "voice": true, "shared": false, "act": false },
+  "tv": { "words": 0, "messages": 0, "quick": 0, "voice": false, "shared": true, "act": false },
+  "kiosk": { "words": 4000, "messages": 50, "quick": 0, "voice": false, "shared": true, "act": false },
+  "tablet": { "words": 4000, "messages": 50, "quick": 0, "voice": true, "shared": false, "act": true },
+  "computer": { "words": 4000, "messages": 50, "quick": 0, "voice": true, "shared": false, "act": true },
+  "voice_chars": 300, "unclear_most": 2, "visit_idle_seconds": 60
+ },
  "improvements": [
   {
    "n": 1,
@@ -1101,8 +1111,8 @@
    "n": 65,
    "name": "On every screen",
    "group": "reach",
-   "state": "later",
-   "where": "watch and car apps (14)"
+   "state": "screen",
+   "where": "chatscreens.ts cgSee, CgVoice and CgVisit; page cht_screens. The watch, car and TV apps themselves come with section 14"
   },
   {
    "n": 66,
