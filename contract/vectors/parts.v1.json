@@ -22386,7 +22386,8 @@
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22466,7 +22467,8 @@
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22485,7 +22487,8 @@
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22545,7 +22548,8 @@
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22574,7 +22578,8 @@
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22593,7 +22598,8 @@
     "/{username}/check",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22612,7 +22618,8 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22631,7 +22638,8 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22650,7 +22658,28 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/school"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/school",
+   "trail": [
+    "/{username}",
+    "/{username}/school"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/map",
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
