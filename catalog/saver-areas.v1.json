@@ -1,0 +1,746 @@
+{
+ "about": "SAVER, the automatic rule (owner, locked 26 December 2026; claude/lynkomni-saver-everywhere-DRAFT.md part 14): every service answers the eight questions for each thing somebody could buy several of, and the answers alone decide what happens (core/saver_areas.py). The build stops when a service has no answer (tests/test_saver_areas.py). Every billing family is also a plan and counts in LynkOmni's own LynkSaver without an answer. Nothing here changes a rate or a step of LynkOmni, switches a seller on, or opens something on the never-list.",
+ "questions": [
+  "several: does somebody pay for more than one of it?",
+  "sold_by: who sells it, LynkOmni or a business?",
+  "counts: what counts as one?",
+  "when: in what time (sale, day, visit or month)?",
+  "group: goods and visits, or regular payments?",
+  "down: what makes the number go down?",
+  "price_of: whose price is it?",
+  "law: may the law or the never-list forbid it?"
+ ],
+ "default_own_steps": [
+  [
+   2,
+   500
+  ],
+  [
+   3,
+   1000
+  ],
+  [
+   4,
+   1500
+  ]
+ ],
+ "default_tool_steps": [
+  [
+   2,
+   500
+  ],
+  [
+   3,
+   1000
+  ]
+ ],
+ "never_goods": [
+  {
+   "id": "alcohol",
+   "why": "Never a reason to drink more; many countries limit its offers"
+  },
+  {
+   "id": "betting",
+   "why": "Never a reason to bet more"
+  },
+  {
+   "id": "books",
+   "why": "The law fixes the price in some countries"
+  },
+  {
+   "id": "credit",
+   "why": "Never a reason to borrow more"
+  },
+  {
+   "id": "fuel",
+   "why": "The law fixes the price in many countries"
+  },
+  {
+   "id": "infant_formula",
+   "why": "Its promotion is limited by the WHO code"
+  },
+  {
+   "id": "medicines",
+   "why": "Nobody should take more medicine to save"
+  },
+  {
+   "id": "official_fees",
+   "why": "Taxes, tolls and fees are set by the law"
+  },
+  {
+   "id": "tobacco",
+   "why": "Never a reason to smoke more; many countries forbid its offers"
+  },
+  {
+   "id": "top_ups",
+   "why": "Airtime, bills and gift cards have the provider's price"
+  }
+ ],
+ "law_checked": {},
+ "law_note": "The lawyer's list: country code to the areas checked there, for example \"RW\": [\"lynkpos.sale\"]. A country or an area that is not here stays off; the practice mode may be tried everywhere.",
+ "services": {
+  "api": {
+   "use": {
+    "several": false,
+    "why": "The calls are sold under LynkDev"
+   }
+  },
+  "blog": {
+   "use": {
+    "several": false,
+    "why": "The blog is free to read"
+   }
+  },
+  "doc": {
+   "use": {
+    "several": false,
+    "why": "The guides are free"
+   }
+  },
+  "driver": {
+   "hardware": {
+    "several": false,
+    "why": "LynkOmni sells software only; hardware is ordered from its maker"
+   }
+  },
+  "faq": {
+   "use": {
+    "several": false,
+    "why": "Help is free"
+   }
+  },
+  "feedback": {
+   "use": {
+    "several": false,
+    "why": "Feedback is free"
+   }
+  },
+  "flow": {
+   "use": {
+    "several": false,
+    "why": "Automations come with every plan"
+   }
+  },
+  "hub": {
+   "use": {
+    "several": false,
+    "why": "The developers' place is free; the calls count under LynkDev"
+   }
+  },
+  "id": {
+   "id": {
+    "several": false,
+    "why": "A person has one LynkOmni account and pays nothing for it"
+   }
+  },
+  "letter": {
+   "use": {
+    "several": false,
+    "why": "The newsletter is free"
+   }
+  },
+  "lynkacademy": {
+   "courses": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "courses of one learner, or staff on one course",
+    "when": "month",
+    "group": "goods",
+    "down": "a course is refunded before it starts",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      2,
+      1000
+     ],
+     [
+      3,
+      1500
+     ]
+    ]
+   }
+  },
+  "lynkacc": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkassist": {
+   "helpers": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "extra_units"
+   }
+  },
+  "lynkattend": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   },
+   "staff": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "extra_units"
+   }
+  },
+  "lynkbet": {
+   "bets": {
+    "several": true,
+    "never": "It would push people to bet more"
+   }
+  },
+  "lynkbooking": {
+   "visit": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "parts of one visit: room, table, tour, car, or several classes in a month",
+    "when": "visit",
+    "group": "goods",
+    "down": "one part is canceled",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      2,
+      500
+     ],
+     [
+      3,
+      1000
+     ]
+    ]
+   },
+   "travel": {
+    "several": true,
+    "never": "Flights, hotels and trains: the price is the airline's, the hotel's or the carrier's, so only they can lower it"
+   }
+  },
+  "lynkcctv": {
+   "sites": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "sites or cameras a security company looks after for one client",
+    "when": "month",
+    "group": "regular",
+    "down": "a site leaves",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      10,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkchat": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkcheck": {
+   "checks": {
+    "several": true,
+    "never": "A check is never for sale in number; a partner's check has the partner's price"
+   }
+  },
+  "lynkcheckout": {
+   "basket": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "items in the basket from one shop",
+    "when": "sale",
+    "group": "goods",
+    "down": "an item is removed or returned",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      5,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkcrm": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkdev": {
+   "apis": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "dev_apis"
+   }
+  },
+  "lynkessential": {
+   "bills": {
+    "several": true,
+    "never": "Bills, airtime, taxes and fees have the provider's price or the law's"
+   }
+  },
+  "lynkexchange": {
+   "exchanges": {
+    "several": true,
+    "never": "It would push people to exchange more"
+   }
+  },
+  "lynkfiles": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkgate": {
+   "permits": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "permits, season tickets or vehicles of one account",
+    "when": "month",
+    "group": "regular",
+    "down": "a permit ends",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      5,
+      500
+     ],
+     [
+      20,
+      1000
+     ]
+    ]
+   },
+   "tolls": {
+    "several": true,
+    "never": "Tolls and city charges are set by the law"
+   }
+  },
+  "lynkgrow": {
+   "ads": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "ads_places"
+   }
+  },
+  "lynkguard": {
+   "sites": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "sites or vehicles a security company looks after for one client",
+    "when": "month",
+    "group": "regular",
+    "down": "a site leaves",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      10,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkhr": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   },
+   "staff": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "extra_units"
+   }
+  },
+  "lynkinv": {
+   "contracts": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "active subscriptions or contracts of one client",
+    "when": "month",
+    "group": "regular",
+    "down": "a contract ends",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      2,
+      500
+     ],
+     [
+      3,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkjobs": {
+   "featured": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "jobs_featured"
+   }
+  },
+  "lynkmap": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkmotion_air": {
+   "flights": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "drone or aircraft jobs of one customer",
+    "when": "month",
+    "group": "goods",
+    "down": "fewer the next month",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      10,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkmotion_land": {
+   "trips": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "trips or passes of one customer",
+    "when": "month",
+    "group": "goods",
+    "down": "fewer the next month",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      10,
+      500
+     ],
+     [
+      20,
+      1000
+     ]
+    ]
+   },
+   "vehicles": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "vehicles of one customer",
+    "when": "month",
+    "group": "goods",
+    "down": "fewer the next month",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      10,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkmotion_sea": {
+   "trips": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "trips or vessels of one customer",
+    "when": "month",
+    "group": "goods",
+    "down": "fewer the next month",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      10,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkmpay": {
+   "payments": {
+    "several": true,
+    "never": "A share of a payment is never cheaper for more payments"
+   }
+  },
+  "lynkops": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkpos": {
+   "sale": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "different items, or groups of items",
+    "when": "sale",
+    "group": "goods",
+    "down": "an item is removed or returned",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      5,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkproject": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkproperty": {
+   "units": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "units, parking and storage of one tenant",
+    "when": "month",
+    "group": "regular",
+    "down": "a unit is given back",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      2,
+      500
+     ],
+     [
+      3,
+      800
+     ]
+    ]
+   }
+  },
+  "lynkqueue": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   },
+   "places": {
+    "several": true,
+    "sold_by": "lynkomni",
+    "own": "extra_units"
+   }
+  },
+  "lynkrecover": {
+   "recovery": {
+    "several": true,
+    "never": "Money that is owed is not something to buy more of"
+   }
+  },
+  "lynkrewards": {
+   "clubs": {
+    "several": true,
+    "never": "The number of things can raise a member's level; a second discount on top is never added"
+   }
+  },
+  "lynkschool": {
+   "children": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "children of the same family",
+    "when": "month",
+    "group": "regular",
+    "down": "a child leaves",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      2,
+      500
+     ],
+     [
+      3,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynksentry": {
+   "sites": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "sites or vehicles a control room watches for one client",
+    "when": "month",
+    "group": "regular",
+    "down": "a site leaves",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      10,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkstat": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynkstock": {
+   "orders": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "product groups ordered from one supplier",
+    "when": "sale",
+    "group": "goods",
+    "down": "an order is changed",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ]
+    ]
+   }
+  },
+  "lynksuite": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynksurvey": {
+   "use": {
+    "several": false,
+    "why": "Its users buy nothing in it; it counts as a plan"
+   }
+  },
+  "lynktrace": {
+   "parcels": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "parcels of one sender on one day, or to one street",
+    "when": "day",
+    "group": "goods",
+    "down": "a parcel is canceled",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      5,
+      500
+     ],
+     [
+      20,
+      1000
+     ]
+    ]
+   }
+  },
+  "lynkvcard": {
+   "credit": {
+    "several": true,
+    "never": "It would push people to borrow more"
+   }
+  },
+  "lynkvote": {
+   "votes": {
+    "several": true,
+    "never": "A vote is never for sale in number"
+   }
+  },
+  "market": {
+   "basket": {
+    "several": true,
+    "sold_by": "business",
+    "counts": "items from the same shop, each shop apart",
+    "when": "sale",
+    "group": "goods",
+    "down": "an item is removed or returned",
+    "price_of": "seller",
+    "law": "lawyer",
+    "steps": [
+     [
+      3,
+      500
+     ],
+     [
+      5,
+      1000
+     ]
+    ]
+   }
+  },
+  "mesh": {
+   "use": {
+    "several": false,
+    "why": "The offline relay is free"
+   }
+  },
+  "safety": {
+   "use": {
+    "several": false,
+    "why": "Reporting a danger is free"
+   }
+  },
+  "sdk": {
+   "use": {
+    "several": false,
+    "why": "The kits are free"
+   }
+  },
+  "status": {
+   "use": {
+    "several": false,
+    "why": "The status page is free"
+   }
+  },
+  "support": {
+   "use": {
+    "several": false,
+    "why": "Support comes with every plan"
+   }
+  }
+ }
+}

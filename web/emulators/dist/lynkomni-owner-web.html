@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PzMTvL/JUN0VOMVNvDgWe9S6Xl3bnHSKixmXoRxijiA=' 'sha256-tOtjFFdPNdgIDUGXkmb6w5IF8+JfNwu2Z7eTx4Urfos='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+KEj9R762YVQ3hBDfaLkfKTJnC+lOd2zq0vA5GDTPLk=' 'sha256-lG1dCJLXhEgx3CW9R8iSIJj9PPuqrBQKVpMT/VIPJ/E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -606,11 +606,12 @@ body { margin: 0; min-height: 100vh; }
 :is(button, a).primary:is(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-subtle); box-shadow: none; cursor: not-allowed; }
 
 /* The LynkSaver orbit (ts/src/orbit.ts). One theme at a time; colours only from the tokens; it never moves the page around it. */
-.ob-core { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; z-index: 2; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--text-primary); font-family: var(--font-heading); font-weight: 800; pointer-events: none; }
+.ob-core { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; z-index: 2; display: grid; place-items: center; isolation: isolate; color: var(--text-primary); font-family: var(--font-heading); font-weight: 800; pointer-events: none; }
+.ob-core b { position: absolute; inset: 16%; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-subtle); }
 [dir="rtl"] .ob-core { translate: 50% -50%; }
-.ob-core.lit { background: var(--brand-primary); color: var(--on-brand); box-shadow: 0 0 0 .22em var(--brand-glow), 0 0 1.4em var(--brand-glow); }
+.ob-core.lit b { color: var(--on-brand); background: var(--brand-primary); box-shadow: 0 0 0 .22em var(--brand-glow), 0 0 1.4em var(--brand-glow); }
 .ob-core b { line-height: 1; }
-.ob-ring { position: absolute; inset: -24%; inline-size: 148%; block-size: 148%; overflow: visible; }
+.ob-ring { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
 .ob-ring path { fill: none; stroke: var(--border-strong); stroke-width: 5; stroke-linecap: round; }
 .ob-ring path.on { stroke: var(--brand-ink); }
 .ob-path { position: absolute; left: 50%; top: 50%; border: 1.5px solid var(--brand-ink); opacity: .45; border-radius: 50%; pointer-events: none; }  /* hardware shape: an orbit is an ellipse */
@@ -625,7 +626,7 @@ body { margin: 0; min-height: 100vh; }
 .ob-slot { display: inline-flex; min-inline-size: 52px; min-block-size: 48px; }
 .ob-small { display: inline-flex; align-items: center; gap: 10px; min-block-size: 48px; padding: 2px 14px 2px 4px; padding-inline: 4px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; }
 .ob-mini { position: relative; flex: none; inline-size: 44px; block-size: 44px; overflow: hidden; border-radius: var(--radius-pill); }
-.ob-mini .ob-core { inline-size: 20px; block-size: 20px; font-size: 13px; }
+.ob-mini .ob-core { inline-size: 30px; block-size: 30px; font-size: 13px; }
 .ob-mini .ob-path { inline-size: 42px; block-size: 18px; border-width: 1px; }
 .ob-dot { position: absolute; left: 50%; top: 50%; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--ob); }  /* hardware shape: a planet */
 .ob-dot.t0 { inline-size: 6px; block-size: 6px; } .ob-dot.t2 { inline-size: 10px; block-size: 10px; }
@@ -633,7 +634,7 @@ body { margin: 0; min-height: 100vh; }
 /* large: the home page, Pricing and the plans page */
 .ob-large { display: grid; gap: 8px; justify-items: center; text-align: center; }
 .ob-stage { position: relative; inline-size: 100%; max-inline-size: 760px; block-size: clamp(300px, 34cqi, 380px); overflow: hidden; }
-.ob-stage .ob-core { inline-size: 108px; block-size: 108px; font-size: 54px; }
+.ob-stage .ob-core { inline-size: 160px; block-size: 160px; font-size: 54px; }
 .ob-planet { position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 2px; min-inline-size: 48px; min-block-size: 48px; padding: 0; border: 0; background: none; color: var(--text-primary); font: 600 13px var(--font-body); cursor: pointer; }
 .ob-ball { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--ob); color: var(--on-orbit); box-shadow: 0 0 16px var(--brand-glow); }  /* hardware shape: a planet */
 .ob-ball svg { inline-size: 55%; block-size: 55%; }
@@ -654,7 +655,7 @@ body { margin: 0; min-height: 100vh; }
 .ob-row { display: flex; justify-content: space-between; gap: 12px; padding-block: 4px; font-variant-numeric: tabular-nums; } .ob-row.ob-sum strong { font: 800 26px var(--font-heading); }
 .ob-why summary { min-block-size: 44px; display: flex; align-items: center; color: var(--brand-ink); font-weight: 600; cursor: pointer; }
 .ob-go { inline-size: 100%; min-block-size: 48px; border: 0; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: inherit; font-weight: 600; cursor: pointer; } .ob-still { display: flex; align-items: center; gap: 8px; min-block-size: 44px; }
-@container (max-width: 700px) { .ob-stage .ob-core { inline-size: 76px; block-size: 76px; font-size: 38px; } .ob-stage .ob-path.p0 { --tilt: -3.2deg; } .ob-stage .ob-path.p1 { --tilt: 3.9deg; } .ob-stage .ob-path.p2 { --tilt: .5deg; } .ob-words { display: none; } .ob-small { padding: 1px; } }
+@container (max-width: 700px) { .ob-stage .ob-core { inline-size: 112px; block-size: 112px; font-size: 38px; } .ob-stage .ob-path.p0 { --tilt: -3.2deg; } .ob-stage .ob-path.p1 { --tilt: 3.9deg; } .ob-stage .ob-path.p2 { --tilt: .5deg; } .ob-words { display: none; } .ob-small { padding: 1px; } }
 @media (prefers-reduced-motion: reduce) { .ob-light.go { animation: none; } }
 [data-mode="lite"] .ob-light { display: none; }
 /* The top bar with one more thing in it: the menu keeps one row; LynkAssist's button keeps its picture and its spoken name. */
@@ -679,14 +680,14 @@ body { margin: 0; min-height: 100vh; }
 @container (max-width: 900px) { .ob-mixer { grid-template-columns: minmax(0, 1fr); } .ob-mside { position: static; } }
 @container (max-width: 560px) { .ob-mix { grid-template-columns: minmax(0, 1fr); } .ob-besidebox { min-block-size: 120px; } }
 /* The Plans page of a business (ts/src/planspage.ts): the orbit and the bill beside the plans; one column where it is narrow */
-.pl { container-type: inline-size; margin-block-end: 24px; } .pl-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
-.pl h2 { margin: 16px 0 8px; } .pl h3 { margin: 16px 0 4px; color: var(--brand-ink); }
+.ob-plans { container-type: inline-size; margin-block-end: 24px; } .pl-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+.ob-plans h2 { margin: 16px 0 8px; } .ob-plans h3 { margin: 16px 0 4px; color: var(--brand-ink); }
 .pl-list, .pl-days { list-style: none; margin: 0; padding: 0; } .pl-row { display: block; padding-block: 14px; border-block-end: 1px solid var(--border-subtle); }
-.pl-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; } .pl-name small { display: block; color: var(--text-secondary); font-size: 14px; } .pl-price { text-align: end; font-variant-numeric: tabular-nums; } .pl-price strong { display: block; font-size: 18px; } .pl s { color: var(--text-secondary); }
-.pl .pl-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.pl-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; } .pl-name small { display: block; color: var(--text-secondary); font-size: 14px; } .pl-price { text-align: end; font-variant-numeric: tabular-nums; } .pl-price strong { display: block; font-size: 18px; } .ob-plans s { color: var(--text-secondary); }
+.ob-plans .pl-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 .pl-add .pl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 32px; align-items: start; }
 .pl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-block-start: 10px; } .pl-seg button { display: grid; justify-items: center; align-content: center; min-block-size: 52px; padding: 4px 2px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; } .pl-seg button[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); opacity: 1; } .pl-seg small { font-size: 13px; }
-.pl-ask { margin-block-start: 12px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); } .pl .pl-ask p { margin: 8px 0 0; } .pl-sum { margin: 8px 0 0; } .pl-sum div { display: flex; justify-content: space-between; gap: 12px; padding-block: 4px; } .pl-sum dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; } .pl-sum dd strong { font-size: 22px; } .pl-ask s { color: inherit; } .pl-small { font-size: 14px; } .pl .pl-ask .pl-acts { margin-block-start: 14px; }
+.pl-ask { margin-block-start: 12px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); } .ob-plans .pl-ask p { margin: 8px 0 0; } .pl-sum { margin: 8px 0 0; } .pl-sum div { display: flex; justify-content: space-between; gap: 12px; padding-block: 4px; } .pl-sum dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; } .pl-sum dd strong { font-size: 22px; } .pl-ask s { color: inherit; } .pl-small { font-size: 14px; } .ob-plans .pl-ask .pl-acts { margin-block-start: 14px; }
 .pl-bill { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .pl-bill th, .pl-bill td { padding: 8px 4px; text-align: end; vertical-align: top; border-block-end: 1px solid var(--border-subtle); } .pl-bill th:first-child { text-align: start; } .pl-bill thead th { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
 .pl-why summary { min-block-size: 44px; display: flex; align-items: center; color: var(--brand-ink); font-weight: 600; cursor: pointer; } .pl-days li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); } .pl-days strong { font-variant-numeric: tabular-nums; }
 @container (max-width: 760px) { .pl-two { grid-template-columns: minmax(0, 1fr); } }
@@ -695,6 +696,7 @@ body { margin: 0; min-height: 100vh; }
 .pl-over { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; container-type: size; } .pl-back { position: absolute; inset: 0; border: 0; background: color-mix(in srgb, var(--text-primary) 40%, transparent); cursor: pointer; }
 .pl-over .ob-panel { position: relative; inset: auto; inline-size: min(460px, 100%); max-block-size: calc(100cqh - 8px); }
 @container (max-width: 560px) { .pl-over .ob-panel { align-self: end; } }
+.ob-side { display: block; inline-size: 100%; min-block-size: 48px; padding: 8px 10px; border: 0; border-radius: var(--radius-control); background: none; color: var(--brand-ink); font: inherit; font-weight: 600; text-align: start; cursor: pointer; } .ob-side.card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 12px 16px; margin-block-end: 12px; } .ob-side p { margin: 0; }
 
 /* The code to LynkOmni's suggestion form on shared screens (ts/src/ideasqr.ts): always dark on white, so every camera reads it; never on somebody's own phone. */
 .fk-qr { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); text-align: start; } .fk-qr svg { flex: none; inline-size: 88px; block-size: 88px; display: block; color: black; background: white; border-radius: var(--radius-small); } .fk-qr path { fill: currentColor; } .fk-qr p { margin: 0; flex: 1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--text-primary); }
@@ -14562,16 +14564,16 @@ function sideBar() {
         : work() ? orderedMenuHtml(NAV, look, { lang: S.lang, items: WORK_PAGES[work()].map((p) => ({ id: p.id, slot: p.slot, label: t(`wk_page_${p.id}`) })), current: S.office || WORK_PAGES[work()][0].id, act: "office", label: nameOf(work()), top: logo })
             : orderedMenuHtml(NAV, look, { lang: S.lang, items: [...PAGES.map((p) => ({ id: p, slot: SLOT[p], label: t(LABEL[p]) })), { id: "own_apps", slot: "list", label: t("of_page_ow_use") }], current: S.place ? "" : S.page, act: "go", label: "LynkOmni", top: logo });
     const svc = o ?? work() ?? (S.place || "");
-    return first + menu.replace(/<\/nav>$/, `${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`); // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
+    return first + menu.replace(/<\/nav>$/, `${lateReady() ? `<button type="button" class="ob-side" data-act="go:plans">${PLP.line(plpLook())}</button>` : ""}${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`); // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
 }
 function placePage() {
-    return `<h1>${esc(nameOf(S.place))}</h1><p class="note">${esc(appOf(S.place))}</p><p><button class="secondary" data-act="go:today">${esc(t("nv_home"))}</button></p>`;
+    return `<h1>${esc(nameOf(S.place))}</h1><p class="note">${esc(appOf(S.place))}</p>${lateReady() ? PLP.offer(plpLook(), S.place) : ""}<p><button class="secondary" data-act="go:today">${esc(t("nv_home"))}</button></p>`;
 }
 function launcherOverlay() {
     if (!S.launcher)
         return "";
     return `<div class="dsh-scrim launch-scrim" data-act="launcher"><div class="launch" role="dialog" aria-modal="true" aria-label="${esc(t("nv_all_services"))}" data-stop="1"><h2>${esc(t("nv_all_services"))}</h2>
-    ${launcherGroupsHtml(NAV, look, { mine: MINE, name: (f) => namePair(nameOf(f), t).main, plain: (f) => namePair(nameOf(f), t).sub, productIcon: () => "ui-grid", act: "place", families: DATA.launcher.map((x) => x.family) })}
+    ${launcherGroupsHtml(NAV, look, { mine: MINE, name: (f) => namePair(nameOf(f), t).main, plain: (f) => { const a = lateReady() ? PLP.adds(plpLook(), f) : null; return `${namePair(nameOf(f), t).sub ?? ""}${a === null ? "" : ` · +${usd(a)}`}`; }, productIcon: () => "ui-grid", act: "place", families: DATA.launcher.map((x) => x.family) })}
     <button class="secondary" data-act="launcher">${esc(t("nv_back"))}</button></div></div>`;
 }
 const DM = new DeviceMode(DEVICES, "all-in-one-pos", "non_touch");
@@ -15881,6 +15883,8 @@ class PlansPage {
     small(L) { return orbitSmallHtml(this.host(L), this.panel); }
     panelHtml(L) { return this.panel ? `<div class="pl-over"><button type="button" class="pl-back" data-act="ob:close" tabindex="-1" aria-label="${L.esc(L.t("sb_close"))}"></button>${orbitPanelHtml(this.host(L))}</div>` : ""; }
     line(L) { return orbitLineHtml(this.host(L)); }
+    adds(L, f) { return !L.may || this.clock.plans[f] || !this.sold(f) ? null : this.see("buy", f, "plus").month - this.clock.look(this.today).price; }
+    offer(L, f) { const a = this.adds(L, f); return a === null ? "" : `<div class="ob-beside"><p>${L.esc(L.t("sb_beside", { price: L.money(a), plan: L.tier("plus") }))}</p><button type="button" class="${L.ghost ?? "btn ghost"}" data-act="ob:add:${L.esc(f)}"><span>${L.esc(L.t("sb_to_set"))}</span></button></div>`; }
     title(L) { return obTitle(this.host(L), true); }
     wire(root) { this.motion.wire(root); }
     nextBill() { const k = this.clock.copy(), n = k.bills.length; k.run(pcIso(pcMonthOn(pcDay(this.today), 12))); const b = k.bills.slice(n), d = b[0]?.day; return b.filter((x) => x.day === d).reduce((a, x) => a + x.amount, 0); }
@@ -15992,7 +15996,7 @@ class PlansPage {
     page(L) {
         const t = L.t, e = L.esc;
         if (!L.may)
-            return `<section class="pl"><p>${e(t("sb_owner"))}</p></section>`;
+            return `<section class="ob-plans"><p>${e(t("sb_owner"))}</p></section>`;
         const held = Object.entries(this.heldNow()).sort(([a], [b]) => (a < b ? -1 : 1)), r = held.length ? this.clock.price(Object.fromEntries(held), 12) : null, off = !L.online || this.ask?.state === "waiting" ? " disabled" : "", G = L.ghost ?? "btn ghost";
         const key = (f) => `<i class="ob-key c${this.products.findIndex((p) => p.family === f) % PP_COLOURS}" aria-hidden="true"></i>`;
         const row = ([f, [tier, every]], i) => {
@@ -16003,7 +16007,7 @@ class PlansPage {
         const groups = [...new Set(this.products.map((p) => p.group))].map((g) => ({ g, fams: this.products.filter((p) => p.group === g && this.sold(p.family) && !this.clock.plans[p.family] && !(this.ask?.act === "buy" && this.ask.plan === p.family && !this.adding)).map((p) => p.family) })).filter((x) => x.fams.length);
         const add = this.adding ? groups.map(({ g, fams }) => `<h3>${e(t(g))}</h3><ul class="pl-list" data-order="alpha" data-find="off" data-menu="plans:${e(g)}">${fams.map((f) => `<li class="pl-row" data-item="${e(f)}"><div class="pl-top">${key(f)}<span class="pl-name"><strong>${e(L.label(f))}</strong></span></div>${this.tiers(L, f)}${this.askHtml(L, f)}</li>`).join("")}</ul>`).join("") : "";
         const one = this.ask?.act === "buy" && !this.adding ? `<ul class="pl-list"><li class="pl-row"><div class="pl-top">${key(this.ask.plan)}<span class="pl-name"><strong>${e(L.label(this.ask.plan))}</strong></span></div>${this.tiers(L, this.ask.plan)}${this.askHtml(L, this.ask.plan)}</li></ul>` : "";
-        return `<section class="pl">${L.online ? "" : noticeHtml(t, { level: "info", text: t("sb_offline") })}${this.done ? noticeHtml(t, { level: "success", text: t("sb_done") }) : ""}
+        return `<section class="ob-plans">${L.online ? "" : noticeHtml(t, { level: "info", text: t("sb_offline") })}${this.done ? noticeHtml(t, { level: "success", text: t("sb_done") }) : ""}
       <div class="pl-two"><div class="pl-side">${orbitLargeHtml(this.host(L), { said: this.said })}${this.bill(L, held, r)}</div>
       <div class="pl-main"><h2>${e(t("sb_held"))}</h2><ul class="pl-list" data-order="fixed" data-why="most_used">${held.map(row).join("")}</ul>${one}
         ${this.ahead(L)}${this.past(L)}</div></div>

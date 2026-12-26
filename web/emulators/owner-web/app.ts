@@ -366,16 +366,16 @@ function sideBar(): string {
     : work() ? orderedMenuHtml(NAV, look, { lang: S.lang, items: WORK_PAGES[work()!].map((p) => ({ id: p.id, slot: p.slot, label: t(`wk_page_${p.id}`) })), current: S.office || WORK_PAGES[work()!][0]!.id, act: "office", label: nameOf(work()!), top: logo })
     : orderedMenuHtml(NAV, look, { lang: S.lang, items: [...PAGES.map((p) => ({ id: p as string, slot: SLOT[p], label: t(LABEL[p]) })), { id: "own_apps", slot: "list", label: t("of_page_ow_use") }], current: S.place ? "" : S.page, act: "go", label: "LynkOmni", top: logo });
   const svc = o ?? work() ?? (S.place || "");
-  return first + menu.replace(/<\/nav>$/, `${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`);   // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
+  return first + menu.replace(/<\/nav>$/, `${lateReady() ? `<button type="button" class="ob-side" data-act="go:plans">${PLP.line(plpLook())}</button>` : ""}${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`);   // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
 }
 /** A service opened from All services: its address and name; its screens on a computer come with its own build section. */
 function placePage(): string {
-  return `<h1>${esc(nameOf(S.place))}</h1><p class="note">${esc(appOf(S.place))}</p><p><button class="secondary" data-act="go:today">${esc(t("nv_home"))}</button></p>`;
+  return `<h1>${esc(nameOf(S.place))}</h1><p class="note">${esc(appOf(S.place))}</p>${lateReady() ? PLP.offer(plpLook(), S.place) : ""}<p><button class="secondary" data-act="go:today">${esc(t("nv_home"))}</button></p>`;
 }
 function launcherOverlay(): string {
   if (!S.launcher) return "";
   return `<div class="dsh-scrim launch-scrim" data-act="launcher"><div class="launch" role="dialog" aria-modal="true" aria-label="${esc(t("nv_all_services"))}" data-stop="1"><h2>${esc(t("nv_all_services"))}</h2>
-    ${launcherGroupsHtml(NAV, look, { mine: MINE, name: (f) => namePair(nameOf(f), t).main, plain: (f) => namePair(nameOf(f), t).sub, productIcon: () => "ui-grid", act: "place", families: DATA.launcher.map((x) => x.family) })}
+    ${launcherGroupsHtml(NAV, look, { mine: MINE, name: (f) => namePair(nameOf(f), t).main, plain: (f) => { const a = lateReady() ? PLP.adds(plpLook(), f) : null; return `${namePair(nameOf(f), t).sub ?? ""}${a === null ? "" : ` · +${usd(a)}`}`; }, productIcon: () => "ui-grid", act: "place", families: DATA.launcher.map((x) => x.family) })}
     <button class="secondary" data-act="launcher">${esc(t("nv_back"))}</button></div></div>`;
 }
 /** The owner's computer view is the all-in-one without touch (catalog/devices.v1.json): mouse and keyboard. */

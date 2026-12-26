@@ -47,6 +47,10 @@ export class PlansPage {
   small(L: PpLook): string { return orbitSmallHtml(this.host(L), this.panel); }
   panelHtml(L: PpLook): string { return this.panel ? `<div class="pl-over"><button type="button" class="pl-back" data-act="ob:close" tabindex="-1" aria-label="${L.esc(L.t("sb_close"))}"></button>${orbitPanelHtml(this.host(L))}</div>` : ""; }
   line(L: PpLook): string { return orbitLineHtml(this.host(L)); }
+  /** What a service's first paid plan would really add each month to the plans held; null when it is held, sold later or not sold to this person. */
+  adds(L: PpLook, f: string): number | null { return !L.may || this.clock.plans[f] || !this.sold(f) ? null : this.see("buy", f, "plus").month - this.clock.look(this.today).price; }
+  /** Beside a service: what it would really add, with a way to the price before the yes. Nothing for staff. */
+  offer(L: PpLook, f: string): string { const a = this.adds(L, f); return a === null ? "" : `<div class="ob-beside"><p>${L.esc(L.t("sb_beside", { price: L.money(a), plan: L.tier("plus") }))}</p><button type="button" class="${L.ghost ?? "btn ghost"}" data-act="ob:add:${L.esc(f)}"><span>${L.esc(L.t("sb_to_set"))}</span></button></div>`; }
   title(L: PpLook): string { return obTitle(this.host(L), true); }
   wire(root: ParentNode): void { this.motion.wire(root); }
   /** The next payment, the plans due on one day together. */
@@ -94,7 +98,7 @@ export class PlansPage {
     return `<div class="pl-seg" role="group" aria-label="${L.esc(this.name(f))}">${p.tiers.filter((x) => this.clock.prices[f]?.[x]).map((x) => { const d = x === at ? 0 : this.see(at ? "change" : "buy", f, x).month - now; return `<button type="button" data-act="pl:see:${L.esc(f)}:${L.esc(x)}" aria-pressed="${this.ask?.plan === f && this.ask.act !== "drop" ? this.ask.tier === x : at === x}"${off || x === at ? " disabled" : ""}><b>${L.esc(L.tier(x))}</b><small>${x === at ? "✓" : L.esc(`${d < 0 ? "−" : "+"}${L.money(Math.abs(d))}`)}</small></button>`; }).join("")}</div>`;
   }
   page(L: PpLook): string {
-    const t = L.t, e = L.esc; if (!L.may) return `<section class="pl"><p>${e(t("sb_owner"))}</p></section>`;
+    const t = L.t, e = L.esc; if (!L.may) return `<section class="ob-plans"><p>${e(t("sb_owner"))}</p></section>`;
     const held = Object.entries(this.heldNow()).sort(([a], [b]) => (a < b ? -1 : 1)), r = held.length ? this.clock.price(Object.fromEntries(held), 12) : null, off = !L.online || this.ask?.state === "waiting" ? " disabled" : "", G = L.ghost ?? "btn ghost";
     const key = (f: string): string => `<i class="ob-key c${this.products.findIndex((p) => p.family === f) % PP_COLOURS}" aria-hidden="true"></i>`;
     const row = ([f, [tier, every]]: [string, [string, PcEvery]], i: number): string => { const h = this.clock.plans[f]!, end = this.date(L, pcIso(h.end)), pay = Math.floor(r!.lines[i]! / 12), normal = this.month(f, tier, every);
@@ -103,7 +107,7 @@ export class PlansPage {
     const groups = [...new Set(this.products.map((p) => p.group))].map((g) => ({ g, fams: this.products.filter((p) => p.group === g && this.sold(p.family) && !this.clock.plans[p.family] && !(this.ask?.act === "buy" && this.ask.plan === p.family && !this.adding)).map((p) => p.family) })).filter((x) => x.fams.length);
     const add = this.adding ? groups.map(({ g, fams }) => `<h3>${e(t(g))}</h3><ul class="pl-list" data-order="alpha" data-find="off" data-menu="plans:${e(g)}">${fams.map((f) => `<li class="pl-row" data-item="${e(f)}"><div class="pl-top">${key(f)}<span class="pl-name"><strong>${e(L.label(f))}</strong></span></div>${this.tiers(L, f)}${this.askHtml(L, f)}</li>`).join("")}</ul>`).join("") : "";
     const one = this.ask?.act === "buy" && !this.adding ? `<ul class="pl-list"><li class="pl-row"><div class="pl-top">${key(this.ask.plan)}<span class="pl-name"><strong>${e(L.label(this.ask.plan))}</strong></span></div>${this.tiers(L, this.ask.plan)}${this.askHtml(L, this.ask.plan)}</li></ul>` : "";
-    return `<section class="pl">${L.online ? "" : noticeHtml(t, { level: "info", text: t("sb_offline") })}${this.done ? noticeHtml(t, { level: "success", text: t("sb_done") }) : ""}
+    return `<section class="ob-plans">${L.online ? "" : noticeHtml(t, { level: "info", text: t("sb_offline") })}${this.done ? noticeHtml(t, { level: "success", text: t("sb_done") }) : ""}
       <div class="pl-two"><div class="pl-side">${orbitLargeHtml(this.host(L), { said: this.said })}${this.bill(L, held, r)}</div>
       <div class="pl-main"><h2>${e(t("sb_held"))}</h2><ul class="pl-list" data-order="fixed" data-why="most_used">${held.map(row).join("")}</ul>${one}
         ${this.ahead(L)}${this.past(L)}</div></div>

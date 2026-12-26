@@ -353,6 +353,11 @@
    "enforced_by": "tests/test_ideas.py"
   },
   {
+   "id": "saver",
+   "what": "LynkSaver applies by itself (owner, 26 December 2026): every service answers the eight questions of catalog/saver-areas.v1.json for each thing somebody could buy several of, and the answers decide; every plan counts from its first day; no service works out a discount for several things by itself (core/saver.py, ts/src/saver.ts)",
+   "enforced_by": "tests/test_saver_areas.py"
+  },
+  {
    "id": "menu_order",
    "what": "Every menu, drop-down and list of links is alphabetical in the reader's language (ts/src/navigation.ts menuOrder from catalog/collation.v1.json), internal and external, online and offline; only the reasons of catalog/navigation.v1.json menu_order keep a fixed order, each marked data-order=\"fixed\" with its data-why; long lists get Find, letter headings, the A to Z strip, Pinned and Recent through ts/src/menuorder.ts",
    "enforced_by": "tests/test_menu_order.py"

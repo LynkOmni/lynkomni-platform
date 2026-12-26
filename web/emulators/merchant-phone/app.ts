@@ -1735,6 +1735,8 @@ function plpAfter(): void {
 /** Home: the owner sees the small orbit with the next step; staff never see the business's plans or money. */
 const plpHome = (): string => S.role !== "owner" || S.practice ? "" : `<div class="card pl-home" data-item="saver">${lateReady() ? plp().small(plpLook()) : ""}</div>`;
 whenLate(() => { const slot = document.querySelector("#app .pl-home"); if (slot && !slot.innerHTML) { slot.innerHTML = plp().small(plpLook()); plp().wire($("#app")); } });
+/** The Me page: LynkSaver in words only, for the owner. */
+const plpMe = (): string => S.role !== "owner" || S.practice || !lateReady() ? "" : `<button type="button" class="ob-side card" data-act="setting:plans_billing">${plp().line(plpLook())}</button>`;
 function shvPlans(): string {
   if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("list", t("loading")); }
   const p = plp(), rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = p.clock.plans[family]?.tier ?? "free"; const lim = tiers[tier] ?? {};
@@ -1861,7 +1863,7 @@ function notifications(): string {
 }
 function account(): string {
   const it = (k: string, value: string, act = ""): string => row(t("am_" + k), value, act).replace("<li>", `<li data-item="${k}">`);
-  return `${topBar(t("account"), "view:main")}<div class="body"><ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail, "copyid")}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
+  return `${topBar(t("account"), "view:main")}<div class="body">${plpMe()}<ul class="list card">${it("name_lynkid", "LOID-····-····-" + S.lynkTail, "copyid")}${it("switch_business", shop(), "view:choose")}${it("switch_role", t("role_" + S.role), "switchrole")}${row(t("sf_switch_to", { side: SF.side === "external" ? t("sf_business") : t("sf_title") }), "", SF.side === "external" ? "side:internal" : "side:external").replace("<li>", '<li data-item="side_switch">')}${row(t("sf_plan"), sfPlanLine(), "hub:plans_billing").replace("<li>", '<li data-item="storefront_plans">')}
     ${it("language_region", `${PACKS[S.lang]?.native ?? S.lang} · ${pack().currency}`, "localecard")}${it("theme", t("theme_" + S.theme), "theme")}${it("security_center", "account.lynkomni.com/security")}${it("help", "", "help")}${it("sign_out", "", "signout")}</ul>${flash()}</div>`;
 }
 
