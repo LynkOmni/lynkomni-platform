@@ -1065,7 +1065,8 @@
     "cctv-recorder",
     "cctv-camera",
     "check-phone",
-    "property-homes"
+    "property-homes",
+    "query-app"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bn",
+ "native": "বাংলা",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV ফাইল",
+  "of_out_docx": "Word নথি",
+  "of_out_label": "এভাবে পান",
+  "of_out_pdf": "PDF ফাইল",
+  "of_out_print": "প্রিন্ট",
+  "of_out_xlsx": "Excel ওয়ার্কবুক",
+  "of_send_email_note": "ইমেলে ফাইলের একটি নিরাপদ লিঙ্ক থাকে যা কিছু সময় পরে শেষ হয়; ফাইলটি LynkFiles-এ রাখা হয়।",
+  "of_send_file": "ফাইল",
+  "of_send_how": "কীভাবে পাঠাবেন",
+  "of_send_line_chat": "{file} {to}-এর সাথে চ্যাটে",
+  "of_send_line_email": "{file} {to}-কে",
+  "of_send_now": "এখনই পাঠান",
+  "of_send_open": "পাঠান",
+  "of_send_queued": "পাঠানোর জন্য প্রস্তুত। আপনি অনলাইন হলেই চলে যাবে।",
+  "of_send_sent": "পাঠানো হয়েছে। LynkOmni-এর সার্ভার নিলে এটি গৃহীত দেখাবে।",
+  "of_send_to": "যাকে পাঠাবেন",
+  "of_send_way_chat": "একজন গ্রাহকের সাথে চ্যাটে",
+  "of_send_way_email": "ইমেলে",
+  "of_send_why_chat": "গ্রাহক বেছে নিন।",
+  "of_send_why_email": "পুরো ইমেল ঠিকানা লিখুন, যেমন name@example.com।",
+  "of_send_why_file": "ফাইলের ধরন বেছে নিন।",
+  "title": "কীওয়ার্ড ও অনুসন্ধানে অবস্থানের গবেষণা"
+ }
+}

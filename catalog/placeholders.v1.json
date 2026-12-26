@@ -159,7 +159,8 @@
    "ts/src/planmine.ts": "A layout kept as a file is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
    "ts/src/planmore.ts": "A photo of the hall to draw a layout on is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
    "ts/src/planview.ts": "A guest list is read on the host's own device into the layout, so there is no upload to show (LynkLayout).",
-   "ts/src/soundview.ts": "The sound a person picks is read, edited and kept on their own device and never sent, so there is no upload to show (catalog/notice.v1.json sound_groups)."
+   "ts/src/soundview.ts": "The sound a person picks is read, edited and kept on their own device and never sent, so there is no upload to show (catalog/notice.v1.json sound_groups).",
+   "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts)."
   },
   "no_draft": {
    "id=\"cw_list\"": "A customer list pasted from another tool holds other people's names and addresses: it is read once and never kept on the device, not even as a draft.",

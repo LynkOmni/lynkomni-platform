@@ -55,7 +55,8 @@
   "health-supply": "The desk of a medicine supplier; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account.",
   "help-page": "A business's help page, opened by its customers on their own phone, tablet or computer.",
-  "property-homes": "The homes a business has to let, opened by anyone on their own phone."
+  "property-homes": "The homes a business has to let, opened by anyone on their own phone.",
+  "query-app": "LynkQuery on a person's own phone, tablet or computer; nothing to connect or count."
  },
  "no_panel_services": [
   "lynkacc",

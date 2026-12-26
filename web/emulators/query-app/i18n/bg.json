@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bg",
+ "native": "Български",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV файл",
+  "of_out_docx": "Документ на Word",
+  "of_out_label": "Изтеглете като",
+  "of_out_pdf": "PDF файл",
+  "of_out_print": "Печат",
+  "of_out_xlsx": "Работна книга на Excel",
+  "of_send_email_note": "Имейлът съдържа защитена връзка към файла, която изтича след известно време; файлът се пази в LynkFiles.",
+  "of_send_file": "Файл",
+  "of_send_how": "Как да се изпрати",
+  "of_send_line_chat": "{file} в чата с {to}",
+  "of_send_line_email": "{file} до {to}",
+  "of_send_now": "Изпращане сега",
+  "of_send_open": "Изпрати",
+  "of_send_queued": "Запазено за изпращане. Тръгва веднага щом сте онлайн.",
+  "of_send_sent": "Изпратено. Показва се като прието, когато сървърите на LynkOmni го получат.",
+  "of_send_to": "Изпращане до",
+  "of_send_way_chat": "В чат с клиент",
+  "of_send_way_email": "По имейл",
+  "of_send_why_chat": "Изберете клиента.",
+  "of_send_why_email": "Въведете целия имейл адрес, например ime@example.com.",
+  "of_send_why_file": "Изберете вид файл.",
+  "title": "Проучване на ключови думи и позиции"
+ }
+}

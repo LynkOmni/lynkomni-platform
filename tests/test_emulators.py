@@ -123,6 +123,7 @@ class Emulators(unittest.TestCase):
             # a typed address is checked with ("https://" and then not a space); never loaded
             urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?example\.(com|org)(/|$)", u) and u != "https://[^"}
             urls = {u for u in urls if not re.match(r"https://[a-z0-9-]+\.example(/|$)", u)}   # a sample shop's own website and an address in a sample chat, on the reserved .example ending; opened only through the leaving notice, never loaded
+            urls = {u for u in urls if not re.match(r"https://[a-z-]+\.example(/|$)", u) and u != "https://your-page"}   # the made-up bakery of LynkQuery's samples, on the ending reserved for examples (RFC 2606); never loaded
             self.assertEqual(urls, set(), f"{f}: must not load anything from the web")
             self.assertNotRegex(txt, r"""(src|href)=["']https?://|url\(["']?https?://|fetch\(|XMLHttpRequest|navigator\.sendBeacon""", f"{f}: must not load anything from the web")
             # the only <link> allowed is the favicon, built in as data (brand surface favicon: the emblem for light and for dark)

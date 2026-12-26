@@ -597,7 +597,8 @@
    "property-home": "LynkMobile",
    "order-board": "LynkDScreen",
    "help-page": "LynkMobile",
-   "property-homes": "LynkMobile"
+   "property-homes": "LynkMobile",
+   "query-app": "LynkMobile"
   }
  },
  "shapes": {

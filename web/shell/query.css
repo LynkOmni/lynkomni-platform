@@ -15,9 +15,11 @@
 .qv-row { display: flex; gap: 12px; align-items: baseline; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
 .qv-list > li:last-child { border-block-end: 0; }
 .qv-main { flex: 1; display: grid; min-inline-size: 0; }
+.qv-at { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.qv-main > .qv-btn { justify-self: start; margin-block-start: 10px; }
 .qv-main span { color: var(--text-secondary); font-size: 14px; }
 .qv-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qv code { font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.qv code { direction: ltr; unicode-bidi: isolate; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
 .qv-lvl { flex: none; padding: 2px 8px; border-radius: var(--radius-pill); font: 600 12px/1.6 var(--font-body); background: var(--bg-subtle); color: var(--text-primary); }
 .qv-lvl.high { background: var(--status-danger-bg); color: var(--status-danger-text); }
 .qv-lvl.medium { background: var(--status-warning-bg); color: var(--status-warning-text); }
@@ -47,5 +49,29 @@
 .qv-who button[aria-pressed="true"] { border-color: var(--brand-ink); color: var(--brand-ink); }
 .qv-fix { display: grid; gap: 8px; padding-block: 16px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
 .qv-fix s { color: var(--text-secondary); }
+.qv-code { direction: ltr; text-align: left; margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .qv-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 @container qv (min-width: 760px) { .qv-cols { display: block; columns: 2; column-gap: 16px; } .qv-cols > * { break-inside: avoid; margin-block-end: 16px; } .qv-two { grid-template-columns: 1fr 1fr; } }
+.qv .out-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .qv .out-label { color: var(--text-secondary); font: 600 14px var(--font-body); }
+.qv-field :is(input, select) { max-inline-size: 100%; }
+.qv-find { flex-wrap: wrap; }
+.qv-find .qv-main { flex: 1 1 200px; }
+/* the browser's own file box speaks the browser's language: it stays reachable by keys, and LynkOmni's button is what people see */
+.qv-pick { position: relative; justify-self: start; }
+.qv-pick input { position: absolute; inset: 0; inline-size: 100%; opacity: 0; cursor: pointer; }
+.qv-pick .qv-btn { display: grid; align-items: center; }
+.qv-pick input:focus-visible + .qv-btn { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
+.qv-send { display: grid; gap: 12px; }
+.qv-lvl.good { background: var(--status-success-bg); color: var(--status-success-text); }
+.qv-state { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qv h3 { margin: 0; font: 600 15px/1.4 var(--font-heading); }
+.qv-asks { display: flex; flex-wrap: wrap; gap: 8px; }
+.qv-asks .qv-btn { text-align: start; }
+.qv-ans { display: grid; gap: 8px; }
+.qv-btn[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+
+.qv-code code { color: inherit; }
+.qv-how summary { display: flex; align-items: center; min-block-size: var(--touch-target); cursor: pointer; color: var(--brand-ink); font-weight: 600; list-style: none; } .qv-how summary::-webkit-details-marker { display: none; }
+.qv-how p { margin: 0 0 12px; max-inline-size: 70ch; }
+.qv-how[open] summary { font-weight: 700; }
+.qv-how summary::before { content: "+" / ""; inline-size: 20px; } .qv-how[open] summary::before { content: "−" / ""; }

@@ -538,6 +538,12 @@
    "root": "#screen",
    "file_kb": 2590,
    "file_kb_reason": "Raised from 1700 to 2590 KB on 25 December 2026 (MAP, one map everywhere (sections 7B and 9B, lane M4): LynkProperty's places, the homes to let and LynkSchool's bus on the one map frame, with their words in 51 languages; the frame is about 600 KB once for each page and the world's countries and towns come with it.); first-screen and tap limits unchanged. New on 25 December 2026 (section 9B, lane M4): the homes a business has to let on anyone's phone, with the property, viewing and ad engines, its 36 words and the property words it names in all 51 language packs."
+  },
+  "query-app": {
+   "first_tap": "[data-qy=\"go:site\"]",
+   "root": "#screen",
+   "file_kb": 2900,
+   "file_kb_reason": "Raised from 2600 to 2900 KB on 25 December 2026 (LynkQuery): the new pages brought their own words in 50 languages. A real app downloads one language at a time. New on 25 December 2026 (LynkQuery): the whole service on a phone, a tablet and a computer, with its website checks (about 190), word tools and links engines, and about 570 texts in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }
