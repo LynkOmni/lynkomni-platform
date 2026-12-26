@@ -31,7 +31,7 @@ export const IV_SOURCES: readonly IvSource[] = ["one_off", "subscription", "usag
 export type IvWay = "cash" | "bank" | "card" | "mobile";
 export interface IvRes { ok: boolean; why?: string; id?: string }
 export interface IvPerson { id: string; role: string }
-export interface IvCustomer { id: string; name: string; currency: string; terms: string; limit: number | null; channels: string[]; lang: string; owner: string; /** The payer's name in LynkAcc's books when the customer came from a sales order (one party, whichever way it is invoiced). */ party?: string }
+export interface IvCustomer { id: string; name: string; currency: string; terms: string; limit: number | null; channels: string[]; lang: string; owner: string; /** Where their invoices go; a new one is printed on the next invoice only. */ address?: string; /** The payer's name in LynkAcc's books when the customer came from a sales order (one party, whichever way it is invoiced). */ party?: string }
 export interface IvLine { text: string; qty: number; unit: number; tax_bp: number }
 export interface Rate { num: number; den: number; source: string }
 export interface Invoice {
@@ -39,6 +39,7 @@ export interface Invoice {
   source: IvSource; ref: string; lines: IvLine[]; net: number; tax: number; total: number; base: { net: number; tax: number; total: number };
   state: string; issued: string | null; due: string | null; term: string; preparedBy: string; approvedBy: string | null;
   paid: number; credited: number; writtenOff: number; baseDone: number; of: string | null; reason: string; reminders: string[]; promise: string | null;
+  /** The customer's address on the day it was issued: a street that is renamed later never changes it. */ address?: string;
   disputed: boolean; plan: { date: string; amount: number }[] | null; created: string;
 }
 export interface Receipt { id: string; customer: string; currency: string; amount: number; way: IvWay; date: string; ref: string; state: "sent" | "confirmed" | "failed"; alloc: { inv: string; amount: number }[]; unapplied: number; named: string[]; /** From abroad: what really arrived in the base currency, and what that is more or less than at the invoices' own rate. */ arrived?: number; fx?: number }
@@ -99,16 +100,29 @@ export class LiveInvoices {
   linkedBooks(): LiveBooks | null { return this.books; }
 
   // ---- customers ---------------------------------------------------------------------------------------------------------------
-  addCustomer(o: { name: string; currency: string; terms?: string; limit?: number | null; channels?: string[]; lang?: string; owner?: string }): IvRes {
+  addCustomer(o: { name: string; currency: string; terms?: string; limit?: number | null; channels?: string[]; lang?: string; owner?: string; address?: string }): IvRes {
     if (!o.name.trim()) return { ok: false, why: "iv_why_name" };
     if (INV_DECIMALS[o.currency] === undefined) return { ok: false, why: "gl_why_currency" };
     const terms = o.terms ?? IR.terms.default;
     if (!(terms in IR.terms.library)) return { ok: false, why: "iv_why_terms" };
     if (o.limit != null && (!ivWhole(o.limit) || o.limit < 0)) return { ok: false, why: "iv_why_amount" };
     const id = `C${this.customers.length + 1}`;
-    this.customers.push({ id, name: o.name.trim(), currency: o.currency, terms, limit: o.limit ?? null, channels: [...(o.channels ?? [])], lang: o.lang ?? "en", owner: o.owner ?? "" });
+    this.customers.push({ id, name: o.name.trim(), currency: o.currency, terms, limit: o.limit ?? null, channels: [...(o.channels ?? [])], lang: o.lang ?? "en", owner: o.owner ?? "", ...(o.address?.trim() ? { address: o.address.trim() } : {}) });
     return { ok: true, id };
   }
+
+  /** Where a customer's next invoices go. */
+  setAddress(id: string, address: string): IvRes { const c = this.customer(id), a = address.trim().replace(/\s+/g, " "); if (!c) return { ok: false, why: "iv_why_customer" }; if (!a) return { ok: false, why: "ipl_why_address" }; c.address = a; this.newAddress = this.newAddress.filter((x) => x.customer !== id); return { ok: true, id }; }
+  /** Addresses in a street that has a new name: each waits until a person says yes (MAP, automation map-address-draft). */
+  newAddress: { customer: string; was: string; now: string }[] = [];
+  streetRenamed(was: string, now: string): IvRes {
+    const a = was.trim().replace(/\s+/g, " "), b = now.trim().replace(/\s+/g, " "); if (!a || !b || a.toLowerCase() === b.toLowerCase()) return { ok: false, why: "ipl_why_street" }; let n = 0;
+    const find = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{M}\\p{N}])`, "giu");
+    for (const c of this.customers) { const next = c.address?.replace(find, () => b); if (!next || next === c.address) continue; this.newAddress = this.newAddress.filter((x) => x.customer !== c.id); this.newAddress.push({ customer: c.id, was: c.address!, now: next }); n++; }
+    return n ? { ok: true, id: String(n) } : { ok: false, why: "ipl_why_none" };
+  }
+  /** Yes: the next invoice carries the new address. No: the old one stays. An issued invoice changes in neither case. */
+  takeAddress(id: string, yes: boolean): IvRes { const d = this.newAddress.find((x) => x.customer === id); if (!d) return { ok: false, why: "iv_why_state" }; this.newAddress = this.newAddress.filter((x) => x !== d); if (yes) this.customer(id)!.address = d.now; return { ok: true, id }; }
 
   // ---- invoices that come from sales orders (ERP-03 rerun) -------------------------------------------------------------------
   /** An invoice LynkInv's order engine (ts/src/saleslive.ts) has already issued and posted once to LynkAcc: kept here too, so it is
@@ -199,7 +213,7 @@ export class LiveInvoices {
       if (!r.ok) { this.giveBack("INV", no); return { ok: false, why: r.why ?? "iv_why_state" }; }
     }
     if (i.source === "contract" && this.contracts) this.contracts.billed(i.ref, no, day, i.base.net);
-    i.no = no; i.issued = day; i.due = dueDate(IR, day, i.term); i.state = "issued"; this.byNo.set(no, i);
+    i.no = no; i.issued = day; if (c.address) i.address = c.address; i.due = dueDate(IR, day, i.term); i.state = "issued"; this.byNo.set(no, i);
     this.say(c, no, "issued");
     this.useCredit(c, i.currency, day, by);                                          // a credit balance in that currency is used at once
     return { ok: true, id: no };

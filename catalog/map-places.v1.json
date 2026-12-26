@@ -205,7 +205,10 @@
     "heat",
     "areas"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/salesareaview.ts"
+   ]
   },
   "chat-map": {
    "service": "lynkchat",
@@ -225,7 +228,10 @@
     "route",
     "areas"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/askmapview.ts"
+   ]
   },
   "survey-map": {
    "service": "lynksurvey",
@@ -358,7 +364,10 @@
    "own": [
     "route"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/invplaces.ts"
+   ]
   },
   "hr-map": {
    "service": "lynkhr",

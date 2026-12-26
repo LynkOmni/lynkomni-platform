@@ -291,6 +291,8 @@ export class FcView {
   }
   /** The territories that can take chosen customers: those with countries or a list of their own (terrmap.ts give). */
   /** Where LynkCRM's own customer with this name is, for the other pages of the office. */
+  /** Every customer someone placed, for the maps of the other services. */
+  placed(): { name: string; at: LocPlace }[] { void this.X; const all = this.c.crm().liveAccounts(); return this.tm.dots(undefined).flatMap((d) => { const a = all.find((x) => x.id === d.account); return a ? [{ name: a.name, at: d.at }] : []; }); }
   placeOfName(name: string): LocPlace | null { const k = pbKey(name); void this.X; const a = this.c.crm().liveAccounts().find((x) => pbKey(x.name) === k); return a ? this.tm.placeOf(a.id)?.at ?? null : null; }
   private takers(ts: readonly Territory[]): Territory[] { return ts.filter((t) => t.kind !== "overlay" && (t.countries.length || t.accounts.length)); }
   private chosenOn(dots: readonly { account: string }[]): string[] { return dots.map((d) => d.account).filter((a) => this.picked.includes(a)); }

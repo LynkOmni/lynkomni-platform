@@ -27,13 +27,13 @@ export function mtCrosses(p: readonly LocPlace[]): boolean {
 }
 
 /** Squares with how many are in each. n: how many people or things one place stands for. Every one is counted once. */
-export function mtHeat(at: readonly LocPlace[], cell = MT_CELL, n: readonly number[] = []): { pts: LocPlace[]; n: number }[] {
-  const g = new Map<string, { a: number; b: number; n: number }>(); at.forEach((p, i) => { const a = Math.floor(p[0] / cell), b = Math.floor(p[1] / cell), k = `${a},${b}`, m = n[i] ?? 1, x = g.get(k); if (x) x.n += m; else g.set(k, { a, b, n: m }); });
-  return [...g.values()].map((x) => ({ n: x.n, pts: [[x.a * cell, x.b * cell], [x.a * cell, (x.b + 1) * cell], [(x.a + 1) * cell, (x.b + 1) * cell], [(x.a + 1) * cell, x.b * cell]] }));
+export function mtHeat(at: readonly LocPlace[], cell = MT_CELL, n: readonly number[] = [], w: readonly (number | undefined)[] = []): { pts: LocPlace[]; n: number; w?: number }[] {
+  const g = new Map<string, { a: number; b: number; n: number; w: number }>(), own = w.some((x) => x !== undefined); at.forEach((p, i) => { const a = Math.floor(p[0] / cell), b = Math.floor(p[1] / cell), k = `${a},${b}`, m = n[i] ?? 1, x = g.get(k); if (x) { x.n += m; x.w += w[i] ?? 0; } else g.set(k, { a, b, n: m, w: w[i] ?? 0 }); });
+  return [...g.values()].map((x) => ({ n: x.n, ...(own ? { w: x.w } : {}), pts: [[x.a * cell, x.b * cell], [x.a * cell, (x.b + 1) * cell], [(x.a + 1) * cell, (x.b + 1) * cell], [(x.a + 1) * cell, x.b * cell]] }));
 }
 /** Only squares with enough in them, from 1 (fewest) to 5 (most); how many squares were left out is told, never which. */
-export function mtShown(heat: readonly { pts: LocPlace[]; n: number }[]): { squares: { pts: LocPlace[]; dark: number }[]; left_out: number } {
-  const ok = heat.filter((x) => x.n >= MT_LEAST), most = Math.max(0, ...ok.map((x) => x.n)); return { squares: ok.map((x) => ({ pts: x.pts, dark: Math.max(1, Math.ceil((x.n * 5) / most)) })), left_out: heat.length - ok.length };
+export function mtShown(heat: readonly { pts: LocPlace[]; n: number; w?: number }[]): { squares: { pts: LocPlace[]; dark: number }[]; left_out: number } {
+  const ok = heat.filter((x) => x.n >= MT_LEAST), deep = (x: { n: number; w?: number }): number => x.w ?? x.n, most = Math.max(0, ...ok.map(deep)); return { squares: ok.map((x) => ({ pts: x.pts, dark: Math.max(1, Math.ceil((deep(x) * 5) / (most || 1))) })), left_out: heat.length - ok.length };
 }
 /** The size of a heat square for a picture this wide, so that about sixteen stand side by side; one of a few fixed sizes, so they do not jump. */
 export function mtCellFor(wide: number): number { let c = MT_CELL; while (c * 16 < wide && c < 32_000_000) c *= 2; return c; }
@@ -90,7 +90,7 @@ export class MapTools {
 export interface MtNews { at: LocPlace; kind: MpReportKind; t: number; /** Two people, or a checker, say so. */ sure: boolean }
 /** What a service's map may offer besides its marks. Each one shows only when the service gives it. */
 export interface MtOffer {
-  /** Where many things are, for a heat map; `n` is how many one place stands for. */ heat?: readonly { at: LocPlace; n?: number }[];
+  /** Where many things are, for a heat map; `n` is how many one place stands for; `w` what makes a square darker instead of how many (sales, for example), while a square with fewer than five is still never shown. */ heat?: readonly { at: LocPlace; n?: number; w?: number }[];
   /** Parts of the map a person may switch off and on; marks, zones and ways name theirs. */ layers?: readonly { id: string; name: string }[];
   /** Listed by distance from the person: these places one by one, or simply the marks a person can press. */ near?: boolean | readonly { at: LocPlace; name: string; act: string }[];
   /** A person may draw areas of their own and see what is in them. */ inside?: MtInside;
@@ -104,7 +104,7 @@ export class MapOffer {
   private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v));
   shows(layer?: string): boolean { return !layer || !this.off.has(layer); }
   /** The heat squares over the picture. */
-  squares(o: MtOffer, wide: number): { squares: { pts: LocPlace[]; dark: number }[]; left_out: number } { return this.heat && o.heat ? mtShown(mtHeat(o.heat.map((x) => x.at), mtCellFor(wide), o.heat.map((x) => x.n ?? 1))) : { squares: [], left_out: 0 }; }
+  squares(o: MtOffer, wide: number): { squares: { pts: LocPlace[]; dark: number }[]; left_out: number } { return this.heat && o.heat ? mtShown(mtHeat(o.heat.map((x) => x.at), mtCellFor(wide), o.heat.map((x) => x.n ?? 1), o.heat.map((x) => x.w))) : { squares: [], left_out: 0 }; }
   /** Where the trip was at the moment of the slider; null while nobody plays it, or when it is not known. */
   moment(o: MtOffer): ReturnType<typeof mpReplay> | null { const t = o.replay?.track; return t?.length && this.at !== null ? mpReplay(t, [], this.at, o.replay!.gap_s) : null; }
   nearest<M extends { at: LocPlace }>(marks: readonly M[], most = 8): { mark: M; m: number }[] { const me = this.h.me(); return me ? marks.map((mark) => ({ mark, m: locDistanceM(me, mark.at) })).sort((a, b) => a.m - b.m).slice(0, most) : []; }

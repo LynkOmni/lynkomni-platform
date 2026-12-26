@@ -120,7 +120,7 @@ export class InvView {
   }
   private record(i: Invoice): string {
     const c = this.cust(i.customer)!, cur = i.currency, openN = this.L.open(i), isOpen = i.kind === "invoice" && !!i.no && openN > 0 && !["written_off", "void", "credited", "paid"].includes(i.state);
-    const facts: [string, string][] = [["of_customer", c.name], ["crl_f_kind", this.t(i.kind === "credit_note" ? "of_doc_credit_note" : `iv_src_${i.source}`)], ["iv_col_issued", i.issued ?? ""], ["iv_col_due", i.due ?? ""],
+    const facts: [string, string][] = [["of_customer", c.name], ...(i.address ? [["crl_f_address", i.address] as [string, string]] : []), ["crl_f_kind", this.t(i.kind === "credit_note" ? "of_doc_credit_note" : `iv_src_${i.source}`)], ["iv_col_issued", i.issued ?? ""], ["iv_col_due", i.due ?? ""],
       ...(i.rate ? [["iv_col_rate", this.t("iv_rate_line", { rate: `${i.rate.num}/${i.rate.den}`, source: i.rate.source, base: ivMoney(i.base.total, this.L.base) })] as [string, string]] : []), ...(i.of ? [["iv_col_of", i.of] as [string, string]] : [])];
     const lines = this.table(["of_item", "of_quantity", "of_price", "of_tax"], i.lines.map((l) => [ivEsc(l.text), ivEsc(String(l.qty / 1000)), `<span class="of-nowrap">${ivEsc(ivMoney(l.unit, cur))}</span>`, `${l.tax_bp / 100}%`]));
     const sums = this.table(["of_net", "of_tax", "of_total", "of_still_owed"], [[ivMoney(i.net, cur), ivMoney(i.tax, cur), ivMoney(i.total, cur), i.kind === "invoice" ? ivMoney(openN, cur) : ""].map((x) => `<span class="of-nowrap">${ivEsc(x)}</span>`)]);
@@ -252,7 +252,7 @@ export class InvView {
     let title = this.t(`of_page_${page === "inv_statement" ? "inv_credit" : page === "inv_record" ? "inv_list" : page}`), sections: OutDoc["sections"];
     if (page === "inv_record") {
       const i = this.L.inv(this.open)!; title = this.label(i);
-      sections = [{ heading: this.label(i), table: { head: [this.t("of_item"), this.t("of_quantity"), this.t("of_price"), this.t("of_tax")], rows: i.lines.map((l) => [l.text, String(l.qty / 1000), ivMoney(l.unit, i.currency), `${l.tax_bp / 100}%`]) } },
+      sections = [{ heading: [this.cust(i.customer)?.name, i.address].filter(Boolean).join(" · "), table: { head: [this.t("of_item"), this.t("of_quantity"), this.t("of_price"), this.t("of_tax")], rows: i.lines.map((l) => [l.text, String(l.qty / 1000), ivMoney(l.unit, i.currency), `${l.tax_bp / 100}%`]) } },
         { heading: this.t("of_total"), table: { head: [this.t("of_net"), this.t("of_tax"), this.t("of_total"), this.t("of_still_owed")], rows: [[ivMoney(i.net, i.currency), ivMoney(i.tax, i.currency), ivMoney(i.total, i.currency), ivMoney(this.L.open(i), i.currency)]] } }];
     } else if (page === "inv_statement") {
       const cid = this.pick("s_customer", this.custOpts()), cust = this.cust(cid)!, cur = this.pick("s_cur", [...new Set([cust.currency, ...this.currencies()])].map((x) => [x, x]));
