@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Önce sepete bir ürün ekleyin.",
   "fd_ask_manager": "Bir yönetici ya da sahip yardımcı olabilir.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Müşterinin verdiği tutarın tamamını yazın.",
   "fd_error": "Hata",
   "fd_example": "Örnek: {sample}",
+  "fd_eye_caps": "Büyük harf kilidi açık.",
+  "fd_eye_hide": "Gizle",
+  "fd_eye_show": "Göster",
   "fd_find": "Bul",
   "fd_find_none": "Eşleşme yok. Daha az harf deneyin.",
   "fd_go_online": "İnternete bağlanın, sonra tekrar deneyin.",

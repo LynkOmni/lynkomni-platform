@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "LynkOmni помогает вести бизнес, деньги и жизнь в одном приложении, в сети и без неё. Создано CruxOmni Group.",
   "seo_desc_www-about-facts": "Каждая цифра на этой странице взята из наших собственных записей. Эту страницу можно цитировать.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "Только на этом устройстве",
   "ws_ck_draft": "Хранит набранное и ещё не отправленное",
   "ws_ck_easy_reading": "Показывать ли справку по одному предложению",
+  "ws_ck_eye_money": "Какие суммы вы скрыли",
   "ws_ck_eyebrow": "Конфиденциальность",
   "ws_ck_follows": "Следует за вами",
   "ws_ck_gpc": "Если ваш браузер отправляет Global Privacy Control, LynkOmni считает это отказом.",

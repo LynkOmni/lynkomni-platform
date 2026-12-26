@@ -167,6 +167,16 @@ test("ScreenTrail: a screen-based app gets Back, finished sign-in and sales leav
   trail.clear("staff_lock"); assert.equal(trail.canBack(), false);
 });
 
+test("a place that is no longer there: Back shows the nearest one and the trail takes its address", async () => {
+  const { ScreenTrail } = await import("../src/history.js");
+  const S = { at: "/booking" }; let ended = false; const tick = () => new Promise((r) => setTimeout(r, 0));
+  let trail: InstanceType<typeof ScreenTrail<typeof S>>; const draw = () => { if (ended && S.at === "/booking?step=offer") S.at = "/booking"; trail.seen(); };
+  trail = new ScreenTrail(R, { address: () => S.at, snapshot: () => ({ ...S }), restore: (c) => { Object.assign(S, c); draw(); } }, { keys: false });
+  for (const a of ["/booking?step=offer", "/booking?step=order"]) { S.at = a; draw(); }
+  ended = true; trail.back(); await tick();
+  const p = trail.probe(); assert.deepEqual([p.here, p.shown, p.index], ["/booking", "/booking", 1]); assert.ok(trail.canForward());
+});
+
 test("deviceTrail: a device's places come from its panel place, a lock is never behind, payments collapse and Back holds while a payment waits", async () => {
   const { deviceTrail } = await import("../src/history.js");
   const S = { screen: "lock", locked: true };

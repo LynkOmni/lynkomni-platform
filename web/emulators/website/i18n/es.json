@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "LynkOmni le ayuda a llevar su negocio, su dinero y su vida desde una sola aplicación, con o sin conexión. Creado por CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada cifra de esta página viene de nuestros propios registros. Puede citar esta página.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "Solo en este dispositivo",
   "ws_ck_draft": "Guarda lo que escribió y aún no envió",
   "ws_ck_easy_reading": "Si la ayuda se muestra frase por frase",
+  "ws_ck_eye_money": "Qué importes ha ocultado",
   "ws_ck_eyebrow": "Privacidad",
   "ws_ck_follows": "Le acompaña",
   "ws_ck_gpc": "Si su navegador envía Global Privacy Control, LynkOmni lo toma como un no.",

@@ -133,12 +133,12 @@ const host = (): MedAlertHost => ({ t, me: me(), line: ["ama", "nia"], people: [
 const calls = (): string => (["doctor", "nurse"].includes(role()) && !hidden() ? medAlertsHtml(M, host()) : "");
 /** Somebody at the check-in screen asked for help: the same card, for everybody who may meet people who arrive. */
 const arrived = (): AlertCard[] => (hidden() || !M.can(me(), "arrivals") ? [] : medArrivalCards(KIOSK, { ...host(), line: ["nia", "rosa", "ama"] }, (id) => M.can(id, "arrivals"), (a) => `${a.number}: ${t(a.ask === "help" ? "hc_asked_help" : "hc_danger_sign")}`, (a) => [[DATA.i18n[a.lang]?.native ?? "", ...a.needs.map(kioskNeed)].filter(Boolean).join(" · ")].filter(Boolean)));
-/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types. */
+/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types or while help outlines a part. */
 let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || hidden()) return; const doc = ["doctor", "nurse"].includes(role()), all = [...(doc ? medAlertCards(M, host()) : []), ...arrived()];
   const s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
-  if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && all.length) draw(); }
+  if (now() !== MINUTE && !document.querySelector(".mo-found")) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && all.length) draw(); }
 }
 
 const kioskNeed = (n: MedNeed): string => t(n === "wheelchair" ? "hc_n_chair" : n === "sign_language" ? "hc_n_sign" : n === "reading" ? "hc_n_read" : "hc_n_quiet");

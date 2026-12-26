@@ -391,7 +391,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
             pg.click(f'[data-act="wy:su:next:{stp}"]'); check(f"signup after {stp}")
         # PASSWORD UPDATE 107: the password step with its meter and every problem shown, then the optional passkey
         pg.fill("#wyPwsu", "password123"); check("signup password typing"); pg.click('[data-act="wy:su:next:password"]'); check("signup password errors")
-        pg.fill("#wyPwsu", "copper kettle on a windy hill"); pg.fill("#wyPwsu2", "copper kettle on a windy hill"); pg.click('[data-act="wy:pw:show"]'); check("signup password shown")
+        pg.fill("#wyPwsu", "copper kettle on a windy hill"); pg.fill("#wyPwsu2", "copper kettle on a windy hill"); pg.click('[data-eye="wyPwsu"]'); check("signup password shown")
         pg.click('[data-act="wy:su:next:password"]'); check("signup passkey optional")
         pg.click('[data-act="wy:su:next:passkey"]'); check("signup recovery codes")
         pg.click('[data-act="wy:su:next:recovery"]'); check("signup done")
@@ -430,7 +430,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
-        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.fill("#ad-text", "4111 1111 1111 1111"); pg.click('[data-act="ad:save"]'); check("address refused"); pg.click('[data-act="ad:close"]'); pg.click('#stateButtons button[data-state="privacy"]')
+        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.fill("#ad-text", "4111 1111 1111 1111"); pg.click('[data-act="ad:save"]'); check("address refused"); pg.click('#stateButtons button[data-state="privacy"]')
         pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")

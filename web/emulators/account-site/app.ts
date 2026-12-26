@@ -18,6 +18,7 @@ import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeValueHtml, eyeWords } from "../../../ts/src/eye.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { elAppsHtml, elClosingHtml, elCodeHtml, elYesHtml } from "../../../ts/src/elsewhereview.js";
@@ -924,11 +925,11 @@ function page(): string {
         return `${pageTitle("attendance")}<div class="card"><p class="muted">${esc(t("att_intro"))}</p>${rows([kv(esc(t("att_org")), esc(t("att_sample_org"))), kv(esc(t("att_pin")), "••••••")])}${step}</div>`;
       }
       const sample = idcn("NIN 1985 0412 3301") ?? "";
-      const hidden = (what: "pin" | "idcn", value: string): string => S.attShow === what ? `<span class="deeplink" dir="ltr">${esc(value)}</span>` : "••••••";
+      const hidden = (what: "pin" | "idcn", value: string): string => eyeValueHtml({ id: `att-${what}`, value, on: S.attShow === what, act: `att:show:${what}`, words: eyeWords(t, t(`att_${what}`)) });
       const req = S.attRequest ? `${wait(t(S.attRequest.kind === "dispute" ? "att_dispute_sent" : "att_delete_sent", { date: new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: pack().tz }).format((S.attRequest.at + 30 * 86400) * 1000) }))}<p class="muted">${esc(t("att_reminders"))}</p>`
         : `<div class="actions"><button class="secondary" data-act="att:req:delete_my_details">${esc(t("att_delete"))}</button><button class="secondary" data-act="att:req:dispute">${esc(t("att_dispute"))}</button></div>`;
       return `${pageTitle("attendance")}<div class="cards">
-        <div class="card"><h2>${esc(t("att_sample_org"))}</h2>${rows([kv(esc(t("att_set")), esc(t("att_set_face_idcn"))), kv(esc(t("att_pin")), hidden("pin", "482915"), `<button class="secondary" data-act="att:show:pin">${esc(t("att_show"))}</button>`), kv(esc(t("att_idcn")), hidden("idcn", sample), `<button class="secondary" data-act="att:show:idcn">${esc(t("att_show"))}</button>`)])}<p class="muted">${esc(t("att_keep_private"))}</p></div>
+        <div class="card"><h2>${esc(t("att_sample_org"))}</h2>${rows([kv(esc(t("att_set")), esc(t("att_set_face_idcn"))), kv(esc(t("att_pin")), hidden("pin", "482915")), kv(esc(t("att_idcn")), hidden("idcn", sample))])}<p class="muted">${esc(t("att_keep_private"))}</p></div>
         <div class="card"><h2>${esc(t("att_records"))}</h2>${rows([kv(esc(t("att_today")), esc(t("att_in_at", { time: "07:58" }))), kv(esc(t("att_yesterday")), esc(t("att_in_out", { a: "07:55", b: "17:04", h: n(9), m: n(9) })))])}<div class="actions"><button class="secondary" data-act="att:proof">${icon("ui-doc")}<span>${esc(t("att_proof"))}</span></button></div><label class="switch"><input type="checkbox" data-act="toggle:wty"${S.wasThisYou ? " checked" : ""}><span>${esc(t("att_was_this_you"))}</span></label></div>
         <div class="card wide"><h2>${esc(t("att_your_details"))}</h2><p class="muted">${esc(t("att_only_manager_edits"))}</p>${req}</div></div>`;
     }

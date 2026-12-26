@@ -5,6 +5,7 @@ import { MARKET } from "./market.generated.js";
 import { mkMayRepeat, mkMayReturn, mkMayReview, mkRegularDay, mkMostBack, mkLineValue, mkProblemKinds, mkReviewProblem, mkMayMove } from "./market.js";
 import type { MkEvery, MkReturnRule, MkStep } from "./market.js";
 import { noticeHtml } from "./errorbox.js";
+import { eyeValueHtml } from "./eye.js";
 import { personNameHtml, type ShownName } from "./personname.js";
 import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
 import type { PicProblem } from "./brandview.js";
@@ -50,7 +51,7 @@ const RET_WORD: Record<string, string> = { asked: "mk_ret_asked", accepted: "mk_
 function mcRunHtml(p: McOrder, o: McLook): string {
   const { t, esc } = o, r = p.run, off = o.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`, cur = p.lines[0]?.currency ?? ""; if (!r) return "";
   const back = r.refund === "none" ? "" : noticeHtml(t, { level: r.refund === "returned" ? "success" : "info", text: t(r.refund === "returned" ? "mk_owed_done" : "mk_owed", { amount: o.money(r.paid, cur) }), ...(r.refund === "returned" ? {} : { how: t("mk_owed_how") }) });
-  const hand = r.way === "online" || !["ready", "on_the_way"].includes(r.step) ? "" : `<section class="mk-box mk-hand">${r.code ? `<p class="mk-code" role="status" dir="ltr">${esc(r.code)}</p><p>${esc(t("mk_o_give"))}</p>` : ""}<button type="button" class="${r.code ? o.btn.secondary : o.btn.primary}" data-act="mk:code"${off}>${esc(t(r.code ? "mk_o_new" : "mk_o_code"))}</button></section>`;
+  const hand = r.way === "online" || !["ready", "on_the_way"].includes(r.step) ? "" : `<section class="mk-box mk-hand">${r.code ? `<div class="mk-code">${eyeValueHtml({ id: `mk-${r.id}`, value: r.code, words: { show: t("mk_o_code"), hide: t("fd_eye_hide") } })}</div><p>${esc(t("mk_o_give"))}</p>` : ""}<button type="button" class="${r.code ? o.btn.secondary : o.btn.primary}" data-act="mk:code"${off}>${esc(t(r.code ? "mk_o_new" : "mk_o_code"))}</button></section>`;
   const stop = mkMayMove(r.step, "cancelled", "buyer") ? "" : `<details class="mk-tools"><summary>${esc(t("tl_cancel"))}</summary><button type="button" class="${o.btn.secondary}" data-act="mk:cancel"${off}>${esc(t("mk_o_sure"))}</button></details>`;
   return back + hand + stop;
 }

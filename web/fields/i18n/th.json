@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "เพิ่มสินค้าลงตะกร้าก่อน",
   "fd_ask_manager": "ผู้จัดการหรือเจ้าของช่วยได้",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "พิมพ์จำนวนเงินทั้งหมดที่ลูกค้าให้มา",
   "fd_error": "ข้อผิดพลาด",
   "fd_example": "ตัวอย่าง: {sample}",
+  "fd_eye_caps": "เปิดตัวพิมพ์ใหญ่อยู่",
+  "fd_eye_hide": "ซ่อน",
+  "fd_eye_show": "แสดง",
   "fd_find": "ค้นหา",
   "fd_find_none": "ไม่พบรายการที่ตรงกัน ลองพิมพ์ตัวอักษรให้น้อยลง",
   "fd_go_online": "เชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",

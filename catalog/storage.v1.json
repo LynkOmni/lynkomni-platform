@@ -333,6 +333,21 @@
    "status": "in_use"
   },
   {
+   "id": "eye_money",
+   "place": "local_storage",
+   "key": "lynk.eye",
+   "kind": "your_choice",
+   "owner": "ts/src/eye.ts",
+   "keep": "until_cleared",
+   "max_bytes": 512,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "menu_pins",
    "place": "local_storage",
    "key": "lynkomni.menu.pins.v1",

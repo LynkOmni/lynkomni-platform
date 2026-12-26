@@ -15,6 +15,7 @@ import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeMoneyHtml } from "../../../ts/src/eye.js";
 import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
@@ -92,7 +93,7 @@ function today(): string {
   const total = SALES.filter((s) => s[2] !== "failed").reduce((a, s) => a + s[1], 0);
   const cards = homeCards("owner", false, 2, 1, 1, 3);
   const val: Record<string, string> = { today_sales: C.money(total), today_profit: C.money(Math.round(total * 0.22)), new_sale: "", stock_alerts: `${t("low_stock")} · ${t("negative_stock")}`, chats: "3", insight: t("best_seller", { name: t("p_bread") }), pending_sync: t("pending_items", { n: 2 }) };
-  return `<h1>${esc(t("home"))}</h1><div class="cards">${cards.map((c) => c === "new_sale" ? `<button class="card action" data-act="newsale">${icon("ui-cart")}<strong>${esc(t("new_sale"))}</strong></button>` : `<div class="card"><span>${esc(t(c))}</span><strong>${esc(val[c] ?? "")}</strong></div>`).join("")}</div>
+  return `<h1>${esc(t("home"))}</h1><div class="cards">${cards.map((c) => c === "new_sale" ? `<button class="card action" data-act="newsale">${icon("ui-cart")}<strong>${esc(t("new_sale"))}</strong></button>` : `<div class="card"><span>${esc(t(c))}</span><strong>${c === "today_sales" || c === "today_profit" ? eyeMoneyHtml(t, { id: c, value: val[c] ?? "", name: t(c) }) : esc(val[c] ?? "")}</strong></div>`).join("")}</div>
     ${sgHome()}${S.notice ? `<p class="notice" role="status">${icon("ui-info")}${esc(S.notice)}</p>` : ""}<p class="note">${esc(t("laptop_note"))}</p>`;
 }
 // ---- Suggested connections (owner, locked 2026-12-16; blueprint section 113): only through ts/src/suggestview.ts ----------------

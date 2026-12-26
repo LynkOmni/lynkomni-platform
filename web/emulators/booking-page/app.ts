@@ -350,8 +350,9 @@ function act(a: string): void {
   draw();
 }
 /** One booking of the person's own, made the way the page makes it. */
+/** A sample booking of the person; late in the evening nothing is left for today, so the sample is for the next day. */
 function mine(key: string, d: number, paid: boolean, at?: number, guests = 2, nights = 2): string {
-  const zone = C.pack().tz, date = bkDay(bkDate(now(), zone), d), l = F.listing(key)!, x = F.times(l, date, { guests, nights }), hit = at === undefined ? x[0]! : x.find((y) => y.from >= bkAt(date, at, zone)) ?? x[0]!;
+  const zone = C.pack().tz, day0 = bkDay(bkDate(now(), zone), d), l = F.listing(key)!, on = (n: number) => F.times(l, bkDay(day0, n), { guests, nights }), date = on(0).length ? day0 : bkDay(day0, 1), x = F.times(l, date, { guests, nights }), hit = at === undefined ? x[0]! : x.find((y) => y.from >= bkAt(date, at, zone)) ?? x[0]!;
   const h = F.book.hold(l.service, hit.ask as BkAsk, { customer: WHO, source: "lynkbooking" }), q = h.quote!, r = paid && q.total ? F.book.paid(h.id!, q.total, `prov-${h.id}`) : F.book.book(h.id!); if (r.code) CODES.set(h.id!, r.code); return h.id!;
 }
 /** A flight at each step, made with the page's own steps. */

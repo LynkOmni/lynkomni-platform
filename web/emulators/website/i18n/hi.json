@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "LynkOmni आपको अपना व्यवसाय, पैसा और ज़िंदगी एक ही ऐप से चलाने में मदद करता है, ऑनलाइन हो या ऑफ़लाइन। CruxOmni Group का बनाया।",
   "seo_desc_www-about-facts": "इस पेज का हर आँकड़ा हमारे अपने रिकॉर्ड से आता है। आप इस पेज का हवाला दे सकते हैं।",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "सिर्फ़ इस डिवाइस पर",
   "ws_ck_draft": "जो आपने लिखा और अभी नहीं भेजा, वह रखता है",
   "ws_ck_easy_reading": "क्या सहायता एक बार में एक वाक्य दिखाती है",
+  "ws_ck_eye_money": "आपने कौन सी रकम छिपाई",
   "ws_ck_eyebrow": "निजता",
   "ws_ck_follows": "आपके साथ चलता है",
   "ws_ck_gpc": "अगर आपका ब्राउज़र Global Privacy Control भेजता है, तो LynkOmni उसे ना मानता है।",

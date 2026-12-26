@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "Sa device na ito lang",
   "ws_ck_draft": "Itinatago ang tinype mo na hindi pa naipapadala",
   "ws_ck_easy_reading": "Kung isang pangungusap sa bawat pagkakataon ang ipinapakita ng tulong",
+  "ws_ck_eye_money": "Aling mga halaga ang itinago mo",
   "ws_ck_eyebrow": "Privacy",
   "ws_ck_follows": "Sumusunod sa iyo",
   "ws_ck_gpc": "Kapag nagpadala ang browser mo ng Global Privacy Control, itinuturing ito ng LynkOmni na hindi.",

@@ -206,3 +206,7 @@ export function pageWaiting(w: PageWait, st: { online: boolean; firstOpen?: bool
   if (w.firstOpen !== !!st.firstOpen) w.setFirstOpen(!!st.firstOpen);
   w.apply(screen, { t, online: () => st.online, redraw, retryAct: PAGE_RETRY, retryClass: "ph-retry", ...(area ? { area } : {}) });
 }
+
+/** A short message's time is over: only the message goes. The page is never drawn again for it, so it never moves, nothing being typed
+ *  or scrolled is touched and no press is lost. */
+export const toastGone = (): void => { document.querySelectorAll('.toast[role="status"]').forEach((x) => x.remove()); };

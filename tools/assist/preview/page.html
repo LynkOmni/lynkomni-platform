@@ -73,7 +73,7 @@ let at=0,pack=Rian.riNewPack("crux_30"),job=null,timer=0,log=[];
 const s=()=>S[at];
 const num=(t)=>{const[w,p]=t.replace("-","").split(".");return(t[0]==="-"?"−":"")+w.replace(/\B(?=(\d{3})+$)/g,",")+(p&&+p?"."+p:"")};
 function docs(ans){const out=job?job.left_out:[];let n=0;const used=ans?ans.asks.flatMap((a)=>a.quote?[a.quote]:(a.facts||[]).map((f)=>f)):[];
- $("docs").innerHTML=s().docs.map((d)=>{n++;let h=esc(d.text);for(const u of used)if(typeof u==="string")h=h.replace(esc(u),(m)=>`<mark>${m}</mark>`);else if(u.passage===n){const v=num(u.value);h=h.replace(new RegExp("(^|[^\\d,.>])"+v.replace(/[.]/g,"\\.")+"(?![\\d]|,\\d|\\.\\d)"),(m,a)=>`${a}<mark>${v}</mark>`)}
+ $("docs").innerHTML=s().docs.map((d)=>{n++;let h=esc(d.text);for(const u of used)if(typeof u==="string")h=h.replace(esc(u),(m)=>`<mark>${m}</mark>`);else if(u.passage===n){const v=num(u.value);h=h.replace(new RegExp("(^|[^\\d,.>])"+v.split(".").join("[.]")+"(?![\\d]|,\\d|\\.\\d)"),(m,a)=>`${a}<mark>${v}</mark>`)}
  return `<div class="doc ${out.includes(n)?"out":""}"><b>${esc(d.name)}</b>${h}</div>`}).join("")}
 function pick(){$("pick").innerHTML=S.map((x,i)=>`<button id="q${i}" aria-pressed="${i===at}">${esc(x.q)}</button>`).join("");S.forEach((x,i)=>$("q"+i).onclick=()=>{at=i;reset();$("q"+i).focus()})}
 function reset(){clearTimeout(timer);if(job&&job.state!=="done"&&job.state!=="stopped"){Rian.riStop(job);Rian.riSettlePack(pack,job)}job=null;pick();docs();before()}

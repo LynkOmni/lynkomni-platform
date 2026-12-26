@@ -120,6 +120,7 @@
 .ph-toggle[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
 .ph-toggle > span { flex: 1 1 auto; min-inline-size: 0; text-align: start; } .ph-toggle > strong { flex: none; }
 .ph-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; min-inline-size: 0; }
+.ph-secret { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-inline-size: 0; } .ph-secret > span { min-inline-size: 0; overflow-wrap: anywhere; }
 .ph-row > button { flex: 1 1 auto; min-block-size: var(--touch-target); min-inline-size: 0; max-inline-size: 100%; overflow-wrap: break-word; white-space: normal; }
 .ph-code { background: var(--bg-subtle); border-radius: var(--radius-small); padding: 8px 10px; margin: 8px 0; overflow-wrap: anywhere; }
 .ph-code strong { font-family: var(--font-heading); font-size: var(--text-20); letter-spacing: .08em; font-variant-numeric: var(--font-feature-tabular); }

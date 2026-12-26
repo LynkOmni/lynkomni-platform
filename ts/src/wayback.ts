@@ -11,7 +11,7 @@ export interface WayLook { t: (k: string) => string; /** The place's own name in
 /** "‹ Orders": one press goes to the place it names. Nothing where nothing named is behind. */
 export function wayBackHtml(look: WayLook, to: string | null, act = "way:back"): string {
   const name = to === null ? "" : look.name(to);
-  return name ? `<nav class="crumbs compact way-back" aria-label="${wbEsc(look.t("ln_back"))}" data-order="fixed" data-why="steps"><button type="button" data-act="${wbEsc(act)}" aria-label="${wbEsc(`${look.t("ln_back")}: ${name}`)}"><span aria-hidden="true">‹</span> ${wbEsc(name)}</button></nav>` : "";
+  return name ? `<nav class="crumbs compact way-back" aria-label="${wbEsc(look.t("nv_back"))}" data-order="fixed" data-why="steps"><button type="button" data-act="${wbEsc(act)}" aria-label="${wbEsc(`${look.t("nv_back")}: ${name}`)}"><span aria-hidden="true">‹</span> ${wbEsc(name)}</button></nav>` : "";
 }
 /** The last places, newest first, without the one on screen; each place once, however its name was reached. */
 export function wayRecent(look: WayLook, recent: readonly string[], here: string): { address: string; name: string }[] {
