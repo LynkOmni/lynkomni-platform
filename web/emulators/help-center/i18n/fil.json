@@ -275,6 +275,14 @@
   "hp_thanks": "Salamat. Isang beses binilang ang sagot mo.",
   "hp_why": "Ano ang mali?",
   "hp_yes": "Oo",
-  "title": "Pahina ng tulong"
+  "title": "Pahina ng tulong",
+  "hp_a_layout_costs_b1": "Kapag umorder ka ng bulwagan, mesa o cake gamit ang ayos mo, presyo mismo ng nagbebenta ang babayaran mo at makikita mo muna ang kabuuan. Kinukuha ng LynkOmni ang bahagi nito sa nagbebenta.",
+  "hp_a_layout_costs_b2": "Nagbabayad lang ang negosyo ng bahagi para sa customer na dinala ng LynkOmni. Walang gastos ang sarili nitong mga customer.",
+  "hp_a_layout_costs_s": "Libre ang paggawa at pag-save. Ang nagbebenta ang nagbabayad sa LynkOmni, hindi kailanman ang gumagawa ng ayos.",
+  "hp_a_layout_costs_t": "Magkano sa akin ang isang ayos?",
+  "hp_a_layout_make_b1": "Buksan ang LynkBooking at piliin ang page ng mga ayos. Hilahin ang mesa o hanay para ilipat, o gamitin ang mga button. Puwedeng i-undo ang lahat ng ginawa mo.",
+  "hp_a_layout_make_b2": "Makakapag-save ka ng kahit gaano karaming ayos. Ang hindi ginagamit ng sinuman ay buburahin pagkalipas ng ilang panahon, at sasabihan ka bago iyon.",
+  "hp_a_layout_make_s": "Piliin kung para saan, kumuha ng handang ayos at baguhin ang gusto mo.",
+  "hp_a_layout_make_t": "Paano ako gagawa ng ayos ng mga upuan at mesa?"
  }
 }

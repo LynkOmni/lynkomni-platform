@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "담당자가 규칙 위반을 확인했습니다. 어떤 규칙인지, 왜인지 알려 드립니다."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "좌석과 테이블 배치도는 어떻게 만드나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "용도를 고르고, 준비된 배치도를 가져와 원하는 것을 바꾸세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "배치도에 비용이 드나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "만들기와 저장은 무료입니다. LynkOmni에는 판매자가 내며, 배치도를 만드는 사람은 내지 않습니다."
+   }
   }
  ]
 }

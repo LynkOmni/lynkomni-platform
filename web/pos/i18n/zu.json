@@ -667,6 +667,19 @@
   "why_sync_retry": "Ukuxhumana kubuyile; ukuthengisa nezinkokhelo kuthunyelwe kuqala, izithombe ekugcineni.",
   "wrong_code": "Ikhodi ayilungile",
   "wrong_pin": "I-PIN ayilungile",
-  "your_total": "Isamba sakho"
+  "your_total": "Isamba sakho",
+  "ch_h_ask": "{what}, {day}, {area}, abantu abangu-{people}.",
+  "ch_h_dial": "Izicelo ezivela ezinhlelweni",
+  "ch_h_eg_1": "Isibonelo: amatafula nezihlalo",
+  "ch_h_eg_2": "Isibonelo: ikhekhe",
+  "ch_h_money": "Ikhasimende likhokha {price}. I-LynkOmni ithatha {share}. Wena uthola {gets}.",
+  "ch_h_no": "{n}. Angikwazi",
+  "ch_h_none": "Azikho izicelo ezivela ezinhlelweni manje.",
+  "ch_h_one": "{n}. {what}, {day}, abantu abangu-{people}",
+  "ch_h_pin": "Bhala i-PIN yakho.",
+  "ch_h_said_no": "Unqabile. Usuku selubuye lwavuleka.",
+  "ch_h_said_yes": "Uvumile. Sizokutshela uma sekukhokhiwe.",
+  "ch_h_title": "Izicelo ezivela ezinhlelweni: {n}",
+  "ch_h_yes": "{n}. Yebo, ngingakwenza"
  }
 }

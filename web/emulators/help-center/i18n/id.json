@@ -275,6 +275,14 @@
   "hp_thanks": "Terima kasih. Jawaban Anda dihitung satu kali.",
   "hp_why": "Apa yang salah?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_layout_costs_b1": "Saat Anda memesan aula, meja, atau kue lewat denah, Anda membayar harga penjual dan melihat semuanya dulu. LynkOmni mengambil bagiannya dari penjual.",
+  "hp_a_layout_costs_b2": "Usaha membayar bagian hanya untuk pelanggan yang dibawa LynkOmni. Pelanggannya sendiri tidak dikenai biaya.",
+  "hp_a_layout_costs_s": "Membuat dan menyimpan itu gratis. Penjual yang membayar LynkOmni, tidak pernah orang yang membuat denah.",
+  "hp_a_layout_costs_t": "Berapa biaya denah untuk saya?",
+  "hp_a_layout_make_b1": "Buka LynkBooking dan pilih halaman denah. Tarik meja atau baris untuk memindahkannya, atau gunakan tombol. Semua yang Anda buat dengan tangan bisa dibatalkan.",
+  "hp_a_layout_make_b2": "Anda bisa menyimpan denah sebanyak yang Anda mau. Denah yang tidak dipakai siapa pun dihapus setelah beberapa waktu, dan Anda diberi tahu sebelumnya.",
+  "hp_a_layout_make_s": "Pilih untuk apa, ambil denah siap pakai, dan ubah yang Anda mau.",
+  "hp_a_layout_make_t": "Bagaimana cara membuat denah kursi dan meja?"
  }
 }

@@ -96,6 +96,14 @@
   "em_vote_reminder": "Cuộc bỏ phiếu sắp đóng",
   "em_vote_results": "Đã có kết quả bỏ phiếu",
   "em_vote_rules_changed": "Một quy tắc bỏ phiếu đã thay đổi",
-  "em_word": "Từ bí mật của bạn: {word}"
+  "em_word": "Từ bí mật của bạn: {word}",
+  "em_layout_answer_waits": "Một yêu cầu từ sơ đồ của bạn vẫn chờ trả lời",
+  "em_layout_fill_places": "Sự kiện ngày mai vẫn còn chỗ trống",
+  "em_layout_part_missed": "Một khoản thanh toán cho sự kiện của bạn không thành công",
+  "em_layout_pay_inside": "Hãy nhận thanh toán qua LynkOmni",
+  "em_layout_things_back": "Đồ thuê cần trả lại sau sự kiện của bạn",
+  "em_layout_work_good": "Công việc cho sự kiện của bạn có tốt không?",
+  "em_seller_bill_late": "Hóa đơn LynkOmni của bạn đang chờ thanh toán",
+  "em_seller_bill_ready": "Hóa đơn LynkOmni tháng này đã sẵn sàng"
  }
 }

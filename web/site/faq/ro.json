@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "O persoană a constatat că încalcă o regulă. Vă spunem care și de ce."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum fac o așezare de locuri și mese?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alegeți pentru ce este, luați o așezare gata făcută și schimbați ce doriți."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cât mă costă o așezare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Crearea și salvarea sunt gratuite. Vânzătorul plătește LynkOmni, niciodată persoana care face așezarea."
+   }
   }
  ]
 }

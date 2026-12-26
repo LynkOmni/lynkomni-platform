@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "Człowiek stwierdził, że łamie zasadę. Mówimy, którą i dlaczego."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zrobić układ miejsc i stołów?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wybierz, do czego jest, weź gotowy układ i zmień, co chcesz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ile kosztuje mnie układ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tworzenie i zapisywanie jest bezpłatne. LynkOmni płaci sprzedawca, nigdy osoba, która robi układ."
+   }
   }
  ]
 }

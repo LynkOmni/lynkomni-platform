@@ -275,6 +275,14 @@
   "hp_thanks": "Merci. Votre réponse a été comptée une fois.",
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
-  "title": "Page d'aide"
+  "title": "Page d'aide",
+  "hp_a_layout_costs_b1": "Quand vous commandez une salle, des tables ou un gâteau par votre disposition, vous payez le prix du vendeur et le voyez en entier avant. LynkOmni prend sa part chez le vendeur.",
+  "hp_a_layout_costs_b2": "Un commerce ne paie une part que pour un client amené par LynkOmni. Ses propres clients ne lui coûtent rien.",
+  "hp_a_layout_costs_s": "La créer et l’enregistrer est gratuit. C’est le vendeur qui paie LynkOmni, jamais la personne qui fait la disposition.",
+  "hp_a_layout_costs_t": "Combien me coûte une disposition ?",
+  "hp_a_layout_make_b1": "Ouvrez LynkBooking et choisissez la page des dispositions. Tirez une table ou une rangée pour la déplacer, ou utilisez les boutons. Tout ce que vous faites à la main peut être annulé.",
+  "hp_a_layout_make_b2": "Vous pouvez enregistrer autant de dispositions que vous voulez. Une disposition que personne n’utilise est supprimée après un temps, et vous êtes prévenu avant.",
+  "hp_a_layout_make_s": "Choisissez à quoi elle sert, prenez une disposition prête et changez ce que vous voulez.",
+  "hp_a_layout_make_t": "Comment faire une disposition de sièges et de tables ?"
  }
 }

@@ -96,6 +96,14 @@
   "em_vote_reminder": "Votul se închide curând",
   "em_vote_results": "Rezultatele votului au apărut",
   "em_vote_rules_changed": "O regulă a votului s-a schimbat",
-  "em_word": "Cuvântul dvs. secret: {word}"
+  "em_word": "Cuvântul dvs. secret: {word}",
+  "em_layout_answer_waits": "O cerere din așezare încă așteaptă răspuns",
+  "em_layout_fill_places": "Evenimentul de mâine mai are locuri libere",
+  "em_layout_part_missed": "O plată pentru evenimentul dvs. nu a reușit",
+  "em_layout_pay_inside": "Primiți plățile prin LynkOmni",
+  "em_layout_things_back": "Lucruri închiriate care se întorc după eveniment",
+  "em_layout_work_good": "Munca pentru eveniment a fost bine făcută?",
+  "em_seller_bill_late": "Factura LynkOmni așteaptă plata",
+  "em_seller_bill_ready": "Factura LynkOmni pe luna aceasta este gata"
  }
 }

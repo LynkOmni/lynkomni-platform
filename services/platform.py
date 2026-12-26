@@ -211,6 +211,30 @@ class Platform(_Base):
         from services.saved_layouts import SavedLayouts
         s.saved_layouts = SavedLayouts(s)                     # layouts somebody saved: as many as they want, each with the day it goes (LL, section 8)
         from services.supply_calendar import SupplyCalendar
+        from services.seller_bill import SellerBill
+        s.seller_bill = SellerBill(s)                          # a seller's one monthly LynkOmni bill, for every source (LL, SAVER)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.seller_bill.tick(now), [])[1])
+        from services.layout_money import LayoutMoney
+        s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
+        from services.layout_books import LayoutBooks
+        s.layout_books = LayoutBooks(s)                        # the company's own books for those shares, and the daily match (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_books.tick(now), [])[1])
+        from services.layout_ways import LayoutWays
+        s.layout_ways = LayoutWays(s)                          # each country's own way: if a supplier fails, and pay in parts (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ways.tick(now), [])[1])
+        from services.layout_links import LayoutLinks
+        s.layout_links = LayoutLinks(s)                        # what LynkLayout works with, each to be switched off (LL)
+        from services.layout_orders import LayoutOrders
+        s.layout_orders = LayoutOrders(s)                      # one order with several sellers, begun from a layout (LL)
+        from services.layout_sellers import LayoutSellers
+        s.layout_sellers = LayoutSellers(s)                    # stalls, free places, templates, planners, workers, a hall's own page (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_sellers.tick(now), [])[1])
+        from services.layout_automations import LayoutAutomations
+        s.layout_auto = LayoutAutomations(s)                   # what is told or asked around a layout, once each (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_auto.tick(now), [])[1])
+        from services.layout_ads import LayoutAds
+        s.layout_ads = LayoutAds(s)                            # ads paid ahead, travel partners' statements and plans that come through a layout (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ads.tick(now), [])[1])
         s.supply = SupplyCalendar(s)                          # what suppliers hire out and how many are free on each day (LL, E16)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.supply.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])

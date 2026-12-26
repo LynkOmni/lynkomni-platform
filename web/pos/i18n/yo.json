@@ -667,6 +667,19 @@
   "why_sync_retry": "Ìsopọ̀ padà; a kọ́kọ́ fi títà àti ìsanwó ránṣẹ́, àwòrán ló kẹ́yìn.",
   "wrong_code": "Kóòdù kò tọ̀nà",
   "wrong_pin": "PIN kò tọ̀nà",
-  "your_total": "Àpapọ̀ yín"
+  "your_total": "Àpapọ̀ yín",
+  "ch_h_ask": "{what}, {day}, {area}, ènìyàn {people}.",
+  "ch_h_dial": "Ìbéèrè láti inú ètò",
+  "ch_h_eg_1": "Àpẹẹrẹ: tábìlì àti àga",
+  "ch_h_eg_2": "Àpẹẹrẹ: àkàrà òyìnbó",
+  "ch_h_money": "Oníbàárà ń san {price}. LynkOmni ń gba {share}. Ìwọ ń gba {gets}.",
+  "ch_h_no": "{n}. Kò ṣeé ṣe fún mi",
+  "ch_h_none": "Kò sí ìbéèrè láti inú ètò báyìí.",
+  "ch_h_one": "{n}. {what}, {day}, ènìyàn {people}",
+  "ch_h_pin": "Tẹ PIN rẹ.",
+  "ch_h_said_no": "O ti kọ̀. Ọjọ́ náà ti ṣófo padà.",
+  "ch_h_said_yes": "O ti gbà. A ó sọ fún ọ nígbà tí a bá san án.",
+  "ch_h_title": "Ìbéèrè láti inú ètò: {n}",
+  "ch_h_yes": "{n}. Bẹ́ẹ̀ ni, mo lè ṣe é"
  }
 }

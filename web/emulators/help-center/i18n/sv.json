@@ -275,6 +275,14 @@
   "hp_thanks": "Tack. Ditt svar räknades en gång.",
   "hp_why": "Vad var fel?",
   "hp_yes": "Ja",
-  "title": "Hjälpsida"
+  "title": "Hjälpsida",
+  "hp_a_layout_costs_b1": "När du beställer en lokal, bord eller en tårta genom din layout betalar du säljarens eget pris och ser allt innan. LynkOmni tar sin del från säljaren.",
+  "hp_a_layout_costs_b2": "Ett företag betalar en del bara för en kund som LynkOmni gav det. Dess egna kunder kostar inget.",
+  "hp_a_layout_costs_s": "Att göra och spara är gratis. Säljaren betalar LynkOmni, aldrig den som gör layouten.",
+  "hp_a_layout_costs_t": "Vad kostar en layout mig?",
+  "hp_a_layout_make_b1": "Öppna LynkBooking och välj sidan för layouter. Dra ett bord eller en rad för att flytta, eller använd knapparna. Allt du gör för hand går att ångra.",
+  "hp_a_layout_make_b2": "Du kan spara hur många layouter du vill. En som ingen använder raderas efter en tid, och du får veta det innan.",
+  "hp_a_layout_make_s": "Välj vad den är till för, ta en färdig layout och ändra det du vill.",
+  "hp_a_layout_make_t": "Hur gör jag en layout av platser och bord?"
  }
 }

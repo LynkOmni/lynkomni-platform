@@ -2576,6 +2576,66 @@
    "status": "built",
    "note": "Points out what the person buys about every week, two weeks or month; it buys nothing, and the person sets a regular purchase up with their own limit",
    "offline": "never"
+  },
+  {
+   "id": "layout_find_sellers",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Finds the halls and sellers that can do a layout on its day, with the full price; nobody hears of it",
+   "offline": "never"
+  },
+  {
+   "id": "layout_prepare_order",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Prepares one order from a layout after the person's yes. It is not sent and not paid: the person presses Send and Pay",
+   "offline": "never"
+  },
+  {
+   "id": "layout_explain_bill",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Explains a line of the seller's LynkOmni bill from the bill itself",
+   "offline": "never"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

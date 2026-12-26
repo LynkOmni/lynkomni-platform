@@ -275,6 +275,14 @@
   "hp_thanks": "Danke. Ihre Antwort wurde einmal gezählt.",
   "hp_why": "Was war nicht in Ordnung?",
   "hp_yes": "Ja",
-  "title": "Hilfeseite"
+  "title": "Hilfeseite",
+  "hp_a_layout_costs_b1": "Wenn Sie über Ihr Layout einen Saal, Tische oder eine Torte bestellen, zahlen Sie den Preis des Verkäufers und sehen ihn vorher ganz. LynkOmni nimmt seinen Teil vom Verkäufer.",
+  "hp_a_layout_costs_b2": "Ein Betrieb zahlt einen Teil nur für Kunden, die LynkOmni gebracht hat. Seine eigenen Kunden kosten ihn nichts.",
+  "hp_a_layout_costs_s": "Erstellen und Speichern ist kostenlos. Der Verkäufer zahlt LynkOmni, nie die Person, die das Layout macht.",
+  "hp_a_layout_costs_t": "Was kostet mich ein Layout?",
+  "hp_a_layout_make_b1": "Öffnen Sie LynkBooking und wählen Sie die Seite für Layouts. Ziehen Sie einen Tisch oder eine Reihe an die richtige Stelle oder nutzen Sie die Knöpfe. Alles, was Sie von Hand machen, lässt sich rückgängig machen.",
+  "hp_a_layout_make_b2": "Sie können so viele Layouts speichern, wie Sie möchten. Eins, das niemand nutzt, wird nach einer Weile gelöscht, und Sie erfahren es vorher.",
+  "hp_a_layout_make_s": "Wählen Sie, wofür es ist, nehmen Sie ein fertiges Layout und ändern Sie, was Sie möchten.",
+  "hp_a_layout_make_t": "Wie mache ich ein Layout für Sitze und Tische?"
  }
 }

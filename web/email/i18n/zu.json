@@ -96,6 +96,14 @@
   "em_vote_reminder": "Ukuvota kuzovalwa maduze",
   "em_vote_results": "Imiphumela yokuvota isiphumile",
   "em_vote_rules_changed": "Umthetho wokuvota ushintshile",
-  "em_word": "Igama lakho eliyimfihlo: {word}"
+  "em_word": "Igama lakho eliyimfihlo: {word}",
+  "em_layout_answer_waits": "Isicelo esivela ohlelweni lwakho sisalinde impendulo",
+  "em_layout_fill_places": "Umcimbi wakusasa usenezindawo ezivulekile",
+  "em_layout_part_missed": "Inkokhelo yomcimbi wakho ayiphumelelanga",
+  "em_layout_pay_inside": "Sicela wamukele izinkokhelo zakho nge-LynkOmni",
+  "em_layout_things_back": "Izinto eziqashiwe ezibuyiselwa ngemva komcimbi wakho",
+  "em_layout_work_good": "Ingabe umsebenzi womcimbi wakho wenziwe kahle?",
+  "em_seller_bill_late": "I-akhawunti yakho ye-LynkOmni ilinde ukukhokhwa",
+  "em_seller_bill_ready": "I-akhawunti yakho ye-LynkOmni yenyanga isilungile"
  }
 }

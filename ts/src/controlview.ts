@@ -10,7 +10,7 @@ import { menuOrder } from "./navigation.js";
 
 export interface CpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; name: (id: string) => string; plain: (id: string) => string; language: (code: string) => string }
 export interface CpData { names: { key: string; n: number }[]; /** key: language, a tab, the word. */ finds: { key: string; n: number }[]; rows: CwRow[]; min: number }
-const CP_PART: Readonly<Record<CwPart, string>> = { adverts: "cp_adverts", apps: "cp_apps", assist: "cp_assist", checks: "cp_checks", feedback: "cp_feedback", finds: "cp_finds", health: "cp_health", legal: "cp_legal", looks: "cp_looks", names: "cp_names", senders: "cp_senders", trust: "cp_trust" };
+const CP_PART: Readonly<Record<CwPart, string>> = { adverts: "cp_adverts", apps: "cp_apps", assist: "cp_assist", checks: "cp_checks", feedback: "cp_feedback", finds: "cp_finds", health: "cp_health", layouts: "cp_layouts", legal: "cp_legal", looks: "cp_looks", names: "cp_names", senders: "cp_senders", trust: "cp_trust" };
 const CP_KIND: Readonly<Record<string, string>> = { revenue: "cp_revenue", delivery: "cp_delivery", email: "cp_email", review: "cp_review" };
 const cpNum = (L: CpLook, n: number): string => new Intl.NumberFormat(L.lang).format(n);
 const cpFigure = (L: CpLook, x: CwJudged, v: number): string => x.kind === "revenue" ? new Intl.NumberFormat(L.lang, { style: "currency", currency: CONTROL.report_currency, maximumFractionDigits: 0 }).format(Math.trunc(v / 100))

@@ -275,6 +275,14 @@
   "hp_thanks": "Teşekkürler. Yanıtınız bir kez sayıldı.",
   "hp_why": "Sorun neydi?",
   "hp_yes": "Evet",
-  "title": "Yardım sayfası"
+  "title": "Yardım sayfası",
+  "hp_a_layout_costs_b1": "Yerleşiminiz üzerinden salon, masa veya pasta sipariş ettiğinizde satıcının kendi fiyatını öder ve önceden tümünü görürsünüz. LynkOmni payını satıcıdan alır.",
+  "hp_a_layout_costs_b2": "Bir işletme yalnızca LynkOmni’nin getirdiği müşteri için pay öder. Kendi müşterileri ona hiçbir şeye mal olmaz.",
+  "hp_a_layout_costs_s": "Yapmak ve kaydetmek ücretsizdir. LynkOmni’ye satıcı öder, yerleşimi yapan kişi asla ödemez.",
+  "hp_a_layout_costs_t": "Bir yerleşim bana kaça mal olur?",
+  "hp_a_layout_make_b1": "LynkBooking’i açın ve yerleşim sayfasını seçin. Bir masayı veya sırayı çekerek taşıyın ya da düğmeleri kullanın. Elle yaptığınız her şey geri alınabilir.",
+  "hp_a_layout_make_b2": "İstediğiniz kadar yerleşim kaydedebilirsiniz. Kimsenin kullanmadığı bir yerleşim bir süre sonra silinir ve size önceden söylenir.",
+  "hp_a_layout_make_s": "Ne için olduğunu seçin, hazır bir yerleşim alın ve istediğinizi değiştirin.",
+  "hp_a_layout_make_t": "Koltuk ve masa yerleşimini nasıl yaparım?"
  }
 }

@@ -667,6 +667,19 @@
   "why_sync_retry": "Na toe foʻi mai le fesoʻotaʻiga; na muamua auina faʻatauga ma totogi, ma mulimuli ata.",
   "wrong_code": "Koti sese",
   "wrong_pin": "PIN sese",
-  "your_total": "Lau aofaʻiga"
+  "your_total": "Lau aofaʻiga",
+  "ch_h_ask": "{what}, {day}, {area}, {people} tagata.",
+  "ch_h_dial": "Talosaga mai ata",
+  "ch_h_eg_1": "Faʻataʻitaʻiga: laulau ma nofoa",
+  "ch_h_eg_2": "Faʻataʻitaʻiga: se keke",
+  "ch_h_money": "E totogi e le tagata faʻatau le {price}. E ave e LynkOmni le {share}. E te maua le {gets}.",
+  "ch_h_no": "{n}. E lē mafai",
+  "ch_h_none": "E leai ni talosaga mai ata i le taimi nei.",
+  "ch_h_one": "{n}. {what}, {day}, {people} tagata",
+  "ch_h_pin": "Taina lau PIN.",
+  "ch_h_said_no": "Ua e musu. Ua toe avanoa le aso.",
+  "ch_h_said_yes": "Ua e ioe. Matou te taʻu atu pe a totogi.",
+  "ch_h_title": "Talosaga mai ata: {n}",
+  "ch_h_yes": "{n}. Ioe, e mafai"
  }
 }

@@ -96,6 +96,14 @@
   "em_vote_reminder": "De stemming sluit binnenkort",
   "em_vote_results": "De uitslag van de stemming is bekend",
   "em_vote_rules_changed": "Een regel van de stemming is veranderd",
-  "em_word": "Uw geheime woord: {word}"
+  "em_word": "Uw geheime woord: {word}",
+  "em_layout_answer_waits": "Een aanvraag uit uw plattegrond wacht nog op antwoord",
+  "em_layout_fill_places": "Het evenement van morgen heeft nog vrije plaatsen",
+  "em_layout_part_missed": "Een betaling voor uw evenement is niet gelukt",
+  "em_layout_pay_inside": "Ontvang uw betalingen via LynkOmni",
+  "em_layout_things_back": "Gehuurde spullen die na uw evenement teruggaan",
+  "em_layout_work_good": "Is het werk voor uw evenement goed gedaan?",
+  "em_seller_bill_late": "Uw LynkOmni-rekening wacht op betaling",
+  "em_seller_bill_ready": "Uw LynkOmni-rekening van de maand is klaar"
  }
 }

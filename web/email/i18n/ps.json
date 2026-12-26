@@ -96,6 +96,14 @@
   "em_vote_reminder": "رایه ورکول ژر تړل کېږي",
   "em_vote_results": "د رایې پایلې خپرې شوې",
   "em_vote_rules_changed": "د رایې یو اصول بدل شو",
-  "em_word": "ستاسو پټه کلمه: {word}"
+  "em_word": "ستاسو پټه کلمه: {word}",
+  "em_layout_answer_waits": "ستاسو د جوړښت یوه غوښتنه لا ځواب ته انتظار ده",
+  "em_layout_fill_places": "د سبا غونډه لا تش ځایونه لري",
+  "em_layout_part_missed": "ستاسو د غونډې یوه تادیه بریالۍ نه شوه",
+  "em_layout_pay_inside": "مهرباني وکړئ خپلې پیسې د LynkOmni له لارې واخلئ",
+  "em_layout_things_back": "د کرایې شیان چې له غونډې وروسته بېرته ورکول کېږي",
+  "em_layout_work_good": "ایا ستاسو د غونډې کار ښه شوی و؟",
+  "em_seller_bill_late": "ستاسو د LynkOmni بیل تادیې ته انتظار دی",
+  "em_seller_bill_ready": "د دې میاشتې د LynkOmni بیل چمتو دی"
  }
 }

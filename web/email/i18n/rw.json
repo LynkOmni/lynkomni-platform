@@ -96,6 +96,14 @@
   "em_vote_reminder": "Itora riri hafi gufungwa",
   "em_vote_results": "Ibyavuye mu itora byatangajwe",
   "em_vote_rules_changed": "Itegeko rimwe ry'itora ryahindutse",
-  "em_word": "Ijambo ryawe ry'ibanga: {word}"
+  "em_word": "Ijambo ryawe ry'ibanga: {word}",
+  "em_layout_answer_waits": "Icyo wasabye mu gishushanyo kiracyategereje igisubizo",
+  "em_layout_fill_places": "Ibirori by’ejo biracyafite imyanya",
+  "em_layout_part_missed": "Ubwishyu bw’ibirori byawe ntibwagenze neza",
+  "em_layout_pay_inside": "Akira ubwishyu bwawe unyuze kuri LynkOmni",
+  "em_layout_things_back": "Ibintu byakodeshejwe bisubizwa nyuma y’ibirori",
+  "em_layout_work_good": "Ese akazi k’ibirori byawe kakozwe neza?",
+  "em_seller_bill_late": "Fagitire yawe ya LynkOmni itegereje kwishyurwa",
+  "em_seller_bill_ready": "Fagitire yawe ya LynkOmni y’ukwezi iriteguye"
  }
 }

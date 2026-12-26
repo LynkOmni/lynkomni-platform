@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "Uma pessoa verificou que violava uma regra. Dizemos-lhe qual e porquê."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Como faço uma planta de lugares e mesas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Escolha para que serve, pegue numa planta pronta e mude o que quiser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quanto me custa uma planta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fazê-la e guardá-la é grátis. O vendedor paga à LynkOmni, nunca a pessoa que faz a planta."
+   }
   }
  ]
 }

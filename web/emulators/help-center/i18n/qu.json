@@ -275,6 +275,14 @@
   "hp_thanks": "Añay. Kutichiyniyki huk kutilla yupasqa karqan.",
   "hp_why": "¿Imataq mana allinchu karqan?",
   "hp_yes": "Arí",
-  "title": "Yanapay p'anqa"
+  "title": "Yanapay p'anqa",
+  "hp_a_layout_costs_b1": "Planoykiwan salonta, mesakunata utaq tortata mañakuspaykiqa rantikuqpa precionta paganki, ñawpaqtataq llapanta rikunki. LynkOmniqa rantikuqmanta rakinta hapin.",
+  "hp_a_layout_costs_b2": "Negocioqa LynkOmnipa apamusqan clientellamanta pagan. Kikinpa clientenkunaqa mana imatapas gastachinchu.",
+  "hp_a_layout_costs_s": "Ruway waqaychaypas mana pagayuqmi. Rantikuqmi LynkOmniman pagan, manam plano ruwaqchu.",
+  "hp_a_layout_costs_t": "Haykatam huk plano gastachiwan?",
+  "hp_a_layout_make_b1": "LynkBookingta kichariy, planokunapa paginanta akllay. Mesata utaq filata aysay kuyuchinaykipaq, utaq botonkunata ñitiy. Makiykiwan ruwasqaykiqa kutichiyta atikunmi.",
+  "hp_a_layout_make_b2": "Munasqayki hina achka planokunata waqaychayta atinki. Mana pipas llamkachisqanqa pichasqam kanqa, chay ñawpaqta willasunkiku.",
+  "hp_a_layout_make_s": "Imapaq kasqanta akllay, ruwasqa planota hapiy, munasqaykitataq tikray.",
+  "hp_a_layout_make_t": "Imaynatam tiyanakunapa mesakunapa planonta ruwani?"
  }
 }

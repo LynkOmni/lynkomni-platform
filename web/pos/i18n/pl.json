@@ -667,6 +667,19 @@
   "why_sync_retry": "Połączenie wróciło; sprzedaż i płatności wysłano najpierw, obrazy na końcu.",
   "wrong_code": "Błędny kod",
   "wrong_pin": "Błędny PIN",
-  "your_total": "Do zapłaty"
+  "your_total": "Do zapłaty",
+  "ch_h_ask": "{what}, {day}, {area}, {people} osób.",
+  "ch_h_dial": "Prośby z układów",
+  "ch_h_eg_1": "Przykład: stoły i krzesła",
+  "ch_h_eg_2": "Przykład: tort",
+  "ch_h_money": "Klient płaci {price}. LynkOmni bierze {share}. Ty dostajesz {gets}.",
+  "ch_h_no": "{n}. Nie mogę",
+  "ch_h_none": "Teraz nie ma próśb z układów.",
+  "ch_h_one": "{n}. {what}, {day}, {people} osób",
+  "ch_h_pin": "Wpisz swój PIN.",
+  "ch_h_said_no": "Odmowa zapisana. Dzień jest znowu wolny.",
+  "ch_h_said_yes": "Zgoda zapisana. Powiemy, gdy będzie zapłacone.",
+  "ch_h_title": "Prośby z układów: {n}",
+  "ch_h_yes": "{n}. Tak, mogę"
  }
 }

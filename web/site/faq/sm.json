@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "Na iloa e se tagata ua solia ai se tulafono. Matou te taʻu atu po o le fea ma le māfuaʻaga."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou faia se ata o nofoa ma laulau?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Filifili pe mo le ā, ave se ata ua saunia ma sui mea e te manaʻo ai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E fia le tau o se ata iā te aʻu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E leai se totogi o le faia ma le teuina. E totogi e le tagata faʻatau le LynkOmni, ae lē o le tagata e faia le ata."
+   }
   }
  ]
 }

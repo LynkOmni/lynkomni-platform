@@ -275,6 +275,14 @@
   "hp_thanks": "Faʻafetai. Ua faitauina faʻatasi lau tali.",
   "hp_why": "O le ā le mea na sesē?",
   "hp_yes": "Ioe",
-  "title": "Itulau fesoasoani"
+  "title": "Itulau fesoasoani",
+  "hp_a_layout_costs_b1": "A e oka se faletele, laulau po o se keke i lau ata, e te totogia le tau a le tagata faʻatau ma e te vaʻai muamua i ai atoa. E ave e LynkOmni lana vaega mai le tagata faʻatau.",
+  "hp_a_layout_costs_b2": "E totogi e le pisinisi se vaega mo na o le tagata faʻatau na aumaia e LynkOmni. E leai se totogi mo ana lava tagata faʻatau.",
+  "hp_a_layout_costs_s": "E leai se totogi o le faia ma le teuina. E totogi e le tagata faʻatau le LynkOmni, ae lē o le tagata e faia le ata.",
+  "hp_a_layout_costs_t": "E fia le tau o se ata iā te aʻu?",
+  "hp_a_layout_make_b1": "Tatala LynkBooking ma filifili le itulau o ata. Toso se laulau po o se laina e siʻi ai, pe faʻaaogā faʻamau. O mea uma e te faia i lou lima e mafai ona toe faʻafoʻi.",
+  "hp_a_layout_make_b2": "E mafai ona e teuina ata uma e te manaʻo ai. O le ata e leai se tasi e faʻaaogāina e tapeina pe a mavae se taimi, ma e taʻu atu iā te oe muamua.",
+  "hp_a_layout_make_s": "Filifili pe mo le ā, ave se ata ua saunia ma sui mea e te manaʻo ai.",
+  "hp_a_layout_make_t": "E faʻapefea ona ou faia se ata o nofoa ma laulau?"
  }
 }

@@ -275,6 +275,14 @@
   "hp_thanks": "Köszönjük. A válaszát egyszer számoltuk.",
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
-  "title": "Súgóoldal"
+  "title": "Súgóoldal",
+  "hp_a_layout_costs_b1": "Ha az elrendezésen át termet, asztalt vagy tortát rendel, az eladó saját árát fizeti, és azt előre teljesen látja. A LynkOmni az eladótól veszi ki a részét.",
+  "hp_a_layout_costs_b2": "Egy vállalkozás csak a LynkOmni által hozott ügyfél után fizet részt. A saját ügyfelei semmibe sem kerülnek.",
+  "hp_a_layout_costs_s": "A készítés és a mentés ingyenes. Az eladó fizet a LynkOmninak, soha nem az, aki az elrendezést készíti.",
+  "hp_a_layout_costs_t": "Mennyibe kerül nekem egy elrendezés?",
+  "hp_a_layout_make_b1": "Nyissa meg a LynkBookingot, és válassza az elrendezések oldalát. Húzza az asztalt vagy a sort az áthelyezéshez, vagy használja a gombokat. Minden kézzel végzett lépés visszavonható.",
+  "hp_a_layout_make_b2": "Annyi elrendezést menthet, amennyit szeretne. Amelyiket senki sem használja, egy idő után törlődik, és erről előre szólunk.",
+  "hp_a_layout_make_s": "Válassza ki, mire való, vegyen egy kész elrendezést, és módosítsa, amit szeretne.",
+  "hp_a_layout_make_t": "Hogyan készítek elrendezést ülésekből és asztalokból?"
  }
 }

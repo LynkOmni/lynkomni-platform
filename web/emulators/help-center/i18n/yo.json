@@ -275,6 +275,14 @@
   "hp_thanks": "A dúpẹ́. A ka ìdáhùn yín lẹ́ẹ̀kan.",
   "hp_why": "Kí ni kò tọ́?",
   "hp_yes": "Bẹ́ẹ̀ ni",
-  "title": "Ojú-ìwé ìrànlọ́wọ́"
+  "title": "Ojú-ìwé ìrànlọ́wọ́",
+  "hp_a_layout_costs_b1": "Nígbà tí o bá béèrè gbọ̀ngàn, tábìlì tàbí àkàrà òyìnbó nípasẹ̀ ètò rẹ, iye olùtajà ni o ń san, o sì kọ́kọ́ rí gbogbo rẹ̀. LynkOmni ń gba ìpín rẹ̀ lọ́wọ́ olùtajà.",
+  "hp_a_layout_costs_b2": "Ilé iṣẹ́ ń san ìpín fún oníbàárà tí LynkOmni mú wá nìkan. Àwọn oníbàárà tirẹ̀ kò ná an ní nǹkan kan.",
+  "hp_a_layout_costs_s": "Ọ̀fẹ́ ni ṣíṣe àti fífi pamọ́. Olùtajà ló ń sanwó fún LynkOmni, kì í ṣe ẹni tó ṣe ètò náà.",
+  "hp_a_layout_costs_t": "Èló ni ètò ná mi?",
+  "hp_a_layout_make_b1": "Ṣí LynkBooking kí o sì yan ojú ìwé ètò. Fa tábìlì tàbí ìlà láti gbé e, tàbí lo àwọn bọ́tìnnì. Gbogbo ohun tí o fi ọwọ́ ṣe ni a lè dá padà.",
+  "hp_a_layout_make_b2": "O lè fi iye ètò tí o fẹ́ pamọ́. Èyí tí ẹnikẹ́ni kò lò ni a ó pa rẹ́ lẹ́yìn ìgbà díẹ̀, a ó sì sọ fún ọ ṣáájú.",
+  "hp_a_layout_make_s": "Yan ohun tó wà fún, mú ètò tó ti ṣetán kí o sì yí ohun tí o fẹ́ padà.",
+  "hp_a_layout_make_t": "Báwo ni mo ṣe lè ṣe ètò ìjókòó àti tábìlì?"
  }
 }

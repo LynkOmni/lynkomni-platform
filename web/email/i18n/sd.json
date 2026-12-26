@@ -96,6 +96,14 @@
   "em_vote_reminder": "ووٽنگ جلد بند ٿيندي",
   "em_vote_results": "ووٽنگ جا نتيجا اچي ويا",
   "em_vote_rules_changed": "ووٽنگ جو هڪ اصول بدلجي ويو",
-  "em_word": "توهان جو ڳجهو لفظ: {word}"
+  "em_word": "توهان جو ڳجهو لفظ: {word}",
+  "em_layout_answer_waits": "توهان جي نقشي جي هڪ درخواست اڃا جواب جي منتظر آهي",
+  "em_layout_fill_places": "سڀاڻي جي تقريب ۾ اڃا خالي جايون آهن",
+  "em_layout_part_missed": "توهان جي تقريب جي هڪ ادائيگي ڪامياب نه ٿي",
+  "em_layout_pay_inside": "مهرباني ڪري پنهنجون ادائيگيون LynkOmni ذريعي وٺو",
+  "em_layout_things_back": "مسواڙ جون شيون جيڪي تقريب کان پوءِ واپس ٿينديون",
+  "em_layout_work_good": "ڇا توهان جي تقريب جو ڪم سٺو ٿيو؟",
+  "em_seller_bill_late": "توهان جو LynkOmni بل ادائيگي جو منتظر آهي",
+  "em_seller_bill_ready": "هن مهيني جو LynkOmni بل تيار آهي"
  }
 }

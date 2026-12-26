@@ -2307,6 +2307,16 @@
    "planned_events": [],
    "consent": "merchant",
    "build_section": 12
+  },
+  {
+   "id": "booking-dev",
+   "from": "lynkbooking",
+   "to": "lynkdev",
+   "what": "A business's own layouts of seats and tables on its own website, without guests, through the API",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "8"
   }
  ],
  "journeys": [

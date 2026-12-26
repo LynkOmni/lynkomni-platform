@@ -96,6 +96,14 @@
   "em_vote_reminder": "ভোট শিগগির বন্ধ হবে",
   "em_vote_results": "ভোটের ফল প্রকাশ হয়েছে",
   "em_vote_rules_changed": "ভোটের একটি নিয়ম বদলেছে",
-  "em_word": "আপনার গোপন শব্দ: {word}"
+  "em_word": "আপনার গোপন শব্দ: {word}",
+  "em_layout_answer_waits": "আপনার নকশার একটি অনুরোধ এখনও উত্তরের অপেক্ষায়",
+  "em_layout_fill_places": "আগামীকালের অনুষ্ঠানে এখনও খালি জায়গা আছে",
+  "em_layout_part_missed": "আপনার অনুষ্ঠানের একটি পেমেন্ট সফল হয়নি",
+  "em_layout_pay_inside": "অনুগ্রহ করে LynkOmni-এর মাধ্যমে টাকা নিন",
+  "em_layout_things_back": "ভাড়ার জিনিস যা অনুষ্ঠানের পরে ফেরত যাবে",
+  "em_layout_work_good": "আপনার অনুষ্ঠানের কাজ কি ভালো হয়েছে?",
+  "em_seller_bill_late": "আপনার LynkOmni বিল পরিশোধের অপেক্ষায়",
+  "em_seller_bill_ready": "এই মাসের LynkOmni বিল তৈরি"
  }
 }

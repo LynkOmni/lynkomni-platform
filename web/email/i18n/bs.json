@@ -96,6 +96,14 @@
   "em_vote_reminder": "Glasanje se uskoro zatvara",
   "em_vote_results": "Objavljeni su rezultati glasanja",
   "em_vote_rules_changed": "Promijenjeno je pravilo glasanja",
-  "em_word": "Vaša tajna riječ: {word}"
+  "em_word": "Vaša tajna riječ: {word}",
+  "em_layout_answer_waits": "Zahtjev iz vašeg rasporeda još čeka odgovor",
+  "em_layout_fill_places": "Sutrašnji događaj još ima slobodnih mjesta",
+  "em_layout_part_missed": "Jedna uplata za vaš događaj nije prošla",
+  "em_layout_pay_inside": "Primajte uplate preko LynkOmni",
+  "em_layout_things_back": "Iznajmljene stvari koje se vraćaju nakon događaja",
+  "em_layout_work_good": "Je li posao za vaš događaj dobro urađen?",
+  "em_seller_bill_late": "Vaš LynkOmni račun čeka na plaćanje",
+  "em_seller_bill_ready": "Vaš LynkOmni račun za mjesec je spreman"
  }
 }

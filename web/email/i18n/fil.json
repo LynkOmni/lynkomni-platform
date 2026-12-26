@@ -96,6 +96,14 @@
   "em_vote_reminder": "Malapit nang magsara ang botohan",
   "em_vote_results": "Lumabas na ang resulta ng botohan",
   "em_vote_rules_changed": "Nagbago ang isang tuntunin ng botohan",
-  "em_word": "Ang iyong lihim na salita: {word}"
+  "em_word": "Ang iyong lihim na salita: {word}",
+  "em_layout_answer_waits": "May hiling mula sa ayos mo na naghihintay pa ng sagot",
+  "em_layout_fill_places": "May mga bakanteng puwesto pa ang event bukas",
+  "em_layout_part_missed": "Hindi natuloy ang isang bayad para sa event mo",
+  "em_layout_pay_inside": "Tumanggap ng mga bayad sa pamamagitan ng LynkOmni",
+  "em_layout_things_back": "Mga inupahang gamit na ibabalik pagkatapos ng event mo",
+  "em_layout_work_good": "Maayos ba ang ginawang trabaho para sa event mo?",
+  "em_seller_bill_late": "Naghihintay ng bayad ang bill mo sa LynkOmni",
+  "em_seller_bill_ready": "Handa na ang bill mo sa LynkOmni ngayong buwan"
  }
 }

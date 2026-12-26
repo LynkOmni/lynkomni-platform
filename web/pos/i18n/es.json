@@ -667,6 +667,19 @@
   "why_sync_retry": "Volvió la conexión; primero se enviaron las ventas y los pagos, al final las imágenes.",
   "wrong_code": "Código incorrecto",
   "wrong_pin": "PIN incorrecto",
-  "your_total": "Su total"
+  "your_total": "Su total",
+  "ch_h_ask": "{what}, {day}, {area}, {people} personas.",
+  "ch_h_dial": "Solicitudes por planos",
+  "ch_h_eg_1": "Ejemplo: mesas y sillas",
+  "ch_h_eg_2": "Ejemplo: un pastel",
+  "ch_h_money": "El cliente paga {price}. LynkOmni toma {share}. Usted recibe {gets}.",
+  "ch_h_no": "{n}. No puedo",
+  "ch_h_none": "Ahora no hay solicitudes por planos.",
+  "ch_h_one": "{n}. {what}, {day}, {people} personas",
+  "ch_h_pin": "Escriba su PIN.",
+  "ch_h_said_no": "Dijo que no. El día vuelve a estar libre.",
+  "ch_h_said_yes": "Dijo que sí. Le avisamos cuando esté pagado.",
+  "ch_h_title": "Solicitudes por planos: {n}",
+  "ch_h_yes": "{n}. Sí, puedo hacerlo"
  }
 }

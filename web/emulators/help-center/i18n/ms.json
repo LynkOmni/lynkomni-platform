@@ -275,6 +275,14 @@
   "hp_thanks": "Terima kasih. Jawapan anda dikira sekali.",
   "hp_why": "Apa yang tidak kena?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_layout_costs_b1": "Apabila anda menempah dewan, meja atau kek melalui pelan, anda membayar harga penjual sendiri dan melihat semuanya dahulu. LynkOmni mengambil bahagiannya daripada penjual.",
+  "hp_a_layout_costs_b2": "Perniagaan membayar bahagian hanya bagi pelanggan yang dibawa LynkOmni. Pelanggannya sendiri tidak dikenakan kos.",
+  "hp_a_layout_costs_s": "Membuat dan menyimpan adalah percuma. Penjual yang membayar LynkOmni, bukan orang yang membuat pelan.",
+  "hp_a_layout_costs_t": "Berapa kos pelan untuk saya?",
+  "hp_a_layout_make_b1": "Buka LynkBooking dan pilih halaman pelan. Tarik meja atau baris untuk mengalihkannya, atau gunakan butang. Semua yang anda buat dengan tangan boleh dibatalkan.",
+  "hp_a_layout_make_b2": "Anda boleh menyimpan seberapa banyak yang anda mahu. Pelan yang tidak digunakan sesiapa dipadam selepas beberapa lama, dan anda diberitahu sebelum itu.",
+  "hp_a_layout_make_s": "Pilih untuk apa, ambil pelan siap dan ubah apa yang anda mahu.",
+  "hp_a_layout_make_t": "Bagaimana saya membuat pelan kerusi dan meja?"
  }
 }

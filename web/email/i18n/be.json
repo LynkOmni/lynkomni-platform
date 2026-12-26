@@ -96,6 +96,14 @@
   "em_vote_reminder": "Галасаванне хутка закрыецца",
   "em_vote_results": "Вынікі галасавання апублікаваны",
   "em_vote_rules_changed": "Змянілася правіла галасавання",
-  "em_word": "Ваша сакрэтнае слова: {word}"
+  "em_word": "Ваша сакрэтнае слова: {word}",
+  "em_layout_answer_waits": "Запыт з вашай схемы яшчэ чакае адказу",
+  "em_layout_fill_places": "На заўтрашняй падзеі яшчэ ёсць вольныя месцы",
+  "em_layout_part_missed": "Плацеж за вашу падзею не прайшоў",
+  "em_layout_pay_inside": "Прымайце аплату праз LynkOmni",
+  "em_layout_things_back": "Што трэба вярнуць пасля падзеі з узятага напракат",
+  "em_layout_work_good": "Ці добра зроблена праца для вашай падзеі?",
+  "em_seller_bill_late": "Ваш рахунак LynkOmni чакае аплаты",
+  "em_seller_bill_ready": "Ваш рахунак LynkOmni за месяц гатовы"
  }
 }

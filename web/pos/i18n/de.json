@@ -667,6 +667,19 @@
   "why_sync_retry": "Die Verbindung ist zurück; zuerst wurden Verkäufe und Zahlungen gesendet, Bilder zuletzt.",
   "wrong_code": "Falscher Code",
   "wrong_pin": "Falsche PIN",
-  "your_total": "Ihre Summe"
+  "your_total": "Ihre Summe",
+  "ch_h_ask": "{what}, {day}, {area}, {people} Personen.",
+  "ch_h_dial": "Anfragen aus Layouts",
+  "ch_h_eg_1": "Beispiel: Tische und Stühle",
+  "ch_h_eg_2": "Beispiel: eine Torte",
+  "ch_h_money": "Der Kunde zahlt {price}. LynkOmni nimmt {share}. Sie bekommen {gets}.",
+  "ch_h_no": "{n}. Das kann ich nicht",
+  "ch_h_none": "Jetzt keine Anfragen aus Layouts.",
+  "ch_h_one": "{n}. {what}, {day}, {people} Personen",
+  "ch_h_pin": "Geben Sie Ihre PIN ein.",
+  "ch_h_said_no": "Sie haben abgesagt. Der Tag ist wieder frei.",
+  "ch_h_said_yes": "Sie haben zugesagt. Wir melden uns, wenn es bezahlt ist.",
+  "ch_h_title": "Anfragen aus Layouts: {n}",
+  "ch_h_yes": "{n}. Ja, das kann ich"
  }
 }

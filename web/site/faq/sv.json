@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "En person fann att den bröt mot en regel. Vi berättar vilken och varför."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur gör jag en layout av platser och bord?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Välj vad den är till för, ta en färdig layout och ändra det du vill."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad kostar en layout mig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Att göra och spara är gratis. Säljaren betalar LynkOmni, aldrig den som gör layouten."
+   }
   }
  ]
 }

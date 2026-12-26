@@ -96,6 +96,14 @@
   "em_vote_reminder": "投票即將截止",
   "em_vote_results": "投票結果已公佈",
   "em_vote_rules_changed": "投票的一條規則已更改",
-  "em_word": "您的暗語：{word}"
+  "em_word": "您的暗語：{word}",
+  "em_layout_answer_waits": "您配置圖中的一個請求仍在等待答覆",
+  "em_layout_fill_places": "明天的活動還有空位",
+  "em_layout_part_missed": "您活動的一筆付款未成功",
+  "em_layout_pay_inside": "請透過 LynkOmni 收款",
+  "em_layout_things_back": "活動後需歸還的租用物品",
+  "em_layout_work_good": "您活動的工作做得好嗎？",
+  "em_seller_bill_late": "您的 LynkOmni 帳單等待支付",
+  "em_seller_bill_ready": "您本月的 LynkOmni 帳單已準備好"
  }
 }

@@ -275,6 +275,14 @@
   "hp_thanks": "Asante. Jibu lako limehesabiwa mara moja.",
   "hp_why": "Nini hakikuwa sawa?",
   "hp_yes": "Ndiyo",
-  "title": "Ukurasa wa msaada"
+  "title": "Ukurasa wa msaada",
+  "hp_a_layout_costs_b1": "Unapoagiza ukumbi, meza au keki kupitia mpangilio wako, unalipa bei ya muuzaji mwenyewe na kuiona yote kwanza. LynkOmni huchukua sehemu yake kwa muuzaji.",
+  "hp_a_layout_costs_b2": "Biashara hulipa sehemu tu kwa mteja aliyeletwa na LynkOmni. Wateja wake yenyewe hawagharimu chochote.",
+  "hp_a_layout_costs_s": "Kutengeneza na kuhifadhi ni bure. Muuzaji ndiye analipa LynkOmni, kamwe si mtu anayetengeneza mpangilio.",
+  "hp_a_layout_costs_t": "Mpangilio unanigharimu nini?",
+  "hp_a_layout_make_b1": "Fungua LynkBooking na uchague ukurasa wa mipangilio. Vuta meza au safu ili kuisogeza, au tumia vitufe. Kila unachofanya kwa mkono kinaweza kutenduliwa.",
+  "hp_a_layout_make_b2": "Unaweza kuhifadhi mipangilio mingi unavyotaka. Ule usiotumiwa na yeyote hufutwa baada ya muda, na unaambiwa kabla.",
+  "hp_a_layout_make_s": "Chagua ni wa nini, chukua mpangilio ulio tayari na ubadilishe unachotaka.",
+  "hp_a_layout_make_t": "Ninatengenezaje mpangilio wa viti na meza?"
  }
 }

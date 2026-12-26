@@ -275,6 +275,14 @@
   "hp_thanks": "謝謝。您的回答已計入一次。",
   "hp_why": "哪裡不對？",
   "hp_yes": "有",
-  "title": "說明頁面"
+  "title": "說明頁面",
+  "hp_a_layout_costs_b1": "透過配置圖訂場地、桌子或蛋糕時，您支付商家自己的價格，並先看到全部金額。LynkOmni 從商家那裡收取份額。",
+  "hp_a_layout_costs_b2": "商家只為 LynkOmni 帶來的客戶支付份額。它自己的客戶不花一分錢。",
+  "hp_a_layout_costs_s": "製作和儲存都免費。付錢給 LynkOmni 的是商家，絕不是製作配置圖的人。",
+  "hp_a_layout_costs_t": "配置圖要花我多少錢？",
+  "hp_a_layout_make_b1": "開啟 LynkBooking 並選擇配置圖頁面。拖動桌子或一排座位來移動，也可以用按鈕。手動做的一切都能復原。",
+  "hp_a_layout_make_b2": "您可以儲存任意數量的配置圖。沒人使用的會在一段時間後刪除，我們會提前告訴您。",
+  "hp_a_layout_make_s": "選擇用途，取一個現成配置圖，再改您想改的。",
+  "hp_a_layout_make_t": "如何製作座位和桌子的配置圖？"
  }
 }

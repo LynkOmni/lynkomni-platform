@@ -96,6 +96,14 @@
   "em_vote_reminder": "투표가 곧 마감됩니다",
   "em_vote_results": "투표 결과가 나왔습니다",
   "em_vote_rules_changed": "투표 규칙이 바뀌었습니다",
-  "em_word": "나의 비밀 단어: {word}"
+  "em_word": "나의 비밀 단어: {word}",
+  "em_layout_answer_waits": "배치도 요청이 아직 답을 기다립니다",
+  "em_layout_fill_places": "내일 행사에 아직 빈자리가 있습니다",
+  "em_layout_part_missed": "행사 결제 하나가 완료되지 않았습니다",
+  "em_layout_pay_inside": "결제는 LynkOmni를 통해 받아 주세요",
+  "em_layout_things_back": "행사 뒤 돌려줄 대여 물품",
+  "em_layout_work_good": "행사 일이 잘 되었나요?",
+  "em_seller_bill_late": "LynkOmni 청구서가 결제를 기다립니다",
+  "em_seller_bill_ready": "이번 달 LynkOmni 청구서가 준비되었습니다"
  }
 }

@@ -10,6 +10,8 @@ import zlib
 
 from core import layouts as LY
 from core import saved_layouts as SV
+from core.books import round_div
+from core.regions import country
 from core.secrethash import lookup_digest
 from services.improvements import Table
 from services.layouts import MAY, Refused
@@ -152,7 +154,9 @@ class SavedLayouts:
     # ---- No Deletion: one switch for every layout of the organisation, however many
     def forever(s, m, by, yearly=False, now=None):
         """The owner asks for it, with the price seen first. It begins only when the provider confirms the payment."""
-        t = int(time.time() if now is None else now); s._may(m, by, ("owner",)); o = s._org(m, t); o["asked"] = {"cents": SV.price(o["tier"], yearly), "yearly": bool(yearly), "at": t}; s.org.put(m, o); return dict(o["asked"])
+        t = int(time.time() if now is None else now); s._may(m, by, ("owner",)); o = s._org(m, t); o["asked"] = {"cents": s.cents(m, SV.price(o["tier"], yearly)), "yearly": bool(yearly), "at": t}; s.org.put(m, o); return dict(o["asked"])
+
+    def cents(s, m, n): return round_div(n * round(country(s.p.c.profile(m)["country"]).get("price_index", 1.0) * 10000), 10000)      # by the country's own price level, like every plan
 
     def paid(s, m, ok, now=None):
         """The payment provider's answer, written by the cloud alone; a repeated one changes nothing."""

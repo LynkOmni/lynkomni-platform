@@ -275,6 +275,14 @@
   "hp_thanks": "谢谢。您的回答已计入一次。",
   "hp_why": "哪里不对？",
   "hp_yes": "有",
-  "title": "帮助页面"
+  "title": "帮助页面",
+  "hp_a_layout_costs_b1": "通过布局图订场地、桌子或蛋糕时，您支付商家自己的价格，并先看到全部金额。LynkOmni 从商家那里收取份额。",
+  "hp_a_layout_costs_b2": "商家只为 LynkOmni 带来的客户支付份额。它自己的客户不花一分钱。",
+  "hp_a_layout_costs_s": "制作和保存都免费。付钱给 LynkOmni 的是商家，绝不是制作布局图的人。",
+  "hp_a_layout_costs_t": "布局图要花我多少钱？",
+  "hp_a_layout_make_b1": "打开 LynkBooking 并选择布局图页面。拖动桌子或一排座位来移动，也可以用按钮。手动做的一切都能撤销。",
+  "hp_a_layout_make_b2": "您可以保存任意数量的布局图。没人使用的会在一段时间后删除，我们会提前告诉您。",
+  "hp_a_layout_make_s": "选择用途，取一个现成布局图，再改您想改的。",
+  "hp_a_layout_make_t": "如何制作座位和桌子的布局图？"
  }
 }

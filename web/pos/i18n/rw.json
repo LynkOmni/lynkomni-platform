@@ -667,6 +667,19 @@
   "why_sync_retry": "Umuyoboro wagarutse; igurisha n'ubwishyu byoherejwe mbere, amashusho nyuma.",
   "wrong_code": "Kode itari yo",
   "wrong_pin": "PIN itari yo",
-  "your_total": "Igiteranyo cyawe"
+  "your_total": "Igiteranyo cyawe",
+  "ch_h_ask": "{what}, {day}, {area}, abantu {people}.",
+  "ch_h_dial": "Ibisabwa bivuye mu bishushanyo",
+  "ch_h_eg_1": "Urugero: ameza n’intebe",
+  "ch_h_eg_2": "Urugero: umugati",
+  "ch_h_money": "Umukiriya yishyura {price}. LynkOmni ifata {share}. Wowe ubona {gets}.",
+  "ch_h_no": "{n}. Sinabishobora",
+  "ch_h_none": "Nta bisabwa bivuye mu bishushanyo ubu.",
+  "ch_h_one": "{n}. {what}, {day}, abantu {people}",
+  "ch_h_pin": "Andika PIN yawe.",
+  "ch_h_said_no": "Wanze. Umunsi wongeye kuba ubusa.",
+  "ch_h_said_yes": "Wemeye. Tuzakubwira nibyishyurwa.",
+  "ch_h_title": "Ibisabwa bivuye mu bishushanyo: {n}",
+  "ch_h_yes": "{n}. Yego, nabikora"
  }
 }

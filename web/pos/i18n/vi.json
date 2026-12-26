@@ -667,6 +667,19 @@
   "why_sync_retry": "Kết nối đã trở lại; doanh số và thanh toán được gửi trước, hình ảnh sau cùng.",
   "wrong_code": "Sai mã",
   "wrong_pin": "Sai mã PIN",
-  "your_total": "Tổng của bạn"
+  "your_total": "Tổng của bạn",
+  "ch_h_ask": "{what}, {day}, {area}, {people} người.",
+  "ch_h_dial": "Yêu cầu từ sơ đồ",
+  "ch_h_eg_1": "Mẫu thử: bàn và ghế",
+  "ch_h_eg_2": "Mẫu thử: một chiếc bánh",
+  "ch_h_money": "Khách trả {price}. LynkOmni lấy {share}. Bạn nhận {gets}.",
+  "ch_h_no": "{n}. Tôi không thể",
+  "ch_h_none": "Hiện không có yêu cầu từ sơ đồ.",
+  "ch_h_one": "{n}. {what}, {day}, {people} người",
+  "ch_h_pin": "Nhập mã PIN của bạn.",
+  "ch_h_said_no": "Bạn đã từ chối. Ngày đó lại trống.",
+  "ch_h_said_yes": "Bạn đã đồng ý. Chúng tôi báo khi đã thanh toán.",
+  "ch_h_title": "Yêu cầu từ sơ đồ: {n}",
+  "ch_h_yes": "{n}. Được, tôi làm được"
  }
 }

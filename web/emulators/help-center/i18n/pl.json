@@ -275,6 +275,14 @@
   "hp_thanks": "Dziękujemy. Twoja odpowiedź została policzona raz.",
   "hp_why": "Co było nie tak?",
   "hp_yes": "Tak",
-  "title": "Strona pomocy"
+  "title": "Strona pomocy",
+  "hp_a_layout_costs_b1": "Gdy przez układ zamawiasz salę, stoły lub tort, płacisz cenę samego sprzedawcy i widzisz ją całą wcześniej. LynkOmni bierze swoją część od sprzedawcy.",
+  "hp_a_layout_costs_b2": "Firma płaci część tylko za klienta, którego przyprowadził LynkOmni. Jej właśni klienci nic nie kosztują.",
+  "hp_a_layout_costs_s": "Tworzenie i zapisywanie jest bezpłatne. LynkOmni płaci sprzedawca, nigdy osoba, która robi układ.",
+  "hp_a_layout_costs_t": "Ile kosztuje mnie układ?",
+  "hp_a_layout_make_b1": "Otwórz LynkBooking i wybierz stronę układów. Przeciągnij stół lub rząd, aby go przesunąć, albo użyj przycisków. Wszystko, co robisz ręcznie, można cofnąć.",
+  "hp_a_layout_make_b2": "Możesz zapisać tyle układów, ile chcesz. Układ, którego nikt nie używa, po pewnym czasie znika, a my mówimy ci o tym wcześniej.",
+  "hp_a_layout_make_s": "Wybierz, do czego jest, weź gotowy układ i zmień, co chcesz.",
+  "hp_a_layout_make_t": "Jak zrobić układ miejsc i stołów?"
  }
 }

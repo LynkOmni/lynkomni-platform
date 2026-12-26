@@ -96,6 +96,14 @@
   "em_vote_reminder": "Akllay pisi p'unchawllapi wichqakunqa",
   "em_vote_results": "Akllaypa tukuynin lluqsimurqaña",
   "em_vote_rules_changed": "Akllaypa huk kamachiynin tikrakurqa",
-  "em_word": "Pakasqa simiyki: {word}"
+  "em_word": "Pakasqa simiyki: {word}",
+  "em_layout_answer_waits": "Planoykimanta mañakuyqa kutichiytaraqmi suyachkan",
+  "em_layout_fill_places": "Paqarin raymipiqa chusaq tiyanakunaraqmi kan",
+  "em_layout_part_missed": "Raymiykipaq huk pagay mana allinchu risqa",
+  "em_layout_pay_inside": "LynkOmniwan pagokunata chaskiy",
+  "em_layout_things_back": "Mañasqa imakuna raymiyki qipata kutichinapaq",
+  "em_layout_work_good": "Raymiykipaq llamkayqa allinchu ruwasqa karqa?",
+  "em_seller_bill_late": "LynkOmni cuentayki pagayta suyachkan",
+  "em_seller_bill_ready": "Kay killapaq LynkOmni cuentayki listo"
  }
 }

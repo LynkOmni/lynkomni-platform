@@ -96,6 +96,14 @@
   "em_vote_reminder": "Undian akan ditutup tidak lama lagi",
   "em_vote_results": "Keputusan undian sudah keluar",
   "em_vote_rules_changed": "Satu peraturan undian telah berubah",
-  "em_word": "Kata rahsia anda: {word}"
+  "em_word": "Kata rahsia anda: {word}",
+  "em_layout_answer_waits": "Permintaan daripada pelan anda masih menunggu jawapan",
+  "em_layout_fill_places": "Acara esok masih ada tempat kosong",
+  "em_layout_part_missed": "Satu bayaran untuk majlis anda tidak berjaya",
+  "em_layout_pay_inside": "Sila terima bayaran anda melalui LynkOmni",
+  "em_layout_things_back": "Barang sewa yang dipulangkan selepas majlis anda",
+  "em_layout_work_good": "Adakah kerja untuk majlis anda dibuat dengan baik?",
+  "em_seller_bill_late": "Bil LynkOmni anda menunggu bayaran",
+  "em_seller_bill_ready": "Bil LynkOmni anda untuk bulan ini sudah siap"
  }
 }

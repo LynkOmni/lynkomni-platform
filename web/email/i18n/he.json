@@ -96,6 +96,14 @@
   "em_vote_reminder": "ההצבעה נסגרת בקרוב",
   "em_vote_results": "תוצאות ההצבעה פורסמו",
   "em_vote_rules_changed": "כלל בהצבעה השתנה",
-  "em_word": "מילת הסוד שלך: {word}"
+  "em_word": "מילת הסוד שלך: {word}",
+  "em_layout_answer_waits": "בקשה מהפריסה שלכם עדיין ממתינה לתשובה",
+  "em_layout_fill_places": "באירוע של מחר עדיין יש מקומות פנויים",
+  "em_layout_part_missed": "תשלום לאירוע שלכם לא עבר",
+  "em_layout_pay_inside": "נא לקבל את התשלומים דרך LynkOmni",
+  "em_layout_things_back": "דברים שכורים להחזרה אחרי האירוע",
+  "em_layout_work_good": "העבודה לאירוע שלכם נעשתה היטב?",
+  "em_seller_bill_late": "החשבון שלכם ב-LynkOmni ממתין לתשלום",
+  "em_seller_bill_ready": "החשבון החודשי שלכם ב-LynkOmni מוכן"
  }
 }

@@ -667,6 +667,19 @@
   "why_sync_retry": "Sambungan kembali; jualan dan bayaran dihantar dahulu, gambar terakhir.",
   "wrong_code": "Kod salah",
   "wrong_pin": "PIN salah",
-  "your_total": "Jumlah anda"
+  "your_total": "Jumlah anda",
+  "ch_h_ask": "{what}, {day}, {area}, {people} orang.",
+  "ch_h_dial": "Permintaan daripada pelan",
+  "ch_h_eg_1": "Contoh: meja dan kerusi",
+  "ch_h_eg_2": "Contoh: kek",
+  "ch_h_money": "Pelanggan membayar {price}. LynkOmni mengambil {share}. Anda mendapat {gets}.",
+  "ch_h_no": "{n}. Saya tidak boleh",
+  "ch_h_none": "Tiada permintaan daripada pelan sekarang.",
+  "ch_h_one": "{n}. {what}, {day}, {people} orang",
+  "ch_h_pin": "Taip PIN anda.",
+  "ch_h_said_no": "Anda menolak. Hari itu kosong semula.",
+  "ch_h_said_yes": "Anda bersetuju. Kami beritahu apabila sudah dibayar.",
+  "ch_h_title": "Permintaan daripada pelan: {n}",
+  "ch_h_yes": "{n}. Ya, saya boleh"
  }
 }

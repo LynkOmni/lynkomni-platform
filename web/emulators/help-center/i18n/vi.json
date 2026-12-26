@@ -275,6 +275,14 @@
   "hp_thanks": "Cảm ơn bạn. Câu trả lời của bạn đã được tính một lần.",
   "hp_why": "Điều gì chưa ổn?",
   "hp_yes": "Có",
-  "title": "Trang trợ giúp"
+  "title": "Trang trợ giúp",
+  "hp_a_layout_costs_b1": "Khi bạn đặt hội trường, bàn hay bánh qua sơ đồ, bạn trả đúng giá của người bán và thấy toàn bộ trước. LynkOmni lấy phần của mình từ người bán.",
+  "hp_a_layout_costs_b2": "Doanh nghiệp chỉ trả một phần cho khách do LynkOmni mang đến. Khách của riêng họ không tốn gì.",
+  "hp_a_layout_costs_s": "Tạo và lưu là miễn phí. Người bán trả cho LynkOmni, không bao giờ là người tạo sơ đồ.",
+  "hp_a_layout_costs_t": "Sơ đồ tốn của tôi bao nhiêu?",
+  "hp_a_layout_make_b1": "Mở LynkBooking và chọn trang sơ đồ. Kéo bàn hoặc hàng ghế để di chuyển, hoặc dùng các nút. Mọi thứ bạn làm bằng tay đều có thể hoàn tác.",
+  "hp_a_layout_make_b2": "Bạn có thể lưu bao nhiêu sơ đồ tùy ý. Sơ đồ không ai dùng sẽ bị xóa sau một thời gian, và bạn được báo trước.",
+  "hp_a_layout_make_s": "Chọn mục đích, lấy một sơ đồ có sẵn và thay đổi điều bạn muốn.",
+  "hp_a_layout_make_t": "Làm sao để tạo sơ đồ ghế và bàn?"
  }
 }

@@ -40278,6 +40278,405 @@
    "run": false,
    "needs": "refused",
    "class": null
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "layout_find_sellers"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "layout_find_sellers"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "layout_find_sellers"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "layout_prepare_order"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "layout_prepare_order"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "layout_prepare_order"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "layout_explain_bill"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "layout_explain_bill"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "layout_explain_bill"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
   }
  ],
  "answers": [
@@ -43624,6 +44023,20 @@
     ],
     "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_make",
+    "topic": "how_to",
+    "q": "How do I make a layout of seats and tables?",
+    "a": "Choose what it is for, take a ready layout and change what you want. Open LynkBooking and choose the layout page. Pull a table or a row to move it, or use the buttons. Everything you make by hand can be undone. You can save as many layouts as you like. One that nobody uses is deleted after a while, and you are told before that.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_costs",
+    "topic": "how_to",
+    "q": "What does a layout cost me?",
+    "a": "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout. When you order a hall, tables or a cake through your layout, you pay the seller's own price and see all of it first. LynkOmni takes its part from the seller. A business pays a part only for a customer that LynkOmni brought. Its own customers cost it nothing.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "ar": [
@@ -45197,6 +45610,20 @@
      "إعادة إعلاني"
     ],
     "a": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا. يمكنك أن تطلب نظرة أخرى مرة واحدة، ويجيبك شخص مختلف. إذا طلبنا تغييرًا، فأرسل النص الجديد وسننظر فيه من جديد.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_make",
+    "topic": "how_to",
+    "q": "كيف أصنع مخططًا للمقاعد والطاولات؟",
+    "a": "اختر الغرض منه، وخذ مخططًا جاهزًا، وغيّر ما تريد. افتح LynkBooking واختر صفحة المخططات. اسحب طاولة أو صفًا لتحريكه أو استخدم الأزرار. كل ما تصنعه بيدك يمكن التراجع عنه. يمكنك حفظ أي عدد من المخططات. المخطط الذي لا يستخدمه أحد يُحذف بعد مدة، ونخبرك قبل ذلك.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_costs",
+    "topic": "how_to",
+    "q": "كم يكلفني المخطط؟",
+    "a": "الصنع والحفظ مجانيان. البائع هو من يدفع إلى LynkOmni، وليس من يصنع المخطط أبدًا. عندما تطلب قاعة أو طاولات أو كعكة عبر مخططك تدفع سعر البائع نفسه وتراه كله أولًا. يأخذ LynkOmni حصته من البائع. يدفع العمل حصة فقط عن عميل جلبه LynkOmni. عملاؤه هو لا يكلفونه شيئًا.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -46772,6 +47199,20 @@
     ],
     "a": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。 再確認は1回求めることができ、別の担当者が答えます。変更をお願いした場合は、新しい文面を送ってください。もう一度確認します。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_make",
+    "topic": "how_to",
+    "q": "座席とテーブルの配置図はどう作りますか？",
+    "a": "用途を選び、用意された配置図を取って、変えたいところを変えます。 LynkBooking を開き、配置図のページを選びます。テーブルや列を引いて動かすか、ボタンを使います。手で行った操作はすべて元に戻せます。 配置図はいくつでも保存できます。だれも使わないものはしばらくすると削除され、その前にお知らせします。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_costs",
+    "topic": "how_to",
+    "q": "配置図に費用はかかりますか？",
+    "a": "作成も保存も無料です。LynkOmni に支払うのは業者で、配置図を作る人ではありません。 配置図から会場、テーブル、ケーキを注文するときは、業者の値段を払い、先に全額を確認できます。LynkOmni は業者から取り分を受け取ります。 お店が取り分を払うのは、LynkOmni が連れてきたお客様の分だけです。自分のお客様には費用がかかりません。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "fr": [
@@ -48345,6 +48786,20 @@
      "remettre ma publicité"
     ],
     "a": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi. Vous pouvez demander une fois un nouvel examen, et une autre personne répond. Si nous avons demandé une modification, envoyez le nouveau texte et nous l’examinons à nouveau.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_make",
+    "topic": "how_to",
+    "q": "Comment faire une disposition de sièges et de tables ?",
+    "a": "Choisissez à quoi elle sert, prenez une disposition prête et changez ce que vous voulez. Ouvrez LynkBooking et choisissez la page des dispositions. Tirez une table ou une rangée pour la déplacer, ou utilisez les boutons. Tout ce que vous faites à la main peut être annulé. Vous pouvez enregistrer autant de dispositions que vous voulez. Une disposition que personne n’utilise est supprimée après un temps, et vous êtes prévenu avant.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_costs",
+    "topic": "how_to",
+    "q": "Combien me coûte une disposition ?",
+    "a": "La créer et l’enregistrer est gratuit. C’est le vendeur qui paie LynkOmni, jamais la personne qui fait la disposition. Quand vous commandez une salle, des tables ou un gâteau par votre disposition, vous payez le prix du vendeur et le voyez en entier avant. LynkOmni prend sa part chez le vendeur. Un commerce ne paie une part que pour un client amené par LynkOmni. Ses propres clients ne lui coûtent rien.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -49920,6 +50375,20 @@
     ],
     "a": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini. Unaweza kuomba mara moja liangaliwe tena, na mtu mwingine atajibu. Kama tuliomba mabadiliko, tuma maneno mapya nasi tutaangalia tena.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_make",
+    "topic": "how_to",
+    "q": "Ninatengenezaje mpangilio wa viti na meza?",
+    "a": "Chagua ni wa nini, chukua mpangilio ulio tayari na ubadilishe unachotaka. Fungua LynkBooking na uchague ukurasa wa mipangilio. Vuta meza au safu ili kuisogeza, au tumia vitufe. Kila unachofanya kwa mkono kinaweza kutenduliwa. Unaweza kuhifadhi mipangilio mingi unavyotaka. Ule usiotumiwa na yeyote hufutwa baada ya muda, na unaambiwa kabla.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_costs",
+    "topic": "how_to",
+    "q": "Mpangilio unanigharimu nini?",
+    "a": "Kutengeneza na kuhifadhi ni bure. Muuzaji ndiye analipa LynkOmni, kamwe si mtu anayetengeneza mpangilio. Unapoagiza ukumbi, meza au keki kupitia mpangilio wako, unalipa bei ya muuzaji mwenyewe na kuiona yote kwanza. LynkOmni huchukua sehemu yake kwa muuzaji. Biashara hulipa sehemu tu kwa mteja aliyeletwa na LynkOmni. Wateja wake yenyewe hawagharimu chochote.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "zh-Hans": [
@@ -51494,6 +51963,20 @@
     ],
     "a": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。 您可以请求再次审核一次，由另一位工作人员答复。如果我们要求修改，请发送新文案，我们会再看一次。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_make",
+    "topic": "how_to",
+    "q": "如何制作座位和桌子的布局图？",
+    "a": "选择用途，取一个现成布局图，再改您想改的。 打开 LynkBooking 并选择布局图页面。拖动桌子或一排座位来移动，也可以用按钮。手动做的一切都能撤销。 您可以保存任意数量的布局图。没人使用的会在一段时间后删除，我们会提前告诉您。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_costs",
+    "topic": "how_to",
+    "q": "布局图要花我多少钱？",
+    "a": "制作和保存都免费。付钱给 LynkOmni 的是商家，绝不是制作布局图的人。 通过布局图订场地、桌子或蛋糕时，您支付商家自己的价格，并先看到全部金额。LynkOmni 从商家那里收取份额。 商家只为 LynkOmni 带来的客户支付份额。它自己的客户不花一分钱。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "hi": [
@@ -53067,6 +53550,20 @@
      "मेरा विज्ञापन वापस लगाएँ"
     ],
     "a": "एक व्यक्ति ने पाया कि इसने एक नियम तोड़ा। हम बताते हैं कि कौन सा और क्यों। आप एक बार दोबारा जाँच माँग सकते हैं, और कोई दूसरा व्यक्ति जवाब देता है। अगर हमने बदलाव माँगा हो, तो नया पाठ भेजें और हम फिर से देखेंगे।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_make",
+    "topic": "how_to",
+    "q": "सीटों और मेज़ों का नक्शा कैसे बनाऊँ?",
+    "a": "चुनें कि यह किसलिए है, तैयार नक्शा लें और जो चाहें बदलें। LynkBooking खोलें और नक्शों वाला पेज चुनें। मेज़ या कतार को खींचकर हिलाएँ, या बटन इस्तेमाल करें। हाथ से किया हर काम वापस हो सकता है। आप जितने चाहें नक्शे सहेजें। जिसे कोई इस्तेमाल नहीं करता वह कुछ समय बाद हट जाता है, और आपको पहले बताया जाता है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-layout_costs",
+    "topic": "how_to",
+    "q": "नक्शा मुझे कितने का पड़ता है?",
+    "a": "बनाना और सहेजना मुफ़्त है। LynkOmni को विक्रेता भुगतान करता है, नक्शा बनाने वाला कभी नहीं। जब आप नक्शे से हॉल, मेज़ें या केक मँगाते हैं, तो विक्रेता की अपनी कीमत चुकाते हैं और पहले पूरी देखते हैं। LynkOmni अपना हिस्सा विक्रेता से लेता है। व्यवसाय केवल उस ग्राहक पर हिस्सा देता है जिसे LynkOmni लाया। उसके अपने ग्राहकों पर कोई खर्च नहीं।",
     "source": "catalog/help.v1.json"
    }
   ]
@@ -55981,6 +56478,66 @@
   },
   {
    "action": "essential_regular_suggest",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "layout_find_sellers",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "layout_prepare_order",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "layout_explain_bill",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "layout_explain_bill",
    "ask": {
     "role": "person",
     "confirmed": true,

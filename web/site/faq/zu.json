@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "Umuntu uthole ukuthi sephule umthetho. Sikutshela ukuthi yimuphi nokuthi kungani."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngilwenza kanjani uhlelo lwezihlalo namatafula?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Khetha ukuthi olwani, thatha uhlelo oselulungile bese ushintsha okufunayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Uhlelo lungibiza malini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ukwenza nokulondoloza kumahhala. Umthengisi ukhokhela i-LynkOmni, hhayi umuntu owenza uhlelo."
+   }
   }
  ]
 }

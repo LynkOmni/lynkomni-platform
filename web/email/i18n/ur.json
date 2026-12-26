@@ -96,6 +96,14 @@
   "em_vote_reminder": "ووٹنگ جلد بند ہوگی",
   "em_vote_results": "ووٹنگ کے نتائج آ گئے",
   "em_vote_rules_changed": "ووٹنگ کا ایک اصول بدل گیا",
-  "em_word": "آپ کا خفیہ لفظ: {word}"
+  "em_word": "آپ کا خفیہ لفظ: {word}",
+  "em_layout_answer_waits": "آپ کے نقشے کی ایک درخواست ابھی جواب کی منتظر ہے",
+  "em_layout_fill_places": "کل کی تقریب میں ابھی خالی جگہیں ہیں",
+  "em_layout_part_missed": "آپ کی تقریب کی ایک ادائیگی کامیاب نہیں ہوئی",
+  "em_layout_pay_inside": "براہ کرم اپنی ادائیگیاں LynkOmni کے ذریعے لیں",
+  "em_layout_things_back": "کرائے کی چیزیں جو تقریب کے بعد واپس ہوں گی",
+  "em_layout_work_good": "کیا آپ کی تقریب کا کام اچھا ہوا؟",
+  "em_seller_bill_late": "آپ کا LynkOmni بل ادائیگی کا منتظر ہے",
+  "em_seller_bill_ready": "اس مہینے کا LynkOmni بل تیار ہے"
  }
 }

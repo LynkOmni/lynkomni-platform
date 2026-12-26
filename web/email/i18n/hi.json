@@ -96,6 +96,14 @@
   "em_vote_reminder": "मतदान जल्द बंद होगा",
   "em_vote_results": "मतदान के नतीजे आ गए",
   "em_vote_rules_changed": "मतदान का एक नियम बदला",
-  "em_word": "आपका गुप्त शब्द: {word}"
+  "em_word": "आपका गुप्त शब्द: {word}",
+  "em_layout_answer_waits": "आपके नक्शे का एक अनुरोध अब भी जवाब की प्रतीक्षा में है",
+  "em_layout_fill_places": "कल के कार्यक्रम में अब भी खाली जगहें हैं",
+  "em_layout_part_missed": "आपके कार्यक्रम का एक भुगतान नहीं हो पाया",
+  "em_layout_pay_inside": "कृपया अपने भुगतान LynkOmni से लें",
+  "em_layout_things_back": "किराए की चीज़ें जो कार्यक्रम के बाद लौटेंगी",
+  "em_layout_work_good": "क्या आपके कार्यक्रम का काम अच्छा हुआ?",
+  "em_seller_bill_late": "आपका LynkOmni बिल भुगतान की प्रतीक्षा में है",
+  "em_seller_bill_ready": "इस महीने का LynkOmni बिल तैयार है"
  }
 }

@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "Huk runa kamachiyta p’akisqanta tarirqan. Mayqin kasqanta, imarayku kasqantapas niykiku."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam tiyanakunapa mesakunapa planonta ruwani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Imapaq kasqanta akllay, ruwasqa planota hapiy, munasqaykitataq tikray."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Haykatam huk plano gastachiwan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ruway waqaychaypas mana pagayuqmi. Rantikuqmi LynkOmniman pagan, manam plano ruwaqchu."
+   }
   }
  ]
 }

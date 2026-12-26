@@ -275,6 +275,14 @@
   "hp_thanks": "Takk. Svaret ditt ble talt én gang.",
   "hp_why": "Hva var galt?",
   "hp_yes": "Ja",
-  "title": "Hjelpeside"
+  "title": "Hjelpeside",
+  "hp_a_layout_costs_b1": "Når du bestiller et lokale, bord eller en kake gjennom oppsettet, betaler du selgerens egen pris og ser alt først. LynkOmni tar sin del fra selgeren.",
+  "hp_a_layout_costs_b2": "En bedrift betaler en del bare for en kunde som LynkOmni ga den. Egne kunder koster ingenting.",
+  "hp_a_layout_costs_s": "Å lage og lagre er gratis. Selgeren betaler LynkOmni, aldri den som lager oppsettet.",
+  "hp_a_layout_costs_t": "Hva koster et oppsett meg?",
+  "hp_a_layout_make_b1": "Åpne LynkBooking og velg siden for oppsett. Dra et bord eller en rad for å flytte, eller bruk knappene. Alt du gjør for hånd, kan angres.",
+  "hp_a_layout_make_b2": "Du kan lagre så mange oppsett du vil. Et som ingen bruker, blir slettet etter en tid, og du får vite det før.",
+  "hp_a_layout_make_s": "Velg hva det er til, ta et ferdig oppsett og endre det du vil.",
+  "hp_a_layout_make_t": "Hvordan lager jeg et oppsett av seter og bord?"
  }
 }

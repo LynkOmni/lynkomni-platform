@@ -667,6 +667,19 @@
   "why_sync_retry": "接続が戻りました。先に販売と支払いを送り、画像は最後に送りました。",
   "wrong_code": "コードが違います",
   "wrong_pin": "暗証番号が違います",
-  "your_total": "お会計"
+  "your_total": "お会計",
+  "ch_h_ask": "{what}、{day}、{area}、{people} 人。",
+  "ch_h_dial": "配置図からの依頼",
+  "ch_h_eg_1": "サンプル：テーブルと椅子",
+  "ch_h_eg_2": "サンプル：ケーキ",
+  "ch_h_money": "お客様は {price} を支払います。LynkOmni は {share} を受け取ります。あなたには {gets} が入ります。",
+  "ch_h_no": "{n}. できません",
+  "ch_h_none": "今、配置図からの依頼はありません。",
+  "ch_h_one": "{n}. {what}、{day}、{people} 人",
+  "ch_h_pin": "PIN を入力してください。",
+  "ch_h_said_no": "断りました。その日はまた空きました。",
+  "ch_h_said_yes": "承諾しました。支払いが済んだらお知らせします。",
+  "ch_h_title": "配置図からの依頼：{n}",
+  "ch_h_yes": "{n}. はい、できます"
  }
 }

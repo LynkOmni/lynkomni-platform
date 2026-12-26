@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "May taong nakakita na lumabag ito sa patakaran. Sinasabi namin kung alin at bakit."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako gagawa ng ayos ng mga upuan at mesa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Piliin kung para saan, kumuha ng handang ayos at baguhin ang gusto mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Magkano sa akin ang isang ayos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Libre ang paggawa at pag-save. Ang nagbebenta ang nagbabayad sa LynkOmni, hindi kailanman ang gumagawa ng ayos."
+   }
   }
  ]
 }

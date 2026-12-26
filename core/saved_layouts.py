@@ -30,6 +30,9 @@ def booked_until(event_end):
     return months(event_end, S["booked_free_months"])
 
 
+NAMES_GO = ("booked", "present")                                                        # kept for its shape, not for an event that is still to come
+
+
 def _needed(x, now):
     if x.get("booked") and now < booked_until(x["booked"]): return "booked"
     if (x.get("event_end") or 0) > now: return "coming"
@@ -44,9 +47,11 @@ def state(x, org, now):
         until = x["gone"] + S["restore_days"] * DAY
         return {"state": "deleted", "until": until} if now < until else {"state": "purged"}
     why = _needed(x, now)
+    # names, food and who sits apart go at the end of the tier's period after the event, with No Deletion too, and also while the layout itself is still kept
+    guests = after(max(x["last"], x.get("event_end") or 0, x.get("booked") or 0, org.get("lower") or 0), org["tier"])
+    if why in NAMES_GO and not {"sale", "organiser", "offline"} & set(x.get("needed") or []): return {"state": "needed", "why": why, "guests": guests}
     if why: return {"state": "needed", "why": why}
     start = max(x["last"], x.get("event_end") or 0, booked_until(x["booked"]) if x.get("booked") else 0, org.get("lower") or 0)
-    guests = after(start, org["tier"])                          # names, food and who sits apart go at the end of the tier's period, with or without No Deletion
     if org.get("forever"): return {"state": "forever", "guests": guests}
     if org.get("ended"): start = max(start, org["ended"] + S["grace_days"] * DAY)
     week, one = (d * DAY for d in S["tell_days"]); due, told = after(start, org["tier"]), x.get("told7")

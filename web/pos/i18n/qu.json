@@ -667,6 +667,19 @@
   "why_sync_retry": "Tinkiy kutimurqan; ñawpaqta rantikuykuna qullqi qaykunapas apachisqa karqan, qhipatataq fotokuna.",
   "wrong_code": "Pantasqa codigo",
   "wrong_pin": "Pantasqa PIN",
-  "your_total": "Llapan yupayniyki"
+  "your_total": "Llapan yupayniyki",
+  "ch_h_ask": "{what}, {day}, {area}, {people} runa.",
+  "ch_h_dial": "Planokunamanta mañakuykuna",
+  "ch_h_eg_1": "Ejemplo: mesakuna sillakunapas",
+  "ch_h_eg_2": "Ejemplo: huk torta",
+  "ch_h_money": "Clienteqa {price} pagan. LynkOmniqa {share} hapin. Qamqa {gets} chaskinki.",
+  "ch_h_no": "{n}. Manam atinichu",
+  "ch_h_none": "Kunanqa mana planokunamanta mañakuy kanchu.",
+  "ch_h_one": "{n}. {what}, {day}, {people} runa",
+  "ch_h_pin": "PINniykita qillqay.",
+  "ch_h_said_no": "Manam nirqanki. Punchawqa yapa chusaqñam.",
+  "ch_h_said_yes": "Arí nirqanki. Pagasqa kaptin willasqaykiku.",
+  "ch_h_title": "Planokunamanta mañakuykuna: {n}",
+  "ch_h_yes": "{n}. Arí, atinim"
  }
 }

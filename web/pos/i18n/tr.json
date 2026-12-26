@@ -667,6 +667,19 @@
   "why_sync_retry": "Bağlantı geri geldi; önce satışlar ve ödemeler, en son resimler gönderildi.",
   "wrong_code": "Yanlış kod",
   "wrong_pin": "Yanlış PIN",
-  "your_total": "Toplamınız"
+  "your_total": "Toplamınız",
+  "ch_h_ask": "{what}, {day}, {area}, {people} kişi.",
+  "ch_h_dial": "Yerleşimlerden istekler",
+  "ch_h_eg_1": "Örnek: masalar ve sandalyeler",
+  "ch_h_eg_2": "Örnek: bir pasta",
+  "ch_h_money": "Müşteri {price} öder. LynkOmni {share} alır. Size {gets} kalır.",
+  "ch_h_no": "{n}. Yapamam",
+  "ch_h_none": "Şimdi yerleşimlerden istek yok.",
+  "ch_h_one": "{n}. {what}, {day}, {people} kişi",
+  "ch_h_pin": "PIN’inizi yazın.",
+  "ch_h_said_no": "Hayır dediniz. Gün yeniden boş.",
+  "ch_h_said_yes": "Evet dediniz. Ödenince size söyleriz.",
+  "ch_h_title": "Yerleşimlerden istekler: {n}",
+  "ch_h_yes": "{n}. Evet, yapabilirim"
  }
 }

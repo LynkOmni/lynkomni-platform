@@ -667,6 +667,19 @@
   "why_sync_retry": "Bumalik ang koneksyon; inunang ipadala ang benta at bayad, huli ang mga larawan.",
   "wrong_code": "Maling code",
   "wrong_pin": "Maling PIN",
-  "your_total": "Iyong kabuuan"
+  "your_total": "Iyong kabuuan",
+  "ch_h_ask": "{what}, {day}, {area}, {people} tao.",
+  "ch_h_dial": "Mga hiling mula sa ayos",
+  "ch_h_eg_1": "Halimbawa: mga mesa at upuan",
+  "ch_h_eg_2": "Halimbawa: isang cake",
+  "ch_h_money": "Nagbabayad ang customer ng {price}. Kinukuha ng LynkOmni ang {share}. Makukuha mo ang {gets}.",
+  "ch_h_no": "{n}. Hindi ko kaya",
+  "ch_h_none": "Walang hiling mula sa ayos ngayon.",
+  "ch_h_one": "{n}. {what}, {day}, {people} tao",
+  "ch_h_pin": "I-type ang PIN mo.",
+  "ch_h_said_no": "Tumanggi ka. Bakante na ulit ang araw.",
+  "ch_h_said_yes": "Pumayag ka. Sasabihan ka namin kapag nabayaran na.",
+  "ch_h_title": "Mga hiling mula sa ayos: {n}",
+  "ch_h_yes": "{n}. Oo, kaya ko"
  }
 }

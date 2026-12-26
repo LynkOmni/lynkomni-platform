@@ -96,6 +96,14 @@
   "em_vote_reminder": "التصويت يُغلق قريبًا",
   "em_vote_results": "صدرت نتائج التصويت",
   "em_vote_rules_changed": "تغيّرت قاعدة في التصويت",
-  "em_word": "كلمتك السرية: {word}"
+  "em_word": "كلمتك السرية: {word}",
+  "em_layout_answer_waits": "طلب من مخططك ما زال ينتظر الرد",
+  "em_layout_fill_places": "مناسبة الغد ما زال فيها أماكن فارغة",
+  "em_layout_part_missed": "لم تنجح دفعة لمناسبتك",
+  "em_layout_pay_inside": "يرجى استلام مدفوعاتك عبر LynkOmni",
+  "em_layout_things_back": "أشياء مستأجرة تُعاد بعد مناسبتك",
+  "em_layout_work_good": "هل تم العمل لمناسبتك جيدًا؟",
+  "em_seller_bill_late": "فاتورتك من LynkOmni بانتظار الدفع",
+  "em_seller_bill_ready": "فاتورة LynkOmni لهذا الشهر جاهزة"
  }
 }

@@ -275,6 +275,14 @@
   "hp_thanks": "Bedankt. Uw antwoord is één keer geteld.",
   "hp_why": "Wat was er mis?",
   "hp_yes": "Ja",
-  "title": "Hulppagina"
+  "title": "Hulppagina",
+  "hp_a_layout_costs_b1": "Als u via uw plattegrond een zaal, tafels of een taart bestelt, betaalt u de prijs van de verkoper en ziet u die vooraf helemaal. LynkOmni neemt zijn deel van de verkoper.",
+  "hp_a_layout_costs_b2": "Een bedrijf betaalt alleen een deel voor een klant die LynkOmni bracht. Zijn eigen klanten kosten niets.",
+  "hp_a_layout_costs_s": "Maken en bewaren is gratis. De verkoper betaalt LynkOmni, nooit degene die de plattegrond maakt.",
+  "hp_a_layout_costs_t": "Wat kost een plattegrond mij?",
+  "hp_a_layout_make_b1": "Open LynkBooking en kies de pagina met plattegronden. Sleep een tafel of een rij om die te verplaatsen, of gebruik de knoppen. Alles wat u met de hand doet, kan ongedaan worden gemaakt.",
+  "hp_a_layout_make_b2": "U kunt zoveel plattegronden bewaren als u wilt. Een die niemand gebruikt, wordt na een tijd verwijderd, en dat hoort u vooraf.",
+  "hp_a_layout_make_s": "Kies waarvoor het is, neem een kant-en-klare plattegrond en verander wat u wilt.",
+  "hp_a_layout_make_t": "Hoe maak ik een plattegrond van stoelen en tafels?"
  }
 }

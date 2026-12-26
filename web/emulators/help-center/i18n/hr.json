@@ -275,6 +275,14 @@
   "hp_thanks": "Hvala. Vaš je odgovor ubrojen jednom.",
   "hp_why": "Što nije bilo u redu?",
   "hp_yes": "Da",
-  "title": "Stranica pomoći"
+  "title": "Stranica pomoći",
+  "hp_a_layout_costs_b1": "Kad kroz raspored naručite dvoranu, stolove ili tortu, plaćate cijenu samog prodavača i vidite je cijelu unaprijed. LynkOmni uzima svoj dio od prodavača.",
+  "hp_a_layout_costs_b2": "Tvrtka plaća dio samo za kupca kojeg je doveo LynkOmni. Njezini vlastiti kupci ništa je ne stoje.",
+  "hp_a_layout_costs_s": "Izrada i spremanje su besplatni. Prodavač plaća LynkOmni, nikada onaj tko radi raspored.",
+  "hp_a_layout_costs_t": "Koliko me stoji raspored?",
+  "hp_a_layout_make_b1": "Otvorite LynkBooking i odaberite stranicu s rasporedima. Povucite stol ili red da ga pomaknete ili upotrijebite gumbe. Sve što napravite rukom može se poništiti.",
+  "hp_a_layout_make_b2": "Možete spremiti koliko god rasporeda želite. Onaj koji nitko ne koristi briše se nakon nekog vremena, a to vam se kaže ranije.",
+  "hp_a_layout_make_s": "Odaberite za što je, uzmite gotov raspored i promijenite što želite.",
+  "hp_a_layout_make_t": "Kako da napravim raspored mjesta i stolova?"
  }
 }

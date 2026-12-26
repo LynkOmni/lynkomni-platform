@@ -96,6 +96,14 @@
   "em_vote_reminder": "การลงคะแนนใกล้ปิดแล้ว",
   "em_vote_results": "ผลการลงคะแนนออกแล้ว",
   "em_vote_rules_changed": "กฎข้อหนึ่งของการลงคะแนนเปลี่ยนไป",
-  "em_word": "คำลับของคุณ: {word}"
+  "em_word": "คำลับของคุณ: {word}",
+  "em_layout_answer_waits": "คำขอจากผังของคุณยังรอคำตอบ",
+  "em_layout_fill_places": "งานพรุ่งนี้ยังมีที่ว่าง",
+  "em_layout_part_missed": "การชำระเงินสำหรับงานของคุณไม่สำเร็จ",
+  "em_layout_pay_inside": "โปรดรับชำระเงินผ่าน LynkOmni",
+  "em_layout_things_back": "ของเช่าที่ต้องคืนหลังงานของคุณ",
+  "em_layout_work_good": "งานที่ทำให้คุณเรียบร้อยดีไหม?",
+  "em_seller_bill_late": "บิล LynkOmni ของคุณรอการชำระ",
+  "em_seller_bill_ready": "บิล LynkOmni ของเดือนนี้พร้อมแล้ว"
  }
 }

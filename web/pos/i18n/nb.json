@@ -667,6 +667,19 @@
   "why_sync_retry": "Forbindelsen kom tilbake; salg og betalinger ble sendt først, bilder sist.",
   "wrong_code": "Feil kode",
   "wrong_pin": "Feil PIN-kode",
-  "your_total": "Din sum"
+  "your_total": "Din sum",
+  "ch_h_ask": "{what}, {day}, {area}, {people} personer.",
+  "ch_h_dial": "Forespørsler fra oppsett",
+  "ch_h_eg_1": "Eksempel: bord og stoler",
+  "ch_h_eg_2": "Eksempel: en kake",
+  "ch_h_money": "Kunden betaler {price}. LynkOmni tar {share}. Du får {gets}.",
+  "ch_h_no": "{n}. Det kan jeg ikke",
+  "ch_h_none": "Ingen forespørsler fra oppsett nå.",
+  "ch_h_one": "{n}. {what}, {day}, {people} personer",
+  "ch_h_pin": "Skriv PIN-koden din.",
+  "ch_h_said_no": "Du sa nei. Dagen er ledig igjen.",
+  "ch_h_said_yes": "Du sa ja. Vi sier fra når det er betalt.",
+  "ch_h_title": "Forespørsler fra oppsett: {n}",
+  "ch_h_yes": "{n}. Ja, det kan jeg"
  }
 }

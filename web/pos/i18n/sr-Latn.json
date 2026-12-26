@@ -667,6 +667,19 @@
   "why_sync_retry": "Veza se vratila; prodaje i plaćanja poslati su prvi, slike poslednje.",
   "wrong_code": "Pogrešan kod",
   "wrong_pin": "Pogrešan PIN",
-  "your_total": "Vaš ukupni iznos"
+  "your_total": "Vaš ukupni iznos",
+  "ch_h_ask": "{what}, {day}, {area}, {people} ljudi.",
+  "ch_h_dial": "Zahtevi iz rasporeda",
+  "ch_h_eg_1": "Primer: stolovi i stolice",
+  "ch_h_eg_2": "Primer: torta",
+  "ch_h_money": "Kupac plaća {price}. LynkOmni uzima {share}. Vi dobijate {gets}.",
+  "ch_h_no": "{n}. Ne mogu",
+  "ch_h_none": "Sada nema zahteva iz rasporeda.",
+  "ch_h_one": "{n}. {what}, {day}, {people} ljudi",
+  "ch_h_pin": "Ukucajte svoj PIN.",
+  "ch_h_said_no": "Rekli ste ne. Dan je ponovo slobodan.",
+  "ch_h_said_yes": "Rekli ste da. Javićemo vam kada bude plaćeno.",
+  "ch_h_title": "Zahtevi iz rasporeda: {n}",
+  "ch_h_yes": "{n}. Da, mogu"
  }
 }

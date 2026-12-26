@@ -667,6 +667,19 @@
   "why_sync_retry": "网络已恢复；先发送了销售和付款，图片最后发送。",
   "wrong_code": "代码错误",
   "wrong_pin": "密码错误",
-  "your_total": "您的合计"
+  "your_total": "您的合计",
+  "ch_h_ask": "{what}，{day}，{area}，{people} 人。",
+  "ch_h_dial": "来自布局图的请求",
+  "ch_h_eg_1": "示例：桌椅",
+  "ch_h_eg_2": "示例：一个蛋糕",
+  "ch_h_money": "客户支付 {price}。LynkOmni 收取 {share}。您得到 {gets}。",
+  "ch_h_no": "{n}. 我做不到",
+  "ch_h_none": "目前没有来自布局图的请求。",
+  "ch_h_one": "{n}. {what}，{day}，{people} 人",
+  "ch_h_pin": "请输入您的 PIN。",
+  "ch_h_said_no": "您已拒绝。这一天重新空出。",
+  "ch_h_said_yes": "您已同意。付款后我们会通知您。",
+  "ch_h_title": "来自布局图的请求：{n}",
+  "ch_h_yes": "{n}. 可以，我能做"
  }
 }

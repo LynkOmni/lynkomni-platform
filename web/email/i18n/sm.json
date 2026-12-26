@@ -96,6 +96,14 @@
   "em_vote_reminder": "O le a lata ona tapunia le palota",
   "em_vote_results": "Ua oʻo mai iʻuga o le palota",
   "em_vote_rules_changed": "Ua suia se tulafono o le palota",
-  "em_word": "Lau upu faalilolilo: {word}"
+  "em_word": "Lau upu faalilolilo: {word}",
+  "em_layout_answer_waits": "O loʻo faʻatali pea se tali i se talosaga mai lau ata",
+  "em_layout_fill_places": "O loʻo iai pea nofoaga avanoa i le fiafia taeao",
+  "em_layout_part_missed": "E leʻi manuia se totogi mo lau fiafia",
+  "em_layout_pay_inside": "Faʻamolemole talia totogi e ala i LynkOmni",
+  "em_layout_things_back": "Mea mautotogi e toe faʻafoʻi pe a maeʻa lau fiafia",
+  "em_layout_work_good": "Na lelei le galuega mo lau fiafia?",
+  "em_seller_bill_late": "O loʻo faʻatali lau pili LynkOmni e totogi",
+  "em_seller_bill_ready": "Ua sauni lau pili LynkOmni o le masina"
  }
 }

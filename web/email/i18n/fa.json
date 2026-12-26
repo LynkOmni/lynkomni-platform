@@ -96,6 +96,14 @@
   "em_vote_reminder": "رأی‌گیری به‌زودی بسته می‌شود",
   "em_vote_results": "نتیجه رأی‌گیری منتشر شد",
   "em_vote_rules_changed": "یک قاعده رأی‌گیری تغییر کرد",
-  "em_word": "واژه محرمانه شما: {word}"
+  "em_word": "واژه محرمانه شما: {word}",
+  "em_layout_answer_waits": "درخواستی از چیدمان شما هنوز منتظر پاسخ است",
+  "em_layout_fill_places": "رویداد فردا هنوز جای خالی دارد",
+  "em_layout_part_missed": "یک پرداخت برای رویداد شما انجام نشد",
+  "em_layout_pay_inside": "لطفاً پرداخت‌ها را از راه LynkOmni دریافت کنید",
+  "em_layout_things_back": "وسایل کرایه‌ای که پس از رویداد برمی‌گردند",
+  "em_layout_work_good": "کار رویداد شما خوب انجام شد؟",
+  "em_seller_bill_late": "صورت‌حساب LynkOmni شما در انتظار پرداخت است",
+  "em_seller_bill_ready": "صورت‌حساب این ماه LynkOmni آماده است"
  }
 }

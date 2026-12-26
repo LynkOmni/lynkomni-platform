@@ -667,6 +667,19 @@
   "why_sync_retry": "De verbinding kwam terug; verkopen en betalingen gingen eerst, afbeeldingen als laatste.",
   "wrong_code": "Onjuiste code",
   "wrong_pin": "Onjuiste pincode",
-  "your_total": "Uw totaal"
+  "your_total": "Uw totaal",
+  "ch_h_ask": "{what}, {day}, {area}, {people} mensen.",
+  "ch_h_dial": "Aanvragen uit plattegronden",
+  "ch_h_eg_1": "Voorbeeld: tafels en stoelen",
+  "ch_h_eg_2": "Voorbeeld: een taart",
+  "ch_h_money": "De klant betaalt {price}. LynkOmni neemt {share}. U krijgt {gets}.",
+  "ch_h_no": "{n}. Dat kan ik niet",
+  "ch_h_none": "Nu geen aanvragen uit plattegronden.",
+  "ch_h_one": "{n}. {what}, {day}, {people} mensen",
+  "ch_h_pin": "Typ uw pincode.",
+  "ch_h_said_no": "U hebt nee gezegd. De dag is weer vrij.",
+  "ch_h_said_yes": "U hebt ja gezegd. We laten weten wanneer het betaald is.",
+  "ch_h_title": "Aanvragen uit plattegronden: {n}",
+  "ch_h_yes": "{n}. Ja, dat kan ik"
  }
 }

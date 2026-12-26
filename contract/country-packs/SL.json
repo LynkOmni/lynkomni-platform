@@ -262,5 +262,24 @@
   "read_by": null,
   "day": null,
   "note": "Answered only by this country's health lawyer (ledger item health_country_rules); unknown until then, and the safe setting of catalog/health-countries.v1.json applies."
+ },
+ "layout_pay": {
+  "fails": {
+   "way": "C",
+   "keep_days": null
+  },
+  "parts": {
+   "way": "D",
+   "most_parts": null,
+   "most_days": null,
+   "notice": null,
+   "withdraw_days": null,
+   "partner": null
+  },
+  "confirmed": false,
+  "source": null,
+  "on": null,
+  "by": [],
+  "note": "The last way of each until the lawyer and the payment partner confirm it (ledger item booking_country_rules)."
  }
 }

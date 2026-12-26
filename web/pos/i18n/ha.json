@@ -667,6 +667,19 @@
   "why_sync_retry": "Haɗi ya dawo; an fara aika sayarwa da biya, hotuna a ƙarshe.",
   "wrong_code": "Lamba ba daidai ba",
   "wrong_pin": "PIN ba daidai ba",
-  "your_total": "Jimillarku"
+  "your_total": "Jimillarku",
+  "ch_h_ask": "{what}, {day}, {area}, mutane {people}.",
+  "ch_h_dial": "Buƙatu daga tsari",
+  "ch_h_eg_1": "Misali: tebura da kujeru",
+  "ch_h_eg_2": "Misali: kek",
+  "ch_h_money": "Abokin ciniki yana biyan {price}. LynkOmni tana ɗaukar {share}. Kai kana samun {gets}.",
+  "ch_h_no": "{n}. Ba zan iya ba",
+  "ch_h_none": "Babu buƙatu daga tsari yanzu.",
+  "ch_h_one": "{n}. {what}, {day}, mutane {people}",
+  "ch_h_pin": "Rubuta PIN naka.",
+  "ch_h_said_no": "Ka ƙi. Ranar ta sake zama ba kowa.",
+  "ch_h_said_yes": "Ka yarda. Za mu gaya maka idan an biya.",
+  "ch_h_title": "Buƙatu daga tsari: {n}",
+  "ch_h_yes": "{n}. I, zan iya"
  }
 }

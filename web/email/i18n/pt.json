@@ -96,6 +96,14 @@
   "em_vote_reminder": "A votação termina em breve",
   "em_vote_results": "Os resultados da votação já saíram",
   "em_vote_rules_changed": "Uma regra da votação mudou",
-  "em_word": "A sua palavra secreta: {word}"
+  "em_word": "A sua palavra secreta: {word}",
+  "em_layout_answer_waits": "Um pedido da sua planta ainda espera resposta",
+  "em_layout_fill_places": "O evento de amanhã ainda tem lugares livres",
+  "em_layout_part_missed": "Um pagamento do seu evento não foi concluído",
+  "em_layout_pay_inside": "Receba os seus pagamentos através da LynkOmni",
+  "em_layout_things_back": "Coisas alugadas a devolver depois do seu evento",
+  "em_layout_work_good": "O trabalho para o seu evento foi bem feito?",
+  "em_seller_bill_late": "A sua fatura LynkOmni aguarda pagamento",
+  "em_seller_bill_ready": "A sua fatura LynkOmni do mês está pronta"
  }
 }

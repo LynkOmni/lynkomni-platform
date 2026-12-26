@@ -96,6 +96,14 @@
   "em_vote_reminder": "A szavazás hamarosan zárul",
   "em_vote_results": "Megvan a szavazás eredménye",
   "em_vote_rules_changed": "Megváltozott a szavazás egyik szabálya",
-  "em_word": "Az Ön titkos szava: {word}"
+  "em_word": "Az Ön titkos szava: {word}",
+  "em_layout_answer_waits": "Az elrendezéséből küldött kérés még válaszra vár",
+  "em_layout_fill_places": "A holnapi eseményen még vannak szabad helyek",
+  "em_layout_part_missed": "Az eseményéhez egy fizetés nem sikerült",
+  "em_layout_pay_inside": "A LynkOmnin keresztül fogadja a fizetéseket",
+  "em_layout_things_back": "Kölcsönzött dolgok, amelyeket az esemény után vissza kell adni",
+  "em_layout_work_good": "Jól végezték el a munkát az eseményén?",
+  "em_seller_bill_late": "A LynkOmni-számlája fizetésre vár",
+  "em_seller_bill_ready": "Elkészült a havi LynkOmni-számlája"
  }
 }

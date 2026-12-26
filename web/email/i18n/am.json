@@ -96,6 +96,14 @@
   "em_vote_reminder": "ምርጫው በቅርቡ ይዘጋል",
   "em_vote_results": "የምርጫው ውጤት ወጥቷል",
   "em_vote_rules_changed": "አንድ የምርጫ ደንብ ተቀይሯል",
-  "em_word": "ሚስጥራዊ ቃልዎ፦ {word}"
+  "em_word": "ሚስጥራዊ ቃልዎ፦ {word}",
+  "em_layout_answer_waits": "ከአቀማመጥዎ የቀረበ ጥያቄ ገና መልስ እየጠበቀ ነው",
+  "em_layout_fill_places": "የነገው ዝግጅት ገና ባዶ ቦታዎች አሉት",
+  "em_layout_part_missed": "ለዝግጅትዎ የተደረገ ክፍያ አልተሳካም",
+  "em_layout_pay_inside": "እባክዎ ክፍያዎችዎን በLynkOmni በኩል ይቀበሉ",
+  "em_layout_things_back": "ከዝግጅትዎ በኋላ የሚመለሱ የተከራዩ ዕቃዎች",
+  "em_layout_work_good": "ለዝግጅትዎ የተሠራው ሥራ ጥሩ ነበር?",
+  "em_seller_bill_late": "የLynkOmni ሂሳብዎ ክፍያ እየጠበቀ ነው",
+  "em_seller_bill_ready": "የዚህ ወር የLynkOmni ሂሳብዎ ዝግጁ ነው"
  }
 }

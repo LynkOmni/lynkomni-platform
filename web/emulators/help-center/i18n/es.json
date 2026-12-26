@@ -275,6 +275,14 @@
   "hp_thanks": "Gracias. Su respuesta se contó una vez.",
   "hp_why": "¿Qué estaba mal?",
   "hp_yes": "Sí",
-  "title": "Página de ayuda"
+  "title": "Página de ayuda",
+  "hp_a_layout_costs_b1": "Cuando pide un salón, mesas o un pastel con su plano, paga el precio del propio vendedor y lo ve entero antes. LynkOmni toma su parte del vendedor.",
+  "hp_a_layout_costs_b2": "Un negocio paga una parte solo por un cliente que trajo LynkOmni. Sus propios clientes no le cuestan nada.",
+  "hp_a_layout_costs_s": "Hacerlo y guardarlo es gratis. El vendedor paga a LynkOmni, nunca la persona que hace el plano.",
+  "hp_a_layout_costs_t": "¿Cuánto me cuesta un plano?",
+  "hp_a_layout_make_b1": "Abra LynkBooking y elija la página de planos. Arrastre una mesa o una fila para moverla, o use los botones. Todo lo que hace a mano se puede deshacer.",
+  "hp_a_layout_make_b2": "Puede guardar tantos planos como quiera. Uno que nadie usa se borra después de un tiempo, y se le avisa antes.",
+  "hp_a_layout_make_s": "Elija para qué es, tome un plano listo y cambie lo que quiera.",
+  "hp_a_layout_make_t": "¿Cómo hago un plano de asientos y mesas?"
  }
 }

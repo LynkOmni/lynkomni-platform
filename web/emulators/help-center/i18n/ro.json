@@ -275,6 +275,14 @@
   "hp_thanks": "Mulțumim. Răspunsul a fost numărat o singură dată.",
   "hp_why": "Ce nu a fost în regulă?",
   "hp_yes": "Da",
-  "title": "Pagina de ajutor"
+  "title": "Pagina de ajutor",
+  "hp_a_layout_costs_b1": "Când comandați o sală, mese sau un tort prin așezare, plătiți prețul vânzătorului și îl vedeți întreg înainte. LynkOmni își ia partea de la vânzător.",
+  "hp_a_layout_costs_b2": "O afacere plătește o parte doar pentru un client adus de LynkOmni. Proprii ei clienți nu costă nimic.",
+  "hp_a_layout_costs_s": "Crearea și salvarea sunt gratuite. Vânzătorul plătește LynkOmni, niciodată persoana care face așezarea.",
+  "hp_a_layout_costs_t": "Cât mă costă o așezare?",
+  "hp_a_layout_make_b1": "Deschideți LynkBooking și alegeți pagina cu așezări. Trageți o masă sau un rând ca să le mutați ori folosiți butoanele. Tot ce faceți cu mâna se poate anula.",
+  "hp_a_layout_make_b2": "Puteți salva câte așezări doriți. Una pe care nu o folosește nimeni se șterge după un timp și sunteți anunțat înainte.",
+  "hp_a_layout_make_s": "Alegeți pentru ce este, luați o așezare gata făcută și schimbați ce doriți.",
+  "hp_a_layout_make_t": "Cum fac o așezare de locuri și mese?"
  }
 }

@@ -78,7 +78,7 @@ function formHtml(S: BcState, w: BcWorld, L: BcLook): string {
 }
 function homeHtml(S: BcState, w: BcWorld, L: BcLook): string {
   const { t, esc } = L, next = bcMine(w).find((b) => ahead(w, b) && b.state !== "held");
-  const tools: [string, string, string][] = [["mine", "ui-receipt", t("bc_mine")], ["plan", "ui-compass", t("bc_plan")], ["alerts", "ui-bell", t("bc_alerts")], ["message", "ui-lock", t("bc_msg")]];
+  const tools: [string, string, string][] = [["mine", "ui-receipt", t("bc_mine")], ["plan", "ui-compass", t("bc_plan")], ["alerts", "ui-bell", t("bc_alerts")], ["message", "ui-lock", t("bc_msg")], ["today", "ui-clock", t("bc_j_today")], ["stall", "ui-home", t("bc_j_stall")]];
   return `${headHtml(L, t("bc_title"), false)}${formHtml(S, w, L)}${next ? cardHtml(S, w, L, next) : ""}
     <ul class="bc-tools" data-order="alpha" data-menu="booking-tools">${menuOrder(tools.map(([id, icon, label]) => ({ id, label, icon })), L.lang).map((x) => `<li><button type="button" data-act="bc:go:${x.id}">${L.icon(x.icon)}<span>${esc(x.label)}</span></button></li>`).join("")}</ul>
     ${BOOKFIND.groups.map((g) => `<section><h2 class="bc-g">${esc(t(`bc_g_${g}`))}</h2><ul class="bc-svcs" data-order="alpha" data-menu="booking-${g}">${menuOrder(BOOKFIND.services.filter((s) => s.group === g).map((s) => ({ id: s.id as string, label: t(`bc_s_${s.id}`), icon: s.icon as string })), L.lang).map((s) => `<li><button type="button" data-act="bc:svc:${s.id}"><span class="bc-ic">${L.icon(s.icon)}</span><span>${esc(s.label)}</span></button></li>`).join("")}</ul></section>`).join("")}`;

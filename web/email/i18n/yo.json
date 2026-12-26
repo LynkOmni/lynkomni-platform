@@ -96,6 +96,14 @@
   "em_vote_reminder": "Ìdìbò náà máa parí láìpẹ́",
   "em_vote_results": "Èsì ìdìbò náà ti jáde",
   "em_vote_rules_changed": "Òfin kan nínú ìdìbò náà ti yí padà",
-  "em_word": "Ọ̀rọ̀ àṣírí yín: {word}"
+  "em_word": "Ọ̀rọ̀ àṣírí yín: {word}",
+  "em_layout_answer_waits": "Ìbéèrè láti inú ètò rẹ ṣì ń dúró de ìdáhùn",
+  "em_layout_fill_places": "Ayẹyẹ ọ̀la ṣì ní àyè òfìfo",
+  "em_layout_part_missed": "Ìsanwó kan fún ayẹyẹ rẹ kò yọrí sí rere",
+  "em_layout_pay_inside": "Jọ̀wọ́ gba owó rẹ nípasẹ̀ LynkOmni",
+  "em_layout_things_back": "Ohun yíyá tí a ó dá padà lẹ́yìn ayẹyẹ rẹ",
+  "em_layout_work_good": "Ṣé iṣẹ́ ayẹyẹ rẹ dára?",
+  "em_seller_bill_late": "Ìwé owó LynkOmni rẹ ń dúró de ìsanwó",
+  "em_seller_bill_ready": "Ìwé owó LynkOmni rẹ fún oṣù ti ṣetán"
  }
 }

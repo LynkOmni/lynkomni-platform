@@ -660,5 +660,18 @@
  "mh_out_ok": "{name} was taken out. The others tell each other, even with no internet.",
  "mh_left": "{name} sent something broken and waits 15 minutes. The signal may be weak.",
  "mh_removed": "This device was taken out. Ask the owner or a manager.",
- "mh_internet": "Has internet"
+ "mh_internet": "Has internet",
+ "ch_h_title": "Requests from layouts: {n}",
+ "ch_h_none": "No requests from layouts now.",
+ "ch_h_one": "{n}. {what}, {day}, {people} people",
+ "ch_h_ask": "{what}, {day}, {area}, {people} people.",
+ "ch_h_money": "The customer pays {price}. LynkOmni takes {share}. You get {gets}.",
+ "ch_h_yes": "{n}. Yes, I can do it",
+ "ch_h_no": "{n}. I cannot",
+ "ch_h_said_yes": "You said yes. We tell you when it is paid.",
+ "ch_h_said_no": "You said no. The day is free again.",
+ "ch_h_pin": "Type your PIN.",
+ "ch_h_dial": "Requests from layouts",
+ "ch_h_eg_1": "Sample: tables and chairs",
+ "ch_h_eg_2": "Sample: a cake"
 }

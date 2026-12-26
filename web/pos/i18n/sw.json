@@ -667,6 +667,19 @@
   "why_sync_retry": "Muunganisho umerudi; mauzo na malipo yametumwa kwanza, picha mwisho.",
   "wrong_code": "Msimbo si sahihi",
   "wrong_pin": "PIN si sahihi",
-  "your_total": "Jumla yako"
+  "your_total": "Jumla yako",
+  "ch_h_ask": "{what}, {day}, {area}, watu {people}.",
+  "ch_h_dial": "Maombi kutoka kwa mipangilio",
+  "ch_h_eg_1": "Mfano: meza na viti",
+  "ch_h_eg_2": "Mfano: keki",
+  "ch_h_money": "Mteja analipa {price}. LynkOmni inachukua {share}. Wewe unapata {gets}.",
+  "ch_h_no": "{n}. Siwezi",
+  "ch_h_none": "Hakuna maombi kutoka kwa mipangilio sasa.",
+  "ch_h_one": "{n}. {what}, {day}, watu {people}",
+  "ch_h_pin": "Andika PIN yako.",
+  "ch_h_said_no": "Umekataa. Siku iko wazi tena.",
+  "ch_h_said_yes": "Umekubali. Tutakuambia ikilipwa.",
+  "ch_h_title": "Maombi kutoka kwa mipangilio: {n}",
+  "ch_h_yes": "{n}. Ndiyo, naweza"
  }
 }

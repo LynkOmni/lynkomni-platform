@@ -96,6 +96,14 @@
   "em_vote_reminder": "Голосование скоро закроется",
   "em_vote_results": "Результаты голосования опубликованы",
   "em_vote_rules_changed": "Изменилось правило голосования",
-  "em_word": "Ваше секретное слово: {word}"
+  "em_word": "Ваше секретное слово: {word}",
+  "em_layout_answer_waits": "Запрос из вашей схемы ещё ждёт ответа",
+  "em_layout_fill_places": "На завтрашнем событии ещё есть места",
+  "em_layout_part_missed": "Платёж за ваше событие не прошёл",
+  "em_layout_pay_inside": "Принимайте оплату через LynkOmni",
+  "em_layout_things_back": "Что нужно вернуть после события из взятого напрокат",
+  "em_layout_work_good": "Хорошо ли сделана работа для вашего события?",
+  "em_seller_bill_late": "Ваш счёт LynkOmni ждёт оплаты",
+  "em_seller_bill_ready": "Ваш счёт LynkOmni за месяц готов"
  }
 }

@@ -266,6 +266,22 @@
     "@type": "Answer",
     "text": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "座席とテーブルの配置図はどう作りますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "用途を選び、用意された配置図を取って、変えたいところを変えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "配置図に費用はかかりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "作成も保存も無料です。LynkOmni に支払うのは業者で、配置図を作る人ではありません。"
+   }
   }
  ]
 }

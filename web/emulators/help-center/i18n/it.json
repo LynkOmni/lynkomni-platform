@@ -275,6 +275,14 @@
   "hp_thanks": "Grazie. La sua risposta è stata contata una volta.",
   "hp_why": "Che cosa non andava?",
   "hp_yes": "Sì",
-  "title": "Pagina di aiuto"
+  "title": "Pagina di aiuto",
+  "hp_a_layout_costs_b1": "Quando ordina una sala, tavoli o una torta con la sua pianta, paga il prezzo del venditore e lo vede tutto prima. LynkOmni prende la sua parte dal venditore.",
+  "hp_a_layout_costs_b2": "Un’attività paga una parte solo per un cliente portato da LynkOmni. I suoi clienti non le costano nulla.",
+  "hp_a_layout_costs_s": "Crearla e salvarla è gratuito. È il venditore a pagare LynkOmni, mai chi fa la pianta.",
+  "hp_a_layout_costs_t": "Quanto mi costa una pianta?",
+  "hp_a_layout_make_b1": "Apra LynkBooking e scelga la pagina delle piante. Trascini un tavolo o una fila per spostarli, oppure usi i pulsanti. Tutto ciò che fa a mano si può annullare.",
+  "hp_a_layout_make_b2": "Può salvare tutte le piante che vuole. Una che nessuno usa viene eliminata dopo un po’, e lei viene avvisato prima.",
+  "hp_a_layout_make_s": "Scelga a che cosa serve, prenda una pianta pronta e cambi ciò che vuole.",
+  "hp_a_layout_make_t": "Come faccio una pianta di posti e tavoli?"
  }
 }

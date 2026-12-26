@@ -667,6 +667,19 @@
   "why_sync_retry": "Visszatért a kapcsolat; előbb az eladásokat és fizetéseket küldtük, a képeket utoljára.",
   "wrong_code": "Hibás kód",
   "wrong_pin": "Hibás PIN",
-  "your_total": "Végösszege"
+  "your_total": "Végösszege",
+  "ch_h_ask": "{what}, {day}, {area}, {people} ember.",
+  "ch_h_dial": "Kérések elrendezésekből",
+  "ch_h_eg_1": "Minta: asztalok és székek",
+  "ch_h_eg_2": "Minta: egy torta",
+  "ch_h_money": "Az ügyfél {price} összeget fizet. A LynkOmni része {share}. Ön {gets} összeget kap.",
+  "ch_h_no": "{n}. Nem tudom",
+  "ch_h_none": "Most nincs kérés elrendezésekből.",
+  "ch_h_one": "{n}. {what}, {day}, {people} ember",
+  "ch_h_pin": "Írja be a PIN-kódját.",
+  "ch_h_said_no": "Nemet mondott. A nap újra szabad.",
+  "ch_h_said_yes": "Igent mondott. Szólunk, amikor kifizették.",
+  "ch_h_title": "Kérések elrendezésekből: {n}",
+  "ch_h_yes": "{n}. Igen, meg tudom csinálni"
  }
 }
