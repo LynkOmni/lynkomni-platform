@@ -624,6 +624,27 @@ class DeviceLayout(unittest.TestCase):
             b.close()
 
 
+@unittest.skipUnless(sync_playwright and os.path.isfile(BROWSER), "Playwright with Chromium is needed")
+@unittest.skipUnless(FIRST_PART, "runs in part 1 of the layout check")
+class LateInTheEvening(unittest.TestCase):
+    """A sample that needs a free time today also works in the last hours of the day (26 December 2026: the booking page's
+    check-in sample had no ride left after 23:00)."""
+    def test_the_booking_page_works_at_any_hour(self):
+        import datetime
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for hour, minute in ((10, 0), (22, 10), (23, 40), (23, 59)):
+                pg = b.new_page(viewport={"width": 1280, "height": 1000}, reduced_motion="reduce")
+                errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
+                pg.clock.install(time=datetime.datetime(2026, 12, 25, hour, minute, tzinfo=datetime.timezone.utc))
+                pg.goto("file://" + DEVICE_FILE("booking-page")); pg.wait_for_selector("html[data-ready]", state="attached")
+                for state in ("check_in", "checked_in", "home_next", "mine", "late"):
+                    pg.click(f'#stateButtons button[data-state="{state}"]')
+                self.assertEqual(errors, [], f"{hour}:{minute:02d}")
+                pg.close()
+            b.close()
+
+
 if __name__ == "__main__":
     unittest.main()
 

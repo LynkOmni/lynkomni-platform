@@ -74,7 +74,9 @@ const SIGNS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";                               
 const ticketCode = (): string => Array.from({ length: 8 }, () => SIGNS[randomBelow(SIGNS.length)]).join("");
 /** How far the sample's own clock is ahead, so that a stay can already have begun. */
 let AHEAD_S = 0;
-const now = (): number => Math.floor(Date.now() / 1000) + AHEAD_S;
+/** The check-in sample needs a ride still free today: in the last two hours of the day its clock stands two hours back. */
+let SAMPLE_S = 0;
+const now = (): number => Math.floor(Date.now() / 1000) + SAMPLE_S + AHEAD_S;
 
 // ---- homes, flats and long stays (ts/src/bookstay.ts): a later part too
 /** Words that part shows from the business side, named here so the page carries them. */
@@ -467,7 +469,9 @@ function sampleCar(k: Sample): void {
   OUT_S = R.ask.to - now() + 2 * 3600; V.takeBack(r.order, 940, 6, { left: ["mark"] }); V.W.damage(r.order, "left", "mark", 60 * unit(1)); V.C.released(r.order, R.deposits[0]!.ref, bkDay(R.ask.to ? bkDate(R.ask.to, C.pack().tz) : day, 3)); if (k === "rent_paid") V.paid(r.order, V.C.bill(r.order).open, "prov-rest");
 }
 function load(k: Sample): void {
-  RV = null; RIDING = k.startsWith("ride"); P.ride = ""; CV = null; XV = null; GOING = k.startsWith("cab") || k.startsWith("xfer"); P.cab = ""; MV = null; MORE = MORE_STATES.some((x) => k === x || k.startsWith(`${x}_`)); P.more = ""; GO_S = 0; RENTING = k.startsWith("rent"); P.car = ""; OUT_S = 0; FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = AHEAD_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  RV = null; RIDING = k.startsWith("ride"); P.ride = ""; CV = null; XV = null; GOING = k.startsWith("cab") || k.startsWith("xfer"); P.cab = ""; MV = null; MORE = MORE_STATES.some((x) => k === x || k.startsWith(`${x}_`)); P.more = ""; GO_S = 0; RENTING = k.startsWith("rent"); P.car = ""; OUT_S = 0; FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = AHEAD_S = 0; P.flight = ""; HERE = null; SITE = "ask"; SAMPLE_S = 0;
+  if ((k === "check_in" || k === "checked_in") && bkDate(now() + 7200, C.pack().tz) !== bkDate(now(), C.pack().tz)) SAMPLE_S = -7200;
+  town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
   const L = look(), w = view(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
   B.ask.guests = 2;
   if (k === "home_next") mine("lakeview", 1, true);
