@@ -12,6 +12,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { qrSvg } from "../../../ts/src/qr.js";
+import { noticeHtml } from "../../../ts/src/errorbox.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { LiveQrStand, qsKey, type QsAsk } from "../../../ts/src/qrstand.js";
 
@@ -34,7 +35,7 @@ const btn = (a: string, word: string, main = false): string => `<button type="bu
 
 function langHtml(): string { return `<label class="qslang"><span>${esc(t("language"))}</span><select data-in="qslang" data-own-from="languages">${Object.entries(DATA.i18n).map(([k, p]) => `<option value="${esc(k)}" lang="${esc(k)}"${k === lang() ? " selected" : ""}>${esc(p.native)}</option>`).join("")}</select></label>`; }
 function keysHtml(): string {
-  return `<div class="qs"><h2>${esc(t("qs_type"))}</h2><p class="qsum" role="status">${esc(money(Number(typed || 0)))}</p>${note ? `<p role="alert">${esc(t(note))}</p>` : ""}<div class="qkeys" data-order="fixed" data-why="numbered">${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => `<button type="button" data-act="key:${d}">${d}</button>`).join("")}<button type="button" data-act="key:back" aria-label="${esc(t("key_clear"))}">${icon("ui-arrow-left")}</button><button type="button" data-act="key:0">0</button><span></span></div>${btn("show", "qs_show", true)}${btn("cancel", "cancel")}</div>`;
+  return `<div class="qs"><h2>${esc(t("qs_type"))}</h2><p class="qsum" role="status">${esc(money(Number(typed || 0)))}</p>${note ? noticeHtml(t, { level: "error", text: t(note), how: t(note === "qs_offline" ? "qs_check" : "qs_type") }) : ""}<div class="qkeys" data-order="fixed" data-why="numbered">${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => `<button type="button" data-act="key:${d}">${d}</button>`).join("")}<button type="button" data-act="key:back" aria-label="${esc(t("key_clear"))}">${icon("ui-arrow-left")}</button><button type="button" data-act="key:0">0</button><span></span></div>${btn("show", "qs_show", true)}${btn("cancel", "cancel")}</div>`;
 }
 function screen(): string {
   const a = Q.current(); if (!S.online && a?.state !== "paid" && a?.state !== "paying") return `${langHtml()}<div class="qs">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("sample_shop"))}</h2><p>${esc(t("qs_offline"))}</p></div>`;
@@ -43,7 +44,7 @@ function screen(): string {
   if (a.state === "paid") return `<div class="qs" role="status"><span class="bigcheck">${icon("ui-check")}</span>${sum}<h2>${esc(t("qs_paid"))}</h2></div>`;
   if (a.state === "check") return `<div class="qs" role="status"><span class="bigmark">${icon("ui-user")}</span>${sum}<h2>${esc(t("qs_check"))}</h2></div>`;
   if (a.state === "paying") return `<div class="qs" role="status"><span class="bigmark">${icon("ui-sync")}</span>${sum}<h2>${esc(t("qs_paying"))}</h2><p class="sub">${esc(t("waiting_partner"))}</p></div>`;
-  return `${langHtml()}<div class="qs">${sum}${a.state === "failed" ? `<p role="alert"><strong>${esc(t("qs_failed"))}</strong></p>` : ""}<div class="qsqr">${qrSvg("https://" + PAY_AT + "#" + a.code, t("pay_by_qr"), esc)}</div><p>${esc(t("qs_scan"))}</p><p class="sub" id="qsleft">${esc(t("qs_left", { t: left(a) }))}</p>${a.from === "customer" ? btn("cancel", "cancel") : ""}</div>`;
+  return `${langHtml()}<div class="qs">${sum}${a.state === "failed" ? noticeHtml(t, { level: "warning", text: t("qs_failed") }) : ""}<div class="qsqr">${qrSvg("https://" + PAY_AT + "#" + a.code, t("pay_by_qr"), esc)}</div>${a.state === "failed" ? "" : `<p>${esc(t("qs_scan"))}</p>`}<p class="sub" id="qsleft">${esc(t("qs_left", { t: left(a) }))}</p>${a.from === "customer" ? btn("cancel", "cancel") : ""}</div>`;
 }
 /** The till and a phone, played by the tester: what they do reaches the stand as it would through the cloud. */
 function till(): string {
