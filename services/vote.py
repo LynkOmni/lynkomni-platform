@@ -46,6 +46,7 @@ class Voting:
         s.votes, s.voters, s.ballots, s.links = Table(db, "vote_votes"), Table(db, "vote_voters"), Table(db, "vote_ballots"), Table(db, "vote_links")
         s.gov, s.decisions, s.minutes, s.history = Table(db, "vote_gov"), Table(db, "vote_decisions"), Table(db, "vote_minutes"), Table(db, "vote_history")
         s.spoilt, s.seen = Table(db, "vote_spoilt"), Table(db, "vote_seen")
+        s.at_close = []                                          # what else forgets a vote's voters when it closes (services/vote_voter.py)
 
     # ---- helpers ---------------------------------------------------------------------------------------------------------------
     def _emit(s, m, type_, payload):
@@ -276,7 +277,9 @@ class Voting:
         if R.window(v["rules"].get("opens_at"), v["rules"].get("closes_at"), s.now(), v["rules"].get("early_from"), v["rules"].get("early_groups") or (), s._place(v, voter["ref"])["group"]) in ("soon", "closed"):
             raise PermissionError("voting is not open now")
         fp = f"{vid}|{R.ballot_print(ballot)}"
-        twin = None if sheet else s.seen.get(fp)                 # every locked ballot is unlike any other; a sheet's own ballots may come back
+        twin = s.seen.get(fp)                                     # every locked ballot is unlike any other
+        if twin and sheet:
+            return s._back_to(m, vid, key, voter, twin["code"])   # a code of the voter's own sheet typed again
         if twin and voter["used"] is True:
             return twin["code"]                                   # the device sends again what already arrived: the same receipt, counted once
         if twin:
@@ -289,7 +292,8 @@ class Voting:
             raise ValueError("ballot_proof_failed")
         tcode = V.tracking_code(v["head"], vid, ballot)
         s.seen.put(fp, {"code": tcode})                           # the ballot's own fingerprint and its public code, never whose it is
-        s.ballots.put(f"{vid}|{tcode}", {"code": tcode, "ballot": ballot, "counts": not voter.get("pressure")})
+        s.ballots.put(f"{vid}|{tcode}", {"code": tcode, "ballot": ballot, "counts": not voter.get("pressure"), "place": v.get("cast", 0)})
+        v["cast"] = v.get("cast", 0) + 1
         link = key
         prev = s.links.get(link)
         if prev:
@@ -302,6 +306,18 @@ class Voting:
         v["head"] = tcode
         s._emit(m, "BallotCast", {"vote_id": vid, "tracking_code": tcode, "way": way})
         s.publish_mirrors(vid)                                # every witness's copy follows the list at once
+        return tcode
+
+    def _back_to(s, m, vid, key, voter, tcode):
+        """A sheet's own ballot is already on the public list: it is never listed twice. The same code sent again gives the same receipt;
+        a voter who may vote again and goes back to an earlier code has that ballot counted again, and the later one set aside."""
+        now = s.links.get(key)
+        if now and now["code"] != tcode:
+            s.ballots.get(f"{vid}|{now['code']}")["counts"] = False
+            s.ballots.get(f"{vid}|{tcode}")["counts"] = not voter.get("pressure")
+            now["code"] = tcode
+            s._emit(m, "BallotReplaced", {"vote_id": vid, "by": "vote_again"})
+        voter["used"] = True
         return tcode
 
     def ballot_contests(s, m, vid, code):
@@ -374,6 +390,8 @@ class Voting:
         for k, _ in s.links.items():
             if k.startswith(vid + "|"):
                 s.links.pop(k)
+        for forget in s.at_close:
+            forget(vid)                                            # code sheets and voting sheets go too: they could tie a voter to a ballot
         n = sum(1 for k, x in s.ballots.items() if k.startswith(vid + "|") and x["counts"])
         v["state"] = "closed"
         s._emit(m, "VoteClosed", {"vote_id": vid, "ballots": n, "list_head": v["head"] if v["head"] != "start" else _sha("empty")})
@@ -423,18 +441,20 @@ class Voting:
         s._emit(m, "TallyPublished", {"vote_id": vid, "results_sha256": _sha(results), "proofs_sha256": _sha(proofs), "trustees": len(chosen)})
         return results
 
-    def record(s, vid):
+    def record(s, vid, role=None):
         """Everything a stranger needs to check a counted vote with their own copy of the published tool (ts/src/votecheck.ts), line by
         line: the rules and the trustees' public parts, every locked ballot in the order of the public list, the shuffle and its proof
         where ballots are read one by one, the trustees' openings with their proofs, and the result. Never a voter, a code, a choice, a
         time or a way of voting. A weighted vote's ballots carry no weight, because a weight could tell who voted; the tool says so."""
         v = s.votes.get(vid)
         if not v or v["state"] not in ("counted", "certified"): raise PermissionError("a vote's record is published once it is counted")
+        kept = sorted((b for k, b in s.ballots.items() if k.startswith(vid + "|")), key=lambda b: b.get("place", 0))      # the order they came in, whatever changed since
+        if role not in ("observer", "trustee") and any(not b["counts"] for b in kept): raise PermissionError("a vote with replaced ballots is checked by its accredited observers")   # the counted ones alone would show which ballot was set aside, to someone who pressed a voter
         op, pr = v["opening"], v["proofs"]; x = lambda o: {k: x(w) for k, w in o.items()} if isinstance(o, dict) else [x(w) for w in o] if isinstance(o, (list, tuple)) else format(o, "x") if isinstance(o, int) and not isinstance(o, bool) else o
         yield {"line": "vote", "format": 1, "id": vid, "public_id": v["public_id"], "rules": v["rules"], "rules_sha256": _sha(v["rules"]), "voters": len(v["roll"]),
                "trustees": [{"index": t["index"], "commits": x(t["commits"]), "proof": x(t["proof"])} for t in v["publics"]]}
-        for k, b in s.ballots.items():
-            if k.startswith(vid + "|"): yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof")}} for c in b["ballot"]]}
+        for b in kept:
+            yield {"line": "ballot", "code": b["code"], "counts": b["counts"], "ballot": [{"contest": c["contest"], **{f: x(c[f]) for f in ("cts", "proofs", "total_proof")}} for c in b["ballot"]]}
         if op["mode"] == "rows":
             w = op["width"]; yield {"line": "rows", "rows": x([op["cts"][i:i + w] for i in range(0, len(op["cts"]), w)])}
             for r in op["proof"]: yield {"line": "round", "open": r["open"], "perm": r["perm"], "rand": x(r["rand"]), "shadow": x(r["shadow"])}

@@ -12494,6 +12494,110 @@
    "report": "tests/test_johnny_vot.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
+   "id": "VOT-21",
+   "title": "A village votes on one phone",
+   "does": "8 voters, one phone. M1 to M4 choose A, M5 and M6 B, M7 C, M8 leaves it blank: A 4, B 2, C 1, blank 1; 4 + 2 + 1 + 1 = 8. The network sends M1's code twice more: still 8 on the list. Every check number is the printed one. Nothing kept holds a code, a PIN or the phone's number.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-22",
+   "title": "The maker never hands a sheet over and a lost one stops",
+   "does": "The printer cannot give out its own sheet. M1 loses sheet 1 before voting and gets sheet 2: 1 stops, 2 votes once. A sheet is given once; a stranger to the roll gets none. A 1, all others 0.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-23",
+   "title": "A guesser with a found sheet number",
+   "does": "5 wrong PINs: the sheet waits 900 seconds, even for the right PIN. 5 more: 3,600. 5 more: 86,400. 15 wrong in all, no vote taken, nothing wiped: the owner votes after the wait. Another thief tries 30 numbers nobody has: 20 get the usual answer, the last 10 are told to stop. The owner's own phone still works.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-24",
+   "title": "Pressed at home and a change of mind",
+   "does": "M1 is pressed to vote C by phone and uses the second PIN: the same pages, the same check number, set aside. Alone, M1 votes A. M2 votes A, then C, then A again: 2 ballots on the list, A counts. List: M1 2 + M2 2 = 4, no ballot twice. Counted: A 2. Set aside: 4 - 2 = 2. Only accredited observers can work the count out again; anyone else would see whose was set aside.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-25",
+   "title": "An audio ballot for someone who cannot read",
+   "does": "The call reads 3 choices and Leave my ballot blank. The voter says the name, then the code aloud: neither is taken. The keys are. The maker's device turned the sheet into 2 + 4 = 6 spoken lines, digits in twos. A 0, B 1, C 0.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-26",
+   "title": "Votes by text message",
+   "does": "5 texts: a vote with dashes, the same text delivered again, a code that is not on the sheet, a message that is no vote, a vote after closing. Taken: 1 ballot. Every answer asks to delete the message.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-27",
+   "title": "A bad batch from the printer",
+   "does": "4 batches with one fault each: a ballot worth two, a sheet with a choice missing, a number used twice, no second PIN where the vote offers one. 4 refused whole: 0 sheets kept. A vote that is not open to phones takes none; ranked ballots neither.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-28",
+   "title": "After closing nothing ties a voter to a ballot",
+   "does": "3 vote by phone, 1 by code sheet, 1 online. Before closing the cloud can place 4 sheets; after it, 0. The numbers answer only that the vote closed. A 5.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
    "id": "ACA-01",
    "title": "Safety training for 3,000 workers on 40 sites",
    "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",

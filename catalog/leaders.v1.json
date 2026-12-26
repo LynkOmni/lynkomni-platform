@@ -3403,9 +3403,9 @@
     {
      "id": "phone_and_text",
      "leader": "Voting by phone in the second product",
-     "lynkomni": "Not yet: voting by phone menu, text and a phone call with an audio ballot",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Built: a number menu, a text message and a phone call that reads the choices aloud, each with a voting sheet, so no phone company and no server learns a choice; a check number proves the right one arrived",
+     "built": true,
+     "where": "core/vote_voter.py make_phone_sheet, services/vote_voter.py phone_vote, services/vote_phone.py, core/channels.py vote_page, ts/src/votephone.ts"
     },
     {
      "id": "paper_and_online",
@@ -3464,7 +3464,15 @@
     "VOT-17",
     "VOT-18",
     "VOT-19",
-    "VOT-20"
+    "VOT-20",
+    "VOT-21",
+    "VOT-22",
+    "VOT-23",
+    "VOT-24",
+    "VOT-25",
+    "VOT-26",
+    "VOT-27",
+    "VOT-28"
    ],
    "status": "compared",
    "compared": "2026-12-22"
@@ -4993,7 +5001,8 @@
      "id": "screens",
      "leader": "A dashboard for retries, emails and analytics",
      "lynkomni": "The shop's page (what waits, who to call, what came back, its own rules) in LynkInv, and the customer's own choices on Fix my payment, in every language",
-     "built": true, "where": "ts/src/recoveryview.ts; ts/src/checkoutview.ts ckChoicesHtml"
+     "built": true,
+     "where": "ts/src/recoveryview.ts; ts/src/checkoutview.ts ckChoicesHtml"
     },
     {
      "id": "routing",

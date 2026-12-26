@@ -9137,6 +9137,2082 @@
    ]
   ]
  },
+ "vote": {
+  "say": {
+   "vb_vote": "Vote",
+   "vb_arrived_ask": "Did my vote arrive?",
+   "vb_type_code": "Type my code",
+   "vb_blank": "Leave my ballot blank"
+  },
+  "sheets": {
+   "1000000001": {
+    "pin": "123456",
+    "look": {
+     "choices": [
+      "Ama",
+      "Bola"
+     ],
+     "blank": true,
+     "voted": false,
+     "again": false
+    },
+    "codes": {
+     "22334455": "4821"
+    }
+   },
+   "1000000002": {
+    "pin": "222222",
+    "look": {
+     "choices": [
+      "Choice 1",
+      "Choice 2",
+      "Choice 3",
+      "Choice 4",
+      "Choice 5",
+      "Choice 6",
+      "Choice 7",
+      "Choice 8",
+      "Choice 9",
+      "Choice 10"
+     ],
+     "blank": false,
+     "voted": true,
+     "again": true
+    },
+    "codes": {
+     "66667777": "0007"
+    }
+   },
+   "1000000003": {
+    "pin": "333333",
+    "look": {
+     "choices": [
+      "Ama",
+      "Bola"
+     ],
+     "blank": false,
+     "voted": true,
+     "again": false
+    },
+    "codes": {}
+   }
+  },
+  "closed": "1000000009",
+  "sizes": [
+   10,
+   6,
+   8,
+   "VOTE"
+  ],
+  "texts": [
+   {
+    "text": "VOTE 1000000001 123456 22334455",
+    "read": {
+     "number": "1000000001",
+     "pin": "123456",
+     "code": "22334455"
+    }
+   },
+   {
+    "text": "vote 100-000-0001 123 456 2233 4455",
+    "read": {
+     "number": "1000000001",
+     "pin": "123456",
+     "code": "22334455"
+    }
+   },
+   {
+    "text": "Vote100000000112345622334455",
+    "read": {
+     "number": "1000000001",
+     "pin": "123456",
+     "code": "22334455"
+    }
+   },
+   {
+    "text": "VOTE 1000000001 123456",
+    "read": null
+   },
+   {
+    "text": "VOTES 1000000001 123456 22334455",
+    "read": null
+   },
+   {
+    "text": "SELL 1 2",
+    "read": null
+   },
+   {
+    "text": "VOTE 1000000001 123456 2233445X",
+    "read": null
+   },
+   {
+    "text": "",
+    "read": null
+   }
+  ],
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000001",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "123456",
+     "page": [
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Ama"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Bola"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Leave my ballot blank"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "5",
+     "page": [
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Ama"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Bola"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Leave my ballot blank"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "99999999",
+     "page": [
+      [
+       "vb_no_code",
+       {}
+      ],
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2233 4455",
+     "page": [
+      [
+       "vb_done",
+       {}
+      ],
+      [
+       "vb_compare",
+       {
+        "check": "4821"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "voted": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000002",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "222222",
+     "page": [
+      [
+       "vb_again",
+       {}
+      ],
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 1"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 2"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 3"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 4"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 5"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 6"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 7"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "vb_again",
+       {}
+      ],
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 9"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 10"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "vb_again",
+       {}
+      ],
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 9"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 10"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "vb_again",
+       {}
+      ],
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 1"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 2"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 3"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 4"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 5"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 6"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 7"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "vb_again",
+       {}
+      ],
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 9"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 10"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "vb_again",
+       {}
+      ],
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 1"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 2"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 3"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 4"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 5"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 6"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 7"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Choice 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "66667777",
+     "page": [
+      [
+       "vb_done",
+       {}
+      ],
+      [
+       "vb_compare",
+       {
+        "check": "0007"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "voted": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000003",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "333333",
+     "page": [
+      [
+       "vb_no_voted",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000003",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "333333",
+     "page": [
+      [
+       "vb_in",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000001",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "123456",
+     "page": [
+      [
+       "vb_not_in",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000001",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "000000",
+     "page": [
+      [
+       "vb_no_wrong",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000001",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000009",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "111111",
+     "page": [
+      [
+       "vb_no_closed",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "vb_no_closed",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000001",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "123456",
+     "page": [
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Ama"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Bola"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Leave my ballot blank"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000001",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "123456",
+     "page": [
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Ama"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Bola"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Leave my ballot blank"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "22222222",
+     "page": [
+      [
+       "vb_no_code",
+       {}
+      ],
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Ama"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Bola"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Leave my ballot blank"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Vote"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Did my vote arrive?"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_number",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1000000001",
+     "page": [
+      [
+       "vb_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "123456",
+     "page": [
+      [
+       "vb_on_ballot",
+       {}
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Ama"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Bola"
+       }
+      ],
+      [
+       "vb_line",
+       {
+        "name": "Leave my ballot blank"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Type my code"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "vb_no_code",
+       {}
+      ],
+      [
+       "vb_code",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "22334455",
+     "page": [
+      [
+       "vb_done",
+       {}
+      ],
+      [
+       "vb_compare",
+       {
+        "check": "4821"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "voted": true
+     }
+    }
+   ]
+  ]
+ },
  "main_menu": "00",
  "heard": [
   {

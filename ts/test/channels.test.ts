@@ -92,3 +92,12 @@ test("Pay a provider on a basic phone gives the same pages as the Python referen
   const ctx = { say: (w: string) => P.say[w], own: P.own, services: () => P.services, providers: (s: string) => P.providers[s] ?? [], offers: (_s: string, p: string) => P.offers[p] ?? [], kind: (s: string) => P.kind[s] ?? "offer", detail: (s: string) => P.detail[s] ?? "account", limits: () => P.limits, minor: (t: string) => (/^[0-9]+$/.test(t) ? Number(t) * 100 : null), quote: (s: { detail: string }) => P.quotes[s.detail] ?? { refused: "es_n_not_known" }, asked: () => "waiting", mine: () => P.mine };
   for (const steps of P.sessions) { let s = pvStart(); assert.deepEqual(pvPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = pvStep(s, w.input, ctx); s = n; assert.deepEqual(pvPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
 });
+test("Voting on a basic phone gives the same pages as the Python reference, and a text is read the same way", async () => {
+  const { VB, vbPage, vbStart, vbStep, vbText } = await import("../src/votephone.js"), B = V.vote; assert.deepEqual([VB.number, VB.pin, VB.code, VB.word], B.sizes);
+  const ctx = { say: (w: string) => B.say[w], look: (n: string, p: string) => (n === B.closed ? { refused: "closed" } : B.sheets[n]?.pin === p ? B.sheets[n].look : { refused: "wrong" }), vote: (n: string, _p: string, c: string) => (B.sheets[n].codes[c] ? { check: B.sheets[n].codes[c] } : { refused: "code" }) };
+  for (const steps of B.sessions) {
+    let st = vbStart(); assert.deepEqual(vbPage(st, ctx), steps[0].page);
+    for (const x of steps.slice(1)) { const [n, ends, action] = vbStep(st, x.input, ctx); st = n; assert.deepEqual([vbPage(st, ctx), ends, action], [x.page, x.ends, x.action]); }
+  }
+  for (const x of B.texts) assert.deepEqual(vbText(x.text), x.read);
+});

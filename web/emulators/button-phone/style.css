@@ -24,9 +24,9 @@
 /* Basic phone (DEVICE 48.17, phone.text): USSD pages, text messages and the voice menu, as the network shows them. */
 .bussd { margin: 4px 0; padding: 6px; border: 1px solid currentColor; border-radius: 4px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; flex: 0 1 auto; min-block-size: 64px; overflow-y: auto; }
 /* a long page scrolls inside its box with the up and down keys; the reply line and the two key labels stay on the screen */
-.bscreen > :not(.bussd, .bmenu) { flex: none; }
+.bscreen > :not(.bussd, .bmenu, .bsms.in) { flex: none; }
 .bsms { margin: 4px 0; padding: 6px; border-radius: var(--radius-small); border: 1px solid currentColor; overflow-wrap: anywhere; }
-.bsms.in { margin-inline-end: 16px; }
+.bsms.in { margin-inline-end: 16px; flex: 0 1 auto; min-block-size: 64px; overflow-y: auto; }   /* a long answer is read with the up and down keys */
 .bnote { margin: 4px 0; font-size: 0.85em; overflow-wrap: anywhere; }
 .bnote .ic { width: 14px; height: 14px; display: inline-flex; vertical-align: middle; }
 .breply { margin: 4px 0; }

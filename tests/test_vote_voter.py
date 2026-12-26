@@ -70,7 +70,7 @@ class Voter(S.Base):
 
     def test_a_code_sheet_votes_without_the_device_knowing(self):
         vid = self.start(assurance="high"); key = self.v.key(self.v.votes.get(vid)); con = self.v.votes.get(vid)["rules"]["contests"][0]; made = {r: R.make_sheet(key, vid, con, f"S-{r}", self.rng) for r in ("M1", "M2")}
-        sent = {r: {"sheet": s["sheet"], "rows": s["rows"]} for r, s in made.items()}; self.assertFalse([p["code"] for s in made.values() for p in s["paper"] if p["code"].replace("-", "") in json.dumps(sent, default=str)])
+        sent = {r: {"sheet": s["sheet"], "rows": s["rows"], "spare": s["spare"]} for r, s in made.items()}; self.assertFalse([p["code"] for s in made.values() for p in s["paper"] if p["code"].replace("-", "") in json.dumps(sent, default=str)])
         self.assertEqual(self.x.load_sheets("m1", vid, sent), 2); p = made["M1"]["paper"][2]; got = self.x.cast_by_sheet("m1", vid, self.codes["M1"], p["code"].lower()); self.assertEqual(got["check"], p["check"]); self.assertTrue(self.x.check(vid, got["receipt"])["on_list"])
         with self.assertRaises(ValueError): self.x.cast_by_sheet("m1", vid, self.codes["M2"], p["code"])                                     # another voter's sheet
         self.assertEqual(self.count(vid)["totals"], {"A": 0, "B": 0, "C": 1})

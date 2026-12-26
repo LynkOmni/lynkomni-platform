@@ -58,16 +58,19 @@ const vvMod = 10 ** VOTER.sheet.confirm_digits, vvPad = (n: number): string => S
 const vvNumber = (voteId: string, sheet: string, code: string): number => parseInt(hex(hmacSha256(vvUtf(vvTidy(code)), vvUtf(`check|${voteId}|${sheet}`))).slice(0, 12), 16) % vvMod;
 export const vvSeal = (voteId: string, sheet: string, code: string, number: number): string => vvPad((number + vvNumber(voteId, sheet, code)) % vvMod);
 export const vvOpenNumber = (voteId: string, sheet: string, code: string, sealed: string): string => vvPad((Number(sealed) - vvNumber(voteId, sheet, code) + vvMod) % vvMod);
-export interface VvSheet { sheet: string; paper: { option: number; code: string; check: string }[]; rows: { print: string; ballot: LockedContest[]; sealed: string }[] }
+export interface VvSheet { sheet: string; paper: { option: number; code: string; check: string }[]; rows: { print: string; ballot: LockedContest[]; sealed: string }[]; spare: { print: string; ballot: LockedContest[]; sealed: string }[] }
+/** The spare set holds other locked ballots under the same codes, for a pressure code only (core/vote_voter.py make_sheet). */
 export function vvMakeSheet(h: bigint, voteId: string, contest: Contest, sheet: string, rng: Rng): VvSheet {
   const al = VOTER.sheet.alphabet, paper: VvSheet["paper"] = [], rows: VvSheet["rows"] = [], most = contest.values[contest.values.length - 1]!;
   if (contest.values[0] !== 0 || contest.totals.length > 2 || Math.max(...contest.totals) !== most) throw new Error("code sheets are for ballots with one choice");
+  const locked = (i: number): LockedContest[] => publicBallot(lockBallot(h, voteId, [contest], [Array.from({ length: contest.options }, (_, k) => (k === i ? most : 0))], rng));
   for (let i = 0; i < contest.options; i++) {
     const code = Array.from({ length: VOTER.sheet.code_length }, () => al[Number(rng() % BigInt(al.length))]!).join(""), number = Number(rng() % BigInt(vvMod));
-    rows.push({ print: vvSheetPrint(voteId, sheet, code), ballot: publicBallot(lockBallot(h, voteId, [contest], [Array.from({ length: contest.options }, (_, k) => (k === i ? most : 0))], rng)), sealed: vvSeal(voteId, sheet, code, number) });
+    rows.push({ print: vvSheetPrint(voteId, sheet, code), ballot: locked(i), sealed: vvSeal(voteId, sheet, code, number) });
     paper.push({ option: i, code: `${code.slice(0, 4)}-${code.slice(4)}`, check: vvPad(number) });
   }
-  return { sheet, paper, rows: rows.sort((a, b) => vvByText(a.print, b.print)) };
+  const spare = rows.map((r, i) => ({ ...r, ballot: locked(i) })), order = (l: VvSheet["rows"]): VvSheet["rows"] => l.sort((a, b) => vvByText(a.print, b.print));
+  return { sheet, paper, rows: order(rows), spare: order(spare) };
 }
 
 // ---- groups, sides and shares

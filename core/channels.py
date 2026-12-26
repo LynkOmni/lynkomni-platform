@@ -477,6 +477,74 @@ def provider_step(state, text, ctx):
     return s, False, None
 
 
+# Vote by basic phone (LynkVote, VOTE UPDATE 68.14; build section 9): the voter has a voting sheet with a number, a PIN and a code for each
+# choice (catalog/vote.v1.json voter.phone). The menu reads the choices aloud and takes the code; it never learns which choice a code is.
+# The page after the code shows the check number, which must be the one printed beside the choice.
+VB_OPEN = ("number", "pin", "code")                   # pages where the voter types; 0 alone is Back, 00 is only a menu key elsewhere
+
+
+def vote_start():
+    return {"screen": "home", "off": 0, "want": "vote", "number": "", "pin": "", "look": None, "check": None, "why": None}
+
+
+def _vb_choices(s, ctx):
+    return list(s["look"]["choices"]) + ([ctx["say"]("vb_blank")] if s["look"]["blank"] else [])
+
+
+def vote_page(s, ctx):
+    """ctx: say(word), look(number, pin) what the sheet may show and vote(number, pin, code) its answer (services/vote_voter.py)."""
+    scr, back, end = s["screen"], [("ch_back", {"n": 0})], [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    line = lambda n, w: ("ch_s_choice", {"n": n, "name": ctx["say"](w)})
+    if scr == "home": return [line(1, "vb_vote"), line(2, "vb_arrived_ask"), ("ch_end", {"n": 0})]
+    if scr in ("number", "pin"): return [(f"vb_{scr}", {})] + back
+    if scr == "choices":
+        shown, more = _window(s, _vb_choices(s, ctx))
+        return ([("vb_again", {})] if s["look"]["voted"] else []) + [("vb_on_ballot", {})] + [("vb_line", {"name": x}) for x in shown] + ([("ch_more", {"n": MORE})] if more else []) + [line(1, "vb_type_code")] + end
+    if scr == "code": return ([("vb_no_code", {})] if s["why"] == "code" else []) + [("vb_code", {})] + back
+    if scr == "done": return [("vb_done", {}), ("vb_compare", {"check": s["check"]})]
+    if scr == "arrived": return [("vb_in" if s["look"]["voted"] else "vb_not_in", {})] + end
+    if scr == "no": return [(f"vb_no_{s['why']}", {})] + end
+    return [("ch_bye", {})]
+
+
+def vote_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None); {"voted": True} is given once, when the cloud took the ballot."""
+    s, t = dict(state), "".join((text or "").split()); scr = s["screen"]
+    if scr in ("done", "bye"): return s, True, None
+    if scr == "home":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t in ("1", "2"): s.update(screen="number", want="vote" if t == "1" else "check")
+        return s, False, None
+    if t == MAIN_MENU and scr not in VB_OPEN: return vote_start(), False, None
+    if t == "0":
+        if scr == "choices" and s["off"] > 0: s["off"] = max(0, s["off"] - PER_PAGE); return s, False, None
+        if scr in ("number", "arrived", "no"): return vote_start(), False, None
+        s.update({"pin": {"screen": "number"}, "choices": {"screen": "number", "pin": "", "look": None}, "code": {"screen": "choices", "off": 0, "why": None}}[scr])
+        return s, False, None
+    if scr == "number":
+        if t: s.update(number=t, screen="pin")
+        return s, False, None
+    if scr == "pin":
+        if not t: return s, False, None
+        r = ctx["look"](s["number"], t)
+        if "refused" in r: s.update(screen="no", why=r["refused"], pin=""); return s, False, None
+        if s["want"] == "vote" and r["voted"] and not r["again"]: s.update(screen="no", why="voted", pin=""); return s, False, None
+        s.update(pin=t if s["want"] == "vote" else "", look=r, off=0, screen="choices" if s["want"] == "vote" else "arrived")
+        return s, False, None
+    if scr == "choices":
+        if t == MORE and _window(s, _vb_choices(s, ctx))[1]: s["off"] += PER_PAGE
+        elif t == "1": s.update(screen="code", why=None)
+        return s, False, None
+    if scr == "code":
+        if not t: return s, False, None
+        r = ctx["vote"](s["number"], s["pin"], t)
+        if r.get("refused") == "code": s["why"] = "code"; return s, False, None
+        if "refused" in r: s.update(screen="no", why=r["refused"], pin=""); return s, False, None
+        s.update(screen="done", check=r["check"], pin="", why=None)
+        return s, True, {"voted": True}
+    return s, False, None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

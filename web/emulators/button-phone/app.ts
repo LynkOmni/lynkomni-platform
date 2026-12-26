@@ -15,6 +15,8 @@ import { cyPage, cyStart, cyStep, cyTyped } from "../../../ts/src/checkphone.js"
 import type { CyState } from "../../../ts/src/checkphone.js";
 import { pvPage, pvStart, pvStep } from "../../../ts/src/providerphone.js";
 import type { PvCtx, PvState } from "../../../ts/src/providerphone.js";
+import { VB, vbPage, vbStart, vbStep, vbText } from "../../../ts/src/votephone.js";
+import type { VbCtx, VbLook } from "../../../ts/src/votephone.js";
 import { ES_SERVICES, esService } from "../../../ts/src/essential.js";
 import type { EsServiceId } from "../../../ts/src/essential.js";
 import { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
@@ -49,7 +51,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "check" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "check" | "provider" | "vote", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -117,6 +119,20 @@ function vpPay(): void {
   const say = (state: string): void => { LOG.emit("ProviderPurchaseMoved", { purchase_id: b.purchase, state, service: q.ask.service }, "server"); }; say("waiting_payment"); VP.seen.clear();
   window.setTimeout(() => say(k.paid(b.purchase, !S.fail)), 1500);
 }
+/** Vote by basic phone (LynkVote; core/channels.py vote menu, services/vote_phone.py): three sample voting sheets. "*" types what is
+ *  printed on the sheet: its number, its PIN, then the code of a choice. The menu never learns which choice a code is. */
+const BB = { st: vbStart(), n: 0, code: 0, wrong: 0 };
+const BB_SHEETS: Record<string, { pin: string; codes: [string, string][]; look: VbLook }> = {
+  "4000000001": { pin: "284716", codes: [["3482 9675", "4821"], ["7264 5538", "0937"], ["9546 2283", "6605"], ["5877 3429", "1174"]], look: { choices: ["Ama K.", "Bola O.", "Chidi N."], blank: true, voted: false, again: true } },
+  "4000000002": { pin: "605193", codes: [["6629 4857", "3308"], ["2895 7346", "7452"]], look: { choices: ["Ama K.", "Bola O."], blank: false, voted: true, again: false } },
+};
+const bbCtx = (): VbCtx => ({ say: (w) => t(w),
+  look: (n, p) => { if (BB.wrong >= 5) return { refused: "wait" }; const x = BB_SHEETS[n]; if (x?.pin === p) { BB.wrong = 0; return { ...x.look }; } BB.wrong += 1; return { refused: "wrong" }; },
+  vote: (n, _p, c) => { const got = BB_SHEETS[n]?.codes.find(([code]) => code.replace(" ", "") === c); return got ? { check: got[1] } : { refused: "code" }; } });
+/** What "*" types on this page, or nothing where the voter only presses a menu number. */
+const bbTry = (): string | null => { const s = BB.st, x = BB_SHEETS[s.number]; return s.screen === "number" ? Object.keys(BB_SHEETS)[BB.n % 2]! : s.screen === "pin" ? x?.pin ?? null : s.screen === "code" && x ? x.codes[BB.code % x.codes.length]![0].replace(" ", "") : null; };
+const bbText = (): string => { const [n, x] = Object.entries(BB_SHEETS)[0]!; return `${VB.word} ${n} ${x.pin} ${x.codes[0]![0].replace(" ", "")}`; };
+function bbTook(number: string, way: string): void { BB_SHEETS[number]!.look.voted = true; LOG.emit("BallotCast", { vote_id: newId(), tracking_code: [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join(""), way }, "server"); }
 const ACCT_PIN = "4719";                 // the sample account's PIN
 const DURESS_PIN = "8642";               // the sample duress PIN (owner rule 2026-11-24): the same pages, and the cloud raises the alert silently
 const SAMPLE_USER = "ama.shop";          // "*" types it: a basic phone types letters by tapping a key several times
@@ -148,14 +164,14 @@ function chCtx() {
   return { products: PRODUCTS.map((p): [string, string, string] => [t(p.name), C.money(p.price), qtyText(p.level)]), today: [S.count, C.money(S.total)] as [number, string], receipt: S.last, pinOk: (x: string) => x === PIN, pinDuress: (x: string) => x === DURESS_PIN };
 }
 function channelBody(): string {
-  const head = `<div class="bhead"><span>${esc(t("ch_idle"))}</span><span>${esc(S.link === "none" ? t("offline") : "")}</span></div>`;
+  const head = `<div class="bhead"><span>${esc(PH.mode === "vote" ? "LynkVote" : t("ch_idle"))}</span><span>${esc(S.link === "none" ? t("offline") : "")}</span></div>`;
   if (PH.working) return `${head}<p class="bnote" role="status">${PH.mode === "voice" ? `${icon("ui-mic")} ` : ""}${esc(t("ch_working"))}</p>`;
   const soft = (l: string, r: string): string => `<div class="bsoft"><span>${esc(l)}</span><span>${esc(r)}</span></div>`;
   if (PH.mode === "acct") {
     const text = chRender(bpPage(PH.acct, acctCtx()), (k) => t(k));
     return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.acct.screen === "pin" || PH.acct.screen === "app_pin" || PH.acct.screen === "new_pin" || PH.acct.screen === "pin_again" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>${PH.acct.screen === "username" ? `<p class="bnote">${esc(t("bp_star_hint", { name: SAMPLE_USER }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`;
   }
-  if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial"), t("mp_h_near"), t("kc_check"), t("bp_pay")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
+  if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial"), t("mp_h_near"), t("kc_check"), t("bp_pay"), t("vb_dial")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
   if (PH.mode === "queue") {
     const text = chRender(chQPage(QQ.st, qCtx()), (k) => t(k));
     const said = PH.heard && PH.reply ? `<p class="bnote">“${esc(PH.heard)}”</p><p class="breply" role="status">${esc(PH.reply)}</p>` : "";
@@ -168,7 +184,8 @@ function channelBody(): string {
   if (PH.mode === "map") return `${head}<pre class="bussd" role="status">${esc(chRender(mfPage(MF.st, mfCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "check") return `${head}<pre class="bussd" role="status">${esc(chRender(cyPage(CY.st, cyCtx), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "provider") { const hint = VP.st.screen === "detail" ? VP_TRY[VP.st.service ?? ""] : undefined; return `${head}<pre class="bussd" role="status">${esc(chRender(pvPage(VP.st, vpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${hint ? `<p class="bnote">${esc(t("bp_star_hint", { name: hint }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`; }
-  if (PH.mode === "sms") return `${head}<p class="bt">${esc(t("ch_message_to"))}</p><p class="bsms">${esc(PH.sms)}_</p>${PH.reply ? `<p class="bsms in" role="status">${esc(PH.reply)}</p>` : ""}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "vote") { const hint = bbTry(); return `${head}<pre class="bussd" role="status">${esc(chRender(vbPage(BB.st, bbCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${hint ? `<p class="bnote">${esc(t("bp_star_hint", { name: hint }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`; }
+  if (PH.mode === "sms") return `${head}<p class="bt">${esc(t("ch_message_to"))}</p><p class="bsms">${esc(PH.sms)}_</p>${PH.reply ? `<p class="bsms in" role="status">${esc(PH.reply)}</p>` : ""}${PH.sms ? "" : `<p class="bnote">${esc(t("bp_star_hint", { name: bbText() }))}</p>`}${soft(t("ch_send"), t("back"))}`;
   const text = chRender(chPage(PH.st, chCtx()), (k) => t(k));
   const spoken = PH.mode === "voice" ? `<p class="bnote">${icon("ui-mic")} ${esc(t("ch_spoken"))}</p>` : "";
   return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${spoken}${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
@@ -184,21 +201,25 @@ function sellFromChannel(prod: number, qtyMilli: number): void {
 const SOS_ME = newId();                  // the sample seller
 function sosFromChannel(): void { LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: SOS_ME, alert: "sos", level: "urgent" }, "server"); }
 function channelAct(a: string): void {
-  const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
+  const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd, #screen .bsms.in") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { PH.mode = (["ussd", "sms", "voice", "acct", "queue", "survey", "map", "check", "provider"] as const)[i] ?? "ussd"; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); CY.st = cyStart(); VP.st = pvStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
-    if (n && Number(n[1]) >= 1 && Number(n[1]) <= 9) pickMode(Number(n[1]) - 1);
+    const pickMode = (i: number): void => { PH.mode = (["ussd", "sms", "voice", "acct", "queue", "survey", "map", "check", "provider", "vote"] as const)[i] ?? "ussd"; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); CY.st = cyStart(); VP.st = pvStart(); BB.st = vbStart(); BB.wrong = 0; PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    if (n) pickMode(n[1] === "0" ? 9 : Number(n[1]) - 1);               // the tenth line has the key 0
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
-    else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(8, S.sel + 1);
+    else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(9, S.sel + 1);
     draw(); return;
   }
   if (a === "end" || a === "soft:right") { if (PH.mode === "sms" && PH.sms) PH.sms = PH.sms.slice(0, -1); else { PH.mode = "idle"; S.sel = 0; } draw(); return; }
   if (PH.mode === "sms") {
-    if (n) PH.sms = (PH.sms + n[1]).slice(0, 40); else if (a === "star" || a === "hash") PH.sms = (PH.sms + " ").replace(/\s+$/, " ");
+    if (n) PH.sms = (PH.sms + n[1]).slice(0, 40); else if (a === "star" && !PH.sms) PH.sms = bbText(); else if (a === "star" || a === "hash") PH.sms = (PH.sms + " ").replace(/\s+$/, " ");
     else if (a === "call" || a === "soft:left") {
-      const c = parseSms(PH.sms);
-      if (!c) PH.reply = t("ch_no_command");
+      const c = parseSms(PH.sms), b = vbText(PH.sms);
+      if (b) {                                    // a vote by text: the check number, then a reminder to delete the message
+        const x = bbCtx(), l = x.look(b.number, b.pin), r = "refused" in l ? l : l.voted && !l.again ? { refused: "voted" } : x.vote(b.number, b.pin, b.code); if (!("refused" in r)) bbTook(b.number, "basic_phone_menu");
+        PH.reply = chRender([...("refused" in r ? [[`vb_no_${r.refused}`, {}]] : [["vb_done", {}], ["vb_compare", { check: r.check }]]) as [string, Record<string, string>][], ["vb_delete", {}]], (k) => t(k));
+      }
+      else if (!c) PH.reply = t("ch_no_command");
       else if (c.command === "sell") { if (c.pin === PIN && PRODUCTS[c.product]) { sellFromChannel(c.product, c.qty_milli); PH.reply = chRender([["ch_sale_saved", { receipt: S.last }]], (k) => t(k)); } else PH.reply = t("ch_no_command"); }
       else { if (c.command === "sos_sent") sosFromChannel(); PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k)); }
       PH.sms = "";
@@ -242,6 +263,11 @@ function channelAct(a: string): void {
   if (PH.mode === "provider") {
     if (n) PH.input = (PH.input + n[1]).slice(0, 20); else if (a === "star" && VP.st.screen === "detail") PH.input = VP_TRY[VP.st.service ?? ""] ?? "1";
     else if (a === "call" || a === "soft:left") { const [st, ends, action] = pvStep(VP.st, PH.input, vpCtx()); PH.input = ""; VP.st = st; PH.ended = ends; if (action) vpPay(); }
+    draw(); return;
+  }
+  if (PH.mode === "vote") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 10); else if (a === "star") { PH.input = bbTry() ?? PH.input; if (BB.st.screen === "number") BB.n += 1; if (BB.st.screen === "code") BB.code += 1; }
+    else if (a === "call" || a === "soft:left") { const [st, ends, action] = vbStep(BB.st, PH.input, bbCtx()); PH.input = ""; BB.st = st; PH.ended = ends; if (action) bbTook(st.number, "basic_phone_menu"); }
     draw(); return;
   }
   if (PH.mode === "acct") {
@@ -337,6 +363,9 @@ function panel(): void {
   ($("#cLink") as HTMLSelectElement).value = S.link;
   $("#panel").insertAdjacentHTML("afterbegin", `<label class="center"><span>${esc(t("bp_kind"))}</span> <select id="cKind">${KINDS.map((k) => `<option value="${k}"${k === PH.kind ? " selected" : ""}>${esc(t(k === "button-phone" ? "bp_kind_button" : k === "feature-phone" ? "bp_kind_feature" : "bp_kind_basic"))}</option>`).join("")}</select></label>`);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  // what the paper says, so a tester can type it and compare the check number (core: services/vote_phone.py sheet_lines)
+  const [num, x] = Object.entries(BB_SHEETS)[0]!, names = [...x.look.choices, t("vb_blank")];
+  $("#panel").insertAdjacentHTML("beforeend", `<div class="note" data-names="off"><strong>${esc(t("vb_dial"))}</strong><br>${[t("vb_p_number", { number: num }), t("vb_p_pin", { pin: x.pin }), ...x.codes.map(([code, check], i) => t("vb_p_choice", { name: names[i]!, code, check }))].map(esc).join("<br>")}</div>`);
   stateButtons($("#stateButtons"), ["menu", "sell", "qty", "basket", "done", "today", "stock", "agent", "help", "locale", "sync", "account"], (k) => { if (k === "basket" || k === "done") { if (!cart.lines().length && PRODUCTS[0]) cart.add(PRODUCTS[0], 2000); } S.scr = k as Screen; S.sel = 0; draw(); });
 }
 function main(): void {
