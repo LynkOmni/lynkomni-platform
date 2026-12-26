@@ -44,8 +44,9 @@ export class LiveSchoolWide {
   addShift(by: string, d: { name: string; from: number; minutes: number; pause: number; classes: readonly string[] }): ScRes {
     if (!this.can(by, SWD.shifts.write)) return swNo("not_allowed"); if (!d.name.trim() || this.shifts.some((s) => s.name.toLowerCase() === d.name.trim().toLowerCase())) return swNo("name");
     if (![d.from, d.minutes, d.pause].every(Number.isInteger) || d.from < 0 || d.from >= 1440 || d.minutes < SWD.shifts.minutes[0] || d.minutes > SWD.shifts.minutes[1] || d.pause < 0 || d.pause > 60) return swNo("time");
-    if (!d.classes.length || d.classes.some((c) => !this.school.cls(c) || this.shiftOf(c))) return swNo("class"); const id = `h${++this.n}`; this.shifts.push({ id, name: d.name.trim(), from: d.from, minutes: d.minutes, pause: d.pause, classes: [...new Set(d.classes)] }); return { ok: true, id };
+    if (d.classes.some((c) => !this.school.cls(c) || this.shiftOf(c))) return swNo("class"); const id = `h${++this.n}`; this.shifts.push({ id, name: d.name.trim(), from: d.from, minutes: d.minutes, pause: d.pause, classes: [...new Set(d.classes)] }); return { ok: true, id };
   }
+  putClass(by: string, shift: string, cls: string): ScRes { const s = this.shifts.find((x) => x.id === shift); if (!this.can(by, SWD.shifts.write)) return swNo("not_allowed"); if (!s || !this.school.cls(cls)) return swNo("class"); for (const x of this.shifts) x.classes = x.classes.filter((c) => c !== cls); s.classes.push(cls); return { ok: true }; }
   shiftOf(cls: string): SwdShift | undefined { return this.shifts.find((s) => s.classes.includes(cls)); }
   /** When a lesson of a shift begins and ends, in minutes of the day. */
   clock(shift: string, period: number): { from: number; to: number } | null { const s = this.shifts.find((x) => x.id === shift); if (!s || period < 0) return null; const from = s.from + period * (s.minutes + s.pause); return { from, to: from + s.minutes }; }

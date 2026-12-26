@@ -35,5 +35,12 @@
  "fam_stop": "Take it back",
  "fam_nothing": "There is nothing to see here.",
  "fam_quiz_time": "Once you start, you have {n} minutes.",
- "fam_quiz_kept": "Your answers are kept on this phone. They are sent when the internet is back."
+ "fam_quiz_kept": "Your answers are kept on this phone. They are sent when the internet is back.",
+ "fam_lead": "Named for {name} until {day}: {role}",
+ "fam_lead_how": "It starts only when you agree.",
+ "fam_sent": "We sent it",
+ "fam_offer": "They offer a place",
+ "fam_refused": "They have no place",
+ "fam_take": "Take the place",
+ "fam_give": "Give this plan up"
 }

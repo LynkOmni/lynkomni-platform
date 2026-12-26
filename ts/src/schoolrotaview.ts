@@ -1,16 +1,16 @@
 /** LynkSchool's supervision rota on screen (build section 9B; catalog/school.v1.json rota), a part of the timetable page, drawn with the
  *  parts of ts/src/schoolview.ts from ts/src/schoolrota.ts. Words live in web/office (prefix sch_ro_). */
-import { LiveRota } from "./schoolrota.js";
+import { LiveRota, sroWeekday } from "./schoolrota.js";
 import type { SroTurn } from "./schoolrota.js";
 import { shAdd, shEsc, shInt } from "./schoolview.js";
 import type { SchoolView } from "./schoolview.js";
 
-const srvMin = (s: string): number => { const m = /^(\d{1,2}):(\d{2})$/.exec(s.trim()); return m && Number(m[1]) < 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
-const srvClock = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+export const srvMin = (s: string): number => { const m = /^(\d{1,2}):(\d{2})$/.exec(s.trim()); return m && Number(m[1]) < 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
+export const srvClock = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 export class SchoolRotaView {
   R: LiveRota;
-  constructor(private v: SchoolView) { this.R = new LiveRota(v.E); }
+  constructor(private v: SchoolView) { this.R = new LiveRota(v.E, (who, day, from, to) => v.wide.W.teaches(who, sroWeekday(day), from, to)); }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
   why(w: string): string | null { const W: Record<string, string> = { not_free: "sch_ro_why_free", days_taken: "sch_ro_why_taken", no_duty: "sch_ro_why_duty", time: "sch_why_time", figure: "sch_why_figure" }; return W[w] ?? null; }
   private turnRow(x: SroTurn, draft: boolean): string[] {
