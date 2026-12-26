@@ -92,7 +92,7 @@ class Server:
         """None when a place or a place in line is given, otherwise why not. Questions still being answered count as used."""
         m, day = self._meter(account), self.today(ask["country"])
         rian_choice._roll(m, day)
-        mine = self.held.setdefault(account, set())
+        mine = self.held.get(account, set())
         if question_id in mine or question_id in m["seen"]:
             return "already"
         now = {"plan": plan, "off": rian_desk.off(self.switches()), "rules": rules, "person": person, "only_here": False, "online": True, "flex": [], "volt": list(self.volt), "own": {}, "server": ["volt"],
@@ -102,7 +102,7 @@ class Server:
             return r["why"]
         if self.running >= self.rules["at_once"] and (len(self.line) >= self.rules["line"]["most"] or sum(1 for x in self.line if x[2] == account) >= self.rules["line"]["each_account"][plan]):
             return "busy"
-        mine.add(question_id)
+        self.held.setdefault(account, set()).add(question_id)
         return None
 
     def answer(self, account, plan, person, ask, question_id, chat, subject, lang_name, records=(), rules=None, stopped=lambda: False, shown=lambda chat: None):
@@ -111,8 +111,9 @@ class Server:
         last = next((t["text"] for t in reversed(chat["turns"]) if t["who"] == "person"), "")
         if not rian_chat.writing(chat) or not last.strip():
             return {"ok": False, "why": "empty"}
-        if set(rian_chat.harmful(last)) or rian_chat.rian_safe.act(last):     # the device checks first; a changed app gets no further here
-            return {"ok": False, "why": "harmful"}
+        act = rian_chat.rian_safe.act(last)
+        if set(rian_chat.harmful(last)) or act:                               # the device checks first; a changed app gets no further here
+            return {"ok": False, "why": "help" if act == "help" else "harmful"}
         with self.ring:
             self._tick()
             why = self._may(account, plan, ask, person, question_id, rules or {})
