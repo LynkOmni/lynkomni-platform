@@ -44,6 +44,8 @@ def _side(job, said, own, other, dec, other_dec):
     there, told, across = rian.numbers_in(own, dec), rian.numbers_in(s, dec), rian.numbers_in(other, other_dec)
     if any(v not in there for v in told) or any(v not in told for v in there if v not in across):
         return None
+    if rian_digest.strange_day(own, s):
+        return None
     return s
 
 

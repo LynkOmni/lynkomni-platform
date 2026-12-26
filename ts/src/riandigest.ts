@@ -3,7 +3,7 @@
 import { RIAN } from "./rian.generated.js";
 import { rhSentences } from "./rianchat.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
-import { riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces } from "./rian.js";
+import { RI_MONTH, RI_MONTHS, riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riWordAt } from "./rian.js";
 
 export interface RgPassage { n: number; page: number; text: string }
 export interface RgPoint { point: string; page: number; quote: string; passage: number }
@@ -31,6 +31,15 @@ export function rgTake(job: RgJob, reply: string): RgJob {
   }
   job.at += RG_CHUNK; job.tried = 0; if (job.at >= job.passages.length) job.state = "done"; return job;
 }
+const RGD_DAYS = new Map(RGD.day_words.flatMap((words, i) => words.map((w) => [w, i] as [string, number])));
+const RGD_DAY = new RegExp([...RGD_DAYS.keys()].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map((w) => riWordAt(w) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])")).join("|"), "gu");
+/** The days of the week (0 to 6) and the months (7 to 18) a text names, in any finished language. */
+export function rgNamed(text: string): [number[], number[]] {
+  const low = Array.from(text).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join(""), months = [...low.matchAll(RI_MONTH)].filter((m) => !((RIAN.crux.month_capital as readonly string[]).includes(m[0]) && text[m.index] !== text[m.index]!.toUpperCase()));
+  const set = (l: number[]): number[] => [...new Set(l)].sort((a, b) => a - b); return [set([...low.matchAll(RGD_DAY)].map((m) => RGD_DAYS.get(m[0])!)), set(months.map((m) => 7 + RI_MONTHS.get(m[0])!))];
+}
+/** Whether what is said names a day or a month its own text does not: Monday is never Sunday. */
+export const rgStrangeDay = (own: string, said: string): boolean => { const b = rgNamed(said); return rgNamed(own).some((a, i) => a.length > 0 && b[i]!.some((d) => !a.includes(d))); };
 /** Whether a sentence holds clearly more small words (the, and, of) of another language than of its own. A language without a list is never judged. */
 export function rgOtherLanguage(text: string, lang: string): boolean {
   const small = RGD.small_words as Readonly<Record<string, readonly string[]>>, said = riMarks(text).toLowerCase().match(/\p{L}+/gu) ?? [], count = (k: string): number => said.filter((w) => small[k]!.includes(w)).length;
@@ -40,7 +49,7 @@ function rgChecked(job: RgJob, part: readonly RgPassage[], x: Record<string, unk
   if (typeof x.point !== "string" || typeof x.quote !== "string") return null; const point = riSpaces(x.point), q = riSpaces(x.quote).replace(/^[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+|[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+$/g, ""), long = (s: string): number => Array.from(s).length;
   const short = /[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(q) ? long(q) < 6 : q.split(" ").length < RGD.quote_words_min; if (!point || short || long(point) > RGD.point_chars || long(q) > RGD.quote_chars_max) return null;
   const p = riNamed(part, x.passage, (p) => riMarks(riSpaces(p.text)).includes(riMarks(q))); if (!p) return null; const stands = riNumbersIn(p.text, job.decimal); if (riNumbersIn(point, job.decimal).some((v) => !stands.some((s) => riSame(s, v)))) return null;
-  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)), said = riNumbersIn(point, job.decimal), keeps = job.own && !rgOtherLanguage(point, job.code) && riNumbersIn(q, job.decimal).every((v) => said.some((s) => riSame(s, v)));   // 12 months said as "two years" only misses a figure: then the document speaks for itself
+  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)), said = riNumbersIn(point, job.decimal), keeps = job.own && !rgOtherLanguage(point, job.code) && !rgStrangeDay(p.text, point) && riNumbersIn(q, job.decimal).every((v) => said.some((s) => riSame(s, v)));   // 12 months said as "two years" only misses a figure: then the document speaks for itself
   return { point: keeps ? point : "", page: p.page, quote: whole.slice(at, at + q.length), passage: p.n };
 }
 export function rgStop(job: RgJob): RgJob { if (job.state === "reading") job.state = "stopped"; return job; }

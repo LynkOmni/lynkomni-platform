@@ -25,8 +25,11 @@ class Explain(unittest.TestCase):
         self.assertEqual({}, self.play(1)[1]["said"]); self.assertEqual({}, self.play(2)[1]["said"])
 
     def test_every_change_is_looked_at_part_by_part(self):
-        job = self.play(9)[1]; self.assertEqual(("done", ["0", "7"]), (job["state"], sorted(job["said"])))
+        job = self.play(11)[1]; self.assertEqual(("done", ["0", "7"]), (job["state"], sorted(job["said"])))
         self.assertEqual("done", self.play(6)[1]["state"]); self.assertEqual("done", self.play(7)[1]["state"])         # nothing changed; only moved
+
+    def test_a_day_or_month_that_changed_on_the_way_is_not_shown(self):
+        self.assertEqual(["1"], sorted(self.play(9)[1]["said"])); self.assertEqual(["0"], sorted(self.play(10)[1]["said"]))   # Sunday for Monday; March for May
 
     def test_no_language_is_open_without_its_trial_and_the_cases_are_current(self):
         self.assertTrue(set(X.EXPLAIN["open"]) <= set(X.rian_digest.DIGEST["small_words"]))

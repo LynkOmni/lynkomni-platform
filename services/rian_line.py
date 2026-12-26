@@ -50,6 +50,9 @@ class Line:
             minutes(start), minutes(end)
         self._put("hours", None if start is None else [start, end])
 
+    def hours(self):
+        return self._get("hours")
+
     @_alone
     def accept(self, role, computer):
         if role != "owner":

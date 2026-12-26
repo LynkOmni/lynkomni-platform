@@ -11,13 +11,15 @@ export interface RnOwnState { on: boolean; weak: boolean; used: number; devices:
   speech?: readonly RnOwnEar[] }
 export interface RnOwnEar { model: string; languages: readonly string[]; size: number; left: number; state: "none" | "coming" | "ready" | "newer"; busy: boolean }
 export type RnOwnTicket = { ok: true; ticket: string } | { ok: false; why: "plan" | "off" };
+/** The sample answers at once, the computer's program a moment later. */
+type RnSoon<X> = X | Promise<X>;
 export interface RnOwnPlace {
-  state: () => RnOwnState; turn: (on: boolean) => boolean; device: (name: string, people: readonly string[]) => RnOwnTicket; computer: (name: string) => RnOwnTicket;
+  state: () => RnOwnState; turn: (on: boolean) => RnSoon<boolean>; device: (name: string, people: readonly string[]) => RnSoon<RnOwnTicket>; computer: (name: string) => RnSoon<RnOwnTicket>;
   remove: (key: string) => void; hours: (h: readonly [string, string] | null) => void;
   /** Starts or stops a speech model's download, or takes the model away. false: there is not enough free space. */
-  ear?: (model: string, what: "get" | "stop" | "remove") => boolean;
+  ear?: (model: string, what: "get" | "stop" | "remove") => RnSoon<boolean>;
 }
-export interface RnOwnHost { t: T; icon: Icon; place: RnOwnPlace; people: () => readonly { id: string; name: string }[]; /** The reader's language, for the names of languages and for sizes. */ lang?: () => string; keep?: (name: string, text: string) => void }
+export interface RnOwnHost { t: T; icon: Icon; place: RnOwnPlace; people: () => readonly { id: string; name: string }[]; /** The reader's language, for the names of languages and for sizes. */ lang?: () => string; /** Draws again when an answer came later. */ changed?: () => void; keep?: (name: string, text: string) => void }
 const RN_TIME = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 
 /** Hands the code to this computer as a small file, for a computer without a camera; nothing is sent anywhere. */
@@ -26,21 +28,22 @@ function rnOwnKeep(name: string, text: string): void { const u = URL.createObjec
 export class RnOwnView {
   readonly title: string; private form: "" | "device" | "computer" = ""; private name = ""; private who: string[] = []; private ticket = ""; private sure = ""; private why = ""; private time: [string, string] | null = null;
   constructor(private readonly h: RnOwnHost) { this.title = h.t("rn_own_title"); }
+  private soon<X>(r: RnSoon<X>, then: (x: X) => void): void { if (r instanceof Promise) void r.then((x) => { then(x); this.h.changed?.(); }); else then(r); }
   leave(): void { this.form = ""; this.ticket = ""; this.sure = ""; this.why = ""; this.time = null; }
   act(a: string): void {
     const [, k, x = ""] = /^(\w+)(?::(.*))?$/s.exec(a) ?? [], p = this.h.place, was = this.time; this.why = "";
-    if (k === "on") { if (!p.turn(!p.state().on)) this.why = "rn_own_full"; this.form = ""; this.ticket = ""; }
+    if (k === "on") { this.form = ""; this.ticket = ""; this.soon(p.turn(!p.state().on), (ok) => { if (!ok) this.why = "rn_own_full"; }); }
     else if (k === "add") { this.leave(); this.time = was; this.form = x === "computer" ? "computer" : "device"; this.name = ""; this.who = []; }
     else if (k === "who") this.who = this.who.includes(x) ? this.who.filter((w) => w !== x) : [...this.who, x];
     else if (k === "show") {
       if (!this.name.trim() || this.form === "device" && !this.who.length) { this.why = "rn_why_empty"; return; }
-      const r = this.form === "device" ? p.device(this.name.trim(), this.who) : p.computer(this.name.trim()); if (r.ok) this.ticket = r.ticket; else this.why = "rn_own_full";
+      this.soon(this.form === "device" ? p.device(this.name.trim(), this.who) : p.computer(this.name.trim()), (r) => { if (r.ok) this.ticket = r.ticket; else this.why = "rn_own_full"; });
     }
     else if (k === "file") (this.h.keep ?? rnOwnKeep)(`${this.name.trim().replace(/[^\p{L}\p{N} ._-]/gu, "")}.txt`, this.ticket);
     else if (k === "close") { this.form = ""; this.ticket = ""; }
     else if (k === "sure") this.sure = this.sure === x ? "" : x;
     else if (k === "remove") { p.remove(x); this.sure = ""; }
-    else if (k === "get" || k === "halt" || k === "unload") { if (p.ear?.(x, k === "get" ? "get" : k === "halt" ? "stop" : "remove") === false) this.why = `room:${x}`; this.sure = ""; }
+    else if (k === "get" || k === "halt" || k === "unload") { this.sure = ""; this.soon(p.ear?.(x, k === "get" ? "get" : k === "halt" ? "stop" : "remove"), (ok) => { if (ok === false) this.why = `room:${x}`; }); }
     else if (k === "hours") {
       const [from, to] = (this.time ?? p.state().hours ?? ["", ""]).map((v) => v.trim()) as [string, string];
       if (!from && !to) { p.hours(null); this.time = null; } else if (RN_TIME.test(from) && RN_TIME.test(to)) { p.hours([from, to]); this.time = null; } else this.why = "rn_own_bad";

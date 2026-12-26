@@ -1,5 +1,5 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
-import { RnOwnSample, RnOwnView } from "../src/rianownview.js";
+import { RnOwnDoor } from "../src/rianowndoor.js"; import { RnOwnSample, RnOwnView } from "../src/rianownview.js";
 const W = JSON.parse(readFileSync(fileURLToPath(new URL("../../../web/rian/strings.en.json", import.meta.url)), "utf8")) as Record<string, string>;
 const make = (limit: number | null): { v: RnOwnView; p: RnOwnSample; kept: [string, string][] } => {
   const kept: [string, string][] = [], p = new RnOwnSample(() => limit, "Till 1", ["c1"]);
@@ -25,4 +25,11 @@ test("speech is downloaded only on a tap, with its languages by name and its siz
   const e = { model: "m", languages: ["fr"], size: 2_400_000_000, left: 600_000_000, state: "coming" as const, busy: true }, asked: string[] = [], place = { ...p, state: () => ({ ...p.state(), speech: [e, { ...e, model: "n", busy: false }] }), ear: (m: string, w: string) => { asked.push(`${w} ${m}`); return w !== "get"; } };
   const o = new RnOwnView({ t: (k) => W[k]!, icon: () => "", place: place as never, people: () => [], lang: () => "de" }); assert.match(o.html(""), /Französisch<\/strong><span>600 MB<\/span><div class="rn-row"><progress max="100" value="75"/);
   o.act("halt:m"); o.act("get:n"); assert.deepEqual(asked, ["stop m", "get n"]); assert.equal(o.html("").split(W["rn_own_room"]!).length, 2);                                 // said once, at its own row
+});
+test("on a real shop computer the page shows only what the program said, also when it answers later or not at all", async () => {
+  const asked: object[] = [], state = { on: true, weak: false, used: 1, devices: [{ key: "k1", name: "Till 9", people: ["c1"] }], computers: [], hours: ["19:00", "07:00"] }; let answer: Record<string, unknown> | null = { ok: true, state }, drawn = 0;
+  const d = new RnOwnDoor(async (b) => { asked.push(b); return answer; }, "eve", () => { drawn++; }), v = new RnOwnView({ t: (k) => W[k]!, icon: () => "", place: d, people: () => [{ id: "c1", name: "Aline" }], changed: () => { drawn++; } }), wait = () => new Promise((r) => setTimeout(r, 5));
+  assert.ok(!v.html("").includes("Till 9")); assert.equal(await d.refresh(), true); assert.ok(v.html("").includes("Till 9")); assert.equal(drawn, 1);
+  v.act("add:device"); v.input("name", "Tablet"); v.act("who:c1"); answer = { ok: true, ticket: "LR1|x", state }; v.act("show"); assert.ok(!/qr-code/.test(v.html(""))); await wait(); assert.ok(/qr-code/.test(v.html(""))); assert.deepEqual(asked.at(-1), { person: "eve", do: "device", args: { name: "Tablet", people: ["c1"] } });
+  v.act("add:computer"); v.input("name", "PC"); answer = { ok: false, why: "plan", state }; v.act("show"); await wait(); assert.ok(v.html("").includes(W["rn_own_full"]!)); answer = null; assert.equal(await d.refresh(), false); assert.ok(v.html("").includes("Till 9"));
 });

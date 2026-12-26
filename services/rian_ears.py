@@ -66,25 +66,30 @@ class Ears:
             out.append({"model": model, "languages": languages(model), "size": (m or now)["size"], "left": left, "state": state, "busy": self.busy == model})
         return out
 
+    def may(self, model):
+        """What stands against a download, before it starts: {"ok", "why"}."""
+        m = self._offered().get(model)
+        if m is None:
+            return {"ok": False, "why": "unknown"}
+        if self.busy:
+            return {"ok": False, "why": "busy"}
+        look = self._shelf(model).offer(m)
+        if not look["ok"]:
+            return {"ok": False, "why": look["why"]}
+        twice = m["size"] if model != SPEECH["model"]["id"] else 0               # an archive is opened beside itself
+        return {"ok": True, "why": None} if self.free(self.folder) >= look["download"] + twice + PACKAGE["room_left"] else {"ok": False, "why": "no_room"}
+
     def fetch(self, role, model, sources):
         """{"ok", "why"}: "role", "busy", "unknown", "no_room", or what services/rian_package.py says. It can be stopped, and goes on where it was."""
         if role != "owner":
             return {"ok": False, "why": "role"}
-        m = self._offered().get(model)
-        if m is None:
-            return {"ok": False, "why": "unknown"}
         with self.lock:
-            if self.busy:
-                return {"ok": False, "why": "busy"}
-            self.busy, self.halt = model, False
+            look = self.may(model)
+            if not look["ok"]:
+                return look
+            m, self.busy, self.halt = self._offered()[model], model, False
         try:
             shelf = self._shelf(model)
-            look = shelf.offer(m)
-            if not look["ok"]:
-                return {"ok": False, "why": look["why"]}
-            twice = m["size"] if model != SPEECH["model"]["id"] else 0           # an archive is opened beside itself
-            if self.free(self.folder) < look["download"] + twice + PACKAGE["room_left"]:
-                return {"ok": False, "why": "no_room"}
             got = shelf.fetch(m, sources, lambda: self.halt)
             if not got["ok"]:
                 return {"ok": False, "why": got["why"]}
