@@ -45819,7 +45819,7 @@
     "id": "help-sounds_choose",
     "topic": "how_to",
     "q": "Choisir vos sons",
-    "a": "LynkOmni utilise les sons de cet appareil. Choisissez un son pour chaque groupe et modifiez-le à votre goût. Vos sons restent sur cet appareil. Quand LynkOmni est fermé, le navigateur joue le son standard de l'appareil. Votre propre son est joué tant que LynkOmni est ouvert.",
+    "a": "LynkOmni utilise les propres sons de cet appareil. Choisissez le son que vous voulez pour chaque groupe et modifiez-le à votre goût. Vos sons restent sur cet appareil. Quand LynkOmni est fermé, le navigateur joue le son standard de l'appareil. Votre propre son est joué tant que LynkOmni est ouvert.",
     "source": "catalog/help.v1.json"
    },
    {
