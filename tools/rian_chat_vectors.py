@@ -45,7 +45,7 @@ def files():
     deletes = [[i, w, C.delete(gone, i, w)] for i, w in (("a", "joe"), ("a", "ama"), ("a", "ama"), ("zz", "ama"))]
     TEXTS = ["One. Two! Three", "It is 22.50 USD. {{1.5 . 2}} x. y", "今日は。はい", "ठीक है। हाँ", "1. Call. 12. Go. 123. No.", "a\nb\n", "", "Hi"]
     cases = {"runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
-             "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "prompts": [["English", C.prompt(big, "English", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
+             "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],
              "stores": stores, "deletes": deletes, "gone": gone, "expired": [[p, C.expired(stores, {"ama": p, "joe": "free"}, "2026-12-25")] for p in ("free", "max")],
              "drafts": [[k, o, r, C.turn_into(chats["g"], k, o, r)] for k, o, r in (("invoice", {"customer": "Kivu Paper", "item": "desks", "quantity": "20", "price": "95.5"}, {}), ("task", {"what": "desks", "who": "Eric"}, {"who": "Ama"}))]}

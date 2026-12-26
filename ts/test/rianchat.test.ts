@@ -14,7 +14,7 @@ test("whole chats agree step by step", () => {
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
   for (const [room, want] of V.contexts) assert.deepEqual(R.rhContext(V.long, room), want, String(room));
-  assert.deepEqual(R.rhPrompt(V.file_chat, "English", V.records), V.prompts[0][1]); assert.deepEqual(R.rhPrompt(R.rhNew("n", "ama", "2026-12-25"), "Kiswahili", V.records), V.prompts[1][1]);
+  assert.deepEqual(R.rhPrompt(V.file_chat, "English", V.records), V.prompts[0][1]); assert.deepEqual(R.rhPrompt(R.rhNew("n", "ama", "2026-12-25"), "Kiswahili", V.records), V.prompts[2][1]); assert.deepEqual(R.rhPrompt(V.asked_wrong, "Francais", V.records), V.prompts[1][1]);
 });
 test("history, deleting and drafts agree", () => {
   for (const [w, p, s, want] of V.history) assert.deepEqual(R.rhHistory(V.chats, w, p, "2026-12-25", s), want);

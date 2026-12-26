@@ -4,7 +4,7 @@
 import { rsAct } from "./riansafe.js";
 import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
 import { RIAN } from "./rian.generated.js";
-import { riOrdersIn, riPassages } from "./rian.js";
+import { riNumbersIn, riOrdersIn, riPassages, riSame, riShown } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { rcCheck } from "./rianchoice.js";
@@ -98,7 +98,11 @@ export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSou
   const messages = rhContext(chat, room).map((t) => ({ role: t.who === "person" ? "user" as const : "assistant" as const, content: t.text })), want = new Set(rzWords([...chat.turns].reverse().find((t) => t.who === "person")?.text ?? ""));
   const ps = [...chat.files.flatMap((f) => f.passages.map((p) => ({ name: f.name, text: p }))), ...records].map((p, i) => ({ ...p, i, near: rhShared(want, p.text) }));
   const near = ps.sort((a, b) => b.near - a.near || a.i - b.i).slice(0, RIAN.crux.chunk_passages).sort((a, b) => a.i - b.i), last = [...messages].reverse().find((m) => m.role === "user");
-  if (near.length && last) last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}`;
+  if (near.length && last) {
+    const there = ps.flatMap((p) => riNumbersIn(p.text)), asked = [...chat.turns].reverse().find((t) => t.who === "person")?.text ?? "", N = RIAN_CHAT.new_figures;   // a wrong figure in a question is easily repeated
+    const fresh = [...new Set(riNumbersIn(asked).filter((v) => v.n >= BigInt(N.least) * v.d && !there.some((x) => riSame(x, v))).map((v) => riShown(v).text))];
+    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}`;
+  }
   return { system, messages };
 }
 // ---- history ----

@@ -208,7 +208,10 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
     if near and messages:
         held = "\n".join(f"[{k + 1}] ({ps[i][0]}) {ps[i][1]}" for k, i in enumerate(near))
         last = next(m for m in reversed(messages) if m["role"] == "user")
-        last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}"
+        there = [v for _, t in ps for v in rian.numbers_in(t)]
+        new = list(dict.fromkeys(rian.shown(v)[0] for v in rian.numbers_in(asked) if v >= CHAT["new_figures"]["least"] and v not in there))   # a wrong figure in a question is easily repeated
+        note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
+        last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}{note}"
     return {"system": system, "messages": messages}
 
 
