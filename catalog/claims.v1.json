@@ -168,19 +168,6 @@
     }
    ]
   },
-  "lowest_price": {
-   "what": "The price of a set of plans is LynkSaver's one sum, the same on the page and in the cloud",
-   "where": [
-    {
-     "file": "tests/test_site_automations.py",
-     "marker": "def test_the_plan_finder_runs_from_the_pricing_page"
-    },
-    {
-     "file": "ts/test/saver.test.ts",
-     "marker": "LynkSaver gives the same figures on the device as in the cloud"
-    }
-   ]
-  },
   "no_hardware_needed": {
    "what": "Every kind of hardware has a stand-in or a written reason",
    "where": [
@@ -793,12 +780,6 @@
    ],
    "ws_dk_3": [
     "api_limits"
-   ],
-   "ws_pf_lead": [
-    "lowest_price"
-   ],
-   "ws_pf_best": [
-    "lowest_price"
    ],
    "ws_tk_how": [
     "public_id"
