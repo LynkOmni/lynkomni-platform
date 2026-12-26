@@ -78,7 +78,7 @@ class Johnny(unittest.TestCase):
     def on(self, account): return sum(d - c for l in self.j for a, d, c in l if str(a) == account)
 
     # ---------------------------------------------------------------- the sale
-    def test_LAY_01_a_wedding_of_thirteen_sellers_with_cash_and_online_to_the_cent(self):
+    def test_LAY_01_a_wedding_of_twelve_sellers_with_cash_and_online_to_the_cent(self):
         ch, lin = self.chairs("chairs", 900, 333), self.chairs("linen", 100, 1249); h = self.hall(price=1234567, most=900)
         self.biz("cake", "food", "music", "rooms", "rides", "van", "plan", "crew", "design"); self.price.update({"cake": 15049, "food": 3199950, "music": 87505, "rooms": 501237, "rides": 10017, "van": 8005})
         pl, cr, te = self.S.planner("plan", "own", "p", 150025), self.S.crew("crew", "own", "c", {"waiter": 1510, "security": 2205}, {"waiter": 30, "security": 9}), self.S.template("design", "own", "t", BOOK, 1995)
