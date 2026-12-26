@@ -435,7 +435,7 @@ class Voting:
         heaviest = max([x["weight"] for x in v["roll"]] or [1])
         limit = max(1, len(s._counted(vid))) * max(rules.get("top") or 5, rules.get("points") or 1, len(rules["candidates"]), heaviest)
         values = [V.combine(ct, [parts_by_trustee[j][i] for j in chosen], limit) for i, ct in enumerate(op["cts"])]
-        results = s._count(rules, op, values, len(s._counted(vid)) - sum(values) if rules.get("blank") and op["mode"] == "totals" else None)
+        results = s._count(dict(rules, members=len(v["roll"])), op, values, len(s._counted(vid)) - sum(values) if rules.get("blank") and op["mode"] == "totals" else None)
         proofs = {"parts": {str(j): parts_by_trustee[j] for j in chosen}, "opened": values}
         v["results"], v["proofs"], v["state"] = results, proofs, "counted"
         s._emit(m, "TallyPublished", {"vote_id": vid, "results_sha256": _sha(results), "proofs_sha256": _sha(proofs), "trustees": len(chosen)})
@@ -475,7 +475,7 @@ class Voting:
             marks = [c for c in cands for _ in range(totals[c])]                  # the totals read as one mark per vote counted
             one = [totals]                                                         # or as one combined ballot
             if method == "yes_no":
-                out = C.yes_no(marks, rules["majority"], quorum=rules.get("quorum"))
+                out = C.yes_no(marks, rules["majority"], members=rules.get("members"), quorum=rules.get("quorum"))
             elif method in ("plurality", "weighted"):
                 out = C.plurality(marks, cands, seats, seed=seed)
             elif method == "two_round":

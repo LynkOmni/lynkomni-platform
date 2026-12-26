@@ -28,7 +28,7 @@ class VoteDesk:
     def look(s, m, vid, now=None):
         v = s.v._vote(m, vid); r, k, now = v["rules"], s._k(vid), int(s.v.now() if now is None else now); g = s.v.gov.get(m); ent = s.v.limit(m); most = ent.get("voters_per_vote")
         first = lambda x: next((s.p.vault.get(x["vault"][f]) for f in ("email", "phone") if f in x["vault"]), None)
-        vote = {"choices": r["candidates"], "ballot": REG["methods"][r["method"]]["ballot"], "quorum_bp": r["quorum"], "majority": r["majority"], "opens": int(r.get("opens_at") or now), "closes": int(r.get("closes_at") or 0), "ways": r["ways"],
+        vote = {"choices": r["candidates"], "ballot": REG["methods"][r["method"]]["ballot"], "quorum_bp": r["quorum"] and r["quorum"] * 10000 // max(1, len(v["roll"])), "majority": r["majority"], "opens": int(r.get("opens_at") or now), "closes": int(r.get("closes_at") or 0), "ways": r["ways"],
                 "trustees": k["trustees"], "threshold": r["threshold"], "maker": k["maker"], "giver": k["giver"], "tested": k["tested"] == s._what(r)}
         return D.look(vote, [{"ref": x["ref"], "contact": first(x), "group": x["group"], "weight": x["weight"]} for x in v["roll"]], g and g["rules"], now, None if ent.get("extra_1000_voters_cents") else most)
     @staticmethod

@@ -14,7 +14,7 @@ class Desk(Vot):
     def setUp(self): super().setUp(); self.d = self.p.vote_desk
     def ready(self, n=6, rows=None, trustees=("Rita", "Sam", "Tom"), days=14, lock=True, **kw):
         """A vote set up but not opened: opens in `days`, lasts two days."""
-        kw = {"opens_at": self.t + days * DAY, "closes_at": self.t + (days + 2) * DAY, "quorum": 5000, **kw}; vid = self.v.create("m1", "Olga", "election_one_seat", "plurality", ["Ama", "Bola", "Chidi"], **kw)
+        kw = {"opens_at": self.t + days * DAY, "closes_at": self.t + (days + 2) * DAY, "quorum": 3, **kw}; vid = self.v.create("m1", "Olga", "election_one_seat", "plurality", ["Ama", "Bola", "Chidi"], **kw)
         self.d.people("m1", vid, "owner", trustees=list(trustees), maker="Uma", giver="Vic"); self.keys = self.v.key_ceremony("m1", vid, self.rng)
         self.codes = self.v.import_roll("m1", vid, "upload", S.HEADER, rows or S.roll(n), "consent-1")["codes"]; self.v.lock_roll("m1", vid) if lock else None; return vid
     def found(self, vid): return {x["what"]: x["n"] for x in self.d.look("m1", vid)}
@@ -26,12 +26,12 @@ for _n in [n for n in dir(Vot) if n.startswith("test")]: setattr(Desk, _n, None)
 class Tasks(Desk):
     def test_vot29_a_union_vote_with_five_things_wrong(self):
         """A union asks 14 days of notice and half of its members. The vote opens in 10 days with no least turnout, the choice Ama is also a trustee, and the sheets are made and given by one person: 2 errors stop it, 3 warnings (notice 14, quorum 5,000, not tested) are told.
-        Put right one by one: 5, 4, 3, 2, 1, 0 left; then it opens on its day."""
+        Put right one by one: half of 6 is 3 voters; 5, 4, 3, 2, 1, 0 left; then it opens on its day."""
         self.v.set_up_governance("m1", "Olga", "union"); vid = self.ready(days=10, quorum=None, rows=[[f"M{i}", f"Member {i}", f"m{i}@example.org", "", "1"] for i in range(1, 7)], trustees=("ama", "Sam", "Tom"), ways=("online_link", "basic_phone_menu")); self.d.people("m1", vid, "manager", maker="Uma", giver="UMA"); left = []
         self.assertEqual(self.found(vid), {"candidate_trustee": 1, "same_giver": 0, "short_notice": 14, "low_quorum": 5000, "not_tested": 0}); left.append(5)
         with self.assertRaisesRegex(ValueError, "candidate_trustee,same_giver"): self.d.open("m1", vid, "owner")
         self.d.people("m1", vid, "owner", giver="Vic"); left.append(len(self.found(vid))); k = self.d._k(vid); self.d.kept.put(vid, {**k, "trustees": ["Rita", "Sam", "Tom"]}); left.append(len(self.found(vid)))
-        self.v.change_rules("m1", vid, {"quorum": 5000}, "", ["Olga"]); left.append(len(self.found(vid))); self.v.change_rules("m1", vid, {"opens_at": self.t + 14 * DAY, "closes_at": self.t + 16 * DAY}, "", ["Olga"]); left.append(len(self.found(vid)))
+        self.v.change_rules("m1", vid, {"quorum": 3}, "", ["Olga"]); left.append(len(self.found(vid))); self.v.change_rules("m1", vid, {"opens_at": self.t + 14 * DAY, "closes_at": self.t + 16 * DAY}, "", ["Olga"]); left.append(len(self.found(vid)))
         self.assertEqual(self.d.test("m1", vid, "owner", self.rng), {"right": True, "totals": [2, 1, 1]}); left.append(len(self.found(vid))); self.assertEqual(left, [5, 4, 3, 2, 1, 0]); self.d.open("m1", vid, "owner"); self.assertEqual(self.v.votes.get(vid)["state"], "open")
 
     def test_vot30_the_test_before_the_vote(self):
@@ -73,6 +73,14 @@ class Tasks(Desk):
         """9 members: M8 and M9 have no way to be reached, M2 and M3 share an email, and two shareholders are the only ones with 7 and 12 shares. Told: 2, 1 and 2; nothing stops the vote. The log names nobody."""
         rows = [[f"M{i}", f"Member {i}", "" if i > 7 else "m2@example.org" if i == 3 else f"m{i}@example.org", "", {5: "7", 6: "12"}.get(i, "1")] for i in range(1, 10)]; vid = self.ready(rows=rows); f = self.found(vid)
         self.assertEqual({k: f[k] for k in ("no_contact", "same_contact", "share_shows")}, {"no_contact": 2, "same_contact": 1, "share_shows": 2}); self.assertEqual(D.stops(self.d.look("m1", vid)), []); self.assertNotIn("Rita", self.words()); self.assertNotIn("example.org", self.words())
+
+    def test_vot35_more_than_half_of_all_members(self):
+        """A by-law change needs more than half of all 6 members, not of those who came. 3 yes, 0 no: 3 is half, not more, so it fails. 4 yes, 1 no: passes. An outsider's own check of the record says the same."""
+        from tests.test_vote_checker import Checker
+        for yes, no, passes in ((3, 0, False), (4, 1, True)):
+            vid = self.v.create("m1", "Olga", "bylaw", "yes_no", ["yes", "no", "abstain"], majority="absolute"); keys = self.v.key_ceremony("m1", vid, self.rng); codes = self.v.import_roll("m1", vid, "upload", S.HEADER, S.roll(6), "c")["codes"]; self.v.lock_roll("m1", vid); self.v.open("m1", vid)
+            for i in range(yes + no): c = codes[f"M{i + 1}"]; self.v.cast("m1", vid, c, self.lock(vid, c, [1, 0, 0] if i < yes else [0, 1, 0], str(i)))
+            self.codes, self.keys = codes, keys; self.assertIs(self.count(vid)["passed"], passes); code, steps = Checker.run_tool(self, json.loads(json.dumps(list(self.v.record(vid))))); self.assertEqual(code, 0, steps)
 
     def test_the_shared_cases_are_current(self):
         self.assertEqual(open(vote_desk_vectors.OUT, encoding="utf-8").read(), json.dumps(vote_desk_vectors.build(), ensure_ascii=False, indent=1) + "\n")
