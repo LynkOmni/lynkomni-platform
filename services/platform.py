@@ -173,6 +173,7 @@ class Platform(_Base):
         s.track_links = TrackLinks(s)                         # private tracking links and requests from the tracker (catalog/track-links.v1.json)
         from services.person_chats import PersonChats
         s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
+        s.flow.on_tick.append(s.books.rates.tick)              # the central bank's daily rates, once their ledger item is switched on
         s.flow.on_tick.append(lambda kind, subjects, now: s.account.elsewhere.tell(now) and [] if kind == "minutely" else [])      # apps signed in to with LynkOmni hear of a sign-out
         from services.contact_centre import ContactCentre, register as register_contact_11
         s.contact = ContactCentre(s)                          # LynkChat's contact centre: queues, people, reply times (build section 11)

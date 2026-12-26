@@ -13,6 +13,7 @@ from core import accounts as AC
 from core import books as B
 from core.regions import country
 from services.improvements import Table, _cur
+from services.reference_rates import ReferenceRates
 
 SENSITIVE = {"payroll": "payroll", "manual": "manual_journal", "reversal": "reversal", "opening_balance": "opening_balance", "write_off": "write_off"}
 
@@ -22,6 +23,7 @@ class Books:
         s.p, s.now, db = p, now, p.c.store.db
         s.bills, s.claims, s.assets = Table(db, "acc_bills"), Table(db, "acc_claims"), Table(db, "acc_assets")
         s.pending, s.settings, s.bank = Table(db, "acc_pending"), Table(db, "acc_settings"), Table(db, "acc_bank")
+        s.rates = ReferenceRates(db=db)                       # the central bank's daily rates, for the books only
 
     # ---- plan, settings, events ----------------------------------------------------------------------------------------------
     def ent(s, m):
@@ -261,6 +263,13 @@ class Books:
         s.settings.put(f"{m}|lock", {"date": date})
         s._emit(m, "lock_date.set", {"lock_date": date})
         return {"closed": True, "journal": jid}
+
+    def revalue_on(s, m, items, currency, base, day, by):
+        """The same at the central bank's reference rate of that day (services/reference_rates.py), which says its source and its own day. Without one nothing is posted."""
+        r = s.rates.on(currency, base, day) if s.rates else None
+        if r is None:
+            raise ValueError("no reference rate is known for that day: type one with its source")
+        return {**s.revalue(m, items, r["num"], r["den"], by), "rate": r}
 
     def revalue(s, m, items, num, den, by):
         s._need(m, "revaluation", "period-end revaluation")

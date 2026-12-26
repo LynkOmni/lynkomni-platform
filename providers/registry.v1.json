@@ -642,7 +642,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "Rates are placeholders. Show no live-rate claim.",
+   "notes": "Rates are placeholders. Show no live-rate claim. The central bank's daily reference rates are ready for books and reports (services/reference_rates.py ReferenceRates); they are for information only and never price an exchange, a bill or a plan, which need a licensed live source.",
    "integrate": [
     "Sign the agreement and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -4002,7 +4002,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "GATE UPDATE (blueprint 90): for zones that charge or allow by emission class. A class nobody can give is unknown and is never guessed; without a partner the site keeps its own list.",
+   "notes": "GATE UPDATE (blueprint 90): for zones that charge or allow by emission class. A class nobody can give is unknown and is never guessed; without a partner the site keeps its own list. The Dutch and the British register are ready to be switched on (services/emission_registers.py).",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
