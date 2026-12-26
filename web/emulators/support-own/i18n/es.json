@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "8f47b8da0ba22c2b278bd92c7dbf32d39c9bdcd1738f121887726621b0562ed6",
+ "source_sha256": "f6d12c48d4c19e09368973c2eb817fea9596df902db31466164ac06d83a927a0",
  "texts": {
   "gw_slug": "Dirección web",
   "ohl_read": "Lo he leído",
@@ -22,7 +22,7 @@
   "ohp_go": "Usar este cambio",
   "ohp_late": "Es demasiado tarde para deshacerlo.",
   "ohp_new": "Añadido",
-  "ohp_nobody": "Nadie puede responder",
+  "ohp_nobody": "Con este cambio nadie podría responder a algunas preguntas. Asígneles primero un equipo o un asesor.",
   "ohp_none": "Todavía no hay tickets resueltos para probarlo.",
   "ohp_now": "Ahora",
   "ohp_res": "Equipo correcto a la primera: {before} de {n} hoy, {after} de {n} con el cambio.",
@@ -498,6 +498,17 @@
   "sup_start": "Enviar",
   "sup_text_hint": "La impresora de recibos se paró tras la actualización",
   "sup_text_missing": "Escriba primero qué pasó.",
-  "title": "Centro de ayuda de su negocio"
+  "title": "Centro de ayuda de su negocio",
+  "oha_from": "Ocultar este ticket a",
+  "oha_give": "Dar sus tickets a compañeros",
+  "oha_rule": "No pueden abrirlo ni encontrarlo.",
+  "oha_split": "Separar el otro problema",
+  "oha_split_box": "El otro problema",
+  "oha_split_rule": "Escriba solo el otro problema. Se convierte en un ticket propio y el cliente ve los dos.",
+  "ohr_ad_first": "{place}: {n} de {all} preguntas no se resolvieron a la primera. La mayoría eran sobre: {kind}.",
+  "ohv_by_lang": "Por idioma",
+  "ohw_board": "Tablero de tickets",
+  "sud_word": "Prometer una respuesta en una hora",
+  "sud_word_on": "Prometiste una respuesta antes de {time}."
  }
 }

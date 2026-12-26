@@ -53,7 +53,7 @@ function owpAsk(L: OwpLook, st: OwpState): string {
     <button type="button" class="owp-send" data-act="owp:send">${olvButtonHtml(L, m, m.chat.shape, false, st.logos.get(`${st.brand}:icon`) ?? "")}<span class="${olSay(m.chat.words, L.lang) ? "sr" : ""}">${esc(t("sup_start"))}</span></button></section>`;
 }
 const OWP_STEP = { waiting: "owp_received", with_helper: "sup_s_with", for_customer: "owp_you", solved: "sup_s_resolved", closed: "sup_s_resolved" } as const;
-const owpStep = (L: OwpLook, t: OhTicket): string => `${L.t(OWP_STEP[t.step])}${t.answered === null && t.solved === null ? ` · ${L.t("owp_by", { time: L.when(t.promise) })}` : ""}`;
+const owpStep = (L: OwpLook, t: OhTicket): string => `${L.t(OWP_STEP[t.step])}${t.answered === null && t.solved === null ? ` · ${L.t("owp_by", { time: L.when(t.word ? Math.min(t.word.until, t.promise) : t.promise) })}` : t.word ? ` · ${L.t("owp_by", { time: L.when(t.word.until) })}` : ""}`;
 function owpList(L: OwpLook, st: OwpState): string {
   const { t, esc } = L, list = owpMine(st); return `<section class="sup-card"><h2>${esc(t("owp_cases"))}</h2>${list.length ? `<ul class="sup-list" data-order="fixed" data-why="time_size">${list.map((x) => `<li class="sup-row"><button type="button" class="sup-q" data-act="owp:open:${esc(x.id)}"><span class="sup-title" dir="auto">${esc(x.text)}</span><span>${esc(owpStep(L, x))}</span><span class="sup-ref"><bdi>${esc(x.ref)}</bdi></span></button></li>`).join("")}</ul>` : `<p>${esc(t("owp_none"))}</p>`}</section>`;
 }

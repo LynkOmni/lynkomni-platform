@@ -201,6 +201,16 @@ class PlanLines(unittest.TestCase):
         self.assertEqual(self.k.start_trial("kivu", "ama")["until"], MON + 14 * 86400); self.assertEqual(self.k.of("kivu").tier, "pro"); self.do("ama", "add_team", {"name": "Money", "hours": "h1"})
         now[0] += 14 * 86400; d = self.k.of("kivu"); self.assertEqual((d.tier, len(d.teams)), ("free", 2)); self.assertEqual(self.k.start_trial("kivu", "ama")["why"], "same")
 
+    def test_somebody_ill_a_lost_connection_a_promise_and_a_ticket_kept_from_a_person(self):
+        self.k.tier = lambda b: "pro"; self.do("ama", "add_person", {"id": "ben", "name": "Ben", "role": "helper", "teams": ["t1"], "langs": ["en"]}); self.k.on_shift("kivu", "ama", False, MON); self.k.on_shift("kivu", "ben", True, MON)
+        t = self.ask()["id"]; d = lambda: self.k.of("kivu"); self.assertEqual(d().find(t)["helper"], "ben"); self.k.on_shift("kivu", "ama", True, MON)
+        self.k.presence("kivu", "ben", False, MON); self.assertEqual(d().find(t)["helper"], "ben"); self.k.presence("kivu", "ben", True, MON + 30); self.k.tick("kivu", MON + 600); self.assertEqual(d().find(t)["helper"], "ben")
+        self.k.presence("kivu", "ben", False, MON + 660); self.k.tick("kivu", MON + 900); self.assertEqual(d().find(t)["helper"], "ama"); self.k.presence("kivu", "ben", True, MON + 960)
+        self.do("ama", "give_word", t, MON // 60 + 90, at=MON + 960); self.assertEqual(self.k.seen_by_customer("kivu", "jean")[0]["word"], MON // 60 + 90)
+        self.do("ben", "keep_from", t, ["ama"], at=MON + 960, ok=False); self.do("ama", "keep_from", t, ["ben"], at=MON + 960); self.assertFalse(d().sees("ben", t)); self.do("ben", "away", "ama", at=MON + 960, ok=False)
+        self.k.desks.clear(); self.assertEqual(d().find(t)["notFor"], ["ben"])
+        for w in ("jean", "Jean", "delivery", "Ben"): self.assertNotIn(w, self.log())
+
 
 class OpenApi(unittest.TestCase):
     """LynkSupport API: a business's own app, with its own key, on that business's desk only."""

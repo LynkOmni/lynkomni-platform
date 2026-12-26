@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8f47b8da0ba22c2b278bd92c7dbf32d39c9bdcd1738f121887726621b0562ed6",
+ "source_sha256": "f6d12c48d4c19e09368973c2eb817fea9596df902db31466164ac06d83a927a0",
  "texts": {
   "gw_slug": "Àdírẹ́sì wẹ́ẹ̀bù",
   "ohl_read": "Mo ti kà á",
@@ -22,7 +22,7 @@
   "ohp_go": "Lo àyípadà yìí",
   "ohp_late": "Ó ti pẹ́ jù láti yí èyí padà.",
   "ohp_new": "A ti fi kún un",
-  "ohp_nobody": "Kò sí ẹni tó lè dáhùn",
+  "ohp_nobody": "Pẹ̀lú àyípadà yìí, kò sí ẹni tó lè dáhùn àwọn ìbéèrè kan. Kọ́kọ́ fún wọn ní ẹgbẹ́ tàbí olùrànlọ́wọ́.",
   "ohp_none": "Kò tíì sí tíkẹ́ẹ̀tì tí a yanjú láti dán an wò.",
   "ohp_now": "Báyìí",
   "ohp_res": "Ẹgbẹ́ tó tọ́ ní ìgbà àkọ́kọ́: {before} nínú {n} lónìí, {after} nínú {n} pẹ̀lú àyípadà.",
@@ -498,6 +498,17 @@
   "sup_start": "Fi ránṣẹ́",
   "sup_text_hint": "Ẹ̀rọ ìtẹ̀wé dúró lẹ́yìn ìmúdójúìwọ̀n",
   "sup_text_missing": "Ẹ kọ́kọ́ kọ ohun tó ṣẹlẹ̀.",
-  "title": "Tábìlì ìrànlọ́wọ́ fún òwò yín"
+  "title": "Tábìlì ìrànlọ́wọ́ fún òwò yín",
+  "oha_from": "Fi tíkẹ́ẹ̀tì yìí pamọ́ fún",
+  "oha_give": "Fún àwọn ẹlẹgbẹ́ ní tíkẹ́ẹ̀tì wọn",
+  "oha_rule": "Wọn kò lè ṣí i, wọn kò sì lè rí i.",
+  "oha_split": "Ya ìṣòro kejì sọ́tọ̀",
+  "oha_split_box": "Ìṣòro kejì",
+  "oha_split_rule": "Kọ ìṣòro kejì nìkan. Yóò di tíkẹ́ẹ̀tì tirẹ̀, oníbàárà yóò sì rí méjèèjì.",
+  "ohr_ad_first": "{place}: ìbéèrè {n} nínú {all} ni a kò yanjú nígbà àkọ́kọ́. Púpọ̀ wọn jẹ́ nípa: {kind}.",
+  "ohv_by_lang": "Gẹ́gẹ́ bí èdè",
+  "ohw_board": "Pátákó tíkẹ́ẹ̀tì",
+  "sud_word": "Ṣèlérí ìdáhùn láàárín wákàtí kan",
+  "sud_word_on": "O ṣèlérí ìdáhùn kí ó tó di {time}."
  }
 }

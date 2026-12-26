@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "8f47b8da0ba22c2b278bd92c7dbf32d39c9bdcd1738f121887726621b0562ed6",
+ "source_sha256": "f6d12c48d4c19e09368973c2eb817fea9596df902db31466164ac06d83a927a0",
  "texts": {
   "gw_slug": "Webadresse",
   "ohl_read": "Ich habe es gelesen",
@@ -22,7 +22,7 @@
   "ohp_go": "Diese Änderung verwenden",
   "ohp_late": "Zum Rückgängigmachen ist es zu spät.",
   "ohp_new": "Hinzugefügt",
-  "ohp_nobody": "Niemand kann antworten",
+  "ohp_nobody": "Mit dieser Änderung könnte niemand einige Fragen beantworten. Geben Sie ihnen zuerst ein Team oder einen Helfer.",
   "ohp_none": "Es gibt noch keine gelösten Tickets zum Testen.",
   "ohp_now": "Jetzt",
   "ohp_res": "Gleich das richtige Team: {before} von {n} heute, {after} von {n} mit der Änderung.",
@@ -498,6 +498,17 @@
   "sup_start": "Senden",
   "sup_text_hint": "Der Bondrucker geht seit dem Update nicht mehr",
   "sup_text_missing": "Schreiben Sie zuerst, was passiert ist.",
-  "title": "Hilfe-Center für Ihr Unternehmen"
+  "title": "Hilfe-Center für Ihr Unternehmen",
+  "oha_from": "Dieses Ticket verbergen vor",
+  "oha_give": "Tickets an Kollegen geben",
+  "oha_rule": "Sie können es weder öffnen noch finden.",
+  "oha_split": "Anderes Problem abtrennen",
+  "oha_split_box": "Das andere Problem",
+  "oha_split_rule": "Schreiben Sie nur das andere Problem. Es wird ein eigenes Ticket, und der Kunde sieht beide.",
+  "ohr_ad_first": "{place}: {n} von {all} Fragen wurden nicht beim ersten Mal gelöst. Die meisten betrafen: {kind}.",
+  "ohv_by_lang": "Nach Sprache",
+  "ohw_board": "Ticket-Übersicht",
+  "sud_word": "Antwort in einer Stunde versprechen",
+  "sud_word_on": "Sie haben eine Antwort bis {time} versprochen."
  }
 }

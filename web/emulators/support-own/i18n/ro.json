@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "8f47b8da0ba22c2b278bd92c7dbf32d39c9bdcd1738f121887726621b0562ed6",
+ "source_sha256": "f6d12c48d4c19e09368973c2eb817fea9596df902db31466164ac06d83a927a0",
  "texts": {
   "gw_slug": "Adresa web",
   "ohl_read": "L-am citit",
@@ -22,7 +22,7 @@
   "ohp_go": "Folosește schimbarea",
   "ohp_late": "Este prea târziu pentru a anula asta.",
   "ohp_new": "Adăugat",
-  "ohp_nobody": "Nimeni nu poate răspunde",
+  "ohp_nobody": "Cu această schimbare, nimeni nu ar putea răspunde la unele întrebări. Dați-le mai întâi o echipă sau un consultant.",
   "ohp_none": "Încă nu sunt tichete rezolvate pe care să încercați.",
   "ohp_now": "Acum",
   "ohp_res": "Echipa potrivită din prima: {before} din {n} azi, {after} din {n} cu schimbarea.",
@@ -498,6 +498,17 @@
   "sup_start": "Trimiteți",
   "sup_text_hint": "Imprimanta s-a oprit după actualizare",
   "sup_text_missing": "Scrieți mai întâi ce s-a întâmplat.",
-  "title": "Centrul de ajutor al firmei dumneavoastră"
+  "title": "Centrul de ajutor al firmei dumneavoastră",
+  "oha_from": "Ascundeți acest tichet de",
+  "oha_give": "Dați tichetele colegilor",
+  "oha_rule": "Nu îl pot deschide și nu îl pot găsi.",
+  "oha_split": "Separă cealaltă problemă",
+  "oha_split_box": "Cealaltă problemă",
+  "oha_split_rule": "Scrieți doar cealaltă problemă. Devine un tichet separat, iar clientul le vede pe amândouă.",
+  "ohr_ad_first": "{place}: întrebări nerezolvate din prima: {n} din {all}. Cele mai multe erau despre: {kind}.",
+  "ohv_by_lang": "Pe limbă",
+  "ohw_board": "Panoul de tichete",
+  "sud_word": "Promiteți un răspuns într-o oră",
+  "sud_word_on": "Ați promis un răspuns până la {time}."
  }
 }

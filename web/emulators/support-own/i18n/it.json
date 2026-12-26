@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "8f47b8da0ba22c2b278bd92c7dbf32d39c9bdcd1738f121887726621b0562ed6",
+ "source_sha256": "f6d12c48d4c19e09368973c2eb817fea9596df902db31466164ac06d83a927a0",
  "texts": {
   "gw_slug": "Indirizzo web",
   "ohl_read": "L'ho letto",
@@ -22,7 +22,7 @@
   "ohp_go": "Usa questa modifica",
   "ohp_late": "È troppo tardi per annullare.",
   "ohp_new": "Aggiunto",
-  "ohp_nobody": "Nessuno può rispondere",
+  "ohp_nobody": "Con questa modifica nessuno potrebbe rispondere ad alcune domande. Assegni prima una squadra o un operatore.",
   "ohp_none": "Non ci sono ancora ticket risolti su cui provarla.",
   "ohp_now": "Ora",
   "ohp_res": "Squadra giusta al primo colpo: {before} su {n} oggi, {after} su {n} con la modifica.",
@@ -498,6 +498,17 @@
   "sup_start": "Invia",
   "sup_text_hint": "La stampante si è fermata dopo l'aggiornamento",
   "sup_text_missing": "Scriva prima che cosa è successo.",
-  "title": "Assistenza della sua attività"
+  "title": "Assistenza della sua attività",
+  "oha_from": "Nasconda questo ticket a",
+  "oha_give": "Dia i suoi ticket ai colleghi",
+  "oha_rule": "Non possono aprirlo né trovarlo.",
+  "oha_split": "Separa l’altro problema",
+  "oha_split_box": "L’altro problema",
+  "oha_split_rule": "Scriva solo l’altro problema. Diventa un ticket a parte e il cliente li vede entrambi.",
+  "ohr_ad_first": "{place}: {n} domande su {all} non sono state risolte al primo tentativo. La maggior parte riguardava: {kind}.",
+  "ohv_by_lang": "Per lingua",
+  "ohw_board": "Bacheca dei ticket",
+  "sud_word": "Prometti una risposta entro un'ora",
+  "sud_word_on": "Hai promesso una risposta entro {time}."
  }
 }
