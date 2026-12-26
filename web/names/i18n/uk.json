@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Курси та навчання",
   "nm_acc": "Бухгалтерія",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} має нову назву: {name}. Більше нічого не змінюється.",
   "nm_rewards": "Лояльність",
   "nm_safety": "Безпека і скарги",
+  "nm_saver": "Знижка за кілька тарифів",
   "nm_say": "Вимовляється: {spoken}",
   "nm_school": "Управління школою",
   "nm_sdk": "Набори для розробки",

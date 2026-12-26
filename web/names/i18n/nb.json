@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Kurs og opplæring",
   "nm_acc": "Regnskap",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} har fått nytt navn: {name}. Ingenting annet endres.",
   "nm_rewards": "Lojalitet",
   "nm_safety": "Sikkerhet og rapportering",
+  "nm_saver": "Rabatt for flere abonnementer",
   "nm_say": "Si det: {spoken}",
   "nm_school": "Skoleadministrasjon",
   "nm_sdk": "Programvarepakker",

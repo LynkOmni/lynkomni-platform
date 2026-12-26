@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Darussa da horo",
   "nm_acc": "Lissafi",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} ya sami sabon suna: {name}. Babu wani abu da zai canza.",
   "nm_rewards": "Aminci",
   "nm_safety": "Tsaro da bayar da rahoto",
+  "nm_saver": "Rangwame don tsari fiye da ɗaya",
   "nm_say": "Ana fadarsa haka: {spoken}",
   "nm_school": "Gudanar da makaranta",
   "nm_sdk": "Kayan aikin manhaja",

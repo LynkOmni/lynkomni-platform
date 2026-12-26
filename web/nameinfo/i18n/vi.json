@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -56,6 +56,7 @@
   "nma_recover": "Theo dõi các khoản thanh toán thất bại để khách có thể trả lại.",
   "nma_rewards": "Thưởng khách quen bằng điểm, ưu đãi và thẻ quà tặng.",
   "nma_safety": "Báo cáo sự cố an toàn và nhận trợ giúp nhanh.",
+  "nma_saver": "Càng thêm gói, càng tiết kiệm.",
   "nma_school": "Điều hành nhà trường: các lớp, học phí, điểm số và phụ huynh.",
   "nma_sdk": "Bộ mã dựng sẵn để tạo ứng dụng.",
   "nma_sentry": "Nhận cảnh báo về trộm cắp, can thiệp và sự cố.",

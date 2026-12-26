@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Kursy i szkolenia",
   "nm_acc": "Księgowość",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} ma nową nazwę: {name}. Nic więcej się nie zmienia.",
   "nm_rewards": "Lojalność",
   "nm_safety": "Bezpieczeństwo i zgłoszenia",
+  "nm_saver": "Rabat za kilka planów",
   "nm_say": "Wymowa: {spoken}",
   "nm_school": "Zarządzanie szkołą",
   "nm_sdk": "Zestawy programistyczne",

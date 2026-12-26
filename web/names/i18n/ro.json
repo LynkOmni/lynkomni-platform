@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Cursuri și formare",
   "nm_acc": "Contabilitate",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} are un nume nou: {name}. Nimic altceva nu se schimbă.",
   "nm_rewards": "Fidelizare",
   "nm_safety": "Siguranță și raportare",
+  "nm_saver": "Reducere pentru mai multe planuri",
   "nm_say": "Spune-l: {spoken}",
   "nm_school": "Administrarea școlii",
   "nm_sdk": "Kituri software",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
  "texts": {
   "nma_academy": "创建和学习课程，含课时和证书。",
   "nma_acc": "把账本、开支和报表整理得井井有条。",
@@ -56,6 +56,7 @@
   "nma_recover": "跟进失败的付款，让顾客可以再次付款。",
   "nma_rewards": "用积分、优惠和礼品卡回馈老顾客。",
   "nma_safety": "报告安全问题，快速获得帮助。",
+  "nma_saver": "每加一个套餐，就省得更多。",
   "nma_school": "管理学校：班级、学费、成绩和家长。",
   "nma_sdk": "用于开发应用的现成代码包。",
   "nma_sentry": "接收盗窃、篡改和事件提醒。",

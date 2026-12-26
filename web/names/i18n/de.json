@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Kurse & Schulungen",
   "nm_acc": "Buchhaltung",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} hat einen neuen Namen: {name}. Sonst ändert sich nichts.",
   "nm_rewards": "Treue",
   "nm_safety": "Sicherheit und Meldungen",
+  "nm_saver": "Rabatt für mehrere Tarife",
   "nm_say": "Gesprochen: {spoken}",
   "nm_school": "Schulverwaltung",
   "nm_sdk": "Software-Kits",

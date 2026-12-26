@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Курсеви и обука",
   "nm_acc": "Рачуноводство",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} има ново име: {name}. Ништа друго се не мења.",
   "nm_rewards": "Лојалност",
   "nm_safety": "Безбедност и пријаве",
+  "nm_saver": "Попуст за више планова",
   "nm_say": "Изговор: {spoken}",
   "nm_school": "Управљање школом",
   "nm_sdk": "Програмски пакети",

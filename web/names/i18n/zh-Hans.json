@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "课程与培训",
   "nm_acc": "记账",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} 有了新名称：{name}。其他一切不变。",
   "nm_rewards": "会员积分",
   "nm_safety": "安全与举报",
+  "nm_saver": "多套餐折扣",
   "nm_say": "读法：{spoken}",
   "nm_school": "学校管理",
   "nm_sdk": "软件工具包",

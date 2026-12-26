@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
  "texts": {
   "nma_academy": "Buat dan ikuti kursus, dengan pelajaran dan sertifikat.",
   "nma_acc": "Jaga pembukuan, pengeluaran dan laporan Anda tetap rapi.",
@@ -56,6 +56,7 @@
   "nma_recover": "Tindak lanjuti pembayaran gagal agar pelanggan bisa membayar lagi.",
   "nma_rewards": "Beri hadiah pelanggan setia dengan poin, penawaran dan kartu hadiah.",
   "nma_safety": "Laporkan masalah keselamatan dan dapatkan bantuan dengan cepat.",
+  "nma_saver": "Makin hemat dengan setiap paket yang Anda tambahkan.",
   "nma_school": "Kelola sekolah: kelas, biaya, nilai dan orang tua.",
   "nma_sdk": "Paket kode siap pakai untuk membuat aplikasi.",
   "nma_sentry": "Dapatkan peringatan pencurian, gangguan dan insiden.",

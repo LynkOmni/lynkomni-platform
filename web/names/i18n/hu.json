@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Tanfolyamok és képzés",
   "nm_acc": "Könyvelés",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} új nevet kapott: {name}. Más nem változik.",
   "nm_rewards": "Hűségprogram",
   "nm_safety": "Biztonság és bejelentés",
+  "nm_saver": "Kedvezmény több csomagra",
   "nm_say": "Mondd így: {spoken}",
   "nm_school": "Iskolaigazgatás",
   "nm_sdk": "Szoftvercsomagok",

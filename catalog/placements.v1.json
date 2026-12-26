@@ -3724,6 +3724,17 @@
    "section": 5
   },
   {
+   "id": "lynksaver",
+   "kind": "service",
+   "what": "LynkSaver, the discount for several plans: the orbit in the top bar and on the home page, and Pricing",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
    "id": "map_people_free",
    "kind": "service",
    "places": [

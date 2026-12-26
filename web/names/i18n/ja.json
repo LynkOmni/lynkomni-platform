@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "コースと研修",
   "nm_acc": "会計",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} の新しい名前は {name} です。ほかは何も変わりません。",
   "nm_rewards": "ポイント",
   "nm_safety": "安全と通報",
+  "nm_saver": "複数プランの割引",
   "nm_say": "読み方：{spoken}",
   "nm_school": "学校運営",
   "nm_sdk": "ソフトウェアキット",

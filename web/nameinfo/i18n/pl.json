@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
  "texts": {
   "nma_academy": "Twórz kursy i ucz się z lekcjami i certyfikatami.",
   "nma_acc": "Utrzymuj porządek w księgach, wydatkach i raportach.",
@@ -56,6 +56,7 @@
   "nma_recover": "Ponawiaj nieudane płatności, aby klienci mogli zapłacić ponownie.",
   "nma_rewards": "Nagradzaj wiernych klientów punktami, ofertami i kartami podarunkowymi.",
   "nma_safety": "Zgłoś problem z bezpieczeństwem i szybko uzyskaj pomoc.",
+  "nma_saver": "Oszczędzaj więcej z każdym dodanym planem.",
   "nma_school": "Prowadź szkołę: klasy, opłaty, oceny i rodzice.",
   "nma_sdk": "Gotowe zestawy kodu do tworzenia aplikacji.",
   "nma_sentry": "Otrzymuj alerty o kradzieży, ingerencji i zdarzeniach.",

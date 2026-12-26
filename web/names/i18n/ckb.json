@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "خول و ڕاهێنان",
   "nm_acc": "ژمێریاری",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} ناوێکی نوێی هەیە: {name}. هیچی تر ناگۆڕێت.",
   "nm_rewards": "دڵسۆزی",
   "nm_safety": "سەلامەتی و ڕاپۆرت",
+  "nm_saver": "داشکاندن بۆ چەند پلانێک",
   "nm_say": "بەم شێوەیە بیڵێ: {spoken}",
   "nm_school": "بەڕێوەبردنی قوتابخانە",
   "nm_sdk": "کیتی نەرمەکاڵا",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Μαθήματα και εκπαίδευση",
   "nm_acc": "Λογιστική",
@@ -75,6 +75,7 @@
   "nm_renamed": "Το {old} έχει νέο όνομα: {name}. Τίποτε άλλο δεν αλλάζει.",
   "nm_rewards": "Επιβράβευση",
   "nm_safety": "Ασφάλεια και αναφορές",
+  "nm_saver": "Έκπτωση για πολλά προγράμματα",
   "nm_say": "Πείτε το: {spoken}",
   "nm_school": "Διαχείριση σχολείου",
   "nm_sdk": "Πακέτα λογισμικού",

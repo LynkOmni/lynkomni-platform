@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Kursus & latihan",
   "nm_acc": "Perakaunan",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} mempunyai nama baharu: {name}. Tiada apa lagi yang berubah.",
   "nm_rewards": "Kesetiaan",
   "nm_safety": "Keselamatan dan laporan",
+  "nm_saver": "Diskaun untuk beberapa pelan",
   "nm_say": "Sebutannya: {spoken}",
   "nm_school": "Pengurusan sekolah",
   "nm_sdk": "Kit perisian",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Àwọn ẹ̀kọ́ àti ìdánilẹ́kọ̀ọ́",
   "nm_acc": "Ìṣirò owó",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} ní orúkọ tuntun: {name}. Kò sí ohun mìíràn tó yí padà.",
   "nm_rewards": "Ìdúróṣinṣin",
   "nm_safety": "Ààbò àti ìròyìn",
+  "nm_saver": "Ẹ̀dínwó fún ètò púpọ̀",
   "nm_say": "Bí a ṣe ń pè é: {spoken}",
   "nm_school": "Ìṣàkóso ilé-ìwé",
   "nm_sdk": "Irinṣẹ́ ètò",

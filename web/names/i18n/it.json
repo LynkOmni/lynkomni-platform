@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Corsi e formazione",
   "nm_acc": "Contabilità",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} ha un nuovo nome: {name}. Non cambia nient'altro.",
   "nm_rewards": "Fedeltà",
   "nm_safety": "Sicurezza e segnalazioni",
+  "nm_saver": "Sconto per più piani",
   "nm_say": "Si pronuncia: {spoken}",
   "nm_school": "Gestione scolastica",
   "nm_sdk": "Kit software",

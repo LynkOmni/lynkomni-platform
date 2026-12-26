@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
  "texts": {
   "nma_academy": "建立和學習課程，含課堂和證書。",
   "nma_acc": "把帳本、開支和報表整理得井井有條。",
@@ -56,6 +56,7 @@
   "nma_recover": "追蹤失敗的付款，讓顧客可以再次付款。",
   "nma_rewards": "用點數、優惠和禮品卡回饋老顧客。",
   "nma_safety": "回報安全問題，快速獲得協助。",
+  "nma_saver": "每加一個方案，就省得更多。",
   "nma_school": "管理學校：班級、學費、成績和家長。",
   "nma_sdk": "用於開發應用程式的現成程式碼套件。",
   "nma_sentry": "接收竊盜、竄改和事件提醒。",

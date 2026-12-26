@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old}의 새 이름은 {name}입니다. 다른 것은 바뀌지 않습니다.",
   "nm_rewards": "적립",
   "nm_safety": "안전 및 신고",
+  "nm_saver": "여러 요금제 할인",
   "nm_say": "읽는 법: {spoken}",
   "nm_school": "학교 관리",
   "nm_sdk": "소프트웨어 키트",

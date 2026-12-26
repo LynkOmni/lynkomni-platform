@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Kozi na mafunzo",
   "nm_acc": "Uhasibu",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} ina jina jipya: {name}. Hakuna kingine kinachobadilika.",
   "nm_rewards": "Uaminifu",
   "nm_safety": "Usalama na kuripoti",
+  "nm_saver": "Punguzo la mipango mingi",
   "nm_say": "Hutamkwa hivi: {spoken}",
   "nm_school": "Usimamizi wa shule",
   "nm_sdk": "Vifaa vya programu",

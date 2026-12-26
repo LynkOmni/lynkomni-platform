@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "ڪورس ۽ تربيت",
   "nm_acc": "حساب ڪتاب",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} جو نئون نالو: {name}. ٻيو ڪجهه به نٿو بدلجي.",
   "nm_rewards": "وفاداري",
   "nm_safety": "حفاظت ۽ رپورٽ",
+  "nm_saver": "ڪيترن پلانن تي رعايت",
   "nm_say": "ائين چئو: {spoken}",
   "nm_school": "اسڪول جو انتظام",
   "nm_sdk": "سافٽ ويئر ڪٽون",

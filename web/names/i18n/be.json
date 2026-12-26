@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Курсы і навучанне",
   "nm_acc": "Бухгалтарыя",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} мае новае імя: {name}. Больш нічога не мяняецца.",
   "nm_rewards": "Лаяльнасць",
   "nm_safety": "Бяспека і паведамленні",
+  "nm_saver": "Зніжка за некалькі тарыфаў",
   "nm_say": "Вымаўленне: {spoken}",
   "nm_school": "Кіраванне школай",
   "nm_sdk": "Праграмныя наборы",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "課程與培訓",
   "nm_acc": "記帳",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} 有了新名稱：{name}。其他一切不變。",
   "nm_rewards": "會員點數",
   "nm_safety": "安全與檢舉",
+  "nm_saver": "多方案折扣",
   "nm_say": "讀法：{spoken}",
   "nm_school": "學校管理",
   "nm_sdk": "軟體開發套件",

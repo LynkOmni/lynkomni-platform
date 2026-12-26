@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "3e4093a0556bd5802f03444819e85948f6a82a97d9e76fbdbb5398f754780828",
  "texts": {
   "nma_academy": "Creează și urmează cursuri, cu lecții și certificate.",
   "nma_acc": "Ține în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -56,6 +56,7 @@
   "nma_recover": "Urmărește plățile eșuate ca clienții să poată plăti din nou.",
   "nma_rewards": "Răsplătește clienții fideli cu puncte, oferte și carduri cadou.",
   "nma_safety": "Raportează o problemă de siguranță și primește ajutor rapid.",
+  "nma_saver": "Economisiți mai mult cu fiecare plan adăugat.",
   "nma_school": "Conduce o școală: clase, taxe, note și părinți.",
   "nma_sdk": "Kituri de cod gata făcute pentru a construi aplicații.",
   "nma_sentry": "Primește alerte despre furt, manipulare și incidente.",

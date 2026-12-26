@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "3387f63791045f7b7d91cd3a3a5aa0c3a2800662a606c44c5b8de8483f078c7f",
  "texts": {
   "nm_academy": "Khóa học & đào tạo",
   "nm_acc": "Kế toán",
@@ -75,6 +75,7 @@
   "nm_renamed": "{old} có tên mới: {name}. Mọi thứ khác giữ nguyên.",
   "nm_rewards": "Khách hàng thân thiết",
   "nm_safety": "An toàn và báo cáo",
+  "nm_saver": "Giảm giá khi dùng nhiều gói",
   "nm_say": "Cách đọc: {spoken}",
   "nm_school": "Quản lý trường học",
   "nm_sdk": "Bộ công cụ phần mềm",

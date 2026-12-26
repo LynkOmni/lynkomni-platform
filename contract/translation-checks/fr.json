@@ -112,20 +112,6 @@
    "retranslated": 0,
    "texts": 51
   },
-  "button-phone": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-24",
-   "fingerprint": "0bfa1ad6bb40ce36fb85862a7481ac009508ed2e7ce4e03502a1ffa5700f31f0",
-   "retranslated": 0,
-   "texts": 82
-  },
   "chat": {
    "checks": [
     "counts",
@@ -210,20 +196,6 @@
    "retranslated": 0,
    "texts": 68
   },
-  "ideas": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-22",
-   "fingerprint": "d65e4940bfa3669ade5d548d8ae08d221e2032305c77c9073dd674aefb25543d",
-   "retranslated": 1,
-   "texts": 83
-  },
   "kitchen-screen": {
    "checks": [
     "counts",
@@ -294,20 +266,6 @@
    "retranslated": 2,
    "texts": 29
   },
-  "merchant-phone": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-24",
-   "fingerprint": "75a935f047decdb32584441a14e27394145e2b06fee0314aa37635ad089f6267",
-   "retranslated": 2,
-   "texts": 794
-  },
   "mesh-relay": {
    "checks": [
     "counts",
@@ -377,20 +335,6 @@
    "fingerprint": "3a9343385ea347e0493eeb0f58c6b729bfe8ffb1ec775edb99b7cc6933c6cdf4",
    "retranslated": 0,
    "texts": 17
-  },
-  "partner-hub": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-24",
-   "fingerprint": "1309a1dce93b0349c1bae532ffda6b8a788a9de136510bf80f9d7c9ab018c1d9",
-   "retranslated": 0,
-   "texts": 233
   },
   "permissions": {
    "checks": [
@@ -504,20 +448,6 @@
    "retranslated": 1,
    "texts": 151
   },
-  "shell": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-24",
-   "fingerprint": "80e00c5fad892f4f59271284dec8f5ce8ed76f49912dd88a170407785051ef0a",
-   "retranslated": 0,
-   "texts": 1535
-  },
   "status-page": {
    "checks": [
     "counts",
@@ -629,20 +559,6 @@
    "fingerprint": "15246469d2cd0c0b0cd2966df13afe211b8146304c05e41af44707a8363788ae",
    "retranslated": 0,
    "texts": 14
-  },
-  "waysin": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-24",
-   "fingerprint": "a4856214e02edf7383ebf42a58d5d3b08182a731ccbc9997569c1f167afc60f0",
-   "retranslated": 3,
-   "texts": 323
   },
   "work": {
    "checks": [
