@@ -50,6 +50,7 @@ class QuerySite:
         create table if not exists qy_speed(owner text, site text, day text, page text, device text, kind text, step integer, n integer, primary key(owner, site, day, page, device, kind, step));
         create table if not exists qy_moved_to(owner text, site text, old text, new text, at integer, read_at integer, state text, told text, primary key(owner, site, old));
         create table if not exists qy_listing(owner text, site text, address text, at integer, read_at integer, state text, missing text, primary key(owner, site, address));
+        create table if not exists qy_who(owner text, name text, person text, primary key(owner, name));
         create table if not exists qy_fix(id integer primary key, owner text, site text, page text, part text, was text, now text, state text, by_who text, approved_by text, live_at integer, reason text, made integer);
         create table if not exists qy_face(owner text, site text, page text, title text, descr text, h1 text, lang text, primary key(owner, site, page));
         create table if not exists qy_door(ticket text primary key, owner text, address text, lang text, at integer, answer text);
@@ -157,11 +158,21 @@ class QuerySite:
         s.q.keep._own(owner, d["site"]); r, to, me = s._last(owner, d["page"], d["check"]), d["to"], s.q.keep.who
         if not r: raise Refused("not_found")
         if to not in FIX["moves"][r["state"]] or (to == "undone" and now - r["live_at"] > FIX["undo_days"] * Q.DAY): raise Refused("wrong_state")
-        if to == "approved" and r["by"] == me and s.others(owner, me): raise Refused("same_person")
+        if to == "approved" and s.whose(owner, r["by"]) == s.whose(owner, me) and s.others(owner, me): raise Refused("same_person")
         why = " ".join(str(d.get("reason") or "").split())[:300]
         if to == "refused" and not why: raise Refused("needs_reason")
         s.db.execute("update qy_fix set state=?, approved_by=case when ?='approved' then ? else approved_by end, live_at=case when ?='live' then ? else live_at end, reason=? where id=?", (to, to, me, to, now, why or None, r["id"]))
         return d["site"]
+
+    def whose(s, owner, name):
+        """The person behind a name shown on a screen, also after that person changed the name; the name itself where nobody said."""
+        r = s.db.execute("select person from qy_who where owner=? and name=?", (owner, name)).fetchone(); return r[0] if r else name
+
+    def named(s, owner, person, name, user=""):
+        """The name this person goes by in this business. A name somebody else goes by here, or once did, carries the username too."""
+        for n in (name, f"{name} {user}".strip(), f"{name} {person}"):
+            if n: s.db.execute("insert or ignore into qy_who values(?,?,?)", (owner, n, person))
+            if n and s.whose(owner, n) == person: s.db.commit(); return n
 
     def fixes(s, owner, site): return [dict(zip(("page", "check", "before", "after", "state", "by", "approved_by", "live_at", "reason"), r)) for r in s.db.execute("select page, part, was, now, state, by_who, approved_by, live_at, reason from qy_fix where owner=? and site=? order by id", (owner, site))]
 

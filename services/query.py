@@ -521,7 +521,7 @@ class QueryCloud:
 class QueryAutomations:
     """The automations the cloud runs by itself. Those that read rankings or links run on the engines' own results, handed in by the desk."""
 
-    def __init__(s, platform, cloud): s.p, s.q = platform, cloud
+    def __init__(s, platform, cloud): s.p, s.q, s.read_on = platform, cloud, None
 
     def _tell(s, m, kind, ref, aid): s.p.c.store.append(m, "server", "AlertSent", {"kind": kind, "ref": ref, "by_automation": aid})
 
@@ -530,10 +530,10 @@ class QueryAutomations:
         for site in s.q.sites(subject):
             k = s.q.watch(subject, site, now)
             if k: s._tell(subject, k, site, "query-watch"); out.append({"site": site, "kind": k})
-        return out or None
+        return {"websites": out} if out else None
 
     def crawl(s, subject, payload, now=None):
-        n = len(s.q.check.step(now)); return {"visited": n} if n else None
+        s.q.check.step(now)                                    # every minute, so it leaves no line in the history: a day has more minutes than runs, and the check itself says what it read
 
     def weekly_check(s, subject, payload, now=None):
         s.q.tidy_all(now)
@@ -567,7 +567,7 @@ class QueryAutomations:
         return {"ask_again": len(l)} if l else None
 
     def ask_answers(s, subject, payload, now=None):
-        n = s.q.asks.step(subject, now, 5); return {"asked": n} if n else None
+        s.q.asks.step(subject, now, 5)                         # as above
 
     def rivals_week(s, subject, payload, now=None):
         n = s.q.rivals.week(subject, now); return {"waiting": n} if n else None
@@ -582,7 +582,7 @@ class QueryAutomations:
         n = s.q.rivals.month(now); return {"websites": n} if n else None
 
     def open_copy(s, subject, payload, now=None):
-        n = s.q.begin.step(now); return {"files": n} if n else None
+        s.q.begin.step(now)                                    # as above
 
     def rising(s, subject, payload, now=None):
         l = s.q.begin.week(subject, now); return {"words": l} if l else None
@@ -593,7 +593,9 @@ class QueryAutomations:
         return {"words": [x["word"] for x in l]} if l else None
 
     def robot_lists(s, subject, payload, now=None):
-        n = s.q.see.robot_lists(now); return {"lists": n} if n else None
+        day = _now(now) // DAY                                 # one reading serves every business
+        if s.read_on == day: return None
+        s.read_on = day; n = s.q.see.robot_lists(now); return {"lists": n} if n else None
 
     def tell_engines(s, subject, payload, now=None):
         d = s.q.see.tell(subject, now); return {"told": d} if d else None
@@ -669,5 +671,5 @@ def register(flow, platform, cloud):
     from services.flow import REGISTER
     a = QueryAutomations(platform, cloud)
     for aid, fn in a.handlers().items():
-        if aid in REGISTER: flow.handle(aid, fn)
+        if aid in REGISTER: flow.handle(aid, lambda f, m, p, t, fn=fn: fn(m, p, t))         # LynkFlow hands itself over first
     return a

@@ -191,9 +191,9 @@ class Cloud(unittest.TestCase):
 
     def test_watch_and_automations(self):
         now = [answer(503)]; p = platform(); q = Q.QueryCloud(p, visit=site(lambda a: now[0])); q.add_site("m", "https://a.example/"); a = Q.QueryAutomations(p, q)
-        self.assertEqual(a.watch("m", {})[0]["kind"], "query_site_down"); self.assertIsNone(a.watch("m", {}), "told once"); now[0] = answer(); self.assertIsNone(a.watch("m", {}))
-        now[0] = answer(body=b"<meta name='description' content='noindex is a word'><p>noindex</p>"); self.assertIsNone(a.watch("m", {})); now[0] = answer(body=b"<meta name=robots content='noindex'>"); self.assertEqual(a.watch("m", {})[0]["kind"], "query_site_hidden"); self.assertEqual(len(p.said), 2)
-        self.assertEqual(a.weekly_check("m", {}, 0), {"waiting": 1}); self.assertIsNone(a.crawl("m", {}, 0)); self.assertEqual(a.crawl("m", {}, 1), {"visited": 1}); [a.crawl("m", {}, 60 * i) for i in range(1, 40)]; self.assertIsNone(a.crawl("m", {}, 3000)); self.assertFalse(q.check.running("m", q.sites("m")[0]))
+        self.assertEqual(a.watch("m", {})["websites"][0]["kind"], "query_site_down"); self.assertIsNone(a.watch("m", {}), "told once"); now[0] = answer(); self.assertIsNone(a.watch("m", {}))
+        now[0] = answer(body=b"<meta name='description' content='noindex is a word'><p>noindex</p>"); self.assertIsNone(a.watch("m", {})); now[0] = answer(body=b"<meta name=robots content='noindex'>"); self.assertEqual(a.watch("m", {})["websites"][0]["kind"], "query_site_hidden"); self.assertEqual(len(p.said), 2)
+        self.assertEqual(a.weekly_check("m", {}, 0), {"waiting": 1}); went = []; step = q.check.step; q.check.step = lambda *x: went.extend(l := step(*x)) or l; a.crawl("m", {}, 0); self.assertIsNone(a.crawl("m", {}, 1), "no line in the history every minute"); self.assertEqual(len(went), 1); [a.crawl("m", {}, 60 * i) for i in range(1, 40)]; self.assertIsNone(a.crawl("m", {}, 3000)); self.assertFalse(q.check.running("m", q.sites("m")[0]))
         a.page_moved("m", {"from": "/a", "to": "/b"}); d = q.drafts("m")[0]; self.assertEqual(d["to"], "/b")
         for who, role in (("LynkAssist", "owner"), ("x", "staff")):
             with self.assertRaises(PermissionError): q.decide("m", d["id"], who, role, True)
