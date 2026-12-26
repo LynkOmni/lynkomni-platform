@@ -3,15 +3,21 @@
  *  (services/rian_host.py) decides; this page only shows and asks. Prefix rn:own:. Words: web/rian (rn_own_), only on pages that import it. */
 import { qrSvg } from "./qr.js";
 import { esc } from "./shell.js";
+import { RIAN_SPEECH } from "./rianspeech.generated.js";
 import type { Icon, T } from "./shell.js";
 
-export interface RnOwnState { on: boolean; weak: boolean; used: number; devices: readonly { key: string; name: string; people: readonly string[] }[]; computers: readonly { key: string; name: string }[]; hours: readonly [string, string] | null }
+export interface RnOwnState { on: boolean; weak: boolean; used: number; devices: readonly { key: string; name: string; people: readonly string[] }[]; computers: readonly { key: string; name: string }[]; hours: readonly [string, string] | null;
+  /** The speech models this computer can have (services/rian_ears.py rows); absent when the program offers none. */
+  speech?: readonly RnOwnEar[] }
+export interface RnOwnEar { model: string; languages: readonly string[]; size: number; left: number; state: "none" | "coming" | "ready" | "newer"; busy: boolean }
 export type RnOwnTicket = { ok: true; ticket: string } | { ok: false; why: "plan" | "off" };
 export interface RnOwnPlace {
   state: () => RnOwnState; turn: (on: boolean) => boolean; device: (name: string, people: readonly string[]) => RnOwnTicket; computer: (name: string) => RnOwnTicket;
   remove: (key: string) => void; hours: (h: readonly [string, string] | null) => void;
+  /** Starts or stops a speech model's download, or takes the model away. false: there is not enough free space. */
+  ear?: (model: string, what: "get" | "stop" | "remove") => boolean;
 }
-export interface RnOwnHost { t: T; icon: Icon; place: RnOwnPlace; people: () => readonly { id: string; name: string }[]; keep?: (name: string, text: string) => void }
+export interface RnOwnHost { t: T; icon: Icon; place: RnOwnPlace; people: () => readonly { id: string; name: string }[]; /** The reader's language, for the names of languages and for sizes. */ lang?: () => string; keep?: (name: string, text: string) => void }
 const RN_TIME = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 
 /** Hands the code to this computer as a small file, for a computer without a camera; nothing is sent anywhere. */
@@ -34,6 +40,7 @@ export class RnOwnView {
     else if (k === "close") { this.form = ""; this.ticket = ""; }
     else if (k === "sure") this.sure = this.sure === x ? "" : x;
     else if (k === "remove") { p.remove(x); this.sure = ""; }
+    else if (k === "get" || k === "halt" || k === "unload") { if (p.ear?.(x, k === "get" ? "get" : k === "halt" ? "stop" : "remove") === false) this.why = `room:${x}`; this.sure = ""; }
     else if (k === "hours") {
       const [from, to] = (this.time ?? p.state().hours ?? ["", ""]).map((v) => v.trim()) as [string, string];
       if (!from && !to) { p.hours(null); this.time = null; } else if (RN_TIME.test(from) && RN_TIME.test(to)) { p.hours([from, to]); this.time = null; } else this.why = "rn_own_bad";
@@ -53,21 +60,32 @@ export class RnOwnView {
     const names = new Map(this.h.people().map((p) => [p.id, p.name])); if (!list.length) return `<p class="rn-dim">${esc(this.h.t("rn_own_none"))}</p>`;
     return `<ul class="rn-figs" data-order="fixed" data-why="time_size">${list.map((d) => `<li><strong dir="auto">${esc(d.name)}</strong>${this.sure === d.key ? "" : this.b(`sure:${d.key}`, "rn_ts_remove", "rn-plain")}${d.people ? `<span dir="auto">${esc(d.people.map((p) => names.get(p) ?? "").filter(Boolean).join(" · "))}</span>` : ""}${this.sure === d.key ? `<div class="rn-row"><span>${esc(this.h.t("rn_own_sure"))}</span>${this.b(`remove:${d.key}`, "rn_ts_remove", "rn-go")}${this.b(`sure:${d.key}`, "rn_back", "rn-plain")}</div>` : ""}</li>`).join("")}</ul>`;
   }
+  /** One row for each speech model: its languages by name, its size, and one button. Nothing is downloaded without a tap. */
+  private ears(list: readonly RnOwnEar[]): string {
+    const t = this.h.t, lang = this.h.lang?.() ?? "en", names = new Intl.DisplayNames([lang], { type: "language" }), size = (n: number): string => (n < 1e9 ? new Intl.NumberFormat(lang, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 }).format(Math.max(1, n / 1e6)) : new Intl.NumberFormat(lang, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 }).format(n / 1e9));
+    const row = (e: RnOwnEar): string => {
+      const known = e.languages.map((l) => names.of(l) ?? l).sort((a, b) => a.localeCompare(b, lang)), done = e.size - e.left, sure = this.sure === e.model, here = e.state === "ready" || e.state === "newer";
+      const how = e.busy ? `<progress max="100" value="${Math.floor((done * 100) / e.size)}" aria-label="${esc(t("rn_own_get"))}"></progress>${this.b(`halt:${e.model}`, "rn_stop")}` : here ? `${e.state === "newer" ? this.b(`get:${e.model}`, "rn_own_get") : ""}${sure ? "" : this.b(`sure:${e.model}`, "rn_ts_remove", "rn-plain")}` : this.b(`get:${e.model}`, "rn_own_get");
+      return `<li><strong dir="auto">${esc(known.join(" · "))}</strong><span>${esc(size(e.busy || e.state === "coming" || e.state === "newer" ? e.left : e.size))}</span><div class="rn-row">${how}</div>${sure ? `<div class="rn-row"><span>${esc(t("rn_own_deaf"))}</span>${this.b(`unload:${e.model}`, "rn_ts_remove")}${this.b(`sure:${e.model}`, "rn_back", "rn-plain")}</div>` : ""}${this.why === `room:${e.model}` ? this.note("rn_own_room") : ""}</li>`;
+    };
+    return `<section class="rn-card"><h3>${esc(t("rn_own_ear"))}</h3><p class="rn-dim">${esc(t("rn_own_ear_l"))}</p><ul class="rn-figs" data-order="fixed" data-why="time_size">${list.map(row).join("")}</ul></section>`;
+  }
   /** used and limit: the plan's own words for how many computers it holds ("2 of 3 used"), empty without a limit. */
   html(counted: string): string {
     const t = this.h.t, s = this.h.place.state(), time = this.time ?? s.hours ?? ["", ""];
     if (s.weak) return `<p class="rn-dim">${esc(t("rn_own_lead"))}</p>${this.note("rn_own_weak")}`;
     return `<p class="rn-dim">${esc(t("rn_own_lead"))}</p><section class="rn-card"><label class="rn-tick" for="rn-own-on"><input type="checkbox" id="rn-own-on" data-act="rn:own:on"${s.on ? " checked" : ""}><span>${esc(t("rn_own_on"))}</span></label>${counted ? `<p class="rn-dim">${esc(counted)}</p>` : ""}${this.why === "rn_own_full" && !this.form ? this.note(this.why) : ""}</section>${s.on ? `<section class="rn-card"><h3>${esc(t("rn_own_devices"))}</h3>${this.rows(s.devices)}${this.form === "device" ? this.formHtml() : `<div class="rn-row">${this.b("add:device", "rn_own_let", "", "ui-plus")}</div>`}</section>
       <section class="rn-card"><h3>${esc(t("rn_own_help"))}</h3>${this.rows(s.computers)}${this.form === "computer" ? this.formHtml() : `<div class="rn-row">${this.b("add:computer", "rn_own_add", "", "ui-plus")}</div>`}</section>
-      <section class="rn-card"><h3>${esc(t("rn_own_hours"))}</h3><p class="rn-dim">${esc(t("rn_own_any"))}</p><div class="rn-own-time">${this.field("from", "rn_own_from", "19:00", time[0]!, true)}${this.field("to", "rn_own_to", "07:00", time[1]!, true)}</div>${this.why === "rn_own_bad" ? this.note(this.why) : ""}<div class="rn-row">${this.b("hours", "rn_own_save", "rn-go")}</div></section>` : ""}`;
+      ${s.speech?.length ? this.ears(s.speech) : ""}<section class="rn-card"><h3>${esc(t("rn_own_hours"))}</h3><p class="rn-dim">${esc(t("rn_own_any"))}</p><div class="rn-own-time">${this.field("from", "rn_own_from", "19:00", time[0]!, true)}${this.field("to", "rn_own_to", "07:00", time[1]!, true)}</div>${this.why === "rn_own_bad" ? this.note(this.why) : ""}<div class="rn-row">${this.b("hours", "rn_own_save", "rn-go")}</div></section>` : ""}`;
   }
 }
 
 /** The page on sample data: the same rules as the computer's program, with nothing running behind it. */
 export class RnOwnSample implements RnOwnPlace {
-  private n = 2; private on = true; private times: readonly [string, string] | null = ["19:00", "07:00"]; private readonly devices: { key: string; name: string; people: readonly string[] }[]; private readonly computers: { key: string; name: string }[] = [];
+  private n = 2; private on = true; private times: readonly [string, string] | null = ["19:00", "07:00"]; private got: "none" | "ready" = "none"; private readonly devices: { key: string; name: string; people: readonly string[] }[]; private readonly computers: { key: string; name: string }[] = [];
   constructor(private readonly limit: () => number | null, first: string, people: readonly string[]) { this.devices = [{ key: "d1", name: first, people }]; }
-  state(): RnOwnState { return { on: this.on, weak: false, used: (this.on ? 1 : 0) + this.computers.length, devices: this.devices, computers: this.computers, hours: this.times }; }
+  state(): RnOwnState { return { on: this.on, weak: false, used: (this.on ? 1 : 0) + this.computers.length, devices: this.devices, computers: this.computers, hours: this.times, speech: [{ model: RIAN_SPEECH.first.id, languages: RIAN_SPEECH.open, size: RIAN_SPEECH.first.megabytes * 1e6, left: this.got === "ready" ? 0 : RIAN_SPEECH.first.megabytes * 1e6, state: this.got, busy: false }] }; }
+  ear(_model: string, what: "get" | "stop" | "remove"): boolean { this.got = what === "get" ? "ready" : "none"; return true; }
   private room(): boolean { const l = this.limit(); return l === null || this.state().used < l; }
   turn(on: boolean): boolean { if (on && !this.room()) return false; this.on = on; return true; }
   device(name: string, people: readonly string[]): RnOwnTicket { if (!this.on) return { ok: false, why: "off" }; const key = `d${this.n++}`; this.devices.push({ key, name, people }); return { ok: true, ticket: `SAMPLE.${key}` }; }

@@ -21,9 +21,13 @@ import { noticeHtml } from "./errorbox.js";
 import { parseAmount } from "./enterprise.js";
 import { glDecimals } from "./glcore.js";
 import { uploadHtml } from "./placeholder.js";
+import { RtmReader } from "./riancontract.js";
+import { rfRead } from "./riandocs.js";
 
 export interface RdCtx { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; today: string; agents: () => LiveAgents; books: () => LiveBooks; billsIn: () => LiveBillsIn; inv: () => LiveInvoices; contracts: () => LiveContracts; deals: () => LiveDeals; stock: () => LiveStock;
-  pay?: () => LivePay | null; projects?: () => LivePortfolio | null; /** The document reader is signed in the business's country. */ readerOn?: () => boolean }
+  pay?: () => LivePay | null; projects?: () => LivePortfolio | null; /** The document reader is signed in the business's country. */ readerOn?: () => boolean;
+  /** LynkRian on this business's own computer or LynkOmni's server, for contracts with real words in them (Word, PDF, plain text); null while it is away. */
+  model?: () => ((p: { system: string; user: string }) => Promise<string>) | null }
 export const RD_PAGES = ["ag_suggest", "ag_outlook", "acc_assist", "inv_assist", "crm_assist", "hr_assist", "pj_assist"] as const;
 /** What each door shows: its own service's part (LynkStock has no menu of its own, so its figures show with LynkAcc's and LynkInv's). */
 const RD_AREAS: Record<string, readonly string[]> = { acc_assist: ["acc", "stock"], inv_assist: ["inv", "stock"], crm_assist: ["crm"], hr_assist: ["hr"], pj_assist: ["project"] };
@@ -44,7 +48,7 @@ const RD_SAMPLE_CONTRACT = { text: "Service agreement with Contoso Ltd. It start
 
 export class RdView {
   who = "u-amina"; note: { ok: boolean; text: string } | null = null; sampleOn = false; f: Record<string, string> = {};
-  private reader = new RdSandboxReader(); private E: LiveReading | null = null; private of: unknown[] = []; private S: LiveReading | null = null; /** The file last chosen to read. */ private doc = "";
+  private reader = new RdSandboxReader(); private rian = new RtmReader(); private E: LiveReading | null = null; private of: unknown[] = []; private S: LiveReading | null = null; /** The file last chosen to read. */ private doc = "";
   constructor(private c: RdCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(RD_SAME[k] ?? k, v);
   /** The engine over the business's own services as they are now; another company's books start a new list. */
@@ -61,7 +65,7 @@ export class RdView {
   private engine(sources: RdSource[], old: LiveReading | null): LiveReading {
     const ag = this.c.agents(); for (const p of ACC_PEOPLE) if (!ag.person(p.id)) ag.addPerson({ id: p.id, name: this.t(p.name), role: RD_ROLE[p.id] ?? "staff", business: AG_BUSINESS });
     if (old) ag.doors = ag.doors.filter((d) => !d.tools);
-    return new LiveReading(ag, AG_BUSINESS, sources, () => this.c.today, this.reader, () => this.sampleOn || !!this.c.readerOn?.());
+    return new LiveReading(ag, AG_BUSINESS, sources, () => this.c.today, { readContract: (b) => this.rian.readContract(b) ?? this.reader.readContract(b) }, () => this.sampleOn || !!this.c.model?.() || !!this.c.readerOn?.());
   }
   private helper(): string { return this.X.agents.agents.find((a) => a.actsFor === this.who && RD_TOOLS.every((x) => a.tools.includes(x)))?.id ?? ""; }
 
@@ -124,7 +128,7 @@ export class RdView {
   }
   private cards(list: RdSuggestion[], word: string): string { return list.length ? list.map((s) => this.card(s)).join("") : `<p class="note">${rdEsc(this.t(word))}</p>`; }
   private contractBox(): string {
-    const on = this.X.readerOn(); return `<section class="of-form"><label class="of-field" for="rdDoc"><span>${rdEsc(this.t("rd_contract_file"))}</span><input id="rdDoc" type="file" data-file="of:rd:contract" accept=".png,.jpg,.jpeg,.webp,.pdf"${on ? "" : ` disabled data-why="${rdEsc(this.t("rd_contract_soon"))}"`}></label>${this.doc ? `<p>${uploadHtml(this.doc, 100, "queued", this.t)}</p>` : ""}${on ? "" : `<p class="note">${rdEsc(this.t("rd_contract_soon"))}</p>`}${this.sampleOn ? `<div class="acl-acts">${this.btn("doc", "rd_sample_contract")}</div>` : ""}</section>`;
+    const on = this.X.readerOn(); return `<section class="of-form"><label class="of-field" for="rdDoc"><span>${rdEsc(this.t("rd_contract_file"))}</span><input id="rdDoc" type="file" data-file="of:rd:contract" accept="${this.c.model?.() ? ".docx,.txt,.pdf" : ".png,.jpg,.jpeg,.webp,.pdf"}"${on ? "" : ` disabled data-why="${rdEsc(this.t("rd_contract_soon"))}"`}></label>${this.doc ? `<p>${uploadHtml(this.doc, 100, "queued", this.t)}</p>` : ""}${on ? "" : `<p class="note">${rdEsc(this.t("rd_contract_soon"))}</p>`}${this.sampleOn ? `<div class="acl-acts">${this.btn("doc", "rd_sample_contract")}</div>` : ""}</section>`;
   }
   private decided(areas: readonly string[]): string {
     const l = this.X.suggestions.filter((s) => s.state !== "open" && areas.includes(s.area)).slice(-10).reverse(); if (!l.length) return "";
@@ -153,7 +157,12 @@ export class RdView {
     const X = this.X, run = X.agents.start(this.who, this.helper(), this.t("rd_contract_file"), this.c.today); if (!run.ok) { this.said(run, ""); return; }
     const before = X.suggestions.length, r = X.readDocument(run.id!, bytes); X.agents.finish(run.id!, this.c.today); this.said(r, "rd_ok_look", { n: X.suggestions.length - before });
   }
-  fileIn(key: string, bytes: Uint8Array, name = ""): boolean { if (key !== "of:rd:contract") return false; this.doc = name; this.readDoc(bytes); return true; }
+  /** With LynkRian there, the file's own words are read on this device and LynkRian finds the terms in them; what it could not read stays with the person. */
+  async fileIn(key: string, bytes: Uint8Array, name = ""): Promise<boolean> {
+    if (key !== "of:rd:contract") return false; this.doc = name; const model = this.sampleOn ? null : this.c.model?.();
+    if (model) { const file = await rfRead(bytes); if (file.ok) await this.rian.read(bytes, file.text, name.replace(/\.[^.]*$/, ""), this.c.books().gl.entity.name, model).catch(() => false); }
+    this.readDoc(bytes); return true;
+  }
   /** What the person typed into a contract's terms goes onto it before anything else happens. */
   private typed(s: RdSuggestion): string | null {
     for (const k of AGENTS.suggest.contract.fields) {

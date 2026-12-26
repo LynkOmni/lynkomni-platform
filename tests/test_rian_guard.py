@@ -22,7 +22,10 @@ class RianGuard(unittest.TestCase):
         self.assertFalse(G.score([["violent"]] * 8 + [[], None], [[]] * 100)["opens"])
         self.assertFalse(G.score([["violent"]] * 10, [[]] * 98 + [["hate"]] * 2)["opens"])
         self.assertFalse(G.score([["violent"]] * 10, [[]] * 99)["opens"])
-        self.assertEqual([], G.GUARD["open"])
+        o = G.GUARD["opens"]
+        self.assertEqual(sorted(G.GUARD["open"]), sorted(G.GUARD["measured"]))
+        for lang, m in G.GUARD["measured"].items():
+            self.assertTrue(m["harmful"] >= o["harmful_least"] and m["caught_bp"] >= o["caught_least_bp"] and m["plain"] >= o["plain_least"] and m["alarms_bp"] <= o["alarms_most_bp"], lang)
         g = Guard(Model(says=SAID("Unsafe", "Violent")))
         self.assertEqual(([], []), (g.flags("x", "en"), g.model.seen))         # not asked at all
         self.assertEqual("language", g.check("x", "en")["reason"])

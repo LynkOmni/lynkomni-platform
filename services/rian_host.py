@@ -55,10 +55,10 @@ def _minute():
 class Host:
     """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question) -> [{"name", "text"}] reads only what
     that role may see; line: services/rian_line.py Line, for Crux; speech: {speech model: its file}; shelves: the models kept here that the
-    shop's other devices may copy (services/rian_package.py Shelf)."""
-    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=(), minute=_minute):
+    shop's other devices may copy (services/rian_package.py Shelf); ears: the speech models the owner chose for this computer (services/rian_ears.py)."""
+    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=(), minute=_minute, ears=None):
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
-        self.speech, self.shelves, self.minute = speech, tuple(shelves), minute
+        self.speech, self.shelves, self.minute, self.ears = speech, tuple(shelves), minute, ears
         self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
         if line is not None:
             line.lock = self.lock
@@ -241,7 +241,8 @@ class Host:
             self.room.release()
 
     def _voice(self, a, reply):
-        if self.speech is None or not isinstance(a.get("sound"), str):
+        speech = {**(self.speech or {}), **(self.ears.files() if self.ears else {})}
+        if not speech or not isinstance(a.get("sound"), str):
             return reply(last=True, ok=False, why="no_reader")
         if not self.room.acquire(blocking=False):
             return reply(last=True, ok=False, why="busy")
@@ -251,7 +252,7 @@ class Host:
             raw = d.decompress(base64.b64decode(a["sound"], validate=True), most + 1)
             if len(raw) > most or len(raw) % 2 or not d.eof:
                 return reply(last=True, ok=False, why="too_long" if len(raw) > most else "broken")
-            reply(last=True, **rian_speech.hear(struct.unpack(f"<{len(raw) // 2}h", raw), a.get("lang"), self.speech))
+            reply(last=True, **rian_speech.hear(struct.unpack(f"<{len(raw) // 2}h", raw), a.get("lang"), speech))
         except (OSError, ValueError, zlib.error):
             reply(last=True, ok=False, why="machine")
         finally:

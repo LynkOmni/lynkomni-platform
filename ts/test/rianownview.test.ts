@@ -19,3 +19,10 @@ test("another computer only within the plan, and hours only as real times", () =
   v.input("from", "20:30"); v.act("hours"); assert.deepEqual(p.state().hours, ["20:30", "07:00"]); v.input("from", ""); v.input("to", ""); v.act("hours"); assert.equal(p.state().hours, null);
   v.act("on"); assert.ok(!/rn:own:add/.test(v.html(""))); assert.equal(p.state().on, false);
 });
+test("speech is downloaded only on a tap, with its languages by name and its size, and goes only after a second tap", () => {
+  const { v, p } = make(3), at = () => p.state().speech![0]!; assert.match(v.html(""), /English · Filipino · French[^<]*Vietnamese<\/strong><span>574 MB/); assert.equal(at().state, "none");
+  v.act(`get:${at().model}`); assert.equal(at().state, "ready"); assert.ok(!v.html("").includes("rn:own:get")); v.act(`sure:${at().model}`); assert.equal(at().state, "ready"); assert.ok(v.html("").includes(W["rn_own_deaf"]!)); v.act(`unload:${at().model}`); assert.equal(at().state, "none");
+  const e = { model: "m", languages: ["fr"], size: 2_400_000_000, left: 600_000_000, state: "coming" as const, busy: true }, asked: string[] = [], place = { ...p, state: () => ({ ...p.state(), speech: [e, { ...e, model: "n", busy: false }] }), ear: (m: string, w: string) => { asked.push(`${w} ${m}`); return w !== "get"; } };
+  const o = new RnOwnView({ t: (k) => W[k]!, icon: () => "", place: place as never, people: () => [], lang: () => "de" }); assert.match(o.html(""), /Französisch<\/strong><span>600 MB<\/span><div class="rn-row"><progress max="100" value="75"/);
+  o.act("halt:m"); o.act("get:n"); assert.deepEqual(asked, ["stop m", "get n"]); assert.equal(o.html("").split(W["rn_own_room"]!).length, 2);                                 // said once, at its own row
+});

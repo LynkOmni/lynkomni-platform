@@ -52,7 +52,7 @@ class RianSpeech(unittest.TestCase):
 
     def test_every_way_it_cannot_hear_is_said(self):
         p, m = self.program("exit 3\n")
-        self.assertEqual("language", H.hear(LOUD, "en", BOTH(m), p)["why"])
+        self.assertEqual("language", H.hear(LOUD, "ha", BOTH(m), p)["why"])          # it has a reader and has not passed its trial
         self.assertEqual("language", H.hear(LOUD, "sm", BOTH(m), p, trial=True)["why"])
         self.assertEqual("machine", H.hear(LOUD, "en", BOTH(m), p, trial=True)["why"])
         self.assertEqual("nothing", H.hear([3, -3] * 500, "en", BOTH(m), p, trial=True)["why"])

@@ -4,5 +4,8 @@
  "models": ["flex", "volt", "crux"],
  "licences": ["apache-2.0", "mit"],
  "part_bytes": 1048576,
+ "folder_files": ["model.bin", "config.json", "vocabulary.json", "vocabulary.txt", "tokenizer.json", "preprocessor_config.json"],
+ "room_left": 2000000000,
+ "speech": "The models of catalog/rian-speech.v1.json travel the same way. On a business's own computer the owner chooses which are downloaded, with their languages and size shown first, and takes one away with one tap (services/rian_ears.py). Only a model with a language that passed its trial is offered. One with a word list of its own travels as one plain archive holding only folder_files. room_left bytes always stay free on the computer.",
  "rule": "LynkOmni signs the list of a model's parts. A device takes a part from the shop's other devices first and from LynkOmni last, and keeps it only when its fingerprint is on the signed list, so a changed copy is refused wherever it comes from. The size still to download is shown first and nothing starts without a yes. An update fetches only the parts that changed, goes on after a power cut, and the old model answers until the new one has passed its own check on this very device; otherwise the old one stays."
 }

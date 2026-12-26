@@ -114,6 +114,8 @@ export interface OfficeCtx {
   portfolio?: () => LivePortfolio | null;
   /** LynkHR's people, handed in so controlling reads head count by cost centre (ts/src/coview.ts). */
   workforce?: () => LiveWorkforce | null;
+  /** LynkRian for reading contracts (ts/src/readview.ts), on a page that reaches the shop's own computer or LynkOmni's server. */
+  contractModel?: () => ((p: { system: string; user: string }) => Promise<string>) | null;
   /** What LynkAssist's chat needs from the page (ts/src/riandemo.ts): the reader's language, the ready answers, places to open and a redraw. */
   chat?: Omit<RoCtx, "t" | "icon" | "day" | "picture">;
   /** LynkHR's payroll runs, for LynkAcc's cash forecast. */
@@ -266,7 +268,7 @@ export class OfficeView {
     if (c.pictures) setChatPictures(c.pictures); this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, ...(c.business ? { business: c.business } : {}) });
     this.fb = new FbView({ t: c.t, icon: c.icon, today: c.today });
     this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today }); this.ro = c.chat ? new RianDemo({ t: c.t, icon: c.icon, day: c.today, picture: (place) => chatPictureHtml(CHAT, "assistant", place), records: () => this.chatRecords(), ...c.chat }) : null;
-    this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}) });
+    this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}), ...(c.contractModel ? { model: c.contractModel } : {}) });
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), health: (name) => { const M = this.dv.motion, q = M.units.filter((u) => u.name.trim().toLowerCase() === name.trim().toLowerCase()), h = q.length === 1 ? M.statusFor(q[0]!.id) : null; return h ? { service: h.service, unsafe: h.unsafe } : null; } });
