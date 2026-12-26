@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-frJZRkbdFgzgtfZM5VYV/bz0AMifFoGGgPbKBWoG3d0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oFxPnGMR/Y7qNaq1fgpyfWWraNjV2Zj9b5RA0kJ0ASU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMesh Relay</title>
 <meta name="description" content="Interactive emulator of LynkMesh: a till with no connection hands a sealed batch of sales to a nearby LynkOmni device that has one. The sale shows sent, awaiting cloud until the cloud accepts it. LynkMesh carries data, never money, and takes no fee.">
@@ -1746,12 +1746,13 @@ const phNum = (n, el) => {
 const phRestored = new Set();
 let phFieldsWired = false;
 function counterText(len, max, el) { return `${phNum(len, el)} / ${phNum(max, el)}`; }
+function showPictures(root) { for (const box of root.getElementsByClassName("ph-pic"))
+    phPicture(box); }
 function enhanceFields(root, t) {
     if (typeof document === "undefined")
         return;
     phWireFields(t);
-    for (const box of root.getElementsByClassName("ph-pic"))
-        phPicture(box);
+    showPictures(root);
     const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
     if (!fields)
         return;

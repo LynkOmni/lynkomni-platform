@@ -78,10 +78,11 @@ class MapCloud:
         """What a customer sees of a business: only what it chose to show."""
         return [{k: p[k] for k in ("place_id", "kind", "name", "at", "landmark")} for p in s.places(owner) if p["public"]]
 
-    def photo(s, owner, place_id, data):
-        """A photo of the gate, by the picture rules of the whole platform (services/images.py); a new one takes the place of the old. None takes it away."""
+    def photo(s, owner, place_id, data, ask=False):
+        """A photo of the gate, by the picture rules of the whole platform (services/images.py); a new one takes the place of the old, None takes it away. ask: the
+        person believes the scan is wrong (a house number is writing too); the photo stays hidden until a person at LynkOmni decides."""
         if not s._row(owner, place_id): raise LookupError("no such place")
-        if data is not None: return s.p.images.add(owner, "gate_photo", data, for_id=place_id)
+        if data is not None: return s.p.images.add(owner, "gate_photo", data, for_id=place_id, ask_for_check=ask)
         for i in s.p.images.shown(owner, "gate_photo", place_id): s.p.images.remove(owner, i)
 
     def remove(s, owner, place_id):

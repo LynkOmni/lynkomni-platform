@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-v/Ip4cfA6ZG1Oj9O92ekQFgKX5pUxQW9NyyK5D8tFKw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NpXzD4FjNApplBaPZRePBpU1znRKuaj7wfO59/Psy0A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Lane Sign on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of the sign over a lane with LynkGate, on any TV with a browser or display board: Welcome, Go, what to pay, Please wait, Full, or Closed with the lane to use instead, with the spaces left and the prices before anyone drives in. The buttons beside it play what happens at the lane. Never a plate or a name.">
@@ -1910,12 +1910,13 @@ const phNum = (n, el) => {
 const phRestored = new Set();
 let phFieldsWired = false;
 function counterText(len, max, el) { return `${phNum(len, el)} / ${phNum(max, el)}`; }
+function showPictures(root) { for (const box of root.getElementsByClassName("ph-pic"))
+    phPicture(box); }
 function enhanceFields(root, t) {
     if (typeof document === "undefined")
         return;
     phWireFields(t);
-    for (const box of root.getElementsByClassName("ph-pic"))
-        phPicture(box);
+    showPictures(root);
     const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
     if (!fields)
         return;

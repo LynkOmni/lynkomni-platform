@@ -263,7 +263,7 @@
     ],
     "default": "none",
     "count": 1,
-    "note": "MAP (LynkMap): a photo of the gate or door of a place somebody saved, so a driver finds it. for_id is the place. A house number may be on it. Only the owner of the place and the people they send its link to see it; location and camera data are removed like every picture's. It writes no event."
+    "note": "MAP (LynkMap): a photo of the gate or door of a place somebody saved, so a driver finds it. for_id is the place. Writing is refused like on every picture; a house number the person wants to keep goes through Ask for a check. Only the owner of the place and the people they send its link to see it; location and camera data are removed like every picture's. It writes no event."
    }
   },
   "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.",
@@ -385,7 +385,10 @@
      "blank",
      "too_dark",
      "too_bright",
-     "blurry"
+     "blurry",
+     "text",
+     "watermark",
+     "code"
     ]
    },
    "logo_note": "A logo's own lettering (up to two lines, like the business name) is part of the mark and allowed; small writing in a corner, faint writing over it and codes are still refused.",

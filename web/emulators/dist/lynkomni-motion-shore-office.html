@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9nOzURAgoac0O4Wzynxn3b+2N6F0odynH5pPJn7TewM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-TvW3agQtaLsCVFSjFx4f+X0A6km4hdnTxzQAZWqSTHU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Shore Office on LynkPC</title>
 <meta name="description" content="Interactive emulator of the computer in the shore office with LynkMotion Sea: sign in with your own PIN and see every boat, the ones that need you first. A boat that is late, silent, off its route or has someone overboard comes to the top with what to do next. Set a new time with a reason, see the crew's certificates and rest, and read or print each voyage's report. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -2279,12 +2279,13 @@ const phNum = (n, el) => {
 const phRestored = new Set();
 let phFieldsWired = false;
 function counterText(len, max, el) { return `${phNum(len, el)} / ${phNum(max, el)}`; }
+function showPictures(root) { for (const box of root.getElementsByClassName("ph-pic"))
+    phPicture(box); }
 function enhanceFields(root, t) {
     if (typeof document === "undefined")
         return;
     phWireFields(t);
-    for (const box of root.getElementsByClassName("ph-pic"))
-        phPicture(box);
+    showPictures(root);
     const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
     if (!fields)
         return;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jZJvuWAzN/0nmfBw1kF3XQ8yK9buWVJ0dKw6OsRaL1Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QYiL9XRHZ0WgdU0HfBaL6Rs9A0ToCfus+6KCZwi7wmo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Operator Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of the desk where a car park, an estate or a toll road sells to the public with LynkGate: sign in with your own PIN, sell a pass, a season permit or valet parking for cash or a card, give money back, settle a charge a driver says is wrong, and share a month's income between the landlord and the operator.">
@@ -1949,12 +1949,13 @@ const phNum = (n, el) => {
 const phRestored = new Set();
 let phFieldsWired = false;
 function counterText(len, max, el) { return `${phNum(len, el)} / ${phNum(max, el)}`; }
+function showPictures(root) { for (const box of root.getElementsByClassName("ph-pic"))
+    phPicture(box); }
 function enhanceFields(root, t) {
     if (typeof document === "undefined")
         return;
     phWireFields(t);
-    for (const box of root.getElementsByClassName("ph-pic"))
-        phPicture(box);
+    showPictures(root);
     const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
     if (!fields)
         return;

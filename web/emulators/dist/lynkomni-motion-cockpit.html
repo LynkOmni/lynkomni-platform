@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OXQyi8q7PW65J0RbOFLMARVz+XIs5g2q11oKTuB7R18='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ul2sRhjAnuM3CcxHsfRHgoYxKxg7mPon1Ko0e/TC+YI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Cockpit on LynkTab</title>
 <meta name="description" content="Interactive emulator of the pilot's tablet with LynkMotion Air: sign in with your own PIN, see what stands against leaving, press each step of the flight as it happens, give a new time with a reason, confirm the flight log, report faults and see your own hours. It is advisory: it does not replace the instruments, charts or air traffic control.">
@@ -1970,12 +1970,13 @@ const phNum = (n, el) => {
 const phRestored = new Set();
 let phFieldsWired = false;
 function counterText(len, max, el) { return `${phNum(len, el)} / ${phNum(max, el)}`; }
+function showPictures(root) { for (const box of root.getElementsByClassName("ph-pic"))
+    phPicture(box); }
 function enhanceFields(root, t) {
     if (typeof document === "undefined")
         return;
     phWireFields(t);
-    for (const box of root.getElementsByClassName("ph-pic"))
-        phPicture(box);
+    showPictures(root);
     const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
     if (!fields)
         return;

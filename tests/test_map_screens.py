@@ -615,6 +615,7 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.set_input_files("#mpGate", good)
             pg.wait_for_selector("#mpPhoto img")
             self.assertEqual(pg.get_attribute("#mpPhoto .ph-pic", "aria-label"), "The gate: Home")
+            self.assertIn("gate.png", pg.inner_text("#mpPhoto .ph-upload"), "the photo is sent, and only the cloud confirms it")
             pg.click('#mpPhoto [data-act^="map:gate-off:"]')
             pg.wait_for_timeout(400)
             self.assertEqual(pg.locator("#mpPhoto img").count(), 0)

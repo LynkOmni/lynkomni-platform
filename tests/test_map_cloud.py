@@ -70,6 +70,10 @@ class OnThePlatform(unittest.TestCase):
         one = self.c.photo("ama", a, good); self.assertEqual(self.c.open_link(code, now=T0)["photo"], one["picture_id"]); two = self.c.photo("ama", a, good); self.assertEqual(self.c.open_link(code, now=T0)["photo"], two["picture_id"])
         with self.assertRaises(LookupError): self.c.photo("eve", a, good)
         with self.assertRaises(PictureRefused): self.c.photo("ama", a, b"not a picture")
+        numbered = S.png_bytes(S.with_text(S.scene(800, 800), "SALE 50% OFF", (100, 336), 80))
+        with self.assertRaises(PictureRefused): self.c.photo("ama", a, numbered)
+        held = self.c.photo("ama", a, numbered, ask=True); self.assertEqual(held["state"], "accepted"); self.assertNotIn("photo", self.c.open_link(code, now=T0))
+        self.p.images.decide(held["picture_id"], True, "staff1"); self.assertEqual(self.c.open_link(code, now=T0)["photo"], held["picture_id"])
         self.c.remove("ama", a); self.assertEqual(self.p.images.shown("ama", "gate_photo", a), [])
 
     def test_a_link_ends_by_itself_and_its_code_is_never_kept(self):

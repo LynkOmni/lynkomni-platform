@@ -38,7 +38,7 @@ import { LiveDays } from "./mapday.js";
 import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
 import { pfFix, pfRead } from "./picturefile.js";
 import type { PfRead } from "./picturefile.js";
-import { pictureHtml, showPictures } from "./placeholder.js";
+import { pictureHtml, showPictures, uploadHtml } from "./placeholder.js";
 
 export interface MvFacts { currency: string; tz: string; name: string; locale: string }
 export interface MvPlan { tier: string; name: string; cents: number; gives: string }
@@ -183,13 +183,15 @@ export class MapView extends MapFrame<MvHost> {
   }
   // ---- a photo of the gate: checked on the device, shown to the owner, to whoever gets the place's link, and on arrival
   private refused: PfRead | null = null;
+  /** The photo last sent, and a refused one that waits for a person at LynkOmni: hidden until they decide. */
+  private sending: { id: string; name: string; held: boolean } | null = null;
   private photoHtml(p: MpSpot): string {
     const why = this.refused ? `${markedPictureHtml(this.h.t, this.refused.src, this.refused.problems)}${pictureProblemsHtml(this.h.t, this.refused.problems, "map:gate", "mpGate")}` : "";
-    return `<details id="mpPhoto"${p.photo || this.refused ? " open" : ""}><summary>${this.X("mp_ph")}</summary>${p.photo ? `${pictureHtml(p.photo, this.T("mp_ph_of", { name: p.name }), "4 / 3")}<div class="mp-row">${this.btn(`gate-off:${p.id}`, this.T("mp_remove"))}</div>` : ""}${why}${p.photo ? "" : `<p class="mp-sub">${this.X("mp_ph_why")}</p>${pictureRulesHtml(this.h.t, "gate_photo")}`}<label class="mp-file"><span>${this.X(p.photo ? "bd_change" : "bd_add")}</span><input type="file" id="mpGate" accept="image/png,image/jpeg,image/webp" capture="environment" data-map-photo aria-describedby="mpGate-msg"></label></details>`;
+    return `<details id="mpPhoto"${p.photo || this.refused ? " open" : ""}><summary>${this.X("mp_ph")}</summary>${p.photo ? `${pictureHtml(p.photo, this.T("mp_ph_of", { name: p.name }), "4 / 3")}<div class="mp-row">${this.btn(`gate-off:${p.id}`, this.T("mp_remove"))}</div>` : ""}${this.sending?.id === p.id ? uploadHtml(this.sending.name, 100, this.h.online() ? "sent" : "queued", this.h.t) + (this.sending.held ? noticeHtml(this.h.t, { level: "info", text: this.T("bd_asked") }) : "") : ""}${why}${p.photo ? "" : `<p class="mp-sub">${this.X("mp_ph_why")}</p>${pictureRulesHtml(this.h.t, "gate_photo")}`}<label class="mp-file"><span>${this.X(p.photo ? "bd_change" : "bd_add")}</span><input type="file" id="mpGate" accept="image/png,image/jpeg,image/webp" capture="environment" data-map-photo aria-describedby="mpGate-msg"></label></details>`;
   }
   private photographed(r: PfRead): void {
     const mine = this.chosen && this.live.places.find((x) => x.at[0] === this.chosen!.at[0] && x.at[1] === this.chosen!.at[1]); if (!mine) return;
-    this.refused = r.problems.length ? r : null; if (!r.problems.length) this.live.change(mine.id, { photo: r.src }, "me", mine.v); this.panel();
+    this.refused = r.problems.length ? r : null; this.sending = r.problems.length ? null : { id: mine.id, name: r.name, held: false }; if (!r.problems.length) this.live.change(mine.id, { photo: r.src }, "me", mine.v); this.panel();
   }
   photo(f: Blob, name: string): void { pfRead("gate_photo", f, name, [], (r) => this.photographed(r)); }
   private placeHtml(c: End): string {
@@ -513,8 +515,9 @@ export class MapView extends MapFrame<MvHost> {
     else if (k === "forget" && c) { this.live.remove(v, "me"); this.mx.mine(); this.blank(); this.said = ""; this.chosen = { name: "", at: c.at }; this.panel(true); }
     else if (k === "report" && c) { this.road = `${this.roadAt(c.at)}:${v}`; this.live.report({ road: this.road.split(":")[0]!, kind: v as MpReportKind, by: "me" }); this.said = this.T("mp_reported", { what: this.T(`mp_r_${v}`), road: this.streetAt(c.at) }); this.ways = []; this.panel(true); }
     else if ((k === "closing" || k === "closing2" || k === "marketday") && c) this.dayAct(k, c);
+    else if (k === "gate" && v === "ask" && this.refused && c) { const x = this.live.places.find((q) => q.at[0] === c.at[0] && q.at[1] === c.at[1]); if (x) this.sending = { id: x.id, name: this.refused.name, held: true }; this.refused = null; this.panel(); }
     else if (k === "gate" && this.refused) pfFix("gate_photo", v, this.refused, [], (r) => this.photographed(r));
-    else if (k === "gate-off") { const x = this.live.places.find((q) => q.id === v); if (x) this.live.change(x.id, { photo: null }, "me", x.v); this.panel(); }
+    else if (k === "gate-off") { const x = this.live.places.find((q) => q.id === v); if (x) this.live.change(x.id, { photo: null }, "me", x.v); this.sending = null; this.panel(); }
     else if (k === "second" && this.road) { const [road = "", kind = ""] = this.road.split(":"); this.live.report({ road, kind: kind as MpReportKind, by: `sample-${this.who++}` }); this.road = ""; this.said = this.T("mp_agreed"); this.panel(true); }
     else if (k === "ask" && c) this.ask(v, c); else if (k === "asked") this.asked(this.typed["ask"] ?? "");
     else if (k === "rename" && c) this.rename(c);

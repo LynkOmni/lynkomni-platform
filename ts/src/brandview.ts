@@ -62,7 +62,7 @@ export function pictureRulesHtml(t: T, kind: PicKind): string {
   const dims = (key: string, d: readonly number[]): string => t(key, { w: d[0] ?? 0, h: d[1] ?? 0 });
   const shape = kind === "logo" ? "bd_rule_logo_shape" : (k.ratio[0] ?? 1) > (k.ratio[1] ?? 1) ? "bd_rule_wide" : "bd_rule_square";
   const rows = [dims("bd_rule_best", k.best), dims("bd_rule_min", k.min), dims("bd_rule_max", k.max), t("bd_rule_file", { n: megabytes(k.max_bytes) }),
-    ...(kind === "ad_photo" || kind === "gate_photo" ? [] : [t(shape)]), t("bd_rule_types"), ...(kind === "gate_photo" ? [] : [t(kind === "logo" ? "bd_rule_clean_logo" : "bd_rule_clean")])];
+    ...(kind === "ad_photo" || kind === "gate_photo" ? [] : [t(shape)]), t("bd_rule_types"), t(kind === "logo" ? "bd_rule_clean_logo" : "bd_rule_clean")];
   return `<div class="bd-rules" data-rules="${kind}"><p class="bd-rules-head">${bdEsc(t("bd_rules"))}</p><ul>${rows.map((r) => `<li>${bdEsc(r)}</li>`).join("")}</ul></div>`;
 }
 function problemText(t: T, p: PicProblem): string {
