@@ -1,4 +1,4 @@
-"""What a business can add to an ad at one platform beyond its photo, video and words (LynkAds, ADS piece 8; improvements 177 and 178), on
+"""What a business can add to an ad at one platform beyond its photo, video and words (LynkAds, ADS pieces 8 and 9), on
 catalog/ad-extras.v1.json. The page's twin is ts/src/adextras.ts (contract/vectors/ad-extras.v1.json). No page and no service holds such a list itself."""
 import json, os, re, unicodedata
 
@@ -25,7 +25,8 @@ def offered(formats, goal=""): return [i for i in E if fits(i, formats, goal)]
 
 
 def wrong(i, v, c, have=()):
-    """What is wrong with an extra, each reason once. v: products [ids]; event {name, at: minutes, remind}; links [[words, address]]; offer: its id.
+    """What is wrong with an extra, each reason once. v: products [ids]; event {name, at: minutes, remind}; links [[words, address]]; offer: its id;
+    texts {field: words, "offer": id}; pick [options]; lines [search words]; post {"own": True} or {"code", "last": the last day the creator allows}.
     c: {goods: {id: in stock}, offers: {id: {first, last, goods}}, first, last: days, now: minutes, link}. have: the other extras of the ad."""
     x, out = E[i], []
     if "with" in x and x["with"] not in have: out.append("with")
@@ -45,10 +46,32 @@ def wrong(i, v, c, have=()):
         if len(v) > x["most"] or len({a.casefold() for a in w}) < len(w): out.append("many")
         if any(not 1 <= letters(a, x["wide"]) <= x["letters"] or re.search(r"[!►★]|^\W", a) for a in w): out.append("words")
         if any(not host(b) or host(b) != host(c["link"]) for _, b in v): out.append("site")
-    else:
-        o = c["offers"].get(v)
-        if not o or o["last"] < c["first"] or o["first"] > c["last"]: out.append("offer")
+    elif x["kind"] == "texts":
+        out += [f"text_{f}" for f, n in x["fields"] if not 1 <= letters(v.get(f, "").strip(), x["wide"]) <= n or x.get("no", "\0") in v[f]]
+        if len(x["fields"]) > 2 and v.get("one", "").strip().casefold() == v.get("two", "").strip().casefold() != "": out.append("same")
+        if x.get("offer") and not _runs(c, v.get("offer")): out.append("offer")
+    elif x["kind"] == "pick":
+        if not x["least"] <= len(v) <= x["most"] or set(v) - set(x["options"]): out.append("pick")
+    elif x["kind"] == "lines":
+        w = [line(a) for a in v]
+        if len(v) < x["least"]: out.append("few")
+        if len(v) > x["most"] or len(set(w)) < len(w): out.append("many")
+        if any(not 1 <= len(a[0]) <= x["letters"] for a in w): out.append("lines")
+    elif x["kind"] == "post":
+        if not v.get("own"):
+            if not re.fullmatch(r"#?[A-Za-z0-9+/_-]{16,200}={0,2}", v.get("code", "").strip()): out.append("code")
+            if type(v.get("last")) is not int or v["last"] < c["last"]: out.append("ends")
+    elif not _runs(c, v): out.append("offer")
     return out
+
+
+def _runs(c, i): o = c["offers"].get(i); return bool(o) and o["last"] >= c["first"] and o["first"] <= c["last"]
+
+
+def line(text):
+    """One search word as [the word, how close a search must be]: "word" the phrase, [word] exactly it, otherwise any search that means it."""
+    t = " ".join(unicodedata.normalize("NFC", text).casefold().split())
+    return (t[1:-1].strip(), "exact") if t[:1] == "[" and t[-1:] == "]" else (t[1:-1].strip(), "phrase") if len(t) > 1 and t[0] in "\"\u201c" and t[-1] in "\"\u201d" else (t, "near")
 
 
 def now(i, v, goods, offers, day, have=()):
@@ -58,6 +81,8 @@ def now(i, v, goods, offers, day, have=()):
     if x["kind"] == "products": v = [p for p in v if goods.get(p)]; return v if len(v) >= x["least"] else None
     if x["kind"] == "offer": o = offers.get(v); return v if o and o["first"] <= day <= o["last"] else None
     if x["kind"] == "event": return v if v["at"] // 1440 >= day else None
+    if x.get("offer"): o = offers.get(v["offer"]); return v if o and o["first"] <= day <= o["last"] else None
+    if x["kind"] == "post": return v if v.get("own") or v["last"] >= day else None
     return v
 
 

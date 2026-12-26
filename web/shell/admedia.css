@@ -23,3 +23,4 @@
 .ad-extra + .ad-extra { margin-block-start: 12px; }
 .ad-extra > * { margin-block: 0; }
 .ad-extra .ad-two { grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); }
+.ad-table .of-table tbody th.ad-step { font-weight: 400; padding-inline-start: 14px; } .ad-table th > .sv-sub { display: block; }

@@ -77,6 +77,24 @@ class AdAudiences:
             if not no: out[p] = {"people": self.x.world[p].size(a["ref"], own, goal), "each": self.x.world[p].result_costs(a["ref"], own, goal), "less": less}
         return out
 
+    def like(self, who, seen, goal=""):
+        """What each connected platform says about these people (improvement 196): {platform: {"age"|"gender"|"interests": [[name, per cent]], the most first}}. Only names
+        the register knows and whole per cents; a platform that says nothing is not there, and LynkOmni says nothing of its own."""
+        org = self.x._org(who); out = {}; P = CH.R["people"]; known = {"gender": P["genders"], "interests": P["interests"]}
+        for p, a in sorted(self.x._row(org)["accounts"].items()):
+            own, _, no = self.x.lists.turned(org, p, seen, goal); said = None if no else self.x.world[p].crowd_like(a["ref"], own)
+            rows = {k: sorted(([n, v] for n, v in said[k].items() if type(v) is int and 0 < v <= 100 and (k not in known or n in known[k])), key=lambda r: (-r[1], r[0])) for k in ("age", "gender", "interests") if said and said.get(k)}
+            if any(rows.values()): out[p] = {k: v for k, v in rows.items() if v}
+        return out
+
+    def overlap(self, who, i, j, goal=""):
+        """How far two saved audiences hold the same people, as each platform says: {platform: per cent or None}; "" for a platform that cannot keep to one of them."""
+        org = self.x._org(who); a, b = self._mine(who, i)["who"], self._mine(who, j)["who"]; out = {}
+        for p, acc in sorted(self.x._row(org)["accounts"].items()):
+            x, y = (self.x.lists.turned(org, p, w, goal) for w in (a, b)); n = "" if x[2] or y[2] else self.x.world[p].both(acc["ref"], x[0], y[0])
+            out[p] = n if n == "" or (type(n) is int and 0 <= n <= 100) else None
+        return out
+
     def changes(self, who, seen, new, goal=""):
         """What a choice costs before it is made (improvement 215): {platform: {"people": [before, after], "each": [before, after], "gone": True when
         the platform would drop out}}; a figure no platform gives stays None."""

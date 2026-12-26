@@ -92,7 +92,7 @@ export function adSizeSays(people: readonly [number, number] | null, seen: reado
   if (!people) return ""; if (people[1] < AWH.narrow || (seen && seen[0] > people[1] * AWH.often)) return "narrow"; return seen && seen[1] * AWH.wide < people[0] ? "wide" : "good";
 }
 /** What each platform says: how many people, and how often this money may show the ad to them; null where it says nothing. */
-export type AdSized = Readonly<Record<string, { people: readonly [number, number] | null; seen?: readonly [number, number] | null; /** what the platform says one result costs, in cents */ each?: readonly [number, number] | null }>>;
+export type AdSized = Readonly<Record<string, { people: readonly [number, number] | null; seen?: readonly [number, number] | null; /** what the platform says one result costs, in cents */ each?: readonly [number, number] | null; /** what the platform says these people are like, in per cent, the most first */ like?: Readonly<Record<string, readonly (readonly [string, number])[]>> }>>;
 /** Asks for the size of an audience after every choice; only the answer to the last choice ever counts, whatever arrives when (ADS-43). */
 export class AdSizer {
   private n = 0; private key = ""; now: AdSized | null = null; /** the answer before the last choice, to show what it changed (improvement 215) */ was: AdSized | null = null;

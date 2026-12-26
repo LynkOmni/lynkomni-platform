@@ -71,7 +71,7 @@ export class AdPages {
   private price(L: AdpLook, how: AdHow, p: number): string { return L.t(ADP_HOW[how], { k: new Intl.NumberFormat(L.locale).format(1000), n: how === "share" ? new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(p / 10_000) : L.money(p) }); }
   private num(L: AdpLook, n: number | null): string { return n === null ? "–" : new Intl.NumberFormat(L.locale).format(n); }
   private row(L: AdpLook, word: string, value: string): string { return `<li><span class="sv-main"><span class="sv-nm">${L.esc(L.t(word))}</span></span><span>${L.esc(value)}</span></li>`; }
-  private card(L: AdpLook, words: string, m: AdMedia | null = null, shape: AdShape = "square"): string { return `<aside class="ad-slot"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}</span>${adMediaHtml(L, m, shape, this.h.products?.() ?? [])}<p class="ad-text" dir="auto" data-names="off">${L.esc(words)}</p></aside>`; }
+  private card(L: AdpLook, words: string, m: AdMedia | null = null, shape: AdShape = "square"): string { return `<aside class="ad-slot"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}${m?.files.some((f) => f.ai) ? ` · ${L.esc(L.t("adp_ai"))}` : ""}</span>${adMediaHtml(L, m, shape, this.h.products?.() ?? [])}<p class="ad-text" dir="auto" data-names="off">${L.esc(words)}</p></aside>`; }
   private note(L: AdpLook): string {
     if (!this.wrong.length) return this.msg ? noticeHtml(L.t, this.msg) : "";
     const box: Readonly<Record<string, string>> = { name: "adpName", countries: "adpCountry", category: "adpAbout", words: "adpWords", price: "adpPrice", start: "adpStart", end: "adpEnd", day: "adpDay", total: "adpTotal" }, low = this.form ? this.low(this.form) : 0;

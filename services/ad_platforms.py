@@ -86,6 +86,19 @@ class AdPlatform:
         same moment counted the old and the new way, so that older reports keep their figures; or {"refused": code}."""
         raise NotImplementedError
 
+    def shop(self, ref):
+        """The platform's own shop for this campaign, in the account's smallest units: {"shop": all customers paid there, "ads": what the ad says it brought in,
+        "orders": [{"id", "paid", "tax", "help", "back", "coupon", "creator", "fees", "own"}]} (core/ad_shopsum.py), or None where it has no shop."""
+        return None
+
+    def crowd_like(self, account_ref, who):
+        """What the platform says about the people of an audience, each in per cent: {"age"|"gender"|"interests": {name: per cent}}, or None. Totals only."""
+        return None
+
+    def both(self, account_ref, a, b):
+        """How many of a hundred people in audience a are also in audience b, as the platform says, or None."""
+        return None
+
     # ---- what people write under the adverts; a platform without this simply has nothing to say
     def comments(self, ref):
         """Everything written under these adverts so far: [{"id", "kind": "comment"|"message", "who", "text", "at"}]."""
@@ -285,6 +298,13 @@ class SandboxAdPlatform(AdPlatform):
 
     lacks = ()                                                                        # a test may say which subjects it does not have
     def has(self, account_ref, kind, subjects): return [s for s in subjects if s not in self.lacks]
+
+    sums, alike, over = None, None, None                                                 # a test may give it a shop, what people are like and how two audiences overlap
+    def shop(self, ref):
+        if self.down: raise AdPlatformDown(self.name)
+        return self.sums(ref) if self.sums else None
+    def crowd_like(self, account_ref, who): return self.alike(who) if self.alike else None
+    def both(self, account_ref, a, b): return self.over(a, b) if self.over else None
 
     each = None
     def result_costs(self, account_ref, who, goal): return self.each(who) if self.each else None

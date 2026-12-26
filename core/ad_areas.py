@@ -31,8 +31,12 @@ def listed(places=None, platforms=None, never=()):
 
 def feeds(a):
     """The formats that can show in this area of an outside platform."""
-    part = a["id"].partition(":")[2]
-    return [f for f, x in FORMAT.items() if x["platform"] == a["platform"] and (not part or A["only"].get(f, "" if part not in A["apart"] else "-") in ("", part))]
+    part = a["id"].partition(":")[2]; own = (_part(a) or {}).get("formats")
+    none = "-" if part in A["apart"] else ""
+    return [f for f, x in FORMAT.items() if x["platform"] == a["platform"] and (f in own if own else not (part or _part(a)) or A["only"].get(f, none) in ("", part))]
+
+
+def _part(a): return next((q for x in R["platforms"] if x["id"] == a["platform"] for q in x.get("parts", ()) if q["id"] == a["id"].partition(":")[2]), None)
 
 
 def why(a, brief, c):
@@ -45,7 +49,9 @@ def why(a, brief, c):
         if not c["on"]: return "country"
         if a["platform"] in c.get("cannot", ()): return "choice"
         w = brief["words"].get("text") or []; return "" if any(0 < len(x.strip()) <= SALES["words"]["max"] for x in w) else "words"
-    fs = feeds(a); st = {f: status(f, c["plan"], c["live"], c["mine"], c["refused"], c.get("booked", ()), c.get("ask", ())) for f in fs}; ok = [f for f in fs if st[f] == "open"]
+    lands = (_part(a) or {}).get("lands")
+    if lands and c.get("lands") and not set(lands) & set(c["lands"]): return "country"
+    fs = feeds(a); st = {f: status(f, c["plan"], c["live"], c["mine"], c["refused"], c.get("booked", ()), c.get("ask", ())) for f in fs}; ok = [f for f in fs if st[f] == "open" and (brief.get("post") or not FORMAT[f].get("post"))]
     if not ok: return next((k for k in ("coming", "join", "plan", "law", "booking") if k in st.values()), "own")
     if a["platform"] in c.get("cannot", ()): return "choice"
     left = [(f, misses(f, brief)) for f in ok]

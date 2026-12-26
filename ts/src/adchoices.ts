@@ -5,7 +5,7 @@ import { AD_CHOICES } from "./adchoices.generated.js";
 export type AdWay = "exact" | "hint" | "no";
 export type AdWhyNot = "" | "unknown" | "platform" | "goal" | "country" | "most" | "km" | "bands" | "kinds" | "list" | "subject" | "fair";
 export interface AdChoiceEntry { how: AdWay; source?: string; day?: string; km?: readonly [number, number]; most?: number; only?: readonly string[]; some?: boolean; goals_no?: readonly string[]; asks?: boolean; other?: boolean; unsure?: boolean; in_only?: boolean; bands?: readonly (readonly [number, number | null])[]; top?: number; kinds?: readonly (readonly string[])[]; base?: boolean }
-export interface AdChoice { id: string; kind: string; field: string; person?: boolean }
+export interface AdChoice { id: string; kind: string; field: string; person?: boolean; /** only an offer to look further */ asks?: boolean }
 /** Who sees an ad, by the fields of the register; every value is a list, a distance, or yes. */
 export type AdWho = Readonly<Record<string, unknown>>;
 const ACH = AD_CHOICES as unknown as { base: readonly string[]; choices: readonly AdChoice[]; platforms: Readonly<Record<string, Readonly<Record<string, AdChoiceEntry>>>> };
@@ -28,7 +28,7 @@ export function adOffered(platforms: readonly string[], goal = "", countries: re
 const achOn = (v: unknown): boolean => (Array.isArray(v) ? v.length > 0 : v !== null && typeof v === "object" ? Object.keys(v).length > 0 : Boolean(v));
 export const adChoicesUsed = (who: AdWho): string[] => [...ACH.choices.filter((c) => c.field !== "lists" && achOn(who[c.field])).map((c) => c.id), ...(achOn(who["lists"]) ? ["lists"] : [])];
 const achLands = (who: AdWho): readonly string[] => (who["countries"] as readonly string[] | undefined) ?? [];
-export interface AdPeople { age: readonly [number, number]; genders: readonly string[]; interests: readonly string[]; habits: readonly string[]; jobs: readonly string[]; knows: readonly string[]; days: readonly [number, number]; words: number; letters: number; channels: number; topics: number; devices: readonly string[]; systems: readonly string[] }
+export interface AdPeople { age: readonly [number, number]; genders: readonly string[]; interests: readonly string[]; habits: readonly string[]; jobs: readonly string[]; knows: readonly string[]; days: readonly [number, number]; words: number; letters: number; channels: number; topics: number; acts: readonly string[]; acts_days: readonly number[]; hashtags: number; alone: readonly string[]; devices: readonly string[]; systems: readonly string[] }
 /** The subjects a business may choose from, only outside LynkOmni; each platform's connection says which it has. */
 export const AD_PEOPLE = (AD_CHOICES as unknown as { people: AdPeople }).people;
 export type AdAge = [number, number | null];
@@ -121,7 +121,7 @@ export function adLooks(texts: readonly string[]): string {
 export function adTurn(platform: string, who: AdWho, goal = ""): [(Record<string, unknown> & { countries: string[] }) | null, AdLess[], [string, AdWhyNot][]] {
   const less: AdLess[] = [], no: [string, AdWhyNot][] = adFair(platform, who), own = achWhere(platform, who, goal, less), lands = own.countries; if (!lands.length) return [null, [], less.length ? less.map(([c, w]) => [c, w as AdWhyNot]) : [["country", "platform"]]];
   for (const c of adChoicesUsed(who)) {
-    const x = ACH.choices.find((y) => y.id === c)!; if (x.kind === "where") continue; let v = who[x.field]; const [w, why] = adWay(platform, c, goal, lands), e = adChoiceEntry(platform, c); if (w === "no") { no.push([c, why]); continue; }
+    const x = ACH.choices.find((y) => y.id === c)!; if (x.kind === "where") continue; let v = who[x.field]; const [w, why] = adWay(platform, c, goal, lands), e = adChoiceEntry(platform, c); if (w === "no") { if (!x.asks) no.push([c, why]); continue; }
     if (c === "age") { const a = v as AdAge, y = adAges(platform, a); if (!y) { no.push([c, "bands"]); continue; } if (y[0] !== a[0] || y[1] !== a[1]) less.push([c, "bands", y]); v = y; }
     else if (c === "devices" && e?.kinds) { const d = v as string[], y = e.kinds.filter((g) => g.some((k) => d.includes(k))).flatMap((g) => g.filter((k) => d.includes(k))); if (!y.length) { no.push([c, "kinds"]); continue; } if (y.length < d.length) less.push([c, "kinds", y]); v = y; }
     else if (Array.isArray(v) && v.length > (e?.most ?? Infinity)) { v = v.slice(0, e!.most); less.push([c, "most", (v as unknown[]).length]); }
@@ -133,7 +133,8 @@ export function adTurn(platform: string, who: AdWho, goal = ""): [(Record<string
 export const adMisses = (platform: string, who: AdWho, goal = ""): [string, AdWhyNot][] => adTurn(platform, who, goal)[2];
 export function adHints(platform: string, who: AdWho, goal = ""): string[] {
   const d = (who["devices"] as string[] | undefined) ?? [], part = (c: string): boolean => c === "devices" && (adChoiceEntry(platform, c)?.kinds ?? []).some((g) => g.some((k) => d.includes(k)) && g.some((k) => !d.includes(k)));
-  return adChoicesUsed(who).filter((c) => { const w = adWay(platform, c, goal, achLands(who))[0]; return w === "hint" || (w === "exact" && part(c)); });
+  const go = Boolean(who["alone"]) && adWay(platform, "alone", goal, achLands(who))[0] !== "no";
+  return adChoicesUsed(who).filter((c) => { const w = adWay(platform, c, goal, achLands(who))[0]; return w === "hint" || (w === "exact" && (part(c) || (go && AD_PEOPLE.alone.includes(c)))); });
 }
 /** A YouTube channel (@name) or video, tidied, or "" when it is neither. */
 export function adChannel(text: string): string {
@@ -148,5 +149,7 @@ export function adPeopleWrong(who: AdWho): string[] {
   const k = who["knows"] as { how?: string[]; days?: number } | undefined; if (k !== undefined && !(k?.how?.length && k.how.every((x) => P.knows.includes(x)) && Number.isInteger(k.days) && k.days! >= P.days[0] && k.days! <= P.days[1])) out.push("knows");
   if (!some("similar", null, 20)) out.push("similar"); if (!some("devices", P.devices)) out.push("devices"); if (!some("systems", P.systems)) out.push("systems");
   const c = who["channels"] as { in?: string[]; out?: string[] } | undefined, all = [...(c?.in ?? []), ...(c?.out ?? [])]; if (c !== undefined && !(c && Object.keys(c).every((x) => x === "in" || x === "out") && all.length > 0 && all.length <= P.channels && all.every((x) => adChannel(x)))) out.push("channels");
-  if (!some("topics", null, P.topics) || text("topics")) out.push("topics"); return out;
+  if (!some("topics", null, P.topics) || text("topics")) out.push("topics");
+  const a = who["acts"] as { how?: string[]; about?: string[]; days?: number } | undefined; if (a !== undefined && !(a?.how?.length && a.how.every((x) => P.acts.includes(x)) && (a.about ?? []).every((x) => P.interests.includes(x)) && P.acts_days.includes(a.days!))) out.push("acts");
+  if (!some("hashtags", null, P.hashtags) || ((who["hashtags"] as string[] | undefined) ?? []).some((w) => !/^[\p{L}\p{N}\p{M}_]{1,80}$/u.test(w))) out.push("hashtags"); return out;
 }

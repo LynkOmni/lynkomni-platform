@@ -15,7 +15,7 @@ class Extras(Base):
     def sent(self, i, k): return {a["format"]: a.get("extras", {}) for a in self.there(i, k)["sent"]}
 
     def test_each_extra_stands_only_in_its_kinds_of_ad(self):
-        self.assertEqual(X.problems(F.FORMAT), []); self.assertEqual(X.offered(["meta_feed"], "sales"), ["ig_tags", "ig_reminder"]); self.assertEqual(X.offered(["meta_feed"], "visits"), ["ig_tags"]); self.assertEqual(X.offered(["tiktok_feed", "lynk_photo"], "sales"), [])
+        self.assertEqual(X.problems(F.FORMAT), []); self.assertEqual(X.offered(["meta_feed"], "sales"), ["ig_tags", "ig_reminder"]); self.assertEqual(X.offered(["meta_feed"], "visits"), ["ig_tags"]); self.assertEqual(X.offered(["x_photo", "lynk_photo"], "sales"), [])
         i, bad, _ = self.ad(["meta_feed", "meta_marketplace", "google_search", "youtube_skip"], {"ig_tags": ["p1", "p2"], "yt_links": [["Our bread", "https://www.bakery.example/bread"], ["Opening hours", "https://bakery.example/hours"]]}); self.assertEqual(bad, [])
         self.assertEqual(self.sent(i, "meta"), {"meta_feed": {"ig_tags": ["p1", "p2"]}, "meta_marketplace": {}}); self.assertEqual({f: list(e) for f, e in self.sent(i, "google").items()}, {"google_search": [], "youtube_skip": ["yt_links"]})
         self.assertEqual(self.ad(["google_search"], {"ig_tags": ["p1"]})[1], [[-1, "extras", "ig_tags", "place"]]); self.assertEqual(self.ad(["meta_feed"], {"fly": 1})[1], [[-1, "extras", "fly", "place"]])

@@ -12,10 +12,11 @@ import { AD_SALES } from "./adsales.generated.js";
 export type AdSide = "in" | "out" | "all";
 export interface AdArea { id: string; side: "in" | "out"; group: string; name: string; platform: string; stream: string }
 export interface AdAreaRow { id: string; side: "in" | "out"; group: string; why: string; on: boolean }
-export interface AdAreaCtx { plan: string; live: readonly string[]; mine: readonly string[]; refused: readonly string[]; on: boolean; locked: readonly string[]; /** platforms whose price was agreed, and those whose price must be agreed first */ booked?: readonly string[]; ask?: readonly string[]; /** platforms that cannot keep to who the business chose (ts/src/adchoices.ts) */ cannot?: readonly string[] }
+export interface AdAreaCtx { plan: string; live: readonly string[]; mine: readonly string[]; refused: readonly string[]; on: boolean; locked: readonly string[]; /** platforms whose price was agreed, and those whose price must be agreed first */ booked?: readonly string[]; ask?: readonly string[]; /** the countries of the ad: some places are open in a few only */ lands?: readonly string[]; /** platforms that cannot keep to who the business chose (ts/src/adchoices.ts) */ cannot?: readonly string[] }
 export interface AdSent { formats: string[]; places: string[]; without: string[] }
 export interface AdSays { seen: [number, number] | null; clicks: [number, number] | null }
-type AdPart = { id: string; name: string; group?: string };
+type AdPart = { id: string; name: string; group?: string; formats?: readonly string[]; lands?: readonly string[] };
+const aaPart = (a: AdArea): AdPart | undefined => (AD_FORMATS.platforms as unknown as readonly AdOutside[]).find((x) => x.id === a.platform)?.parts?.find((q) => q.id === (a.id.split(":")[1] ?? ""));
 type AdOutside = { id: string; name: string; group: string; parts?: readonly AdPart[] };
 
 export const AD_AREAS = AD_FORMATS.areas as unknown as { groups: { in: string[]; out: string[] }; streams: Record<string, string>; sold: string[]; only: Record<string, string>; apart: string[]; itself: string[]; much: Record<string, number>; start_pct: number; dear_pct: number; each: number; sets: number; lent: { minutes: number } };
@@ -36,8 +37,8 @@ export function adAreas(places: readonly string[] = ADS.places, platforms: reado
 const aaFed = new Map<string, string[]>();
 export function adFeeds(a: AdArea): string[] {
   const was = aaFed.get(a.id); if (was) return was;
-  const part = a.id.split(":")[1] ?? "", none = AD_AREAS.apart.includes(part) ? "-" : "";
-  const out = adFormatRows().filter((x) => x.platform === a.platform && (!part || ["", part].includes(AD_AREAS.only[x.id] ?? none))).map((x) => x.id); aaFed.set(a.id, out); return out;
+  const part = a.id.split(":")[1] ?? "", none = AD_AREAS.apart.includes(part) ? "-" : "", me = aaPart(a);
+  const out = adFormatRows().filter((x) => x.platform === a.platform && (me?.formats ? me.formats.includes(x.id) : !me || ["", part].includes(AD_AREAS.only[x.id] ?? none))).map((x) => x.id); aaFed.set(a.id, out); return out;
 }
 const aaNeed = (family: string, part: string): string => part === "products" ? "products" : !part.startsWith("file") ? "words" : ["video", "short", "sound"].includes(family) ? "video" : family === "cards" ? "cards" : "photo";
 /** Why an area cannot be used now, "" when it can; what has to be done first comes first. */
@@ -47,7 +48,8 @@ export function adAreaWhy(a: AdArea, brief: AdBrief, c: AdAreaCtx): string {
     if (!AD_AREAS.sold.includes(a.stream)) return "own"; if (!c.on) return "country"; if (c.cannot?.includes(a.platform)) return "choice";
     return (brief.words["text"] ?? []).some((x) => { const n = [...x.trim()].length; return n > 0 && n <= AD_SALES.words.max; }) ? "" : "words";
   }
-  const st = adFeeds(a).map((f) => [f, adFormatStatus(f, c.plan, c.live, c.mine, c.refused, c.booked, c.ask)] as const), ok = st.filter(([, s]) => s === "open");
+  const lands = aaPart(a)?.lands; if (lands && c.lands?.length && !lands.some((k) => c.lands!.includes(k))) return "country";
+  const st = adFeeds(a).map((f) => [f, adFormatStatus(f, c.plan, c.live, c.mine, c.refused, c.booked, c.ask)] as const), ok = st.filter(([f, s]) => s === "open" && (brief.post || !adFormatRow(f).post));
   if (!ok.length) return ["coming", "join", "plan", "law", "booking"].find((k) => st.some(([, s]) => s === k)) ?? "own";
   if (c.cannot?.includes(a.platform)) return "choice";
   const left = ok.map(([f]) => [f, adFormatMisses(f, brief)] as const); if (left.some(([, m]) => !m.length)) return "";

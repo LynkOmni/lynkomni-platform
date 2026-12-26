@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import secrets, time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_choices as CH, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_choices as CH, ad_credit as CREDIT, ad_cut as CUT, ad_extras as X, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_audiences import AdAudiences
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
@@ -19,6 +19,7 @@ from services.ad_steady import AdSteady
 from services.ad_site import AdSite
 from services.ad_detail import AdDetail
 from services.ad_extras import AdExtras
+from services.ad_shopsum import AdShopSum
 from services.ad_share import AdLift, AdShare
 from services.ad_world import AdWorld
 from services.control import COMPANY
@@ -28,7 +29,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.site = AdSite(self); self.detail = AdDetail(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -120,6 +121,7 @@ class AdOutside:
         """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
         it misses}); nothing starts while anything is wrong. prices: {platform: the id of the booked price that was seen and said yes to}."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
+        if any(k in X.E and X.E[k]["kind"] == "post" for k in extras or {}): brief = {**brief, "post": True}
         c, unfair = self.fair.wrong(self._org(who), c, brief); bad += unfair
         bad += self.lists.wrong(who, c) + [[-1, "busy", x] for x in P.busy_wrong(c.get("busy", []), c["start"], c["end"])]
         bad += self.extras.wrong(self._org(who), c, extras, link, None if now is None else int(now) // 60)
@@ -305,7 +307,8 @@ class AdOutside:
         g = c["of"][k]; own = self.lists.turned(c["org"], K.platform_of(k), {**g["who"], **CH.money(c, k)}, c.get("goal", ""))[0] or {"countries": []}; ask = {x["field"]: own.pop(x["field"]) for x in CH.R["choices"] if x["kind"] in ("goal", "money") and x["field"] in own and not (x["field"] == "bid_each" and (c.get("bid") or {}).get("how") == "profit" and k not in c.get("aims", {}) and own.pop("bid_each"))}; named = [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in [*own.pop("lists", []), *own.pop("lists_out", [])]]
         when = {"hours": g["hours"], "who": {**own, **({"lists": named} if named else {}), **({"similar": [self.lists.lists[n]["ref"] for n in own["similar"]]} if own.get("similar") else {})}, "days": g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": own["countries"]} if own["countries"] else {}), "hours": g["hours"]}} for f in c["by"][k]]
-        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "cuts": [self._cut(f, a) for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **self._wants(c, k, ask), **when, "avoid": self._avoid(c["org"]), **({"extras": e} if (e := self.extras.of(c, f)) else {}), **self.button.asks(c, k)} for f in c["by"][k]]
+        post = lambda f: F.FORMAT[f].get("post"); ai = any(a.get("ai") for a in c["brief"]["files"])  # noqa: E731
+        return [{"format": f, "words": {} if post(f) else F.words(f, c["brief"]), "files": [] if post(f) else [a.get("id") for a in c["brief"]["files"]], "cuts": [] if post(f) else [self._cut(f, a) for a in c["brief"]["files"]], **({"ai": True} if ai and not post(f) else {}), "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **self._wants(c, k, ask), **when, "avoid": self._avoid(c["org"]), **({"extras": e} if (e := self.extras.of(c, f)) else {}), **self.button.asks(c, k)} for f in c["by"][k]]
 
     def _wants(self, c, k, ask):
         """The goal, and the bid in the account's own money: rounded down, so it never asks for more than the business said."""
@@ -440,7 +443,7 @@ class AdOutside:
         """The person's undo: this reason no longer rests this campaign. A freeze for safety is lifted only by thaw(),
         a link that leads somewhere else only by link_look()."""
         c = self._mine(who, i)
-        if why in ("security", "link"): return why
+        if why in ("security", "link") or (why == "rights" and any(X.E[k]["kind"] == "post" for k in c.get("extras") or {})): return why
         if why not in c["why"]: return "nothing"
         c["anyway"].append(why); self.rest(i, why, False); return ""
 

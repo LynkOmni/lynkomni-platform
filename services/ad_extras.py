@@ -1,4 +1,4 @@
-"""The extras of an ad in the cloud (LynkAds, ADS piece 8): checked before it starts, sent only with the kinds of ad that carry them, and kept true while it runs:
+"""The extras of an ad in the cloud (LynkAds, ADS pieces 8 and 9): checked before it starts, sent only with the kinds of ad that carry them, and kept true while it runs:
 a product that is sold out and an offer that ended leave by themselves the same moment. On core/ad_extras.py."""
 import time
 
@@ -34,4 +34,5 @@ class AdExtras:
         c["extras_now"] = now; gone = sorted(set(was) - set(now)); back = sorted(set(now) - set(was)); ps = {X.E[k]["platform"] for k in {*was, *now} if was.get(k) != now.get(k)}
         for k in c["refs"]:
             if platform_of(k) in ps and c["reach"]._live(k): self.x.steady.due(i, k)
+        if any(X.E[k]["kind"] == "post" for k in gone): self.x.rest(i, "rights")                    # the creator's last day is over: the ad rests, nobody can let it run on
         self.x._log("adextras.changed", campaign=i, gone=gone, back=back); c["notes"] += [{"what": "extra_gone", "extra": k} for k in gone]; self.x.turn(i); return True

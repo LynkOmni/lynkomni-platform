@@ -15,7 +15,7 @@ class AdButton:
     def _ctx(self, org, country, seen=None, goal=""):
         """seen: who the business chose to see it; a platform that cannot keep to it is not used (core/ad_choices.py)."""
         cannot = sorted(p for p in {a["platform"] for a in self.list} if self.x.lists.turned(org, p, seen, goal)[2]) if seen else []
-        o = self.x._row(org); booked, ask = self.x.agreed(org); return {"cannot": cannot, "booked": booked, "ask": ask, "plan": o["plan"], "live": self.x.live(o["country"]), "mine": list(o["accounts"]), "refused": [], "on": enabled(country, "ads"), "locked": sorted(self.locks.get(org, set()))}
+        o = self.x._row(org); booked, ask = self.x.agreed(org); return {"lands": list((seen or {}).get("countries") or [country]), "cannot": cannot, "booked": booked, "ask": ask, "plan": o["plan"], "live": self.x.live(o["country"]), "mine": list(o["accounts"]), "refused": [], "on": enabled(country, "ads"), "locked": sorted(self.locks.get(org, set()))}
 
     def areas(self, who, brief, off=(), country=None, seen=None, goal=""):
         """Every area with its reason when it cannot be used, and whether it is ticked."""
