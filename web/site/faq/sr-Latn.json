@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Da li obaveštenja stižu na ovaj uređaj?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ništa nije stiglo? Pogledajte u podešavanjima uređaja obaveštenja, režim fokusa i štednju baterije."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Izaberite svoje zvukove",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni koristi zvukove ovog uređaja. Izaberite zvuk za svaku grupu i promenite ga kako želite. Vaši zvukovi ostaju na ovom uređaju."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Kako da znam da li usluga ima problem?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Pre početka odlučite koliko novca i vremena možete da izgubite i stanite kada to dostignete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da napravim raspored mesta i stolova?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izaberite za šta je, uzmite gotov raspored i promenite šta želite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Koliko me košta raspored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pravljenje i čuvanje je besplatno. Prodavac plaća LynkOmni, nikada onaj ko pravi raspored."
    }
   },
   {

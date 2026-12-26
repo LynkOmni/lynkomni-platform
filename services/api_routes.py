@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from services import translation as TR
 from services.assist_connect import ConnectAssist
 from uuid import uuid4
-from core import api_fields as F, developers as D, market as MK, surveys as SV
+from core import api_fields as F, developers as D, market as MK, stock_view, surveys as SV
 from people import common
 
 from core.tracking_pass import to_epcis
@@ -82,16 +82,7 @@ def register(p):
         return list(out.values())
     def stock(m, q):
         level, at = {}, {}
-        def move(e, product, n): level[product] = level.get(product, 0) + n; at[product] = _epoch(e["ts"])
-        lines, gone = {}, set()
-        for e in store.of(m, "StockReceived", "StockAdjusted", "StockCounted", "SaleRecorded", "SaleVoided", "ReturnRecorded"):
-            x, t = e["payload"], e["type"]
-            if t == "StockReceived": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"]]
-            elif t == "StockAdjusted": move(e, x["product_id"], x["delta_milli"])
-            elif t == "StockCounted": move(e, x["product_id"], x["counted_milli"] - x["device_view_milli"])            # a count moves by its difference, so sales made meanwhile stay counted
-            elif t == "SaleRecorded": lines[x["sale_id"]] = x["lines"]; [move(e, l["product_id"], -l["quantity_milli"]) for l in x["lines"]]
-            elif t == "SaleVoided" and x["sale_id"] in lines and x["sale_id"] not in gone: gone.add(x["sale_id"]); [move(e, l["product_id"], l["quantity_milli"]) for l in lines[x["sale_id"]]]
-            elif t == "ReturnRecorded": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"] if l["restock"]]
+        for e, product, n in stock_view.moves(store.of(m, *stock_view.TYPES)): level[product] = level.get(product, 0) + n; at[product] = _epoch(e["ts"])
         return [{"id": k, "quantity_thousandths": v, "below_nothing": v < 0, "changed_at": at[k]} for k, v in level.items()]
     reads("pos:sales.read", sales); reads("pos:catalog.read", products); reads("pos:shifts.read", shifts); reads("stock:stock.read", stock)
     def hold(m, b):
@@ -180,6 +171,10 @@ def register(p):
         p.checkout.stop(m, i, "api"); return link(p.checkout.links[i])
     reads("checkout:paylinks.read", lambda m, q: [link(v) for v in p.checkout.links.values() if v["merchant"] == m]); writes("checkout:paylinks.write", make_link, stop_link)
 
+    # ---- a business's devices and the screens on them, for its own device management (70.16)
+    reads("devices:devices.read", lambda m, q: p.panel.app_devices(m)); reads("devices:connections.read", lambda m, q: p.panel.app_connections(m))
+    writes("devices:connections.write", lambda m, b: p.panel.app_connect(m, b["device"], b["screen"]), lambda m, i, b: p.panel.app_disconnect(m, i))
+
     # ---- LynkQueue, LynkAttend, LynkSurvey, LynkVote: numbers and states, never a person
     db = store.db
     reads("queue:places.read", lambda m, q: [{"id": x, "sections": [r[0] for r in db.execute("select code from qu_sections where place=? order by code", (x,))]} for x in p.queue.places(m)])
@@ -214,6 +209,8 @@ def register(p):
         except (PermissionError, ValueError): raise ValueError("a vote's record is published once it is counted; after is a line's number") from None
         return {"records": step[:20], "next": str(after + 20) if len(step) > 20 else None}
     d.route("voting:proofs.read", proofs)
+    # ---- LynkBooking: the layouts of seats, tables and places, for the business's own website
+    reads("bookings:layouts.read", lambda m, q: p.layouts.shown_all(m))
 
     # ---- LynkMap: a business's own places and areas, the price at a door, and every name that changed. Map pieces, open search and routes join with
     # LynkOmni's own map data (ledger later item map_hosting); until then they are not answered, never made up
@@ -263,6 +260,11 @@ def register(p):
         return passing(p.track_passes.add, m, i, b["step"], at=b.get("at"), **{k: b.get(k) for k in ("country", "place", "to")})
     d.route("trace:passes.read", passes); writes("trace:passes.write", make_pass, grow_pass)
 
+    # ---- LynkSupport: a business's own help desk by its tickets' public numbers; never a name, a contact or a note
+    desk = p.own_help
+    reads("support:tickets.read", lambda m, q: desk.app_tickets(m, q.get("state"), q.get("customer"), q.get("with") == "messages")); reads("support:articles.read", lambda m, q: desk.app_articles(m))
+    writes("support:tickets.write", lambda m, b: desk.app_open(m, b["customer"], b["text"], b.get("lang") or "en", b.get("kind"), b.get("ref")), lambda m, i, b: desk.app_write(m, i, b.get("text"), b.get("note"), b.get("ref")))
+    writes("support:articles.write", lambda m, b: desk.app_article(m, None, b["title"], b["text"], b.get("live")), lambda m, i, b: desk.app_article(m, i, b.get("title"), b.get("text"), b.get("live")))
     # ---- LynkChat: conversations, queues, people's statuses and reply times; never a note, a contact or a card number
     def said(fn, *a, **k):
         try: return fn(*a, **k)
@@ -272,12 +274,23 @@ def register(p):
         words = q.get("with") == "messages"; l = [c for c in chat.of(m).convs.values() if q.get("state") in (None, c["state"]) and q.get("customer") in (None, c["customer"])]
         return [chat.shown(m, c, words=words) for c in reversed(l)]
     def begin(m, b):
-        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); return chat.shown(m, chat.of(m).convs[r["conv"]])
+        mark = p.chat_world.helper_for(d.agents._agent(d.via), b["customer"]) if d.via else None
+        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); p.chat_world.marked(chat.of(m), r, mark); return chat.shown(m, chat.of(m).convs[r["conv"]])
     def tell(m, b):
-        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
+        mark = p.chat_world.helper_for(d.agents._agent(d.via)) if d.via else None
+        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); p.chat_world.marked(chat.of(m), {**r, "conv": b["conversation"]}, mark); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
     reads("chat:conversations.read", talks); reads("chat:queues.read", lambda m, q: chat.queues(m)); reads("chat:statuses.read", lambda m, q: chat.people(m)); writes("chat:messages.write", tell)
     writes("chat:conversations.write", begin, lambda m, i, b: chat.shown(m, said(chat.move, m, i, APP, b.get("state"), b.get("tags"), b.get("group"), b.get("note"))))
     writes("chat:statuses.write", lambda m, b: said(chat.status, m, b["person"], b["status"], b.get("custom")))
+
+    def tell_staff(m, b):
+        """NOTICE: a business's own app tells one of its people that something waits. Only the person's own choices decide how it reaches them, and
+        the answer never says whether they are on shift, asleep or have switched it off."""
+        s = p.hr.staff.get(b["person"])
+        if s is None or s["merchant"] != m or s.get("left"): raise KeyError("there is no such record")
+        if not b["about"].strip(): raise ValueError(CHAT_SAYS["empty"])
+        r = p.message_care.ask(b["kind"], b["person"], f"api|{m}|{b['about']}", business=m); return {"id": b["about"], "person": b["person"], "state": "told_before" if r["state"] == "duplicate" else "taken"}
+    writes("chat:notices.write", tell_staff)
 
     # ---- a business's own apps: their plans and records, with the rights of a member of staff
     own_apps = p.own_apps
@@ -344,7 +357,7 @@ def register(p):
         return out
     reads("survey:answers.read", answers)
     reads("exchange:transfers.read", lambda m, q: [{"id": o["public_id"], "kind": o["kind"], "state": o["state"], "amount_minor": o["amount"], "currency": o["from"], "to_amount_minor": o.get("to_amount", o["to_amount_quoted"]), "to_currency": o["to"], "part_minor": o["part"], "practice": o["practice"]} for _, o in own(p.exchange_office.orders, m)])
-    reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, _ in p.exchange_office.payees.items() if a.startswith(m + "|")])
+    reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, x in p.exchange_office.payees.items() if a.startswith(m + "|") and not x.get("stopped")])
 
     # ---- LynkHR's new person (the name goes to the vault and never comes back) and LynkVote's new vote (set up only: people lock its roll and open it)
     def join_staff(m, b): i = p.hr.add(m, "api", b["kind"], b["start_day"], b["name"], b.get("role") or "staff", branch=b.get("branch"), department=b.get("department")); return next(x for x in staff(m, {}) if x["id"] == i)

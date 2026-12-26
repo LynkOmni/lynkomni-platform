@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "再次呼叫",
+  "ob_cancel": "取消訂單",
+  "ob_collected": "已取走",
+  "ob_look": "您的號碼在收據上",
+  "ob_mark_ready": "已備妥",
+  "ob_missed": "請到櫃檯詢問",
+  "ob_new": "新訂單",
+  "ob_not_ready": "還沒備好",
+  "ob_page": "第 {n} 頁，共 {total} 頁",
+  "ob_prep_none": "沒有等待中的訂單",
+  "ob_preparing": "製作中",
+  "ob_ready": "可取餐取貨",
+  "ob_ready_none": "暫時沒有已備好的訂單",
+  "ob_say": "{n} 號訂單已備好，請來領取。",
+  "ob_stale": "此螢幕未更新，請到櫃檯詢問。",
+  "ob_undo": "復原",
+  "ob_wait": "約 {n} 分鐘"
+ }
+}

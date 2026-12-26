@@ -11,7 +11,8 @@
 - Requests: what is needed, thing by thing, done only when each file passed; answered in the chat, by a link that needs no account and
   always ends, or by email. Papers that prove who someone is are never asked for here.
 
-A conversation is LynkSupport's (services/support.py) or a customer's with a business (services/office_chat.py); who may see its files
+A conversation is LynkSupport's (services/support.py), a customer's with a business (services/office_chat.py) or a ticket of a business's own
+help desk (services/own_help.py); who may see its files
 follows from it. `who` is {"id", "side": "person" or "staff", "role"}. Events carry ids, states and reasons only: never a file's name, its
 content, a caption or who sent it (the contract's own attachment events join with its next version). PLACEHOLDER
 (ledger later item chat_file_storage): the pieces and files are in the platform's database; in production they live in LynkOmni's own
@@ -50,6 +51,8 @@ class Attachments:
         """{owner, place, person}: whose conversation it is. Raises KeyError when there is none."""
         c = s.p.office_chat.convs.get(conv)
         if c: return {"owner": c["merchant"], "place": "storefront" if c["side"] == "external" else "business", "person": c["customer"]}
+        t = s.p.own_help.of_ticket(conv) if hasattr(s.p, "own_help") else None
+        if t: return {"owner": t[0], "place": "business", "person": t[1]["customer"], "desk": t[0]}
         try: v = s.p.support.get(conv)
         except TypeError: raise KeyError("no such conversation") from None
         return {"owner": SUPPORT, "place": "support", "person": v["customer"], "helper": v["owner"], "category": v["category"]}
@@ -63,6 +66,7 @@ class Attachments:
     def _in(s, conv, who):
         c = s._conv(conv)
         if who["side"] == "person": ok = who["id"] == c["person"]
+        elif c.get("desk"): ok = s.p.own_help.reads(c["desk"], who["id"], conv)     # the desk itself says whose ticket it is
         elif c["owner"] == SUPPORT: ok = c["helper"] == who["id"]
         else: ok = who.get("business") == c["owner"] and (who.get("role") in A.REG["review"]["business"] or who["id"] in (s.staff.get(conv) or {"on": []})["on"])
         if not ok: raise PermissionError("only the people in this conversation see its files")
@@ -70,6 +74,7 @@ class Attachments:
 
     def _may_decide(s, c, who):
         if who["side"] != "staff": return False
+        if c.get("desk"): return s.p.own_help.leads(c["desk"], who["id"])
         if c["owner"] != SUPPORT: return who.get("business") == c["owner"] and who.get("role") in A.REG["review"]["business"]
         a = s.p.support._agent(who["id"])                                  # a support helper's role is read from the desk, never from the caller
         if not a: return False
@@ -93,6 +98,7 @@ class Attachments:
 
     def _state(s, aid, f):
         s._emit(f["owner"], "attachment.state", {"attachment_id": aid, "conversation_id": f["conv"], "state": f["state"], "why": f["why"]})
+        if hasattr(s.p, "own_help"): s.p.own_help.file_checked(f["conv"], aid, f["state"])
 
     def set_policy(s, m, who, **own):
         """A business's own rules for risky files: only ever stricter than LynkOmni's."""
@@ -253,6 +259,11 @@ class Attachments:
                         "badges": [] if gone else A.badges({"result": f["state"], "uploading": f["state"] == "uploading", "scan": f["scan"], "view_only": f["view_only"], "no_download": f["no_download"], "until": f["until"],
                                                             "sealed": f["sealed"], "version": v["version"], "replaced": v["replaced"]}, today)})
         return out
+
+    def drop(s, aid):
+        """A person asked to be forgotten: the file and its name go, the line of it stays for the figures."""
+        f = s.files.get(aid)
+        if f: f.update(name="", caption="", state="refused", why="forgotten", have=[]); s.blobs.pop(aid)
 
     def _gone(s, f):
         return "taken_back" if f["state"] == "taken_back" else "stopped" if f["stopped"] else "ended" if f["until"] is not None and int(s.now()) // DAY >= f["until"] else None

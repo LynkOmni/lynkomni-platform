@@ -2444,6 +2444,198 @@
    "status": "built",
    "note": "Cancels the person's own booking; what is kept and what comes back is shown with the question",
    "offline": "never"
+  },
+  {
+   "id": "gate_today",
+   "area": "gates",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "LynkGate: what needs a person at the gates now, worst first, from their own records (ts/src/gateassist.ts); a sign is something to look at; never opens a gate, never says who somebody is and never accuses",
+   "offline": "device"
+  },
+  {
+   "id": "gate_answer_facts",
+   "area": "gates",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "LynkGate: puts the facts of a charge a driver says is wrong beside a draft answer (ts/src/gateassist.ts); never says who is right and never gives money back; a person who did not make the charge decides",
+   "offline": "device"
+  },
+  {
+   "id": "notice_why",
+   "area": "notifications",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: why a notification came, from the registers: its event, its reason and how to change it; a fixed rule, never an AI model"
+  },
+  {
+   "id": "notice_missed",
+   "area": "notifications",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: while you were away in three lines, and what waits for the person; danger first"
+  },
+  {
+   "id": "notice_quieter",
+   "area": "notifications",
+   "class": "B",
+   "touches": [
+    "settings"
+   ],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "read_back",
+   "undo": "as_before",
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: how much may reach the person, a kind off, or a quiet time; only after Confirm, and it never lowers danger or security"
+  },
+  {
+   "id": "notice_tell_when",
+   "area": "notifications",
+   "class": "B",
+   "touches": [
+    "settings"
+   ],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "read_back",
+   "undo": "stop_telling",
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: tell the person once when one order, ticket, repair or delivery reaches a step they may see; it ends by itself"
+  },
+  {
+   "id": "essential_regular_suggest",
+   "area": "essential",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "Points out what the person buys about every week, two weeks or month; it buys nothing, and the person sets a regular purchase up with their own limit",
+   "offline": "never"
+  },
+  {
+   "id": "layout_find_sellers",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Finds the halls and sellers that can do a layout on its day, with the full price; nobody hears of it",
+   "offline": "never"
+  },
+  {
+   "id": "layout_prepare_order",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Prepares one order from a layout after the person's yes. It is not sent and not paid: the person presses Send and Pay",
+   "offline": "never"
+  },
+  {
+   "id": "layout_explain_bill",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Explains a line of the seller's LynkOmni bill from the bill itself",
+   "offline": "never"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

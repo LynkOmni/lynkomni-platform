@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Görüşünüzü bildirin",
   "k_answer_sub": "Anket",
@@ -13,6 +13,7 @@
   "k_camera": "Kamera çalışıyor",
   "k_choose": "İhtiyacınız olanı seçin.",
   "k_home": "Baştan başla",
+  "k_pay": "Sağlayıcıya öde",
   "k_place": "Örnek yer",
   "k_reader": "Parmak izi okuyucu bağlı",
   "k_ticket": "Bilet al",

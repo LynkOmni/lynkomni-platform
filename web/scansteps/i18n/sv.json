@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Byt steg",
+  "sc_code": "Kundens kod",
+  "sc_count": "{n} markerade",
+  "sc_how": "Välj steget en gång och skanna sedan en efter en.",
+  "sc_same": "{item} är redan markerad som {step}.",
+  "sc_stop": "För många felaktiga koder. Fråga en chef.",
+  "sc_unknown": "Den här koden hör inte till något du kan markera här.",
+  "sc_wrong": "Koden stämmer inte. Försök igen."
+ }
+}

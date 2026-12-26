@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Dodaj",
   "wl_again": "Kup ponownie",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Mleko",
   "wl_s_words": "Smacznej kawy!",
   "wl_sample_gift": "Przykładowy prezent",
+  "wl_say_from": "Powiedz, że to ode mnie",
   "wl_scan": "Zeskanuj produkt",
   "wl_self": "Zeskanuj i zapłać samodzielnie",
   "wl_self_why": "Skanuj produkty podczas zakupów, płać telefonem i omiń kasę.",

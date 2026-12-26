@@ -12,10 +12,10 @@ OUT = os.path.join(ROOT, "contract", "vectors", "channels.v1.json")
 CTX = {"products": [["Rice 1 kg", "1,500", "24"], ["Sugar 1 kg", "1,400", "6"], ["Bread", "1,000", "12"]], "today": [3, "4,200"], "receipt": "R-7"}
 PIN = "1234"
 DURESS = "8642"
-SESSIONS = [["1", "2", "3", "1234"], ["1", "2", "3", "9999"], ["1", "2", "3", "8642"], ["1", "9", "0"], ["2", "0", "3", "0", "4", "0", "0"], ["1", "1", "0", "abc", "12", "1234"], ["7", "x", "0"], ["1", "00", "2", "00", "3", "00", "4", "00", "0"], ["1", "1", "00", "1"], ["5", "1"], ["5", "x", "0", "5", "00", "0"], ["1", "2", "3", "SOS"], ["s.o.s!"], ["sosa", "ＳＯＳ"]]
+SESSIONS = [["1", "2", "3", "1234"], ["1", "2", "3", "9999"], ["1", "2", "3", "8642"], ["1", "9", "0"], ["2", "0", "3", "0", "4", "0", "0"], ["1", "1", "0", "abc", "12", "1234"], ["5", "12", "ab", "  Bigger   letters please "], ["5", "0", "5", "00", "0"], ["5", "文字を大きく"], ["7", "x", "0"], ["1", "00", "2", "00", "3", "00", "4", "00", "0"], ["1", "1", "00", "1"], ["5", "1"], ["5", "x", "0", "5", "00", "0"], ["1", "2", "3", "SOS"], ["s.o.s!"], ["sosa", "ＳＯＳ"]]
 LONG = {"products": [[f"Item {i}", f"{i},000", str(i)] for i in range(1, 13)], "today": [0, "0"], "receipt": "R-8"}
 LONG_SESSIONS = [["1", "9", "2", "3", "1234"], ["1", "9", "0", "0"], ["3", "9", "0", "0"], ["1", "9", "9", "5"], ["3", "9", "00"]]
-SMS = ["SOS", " Sos! ", "5 1", "5 2", "sos 5", "1 2 3 1234", "1 2 3", "1 0 3 1234", "2", "3", "4", "5", "", "hello", "1 2 1000 1234", " 3 "]
+SMS = ["SOS", " Sos! ", "5 1", "5 2", "sos 5", "1 2 3 1234", "1 2 3", "1 0 3 1234", "2", "3", "4", "5", "5 Bigger  letters", "5 1 2", "6", "", "hello", "1 2 1000 1234", " 3 "]
 
 
 Q_CTX = {"place": "Sample place", "sections": [["Service desk", 4, 20, True], ["Payments", 0, 4, True], ["Collections", 2, 12, False]], "ticket": None}
@@ -101,6 +101,23 @@ def build_gate():
 
 
 
+K_CTX = {"place": "Sample shop", "mode": "closed", "names": {"alarms": "Alarms", "open": "Open", "closed": "Closed", "go": "I am going there", "nothing": "It was nothing"}, "alarms": [[f"a{i}", f"Alarm {i}"] for i in range(1, 12)]}
+K_SESSIONS = [["1", "1", "1"], ["1", "9", "2", "2", "1234"], ["1", "9", "0", "0", "2", "9999", "2", "1234"], ["2", "8642"], ["3"], ["1", "1", "x", "0", "00", "7", "0"], ["1", "1", "2", "8642"], ["2", "0", "0"]]
+
+
+def build_cctv():
+    """Scripted LynkCCTV sessions on a basic phone: alarms, and open or closed; a PIN before anything protects less."""
+    ctx = dict(K_CTX, pin_ok=lambda t: t == PIN, pin_duress=lambda t: t == DURESS)
+    out = []
+    for inputs in K_SESSIONS:
+        st = C.cam_start(); steps = [{"input": None, "page": C.cam_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.cam_step(st, x, ctx); steps.append({"input": x, "page": C.cam_page(st, ctx), "ends": ends, "action": action})
+            if ends: break
+        out.append(steps)
+    return {"ctx": K_CTX, "sessions": out, "calm": C.cam_page(dict(C.cam_start(), screen="alarms"), dict(ctx, alarms=[]))}
+
+
 X_CTX = {"names": {"rates": "Rates", "tell": "Tell me", "alerts": "My rate alerts", "remove": "Remove"}, "home": "GHS", "curs": [[c, c] for c in ("AED", "EUR", "INR", "KES", "NGN", "RWF", "TZS", "UGX", "USD")],
          "alerts": [["a1", "USD", "13.5"]], "full": False, "told": "13.5"}
 X_RATES = {"USD": {"n": "12.0", "time": "09:00", "old": False}, "EUR": {"n": "13.04", "time": "06:00", "old": True}}
@@ -119,6 +136,103 @@ def build_exchange():
             if ends: break
         out.append(steps)
     return {"ctx": X_CTX, "rates": X_RATES, "sessions": out, "full": C.xc_page(C.xc_step(C.xc_start(), "2", dict(ctx, full=True))[0], ctx), "no_alerts": C.xc_page(dict(C.xc_start(), screen="alerts"), dict(ctx, alerts=[]))}
+
+
+K_FOUND = {"RECE-2345-AB67": {"native": "real", "name": "Mama's Kitchen", "day": "10 Dec 2026"}, "NVCE-2345-AB68": {"native": "cancelled", "name": "Mama's Kitchen", "day": "9 Dec 2026"}}
+K_SESSIONS = [["", "RECE-2345-AB67", "7", "0", "NVCE-2345-AB68", "00", "0"], ["ABCD-2345-WXYZ", "0", "0"]]
+
+
+def build_check():
+    """Scripted LynkCheck sessions on a basic phone: a code typed, its answer, back and the end."""
+    ctx, out = {"find": K_FOUND.get}, []
+    for inputs in K_SESSIONS:
+        st = C.check_start(); steps = [{"input": None, "page": C.check_page(st, ctx), "ends": False}]
+        for x in inputs:
+            st, ends = C.check_step(st, x, ctx); steps.append({"input": x, "page": C.check_page(st, ctx), "ends": ends})
+        out.append(steps)
+    return {"found": K_FOUND, "sessions": out}
+
+
+B_CTX = {"name": "Garden Concert", "sections": [["Front", "$30.00", 5], ["Balcony", "$15.00", 0]]}
+B_OFFERS = {"1": [["A1", "$30.00"]], "2": [["A1, A2", "$60.00"], ["B3, B4", "$60.00"]], "3": []}
+B_SESSIONS = [["2", "x", "1", "7", "2", "2", "2", "1"], ["1", "3", "1", "0", "1", "2", "00", "0"], ["1", "0", "0"]]
+
+
+def build_seats():
+    """Scripted sessions of the seats menu: a full section, too many, other places, none together, Back and the Main menu."""
+    ctx, out = dict(B_CTX, offers=lambda i, n: B_OFFERS.get(str(n), [])), []
+    for inputs in B_SESSIONS:
+        st = C.seats_start(); steps = [{"input": None, "page": C.seats_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.seats_step(st, x, ctx); steps.append({"input": x, "page": C.seats_page(st, ctx), "ends": ends, "action": action})
+        out.append(steps)
+    return {"ctx": B_CTX, "offers": B_OFFERS, "sessions": out}
+
+
+V_DATA = {"say": {"es_first": "Choose a service", "es_mine": "My purchases", "es_other_amount": "Type another amount", "es_provider": "Provider", "es_holder": "Name the provider holds", "es_fee": "Fee", "es_total": "Total to pay", "es_code": "Your code"}, "own": "+237671234567",
+          "services": [["airtime", "Airtime"], ["power_token", "Prepaid electricity"], ["power_bill", "Electricity bill"], ["voucher", "Gift vouchers"], ["tv", "TV subscription"], ["data", "Mobile data"], ["internet", "Home internet"], ["water", "Water bill"], ["parking", "Parking"]],
+          "providers": {"airtime": [["sa", "Sample Mobile A"], ["sb", "Sample Mobile B"]], "power_token": [["sp", "Sample Power"]], "power_bill": [["sp", "Sample Power"]], "voucher": [["sv", "Sample Vouchers"]], "tv": []},
+          "offers": {"sa": [["a5", "5.00"], ["a10", "10.00"]], "sv": [["v10", "10.00"]]}, "kind": {"airtime": "open_or_offer", "power_token": "open", "power_bill": "due", "voucher": "offer", "tv": "offer"},
+          "detail": {"airtime": "phone", "power_token": "meter", "power_bill": "account", "voucher": "none", "tv": "smart_card"}, "limits": {"least": "1.00", "most": "100.00"},
+          "quotes": {"14209385": {"provider": "Sample Power", "holder": "A. S.", "fee": "0.10", "total": "20.10", "signs": []}, "14209386": {"refused": "es_n_check"}, "+237671234567": {"provider": "Sample Mobile A", "fee": "0.00", "total": "5.00", "signs": ["new_detail", "many_today"]}, "": {"provider": "Sample Vouchers", "fee": "0.00", "total": "10.00", "signs": ["nobody_asks"]}},
+          "mine": [{"name": "Prepaid electricity, 20.10", "says": "delivered", "code": "1234 5678"}, {"name": "Airtime, 5.00", "says": "refunded"}]}
+V_SESSIONS = [["1", "1", "1", "1", "1", "x", "1", "1", "1", "1"], ["1", "2", "1", "abc", "20", "14209386", "1", "0", "14209385", "1", "1"], ["1", "3", "1", "14209385", "0", "0", "0", "0", "2", "1", "0", "2", "0", "0", "0"],
+              ["1", "4", "1", "1", "0", "1", "1", "1"], ["1", "9", "1", "0", "0", "9", "00", "7"], ["1", "5", "0", "1", "2", "3", "7", "0", "0", "0", "0"]]
+
+
+def build_provider():
+    """Scripted Pay a provider sessions on a basic phone: every way through, back, typed amounts, a refusal and past purchases."""
+    D = V_DATA
+    ctx = {"say": D["say"].get, "own": D["own"], "services": lambda: D["services"], "providers": lambda s: D["providers"].get(s, []), "offers": lambda s, p: D["offers"].get(p, []), "kind": lambda s: D["kind"].get(s, "offer"), "detail": lambda s: D["detail"].get(s, "account"),
+           "limits": lambda s, p: D["limits"], "minor": lambda t: int(t) * 100 if t.isdigit() else None, "quote": lambda s: D["quotes"].get(s["detail"], {"refused": "es_n_not_known"}), "asked": lambda s: "waiting", "mine": lambda: D["mine"]}
+    out = []
+    for inputs in V_SESSIONS:
+        st = C.provider_start(); steps = [{"input": None, "page": C.provider_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.provider_step(st, x, ctx); steps.append({"input": x, "page": C.provider_page(st, ctx), "ends": ends, "action": action})
+            if ends: break
+        out.append(steps)
+    return {**D, "latest": C.PV_LATEST, "sessions": out}
+
+
+P_CTX = {"place": "North Clinic", "asks_year": True, "can_wait": True, "minutes": 30, "due": ["A", "C"],
+         "plan": [{"id": "A", "name": "Sample A", "how": "1 tablet, after food", "times": ["8:00", "20:00"]}, {"id": "B", "name": "Sample B", "how": "1 tablet", "times": ["8:00"]},
+                  {"id": "C", "name": "Sample C", "how": "2 drops", "times": ["8:00", "14:00", "20:00"]}]}
+P_YEAR = "1961"
+P_SESSIONS = [["plan", {}, ["1", "1961", "2", "1", "3"]], ["plan", {}, ["1", "1961", "9", "3", "2", "2", "2"]], ["plan", {}, ["1", "1960", "1959"]], ["plan", {}, ["1", "1960", "1961", "2"]],
+              ["plan", {}, ["2"]], ["plan", {}, ["", "", ""]], ["plan", {}, ["5", "", "1", "", "", "x"]], ["plan", {"asks_year": False}, ["1", "2", "1", "3"]],
+              ["dose", {"asks_year": False}, ["1", "1", "1"]], ["dose", {"asks_year": False}, ["1", "1", "2"]], ["dose", {"asks_year": False, "can_wait": False}, ["1", "2", "1"]],
+              ["dose", {"asks_year": False}, ["1", "7", "3"]], ["dose", {}, ["1", "1961", "2", "2"]]]
+
+
+def build_plan():
+    out = []
+    for kind, more, keys in P_SESSIONS:
+        ctx = {**P_CTX, **more, "year": lambda t: t == P_YEAR}
+        st = C.plan_start(kind)
+        steps = [{"input": None, "page": C.plan_page(st, ctx), "ends": False, "action": None}]
+        for x in keys:
+            st, ends, action = C.plan_step(st, x, ctx)
+            steps.append({"input": x, "page": C.plan_page(st, ctx), "ends": ends, "action": action})
+            if ends:
+                break
+        out.append({"kind": kind, "more": more, "steps": steps})
+    return {"ctx": P_CTX, "year": P_YEAR, "sessions": out}
+
+
+H_CTX = {"requests": [{"what": "Tables and chairs", "day": "19 Jan", "area": "Lakeside", "people": 200, "price": "$600.00", "share": "$36.00", "gets": "$564.00"}, {"what": "Cake", "day": "2 Feb", "area": "Old Town", "people": 40, "price": "$150.00", "share": "$12.00", "gets": "$138.00"}]}
+H_SESSIONS = [["3", "1", "9", "1", "1111", PIN], ["2", "2", "0", "00", "2", "2", PIN], ["1", "0", "0"]]
+
+
+def build_hire():
+    """Scripted sessions of a seller's requests from layouts: a wrong choice, a wrong PIN, yes, no, Back and the Main menu; and an empty list."""
+    out = []
+    for inputs in H_SESSIONS:
+        ctx = dict(H_CTX, pin_ok=lambda t: t == PIN); st = C.hire_start(); steps = [{"input": None, "page": C.hire_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.hire_step(st, x, ctx); steps.append({"input": x, "page": C.hire_page(st, ctx), "ends": ends, "action": action})
+        out.append(steps)
+    return {"ctx": H_CTX, "pin": PIN, "sessions": out, "empty": C.hire_page(C.hire_start(), {"requests": []})}
 
 
 def build():
@@ -145,7 +259,7 @@ def build():
     return {"long_ctx": LONG, "long_sessions": long_sessions, "said": said, "per_page": C.PER_PAGE, "more": C.MORE,
             "description": "Text, USSD and voice channel vectors (core/channels.py is the reference; ts/src/channels.ts must agree). Generated by tools/channels_vectors.py.",
             "ussd_max": C.USSD_MAX, "menu": list(C.MENU), "ctx": CTX, "pin": PIN, "duress": DURESS, "sessions": sessions,
-            "sms": [{"text": t, "parsed": C.parse_sms(t)} for t in SMS], "queue": build_queue(), "survey": build_survey(), "map": build_map(), "gate": build_gate(), "exchange": build_exchange(),
+            "sms": [{"text": t, "parsed": C.parse_sms(t)} for t in SMS], "queue": build_queue(), "survey": build_survey(), "map": build_map(), "plan": build_plan(), "seats": build_seats(), "hire": build_hire(), "check": build_check(), "provider": build_provider(), "gate": build_gate(), "cctv": build_cctv(), "exchange": build_exchange(),
             "main_menu": C.MAIN_MENU, "heard": [{"text": t, "digits": C.heard(t)} for t in ("back", " Back ", "BACK", "1", "00", "backs")]}
 
 

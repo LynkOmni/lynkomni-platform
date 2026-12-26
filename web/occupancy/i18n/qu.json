@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Aswan achka runayuq pacha",
+  "oc_e_how": "Hunta yupayta qillqay, utaq kahata chusaqta saqiy.",
+  "oc_e_room": "Kayqa manam 1manta {n}kama hunta yupaychu.",
+  "oc_enough": "10 punchawmanta 9 punchawpi aswan hatun yupay",
+  "oc_few": "Manaraqmi punchawkuna aypanchu. Kay panqaqa kikillanmi huntakun yaykuqkunamanta, qillqasqa watukuqkunamantapas.",
+  "oc_hour": "Ura",
+  "oc_l_busy": "Achka runayuq",
+  "oc_l_full": "Huntasqa",
+  "oc_l_nearly": "Yaqa huntasqa",
+  "oc_l_over": "Tupunmanta aswan",
+  "oc_l_quiet": "Hawka",
+  "oc_now": "Kunan ukupi kaqkuna",
+  "oc_of": "{most}manta {n}",
+  "oc_open": "Lluqsiyninta mana qillqaqqa {h} urallam yupasqa kanqa.",
+  "oc_over_hours": "Tupunmanta aswan urakuna",
+  "oc_room": "Huk pachalla aswan achka runakuna",
+  "oc_room_help": "Mana tupun kaptinqa chusaqta saqiy. Punkuqa manam pitapas harkanchu; kaypi willaykunallatam qawanki.",
+  "oc_sample": "P'anqata pruebanaykipaq rikuchina yupaykuna. Yanapayta llamk'achiptiyki kikiykipa qillqaykikuna kaypim rikhurinqa.",
+  "oc_title": "Hayka huntasqa kay wasi",
+  "oc_top": "Kunankama aswan hatun yupay",
+  "oc_total": "Kaypiqa tukuy yupaykunallam waqaychasqa, manam haykapipas pi ukupi kasqanchu.",
+  "oc_week": "Sapa kuti hina simana",
+  "oc_week_help": "Sapa urapa aswan achka runayuq pachanpi sapa kuti hina runakunapa yupaynin, qipa {n} simanakunapi. Uraqa chusaqmi kachkan {d} chayna punchawkuna kanankama."
+ }
+}

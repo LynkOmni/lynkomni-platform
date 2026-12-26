@@ -8,6 +8,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | gate:passages.read | Reads only |
 | gate:passes.write | Makes changes |
 | gate:passes.read | Reads only |
+| gate:tracking.read | Reads only |
+| gate:tracking.events | Reads only |
 
 ## What you can ask
 

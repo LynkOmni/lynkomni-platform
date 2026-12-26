@@ -12,6 +12,7 @@ import type { AcRun } from "./academycode.js";
 import { LiveAcademy } from "./academylive.js";
 import type { AcEnrol, AcLesson, AcTry } from "./academylive.js";
 import { noticeHtml } from "./errorbox.js";
+import { eyeWordHtml } from "./eye.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
@@ -121,12 +122,12 @@ export class LearnView {
   private extras(l: AcLesson): string {
     if (l.kind !== "text") return ""; const notes = (this.A.notes.get(this.who) ?? []).filter((n) => n.lesson === l.id), marked = (this.A.marks.get(this.who) ?? []).includes(l.id), bank = this.A.course(this.course)!.bank.filter((q) => q.explain), q = bank[this.card % Math.max(1, bank.length)], done = !!this.A.enrol(this.who, this.course)!.done;
     return `<section class="of-form"><h2>${acaEsc(this.t("ac_notes"))}</h2>${notes.length ? `<ul class="rows">${notes.map((n) => `<li>${acaEsc(n.text)}</li>`).join("")}</ul>` : ""}${this.box("alNote", "note", "ac_note_label", "ac_note_eg", true)}<div class="acl-acts">${this.btn("note", "ac_note_keep")}${this.btn("mark", marked ? "ac_unmark" : "ac_mark_page")}</div></section>
-      ${done && q ? `<section class="of-form"><h2>${acaEsc(this.t("ac_cards"))}</h2><p>${acaEsc(this.say(q.text))}</p>${this.shown ? `<p><strong>${acaEsc(this.say(q.explain))}</strong></p><div class="acl-acts">${this.btn(`card:yes:${q.id}`, "ac_card_knew", "primary")}${this.btn(`card:no:${q.id}`, "ac_card_not")}</div>` : `<div class="acl-acts">${this.btn("show", "ac_card_show", "primary")}</div>`}<p class="note">${acaEsc(this.t("ac_cards_rule"))}</p></section>` : ""}`;
+      ${done && q ? `<section class="of-form"><h2>${acaEsc(this.t("ac_cards"))}</h2><p>${acaEsc(this.say(q.text))}</p>${this.shown ? `<p><strong>${acaEsc(this.say(q.explain))}</strong></p><div class="acl-acts">${this.btn(`card:yes:${q.id}`, "ac_card_knew", "primary")}${this.btn(`card:no:${q.id}`, "ac_card_not")}</div>` : `<div class="acl-acts">${eyeWordHtml("primary", `${this.c.prefix}show`, this.t("ac_card_show"))}</div>`}<p class="note">${acaEsc(this.t("ac_cards_rule"))}</p></section>` : ""}`;
   }
   private answerOf(q: AcQuestion): AcAnswer { const v = this.f[`q:${q.id}`]; if (v === undefined || v === "") return null; return q.kind === "one" || q.kind === "yes_no" ? Number(v) : q.kind === "many" ? v.split(",").filter(Boolean).map(Number) : q.kind === "order" || q.kind === "match" ? v.split(",").map(Number) : v; }
   private question(q: AcQuestion, t: AcTry, i: number): string {
     const key = `q:${q.id}`, v = this.f[key] ?? "", order = t.paper.options[q.id] ?? (q.options ?? []).map((_, k) => k), name = `al-${q.id}`, act = (x: string): string => ` data-act="${this.c.prefix}pick:${acaEsc(q.id)}:${x}"`;
-    const pick = (k: number, label: string, on: boolean, kind: "radio" | "checkbox"): string => `<button type="button" class="al-pick${on ? " on" : ""}" role="${kind}" aria-checked="${on}"${act(String(k))}><i class="al-mark ${kind}"></i><span>${acaEsc(label)}</span></button>`;
+    const pick = (k: number, label: string, on: boolean, kind: "radio" | "checkbox"): string => `<button type="button" class="al-pick${on ? " on" : ""}" role="${kind}" aria-checked="${on}"${act(String(k))}><i class="alq-tick ${kind}"></i><span>${acaEsc(label)}</span></button>`;
     const choose = (id: string, k: number, label: string): string => { const cur = v ? v.split(",").map(Number) : []; return `<label class="of-field" for="${id}"><span>${acaEsc(label)}</span><select id="${id}" data-in="${this.c.prefix}place:${acaEsc(q.id)}:${k}">${["", ...order].map((o) => `<option value="${o}"${String(cur[k] ?? "") === String(o) || (o === "" && (cur[k] ?? -1) < 0) ? " selected" : ""}>${o === "" ? "—" : acaEsc(this.say(q.options![o as number]))}</option>`).join("")}</select></label>`; };
     const body = q.kind === "one" ? order.map((k) => pick(k, this.say(q.options![k]), v === String(k), "radio")).join("") : q.kind === "yes_no" ? [0, 1].map((k) => pick(k, this.t(k ? "ac_no" : "ac_yes"), v === String(k), "radio")).join("") : q.kind === "many" ? order.map((k) => pick(k, this.say(q.options![k]), v.split(",").includes(String(k)), "checkbox")).join("")
       : q.kind === "order" ? q.options!.map((_, k) => choose(`${name}-${k}`, k, this.t("ac_step_n", { n: k + 1 }))).join("") : q.kind === "match" ? q.left!.map((x, k) => choose(`${name}-${k}`, k, this.say(x))).join("") : this.box(name, key, "ac_your_answer", q.kind === "number" ? "ac_eg_number" : "ac_eg_answer", q.kind === "open");

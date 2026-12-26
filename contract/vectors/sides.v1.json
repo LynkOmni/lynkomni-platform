@@ -219,6 +219,10 @@
    "side": "internal"
   },
   {
+   "address": "/pos/office",
+   "side": "internal"
+  },
+  {
    "address": "/pos/payment",
    "side": "internal"
   },
@@ -955,6 +959,14 @@
    "side": "external"
   },
   {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
+   "address": "/external/cctv/monitoring",
+   "side": "external"
+  },
+  {
    "address": "/business/emulators",
    "side": "internal"
   },
@@ -1355,6 +1367,22 @@
    "side": "internal"
   },
   {
+   "address": "/gate/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/recorder",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/camera",
+   "side": "internal"
+  },
+  {
    "address": "/gate/guard",
    "side": "internal"
   },
@@ -1459,15 +1487,75 @@
    "side": "internal"
   },
   {
-   "address": "/external/gate/desk",
-   "side": "external"
-  },
-  {
    "address": "/gate/kiosk",
    "side": "internal"
   },
   {
    "address": "/school/staff",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/orders/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/order",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/packing",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/report",
+   "side": "internal"
+  },
+  {
+   "address": "/property/care",
+   "side": "internal"
+  },
+  {
+   "address": "/business/adverts",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/adverts",
+   "side": "external"
+  },
+  {
+   "address": "/health/calls",
+   "side": "internal"
+  },
+  {
+   "address": "/assistant/chat",
+   "side": "internal"
+  },
+  {
+   "address": "/external/assistant/chat",
+   "side": "external"
+  },
+  {
+   "address": "/cards/office",
    "side": "internal"
   },
   {
@@ -1766,6 +1854,10 @@
   },
   {
    "path": "/pos/kitchen",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/pos/office",
    "kind": "workspace_only"
   },
   {
@@ -2505,6 +2597,14 @@
    "kind": "storefront_only"
   },
   {
+   "path": "/external/gate/desk",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/external/cctv/monitoring",
+   "kind": "storefront_only"
+  },
+  {
    "path": "/business/emulators",
    "kind": "mirrored"
   },
@@ -2905,6 +3005,22 @@
    "kind": "workspace_only"
   },
   {
+   "path": "/gate/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/recorder",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/camera",
+   "kind": "workspace_only"
+  },
+  {
    "path": "/gate/guard",
    "kind": "workspace_only"
   },
@@ -3009,15 +3125,75 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/gate/desk",
-   "kind": "storefront_only"
-  },
-  {
    "path": "/gate/kiosk",
    "kind": "workspace_only"
   },
   {
    "path": "/school/staff",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/orders/arrived",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/order",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/packing",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/pack",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/stock",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/arrived",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/recalls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/property/care",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/business/adverts",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/adverts",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/health/calls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/cards/office",
    "kind": "workspace_only"
   }
  ],
@@ -3473,6 +3649,14 @@
   {
    "workspace": "/search-research",
    "storefront": "/external/search-research"
+  },
+  {
+   "workspace": "/business/adverts",
+   "storefront": "/external/business/adverts"
+  },
+  {
+   "workspace": "/assistant/chat",
+   "storefront": "/external/assistant/chat"
   }
  ]
 }

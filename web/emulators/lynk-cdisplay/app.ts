@@ -53,7 +53,7 @@ function drawScreen(): void {
   Q.tier = S.tier as AtTier;
   const others = Q.counters.filter((c) => c.id !== mine).slice(0, 1);
   $("#desks").innerHTML = desk(mine, true) + others.map((c) => desk(c.id, false)).join("");
-  const el = $("#screen"); DEV.draw(el); applyRoot(el, W);
+  const el = $("#screen"); DEV.draw(el); applyRoot(el, W); el.dataset["alone"] = "";
   for (const o of document.querySelectorAll<HTMLElement>("#desks .cdscreen:not(#screen)")) applyRoot(o, W);
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = quDriver(Q, look());
 }

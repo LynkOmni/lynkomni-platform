@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Kaymanta {d} hina",
+  "mw_help": "{name} yanapayta munan",
+  "mw_here": "Kaypim kachkanki",
+  "mw_map": "Kay kitipa mapan",
+  "mw_moving": "Ñanpi",
+  "mw_needs": "Yanapayta mañakuy",
+  "mw_none": "Manaraqmi mayqin carropas willakamunchu.",
+  "mw_offline": "Mana llikapichu kachkanki. Kaykunaqa qhipa riqsisqa kitikuna.",
+  "mw_parked": "{time} pachamanta sayachkan",
+  "mw_private": "Manam mayqin rantiqpas kay pantallata qawanchu",
+  "mw_rule": "Carroykikunapa maypi kasqanta qawachin. Mana ima rantiqpa pantallata qawananpi hinallata churay.",
+  "mw_silent": "{time} pachamanta mana willakuy kanchu",
+  "mw_vehicles": "Carrokuna"
+ }
+}

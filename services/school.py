@@ -8,15 +8,19 @@ catalog/school.v1.json (record.attendance.tell, record.report_card.comment); the
 - school-report-comment-drafts (a draft): the class teacher asks; the parts of a comment come back for the teacher to change.
 
 No event carries a name, a contact, a reason, a health note or money."""
+import hashlib
 import time
 
 from core import school as R
+from contract.tools.validate_contract import uuid7
 from merchant.cloud import SIGNALS
 from services.improvements import Table
 
 TELL = R.SCHOOL["record"]["attendance"]["tell"]
 LIMITS = R.SCHOOL["record"]["guardians"]["limits"]
 DAY = 86400
+# the school's links and exactly what each event may hold; the invoice's own id is given here
+LINKED = {"FeeInvoiced": {"amount", "currency"}, "ClassSynced": {"class", "learners"}, "MarkProposed": {"class", "proposal"}, "LessonAttended": {"class", "present", "absent"}}
 
 
 class SchoolCloud:
@@ -101,6 +105,24 @@ class SchoolCloud:
         if not rows:
             return None
         return {"class": p["class"], "term": p["term"], "drafts": rows, "why": "the class teacher asked for draft comments; each one waits for the teacher to change it and keep it"}
+
+
+    # ---- what the links did (ts/src/schoollinks.ts told)
+    def linked(s, m, told):
+        """Fees that became invoices, classes put beside LynkAcademy's, marks proposed and lessons attended, written once each. Only
+        what the contract holds is written: counts, a class's own label and fingerprints. Anything else is refused, never cut away."""
+        wrote = 0
+        for x in told:
+            keys = LINKED.get(x.get("event"))
+            if keys is None or set(x.get("refs", ())) != keys or not isinstance(x.get("ref"), str) or not x["ref"]:
+                raise ValueError("only what the contract holds for LynkSchool's links")
+            p = dict(x["refs"])
+            if x["event"] == "FeeInvoiced":
+                p["invoice_id"] = uuid7()
+            if any(isinstance(v, (bool, float)) or (isinstance(v, int) and v < 0) for v in p.values()):
+                raise ValueError("counts and money are whole numbers")
+            wrote += bool(s.p.c.store.append(m, "server", x["event"], p, id_=hashlib.sha256(f"{m}|{x['event']}|{x['ref']}".encode()).hexdigest()[:32]))
+        return wrote
 
 
 def register(flow, platform):

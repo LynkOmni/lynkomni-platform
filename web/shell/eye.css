@@ -1,0 +1,33 @@
+/* EYE (owner 2026-12-25): the one eye inside a field, at its end. The box draws the border, so the text never runs under the eye;
+   every measure is logical, so in right-to-left languages the eye is at the left by itself. */
+.lo-eyebox { position: relative; display: flex; align-items: center; min-inline-size: 0; inline-size: 100%; }
+.lo-eyebox > input:is(input, #lo-eye-strong) { flex: 1 1 auto; min-inline-size: 0; inline-size: 100%; min-block-size: 48px; padding-inline-end: 54px; }
+.lo-eyebox > input::-ms-reveal, .lo-eyebox > input::-ms-clear { display: none; }   /* the browser's own eye is off: never two */
+.lo-eyebox > button.lo-eye:is(.lo-eye, #lo-eye-strong) { flex: none; display: grid; place-items: center; inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); box-shadow: none; cursor: pointer; }
+.lo-eyebox > input + button.lo-eye:is(.lo-eye, #lo-eye-strong) { position: absolute; inset-block: 0; margin-block: auto; inset-inline-end: 1px; }
+/* Never a square or any other background behind the eye, before, during or after a press, in the light and the dark theme (owner,
+   25 December 2026): a phone keeps a hover colour after a tap. Only the keyboard's focus ring shows, for people who use keys. */
+button.lo-eye:is(.lo-eye, #lo-eye-strong), button.lo-eye:is(.lo-eye, #lo-eye-strong):is(:hover, :active, :focus, .on, [aria-pressed="true"]) { background: transparent; border-color: transparent; box-shadow: none; filter: none; transform: none; -webkit-tap-highlight-color: transparent; }
+button.lo-eye:is(.lo-eye, #lo-eye-strong):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+button.lo-eye:disabled { opacity: .5; cursor: not-allowed; }
+button.lo-eye:not(.lo-eyebox > *):is(.lo-eye, #lo-eye-strong) { flex: none; display: inline-grid; place-items: center; inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); box-shadow: none; }
+.lo-eyeval { display: inline-flex; inline-size: auto; max-inline-size: 100%; gap: 4px; }
+.lo-eyeval > output { min-inline-size: 0; overflow-wrap: anywhere; font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+.lo-eyemoney { display: flex; justify-content: space-between; }
+.lo-caps { display: block; margin-block-start: 6px; color: var(--status-warning-text); font-weight: 600; }
+.lo-caps[hidden] { display: none; }
+.lo-eye-pic { inline-size: 26px; block-size: 26px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; overflow: visible; pointer-events: none; }
+.lo-eye-pic .ey-low { stroke: var(--brand-ink); }
+.lo-eye-pic .ey-pup { fill: currentColor; stroke: none; transition: transform .2s; }
+.lo-eye-pic .ey-dot { fill: var(--brand-ink); stroke: none; opacity: 0; transition: opacity .12s; }
+.lo-eye-pic .ey-cut { opacity: 0; }
+.lo-eye-pic .ey-bar { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .2s ease-out, opacity .01s .2s; }
+.lo-eye.on .ey-open { opacity: 0; }
+.lo-eye.on .ey-cut { opacity: 1; }
+.lo-eye.on .ey-bar { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .2s ease-out, opacity .01s; }
+.lo-eye.on .ey-dot { opacity: 1; transition-delay: .16s; }
+.lo-eye.look .ey-pup { transform: translateX(-2px); }   /* it glances at the text while someone types */
+[dir="rtl"] .lo-eye.look .ey-pup { transform: translateX(2px); }
+.lo-eyeword { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.lo-eyeword .ey-low { stroke: currentColor; }   /* on a filled button every line takes the button's own text colour */
+@media (prefers-reduced-motion: reduce) { .lo-eye-pic * { transition: none !important; } .lo-eye.look .ey-pup { transform: none; } }

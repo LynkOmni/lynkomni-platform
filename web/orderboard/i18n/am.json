@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "እንደገና ይጥሩ",
+  "ob_cancel": "ትዕዛዙን ሰርዝ",
+  "ob_collected": "ተወስዷል",
+  "ob_look": "ቁጥርዎ ደረሰኝዎ ላይ አለ",
+  "ob_mark_ready": "ዝግጁ",
+  "ob_missed": "እባክዎ ቆጣሪው ላይ ይጠይቁ",
+  "ob_new": "አዲስ ትዕዛዝ",
+  "ob_not_ready": "ገና ዝግጁ አይደለም",
+  "ob_page": "{n} ከ {total}",
+  "ob_prep_none": "የሚጠብቅ ትዕዛዝ የለም",
+  "ob_preparing": "እየተዘጋጀ ነው",
+  "ob_ready": "ለመውሰድ ዝግጁ",
+  "ob_ready_none": "እስካሁን ዝግጁ የሆነ የለም",
+  "ob_say": "ትዕዛዝ {n} ዝግጁ ነው። እባክዎ ይውሰዱት።",
+  "ob_stale": "ይህ ማያ ገጽ ወቅታዊ አይደለም። እባክዎ ቆጣሪው ላይ ይጠይቁ።",
+  "ob_undo": "ቀልብስ",
+  "ob_wait": "{n} ደቂቃ ያህል"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Tafuta namba nyingine",
+  "kt_box": "Namba ya risiti au tiketi yako",
+  "kt_go": "Onyesha",
+  "kt_how": "Weka msimbo mbele ya kisomaji, au andika namba iliyo chini yake.",
+  "kt_how_type": "Andika namba iliyo chini ya msimbo.",
+  "kt_none": "Hatuipati namba hii.",
+  "kt_none_how": "Ikague na uiandike tena, au muulize mfanyakazi.",
+  "kt_offline": "Utafutaji huu unahitaji intaneti.",
+  "kt_offline_how": "Jaribu tena baada ya muda mfupi, au muulize mfanyakazi.",
+  "kt_phone": "Msimbo huu hufunguka kwenye simu yako mwenyewe.",
+  "kt_phone_how": "Uskani kwa kamera ya simu yako.",
+  "kt_private": "Hapa huonekana hatua tu, kamwe si jina wala anwani.",
+  "kt_sub": "Oda, usafirishaji au tiketi",
+  "kt_title": "Fuatilia oda"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Wá nọ́ńbà mìíràn",
+  "kt_box": "Nọ́ńbà orí rìsíìtì tàbí tíkẹ́ẹ̀tì yín",
+  "kt_go": "Fi hàn",
+  "kt_how": "Ẹ gbé kóòdù náà síwájú ẹ̀rọ kíkà, tàbí kí ẹ tẹ nọ́ńbà tó wà lábẹ́ rẹ̀.",
+  "kt_how_type": "Ẹ tẹ nọ́ńbà tó wà lábẹ́ kóòdù náà.",
+  "kt_none": "A kò rí nọ́ńbà yìí.",
+  "kt_none_how": "Ẹ yẹ̀ ẹ́ wò kí ẹ sì tún tẹ̀ ẹ́, tàbí kí ẹ béèrè lọ́wọ́ òṣìṣẹ́.",
+  "kt_offline": "Ìwákiri yìí nílò íńtánẹ́ẹ̀tì.",
+  "kt_offline_how": "Ẹ gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́, tàbí kí ẹ béèrè lọ́wọ́ òṣìṣẹ́.",
+  "kt_phone": "Kóòdù yìí máa ń ṣí lórí fóònù tiyín.",
+  "kt_phone_how": "Ẹ fi kámẹ́rà fóònù yín yà á.",
+  "kt_private": "Àwọn ìgbésẹ̀ nìkan ló ń hàn níbí, kì í ṣe orúkọ tàbí àdírẹ́sì.",
+  "kt_sub": "Àṣẹ ọjà, ìfijíṣẹ́ tàbí tíkẹ́ẹ̀tì",
+  "kt_title": "Tọpa àṣẹ ọjà"
+ }
+}

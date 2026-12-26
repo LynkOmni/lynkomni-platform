@@ -9,6 +9,10 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+# a list that is an order of turns, where the same word comes back on purpose
+TURNS = {"/crux/careful_by"}      # catalog/rian.v1.json: which model looks first, second and third
+
+
 def doubles(value, path=""):
     """Every list of rows in which an id, service or key comes twice, and every list of words with a word twice."""
     found = []
@@ -22,7 +26,7 @@ def doubles(value, path=""):
                 if all(isinstance(n, str) for n in names):
                     found += [f"{path} {name} {n}" for n, c in collections.Counter(names).items() if c > 1]
                     break
-        elif value and all(isinstance(x, str) for x in value):
+        elif value and path not in TURNS and all(isinstance(x, str) for x in value):
             found += [f"{path} {n}" for n, c in collections.Counter(value).items() if c > 1]
         for i, v in enumerate(value):
             found += doubles(v, f"{path}[{i}]")

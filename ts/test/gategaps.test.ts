@@ -56,6 +56,18 @@ test("the road is charged once however it was seen, only with the driver's yes, 
   t += 60 * D; assert.equal(c.forget(), 2); assert.equal(c.lines.length, 0); assert.equal(c.bills.length, 2);
 });
 
+test("a road charge the driver says is wrong waits for the operator, and only that one stretch is shown", () => {
+  let t = MON; const c = new LiveRoadCharge(ROAD.map(({ id, metres }) => ({ id, metres })), { classes: { car: 0 }, per_km: { car: 10 } }, PEOPLE, () => t); must(c.join({ vehicle: "v1", driver: "dee", cls: "car", reader: "phone", device: "d1", yes: true })); t += H;
+  for (const [seq, stretch] of [[1, "A"], [2, "B"]] as const) must(c.driven({ device: "d1", seq, stretch, t: MON + seq * 600, sure: true })); const [a, b] = c.lines.map((l) => l.id) as [string, string];
+  must(c.driven({ device: "d1", seq: 3, stretch: "A", t: t - 60, sure: false })); assert.equal(c.cost(c.lines[2]!.id), 111); assert.equal(c.wrong(c.lines[2]!.id, "x", "dee").why, "nothing_due");
+  assert.equal(c.wrong(a, "x", "olu").why, "not_yours"); assert.equal(c.wrong(a, " ", "dee").why, "reason_missing"); must(c.wrong(a, "I was at home", "dee")); assert.equal(c.wrong(a, "again", "dee").why, "already");
+  assert.deepEqual([c.asked("mia").map((l) => l.stretch), c.asked("gus").length], [["A"], 0]);
+  must(c.bill("v1", t, "acc")); assert.deepEqual([c.bills[0]!.lines, c.bills[0]!.total], [1, 111]);                                      // B only: A waits for its answer
+  assert.equal(c.settle(a, true, "The plate was another car", "gus").why, "needs_manager"); assert.equal(c.settle(a, true, "", "mia").why, "reason_missing"); must(c.settle(a, true, "The plate was another car", "mia")); assert.equal(c.lines[0]!.state, "left_out"); assert.equal(c.bill("v1", t, "acc").why, "nothing_due");
+  must(c.wrong(b, "Not me", "dee")); must(c.settle(b, true, "The plate was another car", "mia")); assert.deepEqual([c.lines[1]!.state, c.lines[1]!.asked!.back, c.bills[0]!.total], ["counted", 111, 111]);  // billed: given back, the bill stays
+  assert.equal(c.settle(b, false, "x", "mia").why, "already"); t += 61 * D; must(c.answer(c.lines[2]!.id, true, "dee")); assert.equal(c.wrong(c.lines[2]!.id, "late", "dee").why, "too_late");
+});
+
 function park() {
   let t = MON + 8 * H; const g = new LiveGate(PEOPLE, "k", () => t), site = must(g.addSite({ name: "Mall", kind: "parking", currency: "USD", parking: { free_s: 0, steps: [{ up_to_s: H, price: 200 }], block_s: H, block: 100, day_max: 1_500 } }, "olu")).id, lin = must(g.addLane({ site, name: "1", dir: "in", types: ["plate", "manual"] }, "olu")).id, p = new LiveGateSpots(g);
   must(p.addRow({ site, level: "1", row: "A", first: 1, count: 2, kind: "any", walk_m: 20 }, "olu") as GtRes & { id: string }); must(p.addRow({ site, level: "2", row: "A", first: 1, count: 1, kind: "any", walk_m: 90 }, "olu") as GtRes & { id: string }); must(p.addRow({ site, level: "1", row: "W", first: 1, count: 1, kind: "wide", walk_m: 5 }, "olu") as GtRes & { id: string }); must(p.addRow({ site, level: "1", row: "C", first: 1, count: 1, kind: "charging", walk_m: 40 }, "olu") as GtRes & { id: string });

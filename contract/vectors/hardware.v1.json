@@ -572,6 +572,2465 @@
    "expect": "stand_in"
   }
  ],
+ "makers": [
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 12000
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "74f7fb66bd6bc149b37ec0d1a9493d3af8cd8f302a0b71d631b8912cf337e732"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "8fadb6510a022cef5fcd7fbff234676dbfa9132ed6fac0cdafaca88481b6072e"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "f653822b9820022d33bb092f4085e756d74bcd2fdd4cddc3e457daf051e7c657"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 1200
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "87995ef253d29e0c63a189391f72d864e8d6255106e78597220a7767458726d3"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "b17b938514d0dc06587cbd3585bb342dd6539422de7bb3a673b7f3138d5c85ba"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "stone"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 12000
+     }
+    ]
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "988f1240781e79ea50afac6f58dc7bc2429cb7a7f9050b36f024ab91276f23d1"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 0,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 12000
+     }
+    ]
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "fccd1ea82886b4bf9d4c8bb3ee2511fe4684d55dba07a050bf0ad30e2274502a"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "zpl",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": false,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "42582141122ff8c4b71d5c80255c40aadfeff4efc3ee7ce836104744635ee494"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": false,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "963903ef33ff0c74ff7f6e30bed9061428535f87a5bfa3be762b114bf666e065"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "relay"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": false,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "228093e036f744f1f0c408388ca9ecf8da41a553c67d9d7de932fe0518b0a359"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80.5,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "b9a37cb9b170eb851bd67b75ebba01defc5598b3e60fa5e6103eef0842cc86bd"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 19,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "c8c28799c4e77c2667d4d8bf55e502f8d5dc40d3c8916045ef088d7a2b6b1dd0"
+  },
+  {
+   "profile": {
+    "maker": " ",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "256318b39dda9b1c844005d1223f87c8a4aa3db30bf1c4ac2aad7a63d153554f"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "6e0000f26718e9713bb3ed5aa12bf59920fad8bdcf42ed84bbb1dc7d1c936943"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "see https://x.co",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": false,
+    "free": true
+   },
+   "taken": [],
+   "mark": "2d2d029cb0b54674e36cd75e98c63eb989c4da42d75c265b6d7d1e7678177885"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true,
+    "run": "open"
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": false,
+    "free": true
+   },
+   "taken": [],
+   "mark": "20aeda47916c3649636eb00fe6b48648020a95ef6aacc249e7b6d2df9ee438ad"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "p 80 ",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "2e7fa3a8182472d85b93c804096addf7df75dfa2dd62216d645acc11b7e52006"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "a\u0007b",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": false,
+    "free": true
+   },
+   "taken": [],
+   "mark": "1b4bca7c5362c61f2b63062221b072c56538387d660a4c16e57bb84c23352965"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "card_reader",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "payment_partner_path",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": false,
+    "samples": true,
+    "safe": false,
+    "free": true
+   },
+   "taken": [],
+   "mark": "3d7a6ec45d234a280a0921181394c0f5267e2b4ac2e203ec6a657888952a737e"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "door_access",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "osdp",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": false,
+    "samples": true,
+    "safe": false,
+    "free": true
+   },
+   "taken": [],
+   "mark": "7ddcb5c5265afb75fc8e9062c12e469ea1e62ff033ef77b3deb87b9ae3937be9"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "B1",
+    "kind": "bump_bar",
+    "ways": [
+     "bluetooth"
+    ],
+    "standard": "hid_keyboard"
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [],
+   "mark": "100e23e8d602753575d55f402e2a977cf6ad1eca1cba499ea6f9872452deb87c"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 12000
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "74f7fb66bd6bc149b37ec0d1a9493d3af8cd8f302a0b71d631b8912cf337e732"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "8fadb6510a022cef5fcd7fbff234676dbfa9132ed6fac0cdafaca88481b6072e"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "f653822b9820022d33bb092f4085e756d74bcd2fdd4cddc3e457daf051e7c657"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 1200
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "87995ef253d29e0c63a189391f72d864e8d6255106e78597220a7767458726d3"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     }
+    ]
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "b17b938514d0dc06587cbd3585bb342dd6539422de7bb3a673b7f3138d5c85ba"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 7,
+     "length": 8,
+     "decimals": 0,
+     "unit": "stone"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 12000
+     }
+    ]
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "988f1240781e79ea50afac6f58dc7bc2429cb7a7f9050b36f024ab91276f23d1"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "S-1",
+    "kind": "scale",
+    "ways": [
+     "usb"
+    ],
+    "standard": "scale_output",
+    "read": {
+     "from": 0,
+     "length": 8,
+     "decimals": 0,
+     "unit": "kg"
+    },
+    "samples": [
+     {
+      "line": "ST,GS,   1.250kg",
+      "grams": 1250
+     },
+     {
+      "line": "ST,GS,   0.005kg",
+      "grams": 5
+     },
+     {
+      "line": "ST,GS,  12.000kg",
+      "grams": 12000
+     }
+    ]
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": false,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "fccd1ea82886b4bf9d4c8bb3ee2511fe4684d55dba07a050bf0ad30e2274502a"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "zpl",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": false,
+    "samples": true,
+    "safe": true,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "42582141122ff8c4b71d5c80255c40aadfeff4efc3ee7ce836104744635ee494"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": false,
+    "samples": true,
+    "safe": true,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "963903ef33ff0c74ff7f6e30bed9061428535f87a5bfa3be762b114bf666e065"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "relay"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": false,
+    "samples": true,
+    "safe": true,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "228093e036f744f1f0c408388ca9ecf8da41a553c67d9d7de932fe0518b0a359"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80.5,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "b9a37cb9b170eb851bd67b75ebba01defc5598b3e60fa5e6103eef0842cc86bd"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 19,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "c8c28799c4e77c2667d4d8bf55e502f8d5dc40d3c8916045ef088d7a2b6b1dd0"
+  },
+  {
+   "profile": {
+    "maker": " ",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "256318b39dda9b1c844005d1223f87c8a4aa3db30bf1c4ac2aad7a63d153554f"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "6e0000f26718e9713bb3ed5aa12bf59920fad8bdcf42ed84bbb1dc7d1c936943"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "see https://x.co",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": false,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "2d2d029cb0b54674e36cd75e98c63eb989c4da42d75c265b6d7d1e7678177885"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true,
+    "run": "open"
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": false,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "20aeda47916c3649636eb00fe6b48648020a95ef6aacc249e7b6d2df9ee438ad"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "p 80 ",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "2e7fa3a8182472d85b93c804096addf7df75dfa2dd62216d645acc11b7e52006"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "a\u0007b",
+    "kind": "receipt_printer",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "esc_pos",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": true,
+    "samples": true,
+    "safe": false,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "1b4bca7c5362c61f2b63062221b072c56538387d660a4c16e57bb84c23352965"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "card_reader",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "payment_partner_path",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": false,
+    "samples": true,
+    "safe": false,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "3d7a6ec45d234a280a0921181394c0f5267e2b4ac2e203ec6a657888952a737e"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "P 80",
+    "kind": "door_access",
+    "ways": [
+     "usb",
+     "network"
+    ],
+    "standard": "osdp",
+    "width_mm": 80,
+    "cut": true
+   },
+   "expect": {
+    "form": false,
+    "standard": false,
+    "samples": true,
+    "safe": false,
+    "free": false
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "7ddcb5c5265afb75fc8e9062c12e469ea1e62ff033ef77b3deb87b9ae3937be9"
+  },
+  {
+   "profile": {
+    "maker": "Acme",
+    "model": "B1",
+    "kind": "bump_bar",
+    "ways": [
+     "bluetooth"
+    ],
+    "standard": "hid_keyboard"
+   },
+   "expect": {
+    "form": true,
+    "standard": true,
+    "samples": true,
+    "safe": true,
+    "free": true
+   },
+   "taken": [
+    {
+     "maker": "ACME",
+     "model": "P 80"
+    }
+   ],
+   "mark": "100e23e8d602753575d55f402e2a977cf6ad1eca1cba499ea6f9872452deb87c"
+  }
+ ],
+ "reads": [
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "001250",
+   "grams": 1250
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": " 12.50",
+   "grams": 13
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "1,2500",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "999999",
+   "grams": 999999
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "g"
+   },
+   "line": "000001",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "001250",
+   "grams": 1250000
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": " 12.50",
+   "grams": 12500
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "1,2500",
+   "grams": 1250
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "999999",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "0.0005",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "kg"
+   },
+   "line": "000001",
+   "grams": 1000
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "001250",
+   "grams": 566990
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": " 12.50",
+   "grams": 5670
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "1,2500",
+   "grams": 567
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "999999",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "lb"
+   },
+   "line": "000001",
+   "grams": 454
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "001250",
+   "grams": 35437
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": " 12.50",
+   "grams": 354
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "1,2500",
+   "grams": 35
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "999999",
+   "grams": 28349495
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 0,
+    "unit": "oz"
+   },
+   "line": "000001",
+   "grams": 28
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "001250",
+   "grams": 13
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": " 12.50",
+   "grams": 13
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "1,2500",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "999999",
+   "grams": 10000
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "g"
+   },
+   "line": "000001",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "001250",
+   "grams": 12500
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": " 12.50",
+   "grams": 12500
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "1,2500",
+   "grams": 1250
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "999999",
+   "grams": 9999990
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "0.0005",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "kg"
+   },
+   "line": "000001",
+   "grams": 10
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "001250",
+   "grams": 5670
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": " 12.50",
+   "grams": 5670
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "1,2500",
+   "grams": 567
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "999999",
+   "grams": 4535919
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "lb"
+   },
+   "line": "000001",
+   "grams": 5
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "001250",
+   "grams": 354
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": " 12.50",
+   "grams": 354
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "1,2500",
+   "grams": 35
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "999999",
+   "grams": 283495
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 2,
+    "unit": "oz"
+   },
+   "line": "000001",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "001250",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": " 12.50",
+   "grams": 13
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "1,2500",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "999999",
+   "grams": 1000
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "g"
+   },
+   "line": "000001",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "001250",
+   "grams": 1250
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": " 12.50",
+   "grams": 12500
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "1,2500",
+   "grams": 1250
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "999999",
+   "grams": 999999
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "0.0005",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "kg"
+   },
+   "line": "000001",
+   "grams": 1
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "001250",
+   "grams": 567
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": " 12.50",
+   "grams": 5670
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "1,2500",
+   "grams": 567
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "999999",
+   "grams": 453592
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "lb"
+   },
+   "line": "000001",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "001250",
+   "grams": 35
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": " 12.50",
+   "grams": 354
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "1,2500",
+   "grams": 35
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "-01.20",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "12a450",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "00125",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "      ",
+   "grams": null
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "999999",
+   "grams": 28349
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "0.0005",
+   "grams": 0
+  },
+  {
+   "rule": {
+    "from": 1,
+    "length": 6,
+    "decimals": 3,
+    "unit": "oz"
+   },
+   "line": "000001",
+   "grams": 0
+  }
+ ],
  "may": {
   "owner": [
    true,

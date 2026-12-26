@@ -2,6 +2,7 @@
  *  courts and other authorities, decided by two people, and a legal name seen only with the person's yes. Words ldv_, ctv_, crv_ and cc_
  *  (the page's own pack), aw_ (web/assist). Acts and inputs start with ldv:. */
 import { noticeHtml } from "./errorbox.js";
+import { eyeValueHtml } from "./eye.js";
 import type { Notice } from "./errorbox.js";
 import { LEGAL_DESK } from "./legaldesk.generated.js";
 import { LD_FIELDS, ldMay } from "./legaldesk.js";
@@ -35,8 +36,8 @@ function ldvOne(L: LdvLook, v: LdvView, x: LdRequest, me: string, at: number): s
 }
 function ldvNames(L: LdvLook, d: LdvData, v: LdvView, me: string, at: number): string {
   const { t, esc } = L, mine = Object.values(d.names.all).filter((x) => x.by === me).reverse();
-  return `<h2>${esc(t("ldv_name"))}</h2><p class="cc-small">${esc(t("ldv_name_lead"))}</p><div class="ctv-cols"><section class="cc-block"><div class="cc-form">${ldvBox(L, v, "case", "ldv_case", "LOCASE-1001")}${ldvBox(L, v, "who", "ldv_about", "LOID-4821-9035-7715")}${ldvPick(L, v, "why", "ldv_why", LEGAL_DESK.name.why.map((w) => [w, t(LDV_WHY[w])] as const))}</div><div class="cc-acts">${ldvBtn(L, "asks", "ldv_ask", "btn")}</div></section>${mine.map((x) => {
-    const st = d.names.state(x.id, at); return `<section class="cc-block"><h3 dir="ltr">${esc(x.case)}</h3><p>${esc(t(LDV_WHY[x.why as LdWhy]))}</p><p>${esc(st === "open" ? t("ldv_st_yes", { when: L.when(x.until) }) : t(st === "waiting" ? "ldv_st_waiting" : st === "no" ? "ldv_st_no" : "ctv_ended"))}</p>${st === "open" ? (v.shown === x.id ? `<p class="lrv-name" data-names="off"><strong dir="auto">${esc(L.name(x.id))}</strong></p>` : `<div class="cc-acts">${ldvBtn(L, `see:${x.id}`, "ldv_see")}</div>`) : ""}</section>`; }).join("")}</div>`;
+  return `<h2>${esc(t("ldv_f_names"))}</h2><p class="cc-small">${esc(t("ldv_name_lead"))}</p><div class="ctv-cols"><section class="cc-block"><div class="cc-form">${ldvBox(L, v, "case", "ldv_case", "LOCASE-1001")}${ldvBox(L, v, "who", "ldv_about", "LOID-4821-9035-7715")}${ldvPick(L, v, "why", "ldv_why", LEGAL_DESK.name.why.map((w) => [w, t(LDV_WHY[w])] as const))}</div><div class="cc-acts">${ldvBtn(L, "asks", "ldv_ask", "btn")}</div></section>${mine.map((x) => {
+    const st = d.names.state(x.id, at); return `<section class="cc-block"><h3 dir="ltr">${esc(x.case)}</h3><p>${esc(t(LDV_WHY[x.why as LdWhy]))}</p><p>${esc(st === "open" ? t("ldv_st_yes", { when: L.when(x.until) }) : t(st === "waiting" ? "ldv_st_waiting" : st === "no" ? "ldv_st_no" : "ctv_ended"))}</p>${st === "open" ? `<p class="lrv-name">${eyeValueHtml({ id: `ldv-${x.id}`, value: v.shown === x.id ? L.name(x.id) : "", on: v.shown === x.id, ltr: false, act: `ldv:${v.shown === x.id ? "unsee" : "see"}:${x.id}`, words: { show: t("ldv_see"), hide: `${t("fd_eye_hide")}: ${t("ldv_f_names")}` } })}</p>` : ""}</section>`; }).join("")}</div>`;
 }
 export function legalDeskHtml(L: LdvLook, d: LdvData, v: LdvView, me: string, role: string, at: number): string {
   const { t, esc } = L, xs = Object.values(d.requests.all), live = xs.filter((x) => x.state !== "closed").sort((a, b) => a.due - b.due), done = xs.filter((x) => x.state === "closed").reverse();
@@ -72,6 +73,7 @@ export function legalDeskAct(d: LdvData, v: LdvView, t: LdvLook["t"], me: { pers
   else if (k === "asks") {
     const n = `name-${Object.keys(d.names.all).length + 1}`, out = d.names.ask(me.role, me.person, n, f["case"] ?? "", f["who"] ?? "", f["why"] ?? "", at);
     if (out === "case") go("ldv_err_case", "case", "ldv_case"); else if (out === "about") go("ldv_err_about", "who", "ldv_about"); else if (out === "reason") go("crv_choose", "why", "ldv_why"); else if (!out) { f["case"] = f["who"] = f["why"] = ""; ok("legal.name_asked", { request: n, case: d.names.all[n]!.case }); }
-  } else if (k === "see") { v.shown = d.names.look(me.role, me.person, id, at) ? "" : id; if (v.shown) log("legal.name_seen", { request: id }); }
+  } else if (k === "unsee") v.shown = "";
+  else if (k === "see") { v.shown = d.names.look(me.role, me.person, id, at) ? "" : id; if (v.shown) log("legal.name_seen", { request: id }); }
   return true;
 }

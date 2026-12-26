@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Yaklaşık {d} uzakta",
+  "mw_help": "{name} yardım istiyor",
+  "mw_here": "Buradasınız",
+  "mw_map": "Bu yerin haritası",
+  "mw_moving": "Yolda",
+  "mw_needs": "Yardım çağrısı",
+  "mw_none": "Henüz hiçbir araç bildirimde bulunmadı.",
+  "mw_offline": "Çevrimdışısınız. Bunlar bilinen son yerler.",
+  "mw_parked": "Şu saatten beri duruyor: {time}",
+  "mw_private": "Hiçbir müşteri bu ekranı göremez",
+  "mw_rule": "Araçlarınızın nerede olduğunu gösterir. Yalnızca hiçbir müşterinin ekranı göremeyeceği yerde kullanın.",
+  "mw_silent": "Şu saatten beri bildirim yok: {time}",
+  "mw_vehicles": "Araçlar"
+ }
+}

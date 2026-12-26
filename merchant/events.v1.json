@@ -1358,6 +1358,210 @@
     "by_automation"
    ],
    "note": "LynkSchool: a guardian the school and a court allow was told that a learner was marked absent, or that the mark was put right. Never a name, a contact, a reason or that a limit exists."
+  },
+  "RentDue": {
+   "written_by": "automation",
+   "payload": [
+    "lease",
+    "tenant",
+    "due",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkProperty: a tenant is reminded that rent is due soon (references only; never an amount, a name, a contact or an address). Paying is always the tenant's own step."
+  },
+  "HomeRepairTold": {
+   "written_by": "automation",
+   "payload": [
+    "job",
+    "place",
+    "to",
+    "kind",
+    "haste",
+    "photos",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkProperty: a tenant's report reached the owner or manager of that place (references and how many photos; never the tenant's words, name or address)."
+  },
+  "GatePassShared": {
+   "written_by": "cloud",
+   "payload": [
+    "pass_id"
+   ],
+   "note": "A visitor's pass was made or shared (LynkGate, services/gate_cloud.py). Never whose it is."
+  },
+  "GateVisitorCame": {
+   "written_by": "cloud",
+   "payload": [
+    "pass_id"
+   ],
+   "note": "The site's keeper says a pass opened a lane on its way in."
+  },
+  "GateArrivingSoon": {
+   "written_by": "cloud",
+   "payload": [
+    "pass_id",
+    "minutes"
+   ],
+   "note": "The visitor's own phone says how many minutes they still need. Never where they are."
+  },
+  "GateBalanceLow": {
+   "written_by": "cloud",
+   "payload": [
+    "account_id",
+    "below_zero"
+   ],
+   "note": "A prepaid gate account went under the line its driver chose; once until it is topped up."
+  },
+  "GateBillReady": {
+   "written_by": "cloud",
+   "payload": [
+    "bill_id",
+    "due"
+   ],
+   "note": "Something to pay later by plate, or a month of an account, is ready. Never the plate."
+  },
+  "GateDisputeMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "dispute_id",
+    "state"
+   ],
+   "note": "A person of the site decided about a charge a driver said is wrong."
+  },
+  "GatePermitOffered": {
+   "written_by": "cloud",
+   "payload": [
+    "permit_id",
+    "until"
+   ],
+   "note": "A season permit became free and is offered to the next in line until this time."
+  },
+  "PreOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "pre_order"
+   ],
+   "note": "An order waiting for goods took a step: waiting, arrived, collected or cancelled. Never who waits."
+  },
+  "BusinessDetailsChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "fields"
+   ],
+   "note": "Something the public may see changed (hours, address, phone, name or website): only which fields, never what they say."
+  },
+  "ProviderPurchaseMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "purchase_id",
+    "service"
+   ],
+   "note": "Pay a provider: a purchase took a step. Never the number, meter or account, the provider's answer or an amount."
+  },
+  "MoneyStepMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "what",
+    "step_id"
+   ],
+   "note": "LynkMPay: a payment, refund, dispute or list of people to pay took a step. Never the customer, the way to pay, a reason or an amount."
+  },
+  "RecoveryMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "case_id"
+   ],
+   "note": "LynkRecover: a payment that did not go through took a step. Never the customer, the way to pay, the reason or an amount."
+  },
+  "HealthTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "record",
+    "channel",
+    "lang",
+    "held_until",
+    "at",
+    "early",
+    "late",
+    "ticket",
+    "by_automation"
+   ],
+   "note": "A person was told something neutral about their own appointment, order, cover or share, by the way they chose, in their language; held until quiet hours end. Never a name, an illness, a medicine or a result: 'You have a message' at most."
+  },
+  "HealthTask": {
+   "written_by": "automation",
+   "payload": [
+    "task",
+    "kind",
+    "role",
+    "record",
+    "due",
+    "calls",
+    "by_automation"
+   ],
+   "note": "Somebody at a health place must do something; it stays on their list until a person says it was done. The record is only its tracking word."
+  },
+  "HealthTaskDone": {
+   "written_by": "cloud",
+   "payload": [
+    "task",
+    "kind"
+   ],
+   "note": "A person of the place closed a task with a note; the note is never in the event."
+  },
+  "VisitPlanned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "state",
+    "host_id"
+   ],
+   "note": "A visitor was invited, approved, refused or cancelled before the day. Never the visitor's name, code or signature."
+  },
+  "VisitorPaperSigned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "mark"
+   ],
+   "note": "A visitor signed the business's paper at the kiosk: its fingerprint, never who signed."
+  },
+  "PlaceHelperAsked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome",
+    "reason"
+   ],
+   "note": "Somebody asked the helper on a shared screen: answered, asked which, or sent to the staff, and why. Never what was asked."
+  },
+  "ScreenPlanSet": {
+   "written_by": "cloud",
+   "payload": [
+    "device_id",
+    "plan",
+    "by"
+   ],
+   "note": "The owner or a manager decided what a fixed screen shows, which way it is held and when it rests (catalog/shared-screens.v1.json plan). The device keeps it."
+  },
+  "PlaceTrackerLooked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome"
+   ],
+   "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
   }
  }
 }

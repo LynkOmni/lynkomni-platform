@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Ba da ra'ayinka",
   "k_answer_sub": "Bincike",
@@ -13,6 +13,7 @@
   "k_camera": "Kyamara tana aiki",
   "k_choose": "Zaɓi abin da kuke buƙata.",
   "k_home": "Fara daga farko",
+  "k_pay": "Biya mai samarwa",
   "k_place": "Wurin misali",
   "k_reader": "An haɗa na'urar karanta yatsa",
   "k_ticket": "Ɗauki tikiti",

@@ -207,6 +207,10 @@
     {
      "file": "ts/src/explive.ts",
      "token": "SandboxPayoutRail"
+    },
+    {
+     "file": "services/health.py",
+     "token": "SandboxRail"
     }
    ],
    "when_off": {
@@ -937,6 +941,14 @@
     {
      "file": "services/improvements.py",
      "token": "SANDBOX"
+    },
+    {
+     "file": "ts/src/meshsample.ts",
+     "token": "SandboxMeshKeys"
+    },
+    {
+     "file": "ts/src/meshsample.ts",
+     "token": "SandboxMeshCloud"
     }
    ],
    "when_off": {
@@ -1082,6 +1094,10 @@
     {
      "file": "merchant/agent.py",
      "token": "SANDBOX"
+    },
+    {
+     "file": "services/essential_partners.py",
+     "token": "SandboxEssential"
     }
    ],
    "when_off": {
@@ -2394,6 +2410,10 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxRentInsurance"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxInsurer"
     }
    ],
    "when_off": {
@@ -2429,6 +2449,10 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxPropertyListings"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxSites"
     }
    ],
    "when_off": {
@@ -3490,6 +3514,10 @@
     {
      "file": "ts/src/billsinlive.ts",
      "token": "SandboxDocReader"
+    },
+    {
+     "file": "ts/src/propertyread.ts",
+     "token": "LqSandboxReader"
     }
    ],
    "when_off": {
@@ -3921,6 +3949,115 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "none"
+  },
+  {
+   "id": "toll_network",
+   "name": "Toll networks (one tag on other operators' roads)",
+   "kind": "toll_network",
+   "used_by": [
+    "toll_network"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.gate_partners:TollNetwork",
+   "sandbox": "services.gate_partners:SandboxTollNetwork",
+   "needed_from_provider": [
+    "agreement as a toll operator in the country's toll network",
+    "list of accepted and refused tags, and how often it is refreshed",
+    "format for sending trips and reading the answers",
+    "settlement terms and fees, shown to the operator first",
+    "sandbox and live access"
+   ],
+   "placeholders": [
+    {
+     "file": "services/gate_partners.py",
+     "token": "SandboxTollNetwork"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "GATE UPDATE (blueprint 90): private gates and car parks need none. LynkOmni never holds the toll; only the network's own answer pays a trip.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's toll or zone rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "emission_register",
+   "name": "Official emission classes of vehicles",
+   "kind": "emission_register",
+   "used_by": [
+    "emission_register"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.gate_partners:EmissionRegister",
+   "sandbox": "services.gate_partners:SandboxEmissionRegister",
+   "needed_from_provider": [
+    "access agreement or open data terms of the vehicle register",
+    "the emission class for one vehicle, and never its owner",
+    "how often the data is refreshed, and its attribution rules",
+    "price inside the plan or shown first"
+   ],
+   "placeholders": [
+    {
+     "file": "services/gate_partners.py",
+     "token": "SandboxEmissionRegister"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "GATE UPDATE (blueprint 90): for zones that charge or allow by emission class. A class nobody can give is unknown and is never guessed; without a partner the site keeps its own list.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's toll or zone rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "ad_platforms",
+   "name": "Outside advertising platforms (Facebook and Instagram, Google and YouTube, TikTok and the others)",
+   "kind": "ad_platform",
+   "used_by": [
+    "ads_outside"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.ad_platforms:AdPlatform",
+   "sandbox": "services.ad_platforms:SandboxAdPlatform",
+   "needed_from_provider": [
+    "app review and company verification at each platform",
+    "permission to manage a business's own ad account",
+    "campaign, limit, result and refusal-reason API",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/ad_platforms.py",
+     "token": "SandboxAdPlatform"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkAds (owner, 2026-12-25): the business uses its own account and the platform charges it directly; LynkOmni pays and holds nothing. Each platform joins on its own through the Partner Hub. Never betting ads.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
@@ -4848,6 +4985,172 @@
    "why_not_now": "Each store (npm, PyPI, RubyGems, Packagist, Maven Central, NuGet) needs an account in CruxOmni Group's name (owner action). The kits work today as files with their marks.",
    "placeholders": [],
    "done_when": "Each kit is published from the build by the store's own signed way, without a key kept in the repository, and the documentation shows the one command for each language."
+  },
+  {
+   "id": "health_store_keys",
+   "name": "LynkMedix's record store: the master key in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment or is new for each run, and no real patient's record is kept (medix_first_patient).",
+   "placeholders": [
+    {
+     "file": "services/health.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key."
+  },
+  {
+   "id": "video_processing",
+   "name": "Making ads' videos smaller and taking their sound out",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Shrinking a video needs LynkOmni's own media workers in the cloud; the sandbox keeps the video as it came and the pages play it muted.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoWork"
+    }
+   ],
+   "done_when": "Every ad video is kept without sound, in the sizes each place needs, small enough for a slow network, with no location or camera data.",
+   "blocks_note": "showing real advertisers' videos"
+  },
+  {
+   "id": "video_safety_scan",
+   "name": "LynkOmni's own safety scan for videos",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The scan runs on LynkOmni's own servers in production; the sandbox answers clean so the screens can be tried.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoSafety"
+    }
+   ],
+   "done_when": "Every video is scanned picture by picture on LynkOmni's own servers before anyone else sees it, and anything doubtful waits for a person.",
+   "blocks_note": "showing real advertisers' videos"
+  },
+  {
+   "id": "people_chats_gates",
+   "name": "Opening LynkChat for people",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Built and closed (catalog/people-chats.v1.json opens.open is false, so services/people_chats.py answers closed). It carries people's private messages, so it opens only after an outside cryptography review, with a safety team in place, the lawyer's check for each country (sealed messages, children, police requests) and the server cost known. Chatting nearby (ts/src/peoplenear.ts) also waits for the radios of the phone apps (section 14, with LynkMesh), and calls for the call partner.",
+   "placeholders": [],
+   "done_when": "The outside reviewer agreed the seal in writing, the safety team works around the clock, the lawyer checked the country, the server cost is known, and opens.open is set. Only then may a screen say end-to-end encrypted.",
+   "blocks_note": "personal chats between real people"
+  },
+  {
+   "id": "video_storage",
+   "name": "LynkOmni's own storage of locked camera video, two places in each data region",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Production storage is part of LynkOmni's own cloud, set up with the rest of the infrastructure; the tests keep locked video in memory. The site's own recorder keeps every recording meanwhile.",
+   "placeholders": [
+    {
+     "file": "services/camera_cloud.py",
+     "token": "SandboxVideoStore"
+    }
+   ],
+   "done_when": "Locked video is kept in two separate places inside the region the owner chose, checked every week, and deleted in both when its time is over.",
+   "blocks_note": "keeping real customers' video in the cloud"
+  },
+  {
+   "id": "copy_certificate",
+   "name": "A certificate that proves which business made a copy of its camera video",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Content credentials need a certificate from a certificate company on the open standard's trust list, made for each business. The code works today with test certificates and stays off: a copy leaves with LynkCCTV's own seal.",
+   "placeholders": [],
+   "done_when": "A business can get its own certificate from such a company, its key stays in a safe key store, a copy is read as trusted by an outside checker, and the site page then says so.",
+   "blocks_note": "saying that a copy of camera video carries content credentials"
+  },
+  {
+   "id": "own_page_hosting",
+   "name": "A business's own web address for its help page: looking up the record at its domain, and a certificate for the address",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Needs the cloud hosting of build section 14. Until then services/own_look.py looks nothing up, so no own address is ever on and customers use shop.lynkomni.com.",
+   "placeholders": [],
+   "done_when": "services/own_look.py records is set to the cloud's own look-up, and an address that is on answers with its own certificate."
+  },
+  {
+   "id": "web_push_sending",
+   "name": "Sending notifications to real phones and computers",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "LynkOmni's own sender is built and tested with the browser makers' free push services in a sandbox (services/web_push.py). It leaves for real devices only from LynkOmni's own online account, with its own signing key kept in the secret store.",
+   "placeholders": [
+    {
+     "file": "services/web_push.py",
+     "token": "SandboxTransport"
+    }
+   ],
+   "done_when": "The online account runs, the signing key is in the secret store, a real transport stands beside the sandbox behind the same interface, and a test notification has arrived on a phone, a tablet and a computer in each browser of the tested table. No paid notification company is used."
+  },
+  {
+   "id": "mesh_keys",
+   "name": "LynkMesh's master key and signing key in secure hardware",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Needs the cloud key service of the production account (REMINDER 13) and the outside security review of sealing.",
+   "placeholders": [],
+   "done_when": "The master key and the signing key of services/mesh.py come from the key service, are rotated, and the review of passes, notices and sealing is closed."
+  },
+  {
+   "id": "health_country_rules",
+   "name": "Health rules per country (health lawyer)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Each country's health record, prescription, delivery, video, insurer and study rules need that country's own health lawyer (owner REMINDER item 9). Until then every pack's health answers are unknown and the safe settings of catalog/health-countries.v1.json apply.",
+   "placeholders": [],
+   "done_when": "Each country's questions are answered in writing by its health lawyer and marked confirmed in its pack (python3 tools/country_health.py --ask RW prints them).",
+   "blocks_note": "real patients in that country, and each part whose answer is missing"
+  },
+  {
+   "id": "visit_speech_engine",
+   "name": "LynkMedix's listening: LynkOmni's own speech engine on its own computer",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The engine works and is measured (catalog/speech.v1.json), but there is no server to run it on yet (owner action, Google Cloud account), and no language has been tried with real people. Until then the cloud answers with SandboxSpeech, and languages are for practice only.",
+   "placeholders": [
+    {
+     "file": "services/speech.py",
+     "token": "SANDBOX"
+    }
+   ],
+   "done_when": "The engine runs on LynkOmni's own server through services/speech.py OwnSpeech; and for each language real people of that language, in real rooms and with their written yes, were heard within the gate of catalog/speech.v1.json, and the clinical safety officer agreed.",
+   "blocks_note": "listening to a real visit"
+  },
+  {
+   "id": "plan_call_voice",
+   "name": "LynkMedix's medicine calls: a licensed voice partner and approved voices",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "No voice-call partner is signed in any country (ledger survey_voice_calls and svc_call_partner), and nobody has listened to the medicine words in each language yet. Until then services/plan_calls.py answers with SandboxPlanVoice: no phone rings.",
+   "placeholders": [
+    {
+     "file": "services/plan_calls.py",
+     "token": "SandboxPlanVoice"
+    }
+   ],
+   "done_when": "A licensed partner is connected through the Partner Hub and PlanVoice has its real adapter; a pharmacist and speakers of each language approved how the medicines and the numbers sound; and a real button phone was called in that country, with keys and sound working.",
+   "blocks_note": "a real medicine call to a person"
+  },
+  {
+   "id": "assistant_answer_sources",
+   "name": "Outside assistants whose answers LynkQuery shows (the customer's own account)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Each assistant needs its own terms read and a connection made with the customer's own key; until then two made-up assistants answer in practice.",
+   "placeholders": [
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxAnswerSource"
+    }
+   ],
+   "done_when": "At least one assistant's terms allow it, its connection passes the shared tests, and the customer's own key is kept only as a secret reference.",
+   "blocks_note": "LynkQuery's answers from outside assistants"
   }
  ],
  "user_actions": [

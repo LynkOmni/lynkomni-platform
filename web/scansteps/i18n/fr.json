@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Changer d'étape",
+  "sc_code": "Code du client",
+  "sc_count": "{n} marqués",
+  "sc_how": "Choisissez l'étape une fois, puis scannez l'un après l'autre.",
+  "sc_same": "{item} est déjà marqué {step}.",
+  "sc_stop": "Trop de codes faux. Demandez à un responsable.",
+  "sc_unknown": "Ce code ne correspond à rien que vous pouvez marquer ici.",
+  "sc_wrong": "Ce code n'est pas juste. Réessayez."
+ }
+}

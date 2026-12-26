@@ -21,7 +21,8 @@
 .mp-res p { margin: 0; padding: 12px 16px; }
 .mp small { display: block; color: var(--text-secondary); font-size: 13px; font-weight: 400; }
 .mp-tools { position: absolute; inset-block-start: 76px; inset-inline-end: 10px; z-index: 2; display: grid; grid-template-columns: auto auto; gap: 6px; justify-items: stretch; }
-.mp .mp-tools button { min-inline-size: min-content; padding: 2px 6px; font-size: 13px; line-height: 1.2; hyphens: auto; }
+:is(#screen, .mp) .mp-tools button[data-act] { min-inline-size: min-content; }   /* more weight than the 44 px touch rule: a long word keeps its room */
+.mp .mp-tools button { padding: 2px 6px; font-size: 13px; line-height: 1.2; hyphens: auto; }
 .mp-tools button, .mp-xy, .mp-credit { box-shadow: 0 1px 6px color-mix(in srgb, var(--device-glass) 30%, transparent); }
 .mp-xy { position: absolute; inset-block-start: 76px; inset-inline-start: 10px; z-index: 2; max-inline-size: calc(100% - 150px); padding: 5px 10px; border-radius: var(--radius-small); background: var(--bg-base); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mp-says { position: absolute; inset-block-start: 112px; inset-inline-start: 10px; z-index: 2; display: grid; grid-template-columns: minmax(0, max-content); overflow-wrap: anywhere; gap: 6px; justify-items: start; max-inline-size: calc(100% - 150px); pointer-events: none; }
@@ -66,7 +67,7 @@
 .mp-hand { position: absolute; inset-block-start: 112px; inset-inline-end: 10px; z-index: 2; display: grid; gap: 6px; max-inline-size: 134px; } .mp-hand:empty { display: none; } .mp-hand div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .mp .mp-hand button { min-inline-size: 48px; padding: 2px 8px; font-size: 13px; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; box-shadow: 0 1px 6px color-mix(in srgb, var(--device-glass) 30%, transparent); }
 .mp .mp-steps.go li { padding: 0; } .mp .mp-steps.go button { display: flex; align-items: center; gap: 10px; inline-size: 100%; padding: 8px 0; border: 0; border-radius: 0; background: none; text-align: start; font-weight: inherit; }
-.mp.driving > :is(.mp-top, .mp-tools, .mp-xy, .mp-cross) { display: none; }
+.mp.driving > :is(.mp-top, .mp-tools, .mp-xy), .mp.driving .mp-cross { display: none; }
 .mp-puck { inline-size: 46px; block-size: 46px; pointer-events: none; } .mp-puck circle { fill: var(--on-brand); } .mp-puck path { fill: var(--brand-primary); }
 .mp .mp-unit { inline-size: 44px; block-size: 44px; padding: 7px; border: 4px solid transparent; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--brand-primary) padding-box; color: var(--on-brand); }
 .mp-unit .mp-sign { inline-size: 22px; block-size: 22px; }
@@ -94,3 +95,4 @@
 .mp-body > .lf-msg { margin-block-end: 12px; }
 .mp[data-contrast="true"] :is(button, input, select, textarea, details, .mp-said) { border-color: var(--text-primary); } .mp[data-contrast="true"] :is(.mp-sub, small, dt) { color: var(--text-primary); }
 .mp details > .mp-line:last-child { margin-block-end: 10px; }
+.mp-scale { display: grid; gap: 2px; padding: 3px 8px; border-radius: var(--radius-small); background: var(--bg-base); direction: ltr; justify-items: start; } .mp-scale i { display: block; block-size: 6px; border: 2px solid var(--text-primary); border-block-start: 0; } .mp-scale b { font: 600 12px/1.2 var(--font-body); }

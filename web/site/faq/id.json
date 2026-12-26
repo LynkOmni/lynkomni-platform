@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Apakah notifikasi sampai ke perangkat ini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak ada yang datang? Periksa notifikasi, mode fokus, dan penghemat baterai di setelan perangkat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pilih suara Anda",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni memakai suara perangkat ini sendiri. Pilih suara untuk setiap grup dan ubah sesuka Anda. Suara Anda tetap di perangkat ini."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimana saya tahu jika sebuah layanan bermasalah?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Tentukan sebelum mulai berapa uang dan waktu yang sanggup Anda relakan, dan berhenti saat mencapainya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara membuat denah kursi dan meja?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih untuk apa, ambil denah siap pakai, dan ubah yang Anda mau."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Berapa biaya denah untuk saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Membuat dan menyimpan itu gratis. Penjual yang membayar LynkOmni, tidak pernah orang yang membuat denah."
    }
   },
   {

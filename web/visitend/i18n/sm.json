@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Afai e te lē tali, e uma lenei asiasiga ma tape mea uma na e tusia.",
+  "ve_end": "Faʻauma laʻu asiasiga",
+  "ve_left": "Sekone o totoe",
+  "ve_more": "Tuʻu mai nisi taimi",
+  "ve_press": "Oomi le OK e amata ai",
+  "ve_still": "O e i ai pea iinei?",
+  "ve_touch": "Paʻi i le lau e amata ai",
+  "ve_welcome": "Afio mai",
+  "ve_yes": "Ioe, faʻaauau"
+ }
+}

@@ -198,6 +198,12 @@
    "area": null,
    "right": null,
    "money": false
+  },
+  "ask": {
+   "kind": "logic",
+   "area": null,
+   "right": null,
+   "money": false
   }
  },
  "operators": [
@@ -216,7 +222,8 @@
   "max_runs_per_day": 1000,
   "max_paths": 10,
   "max_inputs": 10,
-  "max_tests": 50
+  "max_tests": 50,
+  "max_ask_minutes": 1440
  },
  "retry": {
   "waits_minutes": [
@@ -241,7 +248,8 @@
   "paused",
   "retired",
   "limit",
-  "subflow"
+  "subflow",
+  "unanswered"
  ],
  "lasting": [
   "rights",
@@ -318,6 +326,15 @@
    "skipped",
    "held",
    "stopped"
+  ]
+ },
+ "ask": {
+  "note": "NOTICE (owner 2026-12-25): a yes or no from a person, asked through the message engine. When nobody of the role answers in the time, the next role in the order is asked; after the last one the run stops as unanswered, never as a yes. A yes here never approves money: a money step keeps its own approval.",
+  "roles": [
+   "staff",
+   "manager",
+   "owner",
+   "accountant"
   ]
  }
 }

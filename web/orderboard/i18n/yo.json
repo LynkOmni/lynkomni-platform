@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Tún pè",
+  "ob_cancel": "Fagi lé ìbéèrè ọjà náà",
+  "ob_collected": "A ti gbà á",
+  "ob_look": "Nọ́ńbà yín wà lórí rìsíìtì yín",
+  "ob_mark_ready": "Ó ti ṣetán",
+  "ob_missed": "Ẹ jọ̀wọ́ béèrè ní káńtà",
+  "ob_new": "Ìbéèrè ọjà tuntun",
+  "ob_not_ready": "Kò tíì ṣetán",
+  "ob_page": "{n} nínú {total}",
+  "ob_prep_none": "Kò sí ìbéèrè ọjà tó ń dúró",
+  "ob_preparing": "À ń pèsè rẹ̀",
+  "ob_ready": "Ó ti ṣetán láti gbà",
+  "ob_ready_none": "Kò sí ohun tó ṣetán síbẹ̀",
+  "ob_say": "Ìbéèrè ọjà {n} ti ṣetán. Ẹ jọ̀wọ́ wá gbà á.",
+  "ob_stale": "Ojú ìbòjú yìí kò bágbà mu. Ẹ jọ̀wọ́ béèrè ní káńtà.",
+  "ob_undo": "Dá a padà",
+  "ob_wait": "Nǹkan bíi ìṣẹ́jú {n}"
+ }
+}

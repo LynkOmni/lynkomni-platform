@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Cari nomor lain",
+  "kt_box": "Nomor di struk atau tiket Anda",
+  "kt_go": "Tampilkan",
+  "kt_how": "Dekatkan kode ke pembaca, atau ketik nomor di bawahnya.",
+  "kt_how_type": "Ketik nomor di bawah kode.",
+  "kt_none": "Kami tidak menemukan nomor ini.",
+  "kt_none_how": "Periksa dan ketik lagi, atau tanya petugas.",
+  "kt_offline": "Pencarian ini memerlukan internet.",
+  "kt_offline_how": "Coba lagi sebentar lagi, atau tanya petugas.",
+  "kt_phone": "Kode ini dibuka di ponsel Anda sendiri.",
+  "kt_phone_how": "Pindai dengan kamera ponsel Anda.",
+  "kt_private": "Di sini hanya langkahnya yang terlihat, tidak pernah nama atau alamat.",
+  "kt_sub": "Pesanan, pengiriman, atau tiket",
+  "kt_title": "Lacak pesanan"
+ }
+}

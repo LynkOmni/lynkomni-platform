@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Отвечено",
   "ch_assist_first": "Сначала отвечает LynkAssist. Человек в одном касании.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Старший смены",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Проверено",
+  "ch_line_business_joined": "К чату присоединяется {name}",
   "ch_line_joined": "{name} из LynkSupport присоединяется к чату",
   "ch_line_left": "{name} покидает чат. LynkAssist снова с вами.",
   "ch_line_passed": "{from} передаёт вас к {to} в {team}. У {to} есть весь разговор, поэтому вам не придётся ничего повторять.",

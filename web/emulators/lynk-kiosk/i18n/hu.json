@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Mondja el a véleményét",
   "k_answer_sub": "Felmérés",
@@ -13,6 +13,7 @@
   "k_camera": "A kamera működik",
   "k_choose": "Válassza ki, mire van szüksége.",
   "k_home": "Kezdje újra",
+  "k_pay": "Fizetés szolgáltatónak",
   "k_place": "Mintahely",
   "k_reader": "Ujjlenyomat-olvasó csatlakoztatva",
   "k_ticket": "Kérjen sorszámot",

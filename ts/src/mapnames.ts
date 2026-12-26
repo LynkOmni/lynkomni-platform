@@ -2,7 +2,8 @@
  *  follows by itself without ever showing a wrong one. A place is known by its identifier. Its names have days on which they start and end,
  *  old names are kept and still find it, papers already issued keep the name of their day, and a change nobody checked is said to be so. */
 import { MAP_REG } from "./map.generated.js";
-import { mpDiffer, mpFold } from "./maplive.js";
+import { mpDiffer } from "./maplive.js";
+import { mpFold } from "./mapgeo.js";
 
 export type MnKind = (typeof MAP_REG.names.kinds)[number];
 export type MnSource = (typeof MAP_REG.names.sources)[number];
@@ -117,6 +118,26 @@ export class LiveNames {
     const p = this.places.get(id); if (!p || p.gone) return no("place"); if (!dayOk(day)) return no("day"); if (by === checked_by) return no("own_change");
     if (now.some((x) => x === id || !this.places.has(x)) || (how === "split" ? now.length < 2 : how === "merged" ? now.length !== 1 : now.length > 0)) return no("not_there");
     p.gone = { day, how, now: [...now] }; p.seen = this.now(); this.out(p); this.note(checked_by, `place_${how}`, id); return { ok: true };
+  }
+
+  readonly tells: { n: number; id: string; how: "split" | "merged" | "removed"; now: string[]; by: string; t: number; state: "checking" | "done" | "refused" }[] = [];
+  /** A person says a place was cut in two, joined another or is gone. Nothing changes until someone else has checked it; a country or a region only from an official source. */
+  tell(x: { id: string; how: "split" | "merged" | "removed"; now?: string; by: string }): MnRes<{ n: number }> {
+    const p = this.places.get(x.id), now = x.how === "removed" ? [] : (x.now ?? "").split(/[,;،、\n]+/).map((s) => s.trim().replace(/\s+/g, " ")).filter(Boolean); if (!p || p.gone) return no("place");
+    if (MAP_REG.names.rules[p.kind].person === null) return no("source"); if (now.some((s) => !this.textOk(s)) || (x.how === "split" ? now.length < 2 : x.how === "merged" ? now.length !== 1 : false)) return no("not_there");
+    if (this.tells.some((o) => o.id === x.id && o.by === x.by && o.how === x.how && o.state === "checking")) return no("asked_twice"); const t = this.now(), since = MAP_REG.corrections.mass;
+    if (this.tells.filter((o) => o.by === x.by && t - o.t < since.window_s).length >= since.count) return no("not_now");
+    this.tells.push({ n: this.tells.length + 1, id: x.id, how: x.how, now, by: x.by, t, state: "checking" }); this.note(x.by, "place_said", x.id); return { ok: true, n: this.tells.length };
+  }
+  /** Someone else looked: with the new places (added first, so they can be found) it becomes true from that day; or it is refused with a reason. */
+  settle(n: number, by: string, x: { now: string[]; day: string } | { refuse: string }): MnRes {
+    const o = this.tells[n - 1]; if (!o || o.state !== "checking") return no("not_now"); if (o.by === by) return no("own_change");
+    if ("refuse" in x) { if (!(MAP_REG.names.reasons_refused as readonly string[]).includes(x.refuse)) return no("reason"); o.state = "refused"; this.note(by, "place_refused", o.id); return { ok: true }; }
+    const r = this.became(o.id, o.how, x.now, x.day, o.by, by); if (r.ok) o.state = "done"; return r;
+  }
+  /** What stood here before: the places that parted or joined to become this one, the newest first. */
+  before(id: string): { id: string; name: string; how: string; day: string; now: string[] }[] {
+    return [...this.places.values()].filter((p) => p.gone?.now.includes(id)).map((p) => ({ id: p.id, name: p.names[0]!.text, how: p.gone!.how, day: p.gone!.day, now: [...p.gone!.now] })).sort((a, b) => (first(a.day) < first(b.day) ? 1 : -1));
   }
 
   // ---- phones, papers and the other services

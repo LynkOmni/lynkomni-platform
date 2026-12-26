@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Andere Nummer suchen",
+  "kt_box": "Nummer auf Ihrem Beleg oder Ticket",
+  "kt_go": "Anzeigen",
+  "kt_how": "Halten Sie den Code vor den Leser oder geben Sie die Nummer darunter ein.",
+  "kt_how_type": "Geben Sie die Nummer unter dem Code ein.",
+  "kt_none": "Wir finden diese Nummer nicht.",
+  "kt_none_how": "Bitte prüfen und noch einmal eingeben, oder fragen Sie das Personal.",
+  "kt_offline": "Diese Suche braucht Internet.",
+  "kt_offline_how": "Versuchen Sie es gleich noch einmal, oder fragen Sie das Personal.",
+  "kt_phone": "Dieser Code öffnet sich auf Ihrem eigenen Telefon.",
+  "kt_phone_how": "Scannen Sie ihn mit der Kamera Ihres Telefons.",
+  "kt_private": "Hier stehen nur die Schritte, nie ein Name oder eine Adresse.",
+  "kt_sub": "Bestellung, Lieferung oder Ticket",
+  "kt_title": "Bestellung verfolgen"
+ }
+}

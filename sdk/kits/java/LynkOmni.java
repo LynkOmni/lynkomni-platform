@@ -51,7 +51,7 @@ public final class LynkOmni {
   public final AnalyticsApi analytics = new AnalyticsApi();
   public final class GrowthApi { public final Records campaigns = new Records("growth", "campaigns", "lg"); public final Records audiences = new Records("growth", "audiences", "lg"); }
   public final GrowthApi growth = new GrowthApi();
-  public final class ChatApi { public final Records conversations = new Records("chat", "conversations", "lgmc"); public final Records messages = new Records("chat", "messages", "m"); public final Records queues = new Records("chat", "queues", "lg"); public final Records statuses = new Records("chat", "statuses", "lgm"); }
+  public final class ChatApi { public final Records conversations = new Records("chat", "conversations", "lgmc"); public final Records messages = new Records("chat", "messages", "m"); public final Records queues = new Records("chat", "queues", "lg"); public final Records statuses = new Records("chat", "statuses", "lgm"); public final Records notices = new Records("chat", "notices", "m"); }
   public final ChatApi chat = new ChatApi();
   public final class SupportApi { public final Records tickets = new Records("support", "tickets", "lgmc"); public final Records articles = new Records("support", "articles", "lgmc"); }
   public final SupportApi support = new SupportApi();
@@ -67,7 +67,7 @@ public final class LynkOmni {
   public final CardsApi cards = new CardsApi();
   public final class DeveloperApi { public final Records apps = new Records("developer", "apps", "lgmc"); }
   public final DeveloperApi developer = new DeveloperApi();
-  public final class BookingsApi { public final Records availability = new Records("bookings", "availability", "lg"); public final Records bookings = new Records("bookings", "bookings", "mc"); }
+  public final class BookingsApi { public final Records availability = new Records("bookings", "availability", "lg"); public final Records bookings = new Records("bookings", "bookings", "mc"); public final Records layouts = new Records("bookings", "layouts", "lg"); }
   public final BookingsApi bookings = new BookingsApi();
   public final class EssentialsApi { public final Records purchases = new Records("essentials", "purchases", "lgmc"); }
   public final EssentialsApi essentials = new EssentialsApi();
@@ -127,6 +127,8 @@ public final class LynkOmni {
   public final PropertyApi property = new PropertyApi();
   public final class JobsApi { public final Records jobs = new Records("jobs", "jobs", "lgmc"); public final Records applications = new Records("jobs", "applications", "lg"); public final Records offers = new Records("jobs", "offers", "mc"); }
   public final JobsApi jobs = new JobsApi();
+  public final class DevicesApi { public final Records devices = new Records("devices", "devices", "lg"); public final Records connections = new Records("devices", "connections", "lgmc"); }
+  public final DevicesApi devices = new DevicesApi();
   // </register>
 
   public static final class Problem extends RuntimeException {

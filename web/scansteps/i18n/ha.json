@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "Canja mataki",
+  "sc_code": "Lambar abokin ciniki",
+  "sc_count": "An yi wa {n} alama",
+  "sc_how": "Zaɓi mataki sau ɗaya, sannan ka yi sikanin ɗaya bayan ɗaya.",
+  "sc_same": "{item} an riga an yi masa alamar {step}.",
+  "sc_stop": "Lambobi marasa daidai sun yi yawa. Tambayi manaja.",
+  "sc_unknown": "Wannan lambar ba ta abin da za ka iya yi wa alama a nan ba ce.",
+  "sc_wrong": "Wannan lambar ba daidai ba ce. Sake gwadawa."
+ }
+}

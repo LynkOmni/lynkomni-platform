@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Når aviseringar den här enheten?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kom inget? Titta i enhetens inställningar efter aviseringar, fokusläge och batterisparläge."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Välj dina ljud",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni använder enhetens egna ljud. Välj ett ljud för varje grupp och ändra det som du vill. Dina ljud stannar på den här enheten."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hur vet jag om en tjänst har problem?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Bestäm hur mycket pengar och tid du har råd att förlora innan du börjar, och sluta när du når dit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur gör jag en layout av platser och bord?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Välj vad den är till för, ta en färdig layout och ändra det du vill."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad kostar en layout mig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Att göra och spara är gratis. Säljaren betalar LynkOmni, aldrig den som gör layouten."
    }
   },
   {

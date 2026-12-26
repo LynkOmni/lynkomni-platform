@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "请先往购物篮中添加商品。",
   "fd_ask_manager": "经理或所有者可以帮忙。",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "请输入顾客支付的全部金额。",
   "fd_error": "错误",
   "fd_example": "示例：{sample}",
+  "fd_eye_caps": "大写锁定已开启。",
+  "fd_eye_hide": "隐藏",
+  "fd_eye_show": "显示",
   "fd_find": "查找",
   "fd_find_none": "没有匹配项。请尝试少输入几个字。",
   "fd_go_online": "请连接互联网，然后重试。",

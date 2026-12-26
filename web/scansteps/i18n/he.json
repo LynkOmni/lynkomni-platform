@@ -1,0 +1,18 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "החלפת שלב",
+  "sc_code": "קוד הלקוח",
+  "sc_count": "{n} סומנו",
+  "sc_how": "בוחרים את השלב פעם אחת, ואז סורקים אחד אחרי השני.",
+  "sc_same": "{item} כבר מסומן {step}.",
+  "sc_stop": "יותר מדי קודים שגויים. פנו למנהל.",
+  "sc_unknown": "הקוד הזה אינו של דבר שאפשר לסמן כאן.",
+  "sc_wrong": "הקוד הזה אינו נכון. נסו שוב."
+ }
+}

@@ -43,5 +43,8 @@
  "fd_country_find": "Find a country",
  "fd_country_none": "No country matches. Try its dialling code, like 237.",
  "fd_find": "Find",
- "fd_find_none": "Nothing matches. Try fewer letters."
+ "fd_find_none": "Nothing matches. Try fewer letters.",
+ "fd_eye_show": "Show",
+ "fd_eye_hide": "Hide",
+ "fd_eye_caps": "Caps Lock is on."
 }

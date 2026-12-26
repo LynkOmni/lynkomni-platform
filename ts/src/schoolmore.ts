@@ -10,6 +10,9 @@ import type { SfHelpKind } from "./schoolfees.js";
 import { LiveTimetable } from "./schooltime.js";
 import type { StLesson } from "./schooltime.js";
 import type { ScRes } from "./schoollive.js";
+import { LiveSchoolLinks } from "./schoollinks.js";
+import { lkInvoicerFor } from "./propertylinks.js";
+import { LiveInvoices } from "./invlive.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -24,9 +27,16 @@ const smTime = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, 
 const smClock = (s: string): number => { const m = /^(\d{1,2}):(\d{2})$/.exec(s.trim()); return m && Number(m[1]) < 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
 
 export class SchoolMore {
-  A: LiveAdmissions; F: LiveFees; T: LiveTimetable;
+  A: LiveAdmissions; F: LiveFees; T: LiveTimetable; L: LiveSchoolLinks;
+  /** The sample's own LynkInv; a real school's is the one it uses. */
+  I: LiveInvoices | null = null;
   private g = new Map<string, DataGrid>(); private bad = new Map<string, (string | null)[]>(); private left: { cls: string; subject: string; missing: number }[] = []; private twice: string[] = [];
-  constructor(private v: SchoolView) { this.A = new LiveAdmissions(v.E); this.F = new LiveFees(v.E, v.c.currency()); this.T = new LiveTimetable(v.E, 5, 6); }
+  constructor(private v: SchoolView) { this.A = new LiveAdmissions(v.E); this.F = new LiveFees(v.E, v.c.currency()); this.T = new LiveTimetable(v.E, 5, 6); this.L = this.joined(); }
+  private joined(): LiveSchoolLinks {
+    const v = this.v; this.I = v.sampleOn ? new LiveInvoices(v.E.staff.map((s) => ({ id: s.id, name: s.name, role: s.role === "bursar" ? "accountant" : "owner" })) as never, () => v.c.today) : null; if (this.I) this.I.base = v.c.currency();
+    const inv = this.I ? lkInvoicerFor(this.I) : v.c.invoicer?.() ?? null; return new LiveSchoolLinks(v.E, this.F, inv ? { inv } : {});
+  }
+  private invBox(): string { const v = this.v, on = !!this.I || !!v.c.invoicer; return v.section(this.t("c3_src_lynkinv"), `${this.note(this.t(on ? "prp_sent_inv" : "cs_why_no_billing", { n: Object.keys(this.L.sent).length }))}${on ? `<div class="acl-acts">${v.btn("fee:inv", "prp_send_inv")}</div>` : ""}`); }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
   draw(page: string): string { return page === "sch_admit" ? this.admitPage() : page === "sch_fees" ? this.feesPage() : page === "sch_times" ? this.timesPage() : this.examsPage(); }
   /** The words for what these engines refuse; null leaves it to the first pages' words. */
@@ -109,11 +119,12 @@ export class SchoolMore {
       ${F.bills.length ? `<div class="cc-pills"><span class="chip">${shEsc(`${this.t("of_case_late")}: ${m(fc.late)}`)}</span>${fc.days.slice(0, 3).map((d) => `<span class="chip">${shEsc(`${d.due}: ${m(d.amount)}`)}</span>`).join("")}</div>` : ""}
       ${rows.length ? v.table(["sch_family", "of_page_sch_learners", "c3_owed", "of_case_late", "acl_f_credit", "of_col_action"], rows, [2, 3, 4]) : this.none()}${one}
       ${v.section(this.t("sch_plan"), `${plan ? `<ul class="rows">${plan.items.map((i) => `<li><span dir="auto">${shEsc(i.name)}</span><span>${shEsc(m(i.amount))}</span></li>`).join("")}<li><span>${shEsc(this.t("iv_col_due"))}</span><span>${shEsc(plan.due)}</span></li></ul><div class="acl-acts">${v.btn("fee:bill", "sch_bill_class", "primary")}</div>` : ""}${this.gridHtml("items")}<div class="acl-form">${v.field("smFD", "fdue", "iv_col_due", shAdd(day, 10), "numeric")}</div><div class="acl-acts">${v.btn("m:save:items", "acl_save")}</div>`)}
-      ${v.section(this.t("sch_help"), help)}`;
+      ${v.section(this.t("sch_help"), help)}${this.invBox()}`;
   }
   private fee(k: string, id: string): void {
     const v = this.v, f = v.f, F = this.F, term = v.termNow()?.id ?? "";
-    if (k === "bill") { const r = F.billClass(v.who, v.cls(), term); if (!v.said(r)) return; const n = r.nobody.map((x) => v.name(x)).join(", "), w = r.waiting.map((x) => v.name(x)).join(", "); v.note = { ok: true, text: [this.t("sch_billed", { n: r.made.length }), n && this.t("sch_nobody", { list: n }), w && this.t("sch_help_first", { list: w })].filter(Boolean).join(" ") }; }
+    if (k === "inv") { const r = this.L.toInv(v.who); v.said(r, "prp_sent_inv", { n: r.bills + r.pays }); if (r.ok && r.left.length) v.note = { ok: false, text: this.t("iv_why_rate") }; }
+    else if (k === "bill") { const r = F.billClass(v.who, v.cls(), term); if (!v.said(r)) return; const n = r.nobody.map((x) => v.name(x)).join(", "), w = r.waiting.map((x) => v.name(x)).join(", "); v.note = { ok: true, text: [this.t("sch_billed", { n: r.made.length }), n && this.t("sch_nobody", { list: n }), w && this.t("sch_help_first", { list: w })].filter(Boolean).join(" ") }; }
     else if (k === "help") v.said(F.approveHelp(id, v.who));
     else if (k === "ask") { const x = (f["hamount"] ?? "").trim(), pc = /^(\d{1,3})\s*[%٪]$/.exec(x), n = pc ? null : v.c.minor(x); if (v.said(F.addHelp(v.who, { learner: f["hlearner"] ?? "", term, kind: f["hkind"] as SfHelpKind, from: f["hfrom"] ?? "", ...(pc ? { bp: Number(pc[1]) * 100 } : { amount: n ?? 0 }) }), "sch_help_sent")) { f["hfrom"] = ""; f["hamount"] = ""; } }
     else if (k === "pay") { const way = f["pway"] === "link" ? "link" as const : "cash" as const; if (v.said(F.pay(v.who, id, v.c.minor(f["pamount"] ?? "") ?? 0, way), way === "link" ? "iv_waiting_provider" : "acl_ok_kept")) f["pamount"] = ""; }

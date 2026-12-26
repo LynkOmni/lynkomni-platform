@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Hlola okunye",
+  "rh_box": "Ufuna ukuhlola ini?",
+  "rh_code_mistyped": "Kunephutha kule khodi. Yithayiphe futhi njengoba iprintiwe.",
+  "rh_code_written_right": "Ikhodi ibhalwe kahle. Ukuyisesha kuzovulwa maduze.",
+  "rh_email_look_alike": "Leli kheli lilingisa i-LynkOmni. Ungaliphenduli.",
+  "rh_email_ours": "I-LynkOmni isebenzisa leli kheli, kodwa umthumeli angakhohliswa. Bheka igama lakho eliyimfihlo ku-imeyili.",
+  "rh_email_outside": "I-LynkOmni ayibhali ngaleli kheli.",
+  "rh_go": "Hlola",
+  "rh_how": "Beka ikhodi phambi kwesifundi, noma uthayiphe ofuna ukukuhlola.",
+  "rh_link_look_alike": "Leli kheli lilingisa i-LynkOmni. Ungalivuli futhi ungathayiphi lutho kulo.",
+  "rh_link_ours": "Leli kheli ngelakwa-LynkOmni.",
+  "rh_link_outside": "Leli kheli akulona elakwa-LynkOmni. Livule kuphela uma umethemba oluthumele.",
+  "rh_link_unsafe": "Leli akulona ikheli lewebhu eliphephile. Ungalivuli.",
+  "rh_none": "Asikho isixhumanisi, i-imeyili noma ikhodi kulo mbhalo.",
+  "rh_none_how": "Yihlole bese uyithayipha futhi, noma ubuze isisebenzi.",
+  "rh_private": "Akukho okuhlola lapha okugcinwayo.",
+  "rh_r_not_passed": "Akuphasanga",
+  "rh_r_passed": "Kuphasile",
+  "rh_r_please_check": "Kudinga ukubhekwa",
+  "rh_r_waiting": "Kulindile",
+  "rh_sub": "Isixhumanisi, i-imeyili noma ikhodi ye-LynkOmni",
+  "rh_title": "Ingabe Kuyiqiniso?"
+ }
+}

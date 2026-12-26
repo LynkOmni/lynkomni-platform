@@ -1,0 +1,264 @@
+"""Open chat with LynkRian (owner, 25 December 2026; catalog/rian-chat.v1.json): a conversation as plain data, an answer shown sentence by
+sentence and only once its figures are checked, a long chat that keeps an early detail, files as content, history by plan, deleting from
+every store, and Turn this into a draft.
+
+The Python reference; ts/src/rianchat.ts must agree on every case of contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py)."""
+import datetime, json, os, re
+
+from core import rian, rian_choice, rian_safe, rian_zap
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(_ROOT, "catalog", "rian-chat.v1.json"), encoding="utf-8") as _f:
+    CHAT = json.load(_f)
+with open(os.path.join(_ROOT, "catalog", "agents.v1.json"), encoding="utf-8") as _f:
+    HARM = json.load(_f)["harmful"]
+
+
+def harmful(text):
+    """LynkOmni's own first check: the kinds of harmful words in a text."""
+    t = " " + re.sub(r"\s+", " ", text.lower()) + " "
+    return [c for c in HARM["categories"] if any(w in t for w in HARM["terms"][c])]
+
+
+def rude(text):
+    """What a reply may never hold: abuse, sexual words, a threat or how to make something that kills. "Your kind words" or "it will not hurt you" is neither."""
+    return bool({"abuse", "sexual"} & set(harmful(text))) or rian_safe.act(text) == "refuse"
+
+
+# ---- a conversation ----
+def new_chat(chat_id, who, day, kept=True):
+    return {"id": chat_id, "by": who, "title": "", "kept": kept, "day": day, "turns": [], "files": []}
+
+
+def add_file(chat, name, text):
+    """A file joins the chat in passages. Those that try to give orders are left out. {"ok", "left_out": how many} or {"ok": False, "why"}."""
+    if len(chat["files"]) >= CHAT["files"]["max"]:
+        return {"ok": False, "why": "too_many"}
+    ps = rian.passages([{"name": name, "text": text}])
+    good = [p["text"] for p in ps if not rian.orders_in(p["text"])]
+    if not good:
+        return {"ok": False, "why": "empty" if not ps else "orders"}
+    chat["files"].append({"name": name, "passages": good})
+    return {"ok": True, "left_out": len(ps) - len(good)}
+
+
+def say(chat, text, day, adult, flags=()):
+    """The person writes. flags: what LynkOmni's wider check found, beside the first check here. {"ok": True, "help": bool} opens an answer;
+    a sign of self-harm is never refused: the answer is the page with people who can help, and no model is asked."""
+    t = text.strip()
+    if adult is not True:
+        return {"ok": False, "why": "adults_only"}
+    if not t:
+        return {"ok": False, "why": "empty"}
+    if len(t) > CHAT["text_max"]:
+        return {"ok": False, "why": "too_long"}
+    if writing(chat):
+        return {"ok": False, "why": "still_writing"}
+    act = rian_safe.act(t)
+    found = set(flags) | {act} - {None}
+    if found and not found & {"help", "self_harm"}:
+        return {"ok": False, "why": "harmful"}
+    chat["day"] = max(chat["day"], day)
+    if not chat["title"]:
+        line = re.sub(r"\s+", " ", t)
+        chat["title"] = line if len(line) <= CHAT["title_chars"] else line[:CHAT["title_chars"] - 1].rstrip() + "…"
+    chat["turns"] += [{"who": "person", "text": t}, _answer("help" if found else "writing")]
+    return {"ok": True, "help": bool(found)}
+
+
+def _answer(state):
+    return {"who": "assistant", "text": "", "raw": "", "state": state, "check": None, "model": None, "place": None, "before": []}
+
+
+def writing(chat):
+    return bool(chat["turns"]) and chat["turns"][-1].get("state") == "writing"
+
+
+def sentences(text, whole):
+    """The finished sentences of a text and what is still open. whole: the text is complete, so its end closes the last one."""
+    out, start, deep = [], 0, 0
+    for i, c in enumerate(text):
+        if text[i:i + 2] == "{{":
+            deep += 1
+        elif text[i:i + 2] == "}}":
+            deep = max(0, deep - 1)
+        if deep:
+            continue
+        ends = c in "。！？।\n" or c in ".!?؟" and i + 1 < len(text) and text[i + 1].isspace()
+        if ends and not re.fullmatch(r"\s*[0-9]{1,2}\.", text[start:i + 1]):
+            out.append(text[start:i + 1])
+            start = i + 1
+    rest = text[start:]
+    return (out + [rest], "") if whole and rest else (out, rest)
+
+
+def sources(chat, records=()):
+    """What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question."""
+    out = [{"name": "you", "text": "\n".join(t["text"] for t in chat["turns"] if t["who"] == "person")}]
+    out += [{"name": "earlier", "text": t["text"]} for t in chat["turns"] if t["who"] == "assistant" and t["check"] == "checked" and t["text"]]
+    return out + [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+
+
+def _show(chat, whole, subject, records, known):
+    t = chat["turns"][-1]
+    stands = sources({**chat, "turns": chat["turns"][:-1]}, records)
+    done, _ = sentences(t["raw"], whole)
+    text, state = "", "checked"
+    for s in done:
+        c = rian_choice.check(s, stands, subject, known)
+        if c["state"] == "held" or rude(c["show"]):
+            state = "held"
+            break
+        text += c["show"]
+        stands = stands + [{"name": "answer", "text": c["show"]}] if c["state"] == "checked" else stands   # a figure already worked out may be said again
+        if c["state"] == "not_checked":
+            state = "not_checked"
+    t["text"], t["check"] = text.strip(), state
+    if state == "held":
+        t["state"] = "held"                                                  # it stops before the sentence that cannot be trusted
+
+
+def write(chat, piece, subject, records=(), known=None):
+    """The model's next words. Only whole, checked sentences reach the screen. Returns whether the model should go on."""
+    if not writing(chat):
+        return False
+    chat["turns"][-1]["raw"] += piece
+    _show(chat, False, subject, records, known)
+    return writing(chat)
+
+
+def finish(chat, subject, model, place, records=(), known=None):
+    """The model is done. {"answered": bool}: an answer that came out empty or was held from its start is not counted."""
+    if not chat["turns"] or chat["turns"][-1]["who"] != "assistant":
+        return {"answered": False}
+    t = chat["turns"][-1]
+    if t["state"] == "writing":
+        _show(chat, True, subject, records, known)
+        t["state"] = "done" if t["state"] == "writing" else t["state"]
+    t.update(model=model, place=place, raw="")
+    return {"answered": bool(t["text"])}
+
+
+def stop(chat):
+    if not writing(chat):
+        return False
+    chat["turns"][-1].update(state="stopped", raw="")
+    return True
+
+
+def again(chat):
+    """Try again: the answer before is kept beside the new one."""
+    t = chat["turns"][-1] if chat["turns"] else None
+    if t is None or t.get("state") not in ("done", "stopped", "held"):
+        return False
+    before = (t["before"] + ([t["text"]] if t["text"] else []))[-CHAT["versions_max"]:]
+    chat["turns"][-1] = dict(_answer("writing"), before=before)
+    return True
+
+
+def change(chat, n, text, day, adult, flags=()):
+    """The person changes an earlier question: everything after it goes, because it answered something else."""
+    if writing(chat) or not 0 <= n < len(chat["turns"]) or chat["turns"][n]["who"] != "person":
+        return {"ok": False, "why": "not_there"}
+    trial = dict(chat, turns=chat["turns"][:n])
+    r = say(trial, text, day, adult, flags)
+    if r["ok"]:
+        chat.update(trial)
+    return r
+
+
+# ---- what the model is shown ----
+def context(chat, room=None):
+    """The turns the model sees, oldest first: [{"n", "who", "text"}]. The newest fill half the room; then the person's earlier words that
+    share most with the question or hold a figure."""
+    room = CHAT["context"]["chars"] if room is None else room
+    turns = [(i, t) for i, t in enumerate(chat["turns"]) if t["text"] and t.get("state") not in ("held", "help")]
+    if not turns:
+        return []
+    took, used, half = {turns[-1][0]}, len(turns[-1][1]["text"]), room * CHAT["context"]["newest_share_bp"] // 10000
+    for i, t in reversed(turns[:-1]):
+        if used + len(t["text"]) > half:
+            break
+        took.add(i)
+        used += len(t["text"])
+    want = set(rian_zap.words(next((t["text"] for _, t in reversed(turns) if t["who"] == "person"), "")))
+    older = [(i, t) for i, t in turns if i not in took and t["who"] == "person"]
+
+    def worth(t):
+        return 2 * len(want & set(rian_zap.words(t["text"]))) + (1 if rian_zap._number(t["text"]) else 0)
+    for i, t in sorted(older, key=lambda x: (-worth(x[1]), -x[0])):
+        if used + len(t["text"]) <= room:
+            took.add(i)
+            used += len(t["text"])
+    return [{"n": i, "who": t["who"], "text": t["text"]} for i, t in turns if i in took]
+
+
+def prompt(chat, lang_name, records=(), room=None, trade=""):
+    """What goes to the model: {"system", "messages": [{"role", "content"}]}. Files come as numbered passages nearest to the question. trade: the words
+    of the business's trade (core/rian_trades.py tell)."""
+    seen = context(chat, room)
+    fill = {"lang": lang_name, "open": "{{", "close": "}}"}
+    system = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], CHAT["prompt"]) + trade
+    asked = next((t["text"] for t in reversed(chat["turns"]) if t["who"] == "person"), "")
+    want = set(rian_zap.words(asked))
+    ps = [(f["name"], p) for f in chat["files"] for p in f["passages"]] + [(r["name"], r["text"]) for r in records]
+    near = sorted(sorted(range(len(ps)), key=lambda i: (-len(want & set(rian_zap.words(ps[i][1]))), i))[:rian.D["chunk_passages"]])
+    messages = [{"role": "user" if t["who"] == "person" else "assistant", "content": t["text"]} for t in seen]
+    if near and messages:
+        held = "\n".join(f"[{k + 1}] ({ps[i][0]}) {ps[i][1]}" for k, i in enumerate(near))
+        last = next(m for m in reversed(messages) if m["role"] == "user")
+        last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}"
+    return {"system": system, "messages": messages}
+
+
+# ---- history ----
+def _days(a, b):
+    return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
+
+
+def history(chats, who, plan, day, search=""):
+    """A person's own chats, newest first: those kept, inside their plan's days, holding every word searched for."""
+    most, want = rian_choice.P[plan]["history_days"], set(rian_zap.words(search))
+    out = []
+    for c in chats.values():
+        if c["by"] != who or not c["kept"] or not c["turns"] or most is not None and _days(c["day"], day) > most:
+            continue
+        if want <= set(rian_zap.words(c["title"] + " " + " ".join(t["text"] for t in c["turns"]))):
+            out.append({"id": c["id"], "title": c["title"], "day": c["day"]})
+    return sorted(sorted(out, key=lambda c: c["id"]), key=lambda c: c["day"], reverse=True)
+
+
+def rename(chat, who, title):
+    t = re.sub(r"\s+", " ", title).strip()
+    if who != chat["by"] or not t or len(t) > CHAT["title_chars"]:
+        return False
+    chat["title"] = t
+    return True
+
+
+def delete(stores, chat_id, who):
+    """Removes one chat from every store ({store: {key: {"chat": id, ...}}}; chats by their own id). False when it is not theirs."""
+    if stores["chats"].get(chat_id, {}).get("by") != who:
+        return False
+    for name in CHAT["stores"]:
+        held = stores.get(name, {})
+        for k in [k for k, v in held.items() if (k == chat_id if name == "chats" else v["chat"] == chat_id)]:
+            del held[k]
+    return True
+
+
+def expired(stores, plans, day):
+    """The chats whose days are over under their person's plan (plans: {person: plan}), and those not kept from an earlier day."""
+    out = []
+    for c in stores["chats"].values():
+        most = rian_choice.P[plans[c["by"]]]["history_days"]
+        if not c["kept"] and c["day"] < day or most is not None and _days(c["day"], day) > most:
+            out.append(c["id"])
+    return sorted(out)
+
+
+# ---- Turn this into ----
+def turn_into(chat, kind, offered, record):
+    """A draft from the person's own words in the chat, never from the assistant's. It is only a draft until they confirm it."""
+    said = "\n".join(t["text"] for t in chat["turns"] if t["who"] == "person")
+    return {**rian_zap.form(kind, offered, said, record), "kind": kind, "chat": chat["id"], "state": "draft"}

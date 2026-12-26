@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Geen internet. Deze telefoon kent alleen de tickets die hij zelf heeft gecontroleerd.",
   "bh_already": "Dit ticket is al ingecheckt.",
@@ -40,6 +40,15 @@
   "bh_room": "Uw kamer: {name}",
   "bh_scan": "Ticket scannen",
   "bh_started": "Het is begonnen",
+  "bh_tr_alone": "Geen internet. Deze telefoon heeft de lijst van deze rit.",
+  "bh_tr_at": "We zijn bij",
+  "bh_tr_off": "Stappen hier uit: {n}",
+  "bh_tr_on": "Aan boord: {n}",
+  "bh_tr_open": "Tickets van een rit",
+  "bh_tr_other": "Dit ticket is voor een andere rit.",
+  "bh_tr_seat": "Plaats {seat}, tot {stop}",
+  "bh_tr_stop": "Dit ticket is niet voor dit deel van de weg.",
+  "bh_tr_wait": "Moeten hier nog instappen: {n}",
   "bh_wait": "Te veel verkeerde codes. Wacht {n} seconden.",
   "bh_wait_how": "Controleer daarna de code en probeer het opnieuw."
  }

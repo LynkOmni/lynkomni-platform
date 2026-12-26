@@ -230,6 +230,7 @@
    "open_ballot",
    "gift",
    "shop_trip",
+   "keep_paper",
    "connect_emulator"
   ]
  },
@@ -435,6 +436,7 @@
     "loyalty",
     "growth",
     "assistant",
+    "assistant_chat",
     "agents",
     "flows",
     "campaigns",
@@ -447,6 +449,8 @@
     "driving",
     "sailing",
     "flying",
+    "till_office",
+    "card_office",
     "cards",
     "online_shop",
     "agent_earnings",
@@ -462,7 +466,10 @@
     "driver",
     "brand_settings",
     "checks",
-    "own_apps"
+    "own_apps",
+    "buy_many",
+    "betting",
+    "property"
    ],
    "reports": "reports",
    "automations": "automations",
@@ -615,6 +622,10 @@
    },
    {
     "screen": "message_results",
+    "via": "tap"
+   },
+   {
+    "screen": "adverts",
     "via": "tap"
    }
   ],
@@ -854,7 +865,6 @@
     "motion-driver-phone",
     "motion-map",
     "map-app",
-    "query-app",
     "motion-tracker-phone",
     "sentry-control-room",
     "motion-dispatch-desk",
@@ -888,7 +898,19 @@
     "booking-front-desk",
     "booking-ticket-checker",
     "booking-check-in-kiosk",
-    "booking-page"
+    "booking-page",
+    "health-supply",
+    "property-home",
+    "property-care-phone",
+    "gate-control",
+    "cctv-room",
+    "cctv-phone",
+    "cctv-monitor",
+    "cctv-recorder",
+    "cctv-camera",
+    "check-phone",
+    "property-homes",
+    "query-app"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -896,6 +918,8 @@
     "customer-display": "Faces the customer and follows the till's sale step by step; the customer never moves between places on it.",
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
+    "gate-sign": "A display screen over a lane; nobody taps it.",
+    "cctv-wall": "A wall screen of cameras; nobody taps it.",
     "guard-monitoring-wall": "A display screen showing open alarms; nobody taps it.",
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",
     "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back.",
@@ -908,8 +932,9 @@
     "health-board": "A display screen showing which number goes to which room; nobody taps it.",
     "exchange-phone": "One page of the person's own money (lynkomni.com/exchange); its four tabs replace each other, every step has its own Cancel, and nothing about money stays behind for Back.",
     "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
-    "gate-sign": "A display screen over a lane; nobody taps it.",
-    "booking-arrivals-board": "A display screen showing what starts today; nobody taps it."
+    "booking-arrivals-board": "A display screen showing what starts today; nobody taps it.",
+    "order-board": "A display screen showing order numbers; nobody taps it.",
+    "help-page": "One page (shop.lynkomni.com/{username}/help); a ticket opens in place and has its own Back, so nothing is behind it but the browser's own Back."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."

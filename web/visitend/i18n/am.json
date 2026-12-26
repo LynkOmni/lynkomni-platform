@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "ካልመለሱ ይህ ጉብኝት ያበቃል፣ የጻፉት ሁሉ ይሰረዛል።",
+  "ve_end": "ጉብኝቴን ጨርስ",
+  "ve_left": "የቀሩ ሰከንዶች",
+  "ve_more": "ተጨማሪ ጊዜ ስጠኝ",
+  "ve_press": "ለመጀመር OK ይጫኑ",
+  "ve_still": "አሁንም እዚህ ነዎት?",
+  "ve_touch": "ለመጀመር ማያ ገጹን ይንኩ",
+  "ve_welcome": "እንኳን ደህና መጡ",
+  "ve_yes": "አዎ፣ ቀጥል"
+ }
+}

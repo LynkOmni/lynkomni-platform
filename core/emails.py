@@ -104,9 +104,26 @@ def _logo(place, height):
     return "".join(f'<img class="only-{t}" src="cid:{cid}-{t}" alt="{name}" height="{height}" style="height:{height}px;width:auto;border:0;{"display:none;" if t == "dark" else ""}">' for t in ("light", "dark"))
 
 
-def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None):
+def _own_head(look, side):
+    """The head of a business's own email: its logo and name on its colour (Plus and up), or its name alone."""
+    e, c, h = (lambda x: html.escape(str(x), quote=True)), look["colours"], look["head"]
+    if not c:
+        return f'<tr><td align="{side}" style="padding:0 8px 16px"><span class="t1" dir="auto" style="font:700 20px/1.3 Montserrat,{FONT};color:{_c("light", "text-primary")}">{e(look["name"])}</span></td></tr>'
+    at, pad = ("center" if h == "centre" else side), ("48px 24px 20px" if h == "tall" else "16px 24px")
+    pic = f'<img src="cid:own-logo" alt="" height="40" style="height:40px;width:auto;border:0;vertical-align:middle;{"display:block;margin:0 auto 8px" if h == "centre" else "margin-inline-end:12px"}">' if look["logo"] else ""
+    r = _SHAPE["radius_card_px"]
+    return f'<tr><td class="own" align="{at}" style="padding:{pad};background:{c["light"]["fill"]};border-radius:{r}px"><span class="own-t" dir="auto" style="font:700 20px/1.3 Montserrat,{FONT};color:{c["light"]["on"]}">{pic}{e(look["name"])}</span></td></tr><tr><td style="height:12px;line-height:12px">&nbsp;</td></tr>'
+
+
+def _own_style(look):
+    c = look["colours"]
+    return f"@media (prefers-color-scheme:dark){{.own{{background:{c['dark']['fill']}!important}}.own-t{{color:{c['dark']['on']}!important}}}}" if c else ""
+
+
+def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None, look=None):
     """One complete email of a kind. lines are short facts already in the reader's language (a device, a place, a time); path opens
-    the signed-in account; link is the private LynkOmni link of someone who may have no account (a signer, a voter); word is the person's own secret word; stop_url is the one-tap stop of an optional email."""
+    the signed-in account; link is the private LynkOmni link of someone who may have no account (a signer, a voter); word is the person's own secret word; stop_url is the one-tap stop of an optional email.
+    look dresses the email as the business's own (SUPPORT, services/own_look.py letter): its name, logo, readable colours, head and foot; what LynkOmni always says stays."""
     k, T = KINDS[kind], REG["template"]
     if "email" not in k["channels"]:
         raise ValueError(f"{kind} does not go by email")
@@ -115,6 +132,9 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     lang = lang if lang in languages() else "en"
     w, sender = words(lang), k["sender"]
     stream, title = stream_of(sender), w[f"em_{kind}"]
+    if "{name}" in title:                                             # who answered: the business that sends it, cut short so the subject always fits
+        who = business or "LynkOmni"
+        title = title.replace("{name}", who if len(who) <= 30 else who[:29].rstrip() + "…")
     if stream["optional"] or k["basis"] == "opt_in":
         if not inside(stop_url):
             raise ValueError("an optional email always carries its one-tap stop")
@@ -139,11 +159,12 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
         raise ValueError("the subject is too long")
 
     m = EmailMessage()
-    m["From"] = formataddr((f"{business} via LynkOmni" if business else "LynkOmni", sender))
+    own_sender = look.get("sender") if look else None                 # its own address, once its records were found (services/own_look.py)
+    m["From"] = formataddr((business, own_sender)) if own_sender and business else formataddr((f"{business} via LynkOmni" if business else "LynkOmni", sender))
     if to:
         m["To"] = to
     m["Subject"] = title
-    back = reply_to or next(iter(re.findall(r"[\w.+-]+@[\w.-]+", _SENDERS[sender]["replies_to"])), None)
+    back = reply_to or own_sender or next(iter(re.findall(r"[\w.+-]+@[\w.-]+", _SENDERS[sender]["replies_to"])), None)
     if back:
         m["Reply-To"] = back
     m["Auto-Submitted"] = "auto-generated"
@@ -152,7 +173,7 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
         m["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
 
     rec = f"{w['msg_record']} {record}" if record else None
-    text = [title, "", *body, *([rec] if rec else []), *(["", f"{button[0]}: {button[1]}"] if button else []), *(["", secret] if secret else []), "", why, never, *([f"{w['msg_stop']}: {stop_url}"] if stop_url else []), "", *([REG["postal_address"]] if stream["optional"] else []), rights]
+    text = [title, "", *body, *([rec] if rec else []), *(["", f"{button[0]}: {button[1]}"] if button else []), *(["", secret] if secret else []), "", why, never, *([f"{w['msg_stop']}: {stop_url}"] if stop_url else []), "", *([REG["postal_address"]] if stream["optional"] else []), *(look["foot"] if look else []), *([rights] if not look or look["powered"] else [])]
     m.set_content("\n".join(text) + "\n")
 
     e, rtl = (lambda x: html.escape(str(x), quote=True)), direction(lang) == "rtl"
@@ -162,9 +183,11 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     inner = f'<h1 class="t1" style="margin:0 0 16px;font:700 22px/1.3 Montserrat,{FONT};color:{L("text-primary")}">{e(title)}</h1>' + "".join(p(e(x)) for x in body)
     if rec:
         inner += p(f'{e(w["msg_record"])} <span dir="ltr">{e(record)}</span>')
+    own = look["colours"]["light"] if look and look["colours"] else None      # the button wears the business's readable colour too
+    mine = (' class="own"', ' class="own-t"') if own else ("", "")
     if button:
-        inner += (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px"><tr><td style="border-radius:{_SHAPE["radius_control_px"]}px;background:{L("brand-ink")}">'
-                  f'<a href="{e(button[1])}" style="display:inline-block;padding:14px 24px;font:600 16px/20px {FONT};color:{L("on-brand-hover")};text-decoration:none">{e(button[0])}</a></td></tr></table>')
+        inner += (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px"><tr><td{mine[0]} style="border-radius:{_SHAPE["radius_control_px"]}px;background:{own["fill"] if own else L("brand-ink")}">'
+                  f'<a href="{e(button[1])}"{mine[1]} style="display:inline-block;padding:14px 24px;font:600 16px/20px {FONT};color:{own["on"] if own else L("on-brand-hover")};text-decoration:none">{e(button[0])}</a></td></tr></table>')
     if secret:
         a, _, z = w["em_word"].partition("{word}")
         inner += p(f'{e(a)}<strong dir="auto">{e(word)}</strong>{e(z)}', "word", 15, "text-primary", f'padding:12px 16px;border-radius:{_SHAPE["radius_small_px"]}px;background:{L("bg-subtle")};')
@@ -174,18 +197,27 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     if stream["optional"]:
         foot += p(e(REG["postal_address"]), "t2", 13, "text-secondary")
     foot += f'<p style="margin:16px 0 8px">{_logo("email-footer", T["mark_height_px"])}</p>' + p(f'<span dir="ltr">{e(rights)}</span>', "t2", 12, "text-secondary")
+    head = f'<tr><td align="{side}" style="padding:0 8px 16px">{_logo("email-header", T["logo_height_px"])}</td></tr>'
+    if look:
+        head = _own_head(look, side)
+        own = "".join(p(f'<span dir="auto">{e(x)}</span>', "t2", 13, "text-secondary", "margin:0 0 6px;") for x in look["foot"])
+        foot = own + (foot if look["powered"] else foot[:foot.index('<p style="margin:16px 0 8px">')])
     doc = (f'<!doctype html><html lang="{e(lang)}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-           f'<meta name="color-scheme" content="light dark"><title>{e(title)}</title><style>{_style()}</style></head>'
+           f'<meta name="color-scheme" content="light dark"><title>{e(title)}</title><style>{_style()}{_own_style(look) if look else ""}</style></head>'
            f'<body class="bg" style="margin:0;padding:0;background:{L("bg-base")}"><div style="display:none;max-height:0;overflow:hidden">{e(pre)}</div>'
            f'<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{L("bg-base")}"><tr><td align="center" style="padding:24px 12px">'
-           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:{T["width_px"]}px"><tr><td align="{side}" style="padding:0 8px 16px">{_logo("email-header", T["logo_height_px"])}</td></tr>'
+           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:{T["width_px"]}px">{head}'
            f'<tr><td class="card" align="{side}" dir="{"rtl" if rtl else "ltr"}" style="padding:28px 24px;background:{L("bg-surface")};border:1px solid {L("border-subtle")};border-radius:{_SHAPE["radius_card_px"]}px">{inner}</td></tr>'
            f'<tr><td align="{side}" dir="{"rtl" if rtl else "ltr"}" style="padding:20px 8px 0">{foot}</td></tr></table></td></tr></table></body></html>')
     if len(doc.encode()) > T["max_html_kb"] * 1024:
         raise ValueError("the email is too big")
     m.add_alternative(doc, subtype="html")
     page = m.get_payload()[1]
+    if look and look["logo"]:
+        page.add_related(look["logo"], "image", "png", cid="<own-logo>", filename="logo.png", disposition="inline")
     for place, cid in (("email-header", "logo"), ("email-footer", "mark")):
+        if look and (cid == "logo" or not look["powered"]):
+            continue
         for t in ("light", "dark"):
             with open(brand.raster(f"email/{brand.choose_asset(place)}-{t}.png"), "rb") as f:
                 page.add_related(f.read(), "image", "png", cid=f"<{cid}-{t}>", filename=f"{cid}-{t}.png", disposition="inline")
@@ -193,10 +225,10 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     return m
 
 
-def proof(domain, found):
-    """May this domain send? found is what was read from the domain's own records: spf (bool), dkim_bits, dmarc (its policy)."""
+def proof(domain, found, own=False):
+    """May this domain send? own: it belongs to a business that sends its own ticket emails from it. found is what was read from the domain's own records: spf (bool), dkim_bits, dmarc (its policy)."""
     P = REG["proof"]
-    if domain not in P["domains"]:
+    if not own and domain not in P["domains"]:
         return ["domain"]
     out = [] if found.get("spf") is True else ["spf"]
     if int(found.get("dkim_bits") or 0) < P["dkim_min_bits"]:

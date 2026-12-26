@@ -16,8 +16,11 @@
  "fam_sample": "Sample family. Nothing here is real.",
  "fam_no_place": "The school never shows where a child is.",
  "fam_pay_wait": "Waiting for the payment provider. It counts once they confirm.",
+ "fam_asks": "The school needs your answer",
  "fam_agree": "What you agreed to",
  "fam_yes": "I agree",
  "fam_stop": "Take it back",
- "fam_nothing": "There is nothing to see here."
+ "fam_nothing": "There is nothing to see here.",
+ "fam_quiz_time": "Once you start, you have {n} minutes.",
+ "fam_quiz_kept": "Your answers are kept on this phone. They are sent when the internet is back."
 }
