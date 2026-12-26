@@ -95,8 +95,6 @@ public final class LynkOmni {
   public final StorefrontApi storefront = new StorefrontApi();
   public final class TranslationApi { public final Records texts = new Records("translation", "texts", "m"); }
   public final TranslationApi translation = new TranslationApi();
-  public final class DevicesApi { public final Records devices = new Records("devices", "devices", "lg"); public final Records connections = new Records("devices", "connections", "lgmc"); }
-  public final DevicesApi devices = new DevicesApi();
   public final class IdentityApi { public final Records identity = new Records("identity", "identity", "lgmc"); }
   public final IdentityApi identity = new IdentityApi();
   public final class UsernamesApi { public final Records shops = new Records("usernames", "shops", "lg"); }
@@ -129,6 +127,8 @@ public final class LynkOmni {
   public final PropertyApi property = new PropertyApi();
   public final class JobsApi { public final Records jobs = new Records("jobs", "jobs", "lgmc"); public final Records applications = new Records("jobs", "applications", "lg"); public final Records offers = new Records("jobs", "offers", "mc"); }
   public final JobsApi jobs = new JobsApi();
+  public final class DevicesApi { public final Records devices = new Records("devices", "devices", "lg"); public final Records connections = new Records("devices", "connections", "lgmc"); }
+  public final DevicesApi devices = new DevicesApi();
   // </register>
 
   public static final class Problem extends RuntimeException {

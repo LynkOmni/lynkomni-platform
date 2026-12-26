@@ -28,6 +28,10 @@ class MapAreasPointsNew(TypedDict):
 class MapAreasPoints(TypedDict):
     latitude_udeg: int
     longitude_udeg: int
+class SupportTicketsMessages(TypedDict):
+    by: str
+    text: str
+    at: int
 class ChatConversationsMessages(TypedDict):
     id: str
     by: str
@@ -253,6 +257,31 @@ class TracePasses(TypedDict):
     known: list[Any]
     record: dict[str, Any]
     changed_at: int
+class SupportTickets(TypedDict):
+    id: str
+    state: str
+    kind: str | None
+    team: str
+    channel: str
+    lang: str
+    customer: str | None
+    urgent: bool
+    with_person: bool
+    asked_at: int
+    promised_at: int
+    answered_at: int | None
+    solved_at: int | None
+    in_time: bool | None
+    passed: int
+    stars: int | None
+    messages: list[SupportTicketsMessages] | None
+class SupportArticles(TypedDict):
+    id: str
+    title: dict[str, Any]
+    text: dict[str, Any]
+    live: bool
+    helped: int
+    did_not_help: int
 class ChatConversations(TypedDict):
     id: str
     channel: str
@@ -510,6 +539,16 @@ class TracePassesNew(TypedDict):
     cold_low_tenths: NotRequired[int | None]
     cold_high_tenths: NotRequired[int | None]
     record: NotRequired[dict[str, Any] | None]
+class SupportTicketsNew(TypedDict):
+    customer: str
+    text: str
+    lang: NotRequired[str | None]
+    kind: NotRequired[str | None]
+    ref: NotRequired[str | None]
+class SupportArticlesNew(TypedDict):
+    title: dict[str, Any]
+    text: dict[str, Any]
+    live: NotRequired[bool | None]
 class ChatConversationsNew(TypedDict):
     channel: Literal["chat", "email", "portal", "phone", "text", "in_app"]
     customer: str
@@ -591,7 +630,7 @@ class QueueTicketsNew(TypedDict):
     language: NotRequired[str | None]
 class DevicesConnectionsNew(TypedDict):
     device: str
-    screen: Literal["pos.terminal", "pos.counter_tablet", "pos.merchant_phone", "pos.kitchen_screen", "pos.rider_phone", "pos.customer_display", "bet.counter", "pos.order_board", "stock.scanner", "stock.receiving_station", "rewards.till", "rewards.stand", "pay.till", "pay.qr_stand", "essential.agent_counter", "attend.door", "attend.reception", "attend.visitor_kiosk", "queue.kiosk", "queue.reception", "queue.counter", "queue.counter_screen", "queue.board", "survey.rating_stand", "survey.kiosk", "survey.interviewer", "booking.front_desk", "booking.check_in_kiosk", "booking.ticket_checker", "booking.arrivals_board", "motion.driver_phone", "guard.patrol_phone", "guard.gate_post", "guard.monitoring_wall", "hr.people", "project.site_phone", "files.documents", "files.signing_tablet", "motion.map", "motion.tracker_phone", "motion.dispatch_desk", "motion.bridge", "motion.crew_phone", "motion.shore_office", "motion.cockpit", "motion.flight_ops", "motion.drone_pilot", "motion.hangar", "sentry.control_room"]
+    screen: Literal["pos.terminal", "pos.counter_tablet", "pos.merchant_phone", "pos.kitchen_screen", "pos.rider_phone", "pos.customer_display", "bet.counter", "pos.order_board", "stock.scanner", "stock.receiving_station", "rewards.till", "rewards.stand", "pay.till", "pay.qr_stand", "essential.agent_counter", "attend.door", "attend.reception", "attend.visitor_kiosk", "queue.kiosk", "queue.reception", "queue.counter", "queue.counter_screen", "queue.board", "survey.rating_stand", "survey.kiosk", "survey.interviewer", "booking.front_desk", "booking.check_in_kiosk", "booking.ticket_checker", "booking.arrivals_board", "motion.driver_phone", "guard.patrol_phone", "guard.gate_post", "guard.monitoring_wall", "hr.people", "project.site_phone", "files.documents", "files.signing_tablet", "motion.map", "motion.tracker_phone", "motion.dispatch_desk", "motion.bridge", "motion.crew_phone", "motion.shore_office", "motion.cockpit", "motion.flight_ops", "motion.drone_pilot", "motion.hangar", "sentry.control_room", "trace.rider", "gate.lane_booth", "gate.guard", "gate.kiosk", "gate.sign", "gate.operator_desk", "school.staff_phone", "property.care_phone", "check.desk", "check.scanner", "check.inspector", "check.kiosk", "check.board", "gate.control_room", "cctv.control_room", "cctv.monitoring_desk", "cctv.recorder", "cctv.wall", "cctv.viewer", "cctv.guard", "cctv.camera"]
 class VotingVotesNew(TypedDict):
     kind: Literal["election_one_seat", "election_many_seats", "party_list", "slate", "primary", "run_off", "by_election", "staged", "multi_ballot", "yes_no", "motion", "amendment", "resolution", "bylaw", "referendum", "confidence", "recall", "written_resolution", "consent", "consensus_round", "text_amendments", "meeting", "roll_call", "delegated", "double_majority", "reserved_seats", "nomination", "consultation", "budget", "petition", "initiative", "deliberation", "lots", "poll", "contest", "recurring", "conflict_of_interest"]
     method: Literal["plurality", "two_round", "approval", "yes_no", "cumulative", "score", "weighted", "quadratic", "star", "majority_judgment", "irv", "stv", "borda", "bucklin", "ranked_pairs", "schulze", "dhondt", "sainte_lague", "modified_sainte_lague", "largest_remainder_hare", "largest_remainder_droop", "largest_remainder_imperiali"]
@@ -629,6 +668,14 @@ class TracePassesChange(TypedDict):
     epcis: NotRequired[dict[str, Any] | None]
 class ProjectsProjectsChange(TypedDict):
     calendar: str
+class SupportTicketsChange(TypedDict):
+    text: NotRequired[str | None]
+    note: NotRequired[str | None]
+    ref: NotRequired[str | None]
+class SupportArticlesChange(TypedDict):
+    title: NotRequired[dict[str, Any] | None]
+    text: NotRequired[dict[str, Any] | None]
+    live: NotRequired[bool | None]
 class ChatConversationsChange(TypedDict):
     state: NotRequired[str | None]
     tags: NotRequired[list[Any] | None]
@@ -811,17 +858,17 @@ class _Chat:
     statuses: _ChatStatuses
     notices: _ChatNotices
 class _SupportTickets:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[SupportTickets]: ...
+    def each(self, **query: Any) -> Iterator[SupportTickets]: ...
+    def get(self, id: str, **query: Any) -> SupportTickets: ...
+    def make(self, fields: SupportTicketsNew, repeat_key: str | None = None) -> SupportTickets: ...
+    def change(self, id: str, fields: SupportTicketsChange, repeat_key: str | None = None) -> SupportTickets: ...
 class _SupportArticles:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[SupportArticles]: ...
+    def each(self, **query: Any) -> Iterator[SupportArticles]: ...
+    def get(self, id: str, **query: Any) -> SupportArticles: ...
+    def make(self, fields: SupportArticlesNew, repeat_key: str | None = None) -> SupportArticles: ...
+    def change(self, id: str, fields: SupportArticlesChange, repeat_key: str | None = None) -> SupportArticles: ...
 class _Support:
     tickets: _SupportTickets
     articles: _SupportArticles
@@ -1114,19 +1161,6 @@ class _TranslationTexts:
     def make(self, fields: TranslationTextsNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Translation:
     texts: _TranslationTexts
-class _DevicesDevices:
-    def list(self, **query: Any) -> Page[DevicesDevices]: ...
-    def each(self, **query: Any) -> Iterator[DevicesDevices]: ...
-    def get(self, id: str, **query: Any) -> DevicesDevices: ...
-class _DevicesConnections:
-    def list(self, **query: Any) -> Page[DevicesConnections]: ...
-    def each(self, **query: Any) -> Iterator[DevicesConnections]: ...
-    def get(self, id: str, **query: Any) -> DevicesConnections: ...
-    def make(self, fields: DevicesConnectionsNew, repeat_key: str | None = None) -> DevicesConnections: ...
-    def change(self, id: str, fields: DevicesConnectionsChange, repeat_key: str | None = None) -> DevicesConnections: ...
-class _Devices:
-    devices: _DevicesDevices
-    connections: _DevicesConnections
 class _IdentityIdentity:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
@@ -1422,6 +1456,19 @@ class _Jobs:
     jobs: _JobsJobs
     applications: _JobsApplications
     offers: _JobsOffers
+class _DevicesDevices:
+    def list(self, **query: Any) -> Page[DevicesDevices]: ...
+    def each(self, **query: Any) -> Iterator[DevicesDevices]: ...
+    def get(self, id: str, **query: Any) -> DevicesDevices: ...
+class _DevicesConnections:
+    def list(self, **query: Any) -> Page[DevicesConnections]: ...
+    def each(self, **query: Any) -> Iterator[DevicesConnections]: ...
+    def get(self, id: str, **query: Any) -> DevicesConnections: ...
+    def make(self, fields: DevicesConnectionsNew, repeat_key: str | None = None) -> DevicesConnections: ...
+    def change(self, id: str, fields: DevicesConnectionsChange, repeat_key: str | None = None) -> DevicesConnections: ...
+class _Devices:
+    devices: _DevicesDevices
+    connections: _DevicesConnections
 
 API_VERSION: str
 KIT_VERSION: str
@@ -1474,7 +1521,6 @@ class LynkOmni:
     ops: _Ops
     storefront: _Storefront
     translation: _Translation
-    devices: _Devices
     identity: _Identity
     usernames: _Usernames
     documents: _Documents
@@ -1491,6 +1537,7 @@ class LynkOmni:
     academy: _Academy
     property: _Property
     jobs: _Jobs
+    devices: _Devices
     base: str
     business: str
     def __init__(self, key: str | None = None, base: str = ..., business: str = ..., version: str = ..., tries: int = ..., timeout_s: float = ..., first_wait_ms: int = ...) -> None: ...

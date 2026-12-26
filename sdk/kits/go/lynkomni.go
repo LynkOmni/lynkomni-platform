@@ -82,7 +82,6 @@ type Apis struct {
 	Ops         OpsAPI
 	Storefront  StorefrontAPI
 	Translation TranslationAPI
-	Devices     DevicesAPI
 	Identity    IdentityAPI
 	Usernames   UsernamesAPI
 	Documents   DocumentsAPI
@@ -99,6 +98,7 @@ type Apis struct {
 	Academy     AcademyAPI
 	Property    PropertyAPI
 	Jobs        JobsAPI
+	Devices     DevicesAPI
 }
 type PosAPI struct {
 	Catalog Records
@@ -228,10 +228,6 @@ type StorefrontAPI struct {
 	Problems Records
 }
 type TranslationAPI struct{ Texts Records }
-type DevicesAPI struct {
-	Devices     Records
-	Connections Records
-}
 type IdentityAPI struct{ Identity Records }
 type UsernamesAPI struct{ Shops Records }
 type DocumentsAPI struct {
@@ -311,6 +307,10 @@ type JobsAPI struct {
 	Applications Records
 	Offers       Records
 }
+type DevicesAPI struct {
+	Devices     Records
+	Connections Records
+}
 
 func apis(c *Client) Apis {
 	r := func(api, name, ways string) Records { return Records{c, api, name, ways} }
@@ -345,7 +345,6 @@ func apis(c *Client) Apis {
 		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
 		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
 		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
-		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 		Identity:    IdentityAPI{Identity: r("identity", "identity", "lgmc")},
 		Usernames:   UsernamesAPI{Shops: r("usernames", "shops", "lg")},
 		Documents:   DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},
@@ -362,6 +361,7 @@ func apis(c *Client) Apis {
 		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
 		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
 		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
+		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 	}
 }
 
@@ -397,6 +397,11 @@ type MapAreasPointsNew struct {
 type MapAreasPoints struct {
 	LatitudeUdeg  int64 `json:"latitude_udeg"`
 	LongitudeUdeg int64 `json:"longitude_udeg"`
+}
+type SupportTicketsMessages struct {
+	By   string `json:"by"`
+	Text string `json:"text"`
+	At   int64  `json:"at"`
 }
 type ChatConversationsMessages struct {
 	Id   string `json:"id"`
@@ -651,6 +656,33 @@ type TracePasses struct {
 	Known     []any          `json:"known"`
 	Record    map[string]any `json:"record"`
 	ChangedAt int64          `json:"changed_at"`
+}
+type SupportTickets struct {
+	Id         string                   `json:"id"`
+	State      string                   `json:"state"`
+	Kind       *string                  `json:"kind,omitempty"`
+	Team       string                   `json:"team"`
+	Channel    string                   `json:"channel"`
+	Lang       string                   `json:"lang"`
+	Customer   *string                  `json:"customer,omitempty"`
+	Urgent     bool                     `json:"urgent"`
+	WithPerson bool                     `json:"with_person"`
+	AskedAt    int64                    `json:"asked_at"`
+	PromisedAt int64                    `json:"promised_at"`
+	AnsweredAt *int64                   `json:"answered_at,omitempty"`
+	SolvedAt   *int64                   `json:"solved_at,omitempty"`
+	InTime     *bool                    `json:"in_time,omitempty"`
+	Passed     int64                    `json:"passed"`
+	Stars      *int64                   `json:"stars,omitempty"`
+	Messages   []SupportTicketsMessages `json:"messages,omitempty"`
+}
+type SupportArticles struct {
+	Id         string         `json:"id"`
+	Title      map[string]any `json:"title"`
+	Text       map[string]any `json:"text"`
+	Live       bool           `json:"live"`
+	Helped     int64          `json:"helped"`
+	DidNotHelp int64          `json:"did_not_help"`
 }
 type ChatConversations struct {
 	Id         string                      `json:"id"`
@@ -951,6 +983,18 @@ type TracePassesNew struct {
 	ColdHighTenths *int64         `json:"cold_high_tenths,omitempty"`
 	Record         map[string]any `json:"record,omitempty"`
 }
+type SupportTicketsNew struct {
+	Customer string  `json:"customer"`
+	Text     string  `json:"text"`
+	Lang     *string `json:"lang,omitempty"`
+	Kind     *string `json:"kind,omitempty"`
+	Ref      *string `json:"ref,omitempty"`
+}
+type SupportArticlesNew struct {
+	Title map[string]any `json:"title"`
+	Text  map[string]any `json:"text"`
+	Live  *bool          `json:"live,omitempty"`
+}
 type ChatConversationsNew struct {
 	Channel  string  `json:"channel"`
 	Customer string  `json:"customer"`
@@ -1096,6 +1140,16 @@ type TracePassesChange struct {
 }
 type ProjectsProjectsChange struct {
 	Calendar string `json:"calendar"`
+}
+type SupportTicketsChange struct {
+	Text *string `json:"text,omitempty"`
+	Note *string `json:"note,omitempty"`
+	Ref  *string `json:"ref,omitempty"`
+}
+type SupportArticlesChange struct {
+	Title map[string]any `json:"title,omitempty"`
+	Text  map[string]any `json:"text,omitempty"`
+	Live  *bool          `json:"live,omitempty"`
 }
 type ChatConversationsChange struct {
 	State *string `json:"state,omitempty"`

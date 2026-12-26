@@ -1058,6 +1058,11 @@ const WAIT = new PageWait(), FIRST = { on: false };
 const DRAWN = new Map<string, string>();
 const drawnOnce = (id: string, v: string, put: (el: HTMLElement) => void): void => { if (DRAWN.get(id) === v) return; const el = document.getElementById(id); if (!el) return; put(el); DRAWN.set(id, v); };
 const textOnce = (id: string, v: string): void => drawnOnce(id, v, (el) => { el.textContent = v; });
+/** Draws the page while somebody types: the box they are in keeps the focus and the caret. */
+function drawTyping(el: HTMLInputElement): void {
+  const a = el.selectionStart, z = el.selectionEnd; draw(); const again = el.id ? document.getElementById(el.id) as HTMLInputElement | null : null;
+  if (again && again !== el && again.tagName !== "SELECT") { again.focus({ preventScroll: true }); try { again.setSelectionRange(a, z); } catch { /* this kind of box keeps no caret */ } }
+}
 function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   /* nobody asks any more: back to the passes */ const dh = anyDeviceHtml(t); drawnOnce("cDevice", dh, (el) => { el.innerHTML = dh; });   /* how this device is used (owner, 2026-11-26) */
   if (lastOverlay === "bell" && S.overlay !== "bell" && S.overlay !== "why") S.lastOpened = Date.now();   // New becomes Earlier once the bell was seen
   if (S.overlay === "bell") S.lines.forEach((l) => { l.seen = true; });
@@ -1510,10 +1515,10 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("op:")) { MPIC.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("fk:")) { IDH.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mn:")) { MNS.input(el.dataset["in"], el.value); return; }
-    if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) draw(); return; }
+    if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) drawTyping(el); return; }
     if (el.dataset["in"]?.startsWith("wl:")) { MW.input(el.dataset["in"], el.value); return; }
-    if (el.dataset["in"]?.startsWith("ad:")) { if (MAD.input(el.dataset["in"], el.value)) draw(); return; }
-    if (el.dataset["in"] === "rp:q") { RPV.input("rp:q", el.value); draw(); return; }
+    if (el.dataset["in"]?.startsWith("ad:")) { if (MAD.input(el.dataset["in"], el.value)) drawTyping(el); return; }
+    if (el.dataset["in"] === "rp:q") { RPV.input("rp:q", el.value); drawTyping(el); return; }
     if (el.dataset["in"]?.startsWith("ds:")) { MDS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("xp:")) { XP.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }

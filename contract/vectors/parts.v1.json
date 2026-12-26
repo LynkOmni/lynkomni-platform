@@ -43511,7 +43511,7 @@
     "also": [
      "why are there ads",
      "remove ads",
-     "stop the adverts",
+     "stop the ads",
      "too many ads"
     ],
     "a": "Ads help pay for the free plan. Paid plans have none. An ad matches the page you are on, not who you are. Each one is labelled, says why you see it and can be reported.",
@@ -43606,9 +43606,9 @@
     "topic": "how_to",
     "q": "How do I report an ad?",
     "also": [
-     "bad advert",
+     "bad ad",
      "this ad is a scam",
-     "this advert is offensive"
+     "this ad is offensive"
     ],
     "a": "Choose Report this ad under the ad and say why. When several different shops report the same ad, it stops until a person decides. The advertiser never learns who reported it.",
     "source": "catalog/help.v1.json"
@@ -43620,7 +43620,7 @@
     "also": [
      "my ad was rejected",
      "my ad is paused",
-     "put my advert back"
+     "put my ad back"
     ],
     "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
     "source": "catalog/help.v1.json"

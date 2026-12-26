@@ -49,7 +49,6 @@ const APIS = {
   "ops": {"apps": "lg", "records": "lgmc"},
   "storefront": {"listings": "lgmc", "orders": "lg", "reviews": "lg", "returns": "lg", "problems": "lg"},
   "translation": {"texts": "m"},
-  "devices": {"devices": "lg", "connections": "lgmc"},
   "identity": {"identity": "lgmc"},
   "usernames": {"shops": "lg"},
   "documents": {"files": "lgm", "documents": "lgmc", "signatures": "mc"},
@@ -66,6 +65,7 @@ const APIS = {
   "academy": {"courses": "lgmc", "learners": "lg", "results": "lg"},
   "property": {"properties": "lg", "units": "lg", "leases": "lg", "repairs": "lgmc"},
   "jobs": {"jobs": "lgmc", "applications": "lg", "offers": "mc"},
+  "devices": {"devices": "lg", "connections": "lgmc"},
 };
 // </register>
 
