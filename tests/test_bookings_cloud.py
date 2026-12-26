@@ -130,6 +130,14 @@ class PassesGiftsAndReviews(Base):
         a, b, c = self.went(24), self.went(26), self.went(28, "cu2"); self.ok("cu1", "use_pass", booking=a, **{"pass": p}); self.ok("cu1", "use_pass", booking=b, **{"pass": p}); self.ok("cu2", "use_gift", booking=c, code=g["gift_code"]); self.assertEqual((self.bal("2200"), self.bal("2500"), self.bal("4000")), (-3000, -15000, 0))
         came(a, 24); self.assertEqual(self.bal("4000"), -3333); came(b, 26); self.assertEqual(self.bal("4000"), -6666); came(c, 28); self.assertEqual((self.bal("4000"), self.bal("2500")), (-11666, -3334)); self.t = T0 + 31 * D; self.b.tick(self.t); self.b.tick(self.t + 60); self.assertEqual((self.bal("4000"), self.bal("2500"), self.bal("2200")), (-15000, 0, -3000))
 
+    def test_a_pass_and_a_gift_bought_online_count_once_the_provider_confirmed(self):
+        """Ten cuts for 400.00 and a gift of 60.00: 460.00 comes in, all of it owed until it is used. What nobody paid within a day is gone."""
+        C = self.p.checkout; self.assertEqual(self.do("dee", "pass_kind", name="Ten", services=[self.cut], uses=10, days=90, price=40000)["why"], "not_allowed"); self.ok("max", "pass_kind", name="Ten", services=[self.cut], uses=10, days=90, price=40000)
+        k, = self.ok("cu1", "look")["more"]["passes"]; x = self.ok("cu1", "pass_buy", kind=k["id"]); self.assertEqual(self.ok("cu1", "mine")["passes"], []); C.provider_answer(C.ask(x["pay"], now=self.t + 5), True, reference="P-1", now=self.t + 6); self.assertEqual([(y["name"], y["left"]) for y in self.ok("cu1", "mine")["passes"]], [("Ten", 10)])
+        g = self.ok("cu1", "gift_buy", amount=6000); a = self.went(24, "cu2"); self.assertEqual(self.do("cu2", "use_gift", booking=a, code=g["gift_code"])["why"], "no_gift"); C.provider_answer(C.ask(g["pay"], now=self.t + 7), True, reference="G-1", now=self.t + 8); self.assertEqual(self.ok("cu2", "use_gift", booking=a, code=g["gift_code"])["rest"], 1000)
+        self.assertEqual((self.bal("1010"), self.bal("2500"), self.bal("2200"), self.bal("4000")), (46000, -45000, -1000, 0)); self.ok("cu3", "pass_buy", kind=k["id"]); self.t += D; self.b.tick(self.t); self.assertEqual(len(self.b.engine(self.m).s["plus"]["passes"]), 1); self.assertNotIn("BookingPaid", self.types())
+        self.ok("max", "pass_kind", off=k["id"], name=""); self.assertEqual(self.do("cu1", "pass_buy", kind=k["id"])["why"], "no_pass"); self.assertEqual(self.ok("cu1", "mine")["passes"][0]["left"], 10)
+
     def test_another_sites_calendar_takes_the_time_here_and_gives_it_back(self):
         """Ann is taken on the other site from 10:00 to 12:00 UTC on 10 December, 49 hours from now."""
         f = lambda *l: "BEGIN:VCALENDAR\r\n" + "".join(f"BEGIN:VEVENT\r\nUID:{u}\r\nDTSTART:{a}\r\nDTEND:{z}\r\nSUMMARY:Jane\r\nEND:VEVENT\r\n" for u, a, z in l) + "END:VCALENDAR"
