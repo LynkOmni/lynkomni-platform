@@ -20,7 +20,7 @@ interface Draft { source: SoundSource; volume: number; repeat: SoundRepeat; byte
 
 /** A whole number below n for the learning game, without the bias of a remainder. */
 function syBelow(n: number): number { const most = Math.floor(256 / n) * n, b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0]! >= most); return b[0]! % n; }
-const syEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const sndEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const syNum = (v: unknown, lo: number, hi: number, or: number): number => (Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? v as number : or);
 const syOne = (p: SoundPrefsFor, row: string): SoundPick | undefined => (row === "all" ? p.all : p.group?.[row]);
 
@@ -181,7 +181,7 @@ export class SoundHost {
     if (k === "add") { const f = el.files?.[0]; if (f && final) void this.add(f); return true; }
     if (k === "volume") d.volume = syNum(Number(el.value), 0, 100, d.volume);
     else this.change(k as keyof SoundRecipe | "cut_from" | "cut_to", el.type === "checkbox" ? el.checked : Number(el.value));
-    if (final) this.o.redraw(); else { const out = el.closest("label")?.querySelector("output"); if (out) out.textContent = out.dataset["ms"] ? syEsc((out.dataset["ms"] ?? "").replace("{n}", syAt(Number(el.value)))) : el.value; }
+    if (final) this.o.redraw(); else { const out = el.closest("label")?.querySelector("output"); if (out) out.textContent = out.dataset["ms"] ? sndEsc((out.dataset["ms"] ?? "").replace("{n}", syAt(Number(el.value)))) : el.value; }
     return true;
   }
 }
@@ -196,9 +196,9 @@ export function soundNow(h: SoundHost, row: SoundRow, t: T): string {
   return t(p.source === "file" || p.source === "recording" ? "sy_own" : `sy_${p.source}`);
 }
 export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): string {
-  const E = (k: string, v?: Record<string, string | number>): string => syEsc(t(k, v)), n = (ms: number): string => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
+  const E = (k: string, v?: Record<string, string | number>): string => sndEsc(t(k, v)), n = (ms: number): string => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
   const chip = (act: string, on: boolean, label: string): string => `<button type="button" class="sy-chip${on ? " on" : ""}" aria-pressed="${on}" data-act="${act}">${label}</button>`;
-  const slide = (k: string, label: string, lo: number, hi: number, v: number, step: number, shown: string, ms = false): string => `<label class="sy-slide"><span>${label}</span><input type="range" data-sy="${k}" min="${lo}" max="${hi}" step="${step}" value="${v}"${ms ? ` aria-valuetext="${syEsc(shown)}"` : ""}><output${ms ? ` data-ms="${E("sy_seconds")}"` : ""}>${syEsc(shown)}</output></label>`;
+  const slide = (k: string, label: string, lo: number, hi: number, v: number, step: number, shown: string, ms = false): string => `<label class="sy-slide"><span>${label}</span><input type="range" data-sy="${k}" min="${lo}" max="${hi}" step="${step}" value="${v}"${ms ? ` aria-valuetext="${sndEsc(shown)}"` : ""}><output${ms ? ` data-ms="${E("sy_seconds")}"` : ""}>${sndEsc(shown)}</output></label>`;
   const editor = (row: SoundRow): string => {
     const d = h.draft; if (!d) return "";
     const own = d.source === "file" || d.source === "recording", r = d.recipe, x = d.samples, all = x ? soundMs(x) : 0, start = r.start_ms ?? 0, end = r.end_ms ?? all;
@@ -224,9 +224,9 @@ export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): st
       <div class="sy-row sy-end">${heard ? `<button type="button" class="sy-btn" data-act="sy:listen:">${E(h.playing ? "sy_stop" : "sy_listen")}</button>` : ""}${x ? `<button type="button" class="sy-btn" data-act="sy:undo:">${E("sy_undo_all")}</button>` : ""}<button type="button" class="sy-btn" data-act="sy:shut:">${E("sy_cancel")}</button><button type="button" class="sy-btn primary" data-act="sy:use:"${d.problem || (own && !x) ? " disabled" : ""}>${E("sy_use")}</button></div></div>`;
   };
   const rows = SOUND_ROWS.map((row) => { const gone = h.plan(row === "all" ? "other" : row).fallback === "gone" && syOne(h.prefs, row)?.id;
-    return `<li class="sy-item" data-sound-row="${row}"><div class="sy-head"><span class="sy-name">${E(`sy_g_${row}`)}</span><span class="sy-now">${syEsc(soundNow(h, row, t))}</span>${h.open === row ? "" : `<button type="button" class="sy-btn" data-act="sy:open:${row}"${h.may ? "" : " disabled"}>${E("sy_change")}</button>`}</div>${gone ? `<p class="sy-note">${E("sy_gone")}</p>` : ""}${h.open === row ? editor(row) : ""}</li>`; }).join("");
+    return `<li class="sy-item" data-sound-row="${row}"><div class="sy-head"><span class="sy-name">${E(`sy_g_${row}`)}</span><span class="sy-now">${sndEsc(soundNow(h, row, t))}</span>${h.open === row ? "" : `<button type="button" class="sy-btn" data-act="sy:open:${row}"${h.may ? "" : " disabled"}>${E("sy_change")}</button>`}</div>${gone ? `<p class="sy-note">${E("sy_gone")}</p>` : ""}${h.open === row ? editor(row) : ""}</li>`; }).join("");
   const g = h.game, name = (r: SoundRow): string => t(`sy_g_${r}`);
-  const game = `<div class="sy-row"><button type="button" class="sy-btn" data-act="sy:game:${g ? "off" : ""}" aria-expanded="${g !== null}">${E("sy_game")}</button></div>${g ? `<div class="sy-game"><p>${E("sy_game_q")}</p><div class="sy-row" role="group"><button type="button" class="sy-btn" data-act="sy:game:again">${E("sy_listen")}</button>${g.from.map((r) => `<button type="button" class="sy-btn" data-act="sy:say:${r}" aria-pressed="${g.said === r}">${syEsc(name(r))}</button>`).join("")}</div>${g.said ? `<p role="status">${syEsc(t(g.said === g.want ? "sy_game_yes" : "sy_game_no", { group: name(g.want) }))}</p><div class="sy-row"><button type="button" class="sy-btn" data-act="sy:game:next">${E("sy_game_next")}</button></div>` : ""}</div>` : ""}`;
+  const game = `<div class="sy-row"><button type="button" class="sy-btn" data-act="sy:game:${g ? "off" : ""}" aria-expanded="${g !== null}">${E("sy_game")}</button></div>${g ? `<div class="sy-game"><p>${E("sy_game_q")}</p><div class="sy-row" role="group"><button type="button" class="sy-btn" data-act="sy:game:again">${E("sy_listen")}</button>${g.from.map((r) => `<button type="button" class="sy-btn" data-act="sy:say:${r}" aria-pressed="${g.said === r}">${sndEsc(name(r))}</button>`).join("")}</div>${g.said ? `<p role="status">${sndEsc(t(g.said === g.want ? "sy_game_yes" : "sy_game_no", { group: name(g.want) }))}</p><div class="sy-row"><button type="button" class="sy-btn" data-act="sy:game:next">${E("sy_game_next")}</button></div>` : ""}</div>` : ""}`;
   const near = h.alikeTo ? noticeHtml(t, { level: "info", text: t("sy_alike", { group: t(`sy_g_${h.alikeTo}`) }) }) : "";
   return `<section class="sy" aria-labelledby="syT"><h2 id="syT">${E("sy_title")}</h2><p class="sy-note">${E("sy_intro")}</p>${h.saved ? noticeHtml(t, { level: h.saved === "device" ? "success" : "warning", text: t(h.saved === "device" ? "sy_saved" : "sy_this_visit") }) : ""}${near}
     <div class="sy-row" role="group" aria-label="${E("sy_sets")}"><span class="sy-lead">${E("sy_sets")}</span>${([["calm", E("sy_s_calm")], ["shop", E("sy_s_shop")], ["kitchen", E("sy_s_kitchen")], ["night_shift", E("sy_s_night_shift")], ["hearing", E("sy_s_hearing")]] as const).map(([k, w]) => `<button type="button" class="sy-btn" data-act="sy:set:${k}"${h.may ? "" : " disabled"}>${w}</button>`).join("")}</div><p class="sy-note">${E("sy_sets_note")}</p>

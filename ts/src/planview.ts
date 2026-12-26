@@ -27,7 +27,7 @@ export interface PvHost {
 type PvMark = PpMark | "walk" | "";
 export type { PvKept } from "./planmine.js";
 const PV_TIPS = 7, PV_SWATCHES = LAYOUTS.colours.length, PV_MARKS: readonly PvMark[] = ["wheelchair", "companion", "sofa", "poor", "women", "kept", "walk", "closed", "gone", ""], PV_TICKS: readonly PlAsk[] = ["sofa", "balc", "stand", "side", "dance", "cake", "music", "food", "play", "ter", "bar", "deck"];
-const PV_WHY: Record<PpDone, string> = { ok: "", locked: "pp_w_locked", sold: "pp_w_sold", number: "bo_why_number", none: "pp_w_none", full: "pp_w_full", fixed: "pp_w_fixed" };
+const PLN_WHY: Record<PpDone, string> = { ok: "", locked: "pp_w_locked", sold: "pp_w_sold", number: "bo_why_number", none: "pp_w_none", full: "pp_w_full", fixed: "pp_w_fixed" };
 const PV_MARK_WORD: Record<PvMark, string> = { wheelchair: "pp_m_wheel", sofa: "pp_sofa", walk: "pp_walkway", kept: "pp_m_kept", companion: "pp_m_companion", poor: "pp_m_poor", women: "pp_m_women", closed: "pp_m_closed", gone: "pp_m_gone", "": "pp_m_normal" };
 /** The words of the kinds, their templates and their questions, for the pages that carry only the words they name. */
 export const PV_WORDS = ["pp_r_cinema", "pp_r_concert", "pp_r_theatre", "pp_r_wedding", "pp_r_birthday", "pp_r_conference", "pp_r_restaurant", "pp_r_stadium", "pp_r_exam", "pp_r_bus", "pp_r_boat", "pp_r_flight", "pp_r_office", "pp_r_ward", "pp_r_market", "pp_r_parking", "pp_r_empty"] as const;
@@ -69,7 +69,7 @@ export class PlanView {
   private field(k: string, word: string, v: string, eg = "", more = ' inputmode="numeric"', label = this.t(word)): string { return `<label class="of-field" for="pv_${k}"><span>${this.e(label)}</span><input id="pv_${k}" data-pv-set="${k}" autocomplete="off" value="${this.e(v)}" placeholder="${this.e(this.t("of_grid_eg", { x: eg || v || "1" }))}"${more}></label>`; }
   private select(k: string, word: string, l: readonly (readonly [string, string])[], v: string, set = "set"): string { return `<label class="of-field" for="pv_${k}"><span>${this.e(this.t(word))}</span><select id="pv_${k}" data-pv-${set}="${k}" data-order="fixed" data-why="most_used">${l.map(([a, b]) => `<option value="${this.e(a)}"${a === v ? " selected" : ""}>${this.e(b)}</option>`).join("")}</select></label>`; }
   private tick(k: string, word: string, on: boolean, set = "set"): string { return `<label class="pp-tick" for="pv_${k}"><input type="checkbox" id="pv_${k}" data-pv-${set}="${k}"${on ? " checked" : ""}><span>${this.e(this.t(word))}</span></label>`; }
-  private said(r: PpDone, good = ""): boolean { this.note = r === "ok" ? (good ? { level: "success", text: good } : null) : { level: "warning", text: this.t(PV_WHY[r]) }; return r === "ok"; }
+  private said(r: PpDone, good = ""): boolean { this.note = r === "ok" ? (good ? { level: "success", text: good } : null) : { level: "warning", text: this.t(PLN_WHY[r]) }; return r === "ok"; }
   /** What a part is called when it has no name of its own. */
   label(p: PpPart): string { return pdName(this.P, p, this.t); }
 

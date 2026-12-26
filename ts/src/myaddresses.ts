@@ -25,7 +25,7 @@ export function adDetails(m: Partial<Record<keyof AdDetails, unknown>>): AdDetai
   return { look_for: adOne(m.look_for), floor: adOne(m.floor), note: adOne(m.note), pin: (m.pin as AdPin | null | undefined) ?? null, wishes: AD.wishes.filter((w) => asked.includes(w)) };
 }
 /** Everything to fix at once; [] when the address may be kept (core/my_data.py address_problems). */
-export function adProblems(label: string, text: string, m: Partial<Record<keyof AdDetails, unknown>>, held: number): string[] {
+export function maProblems(label: string, text: string, m: Partial<Record<keyof AdDetails, unknown>>, held: number): string[] {
   const d = adDetails(m), out: string[] = [], one = tdAddressProblem(label, text.trim() || "-", held), asked = (m.wishes ?? []) as readonly string[];
   if (one) out.push(one);
   if (d.pin !== null && !adPinOk(d.pin)) out.push("pin");
@@ -94,7 +94,7 @@ export class MyAddresses {
   }
   private save(f: AdAddress & AdDetails): void {
     const typed = f.pin ? null : this.code.trim() ? mpRead(this.code)?.place ?? null : null, lost = !f.pin && this.code.trim() && !typed, more = { ...f, pin: f.pin ?? typed };
-    this.bad = [...(lost ? ["pin"] : []), ...adProblems(f.label, f.text, more, this.list.length - (f.id ? 1 : 0)).filter((b) => !(lost && b === "where"))]; if (this.bad.length) return;
+    this.bad = [...(lost ? ["pin"] : []), ...maProblems(f.label, f.text, more, this.list.length - (f.id ? 1 : 0)).filter((b) => !(lost && b === "where"))]; if (this.bad.length) return;
     const kept: AdAddress = { id: f.id || `n${++this.n}`, label: f.label, text: adOne(f.text), ...adDetails(more) }, at = this.list.findIndex((x) => x.id === f.id);
     const key = (x: AdAddress): string => JSON.stringify([x.text.toLowerCase(), adDetails(x)]), same = this.list.some((x) => key(x) === key(kept));
     if (at >= 0) this.list[at] = kept; else if (!same) this.list.push(kept);   // the same address twice is one

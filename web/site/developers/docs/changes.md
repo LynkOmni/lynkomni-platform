@@ -1,11 +1,26 @@
 # What changed
 
+## 2026-12-26
+
+| New |
+|---|
+| bookings:layouts.read:id |
+| bookings:layouts.read:layout |
+| bookings:layouts.read:name |
+| bookings:layouts.read:places |
+| bookings:layouts.read:service |
+| bookings:layouts.read:set_by |
+| bookings:layouts.read:version |
+| bookings:layouts.read |
+| essentials:tracking.events |
+| essentials:tracking.read |
+
 ## 2026-12-25
 
 | New |
 |---|
-| support |
 | devices |
+| support |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
 | analytics:exports.read:id |
@@ -292,12 +307,12 @@
 | OwnRecordChanged |
 | cards:tracking.events |
 | cards:tracking.read |
-| gate:tracking.events |
-| gate:tracking.read |
 | chat:notices.write |
 | devices:connections.read |
 | devices:connections.write |
 | devices:devices.read |
+| gate:tracking.events |
+| gate:tracking.read |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |
@@ -309,19 +324,6 @@
 | support:articles.write |
 | support:tickets.read |
 | support:tickets.write |
-
-## 2026-12-26
-
-| New |
-|---|
-| bookings:layouts.read:id |
-| bookings:layouts.read:layout |
-| bookings:layouts.read:name |
-| bookings:layouts.read:places |
-| bookings:layouts.read:service |
-| bookings:layouts.read:set_by |
-| bookings:layouts.read:version |
-| bookings:layouts.read |
 
 ## 2026-12-24
 

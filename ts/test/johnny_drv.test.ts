@@ -2,17 +2,17 @@
  *  the printers and devices of a chain with many sites. All names and figures are invented; every expected figure is worked by hand beside it. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FltFetch, FltUpdates, LiveFleet, fltCost, fltDocs, fltPack, fltRings, fltTakes, type FltAsk, type FltPrinter, type FltUnit } from "../src/driverfleet.js";
+import { FltFetch, FltUpdates, LiveDriverFleet, fltCost, fltDocs, fltPack, fltRings, fltTakes, type FltAsk, type FltPrinter, type FltUnit } from "../src/driverfleet.js";
 import { DRIVER_FLEET as R } from "../src/driverfleet.generated.js";
 import { LiveHardware, PracticeBus } from "../src/hwlive.js";
 import { mkReadLine, mkPassed, mkSelfTest } from "../src/makerkit.js";
 
 const T0 = Date.UTC(2026, 10, 2, 9) / 1000, H = 3600, bytes = (s: string): Uint8Array => new TextEncoder().encode(s);
-const shop = (at = { t: T0 }): { F: LiveFleet; at: { t: number } } => ({ F: new LiveFleet(() => at.t), at });
+const shop = (at = { t: T0 }): { F: LiveDriverFleet; at: { t: number } } => ({ F: new LiveDriverFleet(() => at.t), at });
 const P = (id: string, x: Partial<FltPrinter> = {}): FltPrinter => ({ id, name: id, site: "north", place: "office", role: "office_printer", model: "M1", color: false, works: true, cost: { mono: 12_500, color: 87_500 }, ...x });
 let k = 0; const A = (x: Partial<FltAsk> = {}): FltAsk => ({ key: `k${++k}`, by: "ama", team: "sales", site: "north", role: "office_printer", doc: "report", pages: 1, copies: 1, color: false, data: bytes(`paper ${k}`), source: "lynkomni", ...x });
-const print = (F: LiveFleet, x: Partial<FltAsk> = {}) => { const r = F.print(A(x)); assert.ok(r.ok, JSON.stringify(r)); return r.job; };
-const out = (F: LiveFleet, n: number): void => { F.answer(n, "accepted"); F.answer(n, "confirmed"); };
+const print = (F: LiveDriverFleet, x: Partial<FltAsk> = {}) => { const r = F.print(A(x)); assert.ok(r.ok, JSON.stringify(r)); return r.job; };
+const out = (F: LiveDriverFleet, n: number): void => { F.answer(n, "accepted"); F.answer(n, "confirmed"); };
 
 test("DRV-01 1,200 printers of 300 sites move in from the old print server, and a second reading adds nothing", () => {
   const { F } = shop(), rows = Array.from({ length: 1200 }, (_, i) => ({ name: `Printer ${i}`, address: `10.${Math.floor(i / 250)}.${i % 250}.7`, model: "M1", site: `s${i % 300}`, role: "receipt_printer" }));
@@ -87,7 +87,7 @@ test("DRV-15 A shop without internet takes the pack from the till beside it, and
 });
 test("DRV-16 A new shop is set up like the best one in one step, without a serial number crossing over", () => {
   const { F } = shop(); F.put(P("n1", { role: "receipt_printer", place: "front", address: "10.0.0.7" }), "jo", "owner"); F.put(P("n2", { role: "kitchen_printer", place: "kitchen", model: "K9" }), "jo", "owner"); F.put(P("n3", { role: "receipt_printer", place: "entrance" }), "jo", "owner");
-  const r = F.copySite("north", "west", "jo", "manager"); assert.ok(r.ok); assert.ok(!/n1|n2|n3|10\.0\.0\.7/.test(JSON.stringify(r.wanted.map((w) => ({ ...w, name: "" }))))); const m = LiveFleet.match(r.wanted, [{ id: "w1", model: "M1" }, { id: "w2", model: "Z" }, { id: "w3", model: "K9" }]);
+  const r = F.copySite("north", "west", "jo", "manager"); assert.ok(r.ok); assert.ok(!/n1|n2|n3|10\.0\.0\.7/.test(JSON.stringify(r.wanted.map((w) => ({ ...w, name: "" }))))); const m = LiveDriverFleet.match(r.wanted, [{ id: "w1", model: "M1" }, { id: "w2", model: "Z" }, { id: "w3", model: "K9" }]);
   assert.deepEqual(m.ready.map((p) => [p.id, p.role, p.place, p.site]), [["w1", "receipt_printer", "front", "west"], ["w3", "kitchen_printer", "kitchen", "west"]]); assert.deepEqual([m.open.map((p) => p.place), m.spare], [["entrance"], ["w2"]]); for (const p of m.ready) F.put(p, "jo", "manager"); assert.deepEqual(F.copySite("north", "west", "jo", "manager"), { ok: false, why: "already" });
 });
 test("DRV-17 A whole site loses its printers: papers wait, and come out by themselves when one is back", () => {

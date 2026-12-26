@@ -22,23 +22,23 @@ export interface TgrDoor {
 }
 export type TgrWhy = "what" | "amount" | "shares" | "people" | "not_yours" | "closed" | "item" | "paid" | "nothing" | "ref" | "day" | "kind";
 
-const whole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0 && n <= TGR.amount_max;
-const sumOf = (s: TgrShares): number => Object.values(s).reduce((a, b) => a + b, 0);
+const ptWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0 && n <= TGR.amount_max;
+const ptSumOf = (s: TgrShares): number => Object.values(s).reduce((a, b) => a + b, 0);
 /** Even parts that add up exactly: what is left over goes one unit each to the first names. */
 export function tgrEven(total: number, people: readonly string[]): Record<string, number> | null {
-  const who = [...new Set(people)].sort(); if (!whole(total) || !who.length) return null; const base = Math.floor(total / who.length), left = total - base * who.length;
+  const who = [...new Set(people)].sort(); if (!ptWhole(total) || !who.length) return null; const base = Math.floor(total / who.length), left = total - base * who.length;
   return Object.fromEntries(who.map((w, i) => [w, base + (i < left ? 1 : 0)]));
 }
 /** Is this a card that everybody in the chat can trust to make sense? null when it is. */
 export function tgrCardProblem(c: TgrCard, members: readonly string[]): TgrWhy | null {
   if (!(TGR.kinds as readonly string[]).includes(c.kind)) return "kind"; if (typeof c.what !== "string" || !c.what.trim() || c.what.length > TGR.what_chars) return "what"; if (!members.includes(c.by)) return "people";
-  if (c.kind === "split") { if (!whole(c.total) || !c.total || !/^[A-Z]{3}$/.test(c.currency ?? "")) return "amount"; return tgrSharesProblem(c.total, c.shares ?? {}, members); }
-  if (c.kind === "money") return !whole(c.total) || !c.total || !/^[A-Z]{3}$/.test(c.currency ?? "") ? "amount" : !c.ref ? "ref" : !c.to || c.to === c.by || !members.includes(c.to) ? "people" : null;
+  if (c.kind === "split") { if (!ptWhole(c.total) || !c.total || !/^[A-Z]{3}$/.test(c.currency ?? "")) return "amount"; return tgrSharesProblem(c.total, c.shares ?? {}, members); }
+  if (c.kind === "money") return !ptWhole(c.total) || !c.total || !/^[A-Z]{3}$/.test(c.currency ?? "") ? "amount" : !c.ref ? "ref" : !c.to || c.to === c.by || !members.includes(c.to) ? "people" : null;
   if (c.kind === "order") return /^[A-Z]{3}$/.test(c.currency ?? "") ? null : "amount";
   if (c.kind === "parcel") return c.ref ? null : "ref";
   return c.day === undefined || /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(c.day) ? null : "day";
 }
-export function tgrSharesProblem(total: number, shares: TgrShares, members: readonly string[]): TgrWhy | null { const who = Object.keys(shares); return !who.length || who.some((w) => !members.includes(w)) ? "people" : !Object.values(shares).every(whole) || sumOf(shares) !== total ? "shares" : null; }
+export function tgrSharesProblem(total: number, shares: TgrShares, members: readonly string[]): TgrWhy | null { const who = Object.keys(shares); return !who.length || who.some((w) => !members.includes(w)) ? "people" : !Object.values(shares).every(ptWhole) || ptSumOf(shares) !== total ? "shares" : null; }
 
 export interface TgrPart { who: string; share: number; paid: number; waiting: number; owes: number; here: boolean }
 export interface TgrView {
@@ -52,28 +52,28 @@ export function tgrView(card: TgrCard, deeds: readonly TgrDeed[], members: reado
   const last = <K extends TgrDeed["do"]>(k: K, from = mine): Extract<TgrDeed, { do: K }> | undefined => from.filter((d): d is Extract<TgrDeed, { do: K }> => d.do === k).at(-1);
   const v: TgrView = { card, stopped: !!last("stop"), done: false, total: card.total ?? 0, parts: [], state: null, step: "", items: [], late: [], closed: false, ref: card.ref ?? "", fee: 0, yes: [], no: [], silent: [], booked: [], dropped: [] };
   if (card.kind === "split") {
-    let shares: TgrShares = card.shares ?? {}; for (const d of mine) if (d.do === "shares" && whole(d.total) && Object.values(d.shares).every(whole) && sumOf(d.shares) === d.total) { shares = d.shares; v.total = d.total; }
+    let shares: TgrShares = card.shares ?? {}; for (const d of mine) if (d.do === "shares" && ptWhole(d.total) && Object.values(d.shares).every(ptWhole) && ptSumOf(d.shares) === d.total) { shares = d.shares; v.total = d.total; }
     const paid: Record<string, number> = {}, wait: Record<string, number> = {}, refs = new Set<string>(), add = (o: Record<string, number>, w: string, n: number): void => { o[w] = (o[w] ?? 0) + n; };
     for (const d of all) if (d.do === "paid" && !refs.has(d.ref)) { const p = door.payment(d.ref); if (!p || p.from !== d.who || p.to !== card.by || p.currency !== card.currency || p.card !== card.id) continue; refs.add(d.ref); if (p.state === "confirmed") add(paid, d.who, p.minor); else if (p.state !== "failed") add(wait, d.who, p.minor); }
-    for (const who of new Set(mine.flatMap((d) => (d.do === "cash" ? [d.from] : [])))) { const c = mine.filter((d) => d.do === "cash" && d.from === who).at(-1); if (c?.do === "cash" && whole(c.minor)) add(paid, who, c.minor); }
+    for (const who of new Set(mine.flatMap((d) => (d.do === "cash" ? [d.from] : [])))) { const c = mine.filter((d) => d.do === "cash" && d.from === who).at(-1); if (c?.do === "cash" && ptWhole(c.minor)) add(paid, who, c.minor); }
     v.parts = [...new Set([...Object.keys(shares), ...Object.keys(paid), ...Object.keys(wait)])].sort().map((who) => { const share = shares[who] ?? 0, p = who === card.by ? share : paid[who] ?? 0, w = wait[who] ?? 0; return { who, share, paid: p, waiting: w, owes: share - p, here: members.includes(who) }; });
     v.done = v.parts.every((p) => p.owes === 0);
   } else if (card.kind === "money") { const p = door.payment(v.ref); v.state = p && p.from === card.by && p.to === card.to && p.minor === card.total && p.currency === card.currency && p.card === card.id ? p.state : null; v.done = v.state === "confirmed"; }
   else if (card.kind === "parcel") { const p = door.parcel(v.ref); v.state = p?.state ?? null; v.step = p?.step ?? ""; }
   else if (card.kind === "order") {
-    const o = last("ordered"); v.closed = !!o || !!last("close"); v.fee = o && whole(o.fee) ? o.fee : 0; v.ref = o?.ref ?? ""; v.state = o ? door.order(o.ref)?.state ?? null : null;
+    const o = last("ordered"); v.closed = !!o || !!last("close"); v.fee = o && ptWhole(o.fee) ? o.fee : 0; v.ref = o?.ref ?? ""; v.state = o ? door.order(o.ref)?.state ?? null : null;
     const only = last("close")?.items, pick = (in_: boolean): (TgrItem & { who: string; deed: string })[] => { const m = new Map<string, TgrItem & { who: string; deed: string }>(); for (const d of all) if (d.do === "item" && !tgrItemProblem(d.item) && (!in_ || !only || only.includes(d.id))) m.set(`${d.who}|${d.item.id}`, { ...d.item, who: d.who, deed: d.id }); return [...m.values()].filter((i) => i.count && (in_ || !only!.includes(i.deed))).sort((a, b) => (a.who + a.id < b.who + b.id ? -1 : 1)); };
     v.items = pick(true); v.late = only ? pick(false) : []; v.total = v.items.reduce((n, i) => n + i.each * i.count, 0) + v.fee; v.done = v.state === "confirmed";
   } else {
     const b = last("booked"), said = new Map<string, boolean>(); for (const d of all) if (d.do === "answer") said.set(d.who, d.yes); if (!said.has(card.by)) said.set(card.by, true);
     v.yes = members.filter((m) => said.get(m) === true).sort(); v.no = members.filter((m) => said.get(m) === false).sort(); v.silent = members.filter((m) => !said.has(m)).sort();
-    if (b) { v.ref = b.ref; v.total = whole(b.total) ? b.total : 0; v.booked = [...b.people].sort(); v.dropped = v.booked.filter((w) => said.get(w) === false || !members.includes(w)); v.state = door.booking(b.ref)?.state ?? null; v.done = v.state === "confirmed"; }
+    if (b) { v.ref = b.ref; v.total = ptWhole(b.total) ? b.total : 0; v.booked = [...b.people].sort(); v.dropped = v.booked.filter((w) => said.get(w) === false || !members.includes(w)); v.state = door.booking(b.ref)?.state ?? null; v.done = v.state === "confirmed"; }
   }
   return v;
 }
 /** What may be kept when it arrives: from whom it may come and its form, never its moment, so every device keeps the same. */
 export const tgrKeeps = (c: TgrCard, d: TgrDeed): boolean => { const own = d.do !== "paid" && d.do !== "item" && d.do !== "answer"; return typeof d.id === "string" && Number.isSafeInteger(d.n) && (!own || d.who === c.by) && JSON.stringify(d).length < 40_000; };
-export const tgrItemProblem = (i: TgrItem): TgrWhy | null => (!i.id || typeof i.name !== "string" || !i.name.trim() || i.name.length > TGR.what_chars || !whole(i.each) || !Number.isInteger(i.count) || i.count < 0 || i.count > TGR.count_max ? "item" : null);
+export const tgrItemProblem = (i: TgrItem): TgrWhy | null => (!i.id || typeof i.name !== "string" || !i.name.trim() || i.name.length > TGR.what_chars || !ptWhole(i.each) || !Number.isInteger(i.count) || i.count < 0 || i.count > TGR.count_max ? "item" : null);
 
 /** May this person do this now? null when they may. The same check runs where a deed is made and where it arrives. */
 export function tgrMay(v: TgrView, who: string, d: TgrDo, members: readonly string[]): TgrWhy | null {
@@ -81,13 +81,13 @@ export function tgrMay(v: TgrView, who: string, d: TgrDo, members: readonly stri
   if (!fits[d.do]?.includes(c.kind)) return "kind"; if (d.do !== "paid" && d.do !== "item" && d.do !== "answer" && !owner) return "not_yours"; if (v.stopped) return "closed"; if (!members.includes(who)) return "people";
   switch (d.do) {
     case "paid": return owner ? "not_yours" : d.ref ? null : "ref";
-    case "cash": return d.from === c.by || !v.parts.some((p) => p.who === d.from) ? "people" : whole(d.minor) ? null : "amount";
-    case "shares": { if (!whole(d.total) || !d.total) return "amount"; if (Object.values(d.shares).some((n) => !whole(n)) || sumOf(d.shares) !== d.total) return "shares"; if (Object.keys(d.shares).some((w) => !members.includes(w) && !v.parts.some((p) => p.who === w))) return "people"; return v.parts.some((p) => p.who !== c.by && (d.shares[p.who] ?? 0) < p.paid + p.waiting) ? "paid" : null; }
+    case "cash": return d.from === c.by || !v.parts.some((p) => p.who === d.from) ? "people" : ptWhole(d.minor) ? null : "amount";
+    case "shares": { if (!ptWhole(d.total) || !d.total) return "amount"; if (Object.values(d.shares).some((n) => !ptWhole(n)) || ptSumOf(d.shares) !== d.total) return "shares"; if (Object.keys(d.shares).some((w) => !members.includes(w) && !v.parts.some((p) => p.who === w))) return "people"; return v.parts.some((p) => p.who !== c.by && (d.shares[p.who] ?? 0) < p.paid + p.waiting) ? "paid" : null; }
     case "item": return v.closed ? "closed" : tgrItemProblem(d.item) ?? (d.item.count && v.items.length >= TGR.items_max && !v.items.some((i) => i.who === who && i.id === d.item.id) ? "item" : null);
     case "close": return v.closed ? "closed" : v.items.length && v.items.every((i) => d.items.includes(i.deed)) ? null : "nothing";
-    case "ordered": return v.ref ? "closed" : !v.items.length ? "nothing" : !d.ref ? "ref" : whole(d.fee) ? null : "amount";
+    case "ordered": return v.ref ? "closed" : !v.items.length ? "nothing" : !d.ref ? "ref" : ptWhole(d.fee) ? null : "amount";
     case "answer": return null;
-    case "booked": return !d.ref ? "ref" : !d.people.length || d.people.some((w) => !members.includes(w)) ? "people" : whole(d.total) ? null : "amount";
+    case "booked": return !d.ref ? "ref" : !d.people.length || d.people.some((w) => !members.includes(w)) ? "people" : ptWhole(d.total) ? null : "amount";
     case "stop": return v.parts.some((p) => p.who !== c.by && (p.paid || p.waiting)) || (v.ref && c.kind !== "split") ? "paid" : null;
   }
 }

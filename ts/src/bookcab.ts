@@ -187,4 +187,4 @@ export class CabPart {
   }
 }
 /** Opened once the later part has arrived. */
-export const tpOpen = (h: TpHost): CabPart => new CabPart(h);
+export const cabOpen = (h: TpHost): CabPart => new CabPart(h);

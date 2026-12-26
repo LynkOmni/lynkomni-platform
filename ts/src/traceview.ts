@@ -5,7 +5,7 @@
 import { SHIPPING } from "./shipping.generated.js";
 import { LiveTrace } from "./tracelive.js";
 import type { TrProblem, TrRes, TrScan, TrShipment, TrStep } from "./tracelive.js";
-import { TP_WHY, TracePack } from "./tracepack.js";
+import { TRP_WHY, TracePack } from "./tracepack.js";
 import { LiveTraceWide } from "./tracewide.js";
 import type { TwFix, TwHeld, TwTender } from "./tracewide.js";
 import { noticeHtml } from "./errorbox.js";
@@ -76,7 +76,7 @@ export class TraceView {
     return `<h1>${tvEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${tvEsc(this.t("tc_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${clock}${n}<p class="note">${tvEsc(this.t(`tc_rule_${page.slice(3)}`))}</p>`;
   }
   private said(r: TrRes, word = "acl_ok_kept"): boolean {
-    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? TP_WHY[r.why ?? ""] ?? "sd_why_state", { mark: "{ref}" }) };
+    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? TRP_WHY[r.why ?? ""] ?? "sd_why_state", { mark: "{ref}" }) };
     return r.ok;
   }
   private ref(id: string): string { return this.L.get(id)?.ref ?? ""; }

@@ -34,7 +34,7 @@ import type { BookWay } from "../../../ts/src/bookway.js";
 import type { bwOpen } from "../../../ts/src/bookwaypage.js";
 import type { fpOpen } from "../../../ts/src/flightpage.js";
 import type { StayPart, hsOpen } from "../../../ts/src/bookstay.js";
-import type { CabPart, tpOpen } from "../../../ts/src/bookcab.js";
+import type { CabPart, cabOpen } from "../../../ts/src/bookcab.js";
 import type { CbRide } from "../../../ts/src/cablive.js";
 import type { mpOpen } from "../../../ts/src/bookhub.js";
 import type { MoreHub, MpOrder } from "../../../ts/src/bookmore.js";
@@ -156,7 +156,7 @@ function carBack(id: string): void { const V = cars(), r = V?.C.rentals.get(id);
 /** Words that part shows from the business side, named here so the page carries them. */
 export const CAB_WORDS = ["ln_b_bag", "ln_luggage", "ln_on_way", "ln_way", "bo_why_already", "bo_why_full", "bo_why_past", "bo_cancel_booking"] as const;
 let XV: CabPart | null = null, GOING = false, GO_S = 0;
-const cabs = (): CabPart | null => { if (XV || !lateReady()) return XV; XV = late<typeof tpOpen>("tpOpen")({ look, me: WHO, name: "Maria Silva", by: BY, online: () => S.online, now: () => now() + GO_S, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 4) }); XV.town(); return XV; };
+const cabs = (): CabPart | null => { if (XV || !lateReady()) return XV; XV = late<typeof cabOpen>("cabOpen")({ look, me: WHO, name: "Maria Silva", by: BY, online: () => S.online, now: () => now() + GO_S, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 4) }); XV.town(); return XV; };
 /** The provider answers here as a sandbox; only then a driver is sent, or the transfer stands. */
 function cabPay(): void {
   const V = cabs(), id = P.cab, due = P.due, was = V?.pays.get(id)?.paid; if (P.step !== "review" || !S.online || !V || was === undefined) return; P.step = payMove("review", "waiting"); P.id = newId(); const ref = P.id;
