@@ -13,7 +13,7 @@ test("captions: said, finished once, in each reader's language, with the origina
   const c = new LiveCaptions(turn); assert.deepEqual(c.see("ben", "en"), [], "off until they ask"); c.want("ben", true); c.want("ama", true);
   c.heard(w({ text: "Pouvez-vous", final: false })); assert.equal(c.see("ben", "en")[0]!.note, "live"); assert.equal(c.see("ben", "en")[0]!.text, "Pouvez-vous", "not translated while it is still being said");
   assert.equal(c.heard(w({ rev: 3 })), true); assert.equal(c.heard(w({ rev: 2, text: "Pouvez", final: false })), false, "an older version comes late"); assert.equal(c.heard(w({ rev: 9, text: "Autre chose." })), false, "a finished line never changes");
-  assert.deepEqual(c.see("ben", "en")[0], { who: "ama", at: 10, text: EN, original: FR, lang: "en", note: "" }); assert.equal(c.see("ama", "fr")[0]!.original, null);
+  assert.deepEqual(c.see("ben", "en")[0], { who: "ama", at: 10, text: EN, original: FR, lang: "en", from: "fr", note: "" }); assert.equal(c.see("ama", "fr")[0]!.original, null);
 });
 test("captions: a wrong number, no translation and an unclear line are never passed off as right", () => {
   const c = new LiveCaptions(turn); c.want("ben", true);

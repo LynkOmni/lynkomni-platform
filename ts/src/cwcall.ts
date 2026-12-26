@@ -26,7 +26,7 @@ export class CwCall extends CwKeep {
   private caps = new LiveCaptions(this.turn); private notes = new VoiceNotes(this.turn); private signers = new Interpreters(this.calls);
   private says(): { lang: string; part: string; full: string; lost: string } { const lang = this.c.lang().startsWith("fr") ? "sw" : "fr"; return { lang, ...CW_SAYS[lang]! }; }
   /** One line with its state in words and the original under a translation. */
-  private spoken(x: SpSeen, who: string): string { const say = x.note === "live" ? "cw_sp_live" : x.note === "unclear" ? "cw_sp_unclear" : x.note === "original" ? "cw_sp_orig" : ""; return `<p><strong>${cwEsc(who)}</strong>: <span dir="auto" lang="${cwEsc(x.lang)}">${cwEsc(x.text)}</span>${say ? `<br><span class="note">${cwEsc(this.t(say))}</span>` : ""}${x.original ? `<br><span class="note">${cwEsc(this.t("show_original"))}: <bdi>${cwEsc(x.original)}</bdi></span>` : ""}</p>`; }
+  private spoken(x: SpSeen, who: string): string { const say = x.note === "live" ? "cw_sp_live" : x.note === "unclear" ? "cw_sp_unclear" : x.note === "original" ? "cw_sp_orig" : ""; return `<p><strong>${cwEsc(who)}</strong>: <span dir="auto" lang="${cwEsc(x.lang)}">${cwEsc(x.text)}</span>${say ? `<br><span class="note">${cwEsc(this.t(say))}</span>` : ""}${x.original ? `<br><span class="note">${cwEsc(this.langName(x.from))}: <bdi lang="${cwEsc(x.from)}">${cwEsc(x.original)}</bdi></span>` : ""}</p>`; }
   private live(): ChatCall | undefined { return [...this.calls.calls.values()].find((c) => c.ended === null); }
   protected override more(page: string): string { return page === "cht_calls" ? this.callsPage() : super.more(page); }
   private callsPage(): string {

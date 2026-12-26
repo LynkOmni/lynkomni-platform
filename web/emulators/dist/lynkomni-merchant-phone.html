@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MwMKYDsCKknI/afhfzaWItMJXIDkmlXC5H0Pr8H2CU0=' 'sha256-8hF8t7xruWLpZxEqYmcxRtILVt/PA0h/+y31JcwCFkc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MwMKYDsCKknI/afhfzaWItMJXIDkmlXC5H0Pr8H2CU0=' 'sha256-Ja57GCcidtOktFZyLUwrGkMp7JfLRRk6LaFgF2aRpW8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -78934,7 +78934,7 @@ class LiveCaptions {
     }
     all() { return [...this.lines.values()].sort((a, b) => a.at - b.at || (a.who < b.who ? -1 : a.who > b.who ? 1 : a.n - b.n)); }
     show(w, lang) {
-        const base = { who: w.who, at: w.at };
+        const base = { who: w.who, at: w.at, from: w.lang };
         if (!w.final)
             return { ...base, text: w.text, original: null, lang: w.lang, note: "live" };
         if (w.sure < SP.sure_from_bp)
@@ -78962,7 +78962,7 @@ class VoiceNotes {
         const n = this.all.get(id);
         if (!n || n.words === null)
             return null;
-        const base = { who: n.by, at: n.at, voice: n.voice };
+        const base = { who: n.by, at: n.at, voice: n.voice, from: n.lang };
         if (n.sure < SP.sure_from_bp)
             return { ...base, text: n.words, original: null, lang: n.lang, note: "unclear", aloud: null };
         const r = spRead(n.words, n.lang, lang, this.turn);
@@ -79017,7 +79017,7 @@ class CwCall extends CwKeep {
     notes = new VoiceNotes(this.turn);
     signers = new Interpreters(this.calls);
     says() { const lang = this.c.lang().startsWith("fr") ? "sw" : "fr"; return { lang, ...CW_SAYS[lang] }; }
-    spoken(x, who) { const say = x.note === "live" ? "cw_sp_live" : x.note === "unclear" ? "cw_sp_unclear" : x.note === "original" ? "cw_sp_orig" : ""; return `<p><strong>${cwEsc(who)}</strong>: <span dir="auto" lang="${cwEsc(x.lang)}">${cwEsc(x.text)}</span>${say ? `<br><span class="note">${cwEsc(this.t(say))}</span>` : ""}${x.original ? `<br><span class="note">${cwEsc(this.t("show_original"))}: <bdi>${cwEsc(x.original)}</bdi></span>` : ""}</p>`; }
+    spoken(x, who) { const say = x.note === "live" ? "cw_sp_live" : x.note === "unclear" ? "cw_sp_unclear" : x.note === "original" ? "cw_sp_orig" : ""; return `<p><strong>${cwEsc(who)}</strong>: <span dir="auto" lang="${cwEsc(x.lang)}">${cwEsc(x.text)}</span>${say ? `<br><span class="note">${cwEsc(this.t(say))}</span>` : ""}${x.original ? `<br><span class="note">${cwEsc(this.langName(x.from))}: <bdi lang="${cwEsc(x.from)}">${cwEsc(x.original)}</bdi></span>` : ""}</p>`; }
     live() { return [...this.calls.calls.values()].find((c) => c.ended === null); }
     more(page) { return page === "cht_calls" ? this.callsPage() : super.more(page); }
     callsPage() {

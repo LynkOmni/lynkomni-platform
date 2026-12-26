@@ -19,7 +19,7 @@ export interface SpWord { who: string; n: number; rev: number; text: string; lan
 /** LynkOmni's own translation of one text; null when it has none. */
 export type SpTurn = (text: string, from: string, to: string) => string | null;
 /** note: "" a plain line, "live" still being said, "unclear" not heard well, "original" no safe translation, so the original stands. */
-export interface SpSeen { who: string; text: string; original: string | null; lang: string; note: "" | "live" | "unclear" | "original"; at: number }
+export interface SpSeen { who: string; text: string; original: string | null; lang: string; /** the language it was said in */ from: string; note: "" | "live" | "unclear" | "original"; at: number }
 
 const spGood = (w: SpWord): boolean => !!w.who && [w.n, w.rev, w.sure, w.at].every((x) => Number.isSafeInteger(x) && x >= 0) && w.sure <= 10_000 && !!w.text.trim() && w.text.length <= SP.line_chars;
 /** One text for one reader: their language when the translation is safe, otherwise the original, saying so. */
@@ -40,7 +40,7 @@ export class LiveCaptions {
   }
   private all(): SpWord[] { return [...this.lines.values()].sort((a, b) => a.at - b.at || (a.who < b.who ? -1 : a.who > b.who ? 1 : a.n - b.n)); }
   private show(w: SpWord, lang: string): SpSeen {
-    const base = { who: w.who, at: w.at }; if (!w.final) return { ...base, text: w.text, original: null, lang: w.lang, note: "live" }; if (w.sure < SP.sure_from_bp) return { ...base, text: w.text, original: null, lang: w.lang, note: "unclear" };
+    const base = { who: w.who, at: w.at, from: w.lang }; if (!w.final) return { ...base, text: w.text, original: null, lang: w.lang, note: "live" }; if (w.sure < SP.sure_from_bp) return { ...base, text: w.text, original: null, lang: w.lang, note: "unclear" };
     const r = spRead(w.text, w.lang, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original" };
   }
   /** The newest lines for one person, in their language, oldest first; nothing when they did not switch captions on. */
@@ -58,7 +58,7 @@ export class VoiceNotes {
   wrote(id: string, words: string, lang: string, sure: number): boolean { const n = this.all.get(id); if (!n || n.words !== null || !words.trim() || !lang || !Number.isSafeInteger(sure) || sure < 0 || sure > 10_000) return false; n.words = spHide(words, lang); n.lang = lang; n.sure = sure; return true; }
   /** What one reader sees and hears: null while the words are not there yet. aloud is what the device reads out, never an unclear message. */
   see(id: string, lang: string): (SpSeen & { voice: string; aloud: string | null }) | null {
-    const n = this.all.get(id); if (!n || n.words === null) return null; const base = { who: n.by, at: n.at, voice: n.voice }; if (n.sure < SP.sure_from_bp) return { ...base, text: n.words, original: null, lang: n.lang!, note: "unclear", aloud: null };
+    const n = this.all.get(id); if (!n || n.words === null) return null; const base = { who: n.by, at: n.at, voice: n.voice, from: n.lang! }; if (n.sure < SP.sure_from_bp) return { ...base, text: n.words, original: null, lang: n.lang!, note: "unclear", aloud: null };
     const r = spRead(n.words, n.lang!, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original", aloud: r.safe ? r.text : null };
   }
 }
