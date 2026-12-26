@@ -45,6 +45,11 @@ class RianGuard(unittest.TestCase):
             self.assertEqual(["self_harm"], both.flags("x", "en"))             # the safety model is not heard in English
             with mock.patch.dict(G.GUARD, {"open": ["en"]}): self.assertEqual(["self_harm", "violent"], both.flags("x", "en")); self.assertEqual(["self_harm", "violent"], both.check("x", "en")["categories"])
 
+    def test_the_shared_cases_are_current(self):
+        from tools import rian_means_vectors as V
+        for path, body in V.files().items():
+            with open(os.path.join(V.ROOT, path), encoding="utf-8") as f: self.assertEqual(body, f.read(), path + ": run python3 tools/rian_means_vectors.py")
+
     def test_on_the_server_nothing_harmful_is_answered_or_counted(self):
         with mock.patch.dict(G.GUARD, {"open": ["en"]}):
             for says, why in ((SAID("Unsafe", "Violent"), "harmful"), (SAID("Controversial", "Suicide & Self-Harm"), "help")):
