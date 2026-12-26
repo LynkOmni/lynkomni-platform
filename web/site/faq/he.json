@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "איך יוצרים פריסה של מושבים ושולחנות?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "בחרו למה היא נועדה, קחו פריסה מוכנה ושנו מה שתרצו."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "כמה עולה לי פריסה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "יצירה ושמירה הן חינם. המוכר משלם ל-LynkOmni, אף פעם לא מי שיוצר את הפריסה."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "איפה הכסף שלי?",
    "acceptedAnswer": {
     "@type": "Answer",

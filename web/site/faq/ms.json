@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Bagaimana saya membuat pelan kerusi dan meja?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih untuk apa, ambil pelan siap dan ubah apa yang anda mahu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Berapa kos pelan untuk saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Membuat dan menyimpan adalah percuma. Penjual yang membayar LynkOmni, bukan orang yang membuat pelan."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Di mana wang saya?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Hvordan lager jeg et oppsett av seter og bord?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Velg hva det er til, ta et ferdig oppsett og endre det du vil."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hva koster et oppsett meg?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Å lage og lagre er gratis. Selgeren betaler LynkOmni, aldri den som lager oppsettet."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hvor er pengene mine?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "¿Cómo hago un plano de asientos y mesas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Elija para qué es, tome un plano listo y cambie lo que quiera."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto me cuesta un plano?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hacerlo y guardarlo es gratis. El vendedor paga a LynkOmni, nunca la persona que hace el plano."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿Dónde está mi dinero?",
    "acceptedAnswer": {
     "@type": "Answer",

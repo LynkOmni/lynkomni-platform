@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "सीटों और मेज़ों का नक्शा कैसे बनाऊँ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "चुनें कि यह किसलिए है, तैयार नक्शा लें और जो चाहें बदलें।"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "नक्शा मुझे कितने का पड़ता है?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "बनाना और सहेजना मुफ़्त है। LynkOmni को विक्रेता भुगतान करता है, नक्शा बनाने वाला कभी नहीं।"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "मेरा पैसा कहाँ है?",
    "acceptedAnswer": {
     "@type": "Answer",

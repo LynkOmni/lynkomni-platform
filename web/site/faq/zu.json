@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ngilwenza kanjani uhlelo lwezihlalo namatafula?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Khetha ukuthi olwani, thatha uhlelo oselulungile bese ushintsha okufunayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Uhlelo lungibiza malini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ukwenza nokulondoloza kumahhala. Umthengisi ukhokhela i-LynkOmni, hhayi umuntu owenza uhlelo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Iphi imali yami?",
    "acceptedAnswer": {
     "@type": "Answer",

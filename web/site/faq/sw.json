@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ninatengenezaje mpangilio wa viti na meza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chagua ni wa nini, chukua mpangilio ulio tayari na ubadilishe unachotaka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mpangilio unanigharimu nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kutengeneza na kuhifadhi ni bure. Muuzaji ndiye analipa LynkOmni, kamwe si mtu anayetengeneza mpangilio."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Pesa yangu iko wapi?",
    "acceptedAnswer": {
     "@type": "Answer",

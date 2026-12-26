@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Как сделать схему мест и столов?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Выберите, для чего она, возьмите готовую схему и измените что хотите."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Сколько мне стоит схема?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Создать и сохранить можно бесплатно. LynkOmni платит продавец, а не тот, кто делает схему."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Где мои деньги?",
    "acceptedAnswer": {
     "@type": "Answer",

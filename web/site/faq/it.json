@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Come faccio una pianta di posti e tavoli?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scelga a che cosa serve, prenda una pianta pronta e cambi ciò che vuole."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quanto mi costa una pianta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Crearla e salvarla è gratuito. È il venditore a pagare LynkOmni, mai chi fa la pianta."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Dove sono i miei soldi?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Wie mache ich ein Layout für Sitze und Tische?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wählen Sie, wofür es ist, nehmen Sie ein fertiges Layout und ändern Sie, was Sie möchten."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was kostet mich ein Layout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Erstellen und Speichern ist kostenlos. Der Verkäufer zahlt LynkOmni, nie die Person, die das Layout macht."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Wo ist mein Geld?",
    "acceptedAnswer": {
     "@type": "Answer",

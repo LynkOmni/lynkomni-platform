@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Báwo ni mo ṣe lè ṣe ètò ìjókòó àti tábìlì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yan ohun tó wà fún, mú ètò tó ti ṣetán kí o sì yí ohun tí o fẹ́ padà."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Èló ni ètò ná mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ọ̀fẹ́ ni ṣíṣe àti fífi pamọ́. Olùtajà ló ń sanwó fún LynkOmni, kì í ṣe ẹni tó ṣe ètò náà."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Níbo ni owó mi wà?",
    "acceptedAnswer": {
     "@type": "Answer",

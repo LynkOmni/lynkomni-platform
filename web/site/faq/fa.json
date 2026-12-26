@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "چگونه چیدمان صندلی و میز بسازم؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "انتخاب کنید برای چیست، یک چیدمان آماده بردارید و هر چه خواستید تغییر دهید."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "یک چیدمان برای من چقدر هزینه دارد؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ساختن و ذخیره رایگان است. فروشنده به LynkOmni می‌پردازد، هرگز کسی که چیدمان را می‌سازد."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "پولم کجاست؟",
    "acceptedAnswer": {
     "@type": "Answer",

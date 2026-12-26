@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "如何製作座位和桌子的配置圖？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "選擇用途，取一個現成配置圖，再改您想改的。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "配置圖要花我多少錢？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "製作和儲存都免費。付錢給 LynkOmni 的是商家，絕不是製作配置圖的人。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "我的錢在哪裡？",
    "acceptedAnswer": {
     "@type": "Answer",

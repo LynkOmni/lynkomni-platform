@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Hogyan készítek elrendezést ülésekből és asztalokból?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Válassza ki, mire való, vegyen egy kész elrendezést, és módosítsa, amit szeretne."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mennyibe kerül nekem egy elrendezés?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A készítés és a mentés ingyenes. Az eladó fizet a LynkOmninak, soha nem az, aki az elrendezést készíti."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hol a pénzem?",
    "acceptedAnswer": {
     "@type": "Answer",

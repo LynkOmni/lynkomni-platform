@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Koltuk ve masa yerleşimini nasıl yaparım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne için olduğunu seçin, hazır bir yerleşim alın ve istediğinizi değiştirin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir yerleşim bana kaça mal olur?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yapmak ve kaydetmek ücretsizdir. LynkOmni’ye satıcı öder, yerleşimi yapan kişi asla ödemez."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Param nerede?",
    "acceptedAnswer": {
     "@type": "Answer",

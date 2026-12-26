@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "Hoe maak ik een plattegrond van stoelen en tafels?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kies waarvoor het is, neem een kant-en-klare plattegrond en verander wat u wilt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wat kost een plattegrond mij?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Maken en bewaren is gratis. De verkoper betaalt LynkOmni, nooit degene die de plattegrond maakt."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Waar is mijn geld?",
    "acceptedAnswer": {
     "@type": "Answer",

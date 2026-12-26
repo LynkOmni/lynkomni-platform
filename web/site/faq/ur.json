@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "نشستوں اور میزوں کا نقشہ کیسے بناؤں؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "چنیں کہ کس لیے ہے، تیار نقشہ لیں اور جو چاہیں بدلیں۔"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "نقشہ مجھے کتنے کا پڑتا ہے؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "بنانا اور محفوظ کرنا مفت ہے۔ LynkOmni کو فروخت کنندہ ادا کرتا ہے، نقشہ بنانے والا کبھی نہیں۔"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "میری رقم کہاں ہے؟",
    "acceptedAnswer": {
     "@type": "Answer",

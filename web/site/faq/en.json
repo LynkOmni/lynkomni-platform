@@ -141,6 +141,22 @@
   },
   {
    "@type": "Question",
+   "name": "How do I make a layout of seats and tables?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose what it is for, take a ready layout and change what you want."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does a layout cost me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Where is my money?",
    "acceptedAnswer": {
     "@type": "Answer",
