@@ -11,9 +11,14 @@
  "reading_extra_seconds": 240,
  "screens": {
   "lynk-kiosk": { "visit": true },
+  "booking-check-in-kiosk": { "visit": true },
+  "gate-kiosk": { "visit": true, "note": "Notes already put in come back out before the visit ends; a payment on its way to the provider holds the visit." },
   "files-signing": { "visit": true, "note": "Only the signer's side; while somebody reads the document they get reading_extra_seconds more. When it ends, the tablet locks for the staff's PIN, with nothing signed." },
   "customer-display": { "visit": true, "note": "Only the thank-you with its rating; the till drives everything before it." },
   "order-board": { "visit": false, "why": "It shows order numbers to everybody; nobody types on it." },
+  "booking-arrivals-board": { "visit": false, "why": "It shows who is expected and which room is ready to everybody; nobody types on it." },
+  "guard-monitoring-wall": { "visit": false, "why": "It shows alerts and posts in the control room; nobody types on it." },
+  "gate-sign": { "visit": false, "why": "It shows drivers what the lane says; nobody types on it." },
   "lynk-cdisplay": { "visit": false, "why": "It shows the ticket being served and a code to scan; nobody types on it." },
   "lynk-dscreen": { "visit": false, "why": "It shows calls, arrivals and results to everybody; nobody types on it." }
  },
