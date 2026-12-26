@@ -30,13 +30,13 @@ def whole(n):
 # ---- categories ----------------------------------------------------------------------------------------------------------------
 def open_categories(group=None):
     """The categories a shop may list in now, in the register's order; one with its own rules (core/market_rules.py) is shown only from a shop that may sell it."""
-    return [c for c, r in MARKET["categories"].items() if not r.get("opens_in") and group in (None, r["group"])]
+    return [c for c, r in MARKET["categories"].items() if group in (None, r["group"])]
 
 
 def ways_of(listing):
     """How this item can be received: what the seller offers, never more than its category's kind allows."""
     c = MARKET["categories"].get(listing["category"])
-    if not c or c.get("opens_in"):
+    if not c or c.get("rules") and not listing.get("open"):        # alcohol and pharmacy items: only while the law and the licence stand
         return []
     allowed = MARKET["kinds"][c["kind"]]
     return [w for w in allowed if w in (listing.get("ways") or allowed)]
@@ -44,8 +44,7 @@ def ways_of(listing):
 
 def shown(listing):
     """Only a live listing in an open category, with a whole price and at least one way to receive it, is ever shown."""
-    ruled = (MARKET["categories"].get(listing["category"]) or {}).get("rules")               # alcohol and pharmacy items: only while the law and the licence stand
-    return bool(listing.get("live") and whole(listing.get("price")) and ways_of(listing) and (not ruled or listing.get("open")))
+    return bool(listing.get("live") and whole(listing.get("price")) and ways_of(listing))
 
 
 # ---- finding -------------------------------------------------------------------------------------------------------------------

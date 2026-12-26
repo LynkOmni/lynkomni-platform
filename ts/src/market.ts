@@ -3,6 +3,7 @@
  *  (`python3 tools/market_vectors.py`). Nothing here reads whether a seller pays: a paid place is the ad part's own labelled row. */
 import type { PlLook } from "./picturelook.js";
 import { MARKET } from "./market.generated.js";
+import type { MrFacts, MrNo } from "./marketrules.js";
 
 export type MkCategory = keyof typeof MARKET.categories;
 export type MkGroup = (typeof MARKET.groups)[number];
@@ -11,6 +12,7 @@ export type MkSort = (typeof MARKET.find.sorts)[number];
 export interface MkListing {
   id: string; shop: string; name: string; text?: string; category: string; price: number; currency: string; live: boolean; in_stock: boolean; listed: number;
   ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; slug?: string; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
+  /** What it holds, by weight, how long it stays hot (ts/src/marketrules.ts); `open` and `rule`: what the cloud says of alcohol and pharmacy items now. */ facts?: MrFacts; open?: boolean; rule?: { no?: MrNo | null; delivery?: boolean; age?: number };
 }
 export interface MkFilters { group?: string; category?: string; way?: string; currency?: string; price_from?: number; price_to?: number; in_stock?: boolean; condition?: string; stars_from?: number; metres_to?: number }
 export interface MkFee { rule: string; fee?: number; base?: number; per_km?: number; most_metres?: number; areas?: Record<string, number>; free_from?: number; by?: string; minutes?: number }
@@ -21,7 +23,7 @@ export interface MkRow { id: string; price: number; currency: string; unit: { am
 export interface MkAlert { kind: string; asked: number; price: number; currency: string; told: number | null }
 
 const F = MARKET.find, MK_DAY = 86_400;
-const CATS = MARKET.categories as Record<string, { group: string; kind: keyof typeof MARKET.kinds; opens_in?: string; rules?: string }>;
+const CATS = MARKET.categories as Record<string, { group: string; kind: keyof typeof MARKET.kinds; rules?: string }>;
 /** Whole-number division rounded half up, exact for every amount (amounts are never negative). */
 const mkHalfUp = (top: bigint, bottom: bigint): number => Number((2n * top + bottom) / (2n * bottom));
 const mkWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -33,14 +35,13 @@ const byKey = <T>(key: (x: T) => Key) => (a: T, b: T): number => {
 };
 
 /** The categories a shop may list in now; one with its own rules (ts/src/marketrules.ts) is shown only from a shop that may sell it. */
-export const mkOpenCategories = (group?: string): string[] => Object.keys(CATS).filter((c) => !CATS[c]!.opens_in && (group === undefined || CATS[c]!.group === group));
+export const mkOpenCategories = (group?: string): string[] => Object.keys(CATS).filter((c) => group === undefined || CATS[c]!.group === group);
 export function mkWays(x: MkListing): string[] {
-  const c = CATS[x.category]; if (!c || c.opens_in) return [];
+  const c = CATS[x.category]; if (!c || (c.rules && !x.open)) return [];                // alcohol and pharmacy items: only while the law and the licence stand
   const allowed: readonly string[] = MARKET.kinds[c.kind];
   return allowed.filter((w) => (x.ways?.length ? x.ways : allowed).includes(w));
 }
-/** Alcohol and pharmacy items are shown only while the country's law and the shop's licence stand (the cloud says so: `open`). */
-export const mkShown = (x: MkListing): boolean => x.live && mkWhole(x.price) && mkWays(x).length > 0 && (!CATS[x.category]!.rules || !!x.open);
+export const mkShown = (x: MkListing): boolean => x.live && mkWhole(x.price) && mkWays(x).length > 0;
 
 /** The words of a text, for matching: small letters, no accents, split at anything that is not a letter, a mark or a digit. */
 export const mkWords = (text: string): string[] => text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];

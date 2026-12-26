@@ -104,6 +104,7 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
+import type { MrForm } from "../../../ts/src/marketrulesview.js";
 import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
@@ -1401,12 +1402,16 @@ function storefrontListings(): string {
     <div class="card" data-item="online_orders"><h2>${esc(t("sf_orders"))}</h2>${SF.orders.length ? `<ul class="list">${SF.orders.map((o) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(CATALOG.find((p) => p.id === o.product)?.name ?? "")} × ${o.qty}</span><span class="sub"><code>${esc(o.id)}</code></span></span>${chip(o.state)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("sf_no_orders"))}</p>`}</div>
     ${heldList()}${flash()}</div>`;
 }
+/** What a new listing says about itself: allergens, sold by weight, how long it stays hot (ts/src/marketrulesview.ts, from the later part). */
+let MRF: MrForm | null = null;
+const mrForm = (): MrForm | null => (MRF ??= lateReady() ? new (late<typeof MrForm>("MrForm"))() : null);
 function storefrontNew(): string {
   const p = CATALOG[0] as Item;
   const id = SF.idCheck === "confirmed" ? `<p class="info">${icon("ui-check")}<span>${esc(t("sf_identity_ok"))}</span></p>` : SF.idCheck === "sent" ? `<p class="info">${icon("ui-sync")}<span>${esc(t("sf_identity_sent"))}</span></p>`
     : `<p class="sub">${esc(t("sf_needs_identity"))}</p><button class="ghost inline" data-act="sfidentity">${esc(t("sf_check_identity"))}</button>`;
   return `${sfBar(t("sf_new_listing"), "view:sflistings")}<div class="body"><div class="card"><p data-item="product"><strong>${esc(p.name)}</strong></p><p data-item="price">${esc(money(p.price))}</p>
     <p class="sub" data-item="stock_hold">${esc(t("sf_hold_note"))}</p></div>
+    ${mrForm()?.html(true, "mr:", { t, esc, lang: locale(), num: (n) => new Intl.NumberFormat(locale()).format(n) }) ?? ""}
     <div class="card" data-item="identity_check"><h2>${esc(t("sf_identity"))}</h2>${S.realUser ? `<p class="info">${icon("ui-info")}<span>${esc(t("coming_soon"))}</span></p>${notifyBtn("identity")}` : id}</div>
     <button class="primary inline" data-item="publish" data-act="sfpublish">${esc(t("sf_publish"))}</button>${flash()}</div>`;
 }
@@ -2265,6 +2270,7 @@ function act(a: string): void {
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
   if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.copy) { void navigator.clipboard?.writeText(r.copy).catch(() => undefined); toast(t("copied")); } if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
   if (k === "ot" && lateReady()) { otDesk().act(a.slice(3), { online: online(), now: nowS() }); draw(); return; }                 // an order from another sales channel
+  if (a.startsWith("mr:")) { mrForm()?.act(a.slice(3)); draw(); return; }
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
   if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
@@ -2303,7 +2309,7 @@ function act(a: string): void {
       case "sfidentity": if (!SF.idCheck) { SF.idCheck = "sent"; emit("IdentityCheckRequested", { purpose: "first_paid_offer" }); window.setTimeout(() => { if (online()) { SF.idCheck = "confirmed"; emit("IdentityCheckConfirmed", { by: "partner" }, "server"); draw(); } }, 1500); } draw(); return;
       case "sfpublish": { const p = CATALOG[0] as Item; const id = SAMPLE_LST[SF.listings.length % SAMPLE_LST.length] as string; const ok = SF.idCheck === "confirmed";
         if (!SF.listings.some((l) => l.id === id)) SF.listings.unshift({ id, product: p.id, published: ok });
-        emit(ok ? "ListingPublished" : "ListingHeld", { listing: id, reason: ok ? null : "identity_check" }); S.view = "sflistings"; toast(t(ok ? "sf_published" : "sf_waiting_identity")); return; }
+        emit(ok ? "ListingPublished" : "ListingHeld", { listing: id, reason: ok ? null : "identity_check" }); MRF = null; S.view = "sflistings"; toast(t(ok ? "sf_published" : "sf_waiting_identity")); return; }
       case "sfcheckout": { const l = SF.listings.find((x) => x.id === v); const p = l && CATALOG.find((x) => x.id === l.product); if (!p || !l) return;
         const hold = `h${SF.orders.length + 1}`, r = HOLDS.reserve(hold, p.id, 1000, SAMPLE_ORD, level(p.id), nowS());
         if (!r.ok) { toast(t("sf_not_enough")); return; }
@@ -2474,6 +2480,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
   if (k.startsWith("pb:")) { if (lateReady()) pbDesk().page.input(k.slice(3), el.value); return; }
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
+  if (k.startsWith("mr:")) { mrForm()?.input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }

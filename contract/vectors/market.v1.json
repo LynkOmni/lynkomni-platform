@@ -3075,11 +3075,8 @@
     "LOLST-2"
    ],
    "out": {
-    "ways": [
-     "pickup",
-     "delivery"
-    ],
-    "split": false
+    "ways": [],
+    "split": true
    }
   }
  ],
