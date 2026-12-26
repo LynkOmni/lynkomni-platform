@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Por si só: apenas pequenas coisas que não prejudicam nada.",
   "ah_b": "Depois de carregar em {confirm}: alterações no seu trabalho.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Denuncie na página de segurança. Se alguém entrou na sua conta, bloqueie-a.",
   "hp_a_identity_stolen_t": "Alguém usa o meu nome ou o meu documento. O que faço?",
   "hp_a_identity_stolen_w": "a minha conta foi pirateada / roubaram a minha identidade / alguém abriu uma conta em meu nome",
+  "hp_a_layout_costs_b1": "Quando encomenda um salão, mesas ou um bolo pela sua planta, paga o preço do próprio vendedor e vê-o todo antes. A LynkOmni tira a sua parte do vendedor.",
+  "hp_a_layout_costs_b2": "Um negócio paga uma parte só por um cliente que a LynkOmni trouxe. Os seus próprios clientes não lhe custam nada.",
+  "hp_a_layout_costs_s": "Fazê-la e guardá-la é grátis. O vendedor paga à LynkOmni, nunca a pessoa que faz a planta.",
+  "hp_a_layout_costs_t": "Quanto me custa uma planta?",
+  "hp_a_layout_make_b1": "Abra o LynkBooking e escolha a página das plantas. Arraste uma mesa ou uma fila para a mover, ou use os botões. Tudo o que faz à mão pode ser desfeito.",
+  "hp_a_layout_make_b2": "Pode guardar tantas plantas quantas quiser. Uma que ninguém usa é apagada passado algum tempo, e é avisado antes disso.",
+  "hp_a_layout_make_s": "Escolha para que serve, pegue numa planta pronta e mude o que quiser.",
+  "hp_a_layout_make_t": "Como faço uma planta de lugares e mesas?",
   "hp_a_legal_name_where_b1": "Sempre que é transmitido, o uso fica indicado na sua conta. A equipa de apoio e o LynkAssist não o podem alterar.",
   "hp_a_legal_name_where_s": "Apenas para um uso indicado na sua conta, como uma verificação de identidade por um parceiro licenciado, e é avisado primeiro.",
   "hp_a_legal_name_where_t": "Para onde vai o meu nome legal?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Obrigado. A sua resposta foi contada uma vez.",
   "hp_why": "O que estava errado?",
   "hp_yes": "Sim",
-  "title": "Página de ajuda",
-  "hp_a_layout_costs_b1": "Quando encomenda um salão, mesas ou um bolo pela sua planta, paga o preço do próprio vendedor e vê-o todo antes. A LynkOmni tira a sua parte do vendedor.",
-  "hp_a_layout_costs_b2": "Um negócio paga uma parte só por um cliente que a LynkOmni trouxe. Os seus próprios clientes não lhe custam nada.",
-  "hp_a_layout_costs_s": "Fazê-la e guardá-la é grátis. O vendedor paga à LynkOmni, nunca a pessoa que faz a planta.",
-  "hp_a_layout_costs_t": "Quanto me custa uma planta?",
-  "hp_a_layout_make_b1": "Abra o LynkBooking e escolha a página das plantas. Arraste uma mesa ou uma fila para a mover, ou use os botões. Tudo o que faz à mão pode ser desfeito.",
-  "hp_a_layout_make_b2": "Pode guardar tantas plantas quantas quiser. Uma que ninguém usa é apagada passado algum tempo, e é avisado antes disso.",
-  "hp_a_layout_make_s": "Escolha para que serve, pegue numa planta pronta e mude o que quiser.",
-  "hp_a_layout_make_t": "Como faço uma planta de lugares e mesas?"
+  "title": "Página de ajuda"
  }
 }

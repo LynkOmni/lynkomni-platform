@@ -7,11 +7,11 @@
  "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
  "texts": {
   "rh_another": "Comprobar otra cosa",
-  "rh_box": "¿Qué quieres comprobar?",
+  "rh_box": "¿Qué quiere comprobar?",
   "rh_code_mistyped": "Este código tiene un error. Escríbelo otra vez como está impreso.",
   "rh_code_written_right": "El código está bien escrito. Su búsqueda abre pronto.",
   "rh_email_look_alike": "Esta dirección imita a LynkOmni. No le respondas.",
-  "rh_email_ours": "LynkOmni usa esta dirección, pero un remitente se puede falsificar. Busca tu palabra secreta en el correo.",
+  "rh_email_ours": "LynkOmni usa esta dirección, pero un remitente se puede falsificar. Busque su palabra secreta en el correo.",
   "rh_email_outside": "LynkOmni no escribe desde esta dirección.",
   "rh_go": "Comprobar",
   "rh_how": "Acerque el código al lector o escriba lo que quiere comprobar.",

@@ -163,6 +163,7 @@
    "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts)."
   },
   "no_draft": {
+   "id=\"kp-file\"": "The card partner's own file of payments, pasted to compare it with the books: it is read on the screen and never kept, not even as a draft.",
    "id=\"cw_list\"": "A customer list pasted from another tool holds other people's names and addresses: it is read once and never kept on the device, not even as a draft.",
    "data-field=\"paste\"": "A list of cameras from another system can hold passwords: it is checked on the screen and never kept, not even as a draft (catalog/cctv.v1.json moving_in).",
    "sv:${who === \"k\" ? \"ktext\" : \"ptext\"}": "A customer's own answer, typed on a kiosk or a shared screen: a draft could reach the next person, so none is kept (and an anonymous answer carries nobody).",

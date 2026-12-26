@@ -157,6 +157,22 @@
   },
   {
    "@type": "Question",
+   "name": "የመቀመጫ እና የጠረጴዛ አቀማመጥ እንዴት እሠራለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ለምን እንደሆነ ይምረጡ፣ የተዘጋጀ አቀማመጥ ይውሰዱ እና የሚፈልጉትን ይቀይሩ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "አቀማመጥ ምን ያህል ያስወጣኛል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "መሥራትና ማስቀመጥ ነፃ ነው። ለLynkOmni የሚከፍለው ሻጩ ነው፣ አቀማመጡን የሚሠራው ሰው በፍጹም አይከፍልም።"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "ገንዘቤ የት ነው?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "አንድ ሰው ደንብ እንደጣሰ አረጋግጧል። የትኛውን እና ለምን እንደሆነ እንነግርዎታለን።"
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "የመቀመጫ እና የጠረጴዛ አቀማመጥ እንዴት እሠራለሁ?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "ለምን እንደሆነ ይምረጡ፣ የተዘጋጀ አቀማመጥ ይውሰዱ እና የሚፈልጉትን ይቀይሩ።"
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "አቀማመጥ ምን ያህል ያስወጣኛል?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "መሥራትና ማስቀመጥ ነፃ ነው። ለLynkOmni የሚከፍለው ሻጩ ነው፣ አቀማመጡን የሚሠራው ሰው በፍጹም አይከፍልም።"
    }
   }
  ]

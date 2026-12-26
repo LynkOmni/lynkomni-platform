@@ -15,7 +15,13 @@
   "customer-display": { "visit": true, "note": "Only the thank-you with its rating; the till drives everything before it." },
   "order-board": { "visit": false, "why": "It shows order numbers to everybody; nobody types on it." },
   "lynk-cdisplay": { "visit": false, "why": "It shows the ticket being served and a code to scan; nobody types on it." },
-  "lynk-dscreen": { "visit": false, "why": "It shows calls, arrivals and results to everybody; nobody types on it." }
+  "lynk-dscreen": { "visit": false, "why": "It shows calls, arrivals and results to everybody; nobody types on it." },
+  "booking-check-in-kiosk": { "visit": true, "note": "A guest checks in and leaves; the next person starts from the welcome." },
+  "booking-arrivals-board": { "visit": false, "why": "It shows arrivals and departures to everybody; nobody types on it." },
+  "guard-monitoring-wall": { "visit": false, "why": "It hangs in the guards' own room; nobody types on it." },
+  "gate-kiosk": { "visit": true, "note": "A driver pays or asks for help and drives on; the next one starts from the welcome." },
+  "gate-sign": { "visit": false, "why": "It shows one word and its shape over a lane; nobody types on it." },
+  "cctv-wall": { "visit": false, "why": "It shows the cameras in the business's own room; nobody types on it." }
  },
  "plan": {
   "rule": "The owner or a manager decides for each fixed screen which way it is held, what it shows and when. Without a plan a screen turns with its device and shows its own calls. Another view may take a time of the day; the first one that fits is shown. At night the screen may rest: it dims and shows only the time, and it never rests while a ticket is being called or something is due within the hour. A direction is locked only on the fixed devices of catalog/devices.v1.json shapes.lockable, never on a person's own device. The vehicles (catalog/map-wall.v1.json) show only when the plan says no customer can see the screen; without that word the screen shows its calls. The plan stays on the device, so it works without internet.",

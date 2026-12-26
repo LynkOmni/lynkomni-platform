@@ -157,6 +157,22 @@
   },
   {
    "@type": "Question",
+   "name": "Kako da napravim raspored mjesta i stolova?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Odaberite za što je, uzmite gotov raspored i promijenite što želite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Koliko me stoji raspored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izrada i spremanje su besplatni. Prodavač plaća LynkOmni, nikada onaj tko radi raspored."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Gdje je moj novac?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Osoba je utvrdila da krši pravilo. Kažemo vam koje i zašto."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Kako da napravim raspored mjesta i stolova?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Odaberite za što je, uzmite gotov raspored i promijenite što želite."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Koliko me stoji raspored?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Izrada i spremanje su besplatni. Prodavač plaća LynkOmni, nikada onaj tko radi raspored."
    }
   }
  ]

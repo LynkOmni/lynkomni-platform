@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Dengan sendirinya: hanya perkara kecil yang tidak memudaratkan.",
   "ah_b": "Selepas anda menekan {confirm}: perubahan pada kerja anda.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Laporkan di halaman keselamatan. Jika seseorang memasuki akaun anda, kunci akaun itu.",
   "hp_a_identity_stolen_t": "Seseorang menggunakan nama atau pengenalan saya. Apa perlu saya buat?",
   "hp_a_identity_stolen_w": "akaun saya digodam / identiti saya dicuri / seseorang buka akaun atas nama saya",
+  "hp_a_layout_costs_b1": "Apabila anda menempah dewan, meja atau kek melalui pelan, anda membayar harga penjual sendiri dan melihat semuanya dahulu. LynkOmni mengambil bahagiannya daripada penjual.",
+  "hp_a_layout_costs_b2": "Perniagaan membayar bahagian hanya bagi pelanggan yang dibawa LynkOmni. Pelanggannya sendiri tidak dikenakan kos.",
+  "hp_a_layout_costs_s": "Membuat dan menyimpan adalah percuma. Penjual yang membayar LynkOmni, bukan orang yang membuat pelan.",
+  "hp_a_layout_costs_t": "Berapa kos pelan untuk saya?",
+  "hp_a_layout_make_b1": "Buka LynkBooking dan pilih halaman pelan. Tarik meja atau baris untuk mengalihkannya, atau gunakan butang. Semua yang anda buat dengan tangan boleh dibatalkan.",
+  "hp_a_layout_make_b2": "Anda boleh menyimpan seberapa banyak yang anda mahu. Pelan yang tidak digunakan sesiapa dipadam selepas beberapa lama, dan anda diberitahu sebelum itu.",
+  "hp_a_layout_make_s": "Pilih untuk apa, ambil pelan siap dan ubah apa yang anda mahu.",
+  "hp_a_layout_make_t": "Bagaimana saya membuat pelan kerusi dan meja?",
   "hp_a_legal_name_where_b1": "Setiap kali ia diserahkan, kegunaannya disenaraikan dalam akaun anda. Kakitangan sokongan dan LynkAssist tidak boleh mengubahnya.",
   "hp_a_legal_name_where_s": "Hanya kepada kegunaan yang disenaraikan dalam akaun anda, seperti semakan identiti oleh rakan kongsi berlesen, dan anda diberitahu dahulu.",
   "hp_a_legal_name_where_t": "Ke manakah nama sah saya pergi?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Terima kasih. Jawapan anda dikira sekali.",
   "hp_why": "Apa yang tidak kena?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan",
-  "hp_a_layout_costs_b1": "Apabila anda menempah dewan, meja atau kek melalui pelan, anda membayar harga penjual sendiri dan melihat semuanya dahulu. LynkOmni mengambil bahagiannya daripada penjual.",
-  "hp_a_layout_costs_b2": "Perniagaan membayar bahagian hanya bagi pelanggan yang dibawa LynkOmni. Pelanggannya sendiri tidak dikenakan kos.",
-  "hp_a_layout_costs_s": "Membuat dan menyimpan adalah percuma. Penjual yang membayar LynkOmni, bukan orang yang membuat pelan.",
-  "hp_a_layout_costs_t": "Berapa kos pelan untuk saya?",
-  "hp_a_layout_make_b1": "Buka LynkBooking dan pilih halaman pelan. Tarik meja atau baris untuk mengalihkannya, atau gunakan butang. Semua yang anda buat dengan tangan boleh dibatalkan.",
-  "hp_a_layout_make_b2": "Anda boleh menyimpan seberapa banyak yang anda mahu. Pelan yang tidak digunakan sesiapa dipadam selepas beberapa lama, dan anda diberitahu sebelum itu.",
-  "hp_a_layout_make_s": "Pilih untuk apa, ambil pelan siap dan ubah apa yang anda mahu.",
-  "hp_a_layout_make_t": "Bagaimana saya membuat pelan kerusi dan meja?"
+  "title": "Halaman bantuan"
  }
 }

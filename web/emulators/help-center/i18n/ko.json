@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "스스로: 아무런 해가 없는 작은 일만.",
   "ah_b": "{confirm} 버튼을 누른 뒤: 업무 내용 변경.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "안전 페이지에서 신고하세요. 누군가 내 계정에 들어왔다면 계정을 잠그세요.",
   "hp_a_identity_stolen_t": "누군가 내 이름이나 신분증을 쓰고 있습니다. 어떻게 하나요?",
   "hp_a_identity_stolen_w": "계정이 해킹됐어요 / 신분을 도용당했어요 / 누가 내 이름으로 계정을 만들었어요",
+  "hp_a_layout_costs_b1": "배치도로 행사장, 테이블, 케이크를 주문하면 판매자의 가격을 내고 먼저 전체를 봅니다. LynkOmni는 판매자에게서 몫을 받습니다.",
+  "hp_a_layout_costs_b2": "업체는 LynkOmni가 데려온 고객에 대해서만 몫을 냅니다. 자기 고객에게는 비용이 들지 않습니다.",
+  "hp_a_layout_costs_s": "만들기와 저장은 무료입니다. LynkOmni에는 판매자가 내며, 배치도를 만드는 사람은 내지 않습니다.",
+  "hp_a_layout_costs_t": "배치도에 비용이 드나요?",
+  "hp_a_layout_make_b1": "LynkBooking을 열고 배치도 페이지를 고르세요. 테이블이나 줄을 끌어 옮기거나 버튼을 쓰세요. 손으로 한 일은 모두 되돌릴 수 있습니다.",
+  "hp_a_layout_make_b2": "배치도는 원하는 만큼 저장할 수 있습니다. 아무도 쓰지 않는 것은 얼마 뒤 삭제되며 그 전에 알려 드립니다.",
+  "hp_a_layout_make_s": "용도를 고르고, 준비된 배치도를 가져와 원하는 것을 바꾸세요.",
+  "hp_a_layout_make_t": "좌석과 테이블 배치도는 어떻게 만드나요?",
   "hp_a_legal_name_where_b1": "전달될 때마다 그 용도가 계정에 기재됩니다. 지원 담당자와 LynkAssist는 이를 변경할 수 없습니다.",
   "hp_a_legal_name_where_s": "인가받은 파트너의 신원 확인처럼 계정에 기재된 용도로만 전달되며, 먼저 알려 드립니다.",
   "hp_a_legal_name_where_t": "내 법적 이름은 어디로 전달되나요?",
@@ -275,14 +283,6 @@
   "hp_thanks": "감사합니다. 답변이 한 번 집계되었습니다.",
   "hp_why": "무엇이 문제였나요?",
   "hp_yes": "예",
-  "title": "도움말 페이지",
-  "hp_a_layout_costs_b1": "배치도로 행사장, 테이블, 케이크를 주문하면 판매자의 가격을 내고 먼저 전체를 봅니다. LynkOmni는 판매자에게서 몫을 받습니다.",
-  "hp_a_layout_costs_b2": "업체는 LynkOmni가 데려온 고객에 대해서만 몫을 냅니다. 자기 고객에게는 비용이 들지 않습니다.",
-  "hp_a_layout_costs_s": "만들기와 저장은 무료입니다. LynkOmni에는 판매자가 내며, 배치도를 만드는 사람은 내지 않습니다.",
-  "hp_a_layout_costs_t": "배치도에 비용이 드나요?",
-  "hp_a_layout_make_b1": "LynkBooking을 열고 배치도 페이지를 고르세요. 테이블이나 줄을 끌어 옮기거나 버튼을 쓰세요. 손으로 한 일은 모두 되돌릴 수 있습니다.",
-  "hp_a_layout_make_b2": "배치도는 원하는 만큼 저장할 수 있습니다. 아무도 쓰지 않는 것은 얼마 뒤 삭제되며 그 전에 알려 드립니다.",
-  "hp_a_layout_make_s": "용도를 고르고, 준비된 배치도를 가져와 원하는 것을 바꾸세요.",
-  "hp_a_layout_make_t": "좌석과 테이블 배치도는 어떻게 만드나요?"
+  "title": "도움말 페이지"
  }
 }

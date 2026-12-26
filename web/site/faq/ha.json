@@ -157,6 +157,22 @@
   },
   {
    "@type": "Question",
+   "name": "Yaya zan yi tsarin kujeru da tebura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zaɓi abin da za a yi da shi, ɗauki tsari da aka shirya ka canza abin da kake so."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nawa tsari yake ci mini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yin tsari da adana shi kyauta ne. Mai sayarwa ne yake biyan LynkOmni, ba mai yin tsarin ba."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Ina kuɗina yake?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Wani mutum ya gano ya karya doka. Muna gaya maka wacce da dalili."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Yaya zan yi tsarin kujeru da tebura?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Zaɓi abin da za a yi da shi, ɗauki tsari da aka shirya ka canza abin da kake so."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Nawa tsari yake ci mini?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yin tsari da adana shi kyauta ne. Mai sayarwa ne yake biyan LynkOmni, ba mai yin tsarin ba."
    }
   }
  ]

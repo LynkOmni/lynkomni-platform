@@ -101,10 +101,10 @@
   },
   {
    "@type": "Question",
-   "name": "Elegir tus sonidos",
+   "name": "Elegir sus sonidos",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "LynkOmni usa los sonidos de este dispositivo. Elige un sonido para cada grupo y cámbialo como quieras. Tus sonidos se quedan en este dispositivo."
+    "text": "LynkOmni usa los sonidos de este dispositivo. Elija un sonido para cada grupo y cámbielo como quiera. Sus sonidos se quedan en este dispositivo."
    }
   },
   {
@@ -153,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Decida antes de empezar cuánto dinero y tiempo puede permitirse perder, y pare al llegar a ese límite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo hago un plano de asientos y mesas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Elija para qué es, tome un plano listo y cambie lo que quiera."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto me cuesta un plano?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hacerlo y guardarlo es gratis. El vendedor paga a LynkOmni, nunca la persona que hace el plano."
    }
   },
   {
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Una persona comprobó que incumplía una regla. Le decimos cuál y por qué."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Cómo hago un plano de asientos y mesas?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Elija para qué es, tome un plano listo y cambie lo que quiera."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Cuánto me cuesta un plano?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Hacerlo y guardarlo es gratis. El vendedor paga a LynkOmni, nunca la persona que hace el plano."
    }
   }
  ]

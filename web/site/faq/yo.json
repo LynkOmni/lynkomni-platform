@@ -101,10 +101,10 @@
   },
   {
    "@type": "Question",
-   "name": "Yan àwọn ohùn rẹ",
+   "name": "Yan àwọn ohùn yín",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "LynkOmni ń lo àwọn ohùn ẹ̀rọ yìí fúnra rẹ̀. Yan ohùn fún ẹgbẹ́ kọ̀ọ̀kan kí o sì yí i padà bí o ṣe fẹ́. Àwọn ohùn rẹ máa ń wà lórí ẹ̀rọ yìí."
+    "text": "LynkOmni ń lo àwọn ohùn ẹ̀rọ yìí fúnra rẹ̀. Yan ohùn fún ẹgbẹ́ kọ̀ọ̀kan kí ẹ sì yí i padà bí ẹ ṣe fẹ́. Àwọn ohùn yín máa ń wà lórí ẹ̀rọ yìí."
    }
   },
   {
@@ -153,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ẹ pinnu iye owó àti àkókò tí ẹ lè pàdánù kí ẹ tó bẹ̀rẹ̀, kí ẹ sì dúró nígbà tí ẹ bá dé ibẹ̀."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè ṣe ètò ìjókòó àti tábìlì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yan ohun tó wà fún, mú ètò tó ti ṣetán kí o sì yí ohun tí o fẹ́ padà."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Èló ni ètò ná mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ọ̀fẹ́ ni ṣíṣe àti fífi pamọ́. Olùtajà ló ń sanwó fún LynkOmni, kì í ṣe ẹni tó ṣe ètò náà."
    }
   },
   {
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ènìyàn kan rí i pé ó rú òfin. A máa ń sọ èyí tó jẹ́ àti ìdí rẹ̀."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Báwo ni mo ṣe lè ṣe ètò ìjókòó àti tábìlì?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yan ohun tó wà fún, mú ètò tó ti ṣetán kí o sì yí ohun tí o fẹ́ padà."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Èló ni ètò ná mi?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Ọ̀fẹ́ ni ṣíṣe àti fífi pamọ́. Olùtajà ló ń sanwó fún LynkOmni, kì í ṣe ẹni tó ṣe ètò náà."
    }
   }
  ]

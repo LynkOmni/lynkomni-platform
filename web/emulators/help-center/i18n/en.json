@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "By itself: only small things that harm nothing.",
   "ah_b": "After you press {confirm}: changes to your work.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Report it on the safety page. If someone got into your account, lock it.",
   "hp_a_identity_stolen_t": "Someone is using my name or my ID. What do I do?",
   "hp_a_identity_stolen_w": "my account was hacked / my identity was stolen / someone opened an account in my name",
+  "hp_a_layout_costs_b1": "When you order a hall, tables or a cake through your layout, you pay the seller's own price and see all of it first. LynkOmni takes its part from the seller.",
+  "hp_a_layout_costs_b2": "A business pays a part only for a customer that LynkOmni brought. Its own customers cost it nothing.",
+  "hp_a_layout_costs_s": "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout.",
+  "hp_a_layout_costs_t": "What does a layout cost me?",
+  "hp_a_layout_make_b1": "Open LynkBooking and choose the layout page. Pull a table or a row to move it, or use the buttons. Everything you make by hand can be undone.",
+  "hp_a_layout_make_b2": "You can save as many layouts as you like. One that nobody uses is deleted after a while, and you are told before that.",
+  "hp_a_layout_make_s": "Choose what it is for, take a ready layout and change what you want.",
+  "hp_a_layout_make_t": "How do I make a layout of seats and tables?",
   "hp_a_legal_name_where_b1": "Every time it is passed on, the use is listed in your account. Support staff and LynkAssist cannot change it.",
   "hp_a_legal_name_where_s": "Only to a use listed in your account, such as an identity check by a licensed partner, and you are told first.",
   "hp_a_legal_name_where_t": "Where does my legal name go?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Thank you. Your answer was counted once.",
   "hp_why": "What was wrong?",
   "hp_yes": "Yes",
-  "title": "Help page",
-  "hp_a_layout_costs_b1": "When you order a hall, tables or a cake through your layout, you pay the seller's own price and see all of it first. LynkOmni takes its part from the seller.",
-  "hp_a_layout_costs_b2": "A business pays a part only for a customer that LynkOmni brought. Its own customers cost it nothing.",
-  "hp_a_layout_costs_s": "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout.",
-  "hp_a_layout_costs_t": "What does a layout cost me?",
-  "hp_a_layout_make_b1": "Open LynkBooking and choose the layout page. Pull a table or a row to move it, or use the buttons. Everything you make by hand can be undone.",
-  "hp_a_layout_make_b2": "You can save as many layouts as you like. One that nobody uses is deleted after a while, and you are told before that.",
-  "hp_a_layout_make_s": "Choose what it is for, take a ready layout and change what you want.",
-  "hp_a_layout_make_t": "How do I make a layout of seats and tables?"
+  "title": "Help page"
  }
 }

@@ -157,6 +157,22 @@
   },
   {
    "@type": "Question",
+   "name": "Nakora nte igishushanyo cy’intebe n’ameza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hitamo icyo kigenewe, fata igishushanyo cyateguwe maze uhindure ibyo ushaka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Igishushanyo kintwara iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gukora no kubika ni ubuntu. Ugurisha ni we wishyura LynkOmni, si ukora igishushanyo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Amafaranga yanjye ari he?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Umuntu yasanze ryarenze ku itegeko. Tukubwira iryo ari ryo n’impamvu."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Nakora nte igishushanyo cy’intebe n’ameza?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Hitamo icyo kigenewe, fata igishushanyo cyateguwe maze uhindure ibyo ushaka."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Igishushanyo kintwara iki?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Gukora no kubika ni ubuntu. Ugurisha ni we wishyura LynkOmni, si ukora igishushanyo."
    }
   }
  ]

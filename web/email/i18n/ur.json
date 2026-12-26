@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "6d787278a2e790eb0896f1bf42d103a93ceea577c7caba4e4e6af0408db6a0f2",
+ "source_sha256": "1af8fe949df6867d5fcc3bd4f76491574808a9bc75ea28f7d4f79d796de99cbc",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -53,7 +53,13 @@
   "em_if_not_you": "اگر یہ آپ نہیں تھے تو ابھی قدم اٹھائیں۔",
   "em_if_you": "اگر یہ آپ تھے تو کچھ کرنے کی ضرورت نہیں۔",
   "em_invoice_overdue": "ایک انوائس کی تاریخ گزر گئی",
+  "em_layout_answer_waits": "آپ کے نقشے کی ایک درخواست ابھی جواب کی منتظر ہے",
   "em_layout_deletes_soon": "ایک محفوظ نقشہ جلد مٹا دیا جائے گا",
+  "em_layout_fill_places": "کل کی تقریب میں ابھی خالی جگہیں ہیں",
+  "em_layout_part_missed": "آپ کی تقریب کی ایک ادائیگی کامیاب نہیں ہوئی",
+  "em_layout_pay_inside": "براہ کرم اپنی ادائیگیاں LynkOmni کے ذریعے لیں",
+  "em_layout_things_back": "کرائے کی چیزیں جو تقریب کے بعد واپس ہوں گی",
+  "em_layout_work_good": "کیا آپ کی تقریب کا کام اچھا ہوا؟",
   "em_leave_request_answered": "آپ کی چھٹی کی درخواست کا جواب آ گیا",
   "em_message_correction": "ہمارے پچھلے پیغام کی تصحیح",
   "em_message_wording_test": "آپ کی منظوری کے لیے آزمائشی پیغام",
@@ -80,6 +86,8 @@
   "em_recovery_started": "کسی نے آپ کا اکاؤنٹ واپس لینا شروع کیا",
   "em_renewal_reminder": "آپ کا پلان جلد تجدید ہوگا",
   "em_review_cycle_opened": "کام پر ایک جائزہ شروع ہوا",
+  "em_seller_bill_late": "آپ کا LynkOmni بل ادائیگی کا منتظر ہے",
+  "em_seller_bill_ready": "اس مہینے کا LynkOmni بل تیار ہے",
   "em_side_question": "آپ کے لیے ایک سوال: بس اس ای میل کا جواب دیں",
   "em_signature_completed": "سب نے دستخط کر دیے",
   "em_signature_declined": "کسی نے دستخط سے انکار کیا",
@@ -96,14 +104,6 @@
   "em_vote_reminder": "ووٹنگ جلد بند ہوگی",
   "em_vote_results": "ووٹنگ کے نتائج آ گئے",
   "em_vote_rules_changed": "ووٹنگ کا ایک اصول بدل گیا",
-  "em_word": "آپ کا خفیہ لفظ: {word}",
-  "em_layout_answer_waits": "آپ کے نقشے کی ایک درخواست ابھی جواب کی منتظر ہے",
-  "em_layout_fill_places": "کل کی تقریب میں ابھی خالی جگہیں ہیں",
-  "em_layout_part_missed": "آپ کی تقریب کی ایک ادائیگی کامیاب نہیں ہوئی",
-  "em_layout_pay_inside": "براہ کرم اپنی ادائیگیاں LynkOmni کے ذریعے لیں",
-  "em_layout_things_back": "کرائے کی چیزیں جو تقریب کے بعد واپس ہوں گی",
-  "em_layout_work_good": "کیا آپ کی تقریب کا کام اچھا ہوا؟",
-  "em_seller_bill_late": "آپ کا LynkOmni بل ادائیگی کا منتظر ہے",
-  "em_seller_bill_ready": "اس مہینے کا LynkOmni بل تیار ہے"
+  "em_word": "آپ کا خفیہ لفظ: {word}"
  }
 }

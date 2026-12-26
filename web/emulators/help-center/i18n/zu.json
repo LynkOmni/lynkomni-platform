@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Ngokwayo: izinto ezincane kuphela ezingalimazi lutho.",
   "ah_b": "Ngemva kokucindezela {confirm}: izinguquko emsebenzini wakho.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Kubike ekhasini lokuphepha. Uma othile engene ku-akhawunti yakho, yikhiye.",
   "hp_a_identity_stolen_t": "Othile usebenzisa igama noma umazisi wami. Ngenzeni?",
   "hp_a_identity_stolen_w": "i-akhawunti yami igqekeziwe / ubunikazi bami buntshontshiwe / othile uvule i-akhawunti ngegama lami",
+  "hp_a_layout_costs_b1": "Uma u-oda ihholo, amatafula noma ikhekhe ngohlelo lwakho, ukhokha intengo yomthengisi futhi uyibona yonke kuqala. I-LynkOmni ithatha ingxenye yayo kumthengisi.",
+  "hp_a_layout_costs_b2": "Ibhizinisi likhokha ingxenye kuphela ngekhasimende elilethwe yi-LynkOmni. Amakhasimende alo uqobo awabizi lutho.",
+  "hp_a_layout_costs_s": "Ukwenza nokulondoloza kumahhala. Umthengisi ukhokhela i-LynkOmni, hhayi umuntu owenza uhlelo.",
+  "hp_a_layout_costs_t": "Uhlelo lungibiza malini?",
+  "hp_a_layout_make_b1": "Vula i-LynkBooking ukhethe ikhasi lezinhlelo. Donsa itafula noma umugqa ukuze ukuhambise, noma usebenzise izinkinobho. Konke okwenza ngesandla kungahlehliswa.",
+  "hp_a_layout_make_b2": "Ungalondoloza izinhlelo eziningi ngendlela othanda ngayo. Olungasetshenziswa muntu luyasuswa ngemva kwesikhathi, futhi utshelwa ngaphambi kwalokho.",
+  "hp_a_layout_make_s": "Khetha ukuthi olwani, thatha uhlelo oselulungile bese ushintsha okufunayo.",
+  "hp_a_layout_make_t": "Ngilwenza kanjani uhlelo lwezihlalo namatafula?",
   "hp_a_legal_name_where_b1": "Njalo lapho lidluliselwa, ukusetshenziswa kubhalwa ku-akhawunti yakho. Abasebenzi bosizo ne-LynkAssist abakwazi ukulishintsha.",
   "hp_a_legal_name_where_s": "Kuphela ekusetshenzisweni okubhalwe ku-akhawunti yakho, njengokuhlolwa kobunikazi ngozakwethu onelayisensi, futhi utshelwa kuqala.",
   "hp_a_legal_name_where_t": "Igama lami elisemthethweni liyaphi?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Siyabonga. Impendulo yakho ibalwe kanye.",
   "hp_why": "Yini ebingalungile?",
   "hp_yes": "Yebo",
-  "title": "Ikhasi losizo",
-  "hp_a_layout_costs_b1": "Uma u-oda ihholo, amatafula noma ikhekhe ngohlelo lwakho, ukhokha intengo yomthengisi futhi uyibona yonke kuqala. I-LynkOmni ithatha ingxenye yayo kumthengisi.",
-  "hp_a_layout_costs_b2": "Ibhizinisi likhokha ingxenye kuphela ngekhasimende elilethwe yi-LynkOmni. Amakhasimende alo uqobo awabizi lutho.",
-  "hp_a_layout_costs_s": "Ukwenza nokulondoloza kumahhala. Umthengisi ukhokhela i-LynkOmni, hhayi umuntu owenza uhlelo.",
-  "hp_a_layout_costs_t": "Uhlelo lungibiza malini?",
-  "hp_a_layout_make_b1": "Vula i-LynkBooking ukhethe ikhasi lezinhlelo. Donsa itafula noma umugqa ukuze ukuhambise, noma usebenzise izinkinobho. Konke okwenza ngesandla kungahlehliswa.",
-  "hp_a_layout_make_b2": "Ungalondoloza izinhlelo eziningi ngendlela othanda ngayo. Olungasetshenziswa muntu luyasuswa ngemva kwesikhathi, futhi utshelwa ngaphambi kwalokho.",
-  "hp_a_layout_make_s": "Khetha ukuthi olwani, thatha uhlelo oselulungile bese ushintsha okufunayo.",
-  "hp_a_layout_make_t": "Ngilwenza kanjani uhlelo lwezihlalo namatafula?"
+  "title": "Ikhasi losizo"
  }
 }

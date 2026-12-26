@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "På egen hand: bara små saker som inte skadar något.",
   "ah_b": "När du har tryckt på {confirm}: ändringar i ditt arbete.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Rapportera det på säkerhetssidan. Om någon har kommit in på ditt konto, lås det.",
   "hp_a_identity_stolen_t": "Någon använder mitt namn eller min legitimation. Vad gör jag?",
   "hp_a_identity_stolen_w": "mitt konto är hackat / min identitet är stulen / någon öppnade ett konto i mitt namn",
+  "hp_a_layout_costs_b1": "När du beställer en lokal, bord eller en tårta genom din layout betalar du säljarens eget pris och ser allt innan. LynkOmni tar sin del från säljaren.",
+  "hp_a_layout_costs_b2": "Ett företag betalar en del bara för en kund som LynkOmni gav det. Dess egna kunder kostar inget.",
+  "hp_a_layout_costs_s": "Att göra och spara är gratis. Säljaren betalar LynkOmni, aldrig den som gör layouten.",
+  "hp_a_layout_costs_t": "Vad kostar en layout mig?",
+  "hp_a_layout_make_b1": "Öppna LynkBooking och välj sidan för layouter. Dra ett bord eller en rad för att flytta, eller använd knapparna. Allt du gör för hand går att ångra.",
+  "hp_a_layout_make_b2": "Du kan spara hur många layouter du vill. En som ingen använder raderas efter en tid, och du får veta det innan.",
+  "hp_a_layout_make_s": "Välj vad den är till för, ta en färdig layout och ändra det du vill.",
+  "hp_a_layout_make_t": "Hur gör jag en layout av platser och bord?",
   "hp_a_legal_name_where_b1": "Varje gång det lämnas vidare står användningen i ditt konto. Supportpersonal och LynkAssist kan inte ändra det.",
   "hp_a_legal_name_where_s": "Bara till en användning som står i ditt konto, till exempel en identitetskontroll hos en licensierad partner, och du får veta det först.",
   "hp_a_legal_name_where_t": "Vart tar mitt juridiska namn vägen?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Tack. Ditt svar räknades en gång.",
   "hp_why": "Vad var fel?",
   "hp_yes": "Ja",
-  "title": "Hjälpsida",
-  "hp_a_layout_costs_b1": "När du beställer en lokal, bord eller en tårta genom din layout betalar du säljarens eget pris och ser allt innan. LynkOmni tar sin del från säljaren.",
-  "hp_a_layout_costs_b2": "Ett företag betalar en del bara för en kund som LynkOmni gav det. Dess egna kunder kostar inget.",
-  "hp_a_layout_costs_s": "Att göra och spara är gratis. Säljaren betalar LynkOmni, aldrig den som gör layouten.",
-  "hp_a_layout_costs_t": "Vad kostar en layout mig?",
-  "hp_a_layout_make_b1": "Öppna LynkBooking och välj sidan för layouter. Dra ett bord eller en rad för att flytta, eller använd knapparna. Allt du gör för hand går att ångra.",
-  "hp_a_layout_make_b2": "Du kan spara hur många layouter du vill. En som ingen använder raderas efter en tid, och du får veta det innan.",
-  "hp_a_layout_make_s": "Välj vad den är till för, ta en färdig layout och ändra det du vill.",
-  "hp_a_layout_make_t": "Hur gör jag en layout av platser och bord?"
+  "title": "Hjälpsida"
  }
 }

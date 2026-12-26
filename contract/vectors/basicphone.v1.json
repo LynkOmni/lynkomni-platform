@@ -122,6 +122,16 @@
     "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
    ],
    [
+    "layout_make",
+    "How do I make a layout of seats and tables?",
+    "Choose what it is for, take a ready layout and change what you want."
+   ],
+   [
+    "layout_costs",
+    "What does a layout cost me?",
+    "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout."
+   ],
+   [
     "where_money",
     "Where is my money?",
     "Open Track. It shows the step your payment or exchange has reached."
@@ -190,16 +200,6 @@
     "ad_stopped",
     "Why was my ad stopped?",
     "A person found that it broke a rule. We tell you which one and why."
-   ],
-   [
-    "layout_make",
-    "How do I make a layout of seats and tables?",
-    "Choose what it is for, take a ready layout and change what you want."
-   ],
-   [
-    "layout_costs",
-    "What does a layout cost me?",
-    "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout."
    ]
   ]
  },

@@ -230,6 +230,24 @@
    "often": "when opened"
   },
   {
+   "id": "still_there",
+   "family": "tip",
+   "shape": "bottom_sheet",
+   "file": "ts/src/visitend.ts",
+   "asked": false,
+   "who": "the person at a shared screen",
+   "often": "when nobody touches the screen for a while, before the visit ends"
+  },
+  {
+   "id": "camera_out_sure",
+   "family": "work",
+   "shape": "centre_card",
+   "file": "ts/src/camdesk.ts",
+   "asked": true,
+   "who": "the person at the monitoring desk",
+   "often": "before a team is sent out"
+  },
+  {
    "id": "suggestion",
    "family": "tip",
    "shape": "banner",
@@ -288,6 +306,7 @@
  "screens": [
   "account-site",
   "booking-front-desk",
+  "gate-control",
   "gate-lane-booth",
   "guard-patrol-phone",
   "guard-gate-post",

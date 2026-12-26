@@ -157,6 +157,22 @@
   },
   {
    "@type": "Question",
+   "name": "Comment faire une disposition de sièges et de tables ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choisissez à quoi elle sert, prenez une disposition prête et changez ce que vous voulez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Combien me coûte une disposition ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La créer et l’enregistrer est gratuit. C’est le vendeur qui paie LynkOmni, jamais la personne qui fait la disposition."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Où est mon argent ?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Comment faire une disposition de sièges et de tables ?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Choisissez à quoi elle sert, prenez une disposition prête et changez ce que vous voulez."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Combien me coûte une disposition ?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "La créer et l’enregistrer est gratuit. C’est le vendeur qui paie LynkOmni, jamais la personne qui fait la disposition."
    }
   }
  ]

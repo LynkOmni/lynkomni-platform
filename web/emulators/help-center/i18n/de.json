@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Von sich aus: nur Kleinigkeiten, die nichts schaden.",
   "ah_b": "Nachdem Sie {confirm} gedrückt haben: Änderungen an Ihrer Arbeit.",
@@ -55,7 +55,7 @@
   "hp_a_assist_how_b1": "Vor jeder wichtigen Änderung werden Sie gefragt, und über Menschen wird nie entschieden. Ist eine Antwort falsch, wählen Sie „Das ist falsch“, und ein Mensch prüft sie.",
   "hp_a_assist_how_s": "LynkAssist antwortet aus der Hilfe von LynkOmni und Ihren eigenen Daten und sagt, wie sicher die Antwort ist.",
   "hp_a_assist_how_t": "Wie funktioniert LynkAssist?",
-  "hp_a_assist_how_w": "was kannst du / bist du ein Roboter / bist du ein echter Mensch",
+  "hp_a_assist_how_w": "was können Sie / sind Sie ein Roboter / sind Sie ein echter Mensch",
   "hp_a_bet_paid_b1": "Behalten Sie den Originalschein, denn eine Kopie wird nie ausgezahlt. Zum Auszahlen braucht der Laden Internet.",
   "hp_a_bet_paid_s": "Sobald der Wettanbieter den Schein bestätigt. Dann zahlt der Laden Ihnen einmal aus.",
   "hp_a_bet_paid_t": "Wann wird eine gewonnene Wette ausgezahlt?",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Melden Sie es auf der Sicherheitsseite. War jemand in Ihrem Konto, sperren Sie es.",
   "hp_a_identity_stolen_t": "Jemand benutzt meinen Namen oder meinen Ausweis. Was tun?",
   "hp_a_identity_stolen_w": "mein Konto wurde gehackt / meine Identität wurde gestohlen / jemand hat ein Konto auf meinen Namen eröffnet",
+  "hp_a_layout_costs_b1": "Wenn Sie über Ihr Layout einen Saal, Tische oder eine Torte bestellen, zahlen Sie den Preis des Verkäufers und sehen ihn vorher ganz. LynkOmni nimmt seinen Teil vom Verkäufer.",
+  "hp_a_layout_costs_b2": "Ein Betrieb zahlt einen Teil nur für Kunden, die LynkOmni gebracht hat. Seine eigenen Kunden kosten ihn nichts.",
+  "hp_a_layout_costs_s": "Erstellen und Speichern ist kostenlos. Der Verkäufer zahlt LynkOmni, nie die Person, die das Layout macht.",
+  "hp_a_layout_costs_t": "Was kostet mich ein Layout?",
+  "hp_a_layout_make_b1": "Öffnen Sie LynkBooking und wählen Sie die Seite für Layouts. Ziehen Sie einen Tisch oder eine Reihe an die richtige Stelle oder nutzen Sie die Knöpfe. Alles, was Sie von Hand machen, lässt sich rückgängig machen.",
+  "hp_a_layout_make_b2": "Sie können so viele Layouts speichern, wie Sie möchten. Eins, das niemand nutzt, wird nach einer Weile gelöscht, und Sie erfahren es vorher.",
+  "hp_a_layout_make_s": "Wählen Sie, wofür es ist, nehmen Sie ein fertiges Layout und ändern Sie, was Sie möchten.",
+  "hp_a_layout_make_t": "Wie mache ich ein Layout für Sitze und Tische?",
   "hp_a_legal_name_where_b1": "Jedes Mal, wenn er weitergegeben wird, steht die Verwendung in Ihrem Konto. Support-Mitarbeitende und LynkAssist können ihn nicht ändern.",
   "hp_a_legal_name_where_s": "Nur an eine Verwendung, die in Ihrem Konto aufgeführt ist, etwa eine Identitätsprüfung durch einen lizenzierten Partner, und Sie werden vorher informiert.",
   "hp_a_legal_name_where_t": "Wohin geht mein amtlicher Name?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Danke. Ihre Antwort wurde einmal gezählt.",
   "hp_why": "Was war nicht in Ordnung?",
   "hp_yes": "Ja",
-  "title": "Hilfeseite",
-  "hp_a_layout_costs_b1": "Wenn Sie über Ihr Layout einen Saal, Tische oder eine Torte bestellen, zahlen Sie den Preis des Verkäufers und sehen ihn vorher ganz. LynkOmni nimmt seinen Teil vom Verkäufer.",
-  "hp_a_layout_costs_b2": "Ein Betrieb zahlt einen Teil nur für Kunden, die LynkOmni gebracht hat. Seine eigenen Kunden kosten ihn nichts.",
-  "hp_a_layout_costs_s": "Erstellen und Speichern ist kostenlos. Der Verkäufer zahlt LynkOmni, nie die Person, die das Layout macht.",
-  "hp_a_layout_costs_t": "Was kostet mich ein Layout?",
-  "hp_a_layout_make_b1": "Öffnen Sie LynkBooking und wählen Sie die Seite für Layouts. Ziehen Sie einen Tisch oder eine Reihe an die richtige Stelle oder nutzen Sie die Knöpfe. Alles, was Sie von Hand machen, lässt sich rückgängig machen.",
-  "hp_a_layout_make_b2": "Sie können so viele Layouts speichern, wie Sie möchten. Eins, das niemand nutzt, wird nach einer Weile gelöscht, und Sie erfahren es vorher.",
-  "hp_a_layout_make_s": "Wählen Sie, wofür es ist, nehmen Sie ein fertiges Layout und ändern Sie, was Sie möchten.",
-  "hp_a_layout_make_t": "Wie mache ich ein Layout für Sitze und Tische?"
+  "title": "Hilfeseite"
  }
 }

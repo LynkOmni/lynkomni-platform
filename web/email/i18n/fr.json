@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "6d787278a2e790eb0896f1bf42d103a93ceea577c7caba4e4e6af0408db6a0f2",
+ "source_sha256": "1af8fe949df6867d5fcc3bd4f76491574808a9bc75ea28f7d4f79d796de99cbc",
  "texts": {
   "em_account_close_requested": "Votre compte sera fermé",
   "em_account_created": "Votre compte LynkOmni est prêt",
@@ -53,7 +53,13 @@
   "em_if_not_you": "Si ce n'était pas vous, agissez maintenant.",
   "em_if_you": "Si c'était vous, il n'y a rien à faire.",
   "em_invoice_overdue": "Une facture est en retard",
+  "em_layout_answer_waits": "Une demande de votre disposition attend encore une réponse",
   "em_layout_deletes_soon": "Une disposition enregistrée sera bientôt supprimée",
+  "em_layout_fill_places": "L’événement de demain a encore des places libres",
+  "em_layout_part_missed": "Un paiement pour votre événement n’a pas abouti",
+  "em_layout_pay_inside": "Veuillez encaisser vos paiements par LynkOmni",
+  "em_layout_things_back": "Choses louées à rendre après votre événement",
+  "em_layout_work_good": "Le travail pour votre événement a-t-il été bien fait ?",
   "em_leave_request_answered": "Votre demande de congé a reçu une réponse",
   "em_message_correction": "Une correction de notre message précédent",
   "em_message_wording_test": "Un message d'essai à approuver",
@@ -80,6 +86,8 @@
   "em_recovery_started": "Quelqu'un a commencé à récupérer l'accès à votre compte",
   "em_renewal_reminder": "Votre formule se renouvelle bientôt",
   "em_review_cycle_opened": "Une évaluation au travail a commencé",
+  "em_seller_bill_late": "Votre facture LynkOmni attend d’être payée",
+  "em_seller_bill_ready": "Votre facture LynkOmni du mois est prête",
   "em_side_question": "Une question pour vous : répondez simplement à cet e-mail",
   "em_signature_completed": "Tout le monde a signé",
   "em_signature_declined": "Quelqu'un a refusé de signer",
@@ -96,14 +104,6 @@
   "em_vote_reminder": "Le vote se termine bientôt",
   "em_vote_results": "Les résultats du vote sont publiés",
   "em_vote_rules_changed": "Une règle du vote a changé",
-  "em_word": "Votre mot secret : {word}",
-  "em_layout_answer_waits": "Une demande de votre disposition attend encore une réponse",
-  "em_layout_fill_places": "L’événement de demain a encore des places libres",
-  "em_layout_part_missed": "Un paiement pour votre événement n’a pas abouti",
-  "em_layout_pay_inside": "Veuillez encaisser vos paiements par LynkOmni",
-  "em_layout_things_back": "Choses louées à rendre après votre événement",
-  "em_layout_work_good": "Le travail pour votre événement a-t-il été bien fait ?",
-  "em_seller_bill_late": "Votre facture LynkOmni attend d’être payée",
-  "em_seller_bill_ready": "Votre facture LynkOmni du mois est prête"
+  "em_word": "Votre mot secret : {word}"
  }
 }

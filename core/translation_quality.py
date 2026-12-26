@@ -23,6 +23,8 @@ def packs():
         out[os.path.basename(os.path.dirname(src))] = os.path.dirname(src)
     for d in SHARED:
         out[d] = os.path.join(ROOT, "web", d)
+    for src in sorted(glob.glob(os.path.join(ROOT, "web", "*", "strings.en.json"))):          # a new shared list joins the testing by itself
+        out.setdefault(os.path.basename(os.path.dirname(src)), os.path.dirname(src))
     return out
 
 

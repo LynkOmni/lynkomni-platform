@@ -157,6 +157,22 @@
   },
   {
    "@type": "Question",
+   "name": "Làm sao để tạo sơ đồ ghế và bàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chọn mục đích, lấy một sơ đồ có sẵn và thay đổi điều bạn muốn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sơ đồ tốn của tôi bao nhiêu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tạo và lưu là miễn phí. Người bán trả cho LynkOmni, không bao giờ là người tạo sơ đồ."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Tiền của tôi ở đâu?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Có người xác định quảng cáo đã vi phạm một quy tắc. Chúng tôi cho bạn biết quy tắc nào và vì sao."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Làm sao để tạo sơ đồ ghế và bàn?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Chọn mục đích, lấy một sơ đồ có sẵn và thay đổi điều bạn muốn."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Sơ đồ tốn của tôi bao nhiêu?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Tạo và lưu là miễn phí. Người bán trả cho LynkOmni, không bao giờ là người tạo sơ đồ."
    }
   }
  ]

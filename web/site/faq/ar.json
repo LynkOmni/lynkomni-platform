@@ -157,6 +157,22 @@
   },
   {
    "@type": "Question",
+   "name": "كيف أصنع مخططًا للمقاعد والطاولات؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "اختر الغرض منه، وخذ مخططًا جاهزًا، وغيّر ما تريد."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "كم يكلفني المخطط؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "الصنع والحفظ مجانيان. البائع هو من يدفع إلى LynkOmni، وليس من يصنع المخطط أبدًا."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "أين أموالي؟",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "كيف أصنع مخططًا للمقاعد والطاولات؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "اختر الغرض منه، وخذ مخططًا جاهزًا، وغيّر ما تريد."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "كم يكلفني المخطط؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "الصنع والحفظ مجانيان. البائع هو من يدفع إلى LynkOmni، وليس من يصنع المخطط أبدًا."
    }
   }
  ]

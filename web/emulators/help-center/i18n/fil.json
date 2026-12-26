@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Nang mag-isa: maliliit na bagay lang na walang napipinsala.",
   "ah_b": "Pagkatapos mong pindutin ang {confirm}: mga pagbabago sa trabaho mo.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Iulat ito sa pahina ng kaligtasan. Kung may nakapasok sa account mo, i-lock ito.",
   "hp_a_identity_stolen_t": "May gumagamit ng pangalan o ID ko. Ano ang gagawin ko?",
   "hp_a_identity_stolen_w": "na-hack ang account ko / ninakaw ang pagkakakilanlan ko / may nagbukas ng account sa pangalan ko",
+  "hp_a_layout_costs_b1": "Kapag umorder ka ng bulwagan, mesa o cake gamit ang ayos mo, presyo mismo ng nagbebenta ang babayaran mo at makikita mo muna ang kabuuan. Kinukuha ng LynkOmni ang bahagi nito sa nagbebenta.",
+  "hp_a_layout_costs_b2": "Nagbabayad lang ang negosyo ng bahagi para sa customer na dinala ng LynkOmni. Walang gastos ang sarili nitong mga customer.",
+  "hp_a_layout_costs_s": "Libre ang paggawa at pag-save. Ang nagbebenta ang nagbabayad sa LynkOmni, hindi kailanman ang gumagawa ng ayos.",
+  "hp_a_layout_costs_t": "Magkano sa akin ang isang ayos?",
+  "hp_a_layout_make_b1": "Buksan ang LynkBooking at piliin ang page ng mga ayos. Hilahin ang mesa o hanay para ilipat, o gamitin ang mga button. Puwedeng i-undo ang lahat ng ginawa mo.",
+  "hp_a_layout_make_b2": "Makakapag-save ka ng kahit gaano karaming ayos. Ang hindi ginagamit ng sinuman ay buburahin pagkalipas ng ilang panahon, at sasabihan ka bago iyon.",
+  "hp_a_layout_make_s": "Piliin kung para saan, kumuha ng handang ayos at baguhin ang gusto mo.",
+  "hp_a_layout_make_t": "Paano ako gagawa ng ayos ng mga upuan at mesa?",
   "hp_a_legal_name_where_b1": "Tuwing ipinapasa ito, nakalista ang paggamit sa account mo. Hindi ito mababago ng support staff at ng LynkAssist.",
   "hp_a_legal_name_where_s": "Sa paggamit lang na nakalista sa account mo, gaya ng identity check ng lisensyadong partner, at sinasabihan ka muna.",
   "hp_a_legal_name_where_t": "Saan napupunta ang legal kong pangalan?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Salamat. Isang beses binilang ang sagot mo.",
   "hp_why": "Ano ang mali?",
   "hp_yes": "Oo",
-  "title": "Pahina ng tulong",
-  "hp_a_layout_costs_b1": "Kapag umorder ka ng bulwagan, mesa o cake gamit ang ayos mo, presyo mismo ng nagbebenta ang babayaran mo at makikita mo muna ang kabuuan. Kinukuha ng LynkOmni ang bahagi nito sa nagbebenta.",
-  "hp_a_layout_costs_b2": "Nagbabayad lang ang negosyo ng bahagi para sa customer na dinala ng LynkOmni. Walang gastos ang sarili nitong mga customer.",
-  "hp_a_layout_costs_s": "Libre ang paggawa at pag-save. Ang nagbebenta ang nagbabayad sa LynkOmni, hindi kailanman ang gumagawa ng ayos.",
-  "hp_a_layout_costs_t": "Magkano sa akin ang isang ayos?",
-  "hp_a_layout_make_b1": "Buksan ang LynkBooking at piliin ang page ng mga ayos. Hilahin ang mesa o hanay para ilipat, o gamitin ang mga button. Puwedeng i-undo ang lahat ng ginawa mo.",
-  "hp_a_layout_make_b2": "Makakapag-save ka ng kahit gaano karaming ayos. Ang hindi ginagamit ng sinuman ay buburahin pagkalipas ng ilang panahon, at sasabihan ka bago iyon.",
-  "hp_a_layout_make_s": "Piliin kung para saan, kumuha ng handang ayos at baguhin ang gusto mo.",
-  "hp_a_layout_make_t": "Paano ako gagawa ng ayos ng mga upuan at mesa?"
+  "title": "Pahina ng tulong"
  }
 }

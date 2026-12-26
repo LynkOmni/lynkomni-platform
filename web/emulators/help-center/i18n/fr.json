@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "De lui-même : seulement de petites choses sans danger.",
   "ah_b": "Après votre appui sur {confirm} : des changements dans votre travail.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Signalez-le sur la page de sécurité. Si quelqu’un est entré dans votre compte, verrouillez-le.",
   "hp_a_identity_stolen_t": "Quelqu’un utilise mon nom ou ma pièce d’identité. Que faire ?",
   "hp_a_identity_stolen_w": "mon compte a été piraté / on a volé mon identité / quelqu'un a ouvert un compte à mon nom",
+  "hp_a_layout_costs_b1": "Quand vous commandez une salle, des tables ou un gâteau par votre disposition, vous payez le prix du vendeur et le voyez en entier avant. LynkOmni prend sa part chez le vendeur.",
+  "hp_a_layout_costs_b2": "Un commerce ne paie une part que pour un client amené par LynkOmni. Ses propres clients ne lui coûtent rien.",
+  "hp_a_layout_costs_s": "La créer et l’enregistrer est gratuit. C’est le vendeur qui paie LynkOmni, jamais la personne qui fait la disposition.",
+  "hp_a_layout_costs_t": "Combien me coûte une disposition ?",
+  "hp_a_layout_make_b1": "Ouvrez LynkBooking et choisissez la page des dispositions. Tirez une table ou une rangée pour la déplacer, ou utilisez les boutons. Tout ce que vous faites à la main peut être annulé.",
+  "hp_a_layout_make_b2": "Vous pouvez enregistrer autant de dispositions que vous voulez. Une disposition que personne n’utilise est supprimée après un temps, et vous êtes prévenu avant.",
+  "hp_a_layout_make_s": "Choisissez à quoi elle sert, prenez une disposition prête et changez ce que vous voulez.",
+  "hp_a_layout_make_t": "Comment faire une disposition de sièges et de tables ?",
   "hp_a_legal_name_where_b1": "Chaque fois qu'il est transmis, l'usage est indiqué dans votre compte. Le personnel d'assistance et LynkAssist ne peuvent pas le modifier.",
   "hp_a_legal_name_where_s": "Uniquement vers un usage indiqué dans votre compte, comme une vérification d'identité par un partenaire agréé, et vous en êtes informé d'abord.",
   "hp_a_legal_name_where_t": "Où va mon nom légal ?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Merci. Votre réponse a été comptée une fois.",
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
-  "title": "Page d'aide",
-  "hp_a_layout_costs_b1": "Quand vous commandez une salle, des tables ou un gâteau par votre disposition, vous payez le prix du vendeur et le voyez en entier avant. LynkOmni prend sa part chez le vendeur.",
-  "hp_a_layout_costs_b2": "Un commerce ne paie une part que pour un client amené par LynkOmni. Ses propres clients ne lui coûtent rien.",
-  "hp_a_layout_costs_s": "La créer et l’enregistrer est gratuit. C’est le vendeur qui paie LynkOmni, jamais la personne qui fait la disposition.",
-  "hp_a_layout_costs_t": "Combien me coûte une disposition ?",
-  "hp_a_layout_make_b1": "Ouvrez LynkBooking et choisissez la page des dispositions. Tirez une table ou une rangée pour la déplacer, ou utilisez les boutons. Tout ce que vous faites à la main peut être annulé.",
-  "hp_a_layout_make_b2": "Vous pouvez enregistrer autant de dispositions que vous voulez. Une disposition que personne n’utilise est supprimée après un temps, et vous êtes prévenu avant.",
-  "hp_a_layout_make_s": "Choisissez à quoi elle sert, prenez une disposition prête et changez ce que vous voulez.",
-  "hp_a_layout_make_t": "Comment faire une disposition de sièges et de tables ?"
+  "title": "Page d'aide"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Yenyewe: mambo madogo tu yasiyodhuru chochote.",
   "ah_b": "Baada ya wewe kubonyeza {confirm}: mabadiliko katika kazi yako.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Iripoti kwenye ukurasa wa usalama. Mtu akiwa ameingia kwenye akaunti yako, ifunge.",
   "hp_a_identity_stolen_t": "Mtu anatumia jina au kitambulisho changu. Nifanye nini?",
   "hp_a_identity_stolen_w": "akaunti yangu imedukuliwa / utambulisho wangu umeibiwa / mtu amefungua akaunti kwa jina langu",
+  "hp_a_layout_costs_b1": "Unapoagiza ukumbi, meza au keki kupitia mpangilio wako, unalipa bei ya muuzaji mwenyewe na kuiona yote kwanza. LynkOmni huchukua sehemu yake kwa muuzaji.",
+  "hp_a_layout_costs_b2": "Biashara hulipa sehemu tu kwa mteja aliyeletwa na LynkOmni. Wateja wake yenyewe hawagharimu chochote.",
+  "hp_a_layout_costs_s": "Kutengeneza na kuhifadhi ni bure. Muuzaji ndiye analipa LynkOmni, kamwe si mtu anayetengeneza mpangilio.",
+  "hp_a_layout_costs_t": "Mpangilio unanigharimu nini?",
+  "hp_a_layout_make_b1": "Fungua LynkBooking na uchague ukurasa wa mipangilio. Vuta meza au safu ili kuisogeza, au tumia vitufe. Kila unachofanya kwa mkono kinaweza kutenduliwa.",
+  "hp_a_layout_make_b2": "Unaweza kuhifadhi mipangilio mingi unavyotaka. Ule usiotumiwa na yeyote hufutwa baada ya muda, na unaambiwa kabla.",
+  "hp_a_layout_make_s": "Chagua ni wa nini, chukua mpangilio ulio tayari na ubadilishe unachotaka.",
+  "hp_a_layout_make_t": "Ninatengenezaje mpangilio wa viti na meza?",
   "hp_a_legal_name_where_b1": "Kila linapopitishwa, matumizi huorodheshwa kwenye akaunti yako. Wafanyakazi wa msaada na LynkAssist hawawezi kulibadilisha.",
   "hp_a_legal_name_where_s": "Ni kwa matumizi yaliyoorodheshwa kwenye akaunti yako tu, kama ukaguzi wa utambulisho wa mshirika mwenye leseni, nawe unaambiwa kwanza.",
   "hp_a_legal_name_where_t": "Jina langu la kisheria linaenda wapi?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Asante. Jibu lako limehesabiwa mara moja.",
   "hp_why": "Nini hakikuwa sawa?",
   "hp_yes": "Ndiyo",
-  "title": "Ukurasa wa msaada",
-  "hp_a_layout_costs_b1": "Unapoagiza ukumbi, meza au keki kupitia mpangilio wako, unalipa bei ya muuzaji mwenyewe na kuiona yote kwanza. LynkOmni huchukua sehemu yake kwa muuzaji.",
-  "hp_a_layout_costs_b2": "Biashara hulipa sehemu tu kwa mteja aliyeletwa na LynkOmni. Wateja wake yenyewe hawagharimu chochote.",
-  "hp_a_layout_costs_s": "Kutengeneza na kuhifadhi ni bure. Muuzaji ndiye analipa LynkOmni, kamwe si mtu anayetengeneza mpangilio.",
-  "hp_a_layout_costs_t": "Mpangilio unanigharimu nini?",
-  "hp_a_layout_make_b1": "Fungua LynkBooking na uchague ukurasa wa mipangilio. Vuta meza au safu ili kuisogeza, au tumia vitufe. Kila unachofanya kwa mkono kinaweza kutenduliwa.",
-  "hp_a_layout_make_b2": "Unaweza kuhifadhi mipangilio mingi unavyotaka. Ule usiotumiwa na yeyote hufutwa baada ya muda, na unaambiwa kabla.",
-  "hp_a_layout_make_s": "Chagua ni wa nini, chukua mpangilio ulio tayari na ubadilishe unachotaka.",
-  "hp_a_layout_make_t": "Ninatengenezaje mpangilio wa viti na meza?"
+  "title": "Ukurasa wa msaada"
  }
 }

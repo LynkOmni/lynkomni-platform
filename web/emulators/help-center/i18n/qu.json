@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Kikillanmanta: huch’uy ruwaykunallata, mana imatapas dañaqta.",
   "ah_b": "{confirm} ñit’isqaykimanta: llamk’ayniykipi tikraykuna.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Waqaychay p'anqapi willakuy. Pipas cuentaykiman yaykurqan chayqa, llaviy.",
   "hp_a_identity_stolen_t": "Pipas sutiyta utaq documentoyta llamk'achichkan. Imatam ruwasaq?",
   "hp_a_identity_stolen_w": "cuentayta suwarqanku / pi kasqayta suwarqanku / pipas sutiypi cuentata kicharqan",
+  "hp_a_layout_costs_b1": "Planoykiwan salonta, mesakunata utaq tortata mañakuspaykiqa rantikuqpa precionta paganki, ñawpaqtataq llapanta rikunki. LynkOmniqa rantikuqmanta rakinta hapin.",
+  "hp_a_layout_costs_b2": "Negocioqa LynkOmnipa apamusqan clientellamanta pagan. Kikinpa clientenkunaqa mana imatapas gastachinchu.",
+  "hp_a_layout_costs_s": "Ruway waqaychaypas mana pagayuqmi. Rantikuqmi LynkOmniman pagan, manam plano ruwaqchu.",
+  "hp_a_layout_costs_t": "Haykatam huk plano gastachiwan?",
+  "hp_a_layout_make_b1": "LynkBookingta kichariy, planokunapa paginanta akllay. Mesata utaq filata aysay kuyuchinaykipaq, utaq botonkunata ñitiy. Makiykiwan ruwasqaykiqa kutichiyta atikunmi.",
+  "hp_a_layout_make_b2": "Munasqayki hina achka planokunata waqaychayta atinki. Mana pipas llamkachisqanqa pichasqam kanqa, chay ñawpaqta willasunkiku.",
+  "hp_a_layout_make_s": "Imapaq kasqanta akllay, ruwasqa planota hapiy, munasqaykitataq tikray.",
+  "hp_a_layout_make_t": "Imaynatam tiyanakunapa mesakunapa planonta ruwani?",
   "hp_a_legal_name_where_b1": "Sapa kuti quptinku, chay llamk'achiy cuentaykipi qillqasqa kachkan. Yanapaq llamk'aqkunapas LynkAssistpas manam tikrayta atinkuchu.",
   "hp_a_legal_name_where_s": "Cuentaykipi qillqasqa llamk'achiyllaman, ahinataq licenciayuq masipa identidad qhawayninman, ñawpaqtataq willasunki.",
   "hp_a_legal_name_where_t": "¿Maymantaq legal sutiy rin?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Añay. Kutichiyniyki huk kutilla yupasqa karqan.",
   "hp_why": "¿Imataq mana allinchu karqan?",
   "hp_yes": "Arí",
-  "title": "Yanapay p'anqa",
-  "hp_a_layout_costs_b1": "Planoykiwan salonta, mesakunata utaq tortata mañakuspaykiqa rantikuqpa precionta paganki, ñawpaqtataq llapanta rikunki. LynkOmniqa rantikuqmanta rakinta hapin.",
-  "hp_a_layout_costs_b2": "Negocioqa LynkOmnipa apamusqan clientellamanta pagan. Kikinpa clientenkunaqa mana imatapas gastachinchu.",
-  "hp_a_layout_costs_s": "Ruway waqaychaypas mana pagayuqmi. Rantikuqmi LynkOmniman pagan, manam plano ruwaqchu.",
-  "hp_a_layout_costs_t": "Haykatam huk plano gastachiwan?",
-  "hp_a_layout_make_b1": "LynkBookingta kichariy, planokunapa paginanta akllay. Mesata utaq filata aysay kuyuchinaykipaq, utaq botonkunata ñitiy. Makiykiwan ruwasqaykiqa kutichiyta atikunmi.",
-  "hp_a_layout_make_b2": "Munasqayki hina achka planokunata waqaychayta atinki. Mana pipas llamkachisqanqa pichasqam kanqa, chay ñawpaqta willasunkiku.",
-  "hp_a_layout_make_s": "Imapaq kasqanta akllay, ruwasqa planota hapiy, munasqaykitataq tikray.",
-  "hp_a_layout_make_t": "Imaynatam tiyanakunapa mesakunapa planonta ruwani?"
+  "title": "Yanapay p'anqa"
  }
 }

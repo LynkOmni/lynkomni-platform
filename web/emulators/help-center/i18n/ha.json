@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Da kansa: ƙananan abubuwa kawai da ba sa cutar da komai.",
   "ah_b": "Bayan ka danna {confirm}: sauyi a aikinka.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Kai rahoto a shafin tsaro. Idan wani ya shiga asusunka, kulle shi.",
   "hp_a_identity_stolen_t": "Wani yana amfani da sunana ko katin shaidata. Me zan yi?",
   "hp_a_identity_stolen_w": "an yi kutse a asusuna / an sace shaidata / wani ya buɗe asusu da sunana",
+  "hp_a_layout_costs_b1": "Idan ka yi odar ɗaki, tebura ko kek ta tsarinka, kana biyan farashin mai sayarwa kuma ka fara ganin duka. LynkOmni tana ɗaukar rabonta daga mai sayarwa.",
+  "hp_a_layout_costs_b2": "Sana'a tana biyan rabo ne kawai na abokin cinikin da LynkOmni ta kawo. Abokan cinikinta na kanta ba sa cin komai.",
+  "hp_a_layout_costs_s": "Yin tsari da adana shi kyauta ne. Mai sayarwa ne yake biyan LynkOmni, ba mai yin tsarin ba.",
+  "hp_a_layout_costs_t": "Nawa tsari yake ci mini?",
+  "hp_a_layout_make_b1": "Buɗe LynkBooking ka zaɓi shafin tsare. Ja tebur ko layi don matsar da shi, ko yi amfani da maɓallai. Duk abin da ka yi da hannu ana iya mayar da shi.",
+  "hp_a_layout_make_b2": "Za ka iya adana tsari yadda kake so. Wanda babu mai amfani da shi ana goge shi bayan wani lokaci, kuma ana gaya maka kafin haka.",
+  "hp_a_layout_make_s": "Zaɓi abin da za a yi da shi, ɗauki tsari da aka shirya ka canza abin da kake so.",
+  "hp_a_layout_make_t": "Yaya zan yi tsarin kujeru da tebura?",
   "hp_a_legal_name_where_b1": "Duk lokacin da aka miƙa shi, ana jera amfanin a asusunka. Ma'aikatan tallafi da LynkAssist ba za su iya canza shi ba.",
   "hp_a_legal_name_where_s": "Sai ga amfanin da aka jera a asusunka, kamar binciken shaidar abokin hulɗa mai lasisi, kuma ana gaya maka da farko.",
   "hp_a_legal_name_where_t": "Ina sunana na doka yake zuwa?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Mun gode. An ƙidaya amsarka sau ɗaya.",
   "hp_why": "Me ya kasance ba daidai ba?",
   "hp_yes": "Eh",
-  "title": "Shafin taimako",
-  "hp_a_layout_costs_b1": "Idan ka yi odar ɗaki, tebura ko kek ta tsarinka, kana biyan farashin mai sayarwa kuma ka fara ganin duka. LynkOmni tana ɗaukar rabonta daga mai sayarwa.",
-  "hp_a_layout_costs_b2": "Sana'a tana biyan rabo ne kawai na abokin cinikin da LynkOmni ta kawo. Abokan cinikinta na kanta ba sa cin komai.",
-  "hp_a_layout_costs_s": "Yin tsari da adana shi kyauta ne. Mai sayarwa ne yake biyan LynkOmni, ba mai yin tsarin ba.",
-  "hp_a_layout_costs_t": "Nawa tsari yake ci mini?",
-  "hp_a_layout_make_b1": "Buɗe LynkBooking ka zaɓi shafin tsare. Ja tebur ko layi don matsar da shi, ko yi amfani da maɓallai. Duk abin da ka yi da hannu ana iya mayar da shi.",
-  "hp_a_layout_make_b2": "Za ka iya adana tsari yadda kake so. Wanda babu mai amfani da shi ana goge shi bayan wani lokaci, kuma ana gaya maka kafin haka.",
-  "hp_a_layout_make_s": "Zaɓi abin da za a yi da shi, ɗauki tsari da aka shirya ka canza abin da kake so.",
-  "hp_a_layout_make_t": "Yaya zan yi tsarin kujeru da tebura?"
+  "title": "Shafin taimako"
  }
 }

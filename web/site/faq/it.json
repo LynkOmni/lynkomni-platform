@@ -101,10 +101,10 @@
   },
   {
    "@type": "Question",
-   "name": "Scegli i tuoi suoni",
+   "name": "Scelga i Suoi suoni",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "LynkOmni usa i suoni di questo dispositivo. Scegli un suono per ogni gruppo e modificalo come vuoi. I tuoi suoni restano su questo dispositivo."
+    "text": "LynkOmni usa i suoni di questo dispositivo. Scelga un suono per ogni gruppo e lo modifichi come vuole. I Suoi suoni restano su questo dispositivo."
    }
   },
   {
@@ -153,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Decida prima di iniziare quanto denaro e tempo può permettersi di perdere, e si fermi quando ci arriva."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come faccio una pianta di posti e tavoli?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scelga a che cosa serve, prenda una pianta pronta e cambi ciò che vuole."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quanto mi costa una pianta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Crearla e salvarla è gratuito. È il venditore a pagare LynkOmni, mai chi fa la pianta."
    }
   },
   {
@@ -265,22 +281,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Una persona ha accertato che violava una regola. Le diciamo quale e perché."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Come faccio una pianta di posti e tavoli?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Scelga a che cosa serve, prenda una pianta pronta e cambi ciò che vuole."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Quanto mi costa una pianta?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Crearla e salvarla è gratuito. È il venditore a pagare LynkOmni, mai chi fa la pianta."
    }
   }
  ]

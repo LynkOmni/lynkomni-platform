@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Ubwayo: utuntu duto gusa tutagira icyo twangiza.",
   "ah_b": "Nyuma yo gukanda {confirm}: impinduka mu kazi kawe.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Bimenyeshe ku rupapuro rw’umutekano. Niba hari uwinjiye muri konti yawe, yifunge.",
   "hp_a_identity_stolen_t": "Hari umuntu ukoresha izina cyangwa indangamuntu yanjye. Nkore iki?",
   "hp_a_identity_stolen_w": "konti yanjye yibwe / umwirondoro wanjye wibwe / umuntu yafunguye konti mu izina ryanjye",
+  "hp_a_layout_costs_b1": "Iyo utumije icyumba, ameza cyangwa umugati ukoresheje igishushanyo, wishyura igiciro cy’ugurisha kandi ubanza kukibona cyose. LynkOmni ifata umugabane wayo ku ugurisha.",
+  "hp_a_layout_costs_b2": "Ubucuruzi bwishyura umugabane gusa ku mukiriya wazanywe na LynkOmni. Abakiriya babwo bwite nta kintu batwara.",
+  "hp_a_layout_costs_s": "Gukora no kubika ni ubuntu. Ugurisha ni we wishyura LynkOmni, si ukora igishushanyo.",
+  "hp_a_layout_costs_t": "Igishushanyo kintwara iki?",
+  "hp_a_layout_make_b1": "Fungura LynkBooking uhitemo urupapuro rw’ibishushanyo. Kurura ameza cyangwa umurongo kugira ngo ubyimure, cyangwa ukoreshe utubuto. Ibyo ukoze n’intoki byose bishobora gusubizwa inyuma.",
+  "hp_a_layout_make_b2": "Ushobora kubika ibishushanyo byose ushaka. Icyo nta wukoresha gisibwa nyuma y’igihe, kandi ubimenyeshwa mbere.",
+  "hp_a_layout_make_s": "Hitamo icyo kigenewe, fata igishushanyo cyateguwe maze uhindure ibyo ushaka.",
+  "hp_a_layout_make_t": "Nakora nte igishushanyo cy’intebe n’ameza?",
   "hp_a_legal_name_where_b1": "Buri gihe ritanzwe, ikoreshwa ryandikwa muri konti yawe. Abakozi b'ubufasha na LynkAssist ntibashobora kurihindura.",
   "hp_a_legal_name_where_s": "Rijya gusa ku ikoreshwa ryanditse muri konti yawe, nk'igenzura ry'umwirondoro rikozwe n'umufatanyabikorwa ufite uruhushya, kandi ubanza kubimenyeshwa.",
   "hp_a_legal_name_where_t": "Izina ryanjye ryemewe n'amategeko rijya he?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Murakoze. Igisubizo cyawe cyabazwe rimwe.",
   "hp_why": "Ni iki kitari kimeze neza?",
   "hp_yes": "Yego",
-  "title": "Urupapuro rw'ubufasha",
-  "hp_a_layout_costs_b1": "Iyo utumije icyumba, ameza cyangwa umugati ukoresheje igishushanyo, wishyura igiciro cy’ugurisha kandi ubanza kukibona cyose. LynkOmni ifata umugabane wayo ku ugurisha.",
-  "hp_a_layout_costs_b2": "Ubucuruzi bwishyura umugabane gusa ku mukiriya wazanywe na LynkOmni. Abakiriya babwo bwite nta kintu batwara.",
-  "hp_a_layout_costs_s": "Gukora no kubika ni ubuntu. Ugurisha ni we wishyura LynkOmni, si ukora igishushanyo.",
-  "hp_a_layout_costs_t": "Igishushanyo kintwara iki?",
-  "hp_a_layout_make_b1": "Fungura LynkBooking uhitemo urupapuro rw’ibishushanyo. Kurura ameza cyangwa umurongo kugira ngo ubyimure, cyangwa ukoreshe utubuto. Ibyo ukoze n’intoki byose bishobora gusubizwa inyuma.",
-  "hp_a_layout_make_b2": "Ushobora kubika ibishushanyo byose ushaka. Icyo nta wukoresha gisibwa nyuma y’igihe, kandi ubimenyeshwa mbere.",
-  "hp_a_layout_make_s": "Hitamo icyo kigenewe, fata igishushanyo cyateguwe maze uhindure ibyo ushaka.",
-  "hp_a_layout_make_t": "Nakora nte igishushanyo cy’intebe n’ameza?"
+  "title": "Urupapuro rw'ubufasha"
  }
 }

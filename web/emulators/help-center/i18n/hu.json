@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "Magától: csak apróságokat, amelyek semminek sem ártanak.",
   "ah_b": "A(z) {confirm} gomb megnyomása után: változások a munkájában.",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "Jelentse a biztonsági oldalon. Ha valaki bejutott a fiókjába, zárolja.",
   "hp_a_identity_stolen_t": "Valaki a nevemet vagy az igazolványomat használja. Mit tegyek?",
   "hp_a_identity_stolen_w": "feltörték a fiókomat / ellopták a személyazonosságomat / valaki fiókot nyitott a nevemben",
+  "hp_a_layout_costs_b1": "Ha az elrendezésen át termet, asztalt vagy tortát rendel, az eladó saját árát fizeti, és azt előre teljesen látja. A LynkOmni az eladótól veszi ki a részét.",
+  "hp_a_layout_costs_b2": "Egy vállalkozás csak a LynkOmni által hozott ügyfél után fizet részt. A saját ügyfelei semmibe sem kerülnek.",
+  "hp_a_layout_costs_s": "A készítés és a mentés ingyenes. Az eladó fizet a LynkOmninak, soha nem az, aki az elrendezést készíti.",
+  "hp_a_layout_costs_t": "Mennyibe kerül nekem egy elrendezés?",
+  "hp_a_layout_make_b1": "Nyissa meg a LynkBookingot, és válassza az elrendezések oldalát. Húzza az asztalt vagy a sort az áthelyezéshez, vagy használja a gombokat. Minden kézzel végzett lépés visszavonható.",
+  "hp_a_layout_make_b2": "Annyi elrendezést menthet, amennyit szeretne. Amelyiket senki sem használja, egy idő után törlődik, és erről előre szólunk.",
+  "hp_a_layout_make_s": "Válassza ki, mire való, vegyen egy kész elrendezést, és módosítsa, amit szeretne.",
+  "hp_a_layout_make_t": "Hogyan készítek elrendezést ülésekből és asztalokból?",
   "hp_a_legal_name_where_b1": "Minden alkalommal, amikor továbbadják, a felhasználás szerepel a fiókjában. Az ügyfélszolgálat munkatársai és a LynkAssist nem módosíthatják.",
   "hp_a_legal_name_where_s": "Csak a fiókjában felsorolt felhasználáshoz, például egy engedéllyel rendelkező partner személyazonosság-ellenőrzéséhez, és Ön előbb értesül róla.",
   "hp_a_legal_name_where_t": "Hová kerül a hivatalos nevem?",
@@ -275,14 +283,6 @@
   "hp_thanks": "Köszönjük. A válaszát egyszer számoltuk.",
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
-  "title": "Súgóoldal",
-  "hp_a_layout_costs_b1": "Ha az elrendezésen át termet, asztalt vagy tortát rendel, az eladó saját árát fizeti, és azt előre teljesen látja. A LynkOmni az eladótól veszi ki a részét.",
-  "hp_a_layout_costs_b2": "Egy vállalkozás csak a LynkOmni által hozott ügyfél után fizet részt. A saját ügyfelei semmibe sem kerülnek.",
-  "hp_a_layout_costs_s": "A készítés és a mentés ingyenes. Az eladó fizet a LynkOmninak, soha nem az, aki az elrendezést készíti.",
-  "hp_a_layout_costs_t": "Mennyibe kerül nekem egy elrendezés?",
-  "hp_a_layout_make_b1": "Nyissa meg a LynkBookingot, és válassza az elrendezések oldalát. Húzza az asztalt vagy a sort az áthelyezéshez, vagy használja a gombokat. Minden kézzel végzett lépés visszavonható.",
-  "hp_a_layout_make_b2": "Annyi elrendezést menthet, amennyit szeretne. Amelyiket senki sem használja, egy idő után törlődik, és erről előre szólunk.",
-  "hp_a_layout_make_s": "Válassza ki, mire való, vegyen egy kész elrendezést, és módosítsa, amit szeretne.",
-  "hp_a_layout_make_t": "Hogyan készítek elrendezést ülésekből és asztalokból?"
+  "title": "Súgóoldal"
  }
 }

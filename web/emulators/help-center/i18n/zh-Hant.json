@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "332c8e138f98b48b0b65e0289fd81997ff5eb4d6f4b2e214eadef9ffd8b659a3",
+ "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
  "texts": {
   "ah_a": "自行處理：只限無害的小事。",
   "ah_b": "在您按下「{confirm}」之後：對您工作內容的變更。",
@@ -92,6 +92,14 @@
   "hp_a_identity_stolen_s": "請在安全頁面上檢舉。如果有人進入了您的帳戶，請將其鎖定。",
   "hp_a_identity_stolen_t": "有人在使用我的姓名或證件。我該怎麼辦？",
   "hp_a_identity_stolen_w": "我的帳號被盜了 / 我的身分被盜用了 / 有人用我的名字開了帳號",
+  "hp_a_layout_costs_b1": "透過配置圖訂場地、桌子或蛋糕時，您支付商家自己的價格，並先看到全部金額。LynkOmni 從商家那裡收取份額。",
+  "hp_a_layout_costs_b2": "商家只為 LynkOmni 帶來的客戶支付份額。它自己的客戶不花一分錢。",
+  "hp_a_layout_costs_s": "製作和儲存都免費。付錢給 LynkOmni 的是商家，絕不是製作配置圖的人。",
+  "hp_a_layout_costs_t": "配置圖要花我多少錢？",
+  "hp_a_layout_make_b1": "開啟 LynkBooking 並選擇配置圖頁面。拖動桌子或一排座位來移動，也可以用按鈕。手動做的一切都能復原。",
+  "hp_a_layout_make_b2": "您可以儲存任意數量的配置圖。沒人使用的會在一段時間後刪除，我們會提前告訴您。",
+  "hp_a_layout_make_s": "選擇用途，取一個現成配置圖，再改您想改的。",
+  "hp_a_layout_make_t": "如何製作座位和桌子的配置圖？",
   "hp_a_legal_name_where_b1": "每次傳遞時，用途都會列在您的帳戶中。支援人員和 LynkAssist 無法變更它。",
   "hp_a_legal_name_where_s": "只會用於您帳戶中列出的用途，例如持牌合作夥伴的身分查驗，並且會先告知您。",
   "hp_a_legal_name_where_t": "我的法定姓名會去哪裡？",
@@ -275,14 +283,6 @@
   "hp_thanks": "謝謝。您的回答已計入一次。",
   "hp_why": "哪裡不對？",
   "hp_yes": "有",
-  "title": "說明頁面",
-  "hp_a_layout_costs_b1": "透過配置圖訂場地、桌子或蛋糕時，您支付商家自己的價格，並先看到全部金額。LynkOmni 從商家那裡收取份額。",
-  "hp_a_layout_costs_b2": "商家只為 LynkOmni 帶來的客戶支付份額。它自己的客戶不花一分錢。",
-  "hp_a_layout_costs_s": "製作和儲存都免費。付錢給 LynkOmni 的是商家，絕不是製作配置圖的人。",
-  "hp_a_layout_costs_t": "配置圖要花我多少錢？",
-  "hp_a_layout_make_b1": "開啟 LynkBooking 並選擇配置圖頁面。拖動桌子或一排座位來移動，也可以用按鈕。手動做的一切都能復原。",
-  "hp_a_layout_make_b2": "您可以儲存任意數量的配置圖。沒人使用的會在一段時間後刪除，我們會提前告訴您。",
-  "hp_a_layout_make_s": "選擇用途，取一個現成配置圖，再改您想改的。",
-  "hp_a_layout_make_t": "如何製作座位和桌子的配置圖？"
+  "title": "說明頁面"
  }
 }

@@ -1094,6 +1094,10 @@
     {
      "file": "merchant/agent.py",
      "token": "SANDBOX"
+    },
+    {
+     "file": "services/essential_partners.py",
+     "token": "SandboxEssential"
     }
    ],
    "when_off": {
@@ -5090,6 +5094,21 @@
    ],
    "done_when": "A licensed partner is connected through the Partner Hub and PlanVoice has its real adapter; a pharmacist and speakers of each language approved how the medicines and the numbers sound; and a real button phone was called in that country, with keys and sound working.",
    "blocks_note": "a real medicine call to a person"
+  },
+  {
+   "id": "assistant_answer_sources",
+   "name": "Outside assistants whose answers LynkQuery shows (the customer's own account)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Each assistant needs its own terms read and a connection made with the customer's own key; until then two made-up assistants answer in practice.",
+   "placeholders": [
+    {
+     "file": "services/query_partners.py",
+     "token": "SandboxAnswerSource"
+    }
+   ],
+   "done_when": "At least one assistant's terms allow it, its connection passes the shared tests, and the customer's own key is kept only as a secret reference.",
+   "blocks_note": "LynkQuery's answers from outside assistants"
   }
  ],
  "user_actions": [

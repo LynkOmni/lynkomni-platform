@@ -23,7 +23,7 @@
   "oc_over_hours": "Horas por encima del límite",
   "oc_room": "Máximo de personas al mismo tiempo",
   "oc_room_help": "Deje esto vacío si no hay límite. La puerta nunca detiene a nadie; usted solo ve un aviso aquí.",
-  "oc_sample": "Cifras de ejemplo para probar la página. Tus propios registros aparecen aquí en cuanto uses el servicio.",
+  "oc_sample": "Cifras de ejemplo para probar la página. Sus propios registros aparecen aquí en cuanto use el servicio.",
   "oc_title": "Ocupación del lugar",
   "oc_top": "Número más alto hasta ahora",
   "oc_total": "Aquí solo se guardan totales, nunca quién estaba dentro.",

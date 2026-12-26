@@ -5,12 +5,12 @@ import { roundDiv } from "./books.js";
 import { LAYOUT_MONEY } from "./layoutmoney.generated.js";
 import { LmBad } from "./layoutmoney.js";
 
-const LS_RULES = LAYOUT_MONEY.sell, lsWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+const LS_RULES = LAYOUT_MONEY.sell, laySellWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 export type LsRole = "setup" | "waiter" | "security";
 /** The price of workers for the day: rates are for one person and one hour, quarters is how long in quarters of an hour. */
 export function lsWorkers(rates: Readonly<Record<string, number>>, ask: Readonly<Record<string, number>>, quarters: number): number {
-  if (!lsWhole(quarters) || quarters < LS_RULES.least_quarters || quarters > LS_RULES.most_quarters) throw new LmBad("hours"); const l = Object.entries(ask);
-  if (!l.length || l.some(([r, n]) => !(LS_RULES.roles as readonly string[]).includes(r) || !Object.hasOwn(rates, r) || !lsWhole(n) || n < 1) || l.reduce((a, [, n]) => a + n, 0) > LS_RULES.most_people) throw new LmBad("people");
+  if (!laySellWhole(quarters) || quarters < LS_RULES.least_quarters || quarters > LS_RULES.most_quarters) throw new LmBad("hours"); const l = Object.entries(ask);
+  if (!l.length || l.some(([r, n]) => !(LS_RULES.roles as readonly string[]).includes(r) || !Object.hasOwn(rates, r) || !laySellWhole(n) || n < 1) || l.reduce((a, [, n]) => a + n, 0) > LS_RULES.most_people) throw new LmBad("people");
   return roundDiv(l.reduce((a, [r, n]) => a + rates[r]! * n, 0) * quarters, LS_RULES.quarters);
 }
 interface LsBook { parts?: readonly object[] }
@@ -20,4 +20,4 @@ const lsShape = (b: LsBook): string => JSON.stringify((b.parts ?? []).map((p) =>
 export const lsOwnWork = (b: LsBook, ready: readonly LsBook[]): boolean => { if (!b.parts?.length) return false; const s = lsShape(b); return ready.every((r) => lsShape(r) !== s); };
 export interface LsFigures { one: number; share: number; gets: number; all: number; all_share: number; all_gets: number }
 /** What a business sees before it switches on: for one place, and if all of them are taken. */
-export function lsFigures(places: number, price: number, share: number): LsFigures { if (![places, price, share].every(lsWhole)) throw new LmBad("number"); const gets = Math.max(0, price - share); return { one: price, share, gets, all: places * price, all_share: places * share, all_gets: places * gets }; }
+export function lsFigures(places: number, price: number, share: number): LsFigures { if (![places, price, share].every(laySellWhole)) throw new LmBad("number"); const gets = Math.max(0, price - share); return { one: price, share, gets, all: places * price, all_share: places * share, all_gets: places * gets }; }
