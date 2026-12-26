@@ -12,6 +12,9 @@ import { LiveTimetable } from "../src/schooltime.js";
 import type { StNeed } from "../src/schooltime.js";
 import { LiveSchoolYears } from "../src/schoolyears.js";
 import type { SyOp } from "../src/schoolyears.js";
+import { LiveFamilies } from "../src/schoolfamilies.js";
+import { LiveRota } from "../src/schoolrota.js";
+import { LiveTeaching } from "../src/schoolteach.js";
 
 const OFFICE: ScStaff[] = ([["johnny", "head"], ["own", "owner"], ["off", "office"], ["bur", "bursar"], ["nur", "nurse"], ["cou", "counsellor"], ["dri", "driver"]] as const).map(([id, role]) => ({ id, name: id, role }));
 const DAYS = ["2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18"];
@@ -226,4 +229,64 @@ test("SCH-20: 1,000 learners and three years of marks move in, and one wrong lin
   assert.equal(y.moveIn("johnny", "learners", H, rows, "day_first").n, 1000); assert.equal(s.roll(s.classes[0]!.id).length, 25); assert.equal(s.learners[0]!.since, "2024-09-02"); assert.equal(new Set(s.guardians.map((g) => g.household)).size, 500);
   const M = rows.flatMap((r) => ["2023", "2024", "2025"].map((yr, k) => [r[0]!, yr, "Maths", String(60 + k * 7)])); assert.equal(y.moveIn("johnny", "past_marks", ["learner_ref", "year", "subject", "mark"], M).n, 3000);
   assert.ok(s.learners.every((l) => y.average(l.id) === 6700)); assert.equal(y.moveIn("johnny", "learners", H, rows.slice(0, 1), "day_first").errors![0]!.issue, "duplicate_ref"); assert.equal(kids.length, 40);      // (60 + 67 + 74) / 3 = 67
+});
+
+// ---- SCH-21 to SCH-26: teaching, families and the rota (the parts built after the first twenty) ----
+
+test("SCH-21: ten classes, 300 points of curriculum, and only what was really taught counts", () => {
+  const { c, s, t1, cls } = world(10, 1); c.day = "2026-09-07"; let k = 0; const T = new LiveTeaching(s, () => `S-${++k}`), all: string[][] = [];
+  for (const [i, x] of cls.entries()) all[i] = Array.from({ length: 30 }, (_, j) => T.addPoint("johnny", { cls: x, subject: "Maths", text: `Point ${j + 1}`, source: "National curriculum, 2025" }).id!);
+  const day = (n: number): string => new Date(Date.UTC(2026, 8, 7 + Math.floor(n / 5) * 7 + (n % 5))).toISOString().slice(0, 10), plan = (i: number, n: number, p: number[], from = ""): string => T.plan(`t${i}`, { cls: cls[i]!, subject: "Maths", day: day(n), title: `Lesson ${n + 1}`, points: p.map((j) => all[i]![j]!), minutes: 45, steps: "" }, from).id!;
+  const ids = cls.map((_, i) => Array.from({ length: 15 }, (_x, n) => plan(i, n, [2 * n, 2 * n + 1]))); plan(0, 0, [28, 29], "lynkassist");
+  assert.equal(T.taught("t0", ids[0]![1]!).why, "too_early"); c.day = "2026-09-25";                                    // the 15th school day
+  for (const [i, x] of ids.entries()) { for (const id of x.slice(0, i + 6)) assert.ok(T.taught(i === 3 ? "johnny" : `t${i}`, id).ok); T.taught(`t${i}`, plan(i, 14, [0, 1])); }   // class 4 was covered by the head; everyone repeats points 1 and 2
+  // class i taught i + 6 lessons of two points: 12, 14, ... 30 of 30. The repeated lesson adds nothing.
+  assert.deepEqual(cls.map((x) => T.covered(x, "Maths").bp), [4000, 4667, 5333, 6000, 6667, 7333, 8000, 8667, 9333, 10000]);
+  const r = T.report("johnny", t1)!; assert.equal(sum(r.curriculum.map((x) => x.taught)), 210, "12 + 14 + ... + 30 = 10 x 21"); assert.deepEqual(r.lessons, { planned: 160, taught: 115 }, "10 x 16, LynkAssist's draft left out; 6 + 7 + ... + 15 = 105, and 10 repeats");
+  assert.equal(cls.reduce((n, x) => n + T.untold(x).length, 0), 36, "45 were never said to be taught; the 15th lesson of nine classes is for today"); assert.equal(T.report("t0", t1), null);
+});
+
+test("SCH-22: a week of homework from three teachers fits the evening, and 40 paper sheets find their learner", () => {
+  const { c, s, kids } = world(1, 40); c.day = "2026-09-07"; const x = s.addClass("off", "Mixed", "t0", [{ subject: "Maths", teacher: "t0" }, { subject: "Science", teacher: "t0" }, { subject: "English", teacher: "t0" }]).id!; let k = 0; const T = new LiveTeaching(s, () => `S-${++k}`);
+  const give = (subject: string, due: string, minutes: number) => T.setHomework("t0", { cls: x, subject, title: subject, due, minutes });
+  assert.ok(give("Maths", "2026-09-11", 120).ok); assert.ok(give("Science", "2026-09-09", 50).ok);                     // Mon to Thu 30 each; Mon and Tue 25 more = 55, 55, 30, 30
+  assert.deepEqual(give("English", "2026-09-08", 20).over, [{ day: "2026-09-07", minutes: 75 }]); assert.deepEqual(give("English", "2026-09-10", 20).over, [{ day: "2026-09-07", minutes: 62 }, { day: "2026-09-08", minutes: 62 }], "7 + 7 + 6");
+  assert.ok(give("English", "2026-09-10", 15).ok); assert.deepEqual([...T.evenings(x).values()], [60, 60, 35, 30]); c.day = "2026-09-11"; assert.ok(give("Maths", "2026-09-14", 180).ok, "Friday, Saturday and Sunday: 60 each"); assert.equal(give("Science", "2026-09-14", 5).why, "too_much");
+  c.day = "2026-09-07"; const cls = s.classes[0]!.id, h = T.setHomework("t0", { cls, subject: "Maths", title: "Page 12", due: "2026-09-08", minutes: 30 }).id!, p = T.paper("t0", h)!; assert.equal(new Set(p.map((y) => y.code)).size, 40);
+  const back = p.slice(0, 37).reverse(); for (const y of back.slice(0, 30)) assert.equal(T.scan("t0", y.code).learner, y.learner); c.day = "2026-09-09"; assert.equal(T.missing(h).length, 10); for (const y of back) T.scan("t0", y.code);      // all 37 once more: 30 change nothing
+  const st = kids[0]!.map((l) => T.stateOf(h, l)); assert.deepEqual(["handed_in", "late", "open"].map((w) => st.filter((z) => z === w).length), [30, 7, 3]); assert.deepEqual(T.missing(h), p.slice(37).map((y) => y.learner));
+});
+
+test("SCH-23: the school floods: 2,000 learners, 1,200 families, each told once, and 300 still to call", () => {
+  const { c, s, cls } = world(50, 0); c.day = "2026-09-07"; const L = Array.from({ length: 2000 }, (_, i) => { const l = s.enrol("off", { name: `L${i}`, adult: false, cls: cls[i % 50]! }).id!; s.addGuardian("off", l, `g${i % 1200}`, `h${i % 1200}`, ""); if (i < 100) { s.addGuardian("off", l, `x${i}`, `y${i}`, ""); s.limit("johnny", l, `x${i}`, "no_contact", `Court order ${i}`); } return l; });
+  const got: Record<string, number> = {}, F = new LiveFamilies(s, () => "K7QM-1WXP", (p) => { got[p] = (got[p] ?? 0) + 1; }), d = { kind: "urgent" as const, title: "School is closed", text: "Flood in the yard", classes: [] };
+  assert.equal(F.write("off", d).why, "not_allowed"); const id = F.write("johnny", d).id!; assert.equal(Object.keys(got).length, 1200); assert.ok(Object.values(got).every((n) => n === 1), "800 have two children and hear once"); assert.ok(!Object.keys(got).some((p) => p.startsWith("x")), "none of the 100 kept away");
+  for (let i = 0; i < 900; i++) assert.ok(F.seen(`g${i}`, id).ok); assert.equal(F.unread("off", id)!.length, 300); assert.equal(F.seen("x5", id).why, "not_allowed"); assert.equal(F.approve("own", id).why, "state"); assert.equal(L.length, 2000);
+});
+
+test("SCH-24: a trip for 300 with parents who disagree, and new words that start again", () => {
+  const { c, s, cls } = world(10, 0); c.day = "2026-09-07"; const L = Array.from({ length: 300 }, (_, i) => { const l = s.enrol("off", { name: `L${i}`, adult: false, cls: cls[i % 10]! }).id!; for (const p of ["a", "b"]) s.addGuardian("off", l, `${p}${i}`, `${p}h${i}`, ""); return l; }), F = new LiveFamilies(s, () => "K7QM-1WXP", () => undefined);
+  const d = { title: "Museum", text: "By bus on Friday", classes: cls, due: "2026-09-10" }, id = F.ask("off", d).id!, say = (i: number, p: string, yes: boolean): void => { assert.ok(F.answer(`${p}${i}`, id, L[i]!, yes).ok); };
+  for (let i = 0; i < 285; i++) { say(i, "a", i < 275); if (i < 240) say(i, "b", true); else if (i < 260) say(i, "b", false); else if (i >= 275) say(i, "b", false); }
+  // 240 both yes, 20 differ, 15 one yes and one silent, 10 both no, 15 nobody
+  const n = F.tally(id); assert.deepEqual([n.yes.length, n.differ.length, n.no.length, n.none.length], [255, 20, 10, 15]); const go = (): number => L.filter((l) => F.allowed(id, l)).length; assert.equal(go(), 255);
+  for (let i = 240; i < 252; i++) assert.ok(F.settle("johnny", id, L[i]!, true, "Spoke with both").ok); assert.equal(go(), 267); say(0, "b", false); assert.equal(go(), 266, "a yes taken back"); assert.equal(F.answer("a1", id, L[2]!, true).why, "not_allowed");
+  const two = F.ask("off", { ...d, text: "By train on Friday" }, id).id!; assert.equal(L.filter((l) => F.allowed(two, l)).length, 0); c.day = "2026-09-11"; assert.equal(F.answer("a1", two, L[1]!, true).why, "too_late");
+});
+
+test("SCH-25: six weeks of gate, yard and lunch for 20 people, one closed day, and the next rota evens it out", () => {
+  const { c, s } = world(18, 0); c.day = "2026-09-07"; s.close("johnny", "2026-09-23"); const wd = (d: string): number => (new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7, teach = (w: string, d: string, a: number, b: number): boolean => w.startsWith("t") && Number(w.slice(1)) % 5 === wd(d) && a < 780 && b > 700;      // each teacher teaches over lunch one day a week
+  const R = new LiveRota(s, teach), all = [0, 1, 2, 3, 4]; for (const [name, from, to, people] of [["Gate", 450, 480, 2], ["Yard", 600, 620, 3], ["Lunch", 720, 765, 2]] as const) assert.ok(R.addDuty("off", { name, days: all, from, to, people }).ok);
+  const r = R.propose("off", "2026-09-07", "2026-10-16"); assert.equal(r.open, 0); const T = R.rotas[0]!.turns; assert.equal(T.length, 203, "29 school days x 7 places"); const m = Object.values(R.minutes(T)); assert.equal(sum(m), 6090, "29 x (60 + 60 + 90)"); assert.equal(m.length, 21, "18 teachers, the head, the office and the bursar"); assert.ok(Math.max(...m) - Math.min(...m) <= 45, `6,090 over 21 people is 290 each: ${Math.min(...m)} to ${Math.max(...m)}`);
+  for (const t of T) { const d = R.duty(t.duty)!; assert.ok(!teach(t.who!, t.day, d.from, d.to)); } assert.equal(new Set(T.map((t) => `${t.duty}/${t.day}/${t.who}`)).size, 203, "nobody stands twice in one place");
+  assert.equal(R.approve("off", r.id!).why, "not_allowed"); assert.ok(R.approve("johnny", r.id!).ok); const mine = T.filter((t) => t.who === "t0" && R.duty(t.duty)!.name === "Yard").slice(0, 3); let swaps = 0;
+  for (const t of mine) { const to = R.free(t.duty, t.day, T, t.id).find((w) => w === "t1"); if (!to) continue; assert.ok(R.askSwap("t0", t.id, "t1").ok); assert.equal(R.confirmSwap("johnny", t.id).why, "state"); R.saySwap("t1", t.id, true); assert.ok(R.confirmSwap("johnny", t.id).ok); swaps++; }
+  assert.ok(swaps > 0); assert.equal(sum(Object.values(R.minutes(T))), 6090, "a swap moves minutes and loses none"); const two = R.propose("off", "2026-10-19", "2026-11-27"); assert.equal(two.open, 0); const both = Object.values(R.minutes([...T, ...R.rotas[1]!.turns])); assert.equal(sum(both), 6090 + 6300, "30 days x 210 more"); assert.ok(Math.max(...both) - Math.min(...both) <= 45, `${Math.min(...both)} to ${Math.max(...both)}`);
+});
+
+test("SCH-26: eight days at home, on the internet, on paper and by phone, and silence is never an absence", () => {
+  const { c, s, cls, kids } = world(1, 35); c.day = "2026-09-07"; let k = 0; const T = new LiveTeaching(s, () => `S-${++k}`), K = kids[0]!, x = cls[0]!, id = T.fromHome("johnny", x, "2026-09-08", "2026-09-30", "Flood").id!, days = ["2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17"];
+  for (const d of days) { c.day = d; for (const [i, l] of K.entries()) if (i < 33) { assert.ok(T.tookPart("t0", x, l, i < 20 ? "online" : i < 30 ? "paper" : "basic_phone").ok); T.tookPart("t0", x, l, "paper"); } assert.deepEqual(T.quiet(x), [K[33], K[34]]); }
+  const marks = days.flatMap((d) => K.flatMap((l) => s.session(x, d)!.ticks[l]?.map((t) => t.mark) ?? [])); assert.equal(marks.length, 264, "8 days x 33, and a second word adds nothing"); assert.ok(marks.every((m) => m === "present"));
+  const h = T.homes[0]!; assert.deepEqual(["online", "paper", "basic_phone"].map((w) => sum(days.map((d) => h.took[d]!.filter((y) => y.way === w).length))), [160, 80, 24]); assert.ok(T.backAtSchool("johnny", id).ok); c.day = "2026-09-18"; assert.equal(T.homeOn(x, "2026-09-18"), undefined); assert.equal(T.tookPart("t0", x, K[0]!, "online").why, "not_home"); assert.deepEqual(T.quiet(x), []);
 });
