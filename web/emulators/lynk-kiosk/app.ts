@@ -1,4 +1,4 @@
-/** LynkKiosk: the self-service kiosk (NEW UPDATE 4; build section 3B). One kiosk does three jobs, each from its own engine:
+/** LynkKiosk: the self-service kiosk (NEW UPDATE 4; build section 3B), with a help chat (ts/src/kioskhelp.ts). One kiosk does three jobs, each from its own engine:
  *  check in or out (LynkAttend, ts/src/attenddesk.ts), take a ticket (LynkQueue) and give an answer (LynkSurvey). It works by
  *  A person also checks a paper, a ticket or a product label by its code (LynkCheck, ts/src/scanview.ts). It works by
  *  touch or by buttons only (arrows, OK and Back move across the on-screen keys), with or without internet. The camera and the
@@ -34,13 +34,18 @@ import { ES_SERVICES } from "../../../ts/src/essential.js";
 import { EssentialView } from "../../../ts/src/essentialview.js";
 import { countryNamer, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
 import type { FieldCtx } from "../../../ts/src/fields.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
+import { KioskHelp } from "../../../ts/src/kioskhelp.js";
+import type { KhJob } from "../../../ts/src/kioskhelp.js";
+import { wireNotices } from "../../../ts/src/errorbox.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 import { betAdultAge } from "../../../ts/src/betting.js";
 import { BetSelfView, bfSample } from "../../../ts/src/betself.js";
 
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "door" | "tickets" | "answer" | "near" | "check" | "badge" | "provider" | "bet";
+type Mode = "home" | "door" | "tickets" | "answer" | "near" | "check" | "badge" | "provider" | "bet" | "help";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -98,16 +103,28 @@ const bfStaff = (): void => { window.clearTimeout(BF_STAFF); BF_STAFF = window.s
 const CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { void CHECK.read(text); }, () => draw());
 const BADGE = new BadgeAsk({ t, icon, now: () => Math.floor(Date.now() / 1000), online: () => S.online }, "bg:");
 const CHECK = new CkScan({ t, icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw(), camera: () => CAM.view(), signal: (good) => KIT.press(good ? "confirm" : "error") }, undefined, "ck:scan:", false);
+/** What the kiosk does, in the order of its first screen. The help chat opens the same ones. */
+interface HomeJob extends KhJob { icon: string }
+const JOBS = (): HomeJob[] => [{ go: "go:door", icon: "product-attend", title: t("k_attend"), sub: t("k_attend_sub") }, { go: "go:tickets", icon: "product-queue", title: t("k_ticket"), sub: t("k_ticket_sub") },
+  { go: "go:answer", icon: "product-survey", title: t("k_answer"), sub: t("k_answer_sub") }, { go: "go:badge", icon: "ui-user", title: t("kg_title"), sub: t("kg_number") }, { go: "go:check", icon: "product-check", title: t("of_page_ck_scan"), sub: t("kc_code") },
+  { go: "go:provider", icon: "product-essential", title: t("k_pay"), sub: t("nm_essential") }, ...(BF_SHOP ? [{ go: "go:bet", icon: "product-bet", title: t("bf_prepare"), sub: t("nm_bet") }] : []),
+  { go: "go:near", icon: "product-map", title: t("mp_h_near"), sub: MF_NEEDS.map((k) => needWord(k)).join(" · ") }];
+/** The help chat (CHAT IDENTITY 119): LynkAssist first, a person from LynkSupport one tap away, nothing kept for the next person. The
+ *  support side is played by a sample helper; in use its news comes from the cloud. */
+setChatPictures(DATA.brand.identity);
+let HELP_STEPS: number[] = [], HELP_SHUT = false;
+const helpLater = (ms: number, run: () => void): void => { HELP_STEPS.push(window.setTimeout(() => { if (S.mode === "help" && S.online) { run(); draw(); } }, ms)); };
+const helpOff = (): void => { HELP_STEPS.forEach((x) => window.clearTimeout(x)); HELP_STEPS = []; };
+const helpShut = (): void => HELP.heard({ closed: new Intl.DateTimeFormat(C.locale(), { weekday: "long", hour: "numeric", minute: "2-digit" }).format(new Date(2027, 0, 4, 7)) });
+const HELP: KioskHelp = new KioskHelp({ reg: CHAT, jobs: JOBS, online: () => S.online, now: () => Math.floor(Date.now() / 1000),
+  look: () => ({ t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock, reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches }),
+  door: { ask: () => { if (HELP_SHUT) { helpLater(600, () => helpShut()); return; }
+      helpLater(2500, () => HELP.heard({ finding: "next" })); helpLater(4500, () => HELP.heard({ joined: "Ama" })); helpLater(6500, () => HELP.heard({ said: t("kh_x_person", { name: "Ama" }) })); },
+    say: () => helpLater(2500, () => HELP.heard({ said: t("kh_x_answer") })), leave: helpOff } });
 function home(): string {
+  const choice = (go: string, pic: string, title: string, sub: string): string => `<button type="button" class="kchoice" data-act="${go}">${icon(pic)}<span><strong>${esc(title)}</strong><span>${esc(sub)}</span></span></button>`;
   return `<div class="khome" data-wait-area data-shape="tiles">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>
-    <button type="button" class="kchoice" data-act="go:door">${icon("product-attend")}<span><strong>${esc(t("k_attend"))}</strong><span>${esc(t("k_attend_sub"))}</span></span></button>
-    <button type="button" class="kchoice" data-act="go:tickets">${icon("product-queue")}<span><strong>${esc(t("k_ticket"))}</strong><span>${esc(t("k_ticket_sub"))}</span></span></button>
-    <button type="button" class="kchoice" data-act="go:answer">${icon("product-survey")}<span><strong>${esc(t("k_answer"))}</strong><span>${esc(t("k_answer_sub"))}</span></span></button>
-    <button type="button" class="kchoice" data-act="go:badge">${icon("ui-user")}<span><strong>${esc(t("kg_title"))}</strong><span>${esc(t("kg_number"))}</span></span></button>
-    <button type="button" class="kchoice" data-act="go:check">${icon("product-check")}<span><strong>${esc(t("of_page_ck_scan"))}</strong><span>${esc(t("kc_code"))}</span></span></button>
-    <button type="button" class="kchoice" data-act="go:provider">${icon("product-essential")}<span><strong>${esc(t("k_pay"))}</strong><span>${esc(t("nm_essential"))}</span></span></button>
-    ${BF_SHOP ? `<button type="button" class="kchoice" data-act="go:bet">${icon("product-bet")}<span><strong>${esc(t("bf_prepare"))}</strong><span>${esc(t("nm_bet"))}</span></span></button>` : ""}
-    <button type="button" class="kchoice" data-act="go:near">${icon("product-map")}<span><strong>${esc(t("mp_h_near"))}</strong><span>${esc(MF_NEEDS.map((k) => needWord(k)).join(" · "))}</span></span></button></div>`;
+    ${JOBS().map((j) => choice(j.go, j.icon, j.title, j.sub)).join("")}${choice("go:help", "product-assist", t("kh_title"), "LynkAssist · LynkSupport")}</div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
 function screen(): string {
@@ -122,6 +139,7 @@ function screen(): string {
   if (S.mode === "badge") return `${bar(t("kg_title"))}<div class="of-phone">${BADGE.html()}</div>`;
   if (S.mode === "check") return `${bar(t("of_page_ck_scan"))}<div class="of-phone">${CHECK.html()}</div>`;
   if (S.mode === "near") return bar(t("mp_h_near")) + nearHtml();
+  if (S.mode === "help") return bar(t("kh_title")) + HELP.html();
   return home();
 }
 /** Touch or buttons only (DEVICE 48.17.14): a kiosk with physical buttons works with arrows, OK and Back alone. */
@@ -141,7 +159,7 @@ function startTrail(): void {
   TRAIL = deviceTrail(HISTORY_RULES, { where: () => (S.mode === "door" ? { id: "door", path: "/attendance/door" } : { id: S.mode, path: "/queue/kiosk", step: S.mode === "home" ? undefined : S.mode }),
     state: S, keys: ["mode"], draw: () => draw(), device: "tablet" });
 }
-function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "provider") wireFields($("#screen"), pvFields()); if (S.mode !== "check") CAM.off(); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
+function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "provider") wireFields($("#screen"), pvFields()); if (S.mode !== "check") CAM.off(); if (S.mode === "help") { wireNotices($("#screen")); if (HELP.msgs.length > 1) chatToEnd($("#screen")); } if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen();
   $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : "";
@@ -166,7 +184,9 @@ function act(a: string): void {
   else if (a.startsWith("bf:")) { bfView().doAct(a); if (bfView().page === "wait") bfStaff(); }
   else if (a === "go:bet") { S.mode = "bet"; bfReset(); bfStaff(); }
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
-  else if (a === "go:home") { S.mode = "home"; PH.att.doorReset(); CHECK.reset(); BADGE.reset(); pvReset(); bfReset(); }
+  else if (a.startsWith("kh:")) { const go = HELP.act(a.slice(3)); if (go) { act(go === "home" ? "go:home" : go); return; } }
+  else if (a === "go:help") { S.mode = "help"; HELP_SHUT = false; HELP.start(); }
+  else if (a === "go:home") { S.mode = "home"; HELP.clear(); PH.att.doorReset(); CHECK.reset(); BADGE.reset(); pvReset(); bfReset(); }
   draw();
 }
 function panel(): void {
@@ -175,12 +195,23 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "badge", "badge-number", "badge-yes", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "badge", "badge-number", "badge-yes", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "help", "help-found", "help-card", "help-finding", "help-person", "help-passed", "help-left", "help-closed", "help-still"], (k) => {
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null; BF_SHOP = /bet/.test(k);                          // only a betting shop's own kiosk offers it
     if (k === "home" || k === "home-bet") S.mode = "home";
     else if (k === "near") S.mode = "near";
     else if (k.startsWith("bet")) { act("go:bet"); if (k !== "bet") { const v = bfView(); v.staffOpened(); if (k === "bet-pause") v.k.waited(1800); else { v.doAct("bf:pick:g1:home"); v.doAct("bf:pick:g2:away"); if (k === "bet-code") v.doAct("bf:make"); } } draw(); return; }
+    else if (k.startsWith("help")) {
+      act("go:help"); const say = (x: string): void => { HELP.draft = x; HELP.send(); };
+      if (k === "help-found") say(t("k_ticket")); if (k === "help-card") say("4242 4242 4242 4242");
+      if (["help-finding", "help-person", "help-passed", "help-left", "help-closed"].includes(k)) {
+        say(t("kh_hint")); HELP_SHUT = k === "help-closed"; HELP.person();
+        if (!["help-finding", "help-closed"].includes(k)) { helpOff(); HELP.heard({ joined: "Ama" }); HELP.heard({ said: t("kh_x_person", { name: "Ama" }) }); }
+        if (k === "help-closed") { helpOff(); helpShut(); }
+        if (k === "help-passed") HELP.heard({ passed: { from: "Ama", to: "Daniel", team: t("kh_x_team") } }); if (k === "help-left") HELP.heard({ left: true });
+      }
+      if (k === "help-still") HELP.still = true; draw(); return;
+    }
     else if (k.startsWith("provider")) { act("go:provider"); if (k === "provider-details") { act("es:service:power_token"); act("es:provider:sp"); } return; }
     else if (k.startsWith("badge")) { act("go:badge"); if (k !== "badge") act("bg:try"); if (k === "badge-yes") act("bg:try"); return; }
     else if (k === "check" || k === "check-answer") { act("go:check"); if (k === "check-answer") act("ck:scan:try:real"); return; }
@@ -198,7 +229,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("bf:")) { bfView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("es:")) { pvView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("bg:")) BADGE.input(el.dataset["in"]!.slice(3), el.value); else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if (el.dataset["in"] === "chat") { HELP.draft = el.value; HELP.touch(); return; } if ((el.dataset["in"] ?? "").startsWith("bf:")) { bfView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("es:")) { pvView().input(el.dataset["in"]!, el.value); return; } if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if ((el.dataset["in"] ?? "").startsWith("bg:")) BADGE.input(el.dataset["in"]!.slice(3), el.value); else if ((el.dataset["in"] ?? "").startsWith("ck:scan:")) CHECK.input(el.dataset["in"]!.slice(8), el.value); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });
@@ -210,13 +241,14 @@ function main(): void {
   });
   document.addEventListener("keydown", (e) => {
     if (DEV.key(e)) return;
+    if (S.mode === "help" && e.key === "Enter" && (e.target as HTMLElement).id === "chIn") { act("kh:send"); e.preventDefault(); return; }
     if ((e.target as HTMLElement).closest("input,select,textarea")) return;
     if (S.mode !== "door") return;
     if (/^\d$/.test(e.key)) { act(`at:digit:${e.key}`); e.preventDefault(); }
     else if (e.key === "Backspace") { act("at:doorback"); e.preventDefault(); }
     else if (e.key === "Enter" && !(e.target as HTMLElement).closest("button")) { act(PH.door.step === "done" ? "at:doornext" : "at:idcn"); e.preventDefault(); }
   });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  window.setInterval(() => { if (S.mode === "help") { const was = HELP.still; if (HELP.tick()) act("go:home"); else if (HELP.still && !was) draw(); } S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   REFIT = fitRig($("#rig"), 420); turnNow();
 }
 main(); startTrail();

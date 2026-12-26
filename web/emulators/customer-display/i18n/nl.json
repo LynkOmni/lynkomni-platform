@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "Hallo. Ik help de kassa met uw vraag.",
+  "cdh_chat": "Hulpchat voor de klant",
+  "cdh_person": "Hallo, ik controleer nu uw bestelling. Een ogenblik, alstublieft.",
+  "cdh_team": "Betalingen",
   "ppl_after_payment": "Beoordeling na betaling",
   "ppl_off": "Uit",
   "ppl_on": "Aan",

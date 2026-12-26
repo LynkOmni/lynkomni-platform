@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "Allillanchu. Tapukuyniykipi cajerota yanapachkani.",
+  "cdh_chat": "Rantiqpaq yanapa rimanakuy",
+  "cdh_person": "Allillanchu, mañakusqaykita kunan qawachkani. Asllata suyaykuy.",
+  "cdh_team": "Qullqi qaykuna",
   "ppl_after_payment": "Qullqi qusqa qhipa chaninchay",
   "ppl_off": "Wañuchisqa",
   "ppl_on": "Hap'ichisqa",

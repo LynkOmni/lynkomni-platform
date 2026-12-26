@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Donnez votre avis",
   "k_answer_sub": "Enquête",
@@ -19,6 +19,20 @@
   "k_ticket": "Prendre un ticket",
   "k_ticket_sub": "File d'attente",
   "k_welcome": "Bienvenue",
+  "kh_end": "Terminer la discussion",
+  "kh_found": "Vous pouvez le faire ici : {title}.",
+  "kh_hello": "Bonjour. Dites-moi ce que vous voulez faire ou choisissez une de ces options.",
+  "kh_here": "Je suis là",
+  "kh_hint": "Où puis-je payer ma facture d'eau ?",
+  "kh_none": "Je ne trouve pas cela sur cet écran. Choisissez une de ces options ou parlez à une personne.",
+  "kh_offline": "Il n'y a pas d'Internet ici pour le moment, je ne peux donc joindre personne. Adressez-vous au personnel près de vous.",
+  "kh_open": "Ouvrir",
+  "kh_public": "D'autres personnes peuvent voir cet écran. N'écrivez jamais un mot de passe, un code PIN ou un numéro de carte.",
+  "kh_still": "Êtes-vous toujours là ? Cette discussion sera bientôt effacée.",
+  "kh_title": "Obtenir de l'aide",
+  "kh_x_answer": "Merci. Je regarde cela maintenant.",
+  "kh_x_person": "Bonjour, je suis {name}. Je vois votre question. Comment puis-je vous aider ?",
+  "kh_x_team": "Paiements",
   "title": "LynkKiosk"
  }
 }

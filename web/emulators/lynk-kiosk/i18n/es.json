@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Dé su opinión",
   "k_answer_sub": "Encuesta",
@@ -19,6 +19,20 @@
   "k_ticket": "Sacar un turno",
   "k_ticket_sub": "Turnos",
   "k_welcome": "Bienvenido",
+  "kh_end": "Terminar el chat",
+  "kh_found": "Puede hacerlo aquí: {title}.",
+  "kh_hello": "Hola. Dígame qué quiere hacer o elija una de estas opciones.",
+  "kh_here": "Estoy aquí",
+  "kh_hint": "¿Dónde puedo pagar mi factura del agua?",
+  "kh_none": "No encuentro eso en esta pantalla. Elija una de estas opciones o hable con una persona.",
+  "kh_offline": "Ahora no hay internet aquí, así que no puedo contactar con nadie. Pregunte al personal que tenga cerca.",
+  "kh_open": "Abrir",
+  "kh_public": "Otras personas pueden ver esta pantalla. No escriba nunca una contraseña, un PIN o un número de tarjeta.",
+  "kh_still": "¿Sigue ahí? Este chat se borrará pronto.",
+  "kh_title": "Obtener ayuda",
+  "kh_x_answer": "Gracias. Lo estoy mirando ahora.",
+  "kh_x_person": "Hola, soy {name}. Veo lo que ha preguntado. ¿En qué puedo ayudarle?",
+  "kh_x_team": "Pagos",
   "title": "LynkKiosk"
  }
 }

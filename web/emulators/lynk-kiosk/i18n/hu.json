@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Mondja el a véleményét",
   "k_answer_sub": "Felmérés",
@@ -19,6 +19,20 @@
   "k_ticket": "Kérjen sorszámot",
   "k_ticket_sub": "Sor",
   "k_welcome": "Üdvözlünk",
+  "kh_end": "Csevegés befejezése",
+  "kh_found": "Ezt itt teheti meg: {title}.",
+  "kh_hello": "Jó napot! Írja meg, mit szeretne tenni, vagy válasszon ezek közül.",
+  "kh_here": "Itt vagyok",
+  "kh_hint": "Hol fizethetem be a vízszámlámat?",
+  "kh_none": "Ezt nem találom ezen a képernyőn. Válasszon ezek közül, vagy beszéljen egy emberrel.",
+  "kh_offline": "Itt most nincs internet, ezért nem tudok elérni senkit. Kérjük, forduljon a közelben lévő személyzethez.",
+  "kh_open": "Megnyitás",
+  "kh_public": "Ezt a képernyőt mások is láthatják. Soha ne írjon be jelszót, PIN-kódot vagy kártyaszámot.",
+  "kh_still": "Itt van még? Ez a csevegés hamarosan törlődik.",
+  "kh_title": "Segítség kérése",
+  "kh_x_answer": "Köszönöm. Most nézem.",
+  "kh_x_person": "Jó napot, {name} vagyok. Látom, mit kérdezett. Miben segíthetek?",
+  "kh_x_team": "Fizetések",
   "title": "LynkKiosk"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Beri pendapat anda",
   "k_answer_sub": "Tinjauan",
@@ -19,6 +19,20 @@
   "k_ticket": "Ambil tiket",
   "k_ticket_sub": "Barisan",
   "k_welcome": "Selamat datang",
+  "kh_end": "Tamatkan sembang",
+  "kh_found": "Anda boleh melakukannya di sini: {title}.",
+  "kh_hello": "Helo. Beritahu saya perkara yang anda mahu lakukan, atau pilih satu daripada ini.",
+  "kh_here": "Saya di sini",
+  "kh_hint": "Di mana saya boleh membayar bil air?",
+  "kh_none": "Saya tidak menemuinya pada skrin ini. Pilih satu daripada ini, atau bercakap dengan seseorang.",
+  "kh_offline": "Tiada internet di sini sekarang, jadi saya tidak dapat menghubungi sesiapa. Sila tanya kakitangan berdekatan anda.",
+  "kh_open": "Buka",
+  "kh_public": "Orang lain boleh melihat skrin ini. Jangan sekali-kali menulis kata laluan, PIN atau nombor kad.",
+  "kh_still": "Adakah anda masih di sini? Sembang ini akan dikosongkan tidak lama lagi.",
+  "kh_title": "Dapatkan bantuan",
+  "kh_x_answer": "Terima kasih. Saya sedang menyemaknya.",
+  "kh_x_person": "Helo, saya {name}. Saya nampak soalan anda. Bagaimana saya boleh membantu?",
+  "kh_x_team": "Bayaran",
   "title": "LynkKiosk"
  }
 }

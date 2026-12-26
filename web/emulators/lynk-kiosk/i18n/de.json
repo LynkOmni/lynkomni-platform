@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Sagen Sie Ihre Meinung",
   "k_answer_sub": "Umfrage",
@@ -19,6 +19,20 @@
   "k_ticket": "Ticket ziehen",
   "k_ticket_sub": "Warteschlange",
   "k_welcome": "Willkommen",
+  "kh_end": "Chat beenden",
+  "kh_found": "Das können Sie hier tun: {title}.",
+  "kh_hello": "Hallo. Sagen Sie mir, was Sie tun möchten, oder wählen Sie etwas davon aus.",
+  "kh_here": "Ich bin da",
+  "kh_hint": "Wo kann ich meine Wasserrechnung bezahlen?",
+  "kh_none": "Das finde ich auf diesem Bildschirm nicht. Wählen Sie etwas davon aus oder sprechen Sie mit einer Person.",
+  "kh_offline": "Hier gibt es gerade kein Internet, deshalb kann ich niemanden erreichen. Bitte fragen Sie das Personal in Ihrer Nähe.",
+  "kh_open": "Öffnen",
+  "kh_public": "Andere können diesen Bildschirm sehen. Schreiben Sie nie ein Passwort, eine PIN oder eine Kartennummer.",
+  "kh_still": "Sind Sie noch da? Dieser Chat wird bald gelöscht.",
+  "kh_title": "Hilfe bekommen",
+  "kh_x_answer": "Danke. Ich schaue es mir jetzt an.",
+  "kh_x_person": "Hallo, ich bin {name}. Ich sehe, was Sie gefragt haben. Wie kann ich helfen?",
+  "kh_x_team": "Zahlungen",
   "title": "LynkKiosk"
  }
 }

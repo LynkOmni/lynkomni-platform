@@ -11,5 +11,9 @@
  "ppl_scan_to_answer": "Scan to answer on your phone.",
  "ppl_after_payment": "Rating after payment",
  "ppl_on": "On",
- "ppl_off": "Off"
+ "ppl_off": "Off",
+ "cdh_chat": "Help chat for the customer",
+ "cdh_assist": "Hello. I am helping the cashier with your question.",
+ "cdh_person": "Hello, I am checking your order now. One moment, please.",
+ "cdh_team": "Payments"
 }

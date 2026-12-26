@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Säg din mening",
   "k_answer_sub": "Enkät",
@@ -19,6 +19,20 @@
   "k_ticket": "Ta en kölapp",
   "k_ticket_sub": "Kö",
   "k_welcome": "Välkommen",
+  "kh_end": "Avsluta chatten",
+  "kh_found": "Det kan du göra här: {title}.",
+  "kh_hello": "Hej. Berätta vad du vill göra eller välj något av detta.",
+  "kh_here": "Jag är här",
+  "kh_hint": "Var kan jag betala min vattenräkning?",
+  "kh_none": "Det hittar jag inte på den här skärmen. Välj något av detta eller prata med en person.",
+  "kh_offline": "Det finns inget internet här just nu, så jag kan inte nå någon. Fråga personalen i närheten.",
+  "kh_open": "Öppna",
+  "kh_public": "Andra kan se den här skärmen. Skriv aldrig ett lösenord, en PIN-kod eller ett kortnummer.",
+  "kh_still": "Är du kvar? Den här chatten rensas snart.",
+  "kh_title": "Få hjälp",
+  "kh_x_answer": "Tack. Jag tittar på det nu.",
+  "kh_x_person": "Hej, jag heter {name}. Jag ser vad du har frågat. Hur kan jag hjälpa till?",
+  "kh_x_team": "Betalningar",
   "title": "LynkKiosk"
  }
 }

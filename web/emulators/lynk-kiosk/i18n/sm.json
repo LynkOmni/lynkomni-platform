@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Faʻaali lou manatu",
   "k_answer_sub": "Suʻesuʻega",
@@ -19,6 +19,20 @@
   "k_ticket": "Ave se pepa",
   "k_ticket_sub": "Laina",
   "k_welcome": "Afio mai",
+  "kh_end": "Faʻauma le talanoaga",
+  "kh_found": "E mafai ona e faia iinei: {title}.",
+  "kh_hello": "Talofa. Taʻu mai le mea e te fia faia, pe filifili se tasi o nei mea.",
+  "kh_here": "O loʻo ou iinei",
+  "kh_hint": "O fea e mafai ona ou totogi ai laʻu pili vai?",
+  "kh_none": "Ou te lē o maua lena mea i lenei lau. Filifili se tasi o nei mea, pe talanoa i se tagata.",
+  "kh_offline": "E leai se initaneti iinei i le taimi nei, o lea e lē mafai ai ona ou faʻafesoʻotaʻi se tasi. Faʻamolemole fesili i le aufaigaluega latalata ia te oe.",
+  "kh_open": "Tatala",
+  "kh_public": "E mafai e isi ona vaʻai i lenei lau. Aua lava neʻi tusia se upu faʻamaonia, PIN poʻo se numera o le kata.",
+  "kh_still": "O e o iina pea? O le a vave tapeina lenei talanoaga.",
+  "kh_title": "Maua se fesoasoani",
+  "kh_x_answer": "Faʻafetai. O loʻo ou vaʻai i ai nei.",
+  "kh_x_person": "Talofa, o aʻu o {name}. Ua ou vaʻai i lau fesili. E faʻapefea ona ou fesoasoani?",
+  "kh_x_team": "Totogi",
   "title": "LynkKiosk"
  }
 }

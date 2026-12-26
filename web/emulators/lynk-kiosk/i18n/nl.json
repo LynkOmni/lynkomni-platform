@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Geef uw mening",
   "k_answer_sub": "Enquête",
@@ -19,6 +19,20 @@
   "k_ticket": "Ticket nemen",
   "k_ticket_sub": "Wachtrij",
   "k_welcome": "Welkom",
+  "kh_end": "Chat beëindigen",
+  "kh_found": "Dat kunt u hier doen: {title}.",
+  "kh_hello": "Hallo. Vertel me wat u wilt doen of kies een van deze opties.",
+  "kh_here": "Ik ben er",
+  "kh_hint": "Waar kan ik mijn waterrekening betalen?",
+  "kh_none": "Dat vind ik niet op dit scherm. Kies een van deze opties of praat met een persoon.",
+  "kh_offline": "Er is hier nu geen internet, dus ik kan niemand bereiken. Vraag het aan het personeel bij u in de buurt.",
+  "kh_open": "Openen",
+  "kh_public": "Anderen kunnen dit scherm zien. Schrijf nooit een wachtwoord, pincode of kaartnummer op.",
+  "kh_still": "Bent u er nog? Deze chat wordt zo gewist.",
+  "kh_title": "Hulp krijgen",
+  "kh_x_answer": "Bedankt. Ik kijk er nu naar.",
+  "kh_x_person": "Hallo, ik ben {name}. Ik zie wat u hebt gevraagd. Hoe kan ik helpen?",
+  "kh_x_team": "Betalingen",
   "title": "LynkKiosk"
  }
 }

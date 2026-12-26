@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Ibigay ang iyong opinyon",
   "k_answer_sub": "Survey",
@@ -19,6 +19,20 @@
   "k_ticket": "Kumuha ng tiket",
   "k_ticket_sub": "Pila",
   "k_welcome": "Maligayang pagdating",
+  "kh_end": "Tapusin ang chat",
+  "kh_found": "Magagawa mo iyan dito: {title}.",
+  "kh_hello": "Kumusta. Sabihin sa akin kung ano ang gusto mong gawin, o pumili ng isa sa mga ito.",
+  "kh_here": "Nandito ako",
+  "kh_hint": "Saan ako puwedeng magbayad ng bayarin sa tubig?",
+  "kh_none": "Hindi ko iyan makita sa screen na ito. Pumili ng isa sa mga ito, o makipag-usap sa isang tao.",
+  "kh_offline": "Walang internet dito ngayon, kaya wala akong matawagan. Magtanong sa tauhang malapit sa iyo.",
+  "kh_open": "Buksan",
+  "kh_public": "Nakikita ng iba ang screen na ito. Huwag kailanman magsulat ng password, PIN o numero ng card.",
+  "kh_still": "Nandiyan ka pa ba? Malapit nang burahin ang chat na ito.",
+  "kh_title": "Humingi ng tulong",
+  "kh_x_answer": "Salamat. Tinitingnan ko na ngayon.",
+  "kh_x_person": "Kumusta, ako si {name}. Nakikita ko ang tanong mo. Paano ako makakatulong?",
+  "kh_x_team": "Mga bayad",
   "title": "LynkKiosk"
  }
 }

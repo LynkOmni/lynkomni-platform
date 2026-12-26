@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Podziel się opinią",
   "k_answer_sub": "Ankieta",
@@ -19,6 +19,20 @@
   "k_ticket": "Pobierz bilet",
   "k_ticket_sub": "Kolejka",
   "k_welcome": "Witamy",
+  "kh_end": "Zakończ czat",
+  "kh_found": "Można to zrobić tutaj: {title}.",
+  "kh_hello": "Dzień dobry. Proszę napisać, co chce Pan/Pani zrobić, lub wybrać jedną z tych opcji.",
+  "kh_here": "Jestem tutaj",
+  "kh_hint": "Gdzie mogę zapłacić rachunek za wodę?",
+  "kh_none": "Nie znajduję tego na tym ekranie. Proszę wybrać jedną z tych opcji lub porozmawiać z człowiekiem.",
+  "kh_offline": "Nie ma tu teraz internetu, więc nie mogę się z nikim połączyć. Proszę zapytać pracownika w pobliżu.",
+  "kh_open": "Otwórz",
+  "kh_public": "Inni mogą widzieć ten ekran. Nigdy nie wpisuj hasła, kodu PIN ani numeru karty.",
+  "kh_still": "Czy nadal ktoś tu jest? Ten czat zostanie wkrótce wyczyszczony.",
+  "kh_title": "Uzyskaj pomoc",
+  "kh_x_answer": "Dziękuję. Właśnie to sprawdzam.",
+  "kh_x_person": "Dzień dobry, mam na imię {name}. Widzę pytanie. Jak mogę pomóc?",
+  "kh_x_team": "Płatności",
   "title": "LynkKiosk"
  }
 }

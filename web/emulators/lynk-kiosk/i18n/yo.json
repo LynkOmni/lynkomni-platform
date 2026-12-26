@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Ẹ sọ èrò yín",
   "k_answer_sub": "Ìwádìí",
@@ -19,6 +19,20 @@
   "k_ticket": "Gba tíkẹ́ẹ̀tì",
   "k_ticket_sub": "Ìlà",
   "k_welcome": "Ẹ káàbọ̀",
+  "kh_end": "Parí ìfọ̀rọ̀wérọ̀",
+  "kh_found": "O lè ṣe èyí níbí: {title}.",
+  "kh_hello": "Ẹ káàbọ̀. Sọ ohun tí o fẹ́ ṣe fún mi, tàbí yan ọ̀kan nínú ìwọ̀nyí.",
+  "kh_here": "Mo wà níbí",
+  "kh_hint": "Níbo ni mo ti lè san owó omi mi?",
+  "kh_none": "Mi ò rí ìyẹn lórí ojú ìwòran yìí. Yan ọ̀kan nínú ìwọ̀nyí, tàbí bá ènìyàn sọ̀rọ̀.",
+  "kh_offline": "Kò sí íńtánẹ́ẹ̀tì níbí báyìí, nítorí náà mi ò lè kàn sí ẹnikẹ́ni. Jọ̀wọ́ béèrè lọ́wọ́ òṣìṣẹ́ tó wà nítòsí rẹ.",
+  "kh_open": "Ṣí i",
+  "kh_public": "Àwọn mìíràn lè rí ojú ìwòran yìí. Má ṣe kọ ọ̀rọ̀ aṣínà, PIN tàbí nọ́ńbà káàdì láé.",
+  "kh_still": "Ṣé o ṣì wà níbẹ̀? A ó pa ìfọ̀rọ̀wérọ̀ yìí rẹ́ láìpẹ́.",
+  "kh_title": "Gba ìrànlọ́wọ́",
+  "kh_x_answer": "O ṣé. Mò ń wò ó báyìí.",
+  "kh_x_person": "Ẹ káàbọ̀, èmi ni {name}. Mo rí ohun tí o béèrè. Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?",
+  "kh_x_team": "Ìsanwó",
   "title": "LynkKiosk"
  }
 }

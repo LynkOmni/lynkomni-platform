@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "안녕하세요. 질문과 관련해 계산원을 돕고 있습니다.",
+  "cdh_chat": "고객을 위한 도움 채팅",
+  "cdh_person": "안녕하세요, 지금 주문을 확인하고 있습니다. 잠시만 기다려 주세요.",
+  "cdh_team": "결제",
   "ppl_after_payment": "결제 후 평가",
   "ppl_off": "꺼짐",
   "ppl_on": "켜짐",

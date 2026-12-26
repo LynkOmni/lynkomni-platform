@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Give your opinion",
   "k_answer_sub": "Survey",
@@ -19,6 +19,20 @@
   "k_ticket": "Take a ticket",
   "k_ticket_sub": "Queue",
   "k_welcome": "Welcome",
+  "kh_end": "End the chat",
+  "kh_found": "You can do that here: {title}.",
+  "kh_hello": "Hello. Tell me what you want to do, or choose one of these.",
+  "kh_here": "I am here",
+  "kh_hint": "Where can I pay my water bill?",
+  "kh_none": "I cannot find that on this screen. Choose one of these, or talk to a person.",
+  "kh_offline": "There is no internet here right now, so I cannot reach a person. Please ask the staff near you.",
+  "kh_open": "Open it",
+  "kh_public": "Others can see this screen. Never write a password, PIN or card number.",
+  "kh_still": "Are you still there? This chat will be cleared soon.",
+  "kh_title": "Get help",
+  "kh_x_answer": "Thank you. I am looking at it now.",
+  "kh_x_person": "Hello, I am {name}. I can see what you asked. How can I help?",
+  "kh_x_team": "Payments",
   "title": "LynkKiosk"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Recite svoje mišljenje",
   "k_answer_sub": "Anketa",
@@ -19,6 +19,20 @@
   "k_ticket": "Uzmite listić",
   "k_ticket_sub": "Red",
   "k_welcome": "Dobro došli",
+  "kh_end": "Završi chat",
+  "kh_found": "To možete učiniti ovdje: {title}.",
+  "kh_hello": "Dobar dan. Recite mi što želite učiniti ili odaberite jednu od ovih mogućnosti.",
+  "kh_here": "Tu sam",
+  "kh_hint": "Gdje mogu platiti račun za vodu?",
+  "kh_none": "Ne nalazim to na ovom zaslonu. Odaberite jednu od ovih mogućnosti ili razgovarajte s osobom.",
+  "kh_offline": "Ovdje trenutačno nema interneta pa ne mogu nikoga dobiti. Pitajte osoblje u blizini.",
+  "kh_open": "Otvori",
+  "kh_public": "Drugi mogu vidjeti ovaj zaslon. Nikada ne pišite lozinku, PIN ili broj kartice.",
+  "kh_still": "Jeste li još tu? Ovaj će razgovor uskoro biti izbrisan.",
+  "kh_title": "Zatražite pomoć",
+  "kh_x_answer": "Hvala. Sada to gledam.",
+  "kh_x_person": "Dobar dan, ja sam {name}. Vidim što ste pitali. Kako mogu pomoći?",
+  "kh_x_team": "Plaćanja",
   "title": "LynkKiosk"
  }
 }

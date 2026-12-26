@@ -41,3 +41,5 @@
 .ph-rate .rate .face { inline-size: 1.4rem; block-size: 1.4rem; font-size: 12px; } .ph-rate .ok { margin: 2px 0 0; font-size: 12px; }
 /* Turned sideways from the panel (owner, 2026-11-26): the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
 .cdbody[data-turn="sideways"] { width: 280px; } .cdbody[data-turn="sideways"] .cdscreen { height: 440px; overflow-y: auto; }
+/* The help chat the counter has open for the customer: who is helping, the newest line and answer */
+.ch-mirror { flex: 1; min-height: 0; display: flex; flex-direction: column; } .ch-mirror .ch-head { margin: 0; padding: 0 0 4px; } .ch-mirror .ch-msgs { padding: 0; min-height: 0; flex: 1 1 0; }

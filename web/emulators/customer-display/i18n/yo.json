@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "Ẹ káàbọ̀. Mò ń ran akọ̀wé owó lọ́wọ́ lórí ìbéèrè rẹ.",
+  "cdh_chat": "Ìfọ̀rọ̀wérọ̀ ìrànlọ́wọ́ fún oníbàárà",
+  "cdh_person": "Ẹ káàbọ̀, mò ń yẹ ohun tí o pàṣẹ wò báyìí. Jọ̀wọ́ dúró díẹ̀.",
+  "cdh_team": "Ìsanwó",
   "ppl_after_payment": "Ìdíyelé lẹ́yìn ìsanwó",
   "ppl_off": "Ó pa",
   "ppl_on": "Ó tàn",

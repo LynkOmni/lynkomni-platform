@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "নমস্কার। আপনার প্রশ্নে আমি ক্যাশিয়ারকে সাহায্য করছি।",
+  "cdh_chat": "গ্রাহকের জন্য সাহায্য চ্যাট",
+  "cdh_person": "নমস্কার, আমি এখন আপনার অর্ডার দেখছি। একটু অপেক্ষা করুন।",
+  "cdh_team": "পেমেন্ট",
   "ppl_after_payment": "পেমেন্টের পরে রেটিং",
   "ppl_off": "বন্ধ আছে",
   "ppl_on": "চালু",

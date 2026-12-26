@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "Halo. Saya sedang membantu kasir untuk pertanyaan Anda.",
+  "cdh_chat": "Obrolan bantuan untuk pelanggan",
+  "cdh_person": "Halo, saya sedang memeriksa pesanan Anda. Mohon tunggu sebentar.",
+  "cdh_team": "Pembayaran",
   "ppl_after_payment": "Penilaian setelah pembayaran",
   "ppl_off": "Nonaktif",
   "ppl_on": "Aktif",

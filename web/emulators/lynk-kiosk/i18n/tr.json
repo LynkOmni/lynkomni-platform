@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Görüşünüzü bildirin",
   "k_answer_sub": "Anket",
@@ -19,6 +19,20 @@
   "k_ticket": "Bilet al",
   "k_ticket_sub": "Sıra",
   "k_welcome": "Hoş geldiniz",
+  "kh_end": "Sohbeti bitir",
+  "kh_found": "Bunu burada yapabilirsiniz: {title}.",
+  "kh_hello": "Merhaba. Ne yapmak istediğinizi söyleyin veya bunlardan birini seçin.",
+  "kh_here": "Buradayım",
+  "kh_hint": "Su faturamı nerede ödeyebilirim?",
+  "kh_none": "Bunu bu ekranda bulamıyorum. Bunlardan birini seçin veya bir kişiyle konuşun.",
+  "kh_offline": "Şu anda burada internet yok, bu yüzden kimseye ulaşamıyorum. Lütfen yakınınızdaki görevlilere sorun.",
+  "kh_open": "Aç",
+  "kh_public": "Bu ekranı başkaları görebilir. Asla parola, PIN veya kart numarası yazmayın.",
+  "kh_still": "Hâlâ orada mısınız? Bu sohbet yakında silinecek.",
+  "kh_title": "Yardım alın",
+  "kh_x_answer": "Teşekkürler. Şimdi bakıyorum.",
+  "kh_x_person": "Merhaba, ben {name}. Ne sorduğunuzu görüyorum. Nasıl yardımcı olabilirim?",
+  "kh_x_team": "Ödemeler",
   "title": "LynkKiosk"
  }
 }

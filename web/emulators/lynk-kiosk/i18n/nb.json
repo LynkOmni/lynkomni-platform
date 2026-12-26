@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Si din mening",
   "k_answer_sub": "Undersøkelse",
@@ -19,6 +19,20 @@
   "k_ticket": "Ta en kølapp",
   "k_ticket_sub": "Kø",
   "k_welcome": "Velkommen",
+  "kh_end": "Avslutt chatten",
+  "kh_found": "Det kan du gjøre her: {title}.",
+  "kh_hello": "Hei. Fortell meg hva du vil gjøre, eller velg noe av dette.",
+  "kh_here": "Jeg er her",
+  "kh_hint": "Hvor kan jeg betale vannregningen min?",
+  "kh_none": "Det finner jeg ikke på denne skjermen. Velg noe av dette, eller snakk med en person.",
+  "kh_offline": "Det er ikke internett her akkurat nå, så jeg får ikke tak i noen. Spør de ansatte i nærheten.",
+  "kh_open": "Åpne",
+  "kh_public": "Andre kan se denne skjermen. Skriv aldri et passord, en PIN-kode eller et kortnummer.",
+  "kh_still": "Er du der fortsatt? Denne chatten slettes snart.",
+  "kh_title": "Få hjelp",
+  "kh_x_answer": "Takk. Jeg ser på det nå.",
+  "kh_x_person": "Hei, jeg heter {name}. Jeg ser hva du har spurt om. Hvordan kan jeg hjelpe?",
+  "kh_x_team": "Betalinger",
   "title": "LynkKiosk"
  }
 }

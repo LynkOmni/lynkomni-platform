@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "Sawubona. Ngisiza umkhashi ngombuzo wakho.",
+  "cdh_chat": "Ingxoxo yosizo yekhasimende",
+  "cdh_person": "Sawubona, ngibheka i-oda lakho manje. Ngicela ulinde kancane.",
+  "cdh_team": "Izinkokhelo",
   "ppl_after_payment": "Isilinganiso ngemuva kokukhokha",
   "ppl_off": "Kuvaliwe",
   "ppl_on": "Kuvuliwe",

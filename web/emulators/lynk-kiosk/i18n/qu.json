@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
+ "source_sha256": "57509742012c46b1c3c22325f909dae4e8697a4e340b003de8e60b13c0110663",
  "texts": {
   "k_answer": "Yuyaykuyniykita qun",
   "k_answer_sub": "Tapukuy",
@@ -19,6 +19,20 @@
   "k_ticket": "Huk papelta hap'iy",
   "k_ticket_sub": "Suyay siq'i",
   "k_welcome": "Allinlla chayamuy",
+  "kh_end": "Rimanakuyta tukuy",
+  "kh_found": "Kaypi chayta ruwayta atinki: {title}.",
+  "kh_hello": "Allillanchu. Imata ruwayta munasqaykita niway, utaq kaykunamanta hukta akllay.",
+  "kh_here": "Kaypim kachkani",
+  "kh_hint": "Maypitaq yakumanta paguyta atini?",
+  "kh_none": "Chayta kay pantallapi mana tarinichu. Kaykunamanta hukta akllay, utaq huk runawan rimay.",
+  "kh_offline": "Kunan kaypi mana internet kanchu, chayrayku pitapas mana tariyta atinichu. Ama hina kaspa, qayllaykipi llamkaqkunata tapuy.",
+  "kh_open": "Kichay",
+  "kh_public": "Huk runakuna kay pantallata qawayta atinku. Ama haykaqpas yaykuna simita, PIN nisqata utaq tarjeta yupayta qillqaychu.",
+  "kh_still": "Kaypiraqchu kachkanki? Kay rimanakuy yaqaña pichasqa kanqa.",
+  "kh_title": "Yanapayta maskay",
+  "kh_x_answer": "Añay. Kunan qawachkani.",
+  "kh_x_person": "Allillanchu, ñuqaqa {name} kani. Tapusqaykita qawachkani. Imaynatataq yanapaykiman?",
+  "kh_x_team": "Qullqi qaykuna",
   "title": "LynkKiosk"
  }
 }
