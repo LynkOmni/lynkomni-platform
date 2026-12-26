@@ -4,6 +4,7 @@ script, old addresses watched after a move, listings that disagree with the busi
 
 A visitor is never kept: a speed is a step on a scale, a checked address goes with its answer. Only what a person approved and put live is shown."""
 import json
+import re
 import os
 import secrets
 import urllib.parse
@@ -50,6 +51,7 @@ class QuerySite:
         create table if not exists qy_speed(owner text, site text, day text, page text, device text, kind text, step integer, n integer, primary key(owner, site, day, page, device, kind, step));
         create table if not exists qy_moved_to(owner text, site text, old text, new text, at integer, read_at integer, state text, told text, primary key(owner, site, old));
         create table if not exists qy_listing(owner text, site text, address text, at integer, read_at integer, state text, missing text, primary key(owner, site, address));
+        create table if not exists qy_who(owner text, name text, person text, primary key(owner, name));
         create table if not exists qy_fix(id integer primary key, owner text, site text, page text, part text, was text, now text, state text, by_who text, approved_by text, live_at integer, reason text, made integer);
         create table if not exists qy_face(owner text, site text, page text, title text, descr text, h1 text, lang text, primary key(owner, site, page));
         create table if not exists qy_door(ticket text primary key, owner text, address text, lang text, at integer, answer text);
@@ -157,11 +159,21 @@ class QuerySite:
         s.q.keep._own(owner, d["site"]); r, to, me = s._last(owner, d["page"], d["check"]), d["to"], s.q.keep.who
         if not r: raise Refused("not_found")
         if to not in FIX["moves"][r["state"]] or (to == "undone" and now - r["live_at"] > FIX["undo_days"] * Q.DAY): raise Refused("wrong_state")
-        if to == "approved" and r["by"] == me and s.others(owner, me): raise Refused("same_person")
+        if to == "approved" and s.whose(owner, r["by"]) == s.whose(owner, me) and s.others(owner, me): raise Refused("same_person")
         why = " ".join(str(d.get("reason") or "").split())[:300]
         if to == "refused" and not why: raise Refused("needs_reason")
         s.db.execute("update qy_fix set state=?, approved_by=case when ?='approved' then ? else approved_by end, live_at=case when ?='live' then ? else live_at end, reason=? where id=?", (to, to, me, to, now, why or None, r["id"]))
         return d["site"]
+
+    def whose(s, owner, name):
+        """The person behind a name shown on a screen, also after that person changed the name; the name itself where nobody said."""
+        r = s.db.execute("select person from qy_who where owner=? and name=?", (owner, name)).fetchone(); return r[0] if r else name
+
+    def named(s, owner, person, name, user=""):
+        """The name this person goes by in this business. A name somebody else goes by here, or once did, carries the username too."""
+        for n in (name, f"{name} {user}".strip(), f"{name} {person}"):
+            if n: s.db.execute("insert or ignore into qy_who values(?,?,?)", (owner, n, person))
+            if n and s.whose(owner, n) == person: s.db.commit(); return n
 
     def fixes(s, owner, site): return [dict(zip(("page", "check", "before", "after", "state", "by", "approved_by", "live_at", "reason"), r)) for r in s.db.execute("select page, part, was, now, state, by_who, approved_by, live_at, reason from qy_fix where owner=? and site=? order by id", (owner, site))]
 
@@ -223,7 +235,11 @@ class QuerySite:
         if not who or not b or set(b) != {"address", "lang"} or not isinstance(b["address"], str): return None
         a = b["address"].strip(); a = a if "://" in a[:12] else "https://" + a; h = s.q.host_of(a) if len(a) <= Q.ROBOT["address_max"] else None
         if not h or "." not in h or Q.search_engine(a) or not a.startswith(("https://", "http://")): return {"state": "bad_address"}
+        if len(a) > DOOR["letters"] or re.search(r"[?#;\\<>'\"\s]|%(?![89A-Fa-f][0-9A-Fa-f])|\.\.|:\d|@", a[8:]): return {"state": "bad_address"}      # a stranger never makes us send anything but the name of a page
         day = _today(t); n = s.db.execute("select n from qy_door_day where owner=? and day=?", (who[0], day)).fetchone()
+        used = s.db.execute("select coalesce(sum(n),0) from qy_door_day where owner=? and substr(day,1,7)=?", (who[0], day[:7])).fetchone()[0]
+        now_on = s.db.execute("select count(*) from qy_door where owner=? and at>?", (who[0], t - 60)).fetchone()[0]
+        if used >= Q.REG["plans"][s.q.tier(who[0])]["pages"] * DOOR["month_pct"] // 100 or now_on >= DOOR["a_minute"]: return {"state": "later"}          # strangers never use up the month of the business
         if (n and n[0] >= DOOR["a_day"]) or not s.q.left(who[0], t): return {"state": "later"}
         k, lang = secrets.token_urlsafe(18), b["lang"] if isinstance(b["lang"], str) else "en"
         d = lookup_digest(k)

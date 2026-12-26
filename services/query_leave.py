@@ -18,10 +18,10 @@ from services.query_keep import Refused, _today
 R = Q.REG["leave"]
 FILES = {"qy_site": "websites", "qy_page": "pages", "qy_face": "page titles", "qy_found": "things to fix", "qy_run": "checks", "qy_fix": "fixes", "qy_visit": "visits", "qy_way": "ways through the website", "qy_find": "searches on the website", "qy_speed": "page speed", "qy_word": "followed words", "qy_tag": "labels",
          "qy_fig": "search numbers", "qy_price": "click prices", "qy_place": "places", "qy_shown": "pages in search", "qy_history": "figures from other tools", "qy_goal": "goals", "qy_client": "clients", "qy_limit": "news limits", "qy_fact": "facts", "qy_noted": "noted answers", "qy_question": "questions for assistants", "qy_name": "names",
-         "qy_answer": "answers of assistants", "qy_ai": "connected assistants", "qy_law": "pages kept by law", "qy_outline": "pages read for a word", "qy_meaning": "meanings of words", "qy_linklist": "link lists", "qy_link": "links", "qy_changed": "days pages changed", "qy_harm": "harmful links", "qy_rival": "rivals", "qy_watch": "watched pages",
+         "qy_answer": "answers of assistants", "qy_ai": "connected assistants", "qy_law": "pages kept by law", "qy_outline": "pages read for a word", "qy_meaning": "meanings of words", "qy_linklist": "link lists", "qy_link": "links", "qy_changed": "days pages changed", "qy_harm": "harmful links", "qy_near": "branches in LynkMap", "qy_rival": "rivals", "qy_watch": "watched pages",
          "qy_moved": "changes at rivals", "qy_hand": "places of rivals", "qy_rivalword": "words of rivals", "qy_club": "Fair Compare", "qy_mark": "notes on days", "qy_tone": "good and bad words", "qy_ad_result": "finished ads", "qy_robot_day": "robots", "qy_moved_to": "moved addresses", "qy_listing": "listings", "qy_text": "drafts of texts",
          "qy_sheet": "reports", "qy_draft": "drafts", "qy_said_no": "websites that said no", "qy_rise": "rising words", "qy_inside": "pages named without a link", "qy_door_day": "free checks", "qy_used": "used of the plan", "qy_log": "who changed what"}
-INSIDE = {"qy_prove": "a look that waits", "qy_once": "what was told already", "qy_proof": "worked out again each day", "qy_wait": "pages that wait", "qy_key": "a code, shown on the Visitors page", "qy_list": "pages seen for word ideas, not the business's own", "qy_known": "worked out again each day", "qy_seat": "where news begins", "qy_last": "when each thing was last changed",
+INSIDE = {"qy_reported": "used of the plan", "qy_google": "a connection, not a figure", "qy_gday": "which days were read", "qy_guest": "other people's sign-ins", "qy_invite": "codes that wait", "qy_who": "which name belongs to whom", "qy_prove": "a look that waits", "qy_once": "what was told already", "qy_proof": "worked out again each day", "qy_wait": "pages that wait", "qy_key": "a code, shown on the Visitors page", "qy_list": "pages seen for word ideas, not the business's own", "qy_known": "worked out again each day", "qy_seat": "where news begins", "qy_last": "when each thing was last changed",
           "qy_change": "numbers of a device's changes", "qy_asked": "numbers of a device's requests", "qy_part": "a check that runs", "qy_part_found": "a check that runs", "qy_listed": "a check that runs", "qy_title": "the same as page titles", "qy_where": "worked out by a check", "qy_log_key": "a secret", "qy_log_seen": "prints of files",
           "qy_tell": "a code, shown on the Website page", "qy_told_page": "prints of pages", "qy_tell_wait": "what waits to be told", "qy_door": "one visitor's question, gone in minutes", "qy_arrived": "links that wait to be looked at", "qy_linker": "pages read for harmful links", "qy_seen": "other people's pages", "qy_gone": "a removal that waits", "qy_ticket": "a code"}
 HIDDEN = {"owner", "secret_ref", "google_ref", "digest", "run"}
@@ -83,6 +83,18 @@ class QueryLeave:
             if _site_of(r[c.index("about")]) in (site, None): yield r
 
     # ---- removing a website
+    def _cut(s, owner, d, at, now):
+        """The owner ends a connection: an AI assistant's account, Google's figures of a website, or the key a server sends its log with."""
+        what = d["what"]
+        if what == "ai": ok, about = s.q.asks._end(owner, d["assistant"]), d["assistant"]
+        else:
+            about = site = s.q.keep._own(owner, d["site"])
+            if what == "google": ok = s.q._site(owner, site)["google_ref"] is not None; s.q._end_google(owner, site)
+            elif what == "log": ok = s.db.execute("delete from qy_log_key where owner=? and site=?", (owner, site)).rowcount
+            else: raise Refused("not_complete")
+        if not ok: raise Refused("already_done")
+        return about
+
     def _site_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if type(d["on"]) is not bool: raise Refused("not_complete")
@@ -99,7 +111,8 @@ class QueryLeave:
         return l
 
     def remove(s, owner, site, now=None):
-        t = s.tables(); one = (owner, site)
+        t = s.tables(); one = (owner, site); ref = s.db.execute("select google_ref from qy_site where owner=? and site=?", one).fetchone()
+        if ref and ref[0]: s.q.let_go(ref[0])
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=? and site=?)", one)
         for x in ("qy_part", "qy_part_found", "qy_listed"): s.db.execute(f"delete from {x} where owner=? and run in (select id from qy_run where owner=? and site=?)", (owner, *one))
         for i, a in s.db.execute("select id, about from qy_draft where owner=?", (owner,)).fetchall():

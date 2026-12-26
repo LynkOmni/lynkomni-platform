@@ -27,6 +27,94 @@ class SandboxAnswerSource(AnswerSource):
         return {"ok": True, "text": f"Many people like {who}. (Sample answer)", "cited": ["https://city-news.example/bread"]}
 
 
+class SearchFigures:
+    """The business's own figures from Google's search console, read with the consent it gave on Google's own page. ref: a reference to the
+    secret store, never a key. Every answer is {ok: True, ...} or {ok: False, why: key | busy}."""
+
+    def sites(self, ref):
+        """{ok, sites: [name]}: what this account may read, in Google's own names: sc-domain:shop.example or https://www.shop.example/"""
+        raise NotImplementedError
+
+    def last(self, ref, name, today):
+        """{ok, day}: the last day that is final, or None when there is none yet."""
+        raise NotImplementedError
+
+    def rows(self, ref, name, day, by, start):
+        """{ok, rows}: by "word": (word, device, shows, clicks, place_x10); by "page": (page, word, shows, clicks). At most page_rows at once."""
+        raise NotImplementedError
+
+
+class GoogleConsole(SearchFigures):
+    """Google's Search Console API (developers.google.com/webmaster-tools/v1/searchanalytics/query, read 26 December 2026). call(ref, method,
+    address, body) -> (status, answer) signs the request in and is handed in with the connection; nothing here ever sees a key."""
+    HOST, DEVICE = "https://www.googleapis.com/webmasters/v3/sites", {"MOBILE": "phone", "TABLET": "tablet", "DESKTOP": "computer"}
+
+    def __init__(self, call, page_rows=25000): self.call, self.most = call, page_rows
+
+    def _ask(self, ref, method, address, body=None):
+        status, x = self.call(ref, method, address, body)
+        return (True, x if isinstance(x, dict) else {}) if status == 200 else (False, {"ok": False, "why": "key" if status in (400, 401) and _ended(x) or status == 401 else "access" if status in (403, 404) and not _limit(x) else "busy"})
+
+    def sites(self, ref):
+        ok, x = self._ask(ref, "GET", self.HOST)
+        return {"ok": True, "sites": [e["siteUrl"] for e in x.get("siteEntry", []) if e.get("permissionLevel") != "siteUnverifiedUser"]} if ok else x
+
+    def _query(self, ref, name, first, last, dims, start=0):
+        from urllib.parse import quote
+        return self._ask(ref, "POST", f"{self.HOST}/{quote(name, safe='')}/searchAnalytics/query", {"startDate": first, "endDate": last, "dimensions": dims, "type": "web", "dataState": "final", "rowLimit": self.most, "startRow": start})
+
+    def last(self, ref, name, today):
+        import datetime as dt
+        ok, x = self._query(ref, name, (dt.date.fromisoformat(today) - dt.timedelta(days=14)).isoformat(), today, ["date"])
+        return {"ok": True, "day": max((r["keys"][0] for r in x.get("rows", [])), default=None)} if ok else x
+
+    def rows(self, ref, name, day, by, start):
+        ok, x = self._query(ref, name, day, day, ["query", "device"] if by == "word" else ["page", "query"], start)
+        if not ok: return x
+        out = []
+        for r in x.get("rows", []):
+            a, b = r["keys"]; shows, clicks = _count(r["impressions"]), _count(r["clicks"])
+            out.append((a, self.DEVICE.get(b, "computer"), shows, clicks, _tenths(r["position"])) if by == "word" else (a, b, shows, clicks))
+        return {"ok": True, "rows": out}
+
+
+def _ended(x): return isinstance(x, dict) and "invalid_grant" in str(x.get("error"))
+
+
+def _limit(x): return "quota" in str(x).lower() or "ratelimit" in str(x).lower()
+
+
+def _count(v):
+    from decimal import Decimal
+    return int(Decimal(str(v)))
+
+
+def _tenths(v):
+    """Google gives an average place as a decimal; kept as whole tenths, rounded once, half away from zero."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return int((Decimal(str(v)) * 10).quantize(Decimal(1), ROUND_HALF_UP))
+
+
+class SandboxSearchFigures(SearchFigures):
+    """SANDBOX: a made-up account that may read the websites it is made with; figures depend only on the day and the word."""
+    WORDS = ("fresh bread", "rye bread", "birthday cake")
+
+    def __init__(self, *sites, lag=2): self.names, self.lag, self.why, self.asked = [f"sc-domain:{s}" for s in sites], lag, None, []
+
+    def _no(self): return {"ok": False, "why": self.why} if self.why else None
+
+    def sites(self, ref): return self._no() or {"ok": True, "sites": list(self.names)}
+
+    def last(self, ref, name, today):
+        import datetime as dt
+        return self._no() or {"ok": True, "day": (dt.date.fromisoformat(today) - dt.timedelta(days=self.lag)).isoformat()}
+
+    def rows(self, ref, name, day, by, start):
+        self.asked.append((day, by, start)); site = name.partition(":")[2]
+        if self._no() or start: return self._no() or {"ok": True, "rows": []}
+        return {"ok": True, "rows": [(w, "phone", 100, 10, 30 + 10 * i) if by == "word" else (f"https://{site}/{w.split()[-1]}", w, 100, 10) for i, w in enumerate(self.WORDS)]}
+
+
 class PopularityBands:
     """A free public list of the most visited websites in wide steps (1,000, 5,000, 10,000 and so on), new every month."""
 

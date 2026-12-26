@@ -1,0 +1,96 @@
+"""The business's own Google search figures from start to finish on a made-up account (services/query_google.py). Expected figures are worked by hand."""
+import datetime as dt
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from services import query as Q, query_partners as P, query_screen as V  # noqa: E402
+from services.query_google import R, fits  # noqa: E402
+from tests.test_query import platform  # noqa: E402
+from tests.test_query_screen import F, S, web  # noqa: E402
+
+T, KEY = 1798156800, "secret://google/ama"
+TODAY = dt.datetime.fromtimestamp(T, dt.timezone.utc).date()
+day = lambda n: (TODAY - dt.timedelta(days=n)).isoformat()
+
+
+class Google(unittest.TestCase):
+    def setUp(self):
+        self.p = platform("pro"); self.q = Q.QueryCloud(self.p, web); self.src = self.q.google.source = P.SandboxSearchFigures(S)
+        self.q.add_site("m", F); self.q.db.execute("update qy_site set proven=1"); self.g, self.db = self.q.google, self.q.db.execute
+
+    def on(self, ref=KEY): self.g.connect("m", "owner", S, True, ref)
+    def one(self, sql): return self.db(sql).fetchone()[0]
+
+    def test_who_may_connect_and_what_the_account_must_be_able_to_read(self):
+        for role, yes, ref, e in (("staff", True, KEY, PermissionError), ("owner", False, KEY, PermissionError), ("owner", True, "ya29.key", ValueError)):
+            with self.assertRaises(e): self.g.connect("m", role, S, yes, ref)
+        self.src.names = ["sc-domain:somebody-else.example"]
+        with self.assertRaisesRegex(LookupError, "not_shared"): self.on()
+        self.src.why = "busy"
+        with self.assertRaisesRegex(LookupError, "again"): self.on()
+        self.assertIsNone(self.q._site("m", S)["google_ref"]); self.g.source = None; self.assertEqual((self.g.state("m", S), self.g.step("m", T)), ("soon", ({}, [])))
+        with self.assertRaisesRegex(LookupError, "no_door"): self.on()
+
+    def test_the_accounts_name_for_the_website(self):
+        for names, front, want in ((["https://www.a.example/", "sc-domain:a.example"], "https://a.example/", "sc-domain:a.example"), (["https://www.a.example/", "https://a.example/"], "https://www.a.example/", "https://www.a.example/"), (["http://a.example/"], "https://a.example/", "http://a.example/"), (["sc-domain:a.example.evil", "https://b.a.example/"], "https://a.example/", None)):
+            self.assertEqual(fits(names, "a.example", front), want)
+
+    def test_days_come_newest_first_each_once_until_the_history_is_in(self):
+        self.on(); self.assertEqual(self.g.step("m", T), ({S: 10}, [])); self.assertEqual({d for d, _, _ in self.src.asked}, {day(n) for n in range(2, 12)})
+        self.assertEqual(self.one("select count(*) from qy_place"), 30, "3 words on 10 days"); self.assertEqual(self.one("select sum(clicks) from qy_shown"), 300)
+        n = 10
+        while self.g.step("m", T)[0]: n += 10; self.assertLess(n, 1000)
+        self.assertEqual((n, len(self.src.asked), len(set(self.src.asked))), (R["history_days"], 960, 960), "480 days, two questions a day, none asked twice")
+        self.g.step("m", T + Q.DAY); self.assertEqual({d for d, _, _ in self.src.asked[960:]}, {day(1)}, "the next day only the new day")
+
+    def test_a_day_is_whole_or_not_there_and_never_added_twice(self):
+        self.on(); real = self.src.rows; self.src.rows = lambda *a: {"ok": False, "why": "busy"} if a[3] == "page" else real(*a)
+        self.assertEqual(self.g.step("m", T), ({}, [])); self.assertEqual(self.one("select (select count(*) from qy_place)+(select count(*) from qy_shown)+(select count(*) from qy_gday)"), 0)
+        self.src.rows = real; self.g.step("m", T); self.db("delete from qy_gday"); self.g.step("m", T); self.assertEqual(self.one("select sum(shows) from qy_place"), 3000)
+
+    def test_a_search_that_could_name_a_person_is_not_kept_and_rows_stop_at_the_limit(self):
+        self.on(); real = self.src.rows; bad = "ama@home.example"
+        self.src.rows = lambda ref, n, d, by, start: {"ok": True, "rows": [(bad, "phone", 9, 9, 10), ("rye", "phone", 5, 1, 20)] if by == "word" else [(F + "rye", bad, 9, 9), (F + "rye", "rye", 5, 1), ("https://other.example/x", "rye", 5, 1)]}
+        self.g.step("m", T); self.assertEqual({w for w, in self.db("select word from qy_place union select word from qy_shown")}, {"rye"}); self.assertEqual({p for p, in self.db("select page from qy_shown")}, {F + "rye"})
+        self.db("delete from qy_gday"); self.src.rows = lambda ref, n, d, by, start: {"ok": True, "rows": [(f"bread {start + i}", "phone", 1, 0, 10) if by == "word" else (F, f"bread {start + i}", 1, 0) for i in range(R["page_rows"])]}
+        self.g._day("m", S, KEY, "x", day(2)); self.assertEqual(self.one(f"select count(*) from qy_place where day='{day(2)}'"), R["rows_a_day"]); self.src.rows = real
+
+    def test_a_refused_key_stops_keeps_the_figures_and_is_told_once(self):
+        self.on(); self.g.step("m", T); self.src.why = "busy"; self.assertEqual(self.g.step("m", T + Q.DAY), ({}, [])); self.assertEqual(self.g.state("m", S), "on")
+        self.src.why = "key"; self.assertEqual(self.g.step("m", T + Q.DAY), ({}, [S])); self.assertEqual(self.g.step("m", T + Q.DAY), ({}, []), "once"); self.assertEqual(self.g.state("m", S), "key")
+        self.assertEqual(self.one("select count(*) from qy_place"), 30); gone = []; self.q.let_go = gone.append; self.src.why = None; self.on("secret://google/new"); self.assertEqual((gone, self.g.state("m", S)), ([KEY], "on"), "the old key is forgotten")
+
+    def test_a_fall_is_worked_out_only_over_days_that_were_read(self):
+        self.on()
+        for _ in range(6): self.g.step("m", T)
+        self.assertEqual(self.g.until("m", S, day(0)), day(1)); a, n = V.drops(self.q, "m", S, T, 5); self.assertEqual((n, a[0]["before"]["clicks"], a[0]["after"]["clicks"]), (0, 560, 560), "/bread is found for two words: 28 days of 20 on both sides: Google's two late days are not a fall")
+        self.assertEqual(V.drops(self.q, "m", S, T + 5 * Q.DAY, 5)[1], 0, "nothing came for five days: still no fall"); self.assertEqual(V.drops(self.q, "m", S, T + 30 * Q.DAY, 5), ([], 0), "too long: nothing is said")
+        self.g.step("m", T + 30 * Q.DAY); self.assertEqual(V.drops(self.q, "m", S, T + 30 * Q.DAY, 5), ([], 0), "10 of the 30 missed days are back: a gap is no fall")
+        for _ in range(2): self.g.step("m", T + 30 * Q.DAY)
+        self.assertEqual(V.drops(self.q, "m", S, T + 30 * Q.DAY, 5)[1], 0); self.assertEqual(self.g.until("m", S, day(-30)), day(-29))
+
+    def test_ending_it_takes_everything_that_came_through_it(self):
+        self.on(); self.g.step("m", T); self.q.end_google("m", S, "owner")
+        self.assertEqual([self.one(f"select count(*) from {t}") for t in ("qy_place", "qy_shown", "qy_google", "qy_gday")], [0] * 4); self.assertEqual(self.g.state("m", S), "off"); self.src.asked = []; self.assertEqual((self.g.step("m", T), self.src.asked), (({}, []), []))
+
+
+class Console(unittest.TestCase):
+    """What is asked of Google and how its answers are read, on made-up answers in the form its own page describes."""
+    def test_the_questions_and_the_answers(self):
+        asked, answers = [], []
+        g = P.GoogleConsole(lambda *a: (asked.append(a), answers.pop(0))[1])
+        answers += [(200, {"siteEntry": [{"siteUrl": "sc-domain:a.example", "permissionLevel": "siteOwner"}, {"siteUrl": "https://b.example/", "permissionLevel": "siteUnverifiedUser"}]}), (200, {"rows": [{"keys": ["2026-12-22"]}, {"keys": ["2026-12-23"]}]}), (200, {}),
+                    (200, {"rows": [{"keys": ["rye bread", "MOBILE"], "clicks": 3.0, "impressions": 40.0, "ctr": 0.075, "position": 4.25}, {"keys": ["rye bread", "DESKTOP"], "clicks": 0, "impressions": 2, "position": 11.04}]}), (200, {"rows": [{"keys": ["https://a.example/rye", "rye bread"], "clicks": 3, "impressions": 42, "position": 4.5}]})]
+        self.assertEqual(g.sites("r"), {"ok": True, "sites": ["sc-domain:a.example"]}); self.assertEqual(g.last("r", "sc-domain:a.example", "2026-12-26")["day"], "2026-12-23"); self.assertEqual(g.last("r", "x", "2026-12-26"), {"ok": True, "day": None})
+        self.assertEqual(g.rows("r", "sc-domain:a.example", "2026-12-23", "word", 0)["rows"], [("rye bread", "phone", 40, 3, 43), ("rye bread", "computer", 2, 0, 110)], "4.25 is 43 tenths, 11.04 is 110")
+        self.assertEqual(g.rows("r", "sc-domain:a.example", "2026-12-23", "page", 25000)["rows"], [("https://a.example/rye", "rye bread", 42, 3)])
+        self.assertEqual(asked[-1][2], "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aa.example/searchAnalytics/query"); self.assertEqual(asked[-1][3], {"startDate": "2026-12-23", "endDate": "2026-12-23", "dimensions": ["page", "query"], "type": "web", "dataState": "final", "rowLimit": 25000, "startRow": 25000})
+        for answer, why in (((401, {}), "key"), ((400, {"error": "invalid_grant"}), "key"), ((403, {"error": {"errors": [{"reason": "quotaExceeded"}]}}), "busy"), ((403, {"error": {"message": "User does not have sufficient permission"}}), "access"), ((404, {}), "access"), ((429, {}), "busy"), ((500, "x"), "busy")):
+            answers.append(answer); self.assertEqual(g.sites("r"), {"ok": False, "why": why}, answer)
+
+
+if __name__ == "__main__":
+    unittest.main()

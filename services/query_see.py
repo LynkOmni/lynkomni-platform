@@ -98,7 +98,7 @@ class QuerySee:
             r = s.db.execute("select health from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 1", (owner, site)).fetchone()
             seen = lambda a, b: s.db.execute("select sum(visits) from qy_visit where owner=? and site=? and day between ? and ?", (owner, site, a, b)).fetchone()[0]
             up, down = s.q.keep.known(owner, site, "updown", today.isoformat(), lambda: s._updown(owner, site, limits.get(site, Q.REG["news"]["limit"]) * 10, day(28)))
-            out.append({"site": site, "health": r[0] if r else None, "visits": seen(day(28), day(1)), "before": seen(day(56), day(29)), "up": up, "down": down})
+            out.append({"site": site, "health": r[0] if r else None, "visits": seen(day(27), day(0)), "before": seen(day(55), day(28)), "up": up, "down": down})
         return out
 
     def _updown(s, owner, site, limit, before):

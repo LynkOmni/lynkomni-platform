@@ -69,7 +69,7 @@ class QueryCheck:
         t, front, r = Q._now(now), s.q._site(owner, site)["front"], s.running(owner, site)
         if r: return r[0]
         left = s.q.left(owner, t)
-        if not left: raise ValueError("plan_limit")
+        if not left or site not in s.q.within(owner): raise ValueError("plan_limit")
         i = s.db.execute("insert into qy_run(owner, site, began, most, facts) values(?,?,?,?,'{}')", (owner, site, t, left)).lastrowid
         u = urllib.parse.urlsplit(front); host, other = u.hostname, u.hostname[4:] if u.hostname.startswith("www.") else "www." + u.hostname
         s._probe(owner, site, t, robots=front + "robots.txt", llms=front + "llms.txt", unknown=f"{front}lynk-{secrets.token_hex(8)}", http=f"http://{host}/" if u.scheme == "https" else None, host=f"{u.scheme}://{other}/")
@@ -102,9 +102,19 @@ class QueryCheck:
                 if r and not x["why"].startswith("probe:"): s.db.execute("insert or replace into qy_part values(?,?,?,null)", (r[0], x["owner"], x["address"]))
                 s.broke += 1
             s.db.execute("release taken")
-        for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%'))").fetchall(): s._end(run, owner, site, t)
+        for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%'))").fetchall():
+            if not s._rest(run, owner, site, t): s._end(run, owner, site, t)
         s.db.commit()
         return l
+
+    def _rest(s, run, owner, site, t):
+        """Pages known from before that no link and no list named this time are looked at once more: gone, or only without a link."""
+        most, facts = s.db.execute("select most, facts from qy_run where id=?", (run,)).fetchone(); facts = json.loads(facts)
+        n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]
+        if facts.get("rest") or n >= most or not s.q.left(owner, t) or not s.db.execute("select 1 from qy_part where run=? and page is not null", (run,)).fetchone(): return False
+        l = [a for a, in s.db.execute("select address from qy_page p where owner=? and site=? and json_extract(answer,'$.status')=200 and seen_at<(select began from qy_run where id=?) and not exists(select 1 from qy_part q where q.run=? and q.address=p.address) order by address", (owner, site, run, run))]
+        s.db.execute("update qy_run set facts=? where id=?", (json.dumps({**facts, "rest": True}), run)); s._add(owner, site, run, most, l, t)
+        return s.db.execute("select 1 from qy_wait where owner=? and site=? and why='run'", (owner, site)).fetchone() is not None
 
     def _take(s, x, t):
         a = x["answer"]
@@ -148,11 +158,13 @@ class QueryCheck:
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
         if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
-        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
+        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "list": Q.REG["search_box"]["text_max"], "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
         got = s.reader(ask)
         seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
         if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
         page = got[0] if got else None; later = page.pop("later", []) if page else []
+        own = page.pop("list", None) if page else None
+        s.q._keep_page(x["owner"], x["address"], page["title"] if own else "", own["heads"] if own else "", own["text"] if own else "", own is None, t)
         s._names(x, page.pop("inside", []) if page else [], page)
         if page:
             f = page.pop("found"); page.pop("facts"); page.pop("data")
@@ -191,6 +203,8 @@ class QueryCheck:
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
+        if s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
+            s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
         here = set()
         def worth(f):

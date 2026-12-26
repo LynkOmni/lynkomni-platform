@@ -5,6 +5,7 @@ A device may work offline. It sends its changes in order, each with its own numb
 or failed with the reason, and a change sent twice counts once. When two devices changed the same goal, the later change stays, and a
 device's clock can never be ahead of the cloud's. Figures of a business's own files and of its own connected account serve that business
 only: nothing here is ever read for anybody else."""
+import calendar
 import datetime as dt
 import json
 import re
@@ -17,11 +18,11 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
-ONE = {"meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
+ONE = {"near": ("near", "word"), "meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
        "name": ("name", "name"), "name_out": ("name", "name"), "question": ("question", "question"), "question_out": ("question", "question"), "law": ("law", "page"), "unfollow": ("follow", "word"), "mark": ("mark", "day", "text"), "mark_out": ("mark", "day", "text"), "listing": ("listing", "address"), "listing_out": ("listing", "address")}
 
 
@@ -114,7 +115,7 @@ class QueryKeep:
                 if c["kind"] not in KINDS: raise Refused("not_known")
                 if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
                 when = min(t, c["at"]) if _whole(c.get("at")) else t; s._one(owner, c["kind"], c["data"], when)
-                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin, s.q.see, s.q.write, s.q.site, s.q.harm, s.q.leave) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], when, t)
+                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.near, s.q.begin, s.q.see, s.q.write, s.q.site, s.q.harm, s.q.leave, s.q.guests) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], when, t)
                 s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, "site_kept" if c["kind"] == "site_out" and not c["data"]["on"] else c["kind"], about))
             except (Refused, KeyError, TypeError, AttributeError) as e:
                 s.db.execute("rollback to one")
@@ -199,10 +200,15 @@ class QueryKeep:
         s.db.execute("insert or replace into qy_limit values(?,?,?)", (owner, site, d["places"])); s.anew(owner, site)
         return site
 
+    def followed(s, owner):
+        """(website, word), oldest first: as many as the plan reaches, on the websites it reaches. The others wait."""
+        ok = set(s.q.within(owner))
+        return [x for x in s.db.execute("select site, word from qy_word where owner=? order by at, rowid limit ?", (owner, REG["plans"][s.q.tier(owner)]["keywords"])) if x[0] in ok]
+
     def moves(s, owner):
         """Words that moved by the business's limit since the last time it was told. The first place seen is where counting begins, and is no news."""
         out, limit = [], dict(s.db.execute("select site, places from qy_limit where owner=?", (owner,)))
-        for site, w in s.db.execute("select site, word from qy_word where owner=? order by site, word", (owner,)).fetchall():
+        for site, w in sorted(s.followed(owner)):
             now = s._place(owner, site, w)
             if now is None: continue
             was = s.db.execute("select place_x10 from qy_seat where owner=? and site=? and word=?", (owner, site, w)).fetchone()
@@ -255,6 +261,14 @@ class QueryKeep:
         r = s.db.execute("select at from qy_goal where owner=? and site=? and kind=? and word=?", (owner, site, kind, word)).fetchone()
         if r and r[0] > at: raise Refused("newer_kept")
 
+    def _decided(s, owner, d, at, now):
+        """Yes or no to what the cloud prepared by itself."""
+        if type(d["yes"]) is not bool or not _whole(d["id"]): raise Refused("not_complete")
+        r = s.db.execute("select kind from qy_draft where id=? and owner=?", (d["id"], owner)).fetchone()
+        if not r: raise Refused("not_found")
+        if not s.db.execute("update qy_draft set state=?, by_who=? where id=? and owner=? and state='draft'", ("approved" if d["yes"] else "refused", s.who, d["id"], owner)).rowcount: raise Refused("wrong_state")
+        return r[0]
+
     def _client(s, owner, d, at, now):
         cid, name = d["id"], " ".join(d["name"].split())
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", cid) or not 0 < len(name) <= 80: raise Refused("not_complete")
@@ -267,11 +281,14 @@ class QueryKeep:
         """Places from the business's own connected account; a second reading of the same day replaces the first, never adds."""
         s._own(owner, site)
         if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
-        s.db.executemany("insert or replace into qy_place values(?,?,?,?,?,?,?,?)", [(owner, site, norm(w), dev, day, x10, shows, clicks) for w, dev, day, x10, shows, clicks in rows if fault(w) is None]); s.anew(owner, site); s.db.commit()
+        s._places(owner, site, rows); s.anew(owner, site); s.db.commit()
+
+    def _places(s, owner, site, rows):
+        s.db.executemany("insert or replace into qy_place values(?,?,?,?,?,?,?,?)", [(owner, site, norm(w), dev, day, x10, shows, clicks) for w, dev, day, x10, shows, clicks in rows if fault(w) is None])
 
     def end_google(s, owner, site):
         """What came through the connection goes with it."""
-        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.execute("delete from qy_seat where owner=? and site=?", (owner, site)); s.anew(owner, site); s.db.commit()
+        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.execute("delete from qy_seat where owner=? and site=?", (owner, site)); s.anew(owner, site)
         return n
 
     # ---- reading
@@ -329,6 +346,15 @@ class QueryKeep:
                     if x and month in x["prepare"]: out.append({"word": w, "peak": x["peaks"][x["prepare"].index(month)]}); break
         return out
 
+    def month_figures(s, owner, site, month):
+        """A month as it ended, kept in its report so it says the same whenever a person opens it. visits: None when nothing was counted in it."""
+        q = lambda sql, *a: s.db.execute(sql, (owner, site, *a)).fetchall(); of = "from qy_visit where owner=? and site=? and substr(day,1,7)=?"
+        n = q(f"select sum(visits), count(*) {of}", month)[0]; end = month + "-31"
+        run = s.db.execute("select health from qy_run where owner=? and site=? and health is not null and ended<? order by ended desc limit 1", (owner, site, calendar.timegm((int(month[:4]) + (month[5:] == "12"), int(month[5:]) % 12 + 1, 1, 0, 0, 0)))).fetchone()
+        shown = dict(q("select word, sum(shows) from qy_place where owner=? and site=? and substr(day,1,7)=? group by word", month)); words = sorted((w for x, w in s.followed(owner) if x == site), key=lambda w: (-(shown.get(w) or 0), w))[:10]
+        return {"visits": n[0] if n[1] else None, "sources": q(f"select source, sum(visits) {of} group by source having sum(visits)>0 order by 2 desc, 1", month), "pages": q(f"select page, sum(visits) {of} group by page having sum(visits)>0 order by 2 desc, 1 limit 5", month),
+                "places": [[w, s._place(owner, site, w, end)] for w in words], "health": run[0] if run else None}
+
     def client_reports(s, owner, now=None):
         """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""
         today = dt.date.fromisoformat(_today(Q._now(now)))
@@ -337,7 +363,7 @@ class QueryKeep:
         for c in s.clients(owner):
             if not c["send"] or not c["websites"] or (c["id"], month) in have: continue
             sites = {w: {"visits": s.db.execute("select coalesce(sum(visits),0) from qy_visit where owner=? and site=? and substr(day,1,7)=?", (owner, w, month)).fetchone()[0], "words": s.db.execute("select count(*) from qy_word where owner=? and site=?", (owner, w)).fetchone()[0]} for w in c["websites"]}
-            out.append(s.q.draft(owner, "client_report", {"client": c["id"], "month": month, "websites": sites}, now))
+            out.append(s.q.draft(owner, "client_report", {"client": c["id"], "month": month, "websites": sites, "figs": {w: s.month_figures(owner, w, month) for w in sites}}, now))
         return out
 
     def _drafts(s, owner): return [json.loads(a) for a, in s.db.execute("select about from qy_draft where owner=? and kind='client_report'", (owner,))]

@@ -43,18 +43,17 @@ class QueryWrite:
     def draft(s, owner, role, site, plan, now=None):
         """plan: what the screen's page plan holds. The facts are read here again from the business's own list; what the device sent of them is not trusted."""
         if role not in Q.REG["roles"]["draft"]: raise PermissionError("not_allowed")
-        s.q._site(owner, site); t = Q._now(now); month = _today(t)[:7]
+        s.q._site(owner, site); t = Q._now(now)
         word, parts = " ".join(str(plan["word"]).split()), [" ".join(str(p).split())[:200] for p in plan["parts"]][:W["parts_most"]]
         if not word or not parts: raise ValueError("no_plan")
         if not s.writer: raise LookupError("no_door")
-        used = sum(_today(a)[:7] == month for a, in s.db.execute("select at from qy_text where owner=? and at>=?", (owner, t - 32 * Q.DAY)))
-        if used >= Q.REG["plans"][s.q.tier(owner)]["reports"]: raise ValueError("plan_limit")
+        s.q.room_for_report(owner, t)
         facts = [{"name": f["name"], "value": f["value"]} for f in s.q.desk.facts(owner, site) if f["source"]]
         low, high = (max(1, min(W["words_most"], int(plan[k]))) for k in ("words_low", "words_high"))
         r = s.writer.write({"word": word, "lang": str(plan["lang"])[:20], "parts": parts, "facts": facts, "words_low": low, "words_high": max(low, high)})
         if not r["ok"]: raise RuntimeError(r["why"])
         text, out = honest(r["text"][:W["letters_most"]], facts, word)
-        i = s.db.execute("insert into qy_text(owner, site, word, at, text, out) values(?,?,?,?,?,?)", (owner, site, word, t, text, json.dumps(out))).lastrowid; s.db.commit()
+        i = s.db.execute("insert into qy_text(owner, site, word, at, text, out) values(?,?,?,?,?,?)", (owner, site, word, t, text, json.dumps(out))).lastrowid; s.q._report(owner, t); s.db.commit()
         return {"id": i, "word": word, "text": text, "out": out, "by": "LynkAssist"}
 
     # ---- the business's own reports (through query_keep.apply)
@@ -73,11 +72,11 @@ class QueryWrite:
     def sheets(s, owner, site=None): return [{"site": a, "name": b, "note": c, "parts": json.loads(p), "monthly": bool(m)} for a, b, c, p, m in s.db.execute("select site, name, note, parts, monthly from qy_sheet where owner=? and (? is null or site=?) order by site, name", (owner, site, site))]
 
     def month(s, owner, now=None):
-        """On the 1st, each monthly report once, as a draft for a person to open, read and send."""
-        month, out = _today(Q._now(now))[:7], []
+        """On the 1st, each monthly report of the month that ended, once, as a draft for a person to open, read and send."""
+        month, out = _today(Q._now(now) - int(_today(Q._now(now))[8:]) * Q.DAY)[:7], []
         have = {(a["website"], a["name"], a["month"]) for a, in ((json.loads(x),) for x, in s.db.execute("select about from qy_draft where owner=? and kind='own_report'", (owner,)))}
         for x in s.sheets(owner):
-            if x["monthly"] and (x["site"], x["name"], month) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": month, "parts": x["parts"]}, now))
+            if x["monthly"] and (x["site"], x["name"], month) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": month, "parts": x["parts"], "figs": {x["site"]: s.q.keep.month_figures(owner, x["site"], month)}}, now))
         return out
 
     def forget(s, owner):
