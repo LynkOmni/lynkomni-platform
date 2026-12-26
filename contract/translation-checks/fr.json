@@ -163,9 +163,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "fingerprint": "3af027123c3358fc825d30f8acb8fe96402fd9a91db5915778b23c20caf29f09",
-   "retranslated": 15,
+   "retranslated": 162,
    "texts": 162
   },
   "counter-tablet": {
@@ -849,9 +849,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "fingerprint": "c44a0321e94c8baece82e3424bf5dd1034f6f0f8474a444d764f34452393f946",
-   "retranslated": 0,
+   "retranslated": 1484,
    "texts": 1484
   }
  },

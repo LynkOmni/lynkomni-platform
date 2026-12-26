@@ -25,6 +25,8 @@ PAIRS = [
     ("office:mk_record_made", "office:pt_report_post", ()),              # record production / report a post
     ("office:gl_f_owner", "office:of_role_owner", ()),                   # in charge of a task / owns the business
     ("office:gw_col_owner", "office:of_role_owner", ()),
+    ("work:wk_page_hr_pay", "wallet:wl_pay", ("sr-Latn",)),      # wages / to pay
+    ("work:wk_col_left", "shell:ppl_at_vstate_left", ()),      # what remains / has gone
 ]
 
 
