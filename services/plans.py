@@ -12,8 +12,8 @@ from core.plan_clock import PlanClock
 from core.regions import country
 from services import billing as B
 
-ACTS = ("buy", "change", "drop", "keep", "give_back")
-PAID = ("buy", "change")                                                      # these wait for the payment partner
+ACTS = ("buy", "change", "drop", "keep", "give_back", "swap", "pause", "wake")
+PAID = ("buy", "change", "swap", "wake")                                                      # these wait for the payment partner
 
 
 class PlanDesk:
@@ -53,11 +53,17 @@ class PlanDesk:
                 k.pay_late(at, x["plan"])
             else:
                 k.run(at)
-                getattr(k, x["act"])(at, x["plan"], *([x["tier"]] if x["act"] in PAID else []), *([x["every"]] if x["act"] == "buy" else []))
+                s._do(k, at, x["act"], x["plan"], x.get("tier"), x.get("every"), x.get("to"), x.get("until"))
         k = k or PlanClock(s.prices(account), B.PLAN_DEALS, deals=s._sector(account), includes=B.INCLUDES)
         if day:
             k.run(day)
         return k
+
+    @staticmethod
+    def _do(k, day, act, plan, tier=None, every="month", to=None, until=None):
+        """One act on the clock. swap: `to` is the plan it becomes; pause: `until` is the day it comes back (None: when the owner wakes it)."""
+        more = {"buy": (tier, every), "change": (tier,), "swap": (to, tier), "pause": (date.fromisoformat(until) if until else None,)}.get(act, ())
+        return getattr(k, act)(day, plan, *more)
 
     def _sector(s, account):
         """30% off LynkCCTV and LynkGate for a proven school, hospital, charity or rescue service."""
@@ -81,17 +87,18 @@ class PlanDesk:
             raise PermissionError("the owner or the billing manager decides about plans")
 
     # ---- a change: the price, the yes, the payment
-    def quote(s, account, act, plan, tier=None, every="month", day=None):
+    def quote(s, account, act, plan, tier=None, every="month", day=None, to=None, until=None):
         """What a change costs now, with tax, and the new month's price of the whole set. Nothing changes."""
         if act not in ACTS:
             raise ValueError("no such change")
         k = s.clock(account, day)
         before = k.look(day)
-        r = getattr(k, act)(day, plan, *([tier] if act in PAID else []), *([every] if act == "buy" else []))
+        until = until.isoformat() if isinstance(until, date) else until
+        r = s._do(k, day, act, plan, tier, every, to, until)
         r = r if isinstance(r, dict) else {"amount": 0, "from": r}
         after = k.look(day)
         s.n += 1
-        q = {"id": f"q{s.n}", "account": account, "act": act, "plan": plan, "tier": tier, "every": every, "day": day, "from": r.get("from"),
+        q = {"id": f"q{s.n}", "account": account, "act": act, "plan": plan, "tier": tier, "every": every, "to": to, "until": until, "day": day, "from": r.get("from"),
              "now": s._taxed(account, r["amount"]) if r["amount"] >= 0 else {"net": r["amount"], "tax": -s._taxed(account, -r["amount"])["tax"], "total": -s._taxed(account, -r["amount"])["total"]},
              "month_before": before["price"], "month_after": after["price"], "month_more": after["price"] - before["price"],
              "saved": after["saved"], "percent": after["percent"], "count": after["count"], "currency": s.billing.bill_currency(account)}
@@ -116,14 +123,14 @@ class PlanDesk:
             return {"state": "nothing_waiting"}
         if not paid:
             return {"state": "failed"}
-        now = s.quote(account, q["act"], q["plan"], q["tier"], q["every"], day)
+        now = s.quote(account, q["act"], q["plan"], q["tier"], q["every"], day, q["to"], q["until"])
         s.quotes.pop(now["id"])
         take = min(now["now"]["total"], q["now"]["total"])
         return s._write({**q, "day": day}, q["by"], take, moved=now["now"]["total"] != q["now"]["total"])
 
     def _write(s, q, person, charged, moved=False):
         account, first = q["account"], not s.c.store.of(q["account"], "plan.changed")
-        x = {"act": q["act"], "plan": q["plan"], "tier": q["tier"], "every": q["every"], "day": q["day"].isoformat(), "by": person, "charged_minor": charged, "currency": q["currency"]}
+        x = {"act": q["act"], "plan": q["plan"], "tier": q["tier"], "every": q["every"], **{k: q[k] for k in ("to", "until") if q.get(k)}, "day": q["day"].isoformat(), "by": person, "charged_minor": charged, "currency": q["currency"]}
         if first:
             x.update(prices=s.prices(account), deals=s._sector(account))
         s.c.store.append(account, "server", "plan.changed", x)
@@ -131,6 +138,52 @@ class PlanDesk:
         if moved:
             s.c.store.append(account, "server", "plan.price_moved", {"plan": q["plan"], "shown_minor": q["now"]["total"], "taken_minor": charged})
         return {"state": "confirmed", "charged": charged, "moved": moved}
+
+    # ---- a change planned for a day (SAVER 7b, 39): the yes is given today for up to the price shown; until that day it can be taken back
+    def plan_for(s, account, person, on, today, act, plan, tier=None, every="month", to=None, until=None):
+        s._check(account, person)
+        if act not in ACTS or on <= today:
+            raise ValueError("choose a day after today")
+        k = s.clock(account, today)
+        for x in s.planned(account):                                          # the changes already planned before that day come first
+            if date.fromisoformat(x["on"]) <= on:
+                s._do(k, date.fromisoformat(x["on"]), x["act"], x["plan"], x["tier"], x["every"], x["to"], x["until"])
+        r = s._do(k, on, act, plan, tier, every, to, until.isoformat() if isinstance(until, date) else until)
+        amount = max(0, r["amount"]) if isinstance(r, dict) else 0
+        s.n += 1
+        x = {"id": f"p{len(s.c.store.of(account, 'plan.planned')) + 1}", "on": on.isoformat(), "act": act, "plan": plan, "tier": tier, "every": every, "to": to,
+             "until": until.isoformat() if isinstance(until, date) else until, "most_minor": s._taxed(account, amount)["total"], "by": person, "state": "waiting"}
+        s.c.store.append(account, "server", "plan.planned", x)
+        return x
+
+    def planned(s, account):
+        last = {}
+        for e in s.c.store.of(account, "plan.planned"):
+            last[e["payload"]["id"]] = {**last.get(e["payload"]["id"], {}), **e["payload"]}
+        return sorted((x for x in last.values() if x["state"] == "waiting"), key=lambda x: (x["on"], int(x["id"][1:])))
+
+    def unplan(s, account, person, id_):
+        s._check(account, person)
+        if not any(x["id"] == id_ for x in s.planned(account)):
+            return False
+        s.c.store.append(account, "server", "plan.planned", {"id": id_, "state": "taken_back", "by": person})
+        return True
+
+    def planned_day(s, account, day):
+        """The planned changes of the day. One that costs no more than was agreed goes to the payment partner; one that would cost more, or no
+        longer fits, waits for a new yes. A change without a payment is done at once."""
+        out = []
+        for x in s.planned(account):
+            if date.fromisoformat(x["on"]) > day:
+                break
+            try:
+                q = s.quote(account, x["act"], x["plan"], x["tier"], x["every"], day, x["to"], x["until"])
+            except ValueError:
+                q = None
+            ok = q is not None and q["now"]["total"] <= x["most_minor"] and s.may(account, x["by"])
+            s.c.store.append(account, "server", "plan.planned", {"id": x["id"], "state": "started" if ok else "ask_again"})
+            out.append({"id": x["id"], "quote": q["id"] if q else None, **(s.accept(account, x["by"], q["id"]) if ok else {"state": "ask_again"})})
+        return out
 
     # ---- every day, by the cloud
     def run(s, account, day, fails=()):
@@ -154,7 +207,7 @@ class PlanDesk:
         """The services open at the tiers held today, and close when a plan ends."""
         held = {p: t for p, (t, _) in s.clock(account, day).days.get(day, {}).items()}
         now, front = s.billing._held(account), s.billing.storefront_tier(account)
-        for p in set(e["payload"]["plan"] for e in s.c.store.of(account, "plan.changed")):
+        for p in set(x for e in s.c.store.of(account, "plan.changed") for x in (e["payload"]["plan"], e["payload"].get("to")) if x):
             tier = held.get(p, "free")
             if p == "storefront":
                 if front != tier:

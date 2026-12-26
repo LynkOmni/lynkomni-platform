@@ -30,6 +30,7 @@ class PlanClock:
         s.prices, s.rules, s.least, s.coin, s.deals, s.includes = prices, rules, least, coin, deals or {}, includes or {}
         s.steps = steps or saver.REGISTER["own"]["plans"]["steps"]
         s.plans = {}                                                          # plan: start, end, n (periods done), tier, next_tier, every, on, due
+        s.asleep = {}                                                         # a paused plan: tier, every, until (None: until the owner wakes it)
         s.days = {}                                                           # day: {plan: (tier, every)} held that day
         s.paid = {}                                                           # day: what is paid for that day, as a month's price
         s.soft = {}                                                           # day: plans that still count for the step in a soft landing
@@ -102,6 +103,7 @@ class PlanClock:
         s.run(day)
         if plan in s.plans:
             raise ValueError("one entity counts a plan once")
+        s.asleep.pop(plan, None)
         end = month_on(day, YEAR_HAS if every == "year" else 1)
         s.plans[plan] = {"start": day, "end": end, "n": 1, "tier": tier, "next_tier": tier, "every": every, "on": True, "due": None}
         bill = s._bill(day, plan, "bought", s._set(plan, tier, day, end))
@@ -122,6 +124,7 @@ class PlanClock:
         """A dropped plan counts to the end of what is paid."""
         s.run(day)
         p = s._held(plan)
+        p.pop("nap", None)
         if not p["on"]:
             return p["end"]
         p["on"] = False
@@ -133,8 +136,55 @@ class PlanClock:
         s.run(day)
         p = s._held(plan)
         p["on"] = True
+        p.pop("nap", None)
         if s.soft_last == p["end"] and not any(not q["on"] and q["end"] == p["end"] for q in s.plans.values()):
             s.soft, s.soft_last = {d: n for d, n in s.soft.items() if d < p["end"]}, p.pop("soft_before", None)
+
+    def swap(s, day, plan, to, tier):
+        """One plan becomes another in the middle of a period: the days left move over, only the difference is paid or credited, and the
+        number of plans, so the discount, does not drop in between."""
+        if tier not in s.prices[to]:
+            raise ValueError("no such plan")
+        s.run(day)
+        p = s._held(plan)
+        if to in s.plans:
+            raise ValueError("one entity counts a plan once")
+        if p["due"] is not None or not p["on"]:
+            raise ValueError("a plan that is late or ending is not swapped")
+        s.plans[to] = {**p, "tier": tier, "next_tier": tier}
+        total = Fraction(0)
+        for d, share in s._span(p["start"], day, p["end"]):
+            held = {k: v for k, v in s.days.get(d, {}).items() if k != plan}
+            held[to] = (tier, p["every"])
+            now = s._q(held, s.soft.get(d, 0))
+            total += (now - s.paid.get(d, Fraction(0))) * share
+            s.days[d], s.paid[d] = held, now
+        del s.plans[plan]
+        s.asleep.pop(to, None)
+        return s._bill(day, to, "swapped", total)
+
+    def pause(s, day, plan, until=None):
+        """A pause for a season: the plan sleeps from the end of what is paid, does not count meanwhile, and its place is kept. It comes back
+        by itself on the day named, or when the owner wakes it."""
+        s.run(day)
+        p = s._held(plan)
+        if p["due"] is not None:
+            raise ValueError("this plan waits for its payment")
+        if until is not None and until <= p["end"]:
+            raise ValueError("the pause starts at the end of what is paid")
+        p["on"], p["nap"] = False, {"until": until}
+        return p["end"]
+
+    def wake(s, day, plan):
+        """The paused plan is back today, as it was; the discount returns with it."""
+        s.run(day)
+        if plan in s.plans and "nap" in s.plans[plan]:
+            s.keep(day, plan)
+            return {"day": day, "plan": plan, "why": "back", "amount": 0}
+        if plan not in s.asleep:
+            raise ValueError("this plan is not paused")
+        x = s.asleep[plan]
+        return {**s.buy(day, plan, x["tier"], x["every"]), "why": "back"}
 
     def give_back(s, day, plan):
         """A refund: what was paid for the days left, minus the price of what is kept on those days. The plan ends today."""
@@ -161,14 +211,29 @@ class PlanClock:
         payment is refused: they stay on for 7 days, then stop."""
         out = []
         while True:
-            ready = sorted((p["end"] if p["due"] is None else p["due"]["until"], k) for k, p in s.plans.items())
+            ready = sorted([(p["end"] if p["due"] is None else p["due"]["until"], k) for k, p in s.plans.items()]
+                           + [(x["until"], k) for k, x in s.asleep.items() if x["until"] is not None])
             if not ready or ready[0][0] > day:
                 break
             at, plan = ready[0]
+            if plan in s.asleep:                                               # the season starts again: its payment is a renewal like any other
+                x = s.asleep.pop(plan)
+                months = YEAR_HAS if x["every"] == "year" else 1
+                if plan in fails:                                              # refused: it stays asleep until the owner wakes it
+                    s.asleep[plan] = {**x, "until": None}
+                    out.append({"day": at, "plan": plan, "why": "back_not_paid", "amount": 0})
+                    continue
+                end = month_on(at, months)
+                s.plans[plan] = {"start": at, "end": end, "n": 1, "tier": x["tier"], "next_tier": x["tier"], "every": x["every"], "on": True, "due": None}
+                out.append(s._bill(at, plan, "back", s._set(plan, x["tier"], at, end)))
+                s._watch(at)
+                continue
             p = s.plans[plan]
             if p["due"] is not None or not p["on"]:                            # seven days passed unpaid, or it was dropped
                 if p["due"] is not None:
                     s.bills.append({"day": at, "plan": plan, "why": "never_paid", "amount": 0})
+                if p["due"] is None and "nap" in p:
+                    s.asleep[plan] = {"tier": p["next_tier"], "every": p["every"], "until": p["nap"]["until"]}
                 del s.plans[plan]
                 s._watch(at)
                 continue
@@ -222,7 +287,8 @@ class PlanClock:
         saved = full_c - pay_c
         state = "late" if late else "landing" if soft and saved else "going_down" if going and n >= 2 else "on" if n >= 2 else "off"
         nx = next(({"more": at - n, "up_to_bps": bps} for at, bps in s.steps if at > n), None)
-        out = {"state": state, "count": n, "price": pay_c, "normal": full_c, "saved": saved, "percent": saved * 100 // full_c if full_c else 0, "next": nx}
+        out = {"state": state, "count": n, "price": pay_c, "normal": full_c, "saved": saved, "percent": saved * 100 // full_c if full_c else 0, "next": nx,
+               "paused": sorted([*s.asleep, *(k for k, p in s.plans.items() if "nap" in p)])}
         if late:
             out["until"] = late[0][0]
         elif state == "landing":

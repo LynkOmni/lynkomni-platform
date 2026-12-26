@@ -165,5 +165,29 @@ class Clock(unittest.TestCase):
             self.assertEqual([x for x in c.bills if x["amount"] < 0], [], n)
 
 
+class SwapAndPause(unittest.TestCase):
+    def clock(self): return PlanClock({p: {"plus": 1000, "pro": 3000} for p in "abc"})
+
+    def test_13_a_swap_keeps_the_step_and_pays_only_the_difference(self):
+        """Two at 10.00 with 10% off are 18.00 a month. On 16 January one becomes 30.00: 36.00 instead of 18.00 for 16 of 31 days = 9.29. The renewal
+        day stays 1 February; back to the small one on 16 January gives the same back."""
+        k = self.clock(); k.buy(date(2027, 1, 1), "a", "plus"); k.buy(date(2027, 1, 1), "b", "plus"); b = k.swap(date(2027, 1, 16), "b", "c", "pro")
+        self.assertEqual((b["amount"], k.plans["c"]["end"], k.look(date(2027, 1, 16))["count"]), (929, date(2027, 2, 1), 2)); self.assertEqual(k.swap(date(2027, 1, 16), "c", "b", "plus")["amount"], -929)
+        with self.assertRaises(ValueError): k.swap(date(2027, 1, 16), "a", "b", "plus")
+        k.drop(date(2027, 1, 17), "a")
+        with self.assertRaises(ValueError): k.swap(date(2027, 1, 18), "a", "c", "plus")
+
+    def test_12_a_pause_costs_nothing_and_the_discount_comes_back_with_the_plan(self):
+        """Paid to 1 February, asleep to 1 April: February and March cost 10.00 each; on 1 April both cost 18.00."""
+        k = self.clock(); D = lambda m, d=1: date(2027, m, d); k.buy(D(1), "a", "plus"); k.buy(D(1), "b", "plus"); self.assertEqual(k.charged, 1800); self.assertEqual(k.pause(D(1, 9), "b", D(4)), D(2)); self.assertEqual(k.look(D(1, 20))["paused"], ["b"])
+        k.run(D(3, 20)); self.assertEqual((k.charged, k.look(D(3, 20))["count"], k.look(D(3, 20))["paused"]), (1800 + 2000, 1, ["b"])); k.run(D(4)); self.assertEqual((k.charged, k.look(D(4))["count"], k.look(D(4))["paused"]), (3800 + 1800, 2, []))
+
+    def test_a_pause_without_a_day_waits_for_the_owner_and_a_refused_return_stays_asleep(self):
+        k = self.clock(); D = lambda m, d=1: date(2027, m, d); k.buy(D(1), "a", "plus"); k.pause(D(1, 9), "a"); k.run(D(6)); self.assertEqual((k.charged, k.look(D(6))["paused"]), (1000, ["a"])); self.assertEqual(k.wake(D(6, 10), "a")["amount"], 1000); self.assertEqual(k.plans["a"]["end"], D(7, 10))
+        k.pause(D(6, 11), "a", D(8)); k.run(D(8, 2), fails=("a",)); self.assertEqual((k.charged, k.look(D(8, 2))["paused"]), (2000, ["a"]))
+        k.wake(D(8, 3), "a"); k.pause(D(8, 4), "a"); k.wake(D(8, 5), "a"); self.assertEqual((k.charged, k.plans["a"]["on"]), (3000, True))
+        with self.assertRaises(ValueError): k.pause(D(8, 6), "a", D(8, 20))
+
+
 if __name__ == "__main__":
     unittest.main()

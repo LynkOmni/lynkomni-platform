@@ -36,6 +36,28 @@ class Plans(unittest.TestCase):
         self.assertGreater(r["next_amount"], 0)
         self.assertEqual(self.d.look(a, "ana", D(2027, 1, 6))["price"], 12960)   # asking changes nothing
 
+    def go(self, a, act, plan, day, **k):
+        q = self.d.quote(a, act, plan, day=day, **k); r = self.d.accept(a, "ana", q["id"]); return self.d.provider_answer(a, q["id"], True, day) if r["state"] == "sent" else r
+
+    def test_13_a_swap_and_a_planned_change_on_the_same_day(self):
+        """LynkGate becomes LynkStat, which is cheaper, so money for the days left comes back; on the 16th the change planned before starts LynkGate again
+        for exactly the price agreed that day."""
+        a, d = self.shop("swap", "AE"), self.d; J = lambda n: D(2027, 1, n); self.do(a, "buy", "lynkqueue", "pro"); self.do(a, "buy", "lynkgate", "plus")
+        before = d.look(a, "ana", J1)["price"]
+        with self.assertRaises(ValueError): d.plan_for(a, "ana", J(5), J(5), "buy", "lynkstat", "plus")
+        with self.assertRaises(PermissionError): d.plan_for(a, "ben", J(16), J(5), "buy", "lynkstat", "plus")
+        r = self.go(a, "swap", "lynkgate", J(10), tier="plus", to="lynkstat"); self.assertEqual(r["state"], "confirmed"); self.assertLess(r["charged"], 0); self.assertEqual((self.p.billing.tier(a, "lynkgate"), self.p.billing.tier(a, "lynkstat")), ("free", "plus")); self.assertLess(d.look(a, "ana", J(10))["price"], before)
+        x = d.plan_for(a, "ana", J(16), J(11), "buy", "lynkgate", "plus"); y = d.plan_for(a, "ana", J(16), J(11), "drop", "lynkqueue"); self.assertEqual([p["id"] for p in d.planned(a)], [x["id"], y["id"]]); self.assertTrue(d.unplan(a, "ana", y["id"])); self.assertFalse(d.unplan(a, "ana", y["id"])); self.assertEqual(d.planned_day(a, J(15)), [])
+        got = d.planned_day(a, J(16)); self.assertEqual([(g["id"], g["state"]) for g in got], [(x["id"], "sent")]); self.assertEqual(got[0]["pay"], x["most_minor"]); self.assertEqual(d.provider_answer(a, got[0]["quote"], True, J(16))["charged"], x["most_minor"]); self.assertEqual((d.look(a, "ana", J(16))["count"], d.planned(a)), (3, []))
+
+    def test_12_a_pause_closes_the_service_and_opens_it_again(self):
+        a, d = self.shop("rest", "US"), self.d; self.do(a, "buy", "lynkqueue", "pro"); self.do(a, "buy", "lynkgate", "plus"); self.go(a, "pause", "lynkgate", D(2027, 1, 9), until=D(2027, 4, 1)); self.assertEqual(self.p.billing.tier(a, "lynkgate"), "plus")
+        d.run(a, D(2027, 2, 1)); self.assertEqual((self.p.billing.tier(a, "lynkgate"), d.look(a, "ana", D(2027, 2, 1))["paused"]), ("free", ["lynkgate"])); d.run(a, D(2027, 4, 1)); self.assertEqual((self.p.billing.tier(a, "lynkgate"), d.look(a, "ana", D(2027, 4, 1))["count"]), ("plus", 2))
+
+    def test_a_planned_change_that_would_cost_more_asks_again(self):
+        a, d = self.shop("more", "US"), self.d; self.do(a, "buy", "lynkqueue", "pro"); d.plan_for(a, "ana", D(2027, 1, 20), D(2027, 1, 2), "buy", "lynkgate", "plus"); self.do(a, "buy", "lynkstat", "plus", day=D(2027, 1, 10))          # beside one plan it adds 14.60, beside two 18.30
+        self.assertEqual(d.planned_day(a, D(2027, 1, 20))[0]["state"], "ask_again"); self.assertEqual((d.planned(a), self.p.billing.tier(a, "lynkgate")), ([], "free"))
+
     def test_10_five_currencies_and_three_tax_rules(self):
         three = (("lynkqueue", "pro"), ("lynkgate", "plus"), ("lynkstat", "plus"))   # 115 + 29 + 12 = 156, 15% off = 132.60
         for land in ("US", "RW", "KE", "DE", "AE", "JP"):                     # two coins after the point, none, and a currency with no known rate

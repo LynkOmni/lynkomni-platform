@@ -93,18 +93,25 @@ def clocks():
             k.run(day, fails=fails)
             act = [day.isoformat(), "run", fails]
             p = k.plans.get(f)
-            if p is None:
+            if f in k.asleep and r.random() < .5:
+                k.wake(day, f); act += ["wake", f]
+            elif p is None:
                 t, every = r.choice(sorted(plans[f])), r.choice(["month", "month", "year"])
                 k.buy(day, f, t, every); act += ["buy", f, t, every]
             elif p["due"]:
                 k.pay_late(day, f); act += ["pay_late", f]
             elif not p["on"]:
-                k.keep(day, f); act += ["keep", f]
+                w = "wake" if "nap" in p and r.random() < .5 else "keep"
+                getattr(k, w)(day, f); act += [w, f]
             else:
                 x = r.random()
                 if x < .4:
                     k.drop(day, f); act += ["drop", f]
-                elif x < .5:
+                elif x < .55 and any(g not in k.plans for g in fams):
+                    g = r.choice([g for g in fams if g not in k.plans]); t = r.choice(sorted(plans[g])); k.swap(day, f, g, t); act += ["swap", f, g, t]
+                elif x < .68:
+                    u = p["end"] + timedelta(days=r.choice([1, 40, 100])) if r.random() < .7 else None; k.pause(day, f, u); act += ["pause", f, u.isoformat() if u else None]
+                elif x < .75:
                     k.give_back(day, f); act += ["give_back", f]
                 else:
                     t = r.choice(sorted(plans[f])); k.change(day, f, t); act += ["change", f, t]
