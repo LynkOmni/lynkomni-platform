@@ -13,6 +13,7 @@ test("every basic-phone session gives the pages, ends and actions of identity/ba
     pinCheck: (t): PinCheck => (t === "LOCKED" ? "locked" : t === V.pin ? "ok" : t === V.duress ? "duress" : ["wrong", 9]),
     usernameCheck: (u) => { const r = check(u); return r.ok ? null : r.reason; },
     taken: (u) => (V.taken as string[]).includes(u),
+    bill: (d) => (d === "999999999999" ? 10 : V.bills[d] ?? null),
   };
   for (const entry of V.sessions) {
     const steps = Array.isArray(entry) ? entry : entry.steps;

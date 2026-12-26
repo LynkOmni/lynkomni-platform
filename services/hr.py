@@ -62,7 +62,8 @@ class People:
         name_ref = (s.p.account.share_legal_name_ref(name["person"], "employment", m) if isinstance(name, dict)
                     else s.p.vault.put(sid, "staff_name", name))
         s.staff.put(sid, {"merchant": m, "uuid": u, "kind": worker_kind, "start": start_date, "role": role, "manager": manager, "branch": branch,
-                          "department": department, "name_ref": name_ref, "salary": salary, "hourly_minor": hourly_minor,
+                          "department": department, "name_ref": name_ref, "person": name["person"] if isinstance(name, dict) else None,      # their own account, so they see their own leave (services/phone_self.py)
+                          "salary": salary, "hourly_minor": hourly_minor,
                           "special": {}, "skills": [], "documents": {}, "done": {"joining": [], "leaving": []}, "left": None,
                           "probation_end": H.probation_end(start_date)})
         s._emit(m, "StaffRecordCreated", {"staff_id": u, "worker_kind": worker_kind, "start_date": start_date})

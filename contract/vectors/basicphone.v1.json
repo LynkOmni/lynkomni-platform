@@ -181,6 +181,21 @@
     "Why was my advert stopped?",
     "A person found that it broke a rule. We tell you which one and why."
    ]
+  ],
+  "names": {
+   "shown": "Ama",
+   "username": "ama.shop",
+   "fix": true
+  },
+  "leave": [
+   [
+    "Yearly leave",
+    "12"
+   ],
+   [
+    "Sick leave",
+    "4.5"
+   ]
   ]
  },
  "pin": "4719",
@@ -188,6 +203,22 @@
  "taken": [
   "mamas.kitchen"
  ],
+ "bills": {
+  "771071483826": [
+   "LOINV-7710-7148-3826",
+   "Green Court",
+   "$ 240.00",
+   "9 Jan 2027",
+   true
+  ],
+  "202612260010": [
+   "LOINV-2026-1226-0010",
+   "Hill School",
+   "$ 80.00",
+   "9 Jan 2027",
+   false
+  ]
+ },
  "sessions": [
   [
    {
@@ -260,6 +291,12 @@
       "bp_help",
       {
        "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
       }
      ],
      [
@@ -407,6 +444,12 @@
       "bp_help",
       {
        "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
       }
      ],
      [
@@ -697,6 +740,12 @@
       }
      ],
      [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -830,6 +879,12 @@
       "bp_help",
       {
        "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
       }
      ],
      [
@@ -980,6 +1035,12 @@
       }
      ],
      [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -1039,6 +1100,12 @@
       "bp_help",
       {
        "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
       }
      ],
      [
@@ -1646,8 +1713,66 @@
    },
    {
     "input": "@Ama.Shop",
+    "screen": "legal",
+    "page": [
+     [
+      "bp_legal",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "Al",
+    "screen": "show_name",
+    "page": [
+     [
+      "bp_show",
+      {
+       "name": "Al"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "Ama  Serwaa Mensah",
     "screen": "new_pin",
     "page": [
+     [
+      "bp_new_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "LynkOmni",
+    "screen": "new_pin",
+    "page": [
+     [
+      "bp_pin_rule",
+      {}
+     ],
+     [
+      "bp_new_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "new_pin",
+    "page": [
+     [
+      "bp_pin_rule",
+      {}
+     ],
      [
       "bp_new_pin",
       {}
@@ -1767,7 +1892,9 @@
     "action": {
      "create": {
       "username": "ama.shop",
-      "pin": "4826"
+      "pin": "4826",
+      "legal": "Al",
+      "shown": "Ama Serwaa Mensah"
      }
     }
    }
@@ -1950,6 +2077,32 @@
    },
    {
     "input": "grace.k",
+    "screen": "legal",
+    "page": [
+     [
+      "bp_legal",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "Grace Kone",
+    "screen": "show_name",
+    "page": [
+     [
+      "bp_show",
+      {
+       "name": "Grace"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "Tantie Grace",
     "screen": "new_pin",
     "page": [
      [
@@ -3735,6 +3888,12 @@
       }
      ],
      [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -4005,6 +4164,12 @@
       }
      ],
      [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -4210,6 +4375,12 @@
       }
      ],
      [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -4361,6 +4532,12 @@
       }
      ],
      [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -4492,6 +4669,12 @@
       }
      ],
      [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
       "ch_end",
       {
        "n": 0
@@ -4565,6 +4748,12 @@
       "bp_help",
       {
        "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
       }
      ],
      [
@@ -5013,6 +5202,12 @@
        }
       ],
       [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -5129,6 +5324,12 @@
        {
         "n": 3,
         "count": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
        }
       ],
       [
@@ -5402,6 +5603,12 @@
        }
       ],
       [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -5588,6 +5795,12 @@
        }
       ],
       [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -5682,6 +5895,12 @@
        }
       ],
       [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -5771,6 +5990,12 @@
        {
         "n": 3,
         "count": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
        }
       ],
       [
@@ -5966,6 +6191,12 @@
        }
       ],
       [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -6001,6 +6232,12 @@
        "bp_help",
        {
         "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
        }
       ],
       [
@@ -6133,6 +6370,12 @@
        }
       ],
       [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -6219,14 +6462,2374 @@
      "action": null
     }
    ]
+  },
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "7",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "names",
+    "page": [
+     [
+      "bp_names_now",
+      {
+       "name": "Ama",
+       "username": "ama.shop"
+      }
+     ],
+     [
+      "bp_names_change",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_names_fix",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "name_new",
+    "page": [
+     [
+      "bp_name_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "LynkOmni",
+    "screen": "name_new",
+    "page": [
+     [
+      "bp_name_bad",
+      {}
+     ],
+     [
+      "bp_name_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "names",
+    "page": [
+     [
+      "bp_names_now",
+      {
+       "name": "Ama",
+       "username": "ama.shop"
+      }
+     ],
+     [
+      "bp_names_change",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_names_fix",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "name_new",
+    "page": [
+     [
+      "bp_name_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "Ama of the market",
+    "screen": "name_saved",
+    "page": [
+     [
+      "bp_name_saved",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "show_name": "Ama of the market"
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "names",
+    "page": [
+     [
+      "bp_names_now",
+      {
+       "name": "Ama",
+       "username": "ama.shop"
+      }
+     ],
+     [
+      "bp_names_change",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_names_fix",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "legal_fix",
+    "page": [
+     [
+      "bp_legal",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4",
+    "screen": "legal_fix",
+    "page": [
+     [
+      "bp_name_bad",
+      {}
+     ],
+     [
+      "bp_legal",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "Ama Serwaa Mensah",
+    "screen": "name_saved",
+    "page": [
+     [
+      "bp_name_saved",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "fix_legal": "Ama Serwaa Mensah"
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "leave",
+    "page": [
+     [
+      "bp_leave_line",
+      {
+       "title": "Yearly leave",
+       "days": "12"
+      }
+     ],
+     [
+      "bp_leave_line",
+      {
+       "title": "Sick leave",
+       "days": "4.5"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "x",
+    "screen": "leave",
+    "page": [
+     [
+      "bp_leave_line",
+      {
+       "title": "Yearly leave",
+       "days": "12"
+      }
+     ],
+     [
+      "bp_leave_line",
+      {
+       "title": "Sick leave",
+       "days": "4.5"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "names",
+    "page": [
+     [
+      "bp_names_now",
+      {
+       "name": "Ama",
+       "username": "ama.shop"
+      }
+     ],
+     [
+      "bp_names_change",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_names_fix",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "bye",
+    "page": [
+     [
+      "ch_bye",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "bill_number",
+    "page": [
+     [
+      "bp_bill_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "12",
+    "screen": "bill_number",
+    "page": [
+     [
+      "bp_bill_none",
+      {}
+     ],
+     [
+      "bp_bill_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "999999999999",
+    "screen": "bill_number",
+    "page": [
+     [
+      "bp_bill_wait",
+      {
+       "n": 10
+      }
+     ],
+     [
+      "bp_bill_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "7710-7148-3826",
+    "screen": "bill",
+    "page": [
+     [
+      "bp_bill_who",
+      {
+       "who": "Green Court",
+       "amount": "$ 240.00"
+      }
+     ],
+     [
+      "bp_bill_due",
+      {
+       "date": "9 Jan 2027"
+      }
+     ],
+     [
+      "bp_bill_pay",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "bill_number",
+    "page": [
+     [
+      "bp_bill_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "7710 7148 3826",
+    "screen": "bill",
+    "page": [
+     [
+      "bp_bill_who",
+      {
+       "who": "Green Court",
+       "amount": "$ 240.00"
+      }
+     ],
+     [
+      "bp_bill_due",
+      {
+       "date": "9 Jan 2027"
+      }
+     ],
+     [
+      "bp_bill_pay",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "bill",
+    "page": [
+     [
+      "bp_bill_who",
+      {
+       "who": "Green Court",
+       "amount": "$ 240.00"
+      }
+     ],
+     [
+      "bp_bill_due",
+      {
+       "date": "9 Jan 2027"
+      }
+     ],
+     [
+      "bp_bill_pay",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "bill_pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1111",
+    "screen": "bill_pin",
+    "page": [
+     [
+      "bp_wrong_pin",
+      {
+       "left": 9
+      }
+     ],
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "wrong_pin": 9
+    }
+   },
+   {
+    "input": "4719",
+    "screen": "bill_sent",
+    "page": [
+     [
+      "bp_bill_sent",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "pay_bill": "LOINV-7710-7148-3826",
+     "pin": "4719"
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "bill_number",
+    "page": [
+     [
+      "bp_bill_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "202612260010",
+    "screen": "bill",
+    "page": [
+     [
+      "bp_bill_who",
+      {
+       "who": "Hill School",
+       "amount": "$ 80.00"
+      }
+     ],
+     [
+      "bp_bill_closed",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "bill",
+    "page": [
+     [
+      "bp_bill_who",
+      {
+       "who": "Hill School",
+       "amount": "$ 80.00"
+      }
+     ],
+     [
+      "bp_bill_closed",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "bill_number",
+    "page": [
+     [
+      "bp_bill_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "8642",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 0
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true,
+     "duress": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "leave",
+    "page": [
+     [
+      "bp_leave_none",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "bill_number",
+    "page": [
+     [
+      "bp_bill_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "771071483826",
+    "screen": "bill",
+    "page": [
+     [
+      "bp_bill_who",
+      {
+       "who": "Green Court",
+       "amount": "$ 240.00"
+      }
+     ],
+     [
+      "bp_bill_due",
+      {
+       "date": "9 Jan 2027"
+      }
+     ],
+     [
+      "bp_bill_pay",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "bill_pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "bill_sent",
+    "page": [
+     [
+      "bp_bill_sent",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "pay_bill": "LOINV-7710-7148-3826",
+     "pin": "4719",
+     "duress": true
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "8642",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 0
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true,
+     "duress": true
+    }
+   },
+   {
+    "input": "4",
+    "screen": "me",
+    "page": [
+     [
+      "bp_me_names",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_me_leave",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_me_bill_number",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "names",
+    "page": [
+     [
+      "bp_names_now",
+      {
+       "name": "Ama",
+       "username": "ama.shop"
+      }
+     ],
+     [
+      "bp_names_change",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_names_fix",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "name_new",
+    "page": [
+     [
+      "bp_name_type",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "Ama",
+    "screen": "name_saved",
+    "page": [
+     [
+      "bp_name_saved",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "show_name": "Ama",
+     "duress": true
+    }
+   }
+  ],
+  {
+   "names": {
+    "shown": "Ama",
+    "username": "ama.shop",
+    "fix": false,
+    "often": true
+   },
+   "leave": [],
+   "steps": [
+    {
+     "input": null,
+     "page": [
+      [
+       "bp_title",
+       {}
+      ],
+      [
+       "bp_sign_in",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_create",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "pin",
+     "page": [
+      [
+       "bp_enter_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4719",
+     "screen": "home",
+     "page": [
+      [
+       "bp_alert",
+       {}
+      ],
+      [
+       "bp_home",
+       {}
+      ],
+      [
+       "bp_messages",
+       {
+        "n": 1,
+        "count": 3
+       }
+      ],
+      [
+       "bp_help",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me",
+       {
+        "n": 4
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "sign_in": true
+     }
+    },
+    {
+     "input": "4",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "names",
+     "page": [
+      [
+       "bp_names_now",
+       {
+        "name": "Ama",
+        "username": "ama.shop"
+       }
+      ],
+      [
+       "bp_names_change",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_names_shop",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "screen": "names",
+     "page": [
+      [
+       "bp_name_often",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "screen": "names",
+     "page": [
+      [
+       "bp_name_often",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "screen": "me",
+     "page": [
+      [
+       "bp_me_names",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "bp_me_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "bp_me_bill_number",
+       {
+        "n": 3
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "screen": "leave",
+     "page": [
+      [
+       "bp_leave_none",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ]
   }
  ],
  "username_checks": {
   "a": "too_short",
+  "al": "too_short",
   "ama..shop": "double_dot",
   "ama.shop": null,
   "grace.k": null,
   "locked": null,
+  "lynkomni": "reserved_word",
   "mamas.kitchen": null,
   "x": "too_short"
  },
