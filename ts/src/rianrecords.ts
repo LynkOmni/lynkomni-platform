@@ -1,6 +1,8 @@
 /** LynkRian Zap on a business's own records: "How much is rice?", "Is A-1 still in stock?", "What does Contoso owe?" answered on the device, offline
  *  and with no AI, with the figure that stands in the records at that moment. The port of core/rian_records.py; cases:
  *  contract/vectors/rian-records.v1.json (python3 tools/rian_records_vectors.py). */
+import { RIAN_DIGEST } from "./riandigest.generated.js";
+import { rgNamed } from "./riandigest.js";
 import { RIAN_FIND } from "./rianfind.generated.js";
 import { RZ_NUMBER, rzUnspaced, rzWords } from "./rianfind.js";
 import { rpBeside, rpLike } from "./rianplans.js";
@@ -13,6 +15,8 @@ export type RqWhat = "price" | "stock" | "owes" | "where";
 export type RqRecord = readonly [kind: "item" | "customer" | "invoice" | "track", id: string, name: string];
 const RQ_LINES = 5, RQ_TAIL = 3, RQ_KINDS: readonly RqWhat[] = ["price", "stock", "owes", "where"];
 const RQ_OF: Readonly<Record<RqRecord[0], readonly RqWhat[]>> = { item: ["price", "stock"], customer: ["owes"], invoice: ["owes"], track: ["where"] };
+/** Who may ask for the sales and costs of a day: the same people as the week in short. */
+const RQ_OWNER = RIAN_ZAP.tasks.ready.find((x) => x.id === "week_summary")!.roles;
 /** Who may ask what a customer owes: the same people as the one-tap task for late invoices. */
 const RQ_MONEY = RIAN_ZAP.tasks.ready.find((x) => x.id === "chase_late")!.roles;
 const rqPlain = (x: string): string => x.normalize("NFC").toLowerCase().trim().split(/\s+/u).join(" "), rqSize = (x: string): number => Array.from(x).length;
@@ -50,10 +54,27 @@ export function rqFind(question: string, t: T, records: readonly RqRecord[]): [R
   const out = found.flatMap((r) => (what.length ? what : RQ_KINDS).filter((k) => RQ_OF[r[0]].includes(k)).map((k): [RqWhat, string] => [k, r[1]]));
   return out.length && out.length <= RQ_LINES ? out : null;
 }
+/** "How much did we sell yesterday?", "sales on Monday", or null when anything else is said. A day of the week is the last one before today; today itself is not over yet, so it goes
+ *  to the chat. */
+export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; day: string } | null {
+  const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text), small = new Set(rzWords(`${t("rn_rq_small")} ${t("rn_rq_did")}`)), own = (k: string): string[] => rzWords(t(k)).filter((x) => !small.has(x));
+  const before = t("rn_rq_yesterday").split(", ").map(rzWords).find((p) => p.length > 0 && p.every((x) => said.includes(x))), named = [...rgNamed(text)[0]]; if (named.length + (before ? 1 : 0) !== 1) return null;
+  const day = new Set(before ?? said.filter((x) => RIAN_DIGEST.day_words[named[0]!]!.some((d) => rzWords(d).includes(x)))), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y)), rest = said.filter((x) => !day.has(x));   // a phrase ("tau o le faʻatau") counts only whole
+  const what = (["sales", "costs"] as const).filter((k) => t(k === "sales" ? "rn_rq_sold" : "rn_rq_costs").split(", ").some((p) => { const ws = rzWords(p).filter((x) => !small.has(x)); return ws.length > 0 && ws.every((x) => like(x, rest)); }));
+  const known = [...small, ...own("rn_rq_sold"), ...own("rn_rq_costs")], ok = new Set(said.filter((x) => day.has(x) || like(x, known))), beside = rpBeside(said, ok);
+  if (what.length !== 1 || said.some((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x)))) return null;
+  const now = Date.parse(`${today}T00:00:00Z`), back = before ? 1 : (((new Date(now).getUTCDay() + 6) % 7) - named[0]! - 1 + 7) % 7 + 1; return { what: what[0]!, day: new Date(now - back * 864e5).toISOString().slice(0, 10) };
+}
 export interface RqCtx { t: T; money: (minor: number, currency: string) => string; count: (n: number) => string; day: (iso: string) => string; today: string; canRead: readonly string[]; role: string }
 /** The answer in the reader's own language, or null. A cost is never told, and what is in dispute or on a payment plan is counted apart. */
 export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string; a: string } | null {
-  const t = c.t, may = (x: string): boolean => c.canRead.includes(x), prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [];
+  const t = c.t, may = (x: string): boolean => c.canRead.includes(x), asked = rqDay(question, t, c.today);
+  if (asked) {
+    const rows = all[asked.what] ?? []; if (!rows.length || !may(asked.what) || !(RQ_OWNER as readonly string[]).includes(c.role)) return null;
+    const sums = new Map<string, number>(); for (const r of rows) sums.set(r.currency, (sums.get(r.currency) ?? 0) + (r.day === asked.day ? r.amount : 0));
+    return { q: `${t(asked.what === "sales" ? "rn_tk_sales" : "rn_tk_costs")} · ${c.day(asked.day)}`, a: [...sums].map(([cur, n]) => c.money(n, cur)).join("\n") };
+  }
+  const prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [];
   const names = new Map([...prices, ...items].map((x) => [x.id, x.name])), f = rqFind(question, t, [...[...names].map(([id, n]): RqRecord => ["item", id, n]), ...[...new Set(open.map((i) => i.customer))].filter((x) => x).map((n): RqRecord => ["customer", n, n]), ...open.map((i): RqRecord => ["invoice", i.id, i.id])]);
   if (!f) return null;
   const late = (due: string): string => { const n = Math.round((Date.parse(c.today) - Date.parse(due)) / 864e5); return n > 0 ? t("rn_tk_late", { n: c.count(n) }) : c.day(due); };

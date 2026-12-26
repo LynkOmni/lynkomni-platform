@@ -54,3 +54,11 @@ class RianRecords(unittest.TestCase):
                     C.say(chat, gain + "?", "2026-12-26", True)
                     records = [{"name": "Records", "text": "Rice 28,000 RWF" + (f" ({cost} 24,000 RWF)" if cost else "")}]
                     self.assertEqual(None if cost else "no_costs", C.doubt(chat, w["rn_rq_gain"], w["rn_rq_costs"], records), (lang, gain, cost))
+
+    def test_the_sales_of_a_day(self):
+        got = {q: R.day_asked(q, V.words("en"), "2026-12-26") for q in V.DAYS["en"]}
+        self.assertEqual([("sales", "2026-12-25"), ("sales", "2026-12-21"), ("costs", "2026-12-25"), None, None, None, None, None, ("sales", "2026-12-19")], [x and (x["what"], x["day"]) for x in got.values()])
+        for lang, qs in V.DAYS.items():
+            if lang != "en":
+                for q in qs:
+                    self.assertEqual("sales", (R.day_asked(q, V.words(lang), "2026-12-26") or {}).get("what"), (lang, q))

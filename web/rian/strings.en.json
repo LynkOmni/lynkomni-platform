@@ -378,5 +378,8 @@
  "rn_mem_note": "Kept for this business only. Never card numbers, PINs or codes. Never sold or shared.",
  "rn_mem_on": "Memory on",
  "rn_rq_where": "where, when, arrive, arrives, coming, status, ready, track, waiting",
- "rn_rq_parcel": "parcel, package, delivery, goods"
+ "rn_rq_parcel": "parcel, package, delivery, goods",
+ "rn_rq_sold": "sell, sold, sales, revenue, turnover, takings",
+ "rn_rq_yesterday": "yesterday",
+ "rn_rq_did": "did, on, was, were, our, last"
 }

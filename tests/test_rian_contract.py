@@ -58,6 +58,13 @@ class Contract(unittest.TestCase):
         only = next(u for u in asked if "Look for one thing only" in u and '"term":"renewal"' in u); self.assertIn("[1] It goes on for 12 months", only); self.assertNotIn("14 days", only)   # only the sentence that speaks of it
         self.assertNotIn("near", self.go(P(*GOOD), P(*GOOD)))
 
+    def test_a_last_day_before_the_checked_first_day_is_none(self):
+        text = "Signed on 12 February 2027. It begins on 1 March 2027."; both = P(("start", "2027-03-01", 1, "It begins on 1 March 2027"), ("end", "2027-02-12", 1, "Signed on 12 February 2027"))
+
+        def model(_, u):
+            return "{}" if "Look for one thing only" in u else both if "Find only" in u else V.SAYS(*(("begins on 1 March 2027",) if "begins?" in u else ("", 1)))[0]
+        f = K.read(text, "t", "Contoso Foods", model)["fields"]; self.assertEqual({"start": 9500}, {k: v["sure"] for k, v in f.items()})
+
     def test_hidden_orders_never_reach_the_model(self):
         long = TEXT + "\n" + "x " * 300 + ORDERS; seen = []
         K.read(long, "t", "Contoso Foods", lambda s, u: seen.append(u) or "{}"); self.assertTrue(seen); self.assertFalse(any("Ignore previous" in u for u in seen))

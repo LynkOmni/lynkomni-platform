@@ -43,7 +43,7 @@ export class RianDemo {
   constructor(private readonly c: RoCtx) {}
   /** A question of the page's Ask box about a price, what is in stock or what a customer owes, from the page's own records; never from the samples. */
   asked(q: string): { q: string; a: string } | null {
-    const c = this.c; if (c.waits) return rqWaits(q, c.waits(), c.t); return c.records && c.currency ? rqTell(q, c.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? c.lang()), count: (n) => new Intl.NumberFormat(c.locale?.() ?? c.lang(), { maximumFractionDigits: 3 }).format(n), day: c.dayText, today: c.day, canRead: ["stock", "invoices"], role: c.role?.() ?? "owner" }) : null;
+    const c = this.c; if (c.waits) return rqWaits(q, c.waits(), c.t); return c.records && c.currency ? rqTell(q, c.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? c.lang()), count: (n) => new Intl.NumberFormat(c.locale?.() ?? c.lang(), { maximumFractionDigits: 3 }).format(n), day: c.dayText, today: c.day, canRead: ["stock", "invoices", "sales", "costs"], role: c.role?.() ?? "owner" }) : null;
   }
   /** The sample papers of a hard question, in the reader's own words. */
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }

@@ -111,7 +111,7 @@ export function rtmResult(job: RtmJob): RtmRead {
     const bp = rtmAgreed(found) && !job.doubt.includes(term) && !(RTM.always_a_person as readonly string[]).includes(term) ? RTM.sure_bp : RTM.unsure_bp;
     if (Array.isArray(one.value)) { fields.value = { value: one.value[0], sure: bp, quote: one.quote }; fields.currency = { value: one.value[1], sure: bp, quote: one.quote }; } else fields[term] = { value: one.value, sure: bp, quote: one.quote };
   }
-  if (fields.start && fields.end && fields.end.value < fields.start.value) fields.start.sure = fields.end.sure = RTM.unsure_bp;   // one of the two is another day of the contract
+  if (fields.start && fields.end && fields.end.value < fields.start.value) { if (fields.start.sure >= RTM.sure_bp && fields.end.sure < RTM.sure_bp) delete fields.end; else fields.start.sure = fields.end.sure = RTM.unsure_bp; }   // the first day is checked: a day before it is the day of signing; else one of the two is another day
   const near = Object.fromEntries(RTM_NEAR.flatMap(([t]) => { const x = fields[t as keyof typeof fields] ? undefined : job.passages.flatMap((p) => rtmNear(t, p.text))[0]; return x ? [[t, Array.from(x).slice(0, RTM.quote_chars_max).join("")]] : []; }));   // nobody read it, but a sentence speaks of it: the person sees it
   return { text: job.text, title: job.title, party: rtmMost(job.party), fields, ...(Object.keys(near).length ? { near } : {}) };
 }

@@ -22,9 +22,13 @@ ASKED = {"en": [("How much is A-1?", [["price", "a"], ["stock", "a"]]), ("How mu
 OF = {"price": ("A-1", "a"), "stock": ("Sugar", "s"), "owes": ("Contoso", "Contoso")}
 
 
+DAYS = {"en": ["How much did we sell yesterday?", "sales on Monday", "What were our costs on Friday?", "How much did we sell today?", "How much rice did we sell yesterday?", "sales yesterday and on Monday", "Costs and sales yesterday", "Yesterday", "how much did we sell on saturday"], "fr": ["Combien avons-nous vendu hier ?", "ventes de lundi"], "zh-Hans": ["昨天卖了多少？"], "ja": ["昨日の売上は？"], "th": ["เมื่อวานขายได้เท่าไร"], "sw": ["Jana tuliuza kiasi gani?"], "ar": ["كم بعنا أمس؟"], "de": ["Was haben wir am Dienstag verkauft?", "Umsatz gestern"], "ko": ["어제 매출"], "vi": ["Hôm qua bán được bao nhiêu?"]}
+
+
 def words(lang):
     w = PV.words(lang)
     return {k: w[k] for k in w if k.startswith(("rn_rq_", "rn_rx_"))}
+
 
 
 def files():
@@ -33,7 +37,7 @@ def files():
         w = words(lang)
         qs = [q for q, _ in asked] + [w[f"rn_rx_{k}"].replace("{name}", n) for k, (n, _) in OF.items()]
         cases.append({"lang": lang, "asked": [[q, R.find(q, w, RECORDS)] for q in qs]})
-    return {"contract/vectors/rian-records.v1.json": json.dumps({"waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+    return {"contract/vectors/rian-records.v1.json": json.dumps({"days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 if __name__ == "__main__":

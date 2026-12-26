@@ -5,9 +5,9 @@ A question counts only when it names an item, a customer or an invoice of this b
 price, what is in stock or what is still owed (rn_rq_... in web/rian). One word that says something else ("last week", "sold", "supplier"),
 or a question about what the business itself owes, goes to the chat. For a person at home it is what they wait for: "Where is my order?". What the person may not read is never handed in.
 The Python reference; ts/src/rianrecords.ts must agree on every case of contract/vectors/rian-records.v1.json (python3 tools/rian_records_vectors.py)."""
-import re, unicodedata
+import datetime, re, unicodedata
 
-from core import rian_plans as P, rian_zap as Z
+from core import rian_digest, rian_plans as P, rian_zap as Z
 
 LINES_MAX, NAME_TAIL = 5, 3                                                  # answers shown at once; signs of a Korean ending glued to a name
 KINDS = ("price", "stock", "owes", "where")
@@ -80,3 +80,26 @@ def find(question, w, records):
         found = [r for r in records if r[0] != "invoice" and all(any(P._like(x, y) for y in Z.words(unicodedata.normalize("NFC", r[2]))) for x in left)]
     out = [[k, r[1]] for r in found for k in (what or KINDS) if k in OF[r[0]]]
     return out if 0 < len(out) <= LINES_MAX else None
+
+
+def day_asked(question, w, today):
+    """"How much did we sell yesterday?", "sales on Monday": {"what": "sales" | "costs", "day"}, or None when anything else is said. A day of the week is the last one
+    before today; today itself is not over yet, so it goes to the chat."""
+    text = " ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())
+    said, small = Z.words(text), set(Z.words(w["rn_rq_small"] + " " + w["rn_rq_did"]))
+    sold, spent = ({x for x in Z.words(w[k]) if x not in small} for k in ("rn_rq_sold", "rn_rq_costs"))
+    before = [p for p in map(Z.words, w["rn_rq_yesterday"].split(", ")) if p and all(x in said for x in p)]
+    named = sorted(rian_digest.named(text)[0])
+    if len(named) + bool(before) != 1:
+        return None
+    day = set(before[0]) if before else {x for x in said if any(x in Z.words(d) for d in rian_digest.DIGEST["day_words"][named[0]])}
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    rest = [x for x in said if x not in day]                                  # a phrase ("tau o le faʻatau") counts only whole
+    what = [k for k, ps in (("sales", w["rn_rq_sold"]), ("costs", w["rn_rq_costs"])) if any(p and all(like(x, rest) for x in p) for p in ([x for x in Z.words(p) if x not in small] for p in ps.split(", ")))]
+    ok = {x for x in said if x in day or like(x, small | sold | spent)}
+    beside = P._beside(said, ok)
+    if len(what) != 1 or any(x not in ok and x not in beside and (len(x) > 1 or Z._number(x)) for x in said):
+        return None
+    now = datetime.date.fromisoformat(today)
+    back = 1 if before else (now.weekday() - named[0] - 1) % 7 + 1
+    return {"what": what[0], "day": (now - datetime.timedelta(days=back)).isoformat()}

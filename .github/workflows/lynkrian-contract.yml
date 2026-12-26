@@ -36,6 +36,6 @@ jobs:
       - name: the starter of a shop's own computer, on the real program (key, crash, memory)
         run: PATH="$(dirname "$(find /tmp/llama -name llama-server -type f | head -1)"):$PATH" LD_LIBRARY_PATH="$(dirname "$(find /tmp/llama -name llama-server -type f | head -1)")" python tools/assist/program_try.py "$MODEL_DIR/model.gguf"
       - name: contracts with days and amounts that are easy to mistake
-        run: python tools/assist/contract_try.py 8080 "en,fr,es,sw"
+        run: python tools/assist/contract_try.py 8080 "en,fr,es,sw,de,pt,id"
       - if: always()
         run: tail -n 5 /tmp/llama.log || true; free -g

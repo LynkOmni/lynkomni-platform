@@ -38,6 +38,17 @@ La fianza se devuelve en 20 días. Quien quiera irse antes debe avisar con 45 d�
     "sw": [("""Mkataba wa ugavi kati ya Contoso (mnunuzi) na Fabrikam (muuzaji), uliotiwa saini tarehe 10 Februari 2027.
 Mkataba unaanza tarehe 1 Machi 2027 na unaisha tarehe 28 Februari 2029. Thamani ya mkataba wote ni 12,000,000 TZS.
 Mnunuzi analipa ndani ya siku 30. Kila upande unaweza kusitisha mkataba kwa notisi ya siku 60.""", "Contoso", "Fabrikam", T("2027-03-01", "2029-02-28", 1200000000, "TZS", 60))],
+    # written on 26 December 2026, before any model saw them
+    "de": [("""Wartungsvertrag zwischen Contoso GmbH (Auftraggeber) und Fabrikam Technik (Auftragnehmer), unterschrieben am 20. Mai 2027.
+Der Vertrag beginnt am 1. Juli 2027 und gilt 18 Monate. Er verlängert sich jeweils um 6 Monate, wenn niemand kündigt.
+Die Vergütung beträgt 480,00 EUR im Monat, zahlbar binnen 14 Tagen. Eine Kündigung muss 45 Tage vorher eingehen.
+Mängel meldet der Auftraggeber innerhalb von 10 Tagen.""", "Contoso GmbH", "Fabrikam", T("2027-07-01", None, 48000, "EUR", 45, 18, "auto"))],
+    "pt": [("""Contrato de fornecimento entre Contoso Lda (cliente) e Adatum Pescas (fornecedor), assinado em 2 de março de 2027.
+O contrato vale de 1 de abril de 2027 a 31 de março de 2028. No fim termina; para continuar, as duas partes assinam outro.
+O preço total é de 60.000,00 EUR. As faturas são pagas em 30 dias. O peixe estragado é devolvido em 1 dia.""", "Contoso Lda", "Adatum", T("2027-04-01", "2028-03-31", 6000000, "EUR", None, None, "manual"))],
+    "id": [("""Perjanjian sewa gudang antara Adatum Properti (pemilik) dan Contoso (penyewa), ditandatangani 5 Agustus 2027.
+Sewa mulai 1 September 2027 dan berlaku selama 24 bulan. Sewa sebesar 15.000.000 IDR per bulan dibayar sebelum tanggal 5.
+Pihak yang ingin berhenti memberi tahu 30 hari sebelumnya. Uang jaminan kembali dalam 21 hari.""", "Contoso", "Adatum", T("2027-09-01", None, 1500000000, "IDR", 30, 24))],
 }
 
 

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
+import { rqDay, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
 import type { RqRecord } from "../src/rianrecords.js";
 
 const root = new URL("../../../", import.meta.url), read = (p: string): any => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -13,6 +13,7 @@ test("both languages of the finder agree on every shared case", () => {
   const v = read("contract/vectors/rian-records.v1.json"); let n = 0;
   for (const c of v.cases) for (const [q, want] of c.asked) { assert.deepEqual(rqFind(q, words(c.lang), v.records as RqRecord[]), want, `${c.lang}: ${q}`); n++; }
   for (const [q, want] of v.asked_waits) assert.deepEqual(rqFind(q, words("en"), v.waits as RqRecord[]), want, q);
+  for (const [l, q, want] of v.days) assert.deepEqual(rqDay(q, words(l), "2026-12-26"), want, q);
   assert.ok(n > 60);
 });
 test("the answer is the figure in the records: no cost, no currencies added together, a dispute counted apart", () => {
@@ -29,4 +30,9 @@ test("a person asks where something is: what goes on now comes before what has e
   const t = words("en"), all = [{ title: "Order from Umoja Shop", says: "On the way · Arrives about 14:30", ended: false, more: true }, { title: "Order from City Pharmacy", says: "Delivered", ended: true, more: true }, { title: "Repair · Umoja Shop", says: "Diagnosing", ended: false }];
   assert.deepEqual(rqWaits("Where is my parcel?", all, t), { q: "Order from Umoja Shop", a: "On the way · Arrives about 14:30" }); assert.deepEqual(rqWaits("where is my order from City Pharmacy", all, t), { q: "Order from City Pharmacy", a: "Delivered" });
   assert.equal(rqWaits("Is my repair ready?", all, t)!.a, "Diagnosing"); assert.equal(rqWaits("Cancel my order", all, t), null); assert.equal(rqWaits("Where is my order?", [], t), null);
+});
+test("the sales of a day come from the books, for the owner and a manager only", () => {
+  const c = { ...ctx, canRead: ["sales", "costs", "stock"] }, rows = { ...all, sales: [{ day: "2026-12-25", amount: 100, currency: "RWF" }, { day: "2026-12-25", amount: 50, currency: "RWF" }, { day: "2026-12-24", amount: 9, currency: "USD" }], costs: [{ day: "2026-12-20", amount: 7, currency: "RWF" }] };
+  assert.deepEqual(rqTell("How much did we sell yesterday?", rows, c), { q: "Sales · 2026-12-25", a: "RWF 150\nUSD 0" }); assert.equal(rqTell("costs yesterday", rows, c)!.a, "RWF 0");
+  assert.equal(rqTell("How much did we sell yesterday?", rows, { ...c, role: "cashier" }), null); assert.equal(rqTell("sales yesterday", all, c), null);
 });

@@ -216,8 +216,10 @@ def result(job):
             fields[term] = {"value": one["value"], "sure": bp, "quote": one["quote"]}
     names = job["party"]
     if "start" in fields and "end" in fields and fields["end"]["value"] < fields["start"]["value"]:
-        for t in ("start", "end"):
-            fields[t]["sure"] = RULES["unsure_bp"]                           # one of the two is another day of the contract
+        if fields["start"]["sure"] >= RULES["sure_bp"] > fields["end"]["sure"]:
+            del fields["end"]                                                # the first day is checked: a day before it is the day of signing or of another contract
+        else:
+            fields["start"]["sure"] = fields["end"]["sure"] = RULES["unsure_bp"]   # one of the two is another day of the contract
     out = {"text": job["text"], "title": job["title"], "party": max(dict.fromkeys(names), key=names.count) if names else "", "fields": fields}
     left = {t: s for t in _NEAR if t not in fields for s in [next((s for p in job["passages"] for s in near(t, p["text"])), "")] if s}
     return {**out, "near": {t: s[:RULES["quote_chars_max"]] for t, s in left.items()}} if left else out   # nobody read it, but a sentence speaks of it: the person sees it
