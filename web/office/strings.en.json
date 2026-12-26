@@ -11639,5 +11639,17 @@
  "pp_o_good": "The Work Is Done Well",
  "pp_o_r_setup": "Set-up crew",
  "pp_o_r_waiter": "Waiters",
- "pp_o_r_security": "Security guards"
+ "pp_o_r_security": "Security guards",
+ "pp_e_screen": "Adverts On The Entrance Screen",
+ "pp_e_screen_how": "They show only between two guests who look for their place. A guest always takes the screen back at once.",
+ "pp_e_screen_on": "The entrance screen may show adverts now.",
+ "pp_e_screen_eg": "An advertiser pays {amount} or more for 1,000 times seen. You get {part} of it.",
+ "pp_e_screen_never": "Never at a children's party, in a school or in a hospital.",
+ "pp_o_ad": "Ad",
+ "pp_o_ad_how": "This seller pays for the place. The list above does not change.",
+ "pp_o_offers": "Offers from brands",
+ "pp_o_offers_how": "The brand pays. Take one only if you want it.",
+ "pp_o_gift": "Free drinks for {n} people",
+ "pp_o_gift_take": "Take It",
+ "pp_o_gift_has": "Taken"
 }

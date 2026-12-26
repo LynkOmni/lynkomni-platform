@@ -13,6 +13,7 @@ import { LW_LAST, lwInParts, lwOnce, lwSafe, lwSetting } from "./layoutways.js";
 import type { LwFails, LwParts, LwSetting, LwTake } from "./layoutways.js";
 import { LAYOUT_MONEY } from "./layoutmoney.generated.js";
 import { loFits } from "./layoutfit.js";
+import { laMayShow } from "./layoutads.js";
 import { lsWorkers } from "./layoutsell.js";
 import type { LsRole } from "./layoutsell.js";
 import { loAsk, loBest, loCancel, loDone, loFail, loGivenBack, loKept, loMore, loOrder, loPaid, loPart, loPay, loReady, loTook, loReplace, loReply, loTotal, loUnpaid } from "./layoutorder.js";
@@ -22,7 +23,7 @@ import { scDate, scDay } from "./supplycal.js";
 export interface GtHost {
   t: (k: string, v?: Record<string, string | number>) => string; e: (s: string) => string; n: (x: number) => string; now: () => number; lang: () => string; act: string; money: (n: number) => string;
   btn: (act: string, word: string, cls?: string, more?: string) => string; raw: (act: string, text: string, cls?: string, more?: string) => string; field: (k: string, word: string, v: string, eg?: string, more?: string, label?: string) => string; select: (k: string, word: string, l: readonly (readonly [string, string])[], v: string) => string;
-  P: () => PlacePlan; name: (x: PcNeed) => string; price: (x: PcNeed) => number | undefined; unit: () => number | null; tell: (level: "success" | "warning" | "info", text: string) => void; /** Booked through this layout: it is kept free for a year after the event. */ kept: (day: number) => void; /** How this country works, out of its pack. */ way?: () => LwSetting | null;
+  P: () => PlacePlan; name: (x: PcNeed) => string; price: (x: PcNeed) => number | undefined; unit: () => number | null; tell: (level: "success" | "warning" | "info", text: string) => void; /** Booked through this layout: it is kept free for a year after the event. */ kept: (day: number) => void; /** How this country works, out of its pack. */ way?: () => LwSetting | null; tier?: () => string;
 }
 export type GtGroup = "hall" | "hire" | "cake" | "rooms" | "rides" | "van" | "planner" | "crew";
 const GT_GROUPS: readonly GtGroup[] = ["hall", "hire", "van", "cake", "planner", "crew", "rooms", "rides"], GT_WORD: Record<GtGroup, string> = { hall: "pp_o_hall", hire: "pp_o_hire", cake: "pp_cake", rooms: "pp_o_rooms", rides: "pp_o_rides", van: "pp_o_van", planner: "pp_o_planner", crew: "pp_o_crew" }, GT_EARN: Record<GtGroup, string> = { hall: "E2", hire: "E1h", cake: "E1g", rooms: "E3s", rides: "E3r", van: "E14", planner: "E7", crew: "E15" };
@@ -36,6 +37,7 @@ const GT_SELLERS: readonly GtSeller[] = [
   { id: "c1", group: "cake", name: "Sweet Corner Bakery", metres: 2400, stars: 49, free: 5, keep: 5000, price: 150 }, { id: "r1", group: "rooms", name: "Hillview Hotel", metres: 1900, stars: 43, free: 2, keep: 10000, price: 500 }, { id: "d1", group: "rides", name: "Green Hills Coach", metres: 4100, stars: 46, free: 1, keep: 10000, price: 100 }, { id: "v1", group: "van", name: "Swift Van", metres: 3000, stars: 48, free: 1, keep: 0, price: 80 },
   { id: "p1", group: "planner", name: "Clear Day Planning", metres: 2900, stars: 48, free: 10, keep: 3000, price: 180 }, { id: "p2", group: "planner", name: "Ama Osei Events", metres: 6100, stars: 47, free: 7, keep: 2000, price: 140 }, { id: "w1", group: "crew", name: "Many Hands Crew", metres: 3300, stars: 46, free: 5, keep: 4000, hour: { setup: 6, waiter: 7, security: 9 } }, { id: "w2", group: "crew", name: "Evening Team", metres: 5600, stars: 48, free: 3, keep: 3000, hour: { setup: 7, waiter: 8, security: 9 } },
 ];
+const GT_SPONSOR: GtSeller = { id: "a1", group: "hire", name: "Grand Event Rentals", metres: 21000, stars: 45, free: 7, keep: 2000, bp: 10400 };
 const GT_RIVALS: Record<string, string> = { h1: "h2", h2: "h1", h3: "h1", s1: "s3", s2: "s1", s3: "s1", p1: "p2", p2: "p1", w1: "w2", w2: "w1" }, GT_CHARGE_BP = 200;
 /** Sample rules, only to look at each way; a country's real one comes from its pack. */
 const GT_FAILS: Record<LwFails, string> = { A: "pp_o_w_fa", B: "pp_o_w_fb", C: "pp_o_w_fc" }, GT_PARTS: Record<LwParts, string> = { A: "pp_o_w_pa", B: "pp_o_w_pb", C: "pp_o_w_pc", D: "pp_o_w_pd" };
@@ -45,7 +47,7 @@ export interface GtAsk { ref: string; title: string; day: number; area: string; 
 export class PlanGet {
   open = false; day = ""; area = ""; pick = new Map<GtGroup, string>(); cash = new Set<string>(); o: LoOrder | null = null; private who = new Map<string, GtSeller>(); private asked = 0; private sure = ""; private tryF: LwFails | "" = ""; private tryP: LwParts | "" = ""; private split = new Map<string, number>(); private read = false; private takes = new Map<string, LwTake[]>(); private had = new Map<string, number>(); private stopped = new Set<string>();
   constructor(private h: GtHost) {}
-  clean(): void { this.open = false; this.pick.clear(); this.cash.clear(); this.o = null; this.who.clear(); this.split.clear(); this.read = false; this.takes.clear(); this.had.clear(); this.stopped.clear(); }
+  clean(): void { this.open = false; this.gift = false; this.pick.clear(); this.cash.clear(); this.o = null; this.who.clear(); this.split.clear(); this.read = false; this.takes.clear(); this.had.clear(); this.stopped.clear(); }
   /** This country's own way, or the last one of each while nobody confirmed it. */
   private get way(): LwSetting { const w = lwSetting(this.h.way?.() ?? LW_LAST); return this.tryF || this.tryP ? gtWay(this.tryF || w.fails.way, this.tryP || w.parts.way) : w; }
   private plan(p: LoPart): LwTake[] { const t = Math.floor(this.h.now() / 86400), d = Math.max(t, this.on ?? t), n = this.split.get(p.id) ?? 0; return (n && this.who.get(p.id)?.parts ? lwInParts(this.way, p.amount, t, d, n) : null) ?? lwOnce(this.way, p.amount, t, d); }
@@ -66,7 +68,7 @@ export class PlanGet {
   }
   private get on(): number | null { const d = scDay(this.day); return Number.isInteger(d) && d >= Math.floor(this.h.now() / 86400) ? d : null; }
   private part(s: GtSeller, id: string, instead = ""): LoPart { const d = this.on!; return loPart(id, GT_EARN[s.group], s.id, this.cost(s)!, { pay: this.cash.has(s.group) ? "cash" : "online", free_until: Math.max(0, d - s.free), keep_bp: s.keep, of: s.group === "van" ? "hire" : "", instead }); }
-  private chosen(): GtSeller[] { return GT_GROUPS.flatMap((g) => { const s = GT_SELLERS.find((x) => x.id === this.pick.get(g)); return s && (g !== "van" || this.pick.get("hire")) ? [s] : []; }); }
+  private chosen(): GtSeller[] { return GT_GROUPS.flatMap((g) => { const s = [...GT_SELLERS, GT_SPONSOR].find((x) => x.id === this.pick.get(g)); return s && (g !== "van" || this.pick.get("hire")) ? [s] : []; }); }
 
   private card(x: string): string { return `<section class="of-form pp-wide pp-get"><h2>${this.h.e(this.h.t("pp_o_h"))}</h2>${x}</section>`; }
   private note(k: string, v?: Record<string, string | number>): string { return `<p class="note">${this.h.e(this.h.t(k, v))}</p>`; }
@@ -74,15 +76,26 @@ export class PlanGet {
   private rule(p: Pick<LoPart, "free_until" | "keep_bp" | "amount">): string { const t = this.h.t; return p.keep_bp ? t("pp_o_rule", { day: this.date(p.free_until), amount: this.h.money(loKept({ ...p, pay: "online" } as LoPart, p.free_until + 1)) }) : t("pp_o_rule0"); }
   private date(d: number): string { return new Intl.DateTimeFormat(this.h.lang(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d * 86_400_000); }
 
+  // ---- paid places (LL piece 10): labelled, under the normal list, never in its order; and offers that a brand pays for
+  private gift = false;
+  private paid(g: GtGroup, sel: string, row: (s: GtSeller) => string): string {
+    if (g !== "hire" || !laMayShow("E9", this.h.P().kind, { answers: this.h.P().answers, tier: this.h.tier?.() ?? "free" })) return ""; const s = GT_SPONSOR; if (this.cost(s) === null) return "";
+    void sel; return `<p class="pp-cap"><span class="pp-ad">${this.h.e(this.h.t("pp_o_ad"))}</span> ${this.h.e(this.h.t("pp_o_ad_how"))}</p>${row(s)}`;
+  }
+  private brand(): string {
+    const P = this.h.P(), { t, e, btn } = this.h; if (P.kind !== "wedding" && P.kind !== "birthday" && P.kind !== "conference" || !laMayShow("E8", P.kind, { answers: P.answers })) return "";
+    return `<section class="pp-brand"><h3 class="pp-cap"><span class="pp-ad">${e(t("pp_o_ad"))}</span> ${e(t("pp_o_offers"))}</h3>${this.note("pp_o_offers_how")}<div class="pp-part"><div><span><strong data-names="off">Baobab Lemonade</strong><br><span class="note">${e(t("pp_o_gift", { n: this.h.n(this.people) }))}</span></span>${this.gift ? `<span class="pp-state pp-st-booked">${e(t("pp_o_gift_has"))}</span>` : ""}</div><div class="acl-acts">${btn("getgift", this.gift ? "of_cancel" : "pp_o_gift_take")}</div></div></section>`;
+  }
+
   html(): string {
     const { t, e, n, money, btn } = this.h; if (!this.needs().length) return ""; if (!this.open && !this.o) return this.card(`${this.note("pp_o_how")}<div class="acl-acts">${btn("getopen:1", "pp_o_h", "primary")}</div>`);
     if (!this.unit) return this.card(noticeHtml(t, { level: "info", text: t("pp_o_none") })); if (this.o) return this.card(this.order(this.o)); if (!this.day) this.day = scDate(Math.floor(this.h.now() / 86400) + 60);
     const groups = GT_GROUPS.filter((g) => g !== "van" || this.pick.get("hire")).map((g) => { const l = this.list(g), sel = (this.pick.get(g) ?? "").replace("none", ""), row = (id: string, name: string, line: string, price: string): string => `<label class="pp-offer"><input type="radio" id="pvg_${g}_${e(id)}" name="pvg_${g}" data-pv-set="getpick_${g}" value="${e(id)}"${sel === id ? " checked" : ""}><span><strong${id ? ' data-names="off"' : ""}>${e(name)}</strong>${line ? `<br><span class="note">${e(line)}</span>` : ""}</span><b>${e(price)}</b></label>`;
       const crew = g !== "crew" ? "" : `<div class="pp-crew">${GT_CREW.map((r) => this.h.field(`getcrew_${r}`, GT_ROLE[r], String(this.crew.get(r) ?? 0), "4", ' inputmode="numeric"')).join("")}${this.h.field("gethours", "co_unit_hours", String(this.hours), "5", ' inputmode="numeric"')}</div>${this.note("pp_o_adults")}`;
       const line = (s: GtSeller): string => [this.km(s.metres), s.hall ? t("pp_o_most", { n: n(s.hall.most) }) : g === "hire" ? t("pp_o_has", { a: n(this.has(s).length), b: n(this.needs().length) }) : "", t("bo_stars_n", { n: new Intl.NumberFormat(this.h.lang(), { minimumFractionDigits: 1 }).format(s.stars / 10) })].filter(Boolean).join(" · ");
-      return `<fieldset class="pp-offers" data-order="fixed" data-why="most_used"><legend>${e(t(GT_WORD[g]))}</legend>${crew}${l.map((s) => row(s.id, s.name, line(s), money(this.cost(s)!))).join("") || noticeHtml(t, { level: "info", text: t("pp_o_nobody") })}${row("", t(g === "van" ? "pp_o_own" : ["planner", "crew", "rooms", "rides"].includes(g) ? "fw_out_skipped" : "pp_o_have"), "", "")}</fieldset>`; }).join("");
+      return `<fieldset class="pp-offers" data-order="fixed" data-why="most_used"><legend>${e(t(GT_WORD[g]))}</legend>${crew}${l.map((s) => row(s.id, s.name, line(s), money(this.cost(s)!))).join("") || noticeHtml(t, { level: "info", text: t("pp_o_nobody") })}${this.paid(g, sel, (s) => row(s.id, s.name, line(s), money(this.cost(s)!)))}${row("", t(g === "van" ? "pp_o_own" : ["planner", "crew", "rooms", "rides"].includes(g) ? "fw_out_skipped" : "pp_o_have"), "", "")}</fieldset>`; }).join("");
     const l = this.chosen(), sum = l.reduce((a, s) => a + this.cost(s)!, 0), bad = this.on === null;
-    return this.card(`${this.note("pp_o_how")}<div class="acl-form">${this.h.field("getday", "of_col_date", this.day, this.day, ' inputmode="numeric"')}${this.h.field("getarea", "pp_o_where", this.area, "Lakeside", "")}</div>${bad ? noticeHtml(t, { level: "warning", text: t("sy_w_late") }) : ""}<div class="pp-groups">${groups}</div><div class="pp-due"><span>${e(t("pp_o_total"))}</span><strong>${e(money(sum))}</strong></div>${noticeHtml(t, { level: "info", text: t("pp_o_see") })}<div class="acl-acts">${this.h.raw("getsend", t("pp_o_send", { n: n(l.length) }), "primary", l.length && !bad ? "" : ` disabled data-why="${e(t(bad ? "sy_w_late" : "pp_w_nothing"))}"`)}${btn("getopen:0", "pp_s_not")}</div>`);
+    return this.card(`${this.note("pp_o_how")}<div class="acl-form">${this.h.field("getday", "of_col_date", this.day, this.day, ' inputmode="numeric"')}${this.h.field("getarea", "pp_o_where", this.area, "Lakeside", "")}</div>${bad ? noticeHtml(t, { level: "warning", text: t("sy_w_late") }) : ""}<div class="pp-groups">${groups}</div>${this.brand()}<div class="pp-due"><span>${e(t("pp_o_total"))}</span><strong>${e(money(sum))}</strong></div>${noticeHtml(t, { level: "info", text: t("pp_o_see") })}<div class="acl-acts">${this.h.raw("getsend", t("pp_o_send", { n: n(l.length) }), "primary", l.length && !bad ? "" : ` disabled data-why="${e(t(bad ? "sy_w_late" : "pp_w_nothing"))}"`)}${btn("getopen:0", "pp_s_not")}</div>`);
   }
   private order(o: LoOrder): string {
     const { t, e, money, btn, raw } = this.h, asked = o.parts.some((p) => p.state === "asked"), fresh = o.parts.filter((p) => p.state === "chosen"), agreed = o.parts.filter((p) => p.state === "agreed"), due = agreed.reduce((a, p) => a + p.amount, 0), hand = o.parts.filter((p) => p.pay === "cash" && !["refused", "failed", "cancelled"].includes(p.state)).reduce((a, p) => a + p.amount, 0);
@@ -121,7 +134,7 @@ export class PlanGet {
   get waits(): boolean { return !!this.o && (this.o.due > 0 || this.o.parts.some((p) => this.partner(p) > p.back)); }
 
   act(k: string, v: string): boolean {
-    const t = this.h.t; if (k === "getopen") { this.open = v === "1"; return true; }
+    const t = this.h.t; if (k === "getgift") { this.gift = !this.gift; return true; } if (k === "getopen") { this.open = v === "1"; return true; }
     if (k === "getsend") { const l = this.chosen(); if (!l.length || this.on === null) return true; const id = (s: GtSeller): string => s.group; this.who = new Map(l.map((s) => [id(s), s])); this.o = loAsk(loOrder(`g${++this.asked}`, "", l.map((s) => this.part(s, id(s))))); return true; }
     const o = this.o; if (!o) return false; if (k === "getask") { this.o = loAsk(o); return true; } if (k === "getyes") { for (const p of o.parts) this.answer(p.id, true); return true; } if (k === "getend") { this.clean(); return true; }
     if (k === "getpay") { if (this.limits && !this.read) return true; this.takes.clear(); for (const p of o.parts) if (p.state === "agreed" && p.pay === "online") { this.takes.set(p.id, this.plan(p)); this.had.set(p.id, 1); } try { this.o = loPay({ ...o, parts: o.parts.map((p) => (this.takes.has(p.id) ? { ...p, now: this.takes.get(p.id)![0]!.amount } : p)) }, Number(v)); if (!this.o.due) this.settle(); } catch { this.h.tell("warning", t("sd_why_state")); } return true; }

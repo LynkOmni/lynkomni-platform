@@ -2,6 +2,7 @@
  *  section 8; blueprint 64.12.12). Each stays off until the business switches it on, and it sees the price, LynkOmni's part and what it gets before that. LynkOmni takes a part
  *  only from a customer that it brought. The sales here are a sample; the cloud's side is services/layout_sellers.py. Words pp_e_ (web/office). */
 import { noticeHtml } from "./errorbox.js";
+import { LA_ADS, laMayShow, laScreens } from "./layoutads.js";
 import { lmShare } from "./layoutmoney.js";
 import { lsOffered } from "./layoutfit.js";
 import { lsFigures, lsOwnWork } from "./layoutsell.js";
@@ -12,14 +13,14 @@ import type { PpReady } from "./placeplan.js";
 import type { GtHost } from "./planget.js";
 import { scDate, scDay } from "./supplycal.js";
 
-type EnWay = "stalls" | "fill" | "tmpl" | "hall";
-const EN_FILL: readonly PpReady[] = ["cinema", "concert", "theatre", "conference", "stadium", "restaurant"], EN_HALL: readonly PpReady[] = ["wedding", "birthday", "conference", "concert", "theatre"];
+type EnWay = "stalls" | "fill" | "tmpl" | "hall" | "screen";
+const EN_FILL: readonly PpReady[] = ["cinema", "concert", "theatre", "conference", "stadium", "restaurant"], EN_HALL: readonly PpReady[] = ["wedding", "birthday", "conference", "concert", "theatre"], EN_SCREEN: readonly PpReady[] = ["cinema", "concert", "theatre", "conference", "stadium", "wedding", "birthday"];
 export class PlanEarn {
   open = false; private on = new Map<EnWay, string[]>(); private got = new Map<EnWay, number>(); private f = new Map<string, string>(); private readies: string[] | null = null;
   constructor(private h: GtHost & { minor: (s: string) => number | null }) {}
   clean(): void { this.on.clear(); this.got.clear(); this.f.clear(); this.open = false; }
   private get P(): PlacePlan { return this.h.P(); }
-  private ways(): EnWay[] { const k = this.P.kind; return [...(k === "market" ? ["stalls" as const] : []), ...(EN_FILL.includes(k) && !this.P.priv ? ["fill" as const] : []), ...(EN_HALL.includes(k) ? ["hall" as const] : []), "tmpl"]; }
+  private ways(): EnWay[] { const k = this.P.kind; return [...(k === "market" ? ["stalls" as const] : []), ...(EN_FILL.includes(k) && !this.P.priv ? ["fill" as const] : []), ...(EN_HALL.includes(k) ? ["hall" as const] : []), ...(EN_SCREEN.includes(k) && laMayShow("E10", k, { answers: this.P.answers, hosting: true }) ? ["screen" as const] : []), "tmpl"]; }
   /** Every place with its price; a restaurant has none, because the guests pay their meal at the table. */
   private places(): { name: string; price: number; access: boolean }[] { return this.P.places().filter((x) => x.mark !== "closed").map((x) => ({ name: x.id, price: x.price, access: x.mark === "wheelchair" })); }
   /** The ready templates of this kind, once, so that a copy of one is never sold. */
@@ -29,7 +30,7 @@ export class PlanEarn {
   private later(): string { return scDate(Math.floor(this.h.now() / 86400) + 7); }
   private keep(): number { const n = Number(this.val("keep", "0")); return Number.isInteger(n) && n >= 0 ? n : 0; }
   private fixed(): { ticket: number; guest: number; store_cap: number } { const u = this.h.unit() ?? 100; return { ticket: Math.round(u / 4), guest: Math.round(u / 4), store_cap: 50 * u }; }
-  private share(w: EnWay, price: number): number { const m = { cur: "SAMPLE", fixed: this.fixed(), guests: 1, tickets: 1 }; return w === "stalls" ? lmShare("E4", price, m) : w === "tmpl" ? lmShare("E6", price, m) : w === "hall" ? 0 : lmShare(this.P.kind === "restaurant" ? "E5t" : "E5e", price, m); }
+  private share(w: EnWay, price: number): number { const m = { cur: "SAMPLE", fixed: this.fixed(), guests: 1, tickets: 1 }; return w === "stalls" ? lmShare("E4", price, m) : w === "tmpl" ? lmShare("E6", price, m) : w === "hall" || w === "screen" ? 0 : lmShare(this.P.kind === "restaurant" ? "E5t" : "E5e", price, m); }
   private free(w: EnWay): { name: string; price: number }[] { const l = this.places(); if (w === "stalls") return l.filter((x) => x.price); const names = new Set(lsOffered(l.map((x) => [x.name, x.access] as const), this.keep())); return l.filter((x) => names.has(x.name)); }
   private price(): number { return this.h.minor(this.val("price", "")) ?? 0; }
 
@@ -40,8 +41,8 @@ export class PlanEarn {
     if (w === "stalls") { why = l.length ? "" : t("pp_e_price"); form = `${field("ernday", "of_col_date", this.val("day", this.later()), this.later(), ' inputmode="numeric"')}`; if (this.day("day") === null) why = t("sy_w_late"); }
     if (w === "fill") form = `${field("ernuntil", "pp_e_until", this.val("until", "18:00"), "18:00", "")}${field("ernkeep", "pp_e_keep", this.val("keep", "0"), "10", ' inputmode="numeric"')}`;
     if (w === "tmpl") { form = field("ernprice", "of_price", this.val("price", ""), "25", ' inputmode="decimal"'); why = this.own() ? (this.price() ? "" : t("bo_why_number")) : t("pp_e_ready"); }
-    const n = l.length, show = w === "tmpl" ? (this.price() ? this.four(lsFigures(1, this.price(), this.share(w, this.price())), 1) : "") : w === "hall" ? "" : eats ? note("pp_e_guest", { amount: this.h.money(this.fixed().guest) }) : least ? this.four(lsFigures(n, least, this.share(w, least)), n) : w === "fill" ? note("pp_e_free") : "";
-    const had = this.got.get(w) ?? 0, acts = live ? `${w !== "hall" ? btn(`ernsome:${w}`, "pp_e_some") : ""}${btn(`ernoff:${w}`, "pp_e_off")}` : btn(`ernon:${w}`, "pp_e_on", "primary", why ? ` disabled data-why="${e(why)}"` : "");
+    const unit = this.h.unit() ?? 100, mille = laScreens(1000, Math.round((LA_ADS.until.cpm * unit) / 100)), n = l.length, show = w === "screen" ? note("pp_e_screen_eg", { amount: this.h.money(mille.pays), part: this.h.money(mille.hall) }) + note("pp_e_screen_never") : w === "tmpl" ? (this.price() ? this.four(lsFigures(1, this.price(), this.share(w, this.price())), 1) : "") : w === "hall" ? "" : eats ? note("pp_e_guest", { amount: this.h.money(this.fixed().guest) }) : least ? this.four(lsFigures(n, least, this.share(w, least)), n) : w === "fill" ? note("pp_e_free") : "";
+    const had = this.got.get(w) ?? 0, acts = live ? `${w !== "hall" && w !== "screen" ? btn(`ernsome:${w}`, "pp_e_some") : ""}${btn(`ernoff:${w}`, "pp_e_off")}` : btn(`ernon:${w}`, "pp_e_on", "primary", why ? ` disabled data-why="${e(why)}"` : "");
     return `<li class="pp-part"><div><strong>${e(t(`pp_e_${w}`))}</strong>${live ? `<span class="pp-state pp-st-booked">${e(t("pp_e_is_on"))}</span>` : ""}</div>${note(`pp_e_${w}_how`)}${live ? `${had ? `<p>${e(t("pp_e_sold", { n: this.h.n(had) }))}</p>` : ""}` : `${form ? `<div class="acl-form">${form}</div>` : ""}${w === "fill" ? note("pp_e_access") : ""}${show}${why && w !== "hall" ? noticeHtml(t, { level: "info", text: why }) : ""}`}<div class="acl-acts">${acts}</div></li>`;
   }
   html(): string {

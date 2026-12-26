@@ -34,6 +34,12 @@
   "roles": ["setup", "waiter", "security"], "most_people": 500, "most_quarters": 96, "least_quarters": 4, "quarters": 4,
   "day_done": ["E4", "E5e"], "own_first": ["E4", "E5e", "E5t", "E17"], "most_places": 5000, "work_ends_days": 3
  },
+ "ads": {
+  "$comment": "Ads and offers around a layout (LL piece 10: E8, E9, E10). The prices are the locked ones of LynkOmni's price list (blueprint 93.6): services/billing.py AD_PRICES once LynkAds' own branch is in main; until then these same floors, and tests/test_layout_ads.py fails if the two ever differ. The places are in catalog/ads.v1.json. never_kinds: a layout of this kind shows no ad and no offer at all; never_when: also not when the answer is yes.",
+  "until": {"cpm": 150, "cpc": 10, "day": 100, "offer_bp": 1000}, "hall_bp": 4000,
+  "places": {"E8": "layout_brand_offer", "E9": "layout_suppliers", "E10": "layout_entrance"},
+  "never_kinds": ["exam", "ward"], "never_when": {"birthday": "play"}, "adult_only": ["alcohol"]
+ },
  "day_zone_seconds": 7200,
  "accounts": {"$comment": "LynkOmni's own books (services/layout_books.py). M gives each line its own income account; until then every line is on 4000.", "booking": "4000", "storefront": "4000", "delivery": "4000", "plans": "4000", "ads": "4000", "dev": "4000", "clearing": "1010", "unbilled": "1160", "bank": "1020", "invoiced": "4000"},
  "bill": {"least_usd_cents": 500, "grace_days": 7, "stop_days": 30, "reminders": [7, 14, 21]}

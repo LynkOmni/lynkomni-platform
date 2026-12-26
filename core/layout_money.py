@@ -21,7 +21,13 @@ def _whole(n): return isinstance(n, int) and not isinstance(n, bool) and 0 <= n 
 def rates(b):
     """The locked rates by their names, out of services/billing.py (b), and nothing of its own."""
     return {"booking": dict(b.BOOKING_COMMISSION), "storefront": dict(zip(b.STOREFRONT_TIERS, b.STOREFRONT_SHARE_BPS)), "cap_usd_cents": b.STOREFRONT_SHARE_CAP_USD_CENTS["max"],
-            "delivery": b.SERVICE_FEES["delivery_share_bps"]}
+            "delivery": b.SERVICE_FEES["delivery_share_bps"], "ads": ad_rates(b)}
+
+
+def ad_rates(b):
+    """The price list for ads: LynkAds' own one, and the same floors until it is there."""
+    A = getattr(b, "AD_PRICES", None)
+    return dict(LM["ads"]["until"]) if A is None else {"cpm": A["screens"]["cpm"], "cpc": A["listings"]["cpc"], "day": A["day_min"], "offer_bp": A["offers"]["share"]}
 
 
 def share(R, earning, amount, source="lynkbooking", tier="free", cur="USD", fixed=None, guests=0, tickets=0):

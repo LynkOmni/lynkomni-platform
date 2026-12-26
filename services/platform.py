@@ -175,6 +175,9 @@ class Platform(_Base):
         from services.layout_sellers import LayoutSellers
         s.layout_sellers = LayoutSellers(s)                    # stalls, free places, templates, planners, workers, a hall's own page (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_sellers.tick(now), [])[1])
+        from services.layout_ads import LayoutAds
+        s.layout_ads = LayoutAds(s)                            # ads paid ahead, travel partners' statements and plans that come through a layout (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ads.tick(now), [])[1])
         s.supply = SupplyCalendar(s)                          # what suppliers hire out and how many are free on each day (LL, E16)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.supply.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])
