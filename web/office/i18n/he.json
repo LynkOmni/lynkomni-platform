@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "צ'אטים משותפים",
   "of_page_cht_side": "צ'אטים צדדיים",
   "of_page_ck_all": "כל הבדיקות",
+  "of_page_ck_badges": "תגים",
   "of_page_ck_desk": "שולחן בדיקה",
   "of_page_ck_figures": "נתוני בדיקות",
   "of_page_ck_flows": "תהליכי בדיקה",

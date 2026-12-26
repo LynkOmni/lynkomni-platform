@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "เพิ่ม {n} บัญชีแล้ว",
   "acl_accounts_how": "เพิ่มบัญชีได้มากเท่าที่ต้องการ: พิมพ์บรรทัดละหนึ่งบัญชี เพิ่มแถว หรือวางจากสเปรดชีต",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "แชตร่วมกัน",
   "of_page_cht_side": "แชตข้างเคียง",
   "of_page_ck_all": "การตรวจสอบทั้งหมด",
+  "of_page_ck_badges": "บัตรประจำตัว",
   "of_page_ck_desk": "โต๊ะตรวจทาน",
   "of_page_ck_figures": "ตัวเลขการตรวจ",
   "of_page_ck_flows": "ลำดับการตรวจ",

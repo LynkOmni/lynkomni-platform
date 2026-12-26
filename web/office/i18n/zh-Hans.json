@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "共享聊天",
   "of_page_cht_side": "旁边的聊天",
   "of_page_ck_all": "全部核查",
+  "of_page_ck_badges": "胸牌",
   "of_page_ck_desk": "审核台",
   "of_page_ck_figures": "核查数据",
   "of_page_ck_flows": "核查流程",

@@ -83,19 +83,21 @@ def build_map():
 
 K_FOUND = {"RECE-2345-AB67": {"native": "real", "name": "Mama's Kitchen", "day": "10 Dec 2026"}, "NVCE-2345-AB68": {"native": "cancelled", "name": "Mama's Kitchen", "day": "9 Dec 2026"}}
 K_SESSIONS = [["", "RECE-2345-AB67", "7", "0", "NVCE-2345-AB68", "00", "0"], ["ABCD-2345-WXYZ", "0", "0"],
-              ["1", "abc", "77", "", "111111", "654 321", "0", "1", "78", "0", "79", "654321", "00", "1", "0", "0"], ["1", "80", "654321", "5", "0", "1", "81", "654321"]]
+              ["1", "abc", "77", "", "111111", "654 321", "0", "1", "78", "0", "79", "654321", "00", "1", "0", "0"], ["1", "80", "654321", "5", "0", "1", "81", "654321"],
+              ["2", "x", "10000008", "", "111111", "654321", "0", "2", "10000016", "0", "2", "5", "00", "2", "10000008", "0", "0", "0"]]
+K_BADGES = {"10000008": {None: ("number_only", "Sample Money", "agent"), "654321": ("here", "Sample Money", "agent"), "111111": ("wrong_proof", None, None)}, "10000016": {None: ("not_here", None, None)}, "5": {None: ("mistyped", None, None)}}
 K_LETTERS = {"77": "confirmed", "79": "in_person", "80": "held", "81": "closed"}
 
 
 def build_check():
     """Scripted LynkCheck sessions on a basic phone: a code typed, its answer, back and the end."""
-    ctx, out = {"find": K_FOUND.get, "confirm": lambda n, c: K_LETTERS[n] if c == "654321" else "code"}, []
+    ctx, out = {"find": K_FOUND.get, "confirm": lambda n, c: K_LETTERS[n] if c == "654321" else "code", "badge": lambda n, p: dict(zip(("native", "business", "kind"), K_BADGES[n][p]))}, []
     for inputs in K_SESSIONS:
         st = C.check_start(); steps = [{"input": None, "page": C.check_page(st, ctx), "ends": False}]
         for x in inputs:
             st, ends = C.check_step(st, x, ctx); steps.append({"input": x, "page": C.check_page(st, ctx), "ends": ends})
         out.append(steps)
-    return {"found": K_FOUND, "letters": K_LETTERS, "letter_code": "654321", "sessions": out}
+    return {"found": K_FOUND, "letters": K_LETTERS, "letter_code": "654321", "badges": {n: {p or "": dict(zip(("native", "business", "kind"), x)) for p, x in b.items()} for n, b in K_BADGES.items()}, "sessions": out}
 
 
 V_DATA = {"say": {"es_first": "Choose a service", "es_mine": "My purchases", "es_other_amount": "Type another amount", "es_provider": "Provider", "es_holder": "Name the provider holds", "es_fee": "Fee", "es_total": "Total to pay", "es_code": "Your code"}, "own": "+237671234567",

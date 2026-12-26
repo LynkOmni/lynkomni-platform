@@ -1,5 +1,134 @@
 {
  "$id": "lynkomni/vectors/checks.v1",
+ "badges": {
+  "answers": [
+   {
+    "expect": "number_only",
+    "proof": null,
+    "works": true
+   },
+   {
+    "expect": "here",
+    "proof": true,
+    "works": true
+   },
+   {
+    "expect": "wrong_proof",
+    "proof": false,
+    "works": true
+   },
+   {
+    "expect": "not_here",
+    "proof": null,
+    "works": false
+   },
+   {
+    "expect": "not_here",
+    "proof": true,
+    "works": false
+   },
+   {
+    "expect": "not_here",
+    "proof": false,
+    "works": false
+   }
+  ],
+  "copied": [
+   [
+    0,
+    false
+   ],
+   [
+    1,
+    false
+   ],
+   [
+    2,
+    false
+   ],
+   [
+    3,
+    true
+   ],
+   [
+    4,
+    true
+   ]
+  ],
+  "numbers": [
+   [
+    0,
+    "10000008"
+   ],
+   [
+    1,
+    "10000016"
+   ],
+   [
+    7,
+    "10000073"
+   ],
+   [
+    3716402,
+    "47164025"
+   ],
+   [
+    8999999,
+    "99999997"
+   ],
+   [
+    9000000,
+    "10000008"
+   ]
+  ],
+  "typed": [
+   {
+    "right": true,
+    "text": "47164025",
+    "tidy": "47164025"
+   },
+   {
+    "right": true,
+    "text": "4716 4025",
+    "tidy": "47164025"
+   },
+   {
+    "right": true,
+    "text": "4716-4025",
+    "tidy": "47164025"
+   },
+   {
+    "right": false,
+    "text": "4716402",
+    "tidy": "4716402"
+   },
+   {
+    "right": false,
+    "text": "47164026",
+    "tidy": "47164026"
+   },
+   {
+    "right": false,
+    "text": "",
+    "tidy": null
+   },
+   {
+    "right": false,
+    "text": "abc",
+    "tidy": null
+   },
+   {
+    "right": false,
+    "text": "١٢٣٤",
+    "tidy": "1234"
+   },
+   {
+    "right": false,
+    "text": "१२ ३",
+    "tidy": "123"
+   }
+  ]
+ },
  "by_service": {
   "account": [
    "account.code",
@@ -26,6 +155,7 @@
    "child.pick_up",
    "thing.inspection",
    "helper.permission",
+   "person.works_here",
    "person.present",
    "person.vouched"
   ],
@@ -1963,6 +2093,90 @@
    },
    "kind": "helper.permission",
    "native": "over_limit"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "person.works_here",
+    "native": "here",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "person.works_here",
+   "native": "here"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "person.works_here",
+    "native": "number_only",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "person.works_here",
+   "native": "number_only"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "person.works_here",
+    "native": "wrong_proof",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "person.works_here",
+   "native": "wrong_proof"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "person.works_here",
+    "native": "not_here",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "person.works_here",
+   "native": "not_here"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "person.works_here",
+    "native": "mistyped",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "person.works_here",
+   "native": "mistyped"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "person.works_here",
+    "native": "too_many",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "person.works_here",
+   "native": "too_many"
   },
   {
    "expect": {

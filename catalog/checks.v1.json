@@ -733,6 +733,28 @@
    "code": "services/check_watch.py CheckWatch.helper_may"
   },
   {
+   "id": "person.works_here",
+   "service": "lynkcheck",
+   "group": "people",
+   "what": "Is this agent real? The number on a badge and the changing numbers on the person's phone say whether this person works for that business today",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "here": "passed",
+    "number_only": "please_check",
+    "wrong_proof": "not_passed",
+    "not_here": "not_passed",
+    "mistyped": "not_passed",
+    "too_many": "waiting"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "services/check_papers.py CheckPapers.ask, core/badges.py"
+  },
+  {
    "id": "person.present",
    "service": "lynkcheck",
    "group": "people",
@@ -1304,6 +1326,12 @@
   "change_seconds": 30,
   "late_steps": 1,
   "length": 6,
+  "number_rule": "The number printed on a badge is for people who ask by hand. Anyone can copy it, so the number alone is Please check; it becomes Passed only with the 6 numbers the person's own phone shows at that moment. Several wrong ones from different people on one day tell the business that someone may be using a copy.",
+  "number_digits": 8,
+  "proof_digits": 6,
+  "typed_late_steps": 4,
+  "asks_per_day": 20,
+  "copied_after": 3,
   "kinds": [
    "staff",
    "rider",

@@ -11,6 +11,7 @@ import { APP_HOST } from "../../../ts/src/deviceshell.js";
 import { chooseInterface } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
+import { BA_SAMPLE, baAsk, baSampleProof } from "../../../ts/src/badges.js";
 import { cyPage, cyStart, cyStep, cyTyped } from "../../../ts/src/checkphone.js";
 import type { CyAnswer } from "../../../ts/src/checkphone.js";
 import type { CyState } from "../../../ts/src/checkphone.js";
@@ -96,7 +97,8 @@ const mfCtx = (): MfCtx => { const km = (x: number): string => new Intl.NumberFo
 const CY = { st: cyStart() as CyState, n: 0 }, CY_TRY = ["RECE-2345-AB67", "NVCE-2345-AB68", "LABL-2345-AB78", "ABCD-2345-WXYZ"];
 /** Three sample letters of a round that confirms everyone on a list: "*" types the number, then the code. */
 const CY_LETTERS: Record<string, [string, CyAnswer]> = { "7701": ["482913", "confirmed"], "7702": ["305566", "in_person"], "7703": ["917240", "held"] };
-const cyCtx = { confirm: (n: string, c: string): CyAnswer => (CY_LETTERS[n]?.[0] === c ? CY_LETTERS[n]![1] : "code"), find: (x: string) => cyTyped(x, Math.floor(Date.now() / 1000), (s) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(s * 1000)) };
+const cyNow = (): number => Math.floor(Date.now() / 1000);
+const cyCtx = { badge: (n: string, p: string | null) => baAsk(BA_SAMPLE.rows, BA_SAMPLE.business, n, p, cyNow()), confirm: (n: string, c: string): CyAnswer => (CY_LETTERS[n]?.[0] === c ? CY_LETTERS[n]![1] : "code"), find: (x: string) => cyTyped(x, Math.floor(Date.now() / 1000), (s) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(s * 1000)) };
 /** Pay a provider by basic phone (blueprint 85; core/channels.py provider menu, services/essential_phone.py): sample providers whose names
  *  say so; "*" types the sample number. The payment partner's request comes to the phone, and the code is read under My purchases. */
 const VP = { st: pvStart() as PvState, live: null as LiveEssential | null, seen: new Map<string, EsQuote>(), n: 0 };
@@ -259,7 +261,7 @@ function channelAct(a: string): void {
     draw(); return;
   }
   if (PH.mode === "check") {
-    if (n) PH.input = (PH.input + n[1]).slice(0, 20); else if (a === "star" && CY.st.screen === "ask") PH.input = CY_TRY[CY.n++ % CY_TRY.length]!; else if (a === "star" && CY.st.screen === "letter") PH.input = Object.keys(CY_LETTERS)[CY.n++ % 3]!; else if (a === "star" && CY.st.screen === "secret") PH.input = CY_LETTERS[CY.st.number]?.[0] ?? "";
+    if (n) PH.input = (PH.input + n[1]).slice(0, 20); else if (a === "star" && CY.st.screen === "ask") PH.input = CY_TRY[CY.n++ % CY_TRY.length]!; else if (a === "star" && CY.st.screen === "letter") PH.input = Object.keys(CY_LETTERS)[CY.n++ % 3]!; else if (a === "star" && CY.st.screen === "badge") PH.input = BA_SAMPLE.rows[CY.n++ % 3]!.number; else if (a === "star" && CY.st.screen === "proof") PH.input = baSampleProof(CY.st.number, cyNow()).numbers; else if (a === "star" && CY.st.screen === "secret") PH.input = CY_LETTERS[CY.st.number]?.[0] ?? "";
     else if (a === "call" || a === "soft:left") { const [st, ends] = cyStep(CY.st, PH.input, cyCtx); PH.input = ""; CY.st = st; PH.ended = ends; }
     draw(); return;
   }

@@ -325,13 +325,18 @@ CHECK_HOW = ("replaced", "cancelled", "expired", "not_real", "not_found", "used"
 
 
 def check_start():
-    return {"screen": "ask", "code": "", "number": "", "answer": None}
+    return {"screen": "ask", "code": "", "number": "", "answer": None, "badge": None}
 
 
 def check_page(state, ctx):
     """ctx: find(text) -> {"native", "name", "day"} of the code, or None when no such code exists; confirm(number, code) the answer of a
-    round that confirms everyone on a list (services/check_rounds.py by_phone)."""
-    if state["screen"] == "ask": return [("kc_code", {}), ("kc_here", {"n": 1}), ("ch_end", {"n": 0})]
+    round that confirms everyone on a list (services/check_rounds.py by_phone); badge(number, proof or None) -> {"native", "business", "kind"}
+    of Is this agent real? (services/check_papers.py ask)."""
+    if state["screen"] == "ask": return [("kc_code", {}), ("kc_here", {"n": 1}), ("kg_menu", {"n": 2}), ("ch_end", {"n": 0})]
+    if state["screen"] == "badge": return [("kg_number", {}), ("ch_back", {"n": 0})]
+    if state["screen"] in ("proof", "agent"):
+        b = state["badge"]; n = b["native"]; who = {"name": b["business"]} if b["business"] else {}
+        return [(f"kg_n_{n}", who)] + ([(f"kg_k_{b['kind']}", {})] if b["kind"] else []) + ([("kg_proof", {})] if state["screen"] == "proof" else []) + [("ch_back", {"n": 0})]
     if state["screen"] == "letter": return [("kc_letter", {}), ("ch_back", {"n": 0})]
     if state["screen"] == "secret": return ([("kc_a_code", {})] if state["answer"] == "code" else []) + [("kc_secret", {}), ("ch_back", {"n": 0})]
     if state["screen"] == "answer": return [(f"kc_a_{state['answer']}", {}), ("ch_back", {"n": 0})]
@@ -346,7 +351,14 @@ def check_step(state, text, ctx):
     s, t = dict(state), (text or "").strip()
     if s["screen"] == "ask":
         if t == "0": s["screen"] = "bye"; return s, True
-        if t: s.update(screen="letter") if t == "1" else s.update(screen="said", code=t)
+        if t: s.update(screen="letter") if t == "1" else s.update(screen="badge") if t == "2" else s.update(screen="said", code=t)
+        return s, False
+    if s["screen"] in ("badge", "proof"):                                    # after a wrong try the person is asked for the numbers again: they change
+        n = "".join(t.split())
+        if n == "0": return ({**check_start(), "screen": "badge"} if s["screen"] == "proof" else check_start()), False
+        if n.isdigit():
+            if s["screen"] == "badge": s["number"] = n
+            b = ctx["badge"](s["number"], n if s["screen"] == "proof" else None); s.update(badge=b, screen="proof" if b["native"] in ("number_only", "wrong_proof") else "agent")
         return s, False
     if s["screen"] in ("letter", "secret"):
         n = "".join(t.split())
@@ -354,7 +366,7 @@ def check_step(state, text, ctx):
         if s["screen"] == "letter" and n.isdigit(): s.update(screen="secret", number=n, answer=None)
         elif s["screen"] == "secret" and n.isdigit(): r = ctx["confirm"](s["number"], n); s.update(answer=r, screen="secret" if r == "code" else "answer")
         return s, False
-    if s["screen"] == "answer": return (check_start() if t in ("0", MAIN_MENU) else s), False
+    if s["screen"] in ("answer", "agent"): return (check_start() if t in ("0", MAIN_MENU) else s), False
     if s["screen"] == "said":
         if t in ("0", MAIN_MENU): return check_start(), False
         return s, False

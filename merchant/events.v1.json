@@ -1393,6 +1393,14 @@
    ],
    "note": "A day's totals of a round."
   },
+  "BadgeMaybeCopied": {
+   "written_by": "cloud",
+   "payload": [
+    "kind",
+    "day"
+   ],
+   "note": "Several people were shown wrong changing numbers for one badge on one day: someone may be using a copy of it. Never whose badge or who asked."
+  },
   "ConfirmHeld": {
    "written_by": "cloud",
    "payload": [

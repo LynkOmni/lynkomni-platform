@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "共享聊天",
   "of_page_cht_side": "旁邊的聊天",
   "of_page_ck_all": "全部查核",
+  "of_page_ck_badges": "識別證",
   "of_page_ck_desk": "審核台",
   "of_page_ck_figures": "核查數據",
   "of_page_ck_flows": "核查流程",

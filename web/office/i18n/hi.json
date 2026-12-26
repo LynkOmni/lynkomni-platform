@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "साझा चैट",
   "of_page_cht_side": "अलग चैट",
   "of_page_ck_all": "सभी जाँचें",
+  "of_page_ck_badges": "बैज",
   "of_page_ck_desk": "समीक्षा डेस्क",
   "of_page_ck_figures": "जाँच के आँकड़े",
   "of_page_ck_flows": "जाँच के क्रम",

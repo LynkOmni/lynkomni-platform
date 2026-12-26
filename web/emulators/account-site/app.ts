@@ -106,6 +106,8 @@ import type { MyExpenses, xpSample } from "../../../ts/src/myexpenses.js";
 import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
+import { BA_SAMPLE } from "../../../ts/src/badges.js";
+import { bgMineHtml, bgWatch } from "../../../ts/src/badgesview.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
 import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
@@ -472,7 +474,9 @@ const MCK = new MyChecks([
   { detail: "address", who: [{ id: "u1", name: "City Pharmacy" }, { id: "u2", name: "Hillside Homes" }], on: [] },
   [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }],
   new YesAnswer((code) => { const q = { ADUT: { question: "adult", can: true }, WXRK: { question: "work", can: true }, QUAL: { question: "qualified", can: false } }[code.slice(0, 4)]; return q ? { name: "Corner Shop", handle: "corner.shop", country: S.country === "sample" ? "" : S.country, ...q } : null; }, () => true, ["ADUT-2345-6789", "WXRK-2345-6789", "QUAL-2345-6789"]));   // sample codes ADUT, WXRK and QUAL; in use the cloud reads the code (services/check_yes.py)
-const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, lang: isTest() ? "en" : S.lang, day: (iso) => dateOf(Date.parse(iso) / 1000) });
+// Their badge: in use the cloud sends the changing numbers (services/check_papers.py proof)
+const bgNow = (): number => Math.floor(Date.now() / 1000); bgWatch(() => document, bgNow);
+const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, lang: isTest() ? "en" : S.lang, day: (iso) => dateOf(Date.parse(iso) / 1000), badge: () => bgMineHtml({ t, now: bgNow }, BA_SAMPLE.rows[0]!, BA_SAMPLE.business) });
 // My votes (LynkVote, VOTE UPDATE 68.14): sample votes of this person; in use the cloud sends them (services/vote_voter.py mine)
 const MV = new MyVotes([
   { id: "v1", title: "av_eg_chair", from: "Hillside Cooperative", when: "open", opens: Date.now() - 86_400_000, closes: Date.now() + 2 * 86_400_000, voted: false, again: true, receipt: null, results: false },

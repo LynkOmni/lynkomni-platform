@@ -104,6 +104,7 @@ def register(flow, platform):
         if not p.get("again"): return None
         alert(f, m, "check-ticket-used-twice", "check_ticket_again", p["ref"], {"where": p["where"]}, now); return {"ref": p["ref"], "where": p["where"], "why": "a ticket that was already used was scanned again; the first use stands and the manager is told"}
     def label(f, m, p, now): alert(f, m, "check-label-scanned-too-often", "check_label", p["ref"], {"scans": p["scans"]}, now); return {"ref": p["ref"], "scans": p["scans"], "why": "one label was scanned far more often than one item could be; the maker looks, and it is never a verdict"}
+    def badge_copied(f, m, p, now): alert(f, m, "check-badge-copied", "check_badge_copied", f"{p['kind']}:{p['day']}", {"kind": p["kind"]}, now); return {"kind": p["kind"], "why": "several people were shown wrong numbers for one badge today: someone may be using a copy; give a new badge if you want to, and nobody is accused"}
 
     # ---- money and limits
     def fees(f, m, p, now):
@@ -164,7 +165,7 @@ def register(flow, platform):
     HANDLERS = {"check-paper-expiry": paper_expiry, "check-passed-next-step": passed_next, "check-failed-how-to-fix": failed_fix, "check-please-check-escalate": escalate, "check-recheck": recheck, "check-partner-down": partner_down,
                 "check-document-changed": changed, "check-ticket-used-twice": used_twice, "check-consent-withdrawn": withdrawn, "check-dispute-opened": dispute, "check-unusual-pattern": unusual, "check-partner-fee": fees, "check-plan-limit": plan_limit,
                 "check-weekly-summary": weekly, "check-inactive-close": quiet, "check-registry-change": registry, "check-update-once": update_once, "check-spending-cap": cap, "check-id-pictures-deleted": pictures, "check-not-me": not_me,
-                "check-label-scanned-too-often": label, "check-yearly-round": yearly, "check-inspection-due": inspection_due, "check-staff-leaves": staff_leaves, "check-access-review": access_review, "check-helper-past-permission": helper, "check-presence-confirmation": presence}
+                "check-label-scanned-too-often": label, "check-badge-copied": badge_copied, "check-yearly-round": yearly, "check-inspection-due": inspection_due, "check-staff-leaves": staff_leaves, "check-access-review": access_review, "check-helper-past-permission": helper, "check-presence-confirmation": presence}
 
     def in_plan(aid, fn):
         """An automation of a higher plan does nothing below it."""

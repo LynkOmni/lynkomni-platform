@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "Közös csevegések",
   "of_page_cht_side": "Mellékcsevegések",
   "of_page_ck_all": "Minden ellenőrzés",
+  "of_page_ck_badges": "Kitűzők",
   "of_page_ck_desk": "Átnézőasztal",
   "of_page_ck_figures": "Ellenőrzések számokban",
   "of_page_ck_flows": "Ellenőrzési folyamatok",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "ګډ چټونه",
   "of_page_cht_side": "څنګ ته چټونه",
   "of_page_ck_all": "ټولې پلټنې",
+  "of_page_ck_badges": "بېجونه",
   "of_page_ck_desk": "د کتنې مېز",
   "of_page_ck_figures": "د کتنو شمېرې",
   "of_page_ck_flows": "د کتنې بهیرونه",

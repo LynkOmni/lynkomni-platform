@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "Wspólne czaty",
   "of_page_cht_side": "Czaty na boku",
   "of_page_ck_all": "Wszystkie sprawdzenia",
+  "of_page_ck_badges": "Identyfikatory",
   "of_page_ck_desk": "Biurko weryfikacji",
   "of_page_ck_figures": "Liczby sprawdzeń",
   "of_page_ck_flows": "Ścieżki sprawdzania",

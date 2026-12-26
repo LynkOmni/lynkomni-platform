@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "Geteilte Chats",
   "of_page_cht_side": "Nebenchats",
   "of_page_ck_all": "Alle Prüfungen",
+  "of_page_ck_badges": "Dienstausweise",
   "of_page_ck_desk": "Prüftisch",
   "of_page_ck_figures": "Zahlen zu Prüfungen",
   "of_page_ck_flows": "Prüfabläufe",

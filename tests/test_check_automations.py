@@ -76,6 +76,11 @@ class Codes(Auto):
         e = self.c.series(self.m, "ticket", {"title": "Final"}, 5, day="2027-01-15", now=T0); k = self.c.item(e, 1)["code"]; [self.c.use(self.m, k, g, g, now=T0 + i, today="2027-01-15") for i, g in enumerate(("gate-1", "gate-2"))]; self.assertEqual([a["detail"] for a in self.alerts("check_ticket_again")], [{"where": "gate-2"}])
         b = self.c.batch(self.m, "Tea", "B1", 10, now=T0); y = self.c.item(b, 3)["code"]; [self.c.check(y, device=f"d{i}", now=T0 + i) for i in range(60)]; self.assertEqual(len(self.alerts("check_label")), 1)
 
+    def test_a_copied_badge(self):
+        P = self.p.check_papers; n = P.badges[P.badge(self.m, "owner", "kofi", "agent")]["number"]
+        for w in ("a", "b", "c", "d"): P.ask(n, w, 1, "1", T0)
+        self.assertEqual([a["detail"] for a in self.alerts("check_badge_copied")], [{"kind": "agent"}])
+
 
 class Time(Auto):
     def test_quiet_checks_pictures_and_the_week(self):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "ئورتاق پاراڭلار",
   "of_page_cht_side": "يان پاراڭلار",
   "of_page_ck_all": "بارلىق تەكشۈرۈشلەر",
+  "of_page_ck_badges": "كۆكرەك بەلگىلىرى",
   "of_page_ck_desk": "تەكشۈرۈش ئۈستىلى",
   "of_page_ck_figures": "تەكشۈرۈش سانلىرى",
   "of_page_ck_flows": "تەكشۈرۈش جەريانلىرى",

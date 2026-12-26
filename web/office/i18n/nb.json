@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "Delte chatter",
   "of_page_cht_side": "Sidechatter",
   "of_page_ck_all": "Alle kontroller",
+  "of_page_ck_badges": "ID-kort for ansatte",
   "of_page_ck_desk": "Kontrollbord",
   "of_page_ck_figures": "Tall for sjekker",
   "of_page_ck_flows": "Sjekkflyter",

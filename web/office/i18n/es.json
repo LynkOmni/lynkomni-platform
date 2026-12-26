@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "Chats compartidos",
   "of_page_cht_side": "Chats aparte",
   "of_page_ck_all": "Todas las verificaciones",
+  "of_page_ck_badges": "Credenciales",
   "of_page_ck_desk": "Escritorio de revisión",
   "of_page_ck_figures": "Cifras de comprobaciones",
   "of_page_ck_flows": "Flujos de comprobación",

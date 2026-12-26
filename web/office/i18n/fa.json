@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "گفتگوهای مشترک",
   "of_page_cht_side": "گفتگوهای جانبی",
   "of_page_ck_all": "همه بررسی‌ها",
+  "of_page_ck_badges": "نشان‌ها",
   "of_page_ck_desk": "میز بازبینی",
   "of_page_ck_figures": "ارقام بررسی",
   "of_page_ck_flows": "روندهای بررسی",

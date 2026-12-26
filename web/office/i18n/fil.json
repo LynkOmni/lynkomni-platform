@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "Mga pinagsasaluhang chat",
   "of_page_cht_side": "Mga hiwalay na chat",
   "of_page_ck_all": "Lahat ng pagsusuri",
+  "of_page_ck_badges": "Mga ID badge",
   "of_page_ck_desk": "Mesa ng pagsusuri",
   "of_page_ck_figures": "Mga bilang ng pagsusuri",
   "of_page_ck_flows": "Mga daloy ng pagsusuri",

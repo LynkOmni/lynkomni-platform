@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "55c3f197a4f104aaa30f4925d441c21af0ff09c3585ae839b78c9bb29f20943a",
+ "source_sha256": "d401a97313704e213ac794b10b82fb1e9390fd07db3ceb199e2721161b0861af",
  "texts": {
   "acl_accounts_added": "{n} חשבונות צוגעלייגט.",
   "acl_accounts_how": "לייגט צו אַזוי פֿיל חשבונות ווי איר דאַרפֿט: שרײַבט איינעם אין יעדער שורה, לייגט צו שורות, אָדער קלעפּט זיי אַרײַן פֿון אַ טאַבעלע.",
@@ -7345,6 +7345,7 @@
   "of_page_cht_shared": "געטיילטע טשאַטן",
   "of_page_cht_side": "זײַטיקע טשאַטן",
   "of_page_ck_all": "אַלע קאָנטראָלן",
+  "of_page_ck_badges": "צייכנס",
   "of_page_ck_desk": "איבערקוק־טיש",
   "of_page_ck_figures": "קאָנטראָל־ציפֿערן",
   "of_page_ck_flows": "קאָנטראָל־גאַנגען",
