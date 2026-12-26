@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-a28/NsiOqqkvDgUSA9NLo984mlGOkPSbGFnG6CpRmWs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zo670Yd9NcbVuKnSTOABTWLjQDAqogIsu4VBZoQSKhI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Video Wall on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV video wall, on any TV with a browser: all the cameras of a site, a camera that needs somebody first and large for a minute, a camera without a picture said plainly, and the ways out when everybody must leave. A silent alarm never shows here. The buttons beside it play what happens.">
@@ -12774,6 +12774,7 @@ function drawScreen() {
     el.classList.toggle("dark", S.dark);
     el.classList.toggle("light", !S.dark);
     applyRoot(el, W);
+    el.dataset["alone"] = "";
     el.innerHTML = wallHtml();
     const tl = $("#till"), out = !!A.evacuating[SITE], cut = CAMS.camera(cam("cv_s_parking")).at.state !== "ok";
     applyRoot(tl, W);

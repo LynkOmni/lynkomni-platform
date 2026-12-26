@@ -313,7 +313,7 @@ class HealthScreens(unittest.TestCase):
         self.assertIn("That is not right.", said())
         press("3", "Enter", "2", "Enter")
         self.assertIn("you know your plan", said())
-        press("Enter", "8", "1", "Enter", "1", "9", "6", "1", "Enter")
+        press("Enter", "9", "7", "1", "Enter", "1", "9", "6", "1", "Enter")
         self.assertIn("It is time for Paracetamol.", said())
         press("3", "Enter")
         self.assertIn("A person from North Clinic will call you.", said())

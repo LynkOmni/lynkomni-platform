@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-EmCovtyH2apotzidg35ZByh/JGaPWXgU1WibZcIvym4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-//fCUWE2RZBvLsIPK4fLRbRyKJnjpne7sGt72oooC/8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Lane Sign on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of the sign over a lane with LynkGate, on any TV with a browser or display board: Welcome, Go, what to pay, Please wait, Full, or Closed with the lane to use instead, with the spaces left and the prices before anyone drives in. The buttons beside it play what happens at the lane. Never a plate or a name.">
@@ -12211,6 +12211,7 @@ function drawScreen() {
     el.classList.toggle("dark", S.dark);
     el.classList.toggle("light", !S.dark);
     applyRoot(el, W);
+    el.dataset["alone"] = "";
     el.innerHTML = signHtml();
     const tl = $("#till"), l = P.lane(at());
     applyRoot(tl, W);
