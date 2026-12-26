@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-speech-${{ github.ref }}", cancel-in-progress: tr
 jobs:
   speech:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, max-parallel: 3, matrix: {include: [{model: buzz-am, langs: "am", clips: 10}]}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {include: [{model: buzz-sw, langs: "sw", clips: 10}]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
