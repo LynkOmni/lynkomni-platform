@@ -512,5 +512,21 @@
  "mp_tr_share": "Share my speed",
  "mp_tr_what": "Only the road and its speed are sent while you are guided, never your name.",
  "mp_sure": "Confirmed roads only",
- "mp_sure_m": "Not confirmed: {km}"
+ "mp_sure_m": "Not confirmed: {km}",
+ "mp_dy_h": "Another day",
+ "mp_dy_day": "Day",
+ "mp_dy_hour": "Time",
+ "mp_dy_now": "Now",
+ "mp_dy_shut": "{road} is closed from {from} to {to}.",
+ "mp_dy_round": "Ways on those days go round it.",
+ "mp_dy_wait": "Waiting for a second person. Until then no way goes round it.",
+ "mp_dy_market": "Market day: {name}",
+ "mp_dy_none": "Nothing planned is known for this day.",
+ "mp_dy_plan": "Plan a closed road",
+ "mp_dy_first": "First day",
+ "mp_dy_last": "Last day",
+ "mp_dy_here": "Today is market day here",
+ "mp_dy_often": "How often",
+ "mp_dy_every": "Every {n} days",
+ "mp_dy_twice": "A closure is already planned there on these days."
 }

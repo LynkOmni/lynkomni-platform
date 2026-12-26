@@ -289,6 +289,14 @@
   },
   "rule": "Speeds come only from vehicles whose driver chose to share them, with a name that changes every trip, never a person or a position. They are used only for the part of a way reached within ahead_s, and only ever make a planned time longer."
  },
+ "days": {
+  "ahead": 7,
+  "hours": [6, 8, 10, 12, 14, 16, 18, 20],
+  "most_days": 400,
+  "market_every": [2, 14],
+  "near_m": 3000,
+  "rule": "A planned closure counts once a second person confirmed it, never the one who planned it. A market day comes every so many days counted from one that is known. A day nobody told about says so."
+ },
  "hand": {
   "rule": "The person's hand always wins. On every map in LynkOmni a person may move, zoom, turn and tilt at any moment and in every mode, while guided and while following a vehicle too; the map never moves under the hand and never goes back by itself. Guidance, the voice, new routes and arriving go on meanwhile. The whole way, each turn and the way back are one tap away.",
   "leads": [

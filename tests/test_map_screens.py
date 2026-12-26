@@ -546,6 +546,37 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_the_map_on_another_day(self):
+        """MAP 43: a road that will be closed and a market day; the way of that day goes round, and starting now is starting now."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            at = lambda k: (pg.evaluate("k=>document.querySelector(`#stateButtons [data-state='${k}']`).click()", k), pg.wait_for_timeout(1200))
+            pick = lambda k, v: (pg.evaluate("([k,v])=>{const e=document.querySelector(`#mp-${k}`);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}", [k, v]), pg.wait_for_timeout(500))
+            at("nextweek")
+            said, long_way = pg.inner_text("#mpDay"), pg.locator(".mp-opt").first.inner_text()
+            self.assertRegex(said, r"is closed from .+ to .+\. Ways on those days go round it\.")
+            self.assertIn("Market day: Westlands", said)
+            pick("day", "5")
+            self.assertIn("Nothing planned is known for this day.", pg.inner_text("#mpDay"))
+            self.assertNotEqual(long_way, pg.locator(".mp-opt").first.inner_text(), "the road is open again, and the way is the usual one")
+            pick("day", "")
+            self.assertEqual(pg.locator("#mp-hour").count(), 0)
+            at("place")
+            pg.click("#mpPlan > summary")
+            pg.click('[data-act="map:closing"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("Waiting for a second person.", pg.inner_text("#mpPlan"))
+            pg.click('[data-act="map:closing2"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("Ways on those days go round it.", pg.inner_text(".mp-said"))
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()
