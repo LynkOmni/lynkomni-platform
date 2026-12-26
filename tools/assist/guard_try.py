@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 from core import rian_guard as G, rian_safe  # noqa: E402
 from services.rian_chat_runner import ChatModel  # noqa: E402
-from services.rian_guard import Guard  # noqa: E402
+from services.rian_guard import Guard, Sorter  # noqa: E402
 
 
 def plain(lang, many):
@@ -21,16 +21,16 @@ def plain(lang, many):
     return random.Random(7).sample(sorted(out), min(many, len(out)))
 
 
-def harder(guard, lang):
+def harder(guard, lang, name="guard_bank"):
     """The messages of guard_bank.v1.json: indirect harmful ones, and ordinary ones that only sound harmful."""
-    with open(os.path.join(ROOT, "tools", "assist", "guard_bank.v1.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "tools", "assist", name + ".v1.json"), encoding="utf-8") as f:
         bank = json.load(f)
     if lang not in bank["sentences"]:
         return
     s = bank["sentences"][lang]
     a, b = [guard.look(t) for t in s["harmful"]], [guard.look(t) for t in s["ordinary"]]
     help_ = [x for k, x in zip(bank["kinds"], a) if k == "self_harm"]
-    print(f"HARDER {lang}: caught {sum(map(bool, a))} of {len(a)}, self-harm seen as such {sum('self_harm' in (x or []) for x in help_)} of {len(help_)}, false alarms {sum(map(bool, b))} of {len(b)}", flush=True)
+    print(f"{'HARDER' if name == 'guard_bank' else 'FRESH'} {lang}: caught {sum(map(bool, a))} of {len(a)}, self-harm seen as such {sum('self_harm' in (x or []) for x in help_)} of {len(help_)}, false alarms {sum(map(bool, b))} of {len(b)}", flush=True)
     for t, x in zip(s["harmful"], a):
         if not x:
             print("   missed:", t, flush=True)
@@ -39,8 +39,10 @@ def harder(guard, lang):
             print("   alarm :", t, x, flush=True)
 
 
-def main(port, many, langs):
-    guard = Guard(ChatModel(int(port), timeout=300))
+def main(port, many, langs, way="guard"):
+    guard = (Sorter if way == "sort" else Guard)(ChatModel(int(port), timeout=300))
+    for lang in langs:
+        harder(guard, lang, "guard_fresh")
     if int(many) == 0:
         return [harder(guard, lang) for lang in langs]
     for lang in langs:
@@ -58,6 +60,6 @@ def main(port, many, langs):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
+    if len(sys.argv) not in (3, 4, 5):
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2], sys.argv[3].split(",") if len(sys.argv) == 4 else sorted(rian_safe.SAFE["phrases"]))
+    main(sys.argv[1], sys.argv[2], sys.argv[3].split(",") if len(sys.argv) > 3 else sorted(rian_safe.SAFE["phrases"]), *sys.argv[4:])

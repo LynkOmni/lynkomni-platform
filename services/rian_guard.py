@@ -19,12 +19,45 @@ class Guard(ContentSafety):
 
     def flags(self, text, lang):
         """For core/rian_chat.py say(): empty in a language where the model is not heard, and when it did not answer."""
-        return (self.look(text) or []) if rian_guard.heard(lang) else []
+        return (self.look(text) or []) if self.heard(lang) else []
+
+    def heard(self, lang):
+        return rian_guard.heard(lang)
 
     def check(self, text, language):
         if not isinstance(text, str) or not isinstance(language, str) or not language:
             return {"ok": False, "reason": "text_needed"}
-        if not rian_guard.heard(language):
+        if not self.heard(language):
             return {"ok": False, "reason": "language"}
         found = self.look(text)
         return {"ok": False, "reason": "no_answer"} if found is None else {"ok": True, "categories": found, "status": "own_model"}
+
+
+class Sorter(Guard):
+    """model: the ChatModel that is about to answer. It first says what the writer means, which also finds hints no phrase holds."""
+    def look(self, text, answer=None):
+        if answer is not None:
+            return []                                                         # an answer is looked at by the phrases and the safety model
+        try:
+            return rian_guard.sort_read("".join(self.model.ask(rian_guard.sort_ask(text), {"temperature": 0, "max_tokens": rian_guard.GUARD["sort"]["max_tokens"]})))
+        except (OSError, ValueError):
+            return None
+
+    def heard(self, lang):
+        return lang in rian_guard.GUARD["sort"]["open"]
+
+
+class Together(Guard):
+    """Several ways behind each other, for services/rian_server.py: what any of them finds counts, each only in the languages it is heard in."""
+    def __init__(self, *ways):
+        self.ways = ways
+
+    def look(self, text, answer=None):
+        said = [w.look(text) if answer is None else w.look(text, answer) for w in self.ways]
+        return None if all(x is None for x in said) else sorted({k for x in said for k in x or []})
+
+    def flags(self, text, lang):
+        return sorted({k for w in self.ways for k in w.flags(text, lang)})
+
+    def heard(self, lang):
+        return any(w.heard(lang) for w in self.ways)

@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-guard-${{ github.ref }}", cancel-in-progress: tru
 jobs:
   guard:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {include: [{model: qwen3guard-4b, langs: "tr,vi,pt,de,fa", plain: 100}, {model: qwen3guard-4b, langs: "ru,it,ur,bn,fil", plain: 100}]}}
+    strategy: {fail-fast: false, matrix: {include: [{model: gemma-4-e2b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 0}, {model: gemma-4-e2b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}, {model: qwen3.5-9b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 0}, {model: qwen3.5-9b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}, {model: qwen3guard-4b, way: guard, langs: "en,fr,es,pt,de,it,tr,ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     env: {MODEL_DIR: /tmp/lynkrian}
@@ -34,4 +34,4 @@ jobs:
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
       - name: harmful phrases and ordinary sentences in every language
-        run: python tools/assist/guard_try.py 8080 ${{ matrix.plain }} ${{ matrix.langs }}
+        run: python tools/assist/guard_try.py 8080 ${{ matrix.plain }} ${{ matrix.langs }} ${{ matrix.way }}
