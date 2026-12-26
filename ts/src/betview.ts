@@ -50,7 +50,7 @@ export class BxView {
   private listHtml(): string {
     const rows = this.rows(), chips = BX_SHOW.map((s) => `<button type="button" class="secondary${this.show === s ? " on" : ""}" aria-pressed="${this.show === s}" data-act="of:bx:show:${s}">${bxEsc(this.t(s ? BX_STATE[s] : "bx_every"))}</button>`).join("");
     return `${this.pick()}<div class="kd-pick" role="group" aria-label="${bxEsc(this.t("bx_state"))}" data-order="fixed" data-why="steps">${chips}</div>
-      ${rows.length ? this.table(["bx_time", "bx_ticket", "bx_operator", "bx_stakes", "bx_state", "bx_payouts", "bx_served"], rows.map((b) => [bxEsc(this.when(b.at)), `<bdi dir="ltr">${bxEsc(b.ticket ?? "—")}</bdi>`, bxEsc(this.name(b.operator)), this.m(b.stake), `${bxEsc(this.t(BX_STATE[b.state]))}${b.slip ? ` · ${bxEsc(this.t("bx_offline"))}` : ""}`, b.paid ? this.m(b.paid) : "—", `<bdi data-names="off">${bxEsc(b.by)}</bdi>`])) : `<p>${bxEsc(this.t("bx_empty"))}</p>`}${this.outs()}`;
+      ${rows.length ? this.table(["bx_time", "bx_ticket", "bx_operator", "bx_stakes", "bx_state", "bx_payouts"], rows.map((b) => [`${bxEsc(this.when(b.at))}<br><small>${bxEsc(this.t("bx_served"))}: <bdi data-names="off">${bxEsc(b.by)}</bdi></small>`, `<bdi dir="ltr">${bxEsc(b.ticket ?? "—")}</bdi>`, bxEsc(this.name(b.operator)), this.m(b.stake), `${bxEsc(this.t(BX_STATE[b.state]))}${b.slip ? ` · ${bxEsc(this.t("bx_offline"))}` : ""}`, b.paid ? this.m(b.paid) : "—"])) : `<p>${bxEsc(this.t("bx_empty"))}</p>`}${this.outs()}`;
   }
   private statementsHtml(): string {
     return this.k.statements.map((s) => {

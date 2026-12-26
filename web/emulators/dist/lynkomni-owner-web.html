@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vMpT14hOoUwcHP+k3nncozROEubty11DsYif8gG7FIM=' 'sha256-G1dw7+/Ifjs56j3u/YW5frBd/VdUSm4u8AY7Nc2GpBU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vMpT14hOoUwcHP+k3nncozROEubty11DsYif8gG7FIM=' 'sha256-IrbQDo3ZmHPv3Y8YThG8Hq3QM+VNTJhYknvrPRyayQc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -78068,7 +78068,7 @@ class BxView {
     listHtml() {
         const rows = this.rows(), chips = BX_SHOW.map((s) => `<button type="button" class="secondary${this.show === s ? " on" : ""}" aria-pressed="${this.show === s}" data-act="of:bx:show:${s}">${bxEsc(this.t(s ? BX_STATE[s] : "bx_every"))}</button>`).join("");
         return `${this.pick()}<div class="kd-pick" role="group" aria-label="${bxEsc(this.t("bx_state"))}" data-order="fixed" data-why="steps">${chips}</div>
-      ${rows.length ? this.table(["bx_time", "bx_ticket", "bx_operator", "bx_stakes", "bx_state", "bx_payouts", "bx_served"], rows.map((b) => [bxEsc(this.when(b.at)), `<bdi dir="ltr">${bxEsc(b.ticket ?? "—")}</bdi>`, bxEsc(this.name(b.operator)), this.m(b.stake), `${bxEsc(this.t(BX_STATE[b.state]))}${b.slip ? ` · ${bxEsc(this.t("bx_offline"))}` : ""}`, b.paid ? this.m(b.paid) : "—", `<bdi data-names="off">${bxEsc(b.by)}</bdi>`])) : `<p>${bxEsc(this.t("bx_empty"))}</p>`}${this.outs()}`;
+      ${rows.length ? this.table(["bx_time", "bx_ticket", "bx_operator", "bx_stakes", "bx_state", "bx_payouts"], rows.map((b) => [`${bxEsc(this.when(b.at))}<br><small>${bxEsc(this.t("bx_served"))}: <bdi data-names="off">${bxEsc(b.by)}</bdi></small>`, `<bdi dir="ltr">${bxEsc(b.ticket ?? "—")}</bdi>`, bxEsc(this.name(b.operator)), this.m(b.stake), `${bxEsc(this.t(BX_STATE[b.state]))}${b.slip ? ` · ${bxEsc(this.t("bx_offline"))}` : ""}`, b.paid ? this.m(b.paid) : "—"])) : `<p>${bxEsc(this.t("bx_empty"))}</p>`}${this.outs()}`;
     }
     statementsHtml() {
         return this.k.statements.map((s) => {
