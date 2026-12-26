@@ -196,7 +196,7 @@ export function soundNow(h: SoundHost, row: SoundRow, t: T): string {
   return t(p.source === "file" || p.source === "recording" ? "sy_own" : `sy_${p.source}`);
 }
 export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): string {
-  const E = (k: string, v?: Record<string, string | number>): string => sndEsc(t(k, v)), n = (ms: number): string => new Intl.NumberFormat(wordsLang(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
+  const E = (k: string, v?: Record<string, string | number>): string => sndEsc(t(k, v)), n = (ms: number): string => new Intl.NumberFormat(wordsLang(wordsLang(lang)), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(ms / 1000);
   const chip = (act: string, on: boolean, label: string): string => `<button type="button" class="sy-chip${on ? " on" : ""}" aria-pressed="${on}" data-act="${act}">${label}</button>`;
   const slide = (k: string, label: string, lo: number, hi: number, v: number, step: number, shown: string, ms = false): string => `<label class="sy-slide"><span>${label}</span><input type="range" data-sy="${k}" min="${lo}" max="${hi}" step="${step}" value="${v}"${ms ? ` aria-valuetext="${sndEsc(shown)}"` : ""}><output${ms ? ` data-ms="${E("sy_seconds")}"` : ""}>${sndEsc(shown)}</output></label>`;
   const editor = (row: SoundRow): string => {
