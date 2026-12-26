@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Ο λογαριασμός σας θα κλείσει",
   "em_account_created": "Ο λογαριασμός σας στο LynkOmni είναι έτοιμος",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Αν δεν ήσασταν εσείς, ενεργήστε τώρα.",
   "em_if_you": "Αν ήσασταν εσείς, δεν χρειάζεται να κάνετε τίποτα.",
   "em_invoice_overdue": "Ένα τιμολόγιο έχει λήξει",
+  "em_layout_deletes_soon": "Μια αποθηκευμένη διάταξη θα διαγραφεί σύντομα",
   "em_leave_request_answered": "Το αίτημα άδειάς σας απαντήθηκε",
   "em_message_correction": "Διόρθωση του προηγούμενου μηνύματός μας",
   "em_message_wording_test": "Ένα δοκιμαστικό μήνυμα για έγκριση",

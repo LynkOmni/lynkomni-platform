@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "A sua conta será encerrada",
   "em_account_created": "A sua conta LynkOmni está pronta",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Se não foi você, aja agora.",
   "em_if_you": "Se foi você, não precisa de fazer nada.",
   "em_invoice_overdue": "Uma fatura está em atraso",
+  "em_layout_deletes_soon": "Uma planta guardada será eliminada em breve",
   "em_leave_request_answered": "O seu pedido de férias foi respondido",
   "em_message_correction": "Uma correção da nossa mensagem anterior",
   "em_message_wording_test": "Uma mensagem de teste para aprovar",

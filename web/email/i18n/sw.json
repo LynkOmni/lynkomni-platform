@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Akaunti yako itafungwa",
   "em_account_created": "Akaunti yako ya LynkOmni iko tayari",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Kama si wewe, chukua hatua sasa.",
   "em_if_you": "Kama ni wewe, huhitaji kufanya chochote.",
   "em_invoice_overdue": "Ankara moja imepita muda",
+  "em_layout_deletes_soon": "Mpangilio uliohifadhiwa utafutwa hivi karibuni",
   "em_leave_request_answered": "Ombi lako la likizo limejibiwa",
   "em_message_correction": "Marekebisho ya ujumbe wetu wa awali",
   "em_message_wording_test": "Ujumbe wa majaribio wa kuidhinisha",

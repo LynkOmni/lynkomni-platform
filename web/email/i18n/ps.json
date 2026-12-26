@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -49,6 +49,7 @@
   "em_if_not_you": "که دا تاسو نه وئ، اوس اقدام وکړئ.",
   "em_if_you": "که دا تاسو وئ، هېڅ کولو ته اړتیا نشته.",
   "em_invoice_overdue": "د یوه بیل نېټه تېره شوې ده",
+  "em_layout_deletes_soon": "یو خوندي شوی جوړښت به ژر ړنګ شي",
   "em_leave_request_answered": "ستاسو د رخصتۍ غوښتنې ته ځواب ورکړل شو",
   "em_message_correction": "زموږ د پخواني پیغام سمون",
   "em_message_wording_test": "ستاسو د منلو لپاره ازمایښتي پیغام",

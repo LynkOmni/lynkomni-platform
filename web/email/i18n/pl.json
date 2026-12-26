@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Twoje konto zostanie zamknięte",
   "em_account_created": "Twoje konto LynkOmni jest gotowe",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Jeśli to nie Ty, działaj teraz.",
   "em_if_you": "Jeśli to Ty, nie musisz nic robić.",
   "em_invoice_overdue": "Faktura jest po terminie",
+  "em_layout_deletes_soon": "Zapisany układ wkrótce zostanie usunięty",
   "em_leave_request_answered": "Jest odpowiedź na Twój wniosek o urlop",
   "em_message_correction": "Poprawka naszej wcześniejszej wiadomości",
   "em_message_wording_test": "Wiadomość próbna do zatwierdzenia",

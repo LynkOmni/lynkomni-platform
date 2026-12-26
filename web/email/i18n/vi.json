@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Nếu không phải bạn, hãy hành động ngay.",
   "em_if_you": "Nếu đó là bạn thì không cần làm gì.",
   "em_invoice_overdue": "Một hóa đơn đã quá hạn",
+  "em_layout_deletes_soon": "Một sơ đồ đã lưu sắp bị xóa",
   "em_leave_request_answered": "Đơn xin nghỉ của bạn đã được trả lời",
   "em_message_correction": "Bản đính chính tin nhắn trước của chúng tôi",
   "em_message_wording_test": "Một tin nhắn thử chờ bạn duyệt",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -49,6 +49,7 @@
   "em_if_not_you": "如果不是您本人，請立即處理。",
   "em_if_you": "如果是您本人，無需任何操作。",
   "em_invoice_overdue": "有一張發票已逾期",
+  "em_layout_deletes_soon": "一份已儲存的配置圖即將被刪除",
   "em_leave_request_answered": "您的請假申請已有答覆",
   "em_message_correction": "對我們先前訊息的更正",
   "em_message_wording_test": "一條測試訊息等您批准",

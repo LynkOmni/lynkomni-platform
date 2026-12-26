@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "アカウントは閉鎖されます",
   "em_account_created": "LynkOmniアカウントの準備ができました",
@@ -49,6 +49,7 @@
   "em_if_not_you": "心当たりがない場合は、すぐに対応してください。",
   "em_if_you": "ご本人の場合、必要な操作はありません。",
   "em_invoice_overdue": "期限を過ぎた請求書があります",
+  "em_layout_deletes_soon": "保存した配置図がまもなく削除されます",
   "em_leave_request_answered": "休暇の申請に回答がありました",
   "em_message_correction": "前回のメッセージの訂正",
   "em_message_wording_test": "承認待ちのテストメッセージ",

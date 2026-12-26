@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Калі гэта былі не вы, дзейнічайце зараз.",
   "em_if_you": "Калі гэта былі вы, нічога рабіць не трэба.",
   "em_invoice_overdue": "Рахунак пратэрмінаваны",
+  "em_layout_deletes_soon": "Захаваная схема хутка будзе выдалена",
   "em_leave_request_answered": "На ваш запыт пра адпачынак адказалі",
   "em_message_correction": "Выпраўленне нашага папярэдняга паведамлення",
   "em_message_wording_test": "Пробнае паведамленне на ўхваленне",

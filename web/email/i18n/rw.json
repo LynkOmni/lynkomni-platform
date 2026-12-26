@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Konti yawe izafungwa",
   "em_account_created": "Konti yawe ya LynkOmni iriteguye",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Niba atari wowe, gira icyo ukora ubu.",
   "em_if_you": "Niba ari wowe, nta cyo ukeneye gukora.",
   "em_invoice_overdue": "Hari fagitire yarengeje igihe",
+  "em_layout_deletes_soon": "Igishushanyo cyabitswe kigiye gusibwa vuba",
   "em_leave_request_answered": "Icyifuzo cyawe cy'ikiruhuko cyasubijwe",
   "em_message_correction": "Ikosorwa ry'ubutumwa bwacu bwabanje",
   "em_message_wording_test": "Ubutumwa bwo kugerageza ngo ubwemeze",

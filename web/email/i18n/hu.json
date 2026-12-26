@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "A fiókja be fog zárulni",
   "em_account_created": "A LynkOmni fiókja elkészült",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Ha nem Ön volt, lépjen most.",
   "em_if_you": "Ha Ön volt, nincs teendője.",
   "em_invoice_overdue": "Egy számla lejárt",
+  "em_layout_deletes_soon": "Egy mentett elrendezés hamarosan törlődik",
   "em_leave_request_answered": "Választ kapott a szabadságkérelme",
   "em_message_correction": "Korábbi üzenetünk javítása",
   "em_message_wording_test": "Egy próbaüzenet jóváhagyásra",

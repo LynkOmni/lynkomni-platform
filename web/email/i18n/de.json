@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Ihr Konto wird geschlossen",
   "em_account_created": "Ihr LynkOmni-Konto ist bereit",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Wenn Sie das nicht waren, handeln Sie jetzt.",
   "em_if_you": "Wenn Sie das waren, müssen Sie nichts tun.",
   "em_invoice_overdue": "Eine Rechnung ist überfällig",
+  "em_layout_deletes_soon": "Ein gespeichertes Layout wird bald gelöscht",
   "em_leave_request_answered": "Ihr Urlaubsantrag wurde beantwortet",
   "em_message_correction": "Eine Korrektur unserer früheren Nachricht",
   "em_message_wording_test": "Eine Testnachricht zur Freigabe",

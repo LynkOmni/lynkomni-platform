@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -49,6 +49,7 @@
   "em_if_not_you": "אויב דאָס זענט נישט געווען איר, טוט עפּעס איצט.",
   "em_if_you": "אויב דאָס זענט געווען איר, דאַרפֿט איר גאָרנישט טאָן.",
   "em_invoice_overdue": "אַ חשבון איז פֿאַרשפּעטיקט",
+  "em_layout_deletes_soon": "אַן אָפּגעהיטער אויסשטעל וועט באַלד אויסגעמעקט ווערן",
   "em_leave_request_answered": "מען האָט געענטפֿערט אויף אײַער בקשה פֿאַר אורלויב",
   "em_message_correction": "אַ פֿאַרריכטונג פֿון אונדזער פֿריִערדיקער מעלדונג",
   "em_message_wording_test": "אַ פּרוּוו־מעלדונג פֿאַר אײַער הסכּמה",

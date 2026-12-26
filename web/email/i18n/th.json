@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "บัญชีของคุณจะถูกปิด",
   "em_account_created": "บัญชี LynkOmni ของคุณพร้อมแล้ว",
@@ -49,6 +49,7 @@
   "em_if_not_you": "หากไม่ใช่คุณ โปรดดำเนินการทันที",
   "em_if_you": "หากเป็นคุณ ไม่ต้องทำอะไร",
   "em_invoice_overdue": "ใบแจ้งหนี้เลยกำหนดแล้ว",
+  "em_layout_deletes_soon": "ผังที่บันทึกไว้จะถูกลบเร็ว ๆ นี้",
   "em_leave_request_answered": "คำขอลาของคุณได้รับคำตอบแล้ว",
   "em_message_correction": "แก้ไขข้อความก่อนหน้าของเรา",
   "em_message_wording_test": "ข้อความทดสอบรอคุณอนุมัติ",

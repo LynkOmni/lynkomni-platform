@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -49,6 +49,7 @@
   "em_if_not_you": "আপনি না হলে এখনই ব্যবস্থা নিন।",
   "em_if_you": "আপনি হলে কিছু করার দরকার নেই।",
   "em_invoice_overdue": "একটি চালানের সময় পেরিয়ে গেছে",
+  "em_layout_deletes_soon": "একটি সংরক্ষিত নকশা শীঘ্রই মুছে যাবে",
   "em_leave_request_answered": "আপনার ছুটির অনুরোধের উত্তর এসেছে",
   "em_message_correction": "আমাদের আগের বার্তার সংশোধন",
   "em_message_wording_test": "আপনার অনুমোদনের জন্য পরীক্ষামূলক বার্তা",

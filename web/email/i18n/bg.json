@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Ако не сте били вие, действайте сега.",
   "em_if_you": "Ако сте били вие, не е нужно да правите нищо.",
   "em_invoice_overdue": "Една фактура е просрочена",
+  "em_layout_deletes_soon": "Запазена схема скоро ще бъде изтрита",
   "em_leave_request_answered": "Има отговор на молбата ви за отпуск",
   "em_message_correction": "Поправка на предишното ни съобщение",
   "em_message_wording_test": "Пробно съобщение за одобрение",

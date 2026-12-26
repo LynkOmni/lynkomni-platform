@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "I-akhawunti yakho izovalwa",
   "em_account_created": "I-akhawunti yakho ye-LynkOmni isilungile",
@@ -49,6 +49,7 @@
   "em_if_not_you": "Uma kungewena, thatha isinyathelo manje.",
   "em_if_you": "Uma kunguwe, akukho okudingeka ukwenze.",
   "em_invoice_overdue": "I-invoyisi yeqe usuku",
+  "em_layout_deletes_soon": "Uhlelo olugciniwe luzosulwa maduze",
   "em_leave_request_answered": "Isicelo sakho sekhefu siphenduliwe",
   "em_message_correction": "Ukulungiswa komlayezo wethu wangaphambili",
   "em_message_wording_test": "Umlayezo wokuhlola ozowugunyaza",

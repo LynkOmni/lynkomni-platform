@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
+ "source_sha256": "6c39fb1512ae9089bb48d87b5fbe66cc497989faf929312f33759e5bbafd87d4",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -49,6 +49,7 @@
   "em_if_not_you": "இது நீங்கள் இல்லையென்றால், இப்போதே செயல்படுங்கள்.",
   "em_if_you": "இது நீங்கள் என்றால், எதுவும் செய்ய வேண்டாம்.",
   "em_invoice_overdue": "ஒரு விலைப்பட்டியல் தவணை கடந்தது",
+  "em_layout_deletes_soon": "சேமித்த ஓர் அமைப்பு விரைவில் நீக்கப்படும்",
   "em_leave_request_answered": "உங்கள் விடுப்புக் கோரிக்கைக்குப் பதில் வந்தது",
   "em_message_correction": "எங்கள் முந்தைய செய்தியின் திருத்தம்",
   "em_message_wording_test": "உங்கள் ஒப்புதலுக்கான சோதனைச் செய்தி",
