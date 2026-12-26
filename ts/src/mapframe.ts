@@ -100,7 +100,7 @@ export abstract class MapFrame<H extends MfHost = MfHost> {
   private jam: { min: number; lines: readonly MtfLine[] } | null = null;
   protected jam_lines(): readonly MtfLine[] { if (!this.city_open) return []; const min = Math.floor(this.h.now() / 60); if (this.jam?.min !== min) this.jam = { min, lines: this.flow().lines(this.land.city().net, "car", this.h.now()) }; return this.jam.lines; }
   /** What the traffic colours mean, in words and widths too. */
-  private jamKey(): string { if (!this.jams || this.ui.cam.zoom < 10) return ""; return `<div class="mp-jam">${this.jam_lines().length ? MF_JAM.map(([k, w]) => `<span><i data-jam="${k}" style="--jam:${MAP_STYLES.standard[k]}"></i>${this.X(w)}</span>`).join("") : `<span>${this.X("mp_tr_none")}</span>`}${this.h.traffic ? "" : `<em>${this.X("mp_tr_sample")}</em>`}</div>`; }
+  private jamKey(): string { if (!this.jams || this.ui.cam.zoom < 10) return ""; return `<div class="mp-jam">${this.jam_lines().length ? MF_JAM.map(([k, w]) => `<span><i data-jam="${k}" style="color:${MAP_STYLES.standard[k]}"></i>${this.X(w)}</span>`).join("") : `<span>${this.X("mp_tr_none")}</span>`}${this.h.traffic ? "" : `<em>${this.X("mp_tr_sample")}</em>`}</div>`; }
   protected moved(): void {
     const c = this.ui.cam, p = c.pad ?? { top: 0, right: 0, bottom: 0, left: 0 }, x = this.q(".mp-cross").style; x.left = `${(p.left + c.w - p.right) / 2}px`; x.top = `${(p.top + c.h - p.bottom) / 2}px`;
     this.tool("tilt", c.tilt > 5); this.q(".mp-xy").textContent = `\u2066${mpDecimal(c.at, 5)} · ${this.num(c.zoom, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}×\u2069`; if (!this.wide_open && c.zoom > 5.5) this.widen();
