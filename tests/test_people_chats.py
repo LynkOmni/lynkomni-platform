@@ -12,7 +12,7 @@ ROOT = P.ROOT
 class PeopleChats(unittest.TestCase):
     def test_the_shared_cases_and_the_device_register_are_current(self):
         with open(os.path.join(ROOT, "contract", "vectors", "people-chats.v1.json"), encoding="utf-8") as f: self.assertEqual(json.load(f)["reach"], R.cases(), "run python3 tools/people_chats_register.py")
-        with open(os.path.join(ROOT, "ts", "src", "peoplechats.generated.ts"), encoding="utf-8") as f: self.assertIn(json.dumps(P.RULES, ensure_ascii=False, separators=(",", ":")), f.read(), "run python3 tools/people_chats_register.py")
+        with open(os.path.join(ROOT, "ts", "src", "peoplechats.generated.ts"), encoding="utf-8") as f: self.assertIn(json.dumps(R.device_register(), ensure_ascii=False, separators=(",", ":")), f.read(), "run python3 tools/people_chats_register.py")
 
     def test_a_block_and_a_child_come_before_everything(self):
         for a, (go, why) in R.cases():
