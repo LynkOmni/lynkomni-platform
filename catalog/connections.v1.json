@@ -630,26 +630,6 @@
    "build_section": 7
   },
   {
-   "id": "ops-acc",
-   "from": "lynkops",
-   "to": "lynkacc",
-   "what": "The LynkOps tier bundles LynkAcc, LynkInv, LynkCRM and LynkStat; one subscription, never billed twice",
-   "events": [],
-   "planned_events": [],
-   "consent": "none",
-   "build_section": 4
-  },
-  {
-   "id": "suite-ops",
-   "from": "lynksuite",
-   "to": "lynkops",
-   "what": "LynkSuite replaces its nine services and the LynkOps tier",
-   "events": [],
-   "planned_events": [],
-   "consent": "none",
-   "build_section": 4
-  },
-  {
    "id": "acc-chat",
    "from": "lynkacc",
    "to": "lynkchat",

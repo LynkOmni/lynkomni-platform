@@ -136,23 +136,6 @@
    "section": 1
   },
   {
-   "id": "lynkops",
-   "kind": "product",
-   "places": [
-    "app_nav",
-    "footer",
-    "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
-   ],
-   "section": 1
-  },
-  {
    "id": "lynkstock",
    "kind": "product",
    "places": [
@@ -256,23 +239,6 @@
    "also_footer": [
     "ai"
    ]
-  },
-  {
-   "id": "lynksuite",
-   "kind": "product",
-   "places": [
-    "app_nav",
-    "footer",
-    "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
-   ],
-   "section": 1
   },
   {
    "id": "lynkdev",

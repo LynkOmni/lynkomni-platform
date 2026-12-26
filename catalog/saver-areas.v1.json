@@ -497,12 +497,6 @@
     "never": "A share of a payment is never cheaper for more payments"
    }
   },
-  "lynkops": {
-   "use": {
-    "several": false,
-    "why": "Its users buy nothing in it; it counts as a plan"
-   }
-  },
   "lynkpos": {
    "sale": {
     "several": true,
@@ -642,12 +636,6 @@
       500
      ]
     ]
-   }
-  },
-  "lynksuite": {
-   "use": {
-    "several": false,
-    "why": "Its users buy nothing in it; it counts as a plan"
    }
   },
   "lynksurvey": {

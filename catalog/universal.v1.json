@@ -15,8 +15,6 @@
   "lynkinv": "4",
   "lynkcrm": "4",
   "lynkstat": "4",
-  "lynkops": "4",
-  "lynksuite": "4",
   "lynkassist": "4",
   "lynkattend": "4",
   "lynkqueue": "4",
@@ -48,10 +46,7 @@
   "lynksupport": "6"
  },
  "home_sections_note": "The section where the family is finished; a rule not yet met is due there (or in the section being built now, if that is later). LynkAttend, LynkQueue and LynkSurvey were finished in the locked section 3B, so anything still missing for them is a section 4 leftover.",
- "bundles": [
-  "lynksuite",
-  "lynkops"
- ],
+ "bundles": [],
  "bundles_note": "Bundles are tiers over their member services: every rule is met through their members, so they are checked for the catalog, places, picture and build tables only.",
  "rules": [
   {
@@ -363,8 +358,16 @@
    "what": "Every menu, drop-down and list of links is alphabetical in the reader's language (ts/src/navigation.ts menuOrder from catalog/collation.v1.json), internal and external, online and offline; only the reasons of catalog/navigation.v1.json menu_order keep a fixed order, each marked data-order=\"fixed\" with its data-why; long lists get Find, letter headings, the A to Z strip, Pinned and Recent through ts/src/menuorder.ts",
    "enforced_by": "tests/test_menu_order.py"
   },
-  {"id": "live_alerts", "what": "An alert about real life (a person, a place, a vehicle, goods or a machine) never says Error or Warning: it is a kind in catalog/alerts.v1.json, answered by the rules of core/alerts.py and ts/src/alerts.ts and drawn only by ts/src/alertcard.ts: four levels, red only for now, seen never closes it, an alert nobody answers calls the next person, public screens show no name or illness, and a silent alert leaves no sign where it was sent", "enforced_by": "tests/test_alerts.py, ts/test/alerts.test.ts"},
-  {"id": "one_map", "what": "Every map on every screen of every service is the full LynkMap (one shared frame on ts/src/mapui.ts): the same streets, names, controls and five colours (Standard, Light, Dark, Satellite, Terrain, or automatic), high contrast, sunlight and less data, plus the settings that fit the service; a colour or setting chosen once holds everywhere. No plain map, grid or map of a service's own. Every place is in catalog/map-places.v1.json, and a section is not locked while a map of it is due", "enforced_by": "tests/test_map_places.py"}
+  {
+   "id": "live_alerts",
+   "what": "An alert about real life (a person, a place, a vehicle, goods or a machine) never says Error or Warning: it is a kind in catalog/alerts.v1.json, answered by the rules of core/alerts.py and ts/src/alerts.ts and drawn only by ts/src/alertcard.ts: four levels, red only for now, seen never closes it, an alert nobody answers calls the next person, public screens show no name or illness, and a silent alert leaves no sign where it was sent",
+   "enforced_by": "tests/test_alerts.py, ts/test/alerts.test.ts"
+  },
+  {
+   "id": "one_map",
+   "what": "Every map on every screen of every service is the full LynkMap (one shared frame on ts/src/mapui.ts): the same streets, names, controls and five colours (Standard, Light, Dark, Satellite, Terrain, or automatic), high contrast, sunlight and less data, plus the settings that fit the service; a colour or setting chosen once holds everywhere. No plain map, grid or map of a service's own. Every place is in catalog/map-places.v1.json, and a section is not locked while a map of it is due",
+   "enforced_by": "tests/test_map_places.py"
+  }
  ],
  "not_applicable": {
   "tracking": {

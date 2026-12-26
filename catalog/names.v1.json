@@ -38,7 +38,9 @@
   "LynkVCards",
   "LynkGPS",
   "LynkProject",
-  "LynkCheckout"
+  "LynkCheckout",
+  "LynkOps",
+  "LynkSuite"
  ],
  "names": [
   {
@@ -104,14 +106,6 @@
    "family": "lynkcrm",
    "icon": "product-crm",
    "spoken": "Link C R M"
-  },
-  {
-   "id": "ops",
-   "name": "LynkOps",
-   "kind": "product",
-   "family": "lynkops",
-   "icon": "product-ops",
-   "spoken": "Link Ops"
   },
   {
    "id": "stock",
@@ -180,14 +174,6 @@
    "family": "lynkguard",
    "icon": "product-guard",
    "spoken": "Link Guard"
-  },
-  {
-   "id": "suite",
-   "name": "LynkSuite",
-   "kind": "product",
-   "family": "lynksuite",
-   "icon": "product-suite",
-   "spoken": "Link Suite"
   },
   {
    "id": "dev",
@@ -619,6 +605,16 @@
    "old": "LynkCheckout",
    "id": "checkout",
    "since": "2026-12-23"
+  },
+  {
+   "old": "LynkOps",
+   "id": "saver",
+   "since": "2026-12-26"
+  },
+  {
+   "old": "LynkSuite",
+   "id": "saver",
+   "since": "2026-12-26"
   }
  ],
  "now_called_rule": "A retired name with a successor still finds the new name in search with a short \"now called\" note, and a person whose account is older than the change sees a one-time notice. A retired name appears only there; retired names without a successor are never shown. A renamed product adds its line here in the same change.",
@@ -643,7 +639,6 @@
   {
    "id": "office",
    "names": [
-    "ops",
     "acc",
     "inv",
     "crm",
@@ -667,10 +662,7 @@
   },
   {
    "id": "bundles",
-   "names": [
-    "suite",
-    "ops"
-   ]
+   "names": []
   },
   {
    "id": "visits",

@@ -1104,8 +1104,6 @@
   "lynkproperty": "property",
   "lynkfiles": "files",
   "lynkjobs": "jobs",
-  "lynkops": "ops",
-  "lynksuite": "suite",
   "lynkcheck": "check",
   "lynkmap": "map",
   "lynksupport": "support"
