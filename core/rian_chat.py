@@ -163,17 +163,25 @@ def where(chat, i, records=()):
     return out[:CHAT["where_max"]]
 
 
+_PART = _LINE + r"|[;\uff1b\u061b]\s*"                                        # one thing said: a sentence, or a part of a list
+
+
+def _about(text, usual=()):
+    """The telling words of a line: no numbers, no currency codes, nothing of one letter."""
+    return {w for w in rian_zap.words(re.sub(r"\b[A-Z]{3}\b", " ", text)) if len(w) > 1 and w not in usual and not rian_zap._number(w)}
+
+
 def asked_figures(chat, i, records=()):
     """The figures of the question itself that an answer must not pass over in silence: [{"value"}] stands nowhere in the files or records,
-    [{"value", "name", "line"}] stands there and the answer names no figure at all (a bare "Yes")."""
+    [{"value", "name", "line"}] stands there, and the answer names no figure at all (a bare "Yes") or leaves out something the line says of it ("paid")."""
     asked = next((t["text"] for t in reversed(chat["turns"][:i]) if t["who"] == "person"), "")
     stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
-    lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(_LINE, s["text"]) if line.strip()]
-    bare, out = not rian.numbers_in(chat["turns"][i]["text"]), []
+    lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(_PART, s["text"]) if line.strip()]
+    bare, out, told = not rian.numbers_in(chat["turns"][i]["text"]), [], rian_zap.words(chat["turns"][i]["text"])
     for v in dict.fromkeys(rian.numbers_in(asked)) if stands and chat["turns"][i]["text"] else ():
         if v >= CHAT["new_figures"]["least"]:
             found = next(((n, line) for n, line, vs in lines if v in vs), None)
-            if found is None or bare:
+            if found is None or bare or any(not any(rian_zap._same(w, x) for x in told) for w in _about(found[1])):
                 out.append({"value": rian.shown(v)[0]} if found is None else {"value": rian.shown(v)[0], "name": found[0], "line": found[1].strip()[:CHAT["where_chars"]]})
     return out[:CHAT["asked_max"]]
 
@@ -189,16 +197,15 @@ def other_day(chat, i, yesterday, records=()):
     if len(days) != 1:
         return None
     stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
-    lines = [(s["name"], x.strip(), rian.numbers_in(x)) for s in stands for x in re.split(_LINE + r"|[;\uff1b\u061b]\s*", s["text"]) if x.strip()]
+    lines = [(s["name"], x.strip(), rian.numbers_in(x)) for s in stands for x in re.split(_PART, s["text"]) if x.strip()]
     said = rian.numbers_in(" ".join([t["text"], *(s for s, _ in t.get("sums", []))]))
     right = [x for x in lines if x[2] and days <= names(x[1])]
     if any(v in x[2] for x in right for v in said):
         return None
     usual = {w for p in yesterday.split(", ") for w in rian_zap.words(p)}
-    about = lambda s: {w for w in rian_zap.words(re.sub(r"\b[A-Z]{3}\b", " ", s)) if len(w) > 1 and w not in usual and not rian_zap._number(w)}  # noqa: E731
     for wrong in (x for x in lines if any(v in x[2] for v in said)):
-        near = max(right, key=lambda x: len(about(x[1]) & about(wrong[1])), default=None)
-        if near and about(near[1]) & about(wrong[1]):
+        near = max(right, key=lambda x: len(_about(x[1], usual) & _about(wrong[1], usual)), default=None)
+        if near and _about(near[1], usual) & _about(wrong[1], usual):
             return {"value": rian.shown(near[2][0])[0], "name": near[0], "line": near[1][:CHAT["where_chars"]]}
     return None
 

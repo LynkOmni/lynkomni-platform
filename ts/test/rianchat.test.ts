@@ -19,7 +19,7 @@ test("what the person asks to remember is kept word for word, and stands beside 
   assert.equal(M.said[0][2], "our supplier delivers on Tuesdays"); assert.equal(M.said[3][2], null); assert.deepEqual(M.asks[0][2], [0, 4]);
 });
 test("a figure of the question is never passed over, and no profit is worked out without costs", () => {
-  for (const [c, recs, want] of V.other_day) assert.deepEqual(R.rhOtherDay(c, 1, "yesterday, hier", recs), want, c.turns[0].text);
+  for (const [c, recs, want, asked] of V.other_day) { assert.deepEqual(R.rhAsked(c, 1, recs), asked, c.turns[1].text); assert.deepEqual(R.rhOtherDay(c, 1, "yesterday, hier", recs), want, c.turns[0].text); }
   for (const [k, i, want] of V.asked) assert.deepEqual(R.rhAsked(V.ends[k], i, V.records), want, `${k} ${i}`);
   assert.deepEqual(V.asked.find((x: unknown[]) => x[0] === "asked")[2], [{ value: "230000", name: "Kivu Paper", line: "Owes 230,000 RWF since 12 May." }, { value: "400000" }]);
   assert.equal(V.ends.profit.turns[1].state, "held"); assert.match(V.ends.profit.turns[3].text, /130,000 RWF/); assert.equal(V.ends.percent.turns[1].text, "It is 207,000 RWF, or 207,000 RWF.");

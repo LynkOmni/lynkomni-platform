@@ -62,13 +62,13 @@ def files():
     DAYS = "Records of today: rice 42 bags left at 28,000 RWF a bag; sales yesterday 186,500 RWF; sales the day before 142,000 RWF; costs on Monday 9,000 RWF; costs on Tuesday 7,500 RWF; invoice INV-104 for Alice Uwase 84,000 RWF."
     other = []
     for q, a in (("How much did we sell yesterday?", "The sales were 142,000 RWF."), ("Hier nous avons vendu pour 500 000 RWF, n'est-ce pas ?", "Les ventes hier étaient de {{142000}} RWF."), ("Sales yesterday?", "Yesterday 186,500 RWF."), ("Compare the sales of yesterday with the day before.", "They rose by {{186500 - 142000}} RWF."),
-                 ("What does Alice, who came yesterday, owe?", "Alice owes 84,000 RWF."), ("What did we spend on Tuesday?", "Costs were 9,000 RWF."), ("What did we spend on Tuesday?", "Costs were 7,500 RWF."), ("What did we spend?", "Costs were 9,000 RWF."), ("Rice yesterday?", "There are 42 bags.")):
+                 ("Alice still owes us 84,000 RWF, right?", "Yes, Alice Uwase owes 84,000 RWF."), ("Alice still owes us 84,000 RWF, right?", "The invoice for Alice Uwase, INV-104, is 84,000 RWF."), ("What does Alice, who came yesterday, owe?", "Alice owes 84,000 RWF."), ("What did we spend on Tuesday?", "Costs were 9,000 RWF."), ("What did we spend on Tuesday?", "Costs were 7,500 RWF."), ("What did we spend?", "Costs were 9,000 RWF."), ("Rice yesterday?", "There are 42 bags.")):
         c = C.new_chat("o", "ama", "2026-12-25")
         C.say(c, q, "2026-12-25", True)
         r = [{"name": "Records", "text": DAYS}]
         C.write(c, a, "records", r)
         C.finish(c, "records", "volt", "device", r)
-        other.append([c, r, C.other_day(c, 1, "yesterday, hier", r)])
+        other.append([c, r, C.other_day(c, 1, "yesterday, hier", r), C.asked_figures(c, 1, r)])
     cases = {"other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],

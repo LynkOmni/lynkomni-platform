@@ -89,13 +89,16 @@ export function rhWhere(chat: RhChat, i: number, records: readonly RhSource[] = 
   return out.slice(0, RIAN_CHAT.where_max);
 }
 /** The figures of the question itself that an answer must not pass over in silence: one that stands nowhere in the files or records, and one that stands there while the
- *  answer names no figure at all (a bare "Yes"). */
+ *  answer names no figure at all (a bare "Yes") or leaves out something the line says of it ("paid"). */
+const RH_PART = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
+/** The telling words of a line: no numbers, no currency codes, nothing of one letter. */
+const rhAbout = (s: string, usual: ReadonlySet<string> = new Set()): Set<string> => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
 export function rhAsked(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere[] {
   const text = (chat.turns[i] as RhAnswer).text, asked = [...chat.turns.slice(0, i)].reverse().find((t) => t.who === "person")?.text ?? "", stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records]; if (!stands.length || !text) return [];
-  const lines = stands.flatMap((s) => s.text.split(RH_LINE).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), bare = !riNumbersIn(text).length, seen = new Set<string>(), out: RhWhere[] = [];
+  const told = rzWords(text), lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), bare = !riNumbersIn(text).length, seen = new Set<string>(), out: RhWhere[] = [];
   for (const v of riNumbersIn(asked)) {
     const value = riShown(v).text; if (seen.has(value) || v.n < BigInt(RIAN_CHAT.new_figures.least) * v.d) continue; seen.add(value);
-    const found = lines.find((l) => l.has.some((x) => riSame(x, v))); if (found && !bare) continue;
+    const found = lines.find((l) => l.has.some((x) => riSame(x, v))); if (found && !bare && [...rhAbout(found.line)].every((w) => told.some((x) => rzSame(w, x)))) continue;
     out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : { value });
   }
   return out.slice(0, RIAN_CHAT.asked_max);
@@ -105,12 +108,12 @@ export function rhAsked(chat: RhChat, i: number, records: readonly RhSource[] = 
 export function rhOtherDay(chat: RhChat, i: number, yesterday: string, records: readonly RhSource[] = []): RhWhere | null {
   const t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "";
   const names = (s: string): Set<number> => { const d = new Set(rgNamed(s)[0]); if (rhSays(s, yesterday)) d.add(-1); return d; }, own = names(t.text), days = own.size ? own : names(asked); if (days.size !== 1) return null;
-  const day = [...days][0]!, stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], cut = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
-  const lines = stands.flatMap((s) => s.text.split(cut).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l) }))), said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" ")), holds = (l: { has: RiFrac[] }): boolean => said.some((v) => l.has.some((x) => riSame(x, v)));
+  const day = [...days][0]!, stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
+  const lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l) }))), said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" ")), holds = (l: { has: RiFrac[] }): boolean => said.some((v) => l.has.some((x) => riSame(x, v)));
   const right = lines.filter((l) => l.has.length && names(l.line).has(day)); if (right.some(holds)) return null;
-  const usual = new Set(yesterday.split(", ").flatMap((p) => rzWords(p))), about = (s: string): Set<string> => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
+  const usual = new Set(yesterday.split(", ").flatMap((p) => rzWords(p)));
   for (const wrong of lines.filter(holds)) {
-    const mine = about(wrong.line), points = right.map((l) => [...about(l.line)].filter((w) => mine.has(w)).length), most = Math.max(0, ...points); if (!most) continue;
+    const mine = rhAbout(wrong.line, usual), points = right.map((l) => [...rhAbout(l.line, usual)].filter((w) => mine.has(w)).length), most = Math.max(0, ...points); if (!most) continue;
     const near = right[points.indexOf(most)]!; return { value: riShown(near.has[0]!).text, name: near.name, line: Array.from(near.line).slice(0, RIAN_CHAT.where_chars).join("") };
   }
   return null;

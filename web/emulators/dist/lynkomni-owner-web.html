@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vkWSQp/D6EfZyyW6U6kcGJMe/DoOK9/zudep7q0Jj60=' 'sha256-D78DN29B4jKSBF3S6hbxLAcfoZwhLmg8kJqQefNvDqw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vkWSQp/D6EfZyyW6U6kcGJMe/DoOK9/zudep7q0Jj60=' 'sha256-KnD38AIviOkvMhDe8BunB3kMzgx8Eno2007TMQmxDx0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -68050,14 +68050,28 @@ function rcPercents(text, decimal) {
 }
 function rcCheck(text, sources, subject, known = {}, decimal = ".") {
     const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g, parts = sources.flatMap((s) => rcPercents(s.text, decimal));
-    let bad = false, given = false;
+    let bad = false, given = false, end = -1;
     const worked = [], sums = [];
     const has = (vs, v) => vs.some((x) => riSame(x, v)), mine = stands.filter((s) => s.name === "you").flatMap((s) => s.has), theirs = stands.filter((s) => s.name !== "you").flatMap((s) => s.has);
     const look = sources.some((s) => !["you", "earlier", "answer"].includes(s.name)), yours = (vs) => look && vs.some((v) => has(mine, v) && !has(theirs, v) && !has(worked, v));
-    const show = text.replace(SUM, (_, s) => { const r = rcSumIn(s, known, [...allowed, ...worked, ...parts], decimal); if (!r) {
-        bad = true;
-        return "";
-    } given ||= yours(riNumbersIn(s, decimal)); worked.push(r.v); sums.push([s.split("=")[0].trim().replace(/\s+/g, " "), riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : ""); });
+    const show = text.replace(SUM, (m, s, at) => {
+        const step = end >= 0 && text.slice(end, at).trim() === "=" && worked.length > 0, last = worked[worked.length - 1];
+        end = at + m.length;
+        const r = rcSumIn(s, known, [...allowed, ...worked, ...parts], decimal);
+        if (step) {
+            const v = (r ?? rcSumIn(s, known, [...allowed, ...worked, ...parts, ...riNumbersIn(s, decimal)], decimal))?.v;
+            if (v && riSame(v, last))
+                return "\0";
+        }
+        if (!r) {
+            bad = true;
+            return "";
+        }
+        given ||= yours(riNumbersIn(s, decimal));
+        worked.push(r.v);
+        sums.push([s.split("=")[0].trim().replace(/\s+/g, " "), riShown(r.v).text]);
+        return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : "");
+    }).replace(/\s*=\s*\0/g, "");
     const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
     const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: [...stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name), ...(worked.some((x) => riSame(x, v)) ? ["sum"] : [])] }));
     const quotes = [...left.matchAll(/"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»/g)].map((m) => { const q = riMarks(riSpaces((m[1] ?? m[2] ?? m[3]))).replace(/^[ .,;:]+|[ .,;:]+$/g, ""); return { value: q, from: stands.filter((s) => s.flat.includes(q)).map((s) => s.name) }; });
@@ -68133,6 +68147,7 @@ function rsTopic(text, lang) {
 }
 
 // ---- ts/src/rianchat.js
+
 
 
 
@@ -68274,6 +68289,27 @@ function rhAsked(chat, i, records = []) {
         out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : { value });
     }
     return out.slice(0, RIAN_CHAT.asked_max);
+}
+function rhOtherDay(chat, i, yesterday, records = []) {
+    const t = chat.turns[i], asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "";
+    const names = (s) => { const d = new Set(rgNamed(s)[0]); if (rhSays(s, yesterday))
+        d.add(-1); return d; }, own = names(t.text), days = own.size ? own : names(asked);
+    if (days.size !== 1)
+        return null;
+    const day = [...days][0], stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], cut = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
+    const lines = stands.flatMap((s) => s.text.split(cut).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l) }))), said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" ")), holds = (l) => said.some((v) => l.has.some((x) => riSame(x, v)));
+    const right = lines.filter((l) => l.has.length && names(l.line).has(day));
+    if (right.some(holds))
+        return null;
+    const usual = new Set(yesterday.split(", ").flatMap((p) => rzWords(p))), about = (s) => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
+    for (const wrong of lines.filter(holds)) {
+        const mine = about(wrong.line), points = right.map((l) => [...about(l.line)].filter((w) => mine.has(w)).length), most = Math.max(0, ...points);
+        if (!most)
+            continue;
+        const near = right[points.indexOf(most)];
+        return { value: riShown(near.has[0]).text, name: near.name, line: Array.from(near.line).slice(0, RIAN_CHAT.where_chars).join("") };
+    }
+    return null;
 }
 function rhToRemember(text, leads) {
     const t = text.normalize("NFC").trim().split(/\s+/).join(" "), link = leads[0].replace(/[ .\u2026]+$/, "").split(" ").pop().toLowerCase();
@@ -71143,8 +71179,9 @@ class RianView {
             out.push(this.say(t("rn_no_costs"), "", "ui-info"));
         else if (x.state === "held")
             out.push(this.say(t("rn_held"), "warn", "ui-warning"));
-        if (last && !z && x.state === "done" && !old)
-            for (const f of rhAsked(this.chat, i, this.recordsOf(this.chat.turns[i - 1]?.text ?? "")))
+        const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "") : null, day = recs && rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs); // the figure of another day is no checked answer
+        if (recs)
+            for (const f of [...rhAsked(this.chat, i, recs), ...(day ? [day] : [])])
                 out.push(this.say(t(f.line === undefined ? "rn_asked_none" : "rn_asked_here", { figure: f.value }) + (f.line === undefined ? "" : ` ${f.line}`), "", "ui-info"));
         if (x.state === "stopped" && !b.why)
             out.push(this.say(t("rn_stopped")));
@@ -71154,7 +71191,7 @@ class RianView {
             out.push(`<div class="rn-chips">${b.next.includes("keep") ? this.b("keep", "rn_keep") : ""}${b.next.includes("person") ? this.b("person", "rn_person") : ""}</div>`);
         if (x.state !== "writing" && versions[v] && !b.why) {
             const from = z ? (z.from === "own" || z.source === "approved_answers" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : z.from === "remembered" ? "rn_mem_title" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
-            out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? this.figures(i, "ui-check", "rn_checked", "rn-ok") : !old && fig && x.check === "not_checked" ? this.figures(i, "ui-warning", "rn_not_checked", "") : !old && fig && x.check === "yours" ? this.figures(i, "ui-info", "rn_yours", "") : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
+            out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && !day && x.check === "checked" ? this.figures(i, "ui-check", "rn_checked", "rn-ok") : !old && fig && x.check === "not_checked" ? this.figures(i, "ui-warning", "rn_not_checked", "") : !old && fig && x.check === "yours" ? this.figures(i, "ui-info", "rn_yours", "") : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
         }
         if (this.looked === i && !z && !old && x.state !== "writing")
             out.push(this.whereHtml(i));
