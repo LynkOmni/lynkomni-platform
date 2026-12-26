@@ -19,6 +19,7 @@ import { identityPictureSvg, type IdentityPictures } from "./brand.js";
 import { setIdentityPictures } from "./identitymark.js";
 import type { SoundSet, Sound } from "./keytones.js";
 import { playSound } from "./keytones.js";
+import { ringFor } from "./soundplay.js";
 import { noticeHtml } from "./errorbox.js";
 
 export type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -296,7 +297,8 @@ export function muteHtml(reg: ChatRegister, look: ChatLook, muted: string | null
  *  (sounds, vibration, volume). Returns what was decided, so the screen always shows the matching sign. */
 export function playChat(reg: ChatRegister, snd: SoundSet, event: string, moment: SoundMoment, volume: "low" | "medium" | "high" = "medium"): { tone: string | null; vibrate: string | null; banner: boolean } {
   const out = chatSoundFor(reg, event, moment);
-  if (out.tone && out.tone !== "notification") playSound(snd, out.tone as Sound, { tones: true, vibration: false, volume });
+  if (out.tone && event === "received") ringFor("messages", () => { if (out.tone !== "notification") playSound(snd, out.tone as Sound, { tones: true, vibration: false, volume }); }, { vibration: false });   // the sound the person chose for messages
+  else if (out.tone && out.tone !== "notification") playSound(snd, out.tone as Sound, { tones: true, vibration: false, volume });
   if (out.vibrate && typeof navigator !== "undefined" && "vibrate" in navigator) { try { navigator.vibrate(snd.vibrate[out.vibrate] ?? []); } catch { /* no vibration on this device */ } }
   return out;
 }

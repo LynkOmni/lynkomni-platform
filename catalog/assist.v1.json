@@ -323,6 +323,82 @@
    "offline": "device"
   },
   {
+   "id": "notice_why",
+   "area": "notifications",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: why a notification came, from the registers: its event, its reason and how to change it; a fixed rule, never an AI model"
+  },
+  {
+   "id": "notice_missed",
+   "area": "notifications",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: while you were away in three lines, and what waits for the person; danger first"
+  },
+  {
+   "id": "notice_quieter",
+   "area": "notifications",
+   "class": "B",
+   "touches": [
+    "settings"
+   ],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "read_back",
+   "undo": "as_before",
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: how much may reach the person, a kind off, or a quiet time; only after Confirm, and it never lowers danger or security"
+  },
+  {
+   "id": "notice_tell_when",
+   "area": "notifications",
+   "class": "B",
+   "touches": [
+    "settings"
+   ],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "read_back",
+   "undo": "stop_telling",
+   "build_section": 6,
+   "status": "built",
+   "offline": "device",
+   "note": "NOTICE: tell the person once when one order, ticket, repair or delivery reaches a step they may see; it ends by itself"
+  },
+  {
    "id": "end_plan_at_period_end",
    "area": "billing",
    "class": "B",

@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Apakah notifikasi sampai ke perangkat ini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak ada yang datang? Periksa notifikasi, mode fokus, dan penghemat baterai di setelan perangkat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pilih suara Anda",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni memakai suara perangkat ini sendiri. Pilih suara untuk setiap grup dan ubah sesuka Anda. Suara Anda tetap di perangkat ini."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimana saya tahu jika sebuah layanan bermasalah?",
    "acceptedAnswer": {
     "@type": "Answer",

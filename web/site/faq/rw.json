@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ese imenyesha rigera kuri iki gikoresho?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nta cyaje? Reba imenyesha, uburyo bwo kwibanda no kuzigama batiri mu igenamiterere ry'igikoresho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hitamo amajwi yawe",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ikoresha amajwi y'iki gikoresho ubwacyo. Hitamo ijwi rya buri tsinda urihindure uko ushaka. Amajwi yawe aguma kuri iki gikoresho."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nabwirwa n'iki ko serivisi ifite ikibazo?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "As notificações chegam a este dispositivo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Não chegou nada? Veja nas definições do dispositivo as notificações, o modo de concentração e a poupança de bateria."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Escolher os seus sons",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O LynkOmni usa os sons deste dispositivo. Escolha um som para cada grupo e altere-o como quiser. Os seus sons ficam neste dispositivo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Como sei se um serviço tem um problema?",
    "acceptedAnswer": {
     "@type": "Answer",

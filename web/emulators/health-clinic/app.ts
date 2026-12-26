@@ -137,7 +137,7 @@ const arrived = (): AlertCard[] => (hidden() || !M.can(me(), "arrivals") ? [] : 
 let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || hidden()) return; const doc = ["doctor", "nurse"].includes(role()), all = [...(doc ? medAlertCards(M, host()) : []), ...arrived()];
-  const s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
+  const s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06, s === "critical" ? "danger" : "work");
   if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && all.length) draw(); }
 }
 

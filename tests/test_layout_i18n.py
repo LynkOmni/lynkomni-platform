@@ -425,7 +425,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")
         pg.click('#display [data-act="lock:undo"]'); step_ok(pg)
         pg.click('#stateButtons button[data-state="profile"]'); pg.click('[data-act="contact:start"]'); step_ok(pg); check("contact change waiting")
-        pg.click('#stateButtons button[data-state="notifications"]'); pg.click('[data-act="nset:deputy"]'); pg.click('[data-act="nset:remind"]'); pg.click('[data-act="nset:test"]'); check("notification settings in use")
+        pg.click('#stateButtons button[data-state="notifications"]'); pg.click('[data-act="nset:deputy"]'); pg.click('[data-act="nset:remind"]'); pg.click('[data-act="nc:test"]'); check("notification settings in use")
         pg.click('#stateButtons button[data-state="assist"]'); pg.click('[data-act="assistc:lock_everything"]'); check("assist card")
         pg.click('#display [data-act="assist:check"]'); step_ok(pg); pg.click('#display [data-act="assist:confirm"]'); check("assist receipt")
         pg.click('#stateButtons button[data-state="signin"]'); choose_and_type_who(pg); pg.click('[data-act="wy:si:who"]'); pg.click('[data-act="wy:si:way:email_code"]'); check("signin extra check"); pg.click('[data-act="wy:si:extra"]'); pg.click('#stateButtons button[data-state="security"]'); check("cool-off")
@@ -594,6 +594,27 @@ class DeviceLayout(unittest.TestCase):
                 pg.goto("file://" + DEVICE_FILE(emulator)); pg.wait_for_selector("html[data-ready]", state="attached")
                 pg.check(dark_sel); pg.evaluate("document.activeElement.blur()")
                 self.assertEqual(self.walk(pg, emulator, "en", 1500), {}, f"{emulator}, dark theme")
+                pg.close()
+            b.close()
+
+
+@unittest.skipUnless(sync_playwright and os.path.isfile(BROWSER), "Playwright with Chromium is needed")
+@unittest.skipUnless(FIRST_PART, "runs in part 1 of the layout check")
+class LateInTheEvening(unittest.TestCase):
+    """A sample that needs a free time today also works in the last hours of the day (26 December 2026: the booking page's
+    check-in sample had no ride left after 23:00)."""
+    def test_the_booking_page_works_at_any_hour(self):
+        import datetime
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for hour, minute in ((10, 0), (22, 10), (23, 40), (23, 59)):
+                pg = b.new_page(viewport={"width": 1280, "height": 1000}, reduced_motion="reduce")
+                errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
+                pg.clock.install(time=datetime.datetime(2026, 12, 25, hour, minute, tzinfo=datetime.timezone.utc))
+                pg.goto("file://" + DEVICE_FILE("booking-page")); pg.wait_for_selector("html[data-ready]", state="attached")
+                for state in ("check_in", "checked_in", "home_next", "mine", "late"):
+                    pg.click(f'#stateButtons button[data-state="{state}"]')
+                self.assertEqual(errors, [], f"{hour}:{minute:02d}")
                 pg.close()
             b.close()
 

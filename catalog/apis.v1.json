@@ -203,7 +203,8 @@
     "messages.write",
     "queues.read",
     "statuses.read",
-    "statuses.write"
+    "statuses.write",
+    "notices.write"
    ],
    "own_account": true
   },

@@ -5,7 +5,7 @@
 import { CONTROL } from "./control.generated.js";
 import { cwJudge, cwMay } from "./controlwatch.js";
 import type { CwJudged, CwPart, CwRow } from "./controlwatch.js";
-import { noticeHtml } from "./errorbox.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { menuOrder } from "./navigation.js";
 
 export interface CpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; name: (id: string) => string; plain: (id: string) => string; language: (code: string) => string }
@@ -29,7 +29,7 @@ export function cpHealthHtml(L: CpLook, d: CpData): string {
   const says = (x: CwJudged): string => x.before === null ? t("cp_a_now", { what: what(x), now: cpFigure(L, x, x.now!) }) : t("cp_a_low", { what: what(x), now: cpFigure(L, x, x.now!), before: cpFigure(L, x, x.before) });
   const row = (x: CwJudged): string => `<li class="cp-row"><span>${esc(what(x))}</span>${x.now === null ? `<span>${esc(t("cp_few"))}</span>` : `<strong>${esc(cpFigure(L, x, x.now))}</strong>${x.before === null ? "" : `<span>${esc(t("cp_before", { n: cpFigure(L, x, x.before) }))}</span>`}<span class="cp-state" data-state="${x.state}">${esc(t(x.state === "fine" ? "cp_fine" : "cp_look"))}</span>`}</li>`;
   const own = xs.filter((x) => x.kind !== "partner"), partners = xs.filter((x) => x.kind === "partner");
-  return `${bad.length ? `<section class="cc-alerts" aria-label="${esc(t("cc_alerts"))}">${bad.map((x) => noticeHtml(t, { level: "warning", text: says(x), how: t("cp_a_how") })).join("")}</section>` : ""}
+  return `${bad.length ? `<section class="cc-alerts" aria-label="${esc(t("cc_alerts"))}">${bad.map((x) => alertNoteHtml(t, { word: "please_check", text: says(x), how: t("cp_a_how") })).join("")}</section>` : ""}
     <div class="cc-cards"><section class="cc-block"><h2>${esc(t("cp_week"))}</h2><ul class="cc-rows">${own.map(row).join("")}</ul></section>${partners.length ? `<section class="cc-block"><h2>${esc(t("cp_partners"))}</h2><ul class="cc-rows">${partners.map(row).join("")}</ul></section>` : ""}</div><p class="cc-small">${esc(t("cp_totals"))}</p>`;
 }
 /** One press on a part: the part to show, or null when it is not one this role may open. */

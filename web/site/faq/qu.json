@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Willaykuna kay dispositivoman chayamunchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mana imapas hamurqanchu? Dispositivop allichayninkunapi willaykunata, yuyay huñuy modota, bateria waqaychaytapas qhaway."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Uyariykunaykita akllay",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni kay dispositivop uyariyninkunata llamk'achin. Sapa huñupaq huk uyariyta akllay, munasqaykiman hina t'ikray. Uyariyniykikuna kay dispositivopi qhipanku."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿Imaynatataq yachasaq huk servicio sasachakuyniyuq kasqanta?",
    "acceptedAnswer": {
     "@type": "Answer",

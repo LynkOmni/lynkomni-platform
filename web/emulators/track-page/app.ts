@@ -4,6 +4,7 @@
  *  as the shop's phone and the rider's. Only customer steps show: never an address, a phone number, the rider's identity or a
  *  position; live progress is a share of the trip. "Tell me each step" records how the customer wants to hear (by text message or
  *  in chat), in their language; offline, the page keeps the last known step and says so. */
+import { guestCardHtml } from "../../../ts/src/noticemore.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
@@ -28,7 +29,7 @@ type Stage = "placed" | "preparing" | "ready" | "on_the_way" | "late" | "deliver
 /** A private link (TRACKING UPDATE 72.3; ts/src/tracklinks.ts): who holds it (the buyer, or the person receiving), what they asked
  *  the shop for and its answers. The sample shop takes every request; the real settings and the code live in the cloud. */
 const TAKES = { new_time: true, place: true, pickup: true, cancel: true };
-const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false };
+const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean; here: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false, here: false };
 const STAGES: readonly Stage[] = ["placed", "preparing", "ready", "on_the_way", "late", "delivered", "failed"];
 const S: PanelState & { stage: Stage; channel: string; ticks: number; last: View | null } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "on_the_way", channel: "", ticks: 0, last: null };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -86,7 +87,7 @@ function page(): string {
     <div class="thead">${logo}<span class="from">${esc(t("trk_from_shop", { shop: t("sample_shop") }))}</span></div><h1>${esc(t(L.role === "receiver" ? "trk_k_delivery" : "track_heading"))}</h1>
     ${S.online ? "" : `<p class="banner" role="status">${icon("ui-offline")}<span>${esc(t("trk_last_known"))}</span></p>`}
     <div class="twait" data-wait-area data-shape="tracker">${v ? trackerHtml(v, look, t(`trk_k_${v.kind}`)) + trackAsksHtml(askOffered(v.kind, v.step, L.role, TAKES, waitingFor()), L.asked, L.draft, askLook()) : `<p class="note">${esc(t("trk_none"))}</p>`}
-    <section class="card"><h2>${esc(t("trk_notify"))}</h2>${notify}</section>
+    <section class="card"><h2>${esc(t("trk_notify"))}</h2>${v && !(v.steps[v.steps.length - 1]?.done) ? guestCardHtml(L.here, t) : ""}${notify}</section>
     ${L.role === "buyer" ? `<section class="card"><h2>${esc(t("tl_share"))}</h2><p class="note">${esc(t("tl_share_note"))}</p><div class="btns">${L.shared ? `<span class="tl-answer" role="status">${icon("ui-check")}<span>${esc(t("tl_copied"))}</span></span><button data-act="share:stop">${esc(t("tl_stop"))}</button>` : `<button data-act="share:make"${S.online ? "" : " disabled"}>${esc(t("trk_copy"))}</button>`}</div></section>` : ""}</div>
     <p class="note">${esc(t("trk_privacy"))}</p>${appShortFooter(C)}</div>`;
 }
@@ -107,6 +108,7 @@ function act(a: string): void {
   }
   if (k === "share" && v === "make" && S.online) { L.shared = true; LOG.emit("TrackingLinkMade", { link_id: newId(), kind: "order", record: ORDER, role: "receiver" }, "server"); }
   if (k === "share" && v === "stop") { L.shared = false; LOG.emit("TrackingLinkStopped", { link_id: newId() }, "server"); }
+  if (a === "nm:guest") { L.here = true; LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: "push", lang: W.htmlLang() }, "server"); }   // this browser only, for this one order
   if (k === "notify" && (v === "sms" || v === "chat")) {
     S.channel = v;   // the contact itself stays in the PII vault; the cloud records only the way and the language (TrackingSubscribed)
     LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: v, lang: W.htmlLang() }, "server");

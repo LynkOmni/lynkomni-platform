@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Nakararating ba ang mga notipikasyon sa device na ito?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Walang dumating? Tingnan sa settings ng device ang notipikasyon, focus mode at pagtitipid sa baterya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Piliin ang mga tunog mo",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ginagamit ng LynkOmni ang sariling mga tunog ng device na ito. Pumili ng tunog para sa bawat grupo at baguhin ito ayon sa gusto mo. Nananatili sa device na ito ang mga tunog mo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Paano ko malalaman kung may problema ang isang serbisyo?",
    "acceptedAnswer": {
     "@type": "Answer",

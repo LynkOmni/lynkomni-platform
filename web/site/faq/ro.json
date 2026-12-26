@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ajung notificările la acest dispozitiv?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu a venit nimic? Verificați în setările dispozitivului notificările, modul de concentrare și economisirea bateriei."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Alegeți sunetele dumneavoastră",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni folosește sunetele acestui dispozitiv. Alegeți un sunet pentru fiecare grup și schimbați-l cum doriți. Sunetele rămân pe acest dispozitiv."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Cum aflu dacă un serviciu are o problemă?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -279,6 +279,15 @@ def register(p):
     writes("chat:conversations.write", begin, lambda m, i, b: chat.shown(m, said(chat.move, m, i, APP, b.get("state"), b.get("tags"), b.get("group"), b.get("note"))))
     writes("chat:statuses.write", lambda m, b: said(chat.status, m, b["person"], b["status"], b.get("custom")))
 
+    def tell_staff(m, b):
+        """NOTICE: a business's own app tells one of its people that something waits. Only the person's own choices decide how it reaches them, and
+        the answer never says whether they are on shift, asleep or have switched it off."""
+        s = p.hr.staff.get(b["person"])
+        if s is None or s["merchant"] != m or s.get("left"): raise KeyError("there is no such record")
+        if not b["about"].strip(): raise ValueError(CHAT_SAYS["empty"])
+        r = p.message_care.ask(b["kind"], b["person"], f"api|{m}|{b['about']}", business=m); return {"id": b["about"], "person": b["person"], "state": "told_before" if r["state"] == "duplicate" else "taken"}
+    writes("chat:notices.write", tell_staff)
+
     # ---- a business's own apps: their plans and records, with the rights of a member of staff
     own_apps = p.own_apps
     reads("ops:apps.read", lambda m, q: own_apps.apps(m)); reads("ops:records.read", lambda m, q: own_apps.records(m, q.get("app"), q.get("table"), q.get("step"))); writes("ops:records.write", own_apps.write, lambda m, i, b: own_apps.write(m, b, i))

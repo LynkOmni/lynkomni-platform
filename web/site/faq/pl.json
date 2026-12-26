@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Czy powiadomienia docierają na to urządzenie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nic nie przyszło? Sprawdź w ustawieniach urządzenia powiadomienia, tryb skupienia i oszczędzanie baterii."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wybierz swoje dźwięki",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni używa dźwięków tego urządzenia. Wybierz dźwięk dla każdej grupy i zmień go, jak chcesz. Twoje dźwięki pozostają na tym urządzeniu."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Skąd mam wiedzieć, że usługa ma problem?",
    "acceptedAnswer": {
     "@type": "Answer",

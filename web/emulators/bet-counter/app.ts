@@ -8,6 +8,7 @@
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { UserState } from "../../../ts/src/pos.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, type Notice as Msg } from "../../../ts/src/errorbox.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import { turnFixedHtml } from "../../../ts/src/devicenote.js";
@@ -219,7 +220,7 @@ function shiftView(): string {
   const fl = betFlags(S.scans, S.payouts, OP.shopMax());
   return bar(t("bt_shift")) + rows([[t("bt_opening"), money(OP.opening())], [t("bt_stakes"), money(stakes)], [t("bt_payouts"), money(paid)], [t("expected_cash"), money(drawer())],
     [t("commission"), money(betCommission(stakes, OP.commissionBps))]]) + `<p class="sub">${esc(t("bt_commission_note"))}</p>
-    <h3>${esc(t("bt_checks"))}</h3>${fl.length ? fl.map((f) => noticeHtml(t, { level: "warning", text: f.startsWith("repeat_scans:") ? t("bt_flag_repeat", { code: f.split(":")[1] ?? "", n: S.scans[f.split(":")[1] ?? ""] ?? 0 }) : t("bt_flag_big") })).join("") + `<p class="sub">${esc(t("bt_flag_note"))}</p>` : `<p class="sub">${esc(t("bt_no_flags"))}</p>`}`;
+    <h3>${esc(t("bt_checks"))}</h3>${fl.length ? fl.map((f) => alertNoteHtml(t, { word: "please_check", text: f.startsWith("repeat_scans:") ? t("bt_flag_repeat", { code: f.split(":")[1] ?? "", n: S.scans[f.split(":")[1] ?? ""] ?? 0 }) : t("bt_flag_big") })).join("") + `<p class="sub">${esc(t("bt_flag_note"))}</p>` : `<p class="sub">${esc(t("bt_no_flags"))}</p>`}`;
 }
 function saferView(): string {
   return bar(t("bt_safer")) + `<p>${esc(t("bt_safer_age", { age: age() }))}</p><p>${esc(t("bt_safer_limits"))}</p><p>${esc(t("bt_safer_exclude"))}</p><p>${esc(t("bt_never_credit"))}</p>
@@ -389,7 +390,7 @@ const SAMPLES: Record<string, () => BetTicket & { code: string }> = {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "country", "real", "dark", "lang"], S, W, C, { help: t("bt_try") }) + DEV.control() + turnFixedHtml(t, "turn_fixed_counter");
   $("#panel").querySelector("h3")?.insertAdjacentHTML("afterend", `<label><input type="checkbox" data-ctl="slips" ${S.offlineSlips ? "checked" : ""}> <span>${esc(t("bt_offline_slips"))}</span></label>`);
-  stateButtons($("#stateButtons"), ["lock_screen", "pick_staff", "approve_second", "duress", "home", "games", "slip", "confirmed", "offline_slip", ...Object.keys(SAMPLES), "refer", "referrals", "shift", "safer", "storefront", "games_end_win", "games_end_lost"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "pick_staff", "approve_second", "duress", "home", "games", "slip", "confirmed", "offline_slip", ...Object.keys(SAMPLES), "refer", "referrals", "shift", "ticket_checks", "safer", "storefront", "games_end_win", "games_end_lost"], (k) => {
     if (k === "lock_screen" || k === "pick_staff" || k === "duress") { lockCounter(false); if (k === "pick_staff") S.picking = true; panel(); draw(); return; }   // duress: type the sample duress PIN shown on the lock
     if (S.view === "lock" || S.limited) { if (S.limited) lockCounter(false); THEN = () => jump(k); S.picking = false; panel(); draw(); return; }   // never out of the quiet duress view either   // a panel jump never skips the PIN (owner, 2026-11-26)
     if (S.view === "approve") { S.view = "home"; S.approval = null; S.pin = ""; }
@@ -403,6 +404,7 @@ function jump(k: string): void {
     S.lastInput = Date.now();
     if (k === "approve_second") { S.online = true; scanned(SAMPLES["win_second"]!()); act("approve:second"); panel(); return; }
     if (k in SAMPLES) { S.online = true; scanned(SAMPLES[k]!()); panel(); return; }
+    if (k === "ticket_checks") { S.view = "shift"; S.scans = { [betSampleCode()]: BETTING.flags.repeat_scans }; }
     if (k === "games" || k === "home" || k === "shift" || k === "safer" || k === "storefront") S.view = k;
     if (k === "slip" || k === "confirmed" || k === "offline_slip") {
       if (!S.sels.length) S.sels = [{ game: 1, pick: "home", odds: GAMES[0]!.odds.home }, { game: 3, pick: "away", odds: GAMES[2]!.odds.away }];

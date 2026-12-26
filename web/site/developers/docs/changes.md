@@ -28,6 +28,9 @@
 | attendance:visitors.read:id |
 | attendance:visitors.read:in_at |
 | attendance:visitors.read:place |
+| chat:notices.write:about |
+| chat:notices.write:kind |
+| chat:notices.write:person |
 | check:checks.read:id |
 | check:checks.read:kind |
 | check:checks.read:reasons |
@@ -240,6 +243,7 @@
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
+| chat:notices.write |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |

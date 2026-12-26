@@ -21,6 +21,289 @@
       "safety"
     ]
   },
+  "choose": {
+    "agreed": "NOTICE, owner 25 December 2026, 15:28: LynkOmni always uses the device's own sound where a sound is needed, and the person can choose any sound from the device and edit it. LynkOmni's own tones (design/tokens.v1.json sounds) are the spare, or a choice.",
+    "rule": "The device's own sound first. A choice for one person or conversation beats one for a kind of message, then a service, then a group, then everything. The sound stays on the device and is never sent to LynkOmni. Danger and security can be changed, never silenced. A sound that is gone falls back to the device's own, never to silence.",
+    "order": [
+      "person",
+      "kind",
+      "service",
+      "group",
+      "all"
+    ],
+    "sources": {
+      "device": "the device's own sound",
+      "file": "an audio file the person picked",
+      "recording": "a recording the person made",
+      "lynk": "one of LynkOmni's own tones",
+      "vibrate": "vibration only",
+      "silent": "no sound"
+    },
+    "without_sound": [
+      "vibrate",
+      "silent"
+    ],
+    "device_sound": {
+      "danger": "alarm",
+      "call": "ringtone",
+      "other": "notification"
+    },
+    "never_silent": [
+      "danger",
+      "security"
+    ],
+    "never_silent_least": {
+      "length_ms": 1000,
+      "volume": 40,
+      "loudness_db": -30
+    },
+    "repeat": [
+      "once",
+      "three",
+      "until_answered"
+    ],
+    "repeat_until_for": [
+      "danger",
+      "call"
+    ],
+    "pause_ms": {
+      "least": 500,
+      "most": 60000,
+      "start": 2000
+    },
+    "volume": {
+      "least": 0,
+      "most": 100,
+      "start": 80
+    },
+    "sets": {
+      "calm": {
+        "all": {
+          "source": "lynk",
+          "volume": 40,
+          "repeat": "once"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 60,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "silent"
+        }
+      },
+      "shop": {
+        "all": {
+          "source": "lynk",
+          "volume": 60,
+          "repeat": "once"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "orders": {
+          "source": "lynk",
+          "volume": 90,
+          "repeat": "three"
+        },
+        "money": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "vibrate"
+        }
+      },
+      "kitchen": {
+        "all": {
+          "source": "vibrate"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "orders": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "three"
+        },
+        "work": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "once"
+        },
+        "call": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "silent"
+        }
+      },
+      "night_shift": {
+        "all": {
+          "source": "lynk",
+          "volume": 30,
+          "repeat": "once"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 60,
+          "repeat": "once"
+        },
+        "work": {
+          "source": "lynk",
+          "volume": 50,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "silent"
+        }
+      },
+      "hearing": {
+        "all": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "three"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "three"
+        }
+      }
+    },
+    "sets_note": "A set changes every group at once with LynkOmni's own tone for each group (design/tokens.v1.json group_*), so each group is heard apart; a file or recording the person chose stays. Danger is never softened.",
+    "night": {
+      "from_hour": 21,
+      "to_hour": 7,
+      "volume_pct": 50,
+      "never_for": [
+        "danger",
+        "security"
+      ],
+      "note": "Softer at night, only when the person switches it on; no microphone and nothing recorded."
+    }
+  },
+  "edit": {
+    "rule": "Every change is a recipe on top of the original, which never changes; Undo everything gives it back. All of it is worked out on the device, offline, in whole milliseconds. The iPhone plays at most 30 seconds, so no sound is longer.",
+    "most_ms": 30000,
+    "least_ms": 100,
+    "file_most_bytes": 20971520,
+    "rate": 44100,
+    "limits": {
+      "gain_db": [
+        -24,
+        24
+      ],
+      "fade_in_ms": [
+        0,
+        10000
+      ],
+      "fade_out_ms": [
+        0,
+        10000
+      ],
+      "bass_db": [
+        -12,
+        12
+      ],
+      "middle_db": [
+        -12,
+        12
+      ],
+      "treble_db": [
+        -12,
+        12
+      ],
+      "speed_pct": [
+        50,
+        200
+      ],
+      "pitch": [
+        -12,
+        12
+      ]
+    },
+    "switches": [
+      "even",
+      "rising",
+      "trim_silence",
+      "less_noise",
+      "clear_voice"
+    ],
+    "peak_db": -1,
+    "even_db": -16,
+    "silence_db": -45,
+    "rising_from_db": -30,
+    "ready": {
+      "clear": {
+        "even": true,
+        "trim_silence": true,
+        "middle_db": 3
+      },
+      "soft": {
+        "even": true,
+        "gain_db": -8,
+        "treble_db": -4,
+        "fade_in_ms": 400
+      },
+      "noisy_place": {
+        "even": true,
+        "gain_db": 6,
+        "bass_db": -6,
+        "middle_db": 6,
+        "treble_db": 3
+      },
+      "night": {
+        "even": true,
+        "gain_db": -14,
+        "treble_db": -6,
+        "rising": true
+      },
+      "phone_speaker": {
+        "even": true,
+        "bass_db": -9,
+        "middle_db": 4,
+        "treble_db": 2
+      },
+      "headphones": {
+        "even": true,
+        "gain_db": -10,
+        "fade_in_ms": 150
+      }
+    }
+  },
   "sources": [
     {
       "id": "device_key_tones",
@@ -294,6 +577,50 @@
       "area": "safety",
       "status": "built",
       "build_section": "9C"
+    },
+    {
+      "id": "own_sounds",
+      "what": "The sound a person, or the manager of a shared device, chose for a group of notifications: the device's own, a file or a recording, edited on the device. Every ringing place plays it (ts/src/soundplay.ts ringFor); LynkOmni's own tone is the spare",
+      "emulators": [
+        "account-site",
+        "bet-counter",
+        "browser-frame",
+        "counter-tablet",
+        "customer-display",
+        "files-signing",
+        "gate-guard",
+        "gate-lane-booth",
+        "guard-gate-post",
+        "guard-monitoring-wall",
+        "guard-patrol-phone",
+        "kitchen-screen",
+        "lynk-cdisplay",
+        "lynk-dscreen",
+        "lynk-kiosk",
+        "merchant-phone",
+        "motion-bridge",
+        "motion-cockpit",
+        "motion-crew-phone",
+        "motion-dispatch-desk",
+        "motion-driver-phone",
+        "motion-drone-pilot",
+        "motion-flight-ops",
+        "motion-hangar",
+        "motion-map",
+        "motion-shore-office",
+        "motion-tracker-phone",
+        "pos-terminal",
+        "rider-phone",
+        "sentry-control-room",
+        "stock-scanner",
+        "trace-rider-phone"
+      ],
+      "switch": "Choose your sounds: in the account's Notifications and in Device settings; No sound for every group except danger and security",
+      "controls": "the person; the owner or a manager on a shared device",
+      "can_turn_off": true,
+      "except": "danger and security can be changed, never silenced",
+      "status": "built",
+      "build_section": "6"
     }
   ]
 }

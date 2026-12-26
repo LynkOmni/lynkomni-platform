@@ -1,5 +1,6 @@
 /** The parts LynkGate's screens share (GATE UPDATE, master blueprint section 90): the words of an answer, the passages list and the
  *  amounts typed at a booth. Words live in web/gate (prefix ga_). A screen never words an answer itself. */
+import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import type { GtAnswer, GtFlag, GtPassed } from "./gatelive.js";
 
@@ -12,7 +13,8 @@ export function gvAnswerHtml(a: GtAnswer, t: GvT, money: (n: number) => string):
   const why = [...a.flags.map((f) => GV_FLAG[f]), a.why ? GV_WHY[a.why] : undefined].filter((k, i, l): k is string => !!k && l.indexOf(k) === i).map((k) => t(k)).join(" ");
   if (a.answer === "open") return noticeHtml(t, { level: "success", text: t("ga_go") });
   if (a.answer === "pay") return `<p class="due"><strong>${gvEsc(t("ga_to_pay", { amount: money(a.due) }))}</strong></p>`;
-  return noticeHtml(t, { level: "warning", text: `${t(a.answer === "stop" ? "ga_no" : "ga_look")} ${why}`.trim() });
+  const say = t(a.answer === "stop" ? "ga_no" : "ga_look");
+  return alertNoteHtml(t, a.answer === "stop" || !why ? { word: "please_check", text: say, ...(why ? { how: why } : {}) } : { word: "please_check", text: why, how: say });
 }
 /** What a lane's sign says: the word, its shape and its tone. The sign over the lane and the control room say it alike. */
 export function gvSign(sign: "closed" | "go" | "full" | "pay" | "welcome" | "wait", x: { due: number; urgent: boolean; dir: "in" | "out" }, t: GvT, money: (n: number) => string): { word: string; icon: string; tone: "calm" | "go" | "stop" | "wait" } {

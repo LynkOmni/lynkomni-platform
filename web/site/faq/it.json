@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Le notifiche arrivano su questo dispositivo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non è arrivato nulla? Guardi nelle impostazioni del dispositivo le notifiche, la modalità di concentrazione e il risparmio batteria."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Scegli i tuoi suoni",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni usa i suoni di questo dispositivo. Scegli un suono per ogni gruppo e modificalo come vuoi. I tuoi suoni restano su questo dispositivo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Come faccio a sapere se un servizio ha un problema?",
    "acceptedAnswer": {
     "@type": "Answer",

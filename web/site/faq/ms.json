@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Adakah pemberitahuan sampai ke peranti ini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tiada apa yang sampai? Lihat pemberitahuan, mod fokus dan penjimatan bateri dalam tetapan peranti."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pilih bunyi anda",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni menggunakan bunyi peranti ini sendiri. Pilih bunyi untuk setiap kumpulan dan ubah mengikut kehendak anda. Bunyi anda kekal pada peranti ini."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bagaimanakah saya tahu jika sesuatu perkhidmatan bermasalah?",
    "acceptedAnswer": {
     "@type": "Answer",

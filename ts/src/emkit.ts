@@ -9,10 +9,15 @@
  *  them only when the cloud says so (here, the emulator's controls play the cloud). The five user states only. Every choice is a
  *  real button, so the kit works by touch and by arrows, OK and Back alike. */
 import { loadPrefs, savePrefs } from "./soundprefs.js";
-import { ACCESS_KINDS, deviceAccessHtml } from "./permissions.js";
+import { ACCESS_KINDS, deviceAccessHtml, openMicrophone } from "./permissions.js";
+import { SoundHost, soundChoiceHtml } from "./soundview.js";
+import { outsideChoiceHtml, outsideClock, outsideHtml, outsideNotes } from "./noticedevice.js";
+import type { OutsideMode } from "./noticedevice.js";
+import { NOTICE_PERSON } from "./notice.generated.js";
 import type { Access } from "./permissions.js";
 import type { Volume } from "./soundprefs.js";
 import { esc } from "./shell.js";
+import { wordsLang } from "./sounds.js";
 import type { Icon, T } from "./shell.js";
 import { newId } from "./emulator.js";
 import { canRun, deliveryWays, fitScreen, hardwareAdvice, tones } from "./emulators.js";
@@ -28,7 +33,7 @@ export const LINKS: readonly Link[] = ["connected", "request", "disconnected", "
 export type Emit = (type: string, payload: Record<string, unknown>, origin?: "device" | "server") => void;
 type St = "queued" | "sent" | "accepted" | "confirmed" | "failed";
 
-export interface KitLook { t: T; icon: Icon; online: boolean; busy: boolean }
+export interface KitLook { lang?: string; t: T; icon: Icon; online: boolean; busy: boolean }
 export interface KitOptions {
   /** The register entry this device runs (catalog/emulators.v1.json), its device name and what the device can do. */
   emulator: string; service: string; deviceName: string; caps: Caps; os: string;
@@ -56,7 +61,11 @@ export class EmKit extends PageWait {
   user: ToneSetting = (({ tones, vibration, volume }) => ({ tones, vibration, volume }))(loadPrefs());
   silent = false;
   quietHours = false;
-  sheet: "" | "settings" | "access" | "hardware" | "delivery" = "";
+  /** Beside the device: LynkOmni open, or what the device itself shows in its top bar and on its locked screen (NOTICE). */
+  outside: OutsideMode = "open";
+  /** An answer given from the top bar can be taken back for ten seconds (NOTICE_PERSON undo_s). */
+  answered: { nid: string; at: number } | null = null;
+  sheet: "" | "settings" | "sounds" | "access" | "hardware" | "delivery" = "";
   /** This device's access (PERMISSIONS UPDATE, section 109): decided once by the owner or a manager; staff are never asked. */
   access: Partial<Record<Access, boolean>> = {};
   /** The signed-in person's role where the device has a staff PIN; without one, the person at the settings is the manager. */
@@ -64,6 +73,12 @@ export class EmKit extends PageWait {
   /** Whether the person at the device may change its access: only the owner or a manager signed in with their own PIN. A device
    *  without a staff PIN (a kiosk, a display) is set up by the manager at its settings. */
   mayChangeAccess(): boolean { if (!this.role) return true; const r = this.role(); return r === "owner" || r === "manager"; }
+  /** Choose your sounds for this device (NOTICE part 4): the same screen as in the account, for the owner or a manager; the device's
+   *  microphone is used only where the manager switched it on. */
+  ownSounds: SoundHost | null = null;
+  soundHost(redraw: () => void): SoundHost {
+    return (this.ownSounds ??= new SoundHost({ redraw, may: () => this.mayChangeAccess(), mic: async () => { if (this.access["microphone"]) return openMicrophone(); this.sheet = "access"; redraw(); return null; } }));
+  }
   setAccess(kind: string, on: boolean): boolean {
     const k = ACCESS_KINDS.find((x) => x === kind);
     if (!k || !this.mayChangeAccess()) return false;
@@ -133,7 +148,7 @@ export class EmKit extends PageWait {
       case "deny": this.answer(false, L.online); break;
       case "ask": this.ask(L.online); this.press("confirm"); break;
       case "home": this.homeAdded = true; this.press("confirm"); break;
-      case "sheet": this.sheet = (["settings", "access", "hardware", "delivery", ""] as const).includes(v as never) ? (v as EmKit["sheet"]) : ""; this.press("key"); break;
+      case "sheet": this.sheet = (["settings", "sounds", "access", "hardware", "delivery", ""] as const).includes(v as never) ? (v as EmKit["sheet"]) : ""; if (this.sheet !== "sounds") this.ownSounds?.shut(); this.press("key"); break;
       case "tones": this.setTone("tones", v === "on"); break;
       case "vibration": this.setTone("vibration", v === "on"); break;
       case "volume": this.setTone("volume", v); break;
@@ -190,8 +205,8 @@ export class EmKit extends PageWait {
     const t = L.t, s = this.now(), may = !this.o.customerFacing && this.manager.user_may_change !== false;
     const onOff = (key: "tones" | "vibration", on: boolean, label: string): string =>
       `<button type="button" class="emk-toggle" data-act="emk:${key}:${on ? "off" : "on"}" aria-pressed="${on}" ${may ? "" : "disabled"}><span>${esc(label)}</span><strong>${esc(t(on ? "emk_on" : "emk_off"))}</strong></button>`;
-    const head = `<div class="emk-tabs" role="group" aria-label="${esc(t("emk_device_settings"))}">${(["settings", "access", "hardware", "delivery"] as const).map((k) =>
-      `<button type="button" class="emk-btn" data-act="emk:sheet:${k}" aria-pressed="${this.sheet === k}">${esc(t(k === "access" ? "pm_device_title" : `emk_tab_${k}`))}</button>`).join("")}<button type="button" class="emk-btn" data-act="emk:sheet:">${esc(t("emk_close"))}</button></div>`;
+    const head = `<div class="emk-tabs" role="group" aria-label="${esc(t("emk_device_settings"))}">${(["settings", ...(this.mayChangeAccess() ? ["sounds" as const] : []), "access", "hardware", "delivery"] as const).map((k) =>
+      `<button type="button" class="emk-btn" data-act="emk:sheet:${k}" aria-pressed="${this.sheet === k}">${esc(t(k === "access" ? "pm_device_title" : k === "sounds" ? "sy_title" : `emk_tab_${k}`))}</button>`).join("")}<button type="button" class="emk-btn" data-act="emk:sheet:">${esc(t("emk_close"))}</button></div>`;
     let body = "";
     if (this.sheet === "settings") {
       body = `<h2>${esc(this.o.deviceName)}</h2>${onOff("tones", s.tones, t("emk_key_tones"))}${onOff("vibration", s.vibration, t("emk_vibration"))}
@@ -200,6 +215,8 @@ export class EmKit extends PageWait {
         <p class="emk-note">${esc(t(may ? "emk_tones_note" : this.o.customerFacing ? "emk_tones_manager_kiosk" : "emk_tones_manager"))}</p>
         ${this.vibrates ? "" : `<p class="emk-note">${esc(t("emk_no_vibration"))}</p>`}${this.silent || this.quietHours ? `<p class="emk-note">${esc(t("emk_quiet"))}</p>` : ""}
         <p class="emk-note">${esc(t(s.pin_tones === "same" ? "emk_pin_same" : "emk_pin_per_key"))}</p>`;
+    } else if (this.sheet === "sounds" && this.mayChangeAccess() && this.ownSounds) {
+      body = soundChoiceHtml(this.ownSounds, t, L.icon, L.lang ?? "en");
     } else if (this.sheet === "access") {
       body = deviceAccessHtml(t, this.access, this.mayChangeAccess());   // the shared part: the same everywhere (ts/src/permissions.ts)
     } else if (this.sheet === "hardware") {
@@ -237,6 +254,7 @@ export function kitControl(k: EmKit, t: T): string {
     <label><input type="checkbox" data-kit="practice" ${k.practice ? "checked" : ""}> <span>${esc(t("emk_practice"))}</span></label>
     <label><input type="checkbox" data-kit="quiet" ${k.quietHours ? "checked" : ""}> <span>${esc(t("emk_quiet_hours"))}</span></label>
     <label><input type="checkbox" data-kit="firstopen" ${k.firstOpen ? "checked" : ""}> <span>${esc(t("emk_first_open"))}</span></label>
+    ${k.customerFacing ? "" : outsideChoiceHtml(k.outside, t)}
     <button type="button" class="emk-btn" data-act="emk:sheet:settings">${esc(t("emk_device_settings"))}</button></div>${hardwarePanelHtml(t, k.hw)}`;
 }
 /** The control changes: what the cloud says, practice mode and quiet hours. */
@@ -244,6 +262,7 @@ export function kitChange(k: EmKit, el: HTMLInputElement & HTMLSelectElement, bu
   const w = el.dataset["kit"]; if (!w) return false;
   if (w.startsWith("hw:")) { k.hw.set(w.slice(3), el.value); return true; }
   if (w === "link") { const v = el.value as Link; if (v === "request") k.offered(business, sentBy); else k.cloud(v); }
+  else if (w === "outside") k.outside = el.value === "bar" ? "bar" : el.value === "locked" ? "locked" : "open";
   else if (w === "practice") k.practice = el.checked;
   else if (w === "firstopen") { k.setFirstOpen(el.checked); }
   else if (w === "quiet") k.quietHours = el.checked;
@@ -273,19 +292,29 @@ export interface KitWiring {
 /** Wires the kit into an emulator. The kit listens for its own presses (emk:) and controls (data-kit), and gives every press on the
  *  device its tone and vibration; the emulator only calls after() at the end of draw(), which also keeps the tester control beside the device. */
 export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; busy?: () => boolean; redraw: () => void; device?: () => HTMLElement | null }): KitWiring {
-  const look = (): KitLook => ({ t: o.t, icon: o.icon, online: o.online(), busy: o.busy?.() ?? false });
+  const look = (): KitLook => ({ lang: document.getElementById("screen")?.lang || document.documentElement.lang || "en", t: o.t, icon: o.icon, online: o.online(), busy: o.busy?.() ?? false });
   if (typeof document !== "undefined") {
     document.addEventListener("click", (e) => {
       const b = (e.target as HTMLElement | null)?.closest?.<HTMLElement>("[data-act]");
       if (!b || b.hasAttribute("disabled")) return;
       const a = b.dataset["act"] ?? "";
+      if (a.startsWith("sy:") && b.closest(".emk-sheet")) { e.stopImmediatePropagation(); k.press("key"); k.soundHost(o.redraw).act(a); return; }
+      if (a.startsWith("nx:")) {                                    // the device's own top bar or locked screen: a harmless answer there, everything else opens LynkOmni
+        e.stopImmediatePropagation(); k.press("key"); const [, what = "", nid = ""] = a.split(":"), n = outsideNotes(o.t, Date.now()).find((l) => l.nid === nid);
+        if (what === "undo" && k.answered) { const l = outsideNotes(o.t, Date.now(), true).find((x) => x.nid === nid); if (l) { l.acknowledged = false; l.seen = false; } k.answered = null; o.redraw(); return; }
+        if (what === "here" && n) { n.acknowledged = true; n.seen = true; k.answered = { nid: n.nid, at: Date.now() }; for (let i = 1; i <= NOTICE_PERSON.undo_s; i++) setTimeout(() => { if (k.answered && k.outside !== "open") o.redraw(); }, i * 1000 + 20); } else { if (n) n.seen = true; k.outside = "open"; }
+        o.redraw(); return;
+      }
+      if (a === "emk:sheet:sounds") k.soundHost(o.redraw);
       if (a.startsWith("emk:")) { e.stopImmediatePropagation(); k.act(a, look()); o.redraw(); return; }
       const dev = o.device?.() ?? document.getElementById("rig");
       if (dev && dev.contains(b) && !b.closest(".panel, aside")) k.press(soundFor(b, dev, k.now().pin_tones));
     }, true);
     wireBusy(document, o.t);
+    document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el?.dataset?.["sy"] && el.closest(".emk-sheet")) { e.stopImmediatePropagation(); k.soundHost(o.redraw).input(el, false); } }, true);
     document.addEventListener("change", (e) => {
       const el = e.target as HTMLInputElement & HTMLSelectElement;
+      if (el?.dataset?.["sy"] && el.closest(".emk-sheet")) { e.stopImmediatePropagation(); k.soundHost(o.redraw).input(el, true); return; }
       const pm = el?.dataset?.["pmIn"] ?? "";
       if (pm.startsWith("device:") && el.closest(".emk-sheet")) { e.stopImmediatePropagation(); k.setAccess(pm.slice(7), el.checked); o.redraw(); return; }
       if (!el?.dataset?.["kit"]) return;
@@ -317,6 +346,10 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       if (sh) screen.insertAdjacentHTML("beforeend", sh);
       const ih = locked ? "" : intakeSheetHtml(o.t, k.hw) + fixSheetHtml(o.t, k.hw, k.emulatorId);                         // sending a file, photo or paper form instead (D19 to D21)
       if (ih) screen.insertAdjacentHTML("beforeend", ih);
+      if (k.outside !== "open") {
+        const now = Date.now(), at = new Intl.DateTimeFormat(wordsLang(look().lang), { hour: "2-digit", minute: "2-digit" });
+        screen.insertAdjacentHTML("beforeend", outsideHtml(k.outside, outsideNotes(o.t, now), o.t, o.icon, { shared: k.role !== null, clock: outsideClock((ms) => at.format(ms)), now, undo: k.answered && now - k.answered.at < NOTICE_PERSON.undo_s * 1000 ? { nid: k.answered.nid, left: Math.ceil(NOTICE_PERSON.undo_s - (now - k.answered.at) / 1000) } : null }));
+      }
     },
   };
 }

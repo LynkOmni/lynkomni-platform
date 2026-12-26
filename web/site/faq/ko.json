@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "알림이 이 기기에 도착하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아무것도 오지 않았나요? 기기 설정에서 알림, 집중 모드, 배터리 절약을 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "소리 선택",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni는 이 기기의 소리를 사용합니다. 그룹마다 소리를 고르고 원하는 대로 바꾸세요. 고른 소리는 이 기기에만 남습니다."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "서비스에 문제가 있는지 어떻게 알 수 있나요?",
    "acceptedAnswer": {
     "@type": "Answer",
