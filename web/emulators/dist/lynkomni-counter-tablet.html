@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-A0pvPBPeZCFKVPeN1EUtog+KBebZ0pVy5T9KR9Jp0pQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9xFEOhWJDF5GBYmfIzYWPd/w4Wu2qdDZ01tsq0dZf6U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -13785,7 +13785,7 @@ class TablePart {
     }
     t = (k, v) => this.h.t(k, v);
     btn(act, word, kind = "ghost", off = "", name = "") { const c = (this.h.buttons?.() ?? { primary: "primary", ghost: "", link: "link" })[kind]; return `<button type="button"${c ? ` class="${c}"` : ""} data-act="tb:${tbEsc(act)}"${off ? ` disabled data-why="${tbEsc(this.t(off))}"` : ""}${name ? ` aria-label="${tbEsc(`${word}: ${name}`)}"` : ""}>${tbEsc(word)}</button>`; }
-    chips(act, list, on, label = "", line = false) { return `<div class="tp-chips${line ? " tb-line" : ""}" role="group"${label ? ` aria-label="${tbEsc(label)}"` : ""}>${list.map(([k, w]) => `<button type="button" class="tp-chip" data-act="tb:${act}:${tbEsc(k)}" aria-pressed="${on.includes(k)}">${tbEsc(w)}</button>`).join("")}</div>`; }
+    chips(act, list, on, label = "", line = false) { return `<div class="tp-chips${line ? " tb-line acl-scroll" : ""}" role="group"${label ? ` aria-label="${tbEsc(label)}"` : ""}>${list.map(([k, w]) => `<button type="button" class="tp-chip" data-act="tb:${act}:${tbEsc(k)}" aria-pressed="${on.includes(k)}">${tbEsc(w)}</button>`).join("")}</div>`; }
     say() { return this.note ? noticeHtml(this.t, this.note.ok ? { level: "success", text: this.note.text } : this.note.warn ? { level: "warning", text: this.note.text, how: this.t("tb_ask_guest") } : { level: "error", text: this.note.text, how: this.t("fd_choose_other") }) : ""; }
     no(why) { const w = (why ?? "tl_why_state").replace("tl_why_", ""); this.note = { ok: false, text: this.t(["table", "out", "split", "waiting"].includes(w) ? `tb_why_${w}` : `tp_why_${w}`) }; }
     now_() { return this.at ? this.tables.get(this.at) : null; }
