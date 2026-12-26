@@ -34,5 +34,6 @@ test("a person asks where something is: what goes on now comes before what has e
 test("the sales of a day come from the books, for the owner and a manager only", () => {
   const c = { ...ctx, canRead: ["sales", "costs", "stock"] }, rows = { ...all, sales: [{ day: "2026-12-25", amount: 100, currency: "RWF" }, { day: "2026-12-25", amount: 50, currency: "RWF" }, { day: "2026-12-24", amount: 9, currency: "USD" }], costs: [{ day: "2026-12-20", amount: 7, currency: "RWF" }] };
   assert.deepEqual(rqTell("How much did we sell yesterday?", rows, c), { q: "Sales · 2026-12-25", a: "RWF 150\nUSD 0" }); assert.equal(rqTell("costs yesterday", rows, c)!.a, "RWF 0");
+  assert.deepEqual(rqTell("How much did we sell last week?", { ...rows, sales: [{ day: "2026-12-14", amount: 5, currency: "RWF" }, { day: "2026-12-20", amount: 6, currency: "RWF" }, ...rows.sales] }, c), { q: "Sales · 2026-12-14 – 2026-12-20", a: "RWF 11\nUSD 0" }); assert.equal(rqTell("sales last month", rows, c), null);
   assert.equal(rqTell("How much did we sell yesterday?", rows, { ...c, role: "cashier" }), null); assert.equal(rqTell("sales yesterday", all, c), null);
 });

@@ -381,5 +381,10 @@
  "rn_rq_parcel": "parcel, package, delivery, goods",
  "rn_rq_sold": "sell, sold, sales, revenue, turnover, takings",
  "rn_rq_yesterday": "yesterday",
- "rn_rq_did": "did, on, was, were, our, last"
+ "rn_rq_did": "did, on, was, were, our, last",
+ "rn_rq_today": "today, so far today",
+ "rn_rq_this_week": "week so far, this week",
+ "rn_rq_last_week": "last week, past week",
+ "rn_rq_this_month": "month so far, this month",
+ "rn_rq_last_month": "last month, past month, previous month"
 }

@@ -57,7 +57,12 @@ class RianRecords(unittest.TestCase):
 
     def test_the_sales_of_a_day(self):
         got = {q: R.day_asked(q, V.words("en"), "2026-12-26") for q in V.DAYS["en"]}
-        self.assertEqual([("sales", "2026-12-25"), ("sales", "2026-12-21"), ("costs", "2026-12-25"), None, None, None, None, None, ("sales", "2026-12-19")], [x and (x["what"], x["day"]) for x in got.values()])
+one, span = (lambda k, d: (k, d, d)), (lambda k, a, b: (k, a, b))
+        self.assertEqual([one("sales", "2026-12-25"), one("sales", "2026-12-21"), one("costs", "2026-12-25"), one("sales", "2026-12-26"), None, None, None, None, one("sales", "2026-12-19"),
+                          span("sales", "2026-12-14", "2026-12-20"), span("costs", "2026-11-01", "2026-11-30"), span("sales", "2026-12-01", "2026-12-26"), span("sales", "2026-12-21", "2026-12-26"),
+                          span("sales", "2026-11-01", "2026-11-30"), span("costs", "2026-12-01", "2026-12-26"), None, None, None, None, None], [x and (x["what"], x["from"], x["to"]) for x in got.values()])
+        self.assertEqual("2026-01-31", R.day_asked("sales last month", V.words("en"), "2026-02-01")["to"])
+        self.assertEqual({"what": "sales", "from": "2025-12-01", "to": "2025-12-31"}, R.day_asked("sales in December", V.words("en"), "2026-01-15"))
         for lang, qs in V.DAYS.items():
             if lang != "en":
                 for q in qs:

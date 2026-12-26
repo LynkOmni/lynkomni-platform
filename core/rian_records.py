@@ -7,7 +7,7 @@ or a question about what the business itself owes, goes to the chat. For a perso
 The Python reference; ts/src/rianrecords.ts must agree on every case of contract/vectors/rian-records.v1.json (python3 tools/rian_records_vectors.py)."""
 import datetime, re, unicodedata
 
-from core import rian_digest, rian_plans as P, rian_zap as Z
+from core import rian, rian_digest, rian_plans as P, rian_zap as Z
 
 LINES_MAX, NAME_TAIL = 5, 3                                                  # answers shown at once; signs of a Korean ending glued to a name
 KINDS = ("price", "stock", "owes", "where")
@@ -82,17 +82,48 @@ def find(question, w, records):
     return out if 0 < len(out) <= LINES_MAX else None
 
 
+_TIMES = ("yesterday", "today", "this_week", "last_week", "this_month", "last_month")
+
+
+def _span(when, today):
+    """The first and the last day of a time that was asked for; what is not over yet ends today. A week starts on Monday; the days always stand beside the answer."""
+    now, one = datetime.date.fromisoformat(today), datetime.timedelta(days=1)
+    if isinstance(when, tuple):
+        kind, n = when
+        if kind == "day":                                                    # the last one before today
+            day = now - ((now.weekday() - n - 1) % 7 + 1) * one
+            return day, day
+        first = datetime.date(now.year - (n + 1 > now.month), n + 1, 1)      # a month by its name: the one that is running, or the last one
+        return first, min(now, (first + 31 * one).replace(day=1) - one)
+    week, month = now - now.weekday() * one, now.replace(day=1)
+    return {"yesterday": (now - one, now - one), "today": (now, now), "this_week": (week, now), "last_week": (week - 7 * one, week - one), "this_month": (month, now),
+            "last_month": ((month - one).replace(day=1), month - one)}[when]
+
+
 def day_asked(question, w, today):
-    """"How much did we sell yesterday?", "sales on Monday": {"what": "sales" | "costs", "day"}, or None when anything else is said. A day of the week is the last one
-    before today; today itself is not over yet, so it goes to the chat."""
+    """"How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November": {"what": "sales" | "costs", "from", "to"}, or None when anything else
+    is said."""
     text = " ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())
     said, small = Z.words(text), set(Z.words(w["rn_rq_small"] + " " + w["rn_rq_did"]))
     sold, spent = ({x for x in Z.words(w[k]) if x not in small} for k in ("rn_rq_sold", "rn_rq_costs"))
-    before = [p for p in map(Z.words, w["rn_rq_yesterday"].split(", ")) if p and all(x in said for x in p)]
-    named = sorted(rian_digest.named(text)[0])
-    if len(named) + bool(before) != 1:
+    times = [(k, p, Z.words(p)) for k in _TIMES for p in w["rn_rq_" + k].split(", ")]
+    times = [x for x in times if x[2] and all(y in said for y in x[2])]
+    most = max((len(x[2]) for x in times), default=0)
+    times = [x for x in times if len(x[2]) == most]                           # the longest one: "kunan" alone is no "kunan punchaw"
+    if len({x[0] for x in times}) > 1:
         return None
-    day = set(before[0]) if before else {x for x in said if any(x in Z.words(d) for d in rian_digest.DIGEST["day_words"][named[0]])}
+    if times:
+        when, phrase, ws = times[0]
+        day, bare = set(ws), text.replace(phrase, " ") if phrase in text else " ".join(x for x in said if x not in ws)   # the word for week is Sunday elsewhere
+        if any(rian_digest.named(bare)):
+            return None
+    else:
+        days, months = map(sorted, rian_digest.named(text))
+        if len(days) + len(months) != 1:
+            return None
+        when = ("day", days[0]) if days else ("month", months[0] - 7)
+        names = rian_digest.DIGEST["day_words"][days[0]] if days else rian.D["month_words"][months[0] - 7]
+        day = {x for x in said if any(x in Z.words(d) for d in names)}
     like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
     rest = [x for x in said if x not in day]                                  # a phrase ("tau o le faʻatau") counts only whole
     what = [k for k, ps in (("sales", w["rn_rq_sold"]), ("costs", w["rn_rq_costs"])) if any(p and all(like(x, rest) for x in p) for p in ([x for x in Z.words(p) if x not in small] for p in ps.split(", ")))]
@@ -100,6 +131,5 @@ def day_asked(question, w, today):
     beside = P._beside(said, ok)
     if len(what) != 1 or any(x not in ok and x not in beside and (len(x) > 1 or Z._number(x)) for x in said):
         return None
-    now = datetime.date.fromisoformat(today)
-    back = 1 if before else (now.weekday() - named[0] - 1) % 7 + 1
-    return {"what": what[0], "day": (now - datetime.timedelta(days=back)).isoformat()}
+    first, last = _span(when, today)
+    return {"what": what[0], "from": first.isoformat(), "to": last.isoformat()}
