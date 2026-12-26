@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Alisin ang aking kaarawan",
   "rw_birthday_why": "Ibigay ang araw at buwan, huwag ang taon, at makukuha mo: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Offline ka.",
   "rw_why_once_a_year": "Isang beses sa isang taon puwedeng baguhin ang kaarawan.",
   "rw_why_percent": "Ang dagdag na puntos ay mula 0 hanggang 200%.",
-  "rw_why_points": "Kailangan ng puntos ang halagang higit sa sero at 1 hanggang 1,000 puntos para rito.",
+  "rw_why_points": "Kailangan ng puntos ang halagang higit sa sero at 1 hanggang 1000 puntos para rito.",
   "rw_why_points_first": "Kailangan ng puntos ang mga antas at gantimpala. Punan muna ang puntos.",
   "rw_why_role": "Ang may-ari o isang manager lang ang makakagawa nito.",
   "rw_why_state": "Hindi ito magagawa ngayon.",

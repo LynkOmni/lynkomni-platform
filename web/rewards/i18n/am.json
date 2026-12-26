@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "ልደቴን አስወግድ",
   "rw_birthday_why": "ቀንና ወሩን ይስጡ፣ ዓመቱን በፍጹም አይስጡ፣ ይህንም ያግኙ፦ {gift}።",
@@ -166,7 +166,7 @@
   "rw_why_offline": "ከመስመር ውጭ ነዎት።",
   "rw_why_once_a_year": "ልደት በዓመት አንዴ ሊቀየር ይችላል።",
   "rw_why_percent": "ተጨማሪ ነጥቦች ከ0 እስከ 200% ናቸው።",
-  "rw_why_points": "ነጥቦች ከዜሮ በላይ የሆነ መጠንና ለእሱ ከ1 እስከ 1,000 ነጥቦች ያስፈልጋቸዋል።",
+  "rw_why_points": "ነጥቦች ከዜሮ በላይ የሆነ መጠንና ለእሱ ከ1 እስከ 1000 ነጥቦች ያስፈልጋቸዋል።",
   "rw_why_points_first": "ደረጃዎችና ሽልማቶች ነጥብ ያስፈልጋቸዋል። መጀመሪያ ነጥቦቹን ይሙሉ።",
   "rw_why_role": "ይህን ማድረግ የሚችለው ባለቤቱ ወይም ኃላፊ ብቻ ነው።",
   "rw_why_state": "ይህ አሁን ሊደረግ አይችልም።",

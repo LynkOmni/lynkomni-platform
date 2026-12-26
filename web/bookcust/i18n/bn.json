@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "প্রায় {min} মিনিট, {far}",
   "bc_advert": "বিজ্ঞাপন",
@@ -252,8 +252,6 @@
   "bc_m_phone": "এই বার্তা চায় আপনি অন্য কোথাও কথা চালান।",
   "bc_map": "মানচিত্র",
   "bc_map_all": "সব দেখান",
-  "bc_map_in": "বড় করুন",
-  "bc_map_out": "ছোট করুন",
   "bc_mine": "আমার বুকিং",
   "bc_mine_none": "আপনার এখনও কোনো বুকিং নেই",
   "bc_more": "আরও পছন্দ",

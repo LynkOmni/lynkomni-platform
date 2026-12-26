@@ -76,6 +76,8 @@ import { SCH_PAGES, SchoolView } from "./schoolview.js";
 import { lkInvoicerFor } from "./propertylinks.js";
 import { PropertyView, PRP_PAGES } from "./propertyview.js";
 import { apMajorText } from "./aplive.js";
+import { PlaceBook } from "./placebook.js";
+import { mwCountry, mwTown } from "./mapworld.js";
 import { TC_PAGES, TraceView } from "./traceview.js";
 import { BO_PAGES, BookView } from "./bookview.js";
 import { DriveView, DV_PAGES } from "./coachview.js";
@@ -268,6 +270,8 @@ export class OfficeView {
   /** LynkStock's supplier portal (ts/src/supplierview.ts on the supplier portal engine over LynkStock's sourcing engine). */
   sa: SaView; sk: SkView; fr: FrView;
   fa: FixView;
+  /** Where the business's places are: put in once, known to LynkCRM, LynkStock, LynkSurvey and LynkTrace alike (MAP). */
+  readonly places = new PlaceBook((n) => this.fc.placeOfName(n), mwTown);
   constructor(private c: OfficeCtx) {
     this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}), ...(c.country ? { country: c.country } : {}) });
     this.gl = new GlView({ rateOn: (from, to, day) => this.xd.X.rates.on(from, to, day), t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, group: { list: () => this.acc.otherCompanies(), open: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b) }, ...(c.country ? { country: c.country } : {}),
@@ -292,14 +296,15 @@ export class OfficeView {
     this.ei = new EiView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, inv: () => this.inv.L, sampleInvoices: () => this.inv.loadSample(), ...(c.country ? { country: c.country } : {}) });
     this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive() });
     this.acc.otherFiles = (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : this.bn.fileIn(key, bytes, name) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name) || this.bo.fileIn(key, bytes) || this.prp.fileIn(key, bytes, name));
+    mwCountry(() => c.country?.() ?? "");
     this.outv = new OutsideView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => this.acc.books.gl.entity.currency, books: () => this.acc.books, stock: () => this.sales.stock });
-    this.wh = new StockView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
+    this.wh = new StockView({ places: this.places, t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
     this.sc = new SourceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, sups: () => this.buy.sups });   // sourcing joins the supplier list
     this.exp = new ExpView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.com = new ComView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.rev = new RevView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, inv: () => this.inv.L });
     this.cs = new CsView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, revenue: () => this.rev.X, inv: () => this.inv.L, ...(c.portfolio ? { portfolio: c.portfolio } : {}) });
-    this.sd = new SdView({ t: c.t, icon: c.icon, today: c.today });
+    this.sd = new SdView({ places: this.places, t: c.t, icon: c.icon, today: c.today });
     this.gv = new GvView({ t: c.t, icon: c.icon, today: c.today, own: () => ({ books: this.acc.books, crm: this.crm.crm, leads: this.pipe.leads, deals: this.pipe.deals, stock: this.sales.stock, service: this.sd.X }), ...(c.country ? { country: c.country } : {}) });
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
     if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => c.lang?.() ?? "en", redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
@@ -307,7 +312,7 @@ export class OfficeView {
     this.cw = new CwOwn({ assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => (typeof document === "undefined" ? "en" : document.documentElement.lang || "en"), inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
     this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
-    this.fb = new FbView({ t: c.t, icon: c.icon, today: c.today });
+    this.fb = new FbView({ places: this.places, t: c.t, icon: c.icon, today: c.today });
     this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today });
     this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}) });
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
@@ -320,7 +325,7 @@ export class OfficeView {
     this.tl = new TillView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency });
     this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
-    this.tc = new TraceView({ t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
+    this.tc = new TraceView({ places: this.places, t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.bo = new BookView({ t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,

@@ -6,7 +6,7 @@
  "native": "Kiswahili",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Mwajiri wa kazi",
+  "adp_a_client": "Mteja",
   "adp_a_own": "Biashara yangu mwenyewe",
   "adp_a_wait": "Inasubiri ndiyo ya mteja",
   "adp_about": "Inahusu nini?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "Kura na michezo",
   "adp_fam_leads": "Fomu na simu",
   "adp_fam_messages": "Ujumbe",
-  "adp_fam_search": "Tafuta",
+  "adp_fam_search": "Utafutaji",
   "adp_fam_shopping": "Bidhaa",
   "adp_fam_short": "Video fupi",
   "adp_fam_sound": "Sauti",

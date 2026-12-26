@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "Ключовете са добавени",
   "hub_act_add_provider": "Доставчикът е добавен",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "Докоснете за плащане с телефон",
   "hub_slot_tax_filing": "Подаване на данъчни декларации",
   "hub_slot_toll_network": "Мрежи за пътни такси",
+  "hub_slot_traffic_data": "Трафик на живо",
   "hub_slot_transport_data": "Данни за статуса на кораби и полети",
   "hub_slot_travel_activities_supplier": "Доставчик на занимания",
   "hub_slot_travel_cover_partner": "Партньор за туристическа застраховка",

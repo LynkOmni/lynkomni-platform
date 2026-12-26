@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Quitar mi cumpleaños",
   "rw_birthday_why": "Dé su día y mes, nunca el año, y reciba: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "No tiene conexión.",
   "rw_why_once_a_year": "Un cumpleaños se puede cambiar una vez al año.",
   "rw_why_percent": "Los puntos adicionales van de 0 a 200%.",
-  "rw_why_points": "Los puntos necesitan un importe mayor que cero y de 1 a 1,000 puntos por él.",
+  "rw_why_points": "Los puntos necesitan un importe mayor que cero y de 1 a 1000 puntos por él.",
   "rw_why_points_first": "Los niveles y las recompensas necesitan puntos. Rellene primero los puntos.",
   "rw_why_role": "Solo el propietario o un responsable puede hacerlo.",
   "rw_why_state": "Esto no se puede hacer ahora.",

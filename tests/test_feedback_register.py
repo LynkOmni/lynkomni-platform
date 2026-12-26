@@ -40,8 +40,8 @@ class FeedbackRegister(unittest.TestCase):
 
     def test_engine_stands_alone(self):
         self.assertEqual(imports("feedlive.ts"), {"feedback.generated", "books"})
-        # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
-        self.assertEqual(imports("feedview.ts") - {"feedback.generated", "feedlive", "feedbench", "asktag.generated", "books", "errorbox", "datagrid"}, set())
+        # the shared parts a view may use beside its own engine: the error box, the editable table (v0.209.2, work-faster basics) and the one map (MAP)
+        self.assertEqual(imports("feedview.ts") - {"feedback.generated", "feedlive", "feedbench", "asktag.generated", "books", "errorbox", "datagrid", "placebook", "placemap", "mapworld"}, set())
 
     def test_every_word_exists(self):
         words = {**OFFICE, **WORK}

@@ -6,7 +6,7 @@
  "native": "हिन्दी",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "काम देने वाला",
+  "adp_a_client": "ग्राहक",
   "adp_a_own": "मेरा अपना व्यवसाय",
   "adp_a_wait": "क्लाइंट की हाँ का इंतज़ार",
   "adp_about": "यह किस बारे में है?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "पोल और खेल",
   "adp_fam_leads": "फ़ॉर्म और कॉल",
   "adp_fam_messages": "संदेश",
-  "adp_fam_search": "खोजें",
+  "adp_fam_search": "खोज",
   "adp_fam_shopping": "उत्पाद",
   "adp_fam_short": "छोटा वीडियो",
   "adp_fam_sound": "आवाज़",

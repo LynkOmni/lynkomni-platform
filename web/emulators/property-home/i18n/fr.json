@@ -29,7 +29,7 @@
   "hom_pay_wait": "Le prestataire de paiement n’a pas encore répondu. Le paiement compte dès qu’il confirme.",
   "hom_payments": "Vos paiements",
   "hom_private": "Les occupants ne sont pas indiqués ici.",
-  "hom_read": "Lisez tout d’abord. Vous signez exactement ce que vous voyez ici.",
+  "hom_read": "Lisez d’abord le document en entier. Vous signez exactement ce que vous voyez ici.",
   "hom_rise": "Votre loyer passe à {amount} le {day}.",
   "hom_said_no": "Vous n’êtes pas d’accord. Le bailleur doit régler cela avec vous.",
   "hom_sample": "Logement d’exemple. Rien ici n’est réel.",

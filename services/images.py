@@ -204,7 +204,7 @@ class SandboxPictureSafety(PictureSafety):
 
 # ---- the service --------------------------------------------------------------------------------------------------------------------
 BUSINESS_KINDS = ("logo", "cover", "product_photo")
-QUIET = ("buyer", "advertiser")                      # an advert's photos belong to the advert; a review's pictures: the market says so itself (services/market.py), never a brand event
+QUIET = ("buyer", "advertiser", "place")                      # an advert's photos belong to the advert; a review's pictures: the market says so itself (services/market.py), never a brand event
 
 
 class Images:

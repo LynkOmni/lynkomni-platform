@@ -94,7 +94,8 @@ class Emulators(unittest.TestCase):
         or one of the values the runtime sets (RUNTIME_VARS)."""
         tokens = set(re.findall(r"(--[\w-]+)\s*:", read(os.path.join(ROOT, "design", "generated", "tokens.css"))))
         RUNTIME_VARS = {"--fit",         # emulator.ts fitToWidth: how much a device is shown smaller to fit the window
-                        "--mp-under"}   # mapview.ts: how tall the next-turn card is, so nothing on the map stands under it
+                        "--mp-under",    # mapview.ts: how tall the next-turn card is, so nothing on the map stands under it
+                        "--mp-tools"}   # fleetmap.ts: how tall the tools under a narrow map are
         files = SOURCES + glob.glob(os.path.join(ROOT, "web", "device", "*.css")) + glob.glob(os.path.join(ROOT, "web", "shell", "*.css")) + [os.path.join(ROOT, "ts", "src", "emulator.ts")]
         for f in files:
             txt = read(f); own = set(re.findall(r"(--[\w-]+)\s*:", txt))

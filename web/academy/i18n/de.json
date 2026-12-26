@@ -47,7 +47,7 @@
   "ac_cards": "Karten zum Merken",
   "ac_cards_due": "Karten zum Wiederholen heute: {n}",
   "ac_cards_rule": "Karten, die Sie wissen, kommen später wieder. Die anderen kommen morgen wieder.",
-  "ac_cert_code": "Code prüfen",
+  "ac_cert_code": "Prüfcode",
   "ac_cert_expired": "Abgelaufen",
   "ac_cert_expiring": "Endet bald",
   "ac_cert_rule": "Jeder kann ein Zertifikat mit seinem Code prüfen. Ihre Noten zeigt es nie.",

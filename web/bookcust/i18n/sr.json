@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Око {min} мин, {far}",
   "bc_advert": "Оглас",
@@ -252,8 +252,6 @@
   "bc_m_phone": "Ова порука жели да наставите негде другде.",
   "bc_map": "Карта",
   "bc_map_all": "Прикажи све",
-  "bc_map_in": "Увећај",
-  "bc_map_out": "Умањи",
   "bc_mine": "Моје резервације",
   "bc_mine_none": "Још немате резервација",
   "bc_more": "Више избора",

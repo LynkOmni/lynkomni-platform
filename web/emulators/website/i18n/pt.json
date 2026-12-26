@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "f6d8120f1c28b1c97cd78d00d636adb305bc6fe588c1b98d9a71414f9f514a03",
  "texts": {
   "seo_desc_www-about": "A LynkOmni ajuda-o a gerir o seu negócio, o seu dinheiro e a sua vida, tudo numa só aplicação, com ou sem ligação. Criada pelo CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada número desta página vem dos nossos próprios registos. Pode citar esta página.",
@@ -338,7 +338,7 @@
   "ws_ck_kind_your_choice_about": "Lembram escolhas que você fez, para não repeti-las neste dispositivo. Limpar minhas configurações as remove.",
   "ws_ck_lead": "A LynkOmni não rastreia ninguém, por isso não há aviso de cookies. Veja tudo o que a LynkOmni guarda no seu dispositivo, e porquê.",
   "ws_ck_map": "As suas cores do mapa, distâncias e escolha de voz",
-  "ws_ck_map_areas": "As áreas do mapa que você salvou para quando não houver internet",
+  "ws_ck_map_areas": "As zonas do mapa que desenhou ou guardou para usar sem internet",
   "ws_ck_map_mine": "Seus próprios lugares e listas no mapa",
   "ws_ck_menu_pins": "Os itens que fixou nos menus longos",
   "ws_ck_menu_recent": "Se os menus mostram o que abriu recentemente",

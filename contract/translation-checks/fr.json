@@ -38,9 +38,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "07cc64d4fb81113d81142081e514870f6bc135e05359a1ed40dcc979db7e3c1d",
-   "retranslated": 0,
-   "texts": 529
+   "fingerprint": "fb538e2e3afd94d6e2a36b8676442b364646a99c395a718d19d9707181f7a9f4",
+   "retranslated": 124,
+   "texts": 653
   },
   "assist": {
    "checks": [
@@ -79,10 +79,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "b36c0198a277a1143f601f2be6b188f06dd19aedd861f83b25e4618f9364b145",
-   "retranslated": 0,
-   "texts": 311
+   "date": "2026-12-25",
+   "fingerprint": "a124f2a7e0b2ce3b3189f892066df9459ff2143678d8179bdd7b7bab076df556",
+   "retranslated": 3,
+   "texts": 314
   },
   "blog-desk": {
    "checks": [
@@ -108,9 +108,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "797db9593269f990c477c216b88979e92fa7540b699a4993c7a6087e92a2e8f8",
-   "retranslated": 1,
-   "texts": 276
+   "fingerprint": "8c9ac8e276c34d72e43516b19fed71e2b8669ed809720c2872f97e4b3cd8dcc9",
+   "retranslated": 443,
+   "texts": 443
   },
   "browser-frame": {
    "checks": [
@@ -359,10 +359,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "86a4bf33741de269905ec91138466c450ffc6e5a57631bfbb28dafe13323a711",
-   "retranslated": 17,
-   "texts": 473
+   "date": "2026-12-26",
+   "fingerprint": "dba010e05ac1836f24ffa5a3cef4566cc15e57bdedebe9d076134053231e0085",
+   "retranslated": 561,
+   "texts": 561
   },
   "market": {
    "checks": [
@@ -374,9 +374,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "ce8196acd189e91b0af5bd86014eb86c33f289d5d939a17663bc5330780d3b31",
-   "retranslated": 1,
-   "texts": 346
+   "fingerprint": "f94418852d398e87eda424b67fd075419e238e56982f9e5c672c436bf5150f55",
+   "retranslated": 11,
+   "texts": 357
   },
   "menuorder": {
    "checks": [
@@ -402,9 +402,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "3c489f06a270251c0cd122c1305319c3623d273be165c19c27545a2036888cc9",
-   "retranslated": 0,
-   "texts": 804
+   "fingerprint": "061296c5fb91622e77450d0ccf5cb6211929d35a82baeb0bf87c75d8878349ca",
+   "retranslated": 1,
+   "texts": 805
   },
   "mesh-relay": {
    "checks": [
@@ -513,10 +513,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "44995d16848b6febf71a92fe61d7763950f13312c27be078ec459e7faba7db26",
-   "retranslated": 0,
-   "texts": 302
+   "date": "2026-12-26",
+   "fingerprint": "788300d13334e16fbfb769f6776f3e9fbc7774429078304d5c966624276806bc",
+   "retranslated": 306,
+   "texts": 306
   },
   "permissions": {
    "checks": [
@@ -542,9 +542,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "b7b4dddbc9276bd45467b99665f25f54b089c9565e5ca0cefce540f12a22fc8d",
-   "retranslated": 0,
-   "texts": 32
+   "fingerprint": "e0aefef753513a46d61257e7a774fa1c09205da147d90175b101d77519e8167e",
+   "retranslated": 1,
+   "texts": 33
   },
   "plans": {
    "checks": [
@@ -555,10 +555,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "2d2299fd619a099b1d36e1c09343372cf40c5756d01413c15f4c98c5f0f7733d",
-   "retranslated": 0,
-   "texts": 758
+   "date": "2026-12-26",
+   "fingerprint": "3967d7e646bb009e4ce9750a2952f134fc58a77fdb96fe600387ccbd16221159",
+   "retranslated": 761,
+   "texts": 761
   },
   "portal": {
    "checks": [
@@ -569,10 +569,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "8c02d13850bae8c090c898c9350e902304c4a44a2d4b9e7036de65b90cf5b042",
-   "retranslated": 1,
-   "texts": 406
+   "date": "2026-12-26",
+   "fingerprint": "31582c2c51f81a9d6f4719d5b69c3e9fc2dd1b60b53ebbcc3d0ba5c6a2e9c26a",
+   "retranslated": 438,
+   "texts": 438
   },
   "pos": {
    "checks": [
@@ -667,10 +667,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "788761d934693f374a3505280f189acee5fab32cef35f3937b8570b07be7751d",
-   "retranslated": 0,
-   "texts": 1585
+   "date": "2026-12-26",
+   "fingerprint": "4c7bdc057905b65113b0ba1414d5370b71b20a19d816d4f971a46164edfb93f9",
+   "retranslated": 1590,
+   "texts": 1590
   },
   "status-page": {
    "checks": [
@@ -724,8 +724,8 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "5a46445a3960ec7a42f3e32e43c5f29b526436dd9c82832f9b9b42dd9e0dcd6e",
-   "retranslated": 7,
+   "fingerprint": "069dd55e1f3826392056a695e523095a4c692bb420734f640545d33f44c8afae",
+   "retranslated": 5,
    "texts": 296
   },
   "support-page": {
@@ -738,8 +738,8 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "4515cb763b5552cf8a8f3bee1070f4e89fb9cba7903733b1884e2a37489de9c8",
-   "retranslated": 126,
+   "fingerprint": "d3f7ad3cf79b2075cb7734e923dfaa4f54e062ab8a4a663c1ab7810a1931cb9d",
+   "retranslated": 12,
    "texts": 245
   },
   "survey-page": {
@@ -780,9 +780,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "9593efef32963bc84d6902605760f103ae923d20aa27c03274360949d997d7f7",
-   "retranslated": 1,
-   "texts": 306
+   "fingerprint": "d74a5525e0103c46a258a414b93ce1485b047c21da233f56c3fd82127f8d4284",
+   "retranslated": 10,
+   "texts": 316
   },
   "vcard-card": {
    "checks": [
@@ -836,9 +836,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "e72a945caeed2a46bd35e48d8c9cd0c6c6607137de3f37f74ae181148d54a46b",
-   "retranslated": 2,
-   "texts": 1222
+   "fingerprint": "3c503e3151129cbb37b8c7ca290d825ad6fdf922321f74716490398a253da552",
+   "retranslated": 1224,
+   "texts": 1224
   },
   "work": {
    "checks": [

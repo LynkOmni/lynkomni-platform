@@ -477,6 +477,11 @@ class Market:
     def _count(s, listing, stars, n):
         x = s.listings[listing]; x["stars_sum"], x["reviews"] = x.get("stars_sum", 0) + n * stars, x.get("reviews", 0) + n
 
+    def stars_of(s, m):
+        """(reviews, all stars given) of a shop's own listings, for LynkMap: never who wrote them."""
+        own = [x for x in s.listings.values() if x["merchant"] == m]
+        return sum(x.get("reviews", 0) for x in own), sum(x.get("stars_sum", 0) for x in own)
+
     def name_review(s, buyer, rid, show, now=None):
         """The writer shows or hides their name on it, at any time."""
         r = s.reviews.get(rid)

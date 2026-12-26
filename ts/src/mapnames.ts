@@ -2,7 +2,8 @@
  *  follows by itself without ever showing a wrong one. A place is known by its identifier. Its names have days on which they start and end,
  *  old names are kept and still find it, papers already issued keep the name of their day, and a change nobody checked is said to be so. */
 import { MAP_REG } from "./map.generated.js";
-import { mpDiffer, mpFold } from "./maplive.js";
+import { mpDiffer } from "./maplive.js";
+import { mpFold } from "./mapgeo.js";
 
 export type MnKind = (typeof MAP_REG.names.kinds)[number];
 export type MnSource = (typeof MAP_REG.names.sources)[number];

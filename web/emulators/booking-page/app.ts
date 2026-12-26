@@ -164,7 +164,7 @@ function cabBack(id: string, n: number): void { const V = cabs(); window.setTime
 
 // ---- LynkMap (ts/src/bookway.ts): it arrives after the first screen and is opened when a map is first shown
 let WAY: BookWay | null = null, HERE: LocPlace | null = null, SITE: AccessState = "ask";
-const mapHost: FmHost = { t: { in: () => t("bc_map_in"), out: () => t("bc_map_out"), all: () => t("bc_map_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches };
+const mapHost: FmHost = { t: (k, v) => t(k, v), all: () => t("bc_map_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }) };
 const mapOpen = (): BookWay | null => (WAY ??= lateReady() ? late<typeof bwOpen>("bwOpen")(mapHost) : null);
 const needsMap = (): boolean => !P.step && (B.place.at === "map" || B.place.at === "way");
 /** The start the person chose, or null. Their position is only in HERE, on this page, and goes with it. */
@@ -182,7 +182,7 @@ function drawMap(): void {
   if (!needsMap()) return; const M = mapOpen(), el = document.querySelector<HTMLElement>("#screen [data-bookmap]"); if (!M || !el) return;
   const from = start()?.at ?? null, num = look().num;
   if (B.place.at === "way") { const p = B.place, l = F.listing(p.id)!, way = from ? M.way(from, l.at!, B.mode, now()) : null; M.show(el, { key: `${p.id}/${B.from}/${B.mode}`, label: `${t("bc_way")}: ${l.name}`, from, places: [{ id: "to", at: l.at!, text: num(1) }], route: way?.line ?? null }); return; }
-  const all = bcPlaced(B, view()), no = bcNumbers(all), rows = all.map((r, i) => ({ listing: r.listing, no: no[i]! })).filter((r, i) => no.indexOf(r.no) === i); M.show(el, { key: rows.map((r) => r.listing.id).join() + B.from, label: `${t("bc_map")}. ${rows.map((r) => `${num(r.no)}: ${r.listing.name}`).join(". ")}`, from, places: rows.map((r) => ({ id: r.listing.id, at: r.listing.at!, text: num(r.no) })) });
+  const all = bcPlaced(B, view()), no = bcNumbers(all), rows = all.map((r, i) => ({ listing: r.listing, no: no[i]!, act: `bc:item:${r.listing.id}~${r.date}` })).filter((r, i) => no.indexOf(r.no) === i); M.show(el, { key: rows.map((r) => r.listing.id).join() + B.from, label: `${t("bc_map")}. ${rows.map((r) => `${num(r.no)}: ${r.listing.name}`).join(". ")}`, from, places: rows.map((r) => ({ id: r.listing.id, at: r.listing.at!, text: num(r.no), name: r.listing.name, act: r.act })) });
 }
 
 // ---- the sample town: names are as each business typed them, so they are never translated

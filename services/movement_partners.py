@@ -187,6 +187,21 @@ class SandboxWarnings(OfficialWarnings):
             "<headline>Flood warning</headline><instruction>Move to higher ground.</instruction><area><areaDesc>Sample area</areaDesc><circle>0,0 5</circle></area></info></alert>"]}
 
 
+class TrafficData:
+    """Live speeds from a traffic partner (MAP): asked about an area and roads, never about a person or a vehicle. The answer gives whole
+    millimetres a second for each road and direction with its source and time; services/map_cloud.py keeps LynkOmni's own speeds first."""
+    def speeds(self, south, west, north, east, roads, now):
+        raise NotImplementedError
+
+
+class SandboxTraffic(TrafficData):
+    """SANDBOX: a clearly labelled slow sample speed for each road asked about; real speeds come only from the partner."""
+    def speeds(self, south, west, north, east, roads, now):
+        if not all(isinstance(x, int) for x in (south, west, north, east)) or south >= north or west >= east:
+            return {"ok": False, "reason": "box"}
+        return {"ok": True, "source": "Sample", "made": now, "status": "sandbox", "speeds": [{"road": r, "on": True, "mms": 4_000} for r in roads]}
+
+
 class VehicleRegister:
     """An official vehicle register, or a licensed partner of it (CHECK UPDATE, blueprint 117): is this vehicle in this business's
     name, and is it reported stolen. The answer is yes, no or not known, never the owner's name, address or number. The vehicle's

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Ukloni moj rođendan",
   "rw_birthday_why": "Navedite dan i mesec, nikada godinu, i dobijte: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Niste na mreži.",
   "rw_why_once_a_year": "Rođendan može da se promeni jednom godišnje.",
   "rw_why_percent": "Dodatni poeni su od 0 do 200%.",
-  "rw_why_points": "Poenima je potreban iznos veći od nule i od 1 do 1,000 poena za njega.",
+  "rw_why_points": "Poenima je potreban iznos veći od nule i od 1 do 1000 poena za njega.",
   "rw_why_points_first": "Nivoima i nagradama su potrebni poeni. Prvo popunite poene.",
   "rw_why_role": "Ovo može samo vlasnik ili menadžer.",
   "rw_why_state": "To se sada ne može uraditi.",

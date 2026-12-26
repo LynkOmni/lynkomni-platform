@@ -6,7 +6,7 @@
  "native": "አማርኛ",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "ሥራ ሰጪ",
+  "adp_a_client": "ደንበኛ",
   "adp_a_own": "የራሴ ንግድ",
   "adp_a_wait": "የደንበኛውን ፈቃድ በመጠበቅ ላይ",
   "adp_about": "ስለ ምንድን ነው?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "ምርጫዎች እና ጨዋታዎች",
   "adp_fam_leads": "ቅጾች እና ጥሪዎች",
   "adp_fam_messages": "መልእክቶች",
-  "adp_fam_search": "ፈልግ",
+  "adp_fam_search": "ፍለጋ",
   "adp_fam_shopping": "ምርቶች",
   "adp_fam_short": "አጭር ቪዲዮ",
   "adp_fam_sound": "ድምፅ",

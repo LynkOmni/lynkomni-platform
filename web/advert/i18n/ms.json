@@ -6,7 +6,7 @@
  "native": "Bahasa Melayu",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Pemberi kerja",
+  "adp_a_client": "Klien",
   "adp_a_own": "Perniagaan saya sendiri",
   "adp_a_wait": "Menunggu persetujuan pelanggan",
   "adp_about": "Ini tentang apa?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "Undian dan permainan",
   "adp_fam_leads": "Borang dan panggilan",
   "adp_fam_messages": "Mesej",
-  "adp_fam_search": "Cari",
+  "adp_fam_search": "Carian",
   "adp_fam_shopping": "Produk",
   "adp_fam_short": "Video pendek",
   "adp_fam_sound": "Bunyi",

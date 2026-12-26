@@ -6,7 +6,7 @@
  "native": "简体中文",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "委托方",
+  "adp_a_client": "客户",
   "adp_a_own": "我自己的生意",
   "adp_a_wait": "等待客户同意",
   "adp_about": "是关于什么的？",
@@ -54,7 +54,7 @@
   "adp_c_spent": "已经花了比这更多的钱。",
   "adp_c_team": "团队",
   "adp_c_tell": "通知我",
-  "adp_c_travel": "差旅",
+  "adp_c_travel": "旅行",
   "adp_c_undo": "撤销",
   "adp_c_waits": "等待同意",
   "adp_c_was": "之前:{n}",

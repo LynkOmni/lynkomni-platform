@@ -10,6 +10,7 @@ import time
 import uuid
 
 from core import map_rules as R
+from core.regions import enabled
 from core.secrethash import lookup_digest
 
 DESK = "lynkmap"          # the map itself: names, road news and corrections belong to no business
@@ -22,6 +23,7 @@ def _now(now): return int(time.time() if now is None else now)
 class MapCloud:
     def __init__(s, platform):
         s.p, s.vault, s.db = platform, platform.vault, platform.c.store.db
+        s.feeds = {}          # feed id -> a reader with changes(after) -> (rows, after); joined with the online account
         s.last = {}           # share_id -> (position, moment): never written down
         s.db.executescript("""
         create table if not exists map_place(place_id text primary key, owner text, kind text, ref text, public integer, version integer, made integer, seen_at integer);
@@ -29,10 +31,15 @@ class MapCloud:
         create table if not exists map_link(digest text primary key, owner text, place_id text, ends integer, off integer);
         create table if not exists map_share(share_id text primary key, who text, viewers text, ends integer, off integer);
         create table if not exists map_report(road text, kind text, t integer, by_digest text, gone integer, checker integer);
+        create table if not exists map_shop(place_id text primary key, owner text, offers text, hours text);
+        create table if not exists map_pass(road text, by_digest text, t integer, mms integer);
+        create table if not exists map_trip(country text, by_digest text, day integer, planned_s integer, took_s integer);
+        create table if not exists map_helps(who text primary key);
         create table if not exists map_route(owner text, route_id text, roads text, primary key(owner, route_id));
         create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
         create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
         create table if not exists map_known(place text primary key, kind text, seen_at integer);
+        create table if not exists map_feed(feed text primary key, after text, read_at integer, failed_at integer);
         create table if not exists map_after(place text primary key, how text, next text, at integer);
         create table if not exists map_use(owner text, service text, record text, paper text, place text, primary key(owner, service, record));
         create table if not exists map_shape(area_id text primary key, owner text, kind text, ref text, minor integer, currency text, state text, version integer, made integer);
@@ -74,9 +81,40 @@ class MapCloud:
         """What a customer sees of a business: only what it chose to show."""
         return [{k: p[k] for k in ("place_id", "kind", "name", "at", "landmark")} for p in s.places(owner) if p["public"]]
 
+    def on_the_map(s, owner, place_id, offers, hours=None):
+        """A business puts one of its shown places on the map for everyone, with its own words for what it offers and its hours
+        [{day, open, close}] in minutes. None as offers takes it off again."""
+        p, X = s.get(owner, place_id), R.MAP["shops"]
+        if offers is None:
+            s.db.execute("delete from map_shop where place_id=? and owner=?", (place_id, owner)); s.db.commit(); return False
+        if not p or not p["public"]: raise ValueError("not_shown")
+        words = [w.strip() for w in offers]
+        if not 1 <= len(words) <= X["offers_most"] or any(not w or len(w) > X["offer_max"] for w in words): raise ValueError("offers")
+        for h in hours or []:
+            if any(type(h.get(k)) is not int for k in ("day", "open", "close")) or not (0 <= h["day"] <= 6 and 0 <= h["open"] < h["close"] <= 2880): raise ValueError("hours")
+        s.db.execute("insert or replace into map_shop values(?,?,?,?)", (place_id, owner, json.dumps(words), json.dumps(hours) if hours is not None else None)); s.db.commit(); return True
+
+    def businesses(s, box, stars=None):
+        """Everyone's view of an area [south, west, north, east]: name, place, offers, hours and, from stars(owner), the reviews of real buyers."""
+        out = []
+        for pid, owner, offers, hours in s.db.execute("select place_id, owner, offers, hours from map_shop order by place_id").fetchall():
+            p = s.get(owner, pid)
+            if not p or not p["public"] or not (box[0] <= p["at"][0] <= box[2] and box[1] <= p["at"][1] <= box[3]): continue
+            n, total = stars(owner) if stars else (0, 0)
+            out.append({"id": pid, "name": p["name"], "at": p["at"], "offers": json.loads(offers), "hours": json.loads(hours) if hours else None, "reviews": n, "stars_sum": total})
+        return out
+
+    def photo(s, owner, place_id, data, ask=False):
+        """A photo of the gate, by the picture rules of the whole platform (services/images.py); a new one takes the place of the old, None takes it away. ask: the
+        person believes the scan is wrong (a house number is writing too); the photo stays hidden until a person at LynkOmni decides."""
+        if not s._row(owner, place_id): raise LookupError("no such place")
+        if data is not None: return s.p.images.add(owner, "gate_photo", data, for_id=place_id, ask_for_check=ask)
+        for i in s.p.images.shown(owner, "gate_photo", place_id): s.p.images.remove(owner, i)
+
     def remove(s, owner, place_id):
         r = s._row(owner, place_id)
         if not r: return False
+        s.photo(owner, place_id, None); s.db.execute("delete from map_shop where place_id=?", (place_id,))
         for q in ("delete from map_place where place_id=?", "delete from map_list where place_id=?", "delete from map_link where place_id=?"): s.db.execute(q, (place_id,))
         s.db.execute("delete from pii_vault where ref=?", (r["ref"],)); s.db.commit()
         return True
@@ -139,7 +177,7 @@ class MapCloud:
     def open_link(s, code, now=None):
         r = s.db.execute("select owner, place_id, ends, off from map_link where digest=?", (lookup_digest(code or ""),)).fetchone()
         p = s.get(r[0], r[1]) if r and not r[3] and r[2] > _now(now) else None
-        return {k: p[k] for k in ("name", "at", "landmark")} if p else None
+        return {**{k: p[k] for k in ("name", "at", "landmark")}, **({"photo": ph[0]} if (ph := s.p.images.shown(r[0], "gate_photo", r[1])) else {})} if p else None
 
     def stop_links(s, owner, place_id):
         n = s.db.execute("update map_link set off=1 where owner=? and place_id=? and off=0", (owner, place_id)).rowcount; s.db.commit()
@@ -176,6 +214,45 @@ class MapCloud:
         n = s.db.execute("update map_share set off=1 where share_id=? and who=? and off=0", (share_id, who)).rowcount; s.db.commit()
         s.last.pop(share_id, None) if n else None
         return bool(n)
+
+    # ---- live traffic: a road, its direction and a speed, from those who said yes; never who, never a position, and gone within minutes
+    def share_speed(s, who, on=True):
+        """A person's yes, or a business's for its own vehicles; taking it back also takes back what was sent."""
+        if on: s.db.execute("insert or ignore into map_helps values(?)", (who,))
+        else:
+            s.db.execute("delete from map_helps where who=?", (who,)); s.db.execute("delete from map_pass where by_digest=?", (lookup_digest(who),)); s.db.execute("delete from map_trip where by_digest=?", (lookup_digest(who),))
+        s.db.commit(); return bool(on)
+
+    def passed(s, who, road, on, mode, mms, now=None):
+        """One road driven from end to end. False without a yes or for a speed that cannot be true. An account counts once, however many trips."""
+        T, t = R.MAP["traffic"], _now(now); g = next((k for k, v in T["groups"].items() if mode in v), None)
+        s.db.execute("delete from map_pass where t <= ?", (t - R.MAP["learn"]["speed_window_s"],)); s.db.commit()
+        if not g or not isinstance(road, str) or not road or type(mms) is not int or not 0 < mms <= T["most_mms"]: return False
+        if not s.db.execute("select 1 from map_helps where who=?", (who,)).fetchone(): return False
+        s.db.execute("insert into map_pass values(?,?,?,?)", (f"{road}{'>' if on else '<'}{g}", lookup_digest(who), t, mms)); s.db.commit(); return True
+
+    def traffic(s, country, box, roads, partner=None, now=None):
+        """Speeds for the roads of an area: LynkOmni's own first, the signed partner's for the rest, each with its source and age."""
+        t = _now(now); own = R.flow([dict(zip(("road", "by", "t", "mms"), r)) for r in s.db.execute("select road, by_digest, t, mms from map_pass")], t)
+        want = {f"{r}{d}" for r in roads for d in "<>"}; out = {k: {**v, "source": "LynkOmni"} for k, v in own.items() if any(k.startswith(w) for w in want)}
+        if partner is not None and enabled(country, "traffic_data"):
+            a = partner.speeds(*box, list(roads), t)
+            for x in a.get("speeds", []) if a.get("ok") else []:
+                k = f"{x['road']}{'>' if x['on'] else '<'}big"
+                if type(x["mms"]) is int and x["mms"] > 0: out.setdefault(k, {"mms": x["mms"], "vehicles": None, "age_s": max(0, t - a["made"]), "source": a["source"]})
+        return out
+
+    # ---- how exact the map is, published for every country
+    def finished(s, who, country, planned_s, took_s, now=None):
+        """A finished trip of somebody who shares their speed: the country, the time said and the time it took. No way, no place, only the day."""
+        X, T, t = R.MAP["exact"], R.MAP["times"], _now(now); s.db.execute("delete from map_trip where day <= ?", (t // 86_400 - X["days"],)); s.db.commit()
+        if any(type(v) is not int or v <= 0 for v in (planned_s, took_s)) or not T["least_bp"] * planned_s <= took_s * 10_000 <= T["most_bp"] * planned_s: return False
+        if not (isinstance(country, str) and len(country) == 2) or not s.db.execute("select 1 from map_helps where who=?", (who,)).fetchone(): return False
+        s.db.execute("insert into map_trip values(?,?,?,?,?)", (country, lookup_digest(who), t // 86_400, planned_s, took_s)); s.db.commit(); return True
+
+    def exact(s, country):
+        """{within, trips}, or None: not measured there yet."""
+        return R.exact([dict(zip(("by", "planned_s", "took_s"), r)) for r in s.db.execute("select by_digest, planned_s, took_s from map_trip where country=?", (country,))])
 
     # ---- road news
     def report(s, by, road, kind, gone=False, checker=False, now=None):
@@ -240,6 +317,33 @@ class MapCloud:
         if lookup_digest(checker) == r[0]: raise PermissionError("nobody checks their own name")
         s.db.execute("update map_name set checks=? where change_id=?", (json.dumps(sorted(set(json.loads(r[1])) | {checker})), change_id)); s.db.commit(); s._walk(_now(now))
         return s.db.execute("select state from map_name where change_id=?", (change_id,)).fetchone()[0]
+
+    def read_names(s, now=None):
+        """The daily look at the name sources (catalog/map.v1.json names.feeds). Each reader answers changes(after) -> (rows, after) with rows
+        {place, lang, name, from_day}: a new name follows the ordinary rules, and the name we already show means it was looked at today."""
+        t, N, out = _now(now), R.MAP["names"], {"said": 0, "same": 0, "dropped": 0, "left_out": 0, "failed": []}
+        for fid in sorted(s.feeds):
+            F, who = N["feeds"][fid], "feed:" + fid; r = s.db.execute("select after from map_feed where feed=?", (fid,)).fetchone(); after = r[0] if r else None
+            try:
+                rows, nxt = s.feeds[fid].changes(after); rows = list(rows)
+                if len(rows) > N["feed_most"]: raise ValueError("too many at once")          # a broken file must not rename the world
+            except Exception:
+                s.db.execute("insert into map_feed values(?,?,null,?) on conflict(feed) do update set failed_at=excluded.failed_at", (fid, after, t)); out["failed"].append(fid); continue
+            for x in rows:
+                k = s.db.execute("select kind from map_known where place=?", (x.get("place"),)).fetchone(); text = " ".join(str(x.get("name") or "").split()); lang = x.get("lang") or "en"
+                if not k or k[0] not in F["kinds"]: out["left_out"] += 1; continue
+                gone = s.db.execute("update map_name set state='refused' where place=? and lang=? and by_digest=? and text<>? and coalesce(from_day,'')=? and state not in ('live','refused','undone')", (x["place"], lang, lookup_digest(who), text, x.get("from_day") or "")).rowcount
+                out["dropped"] += gone
+                if text == s.name(x["place"], lang): s.db.execute("update map_known set seen_at=max(seen_at,?) where place=?", (t, x["place"])); out["same"] += 1; continue
+                try: s.say_name(x["place"], lang, text, F["source"], who, x.get("from_day"), t); out["said"] += 1
+                except (ValueError, LookupError, PermissionError): out["left_out"] += 1
+            s.db.execute("insert or replace into map_feed values(?,?,?,null)", (fid, None if nxt is None else str(nxt), t))
+        s.db.commit(); return out
+
+    def quiet_feeds(s, now=None):
+        """Feeds that have not answered for feed_quiet_days: the staff desk shows them, and names keep their "last checked" day."""
+        t = _now(now); seen = dict(s.db.execute("select feed, read_at from map_feed"))
+        return [f for f in sorted(s.feeds) if t - (seen.get(f) or 0) > R.MAP["names"]["feed_quiet_days"] * R.DAY]
 
     def _walk(s, t):
         """Moves each name one step where its rule allows it; answers what became live now."""
@@ -316,6 +420,7 @@ class MapAutomations:
     def __init__(s, platform): s.p, s.m = platform, platform.map_cloud
 
     def names_follow(s, f, subject, p, now):
+        if subject == DESK and s.m.feeds: s.m.read_names(now)
         live = s.m._walk(int(now)) if subject == DESK else []
         return {"changes": live, "why": "a checked name reached its day, so it shows everywhere; the old one still finds the place"} if live else None
 

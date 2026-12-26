@@ -10,7 +10,7 @@ import datetime, glob, hashlib, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTER = json.load(open(os.path.join(ROOT, "catalog", "translation-quality.v1.json"), encoding="utf-8"))
 RECORDS = os.path.join(ROOT, REGISTER["records_dir"])
-SHARED = ("map", "shell", "person", "pos", "footer", "tracking", "navigation", "chat", "assist", "office", "names", "nameinfo", "wait", "shared",
+SHARED = ("orderboard", "screenshow", "map", "shell", "person", "pos", "footer", "tracking", "navigation", "chat", "assist", "office", "names", "nameinfo", "wait", "shared",
           "work", "fields", "waysin", "plans", "outlink", "permissions", "suggest", "advert", "blog", "ideas", "menuorder", "portal", "checkout", "market", "bookhouse", "bookcust", "email", "hardware", "gate", "cctv", "exchange", "check", "vote", "academy", "rewards", "wallet", "cards", "devdocs", "passes", "alerts")
 AUTOMATIC = [c["id"] for c in REGISTER["checks"] if c["how"] == "automatic"]
 RECORDED = [c["id"] for c in REGISTER["checks"] if c["how"] == "recorded"]

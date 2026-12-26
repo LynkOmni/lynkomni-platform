@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "נוספו מפתחות",
   "hub_act_add_provider": "הספק נוסף",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "תשלום במגע עם הטלפון",
   "hub_slot_tax_filing": "הגשת דוחות מס",
   "hub_slot_toll_network": "רשתות כבישי אגרה",
+  "hub_slot_traffic_data": "תנועה בזמן אמת",
   "hub_slot_transport_data": "נתוני מיקום אוניות ומצב טיסות",
   "hub_slot_travel_activities_supplier": "ספק פעילויות",
   "hub_slot_travel_cover_partner": "שותף ביטוח נסיעות",

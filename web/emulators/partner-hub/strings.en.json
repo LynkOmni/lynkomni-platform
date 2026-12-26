@@ -234,6 +234,7 @@
  "hub_way_person": "By a person",
  "hub_slot_vehicle_register": "Vehicle registers",
  "hub_slot_official_warnings": "Official warnings",
+ "hub_slot_traffic_data": "Live traffic",
  "hub_slot_cloud_events": "Notices to cloud services",
  "hub_err_date": "Choose a day that is still to come.",
  "hub_err_doc": "File the paper in LynkFiles first, then add its number.",

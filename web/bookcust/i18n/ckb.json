@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "نزیکەی {min} خولەک، {far}",
   "bc_advert": "ڕیکلام",
@@ -252,8 +252,6 @@
   "bc_m_phone": "ئەم نامەیە دەیەوێت لە شوێنێکی تر بەردەوام بیت.",
   "bc_map": "نەخشە",
   "bc_map_all": "پیشاندانی هەموو",
-  "bc_map_in": "گەورەکردن",
-  "bc_map_out": "بچووککردن",
   "bc_mine": "حجزەکانم",
   "bc_mine_none": "هێشتا حجزت نییە",
   "bc_more": "هەڵبژاردنی زیاتر",

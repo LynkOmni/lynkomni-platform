@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "أُضيفت المفاتيح",
   "hub_act_add_provider": "أُضيف المزوّد",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "الدفع باللمس عبر الهاتف",
   "hub_slot_tax_filing": "تقديم الإقرارات الضريبية",
   "hub_slot_toll_network": "شبكات رسوم الطرق",
+  "hub_slot_traffic_data": "حركة المرور المباشرة",
   "hub_slot_transport_data": "بيانات مواقع السفن وحالة الرحلات",
   "hub_slot_travel_activities_supplier": "مورد الأنشطة",
   "hub_slot_travel_cover_partner": "شريك تأمين السفر",

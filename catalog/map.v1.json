@@ -276,6 +276,65 @@
   "speed_window_s": 900,
   "rule": "Speeds and new roads come only from enough different vehicles, never one trip. A new road is a proposal until a person checks it."
  },
+ "traffic": {
+  "slow_below_bp": 7000,
+  "heavy_below_bp": 3500,
+  "ahead_s": 1800,
+  "least_m": 50,
+  "sample_again_s": 300,
+  "most_mms": 60000,
+  "groups": {
+   "big": ["car", "bus", "truck"],
+   "light": ["motorbike", "tricycle"]
+  },
+  "rule": "Speeds come only from vehicles whose driver chose to share them, with a name that changes every trip, never a person or a position. They are used only for the part of a way reached within ahead_s, and only ever make a planned time longer."
+ },
+ "shops": {
+  "within_m": 25000,
+  "most": 20,
+  "stars_from": 5,
+  "offers_most": 20,
+  "offer_max": 40,
+  "rule": "Only businesses that put themselves on the map, with the hours and words they gave. Stars only from stars_from reviews of people who bought or visited. The nearest open one comes first and nobody can pay for a higher place."
+ },
+ "copy": {
+  "days_most": 31,
+  "vans_most": 20,
+  "hours_s": 14400,
+  "rule": "A change is tried on the stops of real past days. Both sides are planned the same way, nothing real changes, no person is named or judged, and every figure is an estimate."
+ },
+ "tracker_health": {
+  "look_days": 28,
+  "run_days": 3,
+  "usual_days": 7,
+  "fall_days": 3,
+  "charge_percent": 5,
+  "empty_percent": 5,
+  "tell_days": 5,
+  "least_fixes": 20,
+  "poor_bp": 3000,
+  "times": 2,
+  "cuts_day": 3,
+  "came_bp": 8000,
+  "near_bp": 9500,
+  "again_days": 7,
+  "rule": "A tracker's own daily figures, never where it was. Three days in a row before anything is said. A weak link is the tracker's own only when others got through at the same places. An end of battery is an estimate; everything else is please check, never an accusation."
+ },
+ "exact": {
+  "within_bp": 1000,
+  "min_trips": 30,
+  "min_people": 5,
+  "days": 90,
+  "rule": "How often an arrival time was right within within_bp of the time said, by country, from finished trips of people who share their speed. Shown only from enough trips of enough people; before that LynkMap says it is not measured."
+ },
+ "days": {
+  "ahead": 7,
+  "hours": [6, 8, 10, 12, 14, 16, 18, 20],
+  "most_days": 400,
+  "market_every": [2, 14],
+  "near_m": 3000,
+  "rule": "A planned closure counts once a second person confirmed it, never the one who planned it. A market day comes every so many days counted from one that is known. A day nobody told about says so."
+ },
  "hand": {
   "rule": "The person's hand always wins. On every map in LynkOmni a person may move, zoom, turn and tilt at any moment and in every mode, while guided and while following a vehicle too; the map never moves under the hand and never goes back by itself. Guidance, the voice, new routes and arriving go on meanwhile. The whole way, each turn and the way back are one tap away.",
   "leads": [
@@ -328,6 +387,28 @@
   "min_history": 5,
   "tell_late_s": 600,
   "rule": "A range, with its reasons. A customer is told once when it will be late, before the promised time, and again only when it changes by as much."
+ },
+ "times": {
+  "min_trips": 5,
+  "band_min": 60,
+  "step_min": 30,
+  "ahead_min": 720,
+  "worth_s": 300,
+  "worth_bp": 1000,
+  "least_bp": 3000,
+  "most_bp": 50000,
+  "near_udeg": 5000,
+  "keep": 2000,
+  "min_vehicles": 5,
+  "wait_window_s": 86400,
+  "wait_max_s": 604800,
+  "days": [
+   "work",
+   "weekend",
+   "holiday",
+   "market"
+  ],
+  "rule": "Best time to leave comes only from at least five finished trips on the same way, near the same hour, on the same kind of day. A usual wait comes only from five different vehicles in the last day. A person's own trips are kept only after they ask, on their device. Said as usual, never as a promise."
  },
  "screen": {
   "cell_px": 64,
@@ -1243,6 +1324,15 @@
    "already_right",
    "harmful"
   ],
+  "feeds": {
+   "countries_official": {"source": "official", "kinds": ["country", "region"], "what": "The United Nations' and ISO 3166 lists of countries and their parts"},
+   "open_map": {"source": "open_map", "kinds": ["town", "area", "street", "road", "station", "water", "place"], "what": "The open map's daily changes, with its old names"},
+   "towns_open": {"source": "open_map", "kinds": ["town", "area", "water"], "what": "GeoNames' daily changes, with their days"},
+   "councils": {"source": "official", "kinds": ["town", "area", "street", "road", "station"], "what": "Notices of councils and road offices"}
+  },
+  "feeds_note": "Read once a day (services/map_cloud.py read_names). A feed only says a name and then follows the rules above like anyone else. A name a feed takes back before it shows is dropped, so a joke in the open map never shows. A feed that does not answer changes nothing and is read again from the same point. Real feeds are joined with the online account.",
+  "feed_quiet_days": 3,
+  "feed_most": 5000,
   "check_every_s": 86400,
   "stale_days": {
    "country": 7,

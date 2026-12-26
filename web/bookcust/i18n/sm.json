@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Pe tusa ma le {min} minute, {far}",
   "bc_advert": "Faʻasalalauga",
@@ -252,8 +252,6 @@
   "bc_m_phone": "O lenei feʻau e manaʻo e te faʻaauau i se isi mea.",
   "bc_map": "Faʻafanua",
   "bc_map_all": "Faaali uma",
-  "bc_map_in": "Faalatalata",
-  "bc_map_out": "Faamamao",
   "bc_mine": "Aʻu faʻapolopologa",
   "bc_mine_none": "E leʻi iai ni au faʻapolopologa",
   "bc_more": "Isi filifiliga",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "f6d8120f1c28b1c97cd78d00d636adb305bc6fe588c1b98d9a71414f9f514a03",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -338,7 +338,7 @@
   "ws_ck_kind_your_choice_about": "Ils retiennent les choix que vous avez faits, pour ne pas les refaire sur cet appareil. Effacer mes réglages les supprime.",
   "ws_ck_lead": "LynkOmni ne suit personne, il n'y a donc pas de bannière de cookies. Voici tout ce que LynkOmni garde sur votre appareil, et pourquoi.",
   "ws_ck_map": "Vos couleurs de carte, vos distances et votre choix de voix",
-  "ws_ck_map_areas": "Les zones de carte que vous avez enregistrées pour les utiliser sans internet",
+  "ws_ck_map_areas": "Les zones de la carte que vous avez dessinées ou enregistrées pour l'usage sans Internet",
   "ws_ck_map_mine": "Vos propres lieux et listes sur la carte",
   "ws_ck_menu_pins": "Les éléments que vous avez épinglés dans les longs menus",
   "ws_ck_menu_recent": "Si les menus montrent ce que vous avez ouvert récemment",

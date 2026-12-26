@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Environ {min} min, {far}",
   "bc_advert": "Publicité",
@@ -252,8 +252,6 @@
   "bc_m_phone": "Ce message veut que vous continuiez ailleurs.",
   "bc_map": "Carte",
   "bc_map_all": "Tout afficher",
-  "bc_map_in": "Zoom avant",
-  "bc_map_out": "Zoom arrière",
   "bc_mine": "Mes réservations",
   "bc_mine_none": "Vous n’avez pas encore de réservation",
   "bc_more": "Plus de choix",

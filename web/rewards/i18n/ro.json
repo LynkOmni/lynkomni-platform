@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Scoateți ziua mea de naștere",
   "rw_birthday_why": "Dați ziua și luna, niciodată anul, și primiți: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Sunteți offline.",
   "rw_why_once_a_year": "O zi de naștere se poate schimba o dată pe an.",
   "rw_why_percent": "Punctele în plus sunt de la 0 la 200%.",
-  "rw_why_points": "Punctele au nevoie de o sumă peste zero și de 1 până la 1,000 de puncte pentru ea.",
+  "rw_why_points": "Punctele au nevoie de o sumă peste zero și de 1 până la 1000 de puncte pentru ea.",
   "rw_why_points_first": "Nivelurile și recompensele au nevoie de puncte. Completați întâi punctele.",
   "rw_why_role": "Doar proprietarul sau un manager poate face asta.",
   "rw_why_state": "Acest lucru nu se poate face acum.",

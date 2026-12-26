@@ -1,21 +1,26 @@
-/* The map on LynkMotion's screens and LynkCRM's customer map (ts/src/fleetmap.ts). The picture itself is LynkMap's; it never turns round in a right-to-left language. */
-.fm { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
-.fm-map { position: relative; direction: ltr; block-size: 340px; overflow: hidden; }
-.fm-map canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; touch-action: none; }
-.fm-marks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.fm-mark { display: grid; place-items: center; min-inline-size: 34px; block-size: 34px; padding: 0 4px; border-radius: var(--radius-pill); border: 3px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 15px/1 var(--font-body); white-space: nowrap; }
-.fm-mark.still, .fm-mark.stop { border-radius: var(--radius-small); }
-.fm-mark.still, .fm-mark.silent { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); }
-.fm-mark.silent, .fm-mark.rough { border-style: dashed; }
-.fm-mark.rough { min-inline-size: 16px; block-size: 16px; padding: 0; border-width: 2px; border-color: var(--text-primary); background: var(--bg-surface); }
-.fm-mark.word { border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); min-inline-size: 28px; block-size: 28px; }
-.fm-scale { position: absolute; left: 10px; bottom: 8px; display: grid; gap: 2px; padding: 3px 6px; border-radius: var(--radius-small); background: var(--bg-base); color: var(--text-primary); }
-.fm-scale i { display: block; block-size: 6px; border: 2px solid var(--text-primary); border-block-start: 0; } .fm-scale b { font: 600 12px/1.2 var(--font-body); }
-.fm-foot { padding: 8px 10px; }
-.fm-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The map on a service's own screen (ts/src/fleetmap.ts): the full LynkMap frame (web/shell/map.css) in a page, and the marks a service puts on it. */
+.mp.mp-pane { block-size: 480px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); }
+.mp.mp-pane.mp-full { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 40; border: 0; border-radius: 0; } body > .mp.mp-pane.mp-full { position: fixed; inset: 0; block-size: auto; }
+.mp-pane .mp-panel.low { display: none; }
+/* while a person measures or draws, a tap on a mark is a tap on the map, and only nearer, farther, full screen and More (which brings the panel back) stay on it */
+.mp-pane[data-tap="true"] .fm-mark { pointer-events: none; opacity: .75; }
+.mp-pane[data-tap="true"]:not([data-narrow="true"]) > .mp-tools button:not([data-act="map:in"], [data-act="map:out"], [data-act="map:full"], [data-act="map:more"]) { display: none; }
+.mp-pane:not([data-narrow="true"]) > .mp-tools [data-act="map:more"] { grid-column: 1 / -1; }
+/* Narrow: the tools stand under the map, not on it. */
+.mp.mp-pane[data-narrow="true"]:not(.mp-full) { block-size: 600px; }
+.mp-pane[data-narrow="true"] > .mp-map { inset-block-end: var(--mp-tools, 170px); }
+.mp-pane[data-narrow="true"] > .mp-tools { inset: auto 0 0; display: flex; flex-wrap: wrap; padding: 8px; background: var(--bg-base); border-block-start: 1px solid var(--border-subtle); }
+.mp-pane[data-narrow="true"] > .mp-tools button { flex: 1 1 22%; box-shadow: none; } .mp.mp-pane[data-narrow="true"] .mp-tools button { min-inline-size: min-content; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.mp-pane[data-narrow="true"] > :is(.mp-xy, .mp-says) { max-inline-size: calc(100% - 20px); }
+.mp .fm-mark { display: grid; place-items: center; min-inline-size: 34px; block-size: 34px; padding: 0 4px; border-radius: var(--radius-pill); border: 3px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 15px/1 var(--font-body); white-space: nowrap; }
+.mp .fm-mark.still, .mp .fm-mark.stop { border-radius: var(--radius-small); }
+.mp .fm-mark.still, .mp .fm-mark.silent { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); }
+.mp .fm-mark.silent, .mp .fm-mark.rough { border-style: dashed; }
+.mp .fm-mark.rough { min-inline-size: 16px; block-size: 16px; padding: 0; border-width: 2px; border-color: var(--text-primary); background: var(--bg-surface); }
+.mp .fm-mark.word { border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); min-inline-size: 28px; block-size: 28px; }
 /* A mark with a name is a button: a finger's room round it, the chosen one ringed and ticked, never colour alone. */
-button.fm-mark { pointer-events: auto; cursor: pointer; margin: 0; min-block-size: 0; } button.fm-mark::before { content: ""; position: absolute; inset: -5px; }
-.fm-mark.many { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-small); }
-button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"]) { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 0 0 3px var(--brand-primary); z-index: 1; } button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"])::after { content: "✓"; position: absolute; inset-block-start: -13px; right: -13px; inline-size: 20px; block-size: 20px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
-button.fm-mark:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; z-index: 1; }
-button.fm-mark[aria-pressed="mixed"]::after { content: "–"; }
+.mp button.fm-mark { pointer-events: auto; cursor: pointer; margin: 0; min-block-size: 0; } .mp button.fm-mark::before { content: ""; position: absolute; inset: -5px; }
+.mp .fm-mark.many { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-small); }
+.mp button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"]) { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 0 0 3px var(--brand-primary); z-index: 1; } .mp button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"])::after { content: "✓"; position: absolute; inset-block-start: -13px; right: -13px; inline-size: 20px; block-size: 20px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
+.mp button.fm-mark:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; z-index: 1; }
+.mp button.fm-mark[aria-pressed="mixed"]::after { content: "–"; }

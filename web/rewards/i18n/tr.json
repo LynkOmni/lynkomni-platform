@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "381852ab92f7163a1cfeddf801ffa5821cf57fc8b40e7e9f0e7ec574dae814e0",
+ "source_sha256": "6bda83c71e99daf78d41385ca3827ce9fc21a312d327911d0a6b576e68878d79",
  "texts": {
   "rw_birthday_off": "Doğum günümü kaldır",
   "rw_birthday_why": "Günü ve ayı verin, yılı asla vermeyin ve şunu alın: {gift}.",
@@ -166,7 +166,7 @@
   "rw_why_offline": "Çevrimdışısınız.",
   "rw_why_once_a_year": "Doğum günü yılda bir kez değiştirilebilir.",
   "rw_why_percent": "Ek puan 0 ile %200 arasındadır.",
-  "rw_why_points": "Puanlar için sıfırdan büyük bir tutar ve karşılığında 1 ile 1,000 arası puan gerekir.",
+  "rw_why_points": "Puanlar için sıfırdan büyük bir tutar ve karşılığında 1 ile 1000 arası puan gerekir.",
   "rw_why_points_first": "Seviyeler ve ödüller için puan gerekir. Önce puanları doldurun.",
   "rw_why_role": "Bunu yalnızca sahibi veya bir yönetici yapabilir.",
   "rw_why_state": "Bu şu anda yapılamaz.",

@@ -6,7 +6,7 @@
  "native": "Português",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Cliente profissional",
+  "adp_a_client": "Cliente",
   "adp_a_own": "O meu próprio negócio",
   "adp_a_wait": "À espera do sim do cliente",
   "adp_about": "De que se trata?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "Sondagens e jogos",
   "adp_fam_leads": "Formulários e chamadas",
   "adp_fam_messages": "Mensagens",
-  "adp_fam_search": "Procurar",
+  "adp_fam_search": "Pesquisa",
   "adp_fam_shopping": "Produtos",
   "adp_fam_short": "Vídeo curto",
   "adp_fam_sound": "Som",

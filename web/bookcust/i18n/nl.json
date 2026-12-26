@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Ongeveer {min} min, {far}",
   "bc_advert": "Advertentie",
@@ -252,8 +252,6 @@
   "bc_m_phone": "Dit bericht wil dat u ergens anders verdergaat.",
   "bc_map": "Kaart",
   "bc_map_all": "Alles tonen",
-  "bc_map_in": "Inzoomen",
-  "bc_map_out": "Uitzoomen",
   "bc_mine": "Mijn boekingen",
   "bc_mine_none": "U hebt nog geen boekingen",
   "bc_more": "Meer keuzes",
