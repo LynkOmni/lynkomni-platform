@@ -607,9 +607,9 @@ body { margin: 0; min-height: 100vh; }
 .fm-foot { padding: 8px 10px; }
 .fm-tools { display: flex; flex-wrap: wrap; gap: 8px; }
 /* A mark with a name is a button: a finger's room round it, the chosen one ringed and ticked, never colour alone. */
-button.fm-mark { pointer-events: auto; cursor: pointer; margin: 0; min-block-size: 0; } button.fm-mark::before { content: ""; position: absolute; inset: -5px; }
+button.fm-mark { pointer-events: auto; cursor: pointer; margin: 0; min-inline-size: 44px; min-block-size: 44px; }   /* the mark is as large as its tap area, so nothing sticks out of it */
 .fm-mark.many { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-small); }
-button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"]) { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 0 0 3px var(--brand-primary); z-index: 1; } button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"])::after { content: "✓"; position: absolute; inset-block-start: -13px; right: -13px; inline-size: 20px; block-size: 20px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
+button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"]) { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 0 0 3px var(--brand-primary); z-index: 1; } button.fm-mark:is([aria-pressed="true"], [aria-pressed="mixed"])::after { content: "✓"; position: absolute; inset-block-start: -13px; right: 0; inline-size: 20px; block-size: 20px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
 button.fm-mark:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; z-index: 1; }
 button.fm-mark[aria-pressed="mixed"]::after { content: "–"; }
 
@@ -1525,8 +1525,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
-.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
 .pc .lf-msg + .lf-msg { margin-block-start: 8px; }
+.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }

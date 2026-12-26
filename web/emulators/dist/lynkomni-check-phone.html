@@ -879,7 +879,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
 .ln-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-block: 10px 6px; } .ln-seat { min-block-size: 44px; padding: 0; border: 1px solid var(--border-input); border-radius: var(--radius-small); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }   /* the seats of a bus, by their numbers */
 .ln-seat[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .ln-seat:disabled { background: var(--bg-subtle); color: var(--text-secondary); text-decoration: line-through; cursor: default; } .ln-women, .ln-wheelchair { border-width: 2px; border-style: double; }
-.of-table:not(.of-stack) td:last-child:has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
+.of-table:not(.of-stack) td:last-child:not(.dg-act):has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
 
 /* How people find you (ts/src/foundview.ts): groups as bars, the days as columns. */
 .hf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .hf-total strong { font: 700 34px/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }

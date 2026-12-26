@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5ZuN2KFDOb1Mw/UD5in4NvjlSs353WBbOf2r2gNJ03Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oSxVFHtWqz3Ae+caBnC3SU58KdFYo/NfLTXpvNm9gDI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -1609,7 +1609,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 
 /* The Back arrow that names where it goes (ts/src/wayback.ts). */
 nav.crumbs.compact.way-back { margin: 0 0 4px; padding: 0; }
-.crumbs.way-back button { display: inline-flex; align-items: center; gap: 4px; max-inline-size: 100%; min-block-size: var(--touch-target); margin: 0; padding: 0; border: 0; background: none; color: var(--brand-ink); font-family: inherit; font-size: 14px; font-weight: 500; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+.crumbs.way-back button { display: inline-flex; align-items: center; gap: 4px; max-inline-size: 100%; min-inline-size: var(--touch-target); min-block-size: var(--touch-target); margin: 0; padding: 0; border: 0; background: none; color: var(--brand-ink); font-family: inherit; font-size: 14px; font-weight: 500; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
 .lf-msg.gap { margin-block: 12px; }
 
 /* Profile pictures, logos, covers and the Brand settings page (PROFILE AND BRAND UPDATE, blueprint 106; ts/src/brandview.ts).
@@ -11702,7 +11702,7 @@ function wireBrowserBar(doc, ways) {
 const wbEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function wayBackHtml(look, to, act = "way:back") {
     const name = to === null ? "" : look.name(to);
-    return name ? `<nav class="crumbs compact way-back" aria-label="${wbEsc(look.t("key_back"))}" data-order="fixed" data-why="steps"><button type="button" data-act="${wbEsc(act)}" aria-label="${wbEsc(`${look.t("key_back")}: ${name}`)}"><span aria-hidden="true">‹</span> ${wbEsc(name)}</button></nav>` : "";
+    return name ? `<nav class="crumbs compact way-back" aria-label="${wbEsc(look.t("nv_back"))}" data-order="fixed" data-why="steps"><button type="button" data-act="${wbEsc(act)}" aria-label="${wbEsc(`${look.t("nv_back")}: ${name}`)}"><span aria-hidden="true">‹</span> ${wbEsc(name)}</button></nav>` : "";
 }
 function wayRecent(look, recent, here) {
     if (!menuRecentOn())

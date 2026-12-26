@@ -2,6 +2,15 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.461.2 (2026-12-26)
+Repairs found by the watch and by the account page's own walk.
+- LynkCRM's map: a mark is as large as the area a finger can press, and the tick stays on its corner.
+- LynkAssist's AI agents and LynkProperty's owners fit in every language. The owners' list turns into cards when its room is narrow.
+- Chats: a link in a message is as easy to press as a button.
+- The account page on a phone: the Back arrow is read aloud as a word, and a short name beside it is wide enough to press. The word check now looks at phone size too.
+- The hospital ward: when help outlines a part of the screen, the outline stays, also when the minute changes.
+- The test of the account page follows the addresses to their own page.
+
 ## v0.461.1 (2026-12-25)
 Repairs found by the checks.
 - When a short message on the business phone, the counter tablet or the POS terminal ends, only the message goes. The page no longer jumps to the top.

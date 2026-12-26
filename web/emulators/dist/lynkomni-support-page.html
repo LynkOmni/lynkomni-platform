@@ -1442,8 +1442,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
-.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
 .pc .lf-msg + .lf-msg { margin-block-start: 8px; }
+.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */
 
 /* The support page in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
 .phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }

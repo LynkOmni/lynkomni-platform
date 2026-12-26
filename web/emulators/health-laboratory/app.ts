@@ -126,12 +126,12 @@ const usualTag = (x: string, v: number): string => { const u = L.usual(x, v); re
 let BOX: MedAlertBox | null = null; const BELL = new AlertBell();
 const host = (): MedAlertHost => ({ t, me: me(), line: ["ama", "nia"], people: [...TEAM, ...CARE], name: who, num, when: (m) => C.clock(m * 60_000), text: (o) => t("lb_critical", { name: name(o.p), test: testWord(o.test), n: val(o.test, o.result ?? 0) }), typed: S.f.al_text ?? "", box: BOX });
 const calls = (): string => (!hidden() ? medAlertsHtml(M, host()) : "");
-/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types. */
+/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types or while help outlines a part. */
 let MINUTE = 0;
 function ringNow(): void {
   if (!GATE.open || !(!hidden())) return;
   const s = BELL.due(medAlertCards(M, host())); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
-  if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && M.dangerous([]).length) draw(); }
+  if (now() !== MINUTE && !document.querySelector(".mo-found")) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && M.dangerous([]).length) draw(); }
 }
 function todo(): string {
   const lab = role() === "laboratory", all = hidden() ? [] : L.waiting().filter((x) => lab || x.state === "to_take" || x.state === "taken"), tubes = lab ? L.waiting().filter((x) => x.state === "taken" || x.state === "here").map((x) => x.no!).slice(0, 2) : [];
