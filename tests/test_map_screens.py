@@ -622,6 +622,32 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_shops_on_the_map(self):
+        """MAP 21: businesses that put themselves on the map, found by what they offer, with hours and stars said honestly."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='shops']`).click()")
+            pg.wait_for_timeout(1200)
+            self.assertEqual(pg.locator("#mpShops .mp-opt").count(), 4)
+            said = pg.inner_text("#mpShops")
+            self.assertIn("Fewer than 5 reviews", said)
+            self.assertRegex(said, r"4\.5 of 5, from 38 reviews")
+            pg.fill("#mp-shop", "bred")
+            pg.click('[data-act="map:shops"]')
+            pg.wait_for_timeout(300)
+            self.assertEqual(pg.locator("#mpShops .mp-opt").count(), 2, "a misspelt word finds the two that sell bread")
+            pg.fill("#mp-shop", "piano")
+            pg.click('[data-act="map:shops"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("Nothing found near here.", pg.inner_text("#mpShops"))
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

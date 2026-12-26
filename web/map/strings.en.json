@@ -534,5 +534,15 @@
  "mp_ex_no": "Not measured in this country yet.",
  "mp_ph": "Photo of the gate",
  "mp_ph_of": "The gate: {name}",
- "mp_ph_why": "It helps a driver find the door. Show no people and no number plates. Only you and those you send this place to see it."
+ "mp_ph_why": "It helps a driver find the door. Show no people and no number plates. Only you and those you send this place to see it.",
+ "mp_bz_h": "Shops and services",
+ "mp_bz_what": "What are you looking for?",
+ "mp_bz_hint": "Bread, haircut, tyres",
+ "mp_bz_now": "Open now",
+ "mp_bz_until": "Open until {time}",
+ "mp_bz_opens": "Opens {time}",
+ "mp_bz_stars": "{x} of 5, from {n} reviews",
+ "mp_bz_few": "Fewer than 5 reviews",
+ "mp_bz_none": "Nothing found near here.",
+ "mp_bz_rule": "Only businesses that put themselves on the map. Reviews come only from people who bought or visited, and nobody can pay for a higher place."
 }

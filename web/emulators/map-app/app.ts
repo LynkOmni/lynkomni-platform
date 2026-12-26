@@ -21,7 +21,7 @@ import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { MapView } from "../../../ts/src/mapview.js";
 
 declare const DATA: Build & { map: { currency: string; tiers: string[]; cents: number[]; features: TierFeatures[] | null; yearMonths: number; best: string; apiFree: number; api: [string, number][] } };
-const STAGES = ["explore", "place", "style", "route", "when", "nextweek", "traffic", "border", "located", "noplace", "guide", "lost", "arrived", "track", "unit", "team", "areas", "day", "sales", "files", "shop", "visit", "check", "changes", "plans"] as const;
+const STAGES = ["explore", "place", "style", "route", "when", "nextweek", "traffic", "shops", "border", "located", "noplace", "guide", "lost", "arrived", "track", "unit", "team", "areas", "day", "sales", "files", "shop", "visit", "check", "changes", "plans"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "explore", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;

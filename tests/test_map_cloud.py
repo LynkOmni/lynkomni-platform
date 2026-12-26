@@ -62,6 +62,15 @@ class OnThePlatform(unittest.TestCase):
         for bad in (("", AT), ("x", [91_000_000, 0]), ("x", [1.5, 2])):
             with self.assertRaises(ValueError): self.c.put("ama", "home", *bad, now=T0)
 
+    def test_a_business_puts_itself_on_the_map_and_takes_itself_off(self):
+        box, c = [-90_000_000, -180_000_000, 90_000_000, 180_000_000], self.c; a = c.put(self.m, "shop", "Safi", AT, "Market", public=True, now=T0)["place_id"]; b = c.put(self.m, "warehouse", "Depot", AT, now=T0)["place_id"]
+        self.assertEqual(c.businesses(box), []); self.assertTrue(c.on_the_map(self.m, a, ["bread", " cakes "], [{"day": 1, "open": 480, "close": 1020}]))
+        self.assertEqual(c.businesses(box, lambda m: (6, 27) if m == self.m else (0, 0)), [{"id": a, "name": "Safi", "at": AT, "offers": ["bread", "cakes"], "hours": [{"day": 1, "open": 480, "close": 1020}], "reviews": 6, "stars_sum": 27}])
+        self.assertEqual(c.businesses([80_000_000, 0, 81_000_000, 1]), [])
+        for bad in ((b, ["x"], None), (a, [], None), (a, ["y" * 41], None), (a, ["x"], [{"day": 7, "open": 0, "close": 1}]), (a, ["x"], [{"day": 1, "open": 9, "close": 9}])):
+            with self.assertRaises(ValueError): c.on_the_map(self.m, *bad)
+        self.assertFalse(c.on_the_map(self.m, a, None)); self.assertEqual(c.businesses(box), []); c.on_the_map(self.m, a, ["bread"]); c.put(self.m, "shop", "Safi", AT, "Market", public=False, place_id=a, now=T0); self.assertEqual(c.businesses(box), [], "no longer shown is no longer on the map")
+
     def test_a_photo_of_the_gate_goes_with_the_link_and_with_the_place(self):
         from services.images import PictureRefused
         from tools import picture_samples as S

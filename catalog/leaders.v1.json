@@ -2751,9 +2751,9 @@
     {
      "id": "places",
      "leader": "Hundreds of millions of places with hours, photos and reviews",
-     "lynkomni": "Not yet: open place data joined with LynkMarket, Storefront and LynkPOS businesses, and reviews only from real customers",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Businesses put themselves on the map with their words, hours and gate photo; found by what they offer, open and nearest first, stars only from five reviews of real buyers; open place data for every country comes with LynkOmni's own street map",
+     "built": true,
+     "where": "ts/src/mapshops.ts; services/map_cloud.py businesses"
     },
     {
      "id": "map_api",

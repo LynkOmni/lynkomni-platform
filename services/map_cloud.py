@@ -30,6 +30,7 @@ class MapCloud:
         create table if not exists map_link(digest text primary key, owner text, place_id text, ends integer, off integer);
         create table if not exists map_share(share_id text primary key, who text, viewers text, ends integer, off integer);
         create table if not exists map_report(road text, kind text, t integer, by_digest text, gone integer, checker integer);
+        create table if not exists map_shop(place_id text primary key, owner text, offers text, hours text);
         create table if not exists map_pass(road text, by_digest text, t integer, mms integer);
         create table if not exists map_trip(country text, by_digest text, day integer, planned_s integer, took_s integer);
         create table if not exists map_helps(who text primary key);
@@ -78,6 +79,29 @@ class MapCloud:
         """What a customer sees of a business: only what it chose to show."""
         return [{k: p[k] for k in ("place_id", "kind", "name", "at", "landmark")} for p in s.places(owner) if p["public"]]
 
+    def on_the_map(s, owner, place_id, offers, hours=None):
+        """A business puts one of its shown places on the map for everyone, with its own words for what it offers and its hours
+        [{day, open, close}] in minutes. None as offers takes it off again."""
+        p, X = s.get(owner, place_id), R.MAP["shops"]
+        if offers is None:
+            s.db.execute("delete from map_shop where place_id=? and owner=?", (place_id, owner)); s.db.commit(); return False
+        if not p or not p["public"]: raise ValueError("not_shown")
+        words = [w.strip() for w in offers]
+        if not 1 <= len(words) <= X["offers_most"] or any(not w or len(w) > X["offer_max"] for w in words): raise ValueError("offers")
+        for h in hours or []:
+            if any(type(h.get(k)) is not int for k in ("day", "open", "close")) or not (0 <= h["day"] <= 6 and 0 <= h["open"] < h["close"] <= 2880): raise ValueError("hours")
+        s.db.execute("insert or replace into map_shop values(?,?,?,?)", (place_id, owner, json.dumps(words), json.dumps(hours) if hours is not None else None)); s.db.commit(); return True
+
+    def businesses(s, box, stars=None):
+        """Everyone's view of an area [south, west, north, east]: name, place, offers, hours and, from stars(owner), the reviews of real buyers."""
+        out = []
+        for pid, owner, offers, hours in s.db.execute("select place_id, owner, offers, hours from map_shop order by place_id").fetchall():
+            p = s.get(owner, pid)
+            if not p or not p["public"] or not (box[0] <= p["at"][0] <= box[2] and box[1] <= p["at"][1] <= box[3]): continue
+            n, total = stars(owner) if stars else (0, 0)
+            out.append({"id": pid, "name": p["name"], "at": p["at"], "offers": json.loads(offers), "hours": json.loads(hours) if hours else None, "reviews": n, "stars_sum": total})
+        return out
+
     def photo(s, owner, place_id, data, ask=False):
         """A photo of the gate, by the picture rules of the whole platform (services/images.py); a new one takes the place of the old, None takes it away. ask: the
         person believes the scan is wrong (a house number is writing too); the photo stays hidden until a person at LynkOmni decides."""
@@ -88,7 +112,7 @@ class MapCloud:
     def remove(s, owner, place_id):
         r = s._row(owner, place_id)
         if not r: return False
-        s.photo(owner, place_id, None)
+        s.photo(owner, place_id, None); s.db.execute("delete from map_shop where place_id=?", (place_id,))
         for q in ("delete from map_place where place_id=?", "delete from map_list where place_id=?", "delete from map_link where place_id=?"): s.db.execute(q, (place_id,))
         s.db.execute("delete from pii_vault where ref=?", (r["ref"],)); s.db.commit()
         return True

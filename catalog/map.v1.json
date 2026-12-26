@@ -289,6 +289,14 @@
   },
   "rule": "Speeds come only from vehicles whose driver chose to share them, with a name that changes every trip, never a person or a position. They are used only for the part of a way reached within ahead_s, and only ever make a planned time longer."
  },
+ "shops": {
+  "within_m": 25000,
+  "most": 20,
+  "stars_from": 5,
+  "offers_most": 20,
+  "offer_max": 40,
+  "rule": "Only businesses that put themselves on the map, with the hours and words they gave. Stars only from stars_from reviews of people who bought or visited. The nearest open one comes first and nobody can pay for a higher place."
+ },
  "exact": {
   "within_bp": 1000,
   "min_trips": 30,
