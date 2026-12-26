@@ -1,0 +1,186 @@
+"""One order with several sellers in the cloud, begun from a layout (LL piece 5: E1, E2, E3, E13, E14, F1; owner locked 26 December 2026; section 8). The rules are
+core/layout_order.py. Each service keeps its own work and answers through a door: hire things through the Suppliers' Calendar, halls through the halls that a business listed,
+and every other earning through the door its service hands in (rooms, rides, goods, verified deliverers). A seller hears of an order only when the host sends it, and then sees
+the number of things, the date and the area: never the host, a guest or the layout. A price is worked out here, never taken from the page. Money goes only through
+services/layout_money.py, and a part is booked only on the partner's own answer."""
+import time
+
+from core import layout_money as LM
+from core import layout_order as LO
+from services.improvements import Table
+from services.layouts import Refused
+
+
+class LayoutOrders:
+    def __init__(s, platform):
+        db = platform.c.store.db; s.p, s.h, s.o = platform, Table(db, "lo_halls"), Table(db, "lo_orders"); s.doors = {"E1h": s._hire, "E2": s._hall}
+        s.verified = lambda seller: True                                                # LynkCheck's own answer is handed in; a seller it stopped gets no new order
+
+    def door(s, earning, f):
+        """f(what, part, order): what is price, hold, confirm or release. price gives {"amount", "free_days", "keep_bp"} or None when it cannot be done."""
+        if earning not in LM.EARN: raise ValueError(earning)
+        s.doors[earning] = f if earning != "E14" else lambda what, part, o: None if not s.p.deliverers.may_deliver(part["seller"], o["now"]) else f(what, part, o)    # only fully verified deliverers
+
+    # ---- hire things and halls
+    def _hire(s, what, part, o):
+        S = s.p.supply; day = o["day"]; last = o["last"]
+        if what == "price":
+            n = 0
+            for thing, k in part["things"].items():
+                x = S.x.get(thing)
+                if x is None or x["by"] != part["seller"] or S.free(thing, day, last, o["at"]) < k: return None
+                n += x["price"] * k * (last - day + 1)
+            return {"amount": n, "free_days": 7, "keep_bp": 0} if n else None
+        for thing, k in part["things"].items():
+            ref = f"{o['ref']}|{part['id']}|{thing}"
+            if what == "hold": S.hold(ref, thing, k, day, last, o["now"])
+            elif what == "confirm": S.hold(ref, thing, k, day, last, o["now"]); S.confirm(ref, o["now"])        # a hold that ran out is taken again only while it is free
+            else: S.release(ref)
+        return True
+
+    def hall(s, m, by, i, x):
+        """A hall that a business lets: how many people, its size in centimetres, its price for a day, how long cancelling is free and what is kept after that."""
+        s.p.layout_money._may(m, by)
+        if any(isinstance(x.get(k), bool) or not isinstance(x.get(k), int) or x[k] < 0 for k in ("most", "w", "h", "price", "free_days", "keep_bp")) or x["keep_bp"] > 10000 or not x["price"]: raise Refused("number")
+        s.h.put(f"{m}|{i}", {**{k: x[k] for k in ("most", "w", "h", "price", "free_days", "keep_bp")}, "m": m, "days": {}, "metres": x.get("metres", 0), "stars": x.get("stars", 0)}); return f"{m}|{i}"
+
+    def halls(s, need, day):
+        """Find A Hall For This Layout: where it fits on that day, in the usual order. Nobody pays to stand higher."""
+        l = []
+        for i, x in s.h.items():
+            u = LO.hall_fits(x, need)
+            if u is not None and str(day) not in x["days"] and s.verified(x["m"]): l.append({"id": i, "unfit": u, "metres": x["metres"], "price": x["price"], "stars": x["stars"]})
+        return LO.best(l)
+
+    def _hall(s, what, part, o):
+        x = s.h.get(part["hall"]); d = str(o["day"])
+        if x is None or x["m"] != part["seller"]: return None
+        ref = f"{o['ref']}|{part['id']}"; mine = x["days"].get(d)
+        if what == "price": return None if (mine and mine[0] != ref) or LO.hall_fits(x, o["need"]) is None else {"amount": x["price"], "free_days": x["free_days"], "keep_bp": x["keep_bp"]}
+        if what == "hold":
+            if mine and mine[0] != ref: raise Refused("taken")
+            x["days"] = {**x["days"], d: [ref, "held"]}
+        elif what == "confirm":
+            if mine and mine[0] != ref: raise Refused("taken")
+            x["days"] = {**x["days"], d: [ref, "booked"]}
+        elif mine and mine[0] == ref: x["days"] = {k: v for k, v in x["days"].items() if k != d}
+        return True
+
+    # ---- the order
+    def _get(s, ref):
+        r = s.o.get(ref)
+        if r is None: raise Refused("none")
+        return r
+
+    def _host(s, ref, who):
+        r = s._get(ref)
+        if r["who"] != who: raise Refused("none")
+        return r
+
+    def _do(s, f, *a):
+        try: return f(*a)
+        except LO.Bad as e: raise Refused(str(e))
+
+    def _ask(s, what, r, i, now): return s.doors[r["extra"][i]["earning"]](what, {**r["extra"][i], "id": i}, {"ref": r["ref"], "day": r["day"], "last": r["last"], "need": r["need"], "at": now, "now": now})
+
+    def _part(s, r, i, x, now, instead=""):
+        if x["earning"] not in s.doors: raise Refused("soon")                            # no service or partner there yet: said so, never invented
+        if not s.verified(x["seller"]): raise Refused("not_verified")
+        r["extra"] = {**r["extra"], i: {k: v for k, v in x.items() if k != "pay"}}; p = s._ask("price", r, i, now)
+        if not p: raise Refused("cannot")
+        return LO.part(i, x["earning"], x["seller"], p["amount"], x.get("pay", "online"), max(0, r["day"] - p["free_days"]), p["keep_bp"], x.get("of", ""), instead)
+
+    def make(s, ref, who, day, need, area, parts, cur="USD", last=None, layout=None, now=None):
+        """parts: {id: {"earning", "seller", "pay", "of", and "things" or "hall" or what its door needs}}. need: people, w, h."""
+        t = int(time.time() if now is None else now); last = day if last is None else last
+        if s.o.get(ref) is not None: raise Refused("used")
+        if day < t // 86400 or not day <= last < day + 60: raise Refused("days")
+        r = {"ref": ref, "who": who, "day": day, "last": last, "need": {k: need[k] for k in ("people", "w", "h")}, "area": area.strip()[:60], "extra": {}, "layout": layout, "order": None}
+        l = [s._part(r, i, x, t) for i, x in parts.items()]; r["order"] = s._do(LO.order, ref, cur, l); s.o.put(ref, r); return dict(r["order"])
+
+    def send(s, ref, who, now=None):
+        t = int(time.time() if now is None else now); r = s._host(ref, who); new = [p["id"] for p in r["order"]["parts"] if p["state"] == "chosen"]; o = s._do(LO.ask, r["order"]); held = []
+        try:
+            for i in new: s._ask("hold", r, i, t); held.append(i)
+        except Refused:
+            for i in held: s._ask("release", r, i, t)
+            raise
+        for p in o["parts"]:
+            if p["id"] in new: s.p.layout_money.offer(f"{ref}|{p['id']}", p["seller"], p["earning"], p["amount"], o["cur"], p["pay"], now=t)
+        r["order"] = o; return dict(o)
+
+    def asked(s, m, by):
+        """What a seller sees of the orders that came to it: counts, date, area and its own figures. Nobody's name."""
+        s.p.layout_money._may(m, by); out = []
+        for ref, r in s.o.items():
+            for p in r["order"]["parts"]:
+                if p["seller"] == m and p["state"] not in ("chosen",): out.append({"ref": f"{ref}|{p['id']}", "earning": p["earning"], "day": r["day"], "last": r["last"], "area": r["area"], "people": r["need"]["people"], "things": r["extra"][p["id"]].get("things", {}), "state": p["state"], "terms": {k: s.p.layout_money.o.get(f"{ref}|{p['id']}")[k] for k in ("price", "charge", "share", "gets")}})
+        return out
+
+    def reply(s, m, by, ref, share, yes=True, now=None):
+        """The seller's own yes, to exactly the share that was shown; or its no, which gives the day free again."""
+        t = int(time.time() if now is None else now); ref, i = ref.rsplit("|", 1); r = s._get(ref); p = s._do(LO._get, r["order"], i)
+        if p["seller"] != m: raise Refused("none")
+        if yes: s.p.layout_money.yes(f"{ref}|{i}", m, by, share, t)
+        else: s.p.layout_money._may(m, by)
+        was = {q["id"]: q["state"] for q in r["order"]["parts"]}; r["order"] = s._do(LO.reply, r["order"], i, yes); s._freed(r, was, t); return dict(r["order"])
+
+    def _freed(s, r, was, t):
+        for q in r["order"]["parts"]:
+            if q["state"] in LO.ENDED and was.get(q["id"]) not in LO.ENDED: s._ask("release", r, q["id"], t)
+
+    def pay(s, ref, who, seen, now=None):
+        """The host pays the total that stood on the screen. Returns what goes to the partner; parts paid in person are booked now."""
+        t = int(time.time() if now is None else now); r = s._host(ref, who); o = s._do(LO.pay, r["order"], seen)
+        for p in o["parts"]:
+            if p["state"] in ("waiting", "booked"): s._ask("hold" if p["state"] == "waiting" else "confirm", r, p["id"], t)
+        r["order"] = o; s._kept(r, t); return o["due"]
+
+    def paid(s, ref, answer, amount, now=None):
+        """The partner's own answer, once. What can no longer be given is owed back at once, and the rest is booked."""
+        t = int(time.time() if now is None else now); r = s._get(ref); was = r["order"]; wait = [p["id"] for p in was["parts"] if p["state"] == "waiting"]; late = [p["id"] for p in was["parts"] if p.get("late")]
+        o = s._do(LO.paid, was, answer, amount)
+        if o is was: return dict(was)
+        for p in o["parts"]:
+            if p["id"] in wait + late: s.p.layout_money.paid(f"{ref}|{p['id']}", f"{answer}|{p['id']}", p["amount"], t)
+        for i in wait:
+            try: s._ask("confirm", r, i, t)
+            except Refused: o = LO.fail(o, i)
+        r["order"] = o; s._kept(r, t); return dict(o)
+
+    def not_paid(s, ref): r = s._get(ref); r["order"] = LO.unpaid(r["order"]); return dict(r["order"])
+
+    def _kept(s, r, t):
+        """F1: a layout through which something was booked is kept free for a year after the event."""
+        if r["layout"] and any(p["state"] == "booked" for p in r["order"]["parts"]): m, i = r["layout"]; s.p.saved_layouts.booked(m, i, (r["last"] + 1) * 86400)
+
+    def _ended(s, r, f, t, *a):
+        was = {q["id"]: q["state"] for q in r["order"]["parts"]}; r["order"] = s._do(f, r["order"], *a); s._freed(r, was, t); return dict(r["order"])
+
+    def fail(s, ref, m, by, i, now=None):
+        """The seller itself says that it cannot do it. All of this part is owed back; the others stay."""
+        r = s._get(ref); s.p.layout_money._may(m, by)
+        if LO._get(r["order"], i)["seller"] != m: raise Refused("none")
+        return s._ended(r, LO.fail, int(time.time() if now is None else now), i)
+
+    def cancel(s, ref, who, i, now=None):
+        t = int(time.time() if now is None else now); o = s._ended(s._host(ref, who), LO.cancel, t, i, t // 86400); s._fee(ref, o, i, t); return o
+
+    def _fee(s, ref, o, i, now):
+        """What a seller keeps after a late cancelling is its own from that day, and so is LynkOmni's part of it."""
+        p = LO._get(o, i)
+        if p["state"] == "cancelled" and p["owed"] == p["back"] < p["amount"] and p["pay"] == "online": s.p.layout_money.done(f"{ref}|{i}", now)
+
+    def owed(s, ref): return [[p["id"], p["owed"] - p["back"]] for p in s._get(ref)["order"]["parts"] if p["owed"] > p["back"]]
+
+    def given_back(s, ref, i, answer, amount, now=None):
+        """The partner's answer to a refund of one part: LynkOmni's share goes back in the same step."""
+        r = s._get(ref); o = s._do(LO.given_back, r["order"], i, answer, amount)
+        if o is not r["order"]: s.p.layout_money.given_back(f"{ref}|{i}", answer, amount, now); r["order"] = o; s._fee(ref, o, i, now)
+        return dict(o)
+
+    def done(s, ref, i, now=None): r = s._get(ref); r["order"] = s._do(LO.done, r["order"], i); s.p.layout_money.done(f"{ref}|{i}", now); return dict(r["order"])
+
+    def replace(s, ref, who, i, new, x, now=None):
+        """Another seller for a part that failed or was refused. It is chosen and priced here, and sent only when the host presses send again."""
+        t = int(time.time() if now is None else now); r = s._host(ref, who); p = s._part(r, new, x, t, i); r["order"] = s._do(LO.replace, r["order"], i, p); return dict(r["order"])

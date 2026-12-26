@@ -161,6 +161,8 @@ class Platform(_Base):
         from services.supply_calendar import SupplyCalendar
         from services.layout_money import LayoutMoney
         s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
+        from services.layout_orders import LayoutOrders
+        s.layout_orders = LayoutOrders(s)                      # one order with several sellers, begun from a layout (LL)
         s.supply = SupplyCalendar(s)                          # what suppliers hire out and how many are free on each day (LL, E16)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.supply.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])
