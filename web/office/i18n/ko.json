@@ -8432,7 +8432,7 @@
   "pp_d_less": "{amount} 제안하기",
   "pp_d_let": "LynkSupport에 맡기기",
   "pp_d_offer": "판매자가 {amount} 반환을 제안합니다.",
-  "pp_d_out": "이 판매자가 LynkOmni 밖에서 결제를 요구함",
+  "pp_d_out": "LynkOmni 외부 결제 요구받음",
   "pp_d_outok": "감사합니다. LynkOmni 담당자가 살펴봅니다. 주문은 그대로입니다.",
   "pp_d_send": "돌려 달라고 하기",
   "pp_d_set": "해결되었습니다. {amount} 금액이 돌아옵니다.",

@@ -8432,7 +8432,7 @@
   "pp_d_less": "提出 {amount}",
   "pp_d_let": "讓 LynkSupport 決定",
   "pp_d_offer": "商家提出退回 {amount}。",
-  "pp_d_out": "這位商家要求在 LynkOmni 之外付款",
+  "pp_d_out": "商家要求付款時繞過 LynkOmni",
   "pp_d_outok": "謝謝。LynkOmni 的一位工作人員會查看。您的訂單保持不變。",
   "pp_d_send": "要求退回",
   "pp_d_set": "已解決。將退回 {amount}。",
