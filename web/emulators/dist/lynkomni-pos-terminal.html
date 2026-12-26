@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-B/QiapxzMzmsPqNeIULJlmMd0mvGSLeJGMBpWhuQi9w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Xhuy2oGoNFdJs5RvQss2BMYEcrE5klHImUtUfI/VfSk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Terminal</title>
 <meta name="description" content="Interactive emulator of the LynkPOS handheld terminal: real sale rules, sandbox providers, sample products.">
@@ -544,7 +544,7 @@ html { font-size: 100%; }
 .tp-list small { color: var(--text-secondary); }
 .tp-label { margin: 8px 0 0; font: 600 14px var(--font-body); }
 .tp-field { display: flex; flex-direction: column; gap: 4px; font: 600 14px var(--font-body); }
-.tp-field input { block-size: 48px; padding-inline: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
+.tp-field input { block-size: 48px; inline-size: min(100%, 260px); box-sizing: border-box; padding-inline: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
 .tp-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-block: 8px; }
 .tp-menu > button { min-block-size: 48px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-dots { position: relative; }
@@ -9198,6 +9198,10 @@ class TillPart {
             const id = C.id, n = this.typedSum();
             if (!n)
                 return;
+            if (n >= C.due()) {
+                bad("tl_why_over");
+                return;
+            }
             const r = T.layby(id, n, this.h.now() + this.days * 86_400);
             if (!r.ok) {
                 bad(r.why);
@@ -9264,12 +9268,17 @@ class TillPart {
     typedSum(all = 0) { const x = this.h.digits(this.sum.trim()).replace(",", "."), d = this.h.keys ? 0 : this.h.decimals(), m = /^(\d{1,12})(?:\.(\d+))?$/.exec(x); if (!x && all)
         return all; if (!m || (m[2]?.length ?? 0) > d)
         return this.no("tl_why_amount"); return Number(m[1]) * 10 ** d + Number((m[2] ?? "").padEnd(d, "0") || "0") || this.no("tl_why_amount"); }
-    payHtml() {
-        const C = this.cart, s = C.sale(), had = s?.pays.filter((p) => p.state !== "failed") ?? [], due = C.due(), d = this.h.decimals(), plain = d ? (due / 10 ** d).toFixed(d) : String(due);
+    paidHtml() {
+        const s = this.cart.sale(), had = s?.pays.filter((p) => p.state !== "failed") ?? [], due = this.cart.due();
         if (!s || due <= 0)
             return "";
-        const credit = this.h.usedCredit && !this.fixed ? `<div class="tp-row">${this.btn("open:credit", this.t("tp_credit_use"))}</div>` : "";
-        return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(p.way === "store_credit" ? "tp_credit" : `method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${credit}${this.fixed ? "</div>" : this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" aria-label="${tpEsc(this.t("tp_part"))}" placeholder="${tpEsc(plain)}"></label></div>`}`;
+        return `${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(p.way === "store_credit" ? "tp_credit" : `method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${this.h.usedCredit && !this.fixed ? `<div class="tp-row">${this.btn("open:credit", this.t("tp_credit_use"))}</div>` : ""}`;
+    }
+    payHtml() {
+        const C = this.cart, s = C.sale(), due = C.due(), d = this.h.decimals(), plain = d ? (due / 10 ** d).toFixed(d) : String(due);
+        if (!s || due <= 0)
+            return "";
+        return `<div class="tp-pay">${this.say()}${this.paidHtml()}${this.fixed ? "</div>" : this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" aria-label="${tpEsc(this.t("tp_part"))}" placeholder="${tpEsc(plain)}"></label></div>`}`;
     }
     takes() {
         if (this.fixed)

@@ -119,11 +119,15 @@ export class TillPart {
   /** The amount typed on a step; all of it when nothing is typed and there is one; 0, and why, when it makes no sense. */
   private typedSum(all = 0): number { const x = this.h.digits(this.sum.trim()).replace(",", "."), d = this.h.keys ? 0 : this.h.decimals(), m = /^(\d{1,12})(?:\.(\d+))?$/.exec(x); if (!x && all) return all; if (!m || (m[2]?.length ?? 0) > d) return this.no("tl_why_amount"); return Number(m[1]) * 10 ** d + Number((m[2] ?? "").padEnd(d, "0") || "0") || this.no("tl_why_amount"); }
 
+  /** What is paid already, what is left, and store credit as one more way: also for a device with its own list of ways. */
+  paidHtml(): string {
+    const s = this.cart.sale(), had = s?.pays.filter((p) => p.state !== "failed") ?? [], due = this.cart.due(); if (!s || due <= 0) return "";
+    return `${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(p.way === "store_credit" ? "tp_credit" : `method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${this.h.usedCredit && !this.fixed ? `<div class="tp-row">${this.btn("open:credit", this.t("tp_credit_use"))}</div>` : ""}`;
+  }
   /** On the payment step: what is paid already, what is left, and paying only a part of it now. */
   payHtml(): string {
-    const C = this.cart, s = C.sale(), had = s?.pays.filter((p) => p.state !== "failed") ?? [], due = C.due(), d = this.h.decimals(), plain = d ? (due / 10 ** d).toFixed(d) : String(due); if (!s || due <= 0) return "";
-    const credit = this.h.usedCredit && !this.fixed ? `<div class="tp-row">${this.btn("open:credit", this.t("tp_credit_use"))}</div>` : "";
-    return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(p.way === "store_credit" ? "tp_credit" : `method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${credit}${this.fixed ? "</div>" : this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" aria-label="${tpEsc(this.t("tp_part"))}" placeholder="${tpEsc(plain)}"></label></div>`}`;
+    const C = this.cart, s = C.sale(), due = C.due(), d = this.h.decimals(), plain = d ? (due / 10 ** d).toFixed(d) : String(due); if (!s || due <= 0) return "";
+    return `<div class="tp-pay">${this.say()}${this.paidHtml()}${this.fixed ? "</div>" : this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" aria-label="${tpEsc(this.t("tp_part"))}" placeholder="${tpEsc(plain)}"></label></div>`}`;
   }
   /** What the next way pays: the part typed, or all that is left; 0 when the typed amount makes no sense. */
   takes(): number {

@@ -335,7 +335,7 @@ const key = (id: string): string => id.replace(/-/g, "_");
 /** A language's name in the reader's language, from the browser (no name table in the file). */
 const langName = (code: string): string => { try { return new Intl.DisplayNames([isTest() ? "en" : S.lang], { type: "language" }).of(code) ?? code; } catch { return code; } };
 const cust = (id = S.customer): Customer | undefined => CUSTOMERS.find((c) => c.id === id);
-const total = (): number => PART.asked() || S.cart.total();   // a table's bill asks for its own amount only
+const total = (): number => PART.asked() || (BASKET.sale()?.state === "paying" && BASKET.due()) || S.cart.total();   // a table's bill asks for its own amount only
 /** The address of the screen shown (41 B deep links), from the register. */
 function address(): string {
   const id = screenId(), p = DATA.screens.find((s) => s.id === id)?.path ?? "/";
@@ -1063,7 +1063,7 @@ function sell(): string {
     case "pay":
       return `${topBar(t("charge"), "view:basket")}<div class="body">${due(tot)}<p class="info">${esc(t("how_pay"))}</p>
         ${PAY_WAYS.map((w) => { const ok = wayOk(w.id), off = w.online && !online(); return `<button class="method${ok ? "" : " off"}" data-act="way:${w.id}" data-item="${w.id}">${icon(w.id === "cash" ? "ui-receipt" : w.id === "credit" ? "ui-user" : w.id === "qr" || w.id === "pay_link" ? "ui-qr" : w.id === "bank_transfer" ? "ui-pay-bank" : w.id === "mobile_money" ? "ui-pay-mobile-money" : "ui-pay-card")}<span>${esc(t("way_" + w.id))}</span>${!ok ? `<em>${esc(t("coming_soon"))}</em>` : off ? `<em>${esc(t("st_queued"))}</em>` : w.online ? `<em>${esc(t("sandbox"))}</em>` : ""}${icon("ui-chevron-right", "ic fwd")}</button>`; }).join("")}
-        ${AT_TABLE ? "" : `<button class="method" data-act="view:split" data-item="split">${icon("ui-grid")}<span>${esc(t("way_split"))}</span>${icon("ui-chevron-right", "ic fwd")}</button>`}
+        ${PART.paidHtml()}${AT_TABLE ? "" : `<button class="method" data-act="view:split" data-item="split">${icon("ui-grid")}<span>${esc(t("way_split"))}</span>${icon("ui-chevron-right", "ic fwd")}</button>`}
         <p class="info" data-item="proof_warning">${icon("ui-warning")}<span>${esc(t("proof_warning"))}</span></p></div>`;
     case "cash": {
       const given = Number(S.input || "0"), enough = given >= tot;
