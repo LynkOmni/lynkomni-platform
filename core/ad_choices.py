@@ -116,7 +116,7 @@ def turn(platform, who, goal=""):
     for c in used(who):
         if CHOICES[c]["kind"] == "where": continue
         f = CHOICES[c]["field"]; v = who[f]; w, why = way(platform, c, goal, lands); e = entry(platform, c)
-        if w == "no" and CHOICES[c].get("asks"): continue                                     # only an offer to look further: without it the ad stays narrower
+        if CHOICES[c].get("asks") and (w == "no" or who.get("about") in FAIR["everybody"]): continue                                     # only an offer to look further: without it the ad stays narrower
         if w == "no": no.append([c, why]); continue
         if c == "age":
             x = ages(platform, v)
@@ -203,6 +203,7 @@ def people_wrong(who):
     if not some("topics", None, P["topics"]) or any(not str(w).strip() or len(str(w)) > P["letters"] for w in who.get("topics", [])): out.append("topics")
     a = who.get("acts")
     if a is not None and not (isinstance(a, dict) and a.get("how") and not set(a["how"]) - set(P["acts"]) and not set(a.get("about") or []) - set(P["interests"]) and a.get("days") in P["acts_days"]): out.append("acts")
+    if not some("venues", P["venues"]): out.append("venues")
     if not some("hashtags", None, P["hashtags"]) or any(not 0 < len(str(w)) <= 80 or any(c != "_" and unicodedata.category(c)[0] not in "LNM" for c in str(w)) for w in who.get("hashtags", [])): out.append("hashtags")
     return out
 
@@ -218,7 +219,7 @@ def channel(text):
 def hints(platform, who, goal=""):
     """What this platform takes only as a hint and may go beyond: said before sending."""
     part = lambda c: c == "devices" and any(set(g) & set(who["devices"]) and set(g) - set(who["devices"]) for g in entry(platform, c).get("kinds", []))  # noqa: E731
-    go = bool(who.get("alone")) and way(platform, "alone", goal, who.get("countries", []))[0] != "no"
+    go = bool(who.get("alone")) and who.get("about") not in FAIR["everybody"] and way(platform, "alone", goal, who.get("countries", []))[0] != "no"
     return [c for c in used(who) if (w := way(platform, c, goal, who.get("countries", []))[0]) == "hint" or (w == "exact" and (part(c) or (go and c in R["people"]["alone"])))]
 
 

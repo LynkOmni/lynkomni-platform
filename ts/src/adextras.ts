@@ -1,16 +1,17 @@
 /** What a business can add to an ad at one platform beyond its photo, video and words (ADS piece 8): the TypeScript twin of core/ad_extras.py, checked
  *  against contract/vectors/ad-extras.v1.json. No page holds such a list itself. */
+import { adFactLoose, adFactPriced } from "./adfacts.js";
 import { AD_EXTRAS } from "./adextras.generated.js";
 
-export type AdExtraKind = "products" | "event" | "links" | "offer" | "texts" | "pick" | "lines" | "post";
-export interface AdExtra { id: string; platform: string; kind: AdExtraKind; formats: readonly string[]; goals?: readonly string[]; least?: number; most?: number; each?: number; letters?: number; wide?: number; remind?: readonly string[]; ends_after?: boolean; with?: string; fields?: readonly (readonly [string, number])[]; no?: string; offer?: boolean; options?: readonly string[]; good?: number; days?: readonly number[] }
+export type AdExtraKind = "products" | "event" | "links" | "offer" | "texts" | "pick" | "lines" | "post" | "facts" | "places";
+export interface AdExtra { id: string; platform: string; kind: AdExtraKind; formats: readonly string[]; goals?: readonly string[]; least?: number; most?: number; each?: number; letters?: number; wide?: number; remind?: readonly string[]; ends_after?: boolean; with?: string; fields?: readonly (readonly [string, number])[]; no?: string; offer?: boolean; options?: readonly string[]; good?: number; days?: readonly number[]; lands?: readonly string[] }
 export interface AdEvent { name: string; /** in minutes */ at: number | null; remind: string }
 export type AdExtraValue = readonly string[] | AdEvent | readonly (readonly [string, string])[] | string | AdTexts | AdPost;
 export type AdTexts = Readonly<Record<string, string>>;
 /** The business's own post, or a creator's by the code that shows the creator's yes; last: the last day the creator allows. */
 export interface AdPost { own?: boolean; code?: string; last?: number | null }
 export interface AdOffer { name: string; off?: readonly [number, string]; first: number; last: number; goods?: readonly string[] }
-export interface AdExtraAt { goods: Readonly<Record<string, boolean>>; offers: Readonly<Record<string, AdOffer>>; first: number; last: number; now: number; link: string }
+export interface AdExtraAt { goods: Readonly<Record<string, boolean>>; offers: Readonly<Record<string, AdOffer>>; first: number; last: number; now: number; link: string; /** the business's own places and their countries */ places?: Readonly<Record<string, string>> }
 const AXT = AD_EXTRAS as unknown as { name: number; extras: readonly AdExtra[] };
 export const AD_EVENT_NAME = AXT.name;
 export const adExtras = (): readonly AdExtra[] => AXT.extras;
@@ -36,6 +37,10 @@ export function adExtraWrong(id: string, v: AdExtraValue, c: AdExtraAt, have: re
     if (x.fields!.length > 2 && low("one") && low("one") === low("two")) out.push("same"); if (x.offer && !axtRuns(c, f["offer"] ?? "")) out.push("offer");
   } else if (x.kind === "pick") { const l = v as readonly string[]; if (l.length < x.least! || l.length > x.most! || l.some((o) => !x.options!.includes(o))) out.push("pick"); }
   else if (x.kind === "lines") { const w = (v as readonly string[]).map(adSearchWord); if (w.length < x.least!) out.push("few"); if (w.length > x.most! || new Set(w.map(([a, b]) => `${b} ${a}`)).size < w.length) out.push("many"); if (w.some(([a]) => { const n = [...a].length; return n < 1 || n > x.letters!; })) out.push("lines"); }
+  else if (x.kind === "facts") {
+    const l = v as readonly string[]; if (l.length < x.least!) out.push("few"); if (l.length > x.most! || new Set(l.map((a) => a.trim().toLowerCase())).size < l.length) out.push("many"); if (l.some((a) => { const n = [...a.trim()].length; return n < 1 || n > x.letters!; })) out.push("facts");
+    if (l.some(adFactLoose)) out.push("price"); if (l.some((a) => adFactPriced(a).some((p) => !Object.hasOwn(c.goods, p)))) out.push("gone");
+  } else if (x.kind === "places") { const l = v as readonly string[]; if (l.length < x.least!) out.push("few"); if (l.length > x.most! || new Set(l).size < l.length) out.push("many"); if (l.some((p) => !Object.hasOwn(c.places ?? {}, p) || !x.lands!.includes(c.places![p]!))) out.push("place"); }
   else if (x.kind === "post") { const p = v as AdPost; if (!p.own) { if (!/^#?[A-Za-z0-9+/_-]{16,200}={0,2}$/.test((p.code ?? "").trim())) out.push("code"); if (!Number.isInteger(p.last) || p.last! < c.last) out.push("ends"); } }
   else if (!axtRuns(c, v as string)) out.push("offer");
   return out;
@@ -52,6 +57,7 @@ export function adExtrasStand(all: Readonly<Record<string, AdExtraValue>>, goods
     const x = adExtra(id), v = all[id]!; if (x.with && !Object.hasOwn(out, x.with)) continue;
     if (x.kind === "products") { const l = (v as readonly string[]).filter((p) => Object.hasOwn(goods, p) && goods[p]); if (l.length >= x.least!) out[id] = l; }
     else if (x.kind === "offer") { const o = Object.hasOwn(offers, v as string) ? offers[v as string]! : null; if (o && o.first <= day && day <= o.last) out[id] = v; }
+    else if (x.kind === "facts") { const l = (v as readonly string[]).filter((a) => adFactPriced(a).every((p) => Object.hasOwn(goods, p) && goods[p])); if (l.length >= x.least!) out[id] = l; }
     else if (x.offer) { const k = (v as AdTexts)["offer"] ?? "", o = Object.hasOwn(offers, k) ? offers[k]! : null; if (o && o.first <= day && day <= o.last) out[id] = v; }
     else if (x.kind === "post") { const p = v as AdPost; if (p.own || (p.last ?? 0) >= day) out[id] = v; }
     else if (x.kind !== "event" || ((v as AdEvent).at ?? 0) >= day * 1440) out[id] = v;

@@ -1,7 +1,7 @@
 {
- "version": 1, "agreed": "Owner, 26 December 2026 (ADS, pieces 8 and 9; improvements 177, 178, 186, 187, 189 and 191)",
- "rule": "What a business can add to an ad at one platform beyond its photo, video and words: tags on products, a reminder, more links, the tag of an offer. Each stands in the kinds of ad named in formats and nowhere else; the ad runs without it elsewhere. kind says what is asked for: products (the shop's own, in stock), event (its name and when it begins), links (pages of the same website), offer (one the shop really has, so that no discount is made up), texts (short words in named fields, some with the offer whose end they count down to), pick (one or more of options), lines (search words, one on each line; \"quotes\" and [brackets] narrow a word), post (a post that is there already: the business's own, or a creator's by the code that shows the creator's yes, with its last day). An extra whose product is sold out or whose offer ends leaves by itself, at once. letters counts a wide sign, as in Chinese, Japanese and Korean, as wide says. Every entry names its source and the day it was read; unsure marks what could not be confirmed. Working values.",
- "kinds": ["products", "event", "links", "offer", "texts", "pick", "lines", "post"],
+ "version": 1, "agreed": "Owner, 26 December 2026 (ADS, pieces 8 to 10; improvements 177, 178, 186, 187, 189, 191, 200, 201 and 233, 200, 201 and 233)",
+ "rule": "What a business can add to an ad at one platform beyond its photo, video and words: tags on products, a reminder, more links, the tag of an offer. Each stands in the kinds of ad named in formats and nowhere else; the ad runs without it elsewhere. kind says what is asked for: products (the shop's own, in stock), event (its name and when it begins), links (pages of the same website), offer (one the shop really has, so that no discount is made up), texts (short words in named fields, some with the offer whose end they count down to), pick (one or more of options), lines (search words, one on each line; \"quotes\" and [brackets] narrow a word), post (a post that is there already: the business's own, or a creator's by the code that shows the creator's yes, with its last day), facts (what an answer given by AI may say, and nothing else; a price is written as {price:product} and always read from the shop), places (the business's own, from its own addresses, only in lands). An extra whose product is sold out or whose offer ends leaves by itself, at once. letters counts a wide sign, as in Chinese, Japanese and Korean, as wide says. Every entry names its source and the day it was read; unsure marks what could not be confirmed. Working values.",
+ "kinds": ["products", "event", "links", "offer", "texts", "pick", "lines", "post", "facts", "places"],
  "name": 60,
  "sources": {
   "ig_tags": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/product-tagging",
@@ -14,6 +14,10 @@
   "yt_offer": "https://ppc.land/google-demand-gen-ads-can-now-show-discount-tags-on-youtube-shorts/",
   "ig_lineup": "https://www.adexchanger.com/platforms/meta-has-new-tools-for-brand-and-performance-goals-with-a-focus-on-ai-of-course/",
   "ig_lineup_more": "https://www.socialmediatoday.com/news/meta-introduces-new-ad-and-discovery-options-at-iab-newfronts/815921/",
+  "sc_note": "https://developers.snap.com/api/marketing-api/Ads-API/creatives",
+  "sc_talk": "https://newsroom.snap.com/ai-sponsored-snaps",
+  "sc_try": "https://developers.snap.com/lens-studio/sponsored/sponsored-lens-templates/shopping/surface-objects",
+  "sc_places": "https://campaignme.com/?p=121696",
   "tt_post": "https://ads.tiktok.com/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager",
   "tt_words": "https://ads.tiktok.com/help/article/search-ads-keywords",
   "tt_words_no": "https://ads.tiktok.com/resources/help/article/search-ads-negative-keywords",
@@ -35,6 +39,10 @@
   {"id": "tt_lineup", "platform": "tiktok", "kind": "pick", "formats": ["tiktok_pulse"], "least": 1, "most": 1, "options": ["beauty", "sport", "food", "fashion", "games", "travel", "cars", "music"], "source": "tt_lineup", "day": "2026-12-26", "unsure": true},
   {"id": "tt_vote", "platform": "tiktok", "kind": "texts", "formats": ["tiktok_poll"], "fields": [["ask", 65], ["one", 16], ["two", 16]], "wide": 2, "source": "tt_vote", "day": "2026-12-26"},
   {"id": "tt_count", "platform": "tiktok", "kind": "texts", "formats": ["tiktok_feed", "tiktok_shop"], "fields": [["head", 54]], "wide": 2, "no": "#", "offer": true, "source": "tt_count", "day": "2026-12-26"},
-  {"id": "tt_code", "platform": "tiktok", "kind": "texts", "formats": ["tiktok_feed", "tiktok_shop"], "fields": [["gift", 20], ["code", 21]], "wide": 2, "offer": true, "source": "tt_code", "day": "2026-12-26"}
+  {"id": "tt_code", "platform": "tiktok", "kind": "texts", "formats": ["tiktok_feed", "tiktok_shop"], "fields": [["gift", 20], ["code", 21]], "wide": 2, "offer": true, "source": "tt_code", "day": "2026-12-26"},
+  {"id": "sc_note", "platform": "snapchat", "kind": "texts", "formats": ["snap_chat"], "fields": [["msg", 500], ["reply", 500]], "wide": 1, "source": "sc_note", "day": "2026-12-26", "unsure": true},
+  {"id": "sc_talk", "platform": "snapchat", "kind": "facts", "formats": ["snap_chat_ai"], "least": 3, "most": 50, "letters": 300, "source": "sc_talk", "day": "2026-12-26", "unsure": true},
+  {"id": "sc_try", "platform": "snapchat", "kind": "products", "formats": ["snap_lens"], "least": 1, "most": 20, "source": "sc_try", "day": "2026-12-26", "unsure": true},
+  {"id": "sc_places", "platform": "snapchat", "kind": "places", "formats": ["snap_places"], "least": 1, "most": 1000, "lands": ["US", "SA"], "source": "sc_places", "day": "2026-12-26", "unsure": true}
  ]
 }

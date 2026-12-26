@@ -20,6 +20,7 @@ from services.ad_site import AdSite
 from services.ad_detail import AdDetail
 from services.ad_extras import AdExtras
 from services.ad_shopsum import AdShopSum
+from services.ad_codes import AdCodes
 from services.ad_share import AdLift, AdShare
 from services.ad_world import AdWorld
 from services.control import COMPANY
@@ -29,7 +30,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -667,6 +668,17 @@ class AdOutside:
         c = self.camps[i]; org = c["org"]
         rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values() if o.get("kind") != "call"]
         return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
+
+    def advice(self, who, i):
+        """What each platform suggests itself, as its own word beside LynkAds' own (improvement 203): {platform: [{id, kind, cents or None}]}. A person decides; nothing is done by it."""
+        c = self._mine(who, i); out = {}
+        for k, ref in c["refs"].items():
+            if K.platform_of(k) == "lynkomni" or not c["reach"]._live(k): continue
+            try: rows = self.world[K.platform_of(k)].advice(ref)
+            except AdPlatformDown: continue
+            rows = [{"id": str(r["id"]), "kind": r["kind"], "cents": self._cents(c, k, r["n"]) if type(r.get("n")) is int else None} for r in rows if r.get("kind") in ("budget", "bid", "people", "picture", "words")]
+            if rows: out[k] = rows
+        return out
 
     def customers(self, who): return N.customers([{"by": o["code"], "state": o["state"], "first": o.get("first")} for o in self.orders.get(self._org(who), {}).values()])
 

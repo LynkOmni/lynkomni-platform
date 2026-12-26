@@ -2,6 +2,8 @@
 catalog/ad-extras.v1.json. The page's twin is ts/src/adextras.ts (contract/vectors/ad-extras.v1.json). No page and no service holds such a list itself."""
 import json, os, re, unicodedata
 
+from core import ad_facts as AF
+
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "ad-extras.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
 E = {x["id"]: x for x in R["extras"]}
 WIDE = re.compile("[\u1100-\u115f\u2e80-\u303e\u3041-\u33ff\u3400-\u4dbf\u4e00-\u9fff\ua000-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]")
@@ -57,6 +59,17 @@ def wrong(i, v, c, have=()):
         if len(v) < x["least"]: out.append("few")
         if len(v) > x["most"] or len(set(w)) < len(w): out.append("many")
         if any(not 1 <= len(a[0]) <= x["letters"] for a in w): out.append("lines")
+    elif x["kind"] == "facts":
+        if len(v) < x["least"]: out.append("few")
+        if len(v) > x["most"] or len({a.strip().casefold() for a in v}) < len(v): out.append("many")
+        if any(not 1 <= len(a.strip()) <= x["letters"] for a in v): out.append("facts")
+        if any(AF.loose_price(a) for a in v): out.append("price")
+        if any(p not in c["goods"] for a in v for p in AF.priced(a)): out.append("gone")
+    elif x["kind"] == "places":
+        mine = {p: k for p, k in c.get("places", {}).items() if k in x["lands"]}
+        if len(v) < x["least"]: out.append("few")
+        if len(v) > x["most"] or len(set(v)) < len(v): out.append("many")
+        if set(v) - set(mine): out.append("place")
     elif x["kind"] == "post":
         if not v.get("own"):
             if not re.fullmatch(r"#?[A-Za-z0-9+/_-]{16,200}={0,2}", v.get("code", "").strip()): out.append("code")
@@ -79,6 +92,7 @@ def now(i, v, goods, offers, day, have=()):
     x = E[i]
     if "with" in x and x["with"] not in have: return None
     if x["kind"] == "products": v = [p for p in v if goods.get(p)]; return v if len(v) >= x["least"] else None
+    if x["kind"] == "facts": v = [a for a in v if all(goods.get(p) for p in AF.priced(a))]; return v if len(v) >= x["least"] else None                              # a sold-out product is not talked about
     if x["kind"] == "offer": o = offers.get(v); return v if o and o["first"] <= day <= o["last"] else None
     if x["kind"] == "event": return v if v["at"] // 1440 >= day else None
     if x.get("offer"): o = offers.get(v["offer"]); return v if o and o["first"] <= day <= o["last"] else None

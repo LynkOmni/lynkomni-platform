@@ -99,6 +99,15 @@ class AdPlatform:
         """How many of a hundred people in audience a are also in audience b, as the platform says, or None."""
         return None
 
+    def advice(self, ref):
+        """What the platform itself suggests for this campaign: [{"id", "kind": "budget"|"bid"|"people"|"picture"|"words", "n": the new amount in the account's
+        smallest units where it has one}]. It is shown as the platform's word; nothing is done by it."""
+        return []
+
+    def printed(self, account_ref, key, link):
+        """The platform's own code to print for this link (a Snapcode): {"picture": the address of its picture}, or None where it makes none."""
+        return None
+
     # ---- what people write under the adverts; a platform without this simply has nothing to say
     def comments(self, ref):
         """Everything written under these adverts so far: [{"id", "kind": "comment"|"message", "who", "text", "at"}]."""
@@ -298,6 +307,10 @@ class SandboxAdPlatform(AdPlatform):
 
     lacks = ()                                                                        # a test may say which subjects it does not have
     def has(self, account_ref, kind, subjects): return [s for s in subjects if s not in self.lacks]
+
+    says_so, prints = None, None
+    def advice(self, ref): return self.says_so(ref) if self.says_so else []
+    def printed(self, account_ref, key, link): return self._once(key, lambda: {"picture": f"https://{self.name}.example/{len(self.done)}.png"}) if self.prints else None
 
     sums, alike, over = None, None, None                                                 # a test may give it a shop, what people are like and how two audiences overlap
     def shop(self, ref):
