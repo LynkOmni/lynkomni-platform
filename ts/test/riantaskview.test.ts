@@ -34,9 +34,16 @@ test("the tasks read the business's own invoices, stock and prices once it has a
   const k = new RkTask({ ...host(r), number: (x) => x }, "tomorrow_stock"); assert.match(text(k.html()), /Rice To order: 1\.334 Needed tomorrow: 10\.334\. There: 9\./);
 });
 test("two documents on screen: every difference in words, figures apart, never without both texts", async () => {
-  const { RvCompare } = await import("../src/riancompareview.js"), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: (got) => got("b.txt", { ok: true, text: "Rent is 165 USD. Water is paid. New <b>line</b>.", pages: 1, left_out: 0 }), change: () => undefined });
+  const { RvCompare } = await import("../src/riancompareview.js"), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: (got) => got("b.txt", { ok: true, text: "Rent is 165 USD. Water is paid. New <b>line</b>.", pages: 1, left_out: 0 }), change: () => undefined, lang: "en", langName: "English", pick: () => ({ why: "busy" }) });
   v.act("go"); assert.match(v.html(), /role="status"/); v.input("cmpa", "Rent is 150 USD. Water is paid. Pets are fine."); v.act("fileb"); v.act("go");
   assert.match(v.html(), /Rent is <del>150<\/del> <ins>165<\/ins> USD\./); assert.match(text(v.html()), /Differences: 3 With a number: 1/); assert.match(v.html(), /<ins>New &lt;b&gt;line/); v.act("only"); assert.ok(!/Pets/.test(v.html())); v.input("cmpb", v.a); v.act("go"); assert.match(v.html(), /same words/);
+});
+test("the differences in plain words: only where the language is open, with the exact change above, and counted once", async () => {
+  const { RvCompare } = await import("../src/riancompareview.js"), { RIAN_EXPLAIN } = await import("../src/rianexplain.generated.js"), open = RIAN_EXPLAIN.open as unknown as string[], was = [...open]; let counted: boolean[] = [];
+  const reply = JSON.stringify({ changes: [{ n: 1, was: "It was <i>150</i> USD.", now: "It is 165 USD." }] }), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: () => undefined, change: () => undefined, lang: "en", langName: "English", pick: () => ({ model: async () => reply, done: (ok) => { counted.push(ok); } }) });
+  open.length = 0; v.input("cmpa", "Rent is 150 USD. Water is paid."); v.input("cmpb", "Rent is 165 USD. Water is paid."); v.act("go"); assert.ok(!/plain words/.test(v.html())); v.act("explain"); assert.deepEqual(counted, []);
+  open.push("en"); assert.ok(/Explain in plain words/.test(v.html())); v.act("explain"); await new Promise((r) => setTimeout(r, 5)); assert.match(v.html(), /<ins>165<\/ins>[\s\S]*Before: It was &lt;i&gt;150[\s\S]*Now: It is 165 USD\.[\s\S]*written by the AI/); assert.deepEqual(counted, [true]);
+  v.act("again"); assert.ok(!/Before:/.test(v.html())); open.length = 0; open.push(...was);
 });
 test("any answer: read aloud with the device's voice, one sentence to a line, and simpler words beside the first answer", async () => {
   (globalThis as unknown as { document: unknown; requestAnimationFrame: unknown }).document = { querySelector: () => null };

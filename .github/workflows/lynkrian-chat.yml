@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["lynkomni-rian-**"]
-    paths: [core/rian_chat.py, core/rian_digest.py, core/rian_trades.py, catalog/rian-chat.v1.json, services/rian_chat_runner.py, "tools/assist/chat_*", .github/workflows/lynkrian-chat.yml]
+    paths: [core/rian_chat.py, core/rian_digest.py, core/rian_explain.py, catalog/rian-explain.v1.json, tools/assist/explain_try.py, core/rian_trades.py, catalog/rian-chat.v1.json, services/rian_chat_runner.py, "tools/assist/chat_*", .github/workflows/lynkrian-chat.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-chat-${{ github.ref }}", cancel-in-progress: true}
 jobs:
@@ -41,6 +41,9 @@ jobs:
       - name: a long document summed up, and the words of a trade
         if: always()
         run: python tools/assist/chat_digest_try.py 8080
+      - name: the differences of two documents in plain words
+        if: always()
+        run: python tools/assist/explain_try.py 8080 "en,fr,es,de,pt,it,nl,sw"
       - if: always()
         run: tail -n 5 /tmp/llama.log || true; free -g
       - name: upload the report
