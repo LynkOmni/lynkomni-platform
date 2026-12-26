@@ -100,7 +100,8 @@
 .mk-hand { display: grid; gap: 10px; justify-items: start; } .mk-hand p { margin: 0; } .mk-code { font: 700 32px/1.2 var(--font-body); letter-spacing: 6px; }
 .mk-shop button { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 8px; }
 .mk-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; } .mk-tick input { inline-size: 22px; block-size: 22px; flex: none; accent-color: var(--brand-ink); } .mk-card > .who { grid-column: 1 / -1; }
-.mk-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 4px 0 0; } button + .mk-links { margin-block-start: 8px; }
+.mk-link { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
+.mk-shop p.mk-links { margin-block-start: 10px; } .mk-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 10px 0 0; }
 .mk-links a { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
 .mk-to { display: grid; gap: 4px; margin-block: 12px; } .mk-to label { font-weight: 600; } .mk-to p { margin: 0; }
 .mk-link { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
