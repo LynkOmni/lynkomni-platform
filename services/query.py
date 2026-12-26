@@ -190,6 +190,7 @@ class QueryCloud:
         create table if not exists qy_robots(origin text primary key, rules text, read_at integer, open integer);
         create table if not exists qy_wait(id integer primary key, owner text, site text, address text, why text, tries integer, due integer, unique(owner, address));
         create table if not exists qy_page(owner text, site text, address text, seen_at integer, answer text, primary key(owner, address));
+        create table if not exists qy_reported(owner text, month text, n integer, primary key(owner, month));
         create table if not exists qy_used(owner text, month text, pages integer, primary key(owner, month));
         create table if not exists qy_visit(owner text, site text, day text, page text, source text, device text, views integer, visits integer, primary key(owner, site, day, page, source, device));
         create table if not exists qy_find(owner text, site text, day text, word text, found integer, n integer, primary key(owner, site, day, word, found));
@@ -257,6 +258,10 @@ class QueryCloud:
         except ValueError: return None
         return (u.hostname or "").lower().removeprefix("www.") if u.scheme in ("http", "https") else None
 
+    def within(s, owner):
+        """The websites the plan reaches: the ones added first. The others wait, and nothing of them is deleted."""
+        return sorted(r[0] for r in s.db.execute("select site from qy_site where owner=? order by rowid limit ?", (owner, REG["plans"][s.tier(owner)]["sites"])))
+
     def sites(s, owner): return [r[0] for r in s.db.execute("select site from qy_site where owner=? order by site", (owner,))]
 
     def prove(s, owner, site):
@@ -312,6 +317,14 @@ class QueryCloud:
         r = s.db.execute("select pages from qy_used where owner=? and month=?", (owner, m)).fetchone()
         return max(0, REG["plans"][s.tier(owner)]["pages"] - (r[0] if r else 0))
 
+    def reported(s, owner, now=None): return (s.db.execute("select n from qy_reported where owner=? and month=?", (owner, time.strftime("%Y-%m", time.gmtime(_now(now))))).fetchone() or (0,))[0]
+
+    def room_for_report(s, owner, now=None):
+        """What counts as a research report stands in catalog/query.v1.json counting. Asked before the work, counted once it is done."""
+        if s.reported(owner, now) >= REG["plans"][s.tier(owner)]["reports"]: raise ValueError("plan_limit")
+
+    def _report(s, owner, now): s.db.execute("insert into qy_reported values(?,?,1) on conflict(owner, month) do update set n=n+1", (owner, time.strftime("%Y-%m", time.gmtime(now))))
+
     def _use(s, owner, now):
         m = time.strftime("%Y-%m", time.gmtime(now))
         s.db.execute("insert into qy_used values(?,?,1) on conflict(owner, month) do update set pages=pages+1", (owner, m))
@@ -347,8 +360,9 @@ class QueryCloud:
         for i, owner, site, address, why, tries, pace in rows:
             probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
             mine = why not in ("outline", "rival", "listing") and not why.startswith(("door:", "linked:"))                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
-            if not s.left(owner, t):
-                s.db.execute("update qy_wait set due=? where owner=?", (t + DAY, owner)); continue
+            free = probe or why == "prove"                      # costs no page, so it goes on when the month's pages are used
+            if not free and not s.left(owner, t):              # a running check ends with what it has read
+                s.db.execute("delete from qy_wait where owner=? and why='run'", (owner,)); s.db.execute("update qy_wait set due=? where owner=? and why<>'prove' and why not like 'probe:%'", (t + DAY, owner)); continue
             try:
                 rob = s._robots(address, t)
                 if rob is None:
@@ -372,7 +386,7 @@ class QueryCloud:
             if busy and tries + 1 < ROBOT["tries"]:
                 s.db.execute("update qy_wait set tries=tries+1, due=? where id=?", (t + -(-pace // 1000), i)); continue
             s.db.execute("delete from qy_wait where id=?", (i,))
-            if not probe: s._use(owner, t)
+            if not free: s._use(owner, t)
             if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "ms": a["ms"], "bytes": len(a["body"]), "file": a["headers"].get("content-type", "text/html").split(";")[0].strip().lower() not in ("text/html", "application/xhtml+xml", "")})))
             done.append({"owner": owner, "site": site, "address": address, "why": why, "status": a["status"], "answer": a})
         s.db.commit()
@@ -562,7 +576,7 @@ class QueryAutomations:
 
     def watch(s, subject, payload, now=None):
         out = []
-        for site in s.q.sites(subject):
+        for site in s.q.within(subject):
             k = s.q.watch(subject, site, now)
             if k: s._tell(subject, k, site, "query-watch"); out.append({"site": site, "kind": k})
         return {"websites": out} if out else None
@@ -573,7 +587,7 @@ class QueryAutomations:
     def weekly_check(s, subject, payload, now=None):
         s.q.tidy_all(now)
         n = 0
-        for x in s.q.sites(subject):
+        for x in s.q.within(subject):
             try: s.q.check.start(subject, "owner", x, now); n += 1
             except ValueError: break                           # the month's pages are used
         return {"waiting": n} if n else None
@@ -655,7 +669,7 @@ class QueryAutomations:
         """Told when visits fell by a tenth or more, once in 28 days for each website, with what made them fall."""
         from services.query_screen import drops
         out, t = [], _now(now)
-        for x in s.q.sites(subject):
+        for x in s.q.within(subject):
             r = s.q.check.reader({"do": "fall", "rows": rows}) if (rows := drops(s.q, subject, x, t, 1_000_000)[0]) else None
             if r and s.q.once(subject, x, "fall", str(t // (28 * DAY)), t): s._tell(subject, "query_fall", x, "query-fall"); out.append({"website": x, "lost": r["lost"], "cause": r["causes"][0]["cause"]})
         s.q.db.commit(); return {"fell": out} if out else None
@@ -663,7 +677,7 @@ class QueryAutomations:
     def lost_links(s, subject, payload, now=None):
         """Gone pages that others still link to, as a draft of redirects; the same ones are drafted once."""
         out, t = 0, _now(now)
-        for x in s.q.sites(subject):
+        for x in s.q.within(subject):
             to = {}
             for l in (s.q.desk.links(subject, x).get("") or {"links": []})["links"]: to.setdefault(l["to"], set()).add(s.q.host_of(l["from"]))
             st = {a: json.loads(b).get("status", 0) for a, b in s.q.db.execute("select address, answer from qy_page where owner=? and site=?", (subject, x))}; title = dict(s.q.db.execute("select page, title from qy_face where owner=? and site=?", (subject, x)))
@@ -697,7 +711,7 @@ class QueryAutomations:
     def free_and_paid(s, subject, payload, now=None):
         """Words paid for in LynkAds although the own page is already first, as a draft once a month; nothing before LynkAds hands in what it spent."""
         out, t = 0, _now(now)
-        for x in s.q.sites(subject):
+        for x in s.q.within(subject):
             paid = s.q.paid(subject, x) if s.q.paid else []
             r = s.q.check.reader({"do": "paid", "paid": paid, "own": [{"word": p["word"], "position_x10": s.q.keep._place(subject, x, p["word"]) or 9999} for p in paid]}) if paid else None
             if r and s.q.once(subject, x, "paid", time.strftime("%Y-%m", time.gmtime(t)), t): s.q.draft(subject, "free_and_paid", {"website": x, **r}, t); out += 1

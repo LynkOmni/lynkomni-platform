@@ -174,7 +174,8 @@ class QueryDesk:
         if any(not isinstance(a, str) or len(a) > Q.ROBOT["address_max"] or "." not in (s.q.host_of(a) or "") or Q.search_engine(a) for a in l): raise ValueError("bad_address")
         if not re.fullmatch(r"([A-Z]{2})?", country): raise ValueError("not_complete")
         if country and s.db.execute("select count(*) from (select 1 from qy_outline where owner=? and site=? and country<>'' and not (word=? and country=?) group by word, country)", (owner, site, w, country)).fetchone()[0] >= R["lands_most"]: raise ValueError("plan_limit")
-        if s.q.left(owner, t) < len(l): raise ValueError("plan_limit")
+        if s.q.left(owner, t) < len(l) or site not in s.q.within(owner): raise ValueError("plan_limit")
+        s.q.room_for_report(owner, t); s.q._report(owner, t)
         s.db.execute("delete from qy_outline where owner=? and site=? and word=? and country=?", (owner, site, w, country))
         for i, a in enumerate(l):
             s.db.execute("insert into qy_outline values(?,?,?,?,?,?,'waiting',null,null,null,null,?)", (owner, site, w, i, a, t, country))

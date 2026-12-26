@@ -36,29 +36,25 @@
    "keywords": 100,
    "reports": 10,
    "pages": 500,
-   "sites": 1,
-   "people": 1
+   "sites": 1
   },
   "plus": {
    "keywords": 1000,
    "reports": 500,
    "pages": 50000,
-   "sites": 3,
-   "people": null
+   "sites": 3
   },
   "pro": {
    "keywords": 10000,
    "reports": 2500,
    "pages": 250000,
-   "sites": 15,
-   "people": null
+   "sites": 15
   },
   "max": {
    "keywords": 50000,
    "reports": 10000,
    "pages": 1000000,
-   "sites": 40,
-   "people": null
+   "sites": 40
   }
  },
  "roles": {
@@ -3386,6 +3382,10 @@
   "rounds": 5,
   "kept_bytes": 4194304,
   "answers_kept": 100000
+ },
+ "counting": {
+  "report": ["page_plan", "meaning_in_a_country", "first_draft"],
+  "rule": "One research report is one word read for a page plan, one word read for what it means in a country, or one first draft. A page is one page of any website read for the business; proving a website, and the small files that say what may be read, cost none. When the month's pages are used a running check ends with what it has read. After a change to a smaller plan nothing is deleted: the websites and words added first stay in use as far as the plan reaches, and the others wait."
  },
  "google": {
   "history_days": 480,

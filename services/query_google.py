@@ -44,6 +44,7 @@ class QueryGoogle:
         """The next days of each connected website. {website: days read}; a refused key stops that website, a busy answer waits for the next hour."""
         t, out, stopped = Q._now(now), {}, []
         for site, name, ref in s.db.execute("select g.site, g.name, w.google_ref from qy_google g join qy_site w on w.owner=g.owner and w.site=g.site where g.owner=? and g.state='on' and w.google_ref is not null order by g.site", (owner,)).fetchall() if s.source else ():
+            if site not in s.q.within(owner): continue
             a = s.source.last(ref, name, _today(t)); n = 0
             if a["ok"] and a["day"]:
                 for day in s._days(owner, site, a["day"]):

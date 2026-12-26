@@ -199,10 +199,15 @@ class QueryKeep:
         s.db.execute("insert or replace into qy_limit values(?,?,?)", (owner, site, d["places"])); s.anew(owner, site)
         return site
 
+    def followed(s, owner):
+        """(website, word), oldest first: as many as the plan reaches, on the websites it reaches. The others wait."""
+        ok = set(s.q.within(owner))
+        return [x for x in s.db.execute("select site, word from qy_word where owner=? order by at, rowid limit ?", (owner, REG["plans"][s.q.tier(owner)]["keywords"])) if x[0] in ok]
+
     def moves(s, owner):
         """Words that moved by the business's limit since the last time it was told. The first place seen is where counting begins, and is no news."""
         out, limit = [], dict(s.db.execute("select site, places from qy_limit where owner=?", (owner,)))
-        for site, w in s.db.execute("select site, word from qy_word where owner=? order by site, word", (owner,)).fetchall():
+        for site, w in sorted(s.followed(owner)):
             now = s._place(owner, site, w)
             if now is None: continue
             was = s.db.execute("select place_x10 from qy_seat where owner=? and site=? and word=?", (owner, site, w)).fetchone()

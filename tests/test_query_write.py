@@ -40,7 +40,7 @@ class Write(Base):
         for role, plan, e in (("viewer", PLAN, PermissionError), ("owner", {**PLAN, "parts": []}, ValueError), ("owner", {**PLAN, "word": " "}, ValueError)):
             with self.assertRaises(e): w.draft("m", role, S, plan, T)
         with self.assertRaises(LookupError): self.q.write.draft("other", "owner", S, PLAN, T)
-        self.q.db.executemany("insert into qy_text(owner, site, word, at, text, out) values('m',?,'x',?,'','[]')", [(S, T)] * (Q.REG["plans"]["pro"]["reports"] - 1))
+        self.assertEqual(self.q.reported("m", T), 1); self.q.db.execute("update qy_reported set n=?", (Q.REG["plans"]["pro"]["reports"],))
         with self.assertRaises(ValueError): w.draft("m", "owner", S, PLAN, T)
         w.draft("m", "owner", S, PLAN, T + 8 * Q.DAY)                                                  # a new month
 

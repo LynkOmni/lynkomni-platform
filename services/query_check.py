@@ -69,7 +69,7 @@ class QueryCheck:
         t, front, r = Q._now(now), s.q._site(owner, site)["front"], s.running(owner, site)
         if r: return r[0]
         left = s.q.left(owner, t)
-        if not left: raise ValueError("plan_limit")
+        if not left or site not in s.q.within(owner): raise ValueError("plan_limit")
         i = s.db.execute("insert into qy_run(owner, site, began, most, facts) values(?,?,?,?,'{}')", (owner, site, t, left)).lastrowid
         u = urllib.parse.urlsplit(front); host, other = u.hostname, u.hostname[4:] if u.hostname.startswith("www.") else "www." + u.hostname
         s._probe(owner, site, t, robots=front + "robots.txt", llms=front + "llms.txt", unknown=f"{front}lynk-{secrets.token_hex(8)}", http=f"http://{host}/" if u.scheme == "https" else None, host=f"{u.scheme}://{other}/")
@@ -193,7 +193,8 @@ class QueryCheck:
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
-        s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
+        if s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
+            s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])
         here = set()
         def worth(f):
