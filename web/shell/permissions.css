@@ -1,5 +1,5 @@
 /* Device and browser access, and staff roles (PERMISSIONS UPDATE, owner 2026-12-08): drawn only by ts/src/permissions.ts. */
-.pm-ask { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--text-primary) 40%, transparent); }
+.pm-ask { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--device-glass) 50%, transparent); }
 .pm-box { inline-size: 100%; max-inline-size: 440px; max-block-size: 100%; overflow: auto; padding: 20px; background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: 0 -12px 32px -16px color-mix(in srgb, var(--text-primary) 45%, transparent); }
 .pm-ask[data-wide] { align-items: center; padding: 24px; }
 .pm-ask[data-wide] .pm-box { border-radius: var(--radius-card); }
@@ -55,3 +55,22 @@
 .pm-rights h3 { margin: 8px 0 0; }
 /* A computer: this device's access and the team side by side where there is room, one above the other where there is not */
 .pm-two { display: grid; gap: 24px; margin-block-start: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+/* Work apps (ts/src/workapps.ts) */
+.pm-work { gap: 16px; }
+.pm-card { padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.pm-card h3, .pm-more h4 { margin: 0; }
+.pm-start { justify-content: flex-start; margin-block-start: 0; }
+.pm-wa .pm-row { margin-block-start: 0; }
+.pm-more { flex: 1 1 100%; display: grid; gap: 12px; padding-block-start: 12px; border-block-start: 1px solid var(--border-subtle); }
+.pm-set { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.pm-set legend { padding: 0; font-weight: 600; }
+.pm-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; }
+.pm-tick input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; accent-color: var(--brand-ink); }
+.pm-tick span { min-inline-size: 0; overflow-wrap: anywhere; }
+.pm-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; align-items: end; }
+.pm-field { display: grid; gap: 6px; min-inline-size: 0; }
+.pm-field > span { font-weight: 600; }
+.pm-field input, .pm-field select { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding-inline: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px var(--font-body); }
+.pm-chosen { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.pm-chosen li { display: flex; align-items: center; gap: 8px; padding-inline: 12px 4px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.pm-chosen .pm-link { min-block-size: 44px; }

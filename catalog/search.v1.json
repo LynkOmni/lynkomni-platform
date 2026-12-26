@@ -1378,6 +1378,22 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/support-desk",
+   "kind": "product",
+   "title_key": "seo_title_www-support-desk",
+   "description_key": "seo_desc_www-support-desk",
+   "breadcrumb": [
+    "/",
+    "/support-desk"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkSupport",
+   "plain_key": "nm_support",
+   "old_names": []
+  },
+  {
    "url": "https://lynkomni.com/survey",
    "kind": "product",
    "title_key": "seo_title_www-survey",
@@ -2326,6 +2342,19 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/scan-and-pay",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-scan-and-pay",
+   "description_key": "seo_desc_shop-username-scan-and-pay",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/scan-and-pay"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/betting",
    "kind": "site",
    "title_key": "seo_title_shop-username-betting",
@@ -2372,6 +2401,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/map"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/booking",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-booking",
+   "description_key": "seo_desc_shop-username-booking",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/booking"
    ],
    "langs": "all",
    "build_section": 7,

@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bn",
+ "native": "বাংলা",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "আপনার টিকিটের দাম দেওয়া হয়নি। {address} এ আবার দিন",
+  "bc_m_hello": "স্বাগতম! দরজা 14:00 টায় খোলে।",
+  "bc_m_thanks": "ধন্যবাদ, তখন দেখা হবে।",
+  "title": "LynkBooking"
+ }
+}

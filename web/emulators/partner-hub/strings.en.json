@@ -296,5 +296,9 @@
  "hub_sp_trouble": "Few problems for customers",
  "hub_sp_works": "It answers",
  "hub_w_sample": "Sample partner {n}",
- "role_legal_reviewer": "Lawyer"
+ "role_legal_reviewer": "Lawyer",
+ "hub_slot_data_copy": "Own cloud storage",
+ "hub_slot_check_identity": "Identity checks",
+ "hub_slot_check_registry": "Business registry checks",
+ "hub_slot_check_bank_account": "Bank account ownership checks"
 }

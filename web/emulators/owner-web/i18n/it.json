@@ -12,7 +12,7 @@
   "au_escalate": "Non approvato entro {hours} ore? Passa alla persona successiva.",
   "au_limit": "Al massimo {n} al giorno",
   "au_owner": "Responsabile: {name}",
-  "au_paused": "In pausa: {name} è partita molto più del solito oggi. Resta spenta finché non la riaccendi.",
+  "au_paused": "In pausa: {name} è partita molto più del solito oggi. Resta spenta finché non la riaccende.",
   "au_resume": "Riaccendi",
   "au_role_manager": "Responsabile",
   "au_role_owner": "Titolare",

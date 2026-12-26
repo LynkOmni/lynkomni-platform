@@ -202,6 +202,7 @@
   "/suite",
   "/suppliers",
   "/support",
+  "/support-desk",
   "/survey",
   "/tracking",
   "/trust",
@@ -279,7 +280,6 @@
   "/business/agent-earnings",
   "/business/pickup-point",
   "/assistant",
-  "/assistant/chat",
   "/business/automations",
   "/business/automations/history",
   "/cards",
@@ -378,7 +378,6 @@
   "/external/marketing/campaigns",
   "/external/loyalty",
   "/external/assistant",
-  "/external/assistant/chat",
   "/external/business/automations",
   "/external/business/automations/history",
   "/external/business/plans",
@@ -572,7 +571,11 @@
   "/external/motion/checks",
   "/external/motion/checks/new",
   "/check",
+  "/search-research",
+  "/support-desk",
   "/external/check",
+  "/external/search-research",
+  "/external/support-desk",
   "/map",
   "/external/map",
   "/guard/rounds",
@@ -600,7 +603,40 @@
   "/health/medicines/orders",
   "/health/medicines/recalls",
   "/health/medicines/questions",
-  "/health/open"
+  "/health/open",
+  "/external/business/public-page",
+  "/gate/booth",
+  "/gate/guard",
+  "/health/ward",
+  "/health/ward/patient",
+  "/health/ward/round",
+  "/health/ward/dose",
+  "/health/ward/shift",
+  "/business/apps",
+  "/external/business/apps",
+  "/business/settings/work-apps",
+  "/external/business/settings/work-apps",
+  "/business/settings/passes",
+  "/external/business/settings/passes",
+  "/health/homes",
+  "/health/homes/today",
+  "/health/homes/home",
+  "/health/homes/person",
+  "/health/homes/box",
+  "/health/homes/team",
+  "/health/check-in",
+  "/health/board",
+  "/health/cover",
+  "/health/cover/claim",
+  "/health/cover/approvals",
+  "/health/cover/members",
+  "/health/cover/payments",
+  "/health/cover/report",
+  "/external/gate/desk",
+  "/gate/kiosk",
+  "/school/staff",
+  "/assistant/chat",
+  "/external/assistant/chat"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -671,7 +707,20 @@
   "/health",
   "/health/card",
   "/health/sharing",
-  "/health/looks"
+  "/health/looks",
+  "/learning",
+  "/authorize",
+  "/code",
+  "/passes",
+  "/passes/show",
+  "/shopping",
+  "/cards",
+  "/names",
+  "/ideas",
+  "/health/cover",
+  "/school/cards",
+  "/school/plan",
+  "/school/fees"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -693,6 +742,7 @@
   "/track/{LOSHP}",
   "/track/{LOSHP}/custody",
   "/{username}/queue",
+  "/{username}/scan-and-pay",
   "/track/{LOTKT}",
   "/{username}/surveys/{LOSRV}",
   "/{username}/surveys/{LOSRV}/verified",
@@ -701,7 +751,8 @@
   "/track/shared",
   "/{username}/check",
   "/{username}/chat",
-  "/{username}/map"
+  "/{username}/map",
+  "/{username}/booking"
  ],
  "username_rule": {
   "format": "instagram",
@@ -773,7 +824,7 @@
    "/marketing/campaigns",
    "/loyalty",
    "/assistant",
-   "/assistant/chat",
+   "/business/apps",
    "/business/automations",
    "/business/automations/history",
    "/business/plans",
@@ -846,7 +897,12 @@
    "/motion/checks",
    "/motion/checks/new",
    "/check",
-   "/map"
+   "/support-desk",
+   "/map",
+   "/business/settings/work-apps",
+   "/business/settings/passes",
+   "/search-research",
+   "/assistant/chat"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -863,9 +919,11 @@
    "/external/stock/listings/{LOLST}",
    "/external/business/money/payouts",
    "/external/business/orders",
+   "/external/business/public-page",
    "/external/support",
    "/external/survey/panel",
-   "/external/queue/public-page"
+   "/external/queue/public-page",
+   "/external/gate/desk"
   ],
   "shared": [
    "/stock",
@@ -968,7 +1026,30 @@
    "/health/medicines/orders",
    "/health/medicines/recalls",
    "/health/medicines/questions",
-   "/health/open"
+   "/health/open",
+   "/gate/booth",
+   "/gate/guard",
+   "/health/ward",
+   "/health/ward/patient",
+   "/health/ward/round",
+   "/health/ward/dose",
+   "/health/ward/shift",
+   "/health/homes",
+   "/health/homes/today",
+   "/health/homes/home",
+   "/health/homes/person",
+   "/health/homes/box",
+   "/health/homes/team",
+   "/health/check-in",
+   "/health/board",
+   "/health/cover",
+   "/health/cover/claim",
+   "/health/cover/approvals",
+   "/health/cover/members",
+   "/health/cover/payments",
+   "/health/cover/report",
+   "/gate/kiosk",
+   "/school/staff"
   ],
   "public": {
    "lists": [
@@ -991,7 +1072,8 @@
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
     "shop.lynkomni.com/{username}/check",
-    "shop.lynkomni.com/{username}/chat"
+    "shop.lynkomni.com/{username}/chat",
+    "shop.lynkomni.com/{username}/booking"
    ]
   }
  },
@@ -1029,7 +1111,12 @@
    "support-page",
    "safety-page",
    "shop-page",
-   "health-my"
+   "health-my",
+   "vote-page",
+   "support-own",
+   "exchange-phone",
+   "school-family",
+   "booking-page"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
@@ -1191,6 +1278,19 @@
    "paths": [
     "/gps"
    ]
+  },
+  "well_known": {
+   "rule": "Addresses that password managers and passkey managers look for on their own (the web standards A Well-Known URL for Changing Passwords and Passkey Endpoints). Each goes in one step, for now only (302), to the page that does the work; nothing private is in them, and they are never in search.",
+   "account.lynkomni.com": {
+    "/.well-known/change-password": "/security",
+    "/.well-known/passkey-endpoints": {
+     "enroll": "https://account.lynkomni.com/security",
+     "manage": "https://account.lynkomni.com/security"
+    }
+   },
+   "lynkomni.com": {
+    "/.well-known/change-password": "https://account.lynkomni.com/security"
+   }
   }
  }
 }

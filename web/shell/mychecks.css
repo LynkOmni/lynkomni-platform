@@ -1,0 +1,82 @@
+/* My checks (ts/src/mychecks.ts; CHECK UPDATE 117.6). Tokens only. */
+.mc, .mc section { display: grid; gap: 12px; min-inline-size: 0; }
+.mc section { margin-block-start: 8px; }
+.mc h2, .mc h3, .mc h4, .mc p { margin: 0; overflow-wrap: anywhere; }
+.mc-list { columns: 340px 2; column-gap: 16px; }
+.mc-list:has(> :only-child) { columns: auto; }
+.mc-list .card { display: grid; gap: 10px; margin: 0 0 16px; break-inside: avoid; min-inline-size: 0; }
+.mc-list .card:last-child { margin-block-end: 0; }
+.mc-steps { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
+.mc-steps li, .mc-state { display: inline-flex; align-items: center; gap: 6px; min-inline-size: 0; overflow-wrap: anywhere; }
+.mc .ic, .mc-steps svg, .mc-state svg { flex: none; inline-size: 18px; block-size: 18px; }
+.mc-reuse { display: flex; align-items: center; gap: 10px; min-block-size: 44px; }
+.mc-reuse input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-ink); }
+.mc-fix { display: grid; gap: 6px; padding: 10px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
+.mc-fix ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; }
+.mc-write { display: grid; gap: 8px; }
+.mc-write label { font-weight: 600; }
+.mc-write textarea { inline-size: 100%; min-block-size: 88px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; resize: vertical; }
+/* The scanner's answer, the samples and an inspection's lines (ts/src/scanview.ts, ts/src/inspectview.ts; CHECK UPDATE 117.8). The answer is
+   large words with a shape beside them, never colour alone. */
+.kc-answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 14px; border: 1px solid; border-radius: var(--radius-card); }
+.kc-answer svg { inline-size: 40px; block-size: 40px; grid-row: span 2; }
+.kc-answer strong { font: 700 22px/1.25 var(--font-heading); overflow-wrap: anywhere; }
+.kc-answer p { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+.kc-answer[data-result="passed"] { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
+.kc-answer[data-result="not_passed"] { background: var(--status-danger-bg); color: var(--status-danger-text); border-color: var(--status-danger-border); }
+.kc-answer[data-result="please_check"] { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+.kc-answer[data-result="waiting"] { background: var(--status-info-bg); color: var(--status-info-text); border-color: var(--status-info-border); }
+.kc-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px 16px; margin: 0; }
+.kc-facts dt { font: 600 13px var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
+.kc-facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.kc-cam { inline-size: min(100%, 320px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: var(--radius-card); background: var(--bg-subtle); }
+.kc-cam video { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.kc-try > summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.kc-samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.kc-samples > button { min-inline-size: 0; block-size: auto; white-space: normal; justify-content: flex-start; text-align: start; }
+.kc-one { display: grid; gap: 2px; justify-items: start; min-inline-size: 0; overflow-wrap: break-word; }
+.kc-samples bdi { white-space: nowrap; font-weight: 400; }
+.ki-lines { display: grid; gap: 10px; }
+.ki-line { margin: 0; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); min-inline-size: 0; }
+.ki-line legend { padding-inline: 4px; font-weight: 600; overflow-wrap: anywhere; }
+.ki-pic { position: relative; display: inline-flex; align-items: center; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.ki-line .ph-upload { margin-block-start: 8px; }
+.ki-pic input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; }
+.ki-pic:focus-within { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.ki-sign { display: flex; align-items: center; gap: 10px; min-block-size: 44px; overflow-wrap: anywhere; }
+.ki-sign input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-ink); }
+.of-field.ki-wide { max-inline-size: none; }
+/* A business's check page and the list of checked issuers (ts/src/checkpage.ts), and the last parts of My checks. */
+.kt { display: grid; gap: 14px; min-inline-size: 0; }
+.kt h1, .kt h2, .kt p { margin: 0; overflow-wrap: anywhere; }
+.kt section { display: grid; gap: 10px; min-inline-size: 0; }
+.kt-head { display: flex; align-items: center; gap: 12px; }
+.kt-head > div { min-inline-size: 0; }
+.kt-card { padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.kt-when { display: block; font-size: 14px; font-weight: 400; color: var(--text-secondary); overflow-wrap: anywhere; }
+.kt-marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px 16px; margin: 0; padding: 0; list-style: none; }
+.kt-marks li { display: flex; align-items: flex-start; gap: 10px; min-inline-size: 0; }
+.kt-marks li > span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
+.kt-marks svg { flex: none; inline-size: 22px; block-size: 22px; color: var(--status-success-text); }
+.kt-list li { padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.kt-acts, .kt .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.kt-find, .kt .acl-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.kt-find label, .kt .of-field { display: grid; gap: 4px; font-weight: 600; min-inline-size: 0; }
+.kt-find input, .kt-find select, .kt .of-field input { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; }
+.kt .note { font-size: 14px; color: var(--text-secondary); }
+.mc-up { display: grid; gap: 10px; }
+.mc-news { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mc-news li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-block-end: 10px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
+.mc-out .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* LynkCheck's flow builder (ts/src/checkflowview.ts) */
+.kf-scopes { display: grid; gap: 12px; margin-block: 12px; } .kf-scope { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 12px; } .kf-scope h3 { margin: 0 0 8px; }
+.kf-steps { margin: 0 0 8px; padding: 0; list-style: none; counter-reset: kf; display: grid; gap: 8px; } .kf-steps li { counter-increment: kf; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; border-block-end: 1px solid var(--border-subtle); padding-block-end: 8px; } .kf-steps li:last-child { border: 0; }
+.kf-name { flex: 1 1 10rem; min-inline-size: 0; } .kf-name::before { content: counter(kf) ". "; } .kf-name .note { display: block; margin: 0; } .kf-steps .acl-acts { margin: 0; } .kf-try { margin-block-start: 12px; }
+/* who owns a business, layer by layer (ts/src/checkinsightview.ts) */
+.kw-tree ul { list-style: none; margin: 0; padding-inline-start: 18px; border-inline-start: 2px solid var(--border-subtle); } .kw-tree li { padding-block: 6px; } .kw-tree li > span:not(.ic) { overflow-wrap: anywhere; } .kw-tree p { margin: 0 0 6px; }
+/* yes or no questions (ts/src/yesno.ts) */
+.yn-code { font: 700 28px/1.2 var(--font-mono, monospace); letter-spacing: 1px; margin: 4px 0; overflow-wrap: anywhere; } .mc-yn input { inline-size: 100%; max-inline-size: 320px; box-sizing: border-box; min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 17px var(--font-body); } .mc-yn label { display: block; font-weight: 600; margin-block-end: 6px; }
+.kh-told { margin-block: 12px; } .kh-told ul { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 8px; } .kh-told li .note { display: block; margin: 0; }
+.kh-needs { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); margin: 12px 0; padding: 8px 12px; min-inline-size: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); column-gap: 16px; } .kh-needs legend { padding-inline: 4px; }
+.kh-needs input { accent-color: var(--brand-ink); }
+#kfName { text-overflow: ellipsis; }

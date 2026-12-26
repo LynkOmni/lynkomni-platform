@@ -1,0 +1,13 @@
+/* The Continue with LynkOmni button for your website. No script, no cookie, and nothing is loaded before the tap.
+   Put the class lynk-continue on your link. It follows the visitor's light or dark mode; data-theme="light" or "dark" fixes it.
+   The emblem is LynkOmni's own and is never redrawn or recoloured. */
+.lynk-continue { --radius-control: @radius@; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-block-size: 48px; max-inline-size: 100%; padding: 8px 20px; border: 1px solid @border-light@; border-radius: var(--radius-control); background: @bg-light@; color: @text-light@; font: 600 16px/1.3 Inter, system-ui, sans-serif; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.lynk-continue::before { content: ""; flex: none; inline-size: 28px; block-size: 24px; background: url("@emblem-light@") center / contain no-repeat; }
+.lynk-continue:hover { background: @hover-light@; }
+.lynk-continue:focus-visible { outline: 3px solid @focus-light@; outline-offset: 2px; }
+.lynk-continue[data-size="full"] { display: flex; inline-size: 100%; }
+@media (prefers-color-scheme: dark) {
+@dark:.lynk-continue:not([data-theme="light"])@
+}
+@dark:.lynk-continue[data-theme="dark"]@
+@media (forced-colors: active) { .lynk-continue { border-color: LinkText; } }

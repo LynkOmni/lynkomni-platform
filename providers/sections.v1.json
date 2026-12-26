@@ -38,7 +38,8 @@
     "delivery_partners",
     "tap_to_pay",
     "svc_listing_connectors",
-    "svc_pay_in_parts"
+    "svc_pay_in_parts",
+    "data_copy"
    ]
   },
   {
@@ -121,6 +122,14 @@
     "svc_chat_channels",
     "svc_call_partner",
     "live_video",
+    "content_safety"
+   ]
+  },
+  {
+   "id": "lynksupport",
+   "slots": [
+    "svc_chat_channels",
+    "svc_call_partner",
     "content_safety"
    ]
   },
@@ -315,7 +324,10 @@
     "phone_owner_networks",
     "six_background_checks",
     "supplier_screening",
-    "vehicle_register"
+    "vehicle_register",
+    "check_identity",
+    "check_registry",
+    "check_bank_account"
    ]
   },
   {

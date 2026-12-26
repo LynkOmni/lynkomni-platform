@@ -15,6 +15,7 @@ def _load(*path):
 
 REG = _load("catalog", "lanes.v1.json")
 SESSIONS, SECTIONS, SERVICES, WAITING = REG["sessions"], REG["sections"], REG["services"], REG["waiting"]
+OWN = REG["own_sessions"]                                  # built in a session of their own, whatever the section
 
 
 def session_for(section, service=None):
@@ -22,6 +23,8 @@ def session_for(section, service=None):
     s = SECTIONS.get(str(section))
     if not s:
         return None
+    if service in OWN["services"]:
+        return OWN["services"][service]
     if service in s.get("services", {}):
         return s["services"][service]
     if s.get("shared") and service in SERVICES:
@@ -32,7 +35,7 @@ def session_for(section, service=None):
 def session_for_table(section, table):
     """The session that builds a build table's row in this section."""
     s = SECTIONS.get(str(section))
-    return s and s.get("tables", {}).get(table, s["lead"])
+    return s and (OWN["tables"].get(table) or s.get("tables", {}).get(table, s["lead"]))
 
 
 def open_work():

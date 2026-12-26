@@ -35,7 +35,7 @@ public final class LynkOmni {
   static final Set<String> RETRY_CODES = Set.of("repeat_running");
   static final Set<String> NEVER = Set.of("coming_soon", "day_used_up", "agent_day", "rule_day");
   static final Map<String, String[]> SAYS = Map.of("no_connection", new String[] {"LynkOmni could not be reached.", "Check the connection. A change can be put in the outbox and sent later."}, "not_whole", new String[] {"Only whole numbers are sent.", "Write money in its smallest unit and quantities in thousandths."}, "no_key", new String[] {"There is no key.", "Put the key in LYNKOMNI_KEY."}, "bad_notice", new String[] {"This notice was not signed by LynkOmni, or it is too old.", "Refuse it. Check that the secret and the untouched body are used."}, "not_this_way", new String[] {"These records cannot be used that way.", "Look at the permission's page in the documentation."}, "bad_answer", new String[] {"The answer could not be read.", "Try again. A change is safe to send again."});
-  public final class PosApi { public final Records catalog = new Records("pos", "catalog", "lgmc"); public final Records orders = new Records("pos", "orders", "mc"); public final Records sales = new Records("pos", "sales", "lg"); public final Records shifts = new Records("pos", "shifts", "lg"); }
+  public final class PosApi { public final Records catalog = new Records("pos", "catalog", "lgmc"); public final Records orders = new Records("pos", "orders", "lgmc"); public final Records sales = new Records("pos", "sales", "lg"); public final Records shifts = new Records("pos", "shifts", "lg"); }
   public final PosApi pos = new PosApi();
   public final class AccountingApi { public final Records books = new Records("accounting", "books", "lg"); public final Records journal = new Records("accounting", "journal", "m"); public final Records reports = new Records("accounting", "reports", "r"); }
   public final AccountingApi accounting = new AccountingApi();
@@ -43,23 +43,25 @@ public final class LynkOmni {
   public final InvoicingApi invoicing = new InvoicingApi();
   public final class CrmApi { public final Records contacts = new Records("crm", "contacts", "lgmc"); public final Records partnersRegistrations = new Records("crm", "partners.registrations", "mc"); public final Records partnersUpdates = new Records("crm", "partners.updates", "lg"); public final Records tasks = new Records("crm", "tasks", "mc"); }
   public final CrmApi crm = new CrmApi();
-  public final class StockApi { public final Records stock = new Records("stock", "stock", "lgm"); public final Records transfers = new Records("stock", "transfers", "mc"); public final Records reorders = new Records("stock", "reorders", "mc"); }
+  public final class StockApi { public final Records stock = new Records("stock", "stock", "lg"); public final Records holds = new Records("stock", "holds", "lgmc"); public final Records transfers = new Records("stock", "transfers", "mc"); public final Records reorders = new Records("stock", "reorders", "mc"); }
   public final StockApi stock = new StockApi();
   public final class RewardsApi { public final Records points = new Records("rewards", "points", "lgmc"); }
   public final RewardsApi rewards = new RewardsApi();
-  public final class AnalyticsApi { public final Records reports = new Records("analytics", "reports", "r"); public final Records exports = new Records("analytics", "exports", "r"); }
+  public final class AnalyticsApi { public final Records reports = new Records("analytics", "reports", "r"); public final Records exports = new Records("analytics", "exports", "lg"); }
   public final AnalyticsApi analytics = new AnalyticsApi();
   public final class GrowthApi { public final Records campaigns = new Records("growth", "campaigns", "lg"); public final Records audiences = new Records("growth", "audiences", "lg"); }
   public final GrowthApi growth = new GrowthApi();
-  public final class ChatApi { public final Records conversations = new Records("chat", "conversations", "lg"); public final Records messages = new Records("chat", "messages", "m"); }
+  public final class ChatApi { public final Records conversations = new Records("chat", "conversations", "lgmc"); public final Records messages = new Records("chat", "messages", "m"); public final Records queues = new Records("chat", "queues", "lg"); public final Records statuses = new Records("chat", "statuses", "lgm"); }
   public final ChatApi chat = new ChatApi();
+  public final class SupportApi { public final Records tickets = new Records("support", "tickets", "lgmc"); public final Records articles = new Records("support", "articles", "lgmc"); }
+  public final SupportApi support = new SupportApi();
   public final class PaymentsApi { public final Records payments = new Records("payments", "payments", "lgmc"); public final Records refunds = new Records("payments", "refunds", "mc"); }
   public final PaymentsApi payments = new PaymentsApi();
   public final class RecoveryApi { public final Records retries = new Records("recovery", "retries", "lgmc"); }
   public final RecoveryApi recovery = new RecoveryApi();
   public final class CheckoutApi { public final Records paylinks = new Records("checkout", "paylinks", "lgmc"); }
   public final CheckoutApi checkout = new CheckoutApi();
-  public final class AssistantApi { public final Records assist = new Records("assistant", "assist", "mc"); }
+  public final class AssistantApi { public final Records assist = new Records("assistant", "assist", "m"); public final Records drafts = new Records("assistant", "drafts", "m"); }
   public final AssistantApi assistant = new AssistantApi();
   public final class CardsApi { public final Records cards = new Records("cards", "cards", "mc"); public final Records limits = new Records("cards", "limits", "mc"); public final Records statements = new Records("cards", "statements", "lg"); }
   public final CardsApi cards = new CardsApi();
@@ -87,8 +89,12 @@ public final class LynkOmni {
   public final CctvApi cctv = new CctvApi();
   public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgmc"); }
   public final GateApi gate = new GateApi();
+  public final class OpsApi { public final Records apps = new Records("ops", "apps", "lg"); public final Records records = new Records("ops", "records", "lgmc"); }
+  public final OpsApi ops = new OpsApi();
   public final class StorefrontApi { public final Records listings = new Records("storefront", "listings", "lgmc"); public final Records orders = new Records("storefront", "orders", "lg"); public final Records reviews = new Records("storefront", "reviews", "lg"); public final Records returns = new Records("storefront", "returns", "lg"); public final Records problems = new Records("storefront", "problems", "lg"); }
   public final StorefrontApi storefront = new StorefrontApi();
+  public final class TranslationApi { public final Records texts = new Records("translation", "texts", "m"); }
+  public final TranslationApi translation = new TranslationApi();
   public final class IdentityApi { public final Records identity = new Records("identity", "identity", "lgmc"); }
   public final IdentityApi identity = new IdentityApi();
   public final class UsernamesApi { public final Records shops = new Records("usernames", "shops", "lg"); }
@@ -97,19 +103,19 @@ public final class LynkOmni {
   public final DocumentsApi documents = new DocumentsApi();
   public final class AttendanceApi { public final Records people = new Records("attendance", "people", "lgmc"); public final Records checkins = new Records("attendance", "checkins", "lg"); public final Records visitors = new Records("attendance", "visitors", "lg"); public final Records hours = new Records("attendance", "hours", "lg"); }
   public final AttendanceApi attendance = new AttendanceApi();
-  public final class QueueApi { public final Records places = new Records("queue", "places", "lg"); public final Records tickets = new Records("queue", "tickets", "lgmc"); public final Records waits = new Records("queue", "waits", "lg"); }
+  public final class QueueApi { public final Records places = new Records("queue", "places", "lg"); public final Records tickets = new Records("queue", "tickets", "lgm"); public final Records waits = new Records("queue", "waits", "lg"); }
   public final QueueApi queue = new QueueApi();
-  public final class SurveyApi { public final Records surveys = new Records("survey", "surveys", "lgmc"); public final Records answers = new Records("survey", "answers", "lg"); public final Records results = new Records("survey", "results", "lg"); }
+  public final class SurveyApi { public final Records surveys = new Records("survey", "surveys", "lgm"); public final Records answers = new Records("survey", "answers", "lg"); public final Records results = new Records("survey", "results", "lg"); }
   public final SurveyApi survey = new SurveyApi();
   public final class ExchangeApi { public final Records rates = new Records("exchange", "rates", "lg"); public final Records quotes = new Records("exchange", "quotes", "mc"); public final Records transfers = new Records("exchange", "transfers", "lgmc"); public final Records recipients = new Records("exchange", "recipients", "lg"); }
   public final ExchangeApi exchange = new ExchangeApi();
   public final class BetApi { public final Records shops = new Records("bet", "shops", "lg"); public final Records bets = new Records("bet", "bets", "lg"); public final Records tickets = new Records("bet", "tickets", "lg"); public final Records payouts = new Records("bet", "payouts", "lg"); public final Records referrals = new Records("bet", "referrals", "lg"); public final Records settlements = new Records("bet", "settlements", "lg"); }
   public final BetApi bet = new BetApi();
-  public final class VotingApi { public final Records votes = new Records("voting", "votes", "lgmc"); public final Records rolls = new Records("voting", "rolls", "mc"); public final Records results = new Records("voting", "results", "lg"); public final Records proofs = new Records("voting", "proofs", "lg"); }
+  public final class VotingApi { public final Records votes = new Records("voting", "votes", "lgm"); public final Records rolls = new Records("voting", "rolls", "mc"); public final Records results = new Records("voting", "results", "lg"); public final Records proofs = new Records("voting", "proofs", "lg"); }
   public final VotingApi voting = new VotingApi();
   public final class CheckApi { public final Records checks = new Records("check", "checks", "lgmc"); public final Records codes = new Records("check", "codes", "lgmc"); }
   public final CheckApi check = new CheckApi();
-  public final class HrApi { public final Records staff = new Records("hr", "staff", "lgmc"); public final Records leave = new Records("hr", "leave", "lgm"); }
+  public final class HrApi { public final Records staff = new Records("hr", "staff", "lgm"); public final Records leave = new Records("hr", "leave", "lgm"); }
   public final HrApi hr = new HrApi();
   public final class ProjectsApi { public final Records projects = new Records("projects", "projects", "lgmc"); public final Records tasks = new Records("projects", "tasks", "lgmc"); public final Records time = new Records("projects", "time", "lg"); }
   public final ProjectsApi projects = new ProjectsApi();

@@ -2,6 +2,7 @@
  *  anything is sent (ts/src/brandview.ts checkPicture), and redrawn by Crop to fit, Make it smaller or Trim the edges. A small copy is
  *  all a screen keeps; the cloud checks the picture again and only its answer counts (services/images.py). */
 import { BRANDING } from "./branding.generated.js";
+import { cropBox } from "./branding.js";
 import { checkPicture, fitBox, smallerSize, trimBox } from "./brandview.js";
 import type { PicKind, PicProblem } from "./brandview.js";
 
@@ -36,4 +37,14 @@ export function pfFix(kind: PicKind, how: string, last: PfRead, prints: readonly
   const W = last.img.naturalWidth, H = last.img.naturalHeight, box = how === "fit" ? fitBox(kind, W, H) : how === "trim" ? trimBox(last.problems, W, H) ?? pfFull(last.img) : pfFull(last.img);
   const [w, h] = how === "trim" ? [box[2], box[3]] : smallerSize(kind, box[2], box[3]);
   pfDraw(last.img, box, w, h).toBlob((b) => { if (b) pfRead(kind, b, last.name, prints, done); }, "image/webp", 0.9);
+}
+/** The part of the picture inside a crop the person chose (zoom and place in percent), small, to show while they move it. */
+export function pfPreview(kind: PicKind, img: HTMLImageElement, zoom: number, x: number, y: number, side = 192): string {
+  const b = cropBox(kind, img.naturalWidth, img.naturalHeight, zoom, x, y); return pfDraw(img, b, side, Math.round(side * b[3] / b[2])).toDataURL("image/webp", 0.85);
+}
+/** Keeps that part, then every check again from the start. */
+export function pfCrop(kind: PicKind, last: PfRead, zoom: number, x: number, y: number, done: (r: PfRead) => void): void {
+  if (!last.img) return;
+  const b = cropBox(kind, last.img.naturalWidth, last.img.naturalHeight, zoom, x, y), [w, h] = smallerSize(kind, b[2], b[3]);
+  pfDraw(last.img, b, w, h).toBlob((o) => { if (o) pfRead(kind, o, last.name, [], done); }, "image/webp", 0.9);
 }

@@ -6,9 +6,9 @@
  "native": "Magyar",
  "source_sha256": "c895432f01b12b965aa8cfc9117ec5dd98dd5bb7d64d0f37ca47e8cd5971710a",
  "texts": {
-  "mdp_all_ok": "Nincs jelentenivaló. Vezethetsz.",
+  "mdp_all_ok": "Nincs jelentenivaló. Vezethet.",
   "mdp_arrive": "Megérkeztem",
-  "mdp_blocked": "Nem indulhatsz el: a jármű nem biztonságosnak van jelölve.",
+  "mdp_blocked": "Nem indulhat el: a jármű nem biztonságosnak van jelölve.",
   "mdp_check": "Ellenőrzés indulás előtt",
   "mdp_checked": "Ma ellenőrizve",
   "mdp_code": "Az ügyfél kódja",
@@ -26,7 +26,7 @@
   "mdp_jobs": "Munkák",
   "mdp_km": "{n} km az órában",
   "mdp_minor": "Kisebb hiba",
-  "mdp_minor_note": "A kisebb hibák a javítási listán vannak. Vezethetsz.",
+  "mdp_minor_note": "A kisebb hibák a javítási listán vannak. Vezethet.",
   "mdp_no_jobs": "Most nincs munka.",
   "mdp_photo": "Fotó a csomagról",
   "mdp_r_address_problem": "Probléma a címmel",
@@ -36,7 +36,7 @@
   "mdp_r_unit_problem": "Probléma a járművel",
   "mdp_r_unsafe_place": "Nem biztonságos hely",
   "mdp_s_arrived": "Megérkezett",
-  "mdp_s_offered": "Neked ajánlva",
+  "mdp_s_offered": "Önnek ajánlva",
   "mdp_s_on_the_way": "Úton",
   "mdp_save_check": "Ellenőrzés mentése",
   "mdp_service_due": "Szerviz esedékes",
@@ -44,8 +44,8 @@
   "mdp_service_soon": "Szerviz hamarosan esedékes",
   "mdp_today": "Ma",
   "mdp_unsafe": "Nem biztonságos",
-  "mdp_unsafe_note": "Ne vezesd ezt a járművet. Állva marad, amíg meg nem javítják és egy vezető nem engedélyezi.",
-  "mdp_vehicle": "A járműved",
+  "mdp_unsafe_note": "Ne vezesse ezt a járművet. Állva marad, amíg meg nem javítják és egy vezető nem engedélyezi.",
+  "mdp_vehicle": "A járműve",
   "title": "LynkMotion sofőrtelefon"
  }
 }

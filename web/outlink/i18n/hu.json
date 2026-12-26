@@ -8,12 +8,12 @@
  "texts": {
   "ol_continue": "Tovább",
   "ol_going": "Ide mész:",
-  "ol_leaving": "Elhagyod a LynkOmni oldalt",
-  "ol_lookalike": "Ez a cím nem a LynkOmni. Soha ne írd be ott a jelszavad, a PIN-kódod vagy a kódjaidat.",
+  "ol_leaving": "Elhagyja a LynkOmni oldalt",
+  "ol_lookalike": "Ez a cím nem a LynkOmni. Soha ne írja be ott a jelszavát, a PIN-kódját vagy a kódjait.",
   "ol_lookalike_title": "Ez az oldal csak hasonlít a LynkOmni oldalra",
   "ol_new_tab": "(új lapon nyílik meg)",
-  "ol_not_ours": "A LynkOmni nem felel ezért az oldalért, sem azért, amit kér tőled.",
-  "ol_on_phone": "Nyisd meg a saját telefonodon: olvasd be a kódot, vagy írd be a címet.",
+  "ol_not_ours": "A LynkOmni nem felel ezért az oldalért, sem azért, amit kér Öntől.",
+  "ol_on_phone": "Nyissa meg a saját telefonján: olvassa be a kódot, vagy írja be a címet.",
   "ol_qr_label": "QR-kód ehhez: {site}",
   "ol_stay": "Maradok"
  }

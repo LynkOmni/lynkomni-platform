@@ -220,6 +220,42 @@
    "offline": true,
    "build_section": 7,
    "status": "planned"
+  },
+  {
+   "id": "scan_and_pay_till",
+   "what": "A bag scanned with the shopper's own phone and paid in cash at the till (services/wallet.py paid_cash); the sale is the till's own record",
+   "service": "lynkpos",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 14,
+   "status": "planned"
+  },
+  {
+   "id": "gate_lane",
+   "what": "Parking or a toll paid in cash at a lane's booth or a pay kiosk, into the drawer of the person serving",
+   "service": "lynkgate",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 9,
+   "status": "planned"
+  },
+  {
+   "id": "gate_desk",
+   "what": "A pass, a season permit or valet parking sold for cash at an operator's desk, and cash given back from a manager's own drawer",
+   "service": "lynkgate",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 9,
+   "status": "planned"
+  },
+  {
+   "id": "school_fees_in_person",
+   "what": "School fees paid at the school office",
+   "service": "lynkschool",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": "9B",
+   "status": "planned"
   }
  ],
  "not_applicable": [

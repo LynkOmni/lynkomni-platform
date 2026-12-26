@@ -28,6 +28,14 @@ export function pmDecide(kind: Access, device: DeviceKind, screen: string | null
   return "card";
 }
 export type PlaceSays = (typeof PERMISSIONS.place.says)[number];
+/** Whether a position may be kept while someone works, or the first thing that is missing (catalog/permissions.v1.json at_work). */
+export function pmWorkSays(deviceOn: boolean, consent: boolean, onShift: boolean, scope: "always" | "while_using" | "none" = "always", appOpen = true): (typeof PERMISSIONS.at_work.says)[number] {
+  if (!deviceOn) return "device_off";
+  if (!consent) return "no_consent";
+  if (!onShift) return "off_shift";
+  if (scope === "while_using") return appOpen ? "only_while_open" : "phone_refused";
+  return scope === "always" ? "yes" : "phone_refused";
+}
 /** What a feature that needs a place says (the same rule as core/permissions.py place_says). */
 export function pmPlaceSays(state: AccessState, error: 0 | 1 | 2 | 3 = 0, acc_m: number | null = null, precise = true, background = false, scope: "always" | "while_using" = "always"): PlaceSays {
   if (state === "not_on_device" || state === "blocked") return state;

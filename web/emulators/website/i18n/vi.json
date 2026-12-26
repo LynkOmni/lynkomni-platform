@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-about-facts": "Mỗi con số trên trang này đều lấy từ hồ sơ của chính chúng tôi. Bạn có thể trích dẫn trang này.",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "Các khu vực bản đồ bạn lưu để dùng khi không có internet",
   "ws_ck_map_mine": "Các nơi và danh sách của riêng bạn trên bản đồ",
   "ws_ck_menu_pins": "Những mục bạn đã ghim trong menu dài",
+  "ws_ck_menu_recent": "Trình đơn có hiện những gì bạn vừa mở gần đây hay không",
   "ws_ck_menu_seen": "Bạn đã đóng thông báo menu A đến Z và các dấu chấm của nó chưa",
   "ws_ck_names_brackets": "Từ ngữ đơn giản có ở cạnh tên sản phẩm hay không",
   "ws_ck_names_device": "Cùng lựa chọn đó, do chủ cửa hàng đặt cho thiết bị kinh doanh",

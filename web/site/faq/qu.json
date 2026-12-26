@@ -104,7 +104,7 @@
    "name": "¿Imaynatataq huk runaman chayayman?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Kaypi huk tapuyta kichaspa Yanapayta munaniraqmi nisqata akllay. Tapusqaykipas ñawinchasqaykipas qanwan kuska rin."
+    "text": "Kaypi huk tapuyta kichaspa Yanapayta munankiraqchu nisqata akllay. Tapusqaykipas ñawinchasqaykipas qanwan kuska rin."
    }
   },
   {
@@ -240,7 +240,7 @@
    "name": "¿Imaynatataq huk willakuymanta willasaq?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Willakuypa uranpi Kay willakuymanta willay nisqata akllay, imarayku kasqantapas niy."
+    "text": "Willakuypa uranpi Kay willakuy rantikuymanta willay nisqata akllay, imarayku kasqantapas niy."
    }
   },
   {

@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} : absence notée aujourd’hui.",
+  "fam_absent_how": "Appelez l’école si ce n’est pas exact.",
+  "fam_agree": "Ce que vous avez accepté",
+  "fam_best": "Meilleure matière : {subject}",
+  "fam_down": "{subject} : en baisse de {share}",
+  "fam_eve": "La veille de l’examen",
+  "fam_fetch": "Qui peut venir chercher {name}",
+  "fam_grow": "Plus grande marge de progrès : {subject}",
+  "fam_no_card": "Il n’y a pas encore de bulletin à voir.",
+  "fam_no_exams": "Aucun examen n’est prévu.",
+  "fam_no_place": "L’école ne montre jamais où se trouve un enfant.",
+  "fam_nothing": "Il n’y a rien à voir ici.",
+  "fam_pay_wait": "En attente du prestataire de paiement. Le paiement compte dès sa confirmation.",
+  "fam_plan": "Plan de révision",
+  "fam_plan_note": "Une proposition d’après les jours d’examen et les notes actuelles. Déplacez les jours comme vous voulez.",
+  "fam_rest": "Jours sans révision",
+  "fam_sample": "Famille d’exemple. Rien ici n’est réel.",
+  "fam_stop": "Retirer",
+  "fam_title": "Mes enfants à l’école",
+  "fam_up": "{subject} : en hausse de {share}",
+  "fam_yes": "J’accepte"
+ }
+}

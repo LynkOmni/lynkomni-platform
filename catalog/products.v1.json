@@ -133,6 +133,19 @@
    }
   },
   {
+   "family": "lynksupport",
+   "page": "/support-desk",
+   "app": "app.lynkomni.com/support-desk",
+   "menu": "Keep and Grow Customers",
+   "illustration": "product-support",
+   "footer_id": "supportdesk",
+   "sides": {
+    "internal": "app.lynkomni.com/support-desk",
+    "external": "app.lynkomni.com/external/support-desk",
+    "external_section": 6
+   }
+  },
+  {
    "family": "lynkgrow",
    "page": "/marketing",
    "app": "app.lynkomni.com/marketing",

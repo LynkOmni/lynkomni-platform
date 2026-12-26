@@ -44,7 +44,8 @@
   "lynkcctv": "9",
   "lynkgate": "9",
   "lynkcheck": "7",
-  "lynkmap": "7B"
+  "lynkmap": "7B",
+  "lynksupport": "6"
  },
  "home_sections_note": "The section where the family is finished; a rule not yet met is due there (or in the section being built now, if that is later). LynkAttend, LynkQueue and LynkSurvey were finished in the locked section 3B, so anything still missing for them is a section 4 leftover.",
  "bundles": [
@@ -289,7 +290,7 @@
   },
   {
    "id": "real_names",
-   "what": "Every person signs up with their legal name (a business its registered name), kept only in the PII vault and never in an event, search, public page, list, export to others, API, webhook or advert, and is shown to everyone else by the display name they chose with the @username; the legal name passes only through the gate for a use listed in catalog/ways-in.v1.json legal_name_uses, after the person is told, and every pass is listed in Where your legal name went (owner, 2026-12-01, blueprint 103)",
+   "what": "Every person signs up with their legal name (a business its registered name), kept only in the PII vault and never in an event, search, public page, list, export to others, API, webhook or ad, and is shown to everyone else by the display name they chose with the @username; the legal name passes only through the gate for a use listed in catalog/ways-in.v1.json legal_name_uses, after the person is told, and every pass is listed in Where your legal name went (owner, 2026-12-01, blueprint 103)",
    "enforced_by": "tests/test_real_names.py"
   },
   {
@@ -356,7 +357,9 @@
    "id": "menu_order",
    "what": "Every menu, drop-down and list of links is alphabetical in the reader's language (ts/src/navigation.ts menuOrder from catalog/collation.v1.json), internal and external, online and offline; only the reasons of catalog/navigation.v1.json menu_order keep a fixed order, each marked data-order=\"fixed\" with its data-why; long lists get Find, letter headings, the A to Z strip, Pinned and Recent through ts/src/menuorder.ts",
    "enforced_by": "tests/test_menu_order.py"
-  }
+  },
+  {"id": "live_alerts", "what": "An alert about real life (a person, a place, a vehicle, goods or a machine) never says Error or Warning: it is a kind in catalog/alerts.v1.json, answered by the rules of core/alerts.py and ts/src/alerts.ts and drawn only by ts/src/alertcard.ts: four levels, red only for now, seen never closes it, an alert nobody answers calls the next person, public screens show no name or illness, and a silent alert leaves no sign where it was sent", "enforced_by": "tests/test_alerts.py, ts/test/alerts.test.ts"},
+  {"id": "one_map", "what": "Every map on every screen of every service is the full LynkMap (one shared frame on ts/src/mapui.ts): the same streets, names, controls and five colours (Standard, Light, Dark, Satellite, Terrain, or automatic), high contrast, sunlight and less data, plus the settings that fit the service; a colour or setting chosen once holds everywhere. No plain map, grid or map of a service's own. Every place is in catalog/map-places.v1.json, and a section is not locked while a map of it is due", "enforced_by": "tests/test_map_places.py"}
  ],
  "not_applicable": {
   "tracking": {
@@ -373,6 +376,7 @@
    "lynkqueue": "Queue calls never carry ads",
    "lynksurvey": "Survey answering never carries ads",
    "lynkchat": "Chats never carry ads",
+   "lynksupport": "Help and tickets never carry ads",
    "lynkcheckout": "Payment and pay-link screens never carry ads",
    "lynkmpay": "Payment screens never carry ads",
    "lynkrecover": "Money recovery: no ad places",
@@ -404,6 +408,7 @@
    "lynkattend": "Takes no money; it takes no money in person",
    "lynksurvey": "Takes no money; it takes no money in person",
    "lynkchat": "Takes no money; it takes no money in person",
+   "lynksupport": "Takes no money; it takes no money in person",
    "lynkdev": "Remote only; it takes no money in person",
    "lynkfiles": "Takes no money; it takes no money in person",
    "lynkhr": "Takes no money; it takes no money in person",
@@ -435,6 +440,7 @@
    "lynkstat": "Reports and dashboards need no hardware",
    "lynkassist": "LynkAssist acts through the services it helps and drives no hardware itself",
    "lynkchat": "Chats run on people's own devices; calls use the device's own microphone and speaker",
+   "lynksupport": "Helpers and customers use their own devices; calls use the device's own microphone and speaker",
    "lynkgrow": "Marketing runs on people's own devices",
    "lynkrecover": "Money recovery runs online and needs no hardware",
    "lynkvcard": "Cards come from the licensed issuer; LynkOmni drives no card hardware",
@@ -583,7 +589,6 @@
   "api": "11",
   "sdk": "11",
   "faq": "6",
-  "support": "6",
   "status": "6",
   "feedback": "5",
   "letter": "5",

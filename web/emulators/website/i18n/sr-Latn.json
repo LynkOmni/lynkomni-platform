@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže da vodite posao, novac i život, sve iz jedne aplikacije, na mreži ili van nje. Pravi ga CruxOmni Group.",
   "seo_desc_www-about-facts": "Svaka brojka na ovoj stranici dolazi iz naših sopstvenih evidencija. Ovu stranicu smete da citirate.",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "Područja mape sačuvana za rad bez interneta",
   "ws_ck_map_mine": "Vaša mesta i liste na mapi",
   "ws_ck_menu_pins": "Koje ste stavke zakačili u dugim menijima",
+  "ws_ck_menu_recent": "Da li meniji prikazuju šta ste nedavno otvarali",
   "ws_ck_menu_seen": "Da li ste zatvorili obaveštenje o menijima po azbučnom redu i njegove tačke",
   "ws_ck_names_brackets": "Da li obične reči ostaju pored naziva proizvoda",
   "ws_ck_names_device": "Isti izbor, koji vlasnik postavlja za poslovni uređaj",

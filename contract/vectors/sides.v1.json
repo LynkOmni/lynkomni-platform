@@ -51,10 +51,6 @@
    "side": "internal"
   },
   {
-   "address": "/assistant/chat",
-   "side": "internal"
-  },
-  {
    "address": "/business/automations",
    "side": "internal"
   },
@@ -444,10 +440,6 @@
   },
   {
    "address": "/external/assistant",
-   "side": "external"
-  },
-  {
-   "address": "/external/assistant/chat",
    "side": "external"
   },
   {
@@ -1223,7 +1215,23 @@
    "side": "internal"
   },
   {
+   "address": "/search-research",
+   "side": "internal"
+  },
+  {
+   "address": "/support-desk",
+   "side": "internal"
+  },
+  {
    "address": "/external/check",
+   "side": "external"
+  },
+  {
+   "address": "/external/search-research",
+   "side": "external"
+  },
+  {
+   "address": "/external/support-desk",
    "side": "external"
   },
   {
@@ -1337,6 +1345,138 @@
   {
    "address": "/health/open",
    "side": "internal"
+  },
+  {
+   "address": "/external/business/public-page",
+   "side": "external"
+  },
+  {
+   "address": "/gate/booth",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/guard",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/patient",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/round",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/dose",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/shift",
+   "side": "internal"
+  },
+  {
+   "address": "/business/apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/apps",
+   "side": "external"
+  },
+  {
+   "address": "/business/settings/work-apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/work-apps",
+   "side": "external"
+  },
+  {
+   "address": "/business/settings/passes",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/passes",
+   "side": "external"
+  },
+  {
+   "address": "/health/homes",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/today",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/home",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/person",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/box",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/team",
+   "side": "internal"
+  },
+  {
+   "address": "/health/check-in",
+   "side": "internal"
+  },
+  {
+   "address": "/health/board",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/claim",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/approvals",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/members",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/payments",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/report",
+   "side": "internal"
+  },
+  {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
+   "address": "/gate/kiosk",
+   "side": "internal"
+  },
+  {
+   "address": "/school/staff",
+   "side": "internal"
+  },
+  {
+   "address": "/assistant/chat",
+   "side": "internal"
+  },
+  {
+   "address": "/external/assistant/chat",
+   "side": "external"
   },
   {
    "address": "/",
@@ -1466,10 +1606,6 @@
   },
   {
    "path": "/assistant",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/assistant/chat",
    "kind": "mirrored"
   },
   {
@@ -1862,10 +1998,6 @@
   },
   {
    "path": "/external/assistant",
-   "kind": "mirrored"
-  },
-  {
-   "path": "/external/assistant/chat",
    "kind": "mirrored"
   },
   {
@@ -2641,7 +2773,23 @@
    "kind": "mirrored"
   },
   {
+   "path": "/search-research",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/support-desk",
+   "kind": "mirrored"
+  },
+  {
    "path": "/external/check",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/search-research",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/support-desk",
    "kind": "mirrored"
   },
   {
@@ -2755,6 +2903,138 @@
   {
    "path": "/health/open",
    "kind": "workspace_only"
+  },
+  {
+   "path": "/external/business/public-page",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/gate/booth",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/guard",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/patient",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/round",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/dose",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/shift",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/business/apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/passes",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/passes",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/health/homes",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/today",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/home",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/person",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/box",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/team",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/check-in",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/board",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/claim",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/approvals",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/members",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/payments",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/external/gate/desk",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/gate/kiosk",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/school/staff",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/assistant/chat",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -2899,8 +3179,8 @@
    "storefront": "/external/assistant"
   },
   {
-   "workspace": "/assistant/chat",
-   "storefront": "/external/assistant/chat"
+   "workspace": "/business/apps",
+   "storefront": "/external/business/apps"
   },
   {
    "workspace": "/business/automations",
@@ -3191,8 +3471,28 @@
    "storefront": "/external/check"
   },
   {
+   "workspace": "/support-desk",
+   "storefront": "/external/support-desk"
+  },
+  {
    "workspace": "/map",
    "storefront": "/external/map"
+  },
+  {
+   "workspace": "/business/settings/work-apps",
+   "storefront": "/external/business/settings/work-apps"
+  },
+  {
+   "workspace": "/business/settings/passes",
+   "storefront": "/external/business/settings/passes"
+  },
+  {
+   "workspace": "/search-research",
+   "storefront": "/external/search-research"
+  },
+  {
+   "workspace": "/assistant/chat",
+   "storefront": "/external/assistant/chat"
   }
  ]
 }

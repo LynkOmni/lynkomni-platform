@@ -1,6 +1,6 @@
 /** What a prescriber still has to answer (MED): the pharmacist's questions about a prescription, and medicines about to run out. The one
  *  part both the clinic tablet and the pharmacy screen draw, so a doctor answers wherever they are. A page's words start with ma_. */
-import { noticeHtml } from "./errorbox.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { LivePharmacy } from "./medpharm.js";
 
 type MaT = (k: string, v?: Record<string, string | number>) => string;
@@ -9,7 +9,7 @@ export const maCount = (P: LivePharmacy): number => P.questions().length + P.ref
 /** One card for each: what was asked, by whom, and the two answers. A reason is always written down when it stops or goes on after a warning. */
 export function medAskHtml(P: LivePharmacy, o: MedAskLook): string {
   const { t, esc } = o, box = (id: string): string => `<label class="field" for="f_ma_${esc(id)}"><span>${esc(t("ma_answer"))}</span><input id="f_ma_${esc(id)}" data-field="ma_${esc(id)}" value="${esc(o.typed(`ma_${id}`))}" placeholder="${esc(t("ma_answer_hint"))}" aria-label="${esc(t("ma_answer"))}" maxlength="200" autocomplete="off"></label>`;
-  const card = (id: string, title: string, sub: string, warn: string[], yes: string, no: string, a: string): string => `<section class="card" aria-label="${esc(title)}"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p>${warn.length ? noticeHtml(t, { level: "warning", text: o.warn(warn), how: t("ma_why") }) : ""}${box(id)}<div class="acts"><button class="primary" data-act="${a}yes:${esc(id)}" data-saves>${esc(yes)}</button><button class="secondary" data-act="${a}no:${esc(id)}" data-saves>${esc(no)}</button></div></section>`;
+  const card = (id: string, title: string, sub: string, warn: string[], yes: string, no: string, a: string): string => `<section class="card" aria-label="${esc(title)}"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p>${warn.length ? alertNoteHtml(t, { word: "please_check", text: o.warn(warn), how: t("ma_why") }) : ""}${box(id)}<div class="acts"><button class="primary" data-act="${a}yes:${esc(id)}" data-saves>${esc(yes)}</button><button class="secondary" data-act="${a}no:${esc(id)}" data-saves>${esc(no)}</button></div></section>`;
   return P.questions().map((r) => card(r.id, `${o.name(r.p)} · ${r.item} · ${o.num(r.left)}`, `${o.who(r.asked!.by)}: ${r.asked!.why}`, P.M.news(r), t("ma_go"), t("ma_stop"), "maq")).join("")
     + P.refills().map((r) => card(r.id, `${o.name(r.p)} · ${r.item} · ${o.num(r.qty)}`, t("ma_ending"), P.M.check(r.p, r.item, r.id).warnings, t("ma_again"), t("ma_not_again"), "mar")).join("");
 }

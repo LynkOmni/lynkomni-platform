@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -65,7 +65,7 @@
   "nma_status": "Tingnan kung normal na tumatakbo ang bawat serbisyo.",
   "nma_stock": "Alamin kung ano ang mayroon ka, ano ang mabenta at ano ang kailangang i-order.",
   "nma_suite": "Lahat ng pangunahing serbisyo sa iisang plano at presyo.",
-  "nma_support": "Humingi ng tulong sa support team ng LynkOmni.",
+  "nma_support": "Humingi ng tulong sa LynkOmni, o magpatakbo ng help desk para sa sarili ninyong mga customer.",
   "nma_survey": "Magtanong at mangalap ng tapat na sagot, online man o offline.",
   "nma_trace": "Sundan ang bawat order, delivery at kahilingan nang paisa-isang hakbang.",
   "nma_vcard": "Mga card na panggastos, inilalabas ng lisensyadong partner.",

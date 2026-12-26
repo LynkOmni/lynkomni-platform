@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Fai ma auai i vasega ma lesona ma tusi faʻamaonia.",
   "nma_acc": "Ia lelei au tusi, tupe faʻaalu ma lipoti.",
@@ -65,7 +65,7 @@
   "nma_status": "Vaʻai pe galue lelei auaunaga uma.",
   "nma_stock": "Iloa mea o iai, mea o faʻatau atu ma mea e toe oka.",
   "nma_suite": "Auaunaga autu uma i le fuafuaga e tasi i le tau e tasi.",
-  "nma_support": "Maua se fesoasoani mai le au lagolago a LynkOmni.",
+  "nma_support": "Maua le fesoasoani mai LynkOmni, pe faatautaia se ofisa fesoasoani mo au lava tagata faʻatau.",
   "nma_survey": "Fesili ma aoina tali faʻamaoni, i luga pe aunoa ma le initaneti.",
   "nma_trace": "Mulimuli i oka taitasi, tilivaina ma talosaga i laasaga taitasi.",
   "nma_vcard": "Kata mo le faʻaaluina o tupe, tuʻuina mai e se paaga e iai le laisene.",

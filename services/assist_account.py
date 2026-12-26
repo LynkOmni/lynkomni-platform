@@ -10,6 +10,7 @@ Account answers and actions, always through services/assist_register.py (the reg
 - "Everything LynkAssist did": every decision, run or not, with why, and Undo while it can be undone. History is the person's
   own and is never shown to anyone else."""
 import time, uuid
+from core.vote_voter import helper as ballot_help
 from services import assist_register as AR
 
 UNDO_S = 30
@@ -23,6 +24,8 @@ class AccountAssist:
     def __init__(self, account, billing=None):
         self.a, self.billing = account, billing
         self.history = {}
+        if hasattr(account, "my_data"):                              # the person sees and deletes this history with everything else kept about them
+            account.my_data.join("assist", lambda p: [{"id": e["id"], "what": e["action"], "at": e["at"]} for e in self.history.get(p, [])], self.forget)
         self.handlers = {
             "change_language": self._language,
             "end_plan_at_period_end": self._end_plan,
@@ -31,6 +34,7 @@ class AccountAssist:
             "export_my_data": self._export,
             "close_account": self._close,
             "lock_everything": self._lock,
+            "vote_help": self._vote_help,
         }
 
     def _where(self, person):
@@ -87,6 +91,11 @@ class AccountAssist:
                 return True
         return False
 
+    def forget(self, person, entry_id):
+        """The person deletes one line; it can no longer be undone."""
+        was = self.history.get(person, []); self.history[person] = [e for e in was if e["id"] != entry_id]
+        return len(self.history[person]) < len(was)
+
     def everything_done(self, person):
         """The history page: every decision, newest first."""
         return list(self.history.get(person, []))
@@ -117,6 +126,12 @@ class AccountAssist:
 
     def _close(self, person, stepup_token=None, now=None):
         return self.a.request_close(person, stepup_token, now)
+
+    def _vote_help(self, person, topic=None, now=None):
+        """LynkVote for voters: an explanation in the register's own words, or the person's own votes. Never a suggestion, a code or a choice."""
+        if topic is not None: return {"label": "explains", **ballot_help(topic)}
+        mine = self.a.p.vote_voter.mine(person, now) if hasattr(getattr(self.a, "p", None), "vote_voter") else []
+        return {"label": "explains", "votes": [{k: x[k] for k in ("vote", "when", "voted", "opens_at", "closes_at")} for x in mine]}
 
     def _lock(self, person, now=None):
         return self.a.protect.lock_everything(person, "assist", verified=True, now=now)

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Maamuzi kukuhusu",
   "sfr_again": "Ripoti jambo lingine",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Kwa nini tuubadilishe?",
   "sfr_ask_online": "Unaweza kuituma utakaporudi mtandaoni.",
   "sfr_attached": "Unaripoti: {what}",
+  "sfr_call": "Piga {number}",
+  "sfr_call_in": "Nambari ya dharura nchini {country}:",
   "sfr_check": "Fuatilia ripoti",
   "sfr_check_go": "Onyesha",
   "sfr_check_hint": "Nambari tuliyokupa",
@@ -88,6 +90,7 @@
   "sfr_send": "Tuma ripoti",
   "sfr_sent": "Asante. Nambari ya ripoti yako ni {id}.",
   "sfr_sent_next": "Tunza nambari hii ili kuuliza kuhusu ripoti yako.",
+  "sfr_stay": "Kubaki salama",
   "sfr_text": "Tueleze zaidi, ukipenda",
   "sfr_text_hint": "Waliniomba nilipe kwa kadi ya zawadi",
   "sfr_thing": "Unataka kuripoti nini?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Mtengenezaji alituambia kwamba mkoba huu ni bandia.",
   "sfr_x_item": "Mkoba wa ngozi",
   "sfr_x_restored": "Risiti inaonyesha kwamba mkoba ni halisi.",
-  "title": "Ukurasa wa Usalama",
-  "sfr_call": "Piga {number}",
-  "sfr_call_in": "Nambari ya dharura nchini {country}:",
-  "sfr_stay": "Kubaki salama"
+  "title": "Ukurasa wa Usalama"
  }
 }

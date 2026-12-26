@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Keputusan tentang Anda",
   "sfr_again": "Laporkan hal lain",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Mengapa kami harus mengubahnya?",
   "sfr_ask_online": "Anda bisa mengirimnya saat online lagi.",
   "sfr_attached": "Anda melaporkan: {what}",
+  "sfr_call": "Telepon {number}",
+  "sfr_call_in": "Nomor darurat di {country}:",
   "sfr_check": "Ikuti laporan",
   "sfr_check_go": "Tampilkan",
   "sfr_check_hint": "Nomor yang kami berikan",
@@ -88,6 +90,7 @@
   "sfr_send": "Kirim laporan",
   "sfr_sent": "Terima kasih. Nomor laporan Anda adalah {id}.",
   "sfr_sent_next": "Simpan nomor ini untuk menanyakan laporan Anda.",
+  "sfr_stay": "Tetap aman",
   "sfr_text": "Ceritakan lebih banyak, jika Anda mau",
   "sfr_text_hint": "Saya diminta membayar dengan kartu hadiah",
   "sfr_thing": "Apa yang ingin Anda laporkan?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Pembuatnya memberi tahu kami bahwa tas ini tiruan.",
   "sfr_x_item": "Tas kulit",
   "sfr_x_restored": "Struk menunjukkan bahwa tas ini asli.",
-  "title": "Halaman Keamanan",
-  "sfr_call": "Telepon {number}",
-  "sfr_call_in": "Nomor darurat di {country}:",
-  "sfr_stay": "Tetap aman"
+  "title": "Halaman Keamanan"
  }
 }

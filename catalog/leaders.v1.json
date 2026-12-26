@@ -1148,7 +1148,7 @@
     {
      "id": "side_conversations",
      "leader": "Side conversations and child tickets to other teams, Slack and Teams",
-     "lynkomni": "Not yet: a side thread to another team or a supplier from inside a conversation",
+     "lynkomni": "Not yet on screen: the engine keeps a side thread to a team or a supplier beside the chat, and neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33)",
      "built": false,
      "where": "section 14 (LynkChat's home section)",
      "build_in": "14"
@@ -1156,7 +1156,7 @@
     {
      "id": "presence",
      "leader": "End-user presence detection for messaging",
-     "lynkomni": "Not yet: whether the customer is still on the page or the app",
+     "lynkomni": "Closed another way (owner, 25 December 2026): a business is never shown when a customer is online. Not yet on screen: the staff member sees that the customer will be notified",
      "built": false,
      "where": "section 14",
      "build_in": "14"
@@ -1164,7 +1164,7 @@
     {
      "id": "voice_console",
      "leader": "Call console, priority lines, voicemail outside business hours",
-     "lynkomni": "Not yet: the phone channel is carried, the call console and voicemail come with a voice partner",
+     "lynkomni": "Not yet on screen: the engine carries calls that go on after a break, drawings, a yes from everyone before recording, voice notes and call back (ts/src/chatteam.ts CallDesk, CHT-34); the call partner is still to be signed",
      "built": false,
      "where": "section 14 with the provider ledger",
      "build_in": "14"
@@ -1179,21 +1179,21 @@
     {
      "id": "api_and_automation",
      "leader": "APIs and triggers on queues, statuses and SLAs",
-     "lynkomni": "Not yet: the contact centre's own API endpoints and automations (SLA at risk alerts, idle reminders) in catalog/apis.v1.json and catalog/automations.v1.json",
-     "built": false,
-     "where": "section 14",
+     "lynkomni": "Conversations, messages, queues with their waits and late replies, and people's statuses in the API; an app never answers over a person, notes and contacts never leave; a warning once when a reply is nearly late and once when it is late; one reminder to a quiet customer in the business's own words and open hours",
+     "built": true,
+     "where": "services/contact_centre.py, core/inbox.py; chat permissions in services/api_routes.py; automations chat-reply-due and chat-quiet-reminder",
      "build_in": "11"
     },
     {
      "id": "offline",
      "leader": "Not offered by the leader",
-     "lynkomni": "Not yet: answering offline with the answer queued and the one-answer rule settled when it reaches the cloud",
+     "lynkomni": "Not yet on screen: answers written without internet go in once each, in order, and a second answer is held (ts/src/chatreach.ts OfflineDesk, CHT-22)",
      "built": false,
      "where": "section 14",
      "build_in": "14"
     }
    ],
-   "tasks_target": 20,
+   "tasks_target": 50,
    "johnny_tasks": [
     "CHT-01",
     "CHT-02",
@@ -1214,6 +1214,36 @@
     "CHT-17",
     "CHT-18",
     "CHT-19",
+    "CHT-20",
+    "CHT-21",
+    "CHT-22",
+    "CHT-23",
+    "CHT-24",
+    "CHT-25",
+    "CHT-26",
+    "CHT-27",
+    "CHT-28",
+    "CHT-29",
+    "CHT-30",
+    "CHT-31",
+    "CHT-32",
+    "CHT-33",
+    "CHT-34",
+    "CHT-35",
+    "CHT-36",
+    "CHT-37",
+    "CHT-38",
+    "CHT-39",
+    "CHT-40",
+    "CHT-41",
+    "CHT-42",
+    "CHT-43",
+    "CHT-44",
+    "CHT-45",
+    "CHT-46",
+    "CHT-47",
+    "CHT-48",
+    "CHT-49",
     "CRM-08"
    ],
    "status": "building",
@@ -1522,12 +1552,358 @@
    "name": "LynkBooking",
    "kind": "product",
    "home_section": "8",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
-   "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "leader": "Booking.com (Booking Holdings, the largest online travel agency in the world), with Expedia and Trip.com compared for travel, Fresha for appointments and SevenRooms for restaurant tables",
+   "sources": [
+    "https://www.statista.com/topics/9469/booking-holdings-inc/",
+    "https://www.pymnts.com/dashboard-post/earnings/2026/ai-can-plan-the-trip-but-booking-holdings-wants-the-transaction/",
+    "https://www.hospitalitynet.org/news/4129287.html",
+    "https://www.phocuswire.com/Booking-com",
+    "https://www.fresha.com/for-business/salon/best-salon-software",
+    "https://sevenrooms.com/blog/restaurant-reservation-system-comparison-guide/"
+   ],
+   "gaps": [
+    {
+     "id": "one_engine",
+     "leader": "Separate products for stays, flights, cars, attractions and tables",
+     "lynkomni": "One engine for times, nights, seats, tables, tickets, things and classes, with a place's own clock and clock changes",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "no_double",
+     "leader": "Availability kept in a central calendar",
+     "lynkomni": "A person, a room and a thing are booked all together or not at all, never twice, also when two devices worked without a network",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "honest_price",
+     "leader": "Price shown with taxes at the end in some countries",
+     "lynkomni": "The full price, the deposit, the last free day and both fees are shown before booking and never change after it",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "cancel_no_show",
+     "leader": "Free cancellation, late and no-show fees",
+     "lynkomni": "The fee shown is the only fee; a no-show is disputed by the customer and settled by someone who did not mark it",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "waiting_list",
+     "leader": "Waiting lists in salon and restaurant systems",
+     "lynkomni": "A freed place is offered to the next person for a short time, in order",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "table_plan",
+     "leader": "Table management that joins tables and limits arrivals",
+     "lynkomni": "The smallest table that fits, tables put together, and a limit on guests arriving at one time",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts), ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "stay_rules",
+     "leader": "Shortest stay, closed to arrival and seasons",
+     "lynkomni": "Shortest and longest stay, days without arrival, notice, how far ahead, seasons and last-minute prices",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "price_calendar",
+     "leader": "Calendar of prices and flexible dates",
+     "lynkomni": "The full price for each first day with the cheapest marked, only for days that can really be booked",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "passes_gifts",
+     "leader": "Memberships, packages and gift cards",
+     "lynkomni": "Passes that give a use back when a booking is cancelled for free, gifts, and sharing the cost to the last minor unit",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "connected_trip",
+     "leader": "The connected trip across stays, flights, cars and attractions",
+     "lynkomni": "Several bookings made as one or none, one timeline, and warnings when two parts are too close or the part before is gone",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "work_travel",
+     "leader": "Booking for business",
+     "lynkomni": "A company's own rules, someone else's yes above them, and one list for the month's invoice",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "channel_calendars",
+     "leader": "Channel managers and calendar links",
+     "lynkomni": "Calendars of other sites read once and freed when gone; other sites see only that the time is taken",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "forms_reviews",
+     "leader": "Forms, and reviews from guests who stayed",
+     "lynkomni": "Forms before the visit, reviews only from a ticket that was checked in, an answer from the business",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "fees",
+     "leader": "About 15% commission on average for stays",
+     "lynkomni": "No commission on a business's own link, QR, front desk or returning customers",
+     "built": true,
+     "where": "services/billing.py BOOKING_*, ts/src/booking.ts"
+    },
+    {
+     "id": "business_screens",
+     "leader": "The partner extranet: calendar, rates, guests",
+     "lynkomni": "Setup, calendar, front desk, ticket check and waiting list in every language, on every device, working offline",
+     "built": true
+    },
+    {
+     "id": "customer_search",
+     "leader": "One search with filters, photos and a map",
+     "lynkomni": "One search for every kind of service with the real free places and the full price first, and a map",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "ai_help",
+     "leader": "AI trip planning, Smart Messenger and Auto-Reply",
+     "lynkomni": "LynkAssist suggests a trip or a reply from the business's own records; a person confirms before anything is booked or sent",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "disruption",
+     "leader": "Trip support when a flight is late or cancelled",
+     "lynkomni": "A late or cancelled part finds the bookings it breaks, tells the traveller and offers other times",
+     "built": true,
+     "where": "ts/src/bookfind.ts broken and move, services/booking_automations.py disruption-rebook"
+    },
+    {
+     "id": "price_alert",
+     "leader": "Price alerts",
+     "lynkomni": "A person is told when a price they follow falls, within the limits they set",
+     "built": true,
+     "where": "ts/src/bookfind.ts follow and tick, services/booking_automations.py price-alert"
+    },
+    {
+     "id": "partner_supply",
+     "leader": "Millions of places and flights",
+     "lynkomni": "Flights, stays, cars, rail and activities through licensed suppliers, shown as Coming to your country soon until signed",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "self_check_in",
+     "leader": "Online check-in and door access",
+     "lynkomni": "Check-in at a kiosk or on the person's phone, and door locks through LynkDriver",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "safe_messages",
+     "leader": "Scams through messages to guests",
+     "lynkomni": "Messages about a booking come only inside LynkChat with the business's checked name; a payment is never asked for outside the pay step",
+     "built": true,
+     "where": "ts/src/bookfind.ts bfMessage, ts/src/bookcust.ts bcChatHtml (ts/test/bookfind.test.ts)"
+    },
+    {
+     "id": "large_chain",
+     "leader": "Runs the availability of very large hotel chains",
+     "lynkomni": "500 rooms and 10,000 requests in a few seconds with no room sold twice, counted again without the engine",
+     "built": true,
+     "where": "ts/src/booklive.ts (BKG-20)"
+    },
+    {
+     "id": "hotel_bill",
+     "leader": "A separate hotel system for guest bills, groups and the night closing",
+     "lynkomni": "One bill for each guest with shares that add up exactly, groups for all or none, weekly payments, and a night closing that names every difference",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "stay_taxes",
+     "leader": "Taxes and fees often added late",
+     "lynkomni": "Every tax and set fee, by night or by arrival, is in the first price and is the bill",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "hotel_rooms",
+     "leader": "Housekeeping, closed rooms and allotments in a hotel system",
+     "lynkomni": "Cleaning in the order promises can be kept, closed rooms with every booking moved or named, and agents' rooms released to the minute",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "listing_trust",
+     "leader": "Fake listings found after guests report them",
+     "lynkomni": "No listing opens before six checks, copied pictures wait for a person, and a new payout account waits three days and is checked again",
+     "built": true,
+     "where": "ts/src/hotelguard.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "move_in",
+     "leader": "Moving bookings by hand or by a partner",
+     "lynkomni": "Thousands of coming bookings join after a check, at their own price, none twice; two houses become one",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "homes_equal",
+     "leader": "Rebooking help when a host cancels",
+     "lynkomni": "An equal place the same night by a rule anyone can read; the guest pays no more than booked and the extra cost is named",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "hostel_beds",
+     "leader": "Hostel sites sell beds; groups split by hand",
+     "lynkomni": "A bed for everyone or no one, women-only rooms kept, a group in as few rooms as possible",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "long_stays",
+     "leader": "Weekly and monthly discounts; power and water settled outside",
+     "lynkomni": "Weekly and monthly prices, meter readings with pictures on the bill, a sponsor's terms, and an exact refund for leaving early",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "host_shares",
+     "leader": "Co-host payouts and separate host tools for owners' statements",
+     "lynkomni": "Every part of a stay worked out exactly, corrected after a refund, with owners' statements and a manager's hand-over on a day",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "host_safety",
+     "leader": "Safety line and removal after review",
+     "lynkomni": "A camera report hides the listing at once with sealed proof, linked false listings found as one group, unfair refusals heard and judged by a person",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "town_rules",
+     "leader": "Night limits in some cities",
+     "lynkomni": "Night limits by year or any 365 days, and a ban sorted home by home with every coming guest moved or named",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    }
+   ],
+   "tasks_target": 510,
+   "johnny_tasks": [
+    "BKG-01",
+    "BKG-02",
+    "BKG-03",
+    "BKG-04",
+    "BKG-05",
+    "BKG-06",
+    "BKG-07",
+    "BKG-08",
+    "BKG-09",
+    "BKG-10",
+    "BKG-11",
+    "BKG-12",
+    "BKG-13",
+    "BKG-14",
+    "BKG-15",
+    "BKG-16",
+    "BKG-17",
+    "BKG-18",
+    "BKG-19",
+    "BKG-20",
+    "FLY-01",
+    "FLY-02",
+    "FLY-03",
+    "FLY-04",
+    "FLY-05",
+    "FLY-06",
+    "FLY-08",
+    "FLY-09",
+    "FLY-10",
+    "FLY-11",
+    "FLY-12",
+    "FLY-22",
+    "FLY-23",
+    "FLY-24",
+    "FLY-25",
+    "FLY-26",
+    "FLY-07",
+    "FLY-13",
+    "FLY-14",
+    "FLY-15",
+    "FLY-17",
+    "FLY-19",
+    "FLY-20",
+    "FLY-21",
+    "FLY-27",
+    "FLY-28",
+    "FLY-29",
+    "FLY-30",
+    "HTL-01",
+    "HTL-02",
+    "HTL-03",
+    "HTL-04",
+    "HTL-05",
+    "HTL-07",
+    "HTL-08",
+    "HTL-10",
+    "HTL-11",
+    "HTL-14",
+    "HTL-15",
+    "HTL-16",
+    "HTL-17",
+    "HTL-19",
+    "HTL-20",
+    "HTL-21",
+    "HTL-22",
+    "HTL-23",
+    "HTL-24",
+    "HTL-25",
+    "HTL-26",
+    "HTL-27",
+    "HTL-28",
+    "HTL-29",
+    "HOM-01",
+    "HOM-02",
+    "HOM-03",
+    "HOM-04",
+    "HOM-05",
+    "HOM-06",
+    "HOM-07",
+    "HOM-08",
+    "HOM-09",
+    "HOM-10",
+    "HOM-12",
+    "HOM-13",
+    "HOM-14",
+    "HOM-15",
+    "HOM-16",
+    "HOM-17",
+    "HOM-18",
+    "HOM-20",
+    "HOM-21",
+    "HOM-22",
+    "HOM-23",
+    "HOM-24",
+    "HOM-25",
+    "HOM-26",
+    "HOM-27",
+    "HOM-29",
+    "HOM-30"
+   ],
+   "status": "building",
+   "compared": "2026-12-24"
   },
   {
    "id": "lynkessential",
@@ -2327,7 +2703,7 @@
      "leader": "Check-in, SOS and emergency call buttons",
      "lynkomni": "A trip plan the cloud watches tells trusted contacts when nobody checks in, even with a dead phone",
      "built": true,
-     "where": "identity/arrive_safe.py"
+     "where": "identity/arrive_safe.py; for people sent out to work, alone or in a team, ts/src/outteams.ts (ts/test/outteams.test.ts)"
     },
     {
      "id": "one_incident",
@@ -2431,12 +2807,215 @@
    "name": "LynkCCTV",
    "kind": "product",
    "home_section": "9",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Genetec Security Center (Omnicast), first in the world for video management software in Omdia's and Novaira's 2026 rankings (Novaira without China), as Genetec reports them, with Milestone XProtect compared",
+   "sources": [
+    "https://www.genetec.com/products/unified-security/omnicast/editions",
+    "https://www.genetec.com/press-center/press-releases/2026/08/independent-analyst-firms-rank-genetec-as-global-leader-in-video-management-software",
+    "https://www.milestonesys.com/products/software/xprotect-corporate/",
+    "https://doc.milestonesys.com"
+   ],
+   "gaps": [
+    {
+     "id": "failover",
+     "leader": "Recording moves to a spare server when one fails",
+     "lynkomni": "A silent recorder's cameras move to the spare after 30 seconds as far as it has room, and go home only after five steady minutes",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-04)"
+    },
+    {
+     "id": "edge_storage",
+     "leader": "Gaps filled from the camera's own card",
+     "lynkomni": "What the camera kept joins once and in its place; what is still missing is shown, never hidden",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-03)"
+    },
+    {
+     "id": "evidence_lock",
+     "leader": "Evidence lock and protection against deletion",
+     "lynkomni": "A case keeps its own minutes past every keeping time, with a reason and an end; taking the lock off needs a second person",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-05)"
+    },
+    {
+     "id": "sealed_video",
+     "leader": "Digital signatures on video",
+     "lynkomni": "Every piece is sealed onto the one before it, so a changed or missing piece is found, also after older video was deleted in time",
+     "built": true,
+     "where": "ts/src/camlive.ts, core/cctv.py (CTV-05, CTV-06)"
+    },
+    {
+     "id": "custody",
+     "leader": "Export with chain of custody",
+     "lynkomni": "A pack says what is missing inside it, blurs other people by default, and every hand-over is written down",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-06)"
+    },
+    {
+     "id": "rights",
+     "leader": "Rights by time, two-step viewing and full audit",
+     "lynkomni": "Each person sees only their cameras, live or recorded, in their hours, until a day; two people for sensitive places; refused tries are written down too",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-07, CTV-08)"
+    },
+    {
+     "id": "retention",
+     "leader": "Archiving and keeping times",
+     "lynkomni": "The shorter of the owner's choice and the country's limit; a full disk warns first, then takes the oldest that no case holds",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-05)"
+    },
+    {
+     "id": "storage_plan",
+     "leader": "Storage calculator",
+     "lynkomni": "How many days fit is worked from the real cameras, in whole bytes",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-02)"
+    },
+    {
+     "id": "bulk",
+     "leader": "Bulk camera settings",
+     "lynkomni": "Many cameras change together or none does",
+     "built": true,
+     "where": "ts/src/camlive.ts (CTV-02)"
+    },
+    {
+     "id": "privacy_masks",
+     "leader": "Privacy masking",
+     "lynkomni": "What is under a mask is never detected or searchable, and taking a mask away needs a manager and a reason; never a camera in a toilet or a changing room",
+     "built": true,
+     "where": "ts/src/camlive.ts, ts/src/camalarmlive.ts (CTV-01, CTV-15)"
+    },
+    {
+     "id": "health",
+     "leader": "Health monitoring",
+     "lynkomni": "Covered, moved, blurred and lost cameras, weak passwords and old software are listed worst first, with one figure for the site",
+     "built": true,
+     "where": "ts/src/camlive.ts, ts/src/camalarmlive.ts (CTV-12)"
+    },
+    {
+     "id": "perimeter",
+     "leader": "Video analytics: areas, lines, loitering, left objects, crowds",
+     "lynkomni": "One thing going on is one alarm; animals, unsure sights and masked areas raise none; each area says how often it was wrong",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-09, CTV-14)"
+    },
+    {
+     "id": "counting",
+     "leader": "People counting",
+     "lynkomni": "In and out over a line as totals only",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-13)"
+    },
+    {
+     "id": "alarm_manager",
+     "leader": "Alarm manager with escalation",
+     "lynkomni": "Seen is not done; unanswered alarms go from person to person; closing needs what it was and a note",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-10)"
+    },
+    {
+     "id": "threat",
+     "leader": "Threat levels, panic and duress",
+     "lynkomni": "A silent alarm that never shows where it was typed, a panic button that is never refused, and an evacuation only a manager ends",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-11, CTV-20)"
+    },
+    {
+     "id": "plates",
+     "leader": "Plate recognition with watch lists",
+     "lynkomni": "Plates are kept only as one-way codes; a match is Please check until a person looked and stops nobody",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-17)"
+    },
+    {
+     "id": "search",
+     "leader": "Forensic search and following across cameras",
+     "lynkomni": "By kind, colour, place, time or plate, only over cameras the person may see; the next cameras are possibilities, never a claim",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-16)"
+    },
+    {
+     "id": "sales",
+     "leader": "Till sales beside the video",
+     "lynkomni": "Voids, refunds and opened drawers with nobody there are shown; a camera that was not working is said, not blamed",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-18)"
+    },
+    {
+     "id": "ptz",
+     "leader": "Camera movement priorities",
+     "lynkomni": "An alarm, then a manager, then an operator, then a tour; the one refused is told who has it",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-20)"
+    },
+    {
+     "id": "wall",
+     "leader": "Smart Wall",
+     "lynkomni": "The worst open alarm comes to the front by itself for a minute, then the wall's own cameras return",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-20)"
+    },
+    {
+     "id": "federation",
+     "leader": "Federation of sites and outside monitoring",
+     "lynkomni": "Many sites in one list; an outside company sees only what was opened, until a day, and the owner reads every look",
+     "built": true,
+     "where": "ts/src/camwatchlive.ts (CTV-20)"
+    },
+    {
+     "id": "screens",
+     "leader": "One operator desk, web and mobile apps, dynamic maps",
+     "lynkomni": "The eight LynkCCTV screens, with maps of the site and alarms through LIVE ALERTS",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "cloud",
+     "leader": "Cloud archives and encryption",
+     "lynkomni": "Video encrypted before it leaves the site, with cloud copies by plan, in the cloud part",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "camera_care",
+     "leader": "Camera password and firmware management",
+     "lynkomni": "Passwords and software of cameras changed from LynkCCTV through the on-site box; the problem is listed today",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "camera_drivers",
+     "leader": "Thousands of supported camera models",
+     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site box",
+     "built": false,
+     "build_in": "9"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "CTV-01",
+    "CTV-02",
+    "CTV-03",
+    "CTV-04",
+    "CTV-05",
+    "CTV-06",
+    "CTV-07",
+    "CTV-08",
+    "CTV-09",
+    "CTV-10",
+    "CTV-11",
+    "CTV-12",
+    "CTV-13",
+    "CTV-14",
+    "CTV-15",
+    "CTV-16",
+    "CTV-17",
+    "CTV-18",
+    "CTV-19",
+    "CTV-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkgate",
@@ -2566,23 +3145,23 @@
     {
      "id": "satellite_charging",
      "leader": "Charging by satellite position and a phone as the on-board unit",
-     "lynkomni": "A phone or a tracker drives the distance through LynkMotion's own mileage, with consent and no position in any event",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "The driver's own phone or tracker works out the stretches driven and sends only the stretch and the time, never a position; a stretch seen by a gantry too counts once; the driver may stop at any time",
+     "built": true,
+     "where": "ts/src/gateroadlive.ts (ts/test/gategaps.test.ts)"
     },
     {
      "id": "vehicle_sorting",
      "leader": "Video and laser classification of vehicles and trailers",
-     "lynkomni": "The class from LynkCCTV's reader or the lane's own sensor, with the booth able to correct it",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Kind from the camera and the lane's own axle, height and length sensor, trailers included; when they do not agree a person says, and nobody is charged on a guess",
+     "built": true,
+     "where": "core/gate.py, ts/src/gate.ts, ts/src/gatelive.ts (contract/vectors/gate.v1.json, ts/test/gategaps.test.ts)"
     },
     {
      "id": "guidance_charging",
      "leader": "Guidance to a free space, reservations and electric charging (SKIDATA)",
-     "lynkomni": "Spaces booked through LynkBooking, charging bays with LynkStation, and where did I park",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Free spaces by level, the nearest that fits, booked spaces never oversold and given back when nobody comes, charging bays with time to come back, and a parked car found only with its ticket or when it came",
+     "built": true,
+     "where": "ts/src/gatespotslive.ts (ts/test/gategaps.test.ts)"
     }
    ],
    "tasks_target": 20,
@@ -2977,12 +3556,217 @@
    "name": "LynkExchange",
    "kind": "product",
    "home_section": "10",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Binance, as the reference for how an exchange is organised and protected (Convert, limit and recurring orders, account protections), with Wise Business compared for paying abroad, and OKX. Never for holding customers' money or running a market, which LynkOmni does not do",
+   "sources": [
+    "https://www.binance.com/en/support/faq/detail/3289b5fb64634df8ab99d5f3d99b87ab",
+    "https://www.binance.com/en/support/faq/5026705ac87942069b1bdcf5a99ffc48",
+    "https://www.binance.com/en/blog/security",
+    "https://www.binance.com/square/post/384314395829022",
+    "https://wise.com/gb/business/send-payments",
+    "https://wise.com/gb/blog/send-international-payments"
+   ],
+   "gaps": [
+    {
+     "id": "one_price",
+     "leader": "Convert with one price held for a moment",
+     "lynkomni": "One full price beside the mid-market rate, with what it is made of adding up exactly, and the best of every signed partner",
+     "built": true,
+     "where": "ts/src/xclive.ts, core/exchange.py (EXC-01, EXC-02)"
+    },
+    {
+     "id": "exact_arrival",
+     "leader": "Paying an amount that must arrive",
+     "lynkomni": "The least to pay so that exactly enough arrives, fees and LynkOmni's part included",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-04)"
+    },
+    {
+     "id": "limit_orders",
+     "leader": "Limit orders and automatic conversion at a wanted rate",
+     "lynkomni": "A target rate under the customer's own instruction, held by the partner, only when the partner's own rate reaches it",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-12)"
+    },
+    {
+     "id": "recurring",
+     "leader": "Recurring orders",
+     "lynkomni": "A weekly or monthly instruction with an amount, a highest total and an end, told a day before; a missed time is never made up twice",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-11, EXC-12)"
+    },
+    {
+     "id": "withdrawal_lock",
+     "leader": "A lock on withdrawals for up to seven days",
+     "lynkomni": "Nothing goes out for up to seven days, and nobody can end it early",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-13)"
+    },
+    {
+     "id": "allow_list",
+     "leader": "Withdrawal address list",
+     "lynkomni": "New receivers and new bank details wait a day and can be stopped by anyone let in; a trusted list only the owner changes",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-05)"
+    },
+    {
+     "id": "safety_word",
+     "leader": "Anti-phishing code",
+     "lynkomni": "A word of the person's own on every real message",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-13)"
+    },
+    {
+     "id": "levels",
+     "leader": "Lower fees with volume",
+     "lynkomni": "LynkOmni's part falls by itself with 30 days of use",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-20)"
+    },
+    {
+     "id": "batch",
+     "leader": "Batch payments to 1,000 people",
+     "lynkomni": "A list paid with one yes; a wrong line is named with its reason and nothing is made; no limit on Max",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-08, EXC-09)"
+    },
+    {
+     "id": "approvals",
+     "leader": "Payment approvals",
+     "lynkomni": "A second person above the owner's amount, small payments to the same place added together, and a worse price is never approved unseen",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-06, EXC-07)"
+    },
+    {
+     "id": "forward",
+     "leader": "Fixing a rate for later (not offered by Wise)",
+     "lynkomni": "A held rate used in parts, where the partner offers it, its fee shown first",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-10)"
+    },
+    {
+     "id": "request",
+     "leader": "Asking to be paid from abroad",
+     "lynkomni": "A link whose code is kept only as a fingerprint, paid once, for exactly what was asked",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-16)"
+    },
+    {
+     "id": "ways",
+     "leader": "Several ways to arrive with a time",
+     "lynkomni": "Every way side by side with its price and time, late ones shown, and the fee given back where it was promised",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-03)"
+    },
+    {
+     "id": "tracking",
+     "leader": "Following a transfer",
+     "lynkomni": "The receiver follows it without an account and sees nothing private",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-15, EXC-16)"
+    },
+    {
+     "id": "refunds",
+     "leader": "Refunds",
+     "lynkomni": "Paid but not delivered goes back in full, LynkOmni's part too",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-15)"
+    },
+    {
+     "id": "proof",
+     "leader": "Transfer receipts",
+     "lynkomni": "A proof others can check; one changed figure fails it",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-18)"
+    },
+    {
+     "id": "sharing",
+     "leader": "Paying several people from one conversion",
+     "lynkomni": "Shared to the last unit, and nobody is a whole unit off",
+     "built": true,
+     "where": "core/exchange.py, ts/src/xclive.ts (EXC-17)"
+    },
+    {
+     "id": "limits",
+     "leader": "Limits and rules in the account",
+     "lynkomni": "The owner's own limits per payment and per day in any currency; without a fresh rate nothing is guessed",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-14)"
+    },
+    {
+     "id": "rates",
+     "leader": "Prices, history and alerts",
+     "lynkomni": "Rates with their source and time, old ones say so, and an alert rings once",
+     "built": true,
+     "where": "ts/src/xcratelive.ts (EXC-19)"
+    },
+    {
+     "id": "market",
+     "leader": "A market of other sellers",
+     "lynkomni": "Licensed sellers only, compared by what arrives, never by who pays",
+     "built": true,
+     "where": "ts/src/xcratelive.ts (EXC-19)"
+    },
+    {
+     "id": "custody",
+     "leader": "Proof of reserves and a protection fund, after a theft of about 6.3 billion dollars from its own wallets in October 2026",
+     "lynkomni": "LynkOmni never holds the money, so there is no wallet to rob; the partner's licence, regulator and protection are shown before the first exchange",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-02, EXC-16)"
+    },
+    {
+     "id": "statement",
+     "leader": "Statements",
+     "lynkomni": "The partner's monthly list is matched with our own and every difference is named",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-20)"
+    },
+    {
+     "id": "screens",
+     "leader": "Web and mobile apps",
+     "lynkomni": "Built: Convert, Send, Rates with licensed sellers, the business side, the partner page, the rate board and rates on basic phones, in every language. A money changer's own prices and the list of licensed crypto exchanges with the risk first are built too. Left: crypto prices and lessons",
+     "built": false,
+     "build_in": "10"
+    },
+    {
+     "id": "cloud_parts",
+     "leader": "Everything on the server",
+     "lynkomni": "The new parts in the cloud beside the orders already there: lists, instructions, held rates, asks and alerts, with their events, messages and automations",
+     "built": false,
+     "build_in": "10"
+    },
+    {
+     "id": "api",
+     "leader": "API",
+     "lynkomni": "The business API and its notices, with section 11",
+     "built": false,
+     "build_in": "10"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "EXC-01",
+    "EXC-02",
+    "EXC-03",
+    "EXC-04",
+    "EXC-05",
+    "EXC-06",
+    "EXC-07",
+    "EXC-08",
+    "EXC-09",
+    "EXC-10",
+    "EXC-11",
+    "EXC-12",
+    "EXC-13",
+    "EXC-14",
+    "EXC-15",
+    "EXC-16",
+    "EXC-17",
+    "EXC-18",
+    "EXC-19",
+    "EXC-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkvote",
@@ -3036,23 +3820,23 @@
     {
      "id": "voter_checks_choice",
      "leader": "The voter checks with a receipt and an election app that the right choice was recorded and counted",
-     "lynkomni": "Not yet: the second-device checking app and Check my vote on the voter's page",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The voter tests the device on a second one, which reads what was really locked, keeps a receipt that never shows the choice, finds it on the public list, and with a code sheet gets the check number printed beside their choice",
+     "built": true,
+     "where": "services/vote_voter.py test, tested, check, cast_by_sheet; ts/src/votevoter.ts; ts/src/voteview.ts"
     },
     {
      "id": "voter_page",
      "leader": "Voting from any place and device, in several languages",
-     "lynkomni": "Not yet: vote.lynkomni.com with the ballot, receipt, blank-ballot warnings and lost-code recovery in every interface language",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "vote.lynkomni.com opens from a private link with no account: every kind of ballot, review, blank-ballot warning, receipt, voting again, lost-code recovery, early voting, results, petitions and contests, in every interface language; My votes in the account",
+     "built": true,
+     "where": "ts/src/voteview.ts, ts/src/myvotes.ts, web/emulators/vote-page, services/vote_voter.py"
     },
     {
      "id": "accessible_voting",
      "leader": "Works with assistive technology for voters with disabilities",
-     "lynkomni": "Not yet: the voter's page checked by screen reader, keys only, large type and long languages; audio ballots by phone follow in section 9",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The voter's page works by screen reader, keys only, large type, read aloud and right to left, checked on every screen in every language and size; audio ballots by phone follow in section 9",
+     "built": true,
+     "where": "ts/src/voteview.ts, tests/test_layout_i18n.py, tests/test_fit_guard.py"
     },
     {
      "id": "phone_and_text",
@@ -3071,9 +3855,9 @@
     {
      "id": "own_sign_in",
      "leader": "Connects to the organisation's own sign-in",
-     "lynkomni": "Not yet: voters sign in through their organisation's directory (ledger staff_directory) before the ballot is given",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The organisation's own sign-in opens the ballot: each visit gets a fresh code, the earlier one stops, and someone who voted stays voted. It runs on a test version until an organisation's sign-in service is connected",
+     "built": true,
+     "where": "services/vote_voter.py sign_in_with_directory"
     },
     {
      "id": "published_source",
@@ -3098,7 +3882,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "VOT-01",
+    "VOT-02",
+    "VOT-03",
+    "VOT-04",
+    "VOT-05",
+    "VOT-06",
+    "VOT-07",
+    "VOT-08",
+    "VOT-09",
+    "VOT-10",
+    "VOT-11",
+    "VOT-12",
+    "VOT-13",
+    "VOT-14",
+    "VOT-15",
+    "VOT-16",
+    "VOT-17",
+    "VOT-18",
+    "VOT-19",
+    "VOT-20"
+   ],
    "status": "compared",
    "compared": "2026-12-22"
   },
@@ -3107,12 +3912,170 @@
    "name": "LynkCheck",
    "kind": "product",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Persona (named a Leader in the 2026 Gartner Magic Quadrant for Identity Verification, highest for Ability to Execute)",
+   "sources": [
+    "https://withpersona.com/",
+    "https://withpersona.com/industry-recognition",
+    "https://withpersona.com/blog/persona-named-leader-2026-gartner-magic-quadrant-identity-verification/"
+   ],
+   "gaps": [
+    {
+     "id": "one_engine",
+     "leader": "Verification of people and businesses",
+     "lynkomni": "One engine for people, businesses, papers, tickets, results, devices and things, with three answers and a person for every doubtful one",
+     "built": true,
+     "where": "core/checks.py, services/checks.py"
+    },
+    {
+     "id": "document_codes",
+     "leader": "None found on its public pages",
+     "lynkomni": "Any paper checked by its code, with no internet: real or not, who issued it, when, its figures, replaced or cancelled and why; a name on it is compared and never shown",
+     "built": true,
+     "where": "core/checkcodes.py, services/check_codes.py, ts/src/checkcode.ts"
+    },
+    {
+     "id": "tickets_once",
+     "leader": "None found on its public pages",
+     "lynkomni": "Tickets used once at gates with no internet; the earliest use stands and each clash is told",
+     "built": true,
+     "where": "services/check_codes.py series, use, arrive, clashes"
+    },
+    {
+     "id": "product_labels",
+     "leader": "None found on its public pages",
+     "lynkomni": "A code on every item, a recall told in one line of news, and a copied label looked at by a person",
+     "built": true,
+     "where": "services/check_codes.py batch, item, recall"
+    },
+    {
+     "id": "papers_and_badges",
+     "leader": "None found on its public pages",
+     "lynkomni": "Papers that end take the mark away that very day, badges with a changing code, access reviews and inspections",
+     "built": true,
+     "where": "services/check_papers.py"
+    },
+    {
+     "id": "sealed_tenders",
+     "leader": "None found on its public pages",
+     "lynkomni": "Sealed bids nobody can open before closing, and draws anyone can work out again",
+     "built": true,
+     "where": "core/checksealed.py, services/check_sealed.py"
+    },
+    {
+     "id": "flow_builder",
+     "leader": "A flow editor and dynamic flows",
+     "lynkomni": "Flows built from steps without code: for everywhere, for one country or added at a higher risk, from eight templates, tried on sample people, with versions",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkflows.ts, ts/src/checkflowview.ts"
+    },
+    {
+     "id": "cases",
+     "leader": "Case management and a review panel",
+     "lynkomni": "Cases with a review desk on the phone and in the browser: two people for hard ones, a reason for every no, timers and every look written down",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkview.ts"
+    },
+    {
+     "id": "link_analysis",
+     "leader": "A graph that links cases by shared details",
+     "lynkomni": "Checks of one business that share a device, number or face are shown together, never between businesses and never as a refusal",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkinsight.ts, ts/src/checkinsightview.ts"
+    },
+    {
+     "id": "workflows",
+     "leader": "Workflows that act on results",
+     "lynkomni": "26 automations that tell, remind, prepare and tidy up; none decides, starts a check without a person or moves money, and each can be switched off",
+     "built": true,
+     "where": "services/check_automations.py, services/check_watch.py"
+    },
+    {
+     "id": "businesses",
+     "leader": "Business checks with owners and people in control",
+     "lynkomni": "Registry, tax number, licence, insurance and payout account as steps, and the owners as a tree: everyone in control found through every layer with exact fractions, each asked for their own check. The answers come from licensed partners in each country",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkinsight.ts, ts/src/checkinsightview.ts"
+    },
+    {
+     "id": "reuse",
+     "leader": "Identity shared again with the person's yes",
+     "lynkomni": "My checks: one check used again everywhere with the person's yes each time, withdrawn at any time, and the ones the person picks are told when a detail changes",
+     "built": true,
+     "where": "services/check_cases.py, ts/src/mychecks.ts"
+    },
+    {
+     "id": "reports",
+     "leader": "Data explorer and reports",
+     "lynkomni": "How many pass, the usual time, where people stop, the cost and each flow beside the others, as counts only; a flow shows from 5 finished checks",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkinsight.ts, ts/src/checkinsightview.ts"
+    },
+    {
+     "id": "private_age",
+     "leader": "Proof of age without giving the identity away",
+     "lynkomni": "Yes or no questions: an adult, lives here, may work here, qualified, a checked person. The business learns only a yes; a no, a name, a paper or a date of birth is never told, and a code works once for 10 minutes",
+     "built": true,
+     "where": "services/check_yes.py, ts/src/yesno.ts"
+    },
+    {
+     "id": "agents",
+     "leader": "Know Your Agent: checks for software helpers",
+     "lynkomni": "Not yet: a helper's proof of who it acts for, its limits and its end",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "assistant",
+     "leader": "An assistant that helps reviewers",
+     "lynkomni": "LynkAssist explains an open check (what is clear, what is open, where to look, the ordinary reasons behind a sign and how many must agree) and drafts a flow from what the person will do; it never says yes or no and never decides about a person",
+     "built": true,
+     "where": "core/checkcases.py explain and draft_flow, services/assist_checks.py, ts/src/checkhelper.ts"
+    },
+    {
+     "id": "developer",
+     "leader": "An API, SDKs and webhooks",
+     "lynkomni": "Not yet: the check API, signed webhooks, the Check button and test people",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "document_and_face",
+     "leader": "ID documents and live faces checked by its own models",
+     "lynkomni": "Not yet: through licensed partners in each country, several for each check",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "certificates",
+     "leader": "Security certificates and government authorisation",
+     "lynkomni": "Not yet: outside reviews and certificates before large customers",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "CHK-01",
+    "CHK-02",
+    "CHK-03",
+    "CHK-04",
+    "CHK-05",
+    "CHK-06",
+    "CHK-07",
+    "CHK-08",
+    "CHK-09",
+    "CHK-10",
+    "CHK-11",
+    "CHK-12",
+    "CHK-13",
+    "CHK-14",
+    "CHK-15",
+    "CHK-16",
+    "CHK-19",
+    "CHK-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-24"
   },
   {
    "id": "lynkhr",
@@ -3358,12 +4321,151 @@
    "name": "LynkSchool",
    "kind": "product",
    "home_section": "9B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "PowerSchool SIS (over 60 million students and 18,000 customers in more than 90 countries by its own figures); a leading school system outside North America is compared in the next piece",
+   "sources": [
+    "https://www.businesswire.com/news/home/20240813927044",
+    "https://go.powerschool.com/rs/861-RMI-846/images/PowerSchool_SIS_Feature_Flyer.pdf",
+    "https://www.alabamaachieves.org/wp-content/uploads/2021/07/PowerSchool-SIS_Overview-Flyer.pdf",
+    "https://www.trustradius.com/products/powerschool-student-information-system"
+   ],
+   "gaps": [
+    {
+     "id": "register",
+     "leader": "Attendance by teachers with reports",
+     "lynkomni": "A register for each session that keeps every correction with its reason, tells guardians once, and shows who is not marked yet",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "gradebook",
+     "leader": "A gradebook with standards and a comment bank",
+     "lynkomni": "Marks as whole points with weights, worked exactly and rounded once; excused is never counted as nothing; quiz marks wait for the teacher",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "report_cards",
+     "leader": "Report cards and progress reports",
+     "lynkomni": "A card approved by someone who did not write it, never changed afterwards, never held back over money",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "guardian_view",
+     "leader": "One portal for a family with several children",
+     "lynkomni": "Each guardian sees only their own learners, within the limits a court or the school set, and every look is written down",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "enrolment",
+     "leader": "Online registration and enrolment",
+     "lynkomni": "Applications, waiting list, entrance tests and a named person who admits; the guardian does it once for several children",
+     "built": true,
+     "where": "ts/src/schooladmit.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "scheduling",
+     "leader": "A master scheduler",
+     "lynkomni": "A timetable built and checked for teachers, rooms and classes, proposed by LynkAssist and confirmed by the head, with cover lessons",
+     "built": true,
+     "where": "ts/src/schooltime.ts (ts/test/schooltime.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "fees",
+     "leader": "Fee collection and online payment",
+     "lynkomni": "Fees as LynkInv invoices paid by link or cash, family statements, payment plans, sponsors and grants; a learner is never locked out over money",
+     "built": true,
+     "where": "ts/src/schoolfees.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "health_safety",
+     "leader": "Health records and incidents",
+     "lynkomni": "Health notes only for those who need them, incidents, visitors, an emergency roll call that works offline, a private line about bullying",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "transport_meals",
+     "leader": "Transport in day-to-day operations",
+     "lynkomni": "Bus routes with attendance on the bus, never a child's position; meals with allergy alerts and free meals nobody else sees",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "library_assets",
+     "leader": "Library and school property through partners",
+     "lynkomni": "Textbooks, library loans and devices issued to a learner and returned",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "exams",
+     "leader": "Assessment management",
+     "lynkomni": "Exam timetable, seating with no clash, question bank and results that come back as proposed marks",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "state_reports",
+     "leader": "State and provincial reporting with validation",
+     "lynkomni": "Returns for a ministry built from the records with every total traced, checked before sending; totals only outside the school",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "early_warning",
+     "leader": "An at-risk dashboard",
+     "lynkomni": "A flag for a named person with its reasons, never a verdict and never sent by itself",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "transcripts",
+     "leader": "Transcripts, class rank and grade point averages",
+     "lynkomni": "A learner's record over the years with a check code, in up to two languages, moved to a new school with the guardian's agreement",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "offline",
+     "leader": "Not named in the pages read",
+     "lynkomni": "The school keeper device: registers, marks, cash fees and roll call without internet for days, joined once",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "move_in",
+     "leader": "Data import",
+     "lynkomni": "Learners, guardians, classes and past marks moved in with a check report",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "SCH-01",
+    "SCH-02",
+    "SCH-03",
+    "SCH-04",
+    "SCH-05",
+    "SCH-06",
+    "SCH-07",
+    "SCH-08",
+    "SCH-09",
+    "SCH-10",
+    "SCH-11",
+    "SCH-12",
+    "SCH-13",
+    "SCH-14",
+    "SCH-15",
+    "SCH-16",
+    "SCH-17",
+    "SCH-18",
+    "SCH-19",
+    "SCH-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkacademy",
@@ -3383,93 +4485,93 @@
     {
      "id": "course_builder",
      "leader": "Content creation for led and self-led courses",
-     "lynkomni": "Not yet: the course builder with lessons, quizzes, assignments, exams, question banks and scheduled release",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The course builder makes ten kinds of lesson with question banks, quizzes, exams, scheduled release and versions that never change once published, in every interface language; somebody who did not make a course publishes it",
+     "built": true,
+     "where": "ts/src/academylive.ts, ts/src/academyview.ts ac_build, catalog/academy.v1.json"
     },
     {
      "id": "learning_paths",
      "leader": "Learning paths by role",
-     "lynkomni": "Not yet: learning paths by role with dates, and what is next for each learner",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Paths by place, job or person with choices and dates, and each learner always sees what is next",
+     "built": true,
+     "where": "ts/src/academylive.ts assign, duties; ts/src/academylearn.ts"
     },
     {
      "id": "compliance",
      "leader": "Assignments, certifications, renewals and proof made automatically",
-     "lynkomni": "Not yet: assigned training with deadlines, expiring certificates, renewals and a record ready for an audit",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Training is given to a place, a job or a person, people who join later get it too, reminders and renewals run by themselves, and the proof shows how everyone stood on any day, past days included",
+     "built": true,
+     "where": "ts/src/academylive.ts assign, tick, proof; ts/src/academyview.ts ac_give"
     },
     {
      "id": "assessments",
      "leader": "Assessments, practice tests and manual grading",
-     "lynkomni": "Not yet: practice tests with explained answers, marked assignments, and marks the teacher confirms",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Equal papers from question banks, exact marking, explained practice, written work marked only by a person with LynkAssist's labelled suggestion, a second look, and a wrong answer key put right for everyone who sat it",
+     "built": true,
+     "where": "ts/src/academy.ts, ts/src/academylive.ts fixKey; ts/src/academyview.ts ac_mark"
     },
     {
      "id": "offline_learning",
      "leader": "The mobile app gives courses offline",
-     "lynkomni": "Not yet: lessons, notes and quizzes work offline and join once, and lessons by basic phone",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Lessons, notes, cards and quizzes work offline and join once with nothing lost, and a lesson with its quiz is taken by basic phone",
+     "built": true,
+     "where": "ts/src/academylive.ts pack, join; ts/src/academy.ts acPhonePages"
     },
     {
      "id": "skills_records",
      "leader": "A skills graph that ties training to the workforce",
-     "lynkomni": "Not yet: finished training becomes a skill in LynkHR with the person's consent",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Finished training becomes a skill in LynkHR only with the person's yes",
+     "built": true,
+     "where": "ts/src/academylive.ts (the hr door), ts/src/academylearn.ts"
     },
     {
      "id": "course_market",
      "leader": "A marketplace of courses with quality review before publishing",
-     "lynkomni": "Not yet: selling on the Storefront with a quality check, free previews and a refund period",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Courses are sold on the Storefront after a person at LynkOmni looked at them, with a free first lesson, 14 days to have the money back, gifts, seats and sponsored places. It runs on a test version until a payment partner is signed",
+     "built": true,
+     "where": "ts/src/academyshop.ts, ts/src/academyview.ts ac_sell"
     },
     {
      "id": "study_helper",
      "leader": "An assistant that answers from the course, in 12 languages",
-     "lynkomni": "Not yet: a study helper that answers only from the course, in every interface language, and says when the course does not cover it",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The study helper answers only from the course, in every interface language, names the lesson, says when the course does not cover it and never gives a quiz answer away",
+     "built": true,
+     "where": "ts/src/academy.ts acHelp"
     },
     {
      "id": "practice_talks",
      "leader": "Role plays with a character and feedback",
-     "lynkomni": "Not yet: practice conversations written by the teacher, with feedback labelled a suggestion and never a mark",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Practice talks written by the teacher, with tips on what was missed, never a mark and never kept",
+     "built": true,
+     "where": "ts/src/academy.ts acTalkStart, acTalkSay"
     },
     {
      "id": "coding_practice",
      "leader": "Coding exercises",
-     "lynkomni": "Not yet: coding exercises run in a closed sandbox on the learner's own device",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Coding exercises run only on the learner's own device in a closed runner checked against what real Python prints, endless and hostile programs included",
+     "built": true,
+     "where": "ts/src/academycode.ts, contract/vectors/academy-code.v1.json"
     },
     {
      "id": "training_figures",
      "leader": "Dashboards, custom reports and training needs ahead",
-     "lynkomni": "Not yet: who has finished, who is late, where learners stop, and exports; small groups hidden",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Who has finished, who is late, what runs out in 90 days, where learners stop and which questions need a check, with small groups hidden",
+     "built": true,
+     "where": "ts/src/academylive.ts figures; ts/src/academyview.ts ac_figures"
     },
     {
      "id": "live_classes",
      "leader": "Led training and virtual classrooms",
-     "lynkomni": "Not yet: live classes through the licensed video partner, with attendance; in-person sessions follow with LynkBooking in section 8",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Live classes with a waiting list, attendance, and a child never alone with one adult; planning works now, and the video runs on a test version until a video partner is signed. In-person sessions follow with LynkBooking in section 8",
+     "built": true,
+     "where": "ts/src/academylive.ts (the video door), ts/src/academyview.ts ac_live"
     },
     {
      "id": "outside_learners",
      "leader": "Training for customers and partners",
-     "lynkomni": "Not yet: learners outside the organisation, each group seeing only its own courses",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Customers and partners learn beside the staff, and each group sees only its own courses",
+     "built": true,
+     "where": "ts/src/academylive.ts, ts/src/academyview.ts ac_people"
     },
     {
      "id": "connected_tools",
@@ -3487,7 +4589,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "ACA-01",
+    "ACA-02",
+    "ACA-03",
+    "ACA-04",
+    "ACA-05",
+    "ACA-06",
+    "ACA-07",
+    "ACA-08",
+    "ACA-09",
+    "ACA-10",
+    "ACA-11",
+    "ACA-12",
+    "ACA-13",
+    "ACA-14",
+    "ACA-15",
+    "ACA-16",
+    "ACA-17",
+    "ACA-18",
+    "ACA-19",
+    "ACA-20"
+   ],
    "status": "compared",
    "compared": "2026-12-22"
   },
@@ -3688,35 +4811,56 @@
     {
      "id": "spaces",
      "leader": "Spaces that group apps per team",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Spaces that gather what each team uses, with what waits for each person; a space never opens more than a role allows",
+     "built": true,
+     "where": "ts/src/studiolive.ts saveSpace, mySpaces, waiting; ts/src/studioview.ts ow_spaces, ow_people"
     },
     {
      "id": "low_code",
      "leader": "Low-code app builder (Zoho Creator, Odoo Studio)",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Own apps without code: tables, checked fields, exact formulas and totals, steps with approval by someone else, versions tried on every record before they go live; the same in the cloud and through the API, and a change starts a LynkFlow automation",
+     "built": true,
+     "where": "ts/src/studiolive.ts; ts/src/studioview.ts ow_use, ow_build; ts/src/studioflow.ts; core/studio.py; services/studio.py; catalog/studio.v1.json"
     },
     {
      "id": "marketplace_apps",
      "leader": "Marketplace of third-party apps",
-     "lynkomni": "Through LynkDev in section 11",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission",
+     "built": true,
+     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
     },
     {
      "id": "agent_server",
      "leader": "An MCP server for agents across apps",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "One door for outside AI agents across the services, where every change waits for the person's yes",
+     "built": true,
+     "where": "ts/src/devdoor.ts, core/agent_door.py"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "OPS-01",
+    "OPS-02",
+    "OPS-03",
+    "OPS-04",
+    "OPS-05",
+    "OPS-06",
+    "OPS-07",
+    "OPS-08",
+    "OPS-09",
+    "OPS-10",
+    "OPS-11",
+    "OPS-12",
+    "OPS-13",
+    "OPS-14",
+    "OPS-15",
+    "OPS-16",
+    "OPS-17",
+    "OPS-18",
+    "OPS-19",
+    "OPS-20"
+   ],
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {
@@ -3734,7 +4878,7 @@
     {
      "id": "one_price",
      "leader": "All apps for one price",
-     "lynkomni": "One price for nine services and LynkOps, about 36% below buying them one by one",
+     "lynkomni": "One price for nine services and LynkOps: Pro is $81 a month, against $159 for the nine one by one",
      "built": true,
      "where": "services/billing.py SUITE_MEMBERS"
     },
@@ -3762,35 +4906,56 @@
     {
      "id": "studio",
      "leader": "Studio for custom screens and automations",
-     "lynkomni": "LynkFlow automations exist; a custom screen builder does not",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The same app builder as LynkOps, beside LynkFlow's automations",
+     "built": true,
+     "where": "ts/src/studiolive.ts; ts/src/studioview.ts; catalog/studio.v1.json"
     },
     {
      "id": "app_store",
      "leader": "Tens of thousands of community apps",
-     "lynkomni": "Through LynkDev in section 11",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission; on leaving the data is deleted",
+     "built": true,
+     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
     },
     {
      "id": "ecommerce",
      "leader": "eCommerce and website builder",
-     "lynkomni": "Storefront pages and LynkMarket in section 7",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Storefront pages with their own web address, LynkCart and LynkMarket",
+     "built": true,
+     "where": "services/market_pages.py, services/domains.py, services/cart.py, core/market.py"
     },
     {
      "id": "manufacturing",
      "leader": "Manufacturing",
-     "lynkomni": "Enterprise step 10 (ERP-06)",
-     "built": false,
-     "build_in": "10"
+     "lynkomni": "Bills of materials, standard cost, production orders, quality and variances in LynkStock",
+     "built": true,
+     "where": "ts/src/makinglive.ts, catalog/making.v1.json"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "SUI-01",
+    "SUI-02",
+    "SUI-03",
+    "SUI-04",
+    "SUI-05",
+    "SUI-06",
+    "SUI-07",
+    "SUI-08",
+    "SUI-09",
+    "SUI-10",
+    "SUI-11",
+    "SUI-12",
+    "SUI-13",
+    "SUI-14",
+    "SUI-15",
+    "SUI-16",
+    "SUI-17",
+    "SUI-18",
+    "SUI-19",
+    "SUI-20"
+   ],
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {
@@ -4678,18 +5843,20 @@
    "status": "building"
   },
   {
-   "id": "support",
+   "id": "lynksupport",
    "name": "LynkSupport",
-   "kind": "platform_service",
+   "kind": "product",
    "home_section": "6",
-   "leader": "Salesforce Service Cloud (case management, Omni-Channel routing, knowledge-grounded replies, swarming with Expert Finder, Customer Service Incident Management and the self-service help centre; a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center for the sixteenth year), with ServiceNow Customer Service Management and Zendesk compared",
+   "leader": "Salesforce Service Cloud (case management, Omni-Channel routing, knowledge-grounded replies, swarming with Expert Finder, Customer Service Incident Management and the self-service help centre; a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center for the sixteenth year), with ServiceNow Customer Service Management Zendesk and Intercom compared",
    "sources": [
     "https://www.salesforce.com/form/service-cloud/2025-gartner-mq-cec",
     "https://www.gartner.com/en/documents/7105830",
     "https://www.salesforce.com/service/cloud/",
     "https://www.techtarget.com/news/What-is-Salesforce-Service-Cloud/849421/",
     "https://www.servicenow.com/blogs/2025/gartner-named-leader-crm-customer-engagement",
-    "https://www.cxtoday.com/uncategorized/gartner-magic-quadrant-crm-customer-engagement-center-2025/"
+    "https://www.cxtoday.com/uncategorized/gartner-magic-quadrant-crm-customer-engagement-center-2025/",
+    "https://support.zendesk.com/hc/en-us/articles/10943174976794-What-s-new-in-Zendesk-July-2026",
+    "https://fin.ai/blog/introducing-fin-4"
    ],
    "gaps": [
     {
@@ -4761,8 +5928,8 @@
      "id": "swarming",
      "leader": "Swarming with Expert Finder",
      "lynkomni": "Ask an expert: a second desk joins a case with a time limit and sees only what the case's consent allows; the owner of the case never changes by itself",
-     "built": false,
-     "build_in": "12"
+     "built": true,
+     "where": "ts/src/supportlive.ts askExpert, expertView, expertSays, sideTask; ts/src/ticketboard.ts"
     },
     {
      "id": "screen_view",
@@ -4789,8 +5956,8 @@
      "id": "quality",
      "leader": "Quality management and satisfaction surveys",
      "lynkomni": "One rating after a case closes, never required, results hidden below 5, and case reviews by a lead with their reasons",
-     "built": false,
-     "build_in": "12"
+     "built": true,
+     "where": "ts/src/supportlive.ts toReview, review, firstTime; ts/src/supportauto.ts ratings; ts/src/ticketboard.ts ticketLeadHtml"
     },
     {
      "id": "desks",
@@ -4798,9 +5965,86 @@
      "lynkomni": "The desks of 74.9, 79.10 and 91.9 (seller support, ads, advertisers, the four location desks, large organisations) as rows of one register, each with its hours, languages and promise",
      "built": true,
      "where": "catalog/support.v1.json desks; ts/src/supportlive.ts suDesk"
+    },
+    {
+     "id": "best_solver",
+     "leader": "Predicts which helper will solve a ticket fastest (Zendesk)",
+     "lynkomni": "Among people equally free with the skill, the one who solves it alone most often, only from 20 solved tickets and only up to a fair share of the day",
+     "built": true,
+     "where": "ts/src/supportlive.ts winsBp, fair; ts/src/supportroute.ts srChoose"
+    },
+    {
+     "id": "routing_advice",
+     "leader": "Suggests improvements to the routing setup (Zendesk)",
+     "lynkomni": "The lead sees what nobody on shift can solve, which tickets went to a wrong team and where the first-time figure fell, with the issue behind it",
+     "built": true,
+     "where": "ts/src/supportcare.ts scMissing, scWatch; ts/src/ticketboard.ts ticketLeadHtml"
+    },
+    {
+     "id": "try_routing",
+     "leader": "A safe copy to try a routing change (Zendesk)",
+     "lynkomni": "A change is run on past tickets without names and never goes live when it is worse",
+     "built": true,
+     "where": "ts/src/supportcare.ts scTry"
+    },
+    {
+     "id": "right_time",
+     "leader": "Decides when work should be done, not only by whom (Salesforce)",
+     "lynkomni": "A ticket that needs a partner or a shop to be open is given when it can be solved, and its promise counts from then",
+     "built": true,
+     "where": "ts/src/supportlive.ts assign, person (ready)"
+    },
+    {
+     "id": "procedures",
+     "leader": "The assistant follows whole procedures and stops for a yes (Intercom)",
+     "lynkomni": "Step by step, the effect shown, a yes before each change, a proof after it, and a hand-over at the step it reached",
+     "built": true,
+     "where": "ts/src/supportcare.ts SupportSteps"
+    },
+    {
+     "id": "one_timeline",
+     "leader": "The whole case on one timeline (Salesforce)",
+     "lynkomni": "Every moment in order, for staff and, without private notes, for the person",
+     "built": true,
+     "where": "ts/src/supportcare.ts scTimeline"
+    },
+    {
+     "id": "live_presence",
+     "leader": "Agent presence shown in messaging (Intercom, Zendesk)",
+     "lynkomni": "A ring that turns only while a person is really looked for, then Online with the helper's display name, the words always saying the same",
+     "built": true,
+     "where": "ts/src/supportfind.ts sfState; ts/src/chatview.ts chatHeaderHtml"
+    },
+    {
+     "id": "ticket_board",
+     "leader": "Shared ticket views with filters (Zendesk)",
+     "lynkomni": "A ticket board with area, step, country, language and urgent filters and saved views; a restricted desk stays closed",
+     "built": true,
+     "where": "ts/src/ticketboard.ts"
+    },
+    {
+     "id": "own_look",
+     "leader": "A help desk in the business's own name and colours (Zendesk, Intercom)",
+     "lynkomni": "Each brand its own name, colours that can always be read, words, footer and address by plan; nobody can use another's name",
+     "built": true,
+     "where": "ts/src/supportplan.ts"
+    },
+    {
+     "id": "case_plan",
+     "leader": "A plan to solve the case, updated during the conversation (Salesforce)",
+     "lynkomni": "Each ticket has a short plan the person sees too, in plain words",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "assistant_tests",
+     "leader": "Practice conversations test the assistant before a change (Intercom)",
+     "lynkomni": "Sample conversations in every language, in writing and by voice, before every change of LynkAssist's support answers",
+     "built": false,
+     "build_in": "12"
     }
    ],
-   "tasks_target": 20,
+   "tasks_target": 48,
    "johnny_tasks": [
     "SUP-01",
     "SUP-02",
@@ -4821,7 +6065,35 @@
     "SUP-17",
     "SUP-18",
     "SUP-19",
-    "SUP-20"
+    "SUP-20",
+    "SUP-21",
+    "SUP-22",
+    "SUP-23",
+    "SUP-24",
+    "SUP-25",
+    "SUP-26",
+    "SUP-27",
+    "SUP-28",
+    "SUP-29",
+    "SUP-30",
+    "SUP-31",
+    "SUP-32",
+    "SUP-33",
+    "SUP-34",
+    "SUP-35",
+    "SUP-36",
+    "SUP-37",
+    "SUP-38",
+    "SUP-39",
+    "SUP-40",
+    "SUP-41",
+    "SUP-42",
+    "SUP-43",
+    "SUP-44",
+    "SUP-45",
+    "SUP-46",
+    "SUP-47",
+    "SUP-48"
    ],
    "status": "building"
   },
@@ -5529,14 +6801,14 @@
     {
      "id": "report_everywhere",
      "leader": "A flagging API a platform wires into its own screens",
-     "lynkomni": "Report on every listing, shop, advert, message, review, job and property advert and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
+     "lynkomni": "Report on every listing, shop, ad, message, review, job and property ad and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
      "built": false,
      "build_in": "6"
     },
     {
      "id": "report_forms",
      "leader": "Custom queues by policy",
-     "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property adverts, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
+     "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property ads, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
      "built": true,
      "where": "catalog/safety.v1.json things and reasons (each with its urgency, desk and first look); ts/src/safetyview.ts reportFormHtml"
     },
@@ -5858,37 +7130,38 @@
     {
      "id": "sign_in_elsewhere",
      "leader": "Signs people in to other companies' apps",
-     "lynkomni": "Not yet: sign in to other apps with LynkOmni, sharing only what the person agrees to",
+     "lynkomni": "In part: Continue with LynkOmni works on the open standards for people, on another screen with a code, and for developers (practice people, checker, safe changes, ready button and guide), with danger signals, Hide my email, the owner's page for work apps with the organisation's own rules, people joining and leaving through SCIM, and older apps through SAML; built and closed until others are ready: the browser's own sign-in window and wallet cards (outside security review), LynkCheck's yes-only answers (partner and lawyer) and a yes from a button phone (text and USSD partner)",
      "built": false,
+     "where": "identity/elsewhere.py, identity/elsewhere_work.py, core/elsewhere_work.py, ts/src/workapps.ts",
      "build_in": "11"
     },
     {
      "id": "take_data",
      "leader": "Download the data or copy it to another service",
-     "lynkomni": "Not yet: the full download with saved settings, and a copy sent straight to another service the person picks",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "One file with a page to read and data other services can use, made when the person fetches it and kept nowhere; settings come back from it, and a copy goes straight to the person's own storage once a storage service is connected",
+     "built": true,
+     "where": "identity/take_data.py, services/data_copy_partners.py, ts/src/takedata.ts"
     },
     {
      "id": "password_helpers",
      "leader": "A password manager that fills in and changes passwords",
-     "lynkomni": "Not yet: full support for every password manager, with the change-password address they use",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Every password box names itself for password managers (current, new, one-time code, username), accepts pasting and long passwords, and the standard change-password and passkey addresses lead them straight to the right page",
+     "built": true,
+     "where": "ts/src/waysview.ts passwordBoxHtml, core/addresses.py well_known, catalog/addresses.v1.json well_known"
     },
     {
      "id": "privacy_checkup",
      "leader": "A privacy checkup",
-     "lynkomni": "Not yet: one walk through what is kept, who sees what and what can go, each with its switch",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Six steps through who sees what and what is kept, showing the real state now, changed on the spot; a step comes back by itself only when something was added or a year has passed",
+     "built": true,
+     "where": "identity/my_data.py checkup and looked, ts/src/mydata.ts"
     },
     {
      "id": "own_history",
      "leader": "Activity seen and deleted in one place",
-     "lynkomni": "Not yet: what LynkOmni and LynkAssist keep about the person, deleted item by item or by itself after a time",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Everything kept in one place with how many, how long and why; deleted line by line, all at once or by itself after a chosen time; an unread safety message always stays",
+     "built": true,
+     "where": "identity/my_data.py kept, delete and tick, ts/src/mydata.ts, automation history-auto-delete"
     },
     {
      "id": "unused_account",
@@ -5900,9 +7173,9 @@
     {
      "id": "saved_across_places",
      "leader": "Autofill and choices that follow the person",
-     "lynkomni": "Not yet: settings, pins and saved details follow the person to every device they sign in on",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Language, colours, sounds and pinned menus follow the person to every device, also after offline changes; a shared device never keeps them and one device can stay apart. Saved addresses live only in the vault",
+     "built": true,
+     "where": "identity/follow.py, core/my_data.py, ts/src/takedata.ts"
     },
     {
      "id": "reach",
@@ -5913,9 +7186,30 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
-   "compared": "2026-12-22"
+   "johnny_tasks": [
+    "LID-01",
+    "LID-02",
+    "LID-03",
+    "LID-04",
+    "LID-05",
+    "LID-06",
+    "LID-07",
+    "LID-08",
+    "LID-09",
+    "LID-10",
+    "LID-11",
+    "LID-12",
+    "LID-13",
+    "LID-14",
+    "LID-15",
+    "LID-16",
+    "LID-17",
+    "LID-18",
+    "LID-19",
+    "LID-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-24"
   }
  ]
 }

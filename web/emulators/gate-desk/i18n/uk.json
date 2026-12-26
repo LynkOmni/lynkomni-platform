@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "uk",
+ "native": "Українська",
+ "source_sha256": "1ceef9d279e9fa94ee4a8775c0d8c15d193f22da3cfb8527dbe81672caf2344e",
+ "texts": {
+  "title": "LynkGate: Оператор"
+ }
+}

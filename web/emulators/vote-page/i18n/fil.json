@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Pahina ng botohan",
+  "vp_chair": "Piliin ang bagong tagapangulo",
+  "vp_con": "Pinakamahusay na puwesto sa palengke",
+  "vp_motion": "Bukas tuwing Linggo",
+  "vp_no": "Hindi",
+  "vp_order": "Aling proyekto ang una?",
+  "vp_pet": "Ligtas na tawiran sa tabi ng paaralan",
+  "vp_pet_text": "Tumatawid ang mga bata sa mataong kalsada tuwing umaga.",
+  "vp_r_against": "Kailangan ng mga kawani ng araw ng pahinga.",
+  "vp_r_for": "Libre ang mga pamilya sa araw na iyon.",
+  "vp_s1": "Mas maraming klase sa gabi",
+  "vp_s2": "Mas mababang taunang bayad",
+  "vp_s3": "Bagong palaruan",
+  "vp_yes": "Oo"
+ }
+}

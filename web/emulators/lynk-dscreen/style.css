@@ -39,3 +39,10 @@
 .tv[data-turn="sideways"] { inline-size: 420px; } .tv[data-turn="sideways"] .tvscreen { block-size: 700px; overflow-y: auto; }
 .tv[data-turn="sideways"] .tvscreen .qscreen { grid-template-columns: minmax(0, 1fr); } .tv[data-turn="sideways"] .tvscreen .qscreen > * { grid-column: 1; grid-row: auto; }
 .tv[data-turn="sideways"] .tvscreen .qs-list { max-block-size: none; }
+/* LynkExchange's rate board: big figures in three columns, read from across the room */
+.xb { flex: 1; min-block-size: 0; display: flex; flex-direction: column; gap: 6px; } .xb-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; } .tvscreen .xb h2 { font-size: 20px; }
+.xb-t { inline-size: 100%; border-collapse: collapse; } .xb-t th, .xb-t td { padding: 4px 6px; text-align: end; border-block-end: 1px solid var(--border-subtle); } .xb-t th:first-child { text-align: start; font-weight: 400; } .xb-t thead th { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.xb-t tbody th strong { font: 700 18px var(--font-heading); } .xb-t tbody th span { font-size: 13px; color: var(--text-secondary); } .xb-t td { font: 700 20px var(--font-heading); font-feature-settings: var(--font-feature-tabular); white-space: nowrap; }
+.tvscreen .xb-foot { font-size: 12px; } .xb-none { align-items: center; justify-content: center; text-align: center; gap: 16px; } .tvscreen .xb-none h2 { font-size: 26px; } .tvscreen .xb-none .notice { font-size: 18px; padding: 14px 20px; }
+.tv[data-turn="sideways"] .xb-t th, .tv[data-turn="sideways"] .xb-t td { padding: 8px 4px; } .tv[data-turn="sideways"] .xb-t tbody th span { display: block; } .tv[data-turn="sideways"] .xb-t td { font-size: 18px; padding-inline-start: 10px; }
+.xb .notice { display: flex; gap: 8px; align-items: center; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Napravite i pohađajte kurseve s lekcijama i potvrdama.",
   "nma_acc": "Držite knjige, troškove i izvještaja u redu.",
@@ -65,7 +65,7 @@
   "nma_status": "Provjerite radi li svaka usluga normalno.",
   "nma_stock": "Znajte šta imate, šta se prodaje i šta treba naručiti.",
   "nma_suite": "Svaka osnovna usluga u jednom planu po jednoj cijeni.",
-  "nma_support": "Dobijte pomoć od LynkOmni tima za podršku.",
+  "nma_support": "Dobijte pomoć od LynkOmni ili vodite službu pomoći za svoje kupce.",
   "nma_survey": "Postavljajte pitanja i prikupljajte iskrene odgovore, na mreži ili izvan nje.",
   "nma_trace": "Pratite svaku narudžbu, dostavu i zahtjev korak po korak.",
   "nma_vcard": "Kartice za potrošnju koje izdaje licencirani partner.",

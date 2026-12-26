@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "f4fa2c93bb4574d5dbb3b7823c943649d5e3cb4e2798451ed4aa643d53f641eb",
+ "texts": {
+  "title": "LynkGate: 自分の通行証"
+ }
+}

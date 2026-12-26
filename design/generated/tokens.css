@@ -110,6 +110,7 @@
   --chat-other-border: #E4E4E7;
   --chat-line: #5B33D6;
   --chat-line-rule: #B9A6FF;
+  --chat-ring: #7C4DFF;
 }
 [data-device-class="watch"] { --type-factor: 0.875; --space-factor: 0.75; --min-text: 0.875rem; font-size: 87.5%; }
 [data-device-class="phone"] { --type-factor: 1; --space-factor: 1; --min-text: 0.875rem; font-size: 100%; }
@@ -167,6 +168,7 @@
   --chat-other-border: #3F3F46;
   --chat-line: #C4B5FD;
   --chat-line-rule: #6A5CA8;
+  --chat-ring: #C4B5FD;
 }
 .light {
   color-scheme: light;
@@ -217,6 +219,7 @@
   --chat-other-border: #E4E4E7;
   --chat-line: #5B33D6;
   --chat-line-rule: #B9A6FF;
+  --chat-ring: #7C4DFF;
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light):not(.dark) {
@@ -268,6 +271,7 @@
     --chat-other-border: #3F3F46;
     --chat-line: #C4B5FD;
     --chat-line-rule: #6A5CA8;
+    --chat-ring: #C4B5FD;
   }
 }
 /* High contrast (sunlight mode): set data-contrast="high" on <html>, or the device asks for it. */
@@ -290,6 +294,7 @@
   --chat-other-border: #000000;
   --chat-line: #4C1D95;
   --chat-line-rule: #4C1D95;
+  --chat-ring: #4C1D95;
 }
 .dark[data-mode="sunlight"] {
   --bg-base: #000000;
@@ -311,6 +316,7 @@
   --chat-other-border: #FFFFFF;
   --chat-line: #C4B5FD;
   --chat-line-rule: #C4B5FD;
+  --chat-ring: #C4B5FD;
 }
 [data-contrast="high"] {
   --bg-base: #FFFFFF;
@@ -331,6 +337,7 @@
   --chat-other-border: #000000;
   --chat-line: #4C1D95;
   --chat-line-rule: #4C1D95;
+  --chat-ring: #4C1D95;
 }
 .dark[data-contrast="high"] {
   --bg-base: #000000;
@@ -352,6 +359,7 @@
   --chat-other-border: #FFFFFF;
   --chat-line: #C4B5FD;
   --chat-line-rule: #C4B5FD;
+  --chat-ring: #C4B5FD;
 }
 @media (prefers-contrast: more) {
 :root:not([data-contrast]) {
@@ -373,6 +381,7 @@
     --chat-other-border: #000000;
     --chat-line: #4C1D95;
     --chat-line-rule: #4C1D95;
+    --chat-ring: #4C1D95;
   }
 :root.dark:not([data-contrast]) {
     --bg-base: #000000;
@@ -394,6 +403,7 @@
     --chat-other-border: #FFFFFF;
     --chat-line: #C4B5FD;
     --chat-line-rule: #C4B5FD;
+    --chat-ring: #C4B5FD;
   }
 }
 @media (forced-colors: active) {

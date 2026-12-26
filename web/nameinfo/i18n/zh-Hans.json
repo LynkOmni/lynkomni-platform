@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "创建和学习课程，含课时和证书。",
   "nma_acc": "把账本、开支和报表整理得井井有条。",
@@ -65,7 +65,7 @@
   "nma_status": "查看每项服务是否正常运行。",
   "nma_stock": "知道你有什么、什么好卖、该补什么货。",
   "nma_suite": "所有核心服务，一个方案，一个价格。",
-  "nma_support": "获得 LynkOmni 支持团队的帮助。",
+  "nma_support": "获取 LynkOmni 的帮助，或为您自己的客户运营服务台。",
   "nma_survey": "提出问题，收集真实回答，线上线下都可以。",
   "nma_trace": "逐步跟踪每个订单、配送和请求。",
   "nma_vcard": "由持牌合作伙伴发行的消费卡。",

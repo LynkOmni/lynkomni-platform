@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Hakkınızdaki kararlar",
   "sfr_again": "Başka bir şey bildirin",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Neden değiştirmeliyiz?",
   "sfr_ask_online": "Bunu yeniden çevrimiçi olduğunuzda gönderebilirsiniz.",
   "sfr_attached": "Bildirdiğiniz: {what}",
+  "sfr_call": "{number} numarasını ara",
+  "sfr_call_in": "{country} acil durum numarası:",
   "sfr_check": "Bir bildirimi takip edin",
   "sfr_check_go": "Göster",
   "sfr_check_hint": "Size verdiğimiz numara",
@@ -88,6 +90,7 @@
   "sfr_send": "Bildirimi gönder",
   "sfr_sent": "Teşekkürler. Bildirim numaranız: {id}.",
   "sfr_sent_next": "Bildiriminizi sormak için bu numarayı saklayın.",
+  "sfr_stay": "Güvende kalmak",
   "sfr_text": "İsterseniz daha fazlasını anlatın",
   "sfr_text_hint": "Benden hediye kartıyla ödememi istediler",
   "sfr_thing": "Neyi bildirmek istiyorsunuz?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Üretici bize bu çantanın taklit olduğunu söyledi.",
   "sfr_x_item": "Deri çanta",
   "sfr_x_restored": "Fiş, çantanın gerçek olduğunu gösteriyor.",
-  "title": "Güvenlik sayfası",
-  "sfr_call": "{number} numarasını ara",
-  "sfr_call_in": "{country} acil durum numarası:",
-  "sfr_stay": "Güvende kalmak"
+  "title": "Güvenlik sayfası"
  }
 }

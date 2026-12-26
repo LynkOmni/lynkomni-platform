@@ -50,6 +50,8 @@ test("ballots, openings and the shuffle made by Python check out here, and tampe
   assert.ok(ballots.every((b) => V.checkBallot(h, vid, X.contests, b)));
   const forged = structuredClone(ballots[0]!); forged[0]!.cts[1] = forged[0]!.cts[0]!;                 // two marks for the chair
   assert.ok(!V.checkBallot(h, vid, X.contests, forged));
+  const wide = X.contests.map((c: V.Contest, i: number) => (i ? c : { ...c, values: [...c.values, -1] })), hidden = V.publicBallot(V.lockBallot(h, vid, wide, X.contests.map((c: V.Contest, i: number) => (i ? c.values.length && Array.from({ length: c.options }, (_, k) => (k ? 0 : c.totals.includes(1) ? 1 : 0)) : [1, 1, -1])), V.seededRng("hide")));
+  assert.ok(!V.checkBallot(h, vid, X.contests, [{ ...hidden[0]!, proofs: hidden[0]!.proofs.slice(0, 2) }, ...hidden.slice(1)]), "a missing proof never hides a third mark");
   assert.throws(() => V.lockBallot(h, vid, X.contests, [[1, 1, 0], [0, 0]], V.seededRng("x")), "a double vote is refused on the device");
   const totals = X.opens.map((o: any) => {
     const ct = big(o.ct) as V.Ct, parts = o.parts.map((p: any) => num(big(p))) as V.Partial[];
@@ -61,8 +63,8 @@ test("ballots, openings and the shuffle made by Python check out here, and tampe
   assert.deepEqual(totals, X.totals);
   const rows = big(X.shuffle_rows) as V.Ct[][], sh = big(X.shuffled);
   sh.proof = sh.proof.map((p: any) => ({ ...p, perm: p.perm.map(Number) }));
-  assert.ok(V.checkShuffle(h, rows, sh, `${vid}:mix`));
-  assert.ok(!V.checkShuffle(h, rows, { rows: [rows[0]!, ...sh.rows.slice(1)], proof: sh.proof }, `${vid}:mix`), "a swapped ballot is caught");
+  assert.ok(V.checkShuffle(h, rows, sh, `${vid}:mix`, 6)); assert.ok(!V.checkShuffle(h, rows, sh, `${vid}:mix`), "too few rounds"); assert.ok(!V.checkShuffle(h, rows, { rows: sh.rows, proof: [] }, `${vid}:mix`), "no proof proves nothing");
+  assert.ok(!V.checkShuffle(h, rows, { rows: [rows[0]!, ...sh.rows.slice(1)], proof: sh.proof }, `${vid}:mix`, 6), "a swapped ballot is caught");
 });
 
 const run = (method: string, args: any[], kw: Record<string, unknown>): unknown => {

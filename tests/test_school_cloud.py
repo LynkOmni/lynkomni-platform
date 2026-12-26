@@ -1,0 +1,81 @@
+"""LynkSchool in the cloud (section 9B): the two automations. Every expected figure is worked by hand beside it."""
+import json, os, unittest, uuid
+os.environ["LYNK_MODE"] = "sandbox"
+
+from core import school as R
+from services import tracking as TK
+
+NOON = int(TK.epoch("2026-11-09T10:00:00Z"))          # a Monday, inside the day
+NIGHT = int(TK.epoch("2026-11-09T23:30:00Z"))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class Absence(unittest.TestCase):
+    def setUp(self):
+        from services.platform import Platform
+        self.p = Platform(); self.m = str(uuid.uuid4()); self.p.business.create(self.m, "School", "shop", "XX", "USD", now=NOON)
+        self.s = self.p.school
+        self.s.guardian(self.m, "zoe", "nadia", way="push", lang="fr"); self.s.guardian(self.m, "zoe", "paul", limit="no_contact", way="email")
+        self.s.guardian(self.m, "kai", "ivo", limit="no_records"); self.s.guardian(self.m, "kai", "mia", way="sms")
+
+    def told(self, what=None): return [e["payload"] for e in self.p.c.store.of(self.m, "GuardianTold") if what in (None, e["payload"]["what"])]
+    def alerts(self): return [e["payload"] for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"]["kind"] == "learner_absent_nobody_told"]
+    def reg(self, away, day="2026-11-09", part=1, now=NOON): return self.s.register(self.m, "4A", day, part, away, now=now)
+
+    def test_each_allowed_guardian_is_told_once_by_their_own_way(self):
+        self.reg(["zoe", "kai"]); self.reg(["kai", "zoe"])
+        # zoe: nadia only, paul may not be contacted; kai: ivo (no records, but still told) by the bell, and mia by text: 3 words
+        self.assertEqual(sorted((t["learner"], t["channel"], t["lang"]) for t in self.told()), [("kai", "bell", "en"), ("kai", "sms", "en"), ("zoe", "push", "fr")])
+        self.assertTrue(all(t["held_until"] is None for t in self.told()))
+        self.assertNotIn("paul", json.dumps([e["payload"] for t in ("LearnerAbsent", "GuardianTold", "AutomationRan") for e in self.p.c.store.of(self.m, t)]))
+        self.reg(["zoe"], part=2); self.assertEqual(len(self.told()), 4, "the afternoon is its own session: one more for zoe")
+
+    def test_a_mark_put_right_takes_back_a_held_word_or_tells_those_told(self):
+        self.reg(["zoe"]); self.reg([], now=NOON + 600)
+        self.assertEqual([t["what"] for t in self.told()], ["absent", "put_right"])
+        self.reg(["kai"], now=NIGHT); self.assertEqual(sum(1 for t in self.told("absent") if t["held_until"]), 2)
+        self.reg([], now=NIGHT + 60); self.assertEqual(len(self.told("put_right")), 1, "both held words were taken back, nobody hears twice")
+
+    def test_a_learner_nobody_can_be_told_about_reaches_the_office_once(self):
+        self.reg(["lea"]); self.reg(["lea"])
+        self.assertEqual([a["detail"]["learners"] for a in self.alerts()], [["lea"]]); self.assertEqual(self.told(), [])
+
+    def test_a_register_from_days_without_internet_keeps_its_own_day(self):
+        self.reg(["zoe"], day="2026-11-06"); self.assertEqual([t["day"] for t in self.told()], ["2026-11-06"], "three days late is still told")
+        self.reg(["zoe"], day="2026-11-05"); self.assertEqual(len(self.told()), 1, "four days late is not")
+
+    def test_a_whole_school_away_fits_the_day(self):
+        for c in range(60):
+            for l in range(40): self.s.guardian(self.m, f"c{c}l{l}", f"g{c}-{l}", way="push")
+        for c in range(60): self.s.register(self.m, f"c{c}", "2026-11-09", 1, [f"c{c}l{l}" for l in range(40)], now=NOON)
+        self.assertEqual(len(self.told()), 2400, "60 classes of 40: 60 runs, far under the day's limit, and never paused as unusual")
+        self.assertEqual(sum(1 for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"]["kind"] == "automation_unusual"), 1, "the owner hears once that it is a lot")
+
+
+class Comments(unittest.TestCase):
+    def test_the_parts_of_a_comment(self):
+        sub = lambda n, bp, miss=(): {"subject": n, "bp": bp, "missing": list(miss)}
+        c = R.comment_parts([sub("Maths", 7500), sub("Art", 9100), sub("Music", 7499), sub("French", 4999), sub("Sport", 5000), sub("Science", None, ["Lab"])], 20, 9500)
+        self.assertEqual(c, {"strong": ["Art", "Maths"], "grow": ["French"], "here_bp": 9500, "missing": 1})
+        self.assertIsNone(R.comment_parts([], 0, 0)["here_bp"])
+        self.assertEqual(len(R.comment_parts([sub(str(i), 9000) for i in range(5)], 1, 1)["strong"]), 3)
+
+    def test_same_as_the_screen(self):
+        with open(os.path.join(ROOT, "contract", "vectors", "school-comment.v1.json"), encoding="utf-8") as f: cases = json.load(f)["cases"]
+        for v in cases:
+            self.assertEqual(R.comment_parts(*v["in"]), v["out"])
+
+    def test_the_drafts_wait_for_the_teacher(self):
+        from services.platform import Platform
+        p = Platform(); m = str(uuid.uuid4()); p.business.create(m, "School", "shop", "XX", "USD", now=NOON)
+        ask = {"class": "4A", "term": "t1", "cards": [{"learner": "zoe", "subjects": [{"subject": "Maths", "bp": 8000, "missing": []}], "sessions": 2, "here_bp": 10000}, {"learner": "lea", "subjects": [], "sessions": 0, "here_bp": None}]}
+        p.billing.set_plan(m, "lynkschool", "max")
+        self.assertEqual(p.flow.user_action(m, "report_comments_asked", ask, now=NOON), [], "off until the school switches it on")
+        p.flow.set_on(m, "school-report-comment-drafts")
+        r = p.flow.user_action(m, "report_comments_asked", ask, now=NOON)
+        self.assertEqual([d["learner"] for d in r[0]["drafts"]], ["zoe"], "nothing is written about a learner with nothing to say")
+        self.assertEqual(sum(d["automation"] == "school-report-comment-drafts" for d in p.flow.drafts(m)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

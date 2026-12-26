@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "732973cf5fc7dce692948d60ff324d273beff2cb919e0194cd7dc197530deed3",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Créez et suivez des cours, avec leçons et certificats.",
   "nma_acc": "Tenez vos comptes, dépenses et rapports en ordre.",
@@ -65,7 +65,7 @@
   "nma_status": "Voyez si chaque service fonctionne normalement.",
   "nma_stock": "Sachez ce que vous avez, ce qui se vend et quoi recommander.",
   "nma_suite": "Tous les services essentiels dans une seule formule, à un seul prix.",
-  "nma_support": "Obtenez l'aide de l'équipe d'assistance LynkOmni.",
+  "nma_support": "Obtenez de l’aide de LynkOmni ou tenez un service d’assistance pour vos propres clients.",
   "nma_survey": "Posez des questions et recueillez des réponses sincères, en ligne ou hors ligne.",
   "nma_trace": "Suivez chaque commande, livraison et demande étape par étape.",
   "nma_vcard": "Des cartes pour dépenser, émises par un partenaire agréé.",

@@ -33,4 +33,24 @@ curl "https://api.lynkomni.com/v1/exchange/rates" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## exchange:transfers.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| state | text | No |
+| amount_minor | money | No |
+| currency | text | No |
+| to_amount_minor | money | No |
+| to_currency | text | No |
+| part_minor | money | No |
+| practice | yesno | No |
+
+## exchange:recipients.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
