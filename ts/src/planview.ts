@@ -2,6 +2,7 @@
  *  lynkomni-lynkbooking-plan-maker; catalog/layouts.v1.json). First what it is for, then a template, then only the questions that fit, then yes or a change by hand; everything
  *  works by hand and with buttons. It draws ts/src/placeplan.ts through ts/src/plandraw.ts; every service uses this part and never draws its own. The host gives each act and
  *  input back to it and draws again. Styles web/shell/plan.css, words pp_ (web/office). */
+import type { PaymentPayload, SalePayload } from "./pos.js";
 import { noticeHtml } from "./errorbox.js";
 import { LAYOUTS } from "./layouts.generated.js";
 import { poRead } from "./planorder.js";
@@ -33,11 +34,12 @@ import { soBring, soOrder, soPaid, soStep } from "./seatorder.js";
 import type { SoBring, SoOrder } from "./seatorder.js";
 import type { PsTier } from "./plansaved.js";
 
+export interface PvSale { sale: Omit<SalePayload, "receipt_number_local">; payment: PaymentPayload & { currency: string } }
 export interface PvHost {
   /** Where this layout is used now, for what is ordered to its places. */ where?: () => { service: string; ref: string } | null; /** The money of this business. */ currency?: () => string; /** The door to the cloud (services/layout_door.py) for a real page, and who is signed in where; a sample has none. */ cloud?: { call: LcCall; who: string };
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number) => string; lang: () => string; money: (n: number) => string; minor: (s: string) => number | null; by: () => string; now: () => number;
   /** What stands before each act and input, such as of:bo:pp. */ act: string; /** The whole page once more, after a hand let go; without it the part presses its own hidden button. */ draw?: () => void;
-  /** Only what this service lays out (catalog/layouts.v1.json services). */ kinds?: readonly PpReady[]; /** One whole unit of the money, on samples only: a real layout starts without a price. */ sample?: () => number | null; /** The LynkBooking plan of this business; a private host has the Free column. */ tier?: () => PsTier; /** False while the page has no internet. */ online?: () => boolean; /** A price that is fixed in US cents. */ usd?: (cents: number) => string; /** The cheapest price for one of a thing that suppliers give now. */ price?: (x: PcNeed) => number | undefined; /** The branches of this business. */ places?: () => readonly string[];
+  /** Only what this service lays out (catalog/layouts.v1.json services). */ kinds?: readonly PpReady[]; /** One whole unit of the money, on samples only: a real layout starts without a price. */ sample?: () => number | null; /** The LynkBooking plan of this business; a private host has the Free column. */ tier?: () => PsTier; /** False while the page has no internet. */ online?: () => boolean; /** Food that was brought and paid, for the till of this device to write as a sale with its own receipt number (ts/src/pos.ts). */ sold?: (sale: PvSale) => void; /** A price that is fixed in US cents. */ usd?: (cents: number) => string; /** The cheapest price for one of a thing that suppliers give now. */ price?: (x: PcNeed) => number | undefined; /** The branches of this business. */ places?: () => readonly string[];
 }
 type PvMark = PpMark | "walk" | "";
 export type { PvKept } from "./planmine.js";
@@ -115,9 +117,10 @@ export class PlanView {
   }
   /** Food and drinks to a place: on a sample a few of the seats that are taken have ordered; on a real page the cloud's own list for where this layout is used. */
   private food: SoOrder[] | null = null; private brought: SoBring[] | null = null;
+  private took(r: Record<string, unknown> | null): void { if (!r) return; this.brought = r["bring"] as SoBring[]; for (const x of (r["sales"] ?? []) as PvSale[]) this.h.sold?.(x); }
   private bring(): { list: readonly SoBring[]; name: (k: string) => string; step: (id: string, to: "making" | "given" | "back") => void } | null {
     const word: Record<string, string> = { popcorn: "pp_f_snack", water: "hm_o_water" }, name = (k: string): string => (word[k] ? this.t(word[k]!) : k), O = this.O, at = this.h.where?.() ?? null; if (this.P.priv) return null;
-    if (O) { if (!at) return null; if (!this.brought && this.h.online?.() !== false) { this.brought = []; void O.say("bring", { ...at }).then((r) => { if (r) this.brought = r["bring"] as SoBring[]; this.redraw(); }); } return { list: this.brought ?? [], name, step: (id, to) => { void O.say("bring_step", { ...at, id, to }).then((r) => { if (r) this.brought = r["bring"] as SoBring[]; this.redraw(); }); } }; }
+    if (O) { if (!at) return null; if (!this.brought && this.h.online?.() !== false) { this.brought = []; void O.say("bring", { ...at }).then((r) => { this.took(r); this.redraw(); }); } return { list: this.brought ?? [], name, step: (id, to) => { void O.say("bring_step", { ...at, id, to }).then((r) => { this.took(r); this.redraw(); }); } }; }
     const u = this.sample?.unit; if (!u || plKind(this.P.kind).staff) return null; const menu = { popcorn: { price: 3 * u, left: 99 }, water: { price: u, left: 99 } };
     if (!this.food) { const names = this.P.names(), now = this.h.now(); this.food = [...this.gone()].map((i) => names.get(i) ?? "").filter(Boolean).slice(0, 3).map((p, i) => soOrder(`s${i}`, `s${i}`, p, i === 1 ? { water: 2 } : { popcorn: 1, water: 1 }, menu, i === 2 ? "cash" : "online", now + i, now + 7200)[0]).map((o) => (o.pay === "online" ? soPaid(o, o.total) : o)); }
     return { list: soBring(this.food), name, step: (id, to) => { this.food = this.food!.map((o) => (o.id === id ? soStep(o, to, menu)[0] : o)); } };

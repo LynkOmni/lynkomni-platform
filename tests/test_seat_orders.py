@@ -1,4 +1,5 @@
 """Food and drinks brought to somebody's own place (LynkLayout 47; core/seat_orders.py, services/seat_orders.py)."""
+import json
 import os
 import subprocess
 import sys
@@ -9,7 +10,7 @@ sys.path.insert(0, ROOT)
 from services.layouts import Refused  # noqa: E402
 from services.platform import Platform  # noqa: E402
 
-T, M, AT = 1769817600, "hall", ("event", "e1")
+T, M, AT = 1769817600, "0192f0c1-0000-4000-8000-0000000000a1", ("event", "e1")
 
 
 class Seat(unittest.TestCase):
@@ -38,6 +39,19 @@ class Seat(unittest.TestCase):
         a = self.order(); b = self.order("leo", "tb", {"tea": 2}, "cash", "c"); c = self.order(want={"tea": 1}, key="z"); self.S.paid(c["id"], "p2", 150); self.p.flow.on_tick and self.S.tick(T + 7200); self.S.paid(a["id"], "p3", 600)
         x = {o["id"]: (o["state"], o["owed"]) for o in self.S.mine("ama") + self.S.mine("leo")}; self.assertEqual(x, {a["id"]: ("ended", 600), b["id"]: ("back", 0), c["id"]: ("back", 150)}); self.assertEqual({k: v["left"] for k, v in self.S.menu(M, *AT).items()}, {"pop": 2, "tea": 9})
         self.refused("number", self.S.given_back, a["id"], "r", 599); self.S.given_back(a["id"], "r", 600); self.S.given_back(a["id"], "r", 600); self.assertEqual({o["id"]: o["returned"] for o in self.S.mine("ama")}[a["id"]], 600); self.assertEqual(self.sold, [])
+
+    def test_what_was_brought_is_a_sale_of_the_till_once(self):
+        """Two popcorns at 3.00 paid online and a tea at 1.50 in cash: two sales, 6.00 and 1.50; the drawer holds 1.50 and the partner confirmed 6.00."""
+        from contract.tools.validate_contract import REGISTRY
+        self.p.business.create(M, "Hall", "shop", "US", "USD", now=T); a = self.order(); b = self.order("leo", "tb", {"tea": 1}, "cash", "c"); self.S.paid(a["id"], "p1", 600); x = self.S.step(M, "wai", a["id"], "given", T); y = self.S.step(M, "wai", b["id"], "given", T); self.assertEqual(self.S.unsold(M, "wai", T + 599), [])
+        self.assertEqual((x["sale"]["total"], x["payment"]["status"], y["payment"]["status"], y["sale"]["lines"][0]["product_name"]), (600, "pending_confirmation", "cash_received", "Tea"))
+        for n, z in enumerate((x, y)):
+            for typ, d in (("SaleRecorded", {**z["sale"], "receipt_number_local": f"T1-{n + 1}"}), ("PaymentRecorded", z["payment"])):
+                want = REGISTRY["events"][typ]["payload"]; self.assertFalse(set(want["required"]) - set(d)); self.assertFalse(set(d) - set(want["properties"]))
+                if n == 0: self.p.cloud.device_event(M, {"event_id": f"e{typ}", "type": typ, "payload": d}, T)
+        self.assertEqual([z["sale"]["sale_id"] for z in self.S.unsold(M, "wai", T + 600)], [y["sale"]["sale_id"]], "only the one no device wrote"); self.assertEqual(self.S.unsold(M, "wai", T + 601), [])
+        self.p.cloud.device_event(M, {"event_id": "s2", "type": "SaleRecorded", "payload": {**y["sale"], "receipt_number_local": "T1-2"}}, T); self.p.cloud.device_event(M, {"event_id": "p2", "type": "PaymentRecorded", "payload": y["payment"]}, T)
+        import time as tm; c = self.p.business.day_close(M, tm.strftime("%Y-%m-%d", tm.gmtime(T))); self.assertEqual((c["sales"], c["total"], c["cash_expected"], c["confirmed"], c["waiting"]), (2, 750, 150, 600, 0)); self.assertEqual(self.S.unsold(M, "wai", T + 9999), []); self.assertNotIn("ama", json.dumps([x, y]))
 
     def test_through_the_door(self):
         D = self.p.layout_door; k = {"service": "event", "ref": "e1", "of": M}; self.assertEqual(set(D.call("ama", "ama", "menu", k, T)["menu"]), {"pop", "tea"}); o = D.call("ama", "ama", "order", {**k, "ticket": "ta", "want": {"tea": 1}, "pay": "cash", "key": "q"}, T)["order"]

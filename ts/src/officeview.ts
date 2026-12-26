@@ -70,6 +70,7 @@ import { TC_PAGES, TraceView } from "./traceview.js";
 import type { LcCall } from "./layoutcloud.js";
 import { BO_PAGES, BookView } from "./bookview.js";
 import type { BoDesk } from "./bookview.js";
+import type { PvSale } from "./planview.js";
 import { DriveView, DV_PAGES } from "./coachview.js";
 import { AIR_PAGES, AirView, SEA_PAGES, SeaView } from "./seaairview.js";
 import { GW_PAGES, GwView } from "./growthview.js";
@@ -96,7 +97,7 @@ type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface OfficeCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   /** LynkAssist's and LynkSupport's pictures (brand.identity), for a page whose first part has no chat; the business's name beside its people's */ pictures?: IdentityPictures; business?: () => string;
-  nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; layouts?: { call: LcCall; who: string }; /** The live bookings of a real business (ts/src/deskcloud.ts). */ desk?: BoDesk; redraw?: () => void; online?: () => boolean;
+  nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; layouts?: { call: LcCall; who: string }; /** The live bookings of a real business (ts/src/deskcloud.ts). */ desk?: BoDesk; /** Food brought to a place, for the till of this device to write as a sale. */ sold?: (sale: PvSale) => void; redraw?: () => void; online?: () => boolean;
   /** The reader's language, for numbers, dates and the order of lists. */
   lang?: () => string;
   /** The page's own country code (examples in country fields). */
@@ -273,7 +274,7 @@ export class OfficeView {
     this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.tc = new TraceView({ t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
-    this.makeBo = () => new BookView({ chip: (s) => c.chip(s), ...(c.desk ? { desk: c.desk } : {}), ...(c.online ? { online: c.online } : {}), ...(c.layouts ? { layouts: c.layouts, ...(c.redraw ? { redraw: c.redraw } : {}) } : {}), locale: () => { const l = c.lang?.() ?? "en"; return l === "xx-rtl" ? "ar" : l; }, t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
+    this.makeBo = () => new BookView({ chip: (s) => c.chip(s), ...(c.desk ? { desk: c.desk } : {}), ...(c.sold ? { sold: c.sold } : {}), ...(c.online ? { online: c.online } : {}), ...(c.layouts ? { layouts: c.layouts, ...(c.redraw ? { redraw: c.redraw } : {}) } : {}), locale: () => { const l = c.lang?.() ?? "en"; return l === "xx-rtl" ? "ar" : l; }, t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,
       mustKeep: (id) => ((this.crm.crm.contact(id)?.accounts ?? []).some((a) => this.sales.sales.statusFor(this.crm.crm.account(a.account)?.name ?? "").invoices.length) ? ["invoices"] : []) });

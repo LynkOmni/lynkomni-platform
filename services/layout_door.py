@@ -208,8 +208,8 @@ class LayoutDoor:
     def _offer(s, who, m, a, t): s.p.seat_orders.offer(m, who, a["service"], a["ref"], a["items"]); return s._menu(who, m, {**a, "of": m}, t)
     def _order(s, who, m, a, t): return {"order": s.p.seat_orders.order(a["of"], a["service"], a["ref"], who, a["ticket"], a["want"], a["pay"], a["key"], t)}
     def _mine_orders(s, who, m, a, t): return {"orders": s.p.seat_orders.mine(who)}
-    def _bring(s, who, m, a, t): return {"bring": s.p.seat_orders.bring(m, who, a["service"], a["ref"])}
-    def _bring_step(s, who, m, a, t): s.p.seat_orders.step(m, who, a["id"], a["to"]); return s._bring(who, m, a, t)
+    def _bring(s, who, m, a, t): return {"bring": s.p.seat_orders.bring(m, who, a["service"], a["ref"]), "sales": s.p.seat_orders.unsold(m, who, t)}
+    def _bring_step(s, who, m, a, t): x = s.p.seat_orders.step(m, who, a["id"], a["to"], t); r = s._bring(who, m, a, t); return {**r, "sales": [*r["sales"], *([x] if x else [])]}
 
     # ---- the suppliers' calendar
     def _things(s, who, m, a, t): s.p.supply._may(m, who); return {"things": [{**x, "id": i.split("|", 1)[1]} for i, x in s.p.supply.x.items() if x["by"] == m]}
