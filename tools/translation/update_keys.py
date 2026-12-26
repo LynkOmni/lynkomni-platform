@@ -23,7 +23,7 @@ SHARED = {"betting": os.path.join(ROOT, "web", "betting"), "essential": os.path.
 
 
 def main(target, changes_path):
-    base = SHARED.get(target) or os.path.join(ROOT, "web", "emulators", target)
+    base = SHARED.get(target) or next(d for d in (os.path.join(ROOT, "web", "emulators", target), os.path.join(ROOT, "web", target)) if os.path.isfile(os.path.join(d, "strings.en.json")))          # a shared part by its folder's name
     with open(os.path.join(base, "strings.en.json"), encoding="utf-8") as f:
         english = json.load(f)
     with open(changes_path, encoding="utf-8") as f:

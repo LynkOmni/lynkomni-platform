@@ -2,6 +2,71 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.475.1 (2026-12-26)
+Repairs found by joining the sessions' work (merge train 16).
+- The Business app's menu stood five times in its register, so some places were hidden; it is one menu again.
+- A basic phone's list of what it can do comes in pages of eight, with 9 for More.
+- The gate, the counter and the owner's pages carry only the words and parts they use.
+- Hungarian speaks politely everywhere again.
+
+## v0.475.0 (2026-12-26)
+LynkVCard beside the leaders (lane M5).
+- Its engine, six office pages in every language and the 20 tasks VCC-01 to VCC-20, on samples.
+
+## v0.474.0 (2026-12-26)
+LynkQuery: how each page works, by keys alone and by listening, and its texts read a second time in every language.
+
+## v0.473.0 (2026-12-26)
+LynkRian: a shop's own computers share hard questions and pass a signed model to its other devices; speaking instead of typing where a language passed its trial; a second look at harmful words.
+
+## v0.472.0 (2026-12-26)
+Own devices, printing, screens and LynkSaver's sum (lane M1).
+- LynkSaver's calculator: one register and one exact sum in the cloud and on the device. The plans themselves come with the next pieces.
+- LynkDriver for whole organisations: private papers wait for their owner, limits, costs, staged updates that go back by themselves; its 20 tasks. Makers' device profiles are checked and signed before a business gets one.
+- Own roles for large organisations, which only ever do less.
+- Fixed screens: what they show, when they rest, map walls, a notice board, Is it real? on a kiosk, sending a file from the phone to the counter.
+- A tracker for a business's own website, and a devices API for a company's own device management.
+
+## v0.471.0 (2026-12-26)
+LynkMedix: fifty automations, a medicine plan by phone call, People to call, a wrong Same person can be undone, and each country's health rules, off until its lawyer confirms them. Practice only.
+
+## v0.470.0 (2026-12-26)
+Paying and rewards in depth (lane M3).
+- Pay a provider with LynkEssential on every device, basic phones too.
+- LynkMPay, LynkRecover, LynkRewards and LynkBet beside their leaders, each with its 20 tasks on samples, and their pages in every language.
+
+## v0.469.0 (2026-12-26)
+Schools, homes and nearby devices (lane M4).
+- LynkSchool: question bank and quizzes, lessons, homework load, catch-up, learning plans, messages, forms, student cards, points, portfolio and groups of schools, also on the family's phone.
+- LynkProperty: a public page with homes to let, the whole monthly cost first.
+- LynkMesh: engine, cloud side and the relay page, with MSH-01 to MSH-20.
+
+## v0.468.0 (2026-12-26)
+NOTICE: one system for notifications, pop-ups, sounds and installing, on every device and in every language, with LIVE ALERTS in the bell; its 60 tasks NTF-01 to NTF-60.
+
+## v0.467.0 (2026-12-26)
+LynkSupport: a business's own help desk in depth: its help page on its own address, its look tried on a practice copy, letters from its own address, saved views, experts, partners outside the business and a printed code.
+
+## v0.466.0 (2026-12-26)
+LynkAds: LynkAds on a basic phone, booked places that start only at the price that was seen, creators, approval steps, what must always show in a photo, and all 40 tasks on practice platforms.
+
+## v0.465.0 (2026-12-26)
+LynkPOS and LynkCCTV beside the leaders (lane M5).
+- LynkPOS: one selling part on every till: offers, age checks, held baskets, tables, courses and allergies, the bill split between guests, goods back at what they cost, a blind count; POS-01 to POS-20.
+- LynkCCTV: camera signatures checked while recording, a warning in the owner's own voice, cameras found by their address, evidence with content credentials.
+- LynkStock asks every supplier about people, planet and honesty.
+
+## v0.464.0 (2026-12-26)
+LynkChat for people, a practice version until its gates are done: friends and family, sealed chats, split a bill, send money, order together, plan a trip, phone to phone without internet, and what each kind of screen may show; PPL-01 to PPL-20.
+
+## v0.463.0 (2026-12-26)
+LynkBooking and LynkLayout.
+- LynkLayout (SEAT): one maker of seat, table, desk, bed, stall and parking layouts, by hand and with buttons, with 50 templates; customers choose their places on the picture, also on a basic phone.
+- My layouts, deleted layouts and No Deletion; things for hire; budgets, needs and the family who chooses.
+
+## v0.462.0 (2026-12-26)
+One map everywhere (lane E): every service's map is the full LynkMap, with its streets, five colours, tools, search and full screen; road news on every map that offers it.
+
 ## v0.461.2 (2026-12-26)
 Repairs found by the watch and by the account page's own walk.
 - LynkCRM's map: a mark is as large as the area a finger can press, and the tick stays on its corner.

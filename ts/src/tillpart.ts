@@ -106,7 +106,7 @@ export class TillPart {
     else if (k === "open") { this.view = v as TpView; this.why = ""; this.typed = ""; this.sale = ""; this.bp = 1000; }
     else if (k === "close") { if (this.view === "back" && this.sale) this.sale = ""; else this.view = ["cut", "code", "held", "back"].includes(this.view) ? "more" : ""; }
     else if (k === "no") { this.view = this.from; this.next = null; this.boss = ""; this.pin = ""; }
-    else if (k === "fetch") { if (C.fetch(v)) this.view = ""; else this.note = { ok: false, text: this.refused() }; }
+    else if (k === "fetch") { if (C.takeBack(v)) this.view = ""; else this.note = { ok: false, text: this.refused() }; }
     else if (k === "age") { const r = C.till.age(C.id, v as "id_seen", by); if (!r.ok) this.note = { ok: false, text: this.whyText(r.why) }; this.checked(v !== "refused"); }
     else if (k === "out") { C.remove(v); this.checked(true); }
     else if (k === "line") this.line = v; else if (k === "bp") this.bp = Number(v) || 0; else if (k === "why") this.why = v; else if (k === "sale") { this.sale = v; this.why = ""; }

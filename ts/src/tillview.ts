@@ -162,7 +162,7 @@ export class TillView {
     else if (k === "code") { if (this.said(T.code(s?.id ?? "", F["code"] ?? ""))) wipe("code"); }
     else if (k === "age") this.said(T.age(s?.id ?? "", v as "id_seen", by));
     else if (k === "hold") { if (this.said(T.hold(s?.id ?? ""))) this.sale = ""; }
-    else if (k === "fetch") { if (this.said(T.fetch(v, by))) this.sale = v; }
+    else if (k === "fetch") { if (this.said(T.takeBack(v, by))) this.sale = v; }
     else if (k === "pay") { const id = s?.id ?? "", due = s ? T.due(id) : 0, typed = (F["pay"] ?? "").trim() ? this.amount(F["pay"]) : due, cash = F["way"] === "cash"; if (this.said(T.pay(id, F["way"] ?? "", cash ? Math.min(typed, due) : typed, { ...(cash ? { given: typed } : {}), card: "GIFT" }), "acl_ok_kept")) { wipe("pay"); const c = s?.pays.at(-1)?.change; if (c) this.note = { ok: true, text: this.t("tl_change", { x: this.c.money(c, this.c.currency()) }) }; } }
     else if (k === "yes" || k === "no") { const r = T.answer(s?.id ?? "", v, k === "yes" ? "confirmed" : "failed"); if (r.ok && k === "no") this.note = { ok: false, text: this.t("iv_sample_no") }; else this.said(r); }
     else if (k === "back") { const r = T.giveBack(s?.id ?? "", { [v]: 1000 }, by, F["why"] ?? "", F["yes"] || (by === "u-owner" ? "u-jean" : "u-owner")); this.said(r, "tl_given_back", { x: this.c.money(r.amount ?? 0, this.c.currency()) }); }

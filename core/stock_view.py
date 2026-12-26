@@ -15,8 +15,8 @@ def moves(events):
         elif t == "StockCounted":
             yield e, x["product_id"], x["counted_milli"] - x["device_view_milli"]
         elif t == "SaleRecorded":
-            lines[x["sale_id"]] = x["lines"]
-            yield from ((e, l["product_id"], -l["quantity_milli"]) for l in x["lines"])
+            lines[x.get("sale_id")] = x.get("lines", [])          # a sale rung up as one amount moves no stock
+            yield from ((e, l["product_id"], -l["quantity_milli"]) for l in x.get("lines", []))
         elif t == "SaleVoided" and x["sale_id"] in lines and x["sale_id"] not in gone:
             gone.add(x["sale_id"])
             yield from ((e, l["product_id"], l["quantity_milli"]) for l in lines[x["sale_id"]])

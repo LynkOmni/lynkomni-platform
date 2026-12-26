@@ -198,7 +198,7 @@ class ShopAutomations:
     def slow_stock(s, f, m, p, now):
         came, sold, cost, price = {}, {}, {}, {}
         for e in s.p.c.store.of(m, "StockReceived", "SaleRecorded"):
-            for l in e["payload"]["lines"]:
+            for l in e["payload"].get("lines", []):                  # a sale rung up as one amount has no lines
                 q = l["product_id"]
                 if e["type"] == "StockReceived": came.setdefault(q, _epoch(e["ts"])); cost[q] = l.get("unit_cost", cost.get(q))
                 else: sold[q] = _epoch(e["ts"]); price[q] = l["unit_price"]
