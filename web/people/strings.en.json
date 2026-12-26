@@ -94,5 +94,11 @@
  "pp_w_offline": "This needs the internet.",
  "pp_w_code": "Type the tracking code.",
  "pp_w_card": "This cannot be done on this card now.",
- "pp_w_day": "Type the day like this: 2027-05-14."
+ "pp_w_day": "Type the day like this: 2027-05-14.",
+ "pp_ph_title": "Ask by phone number",
+ "pp_ph_field": "Their phone number",
+ "pp_ph_send": "Ask to chat",
+ "pp_ph_note": "Your number is never shown, and this never tells you who has which number.",
+ "pp_ph_sent": "If somebody here has this number, they are asked. The chat opens when they say yes.",
+ "pp_ph_find": "People who have my number may ask to chat"
 }

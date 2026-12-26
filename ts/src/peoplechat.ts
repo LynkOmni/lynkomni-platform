@@ -23,7 +23,7 @@ export function phReach(a: PhReachIn): ["pass" | "ask" | "quiet" | "no", string]
 
 // ---- the post office ------------------------------------------------------------------------------------------------------------------
 export interface PhDevKeys { id: string; keys: PzBundle; /** an older device of the same person, and its signature */ by: string | null; vouch: string | null }
-export interface PhEnvelope { n: number; from: string; device: string; at: number; what: "message" | "request" | "group"; group: string | null; seal: PzSealed | null; gseal: PzGroupSealed | null }
+export interface PhEnvelope { n: number; from: string; device: string; at: number; what: "message" | "request" | "group" | /** Somebody who has this person's number would like to chat; without words. */ "ask"; group: string | null; seal: PzSealed | null; gseal: PzGroupSealed | null }
 interface PhBox { user: string; device: string; e: PhEnvelope }
 export interface PhReportSent { from: string; about: string; reason: PhReason; desk: string; texts: string[]; at: number }
 export class PhPost {
@@ -50,6 +50,16 @@ export class PhPost {
       if (go === "ask") { what = "request"; const d = `${from}|${Math.floor(at / PH_DAY)}`; this.waits.set(`${from}>${to}`, 1); this.asked.set(d, (this.asked.get(d) ?? 0) + 1); }
     }
     for (const s of seals) this.drop1(to, s.device, { from, device, at, what, group: null, seal: s.seal, gseal: null }); return { ok: true };
+  }
+  private numbers = new Map<string, string>(); private unlisted = new Set<string>();
+  /** A person's number, as the account knows it; never shown to anybody. */
+  number(user: string, phone: string): void { this.numbers.set(phone, user); }
+  byPhone(user: string, on: boolean): void { if (on) this.unlisted.delete(user); else this.unlisted.add(user); }
+  /** Asks whoever has this number. The answer is always the same, so a number never tells who is behind it. */
+  askNumber(from: string, device: string, phone: string, at: number): PhRes {
+    const d = `${from}|${Math.floor(at / PH_DAY)}`, n = this.asked.get(d) ?? 0; if (n >= PHR.reach.new_people_a_day) return { ok: false, why: "too_many_new" }; const to = this.numbers.get(phone), u = to === undefined ? undefined : this.users.get(to);
+    if (to !== undefined && u && to !== from && !u.child && !this.unlisted.has(to) && this.judge(from, to, at)[0] === "ask") { this.waits.set(`${from}>${to}`, 1); for (const x of u.devs.keys()) this.drop1(to, x, { from, device, at, what: "ask", group: null, seal: null, gseal: null }); }
+    this.asked.set(d, n + 1); return { ok: true };
   }
   putGroup(from: string, device: string, group: string, to: string[], gseal: PzGroupSealed, at: number): PhRes { const g = this.groups.get(group); if (!g?.has(from)) return { ok: false, why: "group" }; for (const u of to) if (g.has(u)) for (const d of this.users.get(u)!.devs.keys()) if (u !== from || d !== device) this.drop1(u, d, { from, device, at, what: "group", group, seal: null, gseal }); return { ok: true }; }
   /** The reader's yes or no. A no is never told; the writer may ask again after a while. */
@@ -123,6 +133,9 @@ export class PhDevice {
     if (t.length > (had?.state === "open" ? PHR.messages.text_chars : PHR.reach.first_message_chars)) return { ok: false, why: "long" };
     const c = this.chat(to, "person", to, "asked"), l = this.line(c, this.user, "text", t, undefined, undefined, "queued"); return this.go(c, l);
   }); }
+  /** Asks by phone number. Nothing is said about whether anybody is there; a yes simply opens the chat. */
+  askNumber(phone: string): Promise<PhRes> { return this.alone(async () => { if (!this.online) return { ok: false, why: "offline" }; const r = this.post.askNumber(this.user, this.id, phone, this.now()); if (r.ok) this.numbersAsked = this.now(); return r; }); }
+  private numbersAsked: number | null = null;
   writeIn(group: string, text: string): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(group), t = text.trim(); return !c || c.kind !== "group" || c.state !== "open" ? { ok: false, why: "group" } : !t ? { ok: false, why: "empty" } : this.writeGroup(c, t); }); }
   private async writeGroup(c: PhChat, t: string): Promise<PhRes> { return t.length > PHR.messages.text_chars ? { ok: false, why: "long" } : this.go(c, this.line(c, this.user, "text", t, undefined, undefined, "queued")); }
   private async go(c: PhChat, l: PhLine): Promise<PhRes> {
@@ -233,6 +246,7 @@ export class PhDevice {
   }); }
   private async one(e: PhEnvelope, news: PhNews[], got: Map<string, string[]>, near = false): Promise<"" | "later" | "key"> {
     if (e.gseal && e.group) { const c = this.chats.get(e.group), k = this.theirs.get(`${e.group}|${e.from}|${e.device}|${e.gseal.key}`); if (!c || c.state !== "open") return c?.state === "invites_me" ? "later" : ""; if (!k || !c.members.some((m) => m.who === e.from)) return "later"; const t = await pzOpenGroup(k, e.group, e.gseal); return t === null ? "" : this.word(e, JSON.parse(t) as PhWord, news, got, e.group); }
+    if (e.what === "ask") { if (!this.chats.has(e.from)) this.chat(e.from, "person", e.from, "asks_me"); return ""; }
     if (!e.seal) return ""; const at = this.known.get(e.from)?.get(e.device), dev = near ? (at ? { keys: at } : undefined) : (await this.trusted(e.from)).find((d) => d.id === e.device); if (!dev) return ""; const key = `${e.from}/${e.device}`, all = this.sessions.get(key) ?? []; let text: string | null = null;
     for (const s of all) if (s.peer === dev.keys.ik && (text = await pzOpen(s, e.seal)) !== null) { this.sessions.set(key, [s, ...all.filter((x) => x !== s)]); break; }
     if (text === null && e.seal.first && e.seal.first.ik === dev.keys.ik) { const a = await pzAnswer(this.self, e.seal); if (a) { text = a.text; this.sessions.set(key, [a.session, ...all].slice(0, 5)); } }
@@ -246,7 +260,7 @@ export class PhDevice {
       case "text": { if (c?.blocked) return ""; if (group && !member) return ""; const chat = c ?? this.chat(from, "person", from, "asks_me"); if (chat.lines.some((l) => l.id === w.id) || (!group && chat.state === "asks_me" && chat.lines.length >= PHR.reach.messages_before_yes)) return ""; if (chat.state === "asked") chat.state = "open"; const l = this.line(chat, from, "text", String(w.text).slice(0, PHR.messages.text_chars), w.id, e.at); if (w.days) l.gone = e.at + w.days * PH_DAY; const hidden = !!group && this.chats.get(from)?.blocked; if (hidden) { chat.lines.splice(chat.lines.indexOf(l), 1); return ""; } news.push({ chat: chat.id, line: l }); (got.get(chat.id) ?? got.set(chat.id, []).get(chat.id)!).push(l.id); return ""; }
       case "card": { if (!c || c.state !== "open" || c.blocked || (group && (!member || this.chats.get(from)?.blocked))) return ""; const l = this.took(c, from, w.id, w.card, e.at, "accepted"); if (l) { news.push({ chat: c.id, line: l }); (got.get(c.id) ?? got.set(c.id, []).get(c.id)!).push(l.id); } return ""; }
       case "deed": if (c && !c.blocked && (!group || member)) this.did(c, from, w.card, w.deed); return "";
-      case "yes": if (c?.state === "asked") c.state = "open"; return "";
+      case "yes": if (c?.state === "asked") c.state = "open"; else if (!c && this.numbersAsked !== null && this.now() - this.numbersAsked <= PHR.reach.request_days * PH_DAY) this.chat(from, "person", from, "open"); return "";
       case "got": case "seen": if (c && (!group || member)) for (const l of c.lines) if (l.by === this.user && w.ids.includes(l.id)) { const list = w.k === "got" ? l.got : l.seen; if (!list.includes(from)) list.push(from); if (!l.got.includes(from)) l.got.push(from); const others = c.kind === "group" ? c.members.filter((m) => m.who !== this.user) : [{ who: c.id }]; if (l.state !== "failed") l.state = others.every((m) => l.seen.includes(m.who)) ? "confirmed" : others.every((m) => l.got.includes(m.who)) ? "accepted" : l.state; } return "";
       case "back": { const l = c?.lines.find((x) => x.id === w.id && x.by === from && x.kind === "text"); if (l && e.at - l.at <= PHR.messages.take_back_minutes) { l.back = true; l.text = ""; } return ""; }
       case "days": if (c && (PHR.messages.disappear_days as readonly number[]).includes(w.days)) c.days = w.days; return "";

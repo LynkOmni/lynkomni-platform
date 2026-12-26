@@ -38,6 +38,17 @@ class Post(unittest.TestCase):
         self.assertEqual([(m["from"], m["what"]) for m in got], [("ana.k", "request")]); self.assertEqual(self.c.take(b, "d1")[0]["n"], got[0]["n"], "a line that dropped loses nothing"); self.assertEqual(self.c.take(b, "d1", got[0]["n"]), [])
         self.assertEqual(self.c._one("select count(*) from pp_box")[0], 0); self.c.answer(b, "ana.k", True, T); self.assertTrue(self.put("ana.k", "bea.k")["ok"]); self.assertTrue(self.put("bea.k", "ana.k")["ok"]); self.assertEqual(self.c.take(b, "d1")[0]["what"], "message")
 
+    def test_a_phone_number_never_tells_who_is_behind_it(self):
+        db = self.p.account.auth.db; ref = {}
+        for n in ("bea.k", "cy.k", "kid.k"):
+            ref[n] = f"vault:{n}"; db.execute("insert or ignore into identities(person) values(?)", (self.who[n],)); db.execute("update identities set phone=? where person=?", (ref[n], self.who[n]))
+        a = self.who["ana.k"]; self.c.start(self.who["kid.k"], self.who["ana.k"]); self.c.publish(self.who["kid.k"], "d1", KEYS()); self.c.by_phone(self.who["cy.k"], False)
+        self.assertEqual([self.c.ask_by_phone(a, "d1", r, T) for r in (ref["bea.k"], ref["cy.k"], ref["kid.k"], "vault:nobody", ref["bea.k"])], [{"ok": True}] * 5)
+        got = self.c.take(self.who["bea.k"], "d1"); self.assertEqual([(m["from"], m["what"], m["seal"]) for m in got], [("ana.k", "ask", None)], "once, without words"); self.assertEqual(self.c.take(self.who["cy.k"], "d1") + self.c.take(self.who["kid.k"], "d1"), [])
+        self.assertTrue(self.c.answer(self.who["bea.k"], "ana.k", True, T)["ok"]); self.c.take(self.who["bea.k"], "d1", 10 ** 9); self.put("ana.k", "bea.k"); self.assertEqual(self.c.take(self.who["bea.k"], "d1")[0]["what"], "message")
+        for _ in range(15): self.assertTrue(self.c.ask_by_phone(a, "d1", "vault:x", T)["ok"])
+        self.assertEqual(self.c.ask_by_phone(a, "d1", "vault:x", T)["why"], "too_many_new")
+
     def test_a_no_a_block_and_a_report_are_told_to_nobody(self):
         b = self.who["bea.k"]; self.put("cy.k", "bea.k"); self.c.answer(b, "cy.k", False, T); self.c.take(b, "d1", 10 ** 9); self.assertEqual(self.put("cy.k", "bea.k", T + 1440), {"ok": True}); self.assertEqual(self.c.take(b, "d1"), []); self.c.db.execute("delete from pp_wait")
         self.assertTrue(self.put("cy.k", "bea.k", T + 30 * 1440)["ok"]); self.assertEqual(len(self.c.take(b, "d1")), 1, "after thirty days one may ask again"); self.pair("ana.k", "bea.k")

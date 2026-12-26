@@ -53,6 +53,7 @@ class PeopleChats:
         create table if not exists pp_new(sender text, day int, n int, primary key(sender, day));
         create table if not exists pp_yes(child text, who text, primary key(child, who));
         create table if not exists pp_group(grp text, person text, primary key(grp, person));
+        create table if not exists pp_unlisted(person text primary key);
         create index if not exists pp_box_who on pp_box(person, device, n);
         """)
 
@@ -182,6 +183,30 @@ class PeopleChats:
             s.db.execute("delete from pp_new where day<?", (at // DAY - 1,))
             return s.db.execute("delete from pp_box where at<=?", (at - P.RULES["messages"]["waits_days"] * DAY,)).rowcount
 
+    # ---- by phone number ---------------------------------------------------------------------------------------------------------------------
+    def by_phone(s, person, on):
+        """Whether people who have this person's number may ask to chat."""
+        with s.db: s.db.execute("delete from pp_unlisted where person=?" if on else "insert or ignore into pp_unlisted values(?)", (person,))
+        return {"ok": True}
+
+    def ask_by_phone(s, person, device, phone_ref, at):
+        """Asks whoever has this number. The answer is the same whatever happens, so a number never tells who is behind it; only the day's
+        limit for new people is said, and it counts every number asked."""
+        if not s.open: return {"ok": False, "why": "closed"}
+        if not s._one("select 1 from pp_device where person=? and device=?", person, device): return {"ok": False, "why": "device"}
+        n = s._one("select n from pp_new where sender=? and day=?", person, at // DAY)
+        if n and n[0] >= P.RULES["reach"]["new_people_a_day"]: return {"ok": False, "why": "too_many_new"}
+        with s.db: s.db.execute("insert into pp_new values(?,?,1) on conflict(sender, day) do update set n=n+1", (person, at // DAY))
+        r = s.p.account.auth.db.execute("select person from identities where phone=?", (phone_ref,)).fetchone(); who = r[0] if r else None
+        here = who and who != person and s._one("select child from pp_person where person=?", who)
+        if not here or here[0] or s._one("select 1 from pp_unlisted where person=?", who): return {"ok": True}
+        go, _why = s._judge(person, who, at)
+        if go != "ask": return {"ok": True}
+        with s.db:
+            s.db.execute("insert or ignore into pp_wait values(?,?)", (person, who))
+            s.db.executemany("insert into pp_box(person, device, sender, sender_device, what, grp, seal, at) values(?,?,?,?,'ask',null,'null',?)", [(who, d, person, device, at) for (d,) in s.db.execute("select device from pp_device where person=?", (who,)).fetchall()])
+        return {"ok": True}
+
     # ---- yes, no, block, groups ------------------------------------------------------------------------------------------------------------
     def answer(s, person, username, yes, at):
         """The reader's own yes or no. A no is told to nobody."""
@@ -238,6 +263,6 @@ class PeopleChats:
     def forget(s, person):
         """The account closes: keys, waiting messages and every tie go for good."""
         with s.db:
-            for t in ("pp_person", "pp_device", "pp_once", "pp_box", "pp_block", "pp_group"): s.db.execute(f"delete from {t} where person=?", (person,))
+            for t in ("pp_person", "pp_device", "pp_once", "pp_box", "pp_block", "pp_group", "pp_unlisted"): s.db.execute(f"delete from {t} where person=?", (person,))
             s.db.execute("delete from pp_box where sender=?", (person,)); s.db.execute("delete from pp_pair where a=? or b=?", (person, person)); s.db.execute("delete from pp_yes where child=? or who=?", (person, person)); s.db.execute("delete from pp_block where who=?", (person,)); s.db.execute("delete from pp_new where sender=?", (person,))
             for t in ("pp_wait", "pp_no"): s.db.execute(f"delete from {t} where sender=? or reader=?", (person, person))
